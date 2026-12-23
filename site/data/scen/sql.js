@@ -682,5 +682,361 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "support-db:sup-db-s3"
     ]
+  },
+  {
+    "id": "ae-sql-s01",
+    "type": "sql",
+    "roles": [
+      "bi-ae",
+      "data-ai",
+      "analyst"
+    ],
+    "topics": [
+      "sql",
+      "modeling"
+    ],
+    "topic": "sql",
+    "level": "Medium",
+    "who": "All data roles",
+    "title": "Credit each deal to the owner on the day it closed",
+    "scenario": "Sales wants closed deals by account owner. Owners change, so credit each deal to the owner of its account on the day the deal closed. The owner table keeps history as a type 2 slowly changing dimension: it adds a new row for each change. A row is in force from `valid_from` up to, but not including, `valid_to`, and `valid_to` is NULL on the current row. Show deals that had no owner on that day as 'Unassigned'. Columns: `owner`, `deals`, `amount`, sorted by owner.",
+    "exhibit": "account_owners: one row per owner period\naccount_id | owner | valid_from | valid_to\nA1 | Kim | 2026-01-01 | 2026-04-01\nA1 | Raj | 2026-04-01 | NULL\nA2 | Lee | 2026-02-15 | NULL\nA3 | Kim | 2026-01-01 | 2026-03-01\nA3 | Lee | 2026-03-01 | 2026-05-01\nA3 | Raj | 2026-05-01 | NULL\n\ndeals: one row per deal\ndeal_id | account_id | closed_on | amount\n1 | A1 | 2026-03-31 | 100\n2 | A1 | 2026-04-01 | 200\n3 | A2 | 2026-02-01 | 50\n4 | A2 | 2026-06-10 | 80\n5 | A3 | 2026-03-01 | 40\n6 | A3 | 2026-04-30 | 60\n7 | A3 | 2026-05-01 | 70\n8 | A4 | 2026-05-05 | 30",
+    "hint": "Deal 2 closed on the day A1 moved from Kim to Raj. Which one row should it match? And what happens to deal 8, whose account has no owner rows?",
+    "checks": [
+      {
+        "label": "Keeps deals that found no owner (`LEFT JOIN`)",
+        "re": "left\\s+(outer\\s+)?join"
+      },
+      {
+        "label": "Starts the period at `valid_from`, with `>=`",
+        "re": ">=\\s*(\\w+\\.)?valid_from|valid_from\\s*<="
+      },
+      {
+        "label": "Stops before `valid_to`, with `<`",
+        "re": "<(?!=)\\s*(coalesce\\s*\\(\\s*)?(\\w+\\.)?valid_to|(\\w+\\.)?valid_to\\s*>(?!=)"
+      },
+      {
+        "label": "Handles the current row, where `valid_to` is NULL",
+        "re": "valid_to\\s+is\\s+null|coalesce\\s*\\(\\s*(\\w+\\.)?valid_to|ifnull\\s*\\(\\s*(\\w+\\.)?valid_to"
+      },
+      {
+        "label": "Does not use `BETWEEN`, which counts a handover day twice",
+        "not": "\\bbetween\\b"
+      },
+      {
+        "label": "Labels deals with no owner as 'Unassigned'",
+        "re": "unassigned"
+      }
+    ],
+    "model": "SELECT COALESCE(o.owner, 'Unassigned') AS owner,\n       COUNT(*)      AS deals,\n       SUM(d.amount) AS amount\nFROM deals d\nLEFT JOIN account_owners o\n  ON  o.account_id = d.account_id\n  AND d.closed_on >= o.valid_from\n  AND (d.closed_on < o.valid_to OR o.valid_to IS NULL)\nGROUP BY COALESCE(o.owner, 'Unassigned')\nORDER BY owner;",
+    "result": "owner | deals | amount\nKim | 1 | 100\nLee | 3 | 180\nRaj | 2 | 270\nUnassigned | 2 | 80",
+    "e": "Each day belongs to exactly one row when the range includes its start and stops before its end: `closed_on >= valid_from AND (closed_on < valid_to OR valid_to IS NULL)`. Deals 2, 5 and 7 closed on a handover day, so they go to the new owner. With `BETWEEN` they match both owners, and with an inner join deals 3 and 8 drop out: that query shows 860 in place of 630, and no Unassigned row. Keep the date conditions in the ON clause. In WHERE, they would remove the deals that found no owner. dbt snapshots keep history the same way: in dbt's own example, a row's `dbt_valid_to` equals the next row's `dbt_valid_from`, and the current row has NULL. Check the result against the raw table: the four totals add up to 630, the sum of all deals.",
+    "rubric": [
+      "Do your four totals add up to 630, the sum of all eight deals?",
+      "Which owner gets deal 2, and why only one?",
+      "What would you test in the owner table, so that two rows of one account never overlap?"
+    ],
+    "src": "https://docs.getdbt.com/docs/build/snapshots",
+    "from": [
+      "bi-ae:ae-sql-s01"
+    ],
+    "imp": {
+      "bi-ae": "more",
+      "data-ai": "more",
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ae-sql-s02",
+    "type": "sql",
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "topics": [
+      "sql",
+      "pipelines"
+    ],
+    "topic": "sql",
+    "level": "Hard",
+    "who": "Data engineers",
+    "title": "Apply a change feed with MERGE when a key repeats",
+    "scenario": "Each hour, a batch from the change feed lands in `customer_changes`. A change feed is the list of inserts, updates and deletes made in the source system. Apply the batch to `customers` with one MERGE statement. `op` is U for an insert or update and D for a delete. The batch can hold more than one change for the same id, and only the newest counts. A change older than the row's `updated_at` arrived late and must not overwrite it. Running the same batch twice must leave the same table. Write it for PostgreSQL 15 or later, or for Snowflake, and say what the table holds afterwards.",
+    "exhibit": "customers (the target)\nid | email | tier | updated_at\n1 | ana@x.com | basic | 2026-05-01 09:00\n2 | bo@x.com | basic | 2026-05-01 09:00\n3 | cy@x.com | plus | 2026-05-03 12:00\n4 | di@x.com | basic | 2026-05-01 09:00\n\ncustomer_changes (this hour's batch)\nchange_id | id | email | tier | op | changed_at\n101 | 1 | ana@x.com | plus | U | 2026-05-04 08:00\n102 | 1 | ana@y.com | plus | U | 2026-05-04 10:00\n103 | 2 | bo@x.com | basic | D | 2026-05-04 09:00\n104 | 3 | cy@old.com | basic | U | 2026-05-02 07:00\n105 | 5 | ed@x.com | basic | U | 2026-05-04 11:00\n106 | 5 | ed@x.com | plus | U | 2026-05-04 11:30",
+    "hint": "Id 1 and id 5 each have two changes. What does MERGE do when two source rows meet one target row? Reduce the batch to one row per id first.",
+    "checks": [
+      {
+        "label": "Uses `MERGE INTO`",
+        "re": "merge\\s+into"
+      },
+      {
+        "label": "Keeps one change per id before the merge (`ROW_NUMBER`, `QUALIFY` or `GROUP BY id`)",
+        "re": "row_number\\s*\\(\\s*\\)\\s*over\\s*\\(\\s*partition\\s+by\\s+(\\w+\\.)?id\\b|qualify|group\\s+by\\s+(\\w+\\.)?id\\b"
+      },
+      {
+        "label": "Picks the newest change (`ORDER BY changed_at DESC`)",
+        "re": "order\\s+by\\s+(\\w+\\.)?changed_at\\s+desc|max\\s*\\(\\s*(\\w+\\.)?changed_at\\s*\\)"
+      },
+      {
+        "label": "Skips a change older than the row's `updated_at`",
+        "re": "changed_at\\s*>=?\\s*(\\w+\\.)?updated_at|updated_at\\s*<=?\\s*(\\w+\\.)?changed_at"
+      },
+      {
+        "label": "Deletes on a D change (`THEN DELETE`)",
+        "re": "then\\s+delete"
+      },
+      {
+        "label": "Inserts ids that are not in the table yet",
+        "re": "when\\s+not\\s+matched[\\s\\S]*insert"
+      }
+    ],
+    "model": "MERGE INTO customers t\nUSING (\n  SELECT id, email, tier, op, changed_at\n  FROM (\n    SELECT c.*,\n           ROW_NUMBER() OVER (\n             PARTITION BY id\n             ORDER BY changed_at DESC, change_id DESC\n           ) AS rn\n    FROM customer_changes c\n  ) ranked\n  WHERE rn = 1\n) s\nON t.id = s.id\nWHEN MATCHED AND s.changed_at > t.updated_at AND s.op = 'D' THEN\n  DELETE\nWHEN MATCHED AND s.changed_at > t.updated_at THEN\n  UPDATE SET email = s.email, tier = s.tier, updated_at = s.changed_at\nWHEN NOT MATCHED AND s.op <> 'D' THEN\n  INSERT (id, email, tier, updated_at)\n  VALUES (s.id, s.email, s.tier, s.changed_at);",
+    "result": "id | email | tier | updated_at\n1 | ana@y.com | plus | 2026-05-04 10:00\n3 | cy@x.com | plus | 2026-05-03 12:00\n4 | di@x.com | basic | 2026-05-01 09:00\n5 | ed@x.com | plus | 2026-05-04 11:30",
+    "e": "Without the first step, PostgreSQL stops with \"MERGE command cannot affect row a second time\", because changes 101 and 102 both meet the row for id 1. Snowflake stops too by default: its MERGE page calls this case nondeterministic, and the `ERROR_ON_NONDETERMINISTIC_MERGE` parameter, TRUE by default, turns it into an error. Set to FALSE, Snowflake updates the row from one of the source rows, and the page says which one is not defined. Two new rows for one id are worse, because nothing fails: Snowflake's page says the target gets one copy for each copy in the source, and PostgreSQL inserted id 5 twice in our test on a table without a key. `ROW_NUMBER` with `change_id` as a tiebreaker keeps exactly one change per id. The `changed_at > updated_at` guard leaves id 3 alone, and a second run of the same batch changes nothing (tested on PostgreSQL 16). In Snowflake you can write the first step with `QUALIFY ROW_NUMBER() OVER (...) = 1`.",
+    "rubric": [
+      "Which change wins for id 1, and which for id 5?",
+      "What does your MERGE do with change 104, which is older than the row it would overwrite?",
+      "Run it twice in your head. Does the second run change anything?"
+    ],
+    "src": "https://docs.snowflake.com/en/sql-reference/sql/merge",
+    "from": [
+      "bi-ae:ae-sql-s02"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-sql-s03",
+    "type": "sql",
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "topics": [
+      "sql"
+    ],
+    "topic": "sql",
+    "level": "Medium",
+    "who": "All data roles",
+    "title": "A signup funnel in one query",
+    "scenario": "Growth wants a June funnel by channel: how many users visited, how many of those signed up, and how many of those paid, plus the share of visitors who paid, in percent with one decimal. A user counts at a step only if they also did every earlier step, at any time in June. Users repeat events, so count users, not events. Columns: `channel`, `visited`, `signed_up`, `paid`, `visit_to_paid_pct`.",
+    "exhibit": "users\nuser_id | channel\nu1 | ads\nu2 | ads\nu3 | ads\nu4 | email\nu5 | email\nu6 | email\nu7 | ads\n\nevents\nuser_id | event | event_at\nu1 | visit | 2026-06-01 10:00\nu1 | visit | 2026-06-02 09:00\nu1 | signup | 2026-06-02 09:05\nu1 | paid | 2026-06-03 12:00\nu2 | visit | 2026-06-01 11:00\nu2 | signup | 2026-06-01 11:10\nu3 | visit | 2026-06-04 08:00\nu4 | visit | 2026-06-02 14:00\nu4 | signup | 2026-06-02 14:20\nu4 | paid | 2026-06-02 15:00\nu4 | paid | 2026-06-10 15:00\nu5 | signup | 2026-06-05 10:00\nu5 | paid | 2026-06-05 10:30\nu6 | visit | 2026-06-06 16:00",
+    "hint": "First make one row per user, with a 0 or 1 for each step. Then add up per channel.",
+    "checks": [
+      {
+        "label": "Puts a CASE inside an aggregate (conditional aggregation)",
+        "re": "(sum|max|min|count)\\s*\\(\\s*(distinct\\s+)?case\\s+when"
+      },
+      {
+        "label": "Counts each user once: one row per user first, or `COUNT(DISTINCT ...)`",
+        "re": "group\\s+by\\s+(\\w+\\.)?user_id|count\\s*\\(\\s*distinct"
+      },
+      {
+        "label": "Requires the earlier steps for a later one, for example `visited * signed_up` or `visited = 1 AND signed_up = 1`",
+        "re": "[a-z_]\\w*\\s*\\*\\s*[a-z_]\\w*\\s*\\)|[a-z_]\\w*\\s*=\\s*1\\s+and\\s+(\\w+\\.)?[a-z_]\\w*\\s*=\\s*1|visited\\s*>\\s*0\\s+and"
+      },
+      {
+        "label": "Avoids whole-number division in the rate (`100.0`, or a cast)",
+        "re": "100\\.0|cast\\s*\\(|::\\s*(numeric|decimal|float)"
+      },
+      {
+        "label": "Guards the rate against a channel with no visits (`NULLIF`)",
+        "re": "nullif\\s*\\(|case\\s+when[\\s\\S]*=\\s*0\\s+then"
+      },
+      {
+        "label": "Groups by channel",
+        "re": "group\\s+by\\s+(\\w+\\.)?channel"
+      }
+    ],
+    "model": "WITH per_user AS (\n  SELECT u.user_id, u.channel,\n         MAX(CASE WHEN e.event = 'visit'  THEN 1 ELSE 0 END) AS visited,\n         MAX(CASE WHEN e.event = 'signup' THEN 1 ELSE 0 END) AS signed_up,\n         MAX(CASE WHEN e.event = 'paid'   THEN 1 ELSE 0 END) AS paid\n  FROM users u\n  JOIN events e ON e.user_id = u.user_id\n  GROUP BY u.user_id, u.channel\n)\nSELECT channel,\n       SUM(visited)                    AS visited,\n       SUM(visited * signed_up)        AS signed_up,\n       SUM(visited * signed_up * paid) AS paid,\n       ROUND(100.0 * SUM(visited * signed_up * paid)\n             / NULLIF(SUM(visited), 0), 1) AS visit_to_paid_pct\nFROM per_user\nGROUP BY channel\nORDER BY channel;",
+    "result": "channel | visited | signed_up | paid | visit_to_paid_pct\nads | 3 | 2 | 1 | 33.3\nemail | 2 | 1 | 1 | 50.0",
+    "e": "Counting events gives ads 4 visits, because u1 visited twice, and email 3 payments, because u4 paid twice and u5 paid without a visit. `COUNT(DISTINCT ...)` fixes the repeats but still counts u5, so email shows 100% paid. The per-user step turns each user into a 0 or 1 for each step, and multiplying the flags keeps a user at a step only when the earlier steps are 1 too. u7 has no events, so the inner join leaves them out, which is right here because the funnel starts at a visit. Without `100.0`, PostgreSQL and SQLite divide whole numbers and drop the decimals: 33 in place of 33.3. PostgreSQL also accepts `COUNT(*) FILTER (WHERE ...)` for the same idea, but `CASE` works almost everywhere.",
+    "rubric": [
+      "Does u5 count as signed up or paid? Why not?",
+      "Did you count u4's two payments once?",
+      "What would change if the steps had to happen in order: visit, then signup, then payment?"
+    ],
+    "src": "https://www.postgresql.org/docs/current/functions-conditional.html",
+    "from": [
+      "bi-ae:ae-sql-s03"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "more"
+    }
+  },
+  {
+    "id": "ae-sql-s04",
+    "type": "sql",
+    "roles": [
+      "bi-ae",
+      "data-ai",
+      "analyst"
+    ],
+    "topics": [
+      "sql"
+    ],
+    "topic": "sql",
+    "level": "Hard",
+    "who": "All data roles",
+    "title": "Turn daily device status into periods",
+    "scenario": "A monitoring table has one row per device per day, with no missing days. Operations wants each unbroken run of the same status as one row: when it started, when it ended, and how many days it lasted. This kind of task is called gaps and islands, and each run is an island. Columns: `device_id`, `status`, `from_day`, `to_day`, `days`, sorted by device and start day.",
+    "exhibit": "device_status_daily: one row per device per day\ndevice_id | day | status\nD1 | 2026-07-01 | up\nD1 | 2026-07-02 | up\nD1 | 2026-07-03 | down\nD1 | 2026-07-04 | down\nD1 | 2026-07-05 | up\nD1 | 2026-07-06 | down\nD2 | 2026-07-01 | down\nD2 | 2026-07-02 | up\nD2 | 2026-07-03 | up\nD2 | 2026-07-04 | up",
+    "hint": "Grouping by device and status alone merges D1's two separate up runs. Number the rows twice: once per device, and once per device and status. Inside one run, the difference between the two numbers stays the same.",
+    "checks": [
+      {
+        "label": "Numbers each device's days in order, or compares each day with the one before (`LAG`)",
+        "re": "row_number\\s*\\(\\s*\\)\\s*over\\s*\\(\\s*partition\\s+by\\s+(\\w+\\.)?device_id\\s+order\\s+by|lag\\s*\\("
+      },
+      {
+        "label": "Finds where the status changes: a second numbering per device and status, or a running SUM of change flags",
+        "re": "partition\\s+by\\s+(\\w+\\.)?device_id\\s*,\\s*(\\w+\\.)?status|sum\\s*\\([\\s\\S]*\\)\\s*over\\s*\\("
+      },
+      {
+        "label": "Groups by the run, not only by device and status",
+        "re": "group\\s+by\\s+(\\w+\\.)?device_id\\s*,\\s*(\\w+\\.)?status\\s*,\\s*\\w+|group\\s+by\\s+(\\w+\\.)?device_id\\s*,\\s*\\w+\\s*,\\s*(\\w+\\.)?status"
+      },
+      {
+        "label": "Reports the first and last day of each run",
+        "re": "min\\s*\\(\\s*(\\w+\\.)?day\\s*\\)[\\s\\S]*max\\s*\\(\\s*(\\w+\\.)?day\\s*\\)"
+      },
+      {
+        "label": "Counts the days in each run",
+        "re": "count\\s*\\("
+      }
+    ],
+    "model": "WITH numbered AS (\n  SELECT device_id, day, status,\n         ROW_NUMBER() OVER (PARTITION BY device_id ORDER BY day)\n       - ROW_NUMBER() OVER (PARTITION BY device_id, status ORDER BY day) AS grp\n  FROM device_status_daily\n)\nSELECT device_id, status,\n       MIN(day) AS from_day,\n       MAX(day) AS to_day,\n       COUNT(*) AS days\nFROM numbered\nGROUP BY device_id, status, grp\nORDER BY device_id, from_day;",
+    "result": "device_id | status | from_day | to_day | days\nD1 | up | 2026-07-01 | 2026-07-02 | 2\nD1 | down | 2026-07-03 | 2026-07-04 | 2\nD1 | up | 2026-07-05 | 2026-07-05 | 1\nD1 | down | 2026-07-06 | 2026-07-06 | 1\nD2 | down | 2026-07-01 | 2026-07-01 | 1\nD2 | up | 2026-07-02 | 2026-07-04 | 3",
+    "e": "Grouping by device and status alone gives D1 one up row from July 1 to July 5 with 3 days, which hides the outage in between. The first numbering counts every day of the device, and the second counts only the days with the same status. Within one run, both go up by 1 each day, so their difference stays the same, and the next run of that status gets a new difference. Group on device, status and that difference. The other common way works like sessionizing events: flag a row when its status differs from the previous row's (`LAG`), and a running `SUM` of the flags numbers the runs. Both methods look at rows, not dates, so a missing day would not end a run. If it should, subtract the per-status row number from the date instead, which stays the same only over days in a row.",
+    "rubric": [
+      "How many rows does your query return for D1? It should be four.",
+      "What does your query do if D1 has no row for July 3?",
+      "Can you say in one sentence why the difference of the two numbers stays the same inside a run?"
+    ],
+    "src": "https://www.postgresql.org/docs/current/functions-window.html",
+    "from": [
+      "bi-ae:ae-sql-s04"
+    ],
+    "imp": {
+      "bi-ae": "less",
+      "data-ai": "less",
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ae-sql-s05",
+    "type": "sql",
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "topics": [
+      "sql"
+    ],
+    "topic": "sql",
+    "level": "Medium",
+    "who": "All data roles",
+    "title": "Signups per plan for every day, with zeros",
+    "scenario": "A dashboard shows daily signups for each plan from August 1 to August 5. Days with no signups must show 0, not disappear, so the chart does not skip them. Build the list of days yourself: this is called a date spine. Use PostgreSQL, or say which database you write for. Columns: `day`, `plan`, `signups`, one row for each day and plan, sorted by day and plan.",
+    "exhibit": "plans\nplan\nbasic\nplus\n\nsignups: one row per new user\nuser_id | plan | signed_up_on\n1 | basic | 2026-08-01\n2 | basic | 2026-08-01\n3 | plus | 2026-08-01\n4 | basic | 2026-08-03\n5 | plus | 2026-08-04\n6 | plus | 2026-08-04\n7 | basic | 2026-08-05",
+    "hint": "Start from the days and the plans, not from the signups. Attach the signups with a LEFT JOIN, and count a column that is NULL when nothing matched.",
+    "checks": [
+      {
+        "label": "Builds the list of days (`generate_series`, a recursive CTE, `GENERATOR` or a calendar table)",
+        "re": "generate_series|with\\s+recursive|generator\\s*\\(|calendar|date_spine|dim_date"
+      },
+      {
+        "label": "Pairs every day with every plan (`CROSS JOIN`)",
+        "re": "cross\\s+join|\\bfrom\\s+\\w+\\s*(\\w+\\s*)?,\\s*(\\w+\\.)?plans\\b"
+      },
+      {
+        "label": "Attaches the signups with `LEFT JOIN`",
+        "re": "left\\s+(outer\\s+)?join"
+      },
+      {
+        "label": "Shows 0 for an empty day: counts a signups column, or uses COALESCE on a total",
+        "re": "count\\s*\\(\\s*(\\w+\\.)?(user_id|signed_up_on)\\s*\\)|coalesce\\s*\\("
+      }
+    ],
+    "model": "WITH days AS (\n  SELECT d::date AS day\n  FROM generate_series(DATE '2026-08-01', DATE '2026-08-05',\n                       INTERVAL '1 day') AS g(d)\n)\nSELECT days.day, p.plan, COUNT(s.user_id) AS signups\nFROM days\nCROSS JOIN plans p\nLEFT JOIN signups s\n  ON  s.signed_up_on = days.day\n  AND s.plan = p.plan\nGROUP BY days.day, p.plan\nORDER BY days.day, p.plan;",
+    "result": "day | plan | signups\n2026-08-01 | basic | 2\n2026-08-01 | plus | 1\n2026-08-02 | basic | 0\n2026-08-02 | plus | 0\n2026-08-03 | basic | 1\n2026-08-03 | plus | 0\n2026-08-04 | basic | 0\n2026-08-04 | plus | 2\n2026-08-05 | basic | 1\n2026-08-05 | plus | 0",
+    "e": "Grouping the signups table alone returns only the 5 day and plan pairs that had signups, and August 2 vanishes from the chart. The spine has every day, and the `CROSS JOIN`, which pairs each row of one side with each row of the other, makes 10 rows. `COUNT(*)` would show 1 on the empty days, because the spine row itself counts. `COUNT(s.user_id)` skips NULL, so it shows 0. Keep `s.plan = p.plan` in the ON clause: in WHERE, it removes the empty rows again. In SQLite, build the days with `WITH RECURSIVE days(day) AS (SELECT '2026-08-01' UNION ALL SELECT date(day, '+1 day') FROM days WHERE day < '2026-08-05')`. In Snowflake, number rows with `ROW_NUMBER() OVER (ORDER BY SEQ4())` over `TABLE(GENERATOR(ROWCOUNT => 5))` and add them to the start date with `DATEADD`. Use ROW_NUMBER there, because Snowflake says SEQ4 alone can leave gaps. dbt projects often use the `date_spine` macro of the dbt_utils package.",
+    "rubric": [
+      "Does August 2 appear twice in your result, once for each plan, with 0?",
+      "Do your counts add up to 7, the number of signups?",
+      "If you used COUNT(*), what does an empty day show?"
+    ],
+    "src": "https://www.postgresql.org/docs/current/functions-srf.html",
+    "from": [
+      "bi-ae:ae-sql-s05"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "less"
+    }
+  },
+  {
+    "id": "ae-sql-s06",
+    "type": "sql",
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "topics": [
+      "sql"
+    ],
+    "topic": "sql",
+    "level": "Medium",
+    "who": "All data roles",
+    "title": "Spend and conversions per campaign without double counting",
+    "scenario": "Marketing wants, for each campaign, the total cost, the number of conversions, their total value, and the cost per conversion rounded to 2 decimals. Cost is stored per campaign per day, and conversions one row each, so both tables have many rows for one campaign. Show every campaign, with 0 conversions where there are none. Columns: `campaign_id`, `name`, `cost`, `conversions`, `conv_value`, `cost_per_conversion`.",
+    "exhibit": "campaigns\ncampaign_id | name\nC1 | Spring\nC2 | Summer\nC3 | Fall\n\nspend: one row per campaign per day\ncampaign_id | day | cost\nC1 | 2026-09-01 | 100\nC1 | 2026-09-02 | 50\nC2 | 2026-09-01 | 80\nC3 | 2026-09-02 | 40\n\nconversions: one row per conversion\nconversion_id | campaign_id | value\nk1 | C1 | 30\nk2 | C1 | 20\nk3 | C1 | 10\nk4 | C2 | 25",
+    "hint": "Join campaigns to spend and to conversions in one go, and Spring's 2 spend rows meet its 3 conversions: 6 rows. Total each table per campaign first.",
+    "checks": [
+      {
+        "label": "Totals each table to one row per campaign before joining",
+        "re": "group\\s+by\\s+(\\w+\\.)?campaign_id[\\s\\S]*group\\s+by\\s+(\\w+\\.)?campaign_id|\\(\\s*select\\s+(sum|count)\\s*\\([\\s\\S]*\\(\\s*select\\s+(sum|count)\\s*\\("
+      },
+      {
+        "label": "Keeps campaigns with no conversions (`LEFT JOIN`)",
+        "re": "left\\s+(outer\\s+)?join"
+      },
+      {
+        "label": "Does not hide the repeats with `SUM(DISTINCT ...)`",
+        "not": "sum\\s*\\(\\s*distinct"
+      },
+      {
+        "label": "Shows 0, not NULL, for a campaign with no conversions (`COALESCE`)",
+        "re": "coalesce\\s*\\("
+      },
+      {
+        "label": "Guards the division (`NULLIF` or CASE)",
+        "re": "nullif\\s*\\(|case\\s+when"
+      }
+    ],
+    "model": "WITH cost AS (\n  SELECT campaign_id, SUM(cost) AS cost\n  FROM spend\n  GROUP BY campaign_id\n),\nconv AS (\n  SELECT campaign_id, COUNT(*) AS conversions, SUM(value) AS conv_value\n  FROM conversions\n  GROUP BY campaign_id\n)\nSELECT c.campaign_id, c.name,\n       COALESCE(k.cost, 0)        AS cost,\n       COALESCE(v.conversions, 0) AS conversions,\n       COALESCE(v.conv_value, 0)  AS conv_value,\n       ROUND(1.0 * k.cost / NULLIF(v.conversions, 0), 2) AS cost_per_conversion\nFROM campaigns c\nLEFT JOIN cost k ON k.campaign_id = c.campaign_id\nLEFT JOIN conv v ON v.campaign_id = c.campaign_id\nORDER BY c.campaign_id;",
+    "result": "campaign_id | name | cost | conversions | conv_value | cost_per_conversion\nC1 | Spring | 150 | 3 | 60 | 50.00\nC2 | Summer | 80 | 1 | 25 | 80.00\nC3 | Fall | 40 | 0 | 0 | NULL",
+    "e": "In one join, each of Spring's 2 spend rows meets each of its 3 conversions, so the query sees 6 rows: cost 450 in place of 150, 6 conversions in place of 3, and value 120 in place of 60. Summer and Fall look right only because they have one spend row. This is a fan-out: a join to a table with many rows per key repeats the rows of the other side. Totaled first, each table has one row per campaign, and the joins can no longer multiply. `COUNT(DISTINCT conversion_id)` would fix the count but not the cost, and `SUM(DISTINCT cost)` breaks as soon as two days cost the same. Fall has no conversions, so its cost per conversion is NULL: there is nothing to divide by. Say so, rather than showing 0 or 40. `1.0 *` stops whole-number division. PostgreSQL prints 50.00, and SQLite prints 50.0.",
+    "rubric": [
+      "Does your total cost over all campaigns equal 270, the sum of the spend table?",
+      "What does your query show for Fall's cost per conversion, and why?",
+      "How would you test this model, so that a fan-out cannot come back?"
+    ],
+    "src": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+    "from": [
+      "bi-ae:ae-sql-s06"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "more"
+    }
   }
 ]);

@@ -332,7 +332,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       1,
       3
     ],
-    "e": "Honesty about a gap keeps trust, and a workaround or roadmap fact may close it. GitLab's field guidance says to state the truth about capabilities, explain why a feature is missing or how to work around it, lead with facts, and position the bigger picture without going head-on with a competitor.",
+    "e": "Honesty about a gap keeps trust, and a workaround or roadmap fact may close it. GitLab's RFP guidance says to state the truth about capabilities and explain why a feature is missing or how to work around it. Its objection handling guidance says to lead with facts and position the bigger picture without going head-on with a competitor.",
     "w": [
       "Claiming a missing feature exists is false and will surface during the evaluation or after purchase.",
       "",

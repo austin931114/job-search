@@ -24,7 +24,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:margin-of-error"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "acs",
@@ -50,7 +53,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:acs"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "small-cell",
@@ -77,7 +83,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:small-cell"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "de-identification",
@@ -103,7 +112,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:de-identification"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "referred-list",

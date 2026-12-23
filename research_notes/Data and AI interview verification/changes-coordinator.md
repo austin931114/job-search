@@ -38,3 +38,34 @@ Format: file | job family / round | subject | old | new | evidence (note)
 - tech | pm-agile | none | more (for business analyst titles) | OfferZen BA interview guide (2026); ELLKAY posting
 - case | pm-agile | less | less with reason "More important for business analyst titles" | OfferZen
 - Not changed on purpose: salesops stays more, because bizops also covers sales and revenue operations titles (the solutions session's area).
+
+## paths.js, ai-eng (evidence: coverage-ai-eng, 30 AI engineer reports, 11 target postings)
+- match | adds "people engineer" | vCluster's People Engineer posting is an AI engineer job (LLM workflows, agents, evaluation)
+- sure line | "Thin: one employer page..." | 30 reports, 11 target employers, AI tool rules, plus note 33
+- new round test "Online test or practical task" | more tests, code-data; less code-puzzle (More if timed puzzles, Lumen), sql | online test in 6 of 30; BJAK, Navy Federal, Lumen (Vervoe)
+- new round project "Deep dive into your own project" | more project, design-defend, aieval; less stories, explain, limit | 17 of 30 reports (most common round); vCluster prints a 45 minute deep dive
+- tech | aicost | more | less (More for BJAK) | cost or latency in 2 of 30
+- tech | ml | less | less with reason (7 of 30, none at AI startups; More for Optum, Twilio ML platform)
+- tech | aidata | less | less with reason (More if SQL over a warehouse, Micron)
+- tech | discovery | none | less (customer-facing AI titles, NICE)
+- tech | pm-agile | none | less (Micron asks for user stories)
+- tech | what text adds agents 14 of 30, RAG 7, evals 6
+- code | ai-tools | none | more (ask first; Twilio and Navy Federal ban it, Canva, Coinbase, Meta and Google pilots build it in) | AI allowed in 8 of 30 AI reports, 12 of 30 SWE reports
+- code | code-puzzle | less | less with reason (8 of 30, 3 at big tech; More before an online test)
+- code | api-fault | none | less | Handshake and Ramp reports
+- code | what text adds practical 10 of 30, puzzle 8, debugging 4
+- design | agents | more | more with reason (9 of the 13 AI design rounds); design-blocks less with reason (retries and duplicates)
+- takehome | agents | less | more | 2 of 6 take-homes were agent builds; what text adds 6 of 30, 5 at AI startups
+- final | project | none (kind final had it less) | more | 17 of 30 reports
+- Not changed: Lumen's AI-native Software Engineer II still routes to ai-eng; the reason on code-puzzle now says it is More important for Lumen's test.
+
+## paths.js, swe (evidence: coverage-ai-eng, 30 software engineer II reports)
+- sure line | "Weak: this repository holds no study..." | 30 mid-level reports, only 3 Twilio, 1 Lumen, none Appian
+- new round test "Online test" | more tests, code-puzzle; less code-data, sql | 13 of 30 (HackerRank 4, CodeSignal 2); Twilio may use HackerRank; Lumen Vervoe
+- code | code-puzzle | more | more with reason (14 of 30, medium; hard alone in none)
+- code | ai-tools | less | less with reason (allowed in 12 of 30, all from May 2026; Twilio bans it)
+- code | api | none | less | 3 of 30; Twilio messaging L2
+- new round existing "Debug or review code that exists" | more code-read; less git, ai-tools, api-fault | debugging existing code 9 of 30, code review 3
+- design | what text adds 11 of 30
+- web | tcp, net-tools | none | less (More for Appian Customer Networking, packet capture)
+- takehome | what text "Rare at this level: 1 of 30 reports"

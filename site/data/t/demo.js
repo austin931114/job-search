@@ -261,7 +261,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "proofs of concept"
     ],
     "short": "A test that the product can technically do a specific thing in the customer's setting.",
-    "more": "Many companies use POC and POV interchangeably. GitLab's current handbook uses POV for an outcome-led evaluation tied to a decision, while an older sales page still says PoC for the same activity. Ask which meaning the interviewer or customer uses.",
+    "more": "Many companies use POC and POV interchangeably. GitLab's current handbook uses POV for an outcome-led evaluation tied to a decision, while its sales stage definitions (updated December 2026) still say POC for the same activity. Ask which meaning the interviewer or customer uses.",
     "ex": "\"Show that the runner can build our Go service behind our proxy\" is a feasibility check. \"Show that build time drops by half\" is about value.",
     "vs": "A POV adds a measured business outcome and a decision to the technical test.",
     "test": "Define both briefly, then say the label matters less than having written criteria and a decision date.",

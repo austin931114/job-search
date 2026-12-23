@@ -690,7 +690,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Kohavi and coauthors advise that if you change the checkout page, you analyze only users who got to the page, because everyone else adds noise and makes the effect harder to detect. Apply the same filter to both groups, so you still compare like with like. The 90% who never saw checkout could not be affected by the change.",
+    "e": "Kohavi and coauthors advise that if you change the checkout page, you analyze only users who got to the page, because everyone else adds noise and makes the effect harder to detect. Apply the same filter to both groups, so you still compare like with like. The 90% who never saw checkout could not be affected by the change. The paper calls this kind of restriction event-triggered filtering.",
     "w": [
       "Users who never saw the change add noise, not information, so the test loses power.",
       "",

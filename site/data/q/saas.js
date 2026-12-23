@@ -197,7 +197,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "MRR is a level, like a bank balance. Adding 12 months of it counts the same customers again and again.",
       "",
       "ARR looks at the current rate, not at the past year.",
-      "ARR is not a forecast. It assumes today's subscriptions carry on."
+      "ARR does not wait for renewals. It annualizes the subscriptions active today and assumes they carry on."
     ],
     "s": "https://stripe.com/resources/more/what-is-arr-and-how-do-you-calculate-it",
     "from": [

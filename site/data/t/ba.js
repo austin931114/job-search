@@ -25,7 +25,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:user-story"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "product-backlog",
@@ -49,7 +52,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:product-backlog"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "nev",
@@ -61,7 +67,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "net economic value"
     ],
     "short": "The present value of assets minus the present value of liabilities, used by NCUA to measure interest rate risk.",
-    "ex": "A +300 bp shock that drops the NEV ratio to 6.6% with a 42% decline is Moderate risk.",
+    "ex": "A +300 basis point shock (rates up 3 percentage points) that leaves a post-shock NEV ratio of 6.6% (Moderate: 4% to 7%) and a 42% decline (Moderate: 40% to 65%) is Moderate risk. Each measure gets its own class and the worse one applies (NCUA Supervisory Letter 22-01, checked 2026-12-23).",
     "vs": "Earnings at risk looks at income over a horizon; NEV looks at value.",
     "test": "NCUA's supervisory test reads the +300 bp shock.",
     "see": [
@@ -75,7 +81,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:nev"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "alm",

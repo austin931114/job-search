@@ -298,5 +298,134 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "datacenter-ops-prep:c08"
     ]
+  },
+  {
+    "id": "ana-k01",
+    "type": "calc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "stats"
+    ],
+    "title": "How many customers and days an A/B test needs",
+    "scenario": "You plan an A/B test of a new checkout page. Spend per customer has a standard deviation of $30. The team wants to detect a change of $1 in average spend, at 95% confidence and 80% power (an 80% chance of detecting a change that is really there).\n\nUse the rule of thumb from Kohavi and coauthors: n = 16 x (standard deviation squared) / (change squared) customers in each group. For 90% power, use 21 in place of 16.\n\nAbout 3,600 customers reach checkout each day, split evenly between the two groups.",
+    "parts": [
+      {
+        "label": "Customers needed in each group to detect $1",
+        "unit": "customers",
+        "answer": 14400,
+        "show": "14,400",
+        "tol": 1,
+        "why": "16 x 30 x 30 / (1 x 1) = 16 x 900 = 14,400."
+      },
+      {
+        "label": "Customers needed in each group to detect $0.50",
+        "unit": "customers",
+        "answer": 57600,
+        "show": "57,600",
+        "tol": 1,
+        "why": "16 x 900 / (0.5 x 0.5) = 57,600. Half the change needs 4 times the customers."
+      },
+      {
+        "label": "Customers needed in each group to detect $1 at 90% power",
+        "unit": "customers",
+        "answer": 18900,
+        "show": "18,900",
+        "tol": 1,
+        "why": "21 x 900 / 1 = 18,900."
+      },
+      {
+        "label": "Days the $1 test at 80% power needs",
+        "unit": "days",
+        "answer": 8,
+        "show": "8",
+        "tol": 0,
+        "why": "Two groups x 14,400 = 28,800 customers. 28,800 / 3,600 a day = 8 days."
+      },
+      {
+        "label": "Days to run it, rounded up to whole weeks",
+        "unit": "days",
+        "answer": 14,
+        "show": "14",
+        "tol": 0,
+        "why": "8 days is more than one week, so run two full weeks."
+      }
+    ],
+    "work": "Per group for $1: 16 x 30 x 30 / (1 x 1) = 14,400.\nPer group for $0.50: 16 x 900 / (0.5 x 0.5) = 57,600. The change is squared, so half the change needs 4 times the customers.\nPer group at 90% power: 21 x 900 / 1 = 18,900.\nDays: 2 x 14,400 = 28,800 customers, and 28,800 / 3,600 a day = 8 days.\nWhole weeks: 14 days. Kohavi and coauthors strongly recommend running a test for at least a week or two, in whole weeks, so that weekday and weekend customers are both in it.\n\nSay it like this: \"To detect a $1 change in spend at 80% power, we need about 14,400 customers in each group, which takes 8 days at our traffic. I would run it for two full weeks so that every day of the week is covered. To detect $0.50, the test needs four times as many customers: 32 days, so five full weeks.\"",
+    "src": "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf",
+    "from": [
+      "analyst-interview:ana-k01"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-k02",
+    "type": "calc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "case",
+      "metrics"
+    ],
+    "title": "Find the weak step in a loan application funnel",
+    "scenario": "A lender's online loan funnel had these counts last month:\n\n- 50,000 visits to the loan page\n- 8,000 started applications\n- 3,200 submitted applications\n- 1,600 approved\n- 1,200 funded (the money was paid out)\n\nA step rate is the count at a step divided by the count at the step before it. Give each answer as a percent unless the label says otherwise.",
+    "parts": [
+      {
+        "label": "Start rate (started / visits)",
+        "unit": "%",
+        "answer": 16,
+        "show": "16",
+        "tol": 0.1
+      },
+      {
+        "label": "Submit rate (submitted / started)",
+        "unit": "%",
+        "answer": 40,
+        "show": "40",
+        "tol": 0.1
+      },
+      {
+        "label": "Approval rate (approved / submitted)",
+        "unit": "%",
+        "answer": 50,
+        "show": "50",
+        "tol": 0.1
+      },
+      {
+        "label": "Funding rate (funded / approved)",
+        "unit": "%",
+        "answer": 75,
+        "show": "75",
+        "tol": 0.1
+      },
+      {
+        "label": "Overall conversion (funded / visits)",
+        "unit": "%",
+        "answer": 2.4,
+        "show": "2.4",
+        "tol": 0.05,
+        "why": "1,200 / 50,000 = 2.4%, the same as 16% x 40% x 50% x 75%."
+      },
+      {
+        "label": "Funded loans if the submit rate rose to 45% and the other rates held",
+        "unit": "loans",
+        "answer": 1350,
+        "show": "1,350",
+        "tol": 1,
+        "why": "8,000 x 45% = 3,600 submitted. 3,600 x 50% = 1,800 approved. 1,800 x 75% = 1,350 funded."
+      }
+    ],
+    "work": "Start: 8,000 / 50,000 = 16%.\nSubmit: 3,200 / 8,000 = 40%.\nApprove: 1,600 / 3,200 = 50%.\nFund: 1,200 / 1,600 = 75%.\nOverall: 1,200 / 50,000 = 2.4%, which is also 16% x 40% x 50% x 75%.\nAt a 45% submit rate: 8,000 x 45% = 3,600 submitted, then 1,800 approved, then 1,350 funded. That is 150 more funded loans a month.\n\nSay it like this: \"Six in ten people who start the form never submit it, so that is where I would look first: at which field they stop, and on which device. Raising the submit rate from 40% to 45% would add about 150 funded loans a month if the later steps hold. Before counting on that, I would check that the extra applicants are approved at the same rate.\"",
+    "src": "https://support.google.com/analytics/answer/9327974",
+    "from": [
+      "analyst-interview:ana-k02"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   }
 ]);
