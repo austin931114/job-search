@@ -14,13 +14,13 @@
 
 ## The 15-minute version (More important)
 
-- Who the job serves: not agencies. It onboards "high-value cross-border commerce partners" (Merchant of Record and duties or landed-cost providers) and tax partners (calculation, filing and remittance, compliance and fiscalization). You act "as a trusted advisor during their build" and keep them on "an established timeline" to adoption and activation (as of 2026-12-17; [1] [28]).
+- Who the job serves: not agencies. It onboards "high-value cross-border commerce partners" (Merchant of Record and duties or landed-cost providers) and tax partners (calculation, filing and remittance, compliance and fiscalization). You act "as a trusted advisor during their build" and keep them on "an established timeline" to adoption and activation (as of 2026-12-17; [1] [27]).
 - What decides it: no one has reported this title's loop. The labeled stand-in is Shopify's Solutions Engineer loop (2022 to 2024): recruiter, Life Story, hiring manager, then a case or a demo for a mock business, with questions such as "How do you handle conversations around platform limitations?" [candidate reports only] ([11]). Expect your form answer on "the most complex Cross Border or Tax project you've supported" to come back (as of 2026-12-17; [25]).
 - The online assessment: 2025 and 2026 reports describe a cognitive test, often with a personality test, sometimes before any human conversation; one report names the vendor Criteria Corp [candidate reports only] ([12] [13]). Practice one timed cognitive test (short verbal, number and logic items) before it arrives.
 - The one exercise to practice: a one-page walk-through of an international order with a Merchant of Record (the company that sells to the shopper and owns the tax duty): duty-inclusive prices, checkout, an edited or refunded order, and who remits the tax. Shopify's Fall '26 Edition added duty-inclusive prices in Managed Markets and has Shopify Tax calculate, collect and remit US sales tax for new merchants (as of 2026-10-28; [8] [9]).
 - Biggest gap and the answer: no cross-border or tax project. Say so, give the closest real integration work, such as guiding outside contributors on the Aden/Hive open-source project ([Community] in the story bank), then show what you have learned about the domain since applying [inferred from JD].
 - Best "why us" fact: Q3 2026 revenue rose 32% to $3,742 million (as of 2026-11-03; [10]), and Shopify's candidate guide says "Reflexive AI usage is now a baseline expectation at Shopify." (read 2026-12-23; [2]). Bring one concrete AI-at-work example.
-- The NDA: you ticked a required candidate NDA on the form (as of 2026-12-17; [26] [27]). Keep anything you learn in Shopify's interviews out of this public repository.
+- The NDA: Shopify's application includes a required candidate NDA (as of 2026-12-17; [26]). Keep anything you learn in Shopify's interviews out of this public repository.
 
 ## Interview steps, in order (More important)
 
@@ -43,7 +43,7 @@ Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; 
 ### Online assessment (More important)
 - What it is: 2025 and 2026 reports describe a cognitive test, often with a personality test: before the Life Story (Toronto, 2026), first in the process, before the recruiter screen (New York, January 2026), or like an IQ test (London, 2025); one names a "Criteria Corp assessment" [candidate reports only] ([12] [13]). Engineering posts on 1point3acres say their test mixed coding with IQ-type questions [candidate reports only] ([15]). Format only; no test items are recorded here.
 - Length and pass mark: not reported. Whether Shopify still uses Criteria in 2026: not confirmed by Shopify, whose pages describe no test (read 2026-12-23; [1] [4] [5]).
-- Prepare: one timed practice set of verbal, number and logic items, and answer a personality test honestly and consistently.
+- Prepare: one timed practice set of verbal, number and logic items, and answer a personality test honestly and consistently (site topics `oa-speed` and `oa-self`).
 
 ### Life Story (More important)
 - What they probe: "how we understand the themes of your career journey so far": problems solved, challenges, decisions and lessons (read 2026-12-23; [1]). Engineering posts say a recruiter or HR runs it and asks why Shopify, career goals and projects (2025 to 2026; [15]) [candidate reports only]. One 2026 candidate called it a 30-minute behavioral interview ([12]) [candidate reports only].
@@ -52,7 +52,7 @@ Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; 
 - Your angle: give a reason for every career move, and tie each to a problem you chose to solve. Older lists of Life Story "traits" seen in search summaries are not on Shopify's current pages, so this card does not use them.
 
 ### Craft assessment and craft interviews (More important)
-- What they probe: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer (read 2026-12-23; [1]). The posting asks for "Deep expertise in web technologies, APIs, integrations, and data flows, with strong command of Shopify architecture, scalability, and security", and for someone who "Designs and validates complex architectures" (as of 2026-12-17; [28]).
+- What they probe: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer (read 2026-12-23; [1]). The posting asks for "Deep expertise in web technologies, APIs, integrations, and data flows, with strong command of Shopify architecture, scalability, and security", and for someone who "Designs and validates complex architectures" (as of 2026-12-17; [27]).
 - Reported, stand-in (Solutions Engineer, 2022 to 2024): "How do you handle conversations around platform limitations?"; "What performance issues have you seen with large-scale integrations", and how you solved them; your experience using Shopify and any entrepreneurial experience; one thing you achieved in your last role. One candidate was rejected for "lack of ecommerce experience". Follow-ups: not reported [candidate reports only] ([11]).
 - Likely: walk through an international order from the shopper clicking Buy to the tax being remitted; a Merchant of Record partner wants to take over pricing and duties, so which parts of Shopify would they touch and what would you check first; advising another company's engineers on an integration you did not own [inferred from JD].
 - A likely follow-up chain for the cross-border question, not reported: where duties are calculated and shown; what happens on a refund or an edited order; which side holds the tax liability; how you would test it before launch [inferred from JD].
@@ -67,7 +67,7 @@ Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; 
 
 - Shopify publishes no single named values list. Its "Are you ready?" guide has headings such as "Great products come from great craftsmanship.", "To grow entrepreneurship, you have to decrease friction." and "Reflexive AI usage is now a baseline expectation at Shopify.", and says employees must "re-qualify for our jobs every year" (read 2026-12-23; [2]).
 - CEO Tobi Lütke's March 2025 memo, reproduced on Shopify's AI usage page, says AI usage questions go into performance and peer reviews and that teams must show why AI cannot do the work before asking for more headcount (read 2026-12-23; [3]); it became public in April 2025 (as of 2025-04-08; [19] [20]).
-- The posting: "You build with AI: hands-on experience using, building, and shipping with AI tools and models", and "High learning aptitude" (as of 2026-12-17; [28]).
+- The posting: "You build with AI: hands-on experience using, building, and shipping with AI tools and models", and "High learning aptitude" (as of 2026-12-17; [27]).
 - The Life Story is the behavioral round; no rubric is published (read 2026-12-23; [1] [2]).
 
 Stories to have ready:
@@ -79,17 +79,17 @@ Stories to have ready:
 
 ## Company facts (Less important; the first three bullets More important)
 
-- The team: Partnerships "builds the ecosystem our merchants count on"; the posting allows up to 20% travel, which "may include international travel", and says "This is not a true project management role" (as of 2026-12-17; [28]). Shopify cut jobs in Partnerships in January 2026 and gave BetaKit no number, linking the change to agentic commerce (as of 2026-01-22; [17]); The Logic reported at least 53 cuts, an estimated close to 100 of a little over 300 (via report 024, not re-read; [18] [25]).
+- The team: Partnerships "builds the ecosystem our merchants count on"; the posting allows up to 20% travel, which "may include international travel", and says "This is not a true project management role" (as of 2026-12-17; [27]). Shopify cut jobs in Partnerships in January 2026 and gave BetaKit no number, linking the change to agentic commerce (as of 2026-01-22; [17]); The Logic reported at least 53 cuts, an estimated close to 100 of a little over 300 (via report 024, not re-read; [18] [25]).
 - Cross-border and tax on Shopify: Winter '26 added Enhanced Managed Markets (US only), Shop Pay in every market with Global-e handling international orders, recalculated duties and taxes on edited orders, and DDP and DDU shipping labels (delivered duty paid: the seller pays duties; delivered duty unpaid: the buyer does) in some countries (read 2026-12-23; [7]). Fall '26 added duty-inclusive international prices and Shopify Tax remitting US sales tax for new merchants, and ended new script tags (as of 2026-10-28; [8] [9]). Ask where third-party partners fit now.
 - Results: Q3 2026 revenue $3,742 million, up 32%; GMV $119,145 million, up 29%; free cash flow $816 million, a 22% margin (as of 2026-11-03; [10]). Merchants sold $18.1 billion over Black Friday and Cyber Monday 2026, up 24% (as of 2026-12-01; [9]).
 - Agentic commerce: Agentic Storefronts selling in ChatGPT, Copilot and Perplexity, the Catalog API and Checkout MCP (Winter '26; [7]); the Universal Commerce Protocol and selling in Google AI Mode and the Gemini app (Fall '26; [8]).
 - Partners: Shopify paid partners over $1 billion in 2025 (as of 2026-01-22; [17]); from Fall '26, partners earn on subscription revenue and online GMV for businesses they bring, for four years ([8]).
-- Pay: not posted; "Mastery-matched compensation" and Flex Comp, a chosen mix of cash, RSUs and options (as of 2026-12-17; [1] [28]).
+- Pay: not posted; "Mastery-matched compensation" and Flex Comp, a chosen mix of cash, RSUs and options (as of 2026-12-17; [1] [27]).
 
 ## Five questions to ask (More important)
 
-1. "Which partners would I own first: Merchant of Record providers, duties and landed-cost providers, or tax calculation and filing providers? How many are in a dedicated portfolio?" ([28])
-2. "What does the established timeline to adoption and activation look like, and what number tells you a partner launch went well?" ([28])
+1. "Which partners would I own first: Merchant of Record providers, duties and landed-cost providers, or tax calculation and filing providers? How many are in a dedicated portfolio?" ([27])
+2. "What does the established timeline to adoption and activation look like, and what number tells you a partner launch went well?" ([27])
 3. "Now that Managed Markets shows duty-inclusive prices and Shopify Tax remits US sales tax for new merchants, where do third-party cross-border and tax partners add the most?" ([8])
 4. "How did the January 2026 changes in Partnerships reshape this team's scope?" ([17])
 5. "What Mastery level is this seat, and what does the craft assessment look like for a partner architect?" ([1])
@@ -102,13 +102,13 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the craft deep dives and the spine of the Life Story.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: partner integrations on Shopify's APIs; the site's webhook text uses Shopify's own retry rules.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: "exploring a dataset using SQL".
-- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the cognitive and personality test.
+- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the cognitive and personality test in the 2025 and 2026 reports; [Online tests](../../site/subject.html?id=tests) `tests` for the overview.
 - More important: [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`: the design critique.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the Life Story's decisions and lessons.
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, and [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the Life Story's decisions, moves and lessons.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Break down a vague problem](../../site/subject.html?id=vague) `vague`: "You build with AI" and "solving a problem with an interviewer".
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`, [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`, [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a partner timeline and its status.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Payment networks](../../site/subject.html?id=payments) `payments`, [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (agentic commerce), [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (app sign-in), [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` (Liquid or JavaScript is a nice-to-have).
-- Less important: [Freight cost analysis](../../site/subject.html?id=freight) `freight` (its HS code and Incoterms terms are written for freight, not ecommerce), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer` (Mastery level and Flex Comp).
+- Less important: [Freight cost analysis](../../site/subject.html?id=freight) `freight` (its HS code and Incoterms terms are written for freight, not ecommerce), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer` (Mastery level and Flex Comp).
 - Can skip: none. There is no evidence about which topics this loop leaves out. Algorithm puzzles, networking, Linux and data center topics are left off because the posting does not ask for them; there are no reports either way.
 
 Missing from the site:
@@ -118,13 +118,13 @@ Missing from the site:
 - Agentic commerce: the Universal Commerce Protocol, the Catalog API, Checkout MCP and Agentic Storefronts.
 - The Shopify partner program: how partners are paid and listed.
 
-Where the site and the record differ: the site's AI-rounds table says Shopify runs coding rounds in your own editor with your own AI tools ([29]); that rests on secondary sources ([22] [23] [24]) and covers engineering roles only. Report 024 says The Logic and BetaKit both reported at least 53 cuts; BetaKit says Shopify gave no number, so the figure is The Logic's alone ([17] [25]).
+Where the site and the record differ: the site's AI-rounds table says Shopify runs coding rounds in your own editor with your own AI tools ([28]); that rests on secondary sources ([22] [23] [24]) and covers engineering roles only. Report 024 says The Logic and BetaKit both reported at least 53 cuts; BetaKit says Shopify gave no number, so the figure is The Logic's alone ([17] [25]).
 
 ## Gaps and how to answer them (Less important)
 
 - No ecommerce, Shopify or cross-border tax work (report 024, section B; [25]). Answer: the honest line above, then the one-page order walk-through, then one question that shows you read the Fall '26 Edition.
-- Level unknown: the posting states no years, and report 024 reads the scope as mid to senior ([25]). If the band Shopify quotes sits mostly above $150,000, that is your Hard Limit 4, and the draft leaves the decision to you (as of 2026-12-17; [27]).
-- Travel up to 20%, possibly international ([28]): ask how often and where before the craft rounds.
+- Level unknown: the posting states no years, and report 024 reads the scope as mid to senior ([25]). If the band Shopify quotes sits mostly above $150,000, that is your Hard Limit 4, so decide before the recruiter call what you will do if it does.
+- Travel up to 20%, possibly international ([27]): ask how often and where before the craft rounds.
 - No partner-facing title yet: frame customer and contributor work (Volvo Cars support, Aden/Hive) as partner work [inferred from JD].
 
 ## Sources (Can skip)
@@ -154,7 +154,6 @@ Where the site and the record differ: the site's AI-rounds table says Shopify ru
 23. Shopify AI coding interview, algo.monster, read as a search summary 2026-12-23, https://algo.monster/ai-coding-interview/shopify (other: engineering roles only)
 24. Shopify AI-enabled coding interview, Hello Interview, 2026, read as a search summary 2026-12-23, https://www.hellointerview.com/blog/shopify-ai-enabled-coding (other: engineering roles only)
 25. Repository file: career-data/reports/024-shopify-2026-12-17.md, evaluation report, 2026-12-17
-26. Repository file: career-data/data/applications.md, row 24, read 2026-12-23
-27. Repository file: career-data/application-drafts/024-shopify-2026-12-17.md, prepared form answers (candidate NDA, question 11; salary note), read 2026-12-23
-28. Repository file: career-data/jds/024-2026-12-17_shopify_partner-solutions-architect.md, the posting text, saved 2026-12-17
-29. Repository file: site/data/guide/ai-rounds.js, the AI-rounds table, read 2026-12-23
+26. Repository file: career-data/application-drafts/024-shopify-2026-12-17.md, the form questions (the candidate NDA and question 11), read 2026-12-23
+27. Repository file: career-data/jds/024-2026-12-17_shopify_partner-solutions-architect.md, the posting text, saved 2026-12-17
+28. Repository file: site/data/guide/ai-rounds.js, the AI-rounds table, read 2026-12-23

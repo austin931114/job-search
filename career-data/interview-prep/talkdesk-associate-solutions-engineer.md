@@ -18,9 +18,9 @@
 - The one exercise to practice: a 10 to 15 minute demo: five discovery questions first, then an AI agent handling one common call (order status, for example), a hand-off to a human with the context kept, the reporting view, and a close on one number the client cares about (report 023, section F; [19]) [inferred from JD].
 - The question asked twice: "What do you understand about CXA?" (February 2025 in Montreal and May 2026 in Porto; [13]) [candidate reports only]. Have a 60-second answer: CXA (Customer Experience Automation) is Talkdesk's name for AI agents that work together across the whole customer journey, built on the Talkdesk Data Cloud, with guardrails and human oversight (as of 2025-06-11; [4]).
 - Biggest gap and the answer: no sales demo or contact center work. Say so, then show the AI agent work you have built and the demo you built for them. The posting calls the job "a developmental role for high-potential early talent" (as of 2026-12-17; [1]), so coachability counts as much as what you know.
-- Recording: Talkdesk records and transcribes interviews with BrightHire; you consented on the form, which says "Declining will not affect your candidacy" (as of 2026-12-17; [21] [20]). Do not run your own notetaker.
+- Recording: Talkdesk records and transcribes interviews with BrightHire, and its consent question on the form says "Declining will not affect your candidacy" (as of 2026-12-17; [21]). Do not run your own notetaker.
 - Best "why us" fact: Gartner named Talkdesk a Leader for contact center software (CCaaS) in 2025, its fifth time, and again in 2026 (as of 2025-09-10 and 2026-10-22; [5] [6]); in June 2026 it launched Agent Builder, which tests an agent before a human approves it for customers (as of 2026-06-23; [9]).
-- Region: the title says "(West)" and the posting says "Remote - United States"; the form answer was "Yes, I currently reside in the hiring region." (as of 2026-12-17; [1] [20]). Decide before the recruiter call which hours you can cover for a Western territory, and say it plainly.
+- Region: the title says "(West)" and the posting says "Remote - United States" (as of 2026-12-17; [1]), and the form asked whether you live in the hiring region ([21]). Ask the recruiter what that region covers, decide before the call which hours you can cover for a Western territory, and say it plainly.
 
 ## Interview steps, in order (More important)
 
@@ -41,7 +41,7 @@ Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to mo
 ### Recruiter (More important)
 - What they probe: "typical getting-to-know-you questions" (February 2025, Montreal; [13]) [candidate reports only]. An undated Singapore review: your personal goals, why Talkdesk, why this role [candidate reports only] ([13]). Follow-up depth: not reported.
 - Likely: why solutions engineering, why Talkdesk, and why an associate role with your years of experience; which hours you can cover for the West; travel "as needed" [inferred from JD] (as of 2026-12-17; [1]).
-- Your angle: pay is posted as OTE (on-target earnings, base plus commission or bonus) of $124,000 to $164,000, base not posted (as of 2026-12-17; [1]). The prepared answer in the draft is a base of $110,000 to $130,000 depending on the package ([21]). Ask for the base and variable split before naming a number.
+- Your angle: pay is posted as OTE (on-target earnings, base plus commission or bonus) of $124,000 to $164,000, base not posted (as of 2026-12-17; [1]). Ask for the base and variable split and how often the target is met before naming a number, then give a narrow range inside what they say (site topic `hire-pay`).
 
 ### Hiring manager and team (More important)
 - What they probe: "What do you understand about CXA?" came up in the early rounds in February 2025 (rated difficult) and in a May 2026 Porto review [candidate reports only] ([13]). Follow-ups: not reported in either.
@@ -105,7 +105,7 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the panel plays the client.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Walk me through your project](../../site/subject.html?id=project) `project` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the early rounds.
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` (Agent Builder tests agents before launch), [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`, [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`.
-- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer` (the OTE split), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (it covers the BrightHire recording), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (why an associate role).
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (its page links the site's OTE text), [Pay, references and the offer](../../site/subject.html?id=offer) `offer`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (it covers the BrightHire recording), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (why an associate role).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Online tests](../../site/subject.html?id=tests) `tests`. Evidence: the accounts from 2023, 2025 and 2026 list each step and none includes code or an online test [candidate reports only] ([12] [13] [14]); the site's own tally of junior SE loops at Talkdesk and Salesforce finds no coding round ([23]); the posting asks for no code ([1]).
 - Can skip: [How to answer a design question](../../site/subject.html?id=design-how) `design-how` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`. Evidence: no design round in any of the same accounts [candidate reports only] ([12] [13] [14] [23]).
 - Not on the list: networking, Linux, cloud and data center topics. They are outside the posting; there are no reports either way.
@@ -114,7 +114,7 @@ Missing from the site:
 - Contact center basics: phone menus (IVR), queues and routing, workforce engagement, quality management, average handle time, first contact resolution and CSAT. Every demo and discovery question uses these words.
 - Talkdesk's product map: CXA, Autopilot, Copilot, Agent Builder, Automation Flows, Navigator, Voyager, Data Cloud, AI Gateway and Insights.
 - How Genesys, NICE, Five9 and Amazon Connect compete: the posting names them and the panel raises competitors.
-- OTE and quota basics for an associate SE: how base, variable and team quota work.
+- OTE for an associate SE: the site defines OTE and the usual base and variable splits, but not how an associate's variable pay and team quota are set.
 
 Where the site differs: the practice item on "Challenge/Panel" says you know nothing more than the name; for solutions engineering roles, 2025 and 2026 reports add that it is a demo built on a Talkdesk instance for a made-up client ([13] [24]).
 
@@ -123,7 +123,7 @@ Where the site differs: the practice item on "Challenge/Panel" says you know not
 - No sales demo experience (report 023, section B; [19]). Answer: show the demo itself, then point to the customer-facing work you have done, such as product owner calls at Proptimal ([Leadership]).
 - No contact center platform work: learn the basic terms above, and tie them to support work at Volvo Cars [inferred from JD].
 - More years than the associate level: say why the developmental seat is the right entry to pre-sales, and that you want the training and certifications it brings ([1]); see `hire-fit`.
-- The region answer: if "hiring region" means the Western states, the form answer may need a correction; ask the recruiter what it means before the first call ends ([20]).
+- The hiring region for a West territory: ask what it covers before the first call ends, and if it does not match where you live or the hours you can work, say so then ([1] [21]).
 
 ## Sources (Can skip)
 
@@ -147,7 +147,7 @@ Where the site differs: the practice item on "Challenge/Panel" says you know not
 18. Talkdesk headcount, UnifyGTM, 2026-04-22, read as a search summary 2026-12-23, https://www.unifygtm.com/insights-headcount/talkdesk (other)
 19. Repository file: career-data/reports/023-talkdesk-2026-12-17.md, evaluation report, 2026-12-17
 20. Repository file: career-data/data/applications.md, row 23, read 2026-12-23
-21. Repository file: career-data/application-drafts/023-talkdesk-2026-12-17.md, prepared form answers (BrightHire consent question and salary answer), read 2026-12-23
+21. Repository file: career-data/application-drafts/023-talkdesk-2026-12-17.md, the form questions (the BrightHire consent notice and the hiring region question), read 2026-12-23
 22. Repository file: career-data/jds/023-2026-12-17_talkdesk_associate-solutions-engineer.md, the posting text, saved 2026-12-17
 23. Repository file: site/data/interview/se-topics-2.js, the junior SE section (line 824), read 2026-12-23
 24. Repository file: site/data/interview/se-practice.js, the "Challenge/Panel" practice item (line 272), read 2026-12-23

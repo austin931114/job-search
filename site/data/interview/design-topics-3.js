@@ -614,11 +614,68 @@
       see: "se#t-evals"
     },
     {
+      id: "llmwork",
+      group: "ai",
+      imp: "more",
+      title: "How a language model works",
+      why: "In the question bank of 2026-12-23, 4 of 417 rows ask how a model works or how it is served, all for forward deployed and applied AI roles [[qb3_bank]]. Databricks and Mistral AI asked what a transformer is [[qb3_dbx_ai qb3_mistral_arch]]. Mistral AI also asked what the KV cache is, in an intro call, and about latency against requests per second when you serve a model. Each of those two rests on one report [[qb3_mistral_kv qb3_mistral_rps]]. Two solutions architect screens asked what generative AI is, or how AI differs from machine learning. More important for forward deployed and AI roles. For other solutions rounds, the 60-second answer is enough.",
+      what: "A language model reads text as tokens, which are pieces of words, and writes its answer one token at a time. In each layer, attention lets each token take in the tokens before it. Serving has two phases. Prefill reads the whole prompt in one pass and sets the time to the first token. Decode writes the answer one token per step and sets how fast the text flows. A server that runs many requests together gets more done in total, but each user waits a little longer.",
+      terms: ["llm-token", "context-window", "ml-inference", "latency-and-throughput", "prompt-caching"],
+      table: {
+        head: ["Part", "What it does", "What the customer notices"],
+        rows: [
+          ["Tokens", "Text is cut into pieces of words. Prices, limits and speed all count tokens", "A long prompt costs more and delays the first word"],
+          ["Attention", "In each layer, each token weighs the tokens before it and takes in what matters. It works on all the prompt's tokens at once [[qb3_attn]]", "A long prompt is read quickly, but the answer is still written one token at a time"],
+          ["KV cache", "Keeps the keys and values of earlier tokens for each request, so a new token needs work only for itself. It grows with every token, in the GPU's memory [[qb3_hfcache]]", "Long chats and many users at once fill that memory, which caps how many requests run together"],
+          ["Prefill, then decode", "Prefill reads the prompt in one pass. Decode writes one token per step and reads the whole cache each time", "The time to the first token comes from prefill. Words per second come from decode"],
+          ["Batching", "The server runs many requests in each step, so the chip stays busy [[qb3_vllm_tune]]", "More requests per second in total, and each answer flows a little slower"]
+        ]
+      },
+      more: [
+        "**Why the cache exists.** Without it, each new token would compute the keys and values of the whole text again. With it, each step adds one token's keys and values and reads the rest. The work moves from computing to memory, and the memory grows with the length of the text [[qb3_hfcache]]. The applied AI engineer guide explains the mechanism in The KV cache, and why generation is slow.",
+        "**Why memory caps the batch.** The vLLM paper found that each request's cache is large, grows and shrinks as text is written, and that wasted memory limited how many requests fit in a batch. Storing the cache in small blocks raised throughput 2 to 4 times at the same latency [[qb3_paged]].",
+        "**What to measure.** NVIDIA's serving metrics: the time to the first token, the time between tokens, the total time, tokens per second and requests per second. As more requests run at once, the total tokens per second rise until the server is full, while each user's tokens per second fall [[qb3_nim]].",
+        "**What it costs.** On a hosted API you pay per token. On your own GPUs you pay per hour, so the cost of a token is the price of the hour divided by the tokens you get through in it. A fuller batch makes each token cheaper and each user slower. Prices, caching and the choice of model are in Which model, how fast, how much."
+      ],
+      ex: {
+        label: "Worked scenario: how much memory the cache takes (tested with python3 -I)",
+        code: "# A made-up model: 32 layers, 8 key and value heads of 128 numbers each,\n# and 16-bit numbers, so 2 bytes each.\nlayers, kv_heads, head_dim, bytes_per_number = 32, 8, 128, 2\n\nper_token = 2 * layers * kv_heads * head_dim * bytes_per_number   # 2: a key and a value\nprint(per_token // 1024, \"KiB per token\")\n\nfor tokens, users in [(2_000, 40), (8_000, 40), (8_000, 160)]:\n    total = per_token * tokens * users / 2**30\n    print(f\"{users} users x {tokens:,} tokens each: {total:.0f} GiB of cache\")\n\n# 128 KiB per token\n# 40 users x 2,000 tokens each: 10 GiB of cache\n# 40 users x 8,000 tokens each: 39 GiB of cache\n# 160 users x 8,000 tokens each: 156 GiB of cache",
+        note: "The numbers are made up. The sum is the point: a key and a value, for every layer, every head and every token. The cache grows with the length of each conversation and with the number of users at once. Next to the model's own weights, it decides how many requests one GPU can run together [[qb3_hfcache qb3_paged]]."
+      },
+      breaks: [
+        "**They quote requests per second only.** A server can double its total output while each answer gets slower. Ask for the time to the first token and the speed for each user too [[qb3_nim]].",
+        "**Every call sends a long prompt.** It delays the first token and fills the cache. Cut the prompt, or cache its fixed start.",
+        "**The server takes every request that arrives.** When the cache is full, it pauses requests and computes them again, and latency jumps. Cap the number of requests at once [[qb3_vllm_tune]].",
+        "**The load test used short prompts.** Real users send long ones. Test with the real lengths of prompts and answers."
+      ],
+      checks: [
+        "\"The model looks the answer up.\" It predicts the next token.",
+        "Calling the KV cache a cache of answers. It holds the keys and values of one request's tokens.",
+        "Promising the lowest latency and the most requests per second at the same time."
+      ],
+      next: [
+        { q: "What is the KV cache, and why does it exist?", a: "Each new token needs the keys and values of all earlier tokens. The cache keeps them, so each step computes only the new token's part instead of the whole text again. It trades computing for memory [[qb3_hfcache]]." },
+        { q: "Then what limits how many users one server can take?", a: "Mostly memory: the model's weights, plus the cache of every request in flight. Longer prompts and answers mean fewer requests fit at once. The vLLM paper cut the memory that the cache wastes, and got 2 to 4 times the throughput [[qb3_paged]]." },
+        { q: "The customer wants low latency and high requests per second. Which do you give up?", a: "I ask what their users feel. A chat needs a fast first token, so I cap the requests at once and pay for more GPUs. A nightly job needs total throughput, so I fill the batch and accept slower answers. Then I measure both with their real prompt lengths [[qb3_nim]]." }
+      ],
+      q: "A customer asks how a language model works, and why it gets slower when more people use it. What do you say?",
+      a: "Text goes in as tokens, which are pieces of words. The model turns each token into numbers, and in every layer, attention lets each token take in the tokens before it. At the end it scores every possible next token and picks one. Then it does that again, one token at a time, until the answer is done.\n\nServing has two phases. Prefill reads the whole prompt in one pass, and that sets the time until the first word. Decode writes the answer, one token per step. So that it does not redo work, the server keeps the keys and values of earlier tokens in a KV cache, in GPU memory, for every request.\n\nThat cache is why it slows down. The server runs many requests in each step, which raises the total tokens per second. But each answer flows more slowly, and when the memory is full, new requests wait. So I would give you two numbers, the time to the first token and the words per second for each user, and pick the number of requests at once that keeps both inside your target.",
+      basis: "know",
+      deep: [
+        "**The paper.** The transformer was built on attention alone, without the step-by-step loops of older models. That let the work run in parallel and made training faster [[qb3_attn]]. The math is in Transformers and self-attention, and how they differ from RNNs and LSTMs, in the applied AI engineer guide.",
+        "**The dials on a server you run.** In vLLM, fewer requests at once means less waiting for each and less in total. When the cache is full, the server pauses some requests and computes them again later. Its scheduler runs the decode steps first and fits prefill around them. A smaller token budget for each step helps the time between tokens, and a larger one helps the first token and the total [[qb3_vllm_tune]].",
+        "**Hosted or your own.** On a hosted API, the provider's model and your prompt set the speed and the price. On your own GPUs, you choose the trade-off, and you pay for idle hours too. Ask which one they run before you talk about tuning."
+      ],
+      s: "qb3_attn qb3_hfcache qb3_paged qb3_vllm_tune qb3_nim qb3_bank",
+      own: "one time you measured how fast an AI feature was, and what you changed after.",
+      see: "aieng#t-b-transformer aieng#t-b-kv aieng#t-d-cost design#t-modelcost"
+    },
+    {
       id: "modelcost",
       group: "ai",
       imp: "less",
       title: "Which model, how fast, how much",
-      why: "Only one of our reports names the choice of a model [[a_aws]]. Value, return or cost is in 39% of the 269 postings, but the word cost itself only in 12% [[postings]]. It is a follow-up: \"this is too expensive. What now?\"",
+      why: "Only one of our reports names the choice of a model [[a_aws]]. Value, return or cost is in 39% of the 269 postings, but the word cost itself only in 12% [[postings]]. It is a follow-up: \"this is too expensive. What now?\" In the question bank of 2026-12-23, 3 of 417 rows are about it: a client who insists on another model, a plan for model updates, and serving latency against requests per second [[qb3_bank]]. Too few to raise it, except for roles that serve models themselves.",
       what: "Start with a good model until the test set passes. Then make it cheaper: a shorter prompt, a smaller model for easy cases, a cached start, and overnight batches.",
       terms: ["llm-token", "prompt-caching", "model-routing"],
       table: {
@@ -649,6 +706,7 @@
       ],
       next: [
         { q: "It takes eight seconds. Too slow.", a: "I look at where the time goes. Often it is a long prompt or three calls in a row. Then: fewer passages, calls side by side, a smaller model, and show the text as it comes." },
+        { q: "Users say it got slower, but the dashboard shows more requests per second. How?", a: "Both can be true. When more requests share a server, the total goes up and each answer flows more slowly. How a language model works explains why. I would look at the time to the first token and the speed for each user, not only the total." },
         { q: "How do you choose between two models?", a: "I run the same test set on both and write the cost and the time next to the result. I take the cheapest one that passes. When a new version comes out, I run the set again." },
         { q: "The document has 900 pages.", a: "I do not send all of it with each question. I search in it first, or I send the chapter that is needed with a short summary of the rest." },
         { q: "The customer allows only models in their own cloud.", a: "Then I pick from what their cloud offers, run the same test set, and show them the difference in quality." }

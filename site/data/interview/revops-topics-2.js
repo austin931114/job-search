@@ -538,6 +538,58 @@
       a: "I'd start by making a key that ignores the differences that don't matter. Lower-case the name, remove punctuation and words like \"Inc\" or \"LLC\", and trim the spaces. Then I'd group by that key plus something that should match for the same place, such as the ZIP code or the phone with only its digits, and keep the groups with more than one account. That gives a list of possible duplicates, not a list to merge. Next I'd join each group back to its accounts to show the details side by side: address, owner, won deals, created date. That's what a person needs to decide. I'd also run a looser version, for example the same phone with different names, as a separate list of weaker matches. And I'd report the counts: how many groups, how many accounts, and how many of those have open deals, because those need the most care.",
       basis: "sample",
       s: "clip_job"
+    },
+    // Added 2026-12-23 from the question bank (research note 45): the round itself. The functions are in the study guide.
+    {
+      id: "sheettest",
+      group: "case",
+      imp: "more",
+      title: "The live spreadsheet test",
+      terms: ["pivot", "xlookup"],
+      see: "bi#t-live",
+      what: "Some operations loops include a spreadsheet test: a file and a list of short tasks, done against a clock or while someone watches. It checks speed with Excel and care with the numbers. The functions are explained in the study guide section Excel, and a method for timed tests in the section Excel and SQL analysis. This topic is about the round: what they hand you, how to work and talk, and how to check your numbers.",
+      table: {
+        head: ["What was reported", "Where and when", "What it means for you"],
+        rows: [
+          ["A live technical test in Excel", "Revenue operations at Figment, November 2025 [[qb4_g_figment]]", "Someone watches, so say each step"],
+          ["Which Excel functions and formulas you use", "Revenue operations at Signifyd, May 2025 [[qb4_g_signifyd]]", "Name the few you use, each with a task it solved"],
+          ["Formulas and pivot tables as the main thing to prepare", "Sales strategy and operations at Salesforce, June 2025 [[qb4_g_sfops]]", "Practice pivot tables until they are quick"],
+          ["About 10 tasks in 15 minutes: pivot tables, splitting text, rewriting dates, conditional formatting", "Implementation analyst at Enforce, about mid 2024 [[qb4_g_enforce]]", "Speed on small cleanup tasks"],
+          ["Lookups, the smallest and largest value, recording a macro, reading a SQL query", "An Excel task at S&P Global, about mid 2024 [[qb4_g_spglobal]]", "Know MINIFS, MAXIFS and the macro recorder"]
+        ]
+      },
+      why: "Excel comes up in 3 of 51 GTM and operations rows of the 2026-12-23 question bank, and SQL in 1 (research note 45). [[qb4_bank]] Two implementation analyst tests add the task lists in the table. Each row rests on one review, read as a search summary, so treat the details as examples, not a syllabus.",
+      more: [
+        "**Before it starts, ask.** How long, which program and version, whether someone watches, and whether you may search the web. Microsoft lists TEXTSPLIT, for example, for Excel for Microsoft 365, Excel for the web and Excel 2024, but not for Excel 2021. [[qb4_ms_textsplit]]",
+        "**Talk in short lines.** Say the task back, name the tool, then work: \"I'll split the name at the comma, then check that every row gave two parts.\" When you are stuck, say what you are trying, and move to the next task rather than going quiet.",
+        "**Splitting text.** `TEXTSPLIT(A2, \", \")` spills the parts of A2 across columns at each comma and space. [[qb4_ms_textsplit]] Without it, select the column, then Data, Text to Columns, Delimited, and tick the delimiters. [[qb4_ms_ttc]]",
+        "**Rewriting dates.** `TEXT(A2, \"yyyy-mm-dd\")` shows the date 3 March 2026 as 2026-03-03. The result is text, so keep the real date in its own column for sorting and math. [[qb4_ms_text]]",
+        "**Conditional formatting with a formula.** The rule starts with = and must return TRUE or FALSE. To color each open deal whose close date in column C has passed, select the rows and use `=$C2<TODAY()`: the $ keeps column C fixed, and the row changes for each row. [[qb4_ms_cf]]",
+        "**The smallest or largest value that meets a condition.** `MAXIFS(C:C, B:B, \"West\")` gives the largest amount in column C where column B says West, and `MINIFS` the smallest. If nothing matches, both return 0, so a 0 may mean no rows, not a zero amount. [[qb4_ms_maxifs qb4_ms_minifs]]",
+        "**What a macro is.** The macro recorder writes each step you take as VBA (Visual Basic for Applications, Excel's programming language). A macro recorded on a range runs only on that range, so rows added later are missed. A .xlsx file can't store the code, so save the workbook as .xlsm. [[qb4_ms_macro qb4_ms_formats]]",
+        "**Check every number before you say it.** Compare a pivot table's total with the total of the raw column, and count the rows before and after each filter. Say the check out loud, because care with numbers is part of what they judge."
+      ],
+      breaks: [
+        "Editing the raw data, so a wrong step can't be undone.",
+        "Working in silence for ten minutes, so nobody can tell whether you are stuck.",
+        "Turning dates into text early, so later sorts and sums go wrong.",
+        "Giving a number without checking it against the raw total."
+      ],
+      checks: [
+        "Make a file of 200 made-up deals with messy names and dates, and do 10 small tasks in 15 minutes, out loud.",
+        "Practice splitting text, rewriting dates, a conditional format, MINIFS and MAXIFS, and a recorded macro until each takes under a minute.",
+        "For each task, say one check that proves the answer.",
+        "Prepare a short answer on the functions you use most: three, each with a real task it solved."
+      ],
+      next: [
+        { q: "\"Why a pivot table there, and not a formula?\"", a: "A pivot table is quick for a one-time summary and easy to check. A number that must update when rows are added, or feed another step, is better as a formula." },
+        { q: "\"Your total is 3 rows off from ours. Why?\"", a: "Count the rows first: a blank row, a duplicate, a filter left on, or numbers stored as text. Find the 3 rows, say which rule they broke, and fix the step, not only the total." },
+        { q: "\"How would you turn this into a weekly report?\"", a: "Keep the raw export on its own tab and build every step from it, so next week is a paste and a refresh. If I record a macro, I test it on a longer file, because it runs on the range it saw. [[qb4_ms_macro]]" }
+      ],
+      q: "\"Here's a sheet of 500 deals, and you have 15 minutes. First task: split the owner's full name into first and last name.\"",
+      a: "Before I touch anything, I'll copy the raw tab, so I can always go back. Let me look at the column first. Most names are written \"Last, First\", a few have no comma, and two have a middle name, which can stay with the first name. So I'll split at the comma and the space with TEXTSPLIT, into two new columns next to the original, and keep the original. Now the check: I'll count the rows where the second part is empty. There are four, the names with no comma. I won't guess those, because a wrong split puts a person under the wrong name in every report. I'll mark them and come back at the end if there's time. If this version of Excel doesn't have TEXTSPLIT, I'd use Text to Columns on a copy of the column instead. That one's done, so on to the next task. For each task, I'll say the check I used, so you can stop me if you'd like it done another way.",
+      basis: "sample",
+      s: "qb4_g_enforce qb4_ms_textsplit"
     }
   ]);
 })();
