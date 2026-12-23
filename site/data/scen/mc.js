@@ -562,15 +562,15 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Group | Users | Purchases | Conversion\nControl | 50,210 | 2,410 | 4.80%\nTreatment | 44,950 | 2,337 | 5.20%",
     "options": [
       {
-        "t": "Nothing; treatment wins by 0.4 points.",
+        "t": "Nothing: the treatment wins by 0.4 points, which is the answer.",
         "why": "The groups are far from equal in size, which suggests a problem in how users were assigned."
       },
       {
-        "t": "The split: 44,950 against 50,210 is far from 50/50. Find out why before trusting the lift.",
+        "t": "The split: 44,950 against 50,210 is not 50/50. Find out why first.",
         "why": "Correct. With about 95,000 users, a true 50/50 split would give groups within a few hundred of each other. A gap of over 5,000 is a sample ratio mismatch: some users were lost or assigned unevenly, which can bias the comparison."
       },
       {
-        "t": "Whether conversion is above 5%.",
+        "t": "Whether the conversion rate of both groups is above 5%.",
         "why": "The level of conversion does not show whether the test is valid."
       },
       {

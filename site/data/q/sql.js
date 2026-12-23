@@ -209,10 +209,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Both columns are integers. `SELECT converted / visitors AS rate` returns 0 for every day, although 3 of 4 visitors converted on one day. Why?",
     "o": [
-      "Integer divided by integer truncates toward zero, so 3 / 4 is 0",
-      "The columns contain NULLs",
-      "Division needs ROUND around it",
-      "The query needs GROUP BY day"
+      "Integer division drops the fraction, so 3 / 4 is 0",
+      "The columns contain NULLs, which count as 0",
+      "The result has no ROUND, so it shows no decimals",
+      "The query has no GROUP BY, so all days are mixed"
     ],
     "a": [
       0
@@ -353,9 +353,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "What is a common table expression (a `WITH` query)?",
     "o": [
       "A table stored on disk that every session can read",
-      "An index that speeds up joins",
-      "A named query that acts like a temporary table for one statement",
-      "A view that refreshes on a schedule"
+      "An index that speeds up joins between large tables",
+      "A named query that works like a table for one statement",
+      "A view that stores its result and refreshes on a schedule"
     ],
     "a": [
       2
@@ -432,7 +432,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "After migrating `customers`, both systems return `COUNT(*) = 120000`. You also run `COUNT(email)`: the source returns `118500` and the target returns `96200`. What does this tell you?",
     "o": [
       "The target holds 22300 duplicate emails that COUNT merged into one",
-      "The target has 22300 more rows with a NULL email than the source, so the email mapping likely failed",
+      "The target has 22300 more NULL emails, so the mapping likely failed",
       "The target lost 23800 rows, and COUNT(*) still includes them from a cache",
       "COUNT(email) counts distinct values, so the target has fewer unique emails"
     ],
@@ -443,7 +443,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "COUNT(column) does not merge duplicates; only COUNT(DISTINCT column) does.",
       "",
-      "COUNT(*) is 120000 on both sides, so no rows are missing.",
+      "Both sides have 120000 rows, so the gap is in the email column, not in the number of rows.",
       "Plain COUNT(column) counts every non-null value, duplicates included."
     ],
     "s": "https://www.postgresql.org/docs/current/functions-aggregate.html",
@@ -467,9 +467,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support": "more",
       "bi-ae": "more"
     },
-    "q": "Table `subscriptions(customer_id, plan, updated_at)` has many rows per customer. The customer wants one row per customer with the current plan. Which approach is correct?",
+    "q": "Table `subscriptions(customer_id, plan, updated_at)` has many rows per customer. The customer wants one row per customer with the current plan, in PostgreSQL. Which approach is correct?",
     "o": [
-      "Number rows with `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC)` in a subquery, then keep row number 1 in the outer query",
+      "Use `ROW_NUMBER()` per customer, newest first, in a subquery, then keep row 1",
       "Add `WHERE ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC) = 1` to the base query",
       "Use `GROUP BY customer_id` and select `plan` next to `MAX(updated_at)`",
       "Sort by `updated_at DESC` and add `LIMIT 1` to the base query"
@@ -481,7 +481,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Window functions are not allowed in WHERE, so this query fails.",
-      "plan is neither grouped nor aggregated, so the query is rejected.",
+      "plan is neither grouped nor aggregated, so PostgreSQL rejects the query.",
       "LIMIT 1 returns one row in total, not one per customer."
     ],
     "s": "https://www.postgresql.org/docs/current/tutorial-window.html",
@@ -699,18 +699,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "bi-ae"
     ],
-    "q": "An analyst wants the latest price on every row for each SKU. The query returns 10, 12, 15 instead of 15, 15, 15. What is the cause and fix?",
+    "q": "An analyst wants the latest price on every row for each SKU. In PostgreSQL, the query returns 10, 12, 15 instead of 15, 15, 15. What is the cause and fix?",
     "x": "price\nsku | d | p\na   | 1 | 10\na   | 2 | 12\na   | 3 | 15\n\nSELECT sku, d, p,\n  LAST_VALUE(p) OVER (PARTITION BY sku ORDER BY d) AS latest\nFROM price;",
     "o": [
       "LAST_VALUE skips rows by default; add IGNORE NULLS.",
       "PARTITION BY resets the value on each row; remove PARTITION BY.",
       "ORDER BY d is ascending; the frame needs ORDER BY d DESC NULLS LAST.",
-      "The default frame ends at the current row; add ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING."
+      "The default frame ends at the current row; extend it to the last row."
     ],
     "a": [
       3
     ],
-    "e": "LAST_VALUE returns the value at the last row of the window frame, not of the partition. With ORDER BY, the default frame runs from the partition start through the last peer of the current row, so the last row of the frame is the current row. Extend the frame to UNBOUNDED FOLLOWING, or use FIRST_VALUE with ORDER BY d DESC.",
+    "e": "LAST_VALUE returns the value at the last row of the window frame, not of the partition. With ORDER BY, the default frame runs from the partition start through the last peer of the current row, so the last row of the frame is the current row. Extend the frame to UNBOUNDED FOLLOWING, or use FIRST_VALUE with ORDER BY d DESC. Snowflake is different: its documentation says that LAST_VALUE covers the whole window when you name no frame.",
     "w": [
       "There are no NULLs here; IGNORE NULLS changes how NULL values are handled, not the frame.",
       "PARTITION BY only separates SKUs; removing it would mix SKUs and keep the same frame problem.",
@@ -776,9 +776,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "In Snowflake, a staging model keeps the newest row per `id` with this query. Which statement about it is correct?",
     "x": "SELECT id, v,\n  ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded DESC) AS rn\nFROM raw\nQUALIFY rn = 1;",
     "o": [
-      "It fails, because QUALIFY cannot refer to a SELECT list alias.",
+      "It fails, because QUALIFY does not accept a SELECT list alias.",
       "QUALIFY is evaluated before WHERE, so a WHERE on `loaded` is ignored.",
-      "It works: QUALIFY filters after window functions are computed and can use the alias.",
+      "It works: QUALIFY filters after the window functions have run.",
       "QUALIFY keeps one row for the whole result, not one per partition."
     ],
     "a": [
@@ -862,7 +862,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "PostgreSQL rejects this query. Which rewrite returns each customer whose payments sum to more than 100 (ana 120, ben 150)?",
     "x": "payments\ncustomer | amount\nana      | 80\nana      | 40\nben      | 150\ncy       | 30\n\nSELECT customer, SUM(amount) AS total\nFROM payments\nWHERE total > 100\nGROUP BY customer;",
     "o": [
-      "Remove the WHERE and add `HAVING SUM(amount) > 100` after GROUP BY.",
+      "Remove the WHERE and add `HAVING SUM(amount) > 100`.",
       "Change the filter to `WHERE SUM(amount) > 100`.",
       "Keep the alias and write `HAVING total > 100`.",
       "Change the filter to `WHERE amount > 100`."
@@ -1201,8 +1201,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "logins\nuser_id | d\n1       | 1\n1       | 2\n1       | 3\n1       | 5\n1       | 6\n1       | 9\n\nSELECT MIN(d) AS start_d, MAX(d) AS end_d, COUNT(*) AS len\nFROM (SELECT user_id, d,\n        d - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY d)\n          AS grp\n      FROM logins) t\nGROUP BY user_id, grp;",
     "o": [
       "3 rows: 1 to 3 (len 3), 5 to 6 (len 2), 9 to 9 (len 1)",
-      "1 row: 1 to 9 (len 6)",
-      "6 rows, each with len 1",
+      "1 row: 1 to 9 (len 6), with the gaps inside the streak",
+      "6 rows: one for each login day, each with len 1",
       "2 rows: 1 to 3 (len 3), 5 to 9 (len 3)"
     ],
     "a": [

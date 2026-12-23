@@ -11,7 +11,7 @@ Two earlier notes cover close ground: [11](11-analyst-hiring.md) on analysts and
 - **Noticing that something is wrong is a test of its own.** 13 of 46 postings name reconciling numbers or discrepancies. A recruiting firm built its 2026 guides for BI analysts and Tableau developers around that exercise. One manager plants broken joins in the homework to see who notices.
 - **Take-homes are graded on judgment.** Of ten published grading guides, all ten score how you explain your work, nine the data model or what one row means, and eight tests or data checks.
 - **Hard algorithm rounds look uncommon.** No employer page we read describes one. Short, easy Python tasks do come up, and one candidate met a hard one.
-- **There is no shared rule on AI tools.** Some employers forbid them live and allow them for take-homes. Some now expect them. Ask before each round.
+- **There is no shared rule on AI tools.** Some employers forbid them live and allow them for take-homes. Some now expect them. Near Washington, the five employers whose rule we found all rule out or advise against AI help during the interview. Ask before each round.
 - **On the site:** the role `bi-ae`, and the [interview guide](../site/interview.html) with `?guide=bi`.
 
 ## How this was researched
@@ -20,7 +20,7 @@ Two earlier notes cover close ground: [11](11-analyst-hiring.md) on analysts and
 2. **A second research run** looked for real experiences and similar roles. It opened 27 sources and took 115 statements from them. The 25 most important went to a vote by checkers who tried to prove them wrong: 24 held, none was rejected, and one could not be checked. None of the 24 comes from a candidate's own report, so what candidates say below is reported, not confirmed. The findings, with their votes: [research-run.md](../research_notes/bi-ae-interviews-2026-12-22/research-run.md).
 3. **46 US job postings, read and counted.** 21 analytics engineer titles and 25 BI titles from 36 employers. One row per posting: [postings.tsv](../research_notes/bi-ae-interviews-2026-12-22/postings.tsv). [count.py](../research_notes/bi-ae-interviews-2026-12-22/count.py) makes every number in the table below.
 4. **26 candidate reports, six interviews with hiring managers, and five people who describe how they prepared.** One row each, with how it was read: [accounts.tsv](../research_notes/bi-ae-interviews-2026-12-22/accounts.tsv).
-5. **Employers' own pages:** interview stages or AI rules from Monzo, GitLab, Amazon, incident.io, Capital One, Recidiviz, Elastic, Hilton, Datadog and Anthropic.
+5. **Employers' own pages:** interview stages or AI rules from Monzo, GitLab, Amazon, incident.io, Capital One, Recidiviz, Elastic, Hilton, Datadog and Anthropic. For the area around Washington: Booz Allen, Deloitte, Navy Federal, Peraton, BAE Systems and ICF.
 6. **18 take-homes that employers published themselves:** 17 for analytics engineers and similar data roles, and one for a BI analyst. Ten of the 17 say how they grade. This note and the site describe the formats and the grading. They do not name the take-homes or link to them, because some may still be in use.
 
 **How far to trust it.** 46 postings is a small sample, four of them come from one consultancy, and a posting shows what an employer wants, not what it asks. The six manager interviews are on one coach's blog. 15 of the 26 candidate reports were seen only as search summaries, because the site refuses automated readers. The other 11 were read by the research run's page reader. Vendor counts come from companies that sell interview tools.
@@ -72,8 +72,16 @@ Larger counts by others agree on the order for SQL and dbt: in 1,061 analytics e
 | Capital One, business analyst ([steps][capone] and [advice][capone-ba], both written for students) | For some positions an online test of about an hour, a mini-case of about 30 minutes, then a day of interviews: two or three more cases, a product strategy talk, and one or two job fit interviews |
 | [Recidiviz][recidiviz], any role | 30-minute intro, a technical interview or a take-home, then three or four video interviews |
 | [Elastic][elastic], most roles | Recruiter, several interviews, possibly a panel presentation |
+| [Booz Allen][bah], any role | A recruiter may contact you, a skills-based technical test for some roles, then technical screens plus individual or panel interviews |
+| [Deloitte US][dt], any role | Two to three rounds: behavioral, technical and case-based, depending on the role |
+| [Navy Federal][nf], any role | A test only if the posting says so, maybe a talk with a recruiter, then a panel that the hiring team picks |
+| [Peraton][per], experienced hires | A first screening with the hiring team, then more interviews with the same team |
 
 **What candidates add** (each one is a single anonymous person): the talking rounds often decide. One Capital One candidate says that the final business case was the round they failed, not SQL. An Amazon candidate felt that the manager and the senior interviewer from another team counted most. A Coinbase candidate describes a first screen run by AI, tests of culture and reasoning, and a presentation at the end. The addresses are in [accounts.tsv](../research_notes/bi-ae-interviews-2026-12-22/accounts.tsv).
+
+**Near Washington.** We found eleven short reports about government contractors: four from Booz Allen ([data scientist][cbah], [research data scientist][crds]), three from Guidehouse ([data analyst][cgda], [analyst][cgan], [data scientist][cgds]), two from Deloitte's [government practice][cdgps], and one each from [SAIC][csaic] and [CACI][ccaci]. Where they give a number, there were one to three talks. Six were about the person's own resume or past work. Both at Deloitte had a case, one at Guidehouse asked about Excel and Power BI, and one there in 2022 had a live Python round. At [MITRE in McLean][cmit], several people describe a technical talk to a panel, often 20 minutes long and on a topic they could choose. We read all of these only as search summaries, so they are hints, and they are not among the 26 reports counted above.
+
+AI help during the interview: Booz Allen prohibits it unless it gave permission ([posting][jbah]), and so does [Deloitte][dai], for assessments too. [BAE Systems][bae] and ICF ([posting][jicf]) prohibit it. [Navy Federal][ng] asks candidates to avoid it.
 
 **What hiring managers say they look for** (six interviews on one coach's blog, 2026):
 
@@ -115,6 +123,7 @@ Five wrote about it themselves, and one left a candidate report. Five of the six
 
 - **Four reviewers.** Four AI reviewers who had not written the material each took one part and tried to prove it wrong, against the cited pages and by running the code. They came back with 81 points. 11 statements were plainly wrong. The others were misleading, out of date, unclear, or had a source that did not carry the sentence. Each point was checked again before the text changed, and all are corrected: [fact-check.md](../research_notes/bi-ae-interviews-2026-12-22/fact-check.md).
 - **A blind quiz.** One of them answered all 105 quiz questions without the key, and all 105 answers matched. Eight questions were reworded, because the setup was unclear or a second option could be defended.
+- **Options of similar length.** In 45 of the 122 older quiz questions that this role shows, and in 4 older cases, the right option was clearly the longest, so the length gave it away. They have new options. A fifth reviewer answered the 45 questions without the key, and all 45 answers matched. The same review found ten wordings that were wrong or open to a second reading. They are corrected.
 - **Runs.** The SQL, the Python and the dbt examples were run. DAX, Tableau, Looker, Snowflake, BigQuery and Airflow were compared with their documentation, and nobody ran them.
 
 ## What stays unknown
@@ -123,7 +132,7 @@ Five wrote about it themselves, and one left a candidate report. Five of the six
 - Whether BI titles get take-homes as often as analytics engineers do. We found one take-home, one online assessment and one timed task.
 - How often "critique this dashboard" is asked. Only two reports mention something like it, and one has no date.
 - Whether a way of studying works.
-- What government contractors ask. No candidate reports were found for these titles.
+- What government contractors ask people with these titles. Four employers publish their steps. Of the eleven short reports, two are for a data analyst and none is for a BI title, and nobody describes the SQL or BI questions.
 - Whether published take-homes match what those employers send today. Nine of the 17 are from before 2026.
 
 [skill-ae]: https://skillenai.com/data/role/analytics-engineer
@@ -137,3 +146,21 @@ Five wrote about it themselves, and one left a candidate report. Five of the six
 [capone-ba]: https://www.capitalonecareers.com/cracking-the-business-analyst-interview-students-101-cdev
 [recidiviz]: https://www.recidiviz.org/careers
 [elastic]: https://www.elastic.co/careers/how-we-hire
+[bah]: https://www.boozallen.com/careers/candidate-resources.html
+[dt]: https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html
+[nf]: https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs
+[ng]: https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance
+[per]: https://www.careers.peraton.com/experienced-professionals
+[bae]: https://jobs.baesystems.com/global/en/faq
+[dai]: https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/using-ai-tools-in-recruitment-process.html
+[jbah]: https://www.dice.com/job-detail/b9bc83fd-db35-4d3b-8bdc-6ff1789434f9
+[jicf]: https://builtin.com/job/senior-data-analyst-databricks-remote-usa/9847035
+[cbah]: https://www.glassdoor.com/Interview/Booz-Allen-Hamilton-Data-Scientist-Interview-Questions-EI_IE2735.0,19_KO20,34.htm
+[crds]: https://www.glassdoor.com/Interview/Booz-Allen-Hamilton-Research-Data-Scientist-Interview-Questions-EI_IE2735.0,19_KO20,43.htm
+[csaic]: https://www.glassdoor.com/Interview/SAIC-Analyst-Interview-Questions-EI_IE41130.0,4_KO5,12.htm
+[ccaci]: https://www.glassdoor.com/Interview/CACI-International-Interview-Questions-E1201_P2.htm
+[cdgps]: https://www.glassdoor.com/Interview/Deloitte-GPS-Analyst-Interview-Questions-EI_IE2763.0,8_KO9,20.htm
+[cgda]: https://www.glassdoor.ie/Interview/Guidehouse-Data-Analyst-Interview-Questions-EI_IE2188107.0,10_KO11,23.htm
+[cgan]: https://www.glassdoor.com/Interview/Guidehouse-Analyst-Interview-Questions-EI_IE2188107.0,10_KO11,18.htm
+[cgds]: https://www.glassdoor.com/Interview/Guidehouse-Data-Scientist-Interview-Questions-EI_IE2188107.0,10_KO11,25.htm
+[cmit]: https://www.glassdoor.com/Interview/MITRE-McLean-Interview-Questions-EI_IE3976.0,5_IL.6,12_IC1158535.htm

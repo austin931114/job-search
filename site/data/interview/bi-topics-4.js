@@ -215,7 +215,25 @@
             ["You explained something technical to someone who is not", "The plain words you used"],
             ["A project that did not go well", "An honest cause, and what you changed"]
           ] },
-        "A recruiting firm's 2026 guide opens every data analyst interview with almost the same list: your last project, a stakeholder talk that went badly, your worst data problem, a metric definition you argued for, and a request you pushed back on [[k-da]] (blog only)."
+        "A recruiting firm's 2026 guide opens every data analyst interview with almost the same list: your last project, a stakeholder talk that went badly, your worst data problem, a metric definition you argued for, and a request you pushed back on [[k-da]] (blog only).",
+        { title: "Employers near Washington, on their own pages",
+          head: ["Employer", "How the interviews run"],
+          rows: [
+            [
+              "Booz Allen [[bah-process]]",
+              "A recruiter may contact you. Some roles have a skills-based technical test. Then \"a combo of technical screens and individual or panel interviews\", online or in person"
+            ],
+            [
+              "Deloitte US [[deloitte-tips]]",
+              "Two to three rounds: \"a mix of behavioral, technical, and case-based interviews, depending on the role\""
+            ],
+            [
+              "Navy Federal [[nfcu-faq]]",
+              "A test only if the posting says so, maybe a talk with a recruiter, then a panel that the hiring team picks. It may ask \"a mix of opinion-based, hypothetical and behavioral-style questions\" [[nfcu-guide]]"
+            ],
+            ["Peraton [[peraton]]", "A first screening with the hiring team, then more interviews with the same team"]
+          ] },
+        "**What candidates say about contractors there.** We found eleven short reports: four from Booz Allen, three from Guidehouse, two from Deloitte, and one each from SAIC and CACI. Where they give a number, there were one to three talks. Six were about the person's own resume or past work. Both at Deloitte had a case, one at Guidehouse asked about Excel and Power BI, and one there in 2022 had a live Python round [[c-bah c-bah-rds c-saic c-caci c-dgps c-guide-da c-guide-an c-guide-ds]] (candidate reports only). We read them only as search summaries, so treat them as hints."
       ],
       breaks: [
         "**\"We built...\" from start to finish.** They cannot tell what you did.",
@@ -233,7 +251,7 @@
       ],
       next: [
         { q: "How many stories do I need?",
-          a: "Five cover most loops. For Amazon, prepare about ten. Five interviews with two or three behavioral questions each make 10 to 15 [[amazon-bie]] (my arithmetic). Match each story to one of its Leadership Principles." },
+          a: "Five cover most loops. For Amazon, prepare about ten. Five interviews with two or three behavioral questions each make 10 to 15 [[amazon-bie]] (our arithmetic). Match each story to one of its Leadership Principles." },
         { q: "What was your part?",
           a: "Monzo says \"we're interviewing you, not your team\". [[monzo]] Say \"I\" for your work and name what others did." },
         { q: "Why not something simpler?", a: "Have the option you turned down ready, with the reason." },
@@ -250,6 +268,7 @@
         "**This is the easiest round to prepare for.** A former Meta director is \"always surprised at how little people prepare\" for it, \"because these are stories you already have\". [[i-meir]] The advice in that interview: write down answers to 20 likely questions, practice them out loud, then do 20 more.",
         "**They ask about your resume line by line.** One head of data marks lines on the printed resume and asks about each. A resume that repeats the posting's exact wording makes that manager suspicious. [[i-gldn]]",
         "**Prepare three lengths** (our advice): one minute, five minutes, and 15 minutes with slides. A course site puts the walkthrough at 10 to 15 minutes with interruptions [[b-aecom]] (blog only). One Coinbase candidate had a 25-minute deck and 20 minutes of questions [[c-coinbase]] (candidate report only).",
+        "**A technical talk to a panel.** Several people who interviewed at MITRE in McLean describe one, often 20 minutes long and on a topic they could choose, and then questions about the talk and about themselves [[c-mitre]] (candidate reports only, read as a search summary).",
         "**Slides for a remote panel** (our advice): put the answer on the first slide, one chart per slide, and the model and tests at the back.",
         "**Numbers you cannot share.** Say \"a mid-size retailer\", and give a ratio: \"the refresh went from an hour to ten minutes\".",
         "**A tool you have not used at work.** Say so, then show the bridge: \"I have not used Looker in a job. I have defined the same kind of metric in SQL views. The part I would need to learn is how Explores control joins.\""
@@ -332,7 +351,8 @@
               "The same rule"
             ]
           ] },
-        "Across employers there is no single rule. In a survey by CoderPad, which sells interview software, 34% ban AI in interviews and tests, 46% allow it in some form, and 20% decide case by case. [[v-coderpad]]"
+        "Across employers there is no single rule. In a survey by CoderPad, which sells interview software, 34% ban AI in interviews and tests, 46% allow it in some form, and 20% decide case by case. [[v-coderpad]]",
+        "**Near Washington the answer is mostly no.** Booz Allen, BAE Systems, Deloitte, ICF and Navy Federal all rule out or advise against AI help during the interview. [[j-bah bae-faq deloitte-ai j-icf nfcu-guide]] Booz Allen and Deloitte make an exception if they gave you permission. Deloitte's rule covers assessments too, and it is fine with AI for preparing."
       ],
       breaks: [
         "**Typing at once.** You may solve the wrong problem quickly.",
@@ -370,6 +390,7 @@
         "**When AI is allowed,** read its draft out loud, say what it assumed, run it, and check a total. Some interviewers want to go through your prompts with you. [[i-trustwill]]",
         "**Managers disagree about AI.** One former Meta manager would give you a coding task without any AI. [[i-tulski]] A former Meta director is fine with it, but says there is \"nothing worse\" than explaining a choice with \"because AI told me\" [[i-meir]] (both on one coach's blog).",
         "**When nobody mentions AI,** assume it is not allowed [[b-fpds]] (blog only). In a survey of 400 engineering leaders by Karat, which sells interviews, 62% of US organizations still ban it in technical interviews. [[b-fpds]]",
+        "**Camera on, photo ID ready.** Booz Allen wants your camera on in interviews and in online assessments, and may take your picture to check who you are. [[bah-faq]]",
         "**Never use a hidden helper.** Datadog and Elastic both say that misuse or misrepresentation can end your application. [[ai-datadog ai-elastic]]",
         "**If you freeze under a clock,** practice the clock. One data engineer who kept freezing in live rounds says that explaining answers out loud under time pressure is what helped [[b-ameena]] (blog only)."
       ] },

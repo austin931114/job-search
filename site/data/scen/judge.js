@@ -765,19 +765,19 @@ window.SCEN = (window.SCEN || []).concat([
     "scenario": "An hour before a leadership meeting, you find that a figure in the deck you sent yesterday double-counts refunds. Delinquency is shown as 3.1% when it is 2.6%. Your manager is presenting.",
     "options": [
       {
-        "t": "Tell your manager now, give the corrected figure and a one-line cause, and offer a corrected slide.",
+        "t": "Tell your manager now, with the right figure, the cause and a corrected slide.",
         "why": "Most effective. The manager can decide how to present it, and the wrong number does not reach leadership. This matches Freddie Mac's \"We do the right thing\" and Capital One's \"Do the right thing\"."
       },
       {
-        "t": "Say nothing and fix it in next month's deck.",
+        "t": "Say nothing, and correct the figure in next month's deck before it goes out.",
         "why": "Least effective. Leadership may act on a wrong number, and the error will surface later with less trust."
       },
       {
-        "t": "Email the corrected deck to all attendees without telling your manager.",
+        "t": "Email the corrected deck to all attendees, without telling your manager first.",
         "why": "Fixes the number but bypasses the person presenting, who may be caught off guard."
       },
       {
-        "t": "Ask a teammate whether they think it matters.",
+        "t": "Ask a teammate whether half a point matters enough to mention it now.",
         "why": "Delays a decision that is clearly yours to raise."
       }
     ],
@@ -808,19 +808,19 @@ window.SCEN = (window.SCEN || []).concat([
     "scenario": "A program director asks you for a Power BI dashboard \"with everything\", listing 30 metrics. The report is due to a grant funder in three weeks.",
     "options": [
       {
-        "t": "Ask which decisions and funder questions the dashboard must answer, agree on a short list of measures for the first page, and keep the rest on a detail page.",
+        "t": "Ask what it has to decide, show a few measures first, and the rest on a detail page.",
         "why": "Most effective. It ties the work to decisions and the deadline, and still gives the director access to the rest."
       },
       {
-        "t": "Build all 30 on one page exactly as listed.",
+        "t": "Build all 30 metrics on one page, exactly in the order of the director's list.",
         "why": "Delivers the request but makes a page no one can read, and risks the funder deadline."
       },
       {
-        "t": "Refuse, because 30 metrics is bad practice.",
+        "t": "Refuse, because 30 metrics on one dashboard is bad practice, and say so.",
         "why": "Least effective. Refusing without offering a better design damages the working relationship."
       },
       {
-        "t": "Build the 5 metrics you think matter most without asking.",
+        "t": "Build the 5 metrics that you think matter most, and leave out the rest.",
         "why": "Narrows the scope without the director, who knows the program and the funder."
       }
     ],

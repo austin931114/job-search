@@ -61,7 +61,7 @@ window.SCEN = (window.SCEN || []).concat([
         "why": "Wrong. If the filter never applied, every run would reprocess all rows and nothing would be missed. The filter is applying, and it is the problem."
       },
       {
-        "t": "The filter uses event_time. A late event has an event_time older than the current max in the target, so no later run selects it. Filter on loaded_at, or re-read a lookback window of event_time and rely on unique_key to merge.",
+        "t": "The filter on event_time skips events that arrive late. Use loaded_at.",
         "why": "Right. The incremental filter decides which source rows each run sees. Rows whose event_time is already behind the target max are skipped forever; a load-time column or a lookback window with unique_key catches them without duplicates."
       },
       {

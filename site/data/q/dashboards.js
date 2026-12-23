@@ -183,9 +183,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Status is shown only by a red or a green dot. Which change helps the most readers?",
     "o": [
-      "Make the dots larger",
-      "Use a brighter red",
-      "Move the dots to the left side",
+      "Make the dots larger, so that they stand out",
+      "Use a brighter red for the rows that are late",
+      "Move the dots to the left side of the table",
       "Add a word or a shape next to each dot"
     ],
     "a": [

@@ -14,10 +14,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A test of a new checkout page gives p = 0.03. Which statement is correct?",
     "o": [
-      "There is a 3% chance the new page is no better",
-      "If the new page truly made no difference, results at least this extreme would occur about 3% of the time",
-      "The new page raises conversion by 3%",
-      "There is a 97% chance the new page is better"
+      "There is a 3% chance that the new page is no better than the page it replaces",
+      "With no real difference, results at least this extreme come up 3% of the time",
+      "The new page raises conversion by 3% compared with the old page",
+      "There is a 97% chance that the new page is better than the old one"
     ],
     "a": [
       1
@@ -27,7 +27,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That reads the p-value as the probability of the null hypothesis, which it is not.",
       "",
       "The p-value is not an effect size.",
-      "This again reads the p-value as a probability about the hypothesis. It is a probability about the data, computed as if the null hypothesis were true."
+      "This reads the p-value as a probability about the hypothesis. It is a probability about the data, computed as if the null hypothesis were true."
     ],
     "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
     "from": [
@@ -155,15 +155,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Treatment B has the higher approval rate overall, but A has the higher rate in each segment. What explains this?",
     "x": "Segment | A approved / applied | B approved / applied\nPrime | 81 / 87 (93%) | 234 / 270 (87%)\nSubprime | 192 / 263 (73%) | 55 / 80 (69%)\nTotal | 273 / 350 (78%) | 289 / 350 (83%)",
     "o": [
-      "A data entry error",
-      "Simpson's paradox: B received far more prime applicants, who are approved more often in both groups",
-      "B is better, because totals beat segments",
-      "The sample is too small to say anything"
+      "A data entry error: the two statements contradict each other",
+      "Simpson's paradox: B got far more prime applicants than A did",
+      "B is better, because the total counts more than the separate segments",
+      "The sample is too small to say anything about the segments"
     ],
     "a": [
       1
     ],
-    "e": "A wins in each segment, but B's applicants are mostly prime (270 of 350) while A's are mostly subprime (263 of 350). The mix of segments, not the treatment, drives B's higher total. Compare within segments, or adjust for the mix, before you conclude.",
+    "e": "A wins in each segment, but B's applicants are mostly prime (270 of 350) while A's are mostly subprime (263 of 350). The mix of segments, not the treatment, drives B's higher total: prime applicants are approved more often in both groups. Compare within segments, or adjust for the mix, before you conclude.",
     "w": [
       "The numbers add up. The reversal comes from the mix, not from an error.",
       "",
@@ -190,10 +190,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Across 50 branches, those with more staff training hours have higher customer satisfaction. A manager wants to require more training everywhere. What is the strongest objection?",
     "o": [
-      "The correlation may be too small",
-      "Satisfaction cannot be measured",
-      "Correlation does not show cause: busier, better-funded branches may both train more and satisfy customers more",
-      "Fifty branches is too many to compare"
+      "The correlation may be too weak to pay for more training",
+      "Satisfaction is a feeling, so a survey is the wrong way to measure it",
+      "Correlation does not show cause: better-funded branches may do both",
+      "Fifty branches are too many to compare fairly with each other"
     ],
     "a": [
       2
@@ -225,9 +225,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Household income in a county is strongly right-skewed. Which summary best describes a typical household?",
     "o": [
-      "The mean, because it uses every value",
-      "The maximum",
-      "The mode of the raw values",
+      "The mean, because it uses the income of every household",
+      "The maximum, because it shows how far the tail reaches",
+      "The mode, because it is the income that the most households share",
       "The median, because a few very high incomes pull the mean up"
     ],
     "a": [
@@ -260,15 +260,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An A/B test on 20 million users finds a statistically significant lift in click rate from 4.00% to 4.02%. What should you report?",
     "o": [
-      "The difference is real but tiny; judge whether 0.02 points is worth the cost of the change",
-      "The new design is a clear success",
-      "The test failed",
-      "The p-value proves the effect is large"
+      "The lift is significant but tiny; ask if 0.02 points is worth it",
+      "The new design is a clear success, because p is below 0.05",
+      "The test failed, because the lift is too small to matter",
+      "The low p-value shows that the new design has a large effect on clicks"
     ],
     "a": [
       0
     ],
-    "e": "With a very large sample, even a tiny difference becomes statistically significant. Significance says the effect is unlikely to be zero; whether it matters is a business question about its size. Report the effect and its confidence interval, not only the p-value.",
+    "e": "With a very large sample, even a tiny difference becomes statistically significant. Significance says that such data would be unusual if the true effect were zero. Whether the effect matters is a business question about its size. Report the effect and its confidence interval, not only the p-value.",
     "w": [
       "",
       "Significance is not size.",
@@ -295,10 +295,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A regression of monthly card spend (in dollars) on income (in thousands of dollars) gives a slope of 12. How do you read it?",
     "o": [
-      "Each $1 of income adds $12 of spend",
-      "On average, each additional $1,000 of income is associated with $12 more monthly spend",
-      "Income causes spend to rise 12%",
-      "12% of spend is explained by income"
+      "Each extra $1 of income goes with $12 more spend a month, on average",
+      "Each extra $1,000 of income goes with $12 more spend a month, on average",
+      "Each extra $1,000 of income causes spend to rise by 12% a month",
+      "Income explains 12% of the differences in spend between people"
     ],
     "a": [
       1
@@ -330,10 +330,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An A/B test was planned for 14 days. The analyst checks every day and stops on day 4, the first day p drops below 0.05. What is the problem?",
     "o": [
-      "None; significance was reached",
-      "The p-value should be above 0.05",
-      "Four days is too long",
-      "Checking repeatedly and stopping at the first significant result raises the false positive rate above 5%"
+      "None: the result is significant, and waiting longer costs money",
+      "The p-value has to be above 0.05 before a test may stop early",
+      "The analyst should have averaged the p-values of the four days first",
+      "Stopping at the first low p-value makes false alarms too likely"
     ],
     "a": [
       3
@@ -341,8 +341,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Each look is another chance for noise to cross the line. Stopping at the first crossing makes a false positive more likely than the stated alpha. Fix the sample size or duration in advance, or use a method built for repeated looks.",
     "w": [
       "The stated 5% error rate holds only for one planned look.",
-      "A p-value below the threshold is what triggered the early stop; the threshold itself is fine.",
-      "The issue is stopping early, not running long.",
+      "To stop early, p has to pass a stricter limit than 0.05, not a looser one.",
+      "An average of p-values is not a p-value, and each daily look still adds a chance of a false alarm.",
       ""
     ],
     "s": "https://www.fda.gov/media/78495/download",

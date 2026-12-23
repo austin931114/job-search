@@ -81,9 +81,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A client's profit fell 20% this year. Revenue is flat. What is the best next question?",
     "o": [
       "Which costs rose, and were they fixed or variable?",
-      "Should the client raise prices?",
-      "How large is the client's market?",
-      "Should the client cut staff?"
+      "Should the client raise its prices to win the profit back?",
+      "How large is the client's market, and is it growing?",
+      "Should the client cut staff in its largest department?"
     ],
     "a": [
       0
@@ -146,10 +146,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "The approval rate on an application form rose from 20% to 25%. Which statement is exact?",
     "o": [
-      "It rose by 5%",
-      "It rose by 25 percentage points",
+      "It rose by 5%, which is the same as 5 percentage points",
+      "It rose by 25 percentage points, which is a 5% relative increase",
       "It rose by 5 percentage points, which is a 25% relative increase",
-      "It rose by 20%"
+      "It rose by 20%, because 5 points are 20% of the new rate"
     ],
     "a": [
       2
@@ -159,7 +159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"5%\" usually means a relative change, which would be 20% to 21%.",
       "25% is the relative change, not the point change.",
       "",
-      "20% is the starting rate, not the change."
+      "A change is measured against the old rate: 5 / 20 = 25%."
     ],
     "s": "https://data.europa.eu/apps/data-visualisation-guide/percentages-versus-percentage-points",
     "from": [

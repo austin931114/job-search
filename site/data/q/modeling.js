@@ -15,7 +15,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A team starts a sales star schema. In the first workshop they list dimensions (customer, product, store) and facts (quantity, discount, order total) before anyone agrees what one fact row means. Later, order total repeats on every order line. Which design step did they skip, and why does it come before dimensions and facts?",
     "o": [
       "Identify the facts first, because the facts decide which dimensions the table needs.",
-      "Declare the grain, because it states what one fact row represents, and every dimension and fact must be consistent with it.",
+      "Declare the grain, because every dimension and fact has to fit what one row means.",
       "Conform the dimensions first, because conformed dimensions fix the grain of each fact table.",
       "Assign surrogate keys first, because the key columns define what a row is."
     ],
@@ -86,15 +86,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A bank keeps a daily account balance snapshot, one row per account per day. An analyst reports the November balance of account A as `SUM(balance)` over the month and gets 3,000. The statement shows 100. Which statement is correct?",
     "x": "snapshot_date  account  balance\n2026-11-01     A        100\n2026-11-02     A        100\n...            ...      ...\n2026-11-30     A        100",
     "o": [
-      "Balance is semi-additive: summing across accounts on one date is valid, but across dates it must be aggregated another way, such as the last day's value.",
-      "Balance is non-additive: it can never be summed across any dimension.",
+      "Balance is semi-additive: add it across accounts, but not across dates.",
+      "Balance is non-additive: a sum is wrong across accounts and dates alike.",
       "Balance is fully additive; the table has duplicate rows that must be removed.",
       "Convert the table to a transaction fact table so that balances can be summed over time."
     ],
     "a": [
       0
     ],
-    "e": "Kimball classifies facts as additive (sum across every dimension), semi-additive (sum across some dimensions but not all), and non-additive (no meaningful sum). Balance amounts are the standard semi-additive example: they add across every dimension except time. Total balance of all accounts on 2026-11-30 is valid. Adding 30 daily balances for one account counts the same money 30 times.",
+    "e": "Kimball classifies facts as additive (sum across every dimension), semi-additive (sum across some dimensions but not all), and non-additive (no meaningful sum). Balance amounts are the standard semi-additive example: they add across every dimension except time. Total balance of all accounts on 2026-11-30 is valid. Adding 30 daily balances for one account counts the same money 30 times. For a month, show the last day's balance instead.",
     "w": [
       "",
       "Summing every account's balance on one date gives a valid total, so balance is not fully non-additive.",
@@ -121,15 +121,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A sales fact table stores `discount_pct` on each line. A regional dashboard shows `AVG(discount_pct)` as the discount rate, and finance says it is wrong because a 5 dollar line counts as much as a 5,000 dollar line. Which change follows the Microsoft Fabric fact table guidance?",
     "o": [
-      "Show `SUM(discount_pct)` instead of the average.",
-      "Move `discount_pct` into the product dimension.",
+      "Show `SUM(discount_pct)` on the dashboard instead of the average.",
+      "Move `discount_pct` from the fact table into the product dimension.",
       "Store `discount_pct` on an order header table instead of on lines.",
-      "Store an additive `discount_amount` measure and compute `SUM(discount_amount) / SUM(sales_amount)` after aggregating."
+      "Store `discount_amount`, and divide its sum by the sum of sales."
     ],
     "a": [
       3
     ],
-    "e": "Ratios and rates such as unit price and discount percentage are non-additive. The guidance is to store the values used to compute the ratio, for example a discount amount to divide by sales revenue, so the ratio is calculated after the parts are summed. Non-additive measures can still use count, min, max, or average, and some become additive in calculations, such as unit price times quantity giving revenue.",
+    "e": "Ratios and rates such as unit price and discount percentage are non-additive. The guidance is to store the values used to compute the ratio, for example a discount amount to divide by sales revenue, so the ratio is calculated after the parts are summed. If the rate means a share of the full price, divide by sales before the discount. Non-additive measures can still use count, min, max, or average, and some become additive in calculations, such as unit price times quantity giving revenue.",
     "w": [
       "Adding percentages from different lines produces a meaningless number.",
       "The discount is a measurement of each sale and differs from sale to sale, so it is not a product attribute.",
@@ -157,7 +157,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An insurance claims process has fixed milestones: submitted, reviewed, approved, paid. Operations wants the average days between each milestone and a count of claims currently waiting at review. Which fact table type fits best?",
     "o": [
       "A transaction fact table with one row per status event.",
-      "An accumulating snapshot: one row per claim, a date key per milestone, updated as each milestone happens, with lag measures.",
+      "An accumulating snapshot: one row per claim, a date per milestone.",
       "A daily periodic snapshot with one row per day summarizing claim activity.",
       "A factless fact table with one row per claim and status."
     ],
@@ -191,15 +191,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "The promotions team asks which products were on promotion in a store last week but did not sell. The sales fact table has rows only where a sale happened. What do you add?",
     "o": [
-      "A factless coverage table with one row per product, store, promotion, and day on promotion; compare it with the sales rows to find what did not sell.",
+      "A factless coverage table: one row per product, store, promotion and day.",
       "Zero-quantity rows in the sales fact table for every product, store, and day.",
-      "A promotion flag on the product dimension.",
+      "A promotion flag on the product dimension, updated every day.",
       "A LEFT JOIN from the sales fact table to the promotion dimension."
     ],
     "a": [
       0
     ],
-    "e": "A factless fact table records dimensional entities coming together at a moment in time with no numeric measure, such as a student attending a class. Kimball describes a coverage table that holds all the events that might happen. Subtracting the actual activity from the coverage table answers what did not happen. Counting rows gives the measurement.",
+    "e": "A factless fact table records dimensional entities coming together at a moment in time with no numeric measure, such as a student attending a class. Kimball describes a coverage table that holds all the events that might happen. Here it gets one row for each product on promotion in a store that day, sold or not. Subtracting the actual activity from the coverage table answers what did not happen. Counting rows gives the measurement.",
     "w": [
       "",
       "This fills a sparse transaction table with non-events and mixes them with real sales.",
@@ -262,10 +262,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An order line fact table has six low-cardinality columns: `is_gift`, `is_rush`, `coupon_used`, `payment_type` (4 values), `channel` (3 values), and `order_status` (5 values). A modeler proposes six one-column dimensions. What does the Kimball junk dimension technique recommend?",
     "o": [
-      "Keep all six as text columns in the fact table.",
+      "Keep all six as text columns in the fact table, next to the amounts.",
       "Snowflake them as six small tables off the customer dimension.",
-      "Combine them into one junk dimension that holds the combinations that actually occur, with one key in the fact table.",
-      "Drop them, because flags are rarely used in analysis."
+      "Combine them into one junk dimension, with one key in the fact table.",
+      "Drop them, because flags are rarely used in any kind of analysis."
     ],
     "a": [
       2
@@ -297,10 +297,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A sales fact table has `order_date_key` and `ship_date_key`. Analysts need one report that filters by order month and groups by ship month at the same time. How should the date dimension be modeled in the warehouse?",
     "o": [
-      "Build and load two separate physical date tables.",
-      "Merge both keys into one `date_key` column.",
+      "Build two physical date tables, and load both every night.",
+      "Merge both keys into one `date_key` column in the fact table.",
       "Join `dim_date` once with `ON d.date_key = f.order_date_key OR d.date_key = f.ship_date_key`.",
-      "Keep one physical date dimension and expose it as two views, order date and ship date, with distinct column names, each joined to its own key."
+      "Keep one physical date table, and give each role its own view of it."
     ],
     "a": [
       3
@@ -332,10 +332,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A product dimension is normalized into `product`, `subcategory`, and `category` tables. Users find it hard to navigate, and every query needs extra joins. The dimension has 40,000 rows; the sales fact has 2 billion. What does the Microsoft Fabric dimension guidance recommend?",
     "o": [
-      "Flatten it into one product dimension with subcategory and category columns; the redundancy is cheap because dimensions are small compared with facts.",
-      "Keep the snowflake, because normalized tables always make analytic queries faster.",
+      "Flatten it into one product dimension with subcategory and category columns.",
+      "Keep the snowflake, because normalized tables make analytic queries faster.",
       "Move subcategory and category names into the fact table.",
-      "Keep the snowflake, because a hierarchy can only be stored across separate tables."
+      "Keep the snowflake, because a hierarchy needs one table for each of its levels."
     ],
     "a": [
       0
@@ -367,10 +367,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A salesperson moves from the West region to the East region on 2026-07-01. The sales VP wants two views from one dimension: past sales under the region in effect at the time of each sale, and all past sales rolled up under each rep's current region. Which slowly changing dimension type gives both?",
     "o": [
-      "Type 1: overwrite the region.",
-      "Type 3: add a `previous_region` column.",
-      "Type 6: type 2 rows, plus a current region attribute that is overwritten on every row with the same durable key.",
-      "Type 0: keep the original region."
+      "Type 1: overwrite the region in the rep's row.",
+      "Type 3: one row, with a `previous_region` column.",
+      "Type 6: type 2 rows, plus a current region column.",
+      "Type 0: keep the region of the rep's first day."
     ],
     "a": [
       2
@@ -438,10 +438,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Bank accounts and customers are many-to-many through `bridge_account_customer`, built on type 2 account and customer dimensions. A customer was removed from joint account 77 in 2025, but a report of 2026 activity by customer still credits that customer with account 77. What is the bridge design missing?",
     "o": [
-      "A surrogate key column on the bridge table.",
+      "A surrogate key on the bridge table, so that each link is unique.",
       "Columns `customer_1` and `customer_2` on the account dimension in place of the bridge.",
       "Type 1 overwrites on the bridge so ended links are deleted.",
-      "Effective and expiration timestamps on each bridge row, with queries that constrain the bridge to one point in time."
+      "Start and end dates on each bridge row, and queries for one point in time."
     ],
     "a": [
       3
@@ -474,9 +474,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A dbt snapshot is configured as shown. An analyst queries `select * from customers_snapshot where dbt_valid_to = '9999-12-31'` to get current rows, and it returns 0 rows although the snapshot has data. Why, and what is a fix?",
     "x": "snapshots:\n  - name: customers_snapshot\n    relation: source('app', 'customers')\n    config:\n      unique_key: id\n      strategy: timestamp\n      updated_at: updated_at",
     "o": [
-      "By default `dbt_valid_to` is NULL for current rows; filter on `dbt_valid_to is null`, or set `dbt_valid_to_current` (dbt v1.9 and later).",
+      "Current rows have NULL in `dbt_valid_to`; filter on `dbt_valid_to is null`.",
       "The timestamp strategy does not keep current rows; switch to the check strategy.",
-      "`dbt_valid_to` is filled only when `hard_deletes` is set to `invalidate`.",
+      "`dbt_valid_to` stays null until `hard_deletes` is set to `invalidate`.",
       "Current rows are marked by a `dbt_is_current` column, not by `dbt_valid_to`."
     ],
     "a": [

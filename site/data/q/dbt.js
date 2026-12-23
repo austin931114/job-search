@@ -12,18 +12,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "bi-ae"
     ],
-    "q": "An incremental model has no `unique_key`. Its filter uses `>=` against `max(event_time)` in `{{ this }}`. The source did not change, but after a rerun the row count of the last day doubled. What is the cause?",
-    "x": "{{ config(materialized='incremental') }}\nselect * from {{ ref('stg_events') }}\n{% if is_incremental() %}\nwhere event_time >= (select max(event_time) from {{ this }})\n{% endif %}",
+    "q": "An incremental model has no `unique_key`. Its filter uses `>=` against `max(event_date)` in `{{ this }}`. The source did not change, but after a rerun the row count of the last day doubled. What is the cause?",
+    "x": "{{ config(materialized='incremental') }}\nselect * from {{ ref('stg_events') }}\n{% if is_incremental() %}\nwhere event_date >= (select max(event_date) from {{ this }})\n{% endif %}",
     "o": [
       "The `>=` filter makes dbt drop and rebuild the table on every run.",
       "`{{ this }}` points at the source table, so the filter returns every row.",
-      "Without a `unique_key`, most adapters append every returned row, so rows already loaded are inserted again.",
+      "Without a `unique_key`, most adapters append the re-read rows again.",
       "`is_incremental()` returned false because the model already existed as a table."
     ],
     "a": [
       2
     ],
-    "e": "Without a `unique_key`, most adapters use append-only behavior: dbt inserts every row the SQL returns, whether or not it is a duplicate. A `>=` filter deliberately re-reads rows at the last timestamp, so those rows land twice. Set a `unique_key` (with a strategy such as `merge` or `delete+insert`) so that rows already in the table are replaced, not appended.",
+    "e": "Without a `unique_key`, most adapters use append-only behavior: dbt inserts every row the SQL returns, whether or not it is a duplicate. A `>=` filter deliberately re-reads the rows of the last date, so those rows land twice. Set a `unique_key` (with a strategy such as `merge` or `delete+insert`) so that rows already in the table are replaced, not appended.",
     "w": [
       "A filter does not change the materialization. Only `--full-refresh` or the `full_refresh` config drops and rebuilds the table.",
       "`{{ this }}` refers to the model's own existing target table, not to the source.",
@@ -50,8 +50,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A `unique` test on `order_id` passes in a developer's new schema and fails in production on the same incremental model and the same code. Production has run incrementally every hour for months. What is the most likely explanation?",
     "o": [
-      "In the new dev schema the table did not exist, so `is_incremental()` was false and dbt built it from all source rows once. Production accumulated duplicates over many incremental runs.",
-      "Data tests run only against views in development, so the test did not check the table.",
+      "The dev table was built once from all rows. Production piled up duplicates over time.",
+      "Data tests run against views in development, so the test did not check the table.",
       "The `unique` test uses a sample of rows in development and all rows in production.",
       "Production runs use `--full-refresh` by default, which skips the incremental filter."
     ],
@@ -157,7 +157,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A new mart model has no `materialized` config anywhere. It joins five other models, each also unconfigured. The BI dashboard that reads it is slow. What is happening, and what is the usual fix?",
     "o": [
       "The models are ephemeral by default. Change them to views.",
-      "The models are views by default, so each query runs the whole stack. Materialize the mart as a table.",
+      "The models are views by default. Materialize the mart as a table.",
       "The models are tables by default but are not indexed. Add an index config.",
       "The models are incremental by default. Add `--full-refresh` to the job."
     ],
@@ -438,7 +438,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "`int_orders_enriched` selects from `ref('fct_customer_ltv')`, and `fct_customer_ltv` selects from `ref('int_orders_enriched')`. dbt will not run the project. What is the right fix?",
     "o": [
       "Replace one `ref()` with the hardcoded table name so dbt ignores the link.",
-      "Move the shared logic into a new upstream model that both models `ref`, so the graph has no loop.",
+      "Move the shared logic into a new upstream model that both `ref`.",
       "Make one of the two models ephemeral so it is inlined.",
       "Run the two models in separate jobs in a fixed order."
     ],
@@ -450,7 +450,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A hardcoded name hides the dependency from dbt, which breaks ordering, environment schemas, and lineage. It hides the loop instead of removing it.",
       "",
       "An ephemeral model is still a node with `ref` edges. Inlining it as a CTE does not remove the cycle.",
-      "Each model still needs the other to exist first. Splitting jobs hides the cycle and leaves the logic circular."
+      "dbt builds one graph for the whole project, so each job stops with the same cycle error, even if it runs only one model."
     ],
     "s": "https://docs.getdbt.com/docs/build/sql-models",
     "from": [
@@ -472,9 +472,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A model's SQL uses `{{ env_var('DBT_ENV_SECRET_API_TOKEN') }}` to filter rows. The variable is set in the environment, but compilation fails. Why?",
     "o": [
-      "`env_var` works only in `profiles.yml`.",
+      "`env_var` works in `profiles.yml`, but not in a model.",
       "The variable must be passed with `--vars` instead.",
-      "Variables named with the `DBT_ENV_SECRET` prefix are allowed only in `profiles.yml` and `packages.yml`, not in model SQL.",
+      "The `DBT_ENV_SECRET` prefix is not allowed in model SQL.",
       "`env_var` needs a default value as a second argument in every call."
     ],
     "a": [

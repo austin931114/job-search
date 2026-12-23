@@ -89,3 +89,18 @@ Temp tables are on Amazon's page and not in its video. A tax publication stood b
 ## Quiz questions that were reworded
 
 Two options could be defended, or the setup did not fit: the key of the fees table, the best place for a shared rule, the top 3 filter in Tableau, active drivers by month (a chart has no total row), late data in Looker, row access in Looker, orders that only one report has, and false alarms from 200 checks. One SQL exercise now also accepts `USING`.
+
+## The 45 older questions with new options
+
+45 of the 122 older questions that this role shows had a right option that was clearly the longest. They have new options, with the same ids, order and right answers. A fifth reviewer answered them without the key: all 45 matched. The review also found ten wordings to correct, some of them older than this change:
+
+- An explanation read a small p-value as "the effect is unlikely to be zero". It says that such data would be unusual if the true effect were zero.
+- "Splitting jobs hides the cycle" was false. dbt builds one graph for the whole project, so every job stops with "Found a cycle", even with `--select`. Run again to confirm, on dbt 1.12.8.
+- For stopping a test early, "the threshold itself is fine" was wrong. Repeated looks need a stricter limit than 0.05.
+- Two questions did not name a database, and the answer depends on it: `LAST_VALUE` without a frame (Snowflake covers the whole window), and a bare column next to `MAX` (SQLite accepts it, PostgreSQL rejects it). Both now say PostgreSQL.
+- A filter with `>=` doubles the last day only if the column holds a date. The example now uses a date.
+- A second option could be defended for keeping an old address: storing it on each transaction. The question now asks for the design of the dimension.
+- Equal row counts do not prove that no rows are missing.
+- Three smaller ones: what a coverage table gets one row for, a reason that said "again" before the first mention, and a discount rate that did not say which sales it divides by.
+
+Three options that nobody would pick were replaced, and words such as "always" and "only" were taken out of wrong options where they gave the answer away.

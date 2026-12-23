@@ -14,10 +14,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "In a star schema for card transactions, which table is the fact table?",
     "o": [
-      "Customer, with one row per customer and their attributes",
-      "Merchant category, with one row per category",
-      "Date, with one row per calendar day",
-      "Transactions, with one row per purchase holding date, customer, and merchant keys and the amount"
+      "Customer, with one row per customer and their name, segment and address",
+      "Merchant category, with one row per category, its code and its description",
+      "Date, with one row per calendar day, its month, quarter and fiscal year",
+      "Transactions, with one row per purchase, its keys and its amount"
     ],
     "a": [
       3
@@ -84,10 +84,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "What is the main difference between a calculated column and a measure in Power BI?",
     "o": [
-      "They are the same thing with different names",
-      "A calculated column is computed for each row at refresh and stored; a measure is computed at query time in the filter context of the visual",
-      "A measure is stored; a calculated column is computed when you click",
-      "Only measures use DAX"
+      "There is none: they are two names for the same stored calculation",
+      "A column is computed per row at refresh, a measure when a visual asks for it",
+      "A measure is stored at refresh, a calculated column is computed when you click",
+      "Measures are written in DAX, calculated columns in the Power Query language"
     ],
     "a": [
       1
@@ -119,20 +119,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Which DAX measure shows each region's sales as a share of all regions, even when the visual is split by region?",
     "o": [
-      "`DIVIDE([Sales], [Sales])`",
-      "`[Sales] / COUNTROWS(Region)`",
+      "`DIVIDE([Sales], CALCULATE([Sales]))`",
+      "`DIVIDE([Sales], COUNTROWS(ALL(Region)))`",
       "`DIVIDE([Sales], CALCULATE([Sales], ALL(Region)))`",
-      "`SUM(Sales[Amount]) * 100`"
+      "`DIVIDE(CALCULATE([Sales], ALL(Region)), [Sales])`"
     ],
     "a": [
       2
     ],
     "e": "CALCULATE evaluates an expression in a changed filter context. `ALL(Region)` removes the region filter, so the denominator is total sales while the numerator keeps the current region. DIVIDE handles a zero denominator.",
     "w": [
-      "Both parts see the same filter, so this is always 1.",
-      "Dividing by the number of regions gives an average, not a share.",
+      "`CALCULATE` without a filter changes nothing here. Both parts are the same, so this is always 1.",
+      "That divides by how many regions there are, not by their sales. The result is an amount of money, not a share.",
       "",
-      "This scales the total. It does not divide by anything."
+      "This is upside down. It shows how many times larger the total is than the region."
     ],
     "s": "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
     "from": [
@@ -152,12 +152,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst",
       "bi-ae"
     ],
-    "q": "A date table relates to Orders on both order date and ship date. Only one of the two relationships can be active. How do you compute shipped sales by ship date?",
+    "q": "A date table relates to Orders on both order date and ship date. Only one of the two relationships can be active. How do you show sales by ship date and keep the reports by order date?",
     "o": [
-      "Delete the order date relationship",
-      "Merge the date columns",
-      "Make both relationships active",
-      "Write a measure that uses CALCULATE with USERELATIONSHIP on the ship date relationship, or add a second date table"
+      "Delete the relationship on the order date, and activate the ship date one",
+      "Merge the two date columns of Orders into one before loading",
+      "Set both relationships to active, and pick the date in the visual",
+      "Write a measure with CALCULATE and USERELATIONSHIP on the ship date"
     ],
     "a": [
       3
@@ -187,12 +187,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst",
       "bi-ae"
     ],
-    "q": "A customer dimension must keep each customer's old address on past transactions after they move. Which design keeps that history?",
+    "q": "A customer dimension must keep each customer's old address on past transactions after they move. Which design of the dimension keeps that history?",
     "o": [
-      "Type 2 slowly changing dimension: add a new row with a surrogate key and validity dates",
-      "Type 1 slowly changing dimension: overwrite the address",
-      "Delete the old row",
-      "Store the address in the fact table only"
+      "Type 2 slowly changing dimension: a new row with its own key and dates",
+      "Type 1 slowly changing dimension: overwrite the address in the row",
+      "Delete the old row, and insert a new one with the new address",
+      "Store the address in the fact table, once for each transaction"
     ],
     "a": [
       0
@@ -224,10 +224,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "In Tableau, what does `{FIXED [Customer ID] : MIN([Order Date])}` return?",
     "o": [
-      "The earliest order date in the whole data set",
+      "The earliest order date in the whole data set, repeated on each row",
       "Each customer's first order date, whatever dimensions are in the view",
-      "The order date of the current row",
-      "The number of orders per customer"
+      "The date of the order in the current row of the view",
+      "The number of different order dates per customer"
     ],
     "a": [
       1
@@ -237,7 +237,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Without a dimension inside FIXED it would be the whole data set. Here it is per customer.",
       "",
       "MIN at the customer level is the first date, not the current row's date.",
-      "That would need COUNTD of order ID."
+      "That would need COUNTD of the order date."
     ],
     "s": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod_overview.htm",
     "from": [
@@ -257,11 +257,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst",
       "bi-ae"
     ],
-    "q": "A measure `Sales per Customer = [Sales] / [Customers]` shows an error in months with no customers. Which DAX function is built for this?",
+    "q": "A measure `Sales per Customer = [Sales] / [Customers]` gives no useful number in months with no customers. Which DAX function is built for this?",
     "o": [
       "IFERROR",
       "SUMX",
-      "DIVIDE, which returns blank or an alternate result when the denominator is zero",
+      "DIVIDE",
       "RELATED"
     ],
     "a": [

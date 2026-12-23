@@ -16,10 +16,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A formula `=VLOOKUP(A2, Products!A:C, 3)` returns a price for product IDs that do not exist in the list. Why?",
     "o": [
-      "The column number is wrong",
-      "The IDs are numbers",
-      "VLOOKUP cannot read another sheet",
-      "Without a fourth argument, VLOOKUP uses approximate match and returns the nearest smaller ID"
+      "The column number points to the wrong field of the list",
+      "The IDs are numbers, and VLOOKUP needs text to look up",
+      "VLOOKUP needs the list on the same sheet as the formula",
+      "Without a fourth argument, VLOOKUP looks for an approximate match"
     ],
     "a": [
       3
@@ -157,10 +157,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A lookup of customer names returns #N/A for rows that look identical on screen. A check with `=LEN(A2)` shows 9 for \"Acme Corp\", which has 9 characters, and 10 in the other table. What is the likely cause and fix?",
     "o": [
-      "A trailing space in one table; clean the keys with TRIM before the lookup",
-      "A different font; change the font",
-      "The lookup range is too small",
-      "Excel cannot match text"
+      "A space at the end of one name; clean both columns with TRIM",
+      "A different font or cell format; give both columns the same one",
+      "The lookup range is too small; extend it to the last row",
+      "One name comes from a formula; paste both columns as values"
     ],
     "a": [
       0
@@ -168,9 +168,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "An extra space is invisible but makes the two texts unequal. TRIM removes spaces from the start and end and reduces runs of spaces inside the text to one. Clean both key columns the same way before you match.",
     "w": [
       "",
-      "Fonts do not change cell values.",
+      "Fonts and formats do not change the stored value.",
       "A range too small gives #N/A for all keys beyond it, not for keys that look the same.",
-      "Excel matches text exactly, which is the problem here."
+      "A lookup compares the results, so it does not matter that a formula made one of them. The extra character would still be there."
     ],
     "s": "https://support.microsoft.com/en-us/excel/functions/trim-function",
     "from": [
@@ -192,20 +192,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A PivotTable shows sales by region. You want each region as a share of all sales. What is the quickest way?",
     "o": [
-      "Add a calculated column in the source data",
+      "Add a column with each row's share to the source data",
       "Set the value field's Show Values As to % of Grand Total",
-      "Divide each cell by hand",
-      "Sort the PivotTable by sales"
+      "Divide each cell by the total in the cells next to it",
+      "Set the value field's Summarize Values By to Average"
     ],
     "a": [
       1
     ],
     "e": "The Show Values As options in a PivotTable value field compute shares, running totals, and differences without changing the source data. % of Grand Total divides each value by the table total.",
     "w": [
-      "A source column of row shares would not add up to region shares.",
+      "This takes longer, and the shares no longer add up to 100% when someone filters the table.",
       "",
       "Manual division breaks when the data refreshes.",
-      "Sorting changes order, not values."
+      "That shows the average sale in each region, not its share of the total."
     ],
     "s": "https://support.microsoft.com/en-us/excel/show-different-calculations-in-pivottable-value-fields",
     "from": [

@@ -151,6 +151,14 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "h": "Employers near Washington",
+        "ul": [
+          "**Published steps.** At Booz Allen, Deloitte, Navy Federal and Peraton, a recruiter or a first screening comes before interviews with the team or a panel. Booz Allen and Navy Federal add a skills test for some jobs, and Deloitte uses cases for some.",
+          "**Candidate reports.** We found eleven short ones about contractors, and read them only as search summaries. Where they give a number, there were one to three talks. Six were about the person's own resume or past work, and one had live coding, in 2022. At MITRE, several people gave a technical talk to a panel.",
+          "**AI help.** The five employers whose rule we found all rule it out or advise against it during the interview: Booz Allen, BAE Systems, Deloitte, ICF and Navy Federal."
+        ]
+      },
+      {
         "h": "The stakeholder round: a pretend meeting",
         "ol": [
           "Ask what they want to decide, and what they use today.",
@@ -258,6 +266,61 @@ window.GUIDE = (window.GUIDE || []).concat([
         "url": "https://www.teamblind.com/post/amazon-business-intelligence-engineer-bie-l5-interview-2025-jdr2idmd",
         "title": "Candidate report, Amazon BI engineer",
         "why": "One person's experience; a commenter says they reported the post as spam"
+      },
+      {
+        "url": "https://www.boozallen.com/careers/candidate-resources.html",
+        "title": "Booz Allen, candidate resources",
+        "why": "Hiring steps"
+      },
+      {
+        "url": "https://www.dice.com/job-detail/b9bc83fd-db35-4d3b-8bdc-6ff1789434f9",
+        "title": "Booz Allen posting with its rule on AI",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html",
+        "title": "Deloitte US, recruiting tips",
+        "why": "Interview rounds"
+      },
+      {
+        "url": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/using-ai-tools-in-recruitment-process.html",
+        "title": "Deloitte US on AI tools in recruiting",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs",
+        "title": "Navy Federal, careers FAQ",
+        "why": "Hiring steps"
+      },
+      {
+        "url": "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance",
+        "title": "Navy Federal, interview guidance",
+        "why": "Kinds of question, and its advice on AI"
+      },
+      {
+        "url": "https://www.careers.peraton.com/experienced-professionals",
+        "title": "Peraton, experienced professionals",
+        "why": "Hiring steps"
+      },
+      {
+        "url": "https://jobs.baesystems.com/global/en/faq",
+        "title": "BAE Systems, careers FAQ",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://builtin.com/job/senior-data-analyst-databricks-remote-usa/9847035",
+        "title": "ICF posting with its rule on AI",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://www.glassdoor.com/Interview/Booz-Allen-Hamilton-Data-Scientist-Interview-Questions-EI_IE2735.0,19_KO20,34.htm",
+        "title": "Candidate reports, Booz Allen data scientist",
+        "why": "Read only as a search summary"
+      },
+      {
+        "url": "https://www.glassdoor.com/Interview/MITRE-McLean-Interview-Questions-EI_IE3976.0,5_IL.6,12_IC1158535.htm",
+        "title": "Candidate reports, MITRE in McLean",
+        "why": "Read only as a search summary"
       }
     ]
   },

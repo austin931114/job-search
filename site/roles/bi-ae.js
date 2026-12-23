@@ -992,6 +992,136 @@ window.ROLES.push({
         "https://www.capitalonecareers.com/cracking-the-business-analyst-interview-students-101-cdev",
         "https://prachub.com/interview-experiences/capital-one-data-analyst-interview-sql-and-final-business-case-815590f1a8"
       ]
+    },
+    {
+      "name": "Navy Federal Credit Union",
+      "roles": "Any role. Its offices include Vienna and Winchester, Virginia",
+      "stages": [
+        {
+          "name": "Assessment",
+          "basis": "official",
+          "what": "Only for some jobs. The posting says so, and the link comes after you apply."
+        },
+        {
+          "name": "Recruiter",
+          "basis": "official",
+          "what": "May contact you to talk about the role."
+        },
+        {
+          "name": "Interviews",
+          "basis": "official",
+          "what": "With a panel that the hiring team picks, by phone, video or in person. Some jobs have more than one round. They may ask \"a mix of opinion-based, hypothetical and behavioral-style questions\"."
+        }
+      ],
+      "focus": "Short stories in the order situation, task, action, result, and what sets this credit union apart from its competitors. The page asks you to avoid AI tools.",
+      "sources": [
+        "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs",
+        "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance"
+      ]
+    },
+    {
+      "name": "Booz Allen",
+      "roles": "Any role. A government contractor",
+      "stages": [
+        {
+          "name": "Recruiter",
+          "basis": "official",
+          "what": "May contact you about your experience and goals, after the application is reviewed."
+        },
+        {
+          "name": "Technical assessment",
+          "basis": "official",
+          "what": "For some roles: a skills-based test of the basic qualifications."
+        },
+        {
+          "name": "Interviews",
+          "basis": "official",
+          "what": "Technical screens plus individual or panel interviews, online or in person. The camera has to be on, for assessments too."
+        },
+        {
+          "name": "What candidates say",
+          "basis": "reported",
+          "what": "Data scientists describe one or two talks, mostly about their resume and past projects. We read these reports only as search summaries."
+        }
+      ],
+      "focus": "The hardest problem in your last job, a time technology made something better, and how you chose a tool. AI help in the interview is prohibited unless they permit it.",
+      "sources": [
+        "https://www.boozallen.com/careers/candidate-resources.html",
+        "https://www.boozallen.com/careers/candidate-resources/application-faqs.html",
+        "https://www.dice.com/job-detail/b9bc83fd-db35-4d3b-8bdc-6ff1789434f9",
+        "https://www.glassdoor.com/Interview/Booz-Allen-Hamilton-Data-Scientist-Interview-Questions-EI_IE2735.0,19_KO20,34.htm",
+        "https://www.glassdoor.com/Interview/Booz-Allen-Hamilton-Research-Data-Scientist-Interview-Questions-EI_IE2735.0,19_KO20,43.htm"
+      ]
+    },
+    {
+      "name": "Deloitte (US)",
+      "roles": "Any role. Consulting, with a large government practice",
+      "stages": [
+        {
+          "name": "First interview",
+          "basis": "official",
+          "what": "A recruiter sets it up. It is about your background, the company and the role."
+        },
+        {
+          "name": "Two to three rounds in total",
+          "basis": "official",
+          "what": "By phone, video or in person: \"a mix of behavioral, technical, and case-based interviews, depending on the role\"."
+        },
+        {
+          "name": "What candidates say",
+          "basis": "reported",
+          "what": "Two analysts in the government practice describe a case plus one or two talks about themselves. We read these reports only as search summaries."
+        }
+      ],
+      "focus": "One practice case, and stories in the order situation, task, action, result. AI is fine for preparing, and not allowed in interviews or assessments unless they permit it.",
+      "sources": [
+        "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html",
+        "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/using-ai-tools-in-recruitment-process.html",
+        "https://www.glassdoor.com/Interview/Deloitte-GPS-Analyst-Interview-Questions-EI_IE2763.0,8_KO9,20.htm"
+      ]
+    },
+    {
+      "name": "Other employers near Washington",
+      "roles": "Data and analyst titles. Little is known, and what candidates say was read only as search summaries",
+      "stages": [
+        {
+          "name": "Peraton",
+          "basis": "official",
+          "what": "A first screening with the hiring team, then more interviews with the same team."
+        },
+        {
+          "name": "BAE Systems and ICF",
+          "basis": "official",
+          "what": "No AI tools in interviews. BAE says so on its careers page, ICF in its postings."
+        },
+        {
+          "name": "SAIC and CACI",
+          "basis": "reported",
+          "what": "An analyst in Reston met the team lead and a supervisor. A data analyst in California had a phone screen and one round with a manager."
+        },
+        {
+          "name": "Guidehouse",
+          "basis": "reported",
+          "what": "A data analyst was asked about SQL and Python in past projects. Another analyst was asked about Excel and Power BI. A data scientist had a live Python round in 2022."
+        },
+        {
+          "name": "MITRE",
+          "basis": "reported",
+          "what": "Several people gave a technical talk to a panel, often 20 minutes long and on a topic they could choose."
+        }
+      ],
+      "focus": "Your own resume, line by line: what you did, with which tool, and when. One project ready as a 20-minute talk.",
+      "sources": [
+        "https://www.careers.peraton.com/experienced-professionals",
+        "https://jobs.baesystems.com/global/en/faq",
+        "https://builtin.com/job/senior-data-analyst-databricks-remote-usa/9847035",
+        "https://www.glassdoor.com/Interview/SAIC-Analyst-Interview-Questions-EI_IE41130.0,4_KO5,12.htm",
+        "https://www.glassdoor.com/Interview/CACI-International-Interview-Questions-E1201_P2.htm",
+        "https://www.glassdoor.ie/Interview/Guidehouse-Data-Analyst-Interview-Questions-EI_IE2188107.0,10_KO11,23.htm",
+        "https://www.glassdoor.com/Interview/Guidehouse-Analyst-Interview-Questions-EI_IE2188107.0,10_KO11,18.htm",
+        "https://www.glassdoor.com/Interview/Guidehouse-Data-Scientist-Interview-Questions-EI_IE2188107.0,10_KO11,25.htm",
+        "https://www.glassdoor.com/Interview/MITRE-McLean-Interview-Questions-EI_IE3976.0,5_IL.6,12_IC1158535.htm"
+      ]
     }
   ],
   "skip": [

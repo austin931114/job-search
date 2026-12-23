@@ -378,10 +378,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An upstream extract silently returned nothing. The dbt model `fct_orders` built with zero rows, and its `unique` and `not_null` tests on `order_id` passed. Why did the tests pass, and what would have caught it?",
     "o": [
-      "A test passes when it returns no failing rows, and an empty table has none; add a row-count test",
+      "An empty table has no failing rows, so tests pass; add a row count test",
       "dbt skips tests on empty tables; set `store_failures: true` to force them",
       "The tests ran before the model was built; run `dbt test` after `dbt run`",
-      "Generic tests check only the newest batch; rewrite them as singular tests"
+      "Generic tests check the newest batch; rewrite them as singular tests"
     ],
     "a": [
       0

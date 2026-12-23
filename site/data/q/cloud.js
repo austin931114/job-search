@@ -470,9 +470,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "SELECT * FROM analytics.events LIMIT 10;",
     "o": [
       "The table was not cached; run it twice and the second run is free",
-      "LIMIT does not reduce bytes read on a non-clustered table; use table preview, which has no charge",
+      "LIMIT does not reduce the bytes read here; use the free table preview",
       "BigQuery bills by rows returned; LIMIT 10 should have billed almost nothing",
-      "SELECT * always bills double; list all columns by name instead"
+      "SELECT * bills double; list all columns by name instead"
     ],
     "a": [
       1
