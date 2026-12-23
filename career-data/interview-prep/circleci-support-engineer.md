@@ -125,17 +125,19 @@ In order of importance:
 - More important: [Git](../../site/subject.html?id=git) `git`: Git and code hosting sign-in are required.
 - More important: [DNS](../../site/subject.html?id=dns) `dns`: networking basics are required and a gap; builds that fail on name lookups.
 - More important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: certificate problems are a nice to have, and security basics are required.
+- More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this subject explains the CVE and KEV lists and which flaws to fix first.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names iOS code signing, support bundles and identity providers, which are gaps for you.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why support" after engineering work.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that your CV has no support title, and the posted band is below your usual target (report 022).
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it uses CircleCI's price in credits a minute as its example of usage pricing, and customers may ask about credits and plans [inferred from JD]; the posting names no pricing, and there are no reports either way.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the AI-tools round is reported for engineers only ([24]); no reports either way for support, so ask for each round's AI rule in writing.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms; a 2025 Senior Software Engineer screen had an easy one ([18]), and a 2026 prep site says CircleCI asks fewer of them than many companies ([24]).
 
-Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the industry guide added that day):
+Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
 - Supporting a customer's self-hosted install: what a support bundle collects, and how to read it for a CircleCI server install that fails on Kubernetes: no subject; no match for support bundle or self-hosted (`k8s` covers Helm only).
 - iOS builds and code signing: certificates, provisioning profiles, keychains on a CI machine and Fastlane match: no subject; no match for code signing, provisioning profile or Fastlane (`mobile` covers push messages, not signing).
-- CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows and self-hosted runners: no match for orb or runner. CircleCI appears only in the online test guide, a career-move topic and the industry guide added on 2026-12-23, which gives its price in credits a minute (`pipeline` uses GitHub Actions and Jenkins).
-- CVE triage, a nice to have in the posting: read a CVE (a public vulnerability record) and decide whether a customer's build image is affected: no subject teaches it. CVE appears in one glossary term (Amazon Inspector) and in the industry guide added on 2026-12-23 (site/data/interview/industry-sec.js), which explains the CVE and KEV lists and which flaws to fix first, not how to check a build image.
+- CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows and self-hosted runners: no match for orb or runner. CircleCI appears only in the online test guide, a career-move topic and `ind-saas`, which gives its price in credits a minute (`pipeline` uses GitHub Actions and Jenkins).
+- CVE triage, a nice to have in the posting, narrowed on 2026-12-23: `ind-sec` now explains what a CVE (a public vulnerability record) and the KEV list are, and which flaws to fix first. Still missing: deciding whether a customer's build image is affected by a CVE. No subject teaches that; CVE appears elsewhere only in one glossary term, Amazon Inspector.
 
 ## Gaps and how to answer them (Less important)
 
