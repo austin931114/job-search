@@ -35,7 +35,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- What they probe: in one report for another role, the first step was with a Talent Acquisition Specialist and opened with "walk through your background" ([11]) [candidate reports only]. The posting says a pay range may be shared early ([1]), so expect a check that your expectations fit a junior range [inferred from JD].
+- What they probe: in one report for another role, the first step was with a Talent Acquisition Specialist and opened by asking the candidate to walk through their background ([11]) [candidate reports only]. The posting says a pay range may be shared early ([1]), so expect a check that your expectations fit a junior range [inferred from JD].
 - A prep site's Appspace Solutions Consultant guide lists two opening questions: your current role and duties, and what made you apply to Appspace ([18]) [prep-site claim; gated, may be machine-written, and cites no candidate report].
 - Likely questions [inferred from JD]: why move from engineering into pre-sales, and why at junior level; how much travel you can do (the posting states none).
 - Follow-up depth: not reported.
@@ -135,7 +135,7 @@ In order of importance:
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a consultative approach and work with Product and Sales are named.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations and solution design are named; keep Appspace and a customer's systems in step.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: moved up 2026-12-23, because an Appspace loop (dated 2026 by one summary, uncertain) asked who the clients are ([11]); know the customer facts in the "why us" bullet above.
-- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same reported question ([11]); it builds a one-minute answer: who pays whom, one number with its date, one change from 2025 or 2026, and where your work fits.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the reported question on who Appspace's clients are ([11]); it builds a one-minute answer: who pays whom, one number with its date, one change from 2025 or 2026, and where your work fits.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a SaaS environment and RFP answers are named ([1]); it names Appspace among the seat-priced employers that the 2026 seat compression touches, and its deal rules cover the SOC 2 report, data processing agreement and security questions a buyer sends before signing.
 - Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD]; the posting does not name it.
 - Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.

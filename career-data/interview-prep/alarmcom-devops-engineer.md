@@ -149,6 +149,7 @@ In order of importance:
 - Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: the posting asks you to design pipelines, not systems; a 2024 onsite covered higher-level topics ([12]), but no report names an infrastructure design prompt.
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how these loops run elsewhere.
 - Less important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: the posting names Terraform for infrastructure as code and Azure or AWS as clouds, not CloudFormation; no reports either way.
+- Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: for "why us": its practice question written for a DevOps engineer works out that 68% of Alarm.com's Q3 2026 revenue was SaaS and license revenue, so an outage or a bad release reaches many dealers' customers at once. The posting names no security industry topic; no reports either way.
 
 Missing from the site:
 - RKE2, Rancher's Kubernetes that you run yourself, next to AKS: who runs the control plane, upgrades and etcd backups on RKE2. The site covers AKS in its Azure topic but never names RKE2 or Rancher; `worktools` gives only the way to answer about a tool you have not used.

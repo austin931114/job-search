@@ -97,17 +97,18 @@ In order of importance:
 - More important: [DNS](../../site/subject.html?id=dns) `dns`, with its section on DNS at a company that runs DNS (zone transfers, DNSSEC, anycast). That section names Verisign but predates the 2026 KSK rollover ([30]).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: alert response and problem isolation.
 - More important: `pipeline` and `git` (CI/CD, GitOps); `rounds-devops`; `project` and `stories` (the architecture drill, the director).
+- More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Verisign's line for "What do you know about our industry?": a registry paid a fee for each .com and .net name, 182.5 million names in Q3 2026, renewals as the number to watch, and .web (added to the site 2026-12-23).
 - Less important: `net-short`, `tcp`, `tls`, `lb`, `firewalls`, `net-tools` (foundational networking); `docker`; `release`; `design-infra` (rolling a change across a fleet); `iam` and `signin` (least privilege; both lean on AWS and web apps); `aicost` (what the platform's users weigh).
 - Less important: `hw` and `hw-diag` (bare-metal servers, GPU hosts; no reports either way); `pm-risk` (change control, for projects); `explain` (onboarding engineers); `scripts`; `ai-tools`; `ready`; `why-that`; `why`; `recruiter`; `questions`; `hire-pay`; `aws-core` (lowest; a 2017 systems engineer report asked AWS security questions, [24]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for SRE; one light session.
 - Can skip: none with evidence. No report shows a Verisign SRE round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Serving LLMs on your own hardware: GPU nodes and how a pod gets a GPU (device plugins), inference servers, model storage, quotas per team. The site names vLLM only in `aicost`.
-- Change management for platform work: change windows, approvals, a rollback plan, patch cycles ([3]).
-- Bare-metal Kubernetes upkeep: etcd backup and restore, version upgrades, certificate rotation, admission policies such as Kyverno ([3]).
-- Access lifecycle for an internal platform: onboarding, access reviews, offboarding ([1]).
-- Registry and root zone primer: registry versus registrar (the site covers registrars only as where name servers are set), the root zone maintainer, KSK and ZSK, and the 2026 KSK rollover ([14], [15]).
+- Serving LLMs on your own hardware: GPU nodes and how a pod gets a GPU (device plugins), model storage, quotas per team. Inference servers are partly covered: "How a language model works" in `ml` explains prefill, decode, the KV cache, batching and vLLM's settings.
+- Change management for platform work: `it-desk` now covers change windows, approvals and a rollback plan, for IT desk changes ("Tickets, priorities and changes"); patch cycles, and the same steps for a platform, are still missing ([3]).
+- Bare-metal Kubernetes upkeep: `k8s` now has version upgrades ("Drains, upgrades and disruption budgets") and when to restore etcd from a snapshot (a follow-up in "Pods, Deployments and what happens after apply"); certificate rotation and admission policies such as Kyverno are still missing ([3]).
+- Access lifecycle for an internal platform: onboarding, access reviews, offboarding ([1]). The site has only the SaaS version, in the case "Five thousand people, one sign-in" (`design-access`).
+- Registry and root zone primer: registry versus registrar (the site covers registrars only as where name servers are set, and `ind-sec` the registry's fee for each name), the root zone maintainer, KSK and ZSK, and the 2026 KSK rollover ([14], [15]).
 
 ## Gaps and how to answer them (Less important)
 

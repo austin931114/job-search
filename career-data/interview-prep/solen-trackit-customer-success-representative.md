@@ -96,6 +96,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: phone and video support for agencies.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training non-technical users.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: module rollouts and training.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a ready sentence for Solen and other vertical software, and net and gross revenue retention, the numbers a customer success team protects at renewal (added to the site 2026-12-23).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: diagnosing a report before you escalate.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Solen's case study step.
 - More important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the career-history deep dive.
@@ -106,7 +107,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 
 Missing from the site:
 - Transit agency and PTASP basics: Safety Management Systems, safety reporting, FTA drug and alcohol testing records, attendance and discipline, accidents and claims, vehicle inspections. The customers live by these records.
-- Training non-technical staff: planning a session, checking that people can do the task, recording a short how-to video. It is a named duty.
+- Training non-technical staff: planning a session and recording a short how-to video. The onboarding plan in [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement` has one training row (train the trainers, then all users, until they finish their key tasks unaided). It is a named duty.
 - A career-history deep dive: going job by job through goal, result, low point and reason for leaving. It is one of Solen's six steps.
 
 ## Gaps and how to answer them (Less important)

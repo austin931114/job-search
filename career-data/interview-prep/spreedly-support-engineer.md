@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: no report exists for this role; the steps come from Spreedly's older careers text, 2023 to 2025 reports for engineering, account and analyst roles, and the posting.
 **Process in one line:** introductory call, a work sample, an hour with a manager and an engineer, a culture-fit talk or a block of short back-to-back interviews, a final hour with a director, then reference and background checks; about 2 weeks in one 2025 report [candidate reports only].
 **Study first:** [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser)
-**Biggest risk:** payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has almost no payments operations material.
+**Biggest risk:** payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little payments operations material (in `ind-fin` and the `payments` quiz).
 
 ## The 15-minute version (More important)
 
@@ -101,6 +101,7 @@ In order of importance:
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the escalation, the work sample, long investigations.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: helping run incidents and keeping customers informed.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: a Spreedly sentence for "What do you know about our industry?", a drill on a falling approval rate (declines by response code, soft or hard), 3-D Secure in a few words, tokens and PCI scope, and Visa's 1.5 percent fraud and dispute line (added to the site 2026-12-23).
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: its deeper section covers authorization, capture, void, refund and an authorization that expires, in ecommerce terms.
 - Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` (works in test, fails in production), [After the incident](../../site/subject.html?id=postmortem) `postmortem` (retrospectives), [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring` (Datadog).
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (Ruby), [Mobile apps](../../site/subject.html?id=mobile) `mobile` (Android and iOS SDKs), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, `tls`, `signin`, `ai-tools`, `scripts`.
@@ -109,11 +110,11 @@ In order of importance:
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Orchestration and routing: sending a payment to the right gateway, and retrying on a second one ([1]).
-- Tokenization, the vault and PCI scope: a vault keeps card data, and a token stands in for the card, so the merchant's own systems stay out of most PCI scope [inferred from the docs; [9]].
-- 3DS2 and strong customer authentication: the issuer checks the cardholder before authorization, with no step for the buyer (frictionless) or with a challenge.
-- Declines and gateway error mapping: issuer declines, blocked payments and invalid API calls need different responses, and decline codes, network decline codes and API errors are separate lists (as of 2026-12-23; [18]); Spreedly maps gateway errors to its own codes ([9]).
-- Network tokens and account updater: they keep stored cards current ([14]).
+- Orchestration and routing: `ind-fin` says only that an orchestrator routes each payment to the best gateway to lift approval rates, and that soft declines may pass on a retry; how routing rules and a retry on a second gateway work is still missing ([1]).
+- Tokenization, the vault and PCI scope: the `payments` quiz now sets network tokens against vault or gateway tokens and says tokens shrink PCI scope, and `ind-fin` adds the 2025 rules for payment page scripts; a text on how the vault keeps the card and passes it to a gateway is still missing [inferred from the docs; [9]].
+- 3DS2 and strong customer authentication: `ind-fin` defines 3-D Secure only as a check of the online buyer with the card's bank; the frictionless and challenge flows and strong customer authentication are still missing.
+- Declines and gateway error mapping: `ind-fin` now has a falling approval rate drill (split declines by response code, issuer, card type and gateway; soft declines may pass on a retry, hard ones will not). Still missing: issuer declines, blocked payments and invalid API calls need different responses, and decline codes, network decline codes and API errors are separate lists (as of 2026-12-23; [18]); Spreedly maps gateway errors to its own codes ([9]).
+- Network tokens and account updater: the `payments` quiz now explains network tokens (the card network updates them when a card is reissued); account updater is still missing ([14]).
 - Payment SDK debugging in the browser and on mobile (iFrames, hosted fields), and reading a gateway transcript.
 - Ruby on Rails and Sidekiq stack traces, and Sentry errors (Datadog is on the site).
 
