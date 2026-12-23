@@ -7,7 +7,7 @@ Posting counts (my own search of the 170 saved postings in `career-data/jds/` on
 ## 1. How interviewers ask about AI coding tools: the questions, follow-ups, how often, and what a good answer contains
 
 ### Takeaway
-The most asked question by far is some form of "How do you use AI tools in your work?", and its follow-ups all probe one thing: how you check what the AI wrote and whether you can explain and own every line. In rounds that allow AI, at least 7 employers say in writing that they score your checking, reviewing and fixing of AI output, not your prompting.
+The most asked question by far is some form of "How do you use AI tools in your work?", and its follow-ups all probe one thing: how you check what the AI wrote and whether you can explain and own every line. In rounds that allow AI, at least 7 employers score your checking, reviewing and fixing of AI output, not your prompting (4 say so on their own pages; Meta, Shopify and Google are reported by a prep site, a podcast and the press).
 
 ### Cited Findings
 
