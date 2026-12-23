@@ -6,7 +6,7 @@ Research run of 2026-12-23. Roles in scope: data analyst, senior data analyst, t
 
 ### Takeaway
 
-128 reported questions, all dated 2024 to 2026 (undated ones are listed under Gaps and not counted). The bank leans on two prep vendors that publish candidate-sourced questions by company and month (PracHub, and aced.io, which is Exponent under a new name), plus candidate write-ups read directly (aced.io experiences, PracHub interview experiences, one Blind thread), Glassdoor search extracts and one official Capital One page. Capital One is the best documented employer by far, so business and credit card profit cases dominate the counts.
+128 reported questions, all dated 2024 to 2026 except one official Capital One page that is undated but current (other undated ones are listed under Gaps and not counted). The bank leans on two prep vendors that publish candidate-sourced questions by company and month (PracHub, and aced.io, which is Exponent under a new name), plus candidate write-ups read directly (aced.io experiences, PracHub interview experiences, one Blind thread), Glassdoor search extracts and one official Capital One page. Capital One is the best documented employer by far, so business and credit card profit cases dominate the counts.
 
 ### Cited Findings
 
@@ -270,7 +270,7 @@ Data analyst questions stop at definitions, one-level metric questions and case 
 
 ### Gaps
 
-- No question-level report from 2024 to 2026 was found for business intelligence analyst, technology product analyst (Navy Federal), statistical and data specialist (Fairfax), associate data scientist, or data scientist II in client analysis. The role depth above is borrowed from neighbouring titles.
+- No question-level report from 2024 to 2026 was found for business intelligence analyst, technology product analyst (Navy Federal), statistical and data specialist (Fairfax), associate data scientist, or data scientist II in client analysis. The role depth above is borrowed from neighboring titles.
 
 ## Counts and follow-up chains
 
@@ -314,7 +314,7 @@ All counts are computed from the table above (first topic tag only, unless the s
 
 **By source type**: prep vendor, claims asked 85 (PracHub 64, aced.io question pages 21); candidate report read directly 25 (aced.io experiences 11, PracHub interview experiences 11, Blind 3); search extract 17 (Glassdoor); official 1 (Capital One).
 
-**By role as reported**: Data Scientist 63 (of them 11 are Meta Data Scientist, Product Analytics, 2 are Capital One manager or intern); Product Analyst 14 (4 of them Meta Product Experience Analyst, staff); Data Analyst 12; Senior Data Analyst 2; Business Analyst 9; Mathematical Statistician 3; Analyst (Affirm) 1; analyst role unclear 1 (Navy Federal); not stated 23 (aced.io question bank, Fairfax).
+**By role as reported**: Data Scientist 63 (of them 11 are Meta Data Scientist, Product Analytics, 3 are Capital One manager or intern rows); Product Analyst 14 (4 of them Meta Product Experience Analyst, staff); Data Analyst 12; Senior Data Analyst 2; Business Analyst 9; Mathematical Statistician 3; Analyst (Affirm) 1; analyst role unclear 1 (Navy Federal); not stated 23 (aced.io question bank, Fairfax).
 
 **By round**: not stated 79; technical or phone screen 12; onsite final loop 11; Power Day or Capital One case round 6; other case rounds 4; statistics role play 4; government interview or pre-panel exercise 4; technical interview 3; online test or take-home, topic only 2; final round 1; hiring manager 1; interview of unstated type 1.
 

@@ -145,12 +145,12 @@ Not a fix, but worth knowing: `interview/bi-topics-1.js` line 59 (`sql`) names S
 
 Checked and correct, so no change (the claims most likely to be doubted):
 
-- `q/python.js` 521 to 537 `py-14`, `t/python.js` 599 `pandas-nullable-int`, 625 to 626 `pandas-copy-on-write`, `guide/data-ai.js` 38 `dai-py`: pandas 3 Copy-on-Write only, `copy_on_write` option has no effect, `ChainedAssignmentError` warning, `str` dtype uses NaN. All match the pandas 3.0 notes and the 3.1.2 API page.
+- `q/python.js` 528 to 552 `py-14`, `t/python.js` 599 `pandas-nullable-int`, 625 to 626 `pandas-copy-on-write`, `guide/data-ai.js` 38 `dai-py`: pandas 3 Copy-on-Write only, `copy_on_write` option has no effect, `ChainedAssignmentError` warning, `str` dtype uses NaN. All match the pandas 3.0 notes and the 3.1.2 API page.
 - `t/python.js` 656 to 658 `py-gil`: free-threaded build optional since 3.13, officially supported in 3.14, `sys._is_gil_enabled()`. Matches the 3.14 What's New.
 - `q/spark.js` 1106 to 1121 `spk-33`: Glue 5.0 Spark 3.5 to Glue 6.0 Spark 4.1, ANSI on by default since Spark 4.0. Matches.
 - `guide/data-ai.js` 110 `dai-strm`: "checked on 2026-12-23 against Spark 4.3.0, Kafka 4.4 and Flink 2.4.0" (all three are the current releases); share groups "production-ready since Kafka 4.2"; Real-time Mode from Spark 4.1 with exactly-once processing and update mode only; "Since Spark 4.2" Python UDFs use Arrow by default. All match.
 - `t/streaming.js` 911 to 914 `kraft`: Kafka 4.0 KRaft only. Matches.
-- `q/pipelines.js` 87 to 137 `pipe-03`, `pipe-04`, 294 to 306 `pipe-09`; `t/pipelines.js` 121, 154, 186, 393, 457 to 458: Airflow 3 catchup False, `create_cron_data_intervals` False, `execution_date` removed, SLAs removed in 3.0, Deadline Alerts in 3.1 and still experimental, dataset renamed asset. All match the upgrade guide and the 3.4.1 docs.
+- `q/pipelines.js` 87 to 137 `pipe-03`, `pipe-04`, 294 to 306 `pipe-09`; `t/pipelines.js` 121, 154, 186, 393, 457 to 458: Airflow 3 catchup False, `create_cron_data_intervals` False (so a cron string means `CronTriggerTimetable` with a zero-width interval), SLAs removed in 3.0, Deadline Alerts in 3.1 and still experimental, dataset renamed asset. All match the upgrade guide and the 3.4.1 docs.
 - `guide/data-ai.js` 92 `dai-dbt`, `interview/bi-topics-2.js` 82 `dbt`, `t/dbt.js` 786 to 787: dbt v2.0 on 2026-09-14, `pip install dbt` installs v2, `dbt-oss` is the Apache 2.0 runtime, ADBC, no Python runtime. Match the dbt release page and blog.
 - `interview/bi-topics-2.js` 317 `quality`: "dbt 1.12.8" exists (PyPI, 2026-12-02).
 - `interview/db-topics-4.js` 54: "From 9.5 on, plain EXPLAIN prints a tree". Matches the MySQL 9.5.0 notes.
@@ -173,7 +173,7 @@ Correct today but likely to change. Suggested wording: "(as of December 2026)".
 - `site/data/interview/bi-topics-1.js` lines 366 and 397 (`semantic`): "dbt 1.12 format" and "needs dbt 1.12 or later, where simple metrics replaced measures".
 - `site/data/interview/bi-topics-2.js` line 317 (`quality`): "dbt 1.12.8 has only the older one (tested)".
 - `site/data/t/python.js` lines 656 to 658 (`py-gil`): free-threading status. Could add: 3.15 (2026-10-09) adds a stable ABI for free-threaded builds, and the macOS installer includes free threading by default.
-- `site/data/q/python.js` lines 521 to 537 (`py-14`), `site/data/t/python.js` lines 599 and 625 to 626, `site/data/guide/data-ai.js` line 38 (`dai-py`): pandas 3 behavior; current release 3.1.2 (2026-11-30).
+- `site/data/q/python.js` lines 528 to 552 (`py-14`), `site/data/t/python.js` lines 599 and 625 to 626, `site/data/guide/data-ai.js` line 38 (`dai-py`): pandas 3 behavior; current release 3.1.2 (2026-11-30).
 - `site/data/t/pipetools.js` line 80 (`matrix-build`): `[3.12, 3.13, 3.14]` is fine; 3.15 is out (2026-10-09) and 3.10 is end of life (2026-10-01).
 - `site/data/t/sql.js` line 1097 and `site/data/guide/data-ai.js` line 20: "still missing in version 19" (PostgreSQL 19, 2026-11-19).
 - `site/data/q/spark.js` line 1106 (`spk-33`): Glue 6.0 (2026-08-21); Glue 6.1 (Spark 4.1.3, Python 3.14) now exists.

@@ -203,7 +203,7 @@ By employer:
 - Capital One 3 candidate rows, plus 2 rows from a vendor guide about Capital One
 - Optum (health) 2; Meta 2; Palo Alto Networks 2
 - 1 each: Leidos, Booz Allen Hamilton, GEICO, JPMorgan Chase, Wells Fargo, dunnhumby, HelloFresh, Capgemini, CoreWeave, TikTok USDS, Verizon, Veeva Systems, NASA, Walmart, Svitla Systems, Oracle; plus 1 vendor-guide row about Fannie Mae
-- Northern Virginia and DC area employers in the main table: Capital One (McLean), Booz Allen (Washington DC), Leidos (Reston), Verizon (Ashburn), GEICO (Chevy Chase MD): 7 candidate rows. Banks and credit unions: Capital One, JPMorgan Chase, Wells Fargo: 5 candidate rows. Health tech: Optum: 2. Government: NASA 1, plus the contractors Leidos and Booz Allen.
+- Employers based in the Northern Virginia and DC area: Capital One, Booz Allen Hamilton, Leidos, GEICO, plus Verizon (an Ashburn VA interview): 7 candidate rows. Only two of them say the interview was in the area (Capital One McLean, Verizon Ashburn) and one says Washington DC (Booz Allen). Banks and credit unions: Capital One, JPMorgan Chase, Wells Fargo: 5 candidate rows. Health tech: Optum: 2. Government: NASA 1, plus the contractors Leidos and Booz Allen.
 
 By topic tag (a row can carry several tags):
 
@@ -232,7 +232,7 @@ By topic tag (a row can carry several tags):
 | linux-cmd, net-ip-subnet, net-vpn-firewall, linux-proc, linux-logs, config-mgmt | 2 each |
 | cloud-azure, linux-disk, auth, sre-slo, api, net-http, other:disaster-recovery, other:dotnet, other:weakness | 1 each |
 
-Tags with no rows: cloud-gcp, cloud-cost (only in the older table), db-sql, db-trouble, incident, sre-slo beyond the RPO and RTO row, ai. Incident handling turns up only in process descriptions (TikTok USDS panel on incident management; GitLab lists on-call in what it screens for), not as a reported question.
+Tags with no rows: cloud-gcp, cloud-cost (only in the older table), db-sql, db-trouble, incident, ai. Incident handling turns up only in process descriptions (TikTok USDS panel on incident management; GitLab lists on-call in what it screens for), not as a reported question.
 
 ## 5. Depth notes
 
