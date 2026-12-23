@@ -297,3 +297,5 @@ M.C. Dean's iCIMS site was offline on 2026-12-22 (the same iCIMS outage that blo
 - 116 Wildix, Sales Engineer (3.3 after the full read): telecom pre-sales, VoIP and PBX experience required.
 
 Each job has a tracker row (`Applied`, `Evaluated` with a note on what it waits for, or `SKIP`). Running total: 61 + 3 = 64 applications.
+
+Later on 2026-12-22 the owner approved all 5 held M.C. Dean jobs, which goes over the new cap of 2 applications per employer in 30 days. iCIMS (M.C. Dean and PenFed) still did not resolve at that time.
