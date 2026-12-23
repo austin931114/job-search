@@ -2,6 +2,8 @@
 
 Checked on 2026-12-22, for entry and mid level roles in Northern Virginia and remote US.
 
+**Update 2026-12-23.** The tags below are for support jobs in general. On the site, the support role is aimed first at the AWS Support Engineer II job, so five topics there are now More important: TLS and certificates, and DNS (7 and 12 of the 20 AWS support interview reports counted in research note 25 name them), OpenID Connect and JWTs, and SAML and single sign-on (the Support Engineer II posting prefers knowledge of authentication, authorization and single sign-on), and rate limits, retries and idempotency (you can't troubleshoot an API without it). Six practice questions under them were raised too. The fix for case S29 now separates the usage tier's cap from a limit the customer set. The details are in `research_notes/Support infra prep verification/web-api.md`.
+
 ## The short version
 
 - **Troubleshooting is the skill, and the web is the subject.** 45 of the 47 employers with US support openings I counted ask for troubleshooting. Where an employer describes the interview, you talk through a realistic case or fix something live ([PostHog][posthog], [GitLab][gitlab-int]).
@@ -1010,7 +1012,7 @@ def delay(attempt, retry_after=None, base=0.5, cap=30):
 
 - **Retry storms.** Five layers that each try three times can multiply the load on a database 243 times ([AWS Builders' Library][builders]). Retry in one layer only.
 - **Retry-After** can be a number of seconds or a date ([RFC 9110][rfc9110]). Handle both.
-- **Not every 429 clears by waiting.** On the Claude API, reaching a monthly spend cap returns 429 with no retry-after header and keeps failing until access resumes ([Claude API][claude-errors]). On Stripe, a 429 without the Stripe-Rate-Limited-Reason header isn't a rate limit at all. It may be a lock on one object ([Stripe][stripe-rate]).
+- **Not every 429 clears by waiting.** On the Claude API, reaching a monthly spend cap returns 429 with no retry-after header and keeps failing until access resumes ([Claude API][claude-errors]). A lower spend limit that the customer set themselves gives a 400 instead ([Claude API][claude-limits]). On Stripe, a 429 without the Stripe-Rate-Limited-Reason header isn't a rate limit at all. It may be a lock on one object ([Stripe][stripe-rate]).
 - **SDKs already retry.** Anthropic's SDK retries a failed request twice by default. It obeys retry-after, and otherwise waits 0.5 to 8 seconds ([Claude API][claude-errors]). Your own loop around it multiplies the tries.
 - **Same key, different data.** Stripe compares the parameters and returns an error ([Stripe][stripe-idem]).
 - **Standards in progress.** An IETF draft for an Idempotency-Key header suggests 400 when the key is missing, 409 while the first request is still running, and 422 for reuse with a different body ([draft][idem-draft]). Standard rate limit headers are also still a draft ([draft][rl-draft]).
@@ -1757,7 +1759,7 @@ Practise each one the same way. Read the title, say your answer out loud, name t
 
 - *Say:* "That isn't a speed limit, because waiting doesn't help. It may be a spending cap."
 - *Prove it:* there is no retry-after header, and the error code is `enforced_spend_limit_reached` ([Claude API][claude-limits]).
-- *Fix:* raise the cap or wait for access to resume. Stop the retries, and alert on spend before the cap.
+- *Fix:* ask for a higher usage tier, or wait until access resumes on the first day of the next month (00:00 UTC). A lower spend limit that the customer set themselves gives a 400 instead, and they can raise it at once ([Claude API][claude-limits]). Stop the retries, and alert on spend before the cap.
 
 **S30. A Google integration works for a week after each login, then fails with invalid_grant.** Less important. Vendor docs.
 
