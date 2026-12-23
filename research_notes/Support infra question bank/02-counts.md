@@ -118,3 +118,5 @@ rank | topic | rows | role groups | before C/S/M | after C/S/M | rows not Covere
 23 | Prioritizing, escalating, many tickets | 13 | TSE 6, IT 4, TAM 3 | 7/4/2 | 13/0/0 | 
 24 | Explaining to a non-technical person | 10 | IT 4, TAM 3, TSE 2, SRE 1 | 6/4/0 | 10/0/0 | 
 ```
+
+Added by the review, 2026-12-23: the tag sets behind four topics whose names don't say them, found by recounting until all 24 rows matched. Topic 3 = linux-cmd, linux-perf, linux-disk, linux-logs. Topic 11 = win-ad, win-os, m365, hw-pc, it-remote, itil-ticket, it-security. Topic 12 = net-dns, net-tcp, net-osi, net-url (net-http is in none of the 15 most asked topics). Topic 15 = net-tools, net-lb. The "after" columns are the counts of the fill; the review changed some rows later the same day (research/44, section 11).

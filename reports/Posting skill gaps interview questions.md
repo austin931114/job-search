@@ -63,8 +63,8 @@ Interview evidence for agent frameworks is thin. The one full candidate loop tha
 | Question | Usual follow-ups | Sources found | Strength | Tag |
 |---|---|---|---|---|
 | What is your experience with agents or LangGraph? Tell me about an agent you built. | Why an agent and not a fixed workflow? | 1 candidate loop, 3 prep banks | Weak to moderate | More important |
-| How do you debug an AI application in production? How do you trace an agent? | Which step failed, and how did you see it? | 1 candidate loop (2 rounds) | Weak | More important |
-| How do you test or evaluate an agent? | Offline versus online evaluation; LLM as judge | 1 candidate loop; 2 saved postings ask for evaluations | Weak | More important |
+| How do you debug an AI application in production? How do you trace an agent? | Which step failed, and how did you see it? | 1 candidate loop (2 rounds) | Weak | Less important; More important when the posting names an agent framework or asks for agent evaluation, as Twilio's does |
+| How do you test or evaluate an agent? | Offline versus online evaluation; LLM as judge | 1 candidate loop; 2 saved postings ask for evaluations | Weak | Less important as framework study; the general question, how you know an AI feature works, is More important in the AI engineer topic "Evals: how do you know it works?" |
 | How do you handle state and memory, short-term versus long-term? | Checkpointer versus store | 3 prep sites ([dev-atlas](https://atypicalesper.github.io/dev-atlas/ai/04-langchain-and-langgraph/02-interview-questions); [GoPenAI](https://blog.gopenai.com/ai-agents-agentic-ai-cheat-sheet-for-interviews-production-part-8-fd64f14d5545); Interview Coder) | Weak | Less important, but a likely follow-up |
 | How does tool calling work? What if the agent calls the wrong tool or loops? | Step limits | 2 prep sites | Weak | Less important (it sits inside the first two questions) |
 | Why LangChain, or not? When would you not use a framework? | none | prep sites | Weak | Less important |
@@ -83,7 +83,7 @@ Code review appears in two forms. The more common one is behavioral: **"Tell me 
 |---|---|---|---|---|
 | Tell me about a disagreement in code review; how do you handle disagreements about code or design? | What did you do? What did you learn? | 5 | Moderate | More important |
 | Tell me about critical feedback you got in a code review | What habit did you change? | same 5 | Moderate | More important |
-| How do you review a pull request? (spoken) | What do you check first? | prep vendor round guides ([Educative](https://www.educative.io/code-review); [igotanoffer](https://igotanoffer.com/en/advice/google-code-review-interview)) | Weak | More important |
+| How do you review a pull request? (spoken) | What do you check first? | prep vendor round guides ([Educative](https://www.educative.io/code-review); [igotanoffer](https://igotanoffer.com/en/advice/google-code-review-interview)) | Weak | Less important; More important when the posting names code review (17 saved postings) |
 | How do you review code an AI assistant wrote? | How do you know it is correct? | Canva, Meta and Google pilots | Moderate | More important for AI and forward deployed roles |
 | Review or fix this code live | Rank the issues; name the edge cases you would test | 1 article covering 4 employers; 2 vendor pages | Moderate | Less important at the owner's levels; reported mostly for manager and senior loops |
 | Review tool settings, team review metrics | none | 0 | None | Can skip (tool trivia) |
@@ -276,7 +276,7 @@ Documentation is named in **82 of the 170 saved postings**, but interviews rarel
 |---|---|---|---|---|
 | Written exercise: reply to customer tickets or scenarios, or a written technical take-home | Explain your reasoning; what would you escalate? | 6, 3 of them seen only in search summaries | Moderate to strong | More important for support engineer roles; Less important for CSM, TAM and solutions |
 | How would you build a knowledge base from scratch and keep it current? (The sample answers turn resolved tickets into articles.) | How do you measure whether it works? | 2 interview sources ([startup.jobs senior support engineer](https://startup.jobs/interview-questions/senior-technical-support-engineer); [startup.jobs support engineer](https://startup.jobs/interview-questions/technical-support-engineer)), plus a 2024 list for hiring managers ([Adaface](https://www.adaface.com/blog/technical-support-interview-questions/); it replaces a Jobya page that no longer loads) and GitLab's job description | Weak | More important as follow-ups for support and forward deployed roles |
-| How do you write effective runbooks for recurring issues and keep them current? | none | 1 interview source ([startup.jobs senior support engineer](https://startup.jobs/interview-questions/senior-technical-support-engineer)); practice guides | Weak | More important for support and forward deployed roles; Less important for CSM and TAM |
+| How do you write effective runbooks for recurring issues and keep them current? | none | 1 interview source ([startup.jobs senior support engineer](https://startup.jobs/interview-questions/senior-technical-support-engineer)); practice guides | Weak | Less important; More important for a support or DevOps job whose posting names runbooks (32 saved postings name them) |
 | How do you keep docs current? | none | 1 interview source | Weak | Less important on its own |
 | Style guide rules | none | Google and Microsoft guides | Weak | Can skip as memorization; use four or five rules |
 

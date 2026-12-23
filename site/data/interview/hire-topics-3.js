@@ -116,7 +116,7 @@
       more: [
         "**The level drives pay more than the title word.** Capital One's associate project manager in McLean posts $81,700 to $93,300, below the metro 25th percentile for project managers, while Amazon's program manager II posts $127,100 to $171,900. [[c1_apm amz_tpm]]",
         "**One range for several cities, or one range per city.** Amazon lists Dallas, Herndon and Seattle at the same range for support engineers, while Capital One prices McLean about 10% above Richmond, Plano and Chicago for the same data engineer level. [[amz_se2 c1_de4]]",
-        "**County government jobs.** Fairfax County's FY 2027 pay plan puts IT Technician II at $66,784 to $116,873 and Business Analyst II at $76,984 to $134,722, but new hires are normally offered between the minimum and the midpoint ($91,828 and $105,853). [[fairfax_plan fairfax_faq]]",
+        "**County government jobs.** Fairfax County's FY 2027 pay plan puts IT Technician II at $66,784 to $116,873 and Business Analyst II at $76,984 to $134,722. New hires normally start at the minimum, can be offered up to the midpoint ($91,828 and $105,853), and need extra approvals above it. [[fairfax_plan fairfax_faq]]",
         "**Hourly to yearly.** An hourly rate times 2,080 hours is a full year with no unpaid time: $30.91 to $54.18 an hour is about $64,300 to $112,700 a year, before overtime or shift pay."
       ],
       breaks: [

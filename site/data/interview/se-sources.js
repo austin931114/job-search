@@ -365,7 +365,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb5_keshav: { g: HOW, t: "S. Keshav: How to Read a Paper, in three passes (University of Waterloo, 2007)", u: "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" },
       qb5_glossary: { g: HOW, t: "Google machine learning glossary: baseline and ablation", u: "https://developers.google.com/machine-learning/glossary" },
       qb5_skl_leak: { g: HOW, t: "scikit-learn: common pitfalls, with data leakage", u: "https://scikit-learn.org/stable/common_pitfalls.html" },
-      qb5_mis_react: { g: CAND, t: "Mistral AI applied AI engineer, full stack: a chat website in React, and React state (Taro, June 2026)", u: "https://www.jointaro.com/interviews/companies/mistral-ai/experiences/applied-ai-engineer-june-16-2026-no-offer-neutral-ba1ef9a3/" },
-      qb5_mis_react2: { g: CAND, t: "Mistral AI applied AI engineer, full stack: a chat website in React, and React state (Taro, August 2026)", u: "https://www.jointaro.com/interviews/companies/mistral-ai/experiences/applied-ai-engineer-august-25-2026-no-offer-neutral-d6d49db6/" }
+      qb5_mis_react: { g: CAND, t: "Mistral AI applied AI engineer: a React front-end app as the first round, advice to practice simple chat apps without AI, and whether setState is sync or async (Taro, June 2026)", u: "https://www.jointaro.com/interviews/companies/mistral-ai/experiences/applied-ai-engineer-june-16-2026-no-offer-neutral-ba1ef9a3/" },
+      qb5_mis_react2: { g: CAND, t: "Mistral AI applied AI engineer, full stack: a React session to build a chat website from scratch (Taro, August 2026)", u: "https://www.jointaro.com/interviews/companies/mistral-ai/experiences/applied-ai-engineer-august-25-2026-no-offer-neutral-d6d49db6/" }
     } };
 })();
