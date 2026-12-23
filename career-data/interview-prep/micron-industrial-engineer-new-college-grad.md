@@ -47,7 +47,7 @@ Typical: an online assessment, then 2 interviews (managers, then a director, in 
 ### Manager round (More important)
 - Reported: introduce yourself, a project related to the role, and the project you are most proud of (Manassas planning engineer; as of 2025-04; [17]); analytical skills, lean principles and putting process improvements in place (IE; as of 2025; [14]); working under high pressure, a conflict between departments, the biggest challenge in your current job (IE HR screen, a 2015 report that may be dated; [15]) [candidate reports only, 3 of 14].
 - Taiwan: an IE video interview included a question on econometrics (as of 2026-05; [24]); another Micron Taiwan IE online interview ended in an offer, content hidden (as of 2025-09; [23]) [candidate reports only, 2 of 14].
-- Follow-up depth: one level. "Describe the project" led to "your part and the result" ([17]); a lean question went from a definition to a comparison ([16]).
+- Follow-up depth: one level. The project question led to a question on your part and the result ([17]); a lean question went from a definition to a comparison ([16]).
 - A strong answer:
   - One project told with numbers: what was slow, what you measured, what you changed, how much it improved.
   - Lean in plain words: waste, flow, a pull signal, standard work, and when you would not use it.

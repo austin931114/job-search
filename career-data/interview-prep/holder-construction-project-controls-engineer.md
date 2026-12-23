@@ -5,7 +5,7 @@
 **Report:** [016](../reports/016-holder-construction-2026-12-16.md)
 **Tracker:** #16, score 3.4/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 9 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 6 employer pages, 9 news and other (9 candidate reports in all, 2 of them from 2025 or 2026)
+**Sources:** 9 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 7 employer pages, 9 news and other (9 candidate reports in all, 2 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Holder publishes no interview steps; no report exists for this title; 9 Glassdoor reports for other Holder jobs (2 from 2025 or 2026, 1 for project controls), read only as search summaries; the posting and three sister postings are detailed; one Mandarin search found no post.
 
@@ -115,8 +115,8 @@ Missing from the site: Holder's change document names (COR, SCO, PCCO) and how t
 - Subcontractor change review (missing): "I have not reviewed construction changes. My method is the same as for any claim on cost: check it against the contract, check every quantity and rate, ask for backup, log it, and answer in writing."
 - MEP manifest billing (partial): ask what the manifest tracks; then bridge with the Great Expectations checks that cut validation time 50% and the lost-rows fix.
 - Subcontractor communication (partial): use [Community] Guiding the Aden/Hive open-source project; do not invent a vendor dispute.
-- Why construction: data center construction in Northern Virginia uses the same skills you have, numbers checked to the source, and it is growing (as of 2026-12-23; [12]).
-- Where you work after this project: Holder staffs projects one by one; your form answer on relocation is in the tracker note, and Holder lists project controls jobs in Manassas, Bristow and Culpeper (as of 2026-12-23; [1] [3]).
+- Why construction: data center construction in Northern Virginia uses the skill you already have, numbers checked to the source, and contractor revenue grew 11.8% in 2025 on data centers (as of 2026; [12]).
+- Where you work after this project: Holder staffs projects one by one; your form answer on relocation is in the tracker note, and Holder's board lists project controls jobs in Manassas, Bristow, Culpeper and Richmond (as of 2026-12-23; [1] [3] [4] [18]).
 - Posting age (Proceed with Caution): ask the recruiter if the seat is open, and name the Bristow Cost Engineer job as an alternative ([3]).
 
 ## Sources (Can skip)
@@ -138,3 +138,4 @@ Missing from the site: Holder's change document names (COR, SCO, PCCO) and how t
 15. Procore, "Create a potential change order for a prime contract", https://support.procore.com/products/online/user-guide/project-level/prime-contracts/tutorials/create-a-potential-change-order-for-a-prime-contract, no date, read 2026-12-23 as a search summary. other
 16. Apple App Store, "HELIXproject" (Holder Construction Group, LLC), https://apps.apple.com/us/app/-/id690149934, 2019, read 2026-12-23 as a search summary. other
 17. Industrial Info Resources, "Virginia leads US for data centers under construction", https://www.industrialinfo.com/news/article/virginia-leads-us-for-data-centers-under-construction--325221, 2023-11, read 2026-12-23 as a search summary. news
+18. Holder Construction (Greenhouse), public job board API, 294 jobs, https://boards-api.greenhouse.io/v1/boards/holderconstruction/jobs, read 2026-12-23. employer page

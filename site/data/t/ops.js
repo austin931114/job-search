@@ -68,7 +68,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "resource groups"
     ],
     "short": "A container for related resources that share the same life cycle.",
-    "more": "Each resource exists in only one resource group, and you can move it to another group. Resources can be in different regions than their group, and the group location is where its metadata is stored. Deleting a resource group deletes every resource in it. Tags on a resource group are not inherited by its resources.",
+    "more": "Each resource exists in only one resource group, and you can move it to another group. A few resource types live at subscription, management group or tenant scope instead. Resources can be in different regions than their group, and the group location is where its metadata is stored. Deleting a resource group deletes every resource in it. Tags on a resource group are not inherited by its resources.",
     "ex": "rg-ingest-prod holds the storage account, the Data Factory, and the Key Vault for one pipeline, so they deploy and delete together.",
     "vs": "Tags group resources logically across resource groups; a resource group is a hard container with one owner per resource.",
     "test": "Two traps: deleting the group deletes everything in it, and resources do not inherit the group's tags.",
@@ -219,7 +219,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "key vault"
     ],
     "short": "A managed store for secrets, encryption keys, and TLS certificates.",
-    "more": "Callers authenticate with Microsoft Entra ID. Authorization uses Azure RBAC or Key Vault access policies; RBAC covers both managing vaults and reading their data, while access policies cover only data. You can send vault logs to Azure Monitor logs, a storage account, or an event hub.",
+    "more": "Callers authenticate with Microsoft Entra ID. Authorization uses Azure RBAC or Key Vault access policies; RBAC covers both managing vaults and reading their data, while access policies cover only data. Microsoft calls access policies legacy and recommends Azure RBAC, which is the default for new vaults since Key Vault API version 2026-02-01 (checked 2026-12-23). You can send vault logs to Azure Monitor logs, a storage account, or an event hub.",
     "ex": "A database connection string lives in Key Vault, and the app reads it by URI with its managed identity instead of keeping it in code.",
     "vs": "A managed identity removes the need for a secret; Key Vault stores the secrets you still need, such as a third-party API key.",
     "test": "Explain the pairing: managed identity to reach Key Vault, Key Vault for secrets that cannot be replaced by Entra authentication.",

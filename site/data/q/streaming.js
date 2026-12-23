@@ -323,7 +323,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "Available-now processes all data available at start, possibly in several micro-batches, then stops. Run on a schedule with the same checkpoint, each run resumes from the last committed offsets, so you pay for compute only while it runs. This is the batch-or-streaming trade: when the latency need is an hour, always-on streaming buys freshness nobody uses.",
     "w": [
-      "Continuous processing targets millisecond latency, runs all the time, and gives at-least-once guarantees.",
+      "Continuous processing targets millisecond latency, runs all the time, and gives at-least-once guarantees. It is experimental, and the Spark docs now call it legacy (checked 2026-12-23).",
       "The query still runs and holds the cluster between hourly batches.",
       "",
       "The one-time trigger is deprecated, and a new checkpoint loses the stored offsets and state."
@@ -394,7 +394,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Kafka assigns each partition to exactly one consumer in a group, so a group can use at most as many consumers as there are partitions. Rising lag with a flat input rate points at slower processing. Fix the processing cost, or add partitions and then consumers.",
+    "e": "Kafka assigns each partition to exactly one consumer in a consumer group, so a group can use at most as many consumers as there are partitions. (Share groups, production-ready since Kafka 4.2, can give one partition to several consumers, but this is a classic consumer group.) Rising lag with a flat input rate points at slower processing. Fix the processing cost, or add partitions and then consumers.",
     "w": [
       "`auto.offset.reset` applies only when the group has no committed offset, and this group has one.",
       "The client metric `records-lag-max` is based on the current position, not the committed offset.",

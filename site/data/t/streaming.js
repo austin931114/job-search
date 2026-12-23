@@ -467,7 +467,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "continuous processing"
     ],
     "short": "Sets when Structured Streaming starts the next micro-batch.",
-    "more": "With no trigger, the next micro-batch starts as soon as the previous one ends. A fixed interval starts batches on a schedule. Available-now processes all data available at start, possibly in several batches, then stops. The one-time trigger is deprecated. Continuous mode is experimental, with latency as low as 1 ms and at-least-once guarantees.",
+    "more": "With no trigger, the next micro-batch starts as soon as the previous one ends. A fixed interval starts batches on a schedule. Available-now processes all data available at start, possibly in several batches, then stops. The one-time trigger is deprecated. Continuous mode is experimental and now legacy, with latency of about 1 ms and at-least-once guarantees. Since Spark 4.1, Real-time mode gives millisecond latency with exactly-once processing for a subset of queries, and the docs recommend it over Continuous (checked 2026-12-23).",
     "ex": "`.trigger(availableNow=True)` run hourly from a scheduler.",
     "vs": "Available-now and one-time both stop when done; Available-now splits the work into multiple batches and advances the watermark per batch.",
     "test": "Pick Available-now on a schedule when hourly results are enough and always-on cost is wasted.",
