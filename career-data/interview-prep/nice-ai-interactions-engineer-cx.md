@@ -100,11 +100,15 @@ In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: customer and partner onboarding is named.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: you consult for customers and partners who are not engineers.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: one agent told end to end.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a reported NiCE leader call asked why NiCE and your view of AI's future; NICE is in its customer experience row.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: dialog scripts and prompts are written work.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a workshop run with the panel as the customer.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: delivery projects often start small.
 - Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: precision and recall help when you tune intents.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: back-end calls and model choice.
+- Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: when an LLM is the wrong tool, for the "when would you use an LLM instead" follow-up, and how to rank a customer's use cases.
+- Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: older NiCE engineering reports had an aptitude or numeracy test.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no conversation designer title (report 065).
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

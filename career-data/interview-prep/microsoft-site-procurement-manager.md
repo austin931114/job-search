@@ -107,7 +107,7 @@ In order of importance:
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why you are moving into procurement, a likely screening topic.
 - Can skip: none. No source shows a round that leaves one of these out.
 
-Missing from the site:
+Missing from the site: none found now.
 - Now on the site: owner-furnished against contractor-furnished equipment (OFCI and CFCI: who buys what, why the owner buys long-lead gear, and how a buyer tracks the confirmed ship date) in [Vendors, contracts and buying](../../site/subject.html?id=vendors).
 
 ## Gaps and how to answer them (Less important)

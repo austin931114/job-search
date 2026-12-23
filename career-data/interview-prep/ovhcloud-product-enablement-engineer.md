@@ -102,6 +102,8 @@ In order of importance:
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Managed Kubernetes is one of the products to teach (report 028).
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: 4 of 12 similar jobs had an AI or low-code build.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: adoption and win-rate metrics.
+- Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: OVHcloud US is in its table: public cloud grew 18.9% in fiscal 2026, and prices rose with memory and storage costs; for "why OVHcloud".
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "why enablement after engineering" is a likely first question.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
 Missing from the site: how to design and measure a training program (learning goals, quizzes and certification, completion and win-rate tracking); battle cards (no site page mentions them); OVHcloud's own products (bare metal, hosted private cloud on VMware, public cloud); making short product videos.

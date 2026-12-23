@@ -124,12 +124,15 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: from C-level to front-line staff.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Walk me through your project](../../site/subject.html?id=project) `project`.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: NTR-X, Teams recording and the rules are new to you.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a reported NICE call asked why NICE and your view of the future of AI; NICE is in its customer experience row, and it covers what a buyer asks before signing.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a demo panel may play the buyer.
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: links to enterprise archives and surveillance platforms.
 - Less important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: a recorder must not lose calls.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: RFP answers, seen from the buyer's side.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Azure operations](../../site/subject.html?id=azure) `azure` and [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: cloud knowledge is a plus in the posting.
+- Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: older NICE engineering reports had aptitude or numeracy tests; none reported for presales.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: a 2025 Actimize loop ended with no reply after its fifth interview; follow up politely if a step goes quiet.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

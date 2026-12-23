@@ -107,12 +107,16 @@ In order of importance:
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: interoperability problems, named in the posting.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Copilot and Claude Code, named in the posting.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: AWS and Agile ceremonies, named in the posting.
+- More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: the job maps and loads CMS claims files, and health care data is a plus in the posting; HIPAA, the 837 and 835 claim files, HL7 and FHIR.
+- More important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the posting says certain roles may require US citizenship and a federal background investigation; settle it at the first call.
 - Less important: [Git](../../site/subject.html?id=git) `git` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: code reviews.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: ETL work; no reports either way.
 - Less important: [Docker](../../site/subject.html?id=docker) `docker`: fault cases reported for other Oddball roles.
+- Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: Oddball is in its table; where federal money comes from, and what a continuing resolution or a shutdown does to the work.
+- Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: a parallel run compares old and new outputs, for proving the new claims flow matches the legacy one.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: Medicare claims data and the CWF (Part A and B claims, the checks run before payment); COBOL and mainframe data files and how their records map into modern formats; health care data standards such as HL7 and FHIR (listed as missing in the repo's earlier note); federal background investigations and public trust levels (what each means and what to ask).
+Missing from the site: Medicare claims data and the CWF (Part A and B claims, the checks run before payment); COBOL and mainframe data files and how their records map into modern formats; what each federal background investigation and public trust level means. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in [Healthcare data and privacy rules](../../site/subject.html?id=health); which kinds of federal work really require citizenship, and how to ask early, in [Work authorization and citizenship](../../site/subject.html?id=hire-auth).
 
 ## Gaps and how to answer them (Less important)
 
