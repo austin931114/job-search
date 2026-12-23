@@ -14,7 +14,7 @@
 - The posting stopped taking applications when it ended on 2026-12-23 (as of 2026-12-18; [4]); your application from 2026-12-18 is already in.
 - What decides it: a recruiter screen, then interviews with the hiring manager and team, often a panel of three or four mixing technical and behavioral questions (as of 2026-12-23; [1] [2]; 2025 reports in [11]) [candidate reports only, 3 of 5].
 - Practice this, out loud: "After an AKS upgrade, some pods are Pending and users get 502 errors through the ingress." Give your checks in order (events, node status, resource requests, ingress logs, DNS), what each result would mean, and how you would roll back.
-- Biggest gaps (report 040): cluster administration depth, scale numbers, Kubernetes networking and storage, RBAC, Azure DevOps, Bicep, Prometheus and Grafana. Honest answer: name the clusters you ran and at what size, only as they were, then show you know the AKS way of doing each task.
+- Biggest gaps (report 040; [10]): cluster administration depth, scale numbers, Kubernetes networking and storage, RBAC, Azure DevOps, Bicep, Prometheus and Grafana. Honest answer: name the clusters you ran and at what size, only as they were, then show you know the AKS way of doing each task.
 - Rule for every round: Navy Federal asks candidates to avoid AI tools or other outside help during interviews (as of 2026-12-23; [1]).
 - "Why us": the platform runs "large-scale, business-critical applications" for more than 15 million members (as of 2026-12; [4]; as of 2026-05; [5]), and Navy Federal ranked No. 4 among large employers on Computerworld's 2026 Best Places to Work in IT (as of 2026-01; [6]).
 
