@@ -282,3 +282,15 @@ The 41 rows scored Shallow or Missing above, scored again with the same rules ag
 | PD-43 | Covered | `se#t-sfdc` (table row, next "Platform Events or Change Data Capture?", deep) | |
 | PD-46 | Covered | `se#t-partner` (more with the Life Story outline, next "Tell me about a turning point in your career.") | The site calls it a talk, from the posting and Shopify's 2022 blog, and gives the outline for a written version too; PD-46 says written. Worth checking against the posting |
 | PD-47 | Covered | `se#t-partner` (more and next "How did you get good at what you do?"), `se#t-assessment` (Shopify row) | |
+
+## After the second fixes (2026-12-23)
+
+PD-10, PD-11, PD-38 and PD-39 scored again after the second fix round, with the same rules, and SE-42 checked again. The items were opened in `site/data` at 20:40 to 20:41 UTC; the three files that hold them (`guide/solutions-rounds.js`, `guide/solutions.js`, `interview/se-topics-2.js`) did not change after those reads. The file now stands at 119 Covered, 0 Shallow and 1 Missing (weighted 114.5, 0 and 1 of 115.5).
+
+| ID | Score | Site items now | Note |
+|---|---|---|---|
+| PD-10 | Covered | `sol-code` (new part "Train and check a model": scikit-learn code with a stratified split, a baseline, a scaler and logistic regression in one pipeline, a confusion matrix, a tuned threshold, a version split by time, the same checks in plain Python, a practice question, two Check yourself questions), `se#t-delivery`, `design#t-mlsystem` deep | No model written from scratch, such as k-means. The site says that its scikit-learn code has not been run yet |
+| PD-11 | Covered | `sol-dsml` (new card "Model families and feature basics, for a data science round": 9 model families with when to use each and one trap, 6 feature steps, two Check yourself questions), `design#t-mlsystem`, `sol-code` ("Train and check a model"), `sup-ml` | |
+| PD-38 | Covered | `se#t-sfdc` (new rows "Flow" and "Lightning Web Components", next "How does a Lightning web component get its data, and save it?", "And when the component calls Apex?" and "Flow or an Apex trigger?", a break on two entry points for one object) | |
+| PD-39 | Covered | `se#t-sfdc` (new row "Profiles and permission sets", more "Two layers of access", a break on fields hidden only on the page layout, next "A user can open the record, but one field is missing. Why?" and the Apex component that shows a field it should not; the sharing model and async Apex rows) | |
+| SE-42 | Missing | none | Still no wireless standards anywhere on the site; the editors did not target it |

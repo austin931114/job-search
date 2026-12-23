@@ -157,7 +157,7 @@ In order of importance:
 Missing from the site:
 - Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels ([5]); the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.
 - Using Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs to keep customers with overlapping addresses apart. `linux-net` covers listening ports and firewall rules, and the site defines a network namespace only as a glossary term (the wall around a container's network).
-- Writing or running a Kubernetes controller, and Crossplane compositions and XRDs with their reconcile loops: the base of Stratus. The `k8s` page defines an operator (a controller loop for a resource type you add) only as a glossary term, and no page mentions Crossplane.
+- Writing or running a Kubernetes controller, and Crossplane compositions and XRDs with their reconcile loops: the base of Stratus. The `k8s` page defines an operator (a controller loop for a resource type you add) and has a follow-up on how an operator differs from a controller, but nothing shows how to write one, and no page mentions Crossplane.
 
 ## Gaps and how to answer them (Less important)
 

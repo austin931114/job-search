@@ -146,7 +146,7 @@ In order of importance:
 Missing from the site:
 - Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it, the site mentions model artifacts and checkpoints only in passing, and `ind-dc` covers who pays whom among clouds and neoclouds, not the pipeline.
 - A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark.
-- S3-compatible storage from another provider (pointing an SDK at a non-AWS endpoint, egress pricing, what differs from AWS S3): B2 is sold as S3-compatible with free egress, and no subject covers it.
+- S3-compatible storage from another provider (pointing an SDK at a non-AWS endpoint, egress pricing, what differs from AWS S3): B2 is sold as S3-compatible with free egress. `ind-dc` now prices a B2 bill, with downloads free up to three times the data stored, but no subject shows how to point an SDK at a non-AWS endpoint, compares B2's egress with Amazon S3's, or says what differs from S3.
 
 ## Gaps and how to answer them (Less important)
 

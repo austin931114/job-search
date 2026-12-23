@@ -153,7 +153,7 @@ In order of importance:
 
 Missing from the site:
 - RKE2, Rancher's Kubernetes that you run yourself, next to AKS: who runs the control plane, upgrades and etcd backups on RKE2. The site covers AKS in its Azure topic but never names RKE2 or Rancher; `worktools` gives only the way to answer about a tool you have not used.
-- Atlassian Bamboo: build plans, stages and deployment projects. The posting lists it next to Jenkins and GitHub Actions; the site covers only those two, and `worktools` does not cover build tools.
+- Atlassian Bamboo: build plans, stages and deployment projects. The posting lists it next to Jenkins and GitHub Actions; `pipeline` teaches those two and its terms cover GitLab CI, but no page covers Bamboo, and `worktools` does not cover build tools.
 - .NET builds on Windows build agents (dotnet build or MSBuild, NuGet packages), if their builds are .NET, as the C#, PowerShell and Windows Server lines suggest [inferred from JD]. The site's Windows topic covers PowerShell commands and service checks, not builds.
 - Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops ([22]) [candidate reports only]; the Tooling Team works with Quality Engineering ([1]). `pipeline` covers the test stages of a pipeline, and no page covers test design for a product.
 
