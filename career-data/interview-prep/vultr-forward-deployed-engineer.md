@@ -36,7 +36,7 @@ Vultr prints no interview steps on its careers page or in the posting (read 2026
 | - | Online test | Linux skills tests in two 2021 loops (older); none reported since | None | Linux commands | [11] [candidate reports only] |
 | 5 | Background check | Only after an accepted offer | None | Not a test | [1] [2] employer pages |
 
-Typical: 14 to 21 days in 2026 reports, and Glassdoor's average is 15 days; in 2023 recruiters missed scheduled screens, which two candidates called unprofessional (older) [candidate reports only] (read in full 2026-12-23; [11]). The team is new: the manager posting says "You will hire most of this team" (as of 2026-12-22; [2]), so the loop may move fast.
+Typical: 14 to 21 days in 2026 reports, and Glassdoor's average is 15 days; in 2023 three candidates said a recruiter missed their scheduled screen (older) [candidate reports only] (read in full 2026-12-23; [11]). The team is new: the manager posting says "You will hire most of this team" (as of 2026-12-22; [2]), so the loop may move fast.
 
 ## What each round tests, and how to prepare (More important)
 

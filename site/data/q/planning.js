@@ -577,6 +577,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A supplier failure has put the program 6 weeks behind. The scope has not changed, and the sponsor wants to keep measuring against the original plan. What do you do with the baseline?",
     "o": [
       "Re-baseline to the new dates, so the variance goes away",
@@ -608,6 +611,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "You collect progress from the field for this month's schedule update. Which question gives you the most reliable picture of the work left on a long activity?",
     "o": [
       "What percent complete is the activity, in your judgment?",
@@ -620,7 +626,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "GAO's schedule guide warns that percent complete is subjective and worse on long activities. Ask for the actual start and the remaining duration, so the schedule calculates the forecast from facts.",
     "w": [
-      "Percent complete is a guess that tends to stall at 90 percent on long activities.",
+      "Percent complete is a subjective guess, and the longer the activity, the vaguer it is.",
       "",
       "A yes or no hides how much work is left and when it will finish.",
       "Money spent is not work done. An activity can spend its budget and still be half finished."
@@ -639,6 +645,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "In the first two monthly updates, total float on a near-critical path drops from 20 days to 4, but the project finish date has not moved. What does this most likely mean?",
     "o": [
       "Nothing yet, because the finish date has not moved",
@@ -670,6 +679,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "Last week's work plan had 20 assignments, and the trades finished 15 of them as planned. What is the percent plan complete (PPC), and what is it for?",
     "o": [
       "75 percent; it shows how much of the project is finished",
@@ -702,6 +714,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "In P6's earned value settings, the estimate to complete uses the formula ETC = PF x (BAC - EV) with PF = 1 / CPI. BAC is $500,000, EV is $180,000 and AC is $225,000. What is the estimate at completion?",
     "o": [
       "$545,000",
@@ -733,6 +748,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A team gives you a 3-week estimate for work your company has never done. How do you check it before you put it in the plan?",
     "o": [
       "Accept it, because the team doing the work knows best",
@@ -764,6 +782,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "The owner's late design approval and the contractor's late steel delivery both delayed the critical path in the same weeks. Under the SCL Delay and Disruption Protocol, what does the contractor get?",
     "o": [
       "Nothing, because its own delay cancels out the owner's",
@@ -795,6 +816,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A delay happened 10 months ago, and the project has reliable monthly updates. Which delay analysis fits best now?",
     "o": [
       "An impacted as-planned analysis on the baseline",
@@ -827,6 +851,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A clash run on the BIM model shows a busway and a chilled water pipe in the same space over a data hall aisle. Install starts in three weeks. What should happen?",
     "o": [
       "Leave it to the two foremen to sort out in the field during install",

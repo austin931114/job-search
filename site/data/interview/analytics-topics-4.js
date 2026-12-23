@@ -49,7 +49,7 @@
         { q: "Name five metrics for a new feature, quickly.", a: "Reach, adoption, repeat use in week 4, its effect on the goal it serves, and one guardrail." }
       ],
       terms: ["metric-definition", "ratio-metric", "guardrail-metric", "leading-indicator"],
-      s: "aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime" },
+      s: "cfpb-dispute aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime" },
 
     { id: "pr-drop", group: "product", imp: "more", title: "Diagnosing a metric drop: the follow-ups",
       why: "Diagnosing a drop is 5 rows by our count (ST-074 to ST-078): calls per user fell and you must argue it may be fine (Meta), successful orders fell in one city and browse-to-order conversion fell week over week (DoorDash), a funnel scorecard with more than 15 entry points and very uneven traffic (Intuit), and a delivery marketplace (Meta). The first answer is in Business cases: why did this number move? in the BI guide; the follow-ups here are the ones it does not cover. [[blind-meta pc-pa aced-st pc-meta-pa]]",

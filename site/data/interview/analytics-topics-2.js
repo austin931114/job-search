@@ -59,7 +59,7 @@
       ],
       terms: ["power", "oec", "guardrail-metric", "triggered-filtering"],
       see: "bi#t-stats aieng#t-e-offline",
-      s: "miller em-mde psu-size gd-meta aced-meta pc-chime pc-cap-ab" },
+      s: "miller em-mde psu-size google-auc gd-meta aced-meta pc-chime pc-cap-ab" },
 
     { id: "ab-pitfalls", group: "ab", imp: "more", title: "What goes wrong in A/B tests: peeking, many metrics, novelty and a bad split",
       why: "Rows ST-051 (a search change: size it, then peeking, mixed metrics and novelty, at Google), ST-053 (defend your own test, at Kikoff), ST-054 (a soft launch muddied by marketing, at Chime) and ST-055 (design a test that avoids the usual mistakes, at OpenAI). Our count: 5 rows tagged, and these mistakes come up as follow-ups in many of the 17 design rows. [[pc-search pc-kikoff4 pc-chime aced-st2]]",

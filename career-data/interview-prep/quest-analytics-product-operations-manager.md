@@ -5,7 +5,7 @@
 **Report:** [200](../reports/200-quest-analytics-2026-12-23.md)
 **Tracker:** #200, score 3.4/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([2] [3])
 **Researched:** 2026-12-23
-**Sources:** 18 Glassdoor reviews of Quest (all Quest has; public text read directly 2026-12-23: posted 2026: 2, 2025: 2, 2024: 2, 2023: 4, 2022 and earlier: 8), 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched), 0 1point3acres or other Mandarin posts (one search; it found only a summary of the same Glassdoor reports), 2 other candidate reports (product operations interviews at other employers, 2024 and 2025), 6 employer pages, 9 news and other (20 candidate reports in all, 5 of them from 2025 or 2026; for a product role at Quest only one Product Designer loop from 2020). Indeed and Comparably not searched. Also 4 local files and checks.
+**Sources:** 18 Glassdoor reviews of Quest (all Quest has; public text read directly 2026-12-23: posted 2026: 2, 2025: 2, 2024: 2, 2023: 4, 2022 and earlier: 8), 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched), 0 1point3acres or other Mandarin posts (one search; it found only a summary of the same Glassdoor reports), 2 other candidate reports (product operations interviews at other employers, 2024 and 2025), 6 employer pages, 10 news and other (20 candidate reports in all, 5 of them from 2025 or 2026; for a product role at Quest only one Product Designer loop from 2020). Indeed and Comparably not searched. Also 4 local files and checks.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Quest prints its interview steps in the posting, and 18 candidate reports exist (4 from 2025 or 2026), but the only product-team loop is from 2020, so what each round asks is mostly inferred from the posting.
 **Process in one line:** printed in the posting: recruiter video interview, hiring manager video interview, team or panel interviews, an assessment, presentation or case study "if applicable", reference checks through SkillSurvey, then a final with executive leadership; the form says interviews require in-person attendance in Overland Park, Kansas, without saying which.
@@ -25,44 +25,44 @@
 
 ## Interview steps, in order (More important)
 
-Typical: six printed steps; reports for other Quest roles run from about 3 weeks (intern, November 2025) to "Very lengthy with a lot of people" (June 2025) (as of 2026-12-23; [1] [16]) [candidate reports only for the timing]. References come before the final, so line them up early.
+Typical: six printed steps. Reports for other Quest roles run 14 days (Software Engineer, 2024-10-04) to 28 days (Jr. DevOps, 2026-02-26), and 5 weeks for the 2020 Product Designer; Glassdoor's average is 20 days (as of 2026-12-23; [1] [16]) [candidate reports only for the timing]. References come before the final, so line them up early.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Application | Lever form: work authorization (citizen or green card), healthcare background (asked twice), the in-person requirement | Nobody | Fit, healthcare | [1] [2] |
-| 2 | Recruiter video interview | Video, cameras on; length not stated | A recruiter | Fit, logistics | [1] |
+| 1 | Application | Lever form: work authorization, healthcare and health-insurance background, software-company experience, a required salary figure, the in-person requirement | Nobody | Fit, healthcare | [1] [21] |
+| 2 | Recruiter video interview | Video, cameras on; length not stated; one 2023 recruiter asked for a salary range | A recruiter | Fit, logistics | [1] [16] |
 | 3 | Hiring manager video interview | Video, cameras on | Probably the Chief Product Officer, whom the role reports to | Fit with the CPO's plans | [1]; [inferred from JD] |
-| 4 | Team and/or panel interviews | Possibly in Overland Park | Product managers, perhaps Engineering, Commercial and Client Services | Collaboration, influence | [1] [2]; [inferred from JD] |
-| 5 | Assessment, presentation or case study, "if applicable" | Not stated | Not stated | Structure, business sense | [1] |
-| 6 | Reference checks via SkillSurvey | Through SkillSurvey; format not stated | Your references | Track record | [1] |
-| 7 | Final interview with executive leadership | Not stated | Executives | Judgment, fit | [1] |
+| 4 | Team and/or panel interviews | Possibly in Overland Park | Product managers, perhaps Engineering, Commercial and Client Services | Collaboration, influence | [1] [21]; [inferred from JD] |
+| 5 | Assessment, presentation or case study, "if applicable" | Not stated; the 2020 Product Designer presented a design challenge to the scrum team | Not stated | Structure, business sense | [1] [16] |
+| 6 | Reference checks via SkillSurvey | An online reference survey; one 2024 candidate needed five references, three of them former managers, plus a background check | Your references | Track record | [1] [16] [candidate reports only] |
+| 7 | Final interview with executive leadership | Not stated; the 2020 Product Designer's last step was the CPO, a 2024 engineer's the VP and CTO | Executives | Judgment, fit | [1] [16] |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter video interview (More important)
-- What they probe: fit and logistics. Reported (Data Engineer, 2019, older): a senior technical recruiter call; depth not described ([16]) [candidate reports only].
-- Likely questions [inferred from JD]: your healthcare background; whether you accept the in-person requirement; pay (not posted: "Competitive salary and success sharing bonus") ([1]).
-- Your angle: ask the travel questions here. Pay is not posted, so ask for the range before you name a number (see `hire-pay`). On healthcare, say plainly what you have done and what you have learned for this interview.
+- What they probe: fit and logistics. Reported: background, why this company and a salary range, with follow-ups (Software Engineer, 2023-02-16); a few easy technical questions (Software Engineer, 2024-10-04); the resume and the company (Software Engineer Intern, 2026-09-20) (as of 2026-12-23; [16]) [candidate reports only].
+- Likely questions [inferred from JD]: your healthcare background; whether you accept the in-person requirement; pay, which is not posted ([1]).
+- Your angle: ask the travel questions here. The form already took a salary figure (check the tracker note); if asked again, ask for the range first (see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)). On healthcare, say plainly what you have done and what you have learned for this interview.
 
 ### Hiring manager video interview (More important)
-- Reported (Data Engineer, 2019, older): the future manager talked about the business model and tools ([16]) [candidate reports only].
+- Reported: an interview with a product manager (Product Designer, 2020-12-23, older); the future manager on the business model and tools, and how you set and communicate deadlines and handle slippage (Data Engineer, 2019-08-12, older); two technical interviews with data analytics and data science managers, one asking what you noticed in a dataset that peers missed (Data Analyst Intern, 2025-11-09) (as of 2026-12-23; [16]) [candidate reports only].
 - Likely question [inferred from JD]: "Walk me through how you would run quarterly product planning here." Likely chain: inputs; the scoring method; who decides; how you say no; how you report progress; then "what metric tells you planning got better?"
 - Likely question [inferred from JD]: "Which operating metrics would you track for a product organization?" Likely chain: cycle time from idea to release; roadmap delivered as planned; time to answer client requests; adoption after launch; how you would automate the reporting with AI, and where AI should not decide.
 - Your angle: [Leadership] Technical lead and product owner at Proptimal (requirements into specs for 4 engineers) and [Agentic] Human-in-the-loop LLM agent at Proptimal (automation with a person's approval).
 
 ### Team and panel interviews (More important)
-- Reported: "How do you prioritize multiple tasks" (Jr. DevOps Engineer, February 2026), and "Describe a time that you dealt with a difficult client. How did you diffuse the situation?" (Client Services, June 2025), where much the same questions came back across at least 6 group rounds ([16]) [candidate reports only].
+- Reported: how you divide tasks and set priorities when you have several at once (Jr. DevOps Engineer, 2026-02-26), and "Describe a time that you dealt with a difficult client. How did you diffuse the situation?" (Client Services, 2025-06-13), where much the same questions came back across at least 6 remote panels; the 2020 Product Designer called the questions stock behavioral ones (as of 2026-12-23; [16]) [candidate reports only].
 - Likely question [inferred from JD]: "Two product managers both say their project is first. What do you do?" Likely chain: make the trade-off visible (impact, effort, deadline, risk); escalate with a recommendation; record the decision.
 - Your angle: have two versions of the difficult-stakeholder story, since the same question may come back.
 
 ### Assessment, presentation or case study (More important)
-- Printed as "if applicable" ([1]). Product operations loops elsewhere: a 45-minute live case run by the hiring manager on making software delivery more predictable, "with follow up questions", and "How do you prioritize one feature over another?" (dates not shown; [17]) [candidate reports only; other employers].
+- Printed as "if applicable" ([1]). At Quest, the 2020 Product Designer did a design challenge and presented it to the scrum team, and felt it was free work ([16]) [candidate reports only]. Product operations loops elsewhere: a 45-minute live case run by the hiring manager on making software delivery more predictable, with follow-up questions (Circles, 2025-05-13), and "How do you prioritize one feature over another?" (Rightway, 2024-07-16) ([17]) [candidate reports only; other employers].
 - Likely prompt [inferred from JD]: "Build a business case for a new product idea for health plans." Likely chain: who buys and why; market size; cost to build; price; payback period; what you would test first.
 - Likely prompt [inferred from JD]: "What do you know about network adequacy?" Likely chain: time and distance standards, minimum provider counts, CMS reviews, provider data accuracy, and where Quest's products fit (see Company facts).
 - Your angle: the planning exercise from the 15-minute version.
 
 ### Final with executive leadership (Less important)
-- Printed as the last step, after references (as of 2026-12-11; [1]); no report describes it.
+- Printed as the last step, after references (as of 2026-12-11; [1]). Reported: the CPO as the last of five steps (Product Designer, 2020-12-23); a conversational and technical final with the VP and CTO (Software Engineer, 2024-10-04) ([16]) [candidate reports only].
 - Your angle: why product operations, why healthcare, why now (a new owner, a new CPO, the AI mandate).
 
 ## Values and the behavioral round (Less important)

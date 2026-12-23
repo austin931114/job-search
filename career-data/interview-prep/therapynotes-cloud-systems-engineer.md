@@ -39,7 +39,7 @@ Typical: four rounds in engineering reports, and the Cloud Engineer was told the
 
 ### HR screen (More important)
 - Reported: background and experience, then "describe yourself, strength weakness" (Cloud Engineer; as of 2025-03-19; [8]); why you want to work here and what you know about us (an internship; as of 2024-05-28; [7]). One reviewer found the first HR screener standoffish (as of 2025-03-25; [7]) [candidate reports only].
-- Ask: remote or in office, given the Built In listing ([10]); on-call ("participating in operational or on-call support" ([1])); what the technical test covers for this role.
+- Ask: remote or in office ([10]); on-call ([1]); what the technical test covers for this role.
 - Pay: ask for the range at the recruiter screen and give a number inside the posted $110,000 to $130,000 plus annual profit sharing (as of 2026-12-22; [1]; see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`).
 
 ### Recorded video (More important)
@@ -48,7 +48,7 @@ Typical: four rounds in engineering reports, and the Cloud Engineer was told the
 
 ### Timed technical test (More important)
 - Format only, no items: multiple choice plus two coding problems in about 1.5 hours (C# and .NET; as of 2026-07-30); an online programming quiz done at your own pace over a few days (as of 2025-11-30); an online assessment in .NET or Python (older source, 2022, kept because it shows Python was offered) ([7]) [candidate reports only]. Topics the 2026 developer listed: "System design, performance, SQL, CI/CD, Testing." ([7]). The cloud version: no reports either way.
-- Prepare: timed multiple-choice sets on Azure, Linux, networking and Kubernetes; two small scripts in 45 minutes in Python or PowerShell (for example, list machines missing a patch or a tag).
+- Prepare: timed multiple-choice sets on Azure, Linux, networking and Kubernetes; two small scripts in 45 minutes in Python or PowerShell.
 
 ### Manager or panel (More important)
 - Reported for developers: SOLID principles and the time to search a hash table, from a 2022 hire who said "you won't be inverting a binary tree on the spot" (older source, 2022-07-03); the tech stack (2023) and Agile projects (2024); a final talk that "went deeper into technical experience" (as of 2026-07-30). An Engineering Manager had 3 rounds of management and culture questions on past projects and no technical interview (as of 2026-08-08) ([7]) [candidate reports only]. Follow-up depth: not reported.

@@ -85,3 +85,10 @@ Little changes. Round 1's process (Criteria assessment, one-way video, recruiter
 
 ### Gaps
 - None beyond those above.
+
+## Review, 2026-12-23
+
+- The April 2026 Analytics Engineer report is review RVW103695226, posted 2026-04-23 ([Glassdoor](https://www.glassdoor.com/Interview/Sovos-Interview-E972182-RVW103695226.htm), read in full): a 30-minute unpaid assessment, a personality questionnaire plus an aptitude test that cannot be paused once started, before any human contact, then a self-paced video interview [candidate reports only]. Round 1 linked RVW102124233 for it; that review is a Recruiting Coordinator's, posted 2026-01-07: an assessment, then a pre-recorded interview a couple of days later, then three weeks of silence ([Glassdoor](https://www.glassdoor.com/Interview/Sovos-Interview-E972182-RVW102124233.htm), read in full) [candidate reports only]. The employer reply under it is signed by a staff member and is not copied here.
+- Newer reports on the Glassdoor interview list (updated 2026-12-11; [list page](https://clear.glassdoor.nl/Interview/Sovos-Interview-Questions-E972182.htm), read in full) [candidate reports only]: Account Director, posted 2026-12-11: the recruiter first, then "psychometric tests" that took a long time and needed both a webcam and a phone set up, then a hiring manager interview with a presentation, then no reply to five emails; Business Development Representative, interviewed August 2026: one online assessment, one HR interview, three manager interviews, a generic rejection; an engineering intern in Argentina, posted 2026-11-26: introductions, the role, and a check of spoken English.
+- So, for the owner's question about the test: the consent names Criteria Corp, but no source names the exact Criteria test; one 2026 report gives 30 minutes for personality plus aptitude and says it cannot be paused; a December 2026 report describes a proctored setup with a webcam and a phone. Two 2026 reports support the one-way video (self-paced; pre-recorded).
+- Pay is still not posted, and the posting is still open as US-Remote (Hirebridge job 613322, read 2026-12-23).
