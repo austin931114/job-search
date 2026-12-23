@@ -458,6 +458,36 @@ Source sites ([counts][counts]):
 
 Candidate reports and prep pages are linked row by row in the banks, not here. Rows about take-homes give the topic only, and no bank or guide links to a candidate's take-home or solution repository.
 
+## 11. Review 2026-12-23
+
+A second session checked this work the same day and tried to prove each claim wrong before accepting it. The record, one row per claim with its source and fix, is in the [review's findings][review]. Every SQL answer was run again in PostgreSQL 16.14, SQLite 3.54 and DuckDB 2.0.1, and every Python answer in Python 3.14.2, with the pandas code in pandas 3.1.2 and 2.2.2. Facts were checked against the vendors' pages as of December 2026, and the Claude facts against Anthropic's current docs.
+
+**Counts.** 843 claims checked, and 594 were correct. 182 were not right as written (24 wrong, 42 outdated, 116 imprecise), and all 182 are fixed. 31 additions filled coverage gaps, 11 tags changed, 5 claims could not be verified, and 15 are left open with a reason. By part: SQL 166, Python 162, statistics and cases 146, data engineering 140, AI engineering 128, the Excel and BI items 64, and placement and counts 37.
+
+**The corrections that matter most:**
+1. **Claude takes no temperature now.** API version 2026-10-21 rejects `temperature`, `top_p` and `top_k` (settings that make word choice more or less random). On the older version 2023-06-01, Claude 4.7 and later models take only temperature 1 and top_p 0.99, and never both in one request. So "lower the temperature" is no answer for current Claude models (`aieng#b-sampling`).
+2. **Worked numbers.** The regression example's standard error is 0.13, not 0.30 (`analytics#st-regression`). A churn cohort pays back its cost in about 18 months, not 12 (`analytics#c-churn`). A share-of-month query needs `1.0 *`, or integer division returns 0 in PostgreSQL and SQLite (`coding#dates`).
+3. **Code that gave wrong answers.** Top 2 products per region could list one product twice. Free time slots could run past the end of the day. A retry loop ignored a Retry-After date, and a job service swallowed its own cancellation (`coding#plain`, `intervals`, `api` and `service`). A CSV loader stopped on a bad row instead of setting it aside (`dataeng#thload`). Each was fixed and run again.
+4. **Rules that changed this month.** On 2026-12-08 the EEOC voted to rescind the selection standards of its Uniform Guidelines, which hold the four-fifths rule (a group whose pass rate is under 80% of the top group's is a warning sign). The change takes effect 30 days after it appears in the Federal Register (`aieng#ps-govern`). NIST released a draft 2.0 of its AI risk framework on 2026-12-09, now named the SI Risk Management Framework. Version 4 of Snowflake's Kafka connector, the one to use for new work, loads only through Snowpipe Streaming, which writes rows straight into tables instead of loading files (`dataeng#kafka`).
+5. **SQL dialects.** `COUNT(DISTINCT ...)` as a window function works in DuckDB and Snowflake but not in PostgreSQL or SQLite. SQLite has no `DISTINCT ON`. In PostgreSQL, a MERGE whose source repeats a key fails only when that key is already in the target; otherwise it inserts both rows.
+
+**Tags changed (11 rows).** Moved from Less to More important: `coding#debug`; `analytics#ba-push` and `ba-leaders`; `aieng#e-judge`, `e-regress`, `e-online`, `r-access` and `ps-rollout`, with drills `aieng#p15`, `p20` and `p26` and the guide's review card; and the subject `aicost` on the AI engineer design round. The reasons are in [Tag changes](#6-tag-changes).
+
+**Study sheets and roles.** `leader` is More important on the data analyst and business operations final rounds and Less on the analytics engineer final round, each with its reason; `pm-people` is listed on those rounds for its topic on pushing back. `credit` stays Less important on the data scientist case round, with a note that it is More important for Capital One and other card lenders. The missing role tags in section 9 are added.
+
+**Drill numbers.** The page numbers each guide's drills from 1, but many pointers in this note and the coverage notes counted from 0, partly because the review's own brief said so. Every pointer now uses the page's number and was checked against the drill text.
+
+**For the owner to decide:**
+- Keep the 11 new More important tags above?
+- Should `analytics#ba-scrum` and `ba-jira` be More important when you apply for business analyst jobs? Navy Federal's posting names Scrum, SAFe and the backlog.
+- `dataeng#kafka` stays More important for data engineer jobs, though no US report asks about Kafka internals.
+- `aieng#r-fresh` is Less important while its drill `p22` is More.
+- PY-080's "AI allowed" tag could not be confirmed. Without it, 35 rows are AI-assisted.
+- Watch the Federal Register for the date the EEOC change takes effect.
+
+**For other sessions** (not changed here): the online tests guide still gives the four-fifths rule without the EEOC vote (`t/oatests.js` bias audit card, `oa-topics-2.js`, `oa-practice.js` and its research note); the words that open the wrong term card are listed at the end of the findings; and `check-data.js` reports problems only in files outside this work (employer card files not yet in `data/files.js`, and unused sources in the hire guide).
+
+[review]: ../research_notes/Data%20and%20AI%20question%20bank%20review/findings.md
 [counts]: ../research_notes/Data%20AI%20interview%20question%20bank/counts-and-top-topics.md
 [changes]: ../research_notes/Data%20AI%20interview%20question%20bank/site-changes-2026-12-23.md
 [depth]: ../research_notes/Data%20AI%20interview%20question%20bank/job-postings-depth.md

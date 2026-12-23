@@ -332,12 +332,10 @@ async function recallMissed() {
   const s = load(); if (!s || !s.staged) fail('No answer is waiting to be recorded.');
   const e = s.staged.entry;
   if (e.guess) { console.log('Already counted as missed: it was a guess, so it comes back at the end and stays on the redo list.'); return; }
-  {
-    e.guess = true; e.conf = 'guess';
-    const item = s.queue[s.staged.idx];
-    if (e.ok && item && !item.repeat && !s.queue.slice(s.staged.idx + 1).some((x) => x.id === e.id && x.repeat)) s.queue.push({ id: e.id, subject: item.subject, order: shuffle(item.order), repeat: true });
-    save(s);
-  }
+  e.guess = true; e.conf = 'guess';
+  const item = s.queue[s.staged.idx];
+  if (e.ok && item && !item.repeat && !s.queue.slice(s.staged.idx + 1).some((x) => x.id === e.id && x.repeat)) s.queue.push({ id: e.id, subject: item.subject, order: shuffle(item.order), repeat: true });
+  save(s);
   console.log('Counted as missed: the answer from memory did not hold, so it comes back at the end and stays on the redo list.');
 }
 async function next() {

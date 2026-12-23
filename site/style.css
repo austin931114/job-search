@@ -988,7 +988,7 @@ details.longer h2.sec-title { display: none; }
 .prio-steps.plan .links a { min-height: 2.75rem; font-size: 0.9375rem; padding: 0 1rem; }
 .prio-steps.plan .links a.go { background: var(--accent); color: var(--on-accent); }
 .prio-steps.plan .body { grid-column: 2 / 4; grid-row: 3; max-width: 46rem; }
-.prio-steps.plan .body summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.prio-steps.plan .body summary { padding-top: 0.7rem; padding-bottom: 0.7rem; }
 .prio-steps.plan .body h4 { margin: 0.9rem 0 0.3rem; }
 .prio-steps.plan li.pause { counter-increment: none; display: block; padding: 0.55rem 0 0.55rem 3rem; color: var(--muted); font-size: 0.875rem; }
 .prio-steps.plan li.done .links, .prio-steps.plan li.done .body { opacity: 0.55; }
