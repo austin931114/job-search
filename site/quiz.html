@@ -340,6 +340,8 @@ Prep.ready(function (R) {
     session = {
       mode: (mode === 'missed' || mode === 'due') ? 'practice' : mode,
       label: forceIds ? (how === 'list' ? (mode === 'test' ? 'test' : 'list') : 'retry') : mode,
+      // A retry of the misses you just saw: its answers go to the log as repeats, so the misses stay on the redo list.
+      retry: how === 'retry',
       recall: mode !== 'test' && $('recallFirst').checked,
       topics: how === 'list' ? null : forceIds && session ? session.topics : ts,
       cur: -1, since: 0,
@@ -413,8 +415,9 @@ Prep.ready(function (R) {
     var s = session, item = s.items[s.i], q = item.q, multi = q.a.length > 1;
     var t = home(item);
     if (s.cur !== s.i) { s.cur = s.i; s.since = Date.now(); }
-    $('qAgain').textContent = item.repeat ? (item.repeat === 'guess' ? 'Again: you guessed this one earlier.' : 'Again: you missed this one earlier.') : '';
-    $('qAgain').classList.toggle('hidden', !item.repeat);
+    $('qAgain').textContent = item.repeat ? (item.repeat === 'guess' ? 'Again: you guessed this one earlier.' : 'Again: you missed this one earlier.') :
+      session.retry ? 'A retry: it stays on your redo list until you get it right another time.' : '';
+    $('qAgain').classList.toggle('hidden', !item.repeat && !session.retry);
     $('qTopic').textContent = topicName(t);
     $('qTopic').setAttribute('data-topic', t);
     $('qProgress').textContent = 'Question ' + (s.i + 1) + ' of ' + s.items.length;
@@ -575,8 +578,8 @@ Prep.ready(function (R) {
   function record(item) {
     var ok = isRight(item) ? 1 : 0;
     if (P.record) P.record({ kind: 'quiz', id: item.q.id, topic: item.q.t, chosen: item.picked.slice(), ok: !!ok, guess: !!item.guess,
-      mode: session.label, secs: Math.round(item.spent / 100) / 10, repeat: item.repeat ? true : undefined });
-    if (item.repeat) return;
+      mode: session.label, secs: Math.round(item.spent / 100) / 10, repeat: item.repeat || session.retry ? true : undefined });
+    if (item.repeat || session.retry) return;
     P.update(function (s) {
       s.qstats = s.qstats || {};
       var r = s.qstats[item.q.id] || { n: 0, r: 0, last: 0 };
@@ -652,7 +655,7 @@ Prep.ready(function (R) {
   $('retryMissed').onclick = function () {
     var ids = session.answered.filter(function (it) { return !isRight(it) || it.guess; }).map(function (it) { return it.q.id; });
     if (!ids.length) { alert('You missed none and guessed none.'); return; }
-    start(ids);
+    start(ids, 'retry');
   };
   $('copyRes').onclick = function () {
     var a = session.answered, right = a.filter(isRight).length;
