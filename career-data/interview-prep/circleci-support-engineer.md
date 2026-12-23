@@ -37,7 +37,7 @@ Typical: about 4 to 6 steps after the application, and about 1 to 3 weeks from a
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter and hiring manager screens (More important)
-- Reported: describe your customer-facing support experience, and have you worked remotely before (2 Support Engineer reports; one rated the difficulty 2 of 5) ([15]) [candidate reports only] [2021 source]. A CircleCI support engineer's blog mentions being asked where you see yourself in three years ([19]) [candidate reports only] [2023 source].
+- Reported, round not stated: describe your customer-facing support experience, and have you worked remotely before (2 Support Engineer reports; one rated the difficulty 2 of 5) ([15]) [candidate reports only] [2021 source]. A CircleCI support engineer's blog mentions being asked where you see yourself in three years ([19]) [candidate reports only] [2023 source].
 - Likely [inferred from JD]: why support after engineering work; the Mountain or Central time header; on-call; the posted base of $68,000 to $92,250 ([1]). On pay, give the same number you gave on the form (see the tracker note; [21]).
 - A strong answer: lead with the support chatbot and the 90% cut in support processing time at Volvo Cars, and say plainly that your resume has no support title (report 022's red-flag list; [2]).
 
@@ -51,7 +51,7 @@ Typical: about 4 to 6 steps after the application, and about 1 to 3 weeks from a
 - No source reports an AI agent exercise, but the posting makes it half the job: write agent instructions, workflows and sources, test answers for accuracy and clarity, fix errors, and keep help articles current (as of 2026-12-17; [1]).
 - Likely tasks [inferred from JD]: grade a set of agent answers and fix the source or instruction behind a wrong one; write a help article that an agent can use; decide when the agent should hand a ticket to a person.
 - Context: in a February 2025 beta, an AI answer appeared on the ticket form in about 10 to 15 seconds; the customer could use it or go on, and the ticket then went to Customer Success and Support Engineering (as of 2025-02-21; [9]).
-- A strong answer: [Agentic] Human-in-the-loop LLM agent at Proptimal (put the checks where the model is weakest) and [Cost] Prompt caching at Proptimal (69% fewer uncached prompt tokens per agent turn), plus a small test set and the number that would stop a launch ([2]).
+- A strong answer: [Agentic] Human-in-the-loop LLM agent at Proptimal (the model proposes edits, a calculation engine computes every number, and a person approves) and [Cost] Prompt caching at Proptimal (69% fewer uncached prompt tokens per agent turn), plus a small test set and the result that would stop a launch ([2]).
 
 ### Presentation and team interviews (Less important)
 - Older reports describe a presentation or demo, and team interviews about fit and how you would adapt ([5] [15] [17]) [candidate reports only] [2021 source] [2023 source].
@@ -134,7 +134,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-1. CircleCI, "Support Engineer" posting (requisition P000590), Greenhouse, https://job-boards.greenhouse.io/circleci/jobs/8950379002, first published 2026-12-07; saved copy ../jds/022-2026-12-17_circleci_support-engineer.md (2026-12-17), read 2026-12-23. employer page
+1. CircleCI, "Support Engineer" posting (requisition P000590), Greenhouse, https://job-boards.greenhouse.io/circleci/jobs/8950379002, first published 2026-12-07 (per the Greenhouse API, [3]); saved copy ../jds/022-2026-12-17_circleci_support-engineer.md (2026-12-17), read 2026-12-23. employer page
 2. Evaluation report 022, ../reports/022-circleci-2026-12-17.md, 2026-12-17, read 2026-12-23. local file
 3. Greenhouse job board API, CircleCI, https://boards-api.greenhouse.io/v1/boards/circleci/jobs and https://boards-api.greenhouse.io/v1/boards/circleci/jobs/8950379002, read 2026-12-23. employer page
 4. CircleCI, careers page, https://circleci.com/careers/, read 2026-12-23. employer page
