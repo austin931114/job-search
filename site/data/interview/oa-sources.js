@@ -229,6 +229,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       crit_types: { g: VEND, t: "Criteria: assessment guide to its test types (2025, PDF)", u: "https://www.criteriacorp.com/files/Criteria-AssessmentGuide-AssessmentTypes.pdf" },
       crit_sample: { g: VEND, t: "Criteria: sample CCAT score report, with suggested ranges for 42 job families (PDF)", u: "https://www.criteriacorp.com/files/Criteria-Sample-CCAT.pdf" },
       crit_kit: { g: VEND, t: "Criteria: candidate communications toolkit, with its sample invitations (2026, PDF)", u: "https://www.criteriacorp.com/files/Criteria-eBook-CandidateCommunicationsToolkit.pdf" },
+      crit_trust: { g: VEND, t: "Criteria blog: how can I trust test scores from remote tests? (2014-02-19)", u: "https://www.criteriacorp.com/blog/how-can-i-trust-test-scores-from-remote-tests" },
       wl_cog: { g: VEND, t: "Wonderlic Select: cognitive ability", u: "https://wonderlic.com/select-hiring-assessment/cognitive/" },
       wl_faq: { g: VEND, t: "Wonderlic: candidate FAQ (October 2025)", u: "https://wonderlic.com/?p=37164" },
       wl_takers: { g: VEND, t: "Wonderlic: Test Taker Hub", u: "https://wonderlic.com/test-takers/" },

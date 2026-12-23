@@ -15,10 +15,10 @@
     { imp: "more", t: "Turn every hourly rate into a salary", d: "Divide a salary by 2,080 hours. A W2 contract with no benefits needs about 1.33 to 1.38 times that, and 1099 or corp-to-corp about 1.43 to 1.47 times, from federal data on employer benefit costs in September 2026. [[ecec]]" },
     { imp: "more", t: "One job, one agency", d: "Confirm a right to represent only when it names the client, the requisition, the rate and an end date. Keep a submission log, so a second agency never submits you to the same job. [[leon_dup]]" },
     { imp: "more", t: "No SSN, birth date or ID copies before an offer", d: "Those belong to onboarding, through the agency's secure portal, after you accept. The FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025. [[ic3_2025 jpmc]]" },
-    { imp: "more", t: "Negotiate once, with one number and a reason", d: "In a survey of people hired in late 2025, 90.2% of those who negotiated got something more, but only 30.4% negotiated. Ask for one number tied to the scope or the range, then ask for the offer in writing. [[zip_q4]]" },
-    { imp: "more", t: "Ask each person what only they can answer", d: "Having no questions was a top mistake for 25% of hiring managers in a 2024 survey. Ask the manager about the first 90 days and the hardest problem, and always ask for the next steps. [[li_mistakes]]" },
-    { imp: "more", t: "Thank them the same day, then wait without worry", d: "Send a short email the same day. Silence is normal: candidates who are turned down after an interview wait 21 days on average for the answer. [[ashby]]" },
-    { imp: "less", t: "An AI interviewer scores what you say", d: "In Greenhouse's 2026 survey, 52% of employers said they use AI interviewers. Answer the exact question in full sentences, with one example and its result. [[gh_2026]]" },
+    { imp: "more", t: "Negotiate once, with one number and a reason", d: "In ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got something more, but only 30.4% negotiated. Ask for one number tied to the scope or the range, then ask for the offer in writing. [[zip_q4]]" },
+    { imp: "more", t: "Ask each person what only they can answer", d: "Having no questions was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey reported by CNBC. Ask the manager about the first 90 days and the hardest problem, and always ask for the next steps. [[li_mistakes]]" },
+    { imp: "more", t: "Thank them the same day, then wait without worry", d: "Send a short email the same day. Silence is normal: in Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired. [[ashby]]" },
+    { imp: "less", t: "An AI interviewer scores what you say", d: "In Greenhouse's 2026 survey of its own, 52% of US hiring managers and recruiters said their employers use AI interviewers. Answer the exact question in full sentences, with one example and its result. [[gh_2026]]" },
     { imp: "less", t: "Only the written offer counts", d: "A verbal number can change. The written offer shows the level, the start date, the bonus terms and the contingencies, such as the background check and Form I-9." },
     { imp: "less", t: "A background check needs your written permission", d: "Under the Fair Credit Reporting Act, the employer must tell you in a separate notice, get your written consent, and give you a copy of the report before it rejects you because of it. [[ftc_bg]]" },
     { imp: "less", t: "You choose your Form I-9 documents", d: "A List A document, such as a US passport or a green card, proves identity and work permission by itself, but an employer may not insist on any one document. You fill in Section 1 after you accept, by your first day of paid work. [[m274 i9_s1]]" },
@@ -38,7 +38,7 @@
       { imp: "less", t: "Write down what you said", d: "The range, the rate, the dates and the names, in your log, so the next call matches the last one." }
     ],
     table: { title: "Fit the answer to the call", head: ["Call", "How long", "What they want first"], rows: [
-      ["Recruiter screen", "15 to 30 minutes", "The four limits, then one result with a number [[ashby]]"],
+      ["Recruiter screen", "15 to 30 minutes", "The four limits, then one result with a number [[c1 amz shrm_screen]]"],
       ["Hiring manager screen", "About 30 minutes at Capital One [[c1]]", "One project you can explain in depth, and why this team"],
       ["Staffing agency call", "Often short", "Your rate and tax type, your start date, and consent to submit you"],
       ["AI interviewer", "Set by the tool", "A full answer to the exact question asked"],

@@ -54,7 +54,7 @@ Rows by source type and role group ([counts][counts]):
 
 ## 3. Covered, Shallow and Missing, before and after
 
-**Overall: 229 Covered, 190 Shallow, 62 Missing before; 449 Covered, 19 Shallow, 13 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing.
+**Overall: 229 Covered, 190 Shallow, 62 Missing before; 449 Covered, 19 Shallow, 13 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing. The review later the same day moved the totals to 460/15/6: TSE 170/5/2, SRE 109/5/2, DevOps and platform 91/2/0, TAM 46/1/1, IT 44/2/1 ([section 11](#11-review-2026-12-23)). The tables below keep the counts of the fill.
 
 By role group:
 
@@ -97,7 +97,7 @@ By source type:
 
 ## 4. The 15 most asked topics
 
-A row can count under several topics, so the row counts below add up to more than 481. The order is the ranked topic table in [02-counts.md][counts]. **Status** follows a simple rule: a topic is Covered only when every row, or all but 1, is Covered after the fill.
+A row can count under several topics, so the row counts below add up to more than 481. The order is the ranked topic table in [02-counts.md][counts]. **Status** follows a simple rule: a topic is Covered only when every row, or all but 1, is Covered after the fill. The open rows named in this section are those of the fill; [section 9](#9-still-open) marks the ones the review closed later the same day.
 
 | # | Topic | Rows | Main role groups | Before C/S/M | After C/S/M | Status |
 |---|---|---|---|---|---|---|

@@ -2157,6 +2157,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "RPO",
     "full": "Recovery point objective",
     "topic": "aws-core",
+    "local": true,
     "match": [
       "RPO",
       "recovery point objective"
@@ -2174,7 +2175,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "aws-core",
-      "design"
+      "design",
+      "databases",
+      "support"
     ],
     "roles": [
       "support",

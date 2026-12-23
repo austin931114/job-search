@@ -170,15 +170,15 @@ Across all 7 groups the pattern is the same: the tool names differ but the model
 | A. Jira | 12 | 3 | Prep guides (not opened) |
 | A. Confluence | 6 | 0 | None |
 | A. Slack or Teams | 10 | 0 | None |
-| B. Ticketing tools | 11 | 5 | 2 Glassdoor sets, 1 Indeed (2021), 1 hiring guide, 1 newsletter |
+| B. Ticketing tools | 12 | 5 | 2 Glassdoor sets, 1 Indeed (2021), 1 hiring guide, 1 newsletter |
 | C. HubSpot, Salesforce basics | 9 | 6 | 2 question banks, 1 question bank written for interviewers, 2 screening guides, 1 Glassdoor |
-| C. Gainsight | 5 | 2 | Gainsight postings, Glassdoor Gainsight |
-| D. Google Sheets or Workspace | 11 | 4, plus 3 assessment vendors | Course, Glassdoor, Blind (2020), career center |
-| E. Other BI tools | 9 | 0 | None |
+| C. Gainsight | 3 | 2 | Gainsight postings, Glassdoor Gainsight |
+| D. Google Sheets or Workspace | 10 | 4, plus 3 assessment vendors | Course, Glassdoor, Blind (2020), career center |
+| E. Other BI tools | 8 | 0 | None |
 | F. No-code automation | 8 | 3 | 1 hiring guide, 1 employer guide, 1 blog |
 | G. File feeds | 8 | 7 | 2 EDI guides (2026), Glassdoor EDI, interviewprep.org, 3 implementation question banks |
 
-Sources for each count are in key questions 1 to 3, plus [interviewprep.org EDI specialist](https://interviewprep.org/edi-specialist-interview-questions/) for G.
+Posting counts in this table were corrected in the second review, 2026-12-23: ticketing tools 11 to 12 (the pattern missed "ticketing system" and "case management system"), customer success tools 5 to 3 ("Catalyst" matched an investor), Google Sheets or Workspace 11 to 10 ("G Suite" matched "reporting suites"), and other BI tools 9 to 8 ("Sigma" matched "Two Sigma"). Sources for each count are in key questions 1 to 3, plus [interviewprep.org EDI specialist](https://interviewprep.org/edi-specialist-interview-questions/) for G.
 
 #### A. Jira, Confluence, Slack or Teams: product facts
 - A JQL clause is a field, then an operator, then a value or function. Parentheses set precedence. Without them, a query is evaluated left to right. ([Atlassian: what is advanced search](https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-search-in-jira-cloud/), search summary)

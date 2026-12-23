@@ -25,7 +25,7 @@
 
 ## Interview steps, in order (More important)
 
-The posting's Job Category is Sales (as of 2026-12-23; [1]), so the loop may follow Salesforce's sales roadmap, its engineering one or a mix: ask the recruiter.
+The posting's Job Category is Sales (as of 2026-12-23; [1]), so the loop may follow the sales roadmap, the engineering one or a mix: ask the recruiter.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -37,11 +37,11 @@ The posting's Job Category is Sales (as of 2026-12-23; [1]), so the loop may fol
 | 6 | Final round | Not reported; prep guides say a panel | Not reported | Requirements (2025); Salesforce experience (2026) | [13] [candidate reports only]; [22] |
 | 7 | On-site at a Salesforce office (may be step 6) | Required before any offer; half a day for engineers, travel paid | Not stated for FDE | A demo and a project in one December 2026 report | [2] [3]; [13] [candidate reports only] |
 
+Glassdoor and Blind details in this table and the next section were seen on 2026-12-23 before a fetch rule; only the five-round, LangChain, different-model and requirements reviews also appear in search summaries, so the rest are not re-read: blocked.
+
 Typical: 4 to 5 rounds; a 2026 Glassdoor FDE report lists 5 rounds including HackerRank [candidate reports only] (as of 2026-03-25; [13]). Time to offer: Glassdoor's FDE page showed an average of 29 days across 8 reviews (35 for Salesforce overall), and a 2025 candidate reports 2 months (seen 2026-12-23; not re-read: blocked; [13]); decisions come 1 to 2 weeks after the loop ([3]).
 
 ## What each round tests, and how to prepare (More important)
-
-Glassdoor and Blind details below were seen on 2026-12-23 before a fetch rule; only the five-round, LangChain, different-model and requirements reviews also appear in search summaries, so the rest count as not re-read: blocked.
 
 ### Recruiter call (More important)
 - What they probe: background, fit, interest in customer work and why Salesforce (as of 2026-10-28 and 2026-12-23; [22] [4]); no FDE questions reported. Likely: technical delivery you did in front of a customer, a hard requirement in the posting [inferred from JD] ([1]).
@@ -54,7 +54,7 @@ Glassdoor and Blind details below were seen on 2026-12-23 before a fetch rule; o
 
 ### HackerRank step (More important)
 - What it is: asynchronous and timed; length and language not reported ([3]). In the August 2026 report the coding part was an easy question on heaps (a data structure that always hands back the smallest or largest item) (as of 2026-12-16; [13]); a nearby AI Engineer take-home had a similar mix (August 2026; [18]) [candidate reports only].
-- Prepare: timed small Python functions (heaps, sorting, dictionaries), a short customer email, and coding with an AI assistant while checking its output. A 2025 FDE candidate got written guidance on how to prepare and how to use AI and how not to (as of 2025-10-21; [13]) [candidate reports only]: ask for it.
+- Prepare: timed small Python functions (heaps, sorting, dictionaries), a short customer email, and coding with an AI assistant while checking its output. A 2025 FDE candidate got written guidance on preparing and on using AI (as of 2025-10-21; [13]) [candidate reports only]: ask for it.
 
 ### Technical rounds: your AI work, agentic AI and the platform (More important)
 - What they probe (5 reports; follow-ups not reported): a one-hour round; prepare a RAG system you built, Agentforce and vector databases (as of 2025-12-11; [15]). In 2026: AI and Salesforce concepts (2026-03-03); the generative AI landscape and LangChain (2026-03-25); the tools, use case and outcome of your AI work, and Salesforce apps you used (2026-08-27); a lead FDE who reviewed your test code, then asked STAR questions (2026-12-16) [candidate reports only] ([13]).

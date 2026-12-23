@@ -12,7 +12,7 @@ This report uses four evidence levels. **Strong** means several first-hand candi
 |---|---|---|---|---|
 | AI coding tools (Claude Code, Copilot, Cursor) | 24 in all: Claude Code 9, Copilot 6 (GitHub Copilot by name in 5), Cursor 5 (renamed Grok Build in November 2026), Codex 2 | 4 candidate reports; 7 employers that score verification of AI output | Strong | More important |
 | Agent frameworks (LangChain, LangGraph, LlamaIndex) | AI agents 42; LangChain 6, LangGraph 4, LlamaIndex 2 | 1 full candidate loop; prep banks | Weak to moderate | More important for agent design; Less important for framework details |
-| Code review | 17 | 5 sources for the disagreement question; employer pages on AI-assisted rounds | Moderate | More important |
+| Code review | 17 | 5 sources for the disagreement question; employer pages on AI-assisted rounds | Moderate | More important for the disagreement question; the rest Less important, and More important where the posting names code review |
 | Google Cloud for an AWS person | 20 | 2 to 3 prep guides, 2 forum threads | Weak | More important (four differences) |
 | Languages other than Python | Java 18, JavaScript or TypeScript 17, Go 9, Ruby, PHP or Perl 9, C# or .NET 7 | prep sites on language choice; 5 sources on the JavaScript event loop; 4 on Go concurrency | Weak to moderate | More important (honest level); Less important (language internals) |
 | PyTorch | 2 (with TensorFlow), and Hugging Face in 2 more | 3 question banks; no first-hand report for AI application roles | Weak | Less important overall; basics More important where named |
@@ -21,17 +21,17 @@ This report uses four evidence levels. **Strong** means several first-hand candi
 | Consulting skills | 34 | 5 sources for scope creep, 4 for discovery, 3 for saying no | Weak to moderate | More important |
 | Customer feedback to product teams | 27 (18 of them implementation jobs) | 3 sites (aced.io and Exponent are now one site) | Weak to moderate | More important |
 | Documentation and technical writing | 82 | 6 sources describe a writing task in support hiring, and 3 describe paid or trial work | Moderate to strong | More important for support |
-| Jira, Confluence, Slack or Teams | 12, 6, 10 | 3 prep guides for Jira; none for the others | Weak or none | Jira More important; others Less important |
-| Ticketing tools (Zendesk and similar) | 12 | 5 sources | Weak to moderate | More important |
-| HubSpot, Salesforce basics, Gainsight | HubSpot 9, Gainsight or another customer success tool 3 | 6 sources for CRM; 2 for Gainsight | Weak | More important for RevOps, CS and solutions; Gainsight Less important |
-| Google Sheets | 10 name Google Sheets or Google Workspace (Sheets by name 1, Apps Script 1, Workspace 8) | 4 sources plus 3 assessment vendors | Moderate | More important |
+| Jira, Confluence, Slack or Teams | 12, 6, 10 | 3 prep guides for Jira; none for the others | Weak or none | Less important; Jira and Confluence More important where the posting names them |
+| Ticketing tools (Zendesk and similar) | 12 | 5 sources | Weak to moderate | Less important for product facts, and More important where the posting names a ticketing tool; how to answer about a tool you have not used is More important |
+| HubSpot, Salesforce basics, Gainsight | HubSpot 9, Gainsight or another customer success tool 3 | 6 sources for CRM; 2 for Gainsight | Weak | Less important; More important where the posting names HubSpot (mostly RevOps, CS and solutions jobs) or Gainsight |
+| Google Sheets | 10 name Google Sheets or Google Workspace (Sheets by name 1, Apps Script 1, Workspace 8) | 4 sources plus 3 assessment vendors | Moderate | Less important for Sheets itself, and More important where the posting names it; the spreadsheet test skills are More important in Lookups and conditional sums and A timed Excel test |
 | Sigma, Domo and other BI tools | 8 | none | None | Less important |
 | SharePoint and Power Platform | 6 | about 7 prep sources on delegation | Weak | More important where named |
 | No-code automation (Zapier, n8n, Make) | 8 | 3 sources written for hiring | Weak | More important for operations postings that name it |
 | File feeds (SFTP, CSV, EDI) | 8 | 7 sources | Moderate | More important for implementation |
 | Ad tech basics | 4 (FreeWheel, Freestar, OpenX, Confiant) | old candidate reports; prep guides; postings | Weak | More important only for ad tech postings |
-| Ecommerce basics | 10 | 1 candidate report and about 8 prep sites; 2 Shopify solutions engineer reports (2025) | Weak to moderate | More important (metrics) |
-| Virtualization | 5 | 4 prep sources on hypervisor types; about 6 VMware question banks | Weak | More important (three distinctions) where named |
+| Ecommerce basics | 8 | 1 candidate report and about 8 prep sites; 2 Shopify solutions engineer reports (2025) | Weak to moderate | Less important; More important (metrics first) where the posting names ecommerce or the employer sells online |
+| Virtualization | 3 | 4 prep sources on hypervisor types; about 6 VMware question banks | Weak | More important (three distinctions) where named |
 | CMMS and DCIM | 5 | about 3 prep sites; 1 candidate write-up | Weak | Less important; More important for data center capacity postings |
 
 ## AI tools and code review: 7 employers score how you check AI output

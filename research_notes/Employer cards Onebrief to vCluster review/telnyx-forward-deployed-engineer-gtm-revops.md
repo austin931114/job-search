@@ -34,7 +34,7 @@ Evidence strength: Weak to Weak: Glassdoor may only be used through search summa
 | 25 | 14 Forward Deployed Engineer postings; a Developer Experience and Product-Led Growth TPM | [4] read 2026-12-23 | right | none |
 | 26 | Voice AI template "High-Intent Lead Screener" | [10] read 2026-12-23 | right | none |
 | 27 | No 2025 or 2026 funding round, acquisition or layoff | web search 2026-12-23 | right | none |
-| 28 | 2026 news: Telarus, LiveKit, WhatsApp calling, Edge Compute | [20] to [23]; search summary 2026-12-23 | Telarus and LiveKit right; WhatsApp and Edge Compute not re-read | shortened |
+| 28 | 2026 news: Telarus, LiveKit, WhatsApp calling, Edge Compute | [20] to [23]; search summary 2026-12-23 | not re-read: blocked for WhatsApp and Edge Compute (search summaries only); Telarus and LiveKit right | shortened |
 | 29 | No Telnyx online test found | [24] repository note | right | none |
 | 30 | The site has no SIP or 10DLC text; it has the texting case, Bulk API 2.0 and a speech-to-text question | [25] site search 2026-12-23 | right | shortened |
 | 31 | May 2026 Dublin software engineer loop: recruiter, technical, team fit; system design longest | [11] search summary 2026-12-23 | right | none |

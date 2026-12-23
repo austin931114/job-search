@@ -1,5 +1,6 @@
 // Online tests and screens guide, part 4: practice questions, easy to hard, with short answers. Every item is original,
-// written for practice. None is an employer's test question, and every company, name and number in a task is made up.
+// written for practice. None is an employer's test question. The people, numbers and data in a task are made up; the
+// vendors, employers and counties named are real, as the rules quoted for them are.
 (function () {
   var G = window.INTERVIEW.oa;
   G.practice = [

@@ -21,8 +21,8 @@
         ]
       },
       more: [
-        "**Two or three sentences, then turn to the job.** A university career office advises an answer that is honest, brief and about what comes next, and says a gap of a few months needs no explanation. If you are asked directly, say yes calmly, and if it is true, add that it was not about performance. [[wgu]]",
-        "**Show what filled the time.** In a 2026 experiment with 294 recruiters, the penalty for a break faded as the break lay further back, and the authors' review of earlier studies found that productive activity, such as training, removes most of the penalty for a long time out of work. [[iza]]",
+        "**Two or three sentences, then turn to the job.** A university career office advises an answer that is honest, brief and about what comes next, and says a gap of a few months usually needs no explanation. If you are asked whether it was about performance, answer calmly and directly, and if it is true, say it was not. [[wgu]]",
+        "**Show what filled the time.** In an experiment with 294 recruiters in Belgium (run in 2025, published in 2026), the penalty for a break faded as the break lay further back, and breaks for burnout or mental health were penalized most. The authors also cite an earlier study that found productive activity, such as training, can cancel the penalty for a long time out of work. [[iza]]",
         "**Never say you resigned when you were laid off.** In a 2026 survey of 1,000 laid-off workers, half had told someone they resigned. [[rg_layoffs]] A reference call or an employment check can show the truth, and a false answer can cost the offer.",
         "**Contract work changes the story.** If you kept working on contract after a full-time role ended, the gap is in full-time employment, not in work. Claim only the real hours, clients and dates. \"Tell me about your freelance work\" explains how that work gets checked.",
         "**The numbers are for you, not for them.** Use one short phrase at most, such as \"there were wide cuts in tech this year\". More than that sounds like an excuse."
@@ -100,7 +100,7 @@
       what: "It comes up when your resume shows a higher-paid title than the job. The worry behind it is real: in a 2026 survey of 1,500 hiring managers, 47% feared that an overqualified person's pay expectations would exceed the budget, and 82% had stopped replying to a candidate whose expectations were above it. [[rgtrends]] A pay cut is common now: 27% of new hires in late 2025 took one. [[zip_q4]] So a plain yes, with a reason, is believable.",
       more: [
         "**Say yes to the range out loud.** If the posting shows a range and it works for you, say so. Since July 1, 2026, Virginia has required a good-faith pay range in every job posting, so a Virginia posting gives you one to point to. [[va_law]]",
-        "**Steady income is a fair reason.** In a 2025 survey, 59% of job seekers named the need for income as their top reason for applying to roles they were overqualified for. [[express]] Pair it with a reason about the work.",
+        "**Steady income is a fair reason.** In a 2025 survey for a staffing firm, the need for income was the most common reason job seekers gave for applying to roles they were overqualified for (59%), just ahead of better work-life balance (56%). [[express]] Pair it with a reason about the work.",
         "**Don't name your old salary.** A Virginia employer may not ask for it, and may not hold it against you if you decline. If you volunteer it, they may use it only to offer more. [[va_law]] \"Virginia's pay rules: posted ranges and no salary history\" has the details, and \"What are you expecting?\" has the answer to the pay question itself."
       ],
       breaks: [
