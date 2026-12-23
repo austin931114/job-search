@@ -139,11 +139,12 @@ In order of importance:
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash or PowerShell scripting, and the likely test.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: troubleshooting escalations with limited direction.
 - More important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`: Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions.
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting asks for a programming language, HackerRank tests appear in Alarm.com engineering loops, and one 2024 phone screen held two coding questions ([18]).
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting asks for a programming language, HackerRank tests appear in Alarm.com engineering loops, and one 2024 technical interview held a coding problem from each of two interviewers ([18]).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: HackerRank is the test platform named in Alarm.com engineering reports from 2019 to 2025 ([10], [13]).
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask which test this team sends and its rules; one reported test ran 90 minutes ([10]).
-- More important: [What happens when you open a website](../../site/subject.html?id=open) `open`: a May 2024 Alarm.com engineering phone screen asked how the internet works ([18]).
-- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: engineering loops end with a behavioral round, once led by a director ([12], [20]).
+- More important: [What happens when you open a website](../../site/subject.html?id=open) `open`: a 2024 Alarm.com technical interview, probably for a device engineer intern, asked how the internet works ([18]).
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: engineering loops end with a behavioral round, held by directors in two reports ([12], [20], [25]).
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: Alarm.com reports describe a call or interview with the hiring manager before the final rounds ([25]); walk through one pipeline you built in depth and say why the Tooling Team.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: containers in build and release environments.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure and AKS are named; its Azure topic covers AKS, ACR and Azure Pipelines.
 - More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows Server and PowerShell are named, with a topic on them for a Linux person; it also covers threads and race conditions, which came up in Alarm.com intern and embedded loops ([21], [20]).
