@@ -498,6 +498,7 @@
         { q: "\"Sorry, we only have ten minutes.\"", a: "Show the end result and the one job that hurts most. Offer the rest for another day." },
         { q: "The head of engineering and a product manager share the call. How do you split it?", a: "Ask each what they need to see. Show the product person the user's job and the result first. Then give the engineer how it fits their systems, its security, and the work to run it. Keep one customer story through both halves." },
         { q: "And the engineer keeps cutting in with deep technical questions.", a: "Answer briefly if it takes a minute. Otherwise park it: write it down where they can see it, and offer a technical session. Then say when you will come back to it." },
+        { q: "And at the end, the product manager asks: \"Which part would we need first?\"", a: "Tie it to the user's job that hurts most, and to the first result that they could show within a month. Offer a short plan with one owner on each side, and ask who else must agree." },
         { q: "\"You will set up our devices yourself and demo them.\"", a: "Install and test them days before, on the kind of network that you will use. Record a short video of it working, and decide what you show if a device fails, such as yesterday's data. Bring spares and cables." }
       ],
       q: "You have two minutes to open a demo. What do you say?",
@@ -558,6 +559,7 @@
         { q: "\"How much of this was you?\"", a: "Name your parts. Then name the parts that were not yours. The second half makes the first half believable." },
         { q: "\"We expected more architecture.\"", a: "Open your one diagram. Walk one request through it, name two choices and what each cost, and say what breaks first at ten times the load." },
         { q: "And \"Why not the other design?\"", a: "Name the option that you turned down, the reason, and when you would choose it after all, such as at another size, budget or deadline." },
+        { q: "And \"What would you change if you built it again?\"", a: "One change with its reason, such as a queue, a waiting line for work, between two parts that failed together, and what it would have cost at the time. Then say why you did not do it then." },
         { q: "\"Prepare a talk about the cloud for leaders who are not technical.\"", a: "Start from their goal, such as opening in a new country faster. Explain the cloud as renting computers by the hour instead of buying them. Then give one cost, one risk and one example from their industry, with no service names." }
       ],
       q: "Give me the two-minute version, as if I ran the business.",
