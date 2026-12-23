@@ -254,6 +254,31 @@ window.BEHAVIORAL = {
    "id": "weakness",
    "label": "A weakness you are working on",
    "audit": false
+  },
+  {
+   "id": "conflict",
+   "label": "A conflict with a coworker or another team",
+   "audit": true
+  },
+  {
+   "id": "lead-team",
+   "label": "Leading people, and someone who struggled",
+   "audit": true
+  },
+  {
+   "id": "strengths",
+   "label": "Your strengths, and how others judge your work",
+   "audit": false
+  },
+  {
+   "id": "ethics",
+   "label": "Doing the right thing when it costs you",
+   "audit": false
+  },
+  {
+   "id": "ai-use",
+   "label": "AI tools in your own work",
+   "audit": false
   }
  ],
  "employers": [
@@ -264,7 +289,8 @@ window.BEHAVIORAL = {
     "pm",
     "support",
     "dc-tech",
-    "bi-ae"
+    "bi-ae",
+    "dc-capacity"
    ],
    "posts": [
     {
@@ -3047,7 +3073,17 @@ window.BEHAVIORAL = {
     "Before: the second job or project, with one result.",
     "Next: why this job, in one sentence. Then stop."
    ],
-   "why": "**More important.** Our frame, not an employer's rule: now, before, next, in 60 to 90 seconds."
+   "why": "**More important.** Our frame, not an employer's rule: now, before, next, in 60 to 90 seconds.",
+   "follow": [
+    {
+     "q": "What are your personal goals?",
+     "a": "A direction this job leads to, said honestly in one or two sentences, such as the kind of work you want to own in a few years."
+    },
+    {
+     "q": "Do you want a managerial or a technical track?",
+     "a": "An honest answer and the reason, tied to work you have liked doing. If you do not know yet, say what would help you decide."
+    }
+   ]
   },
   {
    "id": "all-b03",
@@ -3118,7 +3154,632 @@ window.BEHAVIORAL = {
    "avoid": [
     "Praise that would fit any employer."
    ],
-   "why": "**More important.** Three sentences: what this employer does that you care about, in its own words; one part of the posting that matches your work, with a result; and what you want to learn or build there."
+   "why": "**More important.** Three sentences: what this employer does that you care about, in its own words; one part of the posting that matches your work, with a result; and what you want to learn or build there.",
+   "follow": [
+    {
+     "q": "Why change, if you are happy where you are?",
+     "a": "One true sentence on why you are looking, such as the layoff, then straight back to this job. Do not criticize the old employer."
+    },
+    {
+     "q": "Have you read our culture memo? How does this connect to our mission and values?",
+     "a": "One value in the employer's own words, and one short story of yours that shows it. Read the values page before the call; the employer picker on this page has some of them."
+    },
+    {
+     "q": "So why do you want to work here?",
+     "a": "The next interviewer may ask it again: one Apple candidate heard it from nearly every interviewer. Give a second true reason, such as the team, the product or the customers, not the first one again."
+    }
+   ]
+  },
+  {
+   "id": "all-b05",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm"
+   ],
+   "from": [
+    "coverage-behavioral:G1"
+   ],
+   "cluster": "why",
+   "q": "Your background is in data and AI engineering. Why do you want this kind of job?",
+   "theme": "Why this kind of job",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** In candidate reports, Google, Microsoft and Apple asked program and product manager candidates why they want that kind of job, and it often comes in the first minutes. Answer in about a minute, in four parts. 1. One real moment when the planning, coordinating or analysis part of a project was the part you liked best, and what you did in it. 2. How that part is most of this job. 3. What you did to check that you want this work: a course, a project, or talks with people who do it. 4. One thing you know you will give up, said plainly. If the job is close to your past work, say what is new in it for you instead. For a startup, add one line on pace and ownership; for a government-facing job, one line on the public mission. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "One real moment when the planning, coordinating or analysis part of past work was the part you liked best.",
+    "What you did in that moment, with one result.",
+    "How that part is most of this job, in the words of the posting.",
+    "What you did to check that you want this work.",
+    "One honest thing you will give up, such as writing code every day."
+   ],
+   "avoid": [
+    "Saying engineering became boring, or that you want to stop being technical.",
+    "A reason that would fit any job, such as wanting to grow.",
+    "Calling this job a backup plan."
+   ],
+   "model": [
+    "The moment: 'On [project], the part I liked best was [planning, coordinating, the analysis]: I [what you did].'",
+    "The result: 'That helped [who] to [what changed].'",
+    "The match: 'In this job that part is most of the work: [words from the posting].'",
+    "The check: 'Since then I have [taken a course, built a project, talked with people in the job] to make sure.'",
+    "The cost: 'I know I will [write less code, own fewer technical decisions], and I am fine with that because [reason].'"
+   ],
+   "why": "**More important.** One real moment when planning, coordinating or analysis was the part you liked best, how that part is most of this job, what you did to check, and what you will give up.",
+   "follow": [
+    {
+     "q": "What exact product was it? What was your last launch like?",
+     "a": "Name the product, your own part in the launch, and one result with a number."
+    },
+    {
+     "q": "Why change now?",
+     "a": "One true sentence on why you are looking (see the prompt on the layoff and the move to a new kind of job), then back to this job and what you did to check that you want it."
+    },
+    {
+     "q": "And why here, not another company?",
+     "a": "One thing this employer does, in its own words, and one part of the posting that matches your work (see the prompt on why this employer)."
+    }
+   ]
+  },
+  {
+   "id": "all-b06",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G2"
+   ],
+   "cluster": "proudest",
+   "q": "Walk me through the most complex project or program you led, end to end.",
+   "theme": "Your biggest project, end to end",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** In candidate reports from 2024 to 2026 this was the second most common behavioral question, for program, product and project roles alike, and often the first story of the round. Give the opening in about two minutes: the goal, the scope (people, teams, months), your own role, and the result with a number. Then expect the interviewer to go deeper: planning, coordination and risk, the measures, a hard partner, and a trade-off. Scope counts: one Google interviewer judged a story too small for the level and asked for another, so pick a project with other people and teams in it. For a technical round, be ready to draw it: five boxes or fewer, the data flow, and two decisions that were yours. Use only real events.",
+   "look": [
+    "The goal, the scope (people, teams, months) and your own role, in the first 30 seconds.",
+    "How you broke the work down, and the main dependency.",
+    "One risk, and the response you chose.",
+    "The measures you set before the start, and their values at the end.",
+    "One trade-off, the option you turned down, and what it cost.",
+    "One thing you would do differently."
+   ],
+   "avoid": [
+    "A list of tasks with no goal or result.",
+    "\"We\" throughout, so your part is unclear.",
+    "A project so small that only you worked on it: interviewers can judge it too small for the level."
+   ],
+   "model": [
+    "Goal and scope: '[Project] had to [goal]. It took [months], with [number] people in [teams].'",
+    "Your role: 'I was the [role]. I owned [what you owned].'",
+    "Plan and risk: 'I broke it into [parts]. The main dependency was [what]. The biggest risk was [risk], so I [response].'",
+    "Measures: 'We agreed to track [measure] from [start value]. At the end it was [end value]. We missed [the one we missed] because [reason].'",
+    "Trade-off: 'I chose [option] over [other option], which cost [what].'",
+    "Lesson: 'Next time I would [one change].'"
+   ],
+   "why": "**More important.** Two minutes on the goal, the scope, your role and a number, then be ready for planning and risk, the measures, a hard partner and a trade-off.",
+   "follow": [
+    {
+     "q": "How did you handle planning and coordination? How did you deal with risks?",
+     "a": "How you broke down the work, the main dependency and how you tracked it, then one risk and the response you chose: avoid, reduce, transfer or accept."
+    },
+    {
+     "q": "What KPIs did you use? How did you judge whether the program worked?",
+     "a": "The measures set before the start, their values at the end, and the one you missed. An Nvidia panel wanted measured outcomes, not just a good story."
+    },
+    {
+     "q": "Tell me about a difficult engineering manager on that project, and the technical trade-offs you made.",
+     "a": "What that person wanted, told fairly, and how you worked it out; then one trade-off, the option you turned down, and what it cost."
+    }
+   ]
+  },
+  {
+   "id": "all-b07",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G3"
+   ],
+   "cluster": "conflict",
+   "q": "Tell me about a conflict with a coworker or another team. How did it end?",
+   "theme": "A conflict at work",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** The third most common question type in candidate reports, and interviewers go deep on it: a Netflix final round followed each answer with another question. Pick a real disagreement about the work, not about personalities. Tell each side's goal fairly, then what you said in the hard conversation, and what was agreed and by whom. Prepare the reverse too: one Apple interviewer followed a failure story with a time someone failed you. Use only real events.",
+   "look": [
+    "The disagreement in one sentence, about the work, not the person.",
+    "Each side's goal, told fairly.",
+    "What you said and asked in the hard conversation, in your own words.",
+    "What was agreed, by whom, and how you worked together afterward.",
+    "What you do differently now."
+   ],
+   "avoid": [
+    "Making the other person the villain.",
+    "A conflict that ended because you gave in, or because a manager decided, with nothing you did.",
+    "\"I told you so\" at the end."
+   ],
+   "model": [
+    "The conflict: '[Person or team, no name] and I disagreed about [what]. They wanted [their goal]; I wanted [your goal].'",
+    "Why it mattered: 'If we did not settle it, [cost or date at risk].'",
+    "The talk: 'I asked to meet one to one. I said [what you said] and asked [what you asked]. I learned that [what you heard].'",
+    "The agreement: 'We agreed to [what], and [who] signed off.'",
+    "The result: '[What happened], and since then we [how you work together now].'",
+    "The lesson: 'Now I [one habit you kept].'"
+   ],
+   "why": "**More important.** One real disagreement about the work, each side told fairly, what you said, what was agreed, and how you work together since.",
+   "follow": [
+    {
+     "q": "How did you handle the tough discussion? What was the resolution?",
+     "a": "What you said in your own words, what you asked and listened for, and what was agreed and by whom. Expect a deeper question after each answer."
+    },
+    {
+     "q": "How do you usually resolve conflicts with internal partners? How do you work with product managers in particular?",
+     "a": "Your usual steps: meet one to one, agree on the goal, bring data, and only then escalate together to the leader you share. Then one example, and what that partner role needs from you."
+    },
+    {
+     "q": "Tell me about a time someone failed you. How did you react?",
+     "a": "A second short story, ready in advance: what you did to help their part work, and how you worked with them afterward, with no blame."
+    }
+   ]
+  },
+  {
+   "id": "all-b08",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G5"
+   ],
+   "cluster": "lead-team",
+   "q": "Tell me about leading a team. Describe a time someone on it was struggling, and what you did.",
+   "theme": "Leading people",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Asked at Stripe, Netflix, Intel and Google, and at data center and supply employers as 'What is your leadership style?'. Interviewers check whether you have really done it: a Stripe interviewer asked 'Have you actually managed one?'. Say plainly what your role was. A technical lead who assigned work and reviewed code is not a people manager; say which you were, then tell what you did. If you are asked for your leadership style, give two habits, each with one real example. Use only real events.",
+   "look": [
+    "Your real role and the team size, said plainly.",
+    "What the person struggled with, and how you noticed.",
+    "The expectation you set, the help you gave, and by when.",
+    "What changed for the person, and how the rest of the team saw it.",
+    "What you would do differently."
+   ],
+   "avoid": [
+    "Claiming a manager's role you did not have.",
+    "Doing the work for the person and calling it coaching.",
+    "Talking only about the person's faults, with no part of your own."
+   ],
+   "model": [
+    "Role: 'I was [technical lead, team lead, manager] of [number] people on [project]. I [assigned work, reviewed code, ran the plan].'",
+    "The problem: '[Teammate, no name] was [behind, stuck, missing reviews]. I noticed because [sign].'",
+    "Your action: 'I met them one to one, said what I saw, and we agreed [expectation] by [date]. I helped by [pairing, smaller tasks, clearer specs].'",
+    "The result: 'By [date] they [what they could do]. The team [how it affected the others].'",
+    "The lesson: 'Next time I would [one change].'"
+   ],
+   "why": "**More important.** Your real role and team size, what the person struggled with, the expectation and help you gave, what changed, and how the team saw it.",
+   "follow": [
+    {
+     "q": "What was the problem? Did you work with the person first, or let them go? How did it affect the team?",
+     "a": "The expectation you set, the help you gave and by when, what changed, and how the rest of the team saw it."
+    },
+    {
+     "q": "Have you actually done this?",
+     "a": "An honest yes or no. If no, say what you have done that comes closest, such as leading the work without managing the people, and how you would handle it."
+    },
+    {
+     "q": "How do you keep people motivated and challenged?",
+     "a": "One thing you did for one person, such as a harder task or more ownership, and what they did next."
+    }
+   ]
+  },
+  {
+   "id": "all-b09",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G7"
+   ],
+   "cluster": "diff-style",
+   "q": "How would you describe the way you work with others, and the kind of team you do your best work in?",
+   "theme": "How you work with others",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Teamwork came up at Capital One, Microsoft, Meta and Apple, often as 'How would you describe your collaboration style?'. Give two or three habits, each with a one-line real example, then the kind of team you do your best work in. In a group interview where many tasks are split among peers, say how you would split them: by strength, by dependency, and with one owner for each. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "Two or three habits, each with a one-line real example.",
+    "What each partner role needs from you, such as engineers, product managers or the business.",
+    "How you keep everyone aligned: one plan, one place for the facts, a fixed time for updates.",
+    "The kind of team you do your best work in, said honestly.",
+    "One thing you changed in how you work with others, and why."
+   ],
+   "avoid": [
+    "Adjectives with no example, such as 'I am a team player'.",
+    "An ideal team so narrow that most teams would not fit it."
+   ],
+   "model": [
+    "Habit one: 'I [habit, such as writing the plan down early]. For example, on [project] I [what you did].'",
+    "Habit two: 'I [habit, such as asking what the other team needs first]. On [project] that meant [what].'",
+    "Alignment: 'To keep people aligned I use [one plan, one place for the facts, a fixed time for updates].'",
+    "Best team: 'I do my best work in a team that [what], because [reason].'"
+   ],
+   "why": "**More important.** Two or three habits, each with a real example, how you keep people aligned, and the team you do your best work in.",
+   "follow": [
+    {
+     "q": "How do you work with product managers in particular? Or with engineers, or the business?",
+     "a": "What that role needs from you, such as clear dates for a product manager or a clear problem for an engineer, and how you give it, with one example."
+    },
+    {
+     "q": "How do you usually keep everyone aligned?",
+     "a": "One plan, one place for the facts, and a fixed time for updates, then one time it kept a project on track."
+    },
+    {
+     "q": "Tell me about a time you helped a colleague who had gone off track.",
+     "a": "What you saw, what you did without taking over their work, and what they did afterward."
+    }
+   ]
+  },
+  {
+   "id": "all-b10",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G8"
+   ],
+   "cluster": "urgent",
+   "q": "Tell me about a time two important projects needed you at once, and you could not do both.",
+   "theme": "Competing priorities",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Asked at Google, Nvidia, Apple, Netflix and Meta, and at CoreSite as 'How do you handle stakeholders with competing priorities?'. Name the two projects and what each would cost if it was late, then the rule you used to choose. When both are top priority, take the trade-off to the person who owns both, with the cost of each choice, rather than deciding quietly. Be ready to name the method you use and to say where your numbers came from. Use only real events.",
+   "look": [
+    "The two projects, and what each would cost if it was late.",
+    "The rule you used to choose, in one sentence.",
+    "Who you told, and who made the final call.",
+    "What you dropped or delayed, and how people took it.",
+    "The result, with a number, and what you would do differently."
+   ],
+   "avoid": [
+    "Working nights to do both, with no choice made.",
+    "Deciding quietly and letting one side find out later."
+   ],
+   "model": [
+    "The clash: '[Project A] and [Project B] both needed me in [week or month]. A late [A] would cost [what]; a late [B] would cost [what].'",
+    "The rule: 'I chose by [rule, such as customer impact or a fixed date].'",
+    "The call: 'I took both options to [the person who owned both], with the cost of each, and we agreed to [decision].'",
+    "What you dropped: 'I moved [what] to [date] and told [who] on [day].'",
+    "The result: '[Project] shipped [when, or with what number]. Next time I would [one change].'"
+   ],
+   "why": "**More important.** The two projects and the cost of each delay, the rule you used, who made the final call, and what you dropped.",
+   "follow": [
+    {
+     "q": "What prioritization techniques do you use, and why is one better than another?",
+     "a": "One or two methods you have really used, named the way your team named them, and one case where each fails. Do not name a method you could not explain."
+    },
+    {
+     "q": "And if both are top priority?",
+     "a": "Take the trade-off to the person who owns both priorities, with the cost of each choice and your recommendation, instead of deciding quietly."
+    },
+    {
+     "q": "Why that number? How did you estimate the delay or the cost?",
+     "a": "Where the estimate came from, such as past work, a schedule or a vendor date, and how sure you were."
+    }
+   ]
+  },
+  {
+   "id": "all-b11",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G9"
+   ],
+   "cluster": "strengths",
+   "q": "What are your strengths, and why should we hire you?",
+   "theme": "Your strengths",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** Asked at Capital One, Intel, Apple and Netflix, and it pairs with the weakness question (see the prompt on a weakness you are working on). Answer in about a minute. Name two strengths that the posting asks for, each with one real result as proof, then one sentence on why that makes you a fit for this job. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "Two strengths that the posting asks for.",
+    "One real result as proof for each.",
+    "One sentence on why that makes you a fit for this job."
+   ],
+   "avoid": [
+    "A list of adjectives with no proof.",
+    "A strength that the job does not need."
+   ],
+   "model": [
+    "Strength one: 'I am good at [strength]. For example, [one result from past work].'",
+    "Strength two: 'I am also good at [strength]: [one result].'",
+    "The fit: 'This job needs [what the posting says], and that is what I have done.'"
+   ],
+   "why": "**Less important.** Two strengths the posting asks for, each with one real result, and why that makes you a fit.",
+   "follow": [
+    {
+     "q": "How would your supervisor rate you?",
+     "a": "What a former manager actually said or wrote, one good point and one less good, and what you did about the second."
+    },
+    {
+     "q": "Where did you do well in these interviews, and where could you do better?",
+     "a": "One honest point each way, and what you would add now to the answer you think was weakest."
+    }
+   ]
+  },
+  {
+   "id": "all-b12",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G10"
+   ],
+   "cluster": "ethics",
+   "q": "Here is a situation where doing the right thing could cost you or the company. What do you do?",
+   "theme": "Ethics: what would you do?",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** A hypothetical, asked at Capital One, Google, Nvidia and Snowflake. Practice on the four cases that were reported: a plan to use AI to profile people coming into a bank branch; a customer who offers you free concert tickets as thanks; a customer auditing your site who might see a process problem; a salesperson who says something untrue on a customer call. For each, ask one clarifying question, give your decision, and name the rule behind it: the employer's code of conduct, the law, or honesty with the customer. Then say whether you have been in a situation like it. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "One clarifying question before the answer.",
+    "A clear decision, said plainly.",
+    "The rule behind it: the code of conduct, the law, or honesty with the customer.",
+    "Who you would tell inside the company, and when.",
+    "Whether you have been in a situation like it, with a short real story if there is one."
+   ],
+   "avoid": [
+    "'It depends' with no decision.",
+    "Hiding a known problem to protect the company.",
+    "Inventing a past story to fit the question."
+   ],
+   "model": [
+    "Clarify: 'First I would ask [one question, such as what the policy says about it].'",
+    "Decide: 'I would [decision].'",
+    "The rule: 'Because [the code of conduct, the law, honesty with the customer] says [what].'",
+    "Tell: 'I would tell [my manager, the compliance team] [before or right after].'",
+    "Past case: 'I have [or have not] been in a similar spot: [one sentence, if it is real].'"
+   ],
+   "why": "**Less important.** One clarifying question, a clear decision, the rule behind it, who you tell, and whether you have been in a situation like it.",
+   "follow": [
+    {
+     "q": "What if the risk is inferred from looks or clothing, rather than from known facts?",
+     "a": "Draw the line plainly: a decision based on known facts, within the law and the policy, is different from guessing risk from how a person looks, which is unfair and can break anti-discrimination rules."
+    },
+    {
+     "q": "How do you balance transparency with protecting the company?",
+     "a": "Tell the facts, not guesses; bring in your own leaders before or right after; and never hide a known problem."
+    },
+    {
+     "q": "Have you been in a situation like this?",
+     "a": "A short real story if there is one, or say plainly that there is none and how you would handle it."
+    }
+   ]
+  },
+  {
+   "id": "all-b13",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G11"
+   ],
+   "cluster": "ai-use",
+   "q": "How do you use AI in your work, and how do you know it helped?",
+   "theme": "AI in your own work",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** Asked at Google and Nvidia; Google also asked how you use AI in your personal life, and Nvidia which measures showed that AI helped. Name one real task, the tool, and how you checked the output. Then give a measure that shows it helped, set before you started, with the values before and after and the period. For the rules on AI during an interview, see the subject AI tools, in the interview and at work. Use only real events.",
+   "look": [
+    "One real task, the tool, and what it did.",
+    "How you checked the output before anyone relied on it.",
+    "A measure set before the start, such as time per task, error rate or cost per run.",
+    "The values before and after, and over what period.",
+    "What a person still approves."
+   ],
+   "avoid": [
+    "Saying you use AI for everything, with no example.",
+    "A gain you cannot say how you measured.",
+    "Letting the output go out unchecked."
+   ],
+   "model": [
+    "The task: 'I use [tool] to [task].'",
+    "The check: 'Before I use the output I [how you check it].'",
+    "The measure: 'I tracked [measure]. It went from [before] to [after] over [period].'",
+    "The limit: 'A person still [approves what], because [reason].'"
+   ],
+   "why": "**Less important.** One real task, the tool, how you checked the output, and a measure with before and after values.",
+   "follow": [
+    {
+     "q": "Have you worked on AI agents?",
+     "a": "One project: what the agent may do on its own, what a person approves, and how you checked that it worked."
+    },
+    {
+     "q": "What metrics did you track for AI adoption? How did you show success?",
+     "a": "A measure set before the start, such as time per task, error rate or cost per run, its values before and after, and over what period."
+    },
+    {
+     "q": "How do you use AI in your personal life?",
+     "a": "One true, ordinary use, and how you check what it tells you."
+    }
+   ]
+  },
+  {
+   "id": "all-b14",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G16"
+   ],
+   "cluster": "explain",
+   "q": "Tell me about a time you explained the same problem to engineers and to leaders.",
+   "theme": "One message, two audiences",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** Asked in Apple and Google program manager loops; the Apple interviewer wanted the concrete changes in the message, not a general rule. Tell the news, then what each audience needed to decide, then what you changed for each: for leaders, the decision and the date first; for engineers, the cause and the plan. Use only real events.",
+   "look": [
+    "The news, in one sentence.",
+    "What each audience needed to decide.",
+    "The concrete changes: for leaders, the decision and the date first; for engineers, the cause and the plan.",
+    "What each group did next."
+   ],
+   "avoid": [
+    "The same slides for both groups.",
+    "Saying you 'simplified it' with no example of what changed."
+   ],
+   "model": [
+    "The news: 'On [project], [what happened].'",
+    "Leaders: 'For [leader group] I led with [decision needed] and [date], in [format].'",
+    "Engineers: 'For the engineers I started with [cause] and [plan], with [detail they needed].'",
+    "The result: '[Leaders decided what]; [engineers did what].'"
+   ],
+   "why": "**Less important.** The news, what each audience needed to decide, and the concrete changes you made for each.",
+   "follow": [
+    {
+     "q": "How did you talk to engineering versus leadership?",
+     "a": "The concrete changes: what came first for each group, what you left out, and the format, such as a one-page note or a design review."
+    },
+    {
+     "q": "How do you change your technical depth when you switch between programs?",
+     "a": "How you find out what each group already knows, such as asking or reading their last review, and one time you got it wrong and adjusted."
+    },
+    {
+     "q": "How did each group react?",
+     "a": "What the leaders decided and what the engineers did next, and one question from either group that you had not expected."
+    }
+   ]
+  },
+  {
+   "id": "all-b15",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "coverage-behavioral:G17"
+   ],
+   "cluster": "feedback",
+   "q": "Tell me about a time you had to give someone negative feedback.",
+   "theme": "Giving hard feedback",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** Reported in a Google loop. Say what you saw and why it mattered, then what you said, in your own words, and how it landed. Our advice: give it about the work, in private, and soon after. Use only real events.",
+   "look": [
+    "What you saw, and why it mattered to the work.",
+    "What you said, in your own words.",
+    "When and where you said it.",
+    "How the person took it, and what changed.",
+    "What you learned about giving feedback."
+   ],
+   "avoid": [
+    "Feedback about the person instead of the work.",
+    "Waiting until a review to say it.",
+    "A story in which you were simply right and they were wrong."
+   ],
+   "model": [
+    "What you saw: '[Colleague, no name] [what they did], and it meant [effect on the work].'",
+    "When: 'I asked to talk one to one on [day], soon after.'",
+    "What you said: 'I said [your words], and asked [question].'",
+    "How it landed: 'They [reaction]. Since then [what changed].'",
+    "The lesson: 'I learned to [one habit].'"
+   ],
+   "why": "**Less important.** What you saw and why it mattered, what you said in your own words, and how it landed.",
+   "follow": [
+    {
+     "q": "What exactly did you say?",
+     "a": "The words you used, close to how you said them, and the question you asked."
+    },
+    {
+     "q": "How did it land, and what did you learn?",
+     "a": "The person's reaction, what changed in their work, and one thing you would say differently."
+    },
+    {
+     "q": "Tell me about feedback on your own work that you disagreed with.",
+     "a": "A short real story: what you heard, why you disagreed at first, and what you did with it."
+    }
+   ]
   },
   {
    "id": "pm-s01",
@@ -3193,6 +3854,20 @@ window.BEHAVIORAL = {
    "avoid": [
     "The slip was someone else's fault and the story ends there.",
     "You told people only once the date had passed."
+   ],
+   "follow": [
+    {
+     "q": "In general, if you are not going to meet a deadline, how do you manage it?",
+     "a": "Early, in writing, with options: what slipped, the new date, what each option costs, and the decision you need from them."
+    },
+    {
+     "q": "Why 90 rather than 95? How do you decide those numbers?",
+     "a": "Where each number in your recovery plan comes from, such as a schedule model, the team's past speed or a vendor date, and how sure you are."
+    },
+    {
+     "q": "What exactly happened? What was your role in the slip?",
+     "a": "Your own part in the slip, said plainly, before anyone else's."
+    }
    ]
   },
   {
@@ -3227,6 +3902,20 @@ window.BEHAVIORAL = {
    "avoid": [
     "Escalating straight to a manager as the first step.",
     "No sense of why the other team said no."
+   ],
+   "follow": [
+    {
+     "q": "What if that still does not work?",
+     "a": "The next step on a ladder you can name: a meeting with their lead, together; the cost of the delay in writing to the leader you share; or a change to your own plan so that you need less from them. Expect the question more than once: an Apple candidate heard it again and again."
+    },
+    {
+     "q": "And if that does not work either?",
+     "a": "Escalate with four parts: why it matters, the details, what you tried, and what you need. Tell the other team first, then accept the decision."
+    },
+    {
+     "q": "What happened in the end, and what would you do differently?",
+     "a": "The outcome, with a number if you have one, the working relationship afterward, and one change to how you ask next time."
+    }
    ]
   },
   {
@@ -3291,6 +3980,20 @@ window.BEHAVIORAL = {
    "avoid": [
     "A dashboard described with no decision attached.",
     "Numbers with no check on their quality."
+   ],
+   "follow": [
+    {
+     "q": "What processes do you use for decisions, and why did you set them up?",
+     "a": "A practice you really used, such as a decision log, a written proposal or a DACI chart (who drives, who approves, who contributes, who is informed), and what went wrong before you used it."
+    },
+    {
+     "q": "Tell me about a major decision you made without consulting anyone.",
+     "a": "Why it could not wait, what you checked alone, and who you told right after."
+    },
+    {
+     "q": "What would have shown you were wrong? What did you learn?",
+     "a": "The test or number you watched after the decision, what it showed, and what you do differently since."
+    }
    ]
   },
   {
@@ -3390,6 +4093,20 @@ window.BEHAVIORAL = {
    "avoid": [
     "A tool you built that no one used.",
     "No before and after numbers."
+   ],
+   "follow": [
+    {
+     "q": "What challenges did you run into? How did you manage stakeholders and dependencies?",
+     "a": "Who had to agree, who resisted and why, told fairly, and how you handled the teams you depended on."
+    },
+    {
+     "q": "Why was it controversial? What did you do differently from people who tried before?",
+     "a": "What earlier attempts missed, and the first small step you took so that people could see it work."
+    },
+    {
+     "q": "What was the outcome? What would you change?",
+     "a": "The saving measured after the change, against the old cost, and one thing you would do differently."
+    }
    ]
   },
   {
@@ -3418,6 +4135,7 @@ window.BEHAVIORAL = {
     "databank-integrity",
     "gitlab-ownership"
    ],
+   "tip": "**More important.** Prepare one failure story deep enough for 20 minutes of questions: one Google interviewer spent 20 to 25 minutes on a single failure story, with about three follow-ups per answer. Rehearse the part you would rather skip.",
    "look": [
     "A real mistake, stated plainly.",
     "How fast you told the people affected.",
@@ -3427,13 +4145,28 @@ window.BEHAVIORAL = {
    "avoid": [
     "A \"mistake\" that is a disguised strength.",
     "Blame spread to others."
+   ],
+   "follow": [
+    {
+     "q": "What exactly happened? What was your role in it?",
+     "a": "The step-by-step version of the part you would rather skip, rehearsed, and what it cost: hours lost, wrong numbers, or people affected. An Apple interviewer pressed on exactly the parts a candidate moved past quickly."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change you made, such as a check, a step or a habit, and a later time it helped."
+    },
+    {
+     "q": "Now tell me about a time someone else failed you.",
+     "a": "A second short story, ready in advance: what you did to help, and how you work with that person now, with no blame."
+    }
    ]
   },
   {
    "id": "pm-s10",
    "roles": [
     "pm",
-    "support"
+    "support",
+    "dc-capacity"
    ],
    "from": [
     "pm:pm-s10"
@@ -3526,6 +4259,448 @@ window.BEHAVIORAL = {
    "avoid": [
     "Taking over and sidelining the real owner.",
     "No result."
+   ],
+   "follow": [
+    {
+     "q": "How did you handle the ambiguity?",
+     "a": "The first safe step you took, and the assumptions you wrote down and checked."
+    },
+    {
+     "q": "What did you do about a last-minute blocker?",
+     "a": "The blocker, your options, who you told, and the call you made. The interviewer may keep adding problems, so practice with a partner who does."
+    },
+    {
+     "q": "What was the result, and what would you do differently?",
+     "a": "The result with a number, when you handed it to the right owner, and one change you would make."
+    }
+   ]
+  },
+  {
+   "id": "pm-s13",
+   "roles": [
+    "pm"
+   ],
+   "from": [
+    "coverage-behavioral:G17"
+   ],
+   "cluster": "conflict",
+   "q": "Two senior leaders disagree, and your program needs a decision from them. What do you do?",
+   "theme": "Senior leaders who disagree",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** A hypothetical from an Apple final round. Meet each leader alone to learn what each one needs. Write the options and the cost of each on one page. Agree with both on who decides and by when, and bring their staff in to work out the details. Then say whether you have been in a situation like it. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "You meet each leader alone first.",
+    "One page with the options and the cost of each.",
+    "An agreement on who decides, and by when.",
+    "The staff below them work out the details.",
+    "You stay neutral, and say so."
+   ],
+   "avoid": [
+    "Taking a side before you understand both.",
+    "Escalating over both of them as the first step.",
+    "Waiting for them to settle it while the program slips."
+   ],
+   "model": [
+    "Understand: 'I would meet [leader A] and [leader B] one to one to learn what each needs and why.'",
+    "Write it down: 'I would put the options on one page, with the cost and the date of each.'",
+    "Agree who decides: 'I would ask both to agree on who makes the call, and by [date].'",
+    "Bring in their staff: 'I would ask [their leads] to work out [details] while the decision is made.'",
+    "Past case: 'I have [or have not] been in a similar spot: [one sentence, if it is real].'"
+   ],
+   "why": "**Less important.** Meet each leader alone, write the options and costs on one page, agree who decides and by when, and bring their staff in.",
+   "follow": [
+    {
+     "q": "How would you bring in the leadership layer below them?",
+     "a": "Ask each leader's staff to work out the details and the costs together, so that the leaders decide on facts both sides trust."
+    },
+    {
+     "q": "What if they still cannot agree?",
+     "a": "Take the one page to the leader they share, with both views told fairly and the date by which the program needs an answer."
+    },
+    {
+     "q": "Have you been in a situation like this?",
+     "a": "A short real story if there is one, or say plainly that there is none."
+    }
+   ]
+  },
+  {
+   "id": "pm-s14",
+   "roles": [
+    "pm",
+    "dc-capacity"
+   ],
+   "from": [
+    "coverage-behavioral:G17"
+   ],
+   "cluster": "bad-news",
+   "q": "Tell me about a project that went over its budget or its scope. What did you do?",
+   "theme": "Over budget or over scope",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** Asked of program candidates at Leidos and elsewhere, in reports without a clear date. Say how far over it went, in money, scope or weeks, when you saw it, who you told, and the options you offered. Be ready to say where each number came from. Use only real events.",
+   "look": [
+    "How far over it went, in money, scope or weeks.",
+    "When you saw it, and who you told.",
+    "The options you offered, and the one chosen.",
+    "Where your numbers came from.",
+    "What you changed in how you plan or track."
+   ],
+   "avoid": [
+    "A story in which the overrun was all someone else's fault.",
+    "Numbers you cannot explain."
+   ],
+   "model": [
+    "The overrun: '[Project] was going to be [amount, scope or weeks] over by [date].'",
+    "How you saw it: 'I saw it in [report or tracking] on [when].'",
+    "Who you told, and the options: 'I told [who] and offered [option A] or [option B], each with its cost.'",
+    "The result: 'We chose [option]. It ended at [final number].'",
+    "The lesson: 'Since then I [what you track or plan differently].'"
+   ],
+   "why": "**Less important.** How far over it went, when you saw it, who you told, the options and their costs, and what you changed.",
+   "follow": [
+    {
+     "q": "How did you decide those numbers?",
+     "a": "Where each number came from, such as the budget report, past projects or a vendor quote, and how sure you were."
+    },
+    {
+     "q": "What did you measure to know it was back on track?",
+     "a": "The measure you watched, such as spend against plan each week, and its value at the end."
+    },
+    {
+     "q": "What exactly was your part in it?",
+     "a": "Your own part in the overrun or in the recovery, said plainly."
+    }
+   ]
+  },
+  {
+   "id": "pm-s15",
+   "roles": [
+    "pm"
+   ],
+   "from": [
+    "coverage-pm-controls:G4"
+   ],
+   "cluster": "lead-team",
+   "q": "How would you describe your leadership style, when most of the people on your program do not report to you?",
+   "theme": "Your leadership style",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Asked at QTS for data center work, where it came after 'Your favorite and least favorite kinds of project', and in other program manager reports as 'your management style'. Give two habits, each with one real example from work where the people did not report to you, then one thing you are still working on. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "Two habits, each with one real example.",
+    "Examples where the people did not report to you.",
+    "How people on the team would describe working with you.",
+    "One thing you are still working on."
+   ],
+   "avoid": [
+    "A label with no example, such as 'servant leader'.",
+    "Claiming a manager's authority you did not have."
+   ],
+   "model": [
+    "Habit one: 'I [habit, such as agreeing on the goal and the owner of each part first]. On [project], that meant [what you did].'",
+    "Habit two: 'I [habit, such as raising problems early and in private]. For example, [what happened].'",
+    "How others see it: '[A teammate or lead] would say I [what they said].'",
+    "Still working on: 'I am working on [one thing], by [what you do].'"
+   ],
+   "why": "**More important.** Two habits, each with a real example from work where people did not report to you, and one thing you are still working on.",
+   "follow": [
+    {
+     "q": "What are your favorite and least favorite kinds of project?",
+     "a": "One of each, said honestly, and what each says about how you lead. At QTS this came just before the question on management style."
+    },
+    {
+     "q": "How do you lead people who do not report to you?",
+     "a": "Agree on the goal, make each person's part and date clear, and give credit in public; then one real example."
+    },
+    {
+     "q": "How would your team describe you?",
+     "a": "What a teammate actually said or wrote, one good point and one less good."
+    }
+   ]
+  },
+  {
+   "id": "pm-s16",
+   "roles": [
+    "pm"
+   ],
+   "from": [
+    "coverage-pm-controls:G4"
+   ],
+   "cluster": "lead-team",
+   "q": "Tell me about someone on your project, who did not report to you, whose work fell behind or who hurt the team's morale. What did you do?",
+   "theme": "A teammate who fell behind",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Reported in a Google program manager loop, in vendor question lists, and at JPMorgan as 'a team member who is not engaged'. Start with what you saw and what it cost the project, then what you said to the person first, in private. Say when you brought in their manager, and why then. End with what changed. Keep the person unnamed and the story fair to them. No report gave the follow-ups in order, so the ones below are likely ones, not reported ones. Use only real events.",
+   "look": [
+    "What you saw, and what it cost the project, with a number if you have one.",
+    "What you said to the person first, in private, and what you learned about the cause.",
+    "The help or the change you agreed, and by when.",
+    "When you brought in their manager, and why then.",
+    "What changed, for the person and for the team."
+   ],
+   "avoid": [
+    "Going to their manager before talking to the person.",
+    "Blaming the person for the whole slip.",
+    "Doing their work yourself in silence."
+   ],
+   "model": [
+    "The problem: '[Teammate, no name] was [behind, missing reviews, negative in meetings], and it put [what] at risk.'",
+    "First talk: 'I asked to talk one to one. I said [what I saw] and asked [question]. I learned [the cause].'",
+    "The plan: 'We agreed [change] by [date], and I [help you gave].'",
+    "Escalation: 'When [it did not change], I told their manager [what], after telling the person I would.'",
+    "The result: '[What changed]. Next time I would [one change].'"
+   ],
+   "why": "**More important.** What you saw and its cost, what you said to the person first, the help and the date you agreed, when you brought in their manager, and what changed.",
+   "follow": [
+    {
+     "q": "What did you say to the person first?",
+     "a": "Your words, close to how you said them: what you saw, the effect on the project, and the question you asked about the cause."
+    },
+    {
+     "q": "When did you bring in their manager?",
+     "a": "After the person had a fair chance and a clear date, and after you told them you would. Say what you told the manager."
+    },
+    {
+     "q": "What changed afterward, and how did the rest of the team take it?",
+     "a": "The change in the person's work or in the date, and how the team worked together after it."
+    }
+   ]
+  },
+  {
+   "id": "pm-s17",
+   "roles": [
+    "pm",
+    "solutions"
+   ],
+   "from": [
+    "coverage-pm-controls:G4",
+    "coverage-pm-implementation:G4"
+   ],
+   "cluster": "influence",
+   "q": "Tell me about a time people resisted a change you led, or doubted that you knew enough. How did you earn their trust?",
+   "theme": "Resistance and trust",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Reported by program manager candidates at Leidos (coworkers or staff who resist change) and ServiceNow (someone who doubts your expertise). Say why the people resisted or doubted you, in their terms. Then what you did: listen first, involve them early, run a small pilot or lower the cost of the change for them, give a small proof, and admit what you did not know. End with what they agreed to and how it went. Use only real events.",
+   "look": [
+    "Why they resisted or doubted you, in their terms.",
+    "What you did first: listened, involved them, or ran a small pilot.",
+    "The small proof that changed their mind.",
+    "What you admitted you did not know, and how you found out.",
+    "What they agreed to, and how the change went, with a number if you have one."
+   ],
+   "avoid": [
+    "Calling the people who resisted lazy or afraid of change.",
+    "Forcing the change through a manager with no attempt to persuade.",
+    "Pretending to know what you did not."
+   ],
+   "model": [
+    "The change: 'I led [change] on [project]. [Who] resisted because [their reason].'",
+    "Listen: 'I met [them] and asked [question]. Their real concern was [concern].'",
+    "Proof: 'I [ran a small pilot, showed data, lowered their cost] so they could see [result].'",
+    "Honesty: 'When they asked about [a topic I did not know], I said so and came back with [answer] by [when].'",
+    "Result: 'They agreed to [what]. [Measure] went from [before] to [after].'"
+   ],
+   "why": "**More important.** Why they resisted or doubted you, what you did first, the small proof, what you admitted you did not know, and what they agreed to.",
+   "follow": [
+    {
+     "q": "Why did they resist?",
+     "a": "Their reason told fairly, such as more work for them, a past change that failed, or doubt that you knew their field."
+    },
+    {
+     "q": "What would you have done if they still refused?",
+     "a": "Ask what would change their mind and offer a smaller pilot; if it still matters, take the cost of not changing to the leader you share, after telling them."
+    },
+    {
+     "q": "What did you learn about bringing people along?",
+     "a": "One habit you kept, such as involving the people affected before the plan is final."
+    }
+   ]
+  },
+  {
+   "id": "pm-s18",
+   "roles": [
+    "pm",
+    "solutions"
+   ],
+   "from": [
+    "coverage-pm-implementation:G2"
+   ],
+   "cluster": "strengths",
+   "q": "How would your teammates describe you?",
+   "theme": "How others see you",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Reported by a project manager candidate at Coalfire, and one of several about-you questions that project and implementation rounds ask. Give three words a teammate would really use, each with one short real example. Expect the interviewer to pick one and ask for the full story, so keep a story ready for each word. If they ask for a short written essay on why you fit (a vendor guide says Peraton sometimes asks for about 500 words), use the same parts: three strengths with proof, tied to the posting, and one closing line on why this job. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "Three words a teammate would really use.",
+    "One short real example for each.",
+    "One thing they would say you should work on."
+   ],
+   "avoid": [
+    "Words no teammate has ever used about you.",
+    "Three words with no example."
+   ],
+   "model": [
+    "Word one: 'They would say I am [word]. For example, [short example].'",
+    "Word two: '[Word]: on [project] I [what you did].'",
+    "Word three: '[Word]: [short example].'",
+    "To work on: 'They would also say I [real point], and I am working on it by [what you do].'"
+   ],
+   "why": "**More important.** Three words a teammate would use, each with one real example, and one thing they would say you should work on.",
+   "follow": [
+    {
+     "q": "Give me an example of the second one.",
+     "a": "One full story with your own part and a number, told in about two minutes."
+    },
+    {
+     "q": "What would they say you should work on?",
+     "a": "A real point, and what you do about it each week (see the prompt on a weakness you are working on)."
+    },
+    {
+     "q": "How was your performance measured, and how big was the work you owned?",
+     "a": "The two or three measures you were held to and where you stood, and your real scale in your own units, such as projects, users or data volume."
+    }
+   ]
+  },
+  {
+   "id": "pm-s19",
+   "roles": [
+    "pm",
+    "solutions"
+   ],
+   "from": [
+    "coverage-pm-implementation:G2"
+   ],
+   "cluster": "strengths",
+   "q": "How was your performance measured in your last role, and how much work did you own at once?",
+   "theme": "How your work was measured",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Implementation candidates were asked how their performance was measured, and how big a book of business or how much annual recurring revenue (ARR) they managed; other reports ask how many clients or projects you handle at once. Name the two or three measures you were held to and where you stood. Give your real scale in your own units, such as projects, users, data volume or people, and say plainly if you did not own revenue. Never round up to a number you cannot defend. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "The two or three measures you were held to.",
+    "Where you stood against them, with a number if you have one.",
+    "Your real scale in your own units: projects, users, data volume, people.",
+    "How many projects or clients you carried at once, and how you kept track."
+   ],
+   "avoid": [
+    "A made-up revenue figure to match the question.",
+    "'I was never measured', with no measure at all."
+   ],
+   "model": [
+    "Measures: 'I was measured on [measure one] and [measure two].'",
+    "Where you stood: 'I [met, beat] [measure] by [number] over [period].'",
+    "Scale: 'At one time I owned [number] projects, for [users or teams], with [data volume or budget].'",
+    "Revenue, honestly: 'I did not own revenue. The nearest measure is [what you did own].'"
+   ],
+   "why": "**More important.** The measures you were held to and where you stood, and your real scale in your own units, said honestly.",
+   "follow": [
+    {
+     "q": "How big a book of business, or how much ARR, did you manage?",
+     "a": "The real figure if you owned one. If not, say so plainly and give the nearest measure you did own, such as projects, users or a budget."
+    },
+    {
+     "q": "How many clients or projects do you handle at once?",
+     "a": "Your real load at one time, and how you kept track of it: one list, a weekly review, and who you told when it was too much."
+    },
+    {
+     "q": "Where did you fall short of a measure?",
+     "a": "One honest miss, the reason, and what you changed."
+    }
+   ]
+  },
+  {
+   "id": "pm-s20",
+   "roles": [
+    "pm"
+   ],
+   "from": [
+    "coverage-pm-implementation:G17"
+   ],
+   "cluster": "handover",
+   "q": "How do you manage an onshore team and an offshore team at the same time?",
+   "theme": "Teams in two locations",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** From a vendor list of Accenture project manager questions. Give the method, then one real example, since a 'how do you' question is often followed by 'give me an example'. Our advice on the method: agreed overlap hours, one written daily update in one place, a clear hand-off at the end of each day, one owner for each task whatever the location, and meeting times that rotate so the same team does not always join at night. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "Agreed overlap hours, and what happens in them.",
+    "One written daily update in one place.",
+    "A clear hand-off at the end of each day: what is done, what is next, what is blocked.",
+    "One owner for each task, whatever the location.",
+    "One real example, if you have one."
+   ],
+   "avoid": [
+    "Treating the offshore team as people who only take orders.",
+    "Decisions made in meetings the other location cannot join, with no written note."
+   ],
+   "model": [
+    "Overlap: 'We agree [hours] when both teams are online, and keep them for [decisions, questions].'",
+    "Written updates: 'Each team writes [what] in [one place] before the end of its day.'",
+    "Hand-offs: 'At the end of the day each team hands over [done, next, blocked] to the other.'",
+    "Fairness: 'Meeting times rotate so the same team does not always join at night.'",
+    "Example: 'On [project], with teams in [places], I [what you did], and [result].'"
+   ],
+   "why": "**Less important.** Overlap hours, one written daily update, a clear hand-off, one owner for each task, and one real example.",
+   "follow": [
+    {
+     "q": "Give me an example.",
+     "a": "One real project with people in two places: what went wrong at a hand-off, what you changed, and what improved. If you have none, say so and name the closest case, such as remote teammates or an open-source project."
+    },
+    {
+     "q": "How do you make sure the other team is not left out of decisions?",
+     "a": "Write each decision down in one place within a day, let the people affected comment before it is final, and keep meeting times fair to both locations."
+    }
+   ]
+  },
+  {
+   "id": "pm-s21",
+   "roles": [
+    "pm"
+   ],
+   "from": [
+    "coverage-pm-implementation:G18"
+   ],
+   "cluster": "career-change",
+   "q": "What experience do you have with government contracts?",
+   "theme": "Government contract experience",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important.** More important for federal contractor jobs; asked at Peraton. If you have not worked on a government contract, say so in the first sentence. Then show the parts of your work that carry over: a written scope and deliverables, status reported on a schedule, records that someone audits, and security or compliance rules. Then say what you have learned about how federal contracts work, naming only what you can explain. The subject Vendors, contracts and buying has the basics. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "An honest first sentence: what you have done, and what you have not.",
+    "Work that carries over: a written scope and deliverables, status on a schedule, records someone audits, security or compliance rules.",
+    "What you know about how federal contracts work, only what you can explain.",
+    "Why you want this kind of work."
+   ],
+   "avoid": [
+    "Stretching a private-sector job to sound like a government contract.",
+    "Naming contract terms you cannot explain.",
+    "Apologizing at length for the gap."
+   ],
+   "model": [
+    "Honest start: 'I have not worked on a government contract yet. My work has been [private-sector setting].'",
+    "What carries over: 'I have [worked to a written scope and deliverables, reported status every week, kept records for audits, followed security rules], for example [one real case].'",
+    "What you learned: 'I have read up on [contract types, task orders, deliverables, past performance ratings], and I understand that [one point you can explain].'",
+    "Why: 'I want this work because [reason].'"
+   ],
+   "why": "**Less important.** Say plainly what you have and have not done, show the parts that carry over, and name only the contract terms you can explain.",
+   "follow": [
+    {
+     "q": "What contract types do you know?",
+     "a": "Name only the types you can explain, such as fixed price against cost reimbursement, and who carries the cost risk in each: the contractor in fixed price, mostly the government in cost reimbursement."
+    },
+    {
+     "q": "What would you do if the customer wants a deliverable different from what the contract says?",
+     "a": "Check the contract wording first, raise it in writing, and send the change through the contracting officer, the person with authority to change a federal contract, not around them."
+    },
+    {
+     "q": "Why do you want to work on government programs?",
+     "a": "One true reason, such as the mission or the kind of systems, and one part of the posting that matches your work."
+    }
    ]
   },
   {
@@ -3571,7 +4746,21 @@ window.BEHAVIORAL = {
    "valueText": "Responsible; We do the right thing",
    "tip": "Say how fast you raised it and what you changed so it does not happen again.",
    "look": [],
-   "avoid": []
+   "avoid": [],
+   "follow": [
+    {
+     "q": "What exactly happened? What was your role in it?",
+     "a": "The step-by-step version of the part you would rather skip, rehearsed, and what it cost: who used the wrong result, and for what. An Apple interviewer pressed on exactly the parts a candidate moved past quickly."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change you made, such as a check, a step or a habit, and a later time it helped."
+    },
+    {
+     "q": "Now tell me about a time someone else failed you.",
+     "a": "A second short story, ready in advance: what you did to help, and how you work with that person now, with no blame."
+    }
+   ]
   },
   {
    "id": "ana-b03",
@@ -3966,6 +5155,20 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "A fake mistake such as \"I work too hard\", or blaming someone else."
+   ],
+   "follow": [
+    {
+     "q": "What exactly happened? What was your role in it?",
+     "a": "The step-by-step version of the part you would rather skip, rehearsed, and what it cost: what the customer or stakeholder lost, in time or money. An Apple interviewer pressed on exactly the parts a candidate moved past quickly."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change you made, such as a check, a step or a habit, and a later time it helped."
+    },
+    {
+     "q": "Now tell me about a time someone else failed you.",
+     "a": "A second short story, ready in advance: what you did to help, and how you work with that person now, with no blame."
+    }
    ]
   },
   {
@@ -4002,7 +5205,9 @@ window.BEHAVIORAL = {
    "id": "p05",
    "roles": [
     "solutions",
-    "support"
+    "support",
+    "pm",
+    "dc-capacity"
    ],
    "from": [
     "solutions:p05"
@@ -4030,6 +5235,20 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "Making the customer the villain of the story."
+   ],
+   "follow": [
+    {
+     "q": "How did you resolve it? What did you learn?",
+     "a": "What you did about the cause they saw, what was agreed, with a number if you have one, and one thing you now do earlier with stakeholders like them."
+    },
+    {
+     "q": "How do you handle saying no to a stakeholder?",
+     "a": "Say what you can do instead and by when, give the reason in their terms, and name who decides if they still disagree."
+    },
+    {
+     "q": "What if the customer is demanding and your own teams push back at the same time?",
+     "a": "What you tell each side, who decides the trade-off, and how you keep both informed until it is settled."
+    }
    ]
   },
   {
@@ -4105,7 +5324,8 @@ window.BEHAVIORAL = {
    "roles": [
     "solutions",
     "support",
-    "devops"
+    "devops",
+    "pm"
    ],
    "from": [
     "solutions:p08"
@@ -4136,6 +5356,16 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "Listing courses instead of showing what you built or solved."
+   ],
+   "follow": [
+    {
+     "q": "What is the best advice you have received about this kind of work?",
+     "a": "One piece of advice, who gave it in general terms, and a time you used it, with what happened."
+    },
+    {
+     "q": "How long did it take, and how did you know you had learned enough?",
+     "a": "The time it took, and the first real result you delivered with it."
+    }
    ]
   },
   {
@@ -4586,6 +5816,20 @@ window.BEHAVIORAL = {
    "avoid": [
     "Wait for someone else to notice",
     "Minimize the error"
+   ],
+   "follow": [
+    {
+     "q": "What exactly happened? What was your role in it?",
+     "a": "The step-by-step version of the part you would rather skip, rehearsed, and what it cost: who saw the wrong number, and what they did with it. An Apple interviewer pressed on exactly the parts a candidate moved past quickly."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change you made, such as a check, a step or a habit, and a later time it helped."
+    },
+    {
+     "q": "Now tell me about a time someone else failed you.",
+     "a": "A second short story, ready in advance: what you did to help, and how you work with that person now, with no blame."
+    }
    ]
   },
   {
@@ -4700,7 +5944,8 @@ window.BEHAVIORAL = {
   {
    "id": "cc-07",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "pm"
    ],
    "from": [
     "data-ai:cc-07"
@@ -4986,7 +6231,8 @@ window.BEHAVIORAL = {
    "id": "ep-06",
    "roles": [
     "data-ai",
-    "devops"
+    "devops",
+    "pm"
    ],
    "from": [
     "data-ai:ep-06"
@@ -5031,6 +6277,16 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "Describing a team effort with \"we\" so that your own part disappears."
+   ],
+   "follow": [
+    {
+     "q": "How did you handle the ambiguity?",
+     "a": "The first safe step you took, and the assumptions you wrote down and checked."
+    },
+    {
+     "q": "What did you do about a last-minute blocker?",
+     "a": "The blocker, your options, who you told, and the call you made. The interviewer may keep adding problems, so practice with a partner who does."
+    }
    ]
   },
   {
@@ -5055,6 +6311,16 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "A story where the miss was entirely someone else's fault."
+   ],
+   "follow": [
+    {
+     "q": "How did you decide the new date? Why that number?",
+     "a": "Where each number in your recovery plan comes from, such as a schedule, past work or a vendor date, and how sure you are."
+    },
+    {
+     "q": "What exactly happened? What was your role in the miss?",
+     "a": "Your own part in the miss, said plainly, before anyone else's."
+    }
    ]
   },
   {
@@ -5084,7 +6350,8 @@ window.BEHAVIORAL = {
   {
    "id": "dcc-b04",
    "roles": [
-    "dc-capacity"
+    "dc-capacity",
+    "pm"
    ],
    "from": [
     "dc-capacity:b04"
@@ -5103,6 +6370,20 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "Choosing a mistake so small it shows nothing."
+   ],
+   "follow": [
+    {
+     "q": "What exactly happened? What was your role in it?",
+     "a": "The step-by-step version of the part you would rather skip, rehearsed, and what it cost: which decisions used the wrong numbers, and for how long. An Apple interviewer pressed on exactly the parts a candidate moved past quickly."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change you made, such as a check, a step or a habit, and a later time it helped."
+    },
+    {
+     "q": "Now tell me about a time someone else failed you.",
+     "a": "A second short story, ready in advance: what you did to help, and how you work with that person now, with no blame."
+    }
    ]
   },
   {
@@ -5204,7 +6485,8 @@ window.BEHAVIORAL = {
   {
    "id": "dcc-b09",
    "roles": [
-    "dc-capacity"
+    "dc-capacity",
+    "pm"
    ],
    "from": [
     "dc-capacity:b09"
@@ -5228,7 +6510,8 @@ window.BEHAVIORAL = {
   {
    "id": "dcc-b10",
    "roles": [
-    "dc-capacity"
+    "dc-capacity",
+    "pm"
    ],
    "from": [
     "dc-capacity:b10"
@@ -5271,6 +6554,20 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "Describing the tools in detail and never the decision."
+   ],
+   "follow": [
+    {
+     "q": "What processes do you use for decisions, and why did you set them up?",
+     "a": "A practice you really used, such as a decision log, a written proposal or a DACI chart (who drives, who approves, who contributes, who is informed), and what went wrong before you used it."
+    },
+    {
+     "q": "Tell me about a major decision you made without consulting anyone.",
+     "a": "Why it could not wait, what you checked alone, and who you told right after."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change to how you would run the analysis or present it next time."
+    }
    ]
   },
   {
@@ -5343,13 +6640,28 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "Getting your way by escalating instead of persuading."
+   ],
+   "follow": [
+    {
+     "q": "What if that still does not work?",
+     "a": "The next step on a ladder you can name: a meeting with their lead, together; the cost of the delay in writing to the leader you share; or a change to your own plan so that you need less from them."
+    },
+    {
+     "q": "And if that does not work either?",
+     "a": "Escalate with four parts: why it matters, the details, what you tried, and what you need. Tell them first, then accept the decision."
+    },
+    {
+     "q": "What would you do differently?",
+     "a": "One change to how you would ask or prepare next time, and why."
+    }
    ]
   },
   {
    "id": "dcc-b15",
    "roles": [
     "dc-capacity",
-    "dc-tech"
+    "dc-tech",
+    "pm"
    ],
    "from": [
     "dc-capacity:b15",
@@ -5422,7 +6734,8 @@ window.BEHAVIORAL = {
   {
    "id": "dcc-b16",
    "roles": [
-    "dc-capacity"
+    "dc-capacity",
+    "pm"
    ],
    "from": [
     "dc-capacity:b16"
@@ -5441,6 +6754,20 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "No follow-up after the crisis."
+   ],
+   "follow": [
+    {
+     "q": "Why did speed matter, and what did you learn?",
+     "a": "The cost of waiting, in time, money or customers, and one thing you do differently since."
+    },
+    {
+     "q": "How does that connect to our mission and values?",
+     "a": "One value in the employer's own words, and the moment in your story that shows it. Read the values page before the round."
+    },
+    {
+     "q": "What did you decide before you had all the facts?",
+     "a": "The call you made, what you did not know yet, and how you checked it soon after."
+    }
    ]
   },
   {
@@ -5470,7 +6797,8 @@ window.BEHAVIORAL = {
   {
    "id": "dcc-b18",
    "roles": [
-    "dc-capacity"
+    "dc-capacity",
+    "pm"
    ],
    "from": [
     "dc-capacity:b18"
@@ -5561,12 +6889,27 @@ window.BEHAVIORAL = {
    ],
    "avoid": [
     "Automation that only you can maintain."
+   ],
+   "follow": [
+    {
+     "q": "What challenges did you run into? Who had to agree, and who resisted?",
+     "a": "Who had to agree, who resisted and why, told fairly, and the first small step you took so that people could see it work."
+    },
+    {
+     "q": "What was the outcome? What would you change?",
+     "a": "The hours saved or errors removed, measured after the change, and one thing you would do differently."
+    },
+    {
+     "q": "Tell me about a change that was needed but not worth the effort.",
+     "a": "How you weighed the cost against the benefit, who agreed, and what you did instead."
+    }
    ]
   },
   {
    "id": "dcc-b22",
    "roles": [
-    "dc-capacity"
+    "dc-capacity",
+    "pm"
    ],
    "from": [
     "dc-capacity:b22"
@@ -5715,6 +7058,20 @@ window.BEHAVIORAL = {
     "Action: who you told and how soon, what you did to limit the damage, and how you found the cause.",
     "Result: what was restored, and the check or process change you added.",
     "Close with what you do differently now."
+   ],
+   "follow": [
+    {
+     "q": "What exactly happened? What was your role in it?",
+     "a": "The step-by-step version of the part you would rather skip, rehearsed, and what it cost: downtime, a wrong part, or a ticket reopened. An Apple interviewer pressed on exactly the parts a candidate moved past quickly."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change you made, such as a check, a step or a habit, and a later time it helped."
+    },
+    {
+     "q": "Now tell me about a time someone else failed you.",
+     "a": "A second short story, ready in advance: what you did to help, and how you work with that person now, with no blame."
+    }
    ]
   },
   {
@@ -6233,7 +7590,9 @@ window.BEHAVIORAL = {
   {
    "id": "sup-b10",
    "roles": [
-    "support"
+    "support",
+    "pm",
+    "dc-capacity"
    ],
    "from": [
     "support-interview:sup-b10"
@@ -6257,12 +7616,28 @@ window.BEHAVIORAL = {
    "avoid": [
     "A story in which you were simply right.",
     "Asking only people who agreed with you."
+   ],
+   "follow": [
+    {
+     "q": "What processes do you use for decisions, and why did you set them up?",
+     "a": "A practice you really used, such as a decision log, a written proposal or a DACI chart (who drives, who approves, who contributes, who is informed), and what went wrong before you used it."
+    },
+    {
+     "q": "Tell me about a major decision you made without consulting anyone.",
+     "a": "Why it could not wait, what you checked alone, and who you told right after."
+    },
+    {
+     "q": "What did you learn? Would you decide the same way now?",
+     "a": "One honest lesson, and what you now check before a call like it."
+    }
    ]
   },
   {
    "id": "sup-b11",
    "roles": [
-    "support"
+    "support",
+    "pm",
+    "dc-capacity"
    ],
    "from": [
     "support-interview:sup-b11"
@@ -6435,7 +7810,8 @@ window.BEHAVIORAL = {
   {
    "id": "sup-b17",
    "roles": [
-    "support"
+    "support",
+    "pm"
    ],
    "from": [
     "behavioral-coverage:6.7"
@@ -6559,7 +7935,9 @@ window.BEHAVIORAL = {
   {
    "id": "sef-p04",
    "roles": [
-    "solutions"
+    "solutions",
+    "pm",
+    "dc-capacity"
    ],
    "from": [
     "se-fde:sef-p04"
@@ -6591,7 +7969,8 @@ window.BEHAVIORAL = {
   {
    "id": "sef-p05",
    "roles": [
-    "solutions"
+    "solutions",
+    "pm"
    ],
    "from": [
     "se-fde:sef-p05"
@@ -6618,6 +7997,20 @@ window.BEHAVIORAL = {
    "avoid": [
     "A failure that was somebody else's.",
     "Ten minutes about the technology, and nothing about the people."
+   ],
+   "follow": [
+    {
+     "q": "What exactly happened? What was your role in it?",
+     "a": "The step-by-step version of the part you would rather skip, rehearsed, and what it cost: how many users were affected, and for how long. An Apple interviewer pressed on exactly the parts a candidate moved past quickly."
+    },
+    {
+     "q": "What did you learn? What would you do differently?",
+     "a": "One change you made, such as a check, a step or a habit, and a later time it helped."
+    },
+    {
+     "q": "Now tell me about a time someone else failed you.",
+     "a": "A second short story, ready in advance: what you did to help, and how you work with that person now, with no blame."
+    }
    ]
   },
   {
