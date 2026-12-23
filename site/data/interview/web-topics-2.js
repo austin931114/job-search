@@ -112,7 +112,7 @@
       basis: "know" },
     { id: "apigw-types", group: "api", imp: "more", title: "REST, HTTP and WebSocket APIs",
       terms: ["api-gateway", "apigw-http-api", "websocket", "usage-plan", "web-waf", "access-log"],
-      what: "API Gateway gives your code a web address, checks each call, and passes it on to a backend such as Lambda. There are three kinds: REST APIs have the most features, HTTP APIs are simpler and cheaper, and WebSocket APIs keep a connection open. [[a_types a_ws]] Sources for the table: [[a_types a_cors a_httpcors a_gwtypes a_routes l_apigw a_httplambda a_limits a_httpq]]",
+      what: "API Gateway gives your code a web address, checks each call, and passes it on to a backend such as Lambda. There are three kinds: REST APIs have the most features, HTTP APIs are simpler and cheaper, and WebSocket APIs keep a connection open. [[a_types a_ws]] Sources for the table, as of December 2026: [[a_types a_cors a_httpcors a_gwtypes a_routes l_apigw a_httplambda a_limits a_httpq]]",
       table: { head: ["Question", "REST API", "HTTP API"],
         rows: [
           ["API keys and usage plans?", "Yes", "No"],
