@@ -92,48 +92,56 @@ If intel on the exact role is thin, use the same employer's nearby roles (say wh
 
 ## Card template (writers)
 
-The card must be studyable in 15 minutes: about 900 to 1,500 words before the source list. Put the most important parts first. Tag every section heading with `[More important]`, `[Less important]` or `[Can skip]`.
+The other card sessions (cards for employers A to N, same folder) all use one layout. Match it, so the owner gets one set of cards that read the same way. Look at `career-data/interview-prep/canvas-medical-technical-support-specialist.md` or `honeycomb-forward-deployed-engineer.md` as a model before you write.
+
+Length: the whole card may run 1,800 to 3,000 words, but "The 15-minute version" must stand alone: 5 to 8 bullets that tell the owner what decides the job, the one exercise to practice, the biggest gap and how to answer it, and the best "why us" fact. Tag every section heading in parentheses: `(More important)`, `(Less important)` or `(Can skip)`.
+
+Study sheet ids for `site/prepare.html?job=ID`: aws-support, it-gov, support, devops, dc-tech, solutions, fde, implementation, gtm, analytics-eng, data-analyst, data-eng, data-sci, ai-eng, swe, bizops, controls, pm, procure, logistics, ie, dc-capacity.
 
 ```markdown
 # Interview Intel: {Company}, {Role}
 
-**Tracker:** #{N}, score {X.X}/5, status {status} (applied {date})
 **URL:** {posting URL from the tracker}
 **Legitimacy:** {tier from the evaluation report's section G, or "unknown"}
 **Report:** [{NNN}](../reports/{report file})
+**Tracker:** #{N}, score {X.X}/5, status {status} (as of 2026-12-23); applied {date}
 **Researched:** 2026-12-23
-**Sources:** {N} Glassdoor, {N} Blind, {N} Reddit, {N} other candidate reports ({N} of them from 2025 or 2026); {N} employer pages; {N} news
-**Audiences covered:** {recruiter-screen, hiring-manager, peer-tech, panel-mixed}
-**Process in one line:** {e.g. recruiter screen, then hiring manager, then 90-minute take-home, then 3-person panel; about 4 rounds over 3 to 5 weeks}
+**Sources:** {N} Glassdoor reviews, {N} Blind posts, {N} Reddit threads, {N} LeetCode Discuss posts, {N} 1point3acres or other Mandarin posts, {N} other candidate reports, {N} employer pages, {N} news and other ({N} candidate reports in all, {N} of them from 2025 or 2026). Say which sources were not searched.
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** {Strong, Medium or Weak}: {one sentence on why}
+**Process in one line:** {e.g. recruiter screen, then hiring manager, then a 90-minute take-home, then a 3-person panel; about 4 rounds over 3 to 5 weeks}
 **Study first:** [{subject name}](../../site/subject.html?id={id}), [{...}](...), [{...}](...)
 **Biggest risk:** {one sentence}
 
-## 1. The process [More important]
-- **Rounds:** ... (as of {date}; [source n])
-- **Online test:** platform, length, topics, or "none reported"
-- **Take-home:** ...
-- **Time to offer:** ...
-- **Quirks:** ...
+## The 15-minute version (More important)
 
-## 2. Round by round [More important]
-### Round 1: {type}, audience `recruiter-screen`
-- **Tests:** ...
-- **Likely questions:** ... (sourced, or `[inferred from JD]`)
-- **Your angle:** one or two lines tying the candidate's background to it
-(repeat per round)
+## Interview steps, in order (More important)
+A table: # | Step | Format, length, platform | Who you meet | What it tests | Evidence. Then the typical number of rounds and the time to offer.
 
-## 3. Values and the behavioral round [More important or Less important]
-## 4. The company and the team [Less important]
-- What it sells; customers; news 2025 to 2026 (each with date and source); the team for this role
-## 5. Five questions to ask [More important]
-## 6. Site topics for this job [More important]
-- More important: [name](../../site/subject.html?id=ID) because ...
+## What each round tests, and how to prepare (More important)
+### {Round name} ({tag})
+- What they probe; reported questions with follow-up depth ("Reported (2 reports, 2025): X; follow-ups went to Y, then Z"); questions `[inferred from JD]`; your angle.
+
+## Values and the behavioral round ({tag})
+Exact value names from the employer's own site, with the date; what the behavioral round looks for; which of the owner's kinds of stories fit (no private details).
+
+## Company facts (Less important; the first three bullets More important)
+What it sells, customers, news from 2025 and 2026 with dates, the team for this role, and who leads the company (CEO and founders only).
+
+## Five questions to ask (More important)
+
+## Site topics to study for this job (More important)
+Study sheet for the job family: [{name}](../../site/prepare.html?job={id})
+- More important: [{name}](../../site/subject.html?id={id}) `{id}`: why.
 - Less important: ...
-- Can skip: ...
-- **Not on the site yet:** {short topic names, or "none"}
-## 7. Gaps and risks for you [Less important]
-## Sources
+- Can skip: ... (only with evidence that the round does not test it; name the evidence)
+Missing from the site:
+- {short topic name}: why the job needs it.
+
+## Gaps and how to answer them (Less important)
+
+## Sources (Can skip)
 1. {Title}, {publisher}, {date published or "accessed 2026-12-23"}, {URL}
 ```
 
-Rules for the card: every fact line ends with `(as of {date}; [n])`; `[candidate reports only]` where it applies; no em dashes or en dashes; no names of recruiters or interviewers; no verbatim test items; no links to other candidates' take-home work.
+Rules for the card: every fact ends with `(as of {date}; [n])`; `[candidate reports only]` where it applies; `[inferred from JD]` for questions from the posting; no em dashes or en dashes; no names of recruiters, interviewers or staff below the CEO and founders; no verbatim online test items; no links to other candidates' take-home work, and no link to a take-home brief posted on a personal account (describe it in words instead).
