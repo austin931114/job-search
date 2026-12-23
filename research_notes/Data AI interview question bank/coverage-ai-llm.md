@@ -184,7 +184,7 @@ Overall, 114 rows scored: 51 Covered, 37 Shallow, 26 Missing (13 of them lab onl
 | ai-governance | 1 | 1 | 0 | 0 | 0 |
 | **All** | **114** | **51** | **37** | **26** | **13** |
 
-Role tags: for 66 of the 114 rows, at least one of the best items is not tagged `data-ai`. Most often these are `design#rag`, `design#agents`, `design#guardrails`, `design#aieval`, `design#modelcost`, `design#b-ai-wrong`, `design#w-finetune` and `se#takehome`, all tagged `solutions` only. Others are `sup-web-cases` cases 19 and 20 and the `top-p` and `vector-database` cards (tagged `support` only), and `ana-stats` and `ana-k01` (tagged for analyst roles). Adding `data-ai` to those items would put them in front of the `data-ai` role.
+Role tags: for 76 of the 114 rows, at least one of the best items is not tagged `data-ai`. Most often these are `design#rag`, `design#agents`, `design#guardrails`, `design#aieval`, `design#modelcost`, `design#b-ai-wrong`, `design#w-finetune` and `se#takehome`, all tagged `solutions` only. Others are `sup-web-cases` cases 19 and 20 and the `top-p` and `vector-database` cards (tagged `support` only), and `ana-stats` and `ana-k01` (tagged for analyst roles). Adding `data-ai` to those items would put them in front of the `data-ai` role.
 
 ## 3. The gaps, largest first
 

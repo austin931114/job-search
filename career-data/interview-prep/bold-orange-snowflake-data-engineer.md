@@ -35,7 +35,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely why Bold Orange, travel and pay [inferred from JD]. Twin Cities hires work in the office 1 to 2 days a week, and remote hires travel to the Minneapolis office as requested; the posting says some travel is expected ([1]). How much: not public.
-- What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often "as requested" has meant for remote staff. Ask for the steps.
+- What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often remote staff are asked to come to the office. Ask for the steps.
 
 ### Snowflake, dbt and SQL (More important)
 - What they probe [inferred from JD]: data modeling; ELT pipelines with dbt, Snowpipe, and Streams and Tasks; RBAC and security; performance and cost tuning; integrating Snowflake with Salesforce, Adobe and HubSpot as well as APIs, files and streams; SQL you can write, debug and optimize; strong Python; Kimball or Data Vault; data quality and CI/CD (as of 2026-12-22; [1]).

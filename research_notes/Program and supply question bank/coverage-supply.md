@@ -17,7 +17,7 @@ Inputs, all in this folder: `procurement-supply-ie-questions.md` (the question b
 - **Shallow**: an item touches the question but below the depth asked, or the answer sits only in another role's material (pm, analyst, support, solutions) that the supply job families do not link, or only in a term card when a worked method is asked.
 - **Missing**: no site item answers it.
 - **Experience questions** (how many POs, which systems, your OEE work) are Covered only if a behavioral prompt or a 'Say it in 60 seconds' block shows how to answer that kind of question. Otherwise Missing, and the row says so. There is no Shallow for these.
-- **Behavioral questions** are scored against `behavioral.js`. Covered if an all-* or dcc-* prompt fits; Shallow if a fitting prompt exists only under another role, or the fit is partial; Missing if none. The row says 'Behavioral'. Depth for behavioral answers is the other researcher's job.
+- **Behavioral questions** are scored against `behavioral.js`. Covered if an all-* or dcc-* prompt fits; Shallow if a fitting prompt exists only under another role, or the fit is partial; Missing if none. The row says 'Behavioral'. How deep the guidance in each prompt goes is left to the behavioral coverage notes.
 - **'Why this company'** questions are Covered by prompt all-b04 (three sentences, the employer's own words), except Amazon: its loop is built on Leadership Principles that the site holds for pm, support, dc-tech and bi-ae but does not show in the dc-capacity employer picker, so the Amazon items are Shallow.
 - Site items are named by section id and heading, quiz id, term id, exercise id or prompt id. Quiz and exercise text is not quoted.
 - Role groups for the rollup: buyer and procurement (Q7 to Q12, Q17 to Q19, Q76 to Q84); site procurement manager (Q1 to Q6, the Amazon site procurement and procurement manager loops); supply chain and planner (Q13 to Q16, Q20 to Q58); logistics (Q59 to Q61, Q85 to Q95); industrial engineer (Q62 to Q75). Table 1b items are grouped by their role title in the bank. Q13 to Q16 sit under the bank's procurement heading but are for a supply chain analyst, so they count as supply chain.
@@ -265,6 +265,7 @@ What the rollups say:
 - Behavioral prompts carry the site procurement manager group and the behavioral half of every group. The technical half of 1a is mostly Shallow: 13 Covered, 33 Shallow, 11 Missing.
 - Logistics is the weakest group in 1a (2 of 14 Covered), but 11 of its 14 rows are vendor list items. Its three candidate items (Excel) score 1 Covered, 2 Shallow.
 - Buyer textbook items are well covered in 1b (14 of 25 Covered); the buyer gaps in 1a are experience in numbers and ethics.
+- Industrial engineering is the thinnest technical area: in 1a all 5 Covered industrial engineer rows are behavioral, and the three technical rows (Q62, Q68, Q69) are Shallow; in 1b only 1 of 11 is Covered (U44, takt from demand).
 - Vendor list items score worse than candidate items (6 of 20 Covered against 31 of 73). They lean on freight, forecasting and ethics, which no dated candidate report asks.
 
 ## Ranked gap list
@@ -298,7 +299,7 @@ Order: dated candidate reports first, then other candidate reports, then vendor 
 | 23 | Planning and staying organized (behavioral) | 1 / 0 / 0 | Q73 (S) | Engineering roles | Less important | A dc-capacity prompt in behavioral.js. |
 | 24 | English level (screening) | 1 / 0 / 0 | Q12 (M) | Buyer | Can skip | Nothing. |
 | 25 | OEE and cycle time above takt | 0 / 3 / 0 | U41 (S), U42 (M), U43 (S). U44 is Covered. | Industrial and manufacturing engineer | Less important | Deepen dcc-ie 'OEE and takt time': how to raise OEE (find the biggest loss first), what to do when cycle time is above takt, and a prompt for describing OEE work. |
-| 26 | SPC, DOE, FMEA and error types | 0 / 2 / 0 | U45 (S), U46 (S) | Engineering, process control engineer | Less important | Deepen dcc-ie: one row each for DOE and FMEA, and type 1 and type 2 errors in control chart terms (false alarm against missed shift). |
+| 26 | SPC, DOE, FMEA and error types | 0 / 2 / 0 | U45 (S), U46 (S) | Engineering, IPC engineer | Less important | Deepen dcc-ie: one row each for DOE and FMEA, and type 1 and type 2 errors in control chart terms (false alarm against missed shift). |
 | 27 | Motivating a teammate, career track (behavioral) | 0 / 2 / 0 | U53 (S), U54 (M) | Industrial engineer, engineering | Can skip | Optional prompts. |
 | 28 | Supplier ethics: gifts, skipped quotes, off-site meetings | 0 / 1 / 2 | Q78 (M), Q83 (M), U19 (M) | Procurement specialist | Less important (mostly vendor lists; worth a short block for public sector buyers) | A block in dcc-proc (suggested heading 'Ethics: gifts, quotes and conflicts of interest'). |
 | 29 | TCO estimates and landed cost | 0 / 1 / 1 | Q81 (S), U12 (S). U11 is Covered. | Purchasing, procurement specialist | Less important | A landed cost example and a term card in dcc-proc 'Comparing bids', and one estimation exercise. |

@@ -77,7 +77,9 @@
       basis: "know",
       next: [
         { q: "The customer insists on the highest severity, and you don't agree. What do you do?",
-          a: "On an AWS case, the customer picks the level. So ask what stops working for their users. If there's real harm, the level is right. If not, explain what it's for, and give them a firm time for the next step. Don't argue about the label while something burns. [[sup_case]]" }
+          a: "On an AWS case, the customer picks the level. So ask what stops working for their users. If there's real harm, the level is right. If not, explain what it's for, and give them a firm time for the next step. Don't argue about the label while something burns. [[sup_case]]" },
+        { q: "Here are two cases, one priority 1 and one priority 2. Which first, and what does the other one get?",
+          a: "The one with more harm now, which is usually the priority 1: people can't work, or money is lost. The priority 2 still gets a short reply with a time for the next update, and a workaround if you have one. Check the levels again if the facts change. Undated ServiceNow support reports describe questions built on priority 1 and priority 2 cases. [[r_qtsea]]" }
       ] },
     { id: "inc-update", group: "lead", imp: "more", title: "Updates that keep people calm", terms: ["incident-lead", "mitigation", "workaround"],
       what: "A good update says what we know, what we're doing and when you'll hear from us again. During an incident, a short update on time is worth more than a perfect one that's late. In a big incident this is somebody's whole job. In Unified Operations, an Incident Management Engineer handles the messages to everyone involved. [[uo_team]]",
@@ -121,7 +123,9 @@
       basis: "know",
       next: [
         { q: "The specialist says it isn't their service. What now?",
-          a: "I don't pass the customer on. I ask what evidence made them say that, and I bring both teams into one call with the same facts." }
+          a: "I don't pass the customer on. I ask what evidence made them say that, and I bring both teams into one call with the same facts." },
+        { q: "The customer is very technical and the case is deep. When do you escalate?",
+          a: "Not later because they're technical. Use the same signals: the harm grows, you've had no new idea for about 20 minutes, the next step needs access or approval you don't have, or the code belongs to another team. Bring the specialist your six-line handover, and stay on as the customer's contact. Cloudflare support interviews ask when to escalate a highly technical issue. [[r_qtsea]]" }
       ] },
     { id: "inc-review", group: "lead", imp: "more", title: "After the incident: the review", terms: ["post-incident-analysis", "coe", "five-whys", "blameless", "root-cause"],
       what: "A review after an incident asks why it happened, why it took time to see and to fix, and what will stop it next time. It looks for several causes that worked together, not for one root cause and not for a guilty person. [[wa_pia coe_why]] Sources for the table: [[wa_pia coe_doc]]",

@@ -152,7 +152,7 @@ The same interviewer has two more tips:
 - The 16 Leadership Principles: their names and order match [Amazon's list][azlp]. The last two were added on [July 1, 2021][azlp2021].
 
 **Support plans, as they stand.** Developer Support and Business Support stopped taking new customers on December 2, 2025, and both end on January 1, 2027 ([FAQ][supfaq], [end of support][supeos]).
-- Business Support accounts are not moved to Business Support+ on their own.
+- Business Support accounts are not moved to Business Support+ on their own. Added 2026-12-23: Developer Support and Business Support customers must opt in before January 1, 2027, and AWS says a Developer Support customer who doesn't choose is moved down to Basic Support ([FAQ][supfaq]).
 - Enterprise On-Ramp ends the same day, and its customers are moved to Enterprise Support during 2026.
 - All three stay in AWS GovCloud (US).
 - Enterprise Support now starts at $5,000, down from $15,000.

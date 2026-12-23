@@ -222,7 +222,7 @@ After the second pass, the Deployment guide has 23 sections, 46 customer scenari
   - Proton shut down on 2026-10-07. (A check on 2026-12-23 found this date only in a search snippet, not on an AWS page.)
   - CodeCatalyst closed to new customers on 2025-11-07.
   - ECS has had built-in blue/green since July 2025, and linear and canary since October 2025.
-  - EKS has had version rollback since July 2026.
+  - EKS has had version rollback since July 2026 ([What's New, 2026-07-01](https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-eks-version-rollback/); source added 2026-12-23, because the EKS rollback page itself gives no start date).
 - **2026 features that change the checks:**
   - ECS Action Logs, which show why a task failed to start.
   - ECS pause hooks and Early Success Criteria, which change what "stuck" and "successful" mean.

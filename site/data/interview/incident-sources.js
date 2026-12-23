@@ -44,6 +44,7 @@ window.INTERVIEW.incident = { id: "incident", roles: ["support", "devops"], topi
     sre_mi: { t: "Google SRE book: managing incidents, with the roles and the handoff (read 2026-12-23)", u: "https://sre.google/sre-book/managing-incidents/" },
     r_qsre: { t: "This site's question bank: site reliability and production engineer questions, 2024 to 2026, with follow-up chains", u: "https://github.com/austin931114/job-search/blob/main/research_notes/Support%20infra%20question%20bank/q-sre.md" },
     r_qtam: { t: "This site's question bank: technical account manager and customer success questions, 2024 to 2026", u: "https://github.com/austin931114/job-search/blob/main/research_notes/Support%20infra%20question%20bank/q-tam.md" },
+    r_qtsea: { t: "This site's question bank: support engineer questions at API, CDN and developer tool companies, with follow-up chains", u: "https://github.com/austin931114/job-search/blob/main/research_notes/Support%20infra%20question%20bank/q-tse-api-devtools.md" },
     wa_trade: { t: "Well-Architected: trade-offs in reliability",
       u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-understanding-tradeoffs.html" },
     wa_def: { t: "Well-Architected: the six pillars", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html" },

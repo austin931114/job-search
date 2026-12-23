@@ -155,10 +155,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "business-critical"
     ],
     "short": "The highest AWS Support case severity, code critical: the business is at risk because critical functions of the application are not available.",
-    "more": "First-response targets: less than 30 minutes on Business Support+, less than 15 minutes on Enterprise Support, and 5 minutes on Unified Operations, from an Incident Management Engineer.",
+    "more": "First-response targets, as of December 2026: less than 30 minutes on Business Support+, less than 15 minutes on Enterprise Support, and 5 minutes on Unified Operations, from an Incident Management Engineer.",
     "ex": "An online retailer's payment system is down for every customer, with no workaround. Critical functions are unavailable and revenue has stopped: Business-critical system down.",
     "vs": "Production system down means important functions are unavailable and the business is significantly impacted, with a 1-hour target. Business-critical means the business itself is at risk.",
-    "test": "Targets: Business Support+ under 30 minutes, Enterprise Support under 15, Unified Operations 5. They are first-response targets, not resolution times.",
+    "test": "Targets (as of December 2026): Business Support+ under 30 minutes, Enterprise Support under 15, Unified Operations 5. They are first-response targets, not resolution times.",
     "see": [
       "case-severity",
       "first-response-target",
@@ -188,7 +188,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "AWS makes every reasonable effort to respond within the target. It covers the first response, not the fix: how long resolution takes depends on the problem.",
     "ex": "An Enterprise Support customer opens a Production system down case at 02:00. AWS aims to respond within 1 hour; the engineer then works the case until service is restored.",
     "vs": "Resolution time is how long the fix takes, and the published targets do not cover it. Severity is what the customer chooses; the target follows from it.",
-    "test": "Low 24 hours, normal 12, high 4, urgent 1. Critical: under 30 minutes on Business Support+, under 15 on Enterprise Support, 5 on Unified Operations.",
+    "test": "As of December 2026: low 24 hours, normal 12, high 4, urgent 1. Critical: under 30 minutes on Business Support+, under 15 on Enterprise Support, 5 on Unified Operations.",
     "see": [
       "case-severity",
       "sev-business-critical-down",
@@ -239,11 +239,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "Business Support+"
     ],
-    "short": "The entry-level paid AWS Support plan: 24x7 phone, web and chat access to Cloud Support Engineers plus AI-assisted answers, from $29 a month per account.",
+    "short": "The entry-level paid AWS Support plan: 24x7 phone, web and chat access to Cloud Support Engineers plus AI-assisted answers, from $29 a month per account (as of December 2026).",
     "more": "It includes all Trusted Advisor checks, the AWS Support API, help with third-party software, and unlimited cases. A Business-critical system down case gets a human response in less than 30 minutes.",
     "ex": "A startup on Business Support+ opens a critical case at night because its only product, a web app, is down. A Cloud Support Engineer engages within 30 minutes by phone or chat.",
     "vs": "Enterprise Support adds a designated Technical Account Manager, a response under 15 minutes for business-critical cases, and AWS Security Incident Response.",
-    "test": "Business Support+ replaces Developer Support and Business Support, which end on 2027-01-01 except in AWS GovCloud (US). Business-critical target: under 30 minutes.",
+    "test": "As of December 2026, Business Support+ replaces Developer Support and Business Support, which end on 2027-01-01 except in AWS GovCloud (US). Business-critical target: under 30 minutes.",
     "see": [
       "enterprise-support",
       "legacy-support-plans",
@@ -272,7 +272,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It also includes access to AWS Security Incident Response, strategic business reviews, and AWS Countdown event management.",
     "ex": "Before a major product launch, an Enterprise Support customer's TAM uses AWS Countdown to review the architecture and quotas and to line up support for launch day.",
     "vs": "Unified Operations adds a Domain Specialist Engineer, a 5-minute critical response, critical workload reviews, and AWS Countdown Premium.",
-    "test": "A designated TAM and under 15 minutes for business-critical cases: Enterprise Support. Enterprise On-Ramp customers are being moved to it before 2027-01-01.",
+    "test": "A designated TAM and under 15 minutes for business-critical cases: Enterprise Support. As of December 2026, Enterprise On-Ramp customers are being moved to it before 2027-01-01.",
     "see": [
       "tam",
       "aws-countdown",
@@ -298,7 +298,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Unified Operations"
     ],
     "short": "The highest AWS Support plan: a designated team, including a TAM and a Domain Specialist Engineer, with a 5-minute response for critical incidents.",
-    "more": "It adds critical workload reviews with personalized runbooks, application architecture guidance, infrastructure event management, 24/7 security and performance monitoring, and one AWS Countdown Premium subscription.",
+    "more": "It adds critical workload reviews with personalized runbooks, application architecture guidance, infrastructure event management, 24/7 security and performance monitoring, and one AWS Countdown Premium subscription (as of December 2026).",
     "ex": "A bank's payment platform fails. Under Unified Operations, an Incident Management Engineer responds within 5 minutes and coordinates the technical teams during the incident.",
     "vs": "Enterprise Support has a TAM and a 15-minute business-critical target, but no Domain Specialist Engineer and no 5-minute response.",
     "test": "Business-critical system down: 5 minutes on Unified Operations, the fastest target. Its extras: Domain Specialist Engineer, critical workload reviews, AWS Countdown Premium.",
@@ -329,7 +329,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Enterprise On-Ramp"
     ],
     "short": "Three older AWS Support plans, Developer Support, Business Support and Enterprise On-Ramp, that end on 2027-01-01 everywhere except the AWS GovCloud (US) Regions.",
-    "more": "Developer Support and Business Support customers can move to Business Support+. Enterprise On-Ramp customers are being upgraded to Enterprise Support automatically during 2026.",
+    "more": "As of December 2026, Developer Support and Business Support customers can move to Business Support+. They must opt in before January 1, 2027; AWS says a Developer Support customer who doesn't choose is moved down to Basic Support. Enterprise On-Ramp customers are being upgraded to Enterprise Support automatically during 2026.",
     "ex": "Older study material quotes Enterprise On-Ramp response times. For the test, use the current plans: Business Support+, Enterprise Support and Unified Operations.",
     "vs": "Business Support+ is the new plan. Business Support, without the plus, is the old one being retired.",
     "test": "Current plans: Basic, Business Support+, Enterprise Support, Unified Operations. The three retiring plans remain only in AWS GovCloud (US).",
@@ -416,7 +416,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "AWS Countdown Premium"
     ],
     "short": "TAM-led AWS support for critical business events, such as launches, migrations and peak sales days.",
-    "more": "Enterprise Support includes AWS Countdown event management. Unified Operations includes one recurring AWS Countdown Premium subscription.",
+    "more": "As of December 2026, Enterprise Support includes AWS Countdown event management. Unified Operations includes one recurring AWS Countdown Premium subscription.",
     "ex": "Ahead of a ticket sale expected to bring ten times normal traffic, the customer's TAM runs an AWS Countdown engagement to review architecture and quotas before the sale and support the team during it.",
     "vs": "A game day tests readiness by simulating a failure. AWS Countdown is help from AWS for a real, planned event.",
     "test": "A planned high-stakes event with AWS help: AWS Countdown on Enterprise Support, or AWS Countdown Premium on Unified Operations.",
@@ -474,9 +474,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Isolated AWS Regions, US-West and US-East, built for US government agencies and customers with strict regulatory and compliance requirements.",
     "more": "Only AWS staff who are US citizens administer them, which helps with export rules such as ITAR. They use separate GovCloud accounts.",
-    "ex": "A defense contractor on Business Support asks whether it must change plans before 2027. In AWS GovCloud (US) the older plans remain available.",
+    "ex": "A defense contractor on Business Support asks whether it must change plans before 2027. In AWS GovCloud (US) the older plans remain available (as of December 2026).",
     "vs": "Standard Regions serve all customers. GovCloud Regions are separate, with their own accounts and stricter access rules.",
-    "test": "Developer Support, Business Support and Enterprise On-Ramp end on 2027-01-01 except in AWS GovCloud (US).",
+    "test": "As of December 2026, Developer Support, Business Support and Enterprise On-Ramp end on 2027-01-01 except in AWS GovCloud (US).",
     "see": [
       "legacy-support-plans",
       "region"
