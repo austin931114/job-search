@@ -8,7 +8,7 @@
 **Sources:** 11 to 15 Glassdoor reviews (search summaries, 2018 to 2026), plus one 2025 IT Specialist report on a page that could not be re-read (blocked), 0 Blind posts (searched: the interview page has 6 posts and no interview content), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Torc Robotics 面经": only English Glassdoor results), 0 other candidate reports, 10 employer pages, 8 news and other (12 to 16 candidate reports in all, 4 to 6 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results; a third-party guide (Dataford) was seen and not used.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: search summaries show only software, machine learning and product loops; the one IT report (IT Specialist, 2025) could not be re-read (blocked), and Torc's only published process page dates from 2019.
-**Process in one line:** Torc's 2019 page (an older source) lists a recruiter phone screen, a technical stage that depends on the role, then on-site or Zoom interviews with team leads; a 2025 IT Specialist report (not re-read: blocked) had a recruiter video call, a one-hour hiring manager talk and two one-hour IT team interviews; about 3 to 4 rounds over 3 to 5 weeks [candidate reports only]; expect nothing before January (the application records say Torc is closed December 24 to January 3).
+**Process in one line:** Torc's 2019 page (an older source) lists a recruiter phone screen, a technical stage that depends on the role, then on-site or Zoom interviews with team leads; a 2025 IT Specialist report (not re-read: blocked) had a recruiter video call, a one-hour hiring manager talk and two one-hour IT team interviews; about 3 to 4 rounds over 2 to 5 weeks [candidate reports only]; expect nothing before January (the application records say Torc is closed December 24 to January 3).
 **Study first:** [Connect two systems](../../site/subject.html?id=design-connect), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin)
 **Biggest risk:** HR, finance, CRM and identity system integrations and Ansible are core duties not on your CV, and a coding assessment of unknown format is possible.
 
@@ -25,7 +25,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 3 to 4 rounds; most reports took 3 to 5 weeks, Glassdoor's average is 27 days, and some candidates heard nothing after interviews (search summaries; as of 2026-12-23; [10]) [candidate reports only].
+Typical: about 3 to 4 rounds; most reports took 2 to 5 weeks, Glassdoor's average is 27 days, and some candidates heard nothing after interviews (search summaries; as of 2026-12-23; [10]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|

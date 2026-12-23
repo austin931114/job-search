@@ -75,7 +75,7 @@ No survey counts how often each screening question is asked, so the tags are a j
 3. What are you expecting for pay?
 4. The two work authorization questions.
 5. Are you a US citizen? (and the clearance question behind it)
-6. Why this kind of job, after AI engineering?
+6. Why this kind of job, after a different one?
 7. Tell me about your freelance work.
 8. The staffing agency's "What rate are you looking for?", with W2 and corp-to-corp numbers worked out.
 9. "This pays less than your last job" and "You seem overqualified".

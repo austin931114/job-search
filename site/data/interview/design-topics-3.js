@@ -100,7 +100,7 @@
       next: [
         { q: "The payment call timed out. Do you send it again?", a: "Yes, with the same key. If the first one worked, I get that result. If not, this one does the work. A timeout means \"unknown\", not \"failed\"." },
         { q: "How long do you keep the keys?", a: "Longer than anyone can still send the old request. If a sender can replay for 30 days, more than 30." },
-        { q: "Stripe removes a key after 24 hours, and your job retries for a week. Now?", a: "Then their key can't protect the late tries, because after that Stripe treats the request as new [[stripe_idem]]. So before a late retry I ask the provider whether a payment for our order number already exists, and I keep our own record of keys for as long as we retry." },
+        { q: "In version 1 of its API, Stripe removes a key after 24 hours, and your job retries for a week. Now?", a: "Then their key can't protect the late tries, because after that Stripe treats the request as new [[stripe_idem]]. So before a late retry I ask the provider whether a payment for our order number already exists, and I keep our own record of keys for as long as we retry." },
         { q: "Can you guarantee exactly once?", a: "Not the delivery between two systems. I can guarantee that the effect happens once: deliver at least once, and make repeats harmless." }
       ],
       q: "What does it mean that an operation is safe to repeat, and why does it matter?",

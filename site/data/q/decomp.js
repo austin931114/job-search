@@ -495,7 +495,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Which zones have too few drivers"
     ],
     "a": [1],
-    "e": "Start with the table that holds the problem itself. Late is delivered_at minus placed_at, above the time that was promised, and the store and the hour are already in orders. Every other question needs a link from an order to a driver, and orders has none here. So your first question to the customer is where that link is kept.",
+    "e": "Start with the table that holds the problem itself. Late is delivered_at minus placed_at, above the time that was promised, and the store and the hour are already in orders. The promised time is not in orders, so ask for it. Every other question needs a link from an order to a driver, and orders has none here. So your next question to the customer is where that link is kept.",
     "w": [
       "orders has no driver_id, so nothing links an order to a driver yet.",
       "",

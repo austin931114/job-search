@@ -21,7 +21,7 @@ Torc's only published process (2019) is: recruiter phone screen, a technical sta
 - Torc's Greenhouse board links a "Candidate AI Policy" at https://torc.ai/candidate-ai-policy/ (as of 2026-12-23; [Greenhouse board](https://job-boards.greenhouse.io/torcrobotics)); its text could not be read.
 
 ### Inferences
-- Likely order for this job: recruiter screen (about 30 minutes), hiring manager in Enterprise IT, a technical stage (an integration or scripting discussion, possibly a coding assessment, since Torc's own page gives engineering roles one), then a panel or culture round with IT and partner teams. About 3 to 4 rounds over 3 to 6 weeks.
+- Likely order for this job: recruiter screen (about 30 minutes), hiring manager in Enterprise IT, a technical stage (an integration or scripting discussion, possibly a coding assessment, since Torc's own page gives engineering roles one), then a panel or culture round with IT and partner teams. About 3 to 4 rounds; reports took 2 to 5 weeks, and Glassdoor's average is 27 days (search summaries, 2026-12-23).
 - The company closes for the holidays ("Company-wide holiday office closures", posting); the 2026-12-22 job search report says Torc is closed from December 24 to January 3 (`research_notes/job-search-2026-12-22/REPORT.md`, line 265). Expect no movement before early January.
 
 ### Gaps

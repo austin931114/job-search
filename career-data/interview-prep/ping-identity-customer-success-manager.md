@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: Ping publishes no interview steps, the 4 CSM reports date from 2017 to 2024, and every 2025 or 2026 report is for a nearby role.
 **Process in one line:** recruiter call, possibly a reasoning test, the VP or a manager of Customer Success, a senior or principal CSM, then sometimes cross-functional colleagues or a product talk; about 4 rounds over 3 to 4 weeks.
 **Study first:** [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Lead an incident](../../site/subject.html?id=incident)
-**Biggest risk:** the posting requires 4 years of customer success (you have client-facing years but no CSM title) and SFDC, Gainsight or an equivalent CRM (none on your CV); 2 of 4 CSM reports had a reasoning test, and the posted Colorado range starts below your $80,000 floor.
+**Biggest risk:** the posting requires 4 years of customer success (you have client-facing years but no CSM title) and SFDC, Gainsight or an equivalent CRM (none on your CV), and 2 of 4 CSM reports had a reasoning test.
 
 ## The 15-minute version (More important)
 
@@ -20,7 +20,7 @@
 - A possible test: 2 of 4 CSM reports had a reasoning test (verbal and non-verbal in 2023); no report gives its length or says it was emailed. Only test-prep sellers name the Criteria CCAT (50 questions in 15 minutes); one ties it to Vista Equity, Ping's controlling owner from 2016, before Thoma Bravo's 2022 buyout, so that claim may be old. Ping's posting and pages name no test (as of 2026-12-23; [2], [13], [15], [16], [20]) [candidate reports only]. It is reasoning, not an algorithm puzzle: practice one timed 15-minute set in case it is the CCAT.
 - Biggest gap: 4 years in customer success and SFDC, Gainsight or an equivalent CRM are required; you have client-facing years as a consultant and solution engineer but no CSM title, and no CRM (as of 2026-12-23; [1], [2], [27]). Answer: "My customer work is as a consultant and solution engineer, and I built a support classifier that cut processing time 90% at Volvo Cars. I have not owned a CSM book or used Gainsight, so I would learn your health score and CRM first."
 - Why us: Ping is putting identity controls on AI agents; in December 2026 it extended Identity for AI to agents acting for consumers, such as a retailer choosing to allow, confirm or deny an agent's purchase (as of 2026-12-08; [10]). Your LLM agent with human approval is the link.
-- Confirm early: $76,000 to $95,000 plus variable is the posted Colorado range; it starts below your $80,000 floor and tops out under your $100,000 target, so ask what applies in Virginia and how large the variable part is (as of 2026-12-23; [2], [27]). Some after-hours or weekend coverage; occasional travel to customer sites (as of 2026-12-22; [1]). 2026 reports for other roles describe weeks of silence, so follow up politely (as of 2026-06-08; [21]) [candidate reports only].
+- Confirm early: $76,000 to $95,000 plus variable is the posted Colorado range; it includes your $80,000 floor but starts below it, and tops out under your $100,000 target, so ask what applies in Virginia and how large the variable part is (as of 2026-12-23; [2], [27]). Some after-hours or weekend coverage; occasional travel to customer sites (as of 2026-12-22; [1]). 2026 reports for other roles describe weeks of silence, so follow up politely (as of 2026-06-08; [21]) [candidate reports only].
 
 ## Interview steps, in order (More important)
 
