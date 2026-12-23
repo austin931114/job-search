@@ -16,6 +16,12 @@ Every card uses this layout, in this order, with these tags. One card should tak
 - Quote at most one short phrase (under 15 words) from any one source; summarize the rest in your own words.
 - The repository is public. Write nothing that is not the owner's to publish.
 
+Added 2026-12-23 by the owner:
+
+- A lack of reports is not evidence that a topic is not tested. (An earlier assessment study cut Spark, Hadoop and networking for lack of reports, and the real test asked detailed questions on all three.) Tag a topic or round Can skip only when there is evidence that the round does not test it, such as the employer saying so, or several detailed reports for this role that describe the round and never touch the topic. When the evidence is thin either way, tag by the job description: More important if the posting names the topic, otherwise Less important, and write "no reports either way".
+- Search for the questions candidates actually report, not only topic names, and record how deep the follow-up questions went. Paraphrase each reported question, cite it, and flag it [candidate reports only] where that applies. For an online test, give topics and depth only, never the wording of a question.
+- Include Mandarin sources: 1point3acres (一亩三分地) and other Chinese-language interview posts (Zhihu, Xiaohongshu), searched with the employer's name, the role, and terms such as 面经, 店面, VO and OA. Read only what is visible without signing in. Also look for the employer's own interview prep pages (candidate guides, "how we hire" pages, interview tips PDFs).
+
 ## Layout
 
 ```markdown
@@ -26,7 +32,7 @@ Every card uses this layout, in this order, with these tags. One card should tak
 **Report:** [{NNN}](../reports/{report file name})
 **Tracker:** #{N}, score {X.X}/5, status {Applied} (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** {N} Glassdoor reviews, {N} Blind posts, {N} Reddit threads, {N} LeetCode Discuss posts, {N} other candidate reports, {N} employer pages, {N} news and other ({N} candidate reports in all, {N} of them from 2025 or 2026)
+**Sources:** {N} Glassdoor reviews, {N} Blind posts, {N} Reddit threads, {N} LeetCode Discuss posts, {N} 1point3acres or other Mandarin posts, {N} other candidate reports, {N} employer pages, {N} news and other ({N} candidate reports in all, {N} of them from 2025 or 2026)
 **Audiences covered:** {recruiter-screen, hiring-manager, peer-tech, panel-mixed}
 **Evidence strength:** {Strong, Medium or Weak}: {one sentence, for example "the employer publishes its steps; 6 candidate reports from 2025 and 2026, none for this exact title"}
 
@@ -57,6 +63,7 @@ One sub-heading per round in the table, each with its own tag:
 ### {Round name} ({tag})
 - What they probe (cited).
 - Questions reported, paraphrased, cited and flagged; or likely questions marked [inferred from JD].
+- Follow-up depth: how far the interviewers pushed after the first answer, from the reports (for example "asked what a shuffle is, then how to fix skew, then how to size partitions"), or "not reported".
 - What a strong answer shows, in 1 to 3 bullets, tied to the owner's background where it fits (Python, SQL, data pipelines, ML and LLM applications) and to the gaps in the evaluation report.
 
 ## Values and the behavioral round ({tag})
