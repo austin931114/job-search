@@ -25,18 +25,18 @@
       table: {
         head: ["They check", "What makes it a no", "Give them"],
         rows: [
-          ["Your background", "Vague work with no numbers: a red flag for 42% of hiring managers [[rg2026]]", "60 to 90 seconds, with one result and its number"],
+          ["Your background", "Vague or generic descriptions of past work: a red flag for 42% of hiring managers in one vendor's poll [[rg2026]]", "60 to 90 seconds, with one result and its number"],
           ["Why you are looking", "Speaking badly of a past employer: a top mistake for 32% [[li_mistakes]]", "One sentence about what you want next"],
           ["Why this company", "No research: a top mistake for 21% [[li_mistakes]]", "One thing about the product and one about the team"],
           ["Pay", "A number far outside their range", "The posted range, or a range where both ends are fine for you"],
           ["Place, onsite days, work authorization", "A no on a must-have", "A clear yes or no"],
-          ["Short jobs and gaps", "Job hopping: a red flag for 65%. A long gap with no reason: 43% [[rg2026]]", "One calm sentence for each"]
+          ["Short jobs and gaps", "Job hopping: a red flag for 65%. A long or unexplained gap: 43% [[rg2026]]", "One calm sentence for each"]
         ]
       },
       more: [
-        "**Why this tag.** The screen ends most processes: about 35% of all candidates pass it, and 52% of those with a referral. [[ashby]] Employers' own pages list the same short core: your resume, why this role, pay, place and the next steps. [[c1 amz booz shrm_screen]]",
-        "**A gap needs a sentence, not a defense.** In a 2026 survey of 1,500 US hiring managers, 63% said a gap raises questions but deserves an explanation, and only 12% called it a big negative. [[rg2026]]",
-        "**Attitude weighs more than you think.** In the same survey, 75% named strong qualifications with a poor attitude as a red flag, and 79% said enthusiasm makes them more likely to hire. [[rg2026]]",
+        "**Why this tag.** Of the candidates who reach the recruiter screen, only about 35% move on, and 52% of those with a referral, in data from Ashby's hiring software (one vendor's customers). [[ashby]] Employers' own pages list the same short core: your resume, why this role, pay, place and the next steps. [[c1 amz booz shrm_screen]]",
+        "**A gap needs a sentence, not a defense.** In a 2026 online poll of 1,500 US hiring managers by Resume Genius, a career-tools company, 63% said a gap raises questions but deserves an explanation, and only 12% called it a big negative. [[rg2026]]",
+        "**Attitude weighs more than you think.** In the same poll, 75% said strong qualifications paired with a poor attitude make them less likely to hire, and 79% said enthusiasm makes them more likely to. [[rg2026]]",
         "**Camera on, ID near, your own words.** Employers now check that the person is real. Booz Allen may take a screenshot in a video interview to confirm who you are. [[booz]] And 49% of hiring managers call heavily AI-written application materials a red flag. [[rg2026]]"
       ],
       breaks: [
@@ -70,7 +70,7 @@
       imp: "more",
       title: "When the first interviewer is an AI",
       terms: ["recruiter-screen"],
-      what: "Some first interviews are run by software: a voice, chat or video agent asks the questions, and a model scores the answers. In Gartner's survey from the third quarter of 2025, 9% of candidates had done one, and 15% in technology. [[gartner_ai]] In Greenhouse's 2026 employer survey, 52% of employers said they already use them. [[gh_2026]] Most people are not told in advance. [[hrdive_aiquit]]",
+      what: "Some first interviews are run by software: a voice, chat or video agent asks the questions, and a model scores the answers. In Gartner's survey from the third quarter of 2025, 9% of candidates had done one, and 15% in technology. [[gartner_ai]] In a 2026 survey by Greenhouse, a hiring software vendor, 52% of 568 US hiring managers and recruiters said their employers already use them. [[gh_2026]] Most candidates are not clearly told in advance. [[hrdive_aiquit]]",
       table: {
         head: ["One documented scorer counts", "It does not count"],
         rows: [
@@ -83,7 +83,7 @@
       more: [
         "**Why this tag.** It is common in tech, it is growing, and it costs little to prepare for. The table is from Amazon Connect Talent, a product that AWS sells to employers, and not a statement about how Amazon itself hires. [[connect_scoring]] HireVue says that its customers approve the questions and the rubric, that candidates can ask for a path without AI, and that people make the decision. [[hirevue]]",
         "**The rules depend on the place.** New York City requires a bias audit and notice 10 business days before such a tool is used. [[nyc144]] California's rules on automated decision systems apply since October 1, 2025. [[ca_ads]] Colorado's rewritten law starts on January 1, 2027. [[co_ai]] Virginia has no law on AI in hiring as of December 2026. The governor proposed AI bills on December 10, 2026, and none has passed. [[va_ai]] Federal anti-discrimination law applies everywhere.",
-        "**Not everyone likes them.** In a 2026 survey, 38% of US candidates had left a process because it included an AI interview, and 70% had never been told ahead of time that AI would assess them. [[hrdive_aiquit]] Leaving is your right, but it ends that application."
+        "**Not everyone likes them.** In Greenhouse's 2026 candidate survey, 38% of US candidates had left a process because it included an AI interview, and 70% of those assessed by AI said it was not clearly disclosed beforehand. [[hrdive_aiquit]] Leaving is your right, but it ends that application."
       ],
       breaks: [
         "Hypothetical answers (\"I would...\"), which the documented scorer does not count. [[connect_scoring]]",
@@ -113,7 +113,7 @@
       imp: "more",
       title: "Tell me about yourself: 60 seconds, one version for each job family",
       see: "se#t-recruiter",
-      what: "Nearly every first call starts here. Career centers and recruiters agree on about 60 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] No study measures the best length, and the often-quoted \"93% of hiring managers ask it\" has no primary source behind it. [[penn]]",
+      what: "Nearly every first call starts here. Career guides suggest about 30 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] No study measures the best length, and the often-quoted \"93% of hiring managers ask it\" traces back to a statistics blog that names no source.",
       table: {
         head: ["Job family", "Lead with", "End with why this job"],
         rows: [
@@ -128,7 +128,7 @@
       },
       more: [
         "**Three parts, in this order.** Now: your most recent role and one result with its number. Before: one or two earlier jobs that explain your strengths for this one. Next: why this role, tied to one line of the posting. Then stop, and let them pick what to ask. [[penn]]",
-        "**Keep three lengths.** About 30 seconds for an AI interview or a timed video, 60 to 90 seconds for a recruiter, and about 2 minutes when a manager says \"take your time\". Past two minutes it starts to feel long. [[penn]]",
+        "**Keep three lengths.** About 30 seconds for an AI interview or a timed video, 60 to 90 seconds for a recruiter, and about 2 minutes when a manager says \"take your time\". These lengths are common advice, not research. Past two minutes, Penn's career office says, an answer starts to feel long. [[penn]]",
         "**One version for each job family, not for each job.** The facts stay the same. Only the first example and the last sentence change. Put the project you most want to talk about in the first part, because the manager will dig into what you name."
       ],
       breaks: [
@@ -243,7 +243,7 @@
       group: "after",
       imp: "more",
       title: "Thank-you notes and follow-up timing",
-      what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse puts the average US time to fill a job at about 62 days, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, interviewed candidates who are turned down wait 21 days on average for the answer. [[ashby]]",
+      what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse puts the average US time to fill a job at about 62 days, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]]",
       table: {
         head: ["When", "Do this"],
         rows: [
@@ -255,9 +255,9 @@
         ]
       },
       more: [
-        "**Why this tag.** It comes after every round, and it costs minutes. The newest survey on thank-you notes is old: in 2017, 80% of HR managers called them helpful, but only 24% of candidates sent one. [[rh_thanks]] In 2024, only 16% of hiring managers named a missing note as a top mistake, the lowest of ten. [[li_mistakes]] So a note rarely decides, but it can tip a close call.",
-        "**The same day beats the next day.** About 70% of interviewers' scorecards are written within 24 hours, so a note that arrives later can't shape them. [[ashby]]",
-        "**Being ghosted is common.** In a 2026 survey, 81% of job seekers had been turned down at least once in the past year without ever being contacted. [[hrdive_ghost]] Amazon is an exception that names its dates: a decision within 2 business days after a phone screen, and within 5 after the final loop. [[amz]] Remote jobs fill faster than onsite ones: 49 days against 68 in Greenhouse's data. [[gh_tth]]"
+        "**Why this tag.** It comes after every round, and it costs minutes. The newest survey on thank-you notes is old: in 2017, 80% of HR managers called them helpful, but HR managers said only 24% of applicants sent one. [[rh_thanks]] In a LinkedIn survey of 1,024 hiring managers, reported by CNBC in 2024 with no published method, only 16% named a missing note as a top mistake, the lowest of ten. [[li_mistakes]] So a note rarely decides, but it can tip a close call.",
+        "**The same day beats the next day.** In Ashby's data, about two in three interview scorecards (66%, or 70% where its AI notetaker was used) are submitted within 24 hours, so a note that arrives later can't shape most of them. [[ashby]]",
+        "**Being ghosted is common.** In Greenhouse's 2026 survey, 81% of US job seekers had been turned down for a job in the past year without ever speaking to anyone there, human or AI, and among those who got an interview, the most common complaint was being ghosted (45%). [[hrdive_ghost]] Amazon is an exception that names its dates: a decision within 2 business days after a phone screen, and within 5 after the final loop. [[amz]] Remote jobs fill faster than onsite ones: 49 days against 68 in Greenhouse's data. [[gh_tth]]"
       ],
       breaks: [
         "A long note that repeats the resume.",

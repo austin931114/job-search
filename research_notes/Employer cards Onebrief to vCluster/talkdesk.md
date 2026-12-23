@@ -216,7 +216,7 @@ The panel demo is the main test, and the candidate has no sales demo or contact 
 - Pay is OTE only, with bonus or commission inside it; base not posted (JD file).
 - Posting age: first published 2026-10-13, last updated 2026-10-21, still live 2026-12-23 (Greenhouse API).
 - Process length: 4 weeks to more than 2 months, and one undated report of a cancellation over headcount [candidate reports only] (section 1).
-- Interviews are recorded and transcribed with BrightHire; the application consented (form question; tracker row 23).
+- Interviews are recorded and transcribed with BrightHire when the candidate consents; the form says declining will not affect the candidacy (form question).
 - Clearance or citizenship: none in the posting (JD file).
 
 ### Inferences

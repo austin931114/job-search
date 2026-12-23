@@ -32,7 +32,7 @@ No report covers this title; Solutions Engineer and Partner Manager loops are la
 | 1 | Read the culture guide | Read it before booking the Life Story; opt out if the culture does not suit you | None | Fit, by self-selection | [2] |
 | 2 | Recruiter screen | Not described by Shopify; stand-in loops start with one | Recruiter | Why Shopify, background | [11] [14] [candidate reports only, stand-in] |
 | 3 | Online assessment | Cognitive test, often with a personality test; Criteria Corp named once; length not reported | None | Reasoning under time pressure, work style | [1]; [12] [13] [candidate reports only] |
-| 4 | Life Story | 1 hour (2022 article, older), 60 to 75 minutes (an FAQ search excerpt) or 30 minutes (a 2026 report) | Recruiter or HR | The themes of your career: problems solved, challenges, decisions, lessons | [1] [5] [6]; [12] [15] [candidate reports only] |
+| 4 | Life Story | 1 hour (2022 article, older) or 30 minutes (a 2026 report) | Recruiter or HR | The themes of your career: problems solved, challenges, decisions, lessons | [1] [6]; [12] [15] [candidate reports only] |
 | 5 | Craft assessment | Not described | Not reported | Not reported | [1] |
 | 6 | Craft interviews | Depending on the role: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer | Interviewers | Craft skill | [1] |
 | 7 | Hiring manager and a case or demo (stand-in) | Solutions Engineer loops: a hiring manager 1:1, then a final case study or a panel demo for a mock business | Hiring manager, panel | Platform limits, large integrations, ecommerce sense | [11] [candidate reports only, stand-in] |
@@ -79,7 +79,7 @@ Stories to have ready:
 
 ## Company facts (Less important; the first three bullets More important)
 
-- The team: Partnerships builds the partner ecosystem merchants rely on, and the posting says this is not a true project management role ([1]). Shopify cut jobs in Partnerships in January 2026 without giving BetaKit a number, as it refocused the division on agentic commerce (as of 2026-01-22; [17]); The Logic reported at least 53 cuts, an estimated close to 100 of a little over 300 (via report 024, not re-read; [18] [25]).
+- The team: Partnerships builds the partner ecosystem merchants rely on, and the posting says this is not a true project management role ([1]). Shopify cut jobs in Partnerships in January 2026 without giving BetaKit a number, as it refocused the division on agentic commerce (as of 2026-01-22; [17]); The Logic counted at least 53 cuts, with sources estimating close to 100 of a little over 300 (as of 2026-02-09; [18]).
 - Cross-border and tax on Shopify: Winter '26 added Enhanced Managed Markets (US only), Shop Pay in every market with Global-e handling international orders, duties and taxes recalculated on edited unfulfilled orders, and DDP and DDU labels (delivered duty paid: the seller pays duties; unpaid: the buyer does) in the US and Canada (read 2026-12-23; [7]). Fall '26 added duty-inclusive international prices, Shopify Tax remitting US sales tax for new merchants, and an end to new script tags (as of 2026-10-28; [8] [9]).
 - Results: Q3 2026 revenue $3,742 million, up 32%; GMV $119,145 million, up 29%; free cash flow $816 million, a 22% margin (as of 2026-11-03; [10]). Merchants sold $18.1 billion over Black Friday and Cyber Monday 2026, up 24% (as of 2026-12-01; [9]).
 - Agentic commerce: Agentic Storefronts in ChatGPT, Copilot and Perplexity, the Catalog API and Checkout MCP (Winter '26; [7]); the Universal Commerce Protocol and selling in Google AI Mode and Gemini (Fall '26; [8]).
@@ -132,7 +132,7 @@ Where the site and the record differ: the site's AI-rounds table says Shopify's 
 2. Are you ready?, Shopify candidate guide, accessed 2026-12-23, https://www.shopify.com/careers/candidate-guide/are-you-ready (employer page)
 3. AI usage (with the March 2025 memo), Shopify candidate guide, accessed 2026-12-23, https://www.shopify.com/careers/candidate-guide/ai-usage (employer page)
 4. Candidate guide, Shopify, accessed 2026-12-23, https://www.shopify.com/careers/candidate-guide (employer page; describes no interview steps)
-5. Careers FAQ, Shopify, accessed 2026-12-23 (the page showed no process when fetched; a search excerpt gave 60 to 75 minutes for the Life Story; on 2026-12-23 it redirects to the careers home page), https://www.shopify.com/careers/faq (employer page)
+5. Careers FAQ, Shopify, accessed 2026-12-23 (it now redirects to the careers home page, which shows no process; a first-round search excerpt of 60 to 75 minutes for the Life Story can no longer be checked), https://www.shopify.com/careers/faq (employer page)
 6. Nail your technical Shopify interview, Shopify Engineering, 2022-07 (older source), https://shopify.engineering/nail-your-technical-shopify-interview (employer page)
 7. Winter '26 Edition, Shopify Editions, accessed 2026-12-23, https://www.shopify.com/editions/winter2026 (employer page)
 8. Fall '26 Edition, Shopify Editions, accessed 2026-12-23 (the newsroom dates its feature 2026-10-28), https://www.shopify.com/editions/fall2026 (employer page)
@@ -145,7 +145,7 @@ Where the site and the record differ: the site's AI-rounds table says Shopify's 
 15. Shopify interview threads, 1point3acres tag page, 2019 to 2026, read as search summaries 2026-12-23 (threads not opened: human check not attempted), https://www.1point3acres.com/bbs/tag/shopify-6047-1.html (candidate reports)
 16. How to ace the Shopify Life Story interview, Blind, 2021 (older source; not re-read in review: fetch rule), https://www.teamblind.com/post/how-to-ace-shopify-life-story-interview-wwro4rdz (candidate report)
 17. Shopify makes more job cuts, this time targeting partnerships division, BetaKit, 2026-01-22, https://betakit.com/shopify-makes-more-job-cuts-this-time-targeting-partnerships-division/ (news)
-18. Shopify partnerships division layoffs, The Logic, 2026-01, cited in report 024 and not re-read, https://thelogic.co/news/shopify-partnerships-division-layoffs-future/ (news)
+18. Layoffs and AI shift leave Shopify partners puzzled about future, The Logic, 2026-02-09, read 2026-12-23, https://thelogic.co/news/shopify-partnerships-division-layoffs-future/ (news)
 19. Shopify CEO on AI and new hires, Fortune, 2025-04-08, https://fortune.com/2025/04/08/shopify-ceo-ai-automation-no-new-hires-tech-jobs/ (news)
 20. Shopify CEO: teams must prove AI can't do a task before asking for new hires, Tom's Hardware, 2025-04, https://www.tomshardware.com/tech-industry/artificial-intelligence/shopify-ceo-teams-must-prove-ai-cant-do-a-task-before-asking-for-new-hires-resources (news)
 21. Shopify interview process, a prep guide; the Exponent address now redirects to aced.io, read 2026-12-23, https://tryexponent.com/blog/shopify-interview-process (other: prep site)

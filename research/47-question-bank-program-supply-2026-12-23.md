@@ -277,10 +277,8 @@ The fills left 29. The review of 2026-12-23 (section 9) closed 10 of them: rows 
 | Bank | Row | Topic | Score | Why still open |
 |---|---|---|---|---|
 | pm-tpm | 15, 30 | Product sense | Missing | Less important, Google and Meta TPM only. Not built; the new program sense section is a different round |
-| pm-tpm | 103, 59 | Behavioral: management, deciding alone | Shallow, Missing | Kept their scores. pm-s15 and a pm-s05 follow-up now target them; not re-scored |
 | pm-tpm | 40 | Behavioral: switching programs | Missing | Can skip, vendor only; the prompt was not written |
-| controls-dc | C82 | Behavioral: leading people | Missing | Kept its score. pm-s15 now targets it; not re-scored |
-| pm-implementation | P12, P21, P34, P13, P41, P42 | Behavioral | Shallow (3), Missing (3) | Kept their scores. pm-s18, pm-s17, pm-s21 and pm-s19 now target them; not re-scored |
+| pm-implementation | P12 | Behavioral: a written fit essay of about 500 words | Shallow | Re-scored by the review and still Shallow: pm-s18 gives the parts, but there is no practice in writing the essay |
 | pm-implementation | P40, P75, P80 | Behavioral | Shallow | No prompt was written |
 | pm-implementation | P35 | Smartsheet and Jira in practice | Shallow | No tool practice |
 | pm-implementation | P48, P49, P50, P55 | XML; Workday integration tools; HR and payroll setup with a parallel payroll run; fit-gap analysis | Shallow | Vendor lists. Not built |
@@ -288,17 +286,17 @@ The fills left 29. The review of 2026-12-23 (section 9) closed 10 of them: rows 
 | pm-implementation | P81, P82 | Reading a contract for risk; notice to cure and backcharges | Shallow | Recruiting firm probes. Not built |
 | procurement-supply-ie | Q23 | Supply chain automation | Shallow | Warehouse and planning system automation not mentioned |
 | procurement-supply-ie | Q56 | SQL on orders, shipments and stock | Shallow | SQL practice exists, but none on supply data |
-| procurement-supply-ie | Q69 | Manufacturing processes | Shallow | Fab basics at outline level only |
+| procurement-supply-ie | Q69 | Manufacturing processes | Shallow | Fab basics at outline level only. The review added a note to the industrial engineer sheet on which fab blocks to read as More important |
 | procurement-supply-ie | Q12 | English level | Missing | Can skip for a fluent speaker |
 
-Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a re-score), **5 vendor-list rows** on project tools and HR system work, **4 TPM rows** on product sense, a business case and re-planning after launch, and **7 single items**. The later passes closed 11 rows: the four design prompts (5, 26, 27, 81) and seven freight rows (Q81, Q85, Q86, Q87, Q89, Q90, Q95); Q88, already Covered, was deepened.
+Grouped, after the review: **5 behavioral rows** (40, P12, P40, P75, P80), **5 vendor-list rows** on project tools and HR system work, **2 TPM rows** on product sense, and **7 single items**. After the fills, before the review, there were 13 behavioral rows and 4 TPM rows. The later passes closed 11 rows: the four design prompts (5, 26, 27, 81) and seven freight rows (Q81, Q85, Q86, Q87, Q89, Q90, Q95); Q88, already Covered, was deepened.
 
 ### 7.2 Undated rows still open, worth knowing
 
-- U51: a critical shipment held in customs or damaged. The 3PL block now gives the freight claim rule, but customs holds are still not covered.
+- U51: a critical shipment held in customs or damaged. The 3PL block now gives the freight claim rule. The review added the customs half (a Less important block in `dcc-freight`) and re-scored U51 Covered.
 - U10: FOB and CIF from the seller's side. Left because no ICC page with the rule text was opened and checked.
-- U01, U02, U11, U15, U18: undated TPM design prompts. The four new worked prompts may answer some of them, but they were not re-scored.
-- C51 (a 1.5-hour mock test), C57, R36 (Shallow) and C83 (Missing, behavioral; pm-s15 now targets it).
+- U01, U02, U11, U15, U18: undated TPM design prompts. The review re-scored them against the nine worked prompts: U11 (Instagram) is now Covered; U01, U02, U15 and U18 stay Shallow.
+- C51 (a 1.5-hour mock test), C57 and R36 (Shallow). C83 (behavioral) was Missing; the review re-scored it Covered against pm-s15.
 
 ### 7.3 What needs the owner
 
@@ -342,18 +340,18 @@ Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a 
 - A write exercise for a short fit essay (`pm-w05`). It needs a subject.
 - Energized work permit details in `dct-safe` (the safety half of C92).
 - The CIF seller side (U10), checked against ICC text.
-- SQL on supply data (orders, shipments, stock) and supply chain automation. Customs holds for U51.
+- SQL on supply data (orders, shipments, stock) and supply chain automation. (Customs holds for U51 were added by the review.)
 - Implementation tools: XML, Workday integration tools, HR and payroll setup, fit-gap analysis. Capital projects: contract risk review, notice to cure, backcharges.
-- Product sense for Google and Meta TPM jobs. A re-score of the undated design rows against the nine worked prompts.
+- Product sense for Google and Meta TPM jobs. (The re-score of the undated design rows was done by the review.)
 - Prompts still unwritten: switching programs (Can skip), a WBS story prompt, and prompts for P40, P75, P80 and R36.
-- A re-score of the behavioral rows that new prompts now target: 103, 59, C82, C83, P12, P13, P21, P34, P41, P42. Also the strengths, ethics and AI use rows in the behavioral bank.
+- Done by the review: the re-score of the behavioral rows that new prompts target (103, 59, C82, C83, P12, P13, P21, P34, P41, P42) and of the strengths, ethics and AI use rows in the behavioral bank.
 - pm-s01 is unchanged; all-b06 now carries the project walkthrough for every role.
 - From note 38: in 54 data center and capacity quiz items the right option is still the longest one. That was not addressed here.
-- The review's 6 listed points (section 5.4). A review of the later design prompts and the freight pass, which came after it.
+- Done by the review: the 6 listed points of section 5.4, and a review of the later design prompts and the freight pass.
 
-### 7.6 Time estimates not updated
+### 7.6 Time estimates (updated by the review)
 
-`site/roles/dc-capacity.js` now lists `dcc-demand` and `dcc-case` in its supply topic, and `dcc-freight` in that topic now says 80 minutes on its own, but the topic still says 55 minutes. The family totals still say about 4 hours 35 minutes for the More important path and 3 hours 30 minutes for the Less important path. Both need a new estimate.
+`site/roles/dc-capacity.js` now lists `dcc-demand` and `dcc-case` in its supply topic, and `dcc-freight` in that topic says 80 minutes on its own. The fills left the topic at 55 minutes and the family totals at about 4 hours 35 minutes (More important path) and 3 hours 30 minutes (Less important path). The review updated them; section 9 gives the new figures and the method.
 
 ## 8. Where the evidence is
 

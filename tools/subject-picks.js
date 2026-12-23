@@ -170,6 +170,11 @@ function compute(data) {
     need.forEach((f) => (needs[f] || []).forEach((p) => need.add(p)));
     const o = out[s.id];
     out[s.id] = { more: Math.ceil(more / WORDS_A_MINUTE), less: Math.ceil(less / WORDS_A_MINUTE), cases: split(s.cases).length, q: o.q.join(' '), ex: o.ex.join(' '), term: o.term.join(' '), files: Array.from(need).filter(Boolean).sort((a, b) => place[a] - place[b]).map(short).join(' ') };
+    // What a short plan (plan.js) teaches of the subject: its More important read items in order, as t (a topic) with the number
+    // of its follow-up questions, p (a question pattern) with the number of its More important questions, or s (a section).
+    const plan = split(s.read).map((r) => find(W, r)).filter((f) => f && (f.kind !== 'topic' || f.imp === 'more')).map((f) =>
+      f.kind === 'section' ? 's' : f.kind === 'pattern' ? 'p' + f.x.qs.filter((q) => q.imp === 'more').length : 't' + (f.x.next || []).length);
+    if (plan.length) out[s.id].plan = plan.join(' ');
     Object.keys(drill).forEach((role) => { (out[s.id].drill = out[s.id].drill || {})[role] = drill[role].map((w) => Math.ceil(w / WORDS_A_MINUTE)); });
   });
   // Where every part of the guides is: its title, the subject that shows it, and its tag.
@@ -188,6 +193,8 @@ function draw(res) {
     '// PICKS, for each subject: minutes to read (more: the parts tagged More important, less: the rest), how many cases, the ids of\n' +
     '// its questions (q), exercises (ex) and terms (term), and the data files that its page loads. drill, for a role whose follow-up\n' +
     '// chains the page shows as required practice: [minutes of the More important chains, minutes of those sections in all].\n' +
+    '// plan, for the short plans: the More important read items in order, t3 a topic with 3 follow-ups, p2 a question pattern with\n' +
+    '// 2 More important questions, s a study guide section.\n' +
     '// PLACES, for each topic, pattern, case and section: its title, the subject that shows it (empty: only its own guide), and its tag.\n' +
     '// GUIDE_NAMES: the short name of each interview guide.\n' +
     'window.PICKS = {\n' + lines(res.picks) + '\n};\nwindow.PLACES = {\n' + lines(res.places) + '\n};\nwindow.GUIDE_NAMES = ' + JSON.stringify(res.names) + ';\n';

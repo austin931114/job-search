@@ -47,9 +47,11 @@ One row per claim. A row can hold a few facts that share a source. Row numbers c
 | G | Retrieval, MCP and agents, AI evaluation tools, model prices and AI tools | 93 |
 | Z | Coordinator | 51 |
 
-Fixed: all 15 Wrong, all 19 Outdated, all 6 Contradictions, 89 of 90 Imprecise, 12 of 17 Duplicates, 10 of 12 Tags and 25 of 27 Coverage gaps. The rest were kept on purpose, with the reason in the row, except the Procore certificate name (F100), which no page could settle. Of the 17 Unconfirmed facts, 12 are now confirmed or labeled, and 5 are not stated on the site.
+Fixed: all 15 Wrong, all 19 Outdated, all 6 Contradictions, 89 of 90 Imprecise, 12 of 17 Duplicates, 10 of 12 Tags and 25 of 27 Coverage gaps. The rest were kept on purpose, with the reason in the row, except the Procore certificate name (F100), which no page could settle. Of the 17 Unconfirmed facts, 3 are now confirmed or corrected from a source (Z15, A95 through Z33, A91), 1 is labeled on the site as not confirmed (G73), 2 were taken off the site (F26, F32), and the other 11 are not stated on the site (A96, B33, B91, C97, C98, C99, D89, D92, E110, G27, G77).
 
-The site was tested on a local server with a scratch answer log: every subject page, every interview guide and the support guide, with no console errors, every link and #anchor followed, and the "Only More important" filter checked on each page.
+The site was tested on a local server with a scratch answer log, after the last fix: 236 pages (every subject page, every interview guide and the support guide) with no console errors. All 41 "What changed" sections sit under Read, not under "More, if there is time". All 964 links and #anchors were followed, and 961 work. "Only More important" hid every Less important and Can skip block on every page.
+
+Two things that look like findings come from older work, not from this sweep. The other 3 links, to #dct-diag, #dct-safe and #dai-strm on guide.html?role=support, point to sections that page does not show. And under "Only More important" a few subject pages are nearly empty, because everything on their reading lists is tagged Less important: offer, hire-mandarin, oa-code-other, aws-news, db-products, routing, ind-ad and ind-build.
 
 ## A. AWS Support plans and cases, Lambda, API Gateway, Bedrock, the Free Tier, certifications and AWS AI tools
 
