@@ -23,7 +23,8 @@ The one catalog skill that looked close, Study Desk, is listed in section 2 with
 - `site/learn/review.js`: one set of review rules for the whole site. From the answer log alone, it says which
   questions are missed, due or mastered, with the rules of study.html. It adds a short schedule for an interview
   less than 48 hours away. Today the quiz page and the subject progress read a record that lives in one browser, so
-  a miss on the iPad or by voice does not come back on the laptop's quiz page.
+  a miss on the iPad or by voice does not come back on the laptop's quiz page. `tests/learn-test.js` checks it
+  against study.html's own rules.
 - `.claude/skills/voice-quiz/`: a project skill. Claude quizzes the owner out loud or in chat from the question bank:
   the answer from memory first, then the options, then why. Each answer goes into the same log as the pages. It also
   drills spoken answers from the interview guides, and it takes an employer card or two interviews at once. 14 checks
@@ -40,8 +41,9 @@ scripts, ranked in section 6. The three most useful are small:
 2. In a short plan, the short answer is shown above the question it answers.
 3. The 1-hour plan covers 2 subjects and leaves 15 to 20 minutes empty.
 
-Those files belong to the session that builds the short plans ("fast-prep"), so all 22 were sent to it. It stopped
-at the weekly limit before answering, so they wait for it (section 6).
+Those files belong to the session that builds the short plans ("fast-prep"), so all 22 were sent to it. It has done
+1, 3 and 11, and is building 2, 8, 13 and 15. It handed the rest back. They wait for the coordinator to assign them,
+because each one touches a page that fast-prep is still editing (section 6).
 
 ## 1. How the skills were found and checked
 
@@ -177,8 +179,10 @@ missed and 22 due. Second pass means "answered 20 hours ago or more", while due 
 after a right day, so the two lists hold different questions.
 
 `review.js` gives every page the rules of study.html from the log. For a question the log has no answer for, it falls
-back to the older counts, exactly as study.html does. A test on 4,000 made-up answers gives the same status and due
-flag as study.html for all 300 questions in it.
+back to the older counts, exactly as study.html does. `tests/learn-test.js` runs study.html's own
+rules and `review.js` on the same 4,000 made-up answers for 300 questions, and checks that the status, the due date
+and the older counts agree for every one. It fails when either side changes alone: three broken copies of
+`review.js` were each caught.
 
 ### 5.2 Nothing comes back soon enough before an interview tomorrow
 
@@ -231,8 +235,33 @@ Ranked by what each adds for an interview 1 to 2 days away. S is under a day of 
 
 ### For the pages and their scripts (fast-prep's files)
 
-Sent to fast-prep on 2026-12-23 at about 18:00 with the evidence. It stopped at the weekly limit before answering,
-so each one waits for it, or for whoever picks up its files after 2026-12-30.
+Sent to fast-prep on 2026-12-23 at about 18:00 with the evidence. Its answer, the same evening:
+
+| Change | Status |
+|---|---|
+| 1. A retry counts as a repeat | **Done** by fast-prep |
+| 2. Say it first in a short plan | In progress at fast-prep, as part of a Quick review mode on every subject |
+| 3. The 1-hour plan | **Done** by fast-prep: the technical plan starts with Deployment, and spare minutes go to the next block |
+| 4. One record of misses | Open, handed back |
+| 5. Fair options | Open, handed back. The lists for the content fix are ready (C) |
+| 6. The short schedule in the plans | Open, handed back. fast-prep is adding the time a plan was first opened, which gives the interview time |
+| 7. Sure, not sure, guess | Open, handed back. Needs the `serve.js` change |
+| 8. Rate spoken answers | In progress at fast-prep, kept in the browser until `serve.js` takes a kind for them |
+| 9. Follow-up answers closed | Waits: fast-prep's study modes change how follow-ups show. Check it once they land |
+| 10. iPad bottom bar | Open, handed back |
+| 11. Study next shows the plan | **Done** by fast-prep: a "Your plan" card on Study next |
+| 12. Block scores | Open, handed back |
+| 13. Two interviews in one day | In progress at fast-prep, through saved mixes of subjects |
+| 14. A box for the recall | Open, handed back |
+| 15. Results lead back to the reading | In progress at fast-prep: a "Read again" link on each answer |
+| 16 to 20 | Open, handed back |
+| 21. Wording | fast-prep fixes "1 questions" and "Nothing is sent anywhere" if time allows |
+| 22. The aborted upload | Open, handed back |
+
+"Open, handed back" means fast-prep is not taking it now. Each one touches a page or script that fast-prep is
+editing at the moment. With one writer per file, they wait for the coordinator to assign them once those edits land,
+or for phase 2. The `serve.js` changes (a `conf` field and a kind for spoken answers) are in no session's files, so
+the coordinator decides who makes them.
 
 1. **A retry counts as a repeat.**
    - Where: `quiz.html` line 652. "Retry the ones I missed" starts a new session, so its answers count as ordinary
@@ -339,10 +368,10 @@ so each one waits for it, or for whoever picks up its files after 2026-12-30.
     - Change: read or cancel the body, and add `keepalive`.
     - S.
 
-Questions put to fast-prep with the list, still open:
+Questions put to fast-prep with the list, and its answers:
 
-- `serve.js` is in neither session's list: who adds `conf` and the spoken kind?
-- Should the `review.js` checks also live in `tests/`?
+- `serve.js` is in neither session's list: who adds `conf` and the spoken kind? Not fast-prep: the coordinator decides.
+- Should the `review.js` checks also live in `tests/`? Yes: `tests/learn-test.js` is new, with 7 checks (section 8).
 
 ## 7. What was built, in detail
 
@@ -359,7 +388,7 @@ network.
 - `calibration(log, ids)`: right answers by how sure the learner said they were.
 - `interleave(items, keyOf)`: an order that changes subject, or interview, as often as it can.
 - `SETTINGS` and `LABELS`: every number with a plain description. `SETTINGS.days` must stay equal to `SETTINGS` in
-  study.html; a check in `test.mjs` fails when they differ.
+  study.html; `tests/learn-test.js` fails when they differ.
 
 ### 7.2 The voice-quiz skill
 
@@ -411,21 +440,32 @@ What it does:
 
 ## 8. Checks
 
-Run on 2026-12-23 after the last change. The results are in the final report of this session.
+Run on 2026-12-23 after the last change.
 
-- `node .claude/skills/voice-quiz/test.mjs`: 14 checks. They cover:
-  - the rules against study.html, and the older counts fallback;
-  - the short schedule, the redo order and interleaving;
+- `node tests/learn-test.js`: 7 checks, all passing. They cover:
+  - `review.js` loads in a page as `window.Learn`, with the functions the pages call;
+  - the days schedule has the numbers of study.html;
+  - study.html's own rules, taken from the page, and `review.js` agree on 4,000 made-up answers for 300 questions:
+    status, due date and the older counts. The answers are spread so that every status comes up (in the last run
+    121 missed, 58 learning, 116 mastered, 5 unseen, 17 due);
+  - repeats and right guesses, the short schedule, the redo order, calibration, the 48-hour window and interleaving.
+
+  Three broken copies of `review.js` (mastered after 3 days, older counts ignored, repeats counted) each made it fail.
+- `node .claude/skills/voice-quiz/test.mjs`: 14 checks, all passing. They cover:
+  - the main rules again, since the voice quiz depends on them too;
   - recording against a real serve.js on a free port with a temporary log;
   - the file fallback, a dry run, and a named log file winning over the default server;
   - the sure-wrong summary and the full links;
   - talk mode, employer cards, and two interviews in one quiz.
-- `node tools/subject-picks.js`, `node check-data.js` and `node tests/serve-test.js`, as `AGENTS.md` asks. Every
-  problem `check-data.js` reported had the same cause: employer card files in `site/data/card/`, added by other
-  sessions for the plans, that `data/files.js` does not list. They are loaded on demand by `plan.js`; the check or
-  the list needs a change by their owner.
-- No page was changed in this work, so no page needed a new console check. The audit opened about 420 pages with
-  none (section 4).
+- `node tools/subject-picks.js`, `node check-data.js` and `node tests/serve-test.js`, as `AGENTS.md` asks.
+  - `check-data.js` found no problems. An earlier run listed 122 employer card files missing from `data/files.js`;
+    another session has fixed that since.
+  - Its one note concerns other sessions' files: 3 card files are older than their cards, and
+    `node tools/card-digest.js` rebuilds them.
+  - `serve-test.js`: 47 passed, 0 failed.
+- No page was changed in this work. On a scratch server, study.html and quiz.html showed no console errors, and
+  `review.js` loaded into study.html and read its answer log. The audit opened about 420 pages with no errors
+  (section 4).
 
 ## 9. For the owner
 
@@ -435,8 +475,8 @@ Run on 2026-12-23 after the last change. The results are in the final report of 
 - **To try the voice quiz:** in Claude Code in this folder, say "quiz me on DNS", "drill my missed Deployment
   questions", or "quiz me for ElevenLabs and the AWS deployment round together, my interview is tomorrow at 2". Keep
   `node serve.js` running so the answers reach the same log as the iPad.
-- **After 2026-12-30**, when the weekly limit resets: the session that owns the pages can take the 22 changes in
-  section 6, and the catalog check in section 1 can finish.
+- **What is left:** the changes fast-prep handed back (section 6) wait for the coordinator to assign them. The
+  catalog check in section 1 can finish after the weekly limit resets on 2026-12-30.
 
 ## Sources
 

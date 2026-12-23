@@ -347,7 +347,7 @@
       q: "\"Design a lead score for us in five minutes.\"",
       a: "First, what is the score for? I'll assume it's to decide which new accounts a seller calls first. I'd split it into two parts. Fit: does this account look like the customers we already win? That's things like size, industry and the region we sell in. Intent: is it showing interest now? That's a visit to the pricing page, a reply, or a job posting for the role our product helps. I'd give a few points for each, no more than five or six inputs, so a seller can see why an account ranks high. Then I'd test it on last year's accounts: the deals we won should mostly be in the top part. If they aren't, I change the weights before anyone uses it. I'd also keep a rule that accounts with an owner go to that owner, whatever the score says. After a month, I'd check meetings booked by score band.",
       basis: "sample",
-      s: "gtmcount"
+      s: "gtmrecount"
     },
     {
       id: "gtmmeasure",
