@@ -96,26 +96,50 @@ function read(file) {
 function all() {
   return fs.readdirSync(CARDS).filter((f) => f.endsWith('.md')).sort().map(read).filter(Boolean);
 }
+// Two kinds of file, so that the start page stays small: data/cards.js lists every card in a few words (the start page
+// loads it), and data/card/<id>.js holds one card's text (the plan page loads only the card it shows).
+const INDEX = ['id', 'employer', 'title', 'job', 'tracker', 'score', 'status'];
+const DIR = path.join(ROOT, 'site', 'data', 'card');
 function draw(cards) {
   return '// Written by tools/card-digest.js from the employer cards in career-data/interview-prep/. Do not edit by hand: change the card,\n' +
-    '// then run node tools/card-digest.js. One entry per card: employer, title, tracker number, score and status, the job family\n' +
-    '// (job, an id in data/paths.js), the process in one line, the biggest risk, the subjects to study first, the 15-minute version\n' +
+    '// then run node tools/card-digest.js. One line per card: id (the card\'s file name), employer, title, job family (job, an id in\n' +
+    '// data/paths.js), tracker number, score and status. The text of each card is in data/card/<id>.js.\n' +
+    'window.CARDS = [\n' + cards.map((c) => '  ' + JSON.stringify(INDEX.reduce((o, k) => { o[k] = c[k]; return o; }, {}))).join(',\n') + '\n];\n';
+}
+function drawOne(c) {
+  return '// Written by tools/card-digest.js from career-data/interview-prep/' + c.id + '.md. Do not edit by hand: change the card, then\n' +
+    '// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version\n' +
     '// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject\n' +
     '// ids, in the card\'s order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.\n' +
-    'window.CARDS = [\n' + cards.map((c) => '  ' + JSON.stringify(c)).join(',\n') + '\n];\n';
+    'window.CARD = window.CARD || {};\nwindow.CARD[' + JSON.stringify(c.id) + '] = ' + JSON.stringify(c, null, 1) + ';\n';
+}
+// Every file the cards give, by path from the repository root.
+function files(cards) {
+  const out = {};
+  out[path.relative(ROOT, OUT)] = draw(cards);
+  cards.forEach((c) => { out[path.relative(ROOT, path.join(DIR, c.id + '.js'))] = drawOne(c); });
+  return out;
+}
+// The card files on disk that no card gives any more.
+function stale(want) { return fs.existsSync(DIR) ? fs.readdirSync(DIR).map((f) => path.relative(ROOT, path.join(DIR, f))).filter((f) => !(f in want)) : []; }
+function outOfDate(want) {
+  return Object.keys(want).filter((f) => !fs.existsSync(path.join(ROOT, f)) || fs.readFileSync(path.join(ROOT, f), 'utf8') !== want[f]).concat(stale(want));
 }
 
-module.exports = { read, all, draw, clean, OUT };
+module.exports = { read, all, draw, drawOne, files, outOfDate, clean, OUT, DIR };
 
 if (require.main === module) {
-  const args = process.argv.slice(2), cards = all(), text = draw(cards);
+  const args = process.argv.slice(2), cards = all(), want = files(cards);
   if (args[0] === '--check') {
-    const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-    console.log(now === text ? 'site/data/cards.js is up to date.' : 'site/data/cards.js is out of date: run node tools/card-digest.js');
-    process.exit(now === text ? 0 : 1);
+    const old = outOfDate(want);
+    console.log(old.length ? 'The card files are out of date (' + old.length + ', such as ' + old[0] + '): run node tools/card-digest.js' : 'The card files are up to date.');
+    process.exit(old.length ? 1 : 0);
   }
   if (args.length) { args.forEach((id) => console.log(JSON.stringify(cards.filter((c) => c.id === id)[0] || 'no card ' + id, null, 2))); process.exit(0); }
-  fs.writeFileSync(OUT, text);
+  if (!fs.existsSync(DIR)) fs.mkdirSync(DIR);
+  let changed = 0;
+  Object.keys(want).forEach((f) => { const p = path.join(ROOT, f); if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== want[f]) { fs.writeFileSync(p, want[f]); changed++; } });
+  stale(want).forEach((f) => { fs.unlinkSync(path.join(ROOT, f)); changed++; });
   const watch = [];
   cards.forEach((c) => [c.line, c.risk].concat(c.short, c.steps.notes, c.ask, c.steps.rows.map((r) => r.join(' | '))).forEach((x) => { if (WATCH.test(x)) watch.push(c.id + ': ' + x.slice(0, 160)); }));
   console.log('Wrote ' + path.relative(ROOT, OUT) + ': ' + cards.length + ' cards, ' + cards.filter((c) => !c.job).length + ' without a job family, ' + cards.filter((c) => !c.short.length).length + ' without a 15-minute version.');

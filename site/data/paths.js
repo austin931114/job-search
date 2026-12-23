@@ -16,7 +16,7 @@ window.PATHS = {
     recruiter: {
       name: 'Recruiter call', time: 'about 30 minutes',
       what: 'A first talk about you, your reason for this job, your pay range and the next steps. Use it to find out which rounds come next, because that decides what to study.',
-      more: ['recruiter', 'hire-intro', 'why', 'hire-leaving', 'hire-auth', 'hire-pay'], less: ['hire-fit', 'project', 'offer', 'ai-tools', 'hire-follow', ['worktools', 'If the posting names a tool you have not used: 45 of the 170 saved postings name one.'], ['oa-start', 'If the next step is an online test: ask which test it is and what its rules are.']],
+      more: ['recruiter', 'hire-intro', 'why', 'hire-leaving', 'hire-auth', 'hire-pay', ['hire-fit', 'Why this kind of job after a different one, a lower salary, and "overqualified": two of the ten answers to practice out loud first.'], ['hire-agency', 'If the call is from a staffing agency: your rate on W2 and on corp-to-corp, worked out before the call, and what a right to represent allows.']], less: ['project', 'offer', 'ai-tools', 'hire-follow', ['worktools', 'If the posting names a tool you have not used: 45 of the 170 saved postings name one.'], ['oa-start', 'If the next step is an online test: ask which test it is and what its rules are.']],
       ask: ['Which rounds come next, how long is each one, and who will I talk to?', 'Is there a coding round, a case or a task to do at home? Which kind?', 'Which topics should I prepare? Is there a document for it?', 'May I use AI tools, and in which rounds?']
     },
     manager: {
@@ -32,7 +32,7 @@ window.PATHS = {
     final: {
       name: 'Final round: you, your stories, senior people', time: '30 to 60 minutes each',
       what: 'Questions about how you worked in the past, why you want this job, and often a talk with somebody senior.',
-      more: ['stories', 'why', 'questions'], less: ['leader', 'project', 'limit', 'offer', 'hire-offer', 'hire-checks', 'hire-follow', 'ind-how']
+      more: ['stories', 'why', 'questions', ['hire-offer', 'The offer call can come within days of this round. Practice the one ask for more pay before it does.']], less: ['leader', 'project', 'limit', 'offer', 'hire-checks', 'hire-follow', 'ind-how']
     }
   },
 
