@@ -13,10 +13,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "On a discovery call, a data platform lead says: \"Our 40 TB of sales history lives in Snowflake. If we adopt Dataiku, how long will the copy into Dataiku take?\" What is the accurate answer?",
     "o": [
-      "The copy runs once at setup and then syncs every night",
+      "About one night: the full copy runs once at setup, and after that only the rows that changed are synced every night",
       "Dataiku copies only the columns that a recipe uses",
-      "There is no copy: a Dataiku dataset points to the Snowflake table through a connection, and the browser receives only a sample",
-      "The copy is needed only for tables larger than the Dataiku server disk"
+      "There is no copy: the dataset points to the Snowflake table, and the browser receives only a sample",
+      "The copy is needed only for visual recipes; SQL recipes read the table in place"
     ],
     "a": [
       2
@@ -26,7 +26,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "There is no initial bulk copy or nightly sync of source tables into Dataiku.",
       "Dataiku does not copy source data column by column either; it reads from the source when a recipe runs.",
       "",
-      "Data size does not change the model: datasets point to the source whatever their size."
+      "Both kinds read from the source when they run. A visual recipe needs no copy either."
     ],
     "s": "https://knowledge.dataiku.com/latest/import-data/exploration/concept-datasets.html",
     "from": [
@@ -44,9 +44,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Prepare recipe reads a Snowflake table and writes its output to a dataset on an S3 connection. Every processor in the recipe can be translated to SQL, yet the in-database engine is not used. Why?",
     "o": [
-      "The in-database engine runs fully only when the input and output are tables in the same SQL connection",
+      "The in-database engine needs the input and the output to be tables in the same SQL connection",
       "The in-database engine needs Spark to be installed on the Dataiku server",
-      "Prepare recipes can never run in-database; only Group and Join can",
+      "A Prepare recipe can never run in the database. Only visual recipes such as Group, Join and Window have a SQL engine",
       "The in-database engine runs only when the recipe is started from a scenario"
     ],
     "a": [
@@ -77,7 +77,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "`Build only this` again, because the first run only refreshed the sample",
       "`Build upstream` with `Build only modified`, which rebuilds from the first outdated dataset down to the target",
-      "`Build downstream` on the last dataset, which rebuilds the target and everything before it",
+      "`Build downstream` on the last dataset, which reruns every recipe that comes after that dataset in the Flow",
       "A schema propagation, which reruns every recipe in the Flow"
     ],
     "a": [
@@ -87,7 +87,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Running the same non-recursive build again still ignores changes further upstream.",
       "",
-      "A downstream build runs recipes after the selected dataset and does not build the selected dataset itself.",
+      "Nothing comes after the last dataset, so the fix in the first recipe still does not reach it.",
       "Schema propagation pushes column changes downstream; it is not the way to pick up a logic fix."
     ],
     "s": "https://doc.dataiku.com/dss/latest/flow/building-datasets.html",
@@ -107,9 +107,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An analyst adds two columns in an upstream Prepare recipe and saves it. The nightly scenario then rebuilds the Flow, but the output dataset of a downstream Sample/Filter recipe still has its old columns. What explains this?",
     "o": [
       "Sample/Filter recipes cannot read columns created by a Prepare recipe",
-      "The nightly scenario uses a cached schema from the previous week",
+      "The nightly scenario works with a schema that is cached for a week, so the new columns will appear by themselves after the next refresh",
       "The new columns appear only after the output dataset is cleared by hand",
-      "Dataiku does not change dataset schemas during a job run, so the change must be pushed with the Propagate schema tool or by saving the downstream recipe"
+      "A job run does not change dataset schemas, so the change must be pushed with the Propagate schema tool or by saving the downstream recipe"
     ],
     "a": [
       3
@@ -137,10 +137,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Each night a new folder such as `s3://raw/orders/2026-12-15/` lands in object storage. The customer's Flow reprocesses all three years of orders every night and the job takes 4 hours. What do you suggest first?",
     "o": [
-      "Move the orders data into the Dataiku server disk so reads are faster",
+      "Move the orders from object storage to the disk of the Dataiku server, so that the nightly job can read them faster",
       "Switch every recipe to the DSS engine so data streams through the server",
       "Partition the dataset by day from the folder layout and build only the new day's partition",
-      "Split the Flow into 365 projects, one per day of the year"
+      "Run the whole Flow on Spark, so that all three years are processed in less time"
     ],
     "a": [
       2
@@ -150,7 +150,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Moving data into Dataiku adds a copy and does not reduce the amount of data processed each night.",
       "Changing the engine does not reduce the amount of data processed; it is still three years every night.",
       "",
-      "Splitting into projects multiplies maintenance and is not how Dataiku processes data by date."
+      "A faster engine still processes three years every night. Only one day of data is new."
     ],
     "s": "https://knowledge.dataiku.com/latest/automate-tasks/partitioning/concept-partitioning.html",
     "from": [
@@ -230,9 +230,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A telecom customer scores churn risk weekly. Whether a customer actually churned is known only about three months later. What can they monitor this week to spot model trouble early?",
     "o": [
-      "Accuracy and AUC on this week's scored rows",
+      "Accuracy and AUC on this week's scored rows, compared with the values from the last training run",
       "Nothing until the three-month labels arrive",
-      "Training time of the next retraining run",
+      "The number of rows scored this week, because a stable number means a stable model",
       "Input data drift: how this week's feature values differ from the training data"
     ],
     "a": [
@@ -242,7 +242,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Accuracy and AUC cannot be computed without the true outcomes.",
       "Input drift can be measured now without labels, so there is no need to wait.",
-      "Training time says nothing about how well the model fits current data.",
+      "The number of rows says nothing about their values, and the values can drift.",
       ""
     ],
     "s": "https://knowledge.dataiku.com/latest/deploy/model-monitoring/concept-monitoring-models-in-production.html",
@@ -261,20 +261,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A team deploys a bundle to the Automation node. The scoring recipe fails because the saved model has no trained version there. The model was trained on the Design node and should not be retrained in production. What did they miss?",
     "o": [
-      "They needed to export the Flow to PDF and attach it to the bundle",
-      "They needed to grant the Automation node `Read dashboards` permission",
-      "They needed to add the saved model to the bundle's additional content, because trained models are not included by default",
-      "They needed to rebuild the bundle with every dataset's data, because bundles ship no metadata"
+      "They did not activate the bundle on the Automation node after they imported it",
+      "They did not map the project's connections to the ones on the Automation node",
+      "They did not add the saved model to the bundle's additional content; trained models are not included by default",
+      "They did not add the data of every dataset to the bundle, and without that data the Automation node cannot load any model"
     ],
     "a": [
       2
     ],
     "e": "A bundle always holds a snapshot of project metadata, such as recipes, scenarios, and dataset definitions. Actual data and persisted models are left out by default. You add the specific saved models, datasets, or managed folders that production needs.",
     "w": [
-      "A PDF export of the Flow is documentation and carries no model.",
-      "Dashboard permissions control who can view insights, not which objects a bundle contains.",
+      "The scoring recipe ran there, so the bundle is active. What is missing is the trained model.",
+      "A wrong connection breaks the reading of data. This error names a missing trained version.",
       "",
-      "Bundles do ship metadata; adding all dataset data is unnecessary and does not by itself include the model."
+      "Adding the data of every dataset is unnecessary, and it does not include the model."
     ],
     "s": "https://doc.dataiku.com/dss/latest/deployment/creating-bundles.html",
     "from": [
@@ -323,7 +323,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An analyst has `Read project content` on a project that uses a Postgres connection. The connection is freely usable only by the `data-eng` group, which the analyst is not in. What can the analyst do?",
     "o": [
-      "Nothing in the project, because every dataset there uses the restricted connection",
+      "Nothing in the project until an admin adds them to `data-eng`, because every dataset there uses the restricted connection",
       "Read the project's existing datasets on that connection, but not create new datasets or browse other tables on it",
       "Create new datasets on the connection, but not read the existing ones",
       "See the connection's hostname and password in the connection settings"
@@ -354,9 +354,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A bank's compliance team requires that customer names never reach an external LLM provider, in any project that uses the shared OpenAI connection. Which setup meets this with one change?",
     "o": [
-      "Ask every project owner to add a Python step that strips names before each Prompt recipe",
+      "Ask every project owner to add a Python step before each Prompt recipe that finds customer names and takes them out",
       "Turn on cost control quotas for the connection so that blocked queries are not sent",
-      "Build a knowledge bank of customer names so the model can recognise them",
+      "Build a knowledge bank of customer names so the model can recognize them",
       "Add a PII detection guardrail on the LLM connection that replaces names with a placeholder or blocks the query"
     ],
     "a": [
@@ -385,8 +385,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A prospect objects: \"Our models already run as SageMaker endpoints. We will not rebuild them in another tool.\" Which Dataiku capability answers this?",
     "o": [
-      "Plugin recipes, which convert SageMaker models into Dataiku visual models",
-      "External Models, which surface the deployed SageMaker model in Dataiku as a saved model for scoring, evaluation, comparison, and drift analysis",
+      "Plugin recipes, which import the trained SageMaker model once and convert it into a Dataiku visual model that can be retrained",
+      "External Models, which show the deployed SageMaker model in Dataiku for scoring, evaluation, comparison, and drift analysis",
       "Code environments, which install SageMaker inside the Dataiku server",
       "Bundles, which copy the SageMaker endpoint into the Automation node"
     ],

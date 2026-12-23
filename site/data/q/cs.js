@@ -13,10 +13,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "You are the Customer Success Engineer (CSE) for a customer. Their platform lead asks you to log in to their GitLab instance next week and move 300 repositories from their old tool yourself. What do you do?",
     "o": [
-      "Do the migration yourself, since the customer already pays for CSE coverage",
+      "Do the migration yourself in the quiet hours of next week, since the customer already pays for CSE coverage and trusts you",
       "Ask Support to run the migration as a high priority ticket",
       "Give migration guidance and flag to the account team that hands-on work is a Professional Services engagement",
-      "Tell the customer migrations are not possible until renewal"
+      "Say no, because GitLab helps with upgrades but not with moves from another tool"
     ],
     "a": [
       2
@@ -26,7 +26,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "CSE coverage is advisory, so doing the migration crosses the line into Professional Services work.",
       "Support handles break/fix problems, not planned migration projects.",
       "",
-      "Nothing ties migrations to the renewal date; the right path is a Professional Services engagement."
+      "GitLab does help with migrations, through Professional Services."
     ],
     "s": "https://handbook.gitlab.com/handbook/customer-experience/roles-overview/",
     "from": [
@@ -44,8 +44,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A pooled CSE session on CI caching went well. At the end, the customer asks for a standing call every two weeks and a quarterly business review with the same CSE. What should the CSE do?",
     "o": [
-      "Explain the engagement is topic-scoped and flag the request to the AE and RM as a Success Tier conversation",
-      "Book the recurring calls, because a happy customer is worth the time",
+      "Explain that a CSE session covers one topic, and pass the wish on to the account executive and the renewals manager",
+      "Book the recurring calls and the reviews for one quarter, because a happy customer is worth the time, and then see if they are still needed",
       "Tell the customer to open a support ticket each time they want a call",
       "Agree to the reviews but skip the recurring calls"
     ],
@@ -108,7 +108,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Agree, because executives are in the room and can sign quickly",
       "Cancel the EBR and send the quote by email instead",
-      "Present the quote first, then cover adoption if time allows",
+      "Present the quote in the first ten minutes, while everybody is there, and cover adoption and results in the time that is left",
       "Keep the EBR on outcomes, ROI, adoption, and next-year goals, and hold the renewal talk separately"
     ],
     "a": [
@@ -138,7 +138,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "At GitLab, all product usage measures for an account are green. On today's call the champion said they may move half their seats to a competitor at renewal. You log the call and set CSM Sentiment to red. What happens to the overall health score?",
     "o": [
       "It stays green, because usage carries 50% of the weight",
-      "It turns yellow, the average of green usage and red sentiment",
+      "It turns yellow, because the green usage score and the red sentiment are averaged",
       "It stays unchanged until the renewal is lost",
       "It turns red, because red CSM Sentiment overrides the weighted score"
     ],
@@ -201,8 +201,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "An account escalation at Critical severity",
       "A Support Ticket Attention Request (STAR) for that ticket",
-      "Changing the account health to Will Churn",
-      "Asking the customer to open a duplicate ticket"
+      "An emergency ticket, so that an on-call engineer looks at it today",
+      "Asking the customer to open a second ticket about the same slow pages"
     ],
     "a": [
       1
@@ -211,7 +211,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Account escalations are for account-level risk, not for speeding up one ticket.",
       "",
-      "Will Churn is a rare stage agreed by leadership after all options are exhausted.",
+      "Emergencies are for a production system that is down for everyone. Slow pages are not.",
       "A duplicate ticket splits the history and does not raise attention."
     ],
     "s": "https://handbook.gitlab.com/handbook/customer-experience/csm/escalations/",
@@ -230,8 +230,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "At 2 a.m. on a Saturday, a Premium self-managed customer reports that every page of their production GitLab instance returns HTTP 502 for all users. What should they do?",
     "o": [
-      "Open a normal web form ticket and expect a reply within 4 hours",
-      "Email their CSM and wait for Monday business hours",
+      "Open a normal web form ticket with logs and screenshots, and expect a first reply within 4 hours",
+      "Call their CSM, who decides whether an on-call engineer should look at it",
       "Engage emergency support, which targets a first response within 30 minutes, 24x7",
       "Post in the community forum, since weekends are not covered"
     ],
@@ -241,7 +241,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "A production instance that is down or unusable for everyone is Severity 1, an emergency. Priority Support, included with Premium and Ultimate, answers emergencies within 30 minutes on a 24x7 basis. Other severities are covered 24x5.",
     "w": [
       "A normal web form ticket is for lower severities, and the 4-hour target applies to Highly Degraded issues during 24x5 hours.",
-      "The CSM is not the emergency path, and the emergency target does not wait for business hours.",
+      "The CSM is not the emergency path. The customer contacts emergency support directly.",
       "",
       "Premium includes Priority Support, and emergencies are covered 24x7."
     ],
@@ -261,10 +261,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A customer filed a Severity 2 (High) ticket at 8 a.m. and says, \"Your SLA is 4 hours, so this must be fixed by noon.\" What is accurate?",
     "o": [
-      "Correct: Severity 2 tickets must be resolved within 4 hours",
+      "Correct: a Severity 2 ticket has to be resolved within 4 hours, so noon is the deadline for the fix",
       "The SLA is 8 hours for Severity 2",
       "The SLA only applies if the CSM approves the severity",
-      "The 4 hours is the first response target; resolution time is not guaranteed"
+      "Four hours is the target for the first response; the time to a fix is not guaranteed"
     ],
     "a": [
       3

@@ -44,9 +44,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "The prospect's goal is to ship a change to production in one day instead of two weeks. Which opening for the demo fits that goal best?",
     "o": [
-      "Restate their goal, then show the end result first: a change merged, scanned, and deployed, before you show how it was set up",
-      "Start with the login page and admin settings so they learn the basics before the workflow",
-      "Present company history, funding, and customer logos for the first 20 minutes",
+      "Restate their goal, then show the end result first: one change merged, scanned, and deployed",
+      "Start with the login page, the user roles and the admin settings, so that they learn the basics before they see the workflow",
+      "Give a quick tour of all the main features, so that they see how much the product can do",
       "Open the pipeline configuration file and explain it line by line before running anything"
     ],
     "a": [
@@ -56,7 +56,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Setup screens come before any value, so the audience waits a long time to see why it matters.",
-      "Company background does not address the stated goal and uses up the time the audience gave you.",
+      "A tour does not show the one thing they asked for, and the important part gets lost in it.",
       "Configuration detail before any result asks the audience to care about the how before they have seen the what."
     ],
     "s": "https://handbook.gitlab.com/handbook/sales/build-value-with-customers/",
@@ -76,8 +76,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Mid-demo, the prospect's security lead asks whether a feature works in an air-gapped self-managed install with their specific proxy setup. You do not know. What do you do?",
     "o": [
       "Give your best guess with confidence so the demo keeps its momentum",
-      "Say the feature is on the roadmap so the question goes away",
-      "Move to the next screen without answering, since the AE can handle it later",
+      "Stop the demo and look for the answer in the documentation, so that no question stays open",
+      "Move to the next screen without answering, and tell the AE after the call, so that they can handle it when the security review starts",
       "Say you are not certain, write the question down in a parking lot, and send a confirmed answer with your follow-up"
     ],
     "a": [
@@ -86,7 +86,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "An honest \"let me get back to you on it\" keeps trust, and a guess that turns out wrong costs far more later. GitLab's objection handling guidance says to use that phrase when you are unsure, keep a parking lot of open questions, and follow up within 24 to 48 hours.",
     "w": [
       "A confident guess that proves wrong damages trust with the person who checks security claims.",
-      "Claiming roadmap status you have not confirmed is a false statement to the customer.",
+      "Everybody waits for one question, and an answer found in a hurry can still be wrong.",
       "Ignoring a direct question from a security lead signals that the answer may be bad.",
       ""
     ],
@@ -106,8 +106,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "During a live demo for 30 engineers, the pipeline you are running fails on a runner error. Which preparation would have let you recover fastest?",
     "o": [
-      "A longer slide deck you can switch to while you debug the runner",
-      "Running the demo live for the first time so it looks natural to the audience",
+      "A longer slide deck that you can switch to while a colleague in the background finds out why the runner failed",
+      "A second rehearsal on the day before, with the same project and the same runner",
       "A rehearsed recovery path and a backup of the finished result, both tested before the session",
       "An agreement with the customer to reschedule whenever something breaks"
     ],
@@ -117,7 +117,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Live demos fail, so preparation includes a plan for failure. GitLab's workshop guidance lists dry runs, testing demos in more than one environment, practising recovery procedures, and keeping backup copies, with a second person ready to take over if needed.",
     "w": [
       "Slides fill time but do not show the result the audience came to see.",
-      "An unrehearsed demo is the most likely to fail and the hardest to recover.",
+      "A rehearsal lowers the risk, but it does not help once the runner fails in front of 30 people.",
       "",
       "Rescheduling wastes 30 people's time when a backup could show the result now."
     ],
@@ -166,12 +166,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "In a first meeting, before any discovery, a prospect asks for a 60 day proof of value. You know of no champion, no decision date, and no agreed success criteria. What do you propose?",
+    "q": "In a first meeting, before any discovery, a prospect asks for a 60-day proof of value. You know of no champion, no decision date, and no agreed success criteria. What do you propose?",
     "o": [
-      "More discovery and a demo or workshop first, then a POV only once the pain, decision date, champion, and success criteria are agreed",
+      "More discovery and a demo first, and a POV only when the pain, the date, a champion and the success criteria are agreed",
       "Start the POV this week to show confidence in the product",
-      "Refuse any kind of evaluation until a contract is signed",
-      "Give them a free trial and check back at the end of the 60 days"
+      "Offer a shorter POV of 14 days, and agree on the success criteria once it is running",
+      "Give them a free trial for all 60 days, send them the documentation, and check back at the end to ask how the product did for them"
     ],
     "a": [
       0
@@ -180,7 +180,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "An unqualified POV uses weeks of effort with nothing defined to prove, so it cannot produce a decision.",
-      "Refusing to evaluate at all blocks a prospect who may be a real buyer.",
+      "A shorter trial without agreed criteria still has nothing to prove, so it cannot produce a decision.",
       "An unguided trial with no criteria or check-ins gives no evidence for a decision at day 60."
     ],
     "s": "https://handbook.gitlab.com/handbook/solutions-architects/playbooks/sales-plays/",
@@ -228,12 +228,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "On day 15 of a 30 day POV, the customer's champion asks to add four new use cases that were not in the signed plan. What do you do?",
+    "q": "On day 15 of a 30-day POV, the customer's champion asks to add four new use cases that were not in the signed plan. What do you do?",
     "o": [
       "Add them quietly so the champion stays happy",
-      "Refuse to discuss anything outside the plan",
-      "Record the request, check it against the agreed criteria, and change the scope or end date only with documented agreement and approval",
-      "Restart the POV from day 0 with all use cases included"
+      "Say no, because a signed plan cannot change after the POV has started",
+      "Record the request, check it against the agreed criteria, and change the scope only with written agreement",
+      "Restart the POV from day 0 with all use cases included, so that the old and the new ones are tested for the same 30 days"
     ],
     "a": [
       2
@@ -241,7 +241,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Scope creep is work added after the plan is agreed, and it delays the decision the POV exists to produce. GitLab's POV standard allows plan changes at the midpoint only with agreement, and an end date can be extended only with a documented reason and an updated plan.",
     "w": [
       "Unrecorded additions push the readout back and blur what success means.",
-      "Refusing to talk can miss a real requirement that matters to the decision.",
+      "The plan can change with written agreement, and a flat no can miss a real requirement.",
       "",
       "Restarting throws away 15 days of evidence and moves the decision date with no agreement."
     ],
@@ -262,7 +262,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "At the POV readout, the customer's architects confirm the product meets every success criterion, call it their preferred choice, and list no open concerns. A week later the CFO freezes the budget. What is the technical status?",
     "o": [
       "There is no technical win because no contract was signed",
-      "It counts as a technical win only after the economic buyer signs",
+      "It counts as a technical win only after the economic buyer signs, because without a budget nobody has really chosen the product",
       "It is not a technical win until the post-sales kickoff happens",
       "It is a technical win; the commercial close is a separate outcome that can still be lost for budget reasons"
     ],
@@ -353,12 +353,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "A prospect's security team sends a 300 question security questionnaire and asks for your SOC 2 report. What is the right first step for the solutions architect?",
+    "q": "A prospect's security team sends a 300-question security questionnaire and asks for your SOC 2 report. How should the solutions architect handle this?",
     "o": [
-      "Answer all 300 questions from memory tonight so the deal is not delayed",
-      "Point them to the vendor's trust center for documents like the SOC 2 Type 2 report, do a first pass using existing self-service answers, then request help from the field security team",
-      "Tell them security reviews happen only after the contract is signed",
-      "Forward the whole file to the support team as a support ticket"
+      "Answer all 300 questions from memory tonight, so that the deal is not delayed, and correct single answers later if their team finds a mistake",
+      "Point them to the trust center for the SOC 2 report, do a first pass with the answers that already exist, then ask field security for help",
+      "Send them the file that you filled in for another customer, since most of the questions are the same",
+      "Answer the questions you are sure of, leave the others empty, and send the file back"
     ],
     "a": [
       1
@@ -367,8 +367,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Answers from memory can be wrong, and security answers may be written into the contract.",
       "",
-      "Customers run security reviews before contracting, so refusing stalls the deal.",
-      "Support handles product issues for customers, not pre-sales security reviews."
+      "Another customer's answers are confidential, and they may not fit this product or this contract.",
+      "Empty answers come back as new questions, and nobody has checked the ones that you filled in."
     ],
     "s": "https://handbook.gitlab.com/handbook/security/security-assurance/field-security/customer-security-assessment-process/",
     "from": [
@@ -386,9 +386,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "At GitLab, your POV ended with a technical win and the deal is moving toward a proposal. When and how should the customer meet their Customer Success Manager (CSM)?",
     "o": [
-      "After the contract is signed, by emailing the CSM the account name",
+      "After the contract is signed, in an email from the account executive that names the CSM and sums up the POV",
       "At the first discovery call, so the CSM can run the demos",
-      "Near the end of the technical evaluation or at the move to proposal, after an internal account team sync, with the solutions architect setting up the introduction",
+      "At the move to proposal, after an internal account team sync, with the solutions architect setting up the introduction",
       "When the customer opens their first support ticket"
     ],
     "a": [

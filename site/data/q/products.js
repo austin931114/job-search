@@ -16,7 +16,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The sequence was disabled by an admin, so all prospects stopped",
       "The mailbox hit its weekly sending cap and the steps are queued",
       "The prospect replied to a mailing or answered a sequenced call, so Outreach stopped advancing them",
-      "The prospect clicked the unsubscribe link and was removed from all sequences"
+      "The prospect clicked the unsubscribe link in the second email, and Outreach removed them from every sequence"
     ],
     "a": [
       2
@@ -76,7 +76,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Outreach. A rep set their mailbox to send at most 75 bulk emails per day from Outreach. The org limit set by the admin is 50. The rep asks why only 50 went out today. What is the correct answer?",
     "o": [
       "The rep's setting takes effect from the next week only",
-      "Outreach averages the two limits, so the rep should see about 62",
+      "Outreach takes the average of the two limits, about 62, and the rest of today's emails go out tonight",
       "The weekly cap of 5,000 emails per mailbox was reached",
       "A user limit cannot exceed the org limit, so Outreach throttles the rep to 50"
     ],
@@ -106,9 +106,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Outreach onboarding. The customer's Salesforce admin wants to connect Outreach using a user that has a Salesforce Integration license, to save a full seat. What should you tell them?",
     "o": [
-      "That works if the user also has the Modify All Data permission",
-      "The authorizing user needs a full Salesforce user license, because the Integration license lacks access to the objects Outreach needs",
-      "Any license works as long as the Outreach admin connects from a Chrome browser",
+      "That works, as long as the user also has the Modify All Data permission and is allowed to log in from the Outreach servers",
+      "The user needs a full Salesforce license, because the Integration license lacks access to objects that Outreach needs",
+      "That works for the first sync, and the user can get a full license after the rollout",
       "The license does not matter because Outreach installs as an Apex application"
     ],
     "a": [
@@ -118,7 +118,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Adding a permission does not give the Integration license access to the required objects.",
       "",
-      "The browser is an Outreach requirement for users and has nothing to do with the Salesforce license.",
+      "The Integration license lacks access to objects that Outreach needs from the start.",
       "Outreach states it is not an Apex application; it uses OAuth and the REST API."
     ],
     "s": "https://support.outreach.io/hc/en-us/articles/204659768",
@@ -137,10 +137,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Outreach API. A customer's webhook receiver returned HTTP 500 for 20 minutes during a deploy. They ask whether Outreach will resend those `sequenceState` events. What is the right answer?",
     "o": [
-      "Yes, Outreach retries any 5xx response with backoff for 24 hours",
+      "Yes, Outreach tries any 5xx response again with growing pauses for 24 hours, so the events will arrive without any work on their side",
       "Yes, but only if the webhook was created with `payloadVersion: 2`",
       "No, Outreach does not retry on HTTP status codes, so the customer should re-read the changed records through the API",
-      "No, because Outreach webhooks only fire for prospects, not sequence states"
+      "Yes, but each event is sent again only once, five minutes after the first try"
     ],
     "a": [
       2
@@ -150,7 +150,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "There is no status code retry, so nothing is resent after a 500.",
       "Payload version 2 adds the values before the change; it does not change retries.",
       "",
-      "Outreach lists `sequenceState` among the webhook resources."
+      "Only network failures are tried again, with 4 attempts in all, one second apart. A 500 is not."
     ],
     "s": "https://developers.outreach.io/api/webhooks/",
     "from": [
@@ -166,12 +166,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "Outreach onboarding. A customer's sales ops lead plans to invite all 80 reps on day one, then build profiles and rulesets, and to reuse a departing rep's seat for a new hire later. Which advice matches Outreach's admin guide?",
+    "q": "Outreach onboarding. A customer's sales ops lead wants to invite all 80 reps on day one and build profiles and rulesets after that. Later, they want to reuse a departing rep's seat for a new hire. Which advice matches Outreach's admin guide?",
     "o": [
       "Invite users early so they can test, and rename the departing rep's user for the new hire",
       "Invite users only after the platform is configured, and lock a departing user's seat instead of reusing it",
       "Delete the departing rep's user so the seat returns to the pool",
-      "Invite users first, because profiles can only be assigned to users who have signed in"
+      "Invite all users first, because a profile or a ruleset can only be assigned to a person who has signed in at least once"
     ],
     "a": [
       1
@@ -292,7 +292,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Affirm. A merchant went live yesterday. Promotional messaging works on their staging site but shows nothing in production, and live checkouts fail. Their production page loads Affirm.js with the same public key used in staging. What is the likely cause?",
     "o": [
-      "The private key must also be placed in the page so Affirm.js can sign requests",
+      "The private key is missing. It has to be in the page next to the public key, so that Affirm.js can sign the live requests",
       "Sandbox keys do not work in production, so the page needs the live public key and the production script",
       "Promotional messaging only renders after the first live transaction is captured",
       "Affirm.js must be loaded at the end of the body, not in the head"
@@ -323,9 +323,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Affirm. A merchant's webhook endpoint was down for an hour. They ask Affirm Merchant Help to resend the checkout events from that hour. What should you tell them?",
     "o": [
-      "Affirm does not resend webhook events, so read the transactions through the API to bring their system up to date",
+      "Affirm does not resend webhook events, so they should read the transactions through the API to update their system",
       "Affirm resends events automatically once the endpoint returns 200",
-      "Affirm resends events only if the signature header was verified the first time",
+      "Affirm resends the events of that hour if the merchant sends the checkout IDs to Merchant Help within 30 days of the outage",
       "Events are queued for 5 minutes and then resent once"
     ],
     "a": [
@@ -335,7 +335,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "There is no automatic resend; a later 200 does not bring back missed events.",
-      "Signature checking is done by the receiver and does not control redelivery.",
+      "There is no resend, with or without the IDs. The merchant reads each transaction through the API.",
       "The 5 minute figure is the suggested age limit for rejecting old signed requests, not a resend queue."
     ],
     "s": "https://docs.affirm.com/developers/docs/webhook-best-practices",
@@ -352,10 +352,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "Affirm. A shopper on a 12 month plan says the merchant refunded one $80 item, but their next monthly payment did not go down. The transaction shows `partially_refunded`. What do you explain?",
+    "q": "Affirm. A shopper on a 12-month plan says the merchant refunded one $80 item, but their next monthly payment did not go down. The transaction shows `partially_refunded`. What do you explain?",
     "o": [
       "The refund failed and the merchant must issue it again",
-      "Refunds only show after the merchant's next settlement report is downloaded",
+      "The refund reaches the loan only after the merchant has downloaded the next settlement report and confirmed the amount in it",
       "The merchant must void the refunded amount before the payment changes",
       "A partial refund is applied to the final month or months of the loan, so the next payment can stay the same"
     ],
@@ -386,9 +386,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A Ramp customer on NetSuite asks how a $480 Ramp card purchase at an airline will appear in NetSuite after the sync. What does Ramp create?",
     "o": [
       "A vendor bill for the airline, left open in accounts payable",
-      "A credit card transaction on the Ramp card account, with the expense account, department, class, and location chosen in Ramp",
+      "A credit card transaction on the Ramp card account, coded with the expense account and department chosen in Ramp",
       "One journal entry per day that totals all card spend",
-      "An expense report for the cardholder, waiting for supervisor approval"
+      "An expense report for the cardholder that waits for the supervisor's approval and is then paid back with the next payroll run"
     ],
     "a": [
       1
@@ -416,7 +416,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A finance lead at a Ramp customer expects employee reimbursements to arrive in NetSuite as expense reports. Ramp pays the reimbursement by ACH. What does Ramp actually create in NetSuite?",
     "o": [
-      "An expense report with the employee as the submitter",
+      "An expense report with the employee as the submitter, which is closed on the day when the ACH payment arrives",
       "A journal entry from the expense account to the bank account",
       "A vendor bill with the employee set up as a vendor, plus a bill payment that marks the bill paid",
       "A credit card transaction against the employee's personal card"
@@ -540,7 +540,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Rescale customer's structural job on a General Purpose coretype ends with exit code `137`, and Cluster Metrics showed average free memory near zero just before it stopped. What do you recommend?",
     "o": [
-      "Resubmit with a longer walltime",
+      "Resubmit with a longer walltime, so that the solver has time to finish before it is stopped",
       "Resubmit on On-Demand Economy so retries cost less",
       "Resubmit on a coretype with more memory per core, or reduce the model size",
       "Add `chmod +x` to the start of the command"
@@ -569,10 +569,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "A Rescale customer wants to cut cost on a 30-hour CFD run. The solver setup writes no checkpoints. They ask about On-Demand Economy (ODE). What do you tell them?",
+    "q": "A Rescale customer wants to cut cost on a 30-hour CFD run that now uses On-Demand Priority. The solver setup writes no checkpoints. They ask about On-Demand Economy (ODE). What do you tell them?",
     "o": [
-      "Keep it on On-Demand Priority: ODE capacity can be reclaimed mid-run, and without checkpoints each restart begins from the start",
-      "Move it to ODE: Rescale pauses the job and resumes it at the same time step",
+      "Keep it on On-Demand Priority: ODE capacity can be reclaimed mid-run, and without checkpoints each restart begins from zero",
+      "Move it to ODE: when the capacity is reclaimed, Rescale saves the state of the solver and goes on later at the same time step",
       "Move it to ODE and raise the walltime so interruptions do not count",
       "Keep it on On-Demand Priority only if the job uses more than one node"
     ],
@@ -603,7 +603,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A Rescale job that uses the customer's own license fails, and `process_output.log` shows \"License Server UP; Vendor Daemon Down\". What does this tell you?",
     "o": [
       "The job used On-Demand Licensing, and the customer has no credit left",
-      "A firewall blocks Rescale from reaching the license server",
+      "A firewall blocks every connection from Rescale to the license server, so the customer's network team must open a port",
       "The coretype has too few cores for the license",
       "The license server answered, but its vendor daemon is not running, so the customer's license admin must start it"
     ],
@@ -665,8 +665,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A Rescale customer sets walltime to 4 hours on a job that may need 6, because they think a longer walltime costs more. What do you explain?",
     "o": [
       "Walltime is a reservation, so 4 hours is the right way to control spend",
-      "The job pauses at 4 hours and waits for approval to continue",
-      "Billing covers only time used, and at 4 hours the job is stopped and loses unsaved progress, so set walltime above the expected run time",
+      "The job pauses at 4 hours and waits. The customer gets a message, and can then approve two more hours or end the job there",
+      "Billing covers only the time used. At 4 hours the job is stopped and loses unsaved progress, so set a higher walltime",
       "Walltime applies only to workstations, not to batch jobs"
     ],
     "a": [
@@ -693,12 +693,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "At Schneider Electric, an SAP S/4HANA sales order for a strategic account cannot be delivered: \"Order blocked for delivery as a result of credit check.\" Credit raised the customer's limit this morning, but the order is still blocked. What is the likely reason and next step?",
+    "q": "At Schneider Electric, an SAP S/4HANA sales order for a strategic account cannot be delivered: \"Order blocked for delivery as a result of credit check.\" The credit team raised the customer's limit this morning, but the order is still blocked. What is the likely reason and next step?",
     "o": [
-      "A documented credit decision for the order is still Blocked; ask credit to release it, because a limit change does not re-evaluate it",
+      "The credit decision for the order is still Blocked; ask the credit team to release it, because a new limit does not re-evaluate the order",
       "The order is incomplete; open the incompletion log",
       "The material is out of stock; run backorder processing",
-      "The order type set a delivery block; run new pricing to clear it"
+      "The order type sets a delivery block for strategic accounts; ask the sales office to take it out of the order header, and then run the delivery again"
     ],
     "a": [
       0
@@ -708,7 +708,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "An incomplete order lists missing fields; it does not show a credit check message.",
       "Stock affects confirmed quantities, not a credit block.",
-      "Pricing does not set or clear a credit block."
+      "The message names the credit check. A block that comes from the order type would not mention it."
     ],
     "s": "https://userapps.support.sap.com/sap/support/knowledge/en/3743394",
     "from": [
@@ -757,8 +757,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Schneider Electric strategic account says its last invoice charged list price instead of the agreed contract price on one line. In SAP, what is the usual way to credit the difference?",
     "o": [
-      "Cancel the delivery and ship the goods again at the right price",
-      "Create a credit memo request with reference to the invoice; it stays blocked for billing until the responsible person releases it",
+      "Cancel the delivery and the invoice, and ship the goods again with a new order at the contract price, so that all documents match",
+      "Create a credit memo request with reference to the invoice; it stays blocked for billing until somebody responsible releases it",
       "Edit the price directly on the posted invoice",
       "Create a return order so the customer sends the goods back"
     ],
@@ -820,7 +820,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A buyer at a Schneider Electric strategic account emails that a shipment on an existing order arrived 20 units short. In Salesforce, which record should you log this on?",
     "o": [
       "A case on the customer's account, because it is a support issue to resolve",
-      "An opportunity, because it involves an order",
+      "An opportunity on the account, because the missing units still have to be sold and shipped",
       "A quote, because the quantity changed",
       "A new lead, because the buyer wrote in"
     ],

@@ -45,7 +45,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You want a customer to describe their release process in their own words. Which question does that best?",
     "o": [
       "Do you use Jenkins for CI today?",
-      "Is your release process mostly manual?",
+      "Is your release process mostly manual today, with several teams who have to approve each change?",
       "Tell me how a change gets from a merged commit to production today.",
       "Would faster releases help your team?"
     ],
@@ -75,8 +75,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Your notes for the MEDDPPICC Metrics field say \"Customer wants to go faster.\" What should you go back and get?",
     "o": [
-      "The list of features the customer liked in the demo",
-      "A number for the current state and the target, such as lead time today versus the goal, and what that change is worth to the business",
+      "The list of features that the customer liked in the demo, with the name of the person who asked for each one and the date",
+      "A number for today and a target, such as the lead time now and the goal, and what that change is worth to the business",
       "The name of the person who will sign the order form",
       "A list of the competitors the customer has looked at"
     ],
@@ -107,8 +107,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A DevOps lead loves the product and runs the evaluation. The VP of Engineering holds the budget and must approve the spend. In MEDDPPICC terms, who is the Economic Buyer?",
     "o": [
       "The DevOps lead, because they run the evaluation",
-      "Whoever attends the most calls",
-      "The procurement manager who issues the purchase order",
+      "The DevOps lead and the VP together, because the deal needs a yes from both",
+      "The procurement manager, because the purchase order and the contract cannot leave the company without them",
       "The VP of Engineering, because their yes is required and they control the money"
     ],
     "a": [
@@ -117,7 +117,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "GitLab defines the Economic Buyer as the person whose final yes is required, with the power to spend or profit and loss responsibility for the solution. Enthusiasm and running the evaluation make someone a possible Champion, not the Economic Buyer.",
     "w": [
       "Running the evaluation makes the lead an evaluator or possible Champion, not the person who releases funds.",
-      "Attendance does not grant authority to spend.",
+      "Only one person gives the final yes to the money, and that is the VP. The lead may be your Champion.",
       "Procurement executes the purchase in the Paper Process; it does not decide to spend.",
       ""
     ],
@@ -137,8 +137,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A senior engineer shares inside information, wants you to win, and argues for you internally, but has no influence over who decides or what gets bought. How should you classify them?",
     "o": [
-      "As your Champion, because they sell for you",
-      "As the Economic Buyer, because they know the internals",
+      "As your Champion, because they want you to win and already argue for you inside the company",
+      "As a Technical Buyer, because a senior engineer can judge whether the product fits",
       "As a Coach: helpful, but without the power and influence a Champion needs",
       "As a Contact, because they have not met the Economic Buyer"
     ],
@@ -148,7 +148,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "MEDDICC grades every stakeholder as a Contact, a Coach, or a Champion. A Champion passes three tests: power and influence, a vested interest in your success, and selling for you when you are not there. Someone with the last two but not the first is a Coach, often a route to the person who has the power.",
     "w": [
       "Selling for you is only one of the three tests; without power and influence they are not a Champion.",
-      "Knowing the internals is not the authority to release funds.",
+      "MEDDICC grades people as Contact, Coach or Champion. Judging the product does not decide the grade.",
       "",
       "They already want you to win and act on it, which is more than a Contact."
     ],
@@ -290,19 +290,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "A prospect mentions they are also evaluating a rival that needs separate tools for code hosting, CI, and security scanning. Your product does all three in one application. What is a trap-setting question here?",
+    "q": "A prospect mentions they are also evaluating a rival that needs separate tools for code hosting, CI, and security scanning. Your product does all three in one application. Which is the best trap-setting question here?",
     "o": [
-      "Why would you choose a product that needs three tools?",
+      "Did you know that the rival needs three tools for what we do in one?",
       "Which rival are you leaning toward?",
-      "How do you plan to trace a vulnerability back to the commit and the pipeline that introduced it when that data lives in three tools?",
-      "Can I send you our comparison sheet against that rival?"
+      "How do you plan to trace a vulnerability back to its commit when that data lives in three tools?",
+      "Can I send you our comparison sheet against that rival, with a row for each feature that they leave to another tool?"
     ],
     "a": [
       2
     ],
     "e": "A trap-setting question leads the buyer to discover one of your differentiators on their own when a competitor or objection comes up. It asks about a requirement the competitor handles poorly, without attacking the competitor.",
     "w": [
-      "Attacking the rival's design directly puts the buyer on the defensive.",
+      "This attacks the rival and makes your point for them. A trap-setting question lets the buyer find the gap.",
       "This collects competitive information but does not surface your differentiator.",
       "",
       "A comparison sheet is a claim you make, not a question that lets the buyer find the gap."
@@ -325,7 +325,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "As a technical loss, because the deal was lost",
       "As a technical win: the technical team validated fit and preference, and the loss was not technical",
-      "As no result, because a technical win only counts when the deal closes",
+      "As no result: a technical win only counts when the deal closes, and this deal was lost before a contract was signed",
       "As a technical win only if the economic buyer also signed off"
     ],
     "a": [
@@ -354,10 +354,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An account executive and a solutions architect run a joint discovery and scoping call with a prospect's platform team. According to GitLab's guidance, how should the work be split?",
     "o": [
-      "The solutions architect owns discovery and the account executive stays silent",
-      "The account executive runs a product demo while the solutions architect asks about budget",
-      "Each runs a separate call so the customer hears one voice at a time",
-      "The account executive owns discovery and business information; the solutions architect leads on technical challenges, the technology landscape, and matching capabilities"
+      "The solutions architect owns the whole discovery, and the account executive takes notes",
+      "The account executive runs a product demo and shares the price, while the solutions architect asks about the budget and the buying process",
+      "They share all topics equally, so that the customer can ask either of them about anything",
+      "The account executive owns discovery and business information; the solutions architect leads on technical challenges and matching capabilities"
     ],
     "a": [
       3
@@ -366,7 +366,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "GitLab states the account executive owns discovery.",
       "This swaps the roles: budget is business information and demos come after discovery.",
-      "The playbook describes the two collaborating during the same calls.",
+      "The playbook splits the work: the account executive owns discovery, and the solutions architect leads on the technical side.",
       ""
     ],
     "s": "https://handbook.gitlab.com/handbook/solutions-architects/playbooks/strategic-solution-selling/",

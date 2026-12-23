@@ -52,7 +52,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The `count by` operator skips messages that arrived late",
       "Messages that do not match the parse pattern are dropped unless `nodrop` is added",
       "The `parse` operator samples a share of messages to keep the search fast",
-      "The `_sourceCategory` value is case-sensitive and excludes some messages"
+      "The `_sourceCategory` value is case-sensitive, so messages with another spelling are left out of the count"
     ],
     "a": [
       1
@@ -112,7 +112,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer's OpenTelemetry Collector receives traces from their apps. Compliance asks that an attribute holding customer email addresses be removed before any data leaves the network. Which Collector component does that job?",
     "o": [
       "A receiver, because it accepts the data first",
-      "An exporter, because it controls what is sent out",
+      "An exporter, because it is the last step before the data leaves the network",
       "An extension, because it adds features to the Collector",
       "A processor, because it changes data between receiving and exporting"
     ],
@@ -173,10 +173,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An admin creates an ingest-time Field Extraction Rule for `user_id` this morning. An analyst searches last week's logs with `user_id=4412` and gets no results, though the logs contain that user. What is the cause?",
     "o": [
-      "The rule needs 24 hours before it starts extracting",
+      "The rule needs 24 hours before it starts, and then it also works through the older logs",
       "Ingest-time rules apply only to data ingested after the rule is created",
       "Field Extraction Rules apply only to metrics, not to logs",
-      "The analyst must add `| json auto` before the field can be used"
+      "The number needs quotes in the search, because the rule saves every field as text"
     ],
     "a": [
       1
@@ -186,7 +186,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "There is no waiting period; the rule extracts from the time it is created.",
       "",
       "Field Extraction Rules parse log messages.",
-      "The data may not be JSON, and the real issue is that last week's data was ingested before the rule existed."
+      "Quotes do not help. Last week's data came in before the rule existed, so it has no `user_id` field."
     ],
     "s": "https://www.sumologic.com/help/docs/manage/field-extractions/",
     "from": [
@@ -207,7 +207,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "One partition per `_sourceHost`, so each server has its own index",
       "60 small partitions so that every query touches less data",
       "A handful of partitions routed by broad `_sourceCategory` values, each 1% to 30% of ingest",
-      "Overlapping partitions so the same data can be found from several indexes"
+      "Several partitions that overlap, so that the same data can be found from more than one index when a query is slow"
     ],
     "a": [
       2
@@ -267,9 +267,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A SOC lead wants an alert when failed logins jump far above normal. Normal volume differs by hour and by day, so they cannot name one fixed number. Which monitor setup fits?",
     "o": [
       "A logs monitor with anomaly detection and outlier enabled, direction Up",
-      "A logs monitor with a static threshold of the average daily count",
+      "A logs monitor with a static threshold, set to the average daily count of the last 30 days",
       "A metrics monitor with a Missing Data trigger",
-      "A static threshold monitor that compares against zero"
+      "A logs monitor with a static threshold, set to the highest hourly count of the last 30 days"
     ],
     "a": [
       0
@@ -279,7 +279,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "One fixed average alerts every busy hour and misses spikes in quiet hours.",
       "A Missing Data trigger fires when data stops arriving, not when it spikes.",
-      "Failed logins are rarely zero, so this alerts all the time."
+      "One fixed maximum misses a jump in the quiet hours, because normal volume differs by hour and day."
     ],
     "s": "https://www.sumologic.com/help/docs/alerts/monitors/create-monitor/",
     "from": [
@@ -359,7 +359,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An MSSP serves 40 customers. Each customer's data must stay separate, but the MSSP's analysts want one list of Cloud SIEM insights across customers. What setup is documented for this?",
     "o": [
-      "One org for all customers, with a partition per customer",
+      "One org for all customers, with a partition per customer and a role that limits each analyst to some of them",
       "One org per customer with no link between them",
       "One org with a separate Cloud SIEM rule set per customer",
       "A parent org with a child org per customer, with child orgs added to the parent's insights list"

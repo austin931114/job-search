@@ -542,7 +542,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Run `EXPLAIN ANALYZE` as is, since it only estimates and changes nothing",
       "Run `EXPLAIN ANALYZE` twice, since the first run only warms the cache",
-      "Add a smaller date range so `EXPLAIN ANALYZE` deletes only a sample",
+      "Run plain `EXPLAIN`, since it shows the real time of each step without deleting any rows",
       "Run `EXPLAIN ANALYZE` between `BEGIN` and `ROLLBACK`, because it really executes the delete"
     ],
     "a": [
@@ -552,7 +552,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "That describes plain EXPLAIN; EXPLAIN ANALYZE executes the statement.",
       "Each run executes the delete; the first one already removes the rows.",
-      "A smaller range still deletes real production rows.",
+      "Plain `EXPLAIN` shows only estimates. It does not run the statement, so there are no real times.",
       ""
     ],
     "s": "https://www.postgresql.org/docs/current/using-explain.html",
@@ -574,7 +574,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Open the file with `encoding='utf-8-sig'` so the byte order mark at the start is skipped",
       "Pass `delimiter=';'`, because spreadsheet exports use semicolons",
       "Use `row.get('id')` so the lookup returns the id value",
-      "Open the file without `newline=''` so the header line is read cleanly"
+      "Open the file without `newline=''`, because that argument keeps a hidden character at the start of the first line"
     ],
     "a": [
       0

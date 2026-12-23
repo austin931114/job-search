@@ -370,9 +370,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An agent can look up transactions and can also reverse fees on member accounts. Compliance requires a person to confirm every fee reversal before it happens. Following the OpenAI Agents guidance on approvals, how should this work?",
     "o": [
       "The agent reverses the fee, then sends a summary to a reviewer.",
-      "The reversal tool needs approval. The run records an interruption instead of running the tool, and the app resumes the same run from its saved state after the reviewer decides.",
+      "The reversal tool needs approval. The run pauses with an interruption, and the app resumes the same run from its saved state after the reviewer decides.",
       "The agent instructions say \"always ask a human before reversing a fee.\"",
-      "The agent starts a new user turn that asks the reviewer to type approve in the chat."
+      "The agent starts a new user turn that asks the reviewer to type approve in the chat. When the word arrives, a second agent with the tool carries out the reversal."
     ],
     "a": [
       1
@@ -437,8 +437,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Before rewriting a FAQ bot's system prompt, a team builds 300 test questions. For 200, a correct answer must contain an exact fee amount such as `$25`. The other 100 need a judgment about tone and completeness. Which grading plan matches the Anthropic eval guidance?",
     "o": [
       "Hand-grade all 300 so every score is high quality.",
-      "Use an LLM grader on all 300 with the instruction \"rate how good this answer is.\"",
-      "Skip the test set and compare a few answers by eye after the change.",
+      "Use an LLM grader on all 300 with the instruction \"rate how good this answer is\", and compare the average before and after the change.",
+      "Use a code-based string match for all 300 so every score is fast and repeatable.",
       "Use a code-based string match for the 200 fee questions and an LLM grader with a detailed rubric for the other 100."
     ],
     "a": [
@@ -448,7 +448,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Human grading is slow and expensive. The guidance says to avoid it if possible and favor volume.",
       "A vague instruction gives scores that are hard to compare, and string match is more reliable for exact amounts.",
-      "A handful of answers cannot show a regression. The guidance says to define success criteria and automate grading.",
+      "String match cannot judge tone or completeness, so the scores of the other 100 would mean nothing.",
       ""
     ],
     "s": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
@@ -474,9 +474,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "query  retrieval  groundedness  relevance\nq17    5          2             4\nq23    1          4             1",
     "o": [
       "Retrieval: re-chunk and re-embed the index.",
-      "Index coverage: add more documents on the topic.",
+      "Index coverage: add more documents on the topic, so that retrieval finds a better source.",
       "Generation: the response adds claims that are not in the retrieved context.",
-      "The threshold: raise Groundedness to pass at 2."
+      "The threshold: lower the pass mark for Groundedness from 3 to 2."
     ],
     "a": [
       2
