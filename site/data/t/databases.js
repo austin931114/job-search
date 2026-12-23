@@ -346,11 +346,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support",
       "devops",
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
       "devops": "less",
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "from": [
       "aws-support-prep:db-index"

@@ -1,5 +1,6 @@
 // Statistics, tests, metrics and cases, part 1: the title, the headings this guide uses, and every source it cites.
-// A guide for data analyst, product analyst, business analyst and data scientist interviews (roles analyst and data-ai):
+// A guide for data analyst, product analyst, business analyst and data scientist interviews (roles analyst and data-ai;
+// bi-ae too, since review 2026-12-23, because BI rows BI-090 and BI-091 are answered best by ba-leaders and ba-push):
 // business cases with numbers heard aloud, A/B tests, statistics explained out loud, product metrics, user stories and
 // agile, and the rounds that ask them. Load this file before the other analytics-*.js files. In the texts, [[key]] points
 // to one of these sources; g is its group on the page, from the strongest evidence to the weakest.
