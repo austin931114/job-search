@@ -33,9 +33,9 @@ Typical: 4 to 6 steps; about 4 weeks in one New York report (date not shown; [5]
 
 ### Recruiter and hiring manager (More important)
 - Not reported for this title. Likely: why forward deployed at Honeycomb, a customer engagement you owned, travel (the posting does not say how much) and the commission part of pay [inferred from JD].
-- Question reported (another role): one candidate was asked about C++ (date not shown; [5]) [candidate reports only, 1 of 3].
+- Question reported (another role): one candidate was asked about C++ (date not shown; [5]) [candidate reports only, 1 of 3]. Doubtful: a review on the same Glassdoor employer page asked about C++ and CAD geometry (BRep topology), which Honeycomb.io does not build, so the C++ question most likely comes from a different company named Honeycomb (as of 2025-08; [21]) [read as a search summary]. Do not prepare C++ for this role.
 - Follow-up depth: not reported.
-- A strong answer: one engagement story with the outcome and the success criteria agreed up front, since FDEs "agree the outcome" with each customer (as of 2026-12-23; [1]). Pay: give the same number you gave on the form (see the tracker note).
+- A strong answer: one engagement story with the outcome and the success criteria agreed up front, since FDEs "agree the outcome" with each customer (as of 2026-12-23; [1]). Pay: the form did not ask (report 009). If the recruiter asks, use the standing answer in `career-data/modes/_profile.md` (Salary expectations). The posted base is $112,000 to $148,000, and on-target earnings with commission are $140,000 to $185,000 (as of 2026-12-23; [1]).
 
 ### Exercise: take-home or pull request review (More important)
 - What it is: a realistic coding task in a fixed window, judged on time management and steady progress, not polish (as of 2025-04; [3]). The older form: set up an app, improve the README, add 1 to 3 small features or fixes in older code, refactor [older source, same shape as the 2025 description] [6]. The SRE team now reviews a pull request instead of coding (as of 2026-07; [4]).
@@ -82,7 +82,7 @@ No reports either way on how deep this goes; the posting names all three (as of 
 
 - What it sells, and to whom (More important): an observability platform that helps engineering teams, and now agents, understand software in production; customers shown include LaunchDarkly, Duolingo, Intercom and Booking.com (as of 2026-12-23; [2]); the posting names HelloFresh, Slack, LaunchDarkly and Vanguard, Series D funding and 200+ people (as of 2026-12-23; [1]).
 - The team (More important): FDEs own a portfolio of customers and work in regional pods with Senior and Staff engineers, in two modes: long-term data strategy partner and embedded builder (as of 2026-12-23; [1]).
-- Leaders and money (More important): co-founders Christine Yen (CEO) and Charity Majors (CTO) (as of 2026-12-23; [2]); Emily Nakashima, SVP of Engineering (as of 2026-09; [12]); last funding found: $50 million in April 2023 (as of 2023-04; [15]) [2023 source, no newer round found].
+- Leaders and money (More important): co-founders Christine Yen (CEO) and Charity Majors (CTO) (as of 2026-12-23; [2] [20]); an SVP of Engineering leads engineering (as of 2026-09; [12]); last funding found: $50 million in April 2023 (as of 2023-04; [15]) [2023 source, no newer round found].
 - Recent news: acquired Grit (as of 2025-04; [13]); agent observability launched (as of 2026-05; [16]); a partnership with Embrace for mobile and web telemetry (as of 2026-05; [17]); Team Agents in early access on 2026-11-03, then Goal Agents and Personal Agents generally available on 2026-12-01 (as of 2026-12; [14]); MCP queries grew 200 times from January to October 2026 (as of 2026-10; [18]). No layoffs found (as of 2026-12-23).
 
 ## Five questions to ask (More important)
@@ -91,7 +91,7 @@ No reports either way on how deep this goes; the posting names all three (as of 
 2. When you replay incidents to prove an agent, what bar must it clear before it moves from read-only to recommendations? [posting [1]]
 3. Since Goal Agents became generally available on December 1, which customer workflows are FDEs starting with? [news [14]]
 4. How much of an engagement is sampling and Refinery work, compared with instrumentation? [posting [1]; Refinery docs [11]]
-5. What will the exercise be for FDE candidates: a take-home, a pull request review or a customer scenario, and may I use AI tools? [Nakashima 2025 [3]; SRE loop 2026 [4]]
+5. What will the exercise be for FDE candidates: a take-home, a pull request review or a customer scenario, and may I use AI tools? [VP of Engineering interview 2025 [3]; SRE loop 2026 [4]]
 
 ## Site topics to study for this job (More important)
 
@@ -127,7 +127,7 @@ Missing from the site: Refinery and dynamic sampling (the site has one line on h
 
 1. Honeycomb (Greenhouse), "Forward Deployed Engineer", https://job-boards.greenhouse.io/honeycomb/jobs/5492289008, first published 2026-11-30, updated 2026-12-01, read 2026-12-23. employer page
 2. Honeycomb, "About", https://www.honeycomb.io/about/, read 2026-12-23. employer page
-3. Yeka newsletter, interview with Emily Nakashima on hiring, https://yeka.substack.com/p/hiring-from-within-fast-delivery, 2025-04-22, read 2026-12-23. other (interview with an employer leader)
+3. Yeka newsletter, interview with Honeycomb's VP of Engineering (title as of 2025) on hiring, https://yeka.substack.com/p/hiring-from-within-fast-delivery, 2025-04-22, read 2026-12-23. other (interview with an employer leader)
 4. Deep Engineering, "SRE hiring interviews measure depreciating skills", https://deepengineering.net/p/sre-hiring-interviews-measure-depreciating-skills, 2026-07-29, read 2026-12-23. news
 5. Glassdoor, Honeycomb.io interview reviews (software engineer, AI engineer, senior technical support engineer), https://www.glassdoor.ca/Interview/Honeycomb-Interview-E3970329-RVW102319250.htm, https://www.glassdoor.co.in/Interview/Honeycomb-Interview-E3970329-RVW99949509.htm and https://www.glassdoor.ca/Interview/Honeycomb-Interview-E3970329-RVW100677823.htm, dates not shown, read as search summaries 2026-12-23. candidate report
 6. Honeycomb blog, "Observations on the enterprise of hiring", https://www.honeycomb.io/blog/observations-on-the-enterprise-of-hiring, older, now returns 404 (read through the repo's note research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md), read 2026-12-23. employer page

@@ -270,6 +270,14 @@ No report exists for Customer Networking or any Appian infrastructure team since
 - No report names Appian's coding platform. HackerRank comes only from an aggregator.
 - Team size and on-call load are unknown.
 
+### Review 2026-12-23
+- TechPrep was misread in the online test bullet above. The search summaries (2026-12-23, https://www.techprep.app/blog/appian-interview-process, HTTP 429 on a direct read) say a junior or mid-level engineer runs the 45 to 60 minute live coding session, commonly on HackerRank, and that experienced US hires, not US interns, often skip the online test, which is standard (90 minutes, 3 problems) in India and campus pipelines. The same guide claims experienced US hires get a virtual Super Day with 2 to 3 coding rounds and an architecture round; Appian's own experienced hire guide (2024-02-14) describes no such day, so that claim stays unverified.
+- "No Appian report names a coding platform" is wrong: a Chennai developer (August 2025) took the online test on Glider AI, five mostly Java questions in 60 minutes (Glassdoor Developer page, https://www.glassdoor.co.in/Interview/Appian-Developer-Interview-Questions-EI_IE27819.0,6_KO7,16.htm, search summary, 2026-12-23), and a 2018 internship report in Charlottesville used CoderPad (search summary; review address not shown). No US software engineer report names one.
+- Values: the careers page asks everyone, not only leaders, to hold one another accountable even when it is uncomfortable, and says leaders raise the bar (https://careers.appian.com/, read 2026-12-23).
+- Networking reports: a Technical Support candidate (interviewed March 2023, review 2023-04-06, about two weeks) had a hiring manager screen on Linux commands, terminal commands for opening ports, and IP addresses and DNS (https://www.glassdoor.co.uk/Interview/Appian-Interview-E27819-RVW75243866.htm, search summary, 2026-12-23). Not a cloud team, so the first gap above still holds for cloud teams.
+- The likely loop above (a final round of 3 or 4 sessions at McLean, 3 to 8 weeks) predates the experienced hire guide; the card now follows the guide's three stages and gives reported times from 11 days on average to 2 months.
+- Checked and confirmed on 2026-12-23: the posting is open (Greenhouse job API, McLean, $100,000 to $200,000); the VPN facts in the docs (versions 26.12 and 26.3); the Q3 2026 SEC release figures; the Technical.ly hiring figures; the 2026-01-08 Pegasystems ruling; the Stratus session's "thousands of cloud sites".
+
 ## 4. Appspace: Junior Sales Engineer ("Junior CSE"; Greenhouse 6268604004, Req 420; tracker row 38, score 3.7, applied 2026-12-18)
 
 ### Takeaway

@@ -5,26 +5,30 @@
 **Report:** [052](../reports/052-loudoun-county-it-technician-2026-12-18.md)
 **Tracker:** #52, score 3.1/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 2 other candidate reports, 10 employer pages, 2 news and other (4 candidate reports in all, 0 of them known to be from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 2 other candidate reports, 12 employer pages, 1 news and other (4 candidate reports in all, 0 of them known to be from 2025 or 2026)
 **Audiences covered:** HR qualifications screen, hiring-manager (phone screen for some jobs), panel-mixed (PRCS staff, HR and stakeholders)
 **Evidence strength:** Weak: the county publishes its hiring steps, but no candidate report covers an IT job at Loudoun; the questions here are inferred from the posting and from two Prince William County IT reviews.
+**Process in one line:** the posting was listed as Continuous but closed at 8:20 AM Eastern on 2026-12-21; by the county's guide, HR screens within about 3 days of a close and puts everyone who meets the minimum on the eligible list, the PRCS hiring manager may take up to two weeks after the close to pick whom to interview, some jobs add a phone screen, then one or more panels with PRCS staff, HR and stakeholders, then fingerprint, criminal, credit and DMV checks, 3 references and a formal offer (no candidate report covers an IT job at Loudoun).
+**Study first:** [County IT interviews: the application, the panel and the checks](../../site/subject.html?id=rounds-it), [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories)
+**Biggest risk:** the posting closed early, so the shortlist is drawn from applications already in, and report 052 lists internal IT support years, RecTrac and ServiceNow as gaps against a minimum of four years of related technical experience.
 
 ## The 15-minute version (More important)
 
+- The posting closed at 8:20 AM Eastern on 2026-12-21; it had been listed as Continuous (as of 2026-12-23; [5]). Nothing more to send. By the county's guide, HR usually finishes its screen within 3 days of a close and the hiring manager review can take up to two weeks after it (as of 2025-07; [1]), so the shortlist may be set by about 2027-01-04 [inferred from [1]].
 - The job: desktop and front-desk support for Parks, Recreation and Community Services (PRCS) at 742 Miller Drive SE, Leesburg: password resets for RecTrac and Jotform, printers, credit card readers, cash drawers, barcode readers, laptops, tablets and phones, staff training, tip sheets and a device inventory (as of 2026-12; [5]).
-- What decides it: a panel interview with department staff, HR and others (as of 2025-07; [1]). County IT panels elsewhere ask set questions: two Prince William County reviews describe three panelists asking about five questions each, in about an hour [13] [candidate reports only, 2 reports].
+- What decides it: a panel interview with department staff, HR and others (as of 2025-07; [1]). County IT panels elsewhere ask set questions: two Prince William County reviews describe three panelists asking about five questions each, in about an hour (date not shown; [13]) [candidate reports only, 2 reports].
 - Practice this, out loud: "The card reader at a busy front desk stops working." Say who is affected, the quick workaround, your checks in order (power, cable, device, driver, app, account, network), what you write in the ticket, and when you escalate.
 - Biggest gaps: internal IT support years, RecTrac, ServiceNow and certifications (report 052). Honest answer: name the user support you have done, how fast you learn a new business system, and the first certification you would take, only if you mean to.
 - "Why us": PRCS runs three recreation centers, seven community centers and five senior centers, and opened the Ashburn Recreation and Community Center in 2025 (as of 2026-02; [9]). Many sites with front desks and payments means support that people notice right away.
 
 ## Interview steps, in order (More important)
 
-Typical: an HR screen, a hiring manager review of up to two weeks, sometimes a phone screen, then one or more panels; no total length is given (as of 2025-07; [1], linked from [2]).
+Typical: an HR screen, usually within 3 days of the close, a hiring manager review of up to two weeks after the close, sometimes a phone screen, then one or more panels; no total length is given (as of 2025-07; [1], linked from [2]). This posting closed on 2026-12-21 (as of 2026-12-23; [5]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application and supplemental questions | GovernmentJobs.com; the resume is "supplemental information only"; salary offers rest on the application | Nobody yet | Education, years of internal IT support, recreation database experience (report 052) | [5] employer page; [14] |
-| 2 | Minimum qualifications screen and eligible list | HR check; this posting is Continuous, reviewed weekly | HR | High school diploma and four years of related technical experience, or an equal mix | [1] [5] employer pages |
+| 2 | Minimum qualifications screen and eligible list | HR check, usually within 3 days of the close; this posting was Continuous (reviewed weekly) until it closed on 2026-12-21; everyone who meets the minimum is "placed on the eligible list" | HR | High school diploma and four years of related technical experience, or an equal mix | [1] [5] employer pages |
 | 3 | Hiring manager review | Up to two weeks | PRCS hiring manager | Picks the top applicants | [1] employer page |
 | 4 | Phone screen | For some positions | Hiring manager or HR | Basics and interest | [1] employer page |
 | 5 | Panel interview | In person or virtual; possibly more than one | PRCS staff, HR and stakeholders | Troubleshooting, customer service, the posting's duties | [1] employer page; [11] [12] [13] candidate reports |
@@ -52,7 +56,7 @@ How long the eligible list lasts is not stated on the pages read (as of 2026-12-
 ### Panel interview (More important)
 - What they probe: the duties in the posting (password resets, peripherals, devices, training, tip sheets, inventory) and "customer service skills" to recommend fixes and report the status of requests (as of 2026-12; [5]).
 - Reported at Loudoun, other jobs: one in-person panel of just under an hour (as of 2024-03; [11]); a panel of three staff with standard questions at Parks and Recreation (date not shown; [12]) [candidate reports only, 2 of 2].
-- Reported at another county: in Prince William County IT interviews, three panelists asked about five questions each in about an hour [13] [candidate reports only, 2 reports]. County IT sources in earlier research most often named Active Directory (8 sources), user and group management (6) and PC troubleshooting (5) [13].
+- Reported at another county: in Prince William County IT interviews, three panelists asked about five questions each in about an hour (date not shown; [13]) [candidate reports only, 2 reports]. Earlier research counted Active Directory in 8 sources, user and group management in 6 and PC troubleshooting in 5, but each count mixes candidate reports (some for unknown employers), county and court postings and general guides, so read them as likely topics, not reported county questions [13].
 - Likely questions [inferred from JD]:
   - A front-desk card reader or cash drawer stops working during a busy hour.
   - A staff member is locked out of RecTrac just before registration opens.
@@ -68,7 +72,7 @@ How long the eligible list lasts is not stated on the pages read (as of 2026-12-
   - Calm, plain words with staff who are not technical.
 
 ### Skills test (Less important)
-- Loudoun uses job-related tests for some positions (as of 2025-07; [1]); this posting names none; no reports either way. Prince William County gives a typing test to those invited to interview [13].
+- Loudoun uses job-related tests for some positions (as of 2025-07; [1]); this posting names none; no reports either way. In Prince William County, when a posting requires a typing test, only the candidates invited to interview take it, before the interview (as of 2026-12-23; [16]).
 - Follow-up depth: not reported.
 
 ### References, checks and offer (Less important)
@@ -87,8 +91,8 @@ How long the eligible list lasts is not stated on the pages read (as of 2026-12-
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) The department: PRCS runs three recreation centers, seven community centers and five senior centers, among other sites; the Ashburn Recreation and Community Center opened in 2025 (as of 2026-02; [9]).
-- (More important) Systems: the posting names RecTrac and Jotform for password resets (as of 2026-12; [5]); "PRCS Connect" is the online registration system for the public (as of 2026; [8]). Preferred: SharePoint, Teams and ServiceNow (as of 2026-12; [5]).
+- (More important) The department: PRCS runs 53 parks, three recreation centers, seven community centers, five senior centers, three adult day centers and nine pools; the Ashburn Recreation and Community Center opened in 2025 (as of 2026-02; [9]).
+- (More important) Systems: the posting names RecTrac and Jotform for password resets (as of 2026-12; [5]); "PRCS Connect" is the online registration system for the public (as of 2026-12-23; [8]). Its address, loudoun.gov/PRCSConnect, forwards to a myvscloud.com host, a name that points to Vermont Systems, the maker of RecTrac; that PRCS Connect is RecTrac's public side is a guess, not confirmed (the host blocked the check). Preferred: SharePoint, Teams and ServiceNow (as of 2026-12; [5]). The county's class specification for IT Technician II (grade 119) adds operating system installs, PC assembly, work orders, inventory, user guides and requests by phone, email, online and in person (as of 2026-12-23; [15]).
 - (More important) The posting says Loudoun was named one of Forbes' 2025 Best Large Employers (as of 2026-12; [5]).
 - Budget: the FY 2027 budget, adopted April 7, 2026, adds 188 positions in 18 departments and funds a 4.25 percent merit increase plus a 2 percent scale increase (as of 2026-04; [7]). No hiring freeze found.
 - Labor contract: the SEIU Virginia 512 agreement runs July 1, 2025 to June 30, 2028, with yearly scale and merit increases and a $1,500 bilingual stipend for authorized classes (as of 2025-07; [6]).
@@ -125,7 +129,7 @@ In order of importance:
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, for "why the county".
 - Can skip: none.
 
-Missing from the site: point-of-sale devices (card readers, cash drawers, barcode readers, receipt printers), with only one practice question on the site; RecTrac accounts and modules, because the posting names RecTrac; ServiceNow basics, which appear only in passing.
+Missing from the site: point-of-sale device setup and faults (card readers, cash drawers, barcode readers, receipt printers) beyond one short paragraph in [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) and one practice question; RecTrac accounts and modules, because the posting names RecTrac (the site only says how to answer if you have not used it); ServiceNow basics, which appear only in passing.
 
 ## Gaps and how to answer them (Less important)
 
@@ -140,14 +144,16 @@ Missing from the site: point-of-sale devices (card readers, cash drawers, barcod
 1. Loudoun County HR, "Navigating Our Hiring Process" (PDF), https://www.loudoun.gov/DocumentCenter/View/192800, created 2025-07-31, read 2026-12-23. employer page
 2. Loudoun County, "Prospective Employees", https://www.loudoun.gov/1057/Prospective-Employees, no date shown, read 2026-12-23. employer page
 3. Loudoun County, "HR Handbook, Chapter 2", https://www.loudoun.gov/DocumentCenter/View/81435, effective 2025-07-01, read 2026-12-23. employer page
-4. Loudoun County, "HR Handbook, Chapter 5", https://www.loudoun.gov/DocumentCenter/View/81438, revised 2025, read 2026-12-23. employer page
-5. Loudoun County on GovernmentJobs, "IT Technician" (job 27-00991), https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician, opened 2026-12-16, Continuous; saved copy in career-data/jds/052 read 2026-12-23. employer page
+4. Loudoun County, "HR Handbook, Chapter 5", https://www.loudoun.gov/DocumentCenter/View/81438, latest change shown approved 2026-04-07 (PDF created 2026-04-29), read 2026-12-23. employer page
+5. Loudoun County on GovernmentJobs, "IT Technician" (job 27-00991), https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician, opened 2026-12-16, listed as Continuous, closing date shown 2026-12-21 8:20 AM Eastern when read 2026-12-23 (saved copy in career-data/jds/052). employer page
 6. Loudoun County and SEIU Virginia 512, "Collective Bargaining Agreement, FY2026 to FY2028" (PDF), https://lfportal.loudoun.gov/LFPortalinternet/0/edoc/1970582/SEIU%20Final%20CBA%20Update.pdf, 2025, read 2026-12-23. employer page
 7. Loudoun County, news release on the adopted FY 2027 budget, https://www.loudoun.gov/CivicAlerts.aspx?AID=10535, 2026-04, read 2026-12-23. employer page
-8. Loudoun PRCS, "Camp Guide Book 2026", https://www.loudoun.gov/DocumentCenter/View/219066/Camp-Guide-Book-2026_Final-Web, 2026, read as a search summary 2026-12-23. employer page
-9. Loudoun PRCS, news release listing 2025 milestones, https://www.loudoun.gov/m/newsflash/home/detail/10427, 2026-02, read as a search summary 2026-12-23. employer page
-10. Loudoun County, "Board Vision and Strategic Goals", https://www.loudoun.gov/vision, vision updated 2024-12, read as a search summary 2026-12-23. employer page
+8. Loudoun PRCS, camp FAQs ("PRCS Connect is PRCS's online registration system"), https://www.loudoun.gov/PRCScampfaqs (opens https://www.loudoun.gov/m/faq?cat=227), no date shown, read 2026-12-23. employer page. It replaces the 2026 Camp Guide Book PDF, which returned HTTP 404 on 2026-12-23.
+9. Loudoun PRCS, news release listing 2025 milestones, https://www.loudoun.gov/m/newsflash/home/detail/10427, 2026-02-12, read 2026-12-23. employer page
+10. Loudoun County, "Board Vision and Strategic Goals", https://www.loudoun.gov/vision, vision approved 2024-12-03, read 2026-12-23. employer page
 11. Glassdoor, Loudoun County Virginia interview review, https://www.glassdoor.ca/Interview/Loudoun-County-Virginia-Interview-E228121-RVW90814174.htm, 2024-03, read as a search summary 2026-12-23. candidate report
 12. Glassdoor, Loudoun County Parks and Recreation interview review, https://www.glassdoor.ca/Interview/Loudoun-County-Parks-and-Recreation-Interview-E1324191-RVW88977210.htm, date not shown, read as a search summary 2026-12-23. candidate report
-13. This repository, study sheet "IT technician or IT analyst, as at a county", ../../site/prepare.html?job=it-gov, drawn from research/15-datacenter-technician-hiring.md and research_notes/Support infra prep verification/datacenter-it.md (two Prince William County reviews read as search summaries; dates not given), read 2026-12-23. candidate report
+13. This repository, study sheet "IT technician or IT analyst, as at a county", ../../site/prepare.html?job=it-gov, drawn from research/15-datacenter-technician-hiring.md and research_notes/Support infra prep verification/datacenter-it.md (two Prince William County reviews read as search summaries, Glassdoor RVW99471750 and RVW101053877, dates not given; its topic counts also draw on postings and general guides), read 2026-12-23. candidate report
 14. This repository, evaluation report 052, ../reports/052-loudoun-county-it-technician-2026-12-18.md, 2026-12-18, read 2026-12-23. other
+15. Loudoun County on GovernmentJobs, class specification "IT Technician II / Grade 119", https://www.governmentjobs.com/careers/loudoun/classspecs/1615943, no date shown, read 2026-12-23. employer page
+16. Prince William County HR, "Job Portal FAQs (NEOGOV)", https://www.pwcva.gov/department/human-resources/job-portal-faqs-neogov, no date shown, read 2026-12-23. employer page (another county)

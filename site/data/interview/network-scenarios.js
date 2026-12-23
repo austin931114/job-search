@@ -268,7 +268,7 @@
     {
       id: "nsc-15",
       group: "lb",
-      imp: "less",
+      imp: "more",
       title: "The certificate did not renew",
       says: "Our certificate is from ACM. Why has it expired?",
       steps: [

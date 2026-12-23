@@ -211,7 +211,7 @@
           ["Any rule with _TRANSITIVE", "Checked against every older schema, not only the last", "As for the rule"]
         ] },
         "Deleting a field, or adding a field with a default, keeps BACKWARD compatibility. [[sr_evo]]",
-        "**dbt contracts**: with `contract: {enforced: true}`, every column needs a name and a `data_type`, and dbt checks them before it builds. On Snowflake only `not_null` constraints are enforced. A breaking change to a contracted model, such as removing a column or changing a type, raises an error; the fix is a new model version. [[dbt_contract]]"
+        "**dbt contracts**: with `contract: {enforced: true}`, every column needs a name and a `data_type`, and dbt checks them before it builds. On Snowflake only `not_null` constraints are enforced. When dbt compares the project with an earlier state, as in a CI run against production, a breaking change to a contracted model, such as removing a column or changing a type, raises a contract error; the way through is a new model version. [[dbt_contract]]"
       ],
       breaks: [
         "Reading another team's tables with no agreement, so any change breaks you without warning.",

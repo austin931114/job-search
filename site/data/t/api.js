@@ -249,7 +249,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A long secret string, created once, that a script sends with each request to prove which account it acts for.",
     "more": "It usually lives until someone revokes it or it hits a set expiry. GitLab personal, project, and group access tokens are of this kind and go in a `PRIVATE-TOKEN` header or as `Authorization: Bearer`. GitLab returns 401 when the token is missing or invalid.",
     "ex": "`curl --header \"PRIVATE-TOKEN: <your_token>\" https://gitlab.example.com/api/v4/projects`",
-    "vs": "An OAuth 2.0 access token is issued by an authorization server, is short lived (GitLab OAuth tokens last two hours), and carries scopes a user or admin approved.",
+    "vs": "An OAuth 2.0 access token is issued by an authorization server, is short lived (GitLab OAuth tokens last two hours by default), and carries scopes a user or admin approved.",
     "test": "For a quick test or a single internal script, a key is simple. For a third party app acting for many users, recommend OAuth 2.0.",
     "see": [
       "oauth-2",

@@ -8,23 +8,26 @@
 **Sources:** 8 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 7 employer pages, 3 news and other (8 candidate reports in all, 3 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Navy Federal publishes its hiring steps and an interview guide; 8 candidate reports read as search summaries, one of them a 2024 project manager panel; the 2025 reports are for technical jobs.
+**Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. The one project manager report (2024) had a phone screen, then one formal behavioral panel of the hiring manager and a neutral person from another department: 2 rounds (candidate reports only). The posting has closed; your application is in.
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Scope, schedule and critical path](../../site/subject.html?id=plan), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
+**Biggest risk:** report 054 finds no project manager title, no PMP and no MS Project or Smartsheet, and the panel is behavioral, so each story has to show project work (a schedule, a risk, a status report) that you did inside your technical lead and product owner role.
 
 ## The 15-minute version (More important)
 
-- The posting closed on 2026-12-21, three days after it opened, and is no longer in Navy Federal's job feed (as of 2026-12-23; [4] [5]). The posting text was not saved, so this card uses the summary in report 054.
+- The posting closed on 2026-12-21 at 11:59 PM Eastern, three days after it opened; on 2026-12-23 it was no longer in Navy Federal's job feed and the job page said the job is no longer available (as of 2026-12-23; [4] [5]). The posting text was not saved, so this card uses the summary in report 054.
 - What decides it: a phone screen, then a formal panel. The one project manager report describes the hiring manager plus a neutral person from another department, asking standard behavioral questions such as how you prioritize tasks (as of 2024-09; [10]) [candidate reports only, 1 of 8].
-- Practice this: "A project is slipping because another team is late." Say how you saw it early, what you told the sponsor, which options you offered (scope, date, people), and what you changed afterward. An older Navy Federal panel asked nearly this (as of 2014; [10]) [candidate reports only, 1 of 8].
+- Practice this: "A project is slipping because another team is late." Say how you saw it early, what you told the sponsor, which options you offered (scope, date, people), and what you changed afterward. An older Navy Federal panel asked nearly this (date unclear: 2014 in one search summary, a May 2022 Pensacola interview in another; [10]) [candidate reports only, 1 of 8].
 - Biggest gaps (report 054): no project manager title, no PMP, no MS Project or Smartsheet. Honest answer: you led a team as technical lead and product owner (specs, assignments, reviews); say which planning tools you used and that you would learn the team's tool.
 - Rule for every round: Navy Federal asks candidates to avoid AI tools or other outside help during interviews (as of 2026-12-23; [1]).
 - "Why us": a not-for-profit with more than 15 million members, where "We Put Members First" is the Integrity value (as of 2026-12-23; [3]; as of 2026-05; [6]).
 
 ## Interview steps, in order (More important)
 
-Typical: a recruiter or phone screen, then one or two interviews; the interview stage "can typically take about 2-3 weeks" (as of 2026-12-23; [2]); reports range from weeks to about 3 months (as of 2025; [10]) [candidate reports only, 2 of 8].
+Typical: a recruiter or phone screen, then one or two interviews (as of 2024 and 2025; [10]) [candidate reports only, 4 of 8]; the employer says the interview stage "can typically take about 2-3 weeks" and may have several rounds (as of 2026-12-23; [2]); reports range from weeks to about 3 months (as of 2025; [10]) [candidate reports only, 2 of 8].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Online assessment | Only if the posting needs one; the link comes right after you apply | Nobody | Not reported for project manager jobs | [2] employer page |
+| 1 | Online assessment | Only if the posting needs one; the link comes after you apply and must be done before the application counts | Nobody | Not reported for project manager jobs | [2] employer page |
 | 2 | Recruiter or phone screen | Phone | Talent Acquisition recruiter | Qualifications, interest, schedule | [1] [2] employer pages; [10] candidate reports |
 | 3 | Panel interview | Microsoft Teams or in person; "multiple rounds" possible | Hiring manager and hiring team; in the 2024 report, the hiring manager and a neutral person from another department | Behavioral questions on prioritizing, conflict and delivery | [1] [2] employer pages; [10] [candidate reports only, 5 of 8] |
 | 4 | Offer and background check | Verbal offer, then a letter by email; check of employment, education, criminal and credit history | Recruiter, onboarding team | Not a test | [2] employer page |
@@ -34,7 +37,7 @@ Case, take-home or tool test: not reported.
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment (Less important)
-- Every Navy Federal posting says an assessment may be required, and the FAQ says the link arrives right after you apply (as of 2026-12-23; [2]). Reported online assessments are for branch and contact-center jobs [10] [candidate reports only]. If no link came, this step is most likely not in your loop [inferred from the FAQ].
+- Every Navy Federal posting says an assessment may be required, and the FAQ says the link arrives after you apply and must be done before the application counts (as of 2026-12-23; [2]). Reported online assessments are for branch and contact-center jobs (as of 2016 to 2024; [10]) [candidate reports only]. If no link came, this step is most likely not in your loop [inferred from the FAQ].
 
 ### Recruiter or phone screen (More important)
 - Prepare the elevator pitch the guide asks for: who you are, your goals, what you add (as of 2026-12-23; [1]).

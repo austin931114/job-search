@@ -152,6 +152,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       kafka_mon: { g: KAF, t: "Kafka 4.4: monitoring, consumer fetch metrics", u: "https://kafka.apache.org/44/operations/monitoring/" },
       kafka_ops: { g: KAF, t: "Kafka 4.4: basic operations, adding partitions to a topic", u: "https://kafka.apache.org/44/operations/basic-kafka-operations/" },
       kafka_topic: { g: KAF, t: "Kafka 4.4: topic configs, retention", u: "https://kafka.apache.org/44/configuration/topic-configs/" },
+      kafka_40: { g: KAF, t: "Apache Kafka 4.0.0 release announcement (March 18, 2025: no ZooKeeper, the new consumer group protocol)", u: "https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/" },
+      kafka_42: { g: KAF, t: "Apache Kafka 4.2.0 release announcement (February 17, 2026: share groups production ready)", u: "https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/" },
       sr_evo: { g: KAF, t: "Confluent: schema evolution and compatibility for Schema Registry", u: "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html" },
       // Apache Airflow documentation
       af_best: { g: AF, t: "Airflow 3.4.1: best practices, tasks that can run twice", u: AFD + "best-practices.html" },

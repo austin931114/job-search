@@ -16,6 +16,7 @@
     "r-pf-goog": { t: "Prepfully: Google site reliability engineer guide, with questions that candidates reported (a prep company)", g: "Reports from candidates and interviewers", u: "https://prepfully.com/interview-guides/google-site-reliability-engineer.md" },
     "r-pf-meta": { t: "Prepfully: Meta production engineer guide, with questions that candidates reported (a prep company)", g: "Reports from candidates and interviewers", u: "https://prepfully.com/interview-guides/meta-production-engineer.md" },
     "r-aced-gq": { t: "Aced: Google site reliability engineer questions (a prep company)", g: "Reports from candidates and interviewers", u: "https://www.aced.io/guides/google-site-reliability-engineer-interview/questions" },
+    "r-dd-sre": { t: "Final Round AI forum: a candidate's Datadog SRE onsite, August 2026", g: "Reports from candidates and interviewers", u: "https://www.finalroundai.com/community/t/datadog-sre-onsite-2026-the-observability-system-design-round-tests-a-mindset-shift-that-swe-candidates-almost-never-prep-for/258" },
     "a-handsoff": { t: "Builders' Library: automating safe, hands-off deployments", g: "AWS", u: "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments" },
     "p-basics": { t: "Querying basics (staleness)", g: "Prometheus and OpenTelemetry", u: "https://prometheus.io/docs/prometheus/latest/querying/basics/" },
     "p-jobs": { t: "Jobs and instances (the up metric)", g: "Prometheus and OpenTelemetry", u: "https://prometheus.io/docs/concepts/jobs_instances/" },
@@ -56,23 +57,23 @@
       checks: ["Is it a puzzle, a script or a small tool? Ask the recruiter.", "Which language, and only the standard library?", "Will tests run my code, or will the interviewer read it?", "Is there a follow-up about size?"],
       q: "Do you prefer a coding puzzle or a practical task? How do you get ready for each?",
       a: "I get ready for both, because I don't get to choose. Practical tasks are home ground for me: I write Python and SQL all the time, so reading a log, joining two files or counting something is a matter of care, not tricks. There I practice the follow-ups: an empty file, a broken line, a wrong argument, a file that doesn't fit in memory. For puzzles I don't try to learn hundreds of problems. I learned about ten patterns: count with a dictionary, sort first, two pointers, a queue for the nearest things first, a heap for the top few, halving a sorted list. With a new problem I ask which of those it looks like. I say the simple version first, with its cost, and then I improve it. And I say the cost out loud before anyone asks.",
-      basis: "frame", s: "r-goog-dub r-meta-int r-meta-pe r-pf-goog r-pf-meta r-aced-gq e-apple1 e-blind e-bb e-etsy e-te r-medianet",
+      basis: "frame", s: "r-goog-dub r-meta-int r-meta-pe r-meta-e5 r-pf-goog r-pf-meta r-aced-gq e-apple1 e-blind e-bb e-etsy e-te r-medianet",
       see: "devops#t-coding se#t-algo",
       next: [
         { q: "Why did you choose a dictionary here?", a: "Because I look things up by a key, and a lookup takes about the same time however big the dictionary gets. Python's FAQ says dictionaries are hash tables, with O(1) lookups when the keys hash to different values. [[py-faq]]" },
         { q: "What does your solution cost?", a: "Time and memory, in words first. \"I read each line once, so time grows with the file. Memory grows with the number of different users, not with the lines.\" If there's a sort, it's usually the most expensive part: n log n." },
-        { q: "Five minutes are left and it doesn't work. What now?", a: "Say where it fails and what you'd test next. Make the simple case pass, even if an odd case still fails. A working simple version and a clear list of what's missing beat half of a clever one. [[e-many-grade]]" }
+        { q: "Five minutes are left and it doesn't work. What now?", a: "Say where it fails and what you'd test next. Make the simple case pass, even if an odd case still fails. A working simple version and a clear list of what's missing beat half of a clever one. One interviewer's grading guide scores communication and calm under time pressure next to the code itself. [[e-many-grade]]" }
       ] },
 
     { id: "sre-patterns", group: "rounds-sre", imp: "more", title: "Ten puzzles for SRE screens",
-      why: "Two pointers, text tasks and grid or graph search are 16 of the 29 reported puzzles, at Google, Meta, Apple and Bloomberg.",
+      why: "Two pointers, text tasks and grid or graph search make up more than half of the 29 reported puzzles, and all but one of those come from Google, Meta, Apple and Bloomberg.",
       terms: ["two-pointers", "breadth-first-search", "heap", "binary-search", "lru-cache", "big-o"],
       what: "These ten original tasks have the shapes that came up in SRE and support screens. Each has a plain answer of 10 to 15 lines. Seven of them, with tests and model answers, are in the practice file `labs/support/coding_tasks.py`, and the other three answers are below. The patterns themselves are explained in the solutions guide, in the topic When the coding round is a puzzle. This table only says which idea each task needs and what it costs.",
       table: { head: ["Task", "Idea", "Cost"], rows: [
         ["Is a sentence a palindrome, if you ignore case and signs?", "Two pointers, one from each end, that skip what isn't a letter or a digit", "O(n) time, O(1) memory"],
         ["Can the letters be rearranged into a palindrome?", "Count the letters. At most one may appear an odd number of times", "O(n)"],
-        ["Merge two sorted lists", "Two pointers: take the smaller head each time", "O(n + m), where sorting both together is O((n + m) log(n + m))"],
-        ["Compress `aaabcc` to `a3b1c2`, or keep the text if that isn't shorter", "One pass over runs of the same letter, for example with `itertools.groupby` [[py-itertools]]", "O(n)"],
+        ["Merge two sorted lists", "Two pointers: take the smaller head each time", "O(n + m), where a general sort of both together is O((n + m) log(n + m))"],
+        ["Compress `aaabcccc` to `a3b1c4`, or keep the text if that isn't shorter", "One pass over runs of the same letter, for example with `itertools.groupby` [[py-itertools]]", "O(n)"],
         ["Count the ships on a grid of `#` and `.`", "For each new `#`, a queue visits its whole ship and marks it as seen", "O(rows x columns)"],
         ["Two start nodes in a graph: a node that both reach in the same number of steps", "Breadth-first search from each, two maps of distances, compare them", "O(nodes + edges)"],
         ["The product of every number except this one, without division", "Products of everything to the left, times everything to the right: two passes", "O(n), and a zero does no harm"],
@@ -83,7 +84,7 @@
       ex: { label: "The three answers that are not in the practice file", code: "from collections import Counter, deque\n\ndef can_be_palindrome(text):\n    odd = sum(1 for n in Counter(text).values() if n % 2)\n    return odd <= 1\n\ndef same_distance(graph, a, b):\n    \"\"\"graph: {node: [next nodes]}. A node that a and b both reach in the same number of steps, or None.\"\"\"\n    def distances(start):\n        dist, queue = {start: 0}, deque([start])\n        while queue:\n            node = queue.popleft()\n            for nxt in graph.get(node, []):\n                if nxt not in dist:\n                    dist[nxt] = dist[node] + 1\n                    queue.append(nxt)\n        return dist\n    da, db = distances(a), distances(b)\n    both = [n for n in da if n in db and da[n] == db[n]]\n    return min(both, key=lambda n: da[n]) if both else None\n\ndef triangles(sticks):\n    s, count = sorted(sticks), 0\n    for k in range(len(s) - 1, 1, -1):\n        i, j = 0, k - 1\n        while i < j:\n            if s[i] + s[j] > s[k]:\n                count += j - i      # every stick from i to j - 1 works with j\n                j -= 1\n            else:\n                i += 1\n    return count",
         note: "Tested against a slow version that tries every three sticks. `same_distance` uses the fewest steps from each start. Ask whether a longer path counts too, because then the task is a different one." },
       breaks: [
-        "**You start with the clever version.** Say the slow one first, with its cost, then improve it. A Bloomberg candidate was asked for exactly that order. [[e-bb]]",
+        "**You start with the clever version.** Say the slow one first, with its cost, then improve it. A Bloomberg candidate did it in that order: a slow solution first, then the improvements. [[e-bb]]",
         "**Recursion on a big grid.** Python limits how deep calls may go, and raises `RecursionError` past the limit. A queue, or a list used as your own stack, avoids it. [[py-sys py-exc]]",
         "**You forget the empty input.** An empty grid, an empty string, a list of one, equal values. Test those first; they take ten seconds."
       ],
@@ -104,9 +105,9 @@
       ] },
 
     { id: "sre-files", group: "rounds-sre", imp: "more", title: "File tasks that grow",
-      why: "17 reported tasks read files and count or compare, at Meta, Google, Etsy, Cisco ThousandEyes and others, most with follow-ups.",
+      why: "15 reported tasks read files and count or compare, at Meta, Google, Etsy, Cisco ThousandEyes and others. Several of the reports list follow-ups.",
       terms: ["sort-uniq", "heap", "py-counter", "edge-case", "inverted-index", "regular-expression"],
-      what: "The most common practical task reads one or more files and counts or compares something. What makes it a round is the follow-ups: the file is missing, it is empty, N is bigger than the number of words, the file is 50 GB, now there are ten files. 17 of the reported tasks have this shape, most of them at Meta and Google. [[r-meta-int r-meta-pe r-pf-goog e-etsy e-te]] Write the first version so that each follow-up changes only one part of it.",
+      what: "The most common practical task reads one or more files and counts or compares something. What makes it a round is the follow-ups: the file is missing, it is empty, N is bigger than the number of words, the file is 50 GB, now there are ten files. 15 of the reported tasks have this shape, most of them at Meta and Google. [[r-meta-int r-meta-pe r-pf-goog e-etsy e-te]] Write the first version so that each follow-up changes only one part of it.",
       table: { head: ["The follow-up", "Change this", "Say"], rows: [
         ["The file is missing, or N isn't a number", "Check the arguments first. Catch `OSError` around `open`. Print to stderr and exit with 1 or 2", "\"The message names the file and the reason, and the exit code tells a calling script that it failed.\" `argparse` exits with 2 on wrong arguments [[py-argparse]]"],
         ["Fewer different words than N", "Print what there is, and say so", "\"That's not an error. The answer is just shorter.\""],
@@ -188,9 +189,9 @@
       ] },
 
     { id: "sre-kv", group: "rounds-sre", imp: "less", title: "From a key-value server to a load balancer",
-      why: "One report (Media.net SRE, 2026) with five steps, and a Meta report in which a systems round turned to socket calls.",
+      why: "One report (Media.net SRE, 2026) with five steps, and a Meta intern report in which an answer in the systems round needed the `listen` system call.",
       terms: ["socket", "proxy", "load-balancer", "round-robin", "consistent-hashing", "health-check"],
-      what: "In one SRE coding round the task was an in-memory key-value server over TCP, with `SET`, `GET` and `DEL` and an error for a bad command. The follow-ups added a proxy, then a load balancer over several servers, then a comparison of balancing methods, then consistent hashing and CAP. [[r-medianet]] Python's `socketserver` module keeps the first step short, so you have time for the rest.",
+      what: "In one SRE coding round the task was an in-memory key-value server over TCP, with `SET`, `GET` and `DEL` and an error for a bad command. The follow-ups added a proxy, then a load balancer over several servers. The next round went over the solution, then balancing methods, consistent hashing and CAP. [[r-medianet]] Python's `socketserver` module keeps the first step short, so you have time for the rest.",
       ex: { label: "A key-value server with the standard library only", code: "import socketserver, threading\n\nDATA, LOCK = {}, threading.Lock()\n\nclass Handler(socketserver.StreamRequestHandler):\n    def handle(self):                                   # one call per connection\n        for raw in self.rfile:                          # one command per line\n            parts = raw.decode(errors=\"replace\").split()\n            cmd = parts[0].upper() if parts else \"\"\n            with LOCK:\n                if cmd == \"SET\" and len(parts) == 3:\n                    DATA[parts[1]] = parts[2]\n                    reply = \"OK\"\n                elif cmd == \"GET\" and len(parts) == 2:\n                    reply = DATA.get(parts[1], \"(nil)\")\n                elif cmd == \"DEL\" and len(parts) == 2:\n                    reply = \"1\" if DATA.pop(parts[1], None) is not None else \"0\"\n                else:\n                    reply = \"ERR use: SET key value | GET key | DEL key\"\n            self.wfile.write((reply + \"\\n\").encode())\n\nclass Server(socketserver.ThreadingTCPServer):\n    allow_reuse_address = True\n    daemon_threads = True\n\nif __name__ == \"__main__\":\n    with Server((\"127.0.0.1\", 7000), Handler) as srv:\n        srv.serve_forever()",
         note: "Tested with a client that sent SET, GET, DEL, GET and a bad command. `ThreadingTCPServer` starts a thread for each connection, so the lock keeps two clients from changing the dictionary at the same moment. `allow_reuse_address` lets you restart it on the same port at once. [[py-sockserv]]" },
       table: { head: ["Step they add", "What changes", "Say"], rows: [
@@ -210,7 +211,7 @@
       ],
       q: "Build a small key-value server over TCP: SET, GET and DEL, one command per line. Then tell me how you'd put three of them behind a load balancer.",
       a: "I'd start with Python's socketserver module, so I don't write the accept loop by hand. A handler reads one line at a time, splits it into words, and checks the command and the number of words. SET stores the value and answers OK. GET answers the value or nil. DEL answers whether something was deleted. Anything else gets an error line, so a client never waits for nothing. I'd use the threading server, so one slow client doesn't block the others, with a lock around the dictionary. Then I'd test it with netcat, including a bad command. For three servers, the balancer can't just take them in turn, because a GET must reach the server that holds the key. So it hashes the key to pick one. Plain hash mod three moves most keys when a fourth server joins, so I'd use consistent hashing, which moves only a share. I'd add health checks, and I'd say what happens to a dead server's keys: without copies, they're gone.",
-      basis: "know", s: "r-medianet py-sockserv nginx-up wiki-ch cap-12 man-listen",
+      basis: "know", s: "r-medianet r-meta-int py-sockserv nginx-up wiki-ch cap-12 man-listen",
       next: [
         { q: "What happens to the data when a server dies?", a: "In this design, it's lost. To keep it, write each key to two or three servers. Then you must decide what a read returns while the copies disagree, and that is where CAP comes in. [[cap-12]]" },
         { q: "Round robin or least connections?", a: "Round robin is fine when requests cost about the same. Least connections helps when some are slow, because a busy server gets fewer new ones. nginx uses weighted round robin unless you tell it otherwise. [[nginx-up]]" },
@@ -222,7 +223,7 @@
 
     // ---------------------------------------------------------------- the infrastructure design round
     { id: "sre-nalsd", group: "rounds-sre", imp: "more", title: "Design with numbers (NALSD)",
-      why: "Google names the method, and design rounds at Google, Cisco ThousandEyes, Etsy and Meta asked for sizes. The scaling questions (millions of requests, scaling up or out) are the same skill.",
+      why: "Google names the method and asks for the numbers. Design rounds at Cisco ThousandEyes and Meta were about systems at scale. The scaling questions (millions of requests, scaling up or out) are the same skill.",
       terms: ["nalsd", "peak-load", "latency-and-throughput", "single-point-of-failure", "static-stability"],
       what: "Google's SRE workbook calls it non-abstract large system design: a design is only done when you can say how many machines, disks and network links it needs. Its method asks in turn: is it possible, can we do better, is it feasible at this size, is it resilient, can we do better. [[sre-nalsd]] Reported prompts include real-time analysis of social media posts, ad bidding and a multiplayer game. [[r-pf-goog]] The general sums for a design round are in the design guide, in the topic Numbers: size, load, cost and value. This topic adds the SRE part: machines, disks and failure.",
       table: { head: ["Step", "Example: 20,000 servers send their logs to one search service"], rows: [
@@ -239,7 +240,7 @@
       ],
       checks: ["How many users or events a second, and at the peak?", "How big is one record, and how long is it kept?", "What may be lost, and how long may it be down?", "What can one machine do? Measured, not guessed."],
       q: "Your service must handle millions of requests. How do you build for that, and how many machines do you need?",
-      a: "I'd start with the numbers, because millions a day and millions a second are different systems. Say 10 million requests a day. That's about 115 a second on average, and maybe a few hundred in the busiest hour. If one server handles 100 a second at the speed we want, measured with a load test, I need about four at the peak. I'd run at least six across two zones, so that losing a zone still leaves enough. That's scaling out: many small copies behind a load balancer. It needs servers that keep no user data in memory, so any copy can answer. Scaling up, one bigger machine, is simpler, but it has a ceiling, and it's still one machine that can fail. Then I'd look at the database, which is usually the real limit: read copies for reads, a cache for hot data, a queue for slow work. Last, I'd say what I'd watch: requests a second, errors and the slow end of response times.",
+      a: "I'd start with the numbers, because millions a day and millions a second are different systems. Say 10 million requests a day. That's about 115 a second on average, and maybe a few hundred in the busiest hour. If one server handles 100 a second at the speed we want, measured with a load test, I need about four at the peak. I'd run at least six across three zones, so that losing a zone still leaves four. That's scaling out: many small copies behind a load balancer. It needs servers that keep no user data in memory, so any copy can answer. Scaling up, one bigger machine, is simpler, but it has a ceiling, and it's still one machine that can fail. Then I'd look at the database, which is usually the real limit: read copies for reads, a cache for hot data, a queue for slow work. Last, I'd say what I'd watch: requests a second, errors and the slow end of response times.",
       basis: "know", s: "sre-nalsd r-pf-goog a-static",
       see: "design#t-numbers design#t-app",
       next: [
@@ -280,7 +281,7 @@
       ] },
 
     { id: "sre-metricsys", group: "rounds-sre", imp: "more", title: "Design metrics and alerting",
-      why: "Observability was the focus of an Apple design round and part of Etsy's platform design, and another bank in this set has a whole Datadog design with a follow-up on missing and late metrics.",
+      why: "Observability was the focus of an Apple design round and part of Etsy's platform design, and a Datadog SRE design round asked for a metrics and alerting system, with a follow-up on missing and late metrics.",
       terms: ["cardinality", "high-cardinality", "metric-counter", "p99"],
       what: "When the design is a monitoring system, or the monitoring part of a bigger design, four questions carry it: how the numbers get in, how many series there are, how you tell a dead source from a quiet one, and how alerts reach a person without a flood. [[e-blind e-etsy]] What to measure and when to wake someone are in the topics What to measure: four signals, and Alerts that are worth waking up for. This topic is the system underneath.",
       table: { head: ["Question", "One answer", "The fact behind it"], rows: [
@@ -298,7 +299,7 @@
       checks: ["How many hosts, how many metrics each, how often?", "How long to keep the raw data, and the averages?", "Who gets paged, and for what?", "What if the monitoring itself is down?"],
       q: "Metrics from a host stopped arriving. How does your monitoring system tell a dead host from a late one, and what does it do?",
       a: "It depends on how the data comes in. With pull, the monitoring server asks each host for its numbers every few seconds, so a host that doesn't answer is a fact right away: the scrape fails, and the up metric for that host goes to zero. With push, silence is unclear. The host may be dead, or the network or the sender may be slow. So I give every source a deadline. If nothing has arrived for, say, three intervals, I treat it as missing and alert on that, with a rule that fires when the series is absent, not only when a value is high. Data that arrives later is still stored, so the graphs fill in, but the alert has gone out, marked as missing data and not as a bad value. I'd also make sure that one dead rack doesn't send a hundred pages: alerts are grouped by rack, and the alert for the rack holds back the ones for each host.",
-      basis: "know", s: "e-blind e-etsy p-over p-jobs p-naming p-func p-basics p-am",
+      basis: "know", s: "e-blind e-etsy r-dd-sre p-over p-jobs p-naming p-func p-basics p-am",
       see: "devops#t-signals devops#t-alert devops#t-slo",
       next: [
         { q: "How long does Prometheus keep showing a series that stopped?", a: "When a scrape no longer returns a series that it had, Prometheus marks it stale, so queries stop showing it. Otherwise a query looks back 5 minutes by default. [[p-basics]]" },
@@ -335,7 +336,7 @@
     { id: "sre-fleet", group: "rounds-sre", imp: "less", title: "Roll a change across a fleet: the kernel upgrade",
       why: "One report (a Meta E5 production engineer loop, 2025). The same ideas answer every question about releasing safely, so it is worth one practice run.",
       terms: ["canary-deployment", "rolling-deployment", "health-check"],
-      what: "One Meta design task was a pipeline that upgrades the kernel on thousands of machines in several data centers. [[r-meta-e5]] A new kernel needs a reboot, so the design is about doing a little at a time, watching, and stopping by itself. AWS describes the same for its own releases: waves that start with one box, one zone at a time in the first wave, bake time between waves, an automatic rollback on an alarm, and never several regions at once. [[a-handsoff]]",
+      what: "One Meta design task was a pipeline that upgrades the kernel on thousands of machines in several data centers. [[r-meta-e5]] A new kernel needs a reboot, so the design is about doing a little at a time, watching, and stopping by itself. AWS describes the same for its own releases: waves that start with one box, one zone at a time in the first wave, bake time between waves, an automatic rollback on an alarm, and later waves that cover several regions at once but still only one zone in each region at a time. [[a-handsoff]]",
       table: { head: ["Stage", "What happens", "It moves on when"], rows: [
         ["Test machines", "Boot the new kernel, run the hardware and load tests", "All pass"],
         ["One machine of each kind (canary)", "Drain it, upgrade, reboot, put it back. Compare it with machines that weren't changed [[w-canary]]", "Its errors and latency match the others for a set time"],

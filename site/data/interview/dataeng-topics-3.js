@@ -234,9 +234,10 @@
         { q: "Lag keeps growing. What do you do?", a: "Check whether one partition lags or all of them. One partition points to a busy key or a stuck consumer. All of them means the consumers are too slow: add consumers, up to the partition count, or make each write faster, for example by batching." },
         { q: "How many partitions?", a: "Enough for the most consumers you will need at peak, with room to grow. Adding partitions later changes where keys go, so messages with the same key may land in a new partition, which matters when order per key matters. [[kafka_ops]]" },
         { q: "Count ride requests in each 15 minute window.", a: "Group by a 15 minute tumbling window on the event time, with a watermark that says how late events may be. The topic Trending top N by time window has the code." },
-        { q: "What does the replication factor do?", a: "It keeps copies of each partition on several brokers, commonly 3, so a broker can fail without losing data. [[kafka_intro]]" }
+        { q: "What does the replication factor do?", a: "It keeps copies of each partition on several brokers, commonly 3, so a broker can fail without losing data. [[kafka_intro]]" },
+        { q: "What changed in Kafka 4?", a: "Kafka 4.0, in March 2025, runs without ZooKeeper: KRaft mode, where Kafka keeps its own cluster metadata, is the only mode. It also made the new consumer group protocol generally available, which moves rebalancing onto the brokers; a consumer opts in with `group.protocol=consumer`, because the default is still `classic`. Since 4.2, share groups, also called queues, are production ready: several consumers can take records from the same partition and acknowledge each record on its own, so the partition count no longer caps the consumers. Use them for jobs where each record stands alone, not where order per key matters. [[kafka_40]] [[kafka_42]] [[kafka_cons]] [[kafka_design]]" }
       ],
-      s: "kafka_intro kafka_design kafka_cons kafka_mon kafka_topic kafka_ops sr_evo b_aced_meta2 b_dd_uber b_gd_appfolio b_gd_google",
+      s: "kafka_intro kafka_design kafka_cons kafka_mon kafka_topic kafka_ops kafka_40 kafka_42 sr_evo b_aced_meta2 b_dd_uber b_gd_appfolio b_gd_google",
       terms: ["kafka-partition", "kafka-consumer-group", "kafka-consumer-lag", "kafka-offset-commit", "exactly-once-semantics", "idempotent-producer"] },
 
     { id: "lakehouse", group: "tools", imp: "more", title: "Lakehouse, warehouse and the medallion layers",

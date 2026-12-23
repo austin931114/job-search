@@ -793,7 +793,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Who gets these questions",
         "tier": "more",
-        "p": "Eleven dated reports from candidates and recruiter guides for project controls, cost and data center construction roles ask how you forecast, bill and close the month. The earned value formulas and the reserve terms are in Budget, earned value and KPIs, and the cost report columns in Change orders and cost reports. This section is the method that uses them. More important for project controls, cost engineer and cost manager jobs; Less important for program manager jobs."
+        "p": "Eleven reports from candidates and recruiter guides, five of them dated (2024 to 2026), for project controls, cost and data center construction roles ask how you forecast, bill and close the month. The earned value formulas and the reserve terms are in Budget, earned value and KPIs, and the cost report columns in Change orders and cost reports. This section is the method that uses them. More important for project controls, cost engineer and cost manager jobs; Less important for program manager jobs."
       },
       {
         "h": "Budget or forecast",
@@ -842,7 +842,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "code": "Budget side\n  Original budget, without contingency       $9,500,000\n  Approved changes                            +$400,000\n  Revised budget                             $9,900,000\n  Pending changes, likely to be approved      +$250,000\n  Projected budget                          $10,150,000\n  Contingency left                             $300,000\n\nCost side\n  Actual cost to date                        $7,000,000\n  Open commitments (signed, not yet billed)  $1,600,000\n  Uncommitted work, priced today             $1,100,000\n  Escalation on uncommitted work, 4%            $44,000\n  Pending change work                          $250,000\n  EAC before risk                            $9,994,000\n\nRisk left (expected cost)\n  Retests and rework in commissioning          $180,000\n  Late switchgear: 50% x 4 weeks x $30,000      $60,000\n  Risk left                                    $240,000\n\nEAC with risk: 9,994,000 + 240,000           = $10,234,000\nVariance: 10,150,000 - 10,234,000            = -$84,000\nContingency after the overrun: 300,000 - 84,000 = $216,000"
       },
       {
-        "p": "Read it in this order. The budget side says what you may spend: the original budget, the approved changes, and the pending changes shown apart. The cost side says what it will cost: what is spent, what is signed, and what is not yet bought, priced today plus escalation because it will be bought later, plus the change work. Then add the risk left as an expected cost, not a worst case. The retest line is a 30 percent chance that the integrated test fails and needs a $400,000 retest (0.30 x 400,000 = $120,000), plus $60,000 of rework already found. The $30,000 a week is the time-related cost in Time-related costs of a delay. If the risk left were larger than the contingency left, you would report the gap and the options."
+        "p": "Read it in this order. The budget side says what you may spend: the original budget, the approved changes, and the pending changes shown apart. The cost side says what it will cost: what is spent, what is signed, and what is not yet bought, priced today plus escalation because it will be bought later, plus the change work. Then add the risk left as an expected cost, not a worst case. The retest line is a 30 percent chance that the integrated test fails and needs a $400,000 retest (0.30 x 400,000 = $120,000), plus $60,000 of rework already found. The $30,000 a week is the time-related cost in Time-related costs of a delay. If the overrun were larger than the contingency left, you would report the gap and the options."
       },
       {
         "h": "Which EAC method, and why",
@@ -881,7 +881,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "ul": [
           "**Cost to cost** measures progress as cost to date over estimated total cost. US tax law uses the same comparison for long-term contracts.",
-          "**Overbilling** means the owner has paid ahead of the work. The cash is in the bank, but it is owed as work. It is common, and it should match work coming soon.",
+          "**Overbilling** means billing ahead of the work, so the owner finances the job. It is common, but the cash is owed as work, so it should still be in the bank, not spent on another job.",
           "**Underbilling** means work is done but not billed. It is less common and a warning: billing is behind, or a cost overrun is not yet in the estimate.",
           "**Fade** is a falling expected profit; **gain** is the reverse. Review both every month on the work-in-progress (WIP) schedule.",
           "The plain definitions are in Change orders and cost reports, under Cash flow, billing and retainage."
@@ -1653,7 +1653,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "order": 20,
     "from": "research_notes/Program and supply question bank/coverage-pm-controls.md#G10",
-    "sub": "For TPM program sense rounds: turn a one-line brief into goals, workstreams, phases, metrics and risks, keep the roadmap when goals change, and take hardware from concept to production.",
+    "sub": "For TPM program sense rounds: turn a one-line brief into goals, workstreams, phases, metrics and risks, keep the roadmap when goals change, redo a business case aloud, and take hardware from concept to production.",
     "summary": [
       "A program sense round gives a vague brief, such as repairing a city's roads, and watches how you give it shape.",
       "Clarify the goal and how it is measured, then the workstreams, phases, metrics, risks and who decides.",

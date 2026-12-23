@@ -945,7 +945,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Row-level security limits which rows each person sees. Dynamic RLS uses one role whose rule compares a column with the signed-in user, such as `[Email] = USERPRINCIPALNAME()`. Microsoft calls it the most common approach, because one role filters each user differently through a mapping table. People are added to roles in the service, and Microsoft recommends security groups, so a new manager joins through the group. Test it with Test as role, and remember that RLS limits only Viewers; Admins, Members and Contributors see all rows.",
     "w": [
       "",
-      "That is the fixed-rule kind of RLS, one role per region. It works, but every change needs a model edit, and the dynamic role already covers Cara once the row exists.",
+      "That is static RLS, one role per region. It works, but every change needs a model edit, and the dynamic role already covers Cara once the row exists.",
       "A workspace Member is not limited by RLS, so Cara would see every region.",
       "USERPRINCIPALNAME() returns only the sign-in name. The mapping table is what ties that name to a region."
     ],
@@ -971,7 +971,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "4,000 store managers must each see only their own store's data. Which row-level security design does Microsoft's guidance favor?",
     "o": [
       "One dynamic role, a mapping table of email to store, the filter on the Store dimension table, and a security group as the role's member",
-      "4,000 roles with fixed rules, one per store",
+      "4,000 static roles, one per store",
       "One role with a LOOKUPVALUE rule on the Sales fact table",
       "Give each manager the Contributor role on the workspace"
     ],
@@ -1006,7 +1006,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Direct Lake on SQL semantic model reads a Fabric lakehouse. Most visuals are fast, but visuals on one table are slow, and that table is a SQL view. Why?",
     "o": [
-      "Direct Lake on SQL falls back to DirectQuery for a SQL view, so those visuals send each query to the lakehouse's SQL engine",
+      "Direct Lake on SQL falls back to DirectQuery for a SQL view, so those visuals send each query to the lakehouse's SQL analytics endpoint",
       "Direct Lake copies the view's data in full at every refresh",
       "Direct Lake always runs as DirectQuery",
       "The model needs an on-premises data gateway"
@@ -1042,7 +1042,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A sales model uses incremental refresh: keep 5 years, refresh the last 10 days. A correction arrives for a month 8 months ago. The nightly refresh runs, but that month still shows the old numbers. What do you do?",
     "o": [
-      "Refresh only that month's partition, through XMLA in SSMS or Tabular Editor, or with the enhanced refresh REST API",
+      "Refresh only that month's partition, over the XMLA endpoint in SSMS or Tabular Editor, or with the enhanced refresh REST API",
       "Republish the .pbix file from Power BI Desktop",
       "Wait for the next nightly refresh",
       "Change the policy to refresh all 5 years every night"
@@ -1050,7 +1050,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Incremental refresh splits a table into partitions by date. The first refresh in the service creates them, and each scheduled refresh reloads only the recent ones. On a Fabric or Premium capacity, Premium Per User or Embedded, you can refresh one older partition: in SSMS or Tabular Editor, which connect to the model through XMLA, or with the enhanced refresh REST API, naming the table and the partition. The policy filters on two date/time parameters, RangeStart and RangeEnd. That filter should fold, meaning Power Query turns it into a query the source runs; if it does not, the refresh may read every row.",
+    "e": "Incremental refresh splits a table into partitions by date. The first refresh in the service creates them, and each scheduled refresh reloads only the recent ones. On a Fabric or Premium capacity, Premium Per User or Embedded, you can refresh one older partition: in SSMS or Tabular Editor over the XMLA endpoint, or with the enhanced refresh REST API, naming the table and the partition. The policy filters on two date/time parameters, RangeStart and RangeEnd. That filter should fold, meaning Power Query turns it into a query the source runs; if it does not, the refresh may read every row.",
     "w": [
       "",
       "After the first refresh in the service, republishing from Desktop removes the partitions and the data in them.",

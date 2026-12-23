@@ -108,7 +108,7 @@ Line numbers are as of 2026-12-23, about 12:30. Another session is editing the A
 |---|---|---|---|
 | OpenAI shut down its Evals API and dashboard and names Promptfoo as the replacement. OpenAI had agreed to buy Promptfoo. | Purchase announced 2026-03-09; shutdown 2026-11-30 | https://openai.com/index/openai-to-acquire-promptfoo/ and https://developers.openai.com/api/docs/deprecations (fetched) | More important |
 | ClickHouse bought Langfuse, the open-source tool for tracing and evaluating LLM apps. | 2026-01-16 | https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability and https://langfuse.com/blog/joining-clickhouse (fetched) | Less important |
-| The clouds now offer managed graders: AWS AgentCore Evaluations, and Microsoft Foundry evaluators, which score 1 to 5 and pass at 3 by default. | AgentCore preview: 2025-12-02 | https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-bedrock-agentcore-policy-evaluations-preview; https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators | Less important |
+| The clouds now offer managed graders: AWS AgentCore Evaluations, and Microsoft Foundry evaluators, which score 1 to 5 and pass at 3 by default. (Checked 2026-12-23: that scale is for the AI-judged quality evaluators such as groundedness and relevance; Groundedness Pro returns true or false, and Document Retrieval returns ranking metrics.) | AgentCore preview: 2025-12-02; GA March 2026 (AgentCore document history) | https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-bedrock-agentcore-policy-evaluations-preview; https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators | Less important |
 | SWE-bench Verified is no longer OpenAI's headline coding benchmark. | 2026-02-23 | https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/ (fetched) | Less important |
 | Ragas, DeepEval, Braintrust, Arize Phoenix and LangSmith versions, and the status of MMLU, GPQA and Humanity's Last Exam: not checked (see Gaps). | | | |
 
@@ -256,7 +256,7 @@ Need a date or a note, Google:
   - Microsoft Agent Framework 1.0 (2026-04-03), which replaces Semantic Kernel and AutoGen.
   - The Claude Agent SDK, the renamed Claude Code SDK.
   - On AWS, Strands Agents with Bedrock AgentCore.
-- Less important: A2A, the protocol for agents to talk to each other, reached version 1.0 in early 2026.
+- Less important: A2A, the protocol for agents to talk to each other, reached version 1.0 in March 2026 (release v1.0.0 on GitHub, 2026-03-12).
 - Less important: Claude's agent tools:
   - Agent Skills (October 2025).
   - Memory and context editing (September 2025).
@@ -266,7 +266,7 @@ Need a date or a note, Google:
 ### Does the AI work? Test sets and graders (`aieval`)
 
 - More important: OpenAI shut down its Evals API and dashboard on 2026-11-30 and points users to Promptfoo, which it agreed to buy in March 2026. If an interviewer asks how you would run evals on OpenAI, name an outside tool, not the old Evals API.
-- More important: The clouds now sell managed graders: AgentCore Evaluations on AWS (preview December 2025), and Foundry evaluators on Azure (scores 1 to 5, pass at 3).
+- More important: The clouds now sell managed graders: AgentCore Evaluations on AWS (preview December 2025, GA March 2026), and Foundry evaluators on Azure (the AI-judged ones score 1 to 5, pass at 3).
 - Less important: ClickHouse bought Langfuse in January 2026. I did not check LangSmith, Arize Phoenix, Braintrust, Ragas or DeepEval this time.
 - Less important: OpenAI stopped reporting SWE-bench Verified in February 2026 because of flawed tasks. Don't quote it as the headline coding score.
 
@@ -362,7 +362,7 @@ Results:
   - The date of the Claude Agent SDK rename.
 - Conflicts between sources:
   - Bedrock endpoints: AWS recommends bedrock-runtime for most new apps, while Anthropic files its bedrock-runtime page under a "legacy" URL and calls the bedrock-mantle page "Claude in Amazon Bedrock". AWS's own page says existing bedrock-mantle apps are fully supported.
-  - Amazon's re:Invent 2026 page says "GPT-6 Cyber" on Bedrock, while OpenAI's Bedrock guide lists "GPT-6.2 Cyber".
+  - Amazon's re:Invent 2026 page says "GPT-6 Cyber" on Bedrock, while OpenAI's Bedrock guide lists "GPT-6.2 Cyber". Checked 2026-12-23: OpenAI's models page lists both GPT-6.2 Cyber and GPT-6 Cyber, so both names exist.
   - Microsoft sources differ on whether Semantic Kernel is in maintenance mode.
   - Google's Agent Platform post gives no old-to-new name mapping.
 - Site items I did not check:

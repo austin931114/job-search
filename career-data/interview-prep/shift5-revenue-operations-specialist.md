@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 5 rounds. A marketing hire had an offer about a week after a 15-minute screen (interviewed 2020-11), a field engineer took 4 weeks (2024-06), and a software engineer 2 months with gaps of 1 to 2 weeks (2025-02-14); Glassdoor's average over its 10 reports is 21 days. Shift5 publishes no steps (as of 2026-12-23; [4] [15]) [candidate reports only]. Tests, level and hours: see the flags in the 15-minute version.
+Typical: 3 to 5 rounds. A marketing hire had an offer about a week after a 15-minute screen (interviewed 2020-11), a field engineer took 4 weeks (2024-06), and a software engineer 2 months with gaps of 1 to 2 weeks (2025-02-14); Glassdoor's average is 21 days. Shift5 publishes no steps (as of 2026-12-23; [4] [15]) [candidate reports only]. Tests, level and hours: see the 15-minute version flags.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|

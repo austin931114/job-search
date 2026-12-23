@@ -43,7 +43,7 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 - What a strong answer shows:
   - A 60-second story: client-facing solution engineering, support automation, Python, SQL and APIs.
   - One sentence on what you have already learned (SIM profiles, the APN, Conductor).
-  - Pay: the posted range is $100,000 to $120,000 plus RSUs (as of 2026-12-11; [1]); the form did not ask for salary (report 163). If asked, give a number inside the range.
+  - Pay: the posted range is $100,000 to $120,000 plus RSUs, for a job listed in the United States at a remote-first company (as of 2026-12-11; [1]); the form did not ask for salary (report 163). If asked, give a number inside the range.
 
 ### Take-Home Technical Assessment (More important)
 - Format: 45 to 60 minutes; the posting gives no platform, number or kind of tasks (as of 2026-12-11; [1]). The only Hologram take-home a candidate has described was in a 2022 data engineering loop, and the candidate found the task unclear ([20]) [candidate reports only, 1 of 2]. No reports either way for this title.

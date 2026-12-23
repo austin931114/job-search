@@ -284,7 +284,7 @@
       ] },
       breaks: [
         "**The image doesn't pull on AKS.** The kubelet identity has no pull role on that registry, for example after a new registry or a new cluster. `az aks check-acr` tests it from the cluster. [[az-acr]]",
-        "**A cluster on an old version.** AKS supports three minor versions, about 12 months each. From June 1, 2027 (planned as of December 2026), it upgrades a cluster that stays on an unsupported version by itself, without waiting for your maintenance window. [[az-aksver]]",
+        "**A cluster on an old version.** AKS supports three minor versions, about 12 months each. From June 1, 2027 (planned as of December 2026), it upgrades a cluster by itself once the cluster has stayed on an unsupported version past a 60-day grace period. That upgrade doesn't wait for your maintenance window, and it can override a Pod Disruption Budget (the limit on how many Pods may be down at once) that blocks a node drain. Azure Linux 2.0 node images were removed on October 31, 2026, so node pools still on them can't scale. [[az-aksver]]",
         "**Ingress NGINX on AKS.** Microsoft's managed NGINX in the application routing add-on got only critical security patches, and only through November 2026. Plan the move to the Gateway API or another controller. [[az-nginx k-ingretire]]",
         "**A Pod loses its Azure access after a restart.** Without the `azure.workload.identity/use` label, Workload ID doesn't set the Pod up. [[az-wid]]"
       ],

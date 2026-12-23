@@ -8,19 +8,22 @@
 **Sources:** 12 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 11 employer pages, 4 news and other (12 candidate reports in all, 5 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: NiCE publishes no hiring steps; the 12 reports (read as search summaries) are for other NiCE and Cognigy roles, none for this title; no Mandarin post was found.
+**Process in one line:** no published steps; NiCE and Cognigy reports for other roles show 3 to 4 steps: a recruiter screen, a call of about 30 minutes with a manager or VP, sometimes a test or a take-home task, then a panel (candidate reports only; time to offer not reported for this title).
+**Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Biggest risk:** no contact center (CCaaS, ACD or IVR) work and no conversation designer title, for a posting that asks for 3+ years of conversational or UX design.
 
 ## The 15-minute version (More important)
 
-- No published steps. Reports for NiCE and Cognigy roles show a recruiter screen, a call of about 30 minutes with a manager or VP, sometimes a test (aptitude or numeracy in older engineering reports) or a take-home task (Cognigy), then a panel; NiCE averages about 20 days to hire on Glassdoor ([16] [17] [18]) [candidate reports only].
-- What decides it: can you design, build and test an AI agent conversation for a customer (intents and journeys, a persona, prompts, testing, voice and chat, handover to a person), and can you lead a design workshop (as of 2026-12-21; [1]).
+- No published steps. Reports for NiCE and Cognigy roles show a recruiter screen, a call of about 30 minutes with a manager or VP, sometimes a test (aptitude or numeracy in older engineering reports) or a take-home task (Cognigy), then a panel (2017 to 2026; [16] [17] [18]); Glassdoor's averages are 12 days to hire across NiCE and 6 days across 39 software engineer interviews (date not shown; read 2026-12-23 as a search summary) [candidate reports only].
+- What decides it: can you design, build and test an AI agent conversation for a customer (intents and journeys, a persona, prompts, testing, multimodal experiences), and can you lead a design workshop (as of 2026-12-21; [1]). Voice flows and the handover to a person are likely parts of that work [inferred from JD].
 - The one case to practice: in 20 minutes, design a virtual agent for one use case (for example, a customer who wants to change a delivery date): intents, the happy path, two failure paths, the handover to a human agent, and how you would test it. Then present it as you would in a customer workshop [inferred from JD].
 - Biggest gap: no CCaaS, ACD or IVR work and no conversation designer title (report 065). Honest answer: you have built LLM agents with a person in the loop and measured them, and you have learned how Cognigy builds agents and the contact center words (see Gaps).
-- For "why NiCE": AI annual recurring revenue grew 46% to $392 million, and NiCE names Cognigy its main AI growth driver (as of 2026-11-04; [9]).
-- If pay comes up: give the same number you gave on the form (see the tracker note).
+- For "why NiCE": AI annual recurring revenue grew 46% to $392 million (as of 2026-11-04; [9]), and on the results call the CEO called Cognigy "the key growth driver" within AI (as of 2026-11-04; [19]).
+- If pay comes up: give the same number you gave on the form (see the tracker note). The posted range is $102,080 to $125,280 a year, and the role may also be eligible for an annual bonus (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 steps in NiCE and Cognigy reports, about 20 days to hire across NiCE on Glassdoor ([16] [17] [18]) [candidate reports only]. Dataford gives 5 rounds over about 4 to 6 weeks for a NiCE AI Engineer ([15]; a prep site, not checked against reports).
+Typical: 3 to 4 steps in NiCE and Cognigy reports (2017 to 2026; [16] [17] [18]); Glassdoor's averages are 12 days to hire across NiCE and 6 days across 39 software engineer interviews (date not shown; read 2026-12-23 as a search summary) [candidate reports only]. Dataford gives 5 rounds over about 4 to 6 weeks for a NiCE AI Engineer ([15]; a prep site, not checked against reports).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -60,7 +63,7 @@ Typical: 3 to 4 steps in NiCE and Cognigy reports, about 20 days to hire across 
 
 ## Values and the behavioral round (More important)
 
-- NiCE's Winning@NiCE competencies describe how to win at NiCE; one is Execute with Excellence, which means keeping the customer's view in everything you do (as of 2026-12-23; [4]). Leader competencies include Own Your Strategy, Make Quick Data-Driven Decisions and Build a Winning Team ([5]). The full list could not be read.
+- NiCE's Winning@NiCE competencies describe how to win at NiCE. Three could be read: Execute with Excellence (anticipate, adjust quickly, embrace change and stay resilient), Partner for Success (engage stakeholders and work together for NiCE and its customers) and Earn Our Customers' Admiration (keep the customer's view in everything you do) (as of 2026-12-23; [4]). Leader competencies include Own Your Strategy, Make Quick Data-Driven Decisions and Build a Winning Team ([5]). The full list could not be read.
 - The posting's tone: "We challenge our limits", play to win, the highest standards (as of 2026-12-21; [1]). The careers page describes a culture of respect and teamwork (as of 2026-12-23; [6]).
 - Style: no source describes the behavioral format; prepare STAR stories [inferred from JD].
 - Stories to have ready (headings from story-bank.md):
@@ -75,7 +78,7 @@ Typical: 3 to 4 steps in NiCE and Cognigy reports, about 20 days to hire across 
 - (More important) The team: Professional Services, which builds AI agents, virtual assistants and journeys with customers and partners, runs workshops and partner enablement, and supports onboarding and delivery (as of 2026-12-21; [1]). A similar NiCE posting calls the work customer-facing and billable ([2]).
 - (More important) Cognigy: NiCE agreed to buy it on 2025-07-28 for about $955 million ([12]) and closed on 2025-09-08; it runs inside CXone Mpower or on its own ([8]), and connects to Amazon Connect, Avaya and Genesys contact centers (as of 2026-12-23; [3]).
 - Results: Q3 2026 revenue $790.7 million, up 8.0%; cloud revenue $622.7 million; AI ARR $392 million, up 46%; 2026 revenue guidance $3.17 billion to $3.19 billion (as of 2026-11-04; [9]).
-- Job cuts: about 500 jobs, about 5% of the workforce, with restructuring charges of about $15 million to $20 million, mainly in Q4 2026; NiCE linked them to AI productivity, slower-growing businesses and fewer management layers (as of 2026-11; [9] [14]).
+- Job cuts: about 500 jobs, about 5% of the workforce, with restructuring charges of about $15 million to $20 million, mainly in Q4 2026; NiCE linked them to wider use of AI, fewer management layers and simpler decisions (as of 2026-11-04; [9]), and on the call to "slower growing areas", with cuts mainly in product development, go-to-market, customer support and services (as of 2026-11-04; [19]); the figure of about 500 jobs is from [14].
 - Launches: Nexus, March 2026: wider MCP support, and automation discovery that proposes AI agents from engagement data ([10]); NiCE World, June 2026: an AI-native CX platform with Cognigy's agentic AI at its core ([11]); next-generation Cognigy, November 2026 ([13]).
 - Leadership and standing: CEO Scott Russell (as of 2026-11; [14]); a Gartner Magic Quadrant leader for CCaaS in 2026, the 11th year in a row (as of 2026-12-23; [3]).
 

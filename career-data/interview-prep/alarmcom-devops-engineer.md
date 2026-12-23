@@ -58,6 +58,7 @@ Corrected on 2026-12-23 (review): row 1 no longer says a May 2024 phone screen h
 ### Hiring manager screen (More important)
 - What they probe [inferred from JD]: a pipeline you built end to end; a production problem you drove to resolution with limited direction; clear writing and talking with engineers outside the DevOps organization (the last two are named in the posting; [1]).
 - Reported across engineering roles: describe a recent project ([13]) [candidate reports only].
+- Added 2026-12-23 (review) [candidate reports only, roles and dates not shown]: one process began with a phone call with the hiring manager, then an interview with the function's director; another had a manager interview before a 3-hour virtual panel with the team and a director ([25]).
 - Follow-up depth: not reported.
 - A strong answer shows: the CI/CD best practices you set and the pull requests you reviewed for the Aden/Hive open-source project, and the Crossplane XRD APIs that gave developer teams self-service infrastructure ([17]).
 

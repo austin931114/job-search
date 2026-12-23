@@ -902,7 +902,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": ["The default on Windows servers is RemoteSigned, so a downloaded script needs a signature or Unblock-File, and the policy is not a security boundary", "The default is Unrestricted, so the script must be damaged", "The policy is a security boundary that stops attackers", "Only a domain admin can run scripts on a server"],
   "a": [0],
   "e": "RemoteSigned runs local scripts but asks for a signature on scripts marked as downloaded. `Unblock-File` clears the mark on a script you trust. Microsoft says the policy is not a security boundary: it helps users keep basic rules, and it can be bypassed easily.",
-  "w": ["", "On Windows the default is Restricted on clients and RemoteSigned on servers.", "Microsoft says plainly that it is not one.", "Any user may run scripts that the policy allows."],
+  "w": ["", "Unrestricted is the default only on Linux and macOS. On Windows servers the default is RemoteSigned.", "Microsoft says plainly that it is not one.", "Any user may run scripts that the policy allows."],
   "s": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies",
   "from": ["infra-bank-2026-12-23:os-33"]
  },

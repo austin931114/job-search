@@ -720,16 +720,16 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Ingress NGINX was retired in March 2026; new work goes to the Gateway API.",
       "Since 1.35 the kubelet refuses cgroup v1 nodes by default, and 1.35 is the last version for containerd 1.x.",
-      "Helm 3 gets security fixes only until February 10, 2027."
+      "Helm 3 is planned to get security fixes only until February 10, 2027."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "Version 1.38 (December 2026) is the newest, and 1.35 reaches end of life on February 28, 2027 (as of December 2026); \"Drains, upgrades and disruption budgets\" explains the support window.",
+          "Version 1.38 (December 2026) is the newest, and 1.35 is scheduled to reach end of life on February 28, 2027 (as of December 2026); \"Drains, upgrades and disruption budgets\" explains the support window.",
           "The retirement of Ingress NGINX (March 2026) is in \"Ingress and Gateway: traffic from outside\"; its replacement is the Gateway API (GatewayClass, Gateway and HTTPRoute), whose v1.7 came out in October 2026.",
           "Since 1.35 (December 2025) the kubelet by default refuses to start on a node with cgroup v1, the old way Linux limits a group of processes, and 1.35 is the last version that supports containerd 1.x. So an old node image can fail to join after an upgrade.",
-          "Helm 4 (November 2025) renamed flags, as \"Helm: charts, values and a failed release\" shows, and Helm 3 gets only security fixes until February 10, 2027."
+          "Helm 4 (November 2025) renamed flags, as \"Helm: charts, values and a failed release\" shows, and Helm 3 gets only security fixes, planned to end on February 10, 2027 (as of December 2026; the date has moved once)."
         ],
         "tier": "more"
       },
@@ -1082,22 +1082,22 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "Since October 2025, Azure CLI, PowerShell, infrastructure-as-code (IaC) tools and the REST API need MFA to create, change or delete.",
-      "From June 1, 2027, AKS upgrades clusters left on an unsupported version."
+      "From June 1, 2027 (planned), AKS upgrades clusters left on an unsupported version by itself."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "Mandatory MFA reached Azure CLI, Azure PowerShell, IaC tools and the REST API for create, update and delete from October 1, 2025; reads don't need it. Managed identities and service principals are exempt, so a script that signs in as a user must move to a workload identity.",
+          "Mandatory MFA reached Azure CLI, Azure PowerShell, IaC tools and the REST API for create, update and delete from October 1, 2025; reads don't need it. Managed identities and service principals are exempt, so a script that signs in as a user must move to a workload identity. A tenant could postpone this phase only until July 1, 2026, and Azure Government and the other sovereign clouds aren't covered (as of December 2026).",
           "The new names, Microsoft Foundry for Azure AI Foundry and Foundry Tools for Azure AI Services, are listed in \"LLM applications: RAG, agents, and evaluation\".",
-          "AKS supports three minor versions, and from June 1, 2027 it upgrades clusters left on an unsupported version after a 60-day grace period, even outside the maintenance window. Azure Linux 2.0 node images were removed on October 31, 2026."
+          "AKS's upgrades of clusters left on an unsupported version (planned from June 1, 2027) and the removal of Azure Linux 2.0 node images (October 31, 2026) are explained in \"Azure for a DevOps or platform job: AKS, Pipelines and Bicep\"."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
-          "AI-102, AZ-204, AZ-500 and DP-100 retired in 2026, and AZ-400 (DevOps Engineer Expert) retires on February 1, 2027; AZ-900, AZ-104 and AZ-305 continue (as of December 2026)."
+          "AI-102, AZ-204, AZ-500 and DP-100 retired in 2026, and AZ-400 (DevOps Engineer Expert) is scheduled to retire on February 1, 2027; AZ-900, AZ-104 and AZ-305 continue (as of December 2026)."
         ],
         "tier": "less"
       }
@@ -1874,16 +1874,20 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A sales tool's sign-in to Salesforce stopped working for new users in September 2025. What changed?",
-        "a": "Users can't use a connected app that the org has not installed, unless they hold special permissions. An admin installs the app and sets who may use it."
+        "a": "Users can't use a connected app that the org has not installed, unless they had already authorized it or hold a permission such as Approve Uninstalled Connected Apps. An admin installs the app and sets who may use it."
       }
     ],
     "sources": [
       { "title": "Salesforce: Agentforce 360", "url": "https://www.salesforce.com/news/press-releases/2025/10/13/agentic-enterprise-announcement/", "why": "Agentforce 360 and Data 360." },
+      { "title": "Salesforce: Data 360", "url": "https://www.salesforce.com/data/", "why": "Data 360, formerly Data Cloud." },
+      { "title": "Salesforce Help: Salesforce Forecasting", "url": "https://help.salesforce.com/s/articleView?id=sales.forecasts3_intro.htm&type=5", "why": "Its note dates the Data 360 rename to October 14, 2025." },
       { "title": "Agentforce pricing", "url": "https://www.salesforce.com/agentforce/pricing/", "why": "Per conversation, Flex Credits and per user." },
       { "title": "Salesforce: new editions for 2026", "url": "https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/", "why": "Core, Advanced and Max." },
       { "title": "Salesforce Admins: connected app usage restrictions", "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions", "why": "The change from September 2025." },
-      { "title": "HubSpot Credits and billing", "url": "https://knowledge.hubspot.com/account-management/understand-hubspot-credits-and-billing", "why": "How credits work." },
-      { "title": "HubSpot Fall 2025 Spotlight", "url": "https://www.hubspot.com/company-news/fall-2025-spotlight", "why": "Data Hub." }
+      { "title": "HubSpot Credits and billing", "url": "https://knowledge.hubspot.com/account-management/understand-hubspot-credits-and-billing", "why": "How credits work, and that unused credits expire each month." },
+      { "title": "HubSpot: credits for Breeze Customer Agent", "url": "https://ir.hubspot.com/news-releases/news-release-details/hubspot-credits", "why": "Credits for Customer Agent from June 2, 2025." },
+      { "title": "HubSpot Fall 2025 Spotlight", "url": "https://www.hubspot.com/company-news/fall-2025-spotlight", "why": "Data Hub." },
+      { "title": "Salesforce completes acquisition of Informatica", "url": "https://www.salesforce.com/news/press-releases/2025/11/18/salesforce-completes-acquisition-of-informatica/", "why": "Completed on November 18, 2025." }
     ]
   },
   {
@@ -1893,11 +1897,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "topics": ["cost"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Procore's AI has a name, and the permissions page was redesigned.",
+    "sub": "More tools have granular permissions, a redesigned permissions page is in beta, and Procore's AI has a name.",
     "when": "About 3 minutes",
     "summary": [
-      "Procore Helix is Procore's AI, with Procore Assist and Agent Builder.",
-      "A redesigned Permissions page arrived on October 13, 2026."
+      "More tools got granular permissions in 2026, and a redesigned Permissions page has been an opt-in beta since October 13, 2026.",
+      "Procore Helix is Procore's AI, with Procore Assist and Agent Builder."
     ],
     "blocks": [
       {
