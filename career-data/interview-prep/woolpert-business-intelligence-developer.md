@@ -38,7 +38,7 @@ Interns reported a drug test and a background check, from a sample of three inte
 ## What each round tests, and how to prepare (More important)
 
 ### HR or recruiter screen (More important)
-- Reported: a high-level talk with HR first (January 2026, an environmental health and safety role); another candidate was asked whether the job is a stepping stone; follow-ups: not reported (as of 2026-12-23; [8]) [candidate reports only].
+- Reported: a high-level talk with HR first (January 2026, an environmental health and safety role); another candidate was asked whether the job is a stepping stone; follow-ups: not reported (as of 2026-01, the stepping-stone report undated; [8]) [candidate reports only].
 - Likely [inferred from JD]: remote work, pay, start date, and your Power BI experience.
 - Your angle: if pay comes up, give a number inside the posted range of $75,400 to $94,300 (as of 2026-12-23; [1]) that matches the salary you gave on the form (check the tracker note, [16]); see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay). Answer the stepping-stone question with what you want to build over a few years: Snowflake and Power BI reporting that Finance and operations trust.
 

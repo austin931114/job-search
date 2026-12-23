@@ -23,14 +23,14 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not reported for engineering roles. A Glassdoor overview described as dated shows about 42% of candidates rating the interview positive and difficulty 3 of 5; unverified, seen in a search snippet ([9]). A first search saw only the titles of reports for an Account Supervisor, a Senior SEO Strategist and a Data Analyst (interviews in February 2025 and October 2023) ([9]). A second search (2026-12-23) saw a little more: a Data Analyst in Minneapolis applied online, rated the interview difficult and got no offer (January 2025 in this search, February 2025 in the first, so both dates are given); a February 2025 candidate, role not shown, came through a recruiter and met four people in about 3 weeks, with no offer; and a Senior Data Analyst rated it average and accepted an offer (July 2022) [candidate reports only] ([11]). No questions were found. Time from application to offer: not reported; the one report that gives a length says about 3 weeks, and it ended with no offer (role not shown) [candidate reports only] ([11]).
+Typical: not reported for engineering roles. A Glassdoor overview described as dated shows about 42% of candidates rating the interview positive and difficulty 3 of 5; unverified, seen in a search snippet ([9]). A first search saw only the titles of reports for an Account Supervisor, a Senior SEO Strategist and a Data Analyst (interviews in February 2025 and October 2023) ([9]). A second search (2026-12-23) saw a little more: a Data Analyst in Minneapolis applied online, rated the interview difficult and got no offer (January 2025 in this search, February 2025 in the first, so both dates are given); a February 2025 candidate, role not shown, came through a recruiter and met four people in about 3 weeks, with no offer; and a Senior Data Analyst rated it average and accepted an offer (July 2022) [candidate reports only] ([11]). A third search (2026-12-23, in the review) added a January 2025 candidate who applied online (role not named in the summary, possibly the Data Analyst above): up to 5 rounds, the last with the CEO, and turned down before that round; that the February 2025 candidate was told they were the runner-up; and a positive report from a Senior SEO Strategist (May 2025) [candidate reports only] ([11] [15]). No questions were found. Time from application to offer: not reported; the one report that gives a length says about 3 weeks, and it ended with no offer (role not shown) [candidate reports only] ([11]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | not reported | not reported | not reported; likely why Bold Orange, travel to Minneapolis, pay [inferred from JD] | none found |
 | 2 | Technical interview | not reported | not reported; likely the practice lead or a senior engineer [inferred from JD] | Snowflake, dbt, SQL and one RAG build [inferred from JD] | [1] employer page |
 | 3 | Client-style round | not reported; the job asks for presentations and demos, so a short one is possible [inferred from JD] | not reported | Client communication [inferred from JD] | [1] employer page |
-| 4 | Culture conversation or final | not reported | not reported | Culture [inferred from JD] | [1] [3] employer pages |
+| 4 | Culture conversation or final | not reported | not reported for engineering; in one January 2025 report (role not named), the last of up to 5 rounds was with the CEO [candidate reports only] | Culture [inferred from JD] | [1] [3] employer pages; [15] candidate report |
 
 - Applications go through Lever ([2]). No AI help is allowed in any interview ([1]).
 
@@ -38,7 +38,7 @@ Typical: not reported for engineering roles. A Glassdoor overview described as d
 
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely why Bold Orange, travel and pay [inferred from JD]. Twin Cities hires work in the office 1 to 2 days a week, and remote hires travel to the Minneapolis office as requested; the posting says some travel is expected ([1]). How much: not public.
-- Follow-up depth: none found (no engineering report in two searches).
+- Follow-up depth: none found (no engineering report in three searches).
 - What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often remote staff are asked to come to the office. Ask for the steps.
 
 ### Snowflake, dbt and SQL (More important)
@@ -61,7 +61,7 @@ Typical: not reported for engineering roles. A Glassdoor overview described as d
   - Walk me through a RAG system you built. How did you chunk the text, and how did you know retrieval was good?
   - How would Cortex Search replace the vector store you used?
   - When would you call a Cortex AI function inside SQL instead of building a separate app?
-- Follow-up depth: none found (no engineering report in two searches).
+- Follow-up depth: none found (no engineering report in three searches).
 - What a strong answer shows:
   - Your builds: the crypto AI agent on real-time market data APIs with an MCP server and RAG, and the tool-calling LLM agent at Proptimal with human approval (cv.md; [10]).
   - Measured cost: prompt caching cut uncached prompt tokens 69% per agent turn (cv.md).
@@ -69,8 +69,8 @@ Typical: not reported for engineering roles. A Glassdoor overview described as d
 
 ### Client-style or final round (More important)
 - Tagged More important on 2026-12-23 (it was Less important): the round is not reported, but the posting names its topics (client presentations, demos, status, risks and recommendations) as core duties (no reports either way).
-- What it asks: not reported. The job makes you the day-to-day technical contact for client stakeholders (status, risks, recommendations), with presentations and demos, code and design review for junior engineers, pre-sales POCs and estimates on request, and reusable accelerators for the practice ([1]). A short presentation, demo or client scenario is possible [inferred from JD].
-- Follow-up depth: none found (no engineering report in two searches).
+- What it asks: not reported. The job makes you the day-to-day technical contact for client stakeholders (status, risks, recommendations), with presentations and demos, code and design review for junior engineers, pre-sales POCs and estimates on request, and reusable accelerators for the practice ([1]). A short presentation, demo or client scenario is possible [inferred from JD]. One January 2025 candidate (role not named) described up to 5 rounds with the CEO last [candidate reports only] ([15]); the founder and CEO is Margaret Murphy (as of 2025-08-26; [8]), so be ready for a final talk with her [inferred from [8] [15]].
+- Follow-up depth: none found (no engineering report in three searches).
 - What a strong answer shows: one client story with status, risk and recommendation, from freelance consulting for several clients since 2023 ([10]); requirements turned into specs as technical lead and product owner at Proptimal (cv.md; [10]).
 
 ## Values and the behavioral round (Less important)

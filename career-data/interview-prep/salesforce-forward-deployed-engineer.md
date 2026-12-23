@@ -155,3 +155,4 @@ Where the site differs: `rounds-fde` cites one report for Salesforce's timed cod
 34. Hybrid work guidelines, Salesforce, cited in report 017 and not re-read on 2026-12-23, https://www.salesforce.com/news/stories/hybrid-work-guidelines/ (employer page)
 35. Repository file: career-data/reports/017-salesforce-2026-12-16.md, evaluation report, 2026-12-16
 36. Repository file: career-data/data/applications.md, row 17, read 2026-12-23
+37. How we hire, Salesforce, Wayback Machine copies of 2026-08-19 (no on-site line) and 2026-09-07 (on-site line present), read 2026-12-23, https://web.archive.org/web/20260907005343/https://www.salesforce.com/company/careers/culture/how-we-hire/?bc=WA (other: web archive)
