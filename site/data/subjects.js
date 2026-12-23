@@ -301,6 +301,8 @@ window.SUBJECTS = [
       read: 'devops#cfn sup-dep-cfn', deeper: 'sup-chd-cfn sup-chd-cfn2', cases: 'devops#cs-two', topics: 'iac', find: 'CloudFormation|\\bstack|\\bCDK\\b|change set|ROLLBACK' },
     { id: 'monitoring', name: 'Monitoring, targets and alerts', can: 'Name four things to measure, set a target, and write an alert that is worth waking up for.',
       read: 'devops#signals devops#mlt devops#slo devops#alert devops#ddagent devops#newrelic devops#splunk chg-monitoring', deeper: 'dev-sre sol-obs', cases: 'devops#round-6 devops#cs-dash devops#cs-three support#s-agent', rest: 'sre obs' },
+    { id: 'otel', name: 'OpenTelemetry by hand, sampling and tools by name', can: 'Add spans to a Python service, keep the traces that matter with head or tail sampling, and query Datadog, Honeycomb and Dynatrace by name.',
+      read: 'ginf-otel', q: 'ginf-otel-01 ginf-otel-02 ginf-otel-03 ginf-otel-04 ginf-otel-05 ginf-otel-06', ex: 'ginf-otel-s1 ginf-otel-s2', term: 'span context-propagation semantic-conventions sample-rate dynamic-sampling refinery bubbleup datadog-facet dql', links: [['Monitoring, targets and alerts (signals, SLOs, burn rates, the Datadog Agent, the Collector)', 'subject.html?id=monitoring'], ['CloudWatch, X-Ray and CloudTrail (AWS tracing, and why new code uses OpenTelemetry)', 'subject.html?id=watch'], ['After the incident (reviews that use the traces)', 'subject.html?id=postmortem'], ['Read and repair code you did not write (the review side of the Honeycomb exercise)', 'subject.html?id=code-read']] },
     { id: 'why-that', name: 'Why did you build it that way?', can: 'Defend a tool choice: the limits, the other options, what broke, and what you would change.',
       read: 'devops#p-why devops#p-live' }
   ] },

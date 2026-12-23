@@ -217,7 +217,7 @@
       ],
       deep: [
         "PostHog's targets, first and next replies alike: 8, 24, 48 or 72 hours, by plan, on weekdays. [[j_ph]]",
-        "An engineer in AWS support writes that many of their customers pick the shortest response time because of their own deadline, not because something is down. [[j_eason]] Ask for the effect, then agree on the level.",
+        "A customer may pick the shortest response time because of their own deadline, not because something is down. Ask for the effect, then agree on the level.",
         "Note for each open ticket what it waits for: me, the customer, or another team. The first group is your work list. [[j_updates]]"
       ],
       basis: "know" },
@@ -342,12 +342,11 @@
           ["AWS network engineer, 2022", "Wrote 26 stories and used 16. Paid a coach for practice interviews. Went to interviews at other companies for practice. [[c_nde]]"],
           ["AWS Cloud Support Engineer, 2022", "Practiced stories in the order situation, task, action, result. The technical part went poorly, and the offer came anyway. [[c_l4]]"],
           ["AWS support, from college, 2021", "Added no new topics after the online test, and went through the list again and again. Their tips: read out loud, use a mirror, and ask yourself the questions. [[c_csa21]]"],
-          ["Google support engineering, from college, 2020", "Years of Linux as a hobby, and more than 600 coding problems for all their applications together. [[c_gt20]]"],
           ["Automattic support, 2015", "Had read the public support forum and knew what people struggle with. [[c_ais]]"]
         ] },
       breaks: [
         "You add new topics until the last day.",
-        "You learn other people's questions by heart. An AWS engineer who sees many candidates says that it doesn't help. [[i_eason]]",
+        "You learn other people's questions by heart, instead of the reasons behind the answers.",
         "You practice what you're already good at, because it feels better."
       ],
       checks: [
@@ -367,8 +366,7 @@
       ],
       deep: [
         "Look at who's telling the story. The AWS account of 2025 is published by someone who sells interview coaching, and the person had taken that course. [[c_tamloop]] The hours of practice are real. The praise for the course is also an advertisement. The Meta story has no name on it, and that newsletter passes on stories from several people. [[c_meta]]",
-        "There can be more time between rounds than you think: 22 days before that loop, and about seven weeks between the phone screen and the last rounds at Meta. [[c_tamloop c_meta]] Prepare the next round while you wait.",
-        "For Linux, an AWS support engineer points to one long beginner's book in Chinese, VBird's, and guesses that working through every chapter covers 60 to 80 percent of what comes up. [[i_eason]]"
+        "There can be more time between rounds than you think: 22 days before that loop, and about seven weeks between the phone screen and the last rounds at Meta. [[c_tamloop c_meta]] Prepare the next round while you wait."
       ],
       basis: "frame" },
 
@@ -393,7 +391,7 @@
         "Within ten minutes after each interview, write down every question you remember, where you stopped, and what you'd say now.",
         "Study first what drew the most follow-up questions. That's the advice of someone who passed a virtual loop and got the job. [[c_dep21]]",
         "Ask the recruiter for one thing to work on. You may not get an answer. Ask anyway.",
-        "Ask if another team could be a better fit. Someone in Taipei was turned down for one AWS support area and hired for another. [[j_leo]]"
+        "Ask if another team could be a better fit."
       ],
       q: "If we decide against you, what will the reason be?",
       a: "Probably [one true gap], so let me say it before you have to. I've [what you've done with it], but I haven't [what's missing]. In this job it would show when [situation]. Since I applied, I've [one concrete thing, with a number], and in the first month I'd [one concrete thing]. What makes me think that it can be closed: in [role] I started without [another skill], and after [time] I [what you could do]. I'm not asking you to ignore it. I'm asking you to weigh it against [your strongest point for this job], because that one takes much longer to learn. Is there anything else you've seen today that worries you? If there is, I'd rather talk about it now than read about it in an email.",
@@ -411,9 +409,9 @@
 
     { id: "g-day", group: "ready", imp: "more", title: "What the day looks like",
       why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in 2024 to 2026 candidate reports and prep vendor guides for Atlassian, Zendesk, Bloomberg and an IT employer, and 12 of 32 saved postings name shifts, weekends, on-call or handoffs across time zones. [[r_qtsea r_qsre r_qit r_depth]]",
-      what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, engineers take cases from a queue, and most of the skill is in reproducing the customer's problem. [[j_mdb]] At Sonar, engineers assign tickets to themselves, and most contact is in writing, not in calls. [[j_sonar]] Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
+      what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, engineers take cases from a queue, and most of the skill is in reproducing the customer's problem. [[j_mdb]] Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
       breaks: [
-        "You picture a help desk with a script to read from. In AWS support it's closer to consulting: you may sit in a customer's meeting, one of you and ten of them. [[i_eason]]",
+        "You picture a help desk with a script to read from.",
         "You picture a developer job with a few tickets.",
         "You find out about night or weekend shifts after the offer."
       ],
@@ -431,9 +429,9 @@
         { q: "What's your working style?", a: "Two or three true habits, each with an example: how you plan the day, how you write things down, when you ask for help. Then one way it fits a support team, such as updates sent at the time you named. Bloomberg asked this together with how you explain technical ideas. [[r_qsre]]" }
       ],
       deep: [
-        "At AWS support in Taipei, shifts include weekends, and open cases move on to Dublin and then Seattle. An urgent case can turn into a live call at once, with the customer's screen in front of you. [[j_leo]]",
-        "Another AWS engineer says that solving cases is only part of it. Teaching customers, fixing tools and suggesting product fixes count too. [[j_eason]]",
-        "New people there feel the pull of short response times, and get too little time for one case. [[j_eason]] Ask how the team protects that time."
+        "Ask about shifts: weekends and nights, how open cases pass to the next region, and how often an urgent case turns into a live call with the customer's screen in front of you.",
+        "Ask what counts besides solved cases, such as teaching customers, fixing the team's tools or suggesting product fixes.",
+        "Ask how the team protects time for one hard case when short response times pull at new people."
       ],
       basis: "know" },
 

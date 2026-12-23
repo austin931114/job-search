@@ -7,6 +7,361 @@
 // when an open posting names it; Less important otherwise; Can skip only with evidence. imp and the "who" block give the tag per role.
 window.GUIDE = (window.GUIDE || []).concat([
   {
+   "id": "ginf-otel",
+   "title": "OpenTelemetry by hand, sampling, and observability tools by name",
+   "roles": [
+    "solutions",
+    "devops",
+    "support",
+    "data-ai"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#otel",
+   "sub": "Adding spans to Python code, keeping the traces that matter with head and tail sampling, and the parts of Datadog, Honeycomb and Dynatrace an interviewer names, for FDE, SRE and support rounds.",
+   "when": "About 15 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**How would you add tracing to a Python service, and how would you keep the traces that matter without paying to store all of them?** I set up the OpenTelemetry SDK once at startup: a TracerProvider with a `service.name`, a batch span processor and an OTLP exporter. Library instrumentation makes the HTTP and database spans, and I add spans around the business steps, with prefixed attributes and failures recorded. For cost, I keep every trace at the head and sample at the tail, in a Collector or in Refinery: every error and slow trace, a share of the rest, and the sample rate recorded so counts stay right."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "A span is one timed step with a name, a kind, attributes, events and a status. All spans of a request share a trace ID; the `traceparent` header carries it and the parent span's ID to the next service.",
+      "Zero-code instrumentation (`opentelemetry-instrument`) patches common libraries and shows the edges of the app. Manual spans add what only your code knows, such as the order ID or the step that failed. You can use both at once.",
+      "Use the stable HTTP names (`http.request.method`, `http.response.status_code`, `http.route`) and prefix your own attributes with your company or app. As of December 2026, Python instrumentations send the old names unless `OTEL_SEMCONV_STABILITY_OPT_IN` is set.",
+      "Head sampling decides when a trace starts, before anyone knows it will fail. Tail sampling waits for the whole trace, so it can keep every error and slow trace, but all spans of a trace must reach the same node.",
+      "If you keep 1 in N, the backend must know N. Honeycomb weighs each event by its `SampleRate`; Refinery's dynamic samplers set it, and with head sampling in the SDK you set it as a resource attribute."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Solutions engineer: More important, Honeycomb FDE: the posting asks for hands-on observability work, a working grasp of tracing, SLOs and sampling, and instrumenting real apps; its bonus list names OpenTelemetry, Honeycomb and Refinery. DevOps: Less important, No open devops posting names OpenTelemetry or sampling. The Datadog part is More important: TherapyNotes uses Datadog for monitoring and observability. Cloud support: Less important, No open support posting names tracing. The Datadog part is More important: Nash asks you to watch Datadog dashboards, alerts and logs. Data and AI: Less important, Appian (#154, software engineer) asks for observability work (metrics, logs, alerts, SLOs) with Prometheus and Grafana, not OpenTelemetry."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**Traces stop at service B, which starts its own. Why?** The call carried no `traceparent` header, so B had no parent to join. Use an instrumented HTTP client, or inject the context into the headers yourself.",
+      "**What does the Python SDK sample by default?** Everything: `parentbased_always_on` samples every new trace, and children follow their parent, which is what a tail sampler needs.",
+      "**When is a span an error?** When its operation failed. A 5xx makes a server span an error; a 4xx leaves the server span unset but should make the client's span an error.",
+      "**Why is tail sampling harder to run?** The Collector holds each trace in memory until it decides (`decision_wait`, 30 seconds by default), and all spans of a trace must reach one instance, so big setups put the load balancing exporter in front.",
+      "**What does a dynamic sampler do?** It keys on fields such as route and status code, samples busy keys hard and rare keys lightly, and starts new keys at rate 1, so rare failures are kept.",
+      "**How do you find the checkout service's 500s in Datadog logs?** `service:checkout status:error @http.status_code:500`. Reserved attributes such as `service` take no `@`, others do, and a range like `[500 TO 599]` needs a facet."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**I'll keep 10 percent in the SDK; the tail sampler will still keep every error.** The tail sees only what the head kept, so about 90 percent of the errors are gone first. A head sampler in front only protects the pipeline from volume."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**I'll call my attribute `http.order_id`, next to the HTTP fields.** A future standard name inside `http.` could clash with it. Use a reverse domain, such as `com.example.order_id`, or your app's name, such as `checkout.order_id`."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**A 404 means my API failed, so its server span is an error.** The conventions leave a server span unset on 4xx; the client's span is the error. Marking 404s as errors burns your SLO for the callers' mistakes."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Sampling ruins dashboards, because counts come out low.** Not if the backend knows the rate: with `SampleRate` on each event, Honeycomb scales COUNT, SUM, averages and percentiles back up. Only COUNT_DISTINCT is not corrected."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Zero-code instrumentation is enough; manual spans are for apps you can't patch.** The reverse: zero-code is the quick start, and the choice when you can't change the code. Manual spans add business steps and IDs; OpenTelemetry calls them an essential complement."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "OpenTelemetry (OTel) is the open standard for producing traces, metrics and logs. In Python you install the API, the SDK and an exporter, set up one TracerProvider at startup, and create spans with a tracer. The SDK batches finished spans, and the exporter sends them over OTLP (the OpenTelemetry protocol) to a Collector or straight to a backend such as Honeycomb, Datadog or Dynatrace. Sampling decides which traces you keep: head sampling in the SDK when a trace starts, or tail sampling after it ends, in a Collector or in Honeycomb's Refinery. \"Monitoring, targets and alerts\" already explains what a trace is and why tail sampling keeps errors; this is the hands-on layer under it, plus the three tools by name."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "The Honeycomb Forward Deployed Engineer posting asks for hands-on experience with observability tooling, a working understanding of distributed tracing, SLOs and sampling, and experience instrumenting real applications in a language such as Python; its bonus list names OpenTelemetry, Honeycomb and Refinery. Its exercise is a timed coding task or a pull request review with a debrief by two engineers, and the card expects missing spans and attributes to come up there. Nash (#85, support) asks you to watch Datadog dashboards, alerts and logs, and TherapyNotes (#91, devops) uses Datadog for monitoring. Dynatrace appears only in a Navy Federal posting that has closed, so its part is Less important."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "Install `opentelemetry-api`, `opentelemetry-sdk` and an exporter such as `opentelemetry-exporter-otlp-proto-http`. As of December 2026 the SDK is at 1.46.2 (December 17, 2026) and needs Python 3.10 or newer.",
+      "At startup, create a Resource with `service.name`, a TracerProvider that uses it, and a BatchSpanProcessor wrapping the exporter, then register it with `trace.set_tracer_provider`, once per process.",
+      "Get a tracer with `trace.get_tracer(__name__)` and wrap each business step in `with tracer.start_as_current_span(\"name\") as span:`. The new span becomes the current one, so spans started inside it, by you or by instrumented libraries, become its children.",
+      "Describe the work: `set_attribute` for facts you will filter or group by, `add_event` for a moment inside the span, and the status when it fails. An exception that escapes the `with` block is recorded and sets the status to Error by default.",
+      "Choose the kind: SERVER for a request you receive, CLIENT for a call you make, INTERNAL (the default) for a local step, PRODUCER and CONSUMER for queued work.",
+      "Let instrumentation libraries cover the framework and its clients; they also pass the context between services. Where a call is not instrumented, inject the context into the outgoing headers and extract it on the other side.",
+      "Pick the head sampler. The default `parentbased_always_on` keeps every trace. `TraceIdRatioBased` keeps a share chosen from the trace ID; wrapped in `ParentBased`, children follow the root's decision, so a trace is never half kept.",
+      "For tail sampling, send everything to a Collector with the `tail_sampling` processor, or to Refinery, and write policies: keep errors, keep slow traces, keep a share of the rest. Give it memory for the traces it holds, and route all spans of a trace to one instance.",
+      "Check the result: one trace across every service, attributes you can group by, and counts that match real traffic."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, instrument a card charge, then keep every failure",
+     "tier": "more",
+     "p": "A Python checkout service calls a payment provider. Support says some charges fail, but nobody can tell which orders. You add a span named `charge_card` with the order ID, the amount and the provider as attributes. An exception now marks the span as an error and records it, and a declined charge, which raises no exception, sets the status by hand. The service exports to a local Collector on port 4318, which forwards every span to Refinery, and the SDK keeps its default sampler, so every trace arrives. Refinery's rules keep every trace with a 5xx status, every trace slower than 2 seconds, and sample the rest dynamically by route and status, aiming at 1 in 20. A query for error spans grouped by `checkout.payment_provider` then shows that the failures come from one provider, each with its order ID, while ordinary traffic costs about a twentieth of what it did."
+    },
+    {
+     "part": "deep",
+     "code": "# checkout/telemetry.py: run once at startup\nfrom opentelemetry import trace\nfrom opentelemetry.sdk.resources import SERVICE_NAME, Resource\nfrom opentelemetry.sdk.trace import TracerProvider\nfrom opentelemetry.sdk.trace.export import BatchSpanProcessor\nfrom opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter\nfrom opentelemetry.trace import Status, StatusCode\n\nresource = Resource.create(attributes={SERVICE_NAME: \"checkout\"})\ntracer_provider = TracerProvider(resource=resource)\ntracer_provider.add_span_processor(\n    BatchSpanProcessor(OTLPSpanExporter(endpoint=\"http://localhost:4318/v1/traces\"))\n)\ntrace.set_tracer_provider(tracer_provider)\ntracer = trace.get_tracer(__name__)\n\n# checkout/charge.py\ndef charge_card(order):\n    with tracer.start_as_current_span(\"charge_card\") as span:\n        span.set_attribute(\"checkout.order_id\", order.id)\n        span.set_attribute(\"checkout.amount_cents\", order.amount_cents)\n        span.set_attribute(\"checkout.payment_provider\", order.provider)\n        result = payments.charge(order)  # an exception here is recorded, status Error\n        if not result.approved:          # a decline is no exception: say so yourself\n            span.set_attribute(\"checkout.decline_code\", result.decline_code)\n            span.set_status(Status(StatusCode.ERROR))\n        else:\n            span.add_event(\"charge approved\", {\"checkout.charge_id\": result.id})\n        return result\n\n# refinery rules.yaml: the Collector on port 4318 forwards every span to Refinery\nRulesVersion: 2\nSamplers:\n  __default__:\n    RulesBasedSampler:\n      Rules:\n        - Name: keep server errors\n          Conditions:\n            - Fields:\n                - http.response.status_code\n                - http.status_code\n              Operator: '>='\n              Value: 500\n              Datatype: int\n          SampleRate: 1\n        - Name: keep slow traces\n          Conditions:\n            - Field: duration_ms\n              Operator: '>='\n              Value: 2000\n              Datatype: float\n          SampleRate: 1\n        - Name: everything else\n          Sampler:\n            EMADynamicSampler:\n              GoalSampleRate: 20\n              AdjustmentInterval: 60s\n              FieldList:\n                - http.route\n                - http.response.status_code"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Catching an exception, calling `record_exception`, and raising it again inside `start_as_current_span`: the context manager already records an escaping exception, so the span shows it twice.",
+      "Using the URL path as a span name or group-by field (`/orders/81723`): every ID makes a new value. The conventions say not to default to the path; use the route template in the name and in `http.route`.",
+      "Leaving out `service.name`, so every service reports as `unknown_service` and traces from different services can't be told apart.",
+      "Head sampling at 10 percent in front of a tail sampler, then wondering why rare errors are missing.",
+      "Running several Collector instances with tail sampling behind a plain round-robin load balancer: each one sees part of a trace and decides alone.",
+      "Putting a catch-all sampling rule above the keep-errors rule in Refinery: the first match wins, so errors get sampled too."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Which open posting names which tool",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Tool",
+       "Named by (open applications)",
+       "Tag"
+      ],
+      "rows": [
+       [
+        "Honeycomb, Refinery, OpenTelemetry",
+        "Honeycomb FDE (#9): tracing, SLOs, sampling, instrumentation",
+        "More important (solutions)"
+       ],
+       [
+        "Datadog",
+        "Nash (#85, support): dashboards, alerts, logs; TherapyNotes (#91, devops); Spreedly (#56) uses it with Sentry (card)",
+        "More important (support, devops)"
+       ],
+       [
+        "Grafana, Prometheus",
+        "Alarm.com (#110), Vultr FDE (#100), Appian (#154), Databento (#161)",
+        "Covered in Monitoring, targets and alerts"
+       ],
+       [
+        "Dynatrace",
+        "Only Navy Federal Platform Engineer (#40), which has closed",
+        "Less important"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Zero-code first: let the libraries make the edge spans",
+     "tier": "more",
+     "code": "pip install opentelemetry-distro opentelemetry-exporter-otlp\nopentelemetry-bootstrap -a install      # finds your libraries, installs their instrumentation\nOTEL_SERVICE_NAME=checkout \\\nOTEL_TRACES_EXPORTER=console,otlp \\\nOTEL_METRICS_EXPORTER=console \\\nOTEL_EXPORTER_OTLP_TRACES_ENDPOINT=0.0.0.0:4317 \\\nopentelemetry-instrument python myapp.py"
+    },
+    {
+     "part": "deep",
+     "h": "Context propagation by hand",
+     "tier": "more",
+     "code": "from opentelemetry import trace\nfrom opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator\n\n# Service A, before calling B with a client that has no instrumentation\nheaders = {}\nTraceContextTextMapPropagator().inject(headers)   # adds traceparent for the current span\n# send headers with the request\n\n# Service B, when the request arrives\ncarrier = {key.lower(): value for key, value in request_headers.items()}\nctx = TraceContextTextMapPropagator().extract(carrier=carrier)\nwith tracer.start_as_current_span(\"POST /charges\", context=ctx, kind=trace.SpanKind.SERVER):\n    ...\n\n# What travels between them (W3C Trace Context):\n# traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01\n#              version, trace ID (32 hex), parent span ID (16 hex), flags (01 = sampled)"
+    },
+    {
+     "part": "deep",
+     "h": "Semantic conventions: the names to use",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Old name",
+       "Stable name",
+       "Note"
+      ],
+      "rows": [
+       [
+        "`http.method`",
+        "`http.request.method`",
+        "Unknown methods become `_OTHER`"
+       ],
+       [
+        "`http.status_code`",
+        "`http.response.status_code`",
+        "4xx: server span unset, client span Error; 5xx: Error"
+       ],
+       [
+        "`http.url`",
+        "`url.full`",
+        "Client spans"
+       ],
+       [
+        "`net.peer.name`",
+        "`server.address`",
+        "Client spans"
+       ],
+       [
+        "(span name)",
+        "`{method} {target}`",
+        "Server target is `http.route`, such as `GET /orders/:id`; never the raw path"
+       ],
+       [
+        "`OTEL_SEMCONV_STABILITY_OPT_IN`",
+        "`http` or `http/dup`",
+        "Python: `http` sends only the stable names, `http/dup` both; unset keeps the old ones"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Head sampling in the SDK",
+     "tier": "more",
+     "code": "# In code\nfrom opentelemetry.sdk.trace import TracerProvider\nfrom opentelemetry.sdk.trace.sampling import ParentBased, TraceIdRatioBased\ntracer_provider = TracerProvider(resource=resource, sampler=ParentBased(root=TraceIdRatioBased(0.1)))\n\n# Or with environment variables (the default is parentbased_always_on)\nOTEL_TRACES_SAMPLER=parentbased_traceidratio\nOTEL_TRACES_SAMPLER_ARG=0.1\nOTEL_RESOURCE_ATTRIBUTES=\"SampleRate=10\"   # Honeycomb: N for a ratio of 1/N, a positive integer"
+    },
+    {
+     "part": "deep",
+     "h": "Tail sampling in the Collector, for any backend",
+     "tier": "more",
+     "code": "# OpenTelemetry Collector (contrib), tail sampling processor, stability beta\nprocessors:\n  tail_sampling:\n    decision_wait: 10s     # wait for late spans before deciding (default 30s)\n    num_traces: 100        # traces held in memory (default 50000)\n    policies:\n      - name: keep-errors\n        type: status_code\n        status_code: {status_codes: [ERROR]}\n      - name: slow-traces\n        type: latency\n        latency: {threshold_ms: 5000}\n      - name: sample-10-percent\n        type: probabilistic\n        probabilistic: {sampling_percentage: 10}\n# A trace is kept when a policy votes to sample it and none votes to drop it.\n# Every span of a trace must reach the same Collector instance:\n# with several, put a layer with the load balancing exporter in front."
+    },
+    {
+     "part": "deep",
+     "h": "Refinery: what to say about Honeycomb's sampler",
+     "tier": "more",
+     "ul": [
+      "It is a tail-based sampling proxy that decides per trace. Its samplers: deterministic, rules-based, dynamic and throughput-based. As of December 2026 the newest release is 3.5.1 (November 23, 2026).",
+      "Rules are read in order and the first match wins; the last rule usually has no conditions. If no rule matches, the sample rate is 1, so the trace is kept.",
+      "A rule can keep (`SampleRate: 1`), drop (`Drop: true`) or hand the trace to another sampler. `Scope: span` makes all conditions match on one span; the default, `trace`, looks across the trace.",
+      "Dynamic samplers key on fields you list. Pick a few with few values (route, method, status code); Honeycomb warns against fields like `k8s.pod.id`. The EMA dynamic sampler suits most cases.",
+      "The throughput sampler aims at a number of events a second per Refinery node; `UseClusterSize` makes it a total for the cluster."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Honeycomb's product: datasets, queries, BubbleUp, SLOs",
+     "tier": "more",
+     "ul": [
+      "Structure: teams contain environments, and environments contain datasets. A dataset holds related events from one service or source, and is often named after `service.name`.",
+      "Queries: SELECT (COUNT, SUM, AVG, P99, HEATMAP of a field), WHERE, GROUP BY, ORDER BY, LIMIT and HAVING. `root.` and `any.` prefixes filter on the root span or any span of the trace.",
+      "BubbleUp: draw a box around outliers on a heatmap, such as the slowest requests. Each field gets a chart, with the selection in yellow and the rest (the baseline) in blue, so the field that sets them apart stands out.",
+      "SLOs: the SLI is a calculated field that returns true (good), false (bad) or null (doesn't count) for each event. Burn alerts fire on Exhaustion Time (budget gone within N hours) or Budget Rate (a drop of X within a window).",
+      "Triggers alert on a query result, checked over a duration at a frequency you set, to PagerDuty, Slack, Microsoft Teams, webhooks or email. Boards collect queries, SLOs and text for one goal."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Datadog: dashboards and log search",
+     "tier": "more",
+     "ul": [
+      "More important for Nash (#85) and TherapyNotes (#91). The Agent and log collection are in \"Monitoring, targets and alerts\".",
+      "Search: `service:checkout status:error` uses reserved attributes (`host`, `source`, `status`, `service`, `trace_id`, `message`) without `@`. Other attributes take `@`: `@http.status_code:[500 TO 599]`, `@http.response_time:>100`. A space means AND, `OR` is written in capitals, and `-` excludes a term. `*:timeout` searches every attribute.",
+      "Facets: tags and attributes you mark for filtering and grouping. Numeric comparisons and ranges need a facet. A new facet fills only for logs that arrive after you create it.",
+      "Pipelines parse incoming logs with processors, such as the Grok parser and the status and date remappers. Integration pipelines can't be edited; clone them.",
+      "Dashboards hold widgets (timeseries, query value, top list, table). Template variables such as `$service` filter or group the widgets, so one board serves every service.",
+      "OpenTelemetry into Datadog: the Agent accepts OTLP, or a Collector uses the Datadog exporter. `service.name`, `deployment.environment.name` and `service.version` become the `service`, `env` and `version` tags."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Dynatrace: OneAgent, traces, problems and DQL",
+     "tier": "less",
+     "p": "Less important: only a closed posting named it. OneAgent is one agent per host; it finds the processes running there and instruments them without code changes. Dynatrace also takes OpenTelemetry spans and suggests using both. Smartscape holds what depends on what (hosts, processes, services), and Dynatrace groups events with the same root cause into one problem. As of December 2026 its AI is sold as Dynatrace Intelligence, launched January 28, 2026. Logs and spans live in its Grail store and are read with DQL, a pipe of commands that starts with `fetch`; the two queries below come from its docs."
+    },
+    {
+     "part": "deep",
+     "h": "Two DQL queries from Dynatrace's docs",
+     "tier": "less",
+     "code": "fetch logs\n| filter dt.entity.process_group==\"PROCESS_GROUP-802F3A32CECA0EA9\"\n| parse content, \"LD 'HTTP_STATUS ' INT:httpstatus\"\n| filter httpstatus >= 400\n| summarize count(), by:{httpstatus}\n\nfetch spans\n| filter request.is_root_span == true\n| filter request.is_failed == true\n| fields trace.id, span.id, start_time, response_time = duration, endpoint.name\n| limit 100"
+    }
+   ],
+   "sources": [
+    {
+     "title": "OpenTelemetry: Python instrumentation",
+     "url": "https://opentelemetry.io/docs/languages/python/instrumentation/",
+     "why": "TracerProvider, spans, attributes, events, status, exceptions, and the OTEL_SEMCONV_STABILITY_OPT_IN values for Python. Read 2026-12-23."
+    },
+    {
+     "title": "OpenTelemetry: Python exporters",
+     "url": "https://opentelemetry.io/docs/languages/python/exporters/",
+     "why": "OTLP exporter packages and imports, Resource with SERVICE_NAME. Read 2026-12-23."
+    },
+    {
+     "title": "OpenTelemetry: Python context propagation",
+     "url": "https://opentelemetry.io/docs/languages/python/propagation/",
+     "why": "TraceContextTextMapPropagator inject and extract; instrumented frameworks propagate for you. Read 2026-12-23."
+    },
+    {
+     "title": "opentelemetry.sdk.trace.sampling",
+     "url": "https://opentelemetry-python.readthedocs.io/en/latest/sdk/trace.sampling.html",
+     "why": "TraceIdRatioBased, ParentBased with root, sampler environment values and the parentbased_always_on default. Read 2026-12-23."
+    },
+    {
+     "title": "opentelemetry.trace package",
+     "url": "https://opentelemetry-python.readthedocs.io/en/latest/api/trace.html",
+     "why": "start_as_current_span defaults record_exception and set_status_on_exception, and the span kinds. Read 2026-12-23."
+    },
+    {
+     "title": "Semantic conventions for HTTP spans",
+     "url": "https://opentelemetry.io/docs/specs/semconv/http/http-spans/",
+     "why": "Stable HTTP attributes, span names, and span status for 4xx and 5xx. Read 2026-12-23."
+    },
+    {
+     "title": "Semantic conventions: attribute naming",
+     "url": "https://opentelemetry.io/docs/specs/semconv/general/naming/",
+     "why": "Prefixes for company and application attributes. Read 2026-12-23."
+    },
+    {
+     "title": "W3C Trace Context (Recommendation, 23 November 2021)",
+     "url": "https://www.w3.org/TR/trace-context/",
+     "why": "The traceparent header fields and the sampled flag. Read 2026-12-23."
+    },
+    {
+     "title": "Tail sampling processor README",
+     "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md",
+     "why": "Policies, decision_wait and num_traces defaults, the same-instance rule, beta stability. Read 2026-12-23."
+    },
+    {
+     "title": "Honeycomb: Refinery sampling methods",
+     "url": "https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/sampling-methods/",
+     "why": "Dynamic, rules-based and throughput samplers, rule order, field choice. Read 2026-12-23."
+    },
+    {
+     "title": "Honeycomb: sampled data in Honeycomb",
+     "url": "https://docs.honeycomb.io/manage-data-volume/sample/sampled-data-in-honeycomb/",
+     "why": "SampleRate weighting, which aggregates are corrected, Refinery sets it for dynamic samplers. Read 2026-12-23."
+    },
+    {
+     "title": "Datadog: log search syntax",
+     "url": "https://docs.datadoghq.com/logs/explorer/search_syntax/",
+     "why": "Reserved attributes, @ attributes, operators, ranges and facets. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-cloudcost",
    "title": "Cloud and storage cost: allocation, showback and chargeback, shared clusters, and commitments",
    "roles": [

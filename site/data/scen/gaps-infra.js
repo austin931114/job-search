@@ -2,6 +2,84 @@
 // Original items written from the source in src.
 window.SCEN = (window.SCEN || []).concat([
   {
+   "id": "ginf-otel-s1",
+   "type": "debug",
+   "roles": [
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "title": "Checkout and payments show up as two traces",
+   "area": "Observability",
+   "scenario": "Last week the payments team replaced the client that checkout uses to call them with a new in-house HTTP client. Since then, every checkout in the tracing backend appears as two traces: one with the checkout spans, one with the payments spans. Both services still send spans, and both keep the default sampler.",
+   "exhibit": "service   span            trace_id                          parent\ncheckout  POST /checkout  4bf92f3577b34da6a3ce929d0e0e4736  (none)\ncheckout  charge_card     4bf92f3577b34da6a3ce929d0e0e4736  POST /checkout\npayments  POST /charges   8d1b6c0e4e2f4a7a9c3b5d7f1e2a4c6b  (none)\n\nHeaders payments received:\n  Host: payments.internal\n  Content-Type: application/json\n  Authorization: Bearer ***",
+   "options": [
+    {
+     "t": "Payments uses another `service.name`, so the backend can't join the two.",
+     "why": "Wrong. Every service in a trace has its own name; spans join by the trace ID that `traceparent` carries."
+    },
+    {
+     "t": "The default sampler dropped the parent span in payments.",
+     "why": "Wrong. The default, `parentbased_always_on`, keeps new traces and follows a parent's decision. Nothing was dropped: payments never learned there was a parent."
+    },
+    {
+     "t": "The new client sends no `traceparent` header. Use an instrumented client, or inject the context into the headers before each call.",
+     "why": "Right. The payments span has a new trace ID and no parent, and the headers it received carry no trace context. The propagator's `inject` writes `traceparent` into the outgoing headers, and the payments side, already instrumented, extracts it."
+    },
+    {
+     "t": "The two hosts' clocks differ, so the backend splits the spans.",
+     "why": "Wrong. Clock skew can shift bars in the waterfall, but spans are joined by IDs, not by time."
+    }
+   ],
+   "a": 2,
+   "src": "https://opentelemetry.io/docs/languages/python/propagation/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-s1"
+   ]
+  },
+  {
+   "id": "ginf-otel-s2",
+   "type": "debug",
+   "roles": [
+    "solutions"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "title": "Refinery keeps only some of the 500 errors",
+   "area": "Observability",
+   "scenario": "A customer added Refinery in front of Honeycomb. Their on-call engineers say that only some of the 500 errors on `/checkout` can be found in Honeycomb now, while before Refinery all of them were there. Every request has an `http.route`.",
+   "exhibit": "RulesVersion: 2\nSamplers:\n  __default__:\n    RulesBasedSampler:\n      Rules:\n        - Name: sample routed traffic\n          Conditions:\n            - Field: http.route\n              Operator: exists\n          Sampler:\n            EMADynamicSampler:\n              GoalSampleRate: 20\n              FieldList:\n                - http.route\n        - Name: keep server errors\n          Conditions:\n            - Field: http.response.status_code\n              Operator: '>='\n              Value: 500\n              Datatype: int\n          SampleRate: 1\n        - Name: everything else\n          SampleRate: 10",
+   "options": [
+    {
+     "t": "Move \"keep server errors\" above \"sample routed traffic\".",
+     "why": "Right. Refinery reads rules in order and the first match wins. Every request has `http.route`, so the first rule samples the errors before the keep rule is ever reached."
+    },
+    {
+     "t": "Raise `GoalSampleRate` to 50.",
+     "why": "Wrong. A higher goal keeps fewer traces, so even fewer errors."
+    },
+    {
+     "t": "Add `http.response.status_code` to the `FieldList`.",
+     "why": "Wrong. Errors would form their own rare key and be kept more often, but the dynamic sampler still samples them; only a rule with `SampleRate: 1` keeps every one."
+    },
+    {
+     "t": "Set `Scope: span` on the error rule.",
+     "why": "Wrong. Scope decides whether all conditions must match one span; it does not change the order, and the rule is never reached."
+    }
+   ],
+   "a": 0,
+   "src": "https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/sampling-methods/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-s2"
+   ]
+  },
+  {
    "id": "ginf-cloudcost-s1",
    "type": "mc",
    "roles": [

@@ -3,6 +3,231 @@
 // a (right option indexes), e (explanation), w (why each option is wrong, empty for right ones), s (source), from.
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
+   "id": "ginf-otel-01",
+   "t": "obs",
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "data-ai": "less"
+   },
+   "q": "Your API marks its server spans as Error whenever a client asks for an order that does not exist and gets a 404. The error-rate SLO is burning. What do the OpenTelemetry HTTP conventions say?",
+   "o": [
+    "Mark 4xx server spans as Error, because the request did not succeed",
+    "Leave the server span's status unset for a 4xx; the calling client's span should be the error",
+    "Mark 4xx server spans as Ok, so they count as good events",
+    "Drop 4xx spans in the Collector, because they are the clients' mistakes"
+   ],
+   "a": [
+    1
+   ],
+   "e": "The HTTP span conventions say a server span's status MUST stay unset for 4xx codes, and a client span SHOULD be set to Error. A 5xx makes the span an error. So a missing order counts against the caller, not against your service's error rate, and an instrumentation that marks 404s as errors makes the SLO burn for other people's mistakes.",
+   "w": [
+    "That counts the client's mistake as your failure, which is exactly what the rule avoids.",
+    "",
+    "OpenTelemetry says it is rarely necessary to set Ok; unset already means no error was recorded.",
+    "Dropping them hides real traffic and skews counts; the status rule is enough."
+   ],
+   "s": "https://opentelemetry.io/docs/specs/semconv/http/http-spans/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-01"
+   ]
+  },
+  {
+   "id": "ginf-otel-02",
+   "t": "obs",
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less"
+   },
+   "q": "A team sets the variables below in every service, then adds a Collector whose tail sampling policy keeps every trace with an error. Most failed checkouts still have no trace. Why?",
+   "x": "OTEL_TRACES_SAMPLER=parentbased_traceidratio\nOTEL_TRACES_SAMPLER_ARG=0.1",
+   "o": [
+    "The policy needs a longer `decision_wait` to see the errors",
+    "The Collector cannot read span status from OTLP data",
+    "The SDK keeps about 1 trace in 10, chosen when each trace starts, so most failed ones never reach the Collector",
+    "`parentbased_traceidratio` samples by status, so errors need an argument of 1.0"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Head sampling decides when a trace starts, from its trace ID, before anyone knows it will fail. With a ratio of 0.1 the SDKs export about one trace in ten, and the tail sampler can only keep the errors among those. Leave the SDK at its default, `parentbased_always_on`, and let the tail decide.",
+   "w": [
+    "`decision_wait` is how long the Collector waits for a trace's spans; it cannot bring back traces that were never sent.",
+    "Span status is part of OTLP data, and the `status_code` policy reads it.",
+    "",
+    "The ratio sampler looks only at the trace ID and knows nothing about errors."
+   ],
+   "s": "https://opentelemetry-python.readthedocs.io/en/latest/sdk/trace.sampling.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-02"
+   ]
+  },
+  {
+   "id": "ginf-otel-03",
+   "t": "obs",
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "q": "A customer keeps 1 trace in 4 in the OpenTelemetry SDK (`OTEL_TRACES_SAMPLER_ARG=0.25`) and sends them to Honeycomb. Their request count there is about a quarter of the load balancer's. What fixes the count?",
+   "o": [
+    "Add the resource attribute `SampleRate=4`, so Honeycomb weighs each event as 4",
+    "Divide every COUNT by 4 in a calculated field",
+    "Use COUNT_DISTINCT of `trace.trace_id`, which corrects for sampling",
+    "Raise the dataset's retention, so Honeycomb keeps every event"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Honeycomb weighs sampled data by its sample rate. For a `TraceIdRatioBased` sampler of 1/N, its Python guide says to create a resource attribute `SampleRate` with the value N, a positive integer, for example `OTEL_RESOURCE_ATTRIBUTES=\"SampleRate=4\"`. Then counts, sums and percentiles are scaled back up.",
+   "w": [
+    "",
+    "Dividing makes the count smaller still; it has to be multiplied by 4, which Honeycomb does once it knows the rate.",
+    "Honeycomb says COUNT_DISTINCT does not compensate for the sample rate.",
+    "Retention is how long data is kept; the dropped traces were never sent."
+   ],
+   "s": "https://docs.honeycomb.io/send-data/python/opentelemetry-sdk/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-03"
+   ]
+  },
+  {
+   "id": "ginf-otel-04",
+   "t": "obs",
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "data-ai": "less"
+   },
+   "q": "A board groups spans by `http.response.status_code`. Spans from one team, who set that attribute by hand, fill it. Spans from the Python services, which use the Flask instrumentation, have only `http.status_code`. What explains it?",
+   "o": [
+    "Flask spans don't record status codes, so add them by hand",
+    "The backend renames attributes per dataset",
+    "`http.status_code` is the stable name, and the other team is wrong",
+    "Python instrumentations keep the older names unless `OTEL_SEMCONV_STABILITY_OPT_IN` is set, for example to `http/dup`"
+   ],
+   "a": [
+    3
+   ],
+   "e": "As of December 2026, the OpenTelemetry Python docs say that when the variable is unset, instrumentations keep emitting the previous experimental conventions. `http` switches to the stable names and stops the old ones; `http/dup` sends both, which helps while boards and alerts move to the new names.",
+   "w": [
+    "The status code is there, under the older name `http.status_code`.",
+    "The backend stores the names it receives; the two services send different names.",
+    "The stable name is `http.response.status_code`; `http.status_code` is the old one.",
+    ""
+   ],
+   "s": "https://opentelemetry.io/docs/languages/python/instrumentation/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-04"
+   ]
+  },
+  {
+   "id": "ginf-otel-05",
+   "t": "obs",
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more"
+   },
+   "q": "An alert says errors are up. In Datadog's Log Explorer you want the checkout service's error logs whose attribute `http.status_code` is 503. Which query fits?",
+   "o": [
+    "`@service:checkout @status:error http.status_code:503`",
+    "`service=checkout AND status=error AND http.status_code=503`",
+    "`service:checkout status:error @http.status_code:503`",
+    "`checkout error 503`, because free text searches every attribute"
+   ],
+   "a": [
+    2
+   ],
+   "e": "In Datadog's search syntax, reserved attributes such as `service` and `status` are written without `@`, other attributes take an `@` prefix, and a space means AND. Free text searches the message and a few fields, not every attribute; `*:503` would search all attributes.",
+   "w": [
+    "It has the prefixes backwards: reserved attributes take no `@`, and other attributes need one.",
+    "The syntax is `key:value` with a colon, not `=`.",
+    "",
+    "Free text looks at the message and some fields, so a 503 held only in an attribute can be missed."
+   ],
+   "s": "https://docs.datadoghq.com/logs/explorer/search_syntax/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-05"
+   ]
+  },
+  {
+   "id": "ginf-otel-06",
+   "t": "sre",
+   "topics": [
+    "sre",
+    "obs"
+   ],
+   "roles": [
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "devops": "less",
+    "solutions": "more"
+   },
+   "q": "An SRE runs three Collector instances behind a round-robin load balancer, each with the same tail sampling policy that keeps traces with errors. Kept error traces often lack spans from some services. What is the fix?",
+   "o": [
+    "Raise `num_traces`, so each instance holds more traces",
+    "Put a first layer of Collectors with the load balancing exporter, which sends all spans of a trace to the same tail sampling instance",
+    "Change the policy from `status_code` to `probabilistic`",
+    "Lower `decision_wait`, so each instance decides before spans move on"
+   ],
+   "a": [
+    1
+   ],
+   "e": "The tail sampling processor needs every span of a trace on the same Collector instance. Round robin spreads one trace over three instances, and each decides on its own fragment. The processor's README suggests two layers: the load balancing exporter in front, which routes by trace ID, and the tail samplers behind it.",
+   "w": [
+    "More room helps when traces are evicted for lack of memory; it does not bring the missing spans to the right instance.",
+    "",
+    "A probabilistic policy also decides per instance, and it would stop keeping every error.",
+    "A shorter wait makes it more likely that late spans miss the decision."
+   ],
+   "s": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-otel-06"
+   ]
+  },
+  {
    "id": "ginf-cloudcost-01",
    "t": "aws-core",
    "topics": [

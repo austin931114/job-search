@@ -2,6 +2,324 @@
 // Fields: id, term, full, topic, match (aliases), local, short, more, ex, vs, test, see, topics, roles, imp, from.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
+   "id": "span",
+   "term": "Span",
+   "full": "",
+   "topic": "obs",
+   "match": [
+    "span",
+    "spans",
+    "root span",
+    "child span"
+   ],
+   "local": true,
+   "short": "One timed step of a request: a name, a start and end time, attributes, events and a status.",
+   "more": "Every span carries its trace ID and its parent's span ID, so a backend can draw the tree. Its kind says what it is: SERVER for a request received, CLIENT for a call made, INTERNAL for a local step, PRODUCER and CONSUMER for queued work. The first span, with no parent, is the root span.",
+   "ex": "`POST /checkout` (SERVER) has the children `charge_card` (INTERNAL) and the call to the payment provider (CLIENT).",
+   "vs": "A trace is the whole tree for one request; a span is one node in it.",
+   "test": "Asked what you'd put on a span, name the IDs you will search by as attributes, the failure as Error status with the exception, and the right kind.",
+   "see": [
+    "trace",
+    "opentelemetry"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:span"
+   ]
+  },
+  {
+   "id": "context-propagation",
+   "term": "Context propagation",
+   "full": "",
+   "topic": "obs",
+   "match": [
+    "context propagation",
+    "traceparent",
+    "trace context"
+   ],
+   "local": false,
+   "short": "Passing the trace ID and the parent span ID from one service to the next, so both join one trace.",
+   "more": "OpenTelemetry's default propagators are W3C Trace Context and baggage. The `traceparent` header holds a version, the 32-hex-digit trace ID, the 16-hex-digit parent span ID and flags, whose last bit says the caller sampled the trace. Instrumented frameworks and HTTP clients inject and extract it for you.",
+   "ex": "`traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01` means version 00, that trace ID, that parent span, sampled.",
+   "vs": "Baggage travels the same way but carries your own key and value pairs, not the trace's identity.",
+   "test": "Asked why a trace breaks at a service boundary, say that `traceparent` didn't reach the next service, and check the request headers it received.",
+   "see": [
+    "trace",
+    "span"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:context-propagation"
+   ]
+  },
+  {
+   "id": "semantic-conventions",
+   "term": "Semantic conventions",
+   "full": "OpenTelemetry semantic conventions (semconv)",
+   "topic": "obs",
+   "match": [
+    "semantic conventions",
+    "semconv"
+   ],
+   "local": false,
+   "short": "OpenTelemetry's agreed names for attributes, spans and metrics, such as `http.request.method`.",
+   "more": "Shared names let one query or board work across services and tools. The HTTP names are stable: `http.method` became `http.request.method`, `http.status_code` became `http.response.status_code` and `http.url` became `url.full`. Your own attributes take a reverse domain or your app's name as a prefix, so a future standard name can't clash.",
+   "ex": "A board grouped by `http.route` covers every service only if they all send that name.",
+   "vs": "Datadog's unified service tagging agrees on three tags (env, service, version); semantic conventions name hundreds of attributes.",
+   "test": "Asked where an order ID goes, say an attribute such as `checkout.order_id`, not a name inside `http.`.",
+   "see": [
+    "opentelemetry",
+    "unified-service-tagging"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:semantic-conventions"
+   ]
+  },
+  {
+   "id": "sample-rate",
+   "term": "Sample rate",
+   "full": "",
+   "topic": "obs",
+   "match": [
+    "sample rate",
+    "samplerate"
+   ],
+   "local": true,
+   "short": "The N in keeping 1 of every N events; the backend multiplies by it to get the real counts back.",
+   "more": "Honeycomb reads a `SampleRate` field on each event: an event with rate 10 stands for 10 in COUNT, SUM, averages and percentiles, while COUNT_DISTINCT is not corrected. Refinery sets it automatically for its dynamic samplers. With head sampling in the SDK, you set it as a resource attribute.",
+   "ex": "Two kept traces with `SampleRate` 10 show as a COUNT of 20.",
+   "vs": "A sampling ratio is the share kept (0.1); the sample rate is its inverse (10).",
+   "test": "Asked why a sampled dashboard still shows the right request count, explain the rate carried on each event.",
+   "see": [
+    "trace-sampling"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:sample-rate"
+   ]
+  },
+  {
+   "id": "dynamic-sampling",
+   "term": "Dynamic sampling",
+   "full": "",
+   "topic": "obs",
+   "match": [
+    "dynamic sampling",
+    "dynamic sampler",
+    "dynamic samplers"
+   ],
+   "local": false,
+   "short": "Sampling that keeps more of what is rare and less of what is common, judged by the values of fields you choose.",
+   "more": "The sampler builds a key from fields such as route and status code. Busy keys get high sample rates and rare keys low ones, and a key never seen before starts at rate 1. Honeycomb warns against fields with many values, such as `k8s.pod.id`.",
+   "ex": "Health checks, thousands a minute, are kept rarely; a rare `POST /refunds` with status 500 is kept almost every time.",
+   "vs": "A fixed ratio keeps the same share of everything, so rare errors stay rare in the sample.",
+   "test": "Asked which fields to sample on, name a few that describe the outcome and have few values: route, method, status code.",
+   "see": [
+    "trace-sampling",
+    "sample-rate"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions",
+    "devops"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:dynamic-sampling"
+   ]
+  },
+  {
+   "id": "refinery",
+   "term": "Refinery",
+   "full": "Honeycomb Refinery",
+   "topic": "obs",
+   "match": [
+    "refinery"
+   ],
+   "local": true,
+   "short": "Honeycomb's tail-based sampling proxy: it gathers the spans of a trace, then keeps or drops the whole trace.",
+   "more": "Its samplers are deterministic, rules-based, dynamic and throughput-based. Rules are read in order and the first match wins, so keep-errors rules go above the rule that samples the rest. As of December 2026 the newest release is 3.5.1 (November 23, 2026).",
+   "ex": "A rule keeps every trace with a status code of 500 or more at `SampleRate: 1`; the last rule hands the rest to an `EMADynamicSampler` with `GoalSampleRate: 20`.",
+   "vs": "The Collector's tail sampling processor does a similar job inside the OpenTelemetry Collector; Refinery is Honeycomb's own service in front of Honeycomb.",
+   "test": "Asked when you'd use it, say: when every error and slow trace must be kept, but keeping everything else costs too much.",
+   "see": [
+    "trace-sampling",
+    "sample-rate",
+    "dynamic-sampling"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:refinery"
+   ]
+  },
+  {
+   "id": "bubbleup",
+   "term": "BubbleUp",
+   "full": "Honeycomb BubbleUp",
+   "topic": "obs",
+   "match": [
+    "bubbleup"
+   ],
+   "local": false,
+   "short": "A Honeycomb tool that compares the events you select on a chart with all the others and shows which field values differ.",
+   "more": "You draw a box around outliers on a heatmap, such as the slowest requests. BubbleUp draws a chart for each field, with the selection in yellow and the baseline (everything outside the box) in blue, so the field that sets the outliers apart stands out.",
+   "ex": "Box the slow band on a `duration_ms` heatmap, and BubbleUp shows that most of it comes from one endpoint.",
+   "vs": "GROUP BY splits results by a field you already suspect; BubbleUp checks every field for you.",
+   "test": "Asked how you'd find why some requests are slow, describe boxing them on a heatmap and reading the fields BubbleUp puts first.",
+   "see": [
+    "trace"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:bubbleup"
+   ]
+  },
+  {
+   "id": "datadog-facet",
+   "term": "Facet (Datadog)",
+   "full": "",
+   "topic": "obs",
+   "match": [
+    "facet",
+    "facets"
+   ],
+   "local": true,
+   "short": "A log tag or attribute that Datadog indexes for filtering and grouping; a numeric one is called a measure.",
+   "more": "You can search any attribute without a facet, but numeric comparisons and ranges, such as `@http.response_time:>100`, need one. A new facet fills only for logs that arrive after you create it, so make it before the incident, not during.",
+   "ex": "Make `@http.status_code` a measure, then search `@http.status_code:[500 TO 599]` and group the result by `service`.",
+   "vs": "A tag such as `env:prod` describes where the data came from; an attribute is a field inside the log; a facet is either one, marked for search.",
+   "test": "Asked why a range search on a field finds nothing, say it needs a facet, and that only new logs fill it.",
+   "see": [
+    "datadog-agent",
+    "unified-service-tagging",
+    "structured-log"
+   ],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:datadog-facet"
+   ]
+  },
+  {
+   "id": "dql",
+   "term": "DQL",
+   "full": "Dynatrace Query Language",
+   "topic": "obs",
+   "match": [
+    "dql",
+    "dynatrace query language"
+   ],
+   "local": false,
+   "short": "Dynatrace's query language for the logs, spans and other data kept in its Grail store.",
+   "more": "A query starts with `fetch` and pipes the result through commands such as `filter`, `parse`, `fieldsAdd`, `summarize`, `sort` and `limit`.",
+   "ex": "`fetch spans | filter request.is_root_span == true | filter request.is_failed == true | limit 100` lists failed requests.",
+   "vs": "Datadog's log search is a filter typed in a search box; DQL is a pipeline that can parse, group and count.",
+   "test": "Asked to count errors by status code, describe `fetch logs`, a `parse` into a number, a `filter`, then `summarize count(), by:{...}`.",
+   "see": [],
+   "topics": [
+    "obs",
+    "sre"
+   ],
+   "roles": [
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "devops": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:dql"
+   ]
+  },
+  {
    "id": "showback",
    "term": "Showback",
    "full": "",
