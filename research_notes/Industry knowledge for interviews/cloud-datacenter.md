@@ -286,6 +286,7 @@ The money comes from long contracts (multi-year leases, take-or-pay supply deals
 | Capital spending (capex) | Money spent on buildings and equipment | Amazon about $220 billion (2026); Microsoft about $170 billion (calendar 2026); Meta $135 billion to $145 billion (2026); CoreWeave $37 billion to $39 billion (2026); Nebius $15.4 billion in the first nine months of 2026. Sources in section 4.1 | **More important**: the demand behind every employer here |
 | Lead time for transformers, switchgear, generators | Weeks from order to delivery. Order date = need date - commissioning - installation - lead time | Not verified in this run (see section 0). Micron says chip equipment lead times are rising (Dec 17, 2026, [Micron remarks](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf)) | **More important**: procurement, logistics and TPM roles at Microsoft, Nebius, Vultr, Vantage and Legrand plan around it |
 | Capacity price (PJM) | Price per MW-day paid for power plant capacity; per MW-year = price x 365 | 2027/2028: $333.44 per MW-day ([PJM](https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/)), about $121,700 per MW-year (my calculation). How much reaches a given bill depends on the utility and the contract | **More important**: a large part of the cost of power for every Northern Virginia data center |
+| Minimum demand charge (Dominion GS-5, from January 1, 2027) | Billed demand = the higher of actual demand or a set share of contracted demand, figured separately for generation, transmission and distribution | Shares: 60% for generation; 80% or 85% for transmission and distribution (the court opinion gives both). Worked example: a customer contracts 100 MW and draws 50 MW, so it is billed on 60 MW for generation and 80 to 85 MW for transmission and distribution ([Supreme Court of Virginia, December 23, 2026](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)) | **More important**: it changes the cost of contracted but unused power for large data centers in Dominion's area, which billing (Vantage), capacity (CoreSite) and site procurement (Microsoft) roles will meet |
 
 ### 2.3 The market in numbers (Northern Virginia and North America)
 
@@ -407,7 +408,7 @@ The money comes from long contracts (multi-year leases, take-or-pay supply deals
 
 ### Takeaway
 For these roles, three groups of rules matter, in this order:
-1. **The Northern Virginia power and land rules**: PJM capacity prices, PJM's large-load rules, Loudoun's end of by-right approval, and the 2026 state siting law. They decide when and where capacity can be sold.
+1. **The Northern Virginia power and land rules**: PJM capacity prices, PJM's large-load rules, Dominion's GS-5 rate class (from January 1, 2027), Loudoun's end of by-right approval and its November 2026 pause, and the 2026 state laws. They decide when and where capacity can be sold, and what it costs to reserve power.
 2. **The audit reports customers ask for**: SOC 2 and ISO 27001.
 3. **Facility vocabulary**: Uptime Tiers, TIA-942, ASHRAE, the NEC and OCP rack power.
 

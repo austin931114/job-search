@@ -77,7 +77,7 @@
       a: "Often yes. The kernel first gives out only addresses. Real memory is used when the program writes. If all programs really use what they reserved, the server swaps, and at the end the OOM killer comes. [[n-overcommit k-oom]]" },
     { level: "medium", imp: "less", q: "How do you find out if a server is a container, a virtual machine or real hardware?",
       a: "`systemd-detect-virt` names it: `docker`, `amazon` for a Nitro instance, or `none` for real hardware. [[n-detectvirt]]" },
-    { level: "medium", imp: "skip", q: "What does `nice` do?",
+    { level: "medium", imp: "less", q: "What does `nice` do?",
       a: "It starts a program with a lower priority for the CPU. The value goes from -20 (first) to 19 (last). It helps only when the CPU is busy. [[n-nice]]" },
 
     // ------------------------------------------------------------ hard
@@ -115,9 +115,17 @@
       a: "Every write goes to both volumes, so it needs twice the bandwidth and is not faster. EBS already keeps copies inside the zone. For safety, take snapshots. [[n-ebsraid n-ebswhat]]" },
     { level: "hard", imp: "skip", q: "What is the meaning of the last two numbers in a line of `/etc/fstab`?",
       a: "The first is for an old backup tool, `dump` (leave it 0). The second is the order of the disk check at boot: 0 never, 1 root, 2 others. [[m-fstab]]" },
-    { level: "hard", imp: "skip", q: "Which signals can a program not catch?",
-      a: "SIGKILL (9) and SIGSTOP. All others can be handled by the program. [[m-signal]]" },
-    { level: "hard", imp: "skip", q: "How can two programs on one server exchange data?",
-      a: "With a pipe, a socket, shared memory or a file. Signals only say that something happened. [[n-ipcs n-unix7 n-svipc m-signal]]" }
+    { level: "hard", imp: "more", q: "Which signals can a program not catch?",
+      a: "SIGKILL (9) and SIGSTOP. They also can't be blocked or ignored. All others can be handled by the program. [[m-signal]]" },
+    { level: "hard", imp: "less", q: "How can two programs on one server exchange data?",
+      a: "With a pipe, a socket, shared memory or a file. Signals only say that something happened. [[n-ipcs n-unix7 n-svipc m-signal]]" },
+    { level: "hard", imp: "more", q: "You type `ls -l` in a big folder and it hangs for a minute, but plain `ls` is fast. What do you suspect?",
+      a: "`ls -l` looks up the owner name of every file, and those lookups may go to a slow directory service such as LDAP. `ls -n` shows numbers instead; if it is fast, the name lookup is the problem. On network storage, the details of each file can also be slow. [[m-getpwnam t-ls m-stat2]]" },
+    { level: "hard", imp: "more", q: "A wrapper script must start a program that should survive a hangup. Why does `trap '' HUP` before `exec PROGRAM` work?",
+      a: "`trap ''` makes the shell ignore SIGHUP, and a signal that is ignored stays ignored after exec. So the program starts with SIGHUP ignored, unless it sets its own handler. [[m-bash m-execve]]" },
+    { level: "hard", imp: "less", q: "The volume group is full, and the file system you want to shrink is XFS. What now?",
+      a: "XFS can grow but in practice not shrink. Make a new, smaller volume, copy the data over, and remove the old one, or add space to the group. ext4 could shrink with `lvreduce -r`, while it is not mounted. [[m-xfsgrowfs m-lvreduce]]" },
+    { level: "medium", imp: "less", q: "How do you see the last five logins on a server?",
+      a: "`last -n 5` reads the login history from wtmp. `who` shows who is logged in now. On Ubuntu 26.04, `last` comes from the package wtmpdb. [[m-last u-wtmpdb]]" }
   ];
 })();

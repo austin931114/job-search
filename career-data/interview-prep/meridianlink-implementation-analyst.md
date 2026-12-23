@@ -1,0 +1,160 @@
+# Interview Intel: MeridianLink, Implementation Analyst
+
+**URL:** https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73
+**Legitimacy:** High Confidence (the report's "public company" note is outdated; MeridianLink has been private since 2025-10-24)
+**Report:** [071](../reports/071-meridianlink-2026-12-22.md)
+**Tracker:** #71, score 3.8/5, status Applied (as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** 7 Glassdoor reviews (read as search summaries; one may repeat another), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 10 employer pages, 9 news and other (7 candidate reports in all, possibly 6 distinct, 1 of them from 2025 or 2026)
+**Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
+**Evidence strength:** Weak: MeridianLink describes its interviews only in general (virtual, on camera, a possible skills exercise); 7 Glassdoor entries read as search summaries, 1 for this exact title (2021) and 1 from 2025.
+
+## The 15-minute version (More important)
+
+- What decides this loop [inferred from JD]: whether you can run a client deployment of DecisionLender: project plan, configuration, core connectivity and third-party integrations, timelines and client communication, inside a billable services team that tracks productivity and utilization (as of 2026-12-19; [1]).
+- The one thing to practice: plan a DecisionLender deployment for a new credit union out loud: kickoff, requirements, configuration of decision rules and dealer settings, integration testing with the dealer portals, credit bureaus and the core, training, go-live and handover (report 071; [5]). MeridianLink says interviews may include a skills-based exercise (as of 2026-12-23; [3]).
+- Biggest gap: no bank, credit union or lending software work, and no project manager title (report 071). Honest answer: say so, then show requirements turned into specs as a technical lead, integration and API work, and client-facing delivery.
+- Ownership: Centerbridge Partners took MeridianLink private on 2025-10-24 at $20.00 a share, about $1.6 billion paid for the shares ([7]). The employee FAQ said the remote policy was unchanged and hiring would follow business needs (as of 2025-08-15; [8]).
+- Why us: more than 1,800 community financial institutions use MeridianLink ([10]). DecisionLender automates indirect auto lending decisions; Axos Bank decisions 50% of its loans automatically, and Greater Iowa Credit Union cut indirect funding time by about half (as of 2026-12-23; [6]).
+
+## Interview steps, in order (More important)
+
+Typical: MeridianLink's careers FAQ describes a confirmation email after you apply, then an email from Talent Acquisition to set up a virtual, on-camera interview about experience, education, problem solving and communication, which may include a skills-based exercise; no timeline is given (as of 2026-12-23; [3]). Glassdoor, read as search summaries, shows a recruiter screen, one or two interviews and sometimes a final round, about 2 to 4 conversations; three older reports, one for this exact title, took about 2 weeks ([11]) [candidate reports only, 3 of 7] [2021 and undated sources; the timing may have changed]. The offer depends on background, credit and drug screens ([1]).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter screen | Video or phone; length not reported | Talent Acquisition | Why this role and company, your resume, your tools | [3] employer page; [11] candidate reports (2025 and undated) |
+| 2 | Hiring manager interview | Virtual, on camera | Hiring manager | Your previous role and experience | [3] [4] employer pages; [11] candidate report (Implementation Analyst, 2021) |
+| 3 | Skills exercise or case | Possible; kind not reported for this role | Not reported | Not reported | [3] [4] employer pages |
+| 4 | Panel or final round | 3 interviewers over 1.5 hours (a support or data role) | Panel | Not reported | [4] employer page; [11] candidate report |
+| 5 | Background, credit and drug screen | After the offer | None | Checks | [1] employer page |
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter screen (More important)
+- What they probe: why this role, why MeridianLink, a walk through your resume, and which tools you have used (Implementation Manager, 2025; [11]) [candidate reports only, 1 of 7]. Another reviewer found the recruiter scripted and needing an internal sheet to answer questions about the role (undated; [11]) [candidate reports only, 1 of 7].
+- Likely questions: as reported, plus [inferred from JD] which Microsoft tools you use, and whether you have worked with banks or credit unions.
+- Follow-up depth: not reported; the screen may be scripted.
+- What a strong answer shows:
+  - A one-minute story built on delivery work: requirements, configuration, integrations and client contact.
+  - Detailed questions about the role saved for the hiring manager.
+  - Pay: posted $69,840 to $90,000 ([1], [2]); the form had no salary question.
+
+### Hiring manager interview (More important)
+- What they probe: a walk through your previous role (Implementation Analyst, 2021; [11]) [candidate reports only, 1 of 7] [2021 source]; your long-term goals, and a time you went above and beyond for a customer (support and data roles; [11]) [candidate reports only, 1 of 7].
+- Likely questions [inferred from JD and report 071]:
+  - Plan a deployment for a new credit union. What happens in the first two weeks?
+  - A client misses its deadline for data or test sign-off. What do you do?
+  - Tell me about vague requirements that you turned into specs.
+  - How do you keep several deployments on schedule and your billable time on track?
+  - An integration with a credit bureau or the core fails in testing. How do you find out why?
+- Follow-up depth: not reported.
+- What a strong answer shows:
+  - A phased plan with owners and dates, a risk and issue log, and short status reports.
+  - Issues researched on your own before you escalate them, which the posting asks for ([1]).
+  - Stories: [Leadership] Technical lead and product owner at Proptimal; [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Finance] Excel export for a financial modeling platform.
+
+### Skills exercise or case (More important)
+- What they probe: MeridianLink says interviews may include a skills-based exercise relevant to the position ([3]), and its recruiting team schedules hiring manager screens, panel interviews, case study sessions and executive conversations ([4]). For Implementation Analyst there are no reports either way on a SQL test, an Excel test, a configuration exercise or a presentation.
+- Likely tasks [inferred from JD]: a mock kickoff call; an Excel task on a sheet of loan or dealer data; a written status update to a client; mapping fields between a loan application and the core.
+- Follow-up depth: not reported.
+- What a strong answer shows: XLOOKUP, SUMIFS and a pivot table done calmly; a status update that names the problem, the next step and the date of the next message. At other employers, this site's implementation sheet counts SQL tests in 6 of 8 and Excel tests in 4 of 8 implementation analyst loops ([19]).
+
+### Domain words: lending and DecisionLender (More important)
+- What they probe: the posting expects a thorough understanding of DecisionLender, best practice advice to clients, and core connectivity ([1]); no reports either way on lending questions.
+- What to know: in indirect lending, dealers send loan applications to lenders through Dealertrack, RouteOne, CUDL and other portals. In DecisionLender, lenders configure decision rules, dealer scoring, verification steps, stipulations, funding, automated counteroffers, and rate and dealer reserve calculations; it connects to vehicle value guides (NADA, Kelley Blue Book, Black Book, CARFAX), credit bureaus, core banking systems and marketplace vendors, and supports e-contracting and ACH funding ([5], [6]).
+- Declines: under Regulation B, a lender must notify the applicant within 30 days of a completed application about approval, a counteroffer or adverse action, and a decline notice must give specific reasons or the right to get them; missing a score cutoff alone is not a specific enough reason ([12]). The decline rules you configure feed those reasons [inferred]. MeridianLink Pathway turns the decline notice into digital next steps for the borrower (2026-08; [10]). Product postings name CFPB, TILA, ECOA, FCRA and fair lending rules ([20]).
+- Likely questions [inferred]: What is indirect lending? What is a stipulation? What happens to an application that is declined?
+- Follow-up depth: not reported.
+- What a strong answer shows: plain definitions, and an honest note that lending is new to you and what you learned for this interview.
+
+### Panel or final round (Less important)
+- What they probe: a support or data role had a final round with three interviewers over 1.5 hours (undated; [11]) [candidate reports only, 1 of 7]; "executive conversations" are a listed interview type ([4]).
+- Follow-up depth: not reported.
+- What a strong answer shows: the same stories, shorter, with a number in each.
+
+## Values and the behavioral round (More important)
+
+- Stated values: Customer success is our success; We deliver on our commitments; We strive to improve every day; We are stronger together (as of 2026-12-23; [3]). Mission: "Lending made human" ([9]).
+- What the round looks for: experience, education, problem solving and communicating ideas, among other key competencies ([3]). Reported questions: long-term goals, and a time you went above and beyond for a customer ([11]) [candidate reports only, 1 of 7]. Style: not reported; use STAR.
+- Stories to have ready:
+  - [Leadership] Technical lead and product owner at Proptimal: plans and dates kept (We deliver on our commitments).
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a client's problem fixed for good (Customer success is our success).
+  - [Reporting] KPI dashboards for Aden: client-facing delivery (We are stronger together).
+  - [Automation] Validation automation at Stampin' Up!: a process made faster (We strive to improve every day).
+
+## Company facts (Less important; first three bullets More important)
+
+- (More important) What it sells: cloud software for account opening, loan origination and decisioning, digital mortgage, collections and background screening, on the MeridianLink One platform; products include Consumer, Mortgage, Opening, DecisionLender, Insight, Collect and TazWorks; founded 1998 ([9]). More than 1,800 community financial institutions are customers (as of 2026-08; [10]). A fully remote company, Great Place to Work Certified for 2026 (as of 2026-12-23; [3]).
+- (More important) Ownership: on 2025-08-11 MeridianLink agreed to be acquired by Centerbridge Partners for $20.00 a share in cash ([8]). The deal closed on 2025-10-24: MeridianLink became a subsidiary of ML Holdco, funded by Centerbridge funds and debt; NYSE trading stopped; eight directors resigned and the officers stayed ([7]). The employee FAQ said roles would not change right away, a few public-company roles would be affected, unvested stock awards would become cash paid on the original vesting dates, and the remote policy was unchanged ([8]).
+- (More important) The team: the Services department, team "321 - Deployment" (as of 2026-12-23; [2]). The same team hires Senior Integration Support Engineering Specialists, who onboard partner integrations by API, host kick-off calls, read XML and JSON and write integration guides ([13]). Services sits under the Chief Customer Officer ([14]). The analyst delivers implementation, managed services and training as billable professional services ([1]).
+- Leadership and deals: Larry Katz became CEO on 2025-10-01 ([8]); a new CTO was named in January 2026, seen in search results only ([15]); a new Chief Revenue Officer and a new Chief Transformation Officer, covering innovation, growth, mergers and AI, started on 2026-07-01 ([16]); Credit Mountain, an AI financial wellness platform, was acquired and MeridianLink Pathway launched (2026-07-31 to 2026-08-03; [10]).
+- Layoffs: about 9% of staff in January 2024 ([17]) [2024 source]; none confirmed since the take-private; two 2026 employee reviews disagree on whether cuts continue ([18]).
+
+## Five questions to ask (More important)
+
+1. On a typical DecisionLender deployment, which parts does the analyst own, and which go to the integration specialists on the Deployment team? [1], [13]
+2. Which cores and dealer portals take the most time to connect, and what usually goes wrong in testing? [5], [6]
+3. How is utilization measured for analysts, and how is time to learn the product counted in the first months? [1]
+4. Since the move to private ownership and the new Chief Transformation Officer, what has changed in how deployments run? [7], [16]
+5. Does Pathway change what a lender has to configure for declined applicants? [10], [12]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
+
+In order of importance:
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: client deployments and onboarding are the job.
+- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: project schedules and the deployment life cycle.
+- More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: issues solved before they become escalations.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: internal and external stakeholder communication.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements at kickoff.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: core connectivity and third-party integrations.
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: researching issues on your own.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: educating client staff.
+- More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: lending words and score cutoffs.
+- More important: [Excel](../../site/subject.html?id=excel) `excel`: strong skill with Microsoft systems is required.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: proactive client communication.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: best practice advice and client requests.
+- Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: clients who miss deadlines or ask for too much.
+- Less important: [SQL](../../site/subject.html?id=sql) `sql`: not named in the posting; common in implementation loops elsewhere ([19]).
+- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how such loops run elsewhere.
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: case sessions are possible; no reports either way.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the background, credit and drug screens.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Can skip: none. No source shows a round that leaves a topic out.
+
+Missing from the site:
+- Lending workflow basics: loan origination, indirect auto lending through dealer portals, stipulations, dealer reserve and funding. No site text mentions them.
+- Adverse action rules for lenders: Regulation B notices and reasons, and FCRA. The site covers adverse action only in hiring background checks.
+- Billable professional services: utilization targets and tracking time on client projects. No site text covers them.
+
+## Gaps and how to answer them (Less important)
+
+- No bank, credit union or lending software experience (report 071): "Lending is a new domain for me. I learn systems fast by tracing the data, and here is what I learned about DecisionLender and indirect lending."
+- No formal project manager title (report 071): "As technical lead and product owner I turned requirements into specs, assigned the work and kept the dates."
+- DecisionLender and loan origination (report 071): none. Learn the domain words above.
+- Core banking systems: not in your CV (report 071). Ask which cores clients use most, and explain how you would test a connection: sample records, field mapping, and an agreed check of results.
+
+## Sources (Can skip)
+
+1. MeridianLink (Ashby), "Implementation Analyst", https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73, published 2026-12-19, read 2026-12-23 (saved copy in career-data/jds/). employer page
+2. MeridianLink, Ashby job list with pay, https://api.ashbyhq.com/posting-api/job-board/meridianlink?includeCompensation=true, read 2026-12-23. employer page
+3. MeridianLink, "Careers" (values and interview questions and answers), https://www.meridianlink.com/careers/, read 2026-12-23. employer page
+4. MeridianLink (Ashby), "Technical Recruiting Coordinator and Sourcer", https://jobs.ashbyhq.com/meridianlink/92e70fd2-a2ad-4120-8eaf-fdc92d37eea2, read 2026-12-23. employer page
+5. MeridianLink, "DecisionLender", https://www.meridianlink.com/products/decisionlender/, read 2026-12-23. employer page
+6. MeridianLink, indirect lending software, https://www.meridianlink.com/solutions/indirect-lending-software/, read 2026-12-23. employer page
+7. MeridianLink, Form 8-K on completing the merger (SEC), https://www.sec.gov/Archives/edgar/data/1834494/000114036125039178/ef20057538_8k.htm, 2025-10-24, read 2026-12-23. news
+8. MeridianLink, Schedule 14A materials with the employee questions and answers (SEC), https://www.sec.gov/Archives/edgar/data/1834494/000119312525181921/d78981ddefa14a.htm, 2025-08-15, read 2026-12-23. news
+9. MeridianLink, "About MeridianLink", https://www.meridianlink.com/about-meridianlink/, read 2026-12-23. employer page
+10. MeridianLink, release on acquiring Credit Mountain (PDF), https://www.meridianlink.com/wp-content/uploads/2026/08/MeridianLink-to-Acquire-Credit-Mountain-FINAL-08012026.pdf, 2026-08-03, read 2026-12-23. news
+11. Glassdoor, MeridianLink interview pages (7 entries, read as search summaries; details could not be tied to single review links): https://www.glassdoor.ca/Interview/MeridianLink-Interview-Questions-E374501.htm, https://clear.glassdoor.nl/Interview/MeridianLink-Implementation-Manager-Interview-Questions-EI_IE374501.0,12_KO13,35.htm, https://www.glassdoor.com.au/Interview/MeridianLink-Software-Support-Analyst-Interview-Questions-EI_IE374501.0,12_KO13,37.htm, https://www.glassdoor.ie/Interview/MeridianLink-Project-Manager-Interview-Questions-EI_IE374501.0,12_KO13,28.htm, reports from 2021 to 2025 and undated, read 2026-12-23. candidate report
+12. Cornell Legal Information Institute, 12 CFR 1002.9, notifications under Regulation B, https://www.law.cornell.edu/cfr/text/12/1002.9, read 2026-12-23. news and other
+13. MeridianLink (Ashby), "Senior Integration Support Engineering Specialist", https://jobs.ashbyhq.com/meridianlink/9335a528-4525-42d5-a18d-c22d8f00bf9c, and the TazWorks version, https://jobs.ashbyhq.com/meridianlink/be443aee-91f8-4f7f-af8d-975e15f4b319, read 2026-12-23. employer page
+14. MeridianLink, "Leadership", https://www.meridianlink.com/leadership/, read 2026-12-23. employer page
+15. Business Wire, "MeridianLink Appoints Raj Patel as Chief Technology Officer", https://www.businesswire.com/news/home/20260106807710/en/MeridianLink-Appoints-Raj-Patel-as-Chief-Technology-Officer, 2026-01-06, seen in search results only, 2026-12-23. news
+16. MeridianLink, release on the new Chief Revenue Officer and Chief Transformation Officer (PDF), https://www.meridianlink.com/wp-content/uploads/2026/07/CRO-Transformation-Draft-Press-Release-06152026.pdf, 2026-07-01, read 2026-12-23. news
+17. MeridianLink, Form 8-K on the January 2024 reduction in staff (SEC), https://www.sec.gov/Archives/edgar/data/0001834494/000183449424000012/mlnk-20240108.htm, 2024-01-08, read 2026-12-23. news
+18. Glassdoor, MeridianLink employee review (2026), https://www.glassdoor.com.au/Reviews/Employee-Review-MeridianLink-E374501-RVW102320443.htm, read as a search summary 2026-12-23. news and other
+19. This site, implementation study sheet in site/data/paths.js, https://github.com/austin931114/job-search/blob/main/site/data/paths.js, read 2026-12-23. news and other
+20. MeridianLink (Ashby), "Sr. Product Manager, Task Automation", https://jobs.ashbyhq.com/meridianlink/c245c95a-9249-4733-ae37-279cd267efb6, read 2026-12-23. employer page

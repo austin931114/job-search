@@ -1585,5 +1585,75 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae": "more",
       "data-ai": "more"
     }
+  },
+  {
+    "id": "sup-sql-01",
+    "t": "sql",
+    "topics": [
+      "sql",
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You compare a `customers` table with a `billing_accounts` table and need every customer without an account and every account without a customer, in one result. Which join?",
+    "o": [
+      "`FULL OUTER JOIN`, then keep the rows where either side is null",
+      "`INNER JOIN`",
+      "`LEFT JOIN` from customers",
+      "`CROSS JOIN`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A full outer join keeps matched pairs and the unmatched rows of both tables, with nulls on the missing side. Filtering for `c.id is null or b.customer_id is null` leaves only the rows that have no partner.",
+    "w": [
+      "",
+      "An inner join keeps only the matches, so it drops exactly the rows you want.",
+      "A left join keeps customers without accounts, but drops accounts without customers.",
+      "A cross join pairs every row with every row and matches nothing."
+    ],
+    "s": "https://www.postgresql.org/docs/current/sql-select.html",
+    "from": [
+      "infra-bank-2026-12-23:sup-sql-01"
+    ]
+  },
+  {
+    "id": "sup-sql-02",
+    "t": "sql",
+    "topics": [
+      "sql",
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "An `employees` table has `id`, `name` and `manager_id`. You need each employee's name next to the manager's name, and the boss, who has no manager, must stay in the list. Which query shape?",
+    "o": [
+      "`employees e LEFT JOIN employees m ON m.id = e.manager_id`",
+      "`employees e INNER JOIN employees m ON m.id = e.manager_id`",
+      "`employees e LEFT JOIN employees m ON m.manager_id = e.id`",
+      "`employees e CROSS JOIN employees m`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "This is a self join: the table appears twice under two names. The employee's `manager_id` points to the manager's `id`. A left join keeps the boss, whose `manager_id` is null, with a null manager name.",
+    "w": [
+      "",
+      "An inner join drops the boss, who has no matching manager row.",
+      "This joins each employee to the people who report to them, not to their manager.",
+      "A cross join pairs everyone with everyone."
+    ],
+    "s": "https://www.postgresql.org/docs/current/sql-select.html",
+    "from": [
+      "infra-bank-2026-12-23:sup-sql-02"
+    ]
   }
 ]);

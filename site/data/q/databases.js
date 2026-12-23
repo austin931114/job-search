@@ -1904,5 +1904,311 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-db:db-69"
     ]
+  },
+  {
+    "id": "db-70",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A Redis server uses only AOF persistence with `appendfsync everysec`, the default. The machine loses power. About how much data can be lost?",
+    "o": [
+      "About the last second of writes",
+      "Everything since the last snapshot, which can be minutes",
+      "Nothing, because every write is flushed to disk first",
+      "All data, because Redis keeps everything in memory"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The AOF logs every write and is replayed at start. With `everysec`, Redis flushes the log to disk once a second, so a crash loses about one second. `always` flushes on every write and is the slowest; `no` leaves it to the operating system.",
+    "w": [
+      "",
+      "That is what RDB snapshots alone can lose.",
+      "That would be `appendfsync always`.",
+      "The AOF on disk brings the data back at restart."
+    ],
+    "s": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+    "from": [
+      "infra-bank-2026-12-23:db-70"
+    ]
+  },
+  {
+    "id": "db-71",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "In Redis Cluster, a command that reads `user:123:profile` and `user:123:cart` together fails, though each key works alone. What fixes it?",
+    "o": [
+      "Name the keys with a hash tag, such as `user:{123}:profile` and `user:{123}:cart`, so they land in the same hash slot",
+      "Add more primaries to the cluster",
+      "Turn on AOF persistence",
+      "Use `redis-cli` without the `-c` option"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Redis Cluster splits keys into 16,384 hash slots, and a command on several keys works only if they are all in the same slot. With a hash tag, only the part in braces is hashed, so related keys share a slot.",
+    "w": [
+      "",
+      "More primaries spread the slots further; the keys would still be in different slots.",
+      "Persistence has nothing to do with where keys live.",
+      "`-c` makes redis-cli follow redirects; leaving it out helps nothing."
+    ],
+    "s": "https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/",
+    "from": [
+      "infra-bank-2026-12-23:db-71"
+    ]
+  },
+  {
+    "id": "db-72",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Why does Redis advise at least three Sentinels, on separate machines?",
+    "o": [
+      "A majority of Sentinels must agree before a failover, so the system survives one failed Sentinel or machine",
+      "Each Sentinel stores a third of the data",
+      "Three Sentinels make replication synchronous",
+      "Redis refuses to start with fewer than three"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Sentinels watch the primary, and a majority of them must authorize a failover. With three on independent machines, one can fail and the other two are still a majority. Replication stays asynchronous, so confirmed writes can still be lost in a failover.",
+    "w": [
+      "",
+      "Sentinels hold no data; they watch the servers.",
+      "Replication stays asynchronous whatever the number of Sentinels.",
+      "Redis starts without any Sentinel."
+    ],
+    "s": "https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/",
+    "from": [
+      "infra-bank-2026-12-23:db-72"
+    ]
+  },
+  {
+    "id": "db-73",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A new app server can't connect to a MongoDB Atlas cluster; the old servers can. The connection string is the same. What do you check first?",
+    "o": [
+      "Whether the new server's address is on the project's IP access list",
+      "Whether the cluster needs a new primary",
+      "Whether the collection has an index",
+      "Whether the shard key is right"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Atlas accepts connections only from addresses or CIDR ranges on the project's IP access list. A new server with a new address is the classic case. Temporary entries can also expire.",
+    "w": [
+      "",
+      "An election would affect the old servers too.",
+      "Indexes make queries fast; they don't block connections.",
+      "The shard key decides where data lives, not who may connect."
+    ],
+    "s": "https://www.mongodb.com/docs/atlas/security/ip-access-list/",
+    "from": [
+      "infra-bank-2026-12-23:db-73"
+    ]
+  },
+  {
+    "id": "db-74",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A sharded MongoDB collection uses `created_at` as its shard key. Inserts are slow, and one shard does almost all the work. Why?",
+    "o": [
+      "A key that only grows sends every new document to the last range, on one shard; a hashed key would spread them",
+      "The collection has too many indexes",
+      "The replica set is electing a new primary",
+      "MongoDB can't shard by a date field"
+    ],
+    "a": [
+      0
+    ],
+    "e": "MongoDB advises a shard key with many values, no very common value, and no steady growth. With a growing key such as a time, every insert goes to the chunk with the highest values, on one shard. Hashed sharding spreads such inserts; since 5.0, `reshardCollection` can change the key.",
+    "w": [
+      "",
+      "Indexes slow writes a little everywhere; they don't pick one shard.",
+      "An election stops writes briefly; it doesn't put them all on one shard.",
+      "Dates can be shard keys; the problem is that they only grow."
+    ],
+    "s": "https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/",
+    "from": [
+      "infra-bank-2026-12-23:db-74"
+    ]
+  },
+  {
+    "id": "db-75",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A Snowflake query profile shows many gigabytes \"spilled to remote storage\". What does it mean, and what helps?",
+    "o": [
+      "The warehouse ran out of memory and local disk for a step; use a larger warehouse or process the data in smaller batches",
+      "The result was too big for the result cache; turn the cache off",
+      "The query waited in the queue; add a cluster",
+      "The table has no clustering key; add a primary key"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Spilling means the warehouse lacked memory for a step and wrote to local disk, then to remote storage, which is much slower. A larger warehouse has more memory; smaller batches need less. The `bytes_spilled` columns in `account_usage.query_history` find such queries.",
+    "w": [
+      "",
+      "Spilling happens while the query runs, not in the result cache.",
+      "Time in the queue is a different number in the profile.",
+      "Snowflake records primary keys but does not use them to speed up queries."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+    "from": [
+      "infra-bank-2026-12-23:db-75"
+    ]
+  },
+  {
+    "id": "db-76",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A PostgreSQL table has row level security enabled and no policies. A normal user runs `select * from orders`. What happens?",
+    "o": [
+      "The query returns zero rows, with no error",
+      "The query fails with \"permission denied for table orders\"",
+      "The query returns every row, because there is no policy",
+      "The table is locked until a policy is added"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With row level security on and no policy, the default is deny: no rows are visible or can be changed, and the query simply returns nothing. \"Permission denied\" comes from missing grants instead. The table's owner and superusers skip row security unless `force row level security` is set.",
+    "w": [
+      "",
+      "That error comes from grants, not from row security.",
+      "No policy means no access, not full access.",
+      "Row security doesn't lock the table."
+    ],
+    "s": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "from": [
+      "infra-bank-2026-12-23:db-76"
+    ]
+  },
+  {
+    "id": "db-77",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A cache places keys with `hash(key) % number_of_servers`. Why is adding a fifth server to four painful, and what avoids it?",
+    "o": [
+      "Nearly every key maps to a new server, so almost all data moves; consistent hashing moves only a small share",
+      "The fifth server gets no keys at all until a restart",
+      "Hashes can't be computed for five servers",
+      "Only the keys of the first server move"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With modulo hashing, changing the number of servers changes the result for almost every key. Consistent hashing puts servers and keys on a ring, so a new server takes over only the keys next to it, and virtual nodes keep the load even.",
+    "w": [
+      "",
+      "With modulo hashing it gets keys at once, which is exactly what moves the others.",
+      "Any number of servers works with a modulo.",
+      "Most keys move, not just one server's."
+    ],
+    "s": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+    "from": [
+      "infra-bank-2026-12-23:db-77"
+    ]
+  },
+  {
+    "id": "db-78",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Data is stored in 3 copies. Which write and read settings make every read see the latest acknowledged write?",
+    "o": [
+      "Write to 2 copies and read from 2, because 2 + 2 is more than 3",
+      "Write to 1 copy and read from 1",
+      "Write to 1 copy and read from 2",
+      "Any setting, because copies are always the same"
+    ],
+    "a": [
+      0
+    ],
+    "e": "If a write waits for W copies and a read asks R copies, and W + R is more than the number of copies, at least one copy the read asks has the write. With three copies, QUORUM (2) for both gives that; ONE and ONE is faster but may return an old value.",
+    "w": [
+      "",
+      "1 + 1 is less than 3, so the read may ask a copy that hasn't got the write.",
+      "1 + 2 is 3, not more than 3, so the two sets may not overlap.",
+      "Copies are updated one after another and can differ for a moment."
+    ],
+    "s": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+    "from": [
+      "infra-bank-2026-12-23:db-78"
+    ]
   }
 ]);
