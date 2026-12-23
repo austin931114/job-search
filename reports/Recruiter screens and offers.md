@@ -521,7 +521,7 @@ None of these companies publishes a full US interview process, and the evidence 
 
 ### "Professional working proficiency" means about ILR level 3
 
-Job ads borrow their language levels from the US government's ILR scale, where level 2 is limited working proficiency, **level 3 is general professional proficiency**, level 4 advanced professional and level 5 functionally native ([ILR, no date](https://www.govtilr.org/Skills/ILRscale2.htm)). LinkedIn's five labels (elementary, limited working, professional working, full professional, native or bilingual) follow the same names ([Microsoft Learn, no date, not opened](https://learn.microsoft.com/en-us/linkedin/shared/references/fields/languages)), so "professional working proficiency" in an ad most likely means about ILR 3, and "native or bilingual" means ILR 5. Formal tests appear mainly for customer-facing roles; only Language Testing International issues official ACTFL ratings ([ACTFL, no date](https://www.actfl.org/use-of-actfl-proficiency-guidelines-and-issuing-of-official-actfl-tests)), and short AI-scored or online tests are sold to employers ([SHRM, no date, not opened](https://www.shrm.org/resourcesandtools/hr-topics/technology/pages/technology-is-changing-language-skills-assessments-training.aspx)). For professional roles the check is usually informal: the interviewer switches to Mandarin. For a fluent speaker, the weak spots are technical vocabulary after years of working in English, reading and writing the other script, and the other region's terms.
+Job ads borrow their language levels from the US government's ILR scale, where level 2 is limited working proficiency, **level 3 is general professional proficiency**, level 4 advanced professional and level 5 functionally native ([ILR, no date](https://www.govtilr.org/Skills/ILRscale2.htm)). LinkedIn's five labels (elementary, limited working, professional working, full professional, native or bilingual) echo the ILR's names, which they match only for levels 1 and 2 ([Microsoft Learn, no date, opened in the review of 2026-12-23](https://learn.microsoft.com/en-us/linkedin/shared/references/fields/languages)), so "professional working proficiency" in an ad most likely means about ILR 3, and "native or bilingual" means ILR 5. Formal tests appear mainly for customer-facing roles; only Language Testing International issues official ACTFL ratings ([ACTFL, no date](https://www.actfl.org/use-of-actfl-proficiency-guidelines-and-issuing-of-official-actfl-tests)), and short AI-scored or online tests are sold to employers ([SHRM, no date, not opened](https://www.shrm.org/resourcesandtools/hr-topics/technology/pages/technology-is-changing-language-skills-assessments-training.aspx)). For professional roles the check is usually informal: the interviewer switches to Mandarin. For a fluent speaker, the weak spots are technical vocabulary after years of working in English, reading and writing the other script, and the other region's terms.
 
 ### Taiwan and mainland terms differ most in core computing words
 
@@ -541,7 +541,7 @@ Core computing words mostly differ between Taiwan usage (Traditional characters)
 | cloud computing | 雲端運算 | 云计算 |
 | API | 應用程式介面 | 应用程序接口 |
 | debugging | 除錯, 偵錯 | 调试 |
-| log file | 紀錄檔 | 日志 |
+| log file | 記錄檔, 日誌檔 | 日志文件 |
 | AI | 人工智慧 | 人工智能 |
 | large language model | 大型語言模型 | 大语言模型, 大模型 |
 | AI agent | AI 代理, 代理程式 | 智能体 |
@@ -550,16 +550,16 @@ Core computing words mostly differ between Taiwan usage (Traditional characters)
 | project | 專案 | 项目 |
 | quality | 品質 | 质量 |
 | information | 資訊 | 信息 |
-| user | 使用者 | 用户 |
+| user | 使用者, 用戶 | 用户 |
 | file | 檔案 | 文件 |
 | document | 文件 | 文档 |
-| optimization | 最佳化 | 优化 |
+| optimization | 最佳化, 優化 | 优化 |
 | stakeholder | 利害關係人 | 利益相关者 |
 | data center | 資料中心 | 数据中心 |
 | UPS | 不斷電系統 | 不间断电源 |
-| cooling | 散熱 | 制冷 |
+| cooling | 冷卻, 散熱 | 冷却, 散热 |
 
-Some words are the same in both and differ only in script, such as machine learning (機器學習 / 机器学习), fine-tuning (微調 / 微调), retrieval-augmented generation (檢索增強生成 / 检索增强生成), supply chain management (供應鏈管理 / 供应链管理), procurement (採購 / 采购), supplier (供應商 / 供应商), rack (機櫃 / 机柜) and root cause analysis (根本原因分析). Note the trap in the table: 文件 means "document" in Taiwan but "file" on the mainland.
+Some words are the same in both and differ only in script, such as machine learning (機器學習 / 机器学习), fine-tuning (微調 / 微调), retrieval-augmented generation (檢索增強生成 / 检索增强生成), supply chain management (供應鏈管理 / 供应链管理), procurement (採購 / 采购), supplier (供應商 / 供应商), rack (機櫃 / 机柜) and root cause analysis (根本原因分析). Note the trap in the table: 文件 means "document" in Taiwan but "file" on the mainland. (Review of 2026-12-23: the table was checked against Taiwan's NAER term database and the Ministry of Education dictionary, and in part against the mainland's termonline. The log file and cooling rows were wrong and are corrected: 制冷 means refrigeration, not cooling, and 日志 is a log, said 日誌 in Taiwan too. 用戶 and 優化 are also used in Taiwan. 项目 means an item in Taiwan and 质量 means mass, so those two mainland words can mislead a Taiwan listener. In Taiwan 微 in 微調 is read wéi, not wēi.)
 
 ### Practice phrases in both varieties
 
