@@ -40,19 +40,19 @@ Note: the study site's analyst guide calls live SQL and pandas Recidiviz's "firs
 
 ### Introduction call (More important)
 - Content not reported. Likely [inferred from JD]: why criminal justice, and why Recidiviz; the fixed $97,000; remote work; the live coding format.
-- Your angle: confirm the fixed pay works for you. Ask whether the technical step is live coding, a take-home, or both, and whether any state partner requires a background or fingerprint check; report 035 notes that some corrections agencies require one for people who handle their data ([2]).
+- Your angle: confirm the fixed pay works for you. Ask whether the technical step is live coding, a take-home, or both, and whether any state partner requires a background or fingerprint check; report 035 notes that some corrections agencies require one for people who handle their data (as of 2026-12-18; [2]).
 
 ### Live SQL and pandas (More important)
 - Reported (1 report, June 2026): two live technical interviews in SQL and Python; questions not shown; follow-ups: not reported (as of 2026-06; [8]) [candidate reports only].
-- Recidiviz builds each interview around skills the role needs ([3]); the stack is Google Cloud, BigQuery, Looker, Jupyter notebooks and pandas ([1]).
+- Recidiviz builds each interview around skills the role needs (as of 2026-12-23; [3]); the stack is Google Cloud, BigQuery, Looker, Jupyter notebooks and pandas (as of 2026-12-18; [1]).
 - Chains to prepare [inferred from JD]:
   - SQL: the 12-month return rate. Follow-ups: which return counts (a new admission, a revocation, a new conviction); people released too recently; several releases per person; how you check the denominator.
   - pandas: "Monthly rates by facility, then a chart." Follow-ups: a merge that repeats rows (check counts, or use the merge's `validate` argument); missing months versus zero; the right denominator in a groupby; labeling the chart for a funder.
   - Metric: "Define a usage metric for a supervision officer tool." Follow-ups: the eligible population as the denominator; viewed versus acted on; how it fits the aggregated metrics framework.
-- Algorithm puzzles: unlikely, since the form names SQL and pandas and the careers page rules out trick questions ([2] [3]); not ruled out.
+- Algorithm puzzles: unlikely, since the form names SQL and pandas and the careers page rules out trick questions (as of 2026-12-23; [2] [3]); not ruled out.
 
 ### Take-home, if offered instead (Less important)
-- The careers page offers a take-home project plus a follow-up interview as an alternative ([3]). For other roles, candidates called take-homes vague, invented on the spot, or a lot of unpaid work, and a Senior Manager candidate did a work sample and then heard the role had closed (years not visible; [9]) [candidate reports only]. Ask the scope, the time limit and whether it is paid.
+- The careers page offers a take-home project plus a follow-up interview as an alternative (as of 2026-12-23; [3]). For other roles, candidates called take-homes vague, invented on the spot, or a lot of unpaid work, and a Senior Manager candidate did a work sample and then heard the role had closed (years not visible; [9]) [candidate reports only]. Ask the scope, the time limit and whether it is paid.
 
 ### Follow-up and experience interviews (More important)
 - Reported: "talk about a data analysis project" (as of 2026-06; [8]); one candidate had no talk about past work, only an imagined scenario about Recidiviz products; another had a timed assignment with a manager (years not visible; [9]) [candidate reports only]. Follow-ups: not reported.
@@ -117,9 +117,9 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- pandas, live (required, not on the CV; [2]): practice groupby, merge with `validate`, pivot tables, date handling and one chart, saying each step aloud and checking row counts.
-- Forecasting and causal inference (preferred, missing; [2]): use the 15-minute answer, and say plainly where your method would stop being valid.
-- Criminal justice data (preferred, missing; [1]): "I have not worked with corrections data. I would start with the definitions, what counts as a release, a return and a revocation in each state, because those decide every rate."
+- pandas, live (required, not on the CV; as of 2026-12-18; [2]): practice groupby, merge with `validate`, pivot tables, date handling and one chart, saying each step aloud and checking row counts.
+- Forecasting and causal inference (preferred, missing; as of 2026-12-18; [2]): use the 15-minute answer, and say plainly where your method would stop being valid.
+- Criminal justice data (preferred, missing; as of 2026-12-18; [1]): "I have not worked with corrections data. I would start with the definitions, what counts as a release, a return and a revocation in each state, because those decide every rate."
 - Live coding: say the plan first, write the simple version, then check it on a few rows.
 
 ## Sources (Can skip)

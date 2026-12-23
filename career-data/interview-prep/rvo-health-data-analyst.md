@@ -58,7 +58,7 @@ Which round, if any, happens in Charlotte is not reported (as of 2026-12-23; [2]
   - Cohort retention in SQL. Follow-ups: users with no account; duplicate users; proving cohort sizes add up to the total.
   - "We tested a new coupon page. Ship it?" Follow-ups: the main metric (claims per visitor); sample size and test length; guardrails; a novelty effect; groups of uneven size; looking at results too early.
   - "What is a decision engine, and how would you check that one works?" Follow-ups: rules versus a model; a holdout group that does not get it; which metric proves value.
-- A take-home: no reports either way. Python or R is preferred, not required ([1]).
+- A take-home: no reports either way. Python or R is preferred, not required (as of 2026-12-18; [1]); both are on your CV.
 
 ### Executive interview (More important)
 - Reported: it is the last step; content not reported (as of 2026-04; [4]) [candidate reports only].
@@ -115,7 +115,7 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Experiments, decision engines and unit economics (high importance, missing; as of 2026-12-18; [2]): use the 15-minute answer, then show you can define LTV for a per-fill business on the spot.
-- dbt and LookML (partial; [2]): describe the modular SQL, tests and shared definitions you have built, and say dbt and LookML are the tools you would adopt; do not claim production dbt you have not done.
+- dbt and LookML (partial; as of 2026-12-18; [2]): describe the modular SQL, tests and shared definitions you have built, and say dbt and LookML are the tools you would adopt; do not claim production dbt you have not done.
 - Pay and level: the job asks 2+ years and pays $70,000 to $95,000 by location (as of 2026-12-18; [1]). If asked why you want it, say what draws you (owning decisions on a growing consumer health product), and ask for the Northern Virginia band at the recruiter screen ([2]).
 
 ## Sources (Can skip)

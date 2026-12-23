@@ -179,7 +179,7 @@
       group: "blocks",
       imp: "less",
       title: "Rate limits: treat them as a budget",
-      why: "Celonis asks its architects for \"pagination, rate limits, and incremental (delta) loads\", and one account of an OpenAI interview names API limits [[celonis cand_openai]]. Only 2 of the 269 postings use the words, and none of our reports is about them [[postings accounts]]. So one sentence is enough in most rounds: \"First I check how many calls they allow.\"",
+      why: "Celonis asks its architects for \"pagination, rate limits, and incremental (delta) loads\", and one account of an OpenAI interview names API limits [[celonis cand_openai]]. Only 2 of the 269 postings use the words, and none of the 56 reports and exercises behind this guide is about them [[postings accounts]]. The question bank of 2026-12-23 has one: an implementation engineer round at Tennr asked for a rate limiting system at a high level, in one report [[qb3_tennr]]. So one sentence is enough in most rounds: \"First I check how many calls they allow.\" If they ask you to build the limiter, the follow-up questions on where the bucket lives, and how Stripe runs its limiters, show how.",
       what: "An API lets you make only so many calls. Find out what the limit covers, do the sum out loud, send batches, ask only for changes, and slow down before you are told to.",
       terms: ["rate-limit", "token-bucket", "retry-after", "backpressure", "batch-call"],
       table: {
@@ -210,7 +210,9 @@
       next: [
         { q: "How do ten workers share one limit?", a: "They ask one shared counter before each call. For most integrations I use a single sender instead. It is simpler, and the limit is the bottleneck anyway." },
         { q: "You set the limits now. How?", a: "One limit for each customer, and one for the whole service, so that it stays up. I return 429 with a wait time, publish the numbers, and let bulk loads run at night." },
-        { q: "What is a token bucket?", a: "A bucket that refills at a steady rate. Each call takes one token. A full bucket allows a short burst. An empty one makes you wait." }
+        { q: "What is a token bucket?", a: "A bucket that refills at a steady rate. Each call takes one token. A full bucket allows a short burst. An empty one makes you wait." },
+        { q: "You run ten servers. Where does the bucket live?", a: "In one shared store that all ten read, such as Redis, with one bucket for each customer. Taking a token and checking what is left happen in one step, so two servers can't both spend the last one. Stripe runs its limiters this way [[qb3_ratelim]]." },
+        { q: "That shared store goes down. Do you block every call?", a: "Usually not. The limiter lets calls through and raises an alert, because a short time without limits hurts less than an outage. Stripe's limiters do the same, and each new limit first runs in a mode that only logs [[qb3_ratelim]]." }
       ],
       q: "Their API allows 100 requests in 10 seconds. How do you design for that?",
       a: "I treat the limit as a budget. First I find out what it covers: per second or per day, for our app or for the whole company, because other tools may share it. Then I compare it with what we need. Say we have to push 50,000 records and can send 100 in one call. That is 500 calls, and at 10 a second it takes under a minute. So batches solve it before any clever code. Next, all calls go through one place that keeps count, so that ten workers do not each think they have the full budget. If we still get a 429, we wait as long as they tell us, and then go on. Urgent updates go first, and big loads run at night. I also cut the waste: ask only for records that changed, and keep lists that rarely change. And I alert at 80% of the daily limit, so that nobody finds out from an outage.",
@@ -220,7 +222,8 @@
         "**A minute limit can act like a second limit.** Anthropic says that 60 requests a minute may be enforced as 1 a second (as of December 2026) [[claude_rl]]. Spread the calls.",
         "**Not every 429 is about speed.** As of December 2026, on the Claude API, reaching the monthly spending cap of your tier also returns 429, and trying again keeps failing. A lower limit that you set yourself returns 400 [[claude_rl]].",
         "**Ignoring the wait makes it worse.** Microsoft Graph keeps counting your calls while you are slowed down [[graph_throttle]].",
-        "**Overnight AI work.** As of December 2026, Claude's batch service takes up to 100,000 requests at half price and usually finishes within an hour [[claude_batch]]. A big first load does not have to fight with your live users."
+        "**Overnight AI work.** As of December 2026, Claude's batch service takes up to 100,000 requests at half price and usually finishes within an hour [[claude_batch]]. A big first load does not have to fight with your live users.",
+        "**A limiter as a system, as Stripe runs it.** Four parts: a limit on requests per second for each user, a limit on requests in flight at the same time, and two load shedders that drop less important traffic first when the servers get busy. The token buckets live in Redis. New limits first run in a mode that only logs, each limit can be switched off, and when Redis fails, calls go through [[qb3_ratelim]]."
       ],
       s: "celonis hs_usage claude_rl",
       own: "an API limit you worked with, and how you stayed under it.",

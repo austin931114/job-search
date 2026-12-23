@@ -6,7 +6,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "ab-design", group: "ab", imp: "more", title: "Designing an A/B test: effect size, sample and length",
-      why: "Test design is the second biggest tag in the bank: 17 rows by our count (ST-034 to ST-050), 7 of them at Meta, with Chime, Capital One, Google, Intuit, DoorDash, Uber, Anthropic and Home Depot. Statistics or experiments appear in 5 of the 13 analyst postings the owner saved (our count). The first answer is in Experiments and basic statistics in the BI guide; the follow-ups here are the ones it leaves out. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
+      why: "Test design is the second biggest tag in the bank: 17 rows by our count (ST-034 to ST-050), 7 of them at Meta, with Chime, Capital One, Google, Intuit, DoorDash, Uber, Anthropic and Home Depot. Statistics or experiments appear in 5 of the 13 analyst postings the owner saved (our count). Google asks how to evaluate ads ranking (ST-042), at awareness level for an analyst. The first answer is in Experiments and basic statistics in the BI guide; the follow-ups here are the ones it leaves out. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
       what: "A test design is a chain: the goal, the hypothesis, one primary metric, guardrails, the unit of randomization, the smallest effect worth finding, the sample size and the length. Each follow-up questions one link of it.",
       more: [
         { title: "The chain, for a progress bar in onboarding", head: ["Link", "Say", "Why"], rows: [
@@ -23,6 +23,12 @@
           "4,000 new users a day, split in two, is 2,000 per group a day, so 7.2 days. Run 14 days, two full weeks, so every weekday counts twice.",
           "Base 2%, find a 10% relative lift (0.2 points): 16 x 0.02 x 0.98 / 0.002^2 = 78,400 per group.",
           "Half the effect needs four times the users, because the effect is squared."
+        ] },
+        { title: "Evaluating a ranking model, such as ads ranking (awareness level)", items: [
+          "**Offline first.** On held-out logs, check how well the model's predicted click chances rank what users later clicked. AUC is the chance that a random clicked ad is ranked above a random unclicked one. [[google-auc]] Also check that predicted and actual click rates match.",
+          "**Then online.** An A/B test with a metric for each side: users (ads hidden, engagement over weeks), advertisers (conversions, cost per conversion) and the platform (revenue per 1,000 impressions). The number of ads shown is a guardrail.",
+          "**The catch.** Advertisers' budgets are shared by both groups, so a model that spends budget faster in treatment can starve control. For advertiser metrics, split budgets or randomize by advertiser.",
+          "Offline and online evaluation of an AI feature is covered in more depth in the Applied AI engineering guide, in An offline test set from real cases, and a golden set."
         ] }
       ],
       breaks: [
@@ -46,7 +52,7 @@
         { q: "Who should be in the test?", a: "Only users who could see the change, such as new sign-ups who reach step 1. Users who never reach it add noise and no effect, so the test needs more people." }
       ],
       terms: ["power", "oec", "guardrail-metric", "triggered-filtering"],
-      see: "bi#t-stats",
+      see: "bi#t-stats aieng#t-e-offline",
       s: "miller psu-size gd-meta aced-meta pc-chime pc-cap-ab" },
 
     { id: "ab-pitfalls", group: "ab", imp: "more", title: "What goes wrong in A/B tests: peeking, many metrics, novelty and a bad split",
@@ -137,7 +143,14 @@
           ["50", "0.02", "1.98, about twice the users"],
           ["400", "0.05", "about 21 times (tested)"]
         ] },
-        "**Switchback test.** One unit, such as a city, switches between treatment and control at random over time. It is used from ride-hailing to online marketplaces. The main risk is carryover: one period's treatment still affects the next. [[switchback]]"
+        "**Switchback test.** One unit, such as a city, switches between treatment and control at random over time. It is used from ride-hailing to online marketplaces. The main risk is carryover: one period's treatment still affects the next. [[switchback]]",
+        { title: "Estimate the ICC from past data, before the test (tested in python3)", items: [
+          "Take a past period of the metric for users in a few clusters, and split its variance into the part between clusters and the part within them, with a one-way ANOVA by cluster.",
+          "Example: four past cities, five users each, weekly orders. City averages 4, 5, 3 and 5. The mean square between cities is 4.58, and within cities 2.5.",
+          "The between-city part is (4.58 - 2.5) / 5 = 0.42, so ICC = 0.42 / (0.42 + 2.5), about 0.14. The ICC is the share of the variance that lies between clusters. [[de-icc]]",
+          "Use many more clusters than four in practice: an ICC from a handful of clusters is itself very uncertain."
+        ] },
+        "**Contamination check.** During the test, measure how many control users dealt with treated ones, such as orders served by a driver from a treated area. If that share is large, the clusters were too small."
       ],
       breaks: [
         "**Randomizing riders when drivers are shared.**",
@@ -156,7 +169,8 @@
       next: [
         { q: "How much bigger must a cluster test be?", a: "Multiply the user-level sample by 1 + (m - 1) x ICC. With 50 users per cluster and an ICC of 0.02, that is 1.98, about twice the users. [[de-icc]]" },
         { q: "How long should each switchback slot be?", a: "Longer than the effect lasts, so one slot does not spill into the next, and short enough to get many slots. A delivery that takes 40 minutes suggests slots of an hour or more." },
-        { q: "A feed shows content from people who are not friends. Where is the interference?", a: "Friends see each other's posts and reactions. Randomize clusters of connected users, or compare a user-level test with a cluster-level one to see how big the spillover is." }
+        { q: "A feed shows content from people who are not friends. Where is the interference?", a: "Friends see each other's posts and reactions. Randomize clusters of connected users, or compare a user-level test with a cluster-level one to see how big the spillover is." },
+        { q: "How do you get the ICC before the test?", a: "From past data: a one-way ANOVA of the metric by cluster gives the variance between clusters and within them, and the ICC is the between part over the total. Then check during the test how many control users dealt with treated ones. [[de-icc]]" }
       ],
       s: "de-icc switchback aced-st pc-network pc-meta-pa pc-cap-ab" },
 

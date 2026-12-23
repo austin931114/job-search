@@ -58,7 +58,7 @@ Interns reported a drug test and a background check, from a sample of three inte
   - "Move a report from development to production." Follow-ups: deployment pipeline stages; rules that switch the data source per stage; version control for Power BI files; Azure DevOps releases.
 
 ### Team or panel (Less important)
-- Likely [inferred from JD]: code reviews, sprint planning, documentation under governance standards, supporting report users and guiding newer developers ([1]).
+- Likely [inferred from JD]: code reviews, sprint planning, documentation under governance standards, supporting report users and guiding newer developers (as of 2026-12-22; [1]).
 - Your angle: [Community] Guiding the Aden/Hive open-source project (you reviewed community pull requests and set CI/CD practices).
 
 ## Values and the behavioral round (Less important)
@@ -110,9 +110,9 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Power BI and DAX (required, missing; [2]): the 15-minute answer, then study measures, filter context, CALCULATE, date tables and row-level security on the Power BI page.
-- Row-level security and finance reporting (partial; [2]): "I have limited what each user sees with filtered views and roles in SQL; in Power BI the same rule lives in a role on the model." For finance, use the Excel export story, where every number traced to a formula.
-- PL-300 certification and Fabric (preferred, missing; [1]): say you do not hold them yet; do not claim them.
+- Power BI and DAX (required, missing; as of 2026-12-22; [2]): the 15-minute answer, then study measures, filter context, CALCULATE, date tables and row-level security on the Power BI page.
+- Row-level security and finance reporting (partial; as of 2026-12-22; [2]): "I have limited what each user sees with filtered views and roles in SQL; in Power BI the same rule lives in a role on the model." For finance, use the Excel export story, where every number traced to a formula.
+- PL-300 certification and Fabric (preferred, missing; as of 2026-12-22; [1]): say you do not hold them yet; do not claim them.
 
 ## Sources (Can skip)
 

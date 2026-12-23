@@ -38,7 +38,7 @@ Typical: 3 to 4 conversations for most roles; several months for the analyst; on
 ### HR or recruiter screen (More important)
 - Reported: a recruiter call about the company and the role, then routine questions (Critical Facility Engineer); questions on data center experience and knowledge (a corporate role, March 2025); follow-ups: not reported (as of 2025-03; [10]) [candidate reports only].
 - Likely [inferred from JD]: years on PostgreSQL or SQL Server; Go or Java; 3 days on site and which site.
-- Your angle: ask about Ashburn (VA11) and the Virginia pay here (questions 1 and 2 below). Offer a live SQL exercise if the years question stalls the call, as report 003 suggests ([2]).
+- Your angle: ask about Ashburn (VA11) and the Virginia pay here (questions 1 and 2 below). Offer a live SQL exercise if the years question stalls the call, as report 003 suggests (as of 2026-12-15; [2]).
 
 ### Hiring manager (More important)
 - No reports for this team. Likely [inferred from JD]: "A customer's bill jumped 40% this month. Find out why." Follow-ups: a tag mapping change in BMS or Ignition; a replaced meter; an acquisition outage and a later backfill; a real rise in load; how you prove which one it is. "How do you keep the monthly billing cycle on time?"
@@ -50,7 +50,7 @@ Typical: 3 to 4 conversations for most roles; several months for the analyst; on
 - Chains to prepare [inferred from JD]:
   - Missing readings and monthly totals (above). Follow-ups: interval energy versus a cumulative register; meter multipliers; time zones; peak demand as the highest 15-minute value; tying the total to the utility's invoice.
   - "Verify a mock bill for a new building." Report 003's four steps: every meter tag maps to the right customer and table; intervals are complete for the period; charges are recomputed independently; a line-by-line comparison logs each difference (as of 2026-12-15; [2]).
-  - "Add a column to a large billing table with Liquibase." Follow-ups: what a changeset is; how the DATABASECHANGELOG table knows what ran; what the lock table prevents; contexts that keep a change out of production; rollback; editing a changeset that already ran (checksums) ([15]).
+  - "Add a column to a large billing table with Liquibase." Follow-ups: what a changeset is; how the DATABASECHANGELOG table knows what ran; what the lock table prevents; contexts that keep a change out of production; rollback; editing a changeset that already ran (checksums) (as of 2026-08-12; [15]).
   - "This query on a year of interval data is slow." Follow-ups: read the plan; an index on meter and time; monthly partitions; summary tables.
   - "A scheduled job loads yesterday's readings." Follow-ups: safe to run twice; late rows; logging and alerts; what cron does differently from your shell.
 
@@ -65,7 +65,7 @@ Vantage's careers page names four values; meanings are paraphrased (as of 2026-1
 - Accountability (take ownership, follow through, own mistakes, look for solutions, ask for feedback): [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read became all 301).
 - Respect (share ideas freely, treat others as you want to be treated, welcome different views): [Community] Guiding the Aden/Hive open-source project (clear feedback to contributors outside your team).
 - Agility (adapt quickly, embrace new ideas, keep learning, be resourceful): [Agentic] Human-in-the-loop LLM agent at Proptimal (a new kind of tool, built so a deterministic engine computes every number).
-- No Ego and No Arrogance, from the posting ([1]): not in the story bank yet: a time you asked for help or gave someone else the credit.
+- No Ego and No Arrogance, from the posting (as of 2026-12-15; [1]): not in the story bank yet: a time you asked for help or gave someone else the credit.
 
 
 ## Company facts (Less important; the first three bullets More important)
@@ -113,10 +113,10 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- 3+ years on the named databases (critical, partial; [2]): the 15-minute answer; do not stretch the dates.
-- Go or Java (missing; [2]): say no plainly, name C#, and walk through Python and Bash automation in depth; never list Go or Java on the CV ([2]). Read the Go basics on the languages page.
-- Liquibase and Azure DevOps (partial; [2]): map Alembic migration files to Liquibase changelogs, and GitHub Actions to Azure DevOps pipelines ([2]).
-- BMS, Ignition, Historian and billing (missing; [2]): "I have not worked with building systems. I would first trace one meter tag from the device to the bill, because every billing fault sits somewhere on that path."
+- 3+ years on the named databases (critical, partial; as of 2026-12-15; [2]): the 15-minute answer; do not stretch the dates.
+- Go or Java (missing; as of 2026-12-15; [2]): say no plainly, name C#, and walk through Python and Bash automation in depth; never list Go or Java on the CV. Read the Go basics on the languages page.
+- Liquibase and Azure DevOps (partial; as of 2026-12-15; [2]): map Alembic migration files to Liquibase changelogs, and GitHub Actions to Azure DevOps pipelines.
+- BMS, Ignition, Historian and billing (missing; as of 2026-12-15; [2]): "I have not worked with building systems. I would first trace one meter tag from the device to the bill, because every billing fault sits somewhere on that path."
 - On site: 3 days a week, with occasional lifting of up to 25 pounds, standing, stairs and kneeling (as of 2026-12-15; [1]).
 
 ## Sources (Can skip)

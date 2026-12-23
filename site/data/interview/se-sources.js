@@ -304,7 +304,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb2_boomi: { g: CAND, t: "Boomi: \"How familiar are you with APIs?\" (Glassdoor, search summary of one review, 2025)", u: "https://www.glassdoor.ie/Interview/Boomi-Interview-E2977934-RVW99802544.htm" },
       qb2_amz_cloud: { g: CAND, t: "Aced: Amazon solutions architect reports, with a recruiter who asked about your cloud work (October 2026)", u: "https://www.aced.io/guides/amazon-solutions-architect-interview/experiences" },
       qb2_pro_blind: { g: CAND, t: "AWS ProServe associate cloud consultant: one medium LeetCode problem in the phone screen (Blind, April 2025)", u: "https://www.teamblind.com/post/looking-for-insights-on-aws-proserve-interview-associate-cloud-consultant-app-dev-l4-agwsh6zh" },
-      qb2_pro_ml: { g: CAND, t: "AWS senior delivery consultant, generative AI and ML: a loop of ML system design, ML coding and data science (Blind, October 2025)", u: "https://www.teamblind.com/post/aws-interview-prep-help-sr-delivery-consultant-genaiml-0egt2gxj" },
+      qb2_pro_ml: { g: CAND, t: "AWS senior delivery consultant, generative AI and ML: the rounds of a loop still ahead, with ML system design, ML coding and data science (Blind, October 2025)", u: "https://www.teamblind.com/post/aws-interview-prep-help-sr-delivery-consultant-genaiml-0egt2gxj" },
       qb2_pro_gd: { g: CAND, t: "AWS ProServe consultant: loops with \"2 coding and 2 behavioral\" rounds (Glassdoor, search summary, updated November 2025)", u: "https://www.glassdoor.com/Interview/Amazon-AWS-ProServe-Consultant-Interview-Questions-EI_IE6036.0,6_KO7,30.htm" },
       qb2_rippling_om: { g: CAND, t: "Rippling implementation: a case presentation on building an operating model (Glassdoor, search summary, about 2024)", u: "https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW87694971.htm" },
       qb2_gce_grow: { g: CAND, t: "Google Cloud customer engineer: how would you grow an existing account? (Glassdoor, search summary, April 2025)", u: "https://www.glassdoor.com/Interview/Google-Cloud-Customer-Engineer-Interview-Questions-EI_IE3162960.0,12_KO13,30.htm" },
@@ -332,6 +332,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb2_heapq: { g: HOW, t: "Python documentation: heapq, the heap queue", u: "https://docs.python.org/3/library/heapq.html" },
       qb2_deque: { g: HOW, t: "Python documentation: collections, with deque and defaultdict", u: "https://docs.python.org/3/library/collections.html" },
       qb2_rfc429: { g: HOW, t: "RFC 6585: the status code 429 Too Many Requests, and Retry-After", u: "https://www.rfc-editor.org/rfc/rfc6585.html" },
-      qb2_backoff: { g: HOW, t: "Amazon Builders' Library: timeouts, retries and backoff with jitter (2019)", u: "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" }
+      qb2_backoff: { g: HOW, t: "Amazon Builders' Library: timeouts, retries and backoff with jitter (2019)", u: "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" },
+      qb2_skl_cv: { g: HOW, t: "scikit-learn: cross-validation, with the split for data ordered in time", u: "https://scikit-learn.org/stable/modules/cross_validation.html" },
+      qb2_rules_ml: { g: HOW, t: "Google: Rules of Machine Learning, with the causes of training-serving skew", u: "https://developers.google.com/machine-learning/guides/rules-of-ml" }
     } };
 })();

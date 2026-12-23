@@ -97,6 +97,8 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. A
 Study sheet for the job family: [Software engineer](../../site/prepare.html?job=swe); for evals and LLM topics, also [AI engineer](../../site/prepare.html?job=ai-eng).
 
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the HackerRank test; its LRU cache and rate limiter patterns match reported tasks.
+- More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: how HackerRank scores (credit per hidden test case; code never run scores nothing), and it names Twilio.
+- More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: its disclosure topic quotes Twilio's rule that a short note is enough.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the no-AI debugging round and pair programming with tests.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: practical builds; its staged in-memory store is the closest drill to the chat server round.
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Twilio's no-AI rule in live rounds, and AI-assisted work on the job.
@@ -106,7 +108,7 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`, [After the incident](../../site/subject.html?id=postmortem) `postmortem`: on-call and blameless post-mortems are duties.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: a SQL database design and SQL in the 2026 ML loop.
 - Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`, [Docker](../../site/subject.html?id=docker) `docker`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`, [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`, [DynamoDB and caches](../../site/subject.html?id=dynamo) `dynamo`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: named in the posting; no reports either way.
-- Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`.
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
 Missing from the site:
@@ -115,7 +117,7 @@ Missing from the site:
 - LLM gateways: routing, rate limits, fallbacks, cost tracking.
 - GPU model serving (vLLM, TGI, SageMaker endpoints): vLLM gets a short mention in one AI engineer topic only.
 - Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit).
-- Site disagreement that changes what you do: the site's Twilio AI rule leaves out the duty to disclose AI that shaped submitted work and the ban on avatars and stand-ins ([3]). If a take-home appears, add a disclosure note.
+- Site gap that changes what you do: the Twilio row in the AI rounds guide (`rounds-ai`) leaves out the duty to disclose AI that shaped submitted work and the ban on avatars and stand-ins ([3]); only `oa-ai` has the disclosure part. If a take-home appears, add a disclosure note.
 
 ## Gaps and how to answer them (Less important)
 

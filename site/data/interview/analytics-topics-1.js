@@ -188,7 +188,14 @@
         ] },
         "The new series loses $3M 60% of the time. Its value has a standard deviation of about $8.3M, the renewal's none (tested). It ties with the renewal at a hit chance of 5 / 17, about 29%.",
         "**A weighted average is an expected value too.** If 70% of customers renew at 80% and 30% at 40%, the overall rate is 0.7 x 80 + 0.3 x 40 = 68%. If the mix moves to half and half, it falls to 60% though neither group changed (worked out). That is a mix shift.",
-        "**Expected value per person.** A letter costs $1.50. Someone with a 5% chance of giving an average of $40 is worth 0.05 x 40 = $2.00, so they are worth mailing. Someone with a 3% chance is worth $1.20, so they are not."
+        "**Expected value per person.** A letter costs $1.50. Someone with a 5% chance of giving an average of $40 is worth 0.05 x 40 = $2.00, so they are worth mailing. Someone with a 3% chance is worth $1.20, so they are not.",
+        "**The lowest price at which to sell.** Sell only if the price, plus what you earn by reinvesting it, is at least the value you give up. If keeping a show is worth $10M over the next year and money reinvested earns 20% in that year, the lowest price is 10 / 1.2, about $8.33M (worked out).",
+        { title: "Read it off a chart: customers by plan (as a bar chart would show it)", head: ["Plan", "Share of customers", "Renewal rate"], rows: [
+          ["Annual", "40%", "90%"],
+          ["Monthly", "50%", "60%"],
+          ["Trial", "10%", "20%"]
+        ] },
+        "Write the bar heights into a small table like this one before any math. The overall renewal rate is the weighted average: 0.4 x 90 + 0.5 x 60 + 0.1 x 20 = 68%. Of the customers who did not renew (0.04 + 0.20 + 0.08 = 32% of all), the share on monthly plans is 0.20 / 0.32, about 62.5%. That second question is Bayes read from a chart (worked out)."
       ],
       breaks: [
         "**Comparing one option's best case with the other's average.** Use the expected value of both.",
@@ -213,16 +220,30 @@
       terms: ["mix-shift"],
       s: "pc-cap-ab pc-cap-da pc-cap-ba gd-cap-sda aced-st" },
 
-    { id: "c-capacity", group: "cases", imp: "less", title: "Cases with a capacity limit",
+    { id: "c-capacity", group: "cases", imp: "less", title: "Capacity limits, and what one trip or one order earns",
       why: "Rows ST-106 (theme park prices and capacity, and a paid skip-the-line pass), ST-108 (is a ride service workable), ST-112 (two fixed-price contracts against team capacity and a deadline) and ST-114 (growth for a grocery delivery startup). Our count: 4 rows, all Capital One data scientist cases. Less important because each is a variant of the profit case with one more constraint. [[pc-cap-ab pc-cap-stat]]",
-      what: "When demand is above capacity, more customers add no revenue, so the question becomes the best use of the scarce thing: team weeks, seats, rides or drivers. Compare the options per unit of that constraint.",
+      what: "When demand is above capacity, more customers add no revenue, so the question becomes the best use of the scarce thing: team weeks, seats, rides or drivers. Compare the options per unit of that constraint. For a ride or delivery business, start from what one trip or one order earns.",
       more: [
         { title: "Two contracts, 12 weeks, the team paid either way (worked out)", head: ["Contract", "Pays", "Weeks", "Per week of team time"], rows: [
           ["A", "$400,000", "10", "$40,000"],
           ["B", "$260,000", "5", "$52,000"]
         ] },
         "A brings $140,000 more. B leaves 7 weeks free, so B wins only if those weeks earn more than $140,000, $20,000 a week.",
-        "**A ride's capacity.** 1,200 riders an hour for 10 hours is 12,000 rides a day. If 15,000 people want to ride, extra visitors add no ride revenue, so raise the price, sell timed slots or add capacity. A skip-the-line pass at $40 sold 500 times brings $20,000 a day, but every pass holder pushes a regular rider back."
+        "**A ride's capacity.** 1,200 riders an hour for 10 hours is 12,000 rides a day. If 15,000 people want to ride, extra visitors add no ride revenue, so raise the price, sell timed slots or add capacity. A skip-the-line pass at $40 sold 500 times brings $20,000 a day, but every pass holder pushes a regular rider back.",
+        { title: "One ride-sharing trip (made up, worked out)", items: [
+          "The platform keeps its take rate times the fare: 25% of $15 is $3.75. After payment fees of 3% ($0.45) and $1.00 of insurance and support, it earns about $2.30 a trip.",
+          "The driver keeps the rest, $11.25 a trip. At 2.5 trips an hour that is about $28.13 an hour before the costs of the car.",
+          "**Utilization** is the share of logged-in time with a rider. 2.5 trips of 15 minutes is 37.5 minutes an hour, 62.5%. At 3 trips an hour (75%), the driver grosses $33.75. More drivers in a quiet area lowers every driver's utilization, so the platform watches both sides."
+        ] },
+        { title: "One grocery delivery order (made up, worked out)", head: ["Line", "Per order"], rows: [
+          ["Margin on a $60 basket at 25%", "+$15.00"],
+          ["Delivery fee", "+$5.00"],
+          ["Picking the items", "-$6.00"],
+          ["Delivery", "-$8.00"],
+          ["Payment, 3% of the basket", "-$1.80"],
+          ["Contribution per order", "+$4.20"]
+        ] },
+        "**Prices by region.** Where delivery costs $11 instead of $8, the order earns $1.20. To keep $4.20, raise the fee to $8, or set a minimum basket of about $74 (0.22 x basket = $16.20). Spread fixed costs last: $100,000 a month of fixed cost needs about 23,800 orders at $4.20."
       ],
       breaks: [
         "**Taking the bigger contract without dividing by the time it uses.**",
@@ -241,7 +262,8 @@
       next: [
         { q: "The team is paid either way. Why does that matter?", a: "Then the team's cost is the same in both options, so it drops out, and you compare revenue for the time each project takes." },
         { q: "There is nothing else to do in the spare weeks.", a: "Then take A: it brings $140,000 more. Mention the deadline risk, since A has only two weeks of slack." },
-        { q: "How would you test a paid skip-the-line pass?", a: "Randomize by day, not by visitor, because pass holders slow the line for everyone there that day. Watch pass revenue as the main metric and the regular riders' wait as the guardrail." }
+        { q: "How would you test a paid skip-the-line pass?", a: "Randomize by day, not by visitor, because pass holders slow the line for everyone there that day. Watch pass revenue as the main metric and the regular riders' wait as the guardrail." },
+        { q: "Is a grocery delivery startup's growth worth it?", a: "Only if each order earns money before fixed costs. Work out one order first: basket margin plus fee, minus picking, delivery and payment. Growth in a region where that is negative only grows the loss." }
       ],
       s: "pc-cap-ab pc-cap-stat" },
 
@@ -260,7 +282,8 @@
           ["Income tax at 25%", "25% of 12", "-3"],
           ["Net income", "", "9"]
         ] },
-        "**Operating leverage.** If visits fall 10%, revenue falls $7.5M, but cost of sales falls only $0.8M and the other costs stay. Operating profit falls from $15M to $8.3M, almost half (worked out). When most costs are fixed, profit moves faster than revenue."
+        "**Operating leverage.** If visits fall 10%, revenue falls $7.5M, but cost of sales falls only $0.8M and the other costs stay. Operating profit falls from $15M to $8.3M, almost half (worked out). When most costs are fixed, profit moves faster than revenue.",
+        "**Season pass holders against single visitors.** Visit days = pass holders x their visits each + single visits. 50,000 holders who come 8 times each, plus 600,000 single visits, make 1,000,000 visit days. Tickets and passes bring 50,000 x $150 + 600,000 x $70 = $49.5M. A pass holder pays about $18.75 a visit against $70 for a single ticket, but pays up front and spends in the park on every visit (worked out)."
       ],
       breaks: [
         "**Calling revenue profit.**",
@@ -279,7 +302,8 @@
       next: [
         { q: "Visits fall 10%. What happens to profit?", a: "Revenue falls $7.5 million and cost of sales only $0.8 million, so operating profit falls from $15 million to $8.3 million, about 45%." },
         { q: "Which line would you grow first?", a: "Spending in the park: here it keeps 60% as gross profit and needs no new rides. $2 more per visit adds $1.2 million of gross profit (worked out)." },
-        { q: "What is the gross margin here?", a: "Gross profit divided by revenue: 67 / 75, about 89%. A park's gross margin is high because most of its costs sit below gross profit, in operating expenses." }
+        { q: "What is the gross margin here?", a: "Gross profit divided by revenue: 67 / 75, about 89%. A park's gross margin is high because most of its costs sit below gross profit, in operating expenses." },
+        { q: "Should the park sell more season passes?", a: "A $150 pass sold to someone who would have come twice anyway ($140 in single tickets) brings $10 more. One sold to someone who would have come five times ($350) loses $200. Passes pay when they bring extra visits, and the spending on those visits." }
       ],
       s: "sec-fs aced-cap-ds pc-cap-ab" },
 
