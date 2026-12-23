@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "Which networks make up what Capital One calls its Global Payment Network?",
     "o": [
       "Visa, Mastercard, and American Express",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "What kind of network is PULSE?",
     "o": [
       "A credit card network for premium travel cards",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "In a four-party card network such as Visa or Mastercard, who are the four parties?",
     "o": [
       "Cardholder, issuer, acquirer, merchant",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "Capital One issues a debit card on its own Global Payment Network. What does its annual report say Capital One earns on those transactions?",
     "o": [
       "Interchange set by Visa",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "What does the Federal Reserve's Regulation II cover?",
     "o": [
       "Credit card interest rates",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "A customer pays $100 by card. The merchant's acquirer passes on 1.80% interchange and 0.13% in network fees, and adds its own 0.40% markup. How much does the merchant receive?",
     "o": [
       "$98.20",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "When did Capital One complete its acquisition of Discover Financial Services, and how was it paid for?",
     "o": [
       "May 18, 2025, in an all-stock transaction",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "q": "The Regulation II rule text caps debit interchange for large issuers at 21 cents plus 5 basis points of the transaction, plus up to 1 cent for fraud prevention. What happened to that cap in October 2026?",
     "o": [
       "The Federal Reserve raised it to 30 cents",

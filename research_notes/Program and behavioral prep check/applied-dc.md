@@ -309,7 +309,7 @@ site/roles/dc-capacity.js | background: postings table | read on 2026-12-16 and 
 site/roles/dc-capacity.js | background: interview card | Microsoft "publishes the most"; added Agilent, Micron, Nebius bullets; the Excel test seen in about 11 reports (labeled as reports); reports-use bullet reworded | https://careers.agilent.com/faqs/ | fact fix
 site/roles/dc-capacity.js | background: reliability card and footer | added "Checked again on 2026-12-23"; footer date 2026-12-23 | (none) | rewrite
 site/data/guide/dc-capacity.js | dcc-analysis / A timed Excel test | About 11 candidate reports at other employers to About 11 candidate reports, most of them at other employers (one is a Legrand report) | notes: supply-family-coverage.md section 2 | fact fix
-site/roles/dc-capacity.js | topic analysis why, and the interview card | same wording fix: most of the 11 reports, not all, are at other employers | notes: supply-family-coverage.md section 2 | fact fix
+site/roles/dc-capacity.js | topic analysis why, and plan step 3 why | same wording fix: most of the 11 reports, not all, are at other employers | notes: supply-family-coverage.md section 2 | fact fix
 
 ## Counts
 

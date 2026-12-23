@@ -24,6 +24,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "from": [
       "analyst-prep:interchange"
     ]
@@ -49,6 +52,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "from": [
       "analyst-prep:four-party"
     ]
@@ -75,6 +81,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "from": [
       "analyst-prep:reg-ii"
     ]
@@ -101,6 +110,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "skip"
+    },
     "from": [
       "analyst-prep:authorization"
     ]
