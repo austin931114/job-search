@@ -183,7 +183,10 @@
       basis: "know" },
 
     { id: "u-call", group: "customer", imp: "less", title: "The live call or screen share",
+      why: "Less important: interviews test the live call as a role play, and the topic \"The customer role play\" covers that. A Datadog support candidate was asked in 2024 how they'd handle a frustrated customer on a live call. The tag is our judgment, not a count. [[r_qtsed]]",
       what: "A call needs a goal: what has to be true when it ends? Agree on the problem, agree on the plan, take notes, agree on the next steps, and send them right after the call. [[j_live]] GitLab's engineers move from writing to a call when things are unclear or the customer is upset. [[j_glresp]]",
+      short: "When writing has become the slow way: we've gone back and forth twice and I still don't have a clear picture, the customer is upset, or I need to see it happen on their screen. I don't suggest one just because I'm out of ideas. I say what the call is for and ask for someone who may change the settings. Afterwards I write the next steps in the ticket.",
+      points: ["I suggest one when we've gone back and forth twice and I still don't have a clear picture.", "I suggest one when the customer is upset, because a voice does more than a paragraph.", "I suggest one when I need to see it happen, step by step, on their screen.", "I say what the call is for, and ask for someone who may change the settings.", "I read the next steps out loud at the end and write them in the ticket right after."],
       breaks: [
         "You join without having read the ticket.",
         "You solve a different problem from the one they have now.",
@@ -213,6 +216,8 @@
     { id: "u-queue", group: "customer", imp: "more", title: "Several tickets at once",
       why: "More important since 2026-12-23. Prioritizing is asked in 2024 to 2026 candidate reports and prep vendor guides for Microsoft, Atlassian, Salesforce, Zendesk, Cloudflare and ServiceNow, and 14 of 32 saved postings ask for it. [[r_qtsea r_qtsec r_qtam r_depth]]",
       what: "Sort by damage first, then by the promise you've made, then by age. Loud isn't the same as urgent. Teams set targets: PostHog aims for a first reply in 8 hours for its largest customers and 72 for the smallest. [[j_ph]] GitLab aims to answer at least 95% of priority tickets in time. [[j_glresp]]",
+      short: "I ask the same three questions about each: can they still work, how many people are affected, and is there a way around it? The worst damage goes first, and if two are equally bad, I take the one whose deadline is closer. Before I go deep, I send the other two a short message with a time. I also check whether all three are the same problem, because then it's one incident.",
+      points: ["I ask three questions about each: can they still work, how many people are affected, is there a way around it?", "Damage decides the order, not capital letters, and a closer deadline breaks a tie.", "Before I go deep into the first, the other two get a short message with a time.", "I check whether the three are the same problem, because then it's one incident.", "If I can't do all three in time, I ask a colleague now, not five minutes before the deadline."],
       breaks: [
         "You start with the easiest, because it feels good.",
         "You start with the loudest.",
@@ -239,8 +244,11 @@
       ],
       basis: "know" },
 
-    { id: "t-count", group: "tools", imp: "less", title: "Counting things in a log",
+    { id: "t-count", group: "tools", imp: "more", title: "Counting things in a log",
+      why: "More important: 27 of 47 employers with US support postings name logs (research note 24), and so do 10 of 17 saved support engineer postings (our count). Candidates describe a task like this at Amazon and at a large cloud provider. Most log tasks in the question bank come from reliability and DevOps interviews. [[c_amz c_beops r_bank]]",
       what: "Two accounts outside the 15 describe tasks like this. One person had met it three times in six months. [[c_beops]] At Amazon, another worked on a log file in one round and on other text files in a second. [[c_amz]] You need four small tools: `grep` finds lines, `awk` picks a column, `sort` puts equal lines together, and `uniq -c` counts them.",
+      short: "First I look at one line to find the column with the status, the ninth in this log. Then I count by status code with `awk`, `sort` and `uniq -c`, and look for what the failures share: address, path and minute. Here that's 312 times 502, nearly all on `/cart`, all since 14:02 and from many addresses, so my next question is what changed at 14:02. I check the sum against `wc -l`.",
+      points: ["I look at one line first, to see which column holds the status.", "I count by status code: `awk` for the column, then `sort`, `uniq -c`, `sort -rn`.", "I look for what the failures share: address, path, minute.", "I say the answer in words: how many, which page, since when, for whom.", "I check the sum of all codes against `wc -l`, so no lines are missing."],
       ex: { label: "A web server log, and three questions to it",
         code: "203.0.113.7 - - [22/Dec/2026:14:03:11 +0000] \"GET /cart HTTP/1.1\" 502 157\n\n# How many of each status code?\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\n\n# Which addresses got the most 502s?\nawk '$9 == 502 {print $1}' access.log | sort | uniq -c | sort -rn | head -5\n\n# Since when? The number of 502s per minute\nawk '$9 == 502 {print substr($4, 2, 17)}' access.log | uniq -c",
         note: "In this format, column 9 is the status code. Count the columns in one line before you trust that." },
