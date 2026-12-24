@@ -12,7 +12,7 @@ This report covers four areas of the study site: `dc`, `buying`, `industry` and 
   - Number 26: the option in quiz `q/vendors.js:244` stayed, because it is about the usual case. Its explanation names the exception.
 - **Number 21 stood in one more place,** `q/gaps-industries.js:1887`. It is corrected too.
 - **Notes corrected:** `research/41-industry-knowledge-2026-12-23.md` (numbers 7 and 14, and its lists of sources) and `research_notes/Program and behavioral prep check/supply-family-coverage.md` (number 19). `research_notes/Industry knowledge review/findings.md` has a line at the top that points here.
-- **Notes not corrected:** the raw notes in [`research_notes/Industry knowledge for interviews/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews) and the long version in `reports/`. They still say the old things about numbers 6 to 10, 13 and 14, and they are about to be taken out of the repository.
+- **Notes not corrected:** the raw notes in [`research_notes/Industry knowledge for interviews/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews) and the long version in `reports/`. Both were deleted on 2026-12-24. Their last version, at commit `1d7f9c79`, still says the old things about numbers 6 to 10, 13 and 14.
 - **Still open:** everything in Part 2 (the missing topics G1 to G9, the repairs R1 to R3, and the list "Useful"), the four additions under "Safety statements", and the points under "Optional" and "Not confirmed".
 
 ## Result
