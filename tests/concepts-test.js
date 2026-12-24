@@ -13,7 +13,7 @@ function check(name, ok, detail) {
   if (ok) pass++; else fail++;
   console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + (Array.isArray(detail) ? detail.slice(0, 12).join(' | ') : detail) + ')'));
 }
-const { page, problems, twice, strange, RECORD: STARTS } = require('../tools/check-concepts.js');
+const { page, problems, twice, strange, RECORD: STARTS, split, count: nw, plain: bareText, pointer } = require('../tools/check-concepts.js');
 const W = page('read.html'), C = W.Concepts;
 const wants = (k) => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1] || ''; };
 if (wants('--show') !== null) {
@@ -29,7 +29,6 @@ if (wants('--sheet') !== null) {
   process.exit(0);
 }
 const text = (l) => l.map((x) => x.text).join(' ');
-const bareText = (h) => String(h || '').replace(/<sup\b[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 // ---------------------------------------------------------------- a pointer gives checked sentences, word for word
 check('a pointer gives a sentence of the word list', text(C.read('tcp.vs:1')) === 'UDP has no connection and no resending.', text(C.read('tcp.vs:1')));
@@ -54,7 +53,6 @@ check('a pointer to nothing gives nothing', C.read('tcp.vs:9').length === 0 && C
 
 // ---------------------------------------------------------------- a concept is a stack of parts, a version is a level
 const D = W.CONCEPTS, LENGTHS = ['15', '60', 'full'];
-const split = (s) => String(s || '').split(/\s+/).filter(Boolean), nw = (s) => (String(s).replace(/<[^>]*>/g, ' ').match(/[A-Za-z0-9À-ɏ][^\s]*/g) || []).length;
 const ALL = [...new Set(Object.values(D.topics).flatMap(split))];
 const partIds = (id, v) => C.card(id, v).parts.map((p) => p.id).join(' ');
 const said = (id, v) => C.card(id, v).parts.flatMap((p) => p.pieces || []).map((x) => x.text);
@@ -90,13 +88,12 @@ const words90 = (v) => nw(bareText(W90.ReadPage.list(W90.ReadPage.context(plan90
 check('... and each version keeps its limit there', C90.VERSIONS.every((v) => !v.words || words90(v.id) <= v.words), C90.VERSIONS.map((v) => v.words ? words90(v.id) + ' of ' + v.words : '').join(', '));
 
 // ---------------------------------------------------------------- every entry has a source that exists
-const FIELD = { what: 'short', how: 'more', ex: 'ex', vs: 'vs' }, own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-const whole = (id, part, q, p = q.replace(/^\+/, '')) => (/^\d/.test(p) ? id + '.' + FIELD[part] + ':' + p : /^[a-z]+(:|$)/.test(p) ? id + '.' + p : p);
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 // A pointer names a sentence by its number. When somebody adds a sentence in front, the same number means another one. So the first words
 // of each sentence are on record. A corrected number or word further on changes nothing here.
 const start4 = (x) => ((x.cells ? x.cells.join(' ') : x.text).toLowerCase().match(/[a-z0-9.]+/g) || []).slice(0, 4).join(' ');
 let odd = []; const USED = {}, use = (who, p) => C.read(p).forEach((x) => { USED[x.from] = { who, now: start4(x) }; });
-Object.keys(D.cards).forEach((id) => ['what', 'how', 'ex', 'vs'].forEach((k) => split(D.cards[id][k]).filter((p) => p !== '-').forEach((p) => use(id, whole(id, k, p)))));
+Object.keys(D.cards).forEach((id) => ['what', 'how', 'ex', 'vs'].forEach((k) => split(D.cards[id][k]).filter((p) => p !== '-').forEach((p) => use(id, pointer(id, k, p)))));
 split(D.drop).forEach((p) => use('drop', p)); C.lines().forEach((x) => x.source.forEach((p) => use(x.id, p)));
 const WAS = fs.existsSync(STARTS) ? JSON.parse(fs.readFileSync(STARTS, 'utf8')) : {};
 if (process.argv.includes('--accept')) {

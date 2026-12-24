@@ -7,7 +7,7 @@
 //   mine   the reader's changes, for each plan (as in Concepts.sheet)
 //   open   the areas that are open
 //   y      how far down the reader was, for each plan and length
-//   f      the filters: { all, area, kind, sort, q } as in Concepts.pick, and my, the area of the tab Customize
+//   f      the filters, for each plan: { all, area, kind, sort, q } as in Concepts.pick, and my, the area of the tab Customize
 // The last three stay on this device (SKIP in sync.js).
 // Nothing opens inside something that was opened: a concept, and in Full a topic, are pages of their own, with Back to the same place.
 (function () {
@@ -25,8 +25,13 @@
   function plain(html) { return String(html).replace(/<[^>]+>/g, ' ').replace(/&\w+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim(); }
   function many(n, one) { return n + ' ' + (n === 1 ? one : one === 'match' ? 'matches' : one + 's'); }
 
-  // What the functions below need: the plan o, the length v, the reader's changes, the filters and the sheet that they give.
-  function context(o, v, mine, f) { return { o: o, v: v, mine: mine || {}, parts: (mine || {}).parts, f: f || {}, sheet: C().sheet(o, mine, !!(f || {}).all) }; }
+  // What the functions below need: the plan o, the length v, the reader's changes, the filters and the sheet that they give. A filter for an
+  // area that this sheet does not have is none.
+  function context(o, v, mine, f) {
+    var sheet = C().sheet(o, mine, !!(f || {}).all), g = {};
+    Object.keys(f || {}).forEach(function (k) { if (k !== 'area' || sheet.areas.some(function (a) { return a.id === f.area; })) g[k] = f[k]; });
+    return { o: o, v: v, mine: mine || {}, parts: (mine || {}).parts, f: g, sheet: sheet };
+  }
   function address(ctx, extra) {
     var q = SP().ctx(ctx.o).slice(1) + '&v=' + ctx.v.id;
     Object.keys(extra || {}).forEach(function (k) { q += '&' + k + '=' + encodeURIComponent(extra[k]); });
@@ -35,7 +40,7 @@
   function versionOf(id) { return C().VERSIONS.filter(function (v) { return v.id === id; })[0] || null; }
   function last() { return C().VERSIONS[C().VERSIONS.length - 1]; }
   function filters(ctx) { return ctx.f || {}; }
-  function kind(ctx) { return C().KINDS.filter(function (k) { return k.id === (filters(ctx).kind || ''); })[0] || C().KINDS[0]; }
+  function kind(ctx) { return C().kindOf(filters(ctx).kind); }
   // The areas with what the version and the filters leave of them (Concepts.pick).
   function areas(ctx) { return C().pick(ctx.sheet, ctx.v.id, filters(ctx), ctx.parts); }
   function conceptsOf(a) { return flat(a.topics.map(function (t) { return t.concepts; })); }
@@ -108,15 +113,15 @@
   // concepts of each topic under its name. In Full a topic is a page of its own (topic()), so here it is a row with the names of its concepts.
   // Typed words show the concepts that have them, also in Full.
   function inside(a, ctx) {
-    var f = filters(ctx), say = C().speller(a.id, conceptsOf(a).map(function (c) { return c.id; })), full = !ctx.v.words, cards = kind(ctx).cards === true;
+    var f = filters(ctx), say = C().speller(a.id, conceptsOf(a).map(function (c) { return c.id; })), full = !ctx.v.words, cards = kind(ctx).cards;
     function list(l) { return l.length ? '<ul class="cs">' + l.map(function (c) { return entry(c, ctx, say, full && cards); }).join('') + '</ul>' : ''; }
     function row(t) {
-      return '<li><a href="' + esc(address(ctx, { t: t.id })) + '" data-t="' + esc(t.id) + '"><b>' + esc(t.name) + '</b> <small>' + t.concepts.map(function (c) { return text(C().card(c.id, last().id).name); }).join(', ') + '</small></a></li>';
+      return '<li><a href="' + esc(address(ctx, { t: t.id })) + '" data-t="' + esc(t.id) + '"><b>' + esc(t.name) + '</b> <small>' + t.concepts.map(function (c) { return text(C().nameOf(c.id)); }).join(', ') + '</small></a></li>';
     }
     return (full && cards && !f.q ? '<ul class="tl">' + a.topics.map(row).join('') + '</ul>' : ctx.v.line || f.sort === 'az' ? list(conceptsOf(a)) : a.topics.map(function (t) {
       return '<div class="topic" id="t-' + esc(t.id) + '"><h3>' + esc(t.name) + ' ' + questions(t) + '</h3>' + list(t.concepts) + '</div>';
     }).join('')) + tables(a, say) + a.charts.map(function (x) {
-      return '<div class="fig"><p class="ch">' + link(x.id, ctx, C().card(x.id, last().id).name) + '</p>' + A().q(x.ref, null).chart + '</div>';
+      return '<div class="fig"><p class="ch">' + link(x.id, ctx, C().nameOf(x.id)) + '</p>' + A().q(x.ref, null).chart + '</div>';
     }).join('');
   }
   // open: { area: true } for the areas that are open.
@@ -137,7 +142,7 @@
     l.forEach(function (a) { n += a.n; words += a.words; });
     if (filters(ctx).q || kind(ctx).id) return many(n, unit(ctx)) + ' in ' + many(l.length, 'area') + '.';
     ctx.sheet.areas.forEach(function (a) { if (l.some(function (x) { return x.id === a.id; })) topics += a.topics.filter(function (t) { return t.concepts.some(function (c) { return C().shows(ctx.v.id, c.from); }); }).length; });
-    return many(n, 'concept') + ' from ' + many(topics, 'topic') + (ctx.v.words ? ', about ' + many(Math.max(1, Math.round(words * Number(ctx.v.id) / ctx.v.words)), 'minute') : ', one topic at a time') + '.';
+    return many(n, 'concept') + ' from ' + many(topics, 'topic') + (ctx.v.words ? ', about ' + many(Math.max(1, Math.round(words * ctx.v.minutes / ctx.v.words)), 'minute') : ', one topic at a time') + '.';
   }
   function planName(o) { return o.mix || SP().name(o).replace(/,[^,]*$/, ''); }
   function group(name, items, now, key) {
@@ -156,13 +161,13 @@
   // How many filters are on, without the typed words, which can be seen in their box.
   function chosen(f) { return ['all', 'area', 'kind', 'sort'].filter(function (k) { return f[k]; }).length; }
   function controls(ctx, open) {
-    var f = filters(ctx), n = chosen(f), area = ctx.sheet.areas.some(function (a) { return a.id === f.area; }) ? f.area : '';
+    var f = filters(ctx), n = chosen(f);
     return '<div class="switch">' + group('Length', C().VERSIONS.map(function (v) { return [v.id, v.name]; }), ctx.v.id, 'v') +
       '<input type="search" data-q placeholder="Filter by words" aria-label="Filter by words" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(f.q || '') + '">' +
       '<button type="button" class="btn ghost" data-filters aria-expanded="' + !!open + '" aria-controls="filters">Filters' + (n ? ' (' + n + ')' : '') + '</button></div>' +
       '<div id="filters" class="filters' + (open ? ' open' : '') + '">' + [
         ['all', 'Show', [['', 'My plan'], ['1', 'All areas']], f.all ? '1' : ''],
-        ['area', 'Area', [['', 'Every area']].concat(ctx.sheet.areas.map(function (a) { return [a.id, brief(a.id)]; })), area],
+        ['area', 'Area', [['', 'Every area']].concat(ctx.sheet.areas.map(function (a) { return [a.id, brief(a.id)]; })), f.area],
         ['kind', 'Kind', C().KINDS.map(function (k) { return [k.id, k.name]; }), f.kind],
         ['sort', 'Order', SORTS, f.sort]
       ].map(function (x) { return '<label><span>' + x[1] + '</span>' + select('data-f', x[0], x[1], x[2], x[3]) + '</label>'; }).join('') + '</div>';
@@ -204,11 +209,12 @@
 
   // ------------------------------------------------------------ the page
   // now: the areas on the page. turn: counts the drawings, so that a text that arrives late is not put into a newer one. tapped: the link that
-  // opened a page over the list. panel: the filters are open.
-  var box, ctx, tab = 'read', now = [], turn = 0, tapped = '', panel = false;
+  // opened a page over the list. panel: the filters are open. typing: the timer that waits until the reader stops typing.
+  var box, ctx, tab = 'read', now = [], turn = 0, tapped = '', panel = false, typing = 0;
   function saved() { var r = P().load().read; return r && typeof r === 'object' ? r : {}; }
   function keep(fn) { P().update(function (s) { s.read = s.read && typeof s.read === 'object' ? s.read : {}; fn(s.read); }); }
   function mineOf(o) { var m = (saved().mine || {})[SP().key(o)] || {}; return { topics: m.topics || {}, concepts: m.concepts || {}, parts: m.parts || {} }; }
+  function filtersOf(o) { var f = (saved().f || {})[SP().key(o)]; return f && typeof f === 'object' ? f : {}; }
   function opened() { return saved().open || {}; }
   function each(l, fn) { Array.prototype.forEach.call(l, fn); }
   function part(name) { return box.querySelector('[data-' + name + ']'); }
@@ -227,6 +233,7 @@
   // The tab Customize, or the list with its controls. then: what to do once all open areas stand.
   function draw(then) {
     var body = part('body');
+    clearTimeout(typing);
     part('head').innerHTML = head(ctx, tab); box.setAttribute('data-len', ctx.v.id);
     if (tab === 'custom') { turn++; body.innerHTML = custom(ctx, filters(ctx).my); if (then) then(); return; }
     body.innerHTML = controls(ctx, panel) + '<div data-sum role="status"></div><div data-areas></div>';
@@ -246,8 +253,8 @@
         if (ctx.v.words) inTurn(now.filter(function (a) { return !open[a.id]; }), 30);
       });
     }
-    // Typed words are looked for in the texts too, so these come first.
-    if (!f.q) { go(); return; }
+    // Typed words, the order and the comparisons depend on what the texts say, so these come first.
+    if (!f.q && !f.sort && !kind(ctx).part) { go(); return; }
     part('sum').innerHTML = '<p class="one-line sum">Loading.</p>';
     load(flat(ctx.sheet.areas.map(conceptsOf)).filter(function (c) { return C().shows(ctx.v.id, c.from); }), flat(ctx.sheet.areas.map(function (a) { return a.rows; })), ctx.v.id, go);
   }
@@ -263,7 +270,7 @@
     var el = document.getElementById('in-' + a.id), mine = turn;
     if (!el || el.firstChild) { if (then) then(); return; }
     el.innerHTML = '<p class="muted">Loading.</p>';
-    load(ctx.v.words || kind(ctx).cards !== true ? conceptsOf(a) : [], a.rows, ctx.v.id, function () {
+    load(ctx.v.words || !kind(ctx).cards ? conceptsOf(a) : [], a.rows, ctx.v.id, function () {
       A().load(a.charts.map(function (x) { return x.ref; }), function () { if (mine !== turn) return; put(el, inside(a, ctx)); if (then) then(); }, { src: false });
     });
   }
@@ -310,7 +317,7 @@
     // The focus goes back to the name that was tapped.
     if (tapped) focusOn('[data-list] ' + tapped);
   }
-  function renew() { ctx = context(ctx.o, ctx.v, mineOf(ctx.o), saved().f); }
+  function renew() { ctx = context(ctx.o, ctx.v, mineOf(ctx.o), filtersOf(ctx.o)); }
   // After a change in the tab Customize: the same place, with the new state, and the focus where it was. The sheet with the concepts of a topic
   // lies over the page and stays as it is.
   function again(t) {
@@ -325,7 +332,14 @@
       if (auto) delete m[id]; else m[id] = value;
     });
   }
-  function setFilter(to) { keep(function (r) { r.f = r.f && typeof r.f === 'object' ? r.f : {}; Object.keys(to).forEach(function (k) { if (to[k]) r.f[k] = to[k]; else delete r.f[k]; }); }); renew(); }
+  function setFilter(to) {
+    keep(function (r) {
+      var k = SP().key(ctx.o), f;
+      r.f = r.f && typeof r.f === 'object' ? r.f : {}; f = r.f[k] = r.f[k] && typeof r.f[k] === 'object' ? r.f[k] : {};
+      Object.keys(to).forEach(function (x) { if (to[x]) f[x] = to[x]; else delete f[x]; });
+    });
+    renew();
+  }
   function stay() { if (!box.hasAttribute('data-c')) keep(function (r) { var k = SP().key(ctx.o); r.y = r.y || {}; r.y[k] = r.y[k] || {}; r.y[k][place()] = Math.round(at()); }); }
   function openAt(id, on) { keep(function (r) { r.open = r.open || {}; r.open[id] = on; }); }
   // Draws the page anew, with the focus on this control.
@@ -395,9 +409,9 @@
       P().nav('read.html');
       if (!o) { box.innerHTML = none(); return; }
       P().fetchFiles(SP().cardFiles(o), function () {
-        var r = saved(), wait = 0, typing = 0;
+        var r = saved(), wait = 0;
         tab = param('tab') === 'custom' ? 'custom' : 'read';
-        ctx = context(o, versionOf(param('v')) || versionOf(r.v) || C().VERSIONS[0], mineOf(o), r.f);
+        ctx = context(o, versionOf(param('v')) || versionOf(r.v) || C().VERSIONS[0], mineOf(o), filtersOf(o));
         if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
         box.innerHTML = '<div data-list><div data-head></div><div data-body><p class="muted">Loading.</p></div></div><div data-one></div>';
         box.addEventListener('click', click); box.addEventListener('change', change);

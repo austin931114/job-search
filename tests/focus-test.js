@@ -64,21 +64,19 @@ const checking = new Promise((done) => {
   })));
   check('without a focus, each of the ' + n + ' plans is the standard plan of its job, round and time', n === 480 && !bad.length, some(bad));
 }
-// The same against the engine as it was before plans had parts: the scripts of the commit BEFORE, with the data of today. When the order
-// or the time of the standard plans is changed on purpose, set BEFORE to the commit of that change. Without git or the commit this says so.
+// The same against the engine of the plans as it was: the scripts of the commit BEFORE, with the data of today. When the order or the time of
+// the standard plans is changed on purpose, set BEFORE to the commit of that change. The cheat sheet's own script (concepts.js) is the one of
+// today in both, because tests/sheet-test.js says what that has to do. Without git or the commit this says so.
 {
-  const BEFORE = 'ce7ccc5ba81f9bf0ea914463e67a0fd1647d8d07', ENGINE = ['common.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'concepts.js'];
+  const BEFORE = 'ce7ccc5ba81f9bf0ea914463e67a0fd1647d8d07', PLANS = JOBS.flatMap((job) => KINDS.map((kind) => ({ job, kind })));
+  const show = (f) => require('child_process').execFileSync('git', ['show', BEFORE + ':site/' + f], { cwd: path.join(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   let old = null;
-  try { old = Object.fromEntries(ENGINE.map((f) => [f, require('child_process').execFileSync('git', ['show', BEFORE + ':site/' + f], { cwd: path.join(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })])); } catch (e) { console.log('note  the engine from before is not in this copy of the repository, so it was not compared'); }
+  try { old = page({}, [], Object.fromEntries(['common.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].map((f) => [f, show(f)]))); } catch (e) { console.log('note  the engine from before is not in this copy of the repository, so it was not compared'); }
   if (old) {
-    const O = page({}, [], old), bad = [];
-    JOBS.forEach((job) => KINDS.forEach((kind) => TIMES.forEach((time) => {
-      const a = O.Ask.plan({ job, kind, time }), b = A.plan({ job, kind, time }), look = (p) => JSON.stringify([sets(p), p.minutes, p.sets.map((s) => s.title)]);
-      if (look(a) !== look(b)) bad.push([job, kind, time].join(' '));
-    })));
-    check('and exactly the plan of the engine from before, for every job, round and time', !bad.length, some(bad));
-    const C = page().sheet(), was = O.sheet(), other = JOBS.flatMap((job) => KINDS.map((kind) => ({ job, kind, time: '1d' }))).filter((o) => JSON.stringify(was.choices(o, {})) !== JSON.stringify(C.choices(o, {})));
-    check('and the cheat sheet from before', !other.length, some(other.map((o) => o.job + ' ' + o.kind)));
+    const look = (p) => JSON.stringify([sets(p), p.minutes, p.sets.map((s) => s.title)]), other = PLANS.flatMap((x) => TIMES.map((time) => Object.assign({ time }, x))).filter((o) => look(old.Ask.plan(o)) !== look(A.plan(o)));
+    check('and exactly the plan of the engine from before, for every job, round and time', !other.length, some(other.map((o) => [o.job, o.kind, o.time].join(' '))));
+    const C = page().sheet(), was = old.sheet(), sheets = PLANS.map((x) => Object.assign({ time: '1d' }, x)).filter((o) => JSON.stringify(was.choices(o, {})) !== JSON.stringify(C.choices(o, {})));
+    check('and the same cheat sheet', !sheets.length, some(sheets.map((o) => o.job + ' ' + o.kind)));
   }
 }
 

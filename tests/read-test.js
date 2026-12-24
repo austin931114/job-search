@@ -98,6 +98,8 @@ check('... each concept has its name in bold and its line with the source', /<a 
 check('... one line of 12 words at most, for every concept of every plan', !ALL.some((id) => !D.lines[id] || nw(D.lines[id]) > 12), ALL.filter((id) => !D.lines[id] || nw(D.lines[id]) > 12));
 check('... with what not to confuse', html.includes('<h3>Don&#39;t confuse</h3>') || html.includes("<h3>Don't confuse</h3>"));
 check('... and a long form of a name only when the name is a short form', /data-c="dns"[^>]*>DNS<\/a> <span class="fn">Domain Name System/.test(html) && /data-c="cloudwatch"[^>]*>CloudWatch<\/a><\/span>/.test(html) && !/Amazon CloudWatch/.test(html));
+const other = R.context(plan('aws-support', 'recruiter'), V('60'), {}, { area: 'net' });
+check('an area that the sheet does not have is no filter', !other.f.area && !/Filters \(/.test(R.controls(other)) && !/Clear filters/.test(R.summary(other, R.areas(other))) && /Filters \(1\)/.test(R.controls(R.context(AWS, V('60'), {}, { area: 'net' }))));
 check('... without tags, and the line above says how much it is', !/Must know|Good to know|class="lv/.test(html) && /^<p class="one-line sum">\d+ concepts from \d+ topics, about 1\d minutes\./.test(R.summary(ctx(AWS, '15'), R.areas(ctx(AWS, '15')))), R.summary(ctx(AWS, '15'), R.areas(ctx(AWS, '15'))));
 check('... without headings and links for topics, because every topic has only a line or two', !/class="topic"/.test(html) && !/Practice questions/.test(html));
 html = R.list(ctx(AWS, '60'));

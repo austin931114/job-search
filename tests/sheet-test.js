@@ -171,6 +171,10 @@ check('... whatever its case, and with all the words that are typed', same(pick(
 check('... at the start of a word: "ip" is not in "ship"', !conceptsOf(pick(AWS, '60', { q: 'ip', all: true })).some((id) => !/(^|[^a-z0-9])ip/i.test(text60(id))));
 check('... also a sign, as in a command', rowsOf(pick(AWS, '60', { q: '-zv' })).some((x) => /nc -zv/.test(C.cells(x)[0])) && pick(AWS, '60', { q: '(' }).length > 0);
 check('... and a word that nothing has leaves nothing', pick(AWS, '60', { q: 'zebra' }).length === 0);
+got = pick(AWS, 'full', { q: 'certificate', sort: 'az' });
+check('Full from A to Z with typed words is one list for each area, because the matches do not stand under their topics', got.every((a) => a.topics.length < 2 && az(conceptsOf([a]).map(nameOf))) && conceptsOf(got).length > 8, got.map((a) => a.id + ' ' + a.topics.length));
+got = pick(AWS, 'full', { q: 'conntrack' });
+check('... Full looks for them in the checked texts too: "conntrack" is a word of one about logs', conceptsOf(got).some((id) => split((D.cards[id] || {}).texts).includes('linux#logs')) && !pick(AWS, '60', { q: 'conntrack' }).length, conceptsOf(got));
 got = pick(AWS, '15', { q: 'udp', kind: 'pairs', area: 'net', sort: 'az' });
 check('filters work together', got.length === 1 && rowsOf(got).some((x) => x.left === 'TCP and UDP') && got[0].n < pick(AWS, '15', { kind: 'pairs', area: 'net' })[0].n, got.map((a) => a.n));
 

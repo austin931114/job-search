@@ -127,8 +127,8 @@
   // it is". tables: the part of the words that the tables get, or more when the concepts leave more. more: the part of the words for more
   // concepts, with one line each. The last version has no limit.
   var VERSIONS = [
-    { id: '15', name: '15 min', tag: 'Must know', words: 1500, tables: 0.1, line: true },
-    { id: '60', name: '60 min', tag: 'Good to know', words: 10000, tables: 0.145, more: 0.06 },
+    { id: '15', name: '15 min', minutes: 15, tag: 'Must know', words: 1500, tables: 0.1, line: true },
+    { id: '60', name: '60 min', minutes: 60, tag: 'Good to know', words: 10000, tables: 0.145, more: 0.06 },
     { id: 'full', name: 'Full', tag: 'Extra' }
   ];
   var LAST = VERSIONS[VERSIONS.length - 1].id, RANK = {};
@@ -387,11 +387,11 @@
     var rounds = roundsOf(o);
     return function (id) { var l = split(cardOf(id).only); return !l.length || !rounds.length || rounds.some(function (r) { return has(l, r.job) || has(l, r.kind); }); };
   }
-  // basics(o, by): the basic concepts that the plan needs, { id: true } (basic in data/concepts.js). A topic that has one of them and is not in the
-  // plan is added to by, with no weight, so it stands after the others. Topics that were added by hand bring no basics into their area, and a
-  // topic that the reader took out of the plan stays out.
-  function basics(o, by) {
-    var mine = byHand(o), off = taken(o), out = {};
+  // basics(o, by, off): the basic concepts that the plan needs, { id: true } (basic in data/concepts.js). A topic that has one of them and is not in
+  // the plan is added to by, with no weight, so it stands after the others. Topics that were added by hand bring no basics into their area, and
+  // one that the plan leaves out (off) stays out.
+  function basics(o, by, off) {
+    var mine = byHand(o), out = {};
     (D().basic || []).forEach(function (b) {
       var l = topicsOf(b.area);
       if (!l.some(function (t) { return own(by, t) && !has(mine, t) && (!b.asked || by[t] > UNNAMED); })) return;
@@ -404,14 +404,21 @@
     return out;
   }
   function topicsOf(area) { return ((window.SUBJECTS || []).filter(function (g) { return g.id === area; })[0] || { list: [] }).list.map(function (t) { return t.id; }); }
-  // weights(o): the same, but a topic that the plan brings forward (a specialty, a tool, or More in "Edit topics") counts as much as the most
-  // reported topic of its area on top of its own reports. So it comes before the others there, in the order of the reports. Topics that are
-  // off or extra in the plan are not in it: see list and topics in ask.js.
-  function weights(o) {
-    var by = reports(o), most = {};
+  // wanted(o): what a plan wants of its sheet: { by, front, basic, ok }.
+  //   by      how much each topic counts: what reports() says. But a topic that the plan brings forward (a specialty, a tool, or More in "Edit
+  //           topics") counts as much as the most reported topic of its area on top of its own reports. So it comes before the others there,
+  //           in the order of the reports. Topics that are off or extra in the plan are not in it: see list and topics in ask.js.
+  //   front   the topics that the plan brings forward: { id: true }
+  //   basic   its basic concepts: { id: true }
+  //   ok      ok(id): is this concept one for the plan?
+  function wanted(o) {
+    var by = reports(o), most = {}, front = {}, off = taken(o).slice();
     Object.keys(by).forEach(function (t) { var a = areaOfTopic(t); most[a] = Math.max(most[a] || 0, by[t]); });
-    A().topics(o).forEach(function (t) { if (t.level === 'more' && own(by, t.id)) by[t.id] += most[areaOfTopic(t.id)]; });
-    return by;
+    A().topics(o).forEach(function (t) {
+      if (t.level === 'extra') off.push(t.id);
+      if (t.level === 'more' && own(by, t.id)) { by[t.id] += most[areaOfTopic(t.id)]; front[t.id] = true; }
+    });
+    return { by: by, front: front, basic: basics(o, by, off), ok: fits(o) };
   }
   // The areas and topics of these weights, the most reported first, with each concept once. It stands in a topic of its own area (home in
   // data/concepts.js) when the sheet has one, and there in the one that names it earliest.
@@ -483,30 +490,33 @@
     } while (done.length && open.length);
     open.forEach(function (x) { x.room = room * x.n / all; });
   }
-  // TAG: the words of the tag of a concept. TABLE: fewer words than that are no table for the last minutes.
-  var TAG = 3, TABLE = 40;
-  // automatic(by, basic, ok): what the plan alone gives, with the concepts for which ok says yes: { from: { concept: version }, more: { concept: version }, all: { concept: version }, lines:
+  // TAG: the words of the tag of a concept. TABLE: fewer words than that are no table for the last minutes. FRONT: so many concepts of a topic that
+  // the plan brings forward come before the tables there.
+  var TAG = 3, TABLE = 40, FRONT = 3;
+  // automatic(w): what the plan alone gives, for what wanted() says: { from: { concept: version }, more: { concept: version }, all: { concept: version }, lines:
   // lines() with start }. from: the first version that shows the concept. more: the first one that shows how it works, and not only its line. all:
   // the first one with all its parts. start: the first version that shows a line of a table.
   // Every version has every topic of the plan, so that the reader can go over all of them also in 15 minutes. So it spends its words in this order:
   // 1. The best concept of each topic, and each basic concept, with one line. In a version with parts also how it works, if a report names the topic.
+  //    For the last minutes also the next ones of a topic that the plan brings forward.
   // 2. The tables, for their part of the words.
   // 3. All parts of the best concepts.
   // 4. More concepts, with one line each. In a version with parts they have their own part of the words.
   // 2 to 4 go to the areas by the reports. The longest version comes first, and a shorter one takes the best of it. So a longer version always has
   // everything of the shorter one.
-  function automatic(by, basic, ok) {
-    var plan = layout(by, basic), out = { from: {}, more: {}, all: {}, lines: lines() }, asked = {}, longer = '', areas;
+  function automatic(w) {
+    var plan = layout(w.by, w.basic), basic = w.basic, out = { from: {}, more: {}, all: {}, lines: lines() }, asked = {}, longer = '', areas;
     function best(l) { return sorted(l, function (p, q) { return plan.score[q] - plan.score[p]; }); }
     function sum(l, fn) { return l.reduce(function (n, x) { return n + fn(x); }, 0); }
     // A basic concept counts at least as much as the first one of a topic that one report names.
     Object.keys(basic).forEach(function (id) { asked[id] = true; plan.score[id] = Math.max(at(plan.score, id) || 0, 1); });
     areas = plan.areas.map(function (a) {
-      var x = { n: a.n, ids: [], sure: [], heads: 0 };
+      var x = { n: a.n, ids: [], sure: [], front: [], heads: 0 };
       a.topics.forEach(function (t) {
-        var l = best(t.concepts.filter(ok));
+        var l = best(t.concepts.filter(w.ok));
         l.forEach(function (id, i) { out.from[id] = out.more[id] = out.all[id] = LAST; x.ids.push(id); if ((t.n && !i) || own(basic, id)) x.sure.push(id); });
         if (l.length && t.n >= 1) asked[l[0]] = true;
+        if (own(w.front, t.id)) x.front.push(l);
         // The name of a topic and its link.
         if (l.length) x.heads += count(t.name) + 2;
       });
@@ -517,7 +527,7 @@
     }).filter(function (x) { return x.ids.length; });
     VERSIONS.slice().reverse().forEach(function (v) {
       // given: the words that each concept has so far. room: the words that are left.
-      var given = {}, room = v.words * SPELT;
+      var given = {}, room = v.words * SPELT, i;
       if (!v.words) return;
       // How much of a concept shows: 0 its line, 1 also how it works, 2 all the parts of this version. Never more than in the next longer version.
       function cap(id, level) { return v.line ? 0 : Math.min(level, !longer || out.all[id] === longer ? 2 : out.more[id] === longer ? 1 : 0); }
@@ -546,6 +556,7 @@
         x.need = sum(x.rows, lineWords) - sum(x.must, lineWords) + 3 * HEADS;
         room -= HEADS + (v.line ? 0 : x.heads) + sum(x.must, lineWords) + x.must.length * HEADS;
       });
+      if (v.line) for (i = 1; i < FRONT; i++) areas.forEach(function (x) { x.front.forEach(function (l) { if (l[i] && has(x.ids, l[i]) && !own(given, l[i]) && size(l[i], 0) <= room) give(l[i], 0); }); });
       allot(areas, Math.max(0, Math.min(room, Math.max(v.words * v.tables - sum(areas, function (x) { return sum(x.must, lineWords); }), room - sum(areas, function (x) { return sum(x.ids, function (id) { return size(id, 2) - (given[id] || 0); }); })))), v.line ? TABLE : 0);
       areas.forEach(function (x) {
         x.rows = fitting(x.rows, x.room, x.must, v.line);
@@ -569,7 +580,7 @@
   // version on, the next two from the second one on, and the others in Full. parts change what a card shows, not which concepts there are.
   // all: every topic that has concepts, those of the plan first and as they are there. Concepts for other jobs are in Full then.
   function sheet(o, mine, all) {
-    var by = weights(o), basic = basics(o, by), sum = 0, ok = fits(o), auto = automatic(by, basic, ok), from = auto.from, more = auto.more, added = at(mine, 'topics') || {}, topics = added, pins = at(mine, 'concepts') || {}, fixed = {}, hand = byHand(o), plan = Object.keys(by);
+    var w = wanted(o), by = w.by, basic = w.basic, ok = w.ok, sum = 0, auto = automatic(w), from = auto.from, more = auto.more, added = at(mine, 'topics') || {}, topics = added, pins = at(mine, 'concepts') || {}, fixed = {}, hand = byHand(o), plan = Object.keys(by);
     // A concept that the reader puts into a version has all its parts from there on.
     function parted(v) { return shows(v, PARTED) ? v : PARTED; }
     function tagOf(t, id) {
@@ -593,22 +604,22 @@
     }) };
   }
   // ------------------------------------------------------------ the filters of the page
-  // KINDS: what a sheet can be cut down to. one: the name of one piece, for the counts. cards: true for whole concepts, or the only part of them
-  // that shows. tables: true for all tables, or the id of one. charts: the charts of the texts of the concepts.
+  // KINDS: what a sheet can be cut down to. one: the name of one piece, for the counts. cards: whole concepts. part: only this part of them.
+  // tables: true for all tables, or the id of one. charts: the charts of the texts of the concepts.
   var KINDS = [
     { id: '', name: 'Everything', one: 'concept', cards: true, tables: true },
     { id: 'concepts', name: 'Concepts', one: 'concept', cards: true },
     { id: 'commands', name: 'Commands', one: 'command', tables: 'commands' },
     { id: 'facts', name: 'Facts', one: 'fact', tables: 'facts' },
-    { id: 'pairs', name: 'Comparisons', one: 'comparison', cards: 'vs', tables: 'pairs' },
+    { id: 'pairs', name: 'Comparisons', one: 'comparison', part: 'vs', tables: 'pairs' },
     { id: 'charts', name: 'Charts', one: 'chart', charts: true }
   ];
   function kindOf(id) { return KINDS.filter(function (k) { return k.id === (id || ''); })[0] || KINDS[0]; }
   // The reader's parts, and the part that a kind shows alone: that one shows in every version.
   function partsFor(kind, parts) {
-    var k = kindOf(kind).cards, out = {};
+    var one = kindOf(kind).part, out = {};
     Object.keys(parts || {}).forEach(function (p) { out[p] = parts[p]; });
-    if (typeof k === 'string') out[k] = VERSIONS[0].id;
+    if (one) out[one] = VERSIONS[0].id;
     return out;
   }
   // level(c, v): the version whose card the version v shows of a concept c of a sheet: v itself, or the shortest one, with only the line.
@@ -621,8 +632,8 @@
   }
   // view(c, v, kind, parts): the card of a concept c of a sheet, with only what the kind shows of it.
   function view(c, v, kind, parts) {
-    var k = kindOf(kind).cards, x = card(c.id, level(c, v), partsFor(kind, partsOf(c, parts)));
-    if (typeof k === 'string') x.parts = x.parts.filter(function (p) { return p.id === k; });
+    var one = kindOf(kind).part, x = card(c.id, level(c, v), partsFor(kind, partsOf(c, parts)));
+    if (one) x.parts = x.parts.filter(function (p) { return p.id === one; });
     return x;
   }
   // finder(q): a function that says if a text has every typed word, each at the start of a word. Without typed words, every text passes.
@@ -630,35 +641,38 @@
     var l = split(String(q || '').toLowerCase()).map(function (w) { return new RegExp((/^[a-z0-9]/.test(w) ? '(^|[^a-z0-9])' : '') + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); });
     return function (s) { s = String(s).replace(/\*\*|`/g, '').toLowerCase(); return l.every(function (re) { return re.test(s); }); };
   }
+  // What a card shows, to look for words in it: also the smaller words, and in Full the checked texts.
   function textOf(x) {
-    return [x.name, x.full].concat(flat(x.parts.map(function (p) { return (p.pieces || p.list).map(function (y) { return y.text || (word(y) ? card(y, VERSIONS[0].id).name + ' ' + (word(y).full || '') : title(y)); }); }))).join(' ');
+    return [x.name, x.full].concat(flat(x.parts.map(function (p) { return (p.pieces || p.list).map(function (y) { return y.text || (word(y) ? nameOf(y) + ' ' + (word(y).full || '') : wordsOf(y)); }); }))).join(' ');
   }
+  function wordsOf(ref) { return source(ref) ? once('text ' + ref, function () { var t = A().read(ref, rest(ref, {})); return title(ref) + ' ' + plain(t ? t.html : ''); }) : title(ref); }
   function byName(l, name) { function key(x) { return String(name(x)).replace(/`/g, '').toLowerCase(); } return sorted(l, function (x, y) { return key(x).localeCompare(key(y), 'en', { numeric: true }); }); }
   // pick(s, v, f, parts): what the version v shows of the sheet s with the filters f, area by area:
   //   [{ id, name, n, words, topics: [{ id, name, concepts: [{ id, from }] }], rows, charts: [{ ref, id }] }]
   // f: { area: its id, kind: an id of KINDS, sort: 'az' for A to Z, q: typed words }, each of them only if the reader chose something. n: how many
-  // pieces are left. An area with none is not in the list. A to Z puts the concepts of an area into one list, but Full keeps its topics.
+  // pieces are left. An area with none is not in the list. A to Z puts the concepts of an area into one list, but Full keeps its topics, unless
+  // words are typed.
   // Typed words are looked for in what the page shows, so the texts have to be loaded before (needs).
   function pick(s, v, f, parts) {
     var k = kindOf(f.kind), find = finder(f.q), az = f.sort === 'az', seen = {}, only = s.areas.some(function (a) { return a.id === f.area; }) ? f.area : '', out;
-    function name(c) { return card(c.id, VERSIONS[0].id).name; }
+    function name(c) { return nameOf(c.id); }
     out = s.areas.filter(function (a) { return !only || a.id === only; }).map(function (a) {
       var x = { id: a.id, name: a.name, topics: [], rows: [], charts: [], words: 0 }, n = 0;
       a.topics.forEach(function (t) {
         var l = t.concepts.filter(function (c) { return shows(v, c.from); });
         if (k.charts) l.forEach(function (c) { split(cardOf(c.id).texts).forEach(function (r) { if (own(seen, r) || !A().hasChart(r) || !find(f.q ? name(c) + ' ' + title(r) : '')) return; seen[r] = true; x.charts.push({ ref: r, id: c.id }); }); });
-        if (!k.cards) return;
-        l = l.filter(function (c) { var y; if (k.cards === true && !f.q) return true; y = view(c, v, k.id, parts); return (k.cards === true || y.parts.length) && find(f.q ? textOf(y) : ''); });
+        if (!k.cards && !k.part) return;
+        l = l.filter(function (c) { var y; if (k.cards && !f.q) return true; y = view(c, v, k.id, parts); return (k.cards || y.parts.length) && find(f.q ? textOf(y) : ''); });
         l.forEach(function (c) { x.words += words(c.id, level(c, v), partsOf(c, parts)); });
         if (l.length) x.topics.push({ id: t.id, name: t.name, concepts: az ? byName(l, name) : l });
         n += l.length;
       });
-      if (az) x.topics = v === LAST && k.cards === true ? byName(x.topics, function (t) { return t.name; }) : x.topics.length ? [{ id: '', name: '', concepts: byName(flat(x.topics.map(function (t) { return t.concepts; })), name) }] : [];
+      if (az) x.topics = v === LAST && k.cards && !f.q ? byName(x.topics, function (t) { return t.name; }) : x.topics.length ? [{ id: '', name: '', concepts: byName(flat(x.topics.map(function (t) { return t.concepts; })), name) }] : [];
       if (k.tables) x.rows = a.rows.filter(function (r) { return shows(v, r.from) && (k.tables === true || r.table === k.tables) && find(f.q ? cells(r).join(' ') : ''); });
       if (az) x.rows = byName(x.rows, function (r) { return cells(r)[0]; });
       x.rows.forEach(function (r) { x.words += lineWords(r); });
       // Whole concepts are what an area counts. Its tables count when the reader looks for a word or for them.
-      x.n = n + x.charts.length + (k.cards === true && !f.q ? 0 : x.rows.length);
+      x.n = n + x.charts.length + (k.cards && !f.q ? 0 : x.rows.length);
       return x;
     }).filter(function (x) { return x.n; });
     return az ? byName(out, function (a) { return a.name; }) : out;
@@ -672,13 +686,12 @@
   // [{ id, name, from, pin }] }] }]. auto: the plan has the topic. n: how often reports name it. from: where the concept starts when the
   // reader chooses nothing for it, or 'hide' for one about another job. pin: what the reader chose, or ''.
   function choices(o, mine) {
-    var plan = reports(o), topics = at(mine, 'topics') || {}, pins = at(mine, 'concepts') || {}, ok = fits(o), from = {};
-    basics(o, plan);
+    var says = reports(o), w = wanted(o), plan = w.by, topics = at(mine, 'topics') || {}, pins = at(mine, 'concepts') || {}, from = {};
     sheet(o, { topics: topics }).areas.forEach(function (a) { a.topics.forEach(function (t) { t.concepts.forEach(function (c) { from[c.id] = c.from; }); }); });
     return (window.SUBJECTS || []).map(function (g) {
       return { id: g.id, name: g.name, topics: sorted(g.list.filter(function (t) { return own(D().topics, t.id); }).map(function (t) {
         var auto = own(plan, t.id);
-        return { id: t.id, name: A().capital(A().shortName(t.id)), n: Math.floor(plan[t.id] || 0), auto: auto, on: own(topics, t.id) ? topics[t.id] : auto, concepts: split(D().topics[t.id]).map(function (id) { return { id: id, name: card(id, LAST).name, from: from[id] || (ok(id) ? LAST : 'hide'), pin: pins[id] || '' }; }) };
+        return { id: t.id, name: A().capital(A().shortName(t.id)), n: Math.floor(at(says, t.id) || 0), auto: auto, on: own(topics, t.id) ? topics[t.id] : auto, concepts: split(D().topics[t.id]).map(function (id) { return { id: id, name: nameOf(id), from: from[id] || (w.ok(id) ? LAST : 'hide'), pin: pins[id] || '' }; }) };
       }), function (x, y) { return y.n - x.n || (y.auto ? 1 : 0) - (x.auto ? 1 : 0); }) };
     }).filter(function (g) { return g.topics.length; });
   }
@@ -837,5 +850,5 @@
   // there(p): true when a pointer names something that can be left out: a sentence, a row, or a whole list, table or example (se#rfp.ex).
   function there(p) { var m = /^([^\s.]+)\.(\w+)(?::(\d+))?$/.exec(p), x = m && source(m[1]), f = x && x[m[2]]; return !!(read(p).length || (f && (!m[3] || f[m[3] - 1]))); }
 
-  window.Concepts = { advises: advises, spoken: spoken, talks: talks, there: there, KINDS: KINDS, kindOf: kindOf, partsFor: partsFor, view: view, pick: pick, lines: lines, cells: cells, choices: choices, needs: needs, count: count, rest: rest, title: title, sheet: sheet, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, speller: speller, areaOf: areaOf };
+  window.Concepts = { advises: advises, spoken: spoken, talks: talks, there: there, KINDS: KINDS, kindOf: kindOf, partsFor: partsFor, view: view, pick: pick, lines: lines, cells: cells, choices: choices, needs: needs, nameOf: nameOf, rest: rest, title: title, sheet: sheet, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, speller: speller, areaOf: areaOf };
 })();

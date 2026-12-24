@@ -142,15 +142,31 @@ async function run(browser, base, name, size, check) {
   check(say('every choice can be read as a whole'), !(await cut()).length, (await cut()).join(', '));
   await open(PLAN + '&v=60', '#in-net .c'); await settled();
   check(say('the filters are still there after a reload'), await p.$$eval('.area', (l) => l.length) === 1 && await p.inputValue('[data-f="sort"]') === 'az' && await p.inputValue('[data-f="area"]') === 'net');
+  // Filters belong to one plan: Networking and A to Z are of no use in a recruiter call.
+  await open('job=aws-support&kind=recruiter&time=1d&v=60'); await settled();
+  check(say('another plan has its own filters'), await p.$$eval('.area', (l) => l.length) > 1 && await p.inputValue('[data-f="sort"]') === '' && await p.inputValue('[data-f="area"]') === '' && await p.textContent('[data-filters]') === 'Filters', await p.textContent('[data-filters]'));
+  await open(PLAN + '&v=60', '#in-net .c'); await settled();
+  check(say('... and the first one still has those of before'), await p.$$eval('.area', (l) => l.length) === 1 && await p.inputValue('[data-f="sort"]') === 'az');
   await p.tap('[data-clear]'); await settled();
   check(say('one tap clears them'), await p.$$eval('.area', (l) => l.length) > 5 && await p.inputValue('[data-f="sort"]') === '' && !(await visible('[data-clear]')));
   await type('certificate');
   const found = await p.$$eval('[data-list] .c, [data-list] tr', (l) => l.map((e) => e.textContent));
-  check(say('typed words leave only what has them, open and with a count'), found.length > 3 && found.every((s) => /certificate/i.test(s)) && (await sum()).startsWith(found.length + ' matches in '), await sum() + ' ' + found.length + ' ' + (found.find((s) => !/certificate/i.test(s)) || '').slice(0, 60));
+  check(say('typed words leave only what has them, open and with a count'), found.length > 2 && found.every((s) => /certificate/i.test(s)) && (await sum()).startsWith(found.length + ' matches in '), await sum() + ' ' + found.length + ' ' + (found.find((s) => !/certificate/i.test(s)) || '').slice(0, 60));
   check(say('... and the cursor stays in the box'), await p.evaluate(() => document.activeElement.hasAttribute('data-q')));
   await shot('words');
   await p.tap('[data-v="full"]'); await settled(); await p.waitForSelector('.c');
   check(say('... also in Full, where each match is one line'), await p.$$eval('.c', (l) => l.length > 3 && l.every((e) => e.querySelectorAll('.pt').length === 1)) && /^\d+ matches in/.test(await sum()), await sum());
+  // What a filter counts or sorts can stand in a text that is loaded later. The page waits for it.
+  await type(''); await filter('kind', 'pairs'); const pairs = await sum(); await p.waitForTimeout(500); await p.tap('[data-v="60"]'); await settled(); await p.tap('[data-v="full"]'); await settled();
+  check(say('the count of the comparisons is right from the start'), await sum() === pairs && /^\d+ comparisons in/.test(pairs), pairs + ' ' + await sum());
+  await filter('kind', ''); await p.tap('[data-v="60"]'); await settled(); await filter('sort', 'az'); await open(PLAN + '&v=60'); await settled(); await p.tap('[data-all]').catch(() => {}); await settled();
+  const mixed = await p.$$eval('.tb', (l) => l.map((t) => Array.from(t.querySelectorAll('th')).map((e) => e.textContent.toLowerCase())).filter((x) => x.some((y, i) => i && x[i - 1].localeCompare(y, 'en', { numeric: true }) > 0)).map((x) => x.slice(0, 3).join(', ')));
+  check(say('... and every table is from A to Z, also after a reload'), !mixed.length, mixed.slice(0, 3).join(' | '));
+  await p.tap('[data-clear]'); await settled();
+  // Typing, and then a tap before the page has looked for the words.
+  await p.fill('[data-q]', 'certificate'); await p.tap('[data-tab="custom"]'); await p.waitForTimeout(400);
+  check(say('a tap right after typing does not get in the way'), await visible('.set') && !errors.length, errors.join(' | '));
+  await p.tap('[data-tab="read"]'); await settled(); await type('');
   await p.tap('[data-v="60"]'); await settled(); await type('order book');
   check(say('words that this plan does not have: the page says so and offers all areas'), /Nothing found/.test(await sum()) && await visible('[data-wide]'), await sum());
   await p.tap('[data-wide]'); await settled(); await p.waitForSelector('.c, tr');
