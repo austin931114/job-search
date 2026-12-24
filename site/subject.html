@@ -107,10 +107,13 @@ function drawSubject(R, log) {
   function index(list) {
     return '<ul class="index">' + list.map(function (p) { return '<li' + tagged(p) + '><a href="#' + p.id + '">' + dot(p.imp) + fmt(p.title.split(':')[0]) + '</a></li>'; }).join('') + '</ul>';
   }
+  // The minutes of each mode, on its button and in the heading (a quick review showed the minutes of the deep dive before).
+  function minsOf(m) { return SP.pieces(id, (R && R.id) || '', m).reduce(function (a, x) { return a + x.learn; }, 0); }
+  var qm = minsOf('quick'), dmm = minsOf('deep');
   var piece = pl && (blk.pieces || []).filter(function (p) { return p.id === id && (p.of < 2 || p.part === (pl.part || 1)); })[0];
   var how = mode === 'quick' ? 'Read the question, say your answer out loud, then open it and say how you did. The deep dive of each part stays closed.'
     : 'Read each part: what it is, why it is asked and how it works. Then test yourself at its end.';
-  if (read.length) section('read', mode === 'quick' ? 'Quick review' : 'Deep dive', (pl && piece ? 'About ' + P.mins(piece.learn) + ' in your plan. ' : !pl ? P.mins(k.more || rest) + ' for the important parts' + (k.more && rest > 0 ? ', ' + P.mins(rest) + ' for the rest' : '') + '. ' : '') + how,
+  if (read.length) section('read', mode === 'quick' ? 'Quick review' : 'Deep dive', (pl && piece ? 'About ' + P.mins(piece.learn) + ' in your plan. ' : !pl && mode === 'quick' && qm ? 'About ' + P.mins(qm) + '. ' : !pl ? P.mins(k.more ? Math.max(dmm, k.more) : rest) + ' for the important parts' + (k.more && rest > 0 ? ', ' + P.mins(rest) + ' for the rest' : '') + '. ' : '') + how,
     (read.length > 2 ? '<div class="card index-card">' + index(read) + '</div>' : '') + read.map(function (p) { return draw(p); }).join(''), read.map(function (p) { return { id: p.id, t: p.title.split(':')[0], imp: tagged(p) }; }));
   if (drill.length) section('drill', 'Say it out loud: follow-up chains',
     (dm ? P.mins(dm[0]) + ' for the More important chains' + (dm[1] > dm[0] ? ', ' + P.mins(dm[1] - dm[0]) + ' for the rest' : '') + '. ' : '') +
@@ -181,7 +184,6 @@ function drawSubject(R, log) {
       (checkMe && !M.done(id) ? '<a class="btn small" href="' + esc(checkMe.href) + '">' + checkMe.text + '</a>' : '') + '</div>';
   }
   // The switch between the two modes, with the minutes of each and the state of the subject.
-  var rid = (R && R.id) || '', qm = SP.pieces(id, rid, 'quick').reduce(function (a, x) { return a + x.learn; }, 0), dmm = SP.pieces(id, rid, 'deep').reduce(function (a, x) { return a + x.learn; }, 0);
   var why = { new: 'New to you: no answers yet.', missed: 'You missed some of it last time.', learning: 'Right so far, on too few questions to be sure.', got: 'You got it right before.' }[state];
   var modes = '<div class="mode-row"><span class="state state-' + (state === 'missed' ? 'learning' : state) + '">' + SP.STATE[state] + '</span><span class="small muted">' + esc(why) + '</span></div>' +
     '<div class="mode-switch" role="group" aria-label="How to study it">' +

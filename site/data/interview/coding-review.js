@@ -5,7 +5,7 @@
     { imp: "more", t: "Say the grain before you join anything.",
       d: "\"One row per employee per year.\" Total the many side to that grain, then join. Aggregation at the right grain, often with a HAVING or a rate, is the most common SQL tag: 24 of 87 questions (our count). SQL is named in 9 of 13 analyst, 5 of 5 BI and 8 of 8 data engineer postings (our count)." },
     { imp: "more", t: "Predict a join's row count before you run it.",
-      d: "For each key value, rows on the left times rows on the right. NULL keys never match. A left join adds back left rows with no match. An Amazon BIE candidate was asked the counts for all four join types on small tables with repeats and NULLs. [[c-amzn-bie-d]]" },
+      d: "For each key value, rows on the left times rows on the right. NULL keys never match. A left join adds back left rows with no match. An Amazon BIE candidate was asked the counts for all four join types on small tables with repeats and NULLs (a personal blog, not linked)." },
     { imp: "more", t: "ON and WHERE give the same rows for an inner join, not for a left join.",
       d: "In a left join, a condition in `ON` only decides what matches, so every left row stays. The same condition in `WHERE` runs after the join and drops rows. [[pg-join]] On the example data: 4 rows against 3 (tested)." },
     { imp: "more", t: "Get every number in one pass, then compare in HAVING.",

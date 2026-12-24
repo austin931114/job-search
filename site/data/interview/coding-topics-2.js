@@ -76,7 +76,7 @@
         "**With `LAG` instead.** Flag a row when the day before it is not yesterday, then take a running `SUM` of the flags as the run number. Same result, two steps. Know one way well and mention the other."
       ] },
     { id: "selfjoin", group: "sql", imp: "more", title: "Employee and manager: the self join that keeps the top boss",
-      why: "Self joins are 4 of 87 SQL questions (our count): each employee with their manager's name (SQL-012, Amazon BIE) [[c-amzn-bie-d]], employees and their managers (SQL-067, Visa) [[c-visa]], and people who checked out a book on a day someone else returned one (SQL-023, Meta, prep site). [[p-aced-meta]] It takes minutes to learn, and Amazon asks it, so it is tagged More important.",
+      why: "Self joins are 4 of 87 SQL questions (our count): each employee with their manager's name (SQL-012, Amazon BIE, a personal blog, not linked), employees and their managers (SQL-067, Visa) [[c-visa]], and people who checked out a book on a day someone else returned one (SQL-023, Meta, prep site). [[p-aced-meta]] It takes minutes to learn, and Amazon asks it, so it is tagged More important.",
       what: "Join the table to itself with two names: e for the employee and m for the manager. Make it a LEFT JOIN, so the person with no manager stays.",
       more: [
         { title: "Manager names, a comparison and the chain to the top, SQLite (tested)",
@@ -123,7 +123,7 @@
       short: "I join the table to itself with two aliases, e for the employee and m for the manager, matching m's id to e's manager id. It must be a `LEFT JOIN`: the top boss has no manager, and an inner join drops them, 4 rows instead of 5 on my sample. For who earns more than their manager, an inner join is right; for the whole chain, a recursive CTE with a depth limit.",
       points: ["**Two aliases.** The employee as e, the manager as m, joined on m's id equals e's manager id.", "**`LEFT JOIN`.** The top boss has a NULL manager id, and an inner join drops them.", "**The boss row.** The boss's manager shows as NULL, or as a word like none with `COALESCE`.", "**Earns more than manager.** An inner join this time, plus a filter on the two salaries.", "**The whole chain.** A recursive CTE from the person with no manager, with a depth limit for loops."],
       basis: "know",
-      s: "c-amzn-bie-d c-visa p-aced-meta pg-with",
+      s: "c-visa p-aced-meta pg-with",
       terms: ["sql-recursive-cte", "left-join", "sql-exists"],
       see: "db#t-joins" },
     { id: "debug", group: "sql", imp: "more", title: "Find and fix a broken query, and a failing INSERT ... SELECT",

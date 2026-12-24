@@ -58,7 +58,7 @@ Prep.ready(function () {
       (IV[g].patterns || []).forEach(function (p) { add('guide', p.name.replace(/^\d+\. /, ''), flat(p), NAMES[g], M.placeHref(g + '#p-' + p.id)); });
       (IV[g].scenarios || []).forEach(function (c) { add('case', c.title, flat(c), NAMES[g], M.placeHref(g + '#' + c.id)); });
     });
-    (window.GUIDE || []).forEach(function (s) { add('guide', s.title, flat(s.html || s.blocks || '') + ' ' + flat(s.summary || ''), 'Study guide', M.placeHref(s.id)); });
+    (window.GUIDE || []).forEach(function (s) { add('guide', s.title, flat([s.html || '', s.blocks || '', s.summary || '']), 'Study guide', M.placeHref(s.id)); });
     (window.GLOSSARY || []).forEach(function (t) { add('term', t.term, [t.full, t.short, t.more, t.ex, t.vs].filter(Boolean).join(' '), '', P.href('terms.html#g-' + t.id)); });
     (window.QUESTIONS || []).forEach(function (q) { add('q', q.q, q.a.map(function (i) { return q.o[i]; }).join(' ') + ' ' + q.e, '', P.href('quiz.html', 'ids=' + q.id + '&start=1')); });
     return out;

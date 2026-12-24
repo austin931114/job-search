@@ -193,6 +193,17 @@ G.forEach((g) => {
   if (!GD.some((s) => s.topics.indexOf(g.topic) >= 0)) termNoGuide++;
 });
 if (termNoGuide) notes.push(termNoGuide + ' terms have a topic with no guide section');
+// A card that never marks its own name (gloss.js marks): right for an ordinary word such as Process or a name with a remark, such
+// as Target (systemd). Worth a look when the name has two words or more, the texts use it, and no other card marks it.
+{
+  const { marks } = require(path.join(SITE, 'gloss.js')), texts = [];
+  const read = (x) => { if (typeof x === 'string') texts.push(x); else if (x && typeof x === 'object') Object.keys(x).forEach((k) => read(x[k])); };
+  read(W.INTERVIEW); read(GD); read(Q);
+  const all = texts.join('\n').toLowerCase();
+  const look = G.filter((g) => isStr(g.term) && Array.isArray(g.match) && /\s/.test(g.term) && !/[()]/.test(g.term) && !marks(g, g.term) && !(g.full && marks(g, g.full)) && all.indexOf(g.term.toLowerCase()) >= 0 &&
+    !G.some((h) => h !== g && Array.isArray(h.match) && marks(h, g.term)));
+  if (look.length) notes.push(look.length + ' term cards never open from their own name, although the texts use it. Add the name to match, or leave it when it means something else there: ' + look.map((g) => g.id + ' (' + g.term + ')').join(', '));
+}
 
 // ---------------------------------------------------------------- guide, media, diagrams
 uniqueIds(GD, 'guide section');
@@ -201,7 +212,12 @@ GD.forEach((s) => {
   tags(s, w);
   if (!isStr(s.title)) bad(w, 'no title');
   if (!isStr(s.html) && !Array.isArray(s.blocks)) bad(w, 'no html and no blocks');
-  const body = s.html || JSON.stringify(s.blocks || []);
+  const body = (s.html || '') + JSON.stringify(s.blocks || []);
+  // A section in html may have parts too, for its quick review; its html is then the deep dive (sections.js modeBody).
+  if (s.html && s.blocks) {
+    if (!s.blocks.some((b) => b.part === 'short')) bad(w, 'has html and blocks, but no block with part short, so no page shows the blocks');
+    if (s.blocks.some((b) => b.part === 'deep')) bad(w, 'has html, which is its deep dive, so no page shows its blocks with part deep');
+  }
   (s.blocks || []).forEach((b, i) => { if (b.tier != null && ['more', 'less', 'skip'].indexOf(b.tier) < 0) bad(w, 'block ' + i + ' tier must be more, less or skip'); });
   // "Only More important" hides the text under a heading by the tag of the heading (sections.js finish), so a block without a
   // heading needs the tag of the heading above it. A tip and a trap have a box of their own.

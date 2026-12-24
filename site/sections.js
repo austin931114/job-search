@@ -57,6 +57,8 @@
   // blocks, the short answer, the key points, the traps), then tests: the same question out loud, then the follow-ups.
   // A section without parts keeps its text: quick review asks for its one-minute version first and closes the rest under
   // Deep dive; deep dive is the whole section. A section in html is folded the same way by subject.html.
+  // A section in html that also has parts (short, points, who, followups, trap) shows them as its quick review. Its html is the
+  // deep dive, so it has no part deep.
   function byPart(g) {
     var o = { short: [], points: [], who: [], followups: [], trap: [], deep: [], other: [] };
     (g.blocks || []).forEach(function (b) { (o[b.part] || o.other).push(b); });
@@ -90,6 +92,13 @@
     }
     var ask = P.fmt(sh && sh.ask ? sh.ask : 'Say it in 30 seconds: ' + g.title), short = sh ? '<div class="callout"><span class="label">In 30 seconds</span><p>' + P.fmt(sh.p || '') + '</p></div>' : '';
     var points = [].concat.apply([], o.points.map(function (b) { return b.ul || b.ol || []; })).map(P.fmt);
+    if (g.html) {
+      var who = o.who.map(block).join(''), test = say(g, ask, short, points), follow = followList(o.followups, plan), boxes = o.trap.map(block).join('') + o.other.map(block).join('');
+      // Its text often ends with questions of its own to answer out loud: then a deep dive leaves out the ones in check.
+      var own = /class="[^"]*\brecall\b/.test(g.html);
+      if (deep) return g.html + '<div class="card">' + who + boxes + '<div class="test-after"><h3>Now test yourself</h3>' + test + follow + '</div></div>' + (own ? '' : checkCard(g, topic, other)) + sourcesCard(g);
+      return '<div class="card">' + test + who + follow + boxes + '</div><details class="model more"><summary>Deep dive <span class="how">the whole section</span></summary>' + g.html + '</details>' + checkCard(g, topic, other) + sourcesCard(g);
+    }
     if (deep) {
       return '<div class="card">' + o.deep.map(block).join('') + o.other.map(block).join('') + short + o.points.map(block).join('') + o.who.map(block).join('') + o.trap.map(block).join('') +
         '<div class="test-after"><h3>Now test yourself</h3>' + (sh ? say(g, ask, short, points) : '') + followList(o.followups, plan) + '</div></div>' + checkCard(g, topic, other) + sourcesCard(g);
@@ -100,16 +109,16 @@
   }
   // The tag of a whole section: less when each of its parts is Less important or Can skip (skip when each one is Can skip),
   // else none. "Only More important" then hides all of it, its title and its questions too. Who asks for it (part: who) is a
-  // remark and does not count. A section in html has its tags in its headings. tools/subject-picks.js has the same rule.
+  // remark and does not count. A section in html has its tags in its headings, also when it has parts for a quick review.
   function impOf(g) {
-    var t = g.blocks ? g.blocks.filter(function (b) { return b.part !== 'who'; }).map(function (b) { return b.tier || ''; })
+    var t = g.blocks && !g.html ? g.blocks.filter(function (b) { return b.part !== 'who'; }).map(function (b) { return b.tier || ''; })
       : (String(g.html || '').match(/<h3[^>]*>[\s\S]*?<\/h3>/g) || []).map(function (h) { var m = /tier-(more|less|skip)/.exec(h); return m ? m[1] : ''; });
     if (!t.length || t.some(function (x) { return x !== 'less' && x !== 'skip'; })) return '';
     return t.indexOf('less') >= 0 ? 'less' : 'skip';
   }
   // The text of a section, without its title. other: it belongs to another role than the current one. mode: 'quick' or
   // 'deep' for the study modes; without it the section is drawn whole, as on the study guide page. plan: a step of a plan.
-  function body(g, topic, other, mode, plan) { return mode ? modeBody(g, topic, other, mode, plan) : g.blocks ? blocksBody(g, topic, other) : (g.html || ''); }
+  function body(g, topic, other, mode, plan) { return mode ? modeBody(g, topic, other, mode, plan) : g.blocks && !g.html ? blocksBody(g, topic, other) : (g.html || ''); }
   // Plain links inside another role's section open the quiz or the exercises with every role's items.
   function widenLinks(root) {
     Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {

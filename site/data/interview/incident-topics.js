@@ -575,8 +575,8 @@
         { q: "The load test looks good. What can still go wrong?",
           a: "Real people arrive in the same second, use old phones, and press reload. Also everything outside your system, such as a payment partner or the email limit." }
       ] },
-    { id: "pre-docs", group: "ready", imp: "less", title: "Runbooks and playbooks",
-      why: "Less important: 32 of 170 saved postings name runbooks or playbooks, but the research for this site found one interview source that asks about them, a prep list for senior support engineers: how you write runbooks and keep them current. Treat it as more important if your posting names them.",
+    { id: "pre-docs", group: "ready", imp: "more", title: "Runbooks and playbooks",
+      why: "More important: 12 of 17 saved support engineer postings ask you to write runbooks, help pages or knowledge base articles, and 32 of 170 saved postings of all kinds name runbooks or playbooks (our counts). One interview source asks about them, a prep list for senior support engineers: how you write runbooks and keep them current.",
       what: "A runbook lists the steps for a known job, such as restoring a backup, so that anybody gets the same result. A playbook lists the steps to find out what's wrong, starting from a symptom. [[wa_run wa_play]]",
       short: "I'd start with the five problems that come back most often, not with a big project. For each one, I'd sit next to the expert during the next real case and write one page: what they look at first, what the answer means, and what they do then. The test is a colleague who solves the next case with only that page. Steps that are always the same can become a script.",
       points: ["Start with the five problems that come back most often, not with a big project.", "Sit next to the expert during a real case, and write down what they do.", "Write one page for each: what to look at, what it means, what to do.", "Test it: a colleague solves the next case with only that page.", "Turn steps that are always the same into a script."],

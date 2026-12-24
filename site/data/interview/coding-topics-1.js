@@ -77,7 +77,7 @@
         "**`FILTER` is shorter.** `COUNT(*) FILTER (WHERE kind = 'buy')` is a conditional count in one clause, and it ran in PostgreSQL, SQLite and DuckDB (tested). [[pg-expr]] Say you know it, then write `CASE` if the dialect is unknown."
       ] },
     { id: "fanout", group: "sql", imp: "more", title: "How many rows will this join return?",
-      why: "Joins are the second most common SQL tag, 17 of 87 questions, and NULL handling is tagged on 9 (our count). An Amazon BIE candidate was asked to predict the counts of all four joins on small tables with repeated keys and NULLs (SQL-007). [[c-amzn-bie-d]] Another needed a second key column, and was then asked whether a `WHERE` condition could move into `ON` (SQL-003, SQL-004). [[c-amzn-bie-b]] A Home Depot analyst round asked why a multi-table query lost rows (SQL-080). [[c-homedepot]]",
+      why: "Joins are the second most common SQL tag, 17 of 87 questions, and NULL handling is tagged on 9 (our count). An Amazon BIE candidate was asked to predict the counts of all four joins on small tables with repeated keys and NULLs (SQL-007, a personal blog, not linked because its address names a private person). Another needed a second key column, and was then asked whether a `WHERE` condition could move into `ON` (SQL-003, SQL-004). [[c-amzn-bie-b]] A Home Depot analyst round asked why a multi-table query lost rows (SQL-080). [[c-homedepot]]",
       what: "Before you run a join, predict its row count. For each key value it gives left rows times right rows. NULL keys never match. Outer joins add back the rows that found no match.",
       more: [
         { title: "The four counts (tested)",
@@ -129,7 +129,7 @@
       short: "Inner 4, left 5, right 6, full 7. Per key, rows multiply: key 1 gives 2 times 1, key 2 gives 1 times 2, and NULL never equals anything, not even NULL, so the inner join is 4. Each outer join adds back its unmatched rows: a's NULL for the left, b's 3 and NULL for the right, all three for the full. Before any join, I check whether a key repeats.",
       points: ["**The four counts.** Inner 4, left 5, right 6, full 7.", "**Rows multiply per key.** Left rows times right rows: key 1 gives 2, key 2 gives 2.", "**NULL never matches.** Comparing with NULL is never true, so both NULL rows stay unmatched.", "**Outer joins add back.** Left adds a's NULL; right adds b's 3 and NULL; full adds all three.", "**Check the key first.** A repeated key multiplies the rows and every sum after the join."],
       basis: "know",
-      s: "c-amzn-bie-d c-amzn-bie-b c-homedepot pg-join",
+      s: "c-amzn-bie-b c-homedepot pg-join",
       terms: ["join-fan-out", "inner-join", "left-join", "full-outer-join", "composite-key", "sql-anti-join"],
       see: "db#t-joins bi#t-sql",
       deep: [
@@ -207,7 +207,7 @@
         "**The default frame.** With `ORDER BY` and no frame, a window runs from the start to the current row's last peer, so tied days are included together. [[pg-expr]]"
       ] },
     { id: "nth", group: "sql", imp: "more", title: "Nth highest: ties, too few rows and no window function",
-      why: "Ranking and top N questions are 14 of 87 (our count). Reported: the third highest salary (SQL-010, Amazon BIE) [[c-amzn-bie-d]], the second highest (SQL-066, Visa) [[c-visa]], all projects tied for the most employees (SQL-058) [[p-prachub-de2]], and an Airbnb top N where the candidate had to ask how ties count (SQL-046). [[c-airbnb]] The database guide shows `DENSE_RANK` for the second highest; this topic is the twists.",
+      why: "Ranking and top N questions are 14 of 87 (our count). Reported: the third highest salary (SQL-010, Amazon BIE, a personal blog, not linked), the second highest (SQL-066, Visa) [[c-visa]], all projects tied for the most employees (SQL-058) [[p-prachub-de2]], and an Airbnb top N where the candidate had to ask how ties count (SQL-046). [[c-airbnb]] The database guide shows `DENSE_RANK` for the second highest; this topic is the twists.",
       what: "Rank the distinct values with DENSE_RANK, keep rank N, and wrap the result in MAX, so the answer is NULL when there are fewer than N values.",
       more: [
         { title: "Salaries 100, 90, 90, 80 and 70 (tested)",
@@ -260,7 +260,7 @@
       short: "I ask whether ties count once, then use `DENSE_RANK`, which gives tied salaries one rank and leaves no gap. With two tied for second at 90, `ROW_NUMBER` wrongly returns 90, and `RANK` has no rank 3. I keep rank 3 and wrap it in `MAX`, so fewer than three distinct salaries gives NULL, not zero rows. Without window functions, `LIMIT 1 OFFSET 2` on distinct salaries, highest first, in a scalar subquery works too.",
       points: ["**Ask about ties.** Do two people at 90 make 80 the third highest or the fourth?", "**`DENSE_RANK`.** Ties share a rank with no gap; `ROW_NUMBER` returns 90 and `RANK` has no rank 3.", "**NULL when too few.** Wrap rank 3 in `MAX`; over no rows it returns NULL, not zero rows.", "**No window function.** `LIMIT 1 OFFSET 2` on distinct salaries, highest first, inside a scalar subquery.", "**Correlated count.** Keep the salary with exactly two distinct salaries above it; slow on big tables."],
       basis: "know",
-      s: "c-amzn-bie-d c-visa p-prachub-de2 c-airbnb pg-window pg-agg pg-select",
+      s: "c-visa p-prachub-de2 c-airbnb pg-window pg-agg pg-select",
       terms: ["dense-rank", "sql-rank"],
       see: "db#t-window",
       deep: [

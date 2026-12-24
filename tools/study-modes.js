@@ -67,7 +67,7 @@ function lacksSection(sec) {
     if (!o.points.length) quick.push('points');
     if (!followCount(o.followups)) quick.push('follow-ups');
     if (!o.trap.length) quick.push('traps');
-    if (!o.deep.length) deep.push('deep parts');
+    if (!o.deep.length && !sec.html) deep.push('deep parts'); // a section in html: its html is the deep dive
   }
   if ((sec.check || []).length < 3) quick.push('check');
   return { quick, deep };
@@ -92,7 +92,7 @@ function timeTopic(t) {
   };
 }
 function timeSection(sec) {
-  const title = wordsOf(sec.title), all = wordsOf(sec.blocks || sec.html) + wordsOf(sec.summary), one = wordsOf(oneMinute(sec)), o = byPart(sec);
+  const title = wordsOf(sec.title), all = wordsOf([sec.blocks, sec.html]) + wordsOf(sec.summary), one = wordsOf(oneMinute(sec)), o = byPart(sec);
   const parts = o.short.length || o.points.length, nf = followCount(o.followups);
   const quick = parts ? wordsOf([o.short, o.points, o.who, o.followups, o.trap, o.other]) : one + wordsOf((sec.blocks || []).filter((b) => b.trap));
   const quickPlan = parts ? wordsOf([o.short, o.points, o.who, o.trap, o.other]) : quick;

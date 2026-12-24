@@ -183,8 +183,8 @@
       ],
       basis: "know" },
 
-    { id: "u-call", group: "customer", imp: "less", title: "The live call or screen share",
-      why: "Less important: interviews test the live call as a role play, and the topic \"The customer role play\" covers that. A Datadog support candidate was asked in 2024 how they'd handle a frustrated customer on a live call. The tag is our judgment, not a count. [[r_qtsed]]",
+    { id: "u-call", group: "customer", imp: "more", title: "The live call or screen share",
+      why: "More important: at least 6 of 17 saved support engineer postings name calls with customers, and one asks for someone who can own a live call with a frustrated customer (our count). A Datadog support candidate was asked in 2024 how they'd handle one. Interviews often test it as a role play, so practice it with \"The customer role play\". [[r_depth r_qtsed]]",
       what: "A call needs a goal: what has to be true when it ends? Agree on the problem, agree on the plan, take notes, agree on the next steps, and send them right after the call. [[j_live]] GitLab's engineers move from writing to a call when things are unclear or the customer is upset. [[j_glresp]]",
       short: "When writing has become the slow way: we've gone back and forth twice and I still don't have a clear picture, the customer is upset, or I need to see it happen on their screen. I don't suggest one just because I'm out of ideas. I say what the call is for and ask for someone who may change the settings. Afterwards I write the next steps in the ticket.",
       points: ["I suggest one when we've gone back and forth twice and I still don't have a clear picture.", "I suggest one when the customer is upset, because a voice does more than a paragraph.", "I suggest one when I need to see it happen, step by step, on their screen.", "I say what the call is for, and ask for someone who may change the settings.", "I read the next steps out loud at the end and write them in the ticket right after."],
