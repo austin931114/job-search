@@ -5,6 +5,7 @@
 //   the plan       plan.js: job families, rounds, employer cards, mixes, the clock and the ticks
 //   the ratings    the answer log of common.js, with the kind and the keys of interview.js ("say", "network#t-dns", "sec:dai-sql")
 // A ref names one question, as in read and deeper of data/subjects.js: "network#dns", "network#p-partial" or "dai-sql".
+// A task (a fault to find, a talk with a customer) has a ref too, as in cases of data/subjects.js: "network#nsc-17".
 // data/moved.js, when it is there, says where a merged question or topic went (window.MOVED). Every function follows it.
 //
 // In a page, after common.js, map.js, plan.js and learn/review.js:
@@ -427,7 +428,7 @@
     (log || P().load().log || []).forEach(function (e) { if (e && e.kind === 'scen') result(e.id, e); });
     return SAID;
   }
-  function note(ref, x) { var at = new Date(x.at).getTime(), had = SAID[ref]; if (!had || at >= had.at) SAID[ref] = { r: x.r, at: at }; }
+  function note(ref, x) { var at = new Date(String(x.at).replace(' ', 'T')).getTime(), had = SAID[ref]; if (!had || at >= had.at) SAID[ref] = { r: x.r, at: at }; }
   function last(ref) { return (SAID || useLog())[moved(ref)] || null; }
   function state(ref) { var x = last(ref); return !x ? 'new' : x.r === 'got' ? 'got' : 'again'; }
   function rate(ref, r, more) {
