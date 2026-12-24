@@ -229,7 +229,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     P.answers(function (log) {
       var known = {}, w = plan && A.within(plan);
       Object.keys(window.PICKS || {}).filter(function (t) { return !w || w.topic(t); }).forEach(function (t) { split(t, 'q').forEach(function (id) { known[id] = true; }); });
-      missedQuiz = window.Learn.lists(window.Learn.states(log, { qstats: P.load().qstats })).missed.filter(function (id) { return known[id]; });
+      missedQuiz = window.Learn.lists(window.Learn.states(A.counted(log), { qstats: A.statsNow() })).missed.filter(function (id) { return known[id]; });
       if (st.hows.indexOf('quiz') >= 0 && st.from === 'missed') amount();
     });
   }, { more: function () { return SP.cardFiles(X.plan()); } });

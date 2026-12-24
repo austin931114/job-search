@@ -98,6 +98,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
 <script src="map.js"></script>
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
+<script src="marks.js"></script>
 <script src="ask.js"></script>
 <script src="focus.js"></script>
 <script src="practice.js"></script>
@@ -199,7 +200,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // A set that was tapped: its questions, and the way to practice them. foot: the buttons.
   function foot(p, s) {
-    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>';
+    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="linkish"' + data('reset', s.num) + '>Reset this set</button>' : '');
   }
   function inside(p, s) {
     return '<p class="mixed">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul>';
@@ -255,6 +256,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
       opt(choice('How deep', 'depth', [{ id: 'quick', name: 'Quick review' }, { id: 'deep', name: 'Deep dive' }], p.depth, function (x) { return data('depth', x.id); })) +
       '<div class="setting" id="second"><span class="lab">' + (xs.length ? 'A second interview' : 'Add an interview') + '</span>' + (also.length ? '<div class="pick">' + also.map(function (x) { return chip('drop-also', x.at, nameOf(x), '×', 'Drop'); }).join('') + '</div>' : '') +
         '<p class="mixed">' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><button type="button" class="btn"' + data('go', alsoHref(p)) + '>Pick the interview</button></p></div>' +
+      (A.started(o) ? '<div class="setting" id="reset"><span class="lab">Start again</span><p class="mixed">All questions, quizzes and tasks on the topics of this plan are new again. The plan stays as it is.</p><p><button type="button" class="btn" data-reset="">Reset this plan</button></p></div>' : '') +
       (m ? '<div class="setting" id="name"><label class="lab" for="planName">Name of this plan</label><div class="line"><input type="text" id="planName" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button><button type="button" class="linkish" data-delete>Delete this plan</button></div></div>' : '') +
       '</div><p><button type="button" class="linkish"' + data('go', P.href(P.START, '', o.role) + '#other') + '>Prepare for another interview</button></p>';
   }
@@ -516,6 +518,13 @@ Ask.ready(function () {
     }
     else if (is('depth')) { P.update(function (s) { s.studyMode = v; }); redraw('[data-depth="' + v + '"]'); }
     else if (is('mark')) { X.mark(p, Number(v), !!b.getAttribute('data-on')); Practice.closeSheet(); redraw('#set-' + v + ' a'); }
+    else if (is('reset')) {
+      if (!v && !confirm('Reset the progress of this plan? Its sets start again from the first one. If another plan has the same topics, they are new there too. Your answers stay in Review, History, and your highlights and stories stay too.')) return;
+      m = Ask.reset(o, Number(v) || 0);
+      if (!v) { st = { view: 'sets' }; }
+      Practice.closeSheet(); redraw(v ? '#set-' + v + ' a' : '[data-view="sets"]');
+      if (m) Marks.toast(v ? 'Set ' + v + ' starts again.' : 'This plan starts again.', function () { m(); redraw(v ? '#set-' + v + ' a' : '[data-view="change"]'); });
+    }
     else if (is('more')) { st.more = Number(v); select('left'); }
     else if (is('round')) go(X.withRound(o, v), '[data-round="' + v + '"]');
     else if (is('drop-also')) { m = SP.mixOf(o.mix); m.also.splice(Number(v), 1); go(Focus.save(o, m), '#second button'); }

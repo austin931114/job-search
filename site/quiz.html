@@ -171,7 +171,7 @@ Prep.ready(function (R) {
   P.onMany(function (k) { if (k === 'quiz') { HOW = 0; if ($('again').textContent) labels(); } });
   var LOG = [], ST = {};
   // The state of every question from the answer log, with the interview time of the plan the quiz belongs to.
-  function refresh() { ST = window.Learn.states(LOG, { ids: byId, qstats: P.load().qstats, interviewAt: here ? SP.interviewAt(here) : 0 }); }
+  function refresh() { ST = window.Learn.states(A.counted(LOG), { ids: byId, qstats: A.statsNow(), interviewAt: here ? SP.interviewAt(here) : 0 }); }
   function answers(id) { var x = ST[id]; return x ? Math.max(1, x.n) : 0; } // 1 for a question known only from the older counts
   function screen(id) { ['wait', 'setup', 'quiz', 'results'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); }); }
   function say(text) { $('msg').textContent = text; }
@@ -290,7 +290,7 @@ Prep.ready(function (R) {
   function drawOptions() {
     var keep = first ? null : selectedTopics();
     computePool();
-    var stats = P.load().qstats || {};
+    var stats = A.statsNow();
     var want = keep || defaultTopics();
     var box = $('topics'); box.innerHTML = '';
     [[MINE, R ? 'Of this job' : 'All topics'], [OTHER, 'Of other jobs']].forEach(function (g) {

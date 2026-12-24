@@ -167,7 +167,7 @@ main.one > h1 { margin-bottom: 1rem; }
       draw();
       P.answers(function (log) {
         PAST = H.sessions(log);
-        var ids = {}, st = window.Learn.states(log, { qstats: P.load().qstats });
+        var ids = {}, st = window.Learn.states(A.counted(log), { qstats: A.statsNow() });
         Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { (ids[id] = ids[id] || []).push(t); }); });
         window.Learn.lists(st).missed.forEach(function (id) { if (ids[id]) MISSED[id] = ids[id]; });
         quizNow();

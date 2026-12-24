@@ -527,6 +527,30 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('until they are taken away, also under the old name', Object.keys(w.Prep.load().planDone['job:aws-support:tech']).join() === 'b3', Object.keys(w.Prep.load().planDone['job:aws-support:tech']).join());
 }
 
+// ---------------------------------------------------------------- a set or a plan that starts again (owner, 2026-12-24)
+{
+  const w = full(''), a = w.Ask, o = { job: 'aws-support', kind: 'tech', time: 'all' }, k = 'job:aws-support:tech', ago = new Date(Date.now() - 86400000).toISOString();
+  const [one, two] = a.plan(o).sets, near = w.PICKS[a.topicOf(one.refs[0])], quiz = w.StudyMap.split(near.q)[0], far = refs.filter((r) => !a.plan(o).sets.some((s) => s.refs.some((x) => a.topicOf(x) === a.topicOf(r))))[0];
+  const log = one.refs.concat(two.refs, far).map((r, i) => ({ v: 1, uid: 'u' + i, kind: 'say', id: a.keyOf(r), rate: 'got', at: ago })).concat({ v: 1, uid: 'q', kind: 'quiz', id: quiz, ok: false, at: ago });
+  w.Prep.update((st) => { st.planDone = {}; st.flows = { f1: { t: 1, steps: [], set: { plan: k, key: one.key, num: 1 } }, f2: { t: 1, steps: [], set: { plan: k, key: two.key, num: 2 } }, f3: { t: 1, steps: [] } }; st.qstats = { [quiz]: { n: 1, r: 0, last: 0, t: Date.now() - 86400000 } }; });
+  a.useLog(log); a.mark(o, 1, 'mocked'); a.mark(o, 2, 'mocked');
+  const states = (s) => [...new Set(s.refs.map(a.state))].join(), sorted = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().map((x) => [x, sorted(v[x])]) : v), kept = () => JSON.stringify([w.Prep.load().planDone, w.Prep.load().flows].map(sorted)), before = kept(), missed = () => w.Learn.lists(w.Learn.states(a.counted(log), { qstats: a.statsNow() })).missed.length;
+  check('both sets are done before', a.setDone(o, 1) && a.setDone(o, 2) && a.started(o, 1) && missed() === 1);
+  let back = a.reset(o, 1);
+  check('a set starts again: its questions are new, it is not done, and its practice is gone', states(one) === 'new' && !a.setDone(o, 1) && !w.Prep.load().flows.f1 && !a.started(o, 1));
+  check('the other set keeps its progress', states(two) === 'got' && a.setDone(o, 2) && !!w.Prep.load().flows.f2 && missed() === 1);
+  check('nothing to start again gives nothing', a.reset(o, 1) === null);
+  back();
+  check('Undo puts everything back', states(one) === 'got' && kept() === before && !Object.keys(w.Prep.load().resetAt).length);
+  back = a.reset(o);
+  check('a plan starts again: all its sets, and the quiz questions on its topics', states(one) === 'new' && states(two) === 'new' && missed() === 0 && !a.started(o) && !w.Prep.load().flows.f2);
+  check('other practices and other topics stay, and so does the log', !!w.Prep.load().flows.f3 && a.state(far) === 'got' && log.length === one.refs.length + two.refs.length + 2);
+  w.Prep.load(); a.rate(one.refs[0], 'got');
+  check('an answer after it counts', a.state(one.refs[0]) === 'got' && a.started(o, 1));
+  a.useLog(log.concat(w.Prep.load().log));
+  check('also when the whole log is read again', a.state(one.refs[0]) === 'got' && a.state(one.refs[1]) === 'new');
+}
+
 // ---------------------------------------------------------------- the reports (data/asked.js and data/asked-src.js)
 {
   const X = W.ASKED, Y = W.ASKED_SRC, bad = [];

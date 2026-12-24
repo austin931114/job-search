@@ -889,15 +889,84 @@
     if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got' && !thin(x), at: at, repeat: !!repeat });
     if (!repeat) note(ref, r, at);
   }
+  // Starting again (owner, 2026-12-24): state.resetAt = { key: when }. An answer given before that moment stays in the log and in Review,
+  // History, but it doesn't count any more. Every page that says how far the reader is asks counted, saidNow or statsNow, never the log.
+  // The key of a question or a spoken task is its ref. A quiz question is "quiz:<id>", another task "scen:<id>".
+  function entryKey(kind, id) { return kind === 'say' ? refOf(id) : kind === 'quiz' ? 'quiz:' + id : isTask(moved(id)) ? moved(id) : 'scen:' + id; }
+  function resets() {
+    var was = P().load().resetAt || {}, out = table();
+    Object.keys(was).forEach(function (k) { var x = /^(quiz|scen):/.test(k) ? k : moved(k); out[x] = Math.max(out[x] || 0, was[k]); });
+    return out;
+  }
+  function counted(log) {
+    var R = resets();
+    return !Object.keys(R).length ? log : log.filter(function (e) { var t = e && e.id && /^(say|quiz|scen)$/.test(e.kind) && R[entryKey(e.kind, String(e.id))]; return !t || ms(e.at) > t; });
+  }
+  // The ratings of the questions, as Learn.said gives them, and the older counts of quiz questions and results of tasks.
+  function saidNow(log) {
+    var by = window.Learn.said(counted(log), P().load().said), R = resets();
+    Object.keys(by).forEach(function (k) { var t = R[refOf(k)]; if (t) by[k] = by[k].filter(function (x) { return ms(x.at) > t; }); if (!by[k].length) delete by[k]; });
+    return by;
+  }
+  function after(all, kind, when) {
+    var R = resets(), out = {};
+    Object.keys(all || {}).forEach(function (id) { var t = R[entryKey(kind, id)]; if (!t || when(all[id]) > t) out[id] = all[id]; });
+    return out;
+  }
+  function statsNow() { return after(P().load().qstats, 'quiz', function (x) { return (x && x.t) || 0; }); }
+  function itemsNow() { return after((P().load().scen || {}).items, 'scen', function (x) { return (x && ms(x.at)) || 0; }); }
+  // What a set (num) or a whole plan has that can start again: { keys, ticks, flows }. A set has its questions. A plan has everything on
+  // its topics: its questions, and the quiz questions and tasks that were answered.
+  function progressOf(o, num) {
+    var p = plan(o), s = num && p ? p.sets[num - 1] : null, k = key(o), st = P().load(), on = table(), keys = table(), mine = (st.planDone || {})[k] || {};
+    if (!p || (num && !s)) return null;
+    if (!SAID) useLog();
+    if (s) s.refs.forEach(function (r) { if (last(r)) keys[moved(r)] = 1; });
+    else {
+      p.sets.forEach(function (x) { x.refs.forEach(function (r) { on[topicOf(r)] = 1; }); });
+      Object.keys(SAID).forEach(function (r) { if (on[topicOf(r)]) keys[r] = 1; });
+      var pick = table();
+      Object.keys(window.PICKS || {}).filter(function (t) { return on[t]; }).forEach(function (t) { M().split(window.PICKS[t].q).forEach(function (id) { pick['quiz:' + id] = 1; }); M().split(window.PICKS[t].ex).forEach(function (id) { pick['scen:' + id] = 1; }); });
+      counted(RAW).forEach(function (e) { var x = e && e.id && /^(quiz|scen)$/.test(e.kind) && entryKey(e.kind, String(e.id)); if (x && pick[x]) keys[x] = 1; });
+      Object.keys(statsNow()).forEach(function (id) { if (pick['quiz:' + id]) keys['quiz:' + id] = 1; });
+      Object.keys(itemsNow()).forEach(function (id) { if (pick['scen:' + id]) keys['scen:' + id] = 1; });
+    }
+    return { keys: Object.keys(keys), ticks: Object.keys(mine).filter(function (x) { return !s || (/^[lm]:/.test(x) && s.refs.indexOf(moved(x.slice(2))) >= 0); }),
+      flows: Object.keys(st.flows || {}).filter(function (id) { var f = st.flows[id].set; return f && f.plan === k && (!s || f.key === s.key); }) };
+  }
+  function started(o, num) { var x = progressOf(o, num); return !!x && !!(x.keys.length || x.ticks.length || x.flows.length); }
+  // Starts a set or a plan again. Gives a function that puts everything back, or null when there is nothing to start again.
+  function reset(o, num) {
+    var x = progressOf(o, num), k = key(o), now = Date.now(), was = { at: {}, ticks: {}, flows: {} };
+    if (!x || !(x.keys.length || x.ticks.length || x.flows.length)) return null;
+    P().update(function (st) {
+      var R = st.resetAt = st.resetAt || {}, m = (st.planDone || {})[k] || {};
+      x.keys.forEach(function (r) { was.at[r] = R[r]; R[r] = now; });
+      x.ticks.forEach(function (t) { was.ticks[t] = m[t]; delete m[t]; });
+      x.flows.forEach(function (id) { was.flows[id] = st.flows[id]; delete st.flows[id]; });
+    });
+    useLog(RAW);
+    return function () {
+      P().update(function (st) {
+        var R = st.resetAt = st.resetAt || {}, all = st.planDone = st.planDone || {}, m = all[k] = all[k] || {}, f = st.flows = st.flows || {};
+        x.keys.forEach(function (r) { if (was.at[r]) R[r] = was.at[r]; else delete R[r]; });
+        x.ticks.forEach(function (t) { m[t] = was.ticks[t]; });
+        x.flows.forEach(function (id) { f[id] = was.flows[id]; });
+      });
+      useLog(RAW);
+    };
+  }
+  // RAW: the whole log as it was given last, with what was answered since.
+  var RAW = [];
   function useLog(log) {
-    log = log || P().load().log || [];
-    var by = window.Learn.said(log, P().load().said), done = (P().load().scen || {}).items || {};
+    RAW = log = log || P().load().log || [];
+    var by = saidNow(log), done = itemsNow();
     SAID = table(); HEARD = [];
     if (window.Marks) window.Marks.use(log);
     Object.keys(by).forEach(function (k) { by[k].forEach(function (x) { heard(refOf(k), x.r, ms(x.at), false, x); }); });
     function result(id, x) { if (id && id.indexOf('#') > 0 && isTask(moved(id))) note(moved(id), x.got >= x.max ? 'got' : 'missed', ms(x.at)); }
     Object.keys(done).forEach(function (id) { result(id, done[id]); });
-    log.forEach(function (e) {
+    counted(log).forEach(function (e) {
       if (e && e.kind === 'say' && e.repeat && e.id && e.rate) heard(refOf(e.id), e.rate, ms(e.at), true, e);
       if (e && e.kind === 'scen' && !e.repeat) result(e.id, e);
     });
@@ -911,7 +980,8 @@
     var good = r === 'got' ? 1 : 0, e = isTask(ref) ? { kind: 'scen', id: ref, type: kindOf(ref), topic: topicOf(ref), got: good, max: 1, rate: good ? 'got' : 'missed' } : { kind: 'say', id: keyOf(ref), rate: good ? 'got' : 'missed' }, k, at;
     for (k in more || {}) if (own(more, k) && !own(e, k)) e[k] = more[k];
     if (!SAID) useLog();
-    at = ms(P().record(e).at);
+    e = P().record(e); at = ms(e.at);
+    if (RAW.indexOf(e) < 0) RAW.push(e);
     if (e.kind === 'say') { heard(ref, e.rate, at, e.repeat, e); return; }
     if (e.repeat) return;
     note(ref, e.rate, at);
@@ -1014,7 +1084,7 @@
 
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
-    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
+    mark: mark, unmark: unmark, reset: reset, started: started, counted: counted, saidNow: saidNow, statsNow: statsNow, itemsNow: itemsNow, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
   };
 })();

@@ -498,7 +498,7 @@
   // How often each point of a question was left out, in all its answers so far: { the place of the point: times }.
   function leftOut(ref) {
     var n = {};
-    (window.Learn.said(P.load().log || [], P.load().said)[A().keyOf(ref)] || []).forEach(function (x) {
+    (A().saidNow(P.load().log || [])[A().keyOf(ref)] || []).forEach(function (x) {
       for (var i = 0; x.pts && i < (x.of || 0); i++) if (x.pts.indexOf(i) < 0) n[i] = (n[i] || 0) + 1;
     });
     return n;
@@ -568,9 +568,9 @@
   // The last result of each task of data/scen/ on every device: { id: { got, max, at } }. log: the answers that Prep.answers gives.
   // state.scen.since: when the results were cleared on scenarios.html. Older answers stay in the log and do not count.
   function taskResults(log) {
-    var s = P.load(), v = s.scen || {}, out = {}, k;
-    for (k in v.items || {}) if (Object.prototype.hasOwnProperty.call(v.items, k)) out[k] = v.items[k];
-    (log || s.log || []).forEach(function (e) { if (e && e.kind === 'scen' && e.id && e.max && !(v.since && String(e.at) <= v.since)) out[e.id] = { got: e.got, max: e.max, at: e.at }; });
+    var s = P.load(), v = s.scen || {}, items = A().itemsNow(), out = {}, k;
+    for (k in items) out[k] = items[k];
+    A().counted(log || s.log || []).forEach(function (e) { if (e && e.kind === 'scen' && e.id && e.max && !(v.since && String(e.at) <= v.since)) out[e.id] = { got: e.got, max: e.max, at: e.at }; });
     return out;
   }
   // The tasks of online tests, the most common ones first.

@@ -130,7 +130,7 @@
     document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((Date.now() - t0) / 1000); answer(y, a); };
   }
   function answer(y, a) {
-    var log = window.Learn.said(P.load().log || [], P.load().said)[A.keyOf(a.ref)] || [], last = log[log.length - 1], n = a.points.length;
+    var log = A.saidNow(P.load().log || [])[A.keyOf(a.ref)] || [], last = log[log.length - 1], n = a.points.length;
     // One of the questions that they ask next, another one each time.
     var next = a.next.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : a.next[0], box = document.createElement('div');
     box.className = 'answer';
