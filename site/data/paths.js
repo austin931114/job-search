@@ -74,7 +74,7 @@ window.PATHS = {
           more: ['roleplay', 'incident', 'reply', 'writing', 'explain', 'angry', 'risk', 'survive'], less: ['postmortem', 'ready'], review: ['incident', 'support'] },
         { id: 'values', name: 'Leadership Principles', time: 'about half of the final round',
           what: 'Expect two to four of these questions in every interview, and a follow-up question on every number. One person who was hired had been told to prepare 12 to 16 stories. The same story twice costs points.',
-          more: [['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions', ['hire-offer', 'The offer call can come within days of the final round. Practice the one ask for more pay before it does.']], less: ['leader', 'offer', 'tests'],
+          more: ['lp', ['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions', ['hire-offer', 'The offer call can come within days of the final round. Practice the one ask for more pay before it does.']], less: ['leader', 'offer', 'tests'],
           links: [['Amazon prompts and your stories', 'behavioral.html?employer=amazon']], review: ['support'] }
       ] },
 

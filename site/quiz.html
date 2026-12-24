@@ -43,7 +43,7 @@
       <h3>2. Choose a mode</h3>
       <label class="check"><input type="radio" name="mode" value="practice" checked> <span><b>Practice.</b> After each question you see the answer, the reason, why each other option is wrong, a diagram when one fits, and links to the study guide and the source.</span></label>
       <label class="check"><input type="radio" name="mode" value="test"> <span><b>Test.</b> No feedback until the end. You can go back and change answers. Use this to practice without help. For a timed screen, allow about 1 minute per question.</span></label>
-      <label class="check"><input type="radio" name="mode" value="missed"> <span><b>Missed questions.</b> Questions whose last answer was wrong, or right but a guess (<span id="missedCount">0</span> in the selected topics). The ones you were sure of come first. They come from every device whose answers reach this computer.</span></label>
+      <label class="check"><input type="radio" name="mode" value="missed"> <span><b>Missed questions.</b> Questions whose last answer was wrong, or right but a guess (<span id="missedCount">0</span> in the selected topics). The ones you were sure of come first.</span></label>
       <label class="check"><input type="radio" name="mode" value="due"> <span><b>Second pass.</b> Questions you got right that are due again (<span id="dueCount">0</span> in the selected topics): 1, 3 and 7 days after a right answer. With <span class="tw-word">a test</span> tomorrow, open a short plan instead: it brings back what you miss within the day.</span></label>
       <div class="row" style="margin-top:10px">
         <label>Questions: <select id="count">
@@ -125,9 +125,12 @@
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
 <script>
-// The quiz. Ported from aws-support-prep/technical.html (the fullest of the 7 quiz pages): four modes, recall first,
-// an "I'm guessing" box, a reason for every wrong answer, term cards that hold back the term a question asks
-// about, diagrams and videos in the feedback, and exhibits from the analyst, data-ai and pm quizzes.
+// The quiz. Ported from aws-support-prep/technical.html (the fullest of the 7 quiz pages): four modes, recall first, a
+// reason for every wrong answer, term cards that hold back the term a question asks about, diagrams and videos in the
+// feedback, and exhibits from the analyst, data-ai and pm quizzes.
+// The answer is checked by a tap on how sure you are: Sure, Not sure or Guess (conf in the answer log). A guess, or a look
+// at a term that gives the answer away, counts as missed even when it is right. A missed question comes back after 3 to 5
+// others. Missed, due and unseen come from the answer log by the rules in learn/review.js, so every device agrees.
 Prep.ready(function (R) {
   var P = window.Prep;
   document.title = R ? (R.quizName || R.quizTitle || 'Quiz') : 'Quiz';
@@ -144,7 +147,11 @@ Prep.ready(function (R) {
   var ALL = window.QUESTIONS || [];
   var byId = {};
   ALL.forEach(function (q) { byId[q.id] = q; });
-  var session = null;
+  var session = null, plan = null; // plan: the block of a short plan this quiz belongs to, { o, plan, b, redo }
+  var LOG = [], ST = {};
+  // The state of every question from the answer log, with the interview time of the plan the quiz belongs to.
+  function refresh() { ST = window.Learn.states(LOG, { ids: byId, qstats: P.load().qstats, interviewAt: plan ? window.StudyPlan.interviewAt(plan.o) : 0 }); }
+  function answers(id) { var x = ST[id]; return x ? Math.max(1, x.n) : 0; } // 1 for a question known only from the older counts
 
   // ---------- page text for the role ----------
   $('title').textContent = R ? R.quizTitle || 'Quiz' : 'Quiz';
@@ -217,7 +224,12 @@ Prep.ready(function (R) {
   function topicRow(t, stats, checked) {
     var qs = POOL.filter(function (q) { return hasTopic(q, t); });
     var seen = 0, right = 0, tries = 0;
-    qs.forEach(function (q) { var s = stats[q.id]; if (s) { seen++; right += s.r; tries += s.n; } });
+    qs.forEach(function (q) {
+      var x = ST[q.id], o = stats[q.id];
+      if (!x) return;
+      seen++;
+      if (x.n) { right += x.right; tries += x.n; } else if (o) { right += o.r; tries += o.n; }
+    });
     var pct = tries ? Math.round(100 * right / tries) : null;
     var info = P.topicInfo(t), tag = '';
     if (R && info.tier !== 'skip') {
@@ -287,16 +299,8 @@ Prep.ready(function (R) {
     $('dueCount').textContent = dueIds().filter(function (id) { return inSelected(byId[id], ts); }).length;
   }
   function inScope() { var o = {}; POOL.forEach(function (q) { o[q.id] = true; }); return o; }
-  function missedIds() {
-    var stats = P.load().qstats || {}, ok = inScope();
-    return Object.keys(stats).filter(function (id) { return stats[id].last === 0 && ok[id]; });
-  }
-  var DUE_MS = 20 * 60 * 60 * 1000; // about one day, so a next-morning session counts
-  function dueIds() {
-    var stats = P.load().qstats || {}, now = Date.now(), ok = inScope();
-    return Object.keys(stats).filter(function (id) { return ok[id] && stats[id].t && now - stats[id].t >= DUE_MS; })
-      .sort(function (a, b) { return stats[a].t - stats[b].t; });
-  }
+  function missedIds() { return window.Learn.lists(ST, Object.keys(inScope())).missed; } // the ones marked sure first
+  function dueIds() { return window.Learn.lists(ST, Object.keys(inScope())).due; }
   function renderHistory() {
     var h = (P.load().quizHistory || []).slice().reverse();
     if (!h.length) { $('history').innerHTML = '<span class="muted">No quizzes yet.</span>'; return; }
@@ -305,13 +309,13 @@ Prep.ready(function (R) {
       var parts = Object.keys(r.byTopic || {}).map(function (t) { return P.esc(topicName(t)) + ' ' + r.byTopic[t][0] + '/' + r.byTopic[t][1]; });
       var rr = r.role ? P.roleById(r.role) : null;
       html += '<tr><td>' + P.esc(r.when) + '</td><td class="small">' + P.esc(rr ? rr.short || rr.name : (r.role === 'all' ? 'All roles' : r.role || '')) + '</td><td>' + P.esc(r.mode) + '</td><td>' + r.right + '/' + r.total +
-        (r.total ? ' (' + Math.round(100 * r.right / r.total) + '%)' : '') + '</td><td class="small">' + parts.join('<br>') + '</td></tr>';
+        (r.total ? ' (' + Math.round(100 * r.right / r.total) + '%)' : '') + (r.lucky ? '<br><span class="muted">' + r.lucky + ' guessed</span>' : '') + '</td><td class="small">' + parts.join('<br>') + '</td></tr>';
     });
-    html += '</table></div><button id="clearHist" class="small">Clear quiz history and question stats</button>';
+    html += '</table></div><button id="clearHist" class="small">Clear this list</button>';
     $('history').innerHTML = html;
     $('clearHist').onclick = function () {
-      if (confirm('Delete the quiz history and per-question stats of every role stored in this browser? Scenario, plan, and behavioral progress stay.')) {
-        P.update(function (s) { delete s.quizHistory; delete s.qstats; });
+      if (confirm('Delete the list of past quizzes in this browser? Your answers stay in the answer log, so Study next and the redo lists do not change.')) {
+        P.update(function (s) { delete s.quizHistory; });
         renderSetup();
       }
     };
@@ -334,15 +338,16 @@ Prep.ready(function (R) {
       if (!pool.length) { alert('No missed questions are stored for the selected topics.'); return; }
     } else if (mode === 'due') {
       pool = dueIds().map(function (id) { return byId[id]; }).filter(function (q) { return inSelected(q, ts); });
-      if (!pool.length) { alert('No questions in the selected topics are due yet. Questions become due about one day after you answer them.'); return; }
+      if (!pool.length) { alert('No questions in the selected topics are due yet. A question you got right comes back 1, 3 and 7 days later. Missed ones are under Missed questions.'); return; }
     } else {
       pool = topicPool();
       if (!pool.length) { alert('The selected topics have no questions in this scope.'); return; }
     }
     if (how !== 'list') pool = P.shuffle(pool);
+    function sureWrong(q) { return ST[q.id] && ST[q.id].sureWrong ? 1 : 0; }
+    if (mode === 'missed' && !forceIds) pool.sort(function (a, b) { return sureWrong(b) - sureWrong(a); });
     if (!forceIds && mode !== 'missed' && mode !== 'due' && $('unseenFirst').checked) {
-      var stats = P.load().qstats || {};
-      pool.sort(function (a, b) { return ((stats[a.id] || {}).n || 0) - ((stats[b.id] || {}).n || 0) || P.impRank(a) - P.impRank(b); });
+      pool.sort(function (a, b) { return answers(a.id) - answers(b.id) || P.impRank(a) - P.impRank(b); });
     }
     var c = $('count').value;
     if (c !== 'all' && !forceIds && mode !== 'missed' && mode !== 'due') {
