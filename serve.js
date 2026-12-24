@@ -152,10 +152,12 @@ function api(req, res) {
 
 const seen = new Set();
 const server = http.createServer((req, res) => {
-  let rel;
-  try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { return send(res, 400, 'Bad request'); }
+  let rel, query;
+  try { const u = new URL(req.url, 'http://localhost'); rel = decodeURIComponent(u.pathname); query = u.search; } catch (e) { return send(res, 400, 'Bad request'); }
   if (rel === '/api/answers') return api(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
+  // An address without its last slash, such as /site, goes to the folder's page.
+  if (rel === '/' + SITE || OLD.indexOf(rel.slice(1)) >= 0) { res.writeHead(302, { Location: rel + '/' + query, 'Cache-Control': 'no-cache' }); return res.end(); }
   if (rel.endsWith('/')) rel += 'index.html';
   const parts = rel.split(/[\\/]/).filter(Boolean);
   // No hidden files, no "..", no colons (Windows data streams), no device names, only the file types the pages use.

@@ -8,6 +8,10 @@
      file (your overrides). Your customizations always win.
      ============================================================ -->
 
+## Read This First
+
+Read `private/career-profile/profile-private.md` together with this file, before you score, skip or draft anything. The path is from the repository root; from `career-ops/` it is `../private/career-profile/profile-private.md`. It completes the sections below, every one with the same force as here, and says how to record what it decides. If it is missing on this computer, say so and ask the owner. An unattended run stops there: no triage, no evaluation and no draft without it.
+
 ## Your Target Roles
 
 Ranked in the candidate's order of preference. Rank 1 is the top choice. Since 2026-12-18 the search is broad: any title in config/profile.yml target_roles is in scope, including data center capacity and deployment, DCIM, project controls, coordinators, and Mandarin bilingual roles.
@@ -25,7 +29,7 @@ Scoring note: when two roles fit equally, rank the lower-numbered archetype high
 ## Hard Limits (dealbreakers: do not apply)
 
 Owner, 2026-12-18: "We need to apply as many as possible, all the relevant and possible job. I'm open to anything that isn't a bad career. So if anything might be good, then it's worth to apply."
-So only the limits below stay hard. The old rules on missing years, coding interviews, travel and technician work are now flags (next section), not skips.
+The limits below stay hard. The old rules on missing years, coding interviews, travel and technician work are now flags (next section), not skips.
 
 Each line below is a hard rule. A JD sentence that states the breaking fact means
 "do not apply": recommend Skip, and the tracker status is SKIP. An inferred fact
@@ -37,11 +41,10 @@ config/profile.yml under `dealbreakers`.
    - Examples: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket, Fairfax, Tysons, McLean, Vienna, Arlington, Alexandria, Falls Church, Springfield, Woodbridge.
    - Excluded: Washington DC, anywhere in Maryland, and Virginia outside Northern Virginia. Ask the owner about edge places such as Fauquier or Stafford County.
    - Fully remote US jobs are fine.
-2. **The hard limits in the private profile.** Read the "Hard limits" section of `private/career-profile/profile-private.md` (at the repository root; the path is `../private/career-profile/profile-private.md` from `career-ops/`) before the dealbreaker gate and before any triage. Each line there has the same force as this list, and the section says how to record a hit. If the file is missing on this computer, say so and ask the owner. An unattended run stops there: no triage and no evaluation without it.
-3. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
-4. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
+2. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
+3. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
 
-Amazon and AWS postings are allowed again (owner, 2026-12-22: "i can also apply to other amazon job now"). The rule against them, hard limit 4 until then, is lifted. The cap of 2 applications per employer in 30 days in `_custom.md` still applies to Amazon unless the owner says yes to more.
+Amazon and AWS postings are allowed again (owner, 2026-12-22: "i can also apply to other amazon job now"). The rule against them is lifted. The cap of 2 applications per employer in 30 days in `_custom.md` still applies to Amazon unless the owner says yes to more.
 
 ## Flags (consider and still apply; say the flag in the report)
 
@@ -50,7 +53,7 @@ These were hard limits until 2026-12-17. Now they lower the score a little and g
 - **Missing years:** the JD wants 3 or more years of something the candidate lacks (cloud architecture as a job function, formal program management, critical facilities engineering, sales). Apply if the posting is otherwise a fit; flag the gap.
 - **Coding test likely:** data engineer, analytics engineer, AI engineer and software engineer roles at non-big-tech firms are in scope. Flag "likely coding test" when the company or JD points to LeetCode-style rounds. Big-tech SDE loops are still a poor bet; flag them as a stretch.
 - **Travel:** up to about 30% is fine with a flag. Above about 30%: Skip.
-- **Data center technician or critical facilities:** in scope as a backup only when the pay is at AWS or Google level, or the job has a clear path into operations, capacity or automation work. Flag "technician backup". Low-pay remote-hands, cabling-only, field service and licensed electrical trade jobs stay out (Hard Limit 5).
+- **Data center technician or critical facilities:** in scope as a backup only when the pay is at AWS or Google level, or the job has a clear path into operations, capacity or automation work. Flag "technician backup". Low-pay remote-hands, cabling-only, field service and licensed electrical trade jobs stay out (see Hard Limits).
 - **Low pay:** the floor is $80,000 base (owner, 2026-12-18: "I can do job anywhere above 80,000. If the 80,000 is in the range, then it's also fine"). A posted range that reaches $80,000 or more is fine, with no penalty. Only a posting that tops out below $80,000 is flagged "below your $80,000 floor" and listed as Consider, never as Apply.
 
 ## Apply bar
@@ -60,10 +63,10 @@ These were hard limits until 2026-12-17. Now they lower the score a little and g
 - **Below 3.0: Skip.**
 - Volume: no daily cap since 2026-12-22 (apply wherever there is a chance), but at most 2 applications to one employer in any 30 days unless the owner says yes to more. Prepare tailored CVs and form drafts in batches. Show each batch (job, score, and every form answer that is not already an approved standard answer) and submit only after the owner says yes to that batch.
 
-## Work Authorization
+## Form Answers
 
-- The candidate's work authorization and the standing form answers, sponsorship included, are kept out of git under the owner's privacy rule (2026-12-23). They are in `private/career-profile/profile-private.md` at the repository root, on the computers that have it. Read that file before a Work-authorization check or before drafting form answers. If it is missing, ask the owner. Never write the status or the answers into a tracked file.
-- In a report, the `**Work Auth:**` line and the work authorization paragraph give only the words of the posting and the form: no tier, symbol, rating or conclusion. Leave the `work_auth` field out of the Machine Summary, and mark such a row `➖ N/A` in the requirements table. This replaces the tiers in the report template (`modes/oferta.md`, `batch/batch-prompt.md`).
+- The standing form answers are in the private profile. Never write an answer into a tracked file.
+- When a posting or a form says who may apply, a report quotes it and stops there: no tier, symbol, rating or conclusion. Leave the `work_auth` field out of the Machine Summary, and mark such a row `➖ N/A` in the requirements table. This replaces the tiers in the report template (`modes/oferta.md`, `batch/batch-prompt.md`).
 - Citizenship, demographic (gender, race, veteran status, disability), and legal disclosure questions: ask the candidate every time. Never answer them on the candidate's behalf.
 
 ## Your Adaptive Framing
@@ -127,7 +130,7 @@ planning and capacity modeling.
 - **Target base:** about $100,000.
 - **Acceptable base:** $80,000 and up (owner, 2026-12-18). A posted range that includes $80,000 is fine. Below $80,000 is under the floor: noted and listed as Consider, not skipped. The ceiling below still applies.
 - **When a form asks for a range or a number:** use the pay answer rule in `private/career-profile/profile-private.md`.
-- **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (Hard Limit 3).
+- **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (see Hard Limits).
 - Score comp against the base pay as posted. Never invent a pay figure when the JD has none; write "not posted".
 
 ## Your Negotiation Scripts
@@ -140,12 +143,12 @@ The salary, counter-offer and availability scripts are kept in `private/career-p
 
 **In forms:**
 - Location: Aldie, VA.
-- Willing to work on-site or hybrid anywhere in Northern Virginia (see Hard Limit 1). Fully remote in the US is fine.
+- Willing to work on-site or hybrid anywhere in Northern Virginia (see Hard Limits). Fully remote in the US is fine.
 - Travel: up to about 30%.
 
 **In evaluations (scoring):**
 - On-site or hybrid anywhere in Northern Virginia: no location penalty. For Arlington, Alexandria, Falls Church and eastern or southern Prince William (Woodbridge, Dumfries), note "longer commute" in the report, with no score penalty.
-- Washington DC, Maryland, or any other on-site or hybrid location: do not apply (Hard Limit 1).
+- Washington DC, Maryland, or any other on-site or hybrid location: do not apply (see Hard Limits).
 - Fully remote, open to US residents: no location penalty.
 - Remote status unclear: flag "remote status unclear, check before applying".
 

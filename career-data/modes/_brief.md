@@ -3,8 +3,10 @@
 <!-- USER LAYER. Written 2026-12-15 from cv.md, config/profile.yml and
      modes/_profile.md. Keep short: read once per role in triage. -->
 
+**Read `../private/career-profile/profile-private.md` before the first posting** (the path is from `career-ops/`; from the repository root it is `private/career-profile/profile-private.md`). It completes this brief, with the same force, and says how to record what it decides. If it is missing, say so and ask the owner; an unattended run stops there and leaves the postings waiting.
+
 ## Identity
-AI and data engineer, entry-to-mid level. Resume says 4+ years; about 3 years full-time non-internship plus freelance since Aug 2023. Aldie, VA 20105 (Eastern). Work authorization and standing form answers: `private/career-profile/profile-private.md` (not in git); ask the owner if it is missing. Fluent English and Mandarin. Available immediately. Weak at LeetCode-style interviews.
+AI and data engineer, entry-to-mid level. Resume says 4+ years; about 3 years full-time non-internship plus freelance since Aug 2023. Aldie, VA 20105 (Eastern). Fluent English and Mandarin. Available immediately. Weak at LeetCode-style interviews.
 
 ## Target Archetypes
 Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
@@ -43,7 +45,6 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 
 ## Hard DQ Criteria -- instant FAIL (< 3.0)
 Narrowed 2026-12-18 (owner: "apply as many as possible ... if anything might be good, then it's worth to apply").
-- Any line in the "Hard limits" section of the private profile. Read that section too, before the first posting: `../private/career-profile/profile-private.md` from `career-ops/` (at the repository root: `private/career-profile/profile-private.md`). It says how to record a hit. If the file is missing, say so and ask the owner; an unattended run stops there and leaves the postings waiting
 - Senior, staff, principal, or director level, or base mostly above $150,000
 - Any new Amazon or AWS posting while the Amazon assessment is open
 - Low-pay remote-hands, cabling-only, field service, or licensed electrical trade work

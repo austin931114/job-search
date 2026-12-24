@@ -9,7 +9,7 @@ How to read the citations:
 - A short hash such as `6383cf2` is a commit in this repository.
 - "Inferred" marks a conclusion drawn from evidence rather than read directly.
 
-Personal details are left out on purpose. The repository is public (`AGENTS.md:5`), so this note points to the files that hold contact details, address, work authorization and pay figures instead of repeating them.
+Personal details are left out on purpose. The repository is public (`AGENTS.md:5`), so this note points to the files that hold contact details, address and pay figures instead of repeating them.
 
 ## How it all fits together
 
@@ -123,8 +123,8 @@ career-ops is the open-source project named in `README.md:7`, MIT licensed, pinn
 | Path | What it holds |
 |---|---|
 | `cv.md` | The master CV career-ops tailors from. Contact details are in its header; not repeated here. Freelance work is listed above Volvo Cars (`career-data/cv.md:18`, `:48`) |
-| `config/profile.yml` (586 lines) | Candidate block with contact details (`:5`), 53 primary target titles broadened on 2026-12-18 (`:41-95`), four archetypes (`:97-101`), narrative and proof points, compensation (`:127-132`), location and work authorization (`:133`), `spend_tier: standard` (`:250`), dealbreakers (`:391-400`), culture screen with coding tests now a flag only (`:403-407`). Most of the rest is commented template text; the triage threshold is not set, so the default 3.5 applies (`:533`) |
-| `modes/_profile.md` | Ranked target archetypes, hard limits, flags, apply bar, work authorization, framing per archetype, level, exit narrative, pay targets and scripts, location policy (`career-data/modes/_profile.md:11-161`) |
+| `config/profile.yml` (586 lines) | Candidate block with contact details (`:5`), 53 primary target titles broadened on 2026-12-18 (`:41-95`), four archetypes (`:97-101`), narrative and proof points, compensation (`:127-132`), location (`:133`), `spend_tier: standard` (`:250`), dealbreakers (`:391-400`), culture screen with coding tests now a flag only (`:403-407`). Most of the rest is commented template text; the triage threshold is not set, so the default 3.5 applies (`:533`) |
+| `modes/_profile.md` | Ranked target archetypes, hard limits, flags, apply bar, form answers, framing per archetype, level, exit narrative, pay targets and scripts, location policy (`career-data/modes/_profile.md:11-161`) |
 | `modes/_custom.md` | House rules, the 2026-12-18 broad-search workflow, off-limits actions (`career-data/modes/_custom.md:25-86`) |
 | `modes/_brief.md` | Compact profile and scoring guide for triage (`career-data/modes/_brief.md:1-76`) |
 | `portals.yml` (about 4,800 lines) | Scanner config: location filter (`:285`), postings up to 45 days old (`:539`), experience and title filters (`:742`, `:760`), 64 search queries (`:1234`), 288 tracked companies (`:3052`), job boards (`:4761`) (counts of `- name:` entries) |
@@ -150,11 +150,10 @@ Where career-ops' docs and these files disagree about the owner's limits, these 
 **Hard limits, a stated fact means Skip** (`career-data/modes/_profile.md:25-43`, same list at `career-data/config/profile.yml:391-400`):
 
 1. On-site or hybrid only in Northern Virginia, defined county by county; fully remote US is fine; edge counties are to be asked about (`:35-39`). Widened from "about 25 miles from home" in `a667666` (2026-12-18 14:02).
-2. A second limit, kept in the private profile (`:40`).
-3. No senior, staff, principal or director roles, and no role whose base pay sits mostly above the owner's ceiling signal (`:41`).
-4. No new Amazon or AWS postings while the Amazon Support Engineer II assessment is open (`:42`; also `career-data/data/blacklist.md`).
-5. No low-pay remote-hands, cabling-only, field service or licensed electrical trade jobs (`:43`).
-6. Travel above about 30% (`career-data/config/profile.yml:400`; a Skip in `_profile.md:51`).
+2. No senior, staff, principal or director roles, and no role whose base pay sits mostly above the owner's ceiling signal (`:41`).
+3. No new Amazon or AWS postings while the Amazon Support Engineer II assessment is open (`:42`; also `career-data/data/blacklist.md`).
+4. No low-pay remote-hands, cabling-only, field service or licensed electrical trade jobs (`:43`).
+5. Travel above about 30% (`career-data/config/profile.yml:400`; a Skip in `_profile.md:51`).
 
 **Flags, still apply** (`career-data/modes/_profile.md:45-53`): missing years, a likely coding test, travel up to about 30%, data center technician work as a backup, and pay below the owner's floor (listed as Consider, never Apply).
 
@@ -281,7 +280,7 @@ Collected from the reports and checked against the data files today:
 6. **Coinbase Software Engineer (043)**: held to keep one of Coinbase's application slots (`research_notes/job-search-2026-12-18/REPORT.md:134`).
 7. **Consider list**: 010 Elastic, 014 Tailscale, 021 ClickHouse, 025 Eaton, 029 to 034 (Align, Snowflake, three Verizon roles, QTS) are waiting for a yes or no.
 8. **Rows 018 TransUnion (3.6) and 019 Freddie Mac (3.7)** were judged Consider under the old 4.0 bar (their reports say `final_decision: "Consider"`); under the 3.5 bar they would be Apply. Nothing shows they were looked at again (inferred).
-9. **Amazon rule after the assessment.** Hard limit 4 and the blacklist apply "while the assessment is open" (`career-data/modes/_profile.md:42`); the assessment has been taken (section 5.1). Keep or lift?
+9. **Amazon rule after the assessment.** The Amazon limit and the blacklist apply "while the assessment is open" (`career-data/modes/_profile.md:42`); the assessment has been taken (section 5.1). Keep or lift?
 10. **Boards that need a person**: Indeed, Handshake, state government, LCPS and staffing-firm pages (`research_notes/job-search-2026-12-18/REPORT.md:123`).
 11. **Follow-ups.** With the default cadence, the first follow-up comes 7 days after an application (`research_notes/job-search-2026-12-15/REPORT.md:120`), so the earliest ones fall around 2026-12-22 (inferred; the follow-up command was not run here because career-ops is not installed).
 12. **Edge locations** such as Fauquier or Stafford County are to be asked case by case (`career-data/modes/_profile.md:38`).
@@ -369,7 +368,7 @@ What carries over: the Windows wording in `serve.js` (06 mismatch 2, `:288`) is 
 
 **Stale statements**
 
-6. **AWS assessment.** `AGENTS.md:26` says it is open until about 2026-12-21; it was taken by 2026-12-17 (`reports/AWS support test focus and relearning.md:3`). Knock-on effects: hard limit 4 and the blacklist still apply "while the assessment is open" (`career-data/modes/_profile.md:42`, `career-data/config/profile.yml:398`, `career-data/data/blacklist.md`); `README.md:49` and `site/roles/support.js:1` still present the support role as assessment prep; and the correction says the pages missed networking topics and profile depth, yet nothing under `site/` changed after 2026-12-16 (`git log -- site/`).
+6. **AWS assessment.** `AGENTS.md:26` says it is open until about 2026-12-21; it was taken by 2026-12-17 (`reports/AWS support test focus and relearning.md:3`). Knock-on effects: the Amazon limit and the blacklist still apply "while the assessment is open" (`career-data/modes/_profile.md:42`, `career-data/config/profile.yml:398`, `career-data/data/blacklist.md`); `README.md:49` and `site/roles/support.js:1` still present the support role as assessment prep; and the correction says the pages missed networking topics and profile depth, yet nothing under `site/` changed after 2026-12-16 (`git log -- site/`).
 7. **`AGENTS.md:25`** points to the 2026-12-15 report as the place to start; reports for 2026-12-16, 17 and 18 exist. Its Bechtel item ("waiting in the pipeline, closes 2026-12-17") is out of date: Bechtel is tracker row 6, Evaluated at 3.4, processed in `career-data/data/pipeline.md:144`, and its tracker note gives a close of 2026-12-18 01:00 ET, now past, with no application recorded.
 8. **`AGENTS.md:26`, weakest Leadership Principle.** No file in git supports it (section 5.1).
 9. **README.** `README.md:11` lists only part of `career-data/` (no `application-drafts/`, `batch/`, `modes/_brief.md`, `data/blacklist.md`, `interview-prep/`, `voice-dna.md`); `README.md:12` points to the 2026-12-15 report; the research table (`README.md:143-160`) leaves out `06` (and the numbering skips 08 and 09); "Where the data lives" (`README.md:76-89`) leaves out `site/data/sites.js` and `site/chart.js`.

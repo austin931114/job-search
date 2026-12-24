@@ -7,7 +7,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "less", "devops": "less", "pm": "less", "analyst": "less", "solutions": "less", "data-ai": "less", "dc-capacity": "less", "dc-tech": "less", "bi-ae": "less" },
-    "q": "You interview with a company that sells fraud checks to banks. They ask: \"What do you know about our industry?\" Which opening works best?",
+    "q": "You interview with a company that sells fraud checks to banks and charges per check. They ask: \"What do you know about our industry?\" Which opening works best?",
     "o": [
       "\"Your mission is to build trust online, and that is a value I have always shared.\"",
       "\"Online fraud grows every year, so this market should keep growing for a long time.\"",
@@ -35,7 +35,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "The newest quarterly figure from its own report, with the quarter it covers",
       "A round figure from a 2024 article, because it is easy to remember and to say",
-      "The average of the whole industry, since they know their own numbers already",
+      "The customer count on the front page of its website, because it is official",
       "No number at all, because any figure could be out of date by the time you talk"
     ],
     "a": [0],
@@ -43,7 +43,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "An old number told as if it were current is the easiest mistake for them to spot.",
-      "It shows that you know the field, but not that you looked at this company.",
+      "It is their own number, but it rarely has a date, so you can't say how old it is.",
       "A date solves that: \"in the quarter to September 30\" stays true."
     ],
     "s": "https://github.com/austin931114/job-search/blob/main/research/41-industry-knowledge-2026-12-23.md",
@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Checks at opening now cost banks more than the fraud they stop"
     ],
     "a": [1],
-    "e": "TransUnion reported in October 2026 that 81% of the suspected digital fraud in its network in the first half of the year came at logins and financial transactions. A single check at opening misses all of that. It is a vendor's own network, so name the source when you quote it.",
+    "e": "TransUnion reported in October 2026 that 81% of the suspected digital fraud in its network in the first half of the year came at logins and financial transactions. A single check at opening misses all of that. It is a share of the cases in one vendor's network, so name the source when you quote it.",
     "w": [
       "The federal identity rule is about opening an account, not about every login.",
       "",
@@ -199,7 +199,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["dc-tech", "dc-capacity", "devops"],
     "imp": { "dc-tech": "more", "dc-capacity": "more", "devops": "less" },
-    "q": "A data center in Virginia, open since 2024, has reserved 100 megawatts from the utility Dominion, but draws 50 around the clock. Its manager says the unused half costs nothing. Is that right in January 2027?",
+    "q": "A data center in Virginia, open since 2024, has reserved 100 megawatts from the utility Dominion, but draws 50 around the clock. Its manager says the unused half costs nothing. Is that right in January 2027, when new rates for large users start?",
     "o": [
       "No, a minimum share of the reserved power is billed anyway",
       "Yes, the bill follows the highest use measured in the month",
@@ -487,7 +487,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["support", "solutions"],
     "imp": { "support": "less", "solutions": "more" },
-    "q": "You sell to companies in the EU. Your team wants to send their support tickets to a new AI model provider. What has to happen before the switch?",
+    "q": "Companies in the EU keep their support tickets in your software. Your team wants to send the tickets to a new AI model provider. What has to happen before the switch?",
     "o": [
       "The provider shows you a recent SOC 2 audit report, and that is enough",
       "Each person who wrote a ticket signs a consent form for the provider",
@@ -535,18 +535,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["support", "solutions"],
     "imp": { "support": "less", "solutions": "more" },
-    "q": "A customer plans an AI agent from another vendor that updates records in Salesforce for the whole company. What do you tell them to put in the cost estimate?",
+    "q": "A customer plans an AI agent from another vendor that updates records in Salesforce for the whole company. Salesforce published its prices for such agents in December 2026. What belongs in the cost estimate?",
     "o": [
-      "One more seat, because the agent signs in as a normal user",
-      "Nothing, because access through the API stays free",
-      "A charge for each action, once Salesforce gives notice",
-      "A share of each deal that the agent helps to close"
+      "One more seat and nothing else, because the agent signs in as a user",
+      "Nothing at all, because access through the API stays free of charge",
+      "A charge for each action, once the new prices take effect",
+      "A share of the value of each deal that the agent helps to close"
     ],
     "a": [2],
-    "e": "On December 2, 2026 Salesforce published prices for outside agents that act for a whole company: 1 cent for a simple action and 10 cents for a complex one. Nothing is charged before at least 30 days' written notice. An agent that acts for one user comes with that user's seat, up to a monthly limit.",
+    "e": "On December 2, 2026 Salesforce published prices for outside agents that act for a whole company: 1 cent for a simple action and 10 cents for a complex one. Charging starts only after at least 30 days' written notice. An agent that acts for one user comes with that user's seat, up to a monthly limit.",
     "w": [
-      "That is closer to the rule for an agent that acts for one person.",
-      "It is free for now, and Salesforce has said that this will end.",
+      "That is closer to the rule for an agent that acts for one person, whose seat includes a monthly allowance.",
+      "It is free for now, but Salesforce has said that charging starts after a written notice.",
       "",
       "The price follows the work that the agent does, not the deals."
     ],
@@ -729,15 +729,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "less", "analyst": "less", "pm": "less" },
     "q": "A large US county shows its results on a public dashboard made only of charts. New federal rules on web access for people with disabilities reach it on April 26, 2027. What helps most?",
     "o": [
-      "Move it behind a login, so that it is no longer public",
+      "Give each chart a short title that screen readers can read out",
       "Add a line that tells people to call the county for help",
-      "Add a text version and a table, and test with the keyboard",
+      "Add the numbers as text and a table, and test with the keyboard",
       "Let an AI tool write the descriptions, and publish them as they are"
     ],
     "a": [2],
     "e": "Someone who can't see the chart needs the numbers as text, and someone who can't use a mouse needs the keyboard. The standard is WCAG 2.1, level AA. The Justice Department set the date in April 2026, for places of 50,000 people or more. Smaller ones have until April 26, 2028.",
     "w": [
-      "Then residents can't read it, which was its whole purpose.",
+      "A title says what the chart is about, but none of its numbers, so the reader still misses the content.",
       "A phone line is no equal access, and the rule is about the page itself.",
       "",
       "The Justice Department says that AI can't yet do this reliably at scale, so a person has to check."
@@ -799,7 +799,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "less", "analyst": "less" },
-    "q": "In September 2026 a US judge told Google to open its ad exchange to rival tools. In December 2026, a website owner wants to rebuild their ad setup on that right away. What do you say?",
+    "q": "In September 2026 a US judge decided that Google must open its ad exchange to rival tools. In December 2026, a website owner wants to rebuild their ad setup on that right away. What do you say?",
     "o": [
       "Go ahead, because the order has applied since September",
       "Don't, because Google first has to sell the ad exchange",
@@ -823,7 +823,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "less", "analyst": "less" },
-    "q": "A client wants to spend three months on Topics, Google's replacement for third-party cookies (cookies set by other sites), because \"Chrome is dropping those cookies\". What do you tell them?",
+    "q": "A client wants to spend three months on Google's Topics: \"It replaces third-party cookies, the ones that other sites set, and Chrome is dropping those.\" What do you tell them?",
     "o": [
       "Go ahead, because Chrome will drop the cookies early in 2027",
       "Go ahead, because Topics works in all the large browsers",
@@ -895,7 +895,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["pm"],
     "imp": { "pm": "less" },
-    "q": "In an interview with a builder, you want to say: \"US construction is booming.\" What do the numbers for October 2026 really show?",
+    "q": "In an interview with a builder, you want to say: \"US construction is booming.\" What do the numbers for October 2026 show, compared with a year before?",
     "o": [
       "Data center work nearly doubled, and the total fell a little",
       "Homes, offices, roads and data centers all grew at one pace",
