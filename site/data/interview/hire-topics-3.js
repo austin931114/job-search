@@ -29,7 +29,7 @@
         "**Never naming a number first is the classic advice.** It comes from a well-known 2012 essay. [[kalzumeus]] In 2026, with a range in most postings, the practical move is to anchor on the employer's own range instead.",
         "**You can decline, but most people answer when asked.** In a 2020 pilot survey of US workers, 25% said they would volunteer their past pay even if not asked, 58% would give it only if asked, and 17% would never give it. The authors warn that staying silent can be read as hiding a low number, so if you decline, offer your target range instead. [[agan]] In Virginia the question itself is barred: \"Virginia's pay rules: posted ranges and no salary history\" has the law.",
         "**Pin down the level.** A wide range covers several levels, so ask which level the role is and where people at that level usually start. \"Market pay for your job families\" shows how wide the ranges run.",
-        "**County jobs start low in the range.** At Fairfax County, new hires normally start at the minimum, can be offered up to the midpoint, and need extra approvals above it. [[fairfax_faq]]",
+        "**County jobs start low in the range.** At Fairfax County, new hires normally start at the minimum. Somebody well above the required and preferred qualifications, or in a job that is hard to fill, can be offered up to the midpoint. More than that needs extra approvals. [[fairfax_faq]]",
         "**Contract roles are priced by the hour.** \"The hourly rate, and turning it into a salary\" shows how to compare a rate with a salary."
       ],
       breaks: [
@@ -124,7 +124,7 @@
         "**What the data leave out.** The data count base pay and commissions, but not stock bonuses or year-end bonuses, so total pay at big tech firms runs higher. [[bls_faq]]",
         "**The level drives pay more than the title word.** Capital One's associate project manager in McLean posts $81,700 to $93,300, below the metro 25th percentile for project managers, while Amazon's program manager II posts $127,100 to $171,900. [[c1_apm amz_tpm]]",
         "**One range for several cities, or one range per city.** Amazon lists Dallas, Herndon and Seattle at the same range for support engineers, while Capital One prices McLean about 10% above Richmond, Plano and Chicago for the same data engineer level. [[amz_se2 c1_de4]]",
-        "**County government jobs.** Fairfax County's FY 2027 pay plan puts IT Technician II at $66,784 to $116,873 and Business Analyst II at $76,984 to $134,722. New hires normally start at the minimum, can be offered up to the midpoint ($91,828 and $105,853), and need extra approvals above it. [[fairfax_plan fairfax_faq]]",
+        "**County government jobs.** Fairfax County's FY 2027 pay plan puts IT Technician II at $66,784 to $116,873 and Business Analyst II at $76,984 to $134,722. New hires normally start at the minimum. Somebody well above the qualifications, or in a job that is hard to fill, can be offered up to the midpoint ($91,828 and $105,853). More than that needs extra approvals. [[fairfax_plan fairfax_faq]]",
         "**Hourly to yearly.** An hourly rate times 2,080 hours is a full year with no unpaid time: $30.91 to $54.18 an hour is about $64,300 to $112,700 a year, before overtime or shift pay."
       ],
       breaks: [

@@ -79,7 +79,7 @@ I found 53 separate insider accounts: 41 support-side and 12 TAM. Nearly all are
 
 **Employer and employer-derived items (kept separate)**
 - E1 [employer] [non-US: Japan]: AWS Japan Support Engineering careers page, read Dec 2026 (© 2026) — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/).
-- E2 [employer] [non-US: Japan]: AWS Japan profile of a Linux-profile CSE who joined as a new graduate in Apr 2023 — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
+- E2 [employer] [non-US: Japan]: AWS Japan profile of a Linux-profile CSE who joined as a new graduate in 2023 — [AWS Japan's careers blog, archived list](https://web.archive.org/web/20251205070116/https://aws.amazon.com/jp/careers/teams/solutionsarchitect/blog/). The link is the list, because the profile's own address names the engineer.
 - E3 [employer-adjacent] [non-US: South Africa/Canada]: a dev.to post on the AWS organization account by a developer advocate who joined as a CSE in Cape Town in 2014. Posted Jan 2022, edited Jan 2023 — [dev.to](https://dev.to/aws/life-at-aws-8th-anniversary-2pk1).
 - E4 [third-party, appears to restate AWS recruiting material]: a Monash University student-association article, July 2022 per its URL. Country not stated — [CCA Monash](https://ccamonash.squarespace.com/articles/2022/7/26/day-in-the-life-of-a-cloud-support-associate-at-aws).
 - E5 [employer] [snippet]: a YouTube video in which three AWS recruiters answer Cloud Support Engineering application questions. Date not retrieved — [YouTube](https://www.youtube.com/watch?v=Mm-Cirsipbc).
@@ -202,7 +202,7 @@ Most accounts from 2017–2024 say work stays inside the shift: engineers hand o
 **Pattern 3. Rotating schedules that include weekends and holidays [n=1 insider (non-US); plus employer items and snippets]**
 - S35 [non-US]: Rotating shifts provide 24/7 coverage, including weekends (personal blog, 2024).
 - E1 [employer]: Start times change about every two months. Weekday starts are 7:00, 9:00 (flexible 7–11) or 12:00 (flexible 10–14). Holiday shifts start at 7:00 or 14:00. There are no late-night shifts — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/).
-- E2 [employer]: A Linux-profile CSE starts around 11:00–12:00 by preference — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
+- E2 [employer]: A Linux-profile CSE starts around 11:00–12:00 by preference — [AWS Japan's careers blog, archived list](https://web.archive.org/web/20251205070116/https://aws.amazon.com/jp/careers/teams/solutionsarchitect/blog/).
 - [snippet] Indeed, Dallas, undated: Within about 6 months the promised conditions gave way to mandatory weekend coverage and longer hours. Weekend shifts were hard for people with families — [Indeed, page blocked](https://www.indeed.com/cmp/Amazon-Web-Services-05cb4ad1/reviews?start=320).
 - [snippet] [non-US: South Africa] Indeed, Cape Town: 11-hour shifts made work-life balance poor — [Indeed ZA, page blocked](https://za.indeed.com/cmp/Amazon-Web-Services-05cb4ad1/reviews?fcountry=ZA&floc=Cape+Town,+Western+Cape&fjobtitle=Cloud+Engineer).
 
@@ -337,7 +337,7 @@ Onboarding takes months. AWS Japan says about 6 months of classroom and mentored
 - [snippet] A University of Virginia thesis notes that AWS created a Support Engineering internship meant to convert interns into full-time hires — [UVA](https://libraetd.lib.virginia.edu/public_view/np193b12r).
 
 **4b. Profiles [insider n=7: S03, S05, S07, S14, S24, S35, S36; employer n=2]**
-- E1 [employer]: Profiles shown include Big Data, Database, Analytics, Deployment, DMS, Linux, Networking, Security, Windows and SCD — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/). E2 says 200+ services are grouped into 10 technical profiles — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
+- E1 [employer]: Profiles shown include Big Data, Database, Analytics, Deployment, DMS, Linux, Networking, Security, Windows and SCD — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/). E2 says 200+ services are grouped into 10 technical profiles — [AWS Japan's careers blog, archived list](https://web.archive.org/web/20251205070116/https://aws.amazon.com/jp/careers/teams/solutionsarchitect/blog/).
 - S03: Leave the core profiles (Windows, Linux, Network, DB) early for specialized ones (DMS, Deployment, Big Data, Analytics), whose skills are more marketable — [Blind, Dec 2020](https://www.teamblind.com/post/aws-cse-f4ryqxja). Security is in high demand and draws recruiter outreach — [Blind, Apr 2021](https://www.teamblind.com/post/offer-evaluation-amazon-aws-cloud-support-engineer-1-zyldvver).
 - S36:
   - Profiles are domains. Big Data is the broadest and includes Analytics.
@@ -358,7 +358,7 @@ Onboarding takes months. AWS Japan says about 6 months of classroom and mentored
 - S23: Earned SME status about 13 months after being hired and expected promotion soon — [Blind, Dec 2023](https://www.teamblind.com/post/aws-cse-profile-big-data-vs-deployment-sztq4enf).
 - S30: Expects CSEs to shift toward major escalations as SMEs — [Blind, Jan 2024](https://www.teamblind.com/post/aws-premium-support-org-affected-with-recent-layoffs-or-in-near-future-buafeaxi).
 - S35 [non-US]: SME status is internal recognition of expertise. It helps with collaboration and promotion and means more inside AWS than public certifications (personal blog, 2024).
-- E2 [employer]: A Linux-profile CSE is working toward EC2 SME status — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
+- E2 [employer]: A Linux-profile CSE is working toward EC2 SME status — [AWS Japan's careers blog, archived list](https://web.archive.org/web/20251205070116/https://aws.amazon.com/jp/careers/teams/solutionsarchitect/blog/).
 
 **4d. Certifications [insider n=6: S12, S14, S22, S34, S36, T01; employer n=2: E2, E3]**
 - S14: Earned the Solutions Architect certification while in the role — [Blind, Jan 2022](https://www.teamblind.com/post/career-options-with-aws-premium-support-experience-7fxmqbfg).
@@ -367,7 +367,7 @@ Onboarding takes months. AWS Japan says about 6 months of classroom and mentored
 - S12: Arrived with Azure and AWS associate-level certifications — [Blind, Oct 2021](https://www.teamblind.com/post/aws-premium-support-is-so-mundane-its-getting-to-me-24mbmpmf).
 - S34 [non-US: Canada]: Had no certifications while job-hunting from a PIP and was working on them — [Blind, Mar 2024](https://www.teamblind.com/post/on-pip-urgent-review-needed-cloud-support-engineer-4yoe-itqqtfrq).
 - T01: TAMs get time to ramp up and to certify at a discount — [Blind, Jan 2022](https://www.teamblind.com/post/career-options-with-aws-premium-support-experience-7fxmqbfg).
-- E2 [employer]: Holds SA Professional and DevOps Professional — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
+- E2 [employer]: Holds SA Professional and DevOps Professional — [AWS Japan's careers blog, archived list](https://web.archive.org/web/20251205070116/https://aws.amazon.com/jp/careers/teams/solutionsarchitect/blog/).
 
 ### Inferences
 - The profile determines both the case mix and how the experience reads on exit. A posting that spans "several AWS services" for designated customers looks closer to the broad scope that S07 found hard than to a single-profile queue.
@@ -477,7 +477,7 @@ Insiders came from IT support and sysadmin work, new-graduate pipelines (heavily
 - New graduates [n=3 first-hand; plus E2 and 3 reports of the hiring shift]:
   - S12: a college hire in Premium Support — [Blind, Oct 2021](https://www.teamblind.com/post/aws-premium-support-is-so-mundane-its-getting-to-me-24mbmpmf).
   - S35: hired as a CSA straight from university, with no cloud experience [non-US] (personal blog, 2024).
-  - E2: a new graduate in mechanical engineering [employer, Japan] — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
+  - E2: a new graduate in mechanical engineering [employer, Japan] — [AWS Japan's careers blog, archived list](https://web.archive.org/web/20251205070116/https://aws.amazon.com/jp/careers/teams/solutionsarchitect/blog/).
   - S04, S13 and S26 describe a shift toward hiring undergraduates and CSAs from 2020 (see Q3).
 - Data engineering: S23 joined the Big Data profile after 2 years as a data engineer — [Blind, Nov 2022](https://www.teamblind.com/post/aws-cse-profile-big-data-vs-deployment-sztq4enf).
 - Software development: S07 [non-US: Australia] — [Blind, Mar 2021](https://www.teamblind.com/post/does-leaving-amazon-look-bad-on-your-resume-juvgdqye).
@@ -495,7 +495,7 @@ Insiders came from IT support and sysadmin work, new-graduate pipelines (heavily
   - S01: internal moves need systems and networking knowledge, architecture and customer communication — [Blind, Mar 2017](https://www.teamblind.com/post/working-in-aws-support-thx0prjt).
   - S35: troubleshooting, running customer meetings and working across time zones (personal blog, 2024).
 - Troubleshooting is what weak hires lack [n=2]: S13 — [Blind, Nov 2021](https://www.teamblind.com/post/aws-premium-support-is-so-mundane-its-getting-to-me-24mbmpmf); S26 — [Blind, Feb 2023](https://www.teamblind.com/post/aws-support-is-seriously-the-most-incompetent-xcvmdkfc).
-- Customer handling and boundaries [n=3: S03, S21, S35] (see Q1 and Q3). E2 [employer] stresses communicating with customers — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
+- Customer handling and boundaries [n=3: S03, S21, S35] (see Q1 and Q3). E2 [employer] stresses communicating with customers — [AWS Japan's careers blog, archived list](https://web.archive.org/web/20251205070116/https://aws.amazon.com/jp/careers/teams/solutionsarchitect/blog/).
 - Writing: customers rate the engineer's email correspondence (CCR) — S02, [Blind, Sep 2020](https://www.teamblind.com/post/does-pip-happen-at-aws-cloud-support-roles-kcm4nmkd).
 - Depth plus breadth: E2 cites deep knowledge in one area and broad knowledge across services; S35 and S03 point to SME depth (see Q4).
 - Coding is limited [n=3: S11, S19, S24]:

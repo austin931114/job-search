@@ -243,6 +243,7 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - Challenger, Gray and Christmas: 2025 year-end job cuts report (January 8, 2026). https://www.challengergray.com/blog/2025-year-end-challenger-report-highest-q4-layoffs-since-2008-lowest-ytd-hiring-since-2010/
 - Challenger, Gray and Christmas: job cuts, November 2026 (December 3, 2026). https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/
 - IZA Discussion Paper 18927: how recruiters judge career breaks (September 2026). https://docs.iza.org/dp18927.pdf
+- Greenhouse: survey of 2,950 job seekers on AI interviews (2026, sells such tools). https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
 - Greenhouse: nine in ten employers think they turned away real candidates (November 19, 2026). https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
 - Greenhouse: an AI trust crisis in hiring (November 19, 2025). https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
 - Greenhouse: time to hire benchmark (December 10, 2026). https://www.greenhouse.com/blog/time-to-hire-benchmark
@@ -256,9 +257,9 @@ Each source below is cited by the guide. The research notes list about 300 more,
 
 ### Career guides, references, news and vendors
 
-- Penn Career Services: how to answer "Tell me about yourself" (April 2, 2026). https://careerservices.upenn.edu/blog/2026/04/02/how-to-answer-tell-me-about-yourself/
+- A guide from Forage on Penn's career site: how to answer "Tell me about yourself" (April 2, 2026). https://careerservices.upenn.edu/blog/2026/04/02/how-to-answer-tell-me-about-yourself/
 - WGU Career and Professional Development: how to talk about a layoff (January 24, 2026). https://careers.wgu.edu/blog/2026/01/24/how-to-talk-about-a-layoff-in-job-applications-and-interviews/
-- Boston University Center for Career Development: concerns about a career change (February 3, 2025). https://careers.bu.edu/blog/2025/02/03/how-to-address-concerns-about-a-career-change-during-an-interview/
+- A guide from Ivy Exec on Boston University's career site: concerns about a career change (February 3, 2025). https://careers.bu.edu/blog/2025/02/03/how-to-address-concerns-about-a-career-change-during-an-interview/
 - Resume Worded: listing freelance work on your resume, a 2026 guide. https://resumeworded.com/blog/freelance-work-on-resume-post
 - Indeed Career Guide: "What are your salary expectations?" (updated July 30, 2026). https://www.indeed.com/career-advice/interviewing/interview-question-what-are-your-salary-expectations
 - Patrick McKenzie: salary negotiation (January 2012; older, the classic advice). https://www.kalzumeus.com/2012/01/23/salary-negotiation/

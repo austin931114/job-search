@@ -139,7 +139,7 @@
       },
       more: [
         "**Three parts, in this order.** Now: your most recent role and one result with its number. Before: one or two earlier jobs that explain your strengths for this one. Next: why this role, tied to one line of the posting. Then stop, and let them pick what to ask. [[penn]]",
-        "**Keep three lengths.** About 30 seconds for an AI interview or a timed video, 60 to 90 seconds for a recruiter, and about 2 minutes when a manager says \"take your time\". These lengths are common advice, not research. Past two minutes, Penn's career office says, an answer starts to feel long. [[penn]]",
+        "**Keep three lengths.** About 30 seconds for an AI interview or a timed video, 60 to 90 seconds for a recruiter, and about 2 minutes when a manager says \"take your time\". These lengths are common advice, not research. Past two minutes, says a guide on Penn's career site, an answer starts to feel long. [[penn]]",
         "**One version for each job family, not for each job.** The facts stay the same. Only the first example and the last sentence change. Put the project you most want to talk about in the first part, because the manager will dig into what you name."
       ],
       breaks: [
@@ -185,7 +185,8 @@
       },
       more: [
         "**What employers say.** At Amazon, the rounds after the phone screens have 2 to 7 interviewers. [[amz]] Booz Allen asks candidates to prepare stories about solving problems and choosing tools, and to ask questions back. [[booz]]",
-        "**Each interviewer writes a separate scorecard.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more. [[ashby]] Don't assume that a story you told the recruiter reached the manager.",
+        "**Tell your best story again.** Don't assume that what you told the recruiter reached the manager.",
+        "**Interviewers judge on their own.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more, on a scale of 1 to 4. [[ashby]]",
         "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours.",
         "**How you work.** Managers also ask how you set priorities, handle an unclear task, work with customers and other teams, disagree and then commit, and learn a new tool fast. Have one real example for each, and for support or cloud roles one problem you solved step by step. The study subject \"Stories: mistakes, conflict, bad news\" helps you build them."
       ],

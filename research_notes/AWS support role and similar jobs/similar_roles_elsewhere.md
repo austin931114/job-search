@@ -342,7 +342,7 @@ The Datadog title has changed. Its support engineers now carry the "Technical Su
   - The customer support team had about 120 people worldwide, ran 24/7 follow-the-sun, and worked mostly through email tickets.
   - Managers value Bash, the command line and curl, and train heavily on curl and dig.
   - Support engineers went on to start support teams in new offices.
-  — [Cloudflare TV](https://cloudflare.tv/shows/between-two-clouds-a-look-inside-cloudflare-support/justin-wong/xvmBz4am)
+  — [Cloudflare TV, the show's archived page](https://web.archive.org/web/20260716074329/https://cloudflare.tv/shows/between-two-clouds-a-look-inside-cloudflare-support) (the link is the show and not one episode, because the episode's address names an employee)
 - [Employer, snippet] A Cloudflare blog post by a former security consultant turned Solutions Engineer describes self-directed work with its own pipeline and objectives, and early months that took a lot of energy to keep pace. — [Cloudflare blog](https://blog.cloudflare.com/1-year-and-3-months-working-at-cloudflare-how-is-it-going-so-far)
 - [Independent, snippets]
   - Technical Support Engineer review titled "High workload, low number of people on the team" (date not shown). — [Glassdoor](https://www.glassdoor.ca/Reviews/Employee-Review-Cloudflare-E430862-RVW97222267.htm)
@@ -495,7 +495,7 @@ The designated or advisory jobs pay more on paper and are the natural next step 
   - Oracle OCI support has a weekend rotation (India posting), and general Oracle support reviews mention night and weekend rotations.
   - MongoDB postings mention weekends.
   - Cloudflare ran 24/7 follow-the-sun (about 2021).
-  - Sources: [Snowflake posting copy](https://builtin.com/job/senior-staff-cloud-support-engineer-sql/3366156); [Datadog L1](https://careers.datadoghq.com/detail/7979808/); [Oracle posting copy](https://jobs.anitab.org/companies/oracle-2-2edaf908-7a2f-4ec2-a440-aed90715dc36/jobs/56105075-principal-cloud-support-engineer-oci-multicloud-support); [Cloudflare TV](https://cloudflare.tv/shows/between-two-clouds-a-look-inside-cloudflare-support/justin-wong/xvmBz4am)
+  - Sources: [Snowflake posting copy](https://builtin.com/job/senior-staff-cloud-support-engineer-sql/3366156); [Datadog L1](https://careers.datadoghq.com/detail/7979808/); [Oracle posting copy](https://jobs.anitab.org/companies/oracle-2-2edaf908-7a2f-4ec2-a440-aed90715dc36/jobs/56105075-principal-cloud-support-engineer-oci-multicloud-support); [Cloudflare TV, the show's archived page](https://web.archive.org/web/20260716074329/https://cloudflare.tv/shows/between-two-clouds-a-look-inside-cloudflare-support)
 - Advisory and pre-sales jobs: Databricks Sr DSE involves about 20% travel. Google CE hours stretch across time zones (2018). — [Databricks](https://databricks.com/company/careers/engineering/sr-designated-support-engineer-7839474002); [Blind](https://www.teamblind.com/post/google-customer-engineer-role-feedback-mf0ryvtn)
 - FDE jobs:
   - Travel is 25–50% at OpenAI, Anthropic and Google, and 25–90% at Palantir depending on the team.

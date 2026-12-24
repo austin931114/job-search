@@ -90,7 +90,7 @@ Amazon has no preparation page for support engineers.
 | Chef, Puppet and Ansible | Deployment guide |
 | A broken Linux server | Five simulations in the Linux guide |
 
-The tags follow this evidence. What a report or one of the two postings names is "More important": HTTP and API calls, sign-in, single sign-on and cryptography, the services in the posting's own list (S3, DynamoDB, RDS, Lambda, CloudFront, IoT), messaging and push, incidents, risk and recovery, AI at work, and written replies (10 of 13 detailed postings ask for writing, see [note 28](28-support-interview-topics-2026-12-22.md)). Step Functions, launch checklists and the list of recent changes are named nowhere, and JavaScript is only one language in a long list. So these four are "Less important".
+The tags follow this evidence. What a report or one of the two postings names is "More important": HTTP and API calls, sign-in, single sign-on and cryptography, the services in the posting's own list (S3, DynamoDB, RDS, Lambda, CloudFront, IoT), messaging and push, incidents, risk and recovery, AI at work, and written replies (10 of 13 detailed postings ask for writing, see [note 28](28-support-interview-topics-2026-12-22.md)). Step Functions and the list of recent changes are named nowhere, and JavaScript is only one language in a long list. The two postings don't name launch checklists either, and only one report comes close: scenarios on service readiness checks at Cisco ThousandEyes (2025, for a senior production engineer). So these four are "Less important".
 
 ## How the guides were checked
 

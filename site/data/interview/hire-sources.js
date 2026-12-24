@@ -186,9 +186,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       agan: { g: SURV, t: "Agan, Cowgill and Gee: do workers comply with salary history bans? (AEA Papers and Proceedings, May 2020)", u: "https://www.aeaweb.org/articles?id=10.1257/pandp.20201123" },
       rh_thanks: { g: SURV, t: "Robert Half: thank-you notes can tip the scale (November 2017; older, the advice has not changed)", u: "https://press.roberthalf.com/2017-11-20-Thank-You-Notes-Can-Tip-Scale-in-Job-Candidates-Favor-Yet-Few-Write-Them" },
       // Career guides, references, news and vendors
-      penn: { g: PREP, t: "Penn Career Services: how to answer \"Tell me about yourself\" (April 2, 2026)", u: "https://careerservices.upenn.edu/blog/2026/04/02/how-to-answer-tell-me-about-yourself/" },
+      penn: { g: PREP, t: "A guide from Forage on Penn's career site: how to answer \"Tell me about yourself\" (April 2, 2026)", u: "https://careerservices.upenn.edu/blog/2026/04/02/how-to-answer-tell-me-about-yourself/" },
       wgu: { g: PREP, t: "WGU Career and Professional Development: how to talk about a layoff (January 24, 2026)", u: "https://careers.wgu.edu/blog/2026/01/24/how-to-talk-about-a-layoff-in-job-applications-and-interviews/" },
-      bu_change: { g: PREP, t: "Boston University Center for Career Development: concerns about a career change (February 3, 2025)", u: "https://careers.bu.edu/blog/2025/02/03/how-to-address-concerns-about-a-career-change-during-an-interview/" },
+      bu_change: { g: PREP, t: "A guide from Ivy Exec on Boston University's career site: concerns about a career change (February 3, 2025)", u: "https://careers.bu.edu/blog/2025/02/03/how-to-address-concerns-about-a-career-change-during-an-interview/" },
       resumeworded: { g: PREP, t: "Resume Worded: listing freelance work on your resume, a 2026 guide", u: "https://resumeworded.com/blog/freelance-work-on-resume-post" },
       indeed_salary: { g: PREP, t: "Indeed Career Guide: \"What are your salary expectations?\" (updated July 30, 2026)", u: "https://www.indeed.com/career-advice/interviewing/interview-question-what-are-your-salary-expectations" },
       kalzumeus: { g: PREP, t: "Patrick McKenzie: salary negotiation (January 2012; older, the classic advice)", u: "https://www.kalzumeus.com/2012/01/23/salary-negotiation/" },
