@@ -646,19 +646,19 @@ window.GUIDE = (window.GUIDE || []).concat([
   "blocks": [
     {
       "h": "Short answer",
-      "ask": "How do you handle a disagreement in a code review?",
-      "p": "I ask a question first, because the other person may know something I don't, and then I settle it with evidence instead of opinion. If it is about correctness, I run a test or a measurement and show the result. If it is a matter of taste, I accept their call and commit to it. I don't merge while a correctness or security concern is still open.",
+      "ask": "How do you check code that an AI wrote?",
+      "p": "Like a new teammate's code, with more doubt. First I check that it solves the real problem and not a nearby one. Then I run it and test the odd cases: empty, one item, duplicates, very large. I check that every library call exists in the version we use, and I look for security problems, such as user text that goes into SQL. I read every line until I can explain it. If I can't, it doesn't go in.",
       "tier": "more",
       "part": "short"
     },
     {
       "h": "Key points",
       "ul": [
-        "I separate a correctness problem from a matter of taste.",
-        "When the disagreement is about correctness, a test settles it faster than a longer comment.",
-        "I keep the thread about the code and not about who is right.",
-        "Once a decision is made, I commit to it.",
-        "I tell a real story and end it on the habit I changed."
+        "It solves the real problem, not a nearby one, and it fits our code.",
+        "Odd cases first: empty, one item, duplicates, very large, an error halfway.",
+        "Every library call and parameter exists in the version that we use.",
+        "Security: no secrets in the code, no SQL built from strings, no extra rights.",
+        "I can explain every line. If I can't, it doesn't go in."
       ],
       "tier": "more",
       "part": "points"
@@ -666,14 +666,22 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
       "h": "Follow-up questions",
       "ul": [
-        "**Can you tell me about a real one?** Tell one true story in five parts: the change, the feedback stated fairly, what you did to check it, the result, and the habit you changed.",
+        "**The AI's code passes the tests. Is it ready?** Not yet. I look at what the tests cover, add the odd cases, and make sure that I can explain the code. Passing a weak test proves little.",
+        "**The AI used a function that you don't know. What do you do?** I look it up in the official docs for the version that we use, or I try it in a small test, before I trust it.",
+        "**How do you handle a disagreement in a code review?** I ask a question first, because the other person may know something I don't. Then I settle it with evidence. If it's about correctness, I run a test or a measurement and show the result. If it's a matter of taste, I accept their call. I don't merge while a correctness or security concern is still open.",
+        "**Can you tell me about a real disagreement in a review?** Tell one true story in five parts: the change, the feedback stated fairly, what you did to check it, the result, and the habit you changed.",
         "**What if the reviewer is more senior and still disagrees?** Show your evidence once, clearly. For correctness or security, ask for another reviewer. For taste, accept their call and commit to it fully.",
         "**How do you review a pull request?** Read the description and the ticket first. Then go in order of risk: correctness, safety, design, tests, and last naming and style.",
-        "**How do you give hard feedback?** As a question with a reason, about the code and not the person. Mark optional points as nits, and say what was done well.",
-        "**How do you review code that an AI assistant wrote?** Like a new teammate's code, with more doubt. Test edge cases, check that every library call exists, look for security problems, and make sure you can explain every line."
+        "**How do you give hard feedback?** As a question with a reason, about the code and not the person. Mark optional points as nits, and say what was done well."
       ],
       "tier": "more",
       "part": "followups"
+    },
+    {
+      "h": "Trap",
+      "trap": "Merging it because it runs and looks right. AI code often handles only the normal case, so ask what happens with an empty input or an error.",
+      "tier": "more",
+      "part": "trap"
     },
     {
       "h": "Trap",
