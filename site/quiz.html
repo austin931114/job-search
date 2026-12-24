@@ -42,6 +42,11 @@
   .conf-hint { margin: 0.9rem 0 0; }
   .conf-hint.flash { color: var(--accent); font-weight: 600; }
   .q-hint { margin: 0.5rem 0 0; color: var(--muted); }
+  /* The answer: at least 44 px of room for a finger on each link, and on a word with an explanation in the text. */
+  .feedback .learn-more { gap: 0 1.25rem; margin-top: 0.4rem; padding-top: 0.2rem; margin-bottom: -0.4rem; }
+  .feedback .learn-more a { display: inline-flex; align-items: center; min-height: 44px; }
+  .feedback details > summary { min-height: 44px; }
+  .q-text button.term, .feedback button.term { padding: calc(23px - 0.6em) 0.05em; margin: calc(0.6em - 23px) 0; background-clip: content-box; }
 </style>
 </head>
 <body>

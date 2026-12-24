@@ -504,6 +504,7 @@ PAGES.forEach((f) => {
   const at = (x) => TAGS[f].indexOf(x);
   none(f + ' loads scripts that exist, in the right order', TAGS[f].filter((x) => !fs.existsSync(path.join(SITE, x))).concat(at('ask.js') > at('plan.js') && (f === 'index.html' || at('practice.js') > at('ask.js')) ? [] : ['order: ' + TAGS[f].join()]));
   check(f + ' names no old page', !/href="(guide|interview|study|paths)\.html|'(guide|interview|study|paths)\.html/.test(HTML[f]));
+  if (f === 'quiz.html') check('the answer of a quiz question: 44 px of room on each link, on the closed part and on a word with an explanation', /\.feedback \.learn-more a \{[^}]*min-height: 44px/.test(HTML[f]) && /\.feedback details > summary \{[^}]*min-height: 44px/.test(HTML[f]) && /\.q-text button\.term, \.feedback button\.term \{ padding: calc\(23px - 0\.6em\)/.test(HTML[f]));
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
