@@ -77,6 +77,7 @@ header.top { position: sticky; }
 #learn .rows2 .again .tick { border-color: var(--warn); color: var(--warn); }
 #learn .rows2 .act { color: var(--accent); font-weight: 600; }
 #learn .rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
+.rest details.fold details.fold > summary { font-weight: 500; }
 .last h2.not { font-size: 1.05rem; margin: 0 0 0.5rem; }
 .rest { border-bottom: 1px solid var(--hair); margin-bottom: 0.5rem; }
 .rest dl { margin: 0; }
@@ -201,7 +202,7 @@ header.top { position: sticky; }
   // A closed part whose text is drawn when it is opened.
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
   function topline(r, where) {
-    var group = r.topic && M.groupOf(r.topic.id), up = r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), r.at < 0 && !r.extra ? 'All topics' : esc(r.name)];
+    var group = r.topic && M.groupOf(r.topic.id), up = r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), (r.at < 0 || r.at >= r.refs.length) && !r.extra ? 'All topics' : esc(r.name)];
     return '<div class="stepline">' + link(up[0], '<span>' + up[1] + '</span>', 'back') + (where ? '<span class="where">' + where + '</span>' : '') +
       (r.at < 0 ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
   }
@@ -386,12 +387,12 @@ header.top { position: sticky; }
     if (p.next.what === 'mock') return next('Mock interview: set ' + s.num, esc(s.title), A.href.mock({ set: s.num, plan: r.o }));
     return next('Set ' + s.num + ': ' + esc(s.title), plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes), A.href.learn({ set: s.num, plan: r.o }));
   }
-  // last(r, o): o is the plan opened last, for the way on after a topic.
-  function last(r, o) {
+  // last(r, o, m): o is the plan opened last, for the way on after a topic. m: Ask.more(id), or null while its files are loading.
+  function last(r, o, m) {
     var states = r.refs.map(function (ref) { return A.state(ref); }), better = second(r.refs), n = r.refs.length, got = states.filter(function (s) { return s === 'got'; }).length, left = states.indexOf('new'), h, on;
     h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (states.every(function (s) { return s === 'new'; }) ? esc(r.name) : n === 1 ? (got ? 'Got it' : 'Not yet') : got + ' of ' + n + ': Got it') + '</h1>';
     if (left >= 0) {
-      h += '<p class="lead">' + (got || states.indexOf('again') >= 0 ? plural(states.filter(function (s) { return s === 'new'; }).length, 'question') + ' without an answer yet' : plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute')) + '</p>' +
+      h += '<p class="lead">' + (got || states.indexOf('again') >= 0 ? esc(r.name) + ': ' + plural(states.filter(function (s) { return s === 'new'; }).length, 'question') + ' without an answer yet' : plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute')) + '</p>' +
         '<p><a class="btn primary big" href="' + esc(to(r, left)) + '" data-go="' + left + '">' + (left ? 'Go on with question ' + (left + 1) : 'Start') + '</a></p>';
     } else {
       // A mock interview needs more than one or two questions.
@@ -401,40 +402,47 @@ header.top { position: sticky; }
     if (states.indexOf('again') >= 0) h += '<h2 class="not">Not yet' + (Object.keys(better).some(function (ref) { return better[ref]; }) ? ' on the first try' : '') + '</h2>' + rows(r.refs.map(function (ref, i) { return states[i] === 'again' ? row(r, ref, i, better, true) : ''; }));
     if (r.kind === 'set') { n = A.cases ? A.cases({ set: r.set.num, plan: r.o }).length : 0; return h + (n ? '<div class="rest">' + link(A.href['case']({ set: r.set.num, plan: r.o }), 'Tasks on these topics <span>' + n + '</span>', 'line') + '</div>' : '') + '</div>'; }
     on = o && nextTopic(o, r.topic.id);
-    return h + '<div class="rest">' + rest(r, null) + '</div>' + (on ? link(A.href.learn({ topic: on.id }), 'Next topic in my plan: ' + esc(on.name), 'quiet') : link(P.href('topics.html'), 'All topics', 'quiet')) + '</div>';
+    return h + '<div class="rest">' + (m ? rest(r, o, m) : '<p class="muted" role="status">Loading.</p>') + '</div>' + (on ? link(A.href.learn({ topic: on.id }), 'Next topic in my plan: ' + esc(on.name), 'quiet') : '') + '</div>';
   }
   // The topic after this one in a plan that has it: the next one with a question that is not Got it yet.
   function nextTopic(o, id) {
     var p = A.plan(o), ids = p ? uniq(flat(p.sets.map(function (s) { return s.refs; })).map(A.topicOf)) : [], at = ids.indexOf(id);
     return at < 0 ? null : ids.slice(at + 1).concat(ids.slice(0, at)).map(A.topic).filter(function (t) { return t && t.core.some(function (ref) { return A.state(ref) !== 'got'; }); })[0] || null;
   }
-  // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. m: Ask.more(id), or null
-  // while its files are loading.
-  var PARTS = ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas'];
-  function rest(r, m) {
-    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true }, better = second(t.extra), quiz = Math.min(t.quiz, 10), tasks = t.cases || [];
+  // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. The screen has at most 10
+  // links and buttons: when questions rated Not yet take the room, the parts wait together in one.
+  function rest(r, o, m) {
+    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true }, better = second(t.extra), quiz = Math.min(t.quiz, 10), tasks = t.cases || [], h = [];
+    var room = 8 - r.refs.filter(function (ref) { return A.state(ref) === 'again'; }).length - (o && nextTopic(o, t.id) ? 1 : 0) - (quiz ? 1 : 0);
     function def(l, f) { return '<dl>' + l.map(function (x, i) { return '<div data-i="' + i + '">' + f(x) + '</div>'; }).join('') + '</dl>'; }
     function closed(l, f) { return '<div class="asks">' + l.map(function (x, i) { return '<details data-i="' + i + '"><summary><span>' + x.q + '</span></summary><div class="a">' + f(x) + '</div></details>'; }).join('') + '</div>'; }
     function p(s) { return s ? '<p>' + s + '</p>' : ''; }
-    var h = t.extra.length ? fold('More questions on this topic', t.extra.length, rows(t.extra.map(function (ref, i) { return row(extra, ref, i, better); })), 'refs') : '';
-    if (m && m.short.length) h += fold('Short questions and answers', m.short.length, closed(m.short, function (x) { return x.a; }), 'short');
-    if (tasks.length + t.tasks) h += fold('Tasks on this topic', tasks.length + t.tasks, '<ul class="rows2">' + tasks.map(function (ref) {
+    // The sources of the items stand at the end of the last ones.
+    function add(key, name, l, html) { if (l.length) h.push([key, name, l.length, html]); }
+    if (t.extra.length) h.push(['refs', 'More questions on this topic', t.extra.length, rows(t.extra.map(function (ref, i) { return row(extra, ref, i, better); }))]);
+    add('short', 'Short questions and answers', m.short, closed(m.short, function (x) { return x.a; }));
+    if (tasks.length + t.tasks) h.push(['cases', 'Tasks on this topic', tasks.length + t.tasks, '<ul class="rows2">' + tasks.map(function (ref) {
       var c = A['case'](ref), s = A.state(ref);
       return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + link(A.href['case']({ id: ref }), '<span class="tick"></span><span class="t"><b>' + c.title + '</b><small>' + esc(c.kindName) + '</small></span>') + '</li>';
-    }).join('') + (t.tasks ? '<li>' + link(M.exHref([t.id]), '<span class="tick"></span><span class="t"><b>' + (tasks.length ? plural(t.tasks, 'more task') : plural(t.tasks, 'task')) + '</b><small>Choose, calculate or write</small></span>') + '</li>' : '') + '</ul>', 'cases');
-    if (m && m.see.length) h += fold('If you see this, check that', m.see.length, def(m.see, function (x) { return '<dt>' + x.see + '</dt><dd>' + x.check + '</dd>' + (x['do'] ? '<dd>' + x['do'] + '</dd>' : ''); }), 'see');
-    if (m && m.cmds.length) h += fold('Commands', m.cmds.length, def(m.cmds, function (x) { return '<dt>' + x.c + '</dt><dd>' + x.m + '</dd>'; }), 'cmds');
-    if (m && m.say.length) h += fold(esc(m.sayName || 'Say the command'), m.say.length, closed(m.say, function (x) { return p(x.c) + p(x.m); }), 'say');
-    if (m && m.ideas.length) h += fold('Good to know', m.ideas.length, def(m.ideas, function (x) { return '<dt>' + x.t + '</dt><dd>' + x.d + '</dd>'; }), 'ideas');
-    if (m && m.sources) h += fold('Sources', '', m.sources, 'sources');
-    return h + (quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '');
+    }).join('') + (t.tasks ? '<li>' + link(M.exHref([t.id]), '<span class="tick"></span><span class="t"><b>' + (tasks.length ? plural(t.tasks, 'more task') : plural(t.tasks, 'task')) + '</b><small>Choose, calculate or write</small></span>') + '</li>' : '') + '</ul>']);
+    add('see', 'If you see this, check that', m.see, def(m.see, function (x) { return '<dt>' + x.see + '</dt><dd>' + x.check + '</dd>' + (x['do'] ? '<dd>' + x['do'] + '</dd>' : ''); }));
+    add('cmds', 'Commands', m.cmds, def(m.cmds, function (x) { return '<dt>' + x.c + '</dt><dd>' + x.m + '</dd>'; }));
+    add('say', esc(m.sayName || 'Say the command'), m.say, closed(m.say, function (x) { return p(x.c) + p(x.m); }));
+    add('ideas', 'Good to know', m.ideas, def(m.ideas, function (x) { return '<dt>' + x.t + '</dt><dd>' + x.d + '</dd>'; }));
+    if (m.sources) h.filter(function (x) { return m[x[0]]; }).slice(-1).forEach(function (x) { x[3] += fold('Sources', '', m.sources); });
+    var many = h.length > room, html = h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
+    return (many ? fold('More on this topic', '', html, 'all') : html) + (quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '');
   }
-  // The item of a closed part that starts with these words, or that shares the most of them. -1 for none.
+  // The item of a closed part that starts with these words, or else the one that has the most of them, when it has more than half.
+  // -1 for none: an item that repeats a question is not on the page.
   function item(m, more, find) {
-    var l = (m && m[more]) || [], f = plainWords(find), at = -1;
+    var l = (m && m[more]) || [], f = plainWords(find), ws = uniq(M.stems(find)), at = -1, has;
     if (!f || !l.length) return -1;
     l.some(function (x, i) { if (plainWords(x.text).indexOf(f) === 0) { at = i; return true; } return false; });
-    return at >= 0 ? at : M.bestOf(M.fit(M.stems(find), l.map(function (x) { return M.stems(x.text); })));
+    if (at >= 0) return at;
+    has = l.map(function (x) { return M.stems(x.text); });
+    at = M.bestOf(M.fit(ws, has));
+    return at >= 0 && ws.filter(function (w) { return has[at].indexOf(w) >= 0; }).length * 2 > ws.length ? at : -1;
   }
 
   // ------------------------------------------------------------ Read again, and a wrong address
@@ -453,12 +461,13 @@ header.top { position: sticky; }
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, question: question, answer: answer, last: last, rest: rest, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic, PARTS: PARTS };
+  window.LearnPage = { read: read, run: run, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, question: question, answer: answer, last: last, rest: rest, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic };
 })();
 </script>
 <script>
 // The page: draws the screen of the address, and moves with the History API. history.state: open (the answer is shown), seq and pos
-// (the order of this sitting), back (after the rating, to the last screen) and find, src (the line to show of a quiz answer).
+// (the order of this sitting), back (after the rating, to the last screen), find, src (the line to show of a quiz answer) and parts
+// (what the learner opened on the last screen, for the way back from a task).
 (function () {
   'use strict';
   var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, L = window.LearnPage, box = document.getElementById('learn');
@@ -488,7 +497,8 @@ header.top { position: sticky; }
     if (R.at < 0) paint(L.first(R), R.name);
     else if (R.at < R.refs.length) question(mine);
     else end(mine);
-    A.load(R.refs, function () { gloss(); });
+    // The short items of the last screen come after the answers, so that they are there when it opens.
+    A.load(R.refs, function () { gloss(); if (mine === turn && R.topic) A.loadMore(R.topic.id); });
   }
   function question(mine) {
     var ref = R.refs[R.at];
@@ -540,28 +550,33 @@ header.top { position: sticky; }
     if (b && keys) b.focus({ preventScroll: true });
   }
   function end(mine) {
-    var done = R.refs.every(function (ref) { return A.state(ref) !== 'new'; }), t = R.topic;
+    var done = R.refs.every(function (ref) { return A.state(ref) !== 'new'; }), t = R.topic, m = null, late = false;
     if (R.kind === 'set' && done && !R.set.learned) A.mark(R.o, R.set.num, 'learned');
     if (R.extra) { R = L.run({ topic: t.id, end: '1', q: '', set: '', more: X.more, depth: R.visit }); }
-    paint(L.last(R, lastPlan), R.name);
-    if (R.kind !== 'topic') return;
-    part(X.more === 'refs' || X.more === 'cases' ? X.more : '');
-    if (!A.loadMore) return;
-    A.loadMore(t.id, function () {
-      if (mine !== turn) return;
-      var m = A.more(t.id), kept = [];
-      each(box.querySelectorAll('.rest details[open]'), function (d) { kept.push(d.getAttribute('data-part')); });
-      box.querySelector('.rest').innerHTML = L.rest(R, m);
-      kept.forEach(part);
-      dress(box.querySelector('.rest'));
-      if (X.more) part(X.more, L.item(m, X.more, X.find));
+    if (t) A.loadMore(t.id, function () {
+      m = A.more(t.id);
+      if (late && mine === turn) { box.querySelector('.rest').innerHTML = L.rest(R, lastPlan, m); parts(m); }
     });
+    late = true;
+    paint(L.last(R, lastPlan, m), R.name);
+    if (m) parts(m);
   }
-  // Opens a closed part of the last screen, and one item in it.
+  // The closed parts of the last screen are there. One of them opens when the address names it, or on the way back to it.
+  function parts(m) {
+    var was = state().parts;
+    dress(box.querySelector('.rest'));
+    if (was) was.forEach(function (name) { part(name); }); else part(X.more, L.item(m, X.more, X.find));
+  }
+  // Remembers which parts are open. The one that the address opens needs no note.
+  function keep() {
+    var l = Array.prototype.map.call(box.querySelectorAll('.rest [data-part][open]'), function (d) { return d.getAttribute('data-part'); }).filter(function (k) { return k !== 'all'; });
+    if (state().parts || l.join() !== X.more) history.replaceState(Object.assign({}, state(), { parts: l }), '');
+  }
+  // Opens a part. i: one item in it, which is marked; -1 for none.
   function part(name, i) {
     var d = name && box.querySelector('.rest [data-part="' + name + '"]'), x;
     if (!d) return;
-    d.open = true;
+    for (x = d; x; x = x.parentNode.closest('details')) x.open = true;
     x = i >= 0 ? d.querySelector('[data-i="' + i + '"]') : null;
     if (x) { x.open = true; x.classList.add('fits'); }
     if (i !== undefined) (x || d).scrollIntoView({ block: x ? 'center' : 'start' });
@@ -649,7 +664,10 @@ header.top { position: sticky; }
     lastPlan = planOpened();
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     box.addEventListener('click', tap);
-    box.addEventListener('toggle', function (e) { if (e.target.open) fill(e.target); }, true);
+    box.addEventListener('toggle', function (e) {
+      if (e.target.open) fill(e.target);
+      if (e.target.hasAttribute('data-part')) keep();
+    }, true);
     document.addEventListener('pointermove', function (e) { if (e.movementX || e.movementY) box.classList.remove('still'); });
     document.addEventListener('keydown', key);
     window.addEventListener('popstate', show);
