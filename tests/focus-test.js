@@ -367,7 +367,7 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   // One tap each.
   X.set(e, 'dns', 'off');
   check('Off with one tap: the plan has no question of the topic', e.o.mix === 'Cloud support, technical round' && on('dns') === 'off' && !refs(AX.plan(e.o)).some((r) => AX.topicOf(r) === 'dns'), JSON.stringify(e.o));
-  check('a topic that interviews ask often gets one short line', /^Off: DNS\. Interviews ask about it often: at least 23 of 236 reports name it\.$/.test(e.say), e.say);
+  check('a topic that interviews ask often gets one short line', /^Off: DNS\. Interviews ask about it often: at least 23 of 239 reports name it\.$/.test(e.say), e.say);
   X.set(e, 'cfn', 'off');
   check('another one does not', /^Off: CloudFormation\. /.test(e.say) && !/often/.test(e.say), e.say);
   X.set(e, 'iam', 'more');

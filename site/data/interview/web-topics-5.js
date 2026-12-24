@@ -27,6 +27,8 @@
     x_apperf: { t: "Apache: performance tuning, memory and the number of processes", u: "https://httpd.apache.org/docs/2.4/misc/perf-tuning.html" },
     x_myslow: { t: "MySQL: slow query log", u: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/slow-query-log.html" },
     x_myproc: { t: "MySQL: SHOW PROCESSLIST", u: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/show-processlist.html" },
+    x_myexp: { t: "MySQL: EXPLAIN output, with the types of access", u: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/explain-output.html" },
+    x_my95: { t: "MySQL 9.5: EXPLAIN prints a tree", u: "https://docs.oracle.com/cd/E17952_01/mysql-9.7-relnotes-en/news-9-5-0.html" },
     x_sostore: { t: "Stack Overflow: EFS, EBS or S3 (226,000 views)", u: "https://stackoverflow.com/questions/29575877/aws-efs-vs-ebs-vs-s3-differences-when-to-use" },
     x_soeb: { t: "Stack Overflow: EC2 or Elastic Beanstalk (169,000 views)", u: "https://stackoverflow.com/questions/25956193/difference-between-amazon-ec2-and-aws-elastic-beanstalk" },
     x_sorole: { t: "Stack Overflow: IAM role or IAM user (77,000 views)", u: "https://stackoverflow.com/questions/46199680/difference-between-iam-role-and-iam-user-in-aws" },
@@ -264,7 +266,7 @@
           a: "Ping only shows that the machine is reachable. I check the port next: `nc -vz HOST 443` from outside, and `ss -ltnp` on the server to see who listens. Then the web server's error log." }
       ] },
     { id: "lamp", group: "web", imp: "more", title: "A LAMP server is slow: the web server, PHP or the database?",
-      terms: ["process", "proxy", "curl", "explain", "db-index"],
+      terms: ["process", "curl", "db-index"],
       what: "LAMP means Linux, Apache, MySQL and PHP, often all on one server. The web server hands out files, and PHP builds the pages with data from the database. [[x_alamp]] PHP runs in a few worker processes, and each one handles one request at a time. When all of them are busy, the next request waits in line. [[x_fpmconf]]",
       why: "More important: three candidates for AWS cloud support name this question, in August 2021, December 2021 and December 2023. One of them calls it a hot one and says to know how Nginx works. [[x_rlamp1 x_rlamp2 x_rlamp3]]",
       table: { head: ["What you see", "What it means", "What to look at next"],
@@ -286,7 +288,8 @@
         { c: "curl -s -o /dev/null -w \"%{time_total}\\n\" http://localhost/logo.png", m: "The seconds for a plain file, measured on the server itself. Then do the same with a PHP page. [[curl_man]]" },
         { c: "sudo grep max_children /var/log/php-fpm/error.log", m: "Was the limit reached? This is the path on Amazon Linux 2023." },
         { c: "sudo tail -20 /var/log/php-fpm/www-slow.log", m: "The slow requests, each with the file and the line of code where it waited. [[x_fpmconf]]" },
-        { c: "SHOW FULL PROCESSLIST;", m: "In MySQL or MariaDB: the queries that run right now, and for how long. [[x_myproc]]" }
+        { c: "SHOW FULL PROCESSLIST;", m: "In MySQL or MariaDB: the queries that run right now, and for how long. [[x_myproc]]" },
+        { c: "EXPLAIN SELECT id, total FROM orders WHERE email = 'a@example.com';", m: "How the database runs the slow query. `type: ALL`, or `Table scan` in the newest MySQL versions, means that it reads the whole table. [[x_myexp x_my95]]" }
       ],
       q: "A customer's LAMP server is slow. How do you find out why?",
       a: "LAMP means Linux, Apache, MySQL and PHP, so there are four places to look. First I ask if every page is slow, and since when. Then I check the machine: CPU, memory and disk. If those are fine, I time two requests on the server itself, one for a plain file and one for a PHP page. If the file is fast and the page is slow, the time goes into PHP or the database. Next I check if all PHP workers are busy. A worker handles one request at a time, so a few slow queries can hold all of them, and then every other page waits in line. PHP's log says when the limit was reached. Its slow log shows me the line of code, and the database's slow log shows me the query. If that query reads the whole table, an index is the likely fix. I wouldn't just add more workers. They need memory, and they'd send even more queries to a slow database. At the end I time the same page again and compare the numbers.",

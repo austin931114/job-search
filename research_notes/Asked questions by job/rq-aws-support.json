@@ -4922,6 +4922,104 @@
     "https://prachub.com/interview-experiences/commonwealth-bank-sre-and-devops-interview-on-infrastructure-and-ci-cd-3319"
    ],
    "year": 0
+  },
+  {
+   "id": "rq-aws-support-339",
+   "ref": "web#lamp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot a slow LAMP server?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), 2023",
+    "https://www.glassdoor.com.au/Interview/Amazon-Interview-E6036-RVW82591037.htm"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "rq-aws-support-340",
+   "ref": "web#lamp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Troubleshoot a slow LAMP server, and know how Nginx works.",
+   "src": [
+    "Glassdoor, cloud support engineer, 2021",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-RVW56157133.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "rq-aws-support-341",
+   "ref": "web#lamp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot a slow LAMP server?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), 2021",
+    "https://static.glassdoor.fr/Interview/cloud-support-interview-questions-SRCH_KO0,13_IP937.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "rq-aws-support-342",
+   "ref": "linux#java",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "A Java application runs slowly on a Linux server. How do you find the cause?",
+   "src": [
+    "Glassdoor, senior support engineer, 2025",
+    "https://static-pc.glassdoor.fr/Interview/senior-support-engineer-interview-questions-SRCH_KO0,23_IP50.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "rq-aws-support-343",
+   "ref": "linux#java",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How do you find performance problems of a Java app with heap dumps and thread dumps?",
+   "src": [
+    "PracHub, senior product support engineer, 2024",
+    "https://prachub.com/interview-experiences/atlassian-senior-product-support-engineer-interview-on-jvm-and-sql-diagnostics-21122"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "rq-aws-support-344",
+   "ref": "linux#java",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What are thread dumps and heap dumps, and how does Java manage its memory?",
+   "src": [
+    "Glassdoor, technical support engineer, no date",
+    "https://www.glassdoor.com.au/Interview/Confluent-Technical-Support-Engineer-Interview-Questions-EI_IE1048428.0,9_KO10,36.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "rq-aws-support-345",
+   "ref": "linux#java",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "A Java application hangs. How do you find out why?",
+   "src": [
+    "Glassdoor, senior support engineer, no date",
+    "https://clear.glassdoor.nl/Interview/senior-support-engineer-interview-questions-SRCH_KO0,23_IP86.htm"
+   ],
+   "year": 0
   }
  ],
  "refs": {
@@ -5993,6 +6091,20 @@
    "ask": "What is Terraform state, and how do you keep it safe for a team?",
    "also": [
     "What is Infrastructure as Code, and why is it important?"
+   ]
+  },
+  "web#lamp": {
+   "ask": "A customer's LAMP server is slow. How do you find out why?",
+   "also": [
+    "How do you troubleshoot a slow LAMP server?",
+    "How does Nginx work?"
+   ]
+  },
+  "linux#java": {
+   "ask": "A customer's Java app hangs. How do you find out why?",
+   "also": [
+    "A Java application runs slowly on a Linux server. How do you find the cause?",
+    "What do a thread dump and a heap dump show you?"
    ]
   }
  },
