@@ -11,6 +11,8 @@
 // The last three stay on this device (SKIP in sync.js).
 // Nothing opens and closes (owner, 2026-12-24): one area is shown at a time, chosen in a list beside it, or in a field on a phone. Typed words
 // show every area that has them. A concept, and in Full a topic, are pages of their own, with Back to the same place.
+// flow=<id>-<n>: the sheet is a part of a set (practice.js). Then the parts of the set stand above it, the controls are left out, and the button
+// at the bottom leads to the next area, and after the last one to the next part. The area is kept in the practice, for every device.
 (function () {
   'use strict';
   var TABLES = [['facts', 'Facts to remember'], ['commands', 'Commands'], ['pairs', 'Don\'t confuse']], SORTS = [['', 'Important first'], ['az', 'A to Z']];
@@ -33,8 +35,9 @@
     Object.keys(f || {}).forEach(function (k) { if (k !== 'area' || sheet.areas.some(function (a) { return a.id === f.area; })) g[k] = f[k]; });
     return { o: o, v: v, mine: mine || {}, parts: (mine || {}).parts, f: g, sheet: sheet };
   }
+  function flow() { return window.Practice ? window.Practice.flowNow() : null; }
   function address(ctx, extra) {
-    var q = SP().ctx(ctx.o).slice(1) + '&v=' + ctx.v.id;
+    var q = SP().ctx(ctx.o).slice(1) + '&v=' + ctx.v.id + (flow() ? '&flow=' + P().params.get('flow') : '');
     Object.keys(extra || {}).forEach(function (k) { q += '&' + k + '=' + encodeURIComponent(extra[k]); });
     return P().href('read.html', q);
   }
@@ -176,7 +179,7 @@
   // Print is for a sheet with a word limit. All of Full would be a book.
   function head(ctx, tab) {
     function go(id, name) { return '<button type="button" class="btn ghost" data-tab="' + id + '">' + name + '</button>'; }
-    return '<div class="head"><h1>Cheat sheet</h1>' + (tab === 'custom' ? go('read', 'Back to the sheet') : (ctx.v.words ? '<button type="button" class="btn ghost" data-print>Print</button>' : '') + go('custom', 'Customize')) + '</div><p class="one-line">' + esc(planName(ctx.o)) + '</p>';
+    return '<div class="head"><h1>Cheat sheet</h1>' + (flow() ? '' : tab === 'custom' ? go('read', 'Back to the sheet') : (ctx.v.words ? '<button type="button" class="btn ghost" data-print>Print</button>' : '') + go('custom', 'Customize')) + '</div>' + (flow() ? '' : '<p class="one-line">' + esc(planName(ctx.o)) + '</p>');
   }
   function select(attr, id, name, items, now) {
     return '<select ' + attr + '="' + esc(id) + '" aria-label="' + esc(name.replace(/`/g, '')) + '">' + items.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(x[0]) === String(now || '') ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>';
@@ -241,18 +244,18 @@
   function keep(fn) { P().update(function (s) { s.read = s.read && typeof s.read === 'object' ? s.read : {}; fn(s.read); }); }
   function mineOf(o) { var m = (saved().mine || {})[SP().key(o)] || {}; return { topics: m.topics || {}, concepts: m.concepts || {}, parts: m.parts || {} }; }
   // An older version had a filter for one area. A saved one is not used any more.
-  function filtersOf(o) { var f = (saved().f || {})[SP().key(o)]; f = Object.assign({}, f && typeof f === 'object' ? f : {}); delete f.area; return f; }
+  function filtersOf(o) { var f = !flow() && (saved().f || {})[SP().key(o)]; f = Object.assign({}, f && typeof f === 'object' ? f : {}); delete f.area; return f; }
   function each(l, fn) { Array.prototype.forEach.call(l, fn); }
   // The area that is shown: the one the reader chose for this plan, or else the first. Typed words show all.
   function shown() {
-    var id = (saved().at || {})[SP().key(ctx.o)];
+    var id = flow() ? (window.Practice.held() || {}).at : (saved().at || {})[SP().key(ctx.o)];
     if (filters(ctx).q || id === ALL) return ALL;
     return now.some(function (a) { return a.id === id; }) ? id : (now[0] || {}).id;
   }
   function part(name) { return box.querySelector('[data-' + name + ']'); }
   function at() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
   // How far down the reader was the last time, with this plan and this length or tab.
-  function place() { return tab === 'custom' ? 'custom' : ctx.v.id; }
+  function place() { return flow() ? 'set' : tab === 'custom' ? 'custom' : ctx.v.id; }
   function depth() { return ((saved().y || {})[SP().key(ctx.o)] || {})[place()] || 0; }
   function param(k) { return new URLSearchParams(window.location.search).get(k); }
   function here() { return window.history.state || {}; }
@@ -268,7 +271,7 @@
     clearTimeout(typing);
     part('head').innerHTML = head(ctx, tab); box.setAttribute('data-len', ctx.v.id);
     if (tab === 'custom') { turn++; body.innerHTML = custom(ctx, filters(ctx).my); if (then) then(); return; }
-    body.innerHTML = controls(ctx, panel) + '<div data-sum role="status"></div><div class="by"><div data-choose></div><div><div data-areas></div><p class="after" data-after></p></div></div>';
+    body.innerHTML = (flow() ? '' : controls(ctx, panel)) + '<div data-sum role="status"></div><div class="by"><div data-choose></div><div><div data-areas></div><p class="after" data-after></p></div></div>';
     fill(then);
   }
   // Everything under the controls. The shown area gets its text first. The others follow when the page is at rest, so that print has them.
@@ -296,12 +299,17 @@
   // The way to the next area, at the end of the one that is shown.
   function after(at) {
     var i = now.findIndex(function (a) { return a.id === at; }), next = i < 0 ? null : now[i + 1];
-    part('after').innerHTML = next ? '<button type="button" class="btn big" data-next="' + esc(next.id) + '">Next: ' + esc(next.name) + '</button>' : '';
+    function go(cls, name) { return next ? '<button type="button" class="btn ' + cls + '" data-next="' + esc(next.id) + '">Next: ' + esc(name) + '</button>' : ''; }
+    part('after').innerHTML = flow() ? '' : go('big', next && next.name);
+    if (flow()) part('dock').innerHTML = go('primary', next && brief(next.id)) || '<button type="button" class="btn primary" data-over>' + esc(window.Practice.ahead().label) + '</button>';
   }
+  // The parts of the set, above the sheet.
+  function parts(x) { return '<div class="stepline"><a class="back" href="' + esc(A().href.plan(x.f.set.o)) + '">My plan</a>' + window.Steps.segs([]) + '</div>'; }
   // Shows another area in the same place. to: go to its title, for a reader who comes from the end of the one before.
   function choose(id, to) {
     var top = part('areas');
-    keep(function (r) { r.at = r.at && typeof r.at === 'object' ? r.at : {}; r.at[SP().key(ctx.o)] = id; });
+    if (flow()) window.Practice.hold({ at: id });
+    else keep(function (r) { r.at = r.at && typeof r.at === 'object' ? r.at : {}; r.at[SP().key(ctx.o)] = id; });
     each(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
     each(box.querySelectorAll('.area'), function (el) { el.classList.toggle('on', id === ALL || el.getAttribute('data-of') === id); });
     box.querySelector('[data-at]').value = id; box.querySelector('.by').classList.toggle('all', id === ALL);
@@ -441,6 +449,7 @@
     else if (t.hasAttribute('data-area')) choose(t.getAttribute('data-area'));
     else if (t.hasAttribute('data-jump')) box.querySelector('.body #c-' + t.getAttribute('data-jump')).scrollIntoView();
     else if (t.hasAttribute('data-next')) choose(t.getAttribute('data-next'), true);
+    else if (t.hasAttribute('data-over')) window.location.href = window.Practice.over();
     else if (t.hasAttribute('data-mine')) {
       id = t.getAttribute('data-mine'); y = choice(ctx, id); y.inside = box;
       P().sheet(y).addEventListener('close', function () { focusOn('[data-mine="' + id + '"]'); });
@@ -468,20 +477,20 @@
       P().nav('read.html');
       if (!o) { box.innerHTML = none(); return; }
       P().fetchFiles(SP().cardFiles(o), function () {
-        var r = saved(), wait = 0;
-        tab = param('tab') === 'custom' ? 'custom' : 'read';
+        var r = saved(), wait = 0, x = flow();
+        tab = param('tab') === 'custom' && !x ? 'custom' : 'read';
         ctx = context(o, versionOf(param('v')) || versionOf(r.v) || C().VERSIONS[0], mineOf(o), filtersOf(o));
         panel = !!filters(ctx).q;
         if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
-        box.innerHTML = '<div data-list><div data-head></div><div data-body><p class="muted">Loading.</p></div></div><div data-one></div>';
+        box.innerHTML = '<div data-list>' + (x ? parts(x) : '') + '<div data-head></div><div data-body><p class="muted">Loading.</p></div></div><div data-one></div>' + (x ? '<div class="dock" data-dock></div>' : '');
         box.addEventListener('click', click); box.addEventListener('change', change);
         box.addEventListener('input', function (e) { if (!e.target.hasAttribute('data-q')) return; clearTimeout(typing); typing = setTimeout(function () { setFilter({ q: e.target.value.trim() }); fill(); }, 200); });
         window.addEventListener('popstate', route);
         window.addEventListener('pagehide', function () { stay(seen); });
         window.addEventListener('scroll', function () { seen = at(); clearTimeout(wait); wait = setTimeout(stay, 250); spot(); }, { passive: true });
-        draw(function () { goTo(depth()); route(); });
+        draw(function () { goTo(x ? 0 : depth()); route(); });
       });
-    }, { need: ['terms', 'concepts', 'workstyles'], more: function () { return ['concepts.js']; } });
+    }, { need: ['terms', 'concepts', 'workstyles'], more: function () { return ['concepts.js'].concat(P().params.get('flow') ? ['practice.js', 'steps.js'] : []); } });
   }
 
   window.ReadPage = { start: start, context: context, areas: areas, list: list, single: single, topic: topic, controls: controls, summary: summary, versionOf: versionOf };

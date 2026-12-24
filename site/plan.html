@@ -374,6 +374,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
     function item(k, text, href, link, attr) { return '<li><label><input type="checkbox"' + data('tick', k) + (SP.done(p.o, k) ? ' checked' : '') + '>' + esc(text) + '</label>' + (href ? '<a href="' + esc(href) + '"' + (attr || '') + '>' + esc(link) + '</a>' : '') + '</li>'; }
     return !p.sets.length ? '' : part('morning', hours ? 'Right before the interview' : 'The morning of the interview', '<ul class="morning">' +
       (again.length ? item('am:again', 'Repeat what you rated Not yet', mockHref(p, again.slice(0, P.many('mock', 10))), plural(again.length, 'question')) : '') +
+      item('am:sheet', 'Read the cheat sheet' + (SP.done(p.o, 'sheet') ? ' once more' : ''), window.Practice.sheetHref(p.o), P.mins(A.minutes('sheet', 1))) +
       item('before', 'Say who you are, out loud, in one minute', intro ? A.href.topic(intro.id) : '', 'Open') +
       item('am:stories', 'Read your stories once', P.href('behavioral.html', '', p.o.role), 'My stories') +
       (interviews(p).length ? item('am:ask', 'Pick two questions to ask them', '#about', 'See them', data('open', 'about')) : '') +
@@ -382,9 +383,9 @@ main.one > .segs { margin: 0 0 1.1rem; }
 
   // What the sets that are enough are made of, all together: the mix of Ask.plan, or the reader's own.
   function mixed(p) {
-    var sum = { read: 0, mock: 0, quiz: 0, tasks: 0 }, l;
+    var sum = { sheet: 0, read: 0, mock: 0, quiz: 0, tasks: 0 }, l;
     own(p).sets.forEach(function (s) { s.parts.forEach(function (x) { sum[x.how] += x.n; }); });
-    l = [sum.read && plural(sum.read, 'question') + ' to read', sum.mock && sum.mock + ' to say out loud', sum.quiz && plural(sum.quiz, 'quiz question'), sum.tasks && plural(sum.tasks, 'task')].filter(Boolean);
+    l = [sum.sheet && 'the cheat sheet', sum.read && plural(sum.read, 'question') + ' to read', sum.mock && sum.mock + ' to say out loud', sum.quiz && plural(sum.quiz, 'quiz question'), sum.tasks && plural(sum.tasks, 'task')].filter(Boolean);
     return '<p class="mixed">This plan has ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' : '') + l[l.length - 1] + '.</p>';
   }
   // The whole page. On top the plan and the card "Next". Under them three tabs, one level deep: the sets, the interview, and what can be

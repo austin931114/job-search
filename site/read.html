@@ -147,6 +147,10 @@
 .full .also dd { margin: 0.1rem 0 0; }
 .full .src { margin-top: 1rem; }
 
+/* As a part of a set: the button at the bottom belongs to the list, and not to a concept in full. */
+.cheat > .dock:empty, .cheat.single > .dock { display: none; }
+.cheat > .dock .btn { max-width: 24rem; }
+
 /* Customize */
 .note { color: var(--muted); margin: 0 0 0.75rem; }
 .reset { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; }

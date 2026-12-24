@@ -432,6 +432,9 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   check('the set is ticked as learned', t.w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).sets[0].learned);
   t.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 1, 'mocked'); t.load();
   same('after the mock interview the next set is next', [t.at('h1'), (/\d+ of \d+ sets done\.$/.exec(t.at('.last .lead')) || [''])[0]].concat(card(t)), ['Set 1 is done', '1 of ' + P.enough + ' sets done.', 'Set 2: ' + P.sets[1].title, P.sets[1].refs.length + ' questions, about ' + W.Prep.mins(P.sets[1].minutes), ['Learn the ' + P.sets[1].refs.length + ' questions'], 'learn.html?set=2&' + plan + '&role=support']);
+  // A reader who did set 2 first: set 1 is next. It begins with the cheat sheet, so its card starts the whole set (practice.js).
+  { const x = goto('learn.html?set=2&' + plan + '&role=support').click('.btn.primary'); P.sets[1].refs.forEach(() => x.rate('got')); x.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 2, 'mocked'); x.load();
+    same('a set that begins with the cheat sheet is offered with all its parts', card(x), ['Set 1: ' + s.title, n + ' questions, about ' + W.Prep.mins(s.minutes) + '. Read the cheat sheet and the answers, then a mock interview.', ['Start'], 'practice.html?set=1&go=1&' + plan + '&role=support']); }
   // Older questions of the plan that were rated Not yet come into the mock interview too: the number is that of practice.js.
   const late = goto('learn.html?set=2&' + plan + '&role=support').click('.btn.primary');
   late.rate('again'); late.rate('again').wait(3 * 86400000);

@@ -11,7 +11,8 @@
 //           stories   your own answers out loud: "Tell me about yourself", one project, and the stories of My stories
 //           employer  the employer, and why this job. For an online test: the invitation and its rules
 //           ask       the questions to ask them
-//           check     the short cheat sheet, and a check of what stayed
+//           check     the short cheat sheet, and a check of what stayed. From 15 minutes on, set 1 begins with the sheet (sheetFirst in
+//                     ask.js), so 15 of these minutes are in the minutes of set 1
 //           again     for each question of a set, its repeats later on
 //         The sets of questions get the rest. ask.js puts as many into the plan as fit.
 // rounds  for each job family, the rounds of data/paths.js that each kind covers, the most weighted first. An empty test

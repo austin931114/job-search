@@ -111,11 +111,11 @@ check('a plan page is drawn fast', slow < 400, slow + ' ms');
 const tech = job('aws-support', 'tech', '1d'), call = job('aws-support', 'recruiter', '1d'), test = job('aws-support', 'test', '1d'), hour = cardPlan(W.CARDS[0].id, 'tech', '1h');
 let p = plan(tech), h = X.top(p, NOW);
 check('the title is the job and the round', plain(h).indexOf('Cloud support engineer: technical round') === 0, plain(h));
-check('the line says how many questions, sets and hours, that these are enough, and that the rest is extra', plain(h).includes('25 questions in 5 sets, the most asked first. About 3 h. That\'s enough. The other 4 sets are extra.') && p.sets.length === 9, plain(h));
+check('the line says how many questions, sets and hours, that these are enough, and that the rest is extra', plain(h).includes('25 questions in 5 sets, the most asked first. About 3 h 15 min. That\'s enough. The other 4 sets are extra.') && p.sets.length === 9, plain(h));
 {
   const l = X.list(p), two = plan(job('aws-support', 'tech', '2d')), one = plan(job('aws-support', 'tech', '1h'));
   check('the extra sets come after a tap on "Show all", with their number and hours', / Show all 9 sets, also the extra ones Not in this plan \d+ questions$/.test(plain(visible(l))) && /Extra: 4 sets, 2 h( \d+ min)? /.test(plain(visible(X.list(p, { all: true })))) && !visible(l).includes('id="set-6"') && l.includes('id="set-9"'), plain(visible(l)) + ' ' + plain(visible(X.list(p, { all: true }))));
-  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 8 sets, the most asked first\. About 5 h\. That's enough\. The other 6 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra: 6 sets, 3 h( \d+ min)? /.test(plain(X.list(two))), plain(X.top(two, NOW)) + ' ' + plain(X.list(two)).slice(-160));
+  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 8 sets, the most asked first\. About 5 h 15 min\. That's enough\. The other 6 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra: 6 sets, 3 h( \d+ min)? /.test(plain(X.list(two))), plain(X.top(two, NOW)) + ' ' + plain(X.list(two)).slice(-160));
   check('1 hour: one set, and one more for a reader who knows it', plain(X.top(one, NOW)).includes('5 questions in 1 set. About 30 min. That\'s enough. One more set is extra.'), plain(X.top(one, NOW)));
 }
 {
@@ -132,10 +132,10 @@ check('the line says how many questions, sets and hours, that these are enough, 
   S('set', 0, true); check('and of 5 again', same2(all(plan(tech)), first));
 }
 // One number for the time of a set, on every page that shows it. learn.html and practice.js take it from the same place (s.minutes, s.left).
-check('a set has one time on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 30 min. Read the answers, then a mock interview.') && plain(H.next(p, 0)).includes('5 questions, about 30 min. Read the answers, then a mock interview.') && W.Prep.mins(p.sets[0].minutes) === '30 min' && p.sets[0].left === p.sets[0].minutes && !/\b(?!30 )\d+ min/.test(plain(X.inside(p, p.sets[0]) + visible(X.list(p)))), plain(X.next(p)));
+check('a set has one time on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 45 min. Read the cheat sheet and the answers, then a mock interview.') && plain(H.next(p, 0)).includes('5 questions, about 45 min. Read the cheat sheet and the answers, then a mock interview.') && W.Prep.mins(p.sets[0].minutes) === '45 min' && p.sets[0].left === p.sets[0].minutes && !/\b(?!45 )\d+ min/.test(plain(X.inside(p, p.sets[0]) + visible(X.list(p)))), plain(X.next(p)));
 check('an employer card names the employer and the job title', plain(X.top(plan(hour), NOW)).indexOf(W.CARDS[0].employer + ': technical round ' + W.CARDS[0].title + '.') === 0, plain(X.top(plan(hour), NOW)));
 check('without a time, the page offers to set one', /No interview time yet\. Set it/.test(plain(h)));
-check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the answers, then a mock interview\./.test(X.next(p)) && /This plan has 25 questions to read, 25 to say out loud, 10 quiz questions and 2 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
+check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the cheat sheet and the answers, then a mock interview\./.test(X.next(p)) && /This plan has the cheat sheet, 25 questions to read, 25 to say out loud, 10 quiz questions and 2 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
 check('"Practice this set" starts it at once', /^practice\.html\?set=2&go=1&/.test(hrefs(X.foot(p, p.sets[1])).filter((x) => /^practice/.test(x)).join()), hrefs(X.inside(p, p.sets[1])).join(' '));
 A.mark(tech, 1, 'learned'); p = plan(tech);
 check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You learned it\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
@@ -297,11 +297,14 @@ p = plan(H.lastPlan()); h = H.body(p, 4, { job: '', kind: 'tech', time: '1d' }, 
 check('with a plan: the next step, and the choices are closed', /Next: Cloud support engineer, technical round/.test(h) && /Prepare for another interview/.test(visible(h)) && !/data-field/.test(visible(h)) && count(visible(h), / primary/g) === 1 && controls(h) === 5, controls(h));
 // The cheat sheet of the plan is one tap away, on both pages in the same place: below the card with the main button.
 {
-  const row = (x) => part(visible(x), /<section class="nextup">[\s\S]*?<\/section>(<ul class="rows2">[\s\S]*?<\/ul>)/), sheets = (x) => hrefs(x).filter((y) => /^read\.html/.test(y));
+  const row = (x) => part(visible(x), /<section class="nextup">[\s\S]*?<\/section>(<ul class="rows2">[\s\S]*?<\/ul>)/), sheets = (x) => hrefs(x).filter((y) => /^read\.html(?!.*&v=15)/.test(y)), last = (o) => part(X.body(plan(o), NOW), /<ul class="morning">([\s\S]*?)<\/ul>/);
   const both = (o) => [H.body(plan(o), 0, H.first(), null), X.body(plan(o), NOW)], aws = both(H.lastPlan());
   check('the start page and My plan have a row for the cheat sheet, right below the card', aws.every((x) => sheets(x).length === 1 && sheets(row(x)).length === 1), aws.map((x) => sheets(x).join() + ' / ' + row(x).slice(0, 80)).join(' | '));
   check('... it opens the sheet of this plan', aws.every((x) => /^read\.html\?job=aws-support&kind=tech&time=1d/.test(sheets(x)[0])), aws.map((x) => sheets(x)[0]).join(' '));
   check('... and says what is on it', aws.every((x) => plain(row(x)) === 'Cheat sheet What you need to know: 15 min, 60 min or Full. Read'), plain(row(aws[0])));
+  const sheet = (o) => (/Read the cheat sheet( once more)? ?15 min/.exec(plain(last(o))) || [])[0];
+  check('its short version is on the list for the last morning too', [tech, hour].every((o) => sheet(o) === 'Read the cheat sheet15 min' && hrefs(last(o)).filter((x) => /^read\.html\?.*&v=15$/.test(x)).length === 1), plain(last(hour)));
+  W.StudyPlan.tick(tech, 'sheet', true); check('... as a repeat when set 1 began with it', sheet(tech) === 'Read the cheat sheet once more15 min', sheet(tech)); W.StudyPlan.tick(tech, 'sheet', false);
   check('every plan has it', [job('aws-support', 'recruiter', '1d'), job('procure', 'tech', '1d'), test].every((o) => both(o).every((x) => sheets(x).length === 1)));
 }
 check('it offers the questions to repeat', /Repeat 4 questions/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));

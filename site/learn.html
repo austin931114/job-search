@@ -622,6 +622,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function afterSet(r) {
     var p = A.plan(r.o) || r.plan, own = !A.setDone(r.o, r.set.num), s = own ? r.set : p.next && p.sets[p.next.set - 1], name, n, old, all = {};
     if (!own && (!s || p.roundDone)) return next(p.doneName, 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', A.href.plan(r.o), 'Back to my plan');
+    if (!own && s.sheet) return window.Practice.nextCard(r.o); // it begins with the cheat sheet, and not with a question
     n = s.refs.length; name = own ? '' : 'Set ' + s.num + ': ' + esc(s.title);
     if (p.test) return next(name || 'Quick quiz', (own ? 'On the topics of this set' : 'A quick quiz on its topics') + ', ' + P.manyWords('quiz', 10), P.href('quiz.html', 'subjects=' + uniq(s.refs.map(A.topicOf)).join(',') + '&count=' + (P.many('quiz', 10) >= P.ALL ? 'all' : P.many('quiz', 10)) + '&start=1&set=' + s.num + SP.ctx(r.o), r.o.role), 'Start the quick quiz', undefined, { kind: 'quiz', d: 10 });
     if (!own && p.next.what === 'learn') return next(name, plural(n, 'question') + ', about ' + P.mins(s.minutes), A.href.learn({ set: s.num, plan: r.o }), 'Learn the ' + plural(n, 'question'));

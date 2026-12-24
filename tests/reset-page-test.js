@@ -22,15 +22,16 @@ async function run(browser, U, name, size, out) {
   const check = (t, ok, d) => { if (ok) pass++; else fail++; out.push((ok ? 'ok    ' : 'FAIL  ') + name + ': ' + t + (ok || d == null ? '' : ' (' + d + ')')); };
   p.setDefaultTimeout(10000);
   p.on('pageerror', (e) => { if (!/due to access control checks/.test(e.message)) errors.push(e.message); });
-  const begin = async () => { await p.goto(U + 'practice.html?set=1&go=1&' + PLAN); await p.click('[data-act=open]'); await p.waitForTimeout(450); /* the page ignores a second tap at the same place */ await p.click('[data-rate=got]'); await p.waitForSelector('.track .segs .on, .segs [class*=on]', { state: 'attached' }); };
-  const fresh = async () => { await p.waitForSelector('[data-act=open]'); await p.waitForSelector('.toast.on button'); return !(await p.$$('.track .segs .on')).length; };
+  // Set 1 begins with the cheat sheet: to its end, then the first question.
+  const begin = async () => { await p.goto(U + 'practice.html?set=1&go=1&' + PLAN); await p.waitForSelector('[data-dock] .btn'); while (await p.$('[data-dock] [data-next]')) await p.click('[data-dock] [data-next]'); await p.click('[data-over]'); await p.click('[data-act=open]'); await p.waitForTimeout(450); /* the page ignores a second tap at the same place */ await p.click('[data-rate=got]'); await p.waitForSelector('.track .segs .on, .segs [class*=on]', { state: 'attached' }); };
+  const fresh = async () => { await p.waitForSelector('[data-dock] .btn'); await p.waitForSelector('.toast.on button'); return !(await p.$$('.ptabs .ok')).length; };
   const next = async () => { await p.goto(U + 'plan.html?' + PLAN); await p.waitForSelector('.nextup .primary'); return p.textContent('.nextup .primary'); };
   try {
     await next(); check('nothing to reset at first', !(await p.$('.nextup [data-reset]')));
     await begin(); await p.click('.jump'); await p.click(BUTTON);
     check('the list of questions resets the set', await fresh());
     await p.click('.toast.on button'); await p.waitForSelector('.nextup .primary');
-    check('Undo brings the progress back', /Continue/.test(await p.textContent('.nextup .primary')), await p.textContent('.nextup .primary'));
+    check('Undo brings the progress back', /Continue/.test(await p.textContent('.nextup .primary')) && /Part 2 of 3/.test(await p.textContent('.nextup')), await p.textContent('.nextup'));
     await next(); await p.click('.nextup [data-reset="1"]'); await p.waitForSelector('.nextup [data-reset="1"]', { state: 'detached' });
     check('the card Next resets the set', /Start/.test(await p.textContent('.nextup .primary')));
     await begin(); await p.goto(U + 'practice.html?role=support'); await p.click('.going .face >> nth=0'); await p.click(BUTTON);

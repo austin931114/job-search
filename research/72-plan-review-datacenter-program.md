@@ -2,7 +2,7 @@
 
 Reviewed: commit `32adeb03` (2026-12-24, 16:36). Nothing on the site was changed. Reviewed is the plan as My plan shows it with the standard settings. Numbers in this report were counted by a script or seen in a browser. The scores follow from them by rules that I chose (part 5). Parts 2 and 3 are my opinion, built on these numbers. The reader I had in mind comes from another field and has little time.
 
-**Since then (2026-12-24):** the technician plan has a new order, from 39 interview reports, and data center operations has a plan of its own. [Note 74](74-data-center-operations-plan.md) says how, and tests the new order with the reports of Appendix A. All numbers for the technician below are from before that. Change 1 is built too: part 2 says how, and what it brought.
+**Since then (2026-12-24):** the technician plan has a new order, from 39 interview reports, and data center operations has a plan of its own. [Note 74](74-data-center-operations-plan.md) says how, and tests the new order with the reports of Appendix A. All numbers for the technician below are from before that. Changes 1 and 2 are built too: part 2 says how, and what they brought. And since [note 73](73-plan-review-study-method.md) a plan has fewer sets with more minutes for each question, so the lengths and minutes below are the old ones.
 
 ## 1. Verdict
 
@@ -139,6 +139,21 @@ So the first hour gets better for all four jobs, and no plan got much shorter. T
 - **Measured:** read before set 1, it lifts the technician from 31 to 52% at half time. For the buyer it brings only 2 to 3 points from half time on, because it lacks what buyers are asked (change 7). It explains the words a newcomer needs first, such as hot-swap, DIMM, RAID, BMC and PDU. Today it is a card beside the plan, without a place in the order or in the minutes.
 - **Change:** set 1 begins with a part "Words, 15 min" that opens the sheet, and the list "The morning of the interview" gets a line for it. Files: `site/practice.js` (`startFlow`), `site/ask.js` (`balance`, for the minutes), `site/plan.html` (`morning`, line 357).
 - You made the 15-minute version for the last minutes before an interview. That use stays.
+- **Built on 2026-12-24:** set 1 begins with the part "Cheat sheet", 15 minutes, and the list for the last morning has a line for it. I kept the name Cheat sheet instead of "Words", because the site calls it that everywhere.
+  - **Where:** in technical rounds and online tests from 4 hours on, and in final loops from 1 day on. A recruiter call and a plan for 1 hour don't have it, because they have no 15 minutes to spare.
+  - **How:** one button leads from area to area, and then to the answers of set 1. The page keeps your place. On Practice, "Choose how" leaves the sheet out.
+  - **Time:** note 73 keeps minutes free for the cheat sheet and for checks. The 15 minutes come from there, so no set falls out.
+
+**What it brought.** Less than I had estimated, because the plans have a better order by now. I tested as for change 1: 40 plans for 1 day, each on a third of the new reports that it had not seen. I judged by hand which of the asked questions a line of today's sheet explains:
+
+| Covered after | 50 minutes | 75 minutes | 100 minutes | The whole plan |
+|---|---|---|---|---|
+| Technician | 42 > 39% | 43 > **51%** | 44 > **52%** | 51 > **58%** |
+| Buyer | 50 > 45% | 52 > **55%** | 55 > 56% | 60 > **63%** |
+
+- **It pays off after about 75 minutes.** Before that it costs a few points, because the first questions start 15 minutes later. So a plan for 1 hour is better without it.
+- **Before or after set 1** makes no difference in this test from then on. I put it first, so that you know the words when the questions come.
+- **Don't compare this table with the one of change 1.** Since note 73 a question takes 3.5 minutes instead of 2, and a day has four or five sets. Differences of 3 points or less say little.
 
 ### 3. Give your own stories a place and time in the plan
 

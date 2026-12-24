@@ -191,13 +191,15 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     if (p.count !== all.length || p.minutes !== p.sets.slice(0, p.enough).reduce((n, s) => n + s.minutes, 0)) bad.push(id + ' does not add up');
     // What the time left has room for: all the work, without what else it needs (day in data/plans.js). A set takes its minutes and those of
     // its repeats. The last one counts when half of it fits, and one always does.
-    const D = W.PLANS.day[kind][time], room = D && D.work - D.stories - D.employer - D.ask - D.check, cost = (s) => s.minutes + s.refs.length * D.again, used = D && p.sets.slice(0, p.enough).reduce((n, s) => n + cost(s), 0);
+    const D = W.PLANS.day[kind][time], room = D && D.work - D.stories - D.employer - D.ask - D.check, short = W.PLANS.day[kind][D ? time : '2d'].check >= A.minutes('sheet', 1), cost = (s) => s.minutes - (s.sheet ? A.minutes('sheet', 1) : 0) + s.refs.length * D.again, used = D && p.sets.slice(0, p.enough).reduce((n, s) => n + cost(s), 0);
     if (D && p.enough > 1 && used - cost(p.sets[p.enough - 1]) / 2 > room) bad.push(id + ' takes ' + used + ' of ' + room + ' minutes');
     if (D && p.sets[p.enough] && p.enough < A.list(o).need && used + cost(p.sets[p.enough]) / 2 <= room) bad.push(id + ' has room for one more set');
     // The mix. A recruiter call and a final loop: read, then say. A test has a quiz in every set. In a technical round a set has a quiz or a
     // task and never both, the first set has neither, and there is less quiz than tasks (owner, 2026-12-24).
-    const ways = p.sets.map((s) => s.parts.map((x) => x.how).join()), time2 = (h) => p.sets.slice(0, p.enough).reduce((a, s) => a + s.parts.filter((x) => x.how === h).reduce((b, x) => b + x.minutes, 0), 0);
-    if (p.sets.some((s) => s.minutes !== s.parts.reduce((a, x) => a + x.minutes, 0) || !/^read,(mock|quiz)/.test(s.parts.map((x) => x.how).join()))) bad.push(id + ' has a set without reading or with a wrong time');
+    const ways = p.sets.map((s) => s.parts.map((x) => x.how).filter((x) => x !== 'sheet').join()), time2 = (h) => p.sets.slice(0, p.enough).reduce((a, s) => a + s.parts.filter((x) => x.how === h).reduce((b, x) => b + x.minutes, 0), 0);
+    if (p.sets.some((s) => s.minutes !== s.parts.reduce((a, x) => a + x.minutes, 0) || !/^(sheet,)?read,(mock|quiz)/.test(s.parts.map((x) => x.how).join()))) bad.push(id + ' has a set without reading or with a wrong time');
+    // Set 1 begins with the cheat sheet when the time left has its minutes free (owner, 2026-12-24). They come on top of the sets that fit.
+    if (p.sets.some((s, i) => (s.parts[0].how === 'sheet') !== (!i && short))) bad.push(id + (short ? ' does not begin with the cheat sheet' : ' has no time for the cheat sheet'));
     if (kind === 'test' ? ways.some((x) => /mock/.test(x)) : ways.some((x) => !/mock/.test(x))) bad.push(id + ' has a wrong mock interview');
     if (/recruiter|final/.test(kind) && ways.some((x) => x !== 'read,mock')) bad.push(id + ' has a quiz or a task');
     if (kind === 'test' && ways.some((x) => !/quiz/.test(x))) bad.push(id + ' has a set without a quiz');
@@ -216,7 +218,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   })));
   check('each of the ' + plans + ' plans has sets of at most 5, no question twice, and a time that adds up', !bad.length, some(bad));
   const deep = A.plan({ job: 'aws-support', kind: 'tech', time: '1d', depth: 'deep' }), quick = A.plan({ job: 'aws-support', kind: 'tech', time: '1d' });
-  check('a deep dive takes twice as long to read, so fewer fit', deep.sets[0].minutes === 45 && deep.count < quick.count && deep.sets[0].refs.join() === quick.sets[0].refs.join());
+  check('a deep dive takes twice as long to read, so fewer fit', deep.sets[0].minutes === 60 && deep.count < quick.count && deep.sets[0].refs.join() === quick.sets[0].refs.join());
   check('a plan that names nothing is no plan', A.plan({}) === null && A.plan(null) === null && A.plan({ mix: 'none', time: '1d' }) === null && A.plan({ job: 'none', kind: 'tech', time: '1d' }) === null);
 }
 
@@ -276,7 +278,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a plan says how many of its sets are enough', !enough.length, some(enough));
   check('a plan of 1 hour is one set, and one more for a reader who knows it', !short.length, some(short));
   const day = A.plan({ job: 'aws-support', kind: 'tech', time: '1d' }), two = A.plan({ job: 'aws-support', kind: 'tech', time: '2d' });
-  check('1 day: 5 sets in 3 hours, 2 days: 8 sets in 5 hours. The rest of the time is for repeats, stories, the employer and breaks', day.minutes === 182 && day.enough === 5 && two.minutes === 298 && two.enough === 8, [day.minutes, day.enough, two.minutes, two.enough].join());
+  check('1 day: 5 sets in 3 hours, 2 days: 8 sets in 5 hours. The rest of the time is for repeats, stories, the employer and breaks', day.minutes === 197 && day.enough === 5 && two.minutes === 313 && two.enough === 8, [day.minutes, day.enough, two.minutes, two.enough].join());
   // Every minute of the site comes from here. An answer about yourself takes longer.
   const me = refs.filter(about)[0], mins = [A.minutes('read', 5), A.minutes('read', 5, 'deep'), A.minutes('say', 5), A.minutes('quiz', 5), A.minutes('task', 1), A.minutes('say', [me])].join();
   check('minutes for five questions: read, a deep dive, say, quiz. Then one task, and one answer about yourself', mins === '17.5,35,10,7.5,12,2.8', mins);

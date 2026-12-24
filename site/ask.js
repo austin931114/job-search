@@ -842,9 +842,9 @@
   function size() { return P().many('set', 5); }
   // How many minutes things take for a person who finds most of them new (measured and compared in research/70 to 73). read: say it, look, say
   // it again. A deep dive (deep) has the whole text. say: a question of a mock interview, with a look at its key points. quiz: one question.
-  // task: one task. OWN: an answer about yourself takes longer, because you have to find your example first. These are the only minutes
-  // of the site: every page asks minutes(what, refs or a number, depth).
-  var MIN = { read: 3.5, deep: 7, say: 2, quiz: 1.5, task: 12 }, OWN = 1.4;
+  // task: one task. sheet: the 15 min version of the cheat sheet, once. OWN: an answer about yourself takes longer, because you have to find
+  // your example first. These are the only minutes of the site: every page asks minutes(what, refs or a number, depth).
+  var MIN = { read: 3.5, deep: 7, say: 2, quiz: 1.5, task: 12, sheet: 15 }, OWN = 1.4;
   function minutes(what, refs, depth) {
     var each = MIN[what === 'read' && depth === 'deep' ? 'deep' : what];
     if (typeof refs === 'number' || what === 'quiz' || what === 'task') return each * (refs.length || refs);
@@ -983,6 +983,20 @@
       s.left = s.done ? 0 : l.reduce(function (a, x) { return a + (s.learned && x.how === 'read' ? 0 : x.minutes); }, 0) || s.minutes;
     };
   }
+  // Set 1 begins with the 15 min version of the cheat sheet (owner, 2026-12-24): a line for each topic of the plan, so that the reader has met
+  // its words before the first question. It has the time that day keeps free for it (check, in data/plans.js), so no set falls out for it: a
+  // recruiter call and the last hour have no such time. s.sheet: whether the set has it, or undefined for a set that never has it. The reader
+  // can leave it out (state.practice.setSheet). Its tick stands with those of the plan ('sheet'). It has no time left when it was read, or when
+  // the set is learned: then its words are known.
+  function sheetFirst(s, kind, time, read) {
+    var all = at(window.PLANS.day, kind) || {}, day = all[time] || all['2d'], m = minutes('sheet', 1);
+    if (!s || !day || day.check < m) return;
+    s.sheet = (P().load().practice || {}).setSheet !== false;
+    if (!s.sheet) return;
+    s.parts = [{ how: 'sheet', n: 1, minutes: m, done: read }].concat(s.parts);
+    s.minutes += m;
+    if (!s.learned && !read) s.left += m;
+  }
   // Whether the reports on this round are about writing code or SQL, at least one question in ten. l: the list of the plan.
   function isTyped(l) {
     var all = 0, code = 0;
@@ -1011,6 +1025,7 @@
     });
     enough = total ? sets.length : Math.min(fit, l.need || fit);
     sets.forEach(function (s) { s.later = s.num > enough; });
+    sheetFirst(sets[0], K.id, T.id, !!done.sheet);
     used = sets.slice(0, enough).reduce(function (a, s) { return a + s.minutes; }, 0); // minutes: the sets that are enough
     var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
     return { o: o, name: mix ? mix.name : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test',
@@ -1102,7 +1117,7 @@
       Object.keys(statsNow()).forEach(function (id) { if (pick['quiz:' + id]) keys['quiz:' + id] = 1; });
       Object.keys(itemsNow()).forEach(function (id) { if (pick['scen:' + id]) keys['scen:' + id] = 1; });
     }
-    return { keys: Object.keys(keys), ticks: Object.keys(mine).filter(function (x) { return !s || (/^[lm]:/.test(x) && s.refs.indexOf(moved(x.slice(2))) >= 0); }),
+    return { keys: Object.keys(keys), ticks: Object.keys(mine).filter(function (x) { return !s || (s.sheet && x === 'sheet') || (/^[lm]:/.test(x) && s.refs.indexOf(moved(x.slice(2))) >= 0); }),
       flows: Object.keys(st.flows || {}).filter(function (id) { var f = st.flows[id].set; return f && f.plan === k && (!s || f.key === s.key); }) };
   }
   function started(o, num) { var x = progressOf(o, num); return !!x && !!(x.keys.length || x.ticks.length || x.flows.length); }

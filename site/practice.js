@@ -45,12 +45,12 @@
     if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say ' + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
     if (p.roundDone) return { set: 0, what: 'plan', title: p.doneName, line: 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
     s = p.sets[p.next.set - 1]; n = goingOn(o, s);
-    var ways = waysLeft(s), head = { set: s.num, what: ways[0] === 'read' ? 'learn' : ways[0], title: 'Set ' + s.num + ': ' + s.title };
+    var ways = waysLeft(s), first = ways.filter(function (h) { return h !== 'sheet'; })[0], head = { set: s.num, what: first === 'read' ? 'learn' : first || 'sheet', title: 'Set ' + s.num + ': ' + s.title };
     head.href = setHref(o, s.num, true); head.label = n ? 'Continue' : 'Start';
     if (n) head.segs = progress(n.f).segs;
     head.line = n ? progress(n.f).line
-      : s.learned && ways[0] !== 'read' ? 'You learned it. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
-      : many(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
+      : s.learned && first !== 'read' ? 'You learned it. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
+      : many(s.refs.length, 'question') + ', about ' + P.mins(s.left || s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
     return head;
   }
 
@@ -61,13 +61,20 @@
   function setHref(o, num, go) { return P.href('practice.html', 'set=' + num + (go ? '&go=1' : '') + SP.ctx(o), roleOf(o)); }
   function setWays(s) { return s.parts.map(function (x) { return x.how; }); }
   function partOf(s, how) { return s.parts.filter(function (x) { return x.how === how; })[0] || null; }
-  // Without reading, when the set is learned and there is another way.
-  function waysLeft(s) { var l = setWays(s); return s.learned && l.length > 1 ? l.filter(function (h) { return h !== 'read'; }) : l; }
-  // "read the answers, then a mock interview, a quick quiz and a task"
-  function waysText(s, l) {
-    var w = l.map(function (h) { var n = (partOf(s, h) || {}).n; return { read: 'read the answers', mock: 'a mock interview', quiz: 'a quick quiz', tasks: n === 1 ? 'a task' : n + ' tasks' }[h]; }), first = l[0] === 'read' && w.length > 1 ? w.shift() + ', then ' : '';
-    return first + (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' : '') + w[w.length - 1];
+  // Without the cheat sheet when it was read, and without any reading when the set is learned and there is another way.
+  function waysLeft(s) {
+    var l = setWays(s).filter(function (h) { return h !== 'sheet' || !(s.learned || partOf(s, h).done); });
+    return s.learned && l.length > 1 ? l.filter(function (h) { return h !== 'read'; }) : l;
   }
+  // "read the cheat sheet and the answers, then a mock interview, a quick quiz and a task"
+  function waysText(s, l) {
+    var READ = { sheet: 'the cheat sheet', read: 'the answers' }, first = l.filter(function (h) { return READ[h]; }).map(function (h) { return READ[h]; }).join(' and ');
+    var w = l.filter(function (h) { return !READ[h]; }).map(function (h) { var n = (partOf(s, h) || {}).n; return { mock: 'a mock interview', quiz: 'a quick quiz', tasks: n === 1 ? 'a task' : n + ' tasks' }[h]; });
+    return (first ? 'read ' + first + (w.length ? ', then ' : '') : '') + (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' : '') + (w.length ? w[w.length - 1] : '');
+  }
+  // The version of the cheat sheet that a plan begins with, and that is made for the last minutes before the interview.
+  function sheetHref(o) { return A().href.sheet(o) + '&v=15'; }
+  function isSheet(step) { return /^read\.html/.test(step.href); }
   // The practice of this set that was begun and not finished: { step, at, of }.
   function goingOn(o, s) {
     var l = P.load().flows || {}, k = SP.key(o), id = Object.keys(l).filter(function (x) { return l[x].set && l[x].set.plan === k && l[x].set.key === s.key; }).sort(function (a, b) { return used(l[b]) - used(l[a]); })[0], f = id && l[id];
@@ -84,8 +91,8 @@
   // Several ways in one practice, one after another: state.flows[id] = { t, steps: [{ name, line, label, href }] },
   // the last 20 of them, because two devices can be in different ones. Each address says which
   // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address. set: { o, plan, num, key } when it is a set of a plan.
-  // What was begun: a part is done, or a question is answered.
-  function begun(f) { return f.steps.some(function (x, k) { return partDone(f, k) || ((f.got || {})[k] || [0])[0] > 0; }); }
+  // What was begun: a part is done, a question is answered, or the cheat sheet is open at a later area.
+  function begun(f) { return f.steps.some(function (x, k) { return partDone(f, k) || ((f.got || {})[k] || [0])[0] > 0 || (isSheet(x) && !!(f.keep || {})[k]); }); }
   // The part to go on with: the one that was open last, or else the first that is not done. -1: all are done.
   function partNow(f) { return f.steps[f.last] && !partDone(f, f.last) ? f.last : openPart(f, -1); }
   // name: what it is about, for the list of what is going on.
@@ -170,11 +177,13 @@
   var LETTER = { g: 'on', a: 'again', d: 'done', '-': '' };
   // How far a practice is, for every place that shows it: the cards, the card "Next", the list of sets, and the tabs and the menu inside
   // (steps.js). parts: [{ done, states }], one state for each question as the numbers inside show it, n of them answered, of all.
-  // A part to read has the state of its questions now, wherever they were answered. The others are as their page left them (f.got).
+  // A part to read has the state of its questions now, wherever they were answered. The others are as their page left them (f.got). The cheat
+  // sheet has no questions, so it has no state.
   function progress(f) {
     var all = [], parts = f.steps.map(function (s, k) {
       var done = partDone(f, k), g = (f.got || {})[k], l = /^learn/.test(s.href) ? itemsOf(f, k).filter(function (y) { return y.ref; }) : [], m, states;
-      if (l.length) states = l.map(function (y) { return { got: 'on', again: 'again' }[A().state(y.ref)] || ''; });
+      if (isSheet(s)) states = [];
+      else if (l.length) states = l.map(function (y) { return { got: 'on', again: 'again' }[A().state(y.ref)] || ''; });
       else if (g) states = g[2] ? g[2].split('').map(function (c) { return LETTER[c]; }) : Array.apply(null, Array(g[1])).map(function (y, q) { return q < g[0] ? 'done' : ''; });
       else { m = /(\d+) [a-z ]*(?:question|task)/i.exec(s.line || ''); states = Array.apply(null, Array(m ? Number(m[1]) : 1)).map(function () { return done ? 'done' : ''; }); }
       all = all.concat(states);
@@ -182,7 +191,7 @@
     }), i = partNow(f), step = f.steps[i], n = all.filter(Boolean).length;
     return { parts: parts, n: n, of: all.length, count: n + ' of ' + all.length + ' answered',
       line: (parts.length > 1 && step ? 'Part ' + (i + 1) + ' of ' + parts.length + ': ' + step.name.charAt(0).toLowerCase() + step.name.slice(1) + '. ' : '') + n + ' of ' + all.length + ' answered.',
-      segs: parts.length < 2 || all.length > 40 ? lineOf(all) : '<span class="bars" aria-hidden="true">' + parts.map(function (p) { return lineOf(p.states).replace('class="segs"', 'class="segs" style="flex-grow:' + p.states.length + '"'); }).join('') + '</span>' };
+      segs: parts.length < 2 || all.length > 40 ? lineOf(all) : '<span class="bars" aria-hidden="true">' + parts.filter(function (p) { return p.states.length; }).map(function (p) { return lineOf(p.states).replace('class="segs"', 'class="segs" style="flex-grow:' + p.states.length + '"'); }).join('') + '</span>' };
   }
   function flowRow(x) {
     var f = x.f, step = f.steps[partNow(f)], several = f.steps.length > 1, t = f.set ? [] : topicsIn(f), y = progress(f);
@@ -336,7 +345,7 @@
     });
   }
   // Starting a set again, from inside it (owner, 2026-12-24: the button on the plan alone was hard to find): in the list of its questions
-  // (steps.js), on its last screen and in the details of its card. It is done at once, the set opens at its first question, and that page offers Undo (offerUndo).
+  // (steps.js), on its last screen and in the details of its card. It is done at once, the set opens at its first part, and that page offers Undo (offerUndo).
   function resetButton(f, id) { return f && f.set ? '<button type="button" class="btn" data-again-set="' + P.esc(id) + '">Reset this set</button>' : ''; }
   function resetSet(o, num) {
     var undo = A().reset(o, num);
@@ -367,17 +376,10 @@
     return h && x && x.f.set ? h + '<p class="startover">' + resetButton(x.f, x.id) + '</p>' : h;
   }
   function flowNext(early) {
-    var x = flowNow(), f = x && x.f, i = x && x.i, k, n, s, set;
+    var x = flowNow(), f, i = x && x.i, k, n;
     if (!x) return '';
-    if (!early && !partDone(f, i)) {
-      P.update(function (st) {
-        var y = st.flows[x.id], d = {};
-        y.steps.forEach(function (z, j) { if (partDone(y, j)) d[j] = true; });
-        d[i] = true; y.done = d;
-      });
-      f = flowNow().f; set = f.set; s = set && openPart(f, i) < 0 && A().plan(set.o); s = s && s.sets[set.num - 1];
-      if (s && s.key === set.key) A().mark(set.o, set.num, 'mocked');
-    }
+    if (!early) partOver(x);
+    f = flowNow().f;
     if (f.steps.length === 1 && !f.set) return ''; // one part alone: the page has its own card
     k = openPart(f, i); if (k === i) k = -1;
     n = f.steps[k];
@@ -385,6 +387,26 @@
     if (f.set && (early || openPart(f, i) < 0)) { n = next(f.set.o); if (n) return card((early ? '' : 'Set ' + f.set.num + ' is done. ') + 'Next in my plan', n.title, n.line, n.href, n.label, n.count); }
     return card('All ' + f.steps.length + ' parts are done', 'See how it went', 'Each part is in your history, with your answers.', P.href('review.html', 'tab=history'), 'Open my history');
   }
+  // Notes that this part is done, and with the last one the set.
+  function partOver(x) {
+    var f = x.f, i = x.i, set = f.set, s;
+    if (partDone(f, i)) return;
+    P.update(function (st) {
+      var y = st.flows[x.id], d = {};
+      y.steps.forEach(function (z, j) { if (partDone(y, j)) d[j] = true; });
+      d[i] = true; y.done = d;
+    });
+    if (set && isSheet(f.steps[i])) SP.tick(set.o, 'sheet', true);
+    f = flowNow().f; s = set && openPart(f, i) < 0 && A().plan(set.o); s = s && s.sets[set.num - 1];
+    if (s && s.key === set.key) A().mark(set.o, set.num, 'mocked');
+  }
+  // The cheat sheet has no last screen, so its button leads on: { href, label } of the next open part, or of the plan when there is none.
+  // over() notes the part as done and gives the address.
+  function ahead() {
+    var x = flowNow(), k = openPart(x.f, x.i), s = k === x.i ? null : x.f.steps[k];
+    return s ? { href: s.href, label: 'Next: ' + s.name } : { href: x.f.set ? A().href.plan(x.f.set.o) : P.href('practice.html'), label: x.f.set ? 'Back to my plan' : 'Back to Practice' };
+  }
+  function over() { var to = ahead().href; partOver(flowNow()); return to; }
   function nextCard(o) { var n = next(o); return n ? card('Next in my plan', n.title, n.line, n.href, n.label, n.count) : ''; }
 
   // ------------------------------------------------------------ what a mock interview asks
@@ -691,17 +713,17 @@
 
   // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
-    '.pick.hits{margin:0 0 .7rem}.pick.hits:empty,.none:empty{display:none}.by{margin:0 0 .7rem}.sheet [data-area]+[data-area]{margin-top:1.1rem}.sheet [data-area] h3 small{font-weight:400;color:var(--muted)}.pick .linkish{border:0;background:none;color:var(--link,var(--accent));padding:.5rem .4rem}' +
+    '.pick.hits{margin:0 0 .7rem}.pick.hits:empty,.none:empty{display:none}p.by{margin:0 0 .7rem}.sheet [data-area]+[data-area]{margin-top:1.1rem}.sheet [data-area] h3 small{font-weight:400;color:var(--muted)}.pick .linkish{border:0;background:none;color:var(--link,var(--accent));padding:.5rem .4rem}' +
     '.pick button:disabled{opacity:.5}.pick button[hidden]{display:none}.nextup h2+.btn{margin-top:.6rem}.rows2 .m.read{color:var(--link,var(--accent));font-weight:600}' +
-    '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li{margin:0;max-width:none}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}' +
-    '@media(max-width:40rem){.two{grid-template-columns:1fr}.two li+li{border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:0}}' +
+    '.rows2.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.rows2.two li{margin:0;max-width:none}.rows2.two li+li{border-top:0}.rows2.two li:nth-child(n+3){border-top:1px solid var(--hair)}.rows2.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}' +
+    '@media(max-width:40rem){.rows2.two{grid-template-columns:1fr}.rows2.two li+li{border-top:1px solid var(--hair)}.rows2.two li:nth-child(odd){border-right:0}}' +
     '.results{list-style:none;margin:0;padding:0}.results li{display:flex;align-items:center;gap:1rem;max-width:none;margin:0;padding:.55rem 0}.results li+li{border-top:1px solid var(--hair)}' +
     '.results .t{flex:1;min-width:0;line-height:1.35}.results b{display:block;font-weight:600}.results small{color:var(--muted);font-size:.88rem}.results .m{white-space:nowrap;font-weight:600}';
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
   window.Practice = {
-    plan: plan, setOf: setOf, resetButton: resetButton, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, resetButton: resetButton, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, sheetHref: sheetHref, ahead: ahead, over: over, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, setKinds: setKinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

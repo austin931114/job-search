@@ -17,6 +17,8 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
 .ways4 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .ways4 button { display: block; min-height: 76px; padding: 0.75rem 1rem; border: 1px solid var(--hair-strong); border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
 .ways4 button:active { transform: scale(0.98); }
+.ways4 [data-how="sheet"] { grid-column: 1 / -1; }
+.ways4 button[hidden] { display: none; }
 .ways4 b { display: block; font-weight: 600; }
 .ways4 small { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
 .ways4 button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -60,7 +62,8 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
 (function () {
   'use strict';
   var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, M = window.StudyMap, esc = P.esc, main = document.getElementById('main');
-  var HOW = [['read', 'Read the answers', 'See each question with its answer. Start here when a topic is new.'], ['mock', 'Mock interview', P.served() ? 'Real questions. Speak or type, and the site checks your answer.' : 'Real questions. Answer out loud, then rate yourself.'],
+  // The cheat sheet is a part of the first set of a plan only (set.sheet).
+  var HOW = [['sheet', 'Cheat sheet', 'One line for each topic of your plan. Read it once, so that you know the words.'], ['read', 'Read the answers', 'See each question with its answer. Start here when a topic is new.'], ['mock', 'Mock interview', P.served() ? 'Real questions. Speak or type, and the site checks your answer.' : 'Real questions. Answer out loud, then rate yourself.'],
     ['quiz', 'Quick quiz', 'Multiple choice. Checks if you know the facts.'], ['tasks', 'Tasks', 'Solve a real problem: find a fault, write SQL, answer a customer.']];
   var FIRST = { read: 5, mock: 5, quiz: 10, tasks: 5 }, KEY = { read: 'read', mock: 'mock', quiz: 'quiz', tasks: 'task' };
   // The way back from a session can show the page as it was: load it again, with the new results.
@@ -80,7 +83,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     if (!st.hows.length) st.hows = [test ? 'quiz' : 'mock'];
 
     main.innerHTML = '<h1>Practice</h1><div id="going"></div><section id="what"><h2>What do you want to practice?</h2><div class="pick" role="group" aria-label="What to practice">' + FROM.map(function (f) { return '<button type="button" data-from="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>' + (set ? '<p class="hint" id="setName"></p>' : '') + '<div id="picker" hidden></div></section>' +
-      '<section id="how"><h2>How? <small>Choose one or more</small></h2><div class="ways4" role="group" aria-label="How to practice">' + HOW.map(function (h) { return '<button type="button" data-how="' + h[0] + '"><i aria-hidden="true"></i><b>' + h[1] + '</b><small>' + h[2] + '</small></button>'; }).join('') + '</div><div id="kind"></div></section>' +
+      '<section id="how"><h2>How? <small>Choose one or more</small></h2><div class="ways4" role="group" aria-label="How to practice">' + HOW.filter(function (h) { return h[0] !== 'sheet' || (set && set.sheet !== undefined); }).map(function (h) { return '<button type="button" data-how="' + h[0] + '"><i aria-hidden="true"></i><b>' + h[1] + '</b><small>' + h[2] + '</small></button>'; }).join('') + '</div><div id="kind"></div></section>' +
       '<section id="count"><h2>How many?</h2><div id="many"></div><p class="hint" id="there" role="status"></p><div class="end"><button type="button" class="btn primary big" id="start"></button><button type="button" class="linkish" id="listen">Listen instead, without hands</button></div></section>' +
       '<p class="also"><a href="' + esc(P.href('topics.html')) + '">Look through all topics</a><a href="' + esc(P.href('review.html', 'tab=history')) + '">My history</a></p>';
     function $(id) { return document.getElementById(id); }
@@ -109,6 +112,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     }
     // How many there are, or 0 for an unknown number (the quick quiz for the whole job).
     function size(how) {
+      if (how === 'sheet') return 1;
       if (how === 'tasks') return Math.max.apply(null, [0].concat(kindsNow().map(function (k) { return k.n; })));
       if (how !== 'quiz') return pool().length;
       return st.from === 'missed' ? missedQuiz.length : st.from === 'job' ? 0 : X.uniq(flat((st.from === 'set' ? topicsNow() : st.from === 'plan' ? planTopics() : st.topics).map(function (t) { return split(t, 'q'); }))).length;
@@ -117,20 +121,22 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     function planTopics() { var p = A.plan(plan), at = p.next ? p.next.set : 0; return X.uniq(flat(p.sets.filter(function (s) { return s.learned || s.num === at; }).map(function (s) { return s.refs; })).map(A.topicOf)); }
 
     // ------------------------------------------------------------ the page
-    // own: the reader changed the ways of a set. Until then the plan mixes them.
-    function save(own) { P.update(function (s) { 
+    // own: the reader changed the ways of a set. Until then the plan mixes them. The cheat sheet is kept apart (setSheet), because only the
+    // first set has it.
+    function save(own) { P.update(function (s) {
       var y = s.practice = s.practice || {};
       y.kinds = st.kinds; y.topics = st.topics;
-      if (own) { y.setOwn = st.hows; y.setKinds = st.setKinds; }
+      if (own) { y.setOwn = ways(); y.setKinds = st.setKinds; }
       if (st.from !== 'set') { y.from = st.from; y.hows = st.hows; }
       delete y.how; delete y.kind;
     }); }
+    function ways() { return st.hows.filter(function (h) { return h !== 'sheet'; }); }
     function draw() {
       [].forEach.call(main.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
-      [].forEach.call(main.querySelectorAll('[data-how]'), function (b) { b.setAttribute('aria-pressed', String(st.hows.indexOf(b.getAttribute('data-how')) >= 0)); });
+      [].forEach.call(main.querySelectorAll('[data-how]'), function (b) { b.setAttribute('aria-pressed', String(st.hows.indexOf(b.getAttribute('data-how')) >= 0)); b.hidden = b.getAttribute('data-how') === 'sheet' && st.from !== 'set'; });
       $('picker').hidden = st.from !== 'topics';
       if (set) {
-        var mine = P.load(), my = (mine.practice || {}).setOwn || (mine.many || {}).setquiz || (mine.many || {}).settask;
+        var mine = P.load(), my = (mine.practice || {}).setOwn || set.sheet === false || (mine.many || {}).setquiz || (mine.many || {}).settask;
         $('setName').hidden = st.from !== 'set';
         $('setName').innerHTML = esc(set.title) + '. ' + (my ? 'You chose the mix for all sets. <button type="button" class="linkish" id="auto">Let the plan choose</button>' : 'The plan mixed this for you. What you change counts for all sets.');
       }
@@ -139,7 +145,8 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     }
     function nameOf(how) { return HOW.filter(function (h) { return h[0] === how; })[0][1]; }
     // The questions of a set are read and said all together. How many a set has is chosen in the plan.
-    function whole(how) { return st.from === 'set' && (how === 'read' || how === 'mock'); }
+    function whole(how) { return how === 'sheet' || (st.from === 'set' && (how === 'read' || how === 'mock')); }
+    var SHORT = 'One line for each topic, ' + P.mins(A.minutes('sheet', 1));
     function words(how, n) { return whole(how) ? X.many(n, 'question') : P.manyWords(key(how), first(how), { max: n || undefined, one: oneOf(how) }); }
     function oneOf(how) { return how === 'tasks' ? 'task' : 'question'; }
     // The kinds of tasks, the number of each way, and the button.
@@ -152,6 +159,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       function each(w) { return w.how === 'tasks' && on.length > 1; }
       $('many').innerHTML = none || (!several && whole(w.how)) ? '' : !several ? P.manyField(key(w.how), first(w.how), w.o) : '<ol class="parts">' + ways.map(function (w) {
         if (w.none) return '<li><b>' + nameOf(w.how) + '</b><small>' + (st.from === 'missed' ? 'Nothing missed here' : 'None on these topics') + '</small></li>';
+        if (w.how === 'sheet') return '<li><b>' + nameOf(w.how) + '</b><small>' + SHORT + '</small></li>';
         if (whole(w.how)) return '<li><b>' + nameOf(w.how) + '</b><small>The whole set, ' + X.many(w.n, 'question') + '</small></li>';
         return '<li>' + P.manyField(key(w.how), first(w.how), { max: w.n || undefined, one: w.o.one, small: true, label: nameOf(w.how) }) + (w.n ? '<small>' + total(w) + ' to choose from' + (each(w) ? '. The number is for each kind.' : '') + '</small>' : '') + '</li>';
       }).join('') + '</ol>';
@@ -180,6 +188,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       var steps = [];
       st.hows.forEach(function (how) {
         var n = size(how);
+        if (how === 'sheet') { steps.push({ name: nameOf(how), line: SHORT + '.', label: 'Read it', href: X.sheetHref(plan) }); return; }
         if (!n && !(how === 'quiz' && st.from === 'job')) return;
         (how === 'tasks' ? kindsNow() : [null]).forEach(function (k) {
           var line = words(how, k ? k.n : n);
@@ -195,15 +204,16 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       if (!b) return;
       if (b.hasAttribute('data-from')) {
         if (st.from !== 'set') free = st.hows;
-        st.from = b.getAttribute('data-from'); st.hows = st.from === 'set' ? X.setWays(set) : free.length ? free : [test ? 'quiz' : 'mock']; save(); draw(); if (st.from === 'topics' && !st.topics.length) $('picker').scrollIntoView({ block: 'nearest' }); }
+        st.from = b.getAttribute('data-from'); if (st.from === 'set') set = A.plan(plan).sets[num - 1]; st.hows = st.from === 'set' ? X.setWays(set) : free.length ? free : [test ? 'quiz' : 'mock']; save(); draw(); if (st.from === 'topics' && !st.topics.length) $('picker').scrollIntoView({ block: 'nearest' }); }
       else if (b.hasAttribute('data-how')) {
-        // One way always stays chosen. They run in the order of the page.
+        // One way always stays chosen, beside the cheat sheet. They run in the order of the page.
         var h = b.getAttribute('data-how'), on = st.hows.indexOf(h) >= 0;
-        if (on && st.hows.length === 1) return;
+        if (on && h !== 'sheet' && ways().length === 1) return;
         st.hows = HOW.map(function (y) { return y[0]; }).filter(function (y) { return y === h ? !on : st.hows.indexOf(y) >= 0; });
-        save(st.from === 'set'); draw();
+        if (h === 'sheet') { set.sheet = !on; P.update(function (s) { s.practice = s.practice || {}; if (on) s.practice.setSheet = false; else delete s.practice.setSheet; }); }
+        save(st.from === 'set' && h !== 'sheet'); draw();
       } else if (b.id === 'auto') {
-        P.update(function (s) { ['setOwn', 'setKinds'].forEach(function (k) { delete (s.practice || {})[k]; }); ['setquiz', 'settask'].forEach(function (k) { delete (s.many || {})[k]; }); });
+        P.update(function (s) { ['setOwn', 'setKinds', 'setSheet'].forEach(function (k) { delete (s.practice || {})[k]; }); ['setquiz', 'settask'].forEach(function (k) { delete (s.many || {})[k]; }); });
         set = A.plan(plan).sets[num - 1]; st.setKinds = []; st.hows = X.setWays(set); draw(); document.querySelector('[data-from="set"]').focus({ preventScroll: true });
       } else if (b.hasAttribute('data-kind')) {
         var k = b.getAttribute('data-kind'), now = kindsNow().map(kindId);

@@ -1,6 +1,7 @@
 // Where am I, on every page that asks something: "Question 2 of 5", which opens a list of all questions, and a row of numbers, to jump to
 // any of them. In a practice with several parts (Practice.startFlow) the parts are tabs above the
-// numbers, so the reader sees the whole set. Used by learn.html, mock.html, listen.js, quiz.html, case.html and scenarios.html.
+// numbers, so the reader sees the whole set. Used by learn.html, mock.html, listen.js, quiz.html, case.html and scenarios.html. The cheat
+// sheet of a set (read.js) has the parts too, and no questions.
 //   Steps.html(where)      the control for the .stepline of a page: where is the text, such as "Question 2 of 5"
 //   Steps.segs(states)     the line under it. states: '', 'on' (got it), 'again' (not yet), 'done' (no result yet), 'now'
 //   Steps.use({ at, items, go, one })   after each screen. items: [{ text (HTML), state, note, had, extra, topic (its name) }], go(i) shows an item. Steps.use(null) on
