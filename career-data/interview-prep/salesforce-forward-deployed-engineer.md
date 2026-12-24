@@ -130,6 +130,9 @@ Missing from the site:
 3. Explore your interview roadmap (software engineer interviews, page footer 2026), Trailhead by Salesforce, accessed 2026-12-23, https://trailhead.salesforce.com/content/learn/modules/strategies-for-successful-software-engineer-interviews-26/explore-your-interview-roadmap (employer page)
 4. Ace your sales interview (page footer 2026), Trailhead by Salesforce, accessed 2026-12-23, https://trailhead.salesforce.com/content/learn/modules/strategies-for-a-successful-sales-team-interview/ace-your-sales-interview (employer page)
 5. Our values, Salesforce, accessed 2026-12-23, https://www.salesforce.com/company/our-values/ (employer page)
+
+Number 6 is not used.
+
 7. Today's Hottest Role: Forward Deployed Engineer, Salesforce blog, 2025-11-19, https://www.salesforce.com/blog/forward-deployed-engineer/ (employer page)
 8. From Code to Career, Salesforce blog, 2025-11-14, https://www.salesforce.com/blog/from-code-to-career-fde-career-growth/ (employer page)
 9. FDEs back to build Agentforce, Salesforce blog, 2025-11-15, https://www.salesforce.com/blog/fdes-back-to-build-agentforce/ (employer page)
@@ -144,7 +147,13 @@ Missing from the site:
 18. Salesforce AI Engineer, United States, Taro, 2026-08-25, not re-read on 2026-12-23 (HTTP 429), https://www.jointaro.com/interviews/companies/salesforce/experiences/ai-engineer-united-states-august-25-2026-no-offer-neutral-35bebce3/ (candidate report, nearby role)
 19. Salesforce Technical Architect interview questions, Glassdoor, 2025 reports read as search summaries 2026-12-23, https://www.glassdoor.com.au/Interview/Salesforce-Technical-Architect-Interview-Questions-EI_IE11159.0,10_KO11,30.htm (candidate report, nearby role)
 20. Salesforce Technical Consultant interview questions, Glassdoor, 2025 reports read as search summaries 2026-12-23, https://www.glassdoor.com/Interview/Salesforce-Technical-Consultant-Interview-Questions-EI_IE11159.0,10_KO11,31.htm (candidate report, nearby role)
+
+Number 21 is not used.
+
 22. Salesforce forward deployed engineer interview questions, Scaler, 2026-10-28 (it labels its own sample questions "author inference"), https://www.scaler.com/topics/salesforce-forward-deployed-engineer-interview-questions/ (other: prep site)
+
+Number 23 is not used.
+
 24. Build and optimize agents with new Agentforce 360 features, Salesforce Developers blog, 2025-10, read as a search summary 2026-12-23, https://developer.salesforce.com/blogs/2025/10/build-and-optimize-agents-with-new-agentforce-360-features (employer page)
 25. Salesforce Data 360 and agentic AI at Dreamforce, SiliconANGLE, 2025-10-16, read as a search summary 2026-12-23, https://siliconangle.com/2025-10-16/salesforce-data-360-agentic-ai-dreamforce/ (news)
 26. Salesforce CEO confirms 4,000 layoffs, NBC News, 2025-09-02, read 2026-12-23, https://www.nbcnews.com/business/business-news/salesforce-ceo-confirms-4000-layoffs-need-less-heads-ai-rcna228703 (news)

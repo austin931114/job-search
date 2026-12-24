@@ -141,6 +141,9 @@ Missing from the site:
 13. Glassdoor, Telnyx Python Developer interview questions, https://www.glassdoor.ca/Interview/Telnyx-Python-Developer-Interview-Questions-EI_IE841349.0,6_KO7,23.htm, undated, read as a search summary 2026-12-23. candidate report
 14. Glassdoor, Telnyx Backend API Engineer interview questions, https://www.glassdoor.com/Interview/Telnyx-Backend-API-Engineer-Interview-Questions-EI_IE841349.0,6_KO7,27.htm, undated, read as a search summary 2026-12-23. candidate reports
 15. Glassdoor, Telnyx interview review, https://www.glassdoor.ca/Interview/Telnyx-Interview-E841349-RVW83733421.htm, 2024-01, read as a search summary 2026-12-23. candidate report
+
+Number 16 is not used.
+
 17. Wellfound, Telnyx company profile, https://wellfound.com/company/telnyx, read 2026-12-23. other (third-party profile)
 18. Built In Chicago, Telnyx company profile, https://builtinchicago.org/company/telnyx, read 2026-12-23. other (third-party profile)
 19. TechTarget, David Casem contributor page, https://www.techtarget.com/contributor/David-Casem, read 2026-12-23. other

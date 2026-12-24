@@ -15,11 +15,9 @@
 **The contract behind this job (More important):**
 - The posting says that "certain roles may also require U.S. citizenship" and the ability to obtain a federal background investigation or a clearance. It does not say which roles (as of 2026-12-23; [1]).
 - The work is most likely on CMS's Common Working File (CWF), the Medicare Part A and B claims check system: Oddball holds the CWF task orders, and a COBOL and CWF business rules expert role is open on the same team. The posting names no contract, and three other postings for this team speak of working with "the prime", meaning the prime contractor, as a separate party, so this work may sit under another firm's prime contract (as of 2026-12-23; [1] [2] [7] [8]).
-- Ask at the first call which contract this role is on.
 
 ## The 15-minute version (More important)
 
-- Ask the recruiter which contract this role is on (see the block above).
 - The work: build REST APIs and data integrations that map and load CMS data files, write tested code, build pipelines on AWS, and troubleshoot data and interoperability issues during testing, to help replace legacy Medicare claims processing (as of 2026-12-23; [1]).
 - Expect four steps within a few weeks (as of 2026-12-23; [3]). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown; [5]) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06; [16]) [candidate reports only, 2 of 4].
 - Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].

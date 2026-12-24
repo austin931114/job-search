@@ -140,6 +140,9 @@ Missing from the site:
 9. Quest Analytics release on the appointment of a new Chief Product Officer, distributed by PR Newswire, 2026-05-12, read 2026-12-23; the link is left out because its address contains the officer's name. news (employer release)
 10. Vestar Capital Partners, "Vestar completes the sale of Quest Analytics", https://www.vestarcapital.com/vestar-completes-the-sale-of-quest-analytics/, 2025-11-10, read 2026-12-23. news
 11. Retail Banker International, "UFS purchases Quest Analytics" (a different company), https://www.retailbankerinternational.com/news/ufs-purchases-quest-analytics/, 2025-06, read 2026-12-23. news
+
+Number 12 is not used.
+
 13. CMS, "Medicare Advantage and Section 1876 Cost Plan Network Adequacy Guidance", https://CMS.gov/files/document/medicare-advantage-and-section-1876-cost-plan-network-adequacy-guidance12-12-2023.pdf, 2023-12-12, read 2026-12-23 (older source; for the current specialty list see [22]). other (agency guidance)
 14. Medicaid.gov, managed care rule applicability date chart, https://medicaid.gov/medicaid/managed-care/downloads/applicability-date-chart-mc.pdf, 2024, read 2026-12-23. other (agency)
 15. Georgetown University Center for Children and Families, "A closer look at the access provisions in final Medicaid managed care rule", https://ccf.georgetown.edu/2024/05/15/a-closer-look-at-the-access-provisions-in-final-medicaid-managed-care-rule/, 2024-05-15, read 2026-12-23. other
