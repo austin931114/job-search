@@ -1,6 +1,6 @@
 # 52. Industry topics the employer cards found missing (2026-12-23)
 
-The employer interview cards of 2026-12-23 (`career-data/interview-prep/`, one per application, with three indexes) each end with a list "Missing from the site". This note records the industry topics from those lists that were added to the practice site: 35 study sections, 76 quiz questions and 203 term cards. It says where they went, which card items they cover, what was left out, and what other texts should change.
+The employer interview cards of 2026-12-23 (`career-data/interview-prep/`, one per application, with three indexes) each end with a list "Missing from the site". This note records the industry topics from those lists that were added to the practice site: 36 study sections, 82 quiz questions and 211 term cards. It says where they went, which card items they cover, what was left out, and what other texts should change.
 
 ## Files
 
@@ -186,7 +186,7 @@ Not confirmed:
 | Retail | ECRS | Supplier EDI for item data; UPC, PLU, packs, units and price batches | CATAPULT's own price batch screens are not public; the steps follow Oracle's documented states |
 | Retail | BaubleBar | Sell-through, NetSuite and Klaviyo next to Shopify orders | Fivetran is now on the site under `gdb-ipaas` |
 | Ecommerce | Shopify | Admin API, apps, checkout, Functions, webhooks, Markets; agentic commerce | How partners are paid is covered; how partners and apps get listed is not |
-| Ecommerce | Productsup | Merchant Center rules, marketplace listings; PIM, ERP and EDI; AI channels | **XSLT and XPath are still missing, and no session's notes list them.** They are the core task in the posting |
+| Ecommerce | Productsup | Merchant Center rules, marketplace listings; PIM, ERP and EDI; AI channels | XSLT and XPath, the core task in the posting, were added on 2026-12-23: see the part "XSLT and XPath for product feeds" in this note |
 | Tax | Sovos | UBL, CII, Factur-X, Peppol, clearance, e-reporting, France 2026, ViDA | Building an MCP server is now on the site under `ginf-mcp` |
 | Tax | Shopify | Merchant of record, duties, DDP and DAP, Managed Markets; nexus, filing, fiscalization | |
 | Crypto | Coinbase Custody | Qualified custodians, hot and cold wallets, approvals, staking; Vault and Prime Custody; migrations, disablements, delistings | SOC 1 has two short parts and the site's own card `soc-1-report` |

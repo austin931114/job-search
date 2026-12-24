@@ -439,5 +439,8 @@ window.DATA_FILES = {
   ],
   "workstyles": [
     "data/workstyles.js"
+  ],
+  "asked": [
+    "data/asked.js"
   ]
 };
