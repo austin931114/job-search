@@ -139,6 +139,8 @@
       ],
       q: "\"How did you arrive at your range?\"",
       a: "I looked at two things. First, the federal wage data for the Washington metro area: for [the closest occupation], the middle of the market runs from about [the 25th percentile] to [the median]. Second, the ranges that similar employers post here, such as [one employer and its range]. With about [years] years of experience in [the skills this role needs], I'd place myself around [your point in the band]. That's why I said [your range]. I also know the level matters more than the title, so if this role is set at a different level than I assumed, I'm glad to hear how you see it, and to adjust.",
+      short: "I looked at two things. First, the federal wage data for the Washington metro area: the middle of the market for [the closest occupation] runs from about [the 25th percentile] to [the median]. Second, the ranges similar employers post here, such as [one employer and its range]. With [years] years in [the skills this role needs], I'd place myself around [your point in the band], and I'm glad to adjust if the level differs.",
+      points: ["**Federal data.** BLS figures for the Washington metro area, for the closest occupation.", "**Local postings.** The printed ranges of similar roles here, naming one.", "**Your place.** Your years and skills; for mid-level, the metro 25th percentile to the median.", "**Level over title.** You'll adjust if the role's level differs from what you assumed."],
       basis: "frame",
       s: "bls_oews amz_se2 c1_sda fairfax_plan"
     },
@@ -148,6 +150,7 @@
       group: "mandarin",
       imp: "less",
       title: "Interviews at Taiwanese and Chinese firms in the US",
+      why: "It matters only for Taiwanese and Chinese employers, where an interviewer may switch to Mandarin without warning and the job may bring late-evening calls with headquarters. No company publishes its full US process, so your own questions fill the gaps.",
       what: "In the postings checked, large Taiwanese tech employers list Mandarin as \"a plus\" or \"preferred\", not as a requirement. [[tsmc_post foxconn_post]] Near Northern Virginia, the clearest \"Mandarin required\" listings seen were technician and project roles at small data center service firms in Ashburn that serve Chinese clients. Taiwanese server makers (Foxconn, Quanta, Wistron, Wiwynn) recruited at a fair in Los Angeles in October 2025, and the organizers planned more fairs in Texas, the Washington, DC area and New York. [[cna_fair]] No company publishes its full US process. In candidates' own reports, seen only in search summaries, there is a recruiter screen, a hiring manager round, then technical or panel rounds, taking about two weeks at TSMC and Lenovo (sometimes two or three months) and 4 to 12 weeks at TikTok.",
       table: {
         head: ["What differs", "What to expect", "What to ask"],

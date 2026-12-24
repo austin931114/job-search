@@ -132,8 +132,10 @@ Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/pr
 
 In order of importance:
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: the core of build and release work; it includes the Jenkins, GitHub Actions and GitOps (Argo CD) topics.
+- More important: [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci) `ci`: the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and .NET builds on a Windows build machine.
 - More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: debugging a failed rollout.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: RKE2 and AKS clusters; it includes Helm and node drains.
+- More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: the posting names RKE2 next to AKS; it says who runs the control plane, etcd backups, certificates and upgrades on each.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: state, plan and apply in CI, drift.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: deployments and the way back.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Grafana dashboards and alerts.
@@ -162,9 +164,6 @@ In order of importance:
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: for "why us": its practice question written for a DevOps engineer works out that 68% of Alarm.com's Q3 2026 revenue was SaaS and license revenue, so an outage or a bad release reaches many dealers' customers at once. The posting names no security industry topic; no reports either way.
 
 Missing from the site:
-- RKE2, Rancher's Kubernetes that you run yourself, next to AKS: who runs the control plane, upgrades and etcd backups on RKE2. The site covers AKS in its Azure topic but never names RKE2 or Rancher; `worktools` gives only the way to answer about a tool you have not used.
-- Atlassian Bamboo: build plans, stages and deployment projects. The posting lists it next to Jenkins and GitHub Actions; `pipeline` teaches those two and its terms cover GitLab CI, but no page covers Bamboo, and `worktools` does not cover build tools.
-- .NET builds on Windows build agents (dotnet build or MSBuild, NuGet packages), if their builds are .NET, as the C#, PowerShell and Windows Server lines suggest [inferred from JD]. The site's Windows topic covers PowerShell commands and service checks, not builds.
 - Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops ([22]) [candidate reports only]; the Tooling Team works with Quality Engineering ([1]). `pipeline` covers the test stages of a pipeline, and no page covers test design for a product.
 
 ## Gaps and how to answer them (Less important)

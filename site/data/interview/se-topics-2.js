@@ -759,6 +759,7 @@
       group: "similar",
       imp: "less",
       title: "Technical account manager and customer success",
+      why: "Here the customer has already bought, so interviews ask less about winning and more about priorities, bad news and use. PostHog says that the question is whether the customer set it up and uses it. [[posthog_csm]] Only 7 of the 76 reports are for customer success jobs, but the questions overlap with those for solutions engineers. [[tally]]",
       terms: ["csm", "health-score", "churn", "nrr", "ebr"],
       see: "bi#t-saas incident#t-adv-leaders",
       what: "Here the customer has already bought. You keep them running, using the product and renewing. Interviews ask less about winning and more about priorities, bad news and use.",
@@ -791,6 +792,8 @@
       ],
       q: "A customer pays for your product but hardly uses it. The contract ends in four months. What do you do?",
       a: "I find out why before I offer anything. I look at who used it, when it dropped, and what they tried last. Then I call the person who uses it, not only the one who signed. \"Show me how you did this task last week.\" Often it's something small. A person who knew it well has left, or the first setup was never finished. Then I pick one job that matters to them, and I get it working with them in two weeks. Not ten features, one job. I agree on a number with their manager, such as hours saved a week. After a month I show it. If it's good, the talk about the contract is easy, and I bring in the account manager early. If it isn't, I say so. Sometimes the honest answer is a smaller contract. PostHog tells of a customer whose bill they helped to cut by about a fifth, and who later signed again for about double. Four months is enough for this, if I start this week.",
+      short: "I find out why before I offer anything: who used it, when it dropped, and what they tried last. I call the person who uses it, not only the one who signed. Then I get one job that matters working with them in two weeks, and agree a number with their manager. If it isn't good, I say so, and sometimes the honest answer is a smaller contract.",
+      points: ["**Why first.** Who used it, when use dropped, and what they tried last.", "**The real user.** Ask them to show last week's task; the cause is often small.", "**One job.** Get one job that matters working with them in two weeks.", "**A number.** Agree it with their manager, show it after a month, bring in the account manager early.", "**Honest renewal.** If it isn't working, say so; a smaller contract can be right."],
       basis: "know",
       s: "posthog_csm mongo_cs",
       deep: [

@@ -50,9 +50,13 @@
       (points && points.length ? '<p class="small"><b>Tick what you said:</b></p><ul class="points">' + points.map(function (p, i) {
         return '<li><label class="check"><input type="checkbox" data-pt="' + i + '"><span>' + p + '</span></label></li>';
       }).join('') + '</ul>' : '') +
-      '<div class="rate" role="group" aria-label="How did you do?"><span class="small">How did you do?</span>' +
-      '<button type="button" class="btn small" data-r="got" aria-pressed="false">Got it</button><button type="button" class="btn small" data-r="partly" aria-pressed="false">Partly</button>' +
-      '<button type="button" class="btn small" data-r="missed" aria-pressed="false">Missed</button><span class="small muted" data-rated></span></div></details></div>';
+      rateHtml('How did you do?') + '</details></div>';
+  }
+  // The rating of what was just said, inside an element with data-say (its key in the answer log).
+  function rateHtml(ask) {
+    return '<div class="rate" role="group" aria-label="' + esc(ask) + '"><span class="small">' + esc(ask) + '</span>' + [['got', 'Got it'], ['partly', 'Partly'], ['missed', 'Missed']].map(function (r) {
+      return '<button type="button" class="btn small" data-r="' + r[0] + '" aria-pressed="false">' + r[1] + '</button>';
+    }).join('') + '<span class="small muted" data-rated></span></div>';
   }
 
   // ------------------------------------------------------------ the pieces of a guide
@@ -485,7 +489,7 @@
     return { reveal: reveal };
   }
 
-  var api = { build: build, layout: layout, wire: wire, pen: pen, recallHtml: recallHtml };
+  var api = { build: build, layout: layout, wire: wire, pen: pen, recallHtml: recallHtml, rateHtml: rateHtml };
   if (typeof window !== 'undefined') window.InterviewGuide = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
