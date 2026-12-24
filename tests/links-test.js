@@ -57,9 +57,10 @@ function faults(href) {
   }
   if (a.page === 'learn.html' || a.page === 'mock.html' || a.page === 'case.html') each('topic', topicIds, 'a topic that does not exist'); else each('topic', quizTopics, 'a quiz topic that does not exist');
   if (a.page === 'learn.html' && q.q) {
-    const at = told[q.q] || deeper[q.q];
-    is(exists(q.q), 'a question that does not exist', q.q);
-    is(at && at.indexOf(q.topic) >= 0, 'a question of another topic', q.q + ' is in ' + (at || ['no topic']).join(', ') + ', not in ' + q.topic);
+    // Without topic=, the page finds the topic. A question that was merged opens the one that took its place.
+    const ref = now(q.q), at = told[ref] || deeper[ref];
+    is(exists(ref), 'a question that does not exist', q.q);
+    is(at && (!q.topic || at.indexOf(now(q.topic)) >= 0), 'a question of another topic', q.q + ' is in ' + (at || ['no topic']).join(', ') + (q.topic ? ', not in ' + q.topic : ''));
   }
   if (a.page === 'case.html' && q.id) is(caseExists(q.id) && cases[q.id], 'a task that does not exist', q.id);
   if (a.page === 'quiz.html') each('ids', quizIds, 'a quiz question that does not exist');

@@ -5,6 +5,7 @@
 //    tools, the voice quiz). Each one replaces an exact text. One that does not fit any more is listed, to be made by hand.
 // 2. site/home.html becomes site/index.html, and the scripts and pages of the site name index.html as the start page.
 // 3. The old pages become small pages that open the new address (site/old-links.js), so bookmarks keep working.
+// 4. Every other page loads site/old-links.js, so a link in a text opens the new page at once.
 // It stops when a new page is missing. A second run finds nothing left to do. It commits nothing and deletes nothing that git
 // does not have: commit the old pages first.
 import fs from 'node:fs';
@@ -38,8 +39,10 @@ for (const [, rel, a, b] of read(path.join(FROM, 'edits.txt')).matchAll(/^### (.
   const text = now(rel), first = a.trim().split('\n')[0].slice(0, 90);
   if (text === null) { byHand.push(rel + ' does not exist: ' + first); continue; }
   const n = text.split(a).length - 1;
+  // Done in an earlier run: the new text is there (it can contain the old one), or a text to take out is gone.
+  if (b.trim() ? text.includes(b) && (n === 0 || b.includes(a)) : n === 0 && moved) continue;
   if (n === 1) put(rel, text.replace(a, () => b), 'change ' + rel + ': ' + first);
-  else if (!(n === 0 && b.trim() && text.includes(b))) byHand.push(rel + (n ? ' has this text ' + n + ' times: ' : ' does not have this text any more: ') + first);
+  else byHand.push(rel + (n ? ' has this text ' + n + ' times: ' : ' does not have this text any more: ') + first);
 }
 
 // ---------------------------------------------------------------- 2. the start page
@@ -57,6 +60,13 @@ OLD.concat('home.html').forEach((f) => {
   const text = read(path.join(FROM, f)).split('\n').filter((l) => !/src="data\/moved\.js"/.test(l) || fs.existsSync(path.join(SITE, 'data/moved.js'))).join('\n');
   if (!isRedirect(text)) stop(path.join(FROM, f) + ' is not a redirect page. Nothing changed.');
   put('site/' + f, text, 'site/' + f + ' becomes a small page that opens the new address');
+});
+
+// ---------------------------------------------------------------- 4. the rules for old addresses
+const TAG = '<script src="common.js"></script>';
+fs.readdirSync(SITE).filter((f) => f.endsWith('.html') && f !== 'home.html' && !OLD.includes(f)).forEach((f) => {
+  const rel = 'site/' + f, text = now(rel);
+  if (!text.includes('src="old-links.js"') && text.includes(TAG)) put(rel, text.replace(TAG, () => TAG + '\n<script src="old-links.js"></script>'), 'change ' + rel + ': it loads old-links.js');
 });
 
 // ---------------------------------------------------------------- write
