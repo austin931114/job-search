@@ -114,7 +114,7 @@ class Tab {
     const w = this.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, navigator: {}, innerWidth: 375, innerHeight: 812, scrollTo() {}, addEventListener: listen(this.onWindow),
       location: { get protocol() { return at('protocol'); }, get search() { return at('search'); }, get pathname() { return at('pathname'); }, get hash() { return at('hash'); }, get href() { return at('href'); }, replace(h) { tab.left = h; } },
       localStorage: { getItem: (k) => (k in tab.local ? tab.local[k] : null), setItem: (k, v) => { tab.local[k] = String(v); }, removeItem: (k) => { delete tab.local[k]; } },
-      history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; } },
+      history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; }, back() { if (tab.now) tab.go(-1); } },
       document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => (t === 'div' ? Object.assign(new El(t), { querySelector: null }) : new El(t)), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
         head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (!fs.existsSync(path.join(SITE, s.src))) { if (s.onerror) s.onerror(); return; } if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
     w.window = w;
@@ -127,10 +127,12 @@ class Tab {
     PARTS.runInContext(w); OWN.runInContext(w);
     return this;
   }
-  go(n) { this.now += n; (this.onWindow.popstate || []).forEach((fn) => fn({ state: this.steps[this.now].state })); return this.wait(400); }
+  go(n) { this.now += n; const e = { state: this.steps[this.now].state, stopImmediatePropagation() { this.over = true; } }; (this.onWindow.popstate || []).forEach((fn) => { if (!e.over) fn(e); }); return this.wait(400); }
+  // After a tap or a key the listeners of the window have their turn.
+  after(type) { (this.onWindow[type] || []).forEach((fn) => fn({ type })); return this.wait(400); }
   wait(ms) { this.late += ms; return this; }
-  click(sel) { const b = typeof sel === 'string' ? this.box.querySelector(sel) : sel; if (!b) throw new Error('no ' + sel + ' on the screen: ' + text(this.box).slice(0, 120)); b.fire('click', { detail: 1 }); return this.wait(400); }
-  key(k) { const e = Object.assign({ type: 'keydown', key: k, target: El.active, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }); this.onDocument.keydown.forEach((fn) => fn(e)); return this.wait(400); }
+  click(sel) { const b = typeof sel === 'string' ? this.box.querySelector(sel) : sel; if (!b) throw new Error('no ' + sel + ' on the screen: ' + text(this.box).slice(0, 120)); b.fire('click', { detail: 1 }); return this.after('click'); }
+  key(k) { const e = Object.assign({ type: 'keydown', key: k, target: El.active, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }); this.onDocument.keydown.forEach((fn) => fn(e)); return this.after('keyup'); }
   at(sel) { return text(this.box.querySelector(sel)); }
   has(sel) { return !!this.box.querySelector(sel); }
   rate(r) { return this.click('[data-act]').click('[data-rate="' + r + '"]'); }
@@ -463,6 +465,37 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('a tap on it shows it on the whole screen, half as large again on a phone, and no id is there twice', t.box.querySelectorAll('dialog[open] svg').map((x) => [x.getAttribute('aria-label'), x.style.width, x.querySelectorAll('[id]').length]), [['A name becomes an address.', '459px', 0]]);
   t.box.querySelector('dialog .btn').fire('click');
   same('and Close leads back to the answer', [t.has('dialog'), t.has('.answer .lead'), El.active === svg], [false, true, true]);
+}
+
+// ---------------------------------------------------------------- Back, with something open over the question
+{
+  // word: a word that gloss.js has marked, and its explanation, as gloss.js leaves them in the page. bar: the search of a phone.
+  const open = () => {
+    const t = goto('learn.html?topic=' + four + '&role=support').click('.btn.primary').click('[data-act]'), word = new El('button', { 'data-g': 'cpu', 'aria-expanded': 'false' }), pop = new El('div', { id: 'glossPop', class: 'gloss-pop' });
+    t.w.document.body.appendChild(pop); t.box.querySelector('.answer').appendChild(word); pop.hidden = true;
+    t.w.Gloss = { close() { pop.classList.remove('open'); pop.hidden = true; word.setAttribute('aria-expanded', 'false'); }, mark() {} };
+    word.addEventListener('click', () => { word.setAttribute('aria-expanded', 'true'); pop.hidden = false; });
+    const chart = new El('div', { class: 'chart' }); chart.innerHTML = '<svg viewBox="0 0 10 10"></svg>'; t.box.querySelector('.answer').appendChild(chart);
+    const bar = new El('div', { class: 'site-search' }), shut = new El('button', { class: 'ss-close' }); bar.appendChild(shut); t.w.document.body.appendChild(bar);
+    shut.addEventListener('click', () => bar.classList.remove('full')); shut.click = () => shut.fire('click');
+    return { t, word, bar, over: () => [!pop.hidden, t.has('dialog[open]'), bar.classList.contains('full')].filter(Boolean).length, at: () => [t.q, t.has('.answer .lead'), t.has('.rows2')] };
+  };
+  const question = [F.core[0], true, false], list = [null, false, true];
+  [['the explanation of a word', (x) => x.t.click(x.word), (x) => x.t.w.Gloss.close()],
+    ['the large picture', (x) => x.t.click('.answer .chart svg'), (x) => x.t.box.querySelector('dialog .btn').fire('click')],
+    ['the search of a phone', (x) => { x.bar.classList.add('full'); x.t.after('click'); }, (x) => x.bar.querySelector('.ss-close').click()]].forEach(([name, show, shut]) => {
+    let x = open(), was = x.over();
+    show(x); was = [was, x.over()]; x.t.go(-1);
+    same('Back closes ' + name + ' and keeps the question with its answer', [was, x.over(), x.at()], [[0, 1], 0, question]);
+    x.t.go(-1);
+    same('and the next Back leaves the question', x.at(), list);
+    x = open(); show(x); shut(x); x.t.after('click');
+    same('when it was closed with its own button, one Back leaves the question', [x.over(), x.at(), x.t.go(-1) && x.at()], [0, question, list]);
+    x = open(); show(x); shut(x); x.t.after('click'); show(x); shut(x); x.t.click('[data-rate="got"]').go(-1);
+    same('it leaves no empty step behind, also after the next question', [x.at(), x.t.go(-1) && x.at()], [question, list]);
+    x = open(); show(x); x.t.load();
+    same('and a reload keeps the question', [x.t.q, x.t.has('.answer .lead'), x.t.go(-1).has('.rows2')], [F.core[0], true, true]);
+  });
 }
 
 // ---------------------------------------------------------------- how to answer

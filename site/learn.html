@@ -704,6 +704,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     d.addEventListener('close', function () { d.remove(); svg.focus({ preventScroll: true }); });
     box.appendChild(d);
     d.showModal();
+    P.layer(function () { return d.open; }, function () { d.close(); });
   }
   function fill(d) {
     var key = d.getAttribute('data-fill'), at = d.querySelector('.in');

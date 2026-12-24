@@ -272,6 +272,40 @@
     'header.top .brand{padding-left:.3rem}header.top nav{order:3;flex:1 0 100%;justify-content:space-between;gap:0}header.top nav a,header.top nav a.here{padding:0 .55rem}' +
     'header.top .site-search{flex:none}header.top .ss-open{display:inline-flex;min-height:44px;gap:.4rem;padding:0 .55rem;border:0;background:none;color:var(--accent);font-size:.9375rem}header.top .ss-bar{display:none}}';
 
+  // ------------------------------------------------------------ Back closes what lies over the page
+  // The explanation of a word, the search on the whole screen of a phone and a large picture lie over the page. Each of them is a
+  // step of its own in the history of the browser, so Back closes it and the page stays as it is. The step keeps the address of
+  // the page under it (over). When a layer was closed with its own button its step is empty, and Back skips it.
+  // layer(on, off): called when something has opened over the page. on() tells whether it is still open, off() closes it.
+  var above = null, over = step();
+  function step() { return (history.state || {}).over || ''; }
+  function layer(on, off) {
+    above = { on: on, off: off };
+    if (over) return;
+    over = location.href;
+    history.pushState(Object.assign({}, history.state, { over: over }), '');
+  }
+  // After a tap or a key: the step that the page is on now, and whether a word (gloss.js) or the search (search.js) has opened.
+  function look() {
+    var pop = document.getElementById('glossPop'), full = document.querySelector('.site-search.full');
+    function word() { return !pop.hidden && (pop.classList.contains('open') || !!document.querySelector('button[data-g][aria-expanded="true"]')); }
+    over = step();
+    if (full) layer(function () { return full.classList.contains('full'); }, function () { full.querySelector('.ss-close').click(); });
+    else if (pop && word()) layer(word, function () { window.Gloss.close(true); });
+  }
+  window.addEventListener('click', look);
+  window.addEventListener('keyup', look);
+  // Before the listener of the page itself, which draws the page of the new address.
+  window.addEventListener('popstate', function (e) {
+    var from = over, open = above && above.on();
+    over = step();
+    if (open) above.off();
+    above = null;
+    if (!from || over || from !== location.href) return;
+    e.stopImmediatePropagation();
+    if (!open) history.back();
+  });
+
   // A row of buttons that switch between this role only, this role plus related items, and all roles.
   // onChange(scope) is called after the address is updated; pages re-render from Prep.scope().
   function scopeBar(box, onChange, counts) {
@@ -575,7 +609,7 @@
     get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
     get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
     inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles, testWord: testWord,
-    href: href, roleLinks: roleLinks, nav: nav, START: START, setHome: setHome, scopeBar: scopeBar,
+    href: href, roleLinks: roleLinks, nav: nav, layer: layer, START: START, setHome: setHome, scopeBar: scopeBar,
     sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
     ready: ready, fetchFiles: fetchFiles, kinds: kinds, migrate: migrate, record: record, flush: flush, answers: answers
   };
