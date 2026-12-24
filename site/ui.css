@@ -97,6 +97,7 @@ details.fold > :not(summary) { margin-bottom: 1rem; }
 .nextup h2 { margin: 0.15rem 0 0.25rem; font-size: 1.35rem; }
 .nextup p { margin: 0 0 1rem; color: var(--muted); }
 .nextup .eyebrow { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 
 /* A list of things to open. The tick can hold a number. States: li.now, li.done, li.again, and in the text .ok (Got it), .ny (Not yet)
    and .act (what a tap does). .rows2.long: whole questions, so they are lighter and end after 4 lines. */

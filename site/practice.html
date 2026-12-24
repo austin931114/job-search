@@ -55,6 +55,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
 <script src="ask.js"></script>
 <script src="search.js"></script>
 <script src="practice.js"></script>
+<script src="day.js"></script>
 <script>
 // Practice: three choices, and one button. How takes several ways, and Tasks several kinds: they come one after another (startFlow). What: the plan, everything for the job, any number of topics, or what went wrong. How: read
 // the answers, a mock interview, a quick quiz or tasks. How many: any number. The choices are kept (state.practice) for the next time
@@ -81,6 +82,21 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     if (set) { st.from = 'set'; st.hows = X.setWays(set); }
     st.setKinds = (P.load().practice || {}).setKinds || [];
     if (!st.hows.length) st.hows = [test ? 'quiz' : 'mock'];
+
+    // ?again=1: the repeat of a plan (Practice.next) starts at once, as one practice. again=all: the questions that were answered so far, and
+    // not only those that wait. Before an online test it is a quick quiz on what was learned so far, which brings the missed ones back.
+    // A task that went wrong comes last, once its time has come (Ask.dueTasks).
+    if (plan && P.params.get('again')) {
+      var refs = test ? [] : P.params.get('again') === 'all' ? X.best(planRefs().filter(function (r) { return A.state(r) !== 'new'; }), repeats()) : X.pick({ again: true, of: plan, n: repeats() }).refs, steps = [], known = [];
+      function add(name, n, one, href) { steps.push({ name: name, line: X.many(n, one) + '.', label: 'Start ' + X.many(n, one), href: href }); }
+      if (refs.length) add('Mock interview', refs.length, 'question', P.href('mock.html', 'list=' + P.putList(refs) + SP.ctx(plan), plan.role));
+      if (test) known = X.uniq(flat(A.plan(plan).sets.filter(function (s) { return s.learned || s.done; }).map(function (s) { return s.refs; })).map(A.topicOf));
+      if (known.length) add('Quick quiz', repeats(), 'question', X.quizHref({ topics: known, plan: plan, n: repeats() }));
+      if (A.dueTasks(Date.now(), plan).length) add('Task', 1, 'task', A.href['case']({ again: true, plan: plan, n: 1 }));
+      location.replace(steps.length ? X.startFlow(steps, null, 'Repeat, ' + X.planName(plan), plan) : A.href.plan(plan));
+      return;
+    }
+    function repeats() { return P.manyRead(P.params.get('n')) || P.many('repeat', 10); }
 
     main.innerHTML = '<h1>Practice</h1><div id="going"></div><section id="what"><h2>What do you want to practice?</h2><div class="pick" role="group" aria-label="What to practice">' + FROM.map(function (f) { return '<button type="button" data-from="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>' + (set ? '<p class="hint" id="setName"></p>' : '') + '<div id="picker" hidden></div></section>' +
       '<section id="how"><h2>How? <small>Choose one or more</small></h2><div class="ways4" role="group" aria-label="How to practice">' + HOW.filter(function (h) { return h[0] !== 'sheet' || (set && set.sheet !== undefined); }).map(function (h) { return '<button type="button" data-how="' + h[0] + '"><i aria-hidden="true"></i><b>' + h[1] + '</b><small>' + h[2] + '</small></button>'; }).join('') + '</div><div id="kind"></div></section>' +
@@ -165,7 +181,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       }).join('') + '</ol>';
       $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? 'Nothing missed here. Well done.' : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
         : !several && whole(w.how) ? 'The whole set, ' + X.many(w.n, 'question') + '. You can change the size of a set in your plan.'
-        : several ? 'They come one after another. New ones come first.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you just read.' : '')
+        : several ? 'They come one after another. New ones come first.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you read.' : '')
         : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : 'New ones come first.') : '');
       $('start').disabled = none;
       $('start').innerHTML = none ? 'Start' : many > 1 ? 'Start the ' + many + ' parts' : whole(w.how) ? 'Start ' + words(w.how, w.n) : P.manyMark('Start ' + P.manyWords(key(w.how), first(w.how), w.o), key(w.how), first(w.how), w.o);
@@ -206,10 +222,11 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
         if (st.from !== 'set') free = st.hows;
         st.from = b.getAttribute('data-from'); if (st.from === 'set') set = A.plan(plan).sets[num - 1]; st.hows = st.from === 'set' ? X.setWays(set) : free.length ? free : [test ? 'quiz' : 'mock']; save(); draw(); if (st.from === 'topics' && !st.topics.length) $('picker').scrollIntoView({ block: 'nearest' }); }
       else if (b.hasAttribute('data-how')) {
-        // One way always stays chosen, beside the cheat sheet. They run in the order of the page.
+        // One way always stays chosen, beside the cheat sheet. They run in the order of the page. In a set the tasks come between reading and
+        // saying (mixer in ask.js).
         var h = b.getAttribute('data-how'), on = st.hows.indexOf(h) >= 0;
         if (on && h !== 'sheet' && ways().length === 1) return;
-        st.hows = HOW.map(function (y) { return y[0]; }).filter(function (y) { return y === h ? !on : st.hows.indexOf(y) >= 0; });
+        st.hows = (st.from === 'set' && !test ? ['sheet', 'read', 'tasks', 'mock', 'quiz'] : HOW.map(function (y) { return y[0]; })).filter(function (y) { return y === h ? !on : st.hows.indexOf(y) >= 0; });
         if (h === 'sheet') { set.sheet = !on; P.update(function (s) { s.practice = s.practice || {}; if (on) s.practice.setSheet = false; else delete s.practice.setSheet; }); }
         save(st.from === 'set' && h !== 'sheet'); draw();
       } else if (b.id === 'auto') {

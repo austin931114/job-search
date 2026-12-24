@@ -178,8 +178,8 @@
     // The most older questions that come again on one day, and what they are called.
     var most = c.old[timeOf(p)], older = Object.keys(x.before), yesterday = older.filter(function (r) { return x.before[r] >= hour(day0, -1, 4); }).length * 2 >= older.length ? 'yesterday' : 'earlier';
     // When a missed question comes back (learn/review.js), and the place of each set in the plan.
-    var L = window.Learn.SETTINGS.short, wait = L.missSteps[end && end - now <= L.windowHours * HOUR ? 1 : 0], place = {}, count = 0, seen = {};
-    p.sets.forEach(function (s) { place[s.num] = count; count += s.refs.length; seen[s.num] = s.done || s.learned; });
+    var L = window.Learn.SETTINGS.short, wait = L.missSteps[end && end - now <= L.windowHours * HOUR ? 1 : 0], place = {}, count = 0;
+    p.sets.forEach(function (s) { place[s.num] = count; count += s.refs.length; });
     // What the rule looks at: the minutes since the last break (run), when the work since the last long one began (work), the questions that
     // are new today (fresh), those that are learned in this list today (sim) and the day before (prev), and when the missed ones come back
     // (miss). over: the questions of the log that came again in this list. said: when the last repeat ended, and told: your last story.
@@ -190,20 +190,15 @@
     // No new set comes this close to the interview, once half of the sets are done.
     function calm() { return gone * 2 >= all.length ? c.quiet[time] : 0; }
 
-    // A repeat of so many questions, in a mock interview: the ones that wait come first there. waits: only these.
+    // A repeat of so many questions, as one practice (practice.html?again): the ones that wait come first there. waits: only these. Before an online
+    // test it is a quick quiz on the topics that were learned so far.
     function again(n) { return five(A().minutes(p.test ? 'quiz' : 'say', n)); }
     function repeat(what, n, waits) {
       n = Math.max(1, Math.round(n));
       x.due(t).forEach(function (r) { S.over[r] = true; });
       S.miss = S.miss.filter(function (y) { return y > t; });
-      put({ id: 'repeat', kind: 'repeat', min: again(n), name: (p.test ? QUIZ : REPEAT)[what], n: n, line: p.test ? 'New questions first, then the ones you missed.' : 'Out loud, the missed ones first.', label: 'Start', href: p.test ? quiz(n) : A().href.mock({ again: waits, plan: p.o, n: n }) });
+      put({ id: 'repeat', kind: 'repeat', min: again(n), name: (p.test ? QUIZ : REPEAT)[what], n: n, line: p.test ? 'New questions first, then the ones you missed.' : 'Out loud, the missed ones first.', label: 'Start', href: A().href.repeat(p.o, n, !waits) });
       S.said = t;
-    }
-    // A quick quiz on the topics that were learned so far.
-    function quiz(n) {
-      var l = [];
-      p.sets.forEach(function (s) { if (seen[s.num]) s.refs.forEach(function (r) { var id = A().topicOf(r); if (l.indexOf(id) < 0) l.push(id); }); });
-      return P().href('quiz.html', 'subjects=' + l.join(',') + '&count=' + n + '&start=1' + SP().ctx(p.o), p.o.role);
     }
     // The questions that wait for a repeat at that time: those of today that were missed, and of the older ones as many as one day takes. So a
     // reader with many old answers still gets to the new sets. In an online test the quiz of each set brings the missed ones back.
@@ -231,7 +226,7 @@
     function set() {
       var s = sets.shift();
       step({ id: 'set:' + s.num, kind: 'set', min: five(x.left[s.num]), name: s.title, set: s.num }, begun(s));
-      gone++; S.fresh += s.refs.length; S.sim += s.refs.length; seen[s.num] = true;
+      gone++; S.fresh += s.refs.length; S.sim += s.refs.length;
       // Nobody knows yet which answers will be missed: here one in clock.miss, by their place in the plan. They come once more at the end of the
       // set, and then after the time that learn/review.js gives.
       s.refs.forEach(function (r, i) { if ((place[s.num] + i) % c.miss === c.miss - 1) S.miss.push(t + wait * MIN - FIVE); });

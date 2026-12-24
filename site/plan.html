@@ -18,7 +18,6 @@ main.one > .lead { margin: 0; }
 .when { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 1rem; margin: 0 0 1rem; color: var(--muted); }
 .when .btn { min-height: 44px; }
 main.one > .segs { margin: 0 0 1.1rem; }
-.nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 .mixed { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; }
 .views > .pick.four { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
 .sets { margin-bottom: 1rem; }
@@ -194,24 +193,26 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
 
   // ------------------------------------------------------------ the card "Next", with the one big button of the page
-  // count: { kind, d, max } when the reader can choose how many questions it asks.
-  function card(head, line, href, text, more, attr, count, segs) {
-    if (count) attr = P.manyLink(count.kind);
-    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + (count ? P.manyMark(esc(line), count.kind, count.d, count) : esc(line)) + '</p>' + (segs || '') + (count ? P.manyField(count.kind, count.d, { max: count.max, small: true }) : '') + '<div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
+  // What comes now is decided in one place, by the clock (Practice.next, day.js). count: { kind, d, max } when the reader can choose how many
+  // questions it asks. x: { more, attr, segs }.
+  function card(head, line, href, text, count, x) {
+    x = x || {};
+    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + (count ? P.manyMark(esc(line), count.kind, count.d, count) : esc(line)) + '</p>' + (x.segs || '') + (count ? P.manyField(count.kind, count.d, { max: count.max, small: true }) : '') +
+      (href || x.more ? '<div class="go">' + (href ? '<a class="btn primary big" href="' + esc(href) + '"' + (count ? P.manyLink(count.kind) : '') + (x.attr || '') + '>' + esc(text) + '</a>' : '') + (x.more || '') + '</div>' : '') + '</section>';
   }
   function next(p, now) {
-    var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, ten = { kind: 'quiz', d: 10 }, twenty = { kind: 'quiz', d: 20 };
-    if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', A.href.edit(p.o), 'Add a topic', '<button type="button" class="linkish"' + data('go', startHref(p, 'also')) + '>Add an interview</button>');
+    if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', A.href.edit(p.o), 'Add a topic', null, { more: '<button type="button" class="linkish"' + data('go', startHref(p, 'also')) + '>Add an interview</button>' });
+    var X = window.Practice, n = X.next(p.o, now, p), s = p.next && p.sets[p.next.set - 1], y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, twenty = { kind: 'quiz', d: 20 };
     // The sets that are enough are done, and no extra one is begun: the full mock interview comes before more sets.
-    if (!s || p.roundDone) {
+    if (n.kind === 'done') {
       again = notYet(p);
-      on = (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, P.many('mock', 10)))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">Extra: set ' + s.num + '</a>' : '');
-      return p.test ? card(p.doneName, 'Now one quick quiz on all of it: ' + P.manyWords('quiz', 20) + '.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), P.many('quiz', 20)), 'Start the quick quiz', on, '', twenty)
-        : card(p.doneName, 'Now a full mock interview: ' + P.manyWords('mock', 10, all) + ' from all of them, out loud.', mockHref(p), 'Start the mock interview', on, '', all);
+      on = { more: (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, P.many('mock', 10)))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(X.setHref(p.o, s.num, true)) + '">Extra: set ' + s.num + '</a>' : '') };
+      return p.test ? card(p.doneName, n.free + 'Now one quick quiz on all of it: ' + P.manyWords('quiz', 20) + '.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), P.many('quiz', 20)), 'Start the quick quiz', twenty, on)
+        : card(p.doneName, n.free + 'Now a full mock interview: ' + P.manyWords('mock', 10, all) + ' from all of them, out loud.', mockHref(p), 'Start the mock interview', all, on);
     }
-    // The next set, with the ways that the reader chose for sets: one tap starts it, or goes on where it was left.
-    var n = window.Practice.next(p.o);
-    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + (n.set && A.started(p.o, n.set) ? '<button type="button" class="linkish"' + data('reset', n.set) + '>Reset this set</button>' : '') + A.repeat(A.due(now, p.o).length, p.o), '', n.count, n.segs);
+    // One tap starts the step. A set has the ways that the reader chose for sets, or goes on where it was left.
+    return card(n.title, n.line, n.kind === 'employer' ? '#about' : n.href, n.label, n.count, { segs: n.segs, attr: n.kind === 'employer' ? data('open', 'about') : X.overLink(p.o, n), more: X.extras(p.o, n) + (n.kind !== 'set' ? '' :
+      '<a class="quiet" href="' + esc(X.setHref(p.o, n.set)) + '">Choose how</a>' + (A.started(p.o, n.set) ? '<button type="button" class="linkish"' + data('reset', n.set) + '>Reset this set</button>' : '') + A.repeat(A.due(now, p.o).length, p.o)) });
   }
 
   // ------------------------------------------------------------ the sets
@@ -424,7 +425,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
       (again.length ? item('am:again', 'Repeat what you rated Not yet', mockHref(p, again.slice(0, P.many('mock', 10))), plural(again.length, 'question')) : '') +
       item('am:sheet', 'Read the cheat sheet' + (SP.done(p.o, 'sheet') ? ' once more' : ''), window.Practice.sheetHref(p.o), P.mins(A.minutes('sheet', 1))) +
       item('before', 'Say who you are, out loud, in one minute', intro ? A.href.topic(intro.id) : '', 'Open') +
-      item('am:stories', 'Read your stories once', P.href('behavioral.html', '', p.o.role), 'My stories') +
+      item('am:stories', 'Say your stories once, out loud', P.href('behavioral.html', '', p.o.role), 'My stories') +
       (interviews(p).length ? item('am:ask', 'Pick two questions to ask them', '#about', 'See them', data('open', 'about')) : '') +
       item('am:brief', 'Read one page with the likely questions and a checklist', A.href.brief(p.o), 'Last 10 minutes') + '</ul>');
   }
@@ -520,6 +521,7 @@ Ask.ready(function () {
   // The clock goes on too, so the times of the list are drawn again while the page is open.
   function again() { p = Ask.plan(o); if (!p || !document.getElementById('plans')) return false; Practice.swap(main, X.body(p, Date.now(), st), ['.lead', '.nextup', '.sets', '#pane']); return true; }
   Practice.fresh(function () { if (again()) others(); });
+  Practice.onOver(again);
   setInterval(function () { if (!document.hidden) again(); }, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) again(); });
   // Draws the page again, on the same tab and with the same set, and the page stays where it was.

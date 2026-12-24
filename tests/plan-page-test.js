@@ -4,6 +4,7 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+require('./lib/clock.js'); // it is ten in the morning
 const SITE = path.join(__dirname, '..', 'site');
 const same2 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let pass = 0, fail = 0;
@@ -22,7 +23,7 @@ const inline = (f) => (SCRIPTS['inline ' + f] = SCRIPTS['inline ' + f] || new vm
 function page(address, box, cards) {
   box = box || {};
   const u = new URL('http://localhost:8080/site/' + address), node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {} });
-  const w = { console, URLSearchParams, setTimeout, clearTimeout, navigator: {}, history: { replaceState() {} }, addEventListener() {}, fetch: () => new Promise(() => {}),
+  const w = { console, Date, URLSearchParams, setTimeout, clearTimeout, navigator: {}, history: { replaceState() {} }, addEventListener() {}, fetch: () => new Promise(() => {}),
     location: { protocol: u.protocol, search: u.search, pathname: u.pathname, hash: u.hash, href: u.href, origin: u.origin },
     localStorage: { getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); }, removeItem: (k) => { delete box[k]; } },
     document: { createElement: node, createDocumentFragment: node, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, head: node(), body: node(), documentElement: node(), title: '', readyState: 'complete' } };
@@ -170,16 +171,20 @@ let y = X.own(p);
 check('the sets of a first call are the ones with its reported questions, and the rest is extra', y.sets.length > 2 && y.sets.length < 12 && y.sets.length + y.more.length === p.sets.length && y.n === y.sets.length * 5, y.sets.length + ' and ' + y.more.length);
 check('the title counts only the questions of these sets', new RegExp('^' + y.n + ' questions in ' + y.sets.length + ' sets').test(plain(part(X.top(p, NOW), /<p class="lead">([\s\S]*?)<\/p>/))), plain(X.top(p, NOW)));
 check('the others come under "Extra" after "Show all"', !visible(list(p)).includes('id="set-' + y.more[0].num + '"') && /also the extra ones/.test(visible(list(p))) && />Extra: /.test(visible(list(p, { all: true }))), plain(visible(list(p))).slice(-80));
-y.sets.forEach((s) => A.mark(call, s.num, 'mocked')); p = plan(call); h = X.next(p);
+// The steps besides the sets, such as your stories and why this job: the reader says that each is done. Gives their names. tests/next-test.js tests them.
+const rest = (o) => { const l = []; for (let n = W.Practice.next(o); n.id && l.length < 20; n = W.Practice.next(o)) { l.push(n.title); W.Day.mark({ o }, n.id); } return l.join(); };
+y.sets.forEach((s) => A.mark(call, s.num, 'mocked')); h = rest(call);
+check('when these sets are done, your stories and why this job come first', /My stories/.test(h) && /Why this job/.test(h), h);
+p = plan(call); h = X.next(p);
 const over = 'Your ' + y.sets.length + ' sets are done';
-check('when these sets are done, a full mock interview comes first', h.includes(over) && /mock\.html\?job=aws-support&kind=recruiter&time=1d&n=10/.test(hrefs(h)[0]), hrefs(h)[0]);
+check('... and then a full mock interview', h.includes(over) && /mock\.html\?job=aws-support&kind=recruiter&time=1d&n=10/.test(hrefs(h)[0]), hrefs(h)[0]);
 check('and the next set is one tap away', hrefs(h).some((x) => x.indexOf('practice.html?set=' + y.more[0].num + '&go=1&') === 0) && visible(list(p)).includes('id="set-' + y.more[0].num + '"'), hrefs(h).join(' '));
 check('the start page says the same', H.next(p, 0).includes(over) && /^plan\.html\?/.test(H.step(p)), H.step(p));
 A.mark(call, y.more[0].num, 'learned'); p = plan(call);
 check('once such a set is begun, it is the next step', p.next.set === y.more[0].num && !(X.next(p) + H.next(p, 0)).includes(over) && X.top(p, NOW).includes(over + '.'));
 h = plain(sets(visible(list(p))));
 check('it is the next one in the list, and the other extra sets stand below it, without the ones that are done', new RegExp('^(Today )?' + y.more[0].num + ' Set ' + y.more[0].num + ': [^:]* Learned .*Extra: \\d+ sets?, [^S]*Set ').test(h) && y.sets.every((s) => !h.includes('Set ' + s.num + ':')), h.slice(0, 300));
-p = plan(hour); p.sets.forEach((s) => A.mark(hour, s.num, 'mocked')); p = plan(hour);
+p = plan(hour); p.sets.forEach((s) => A.mark(hour, s.num, 'mocked')); rest(hour); p = plan(hour);
 p.sets[0].refs.slice(0, 2).forEach((r) => A.rate(r, 'again')); h = X.next(plan(hour));
 check('when every set is done: a full mock interview, and the questions rated Not yet', /Your set is done/.test(h) && /2 questions rated Not yet/.test(h) && hrefs(h).some((x) => /mock\.html\?refs=[^&]+,[^&]+&/.test(x)), plain(h));
 check('the start page then leads to the plan', /^plan\.html\?/.test(H.step(plan(hour))));

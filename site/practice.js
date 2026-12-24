@@ -37,15 +37,32 @@
   }
   // Without a plan: the most asked questions of this job.
   function mockHref(o, n) { return P.href('mock.html', (o ? SP.ctx(o).slice(1) + '&' : '') + 'n=' + arg(n || P.many('mock', 5)), roleOf(o)); }
-  // The next step of a plan: { set, what, title, line, href, label }. null: there is no plan. After the sets that are enough it leads to
-  // the plan page, which has the full mock interview and the extra sets. A plan that is done offers its questions once more, mixed.
-  function next(o) {
-    var p = o && A().plan(o), s, n;
+  // ------------------------------------------------------------ what comes next in a plan
+  // next(o): the one thing to do now, or null without a plan. The clock decides (day.js; owner, 2026-12-24): a set, a repeat, your stories, why
+  // this job, the cheat sheet, a break, or nothing more today. The card "Next" of My plan and of the start page and the last screen of
+  // every practice show this step, so they never disagree. now, p: the time and Ask.plan(o), when the page has them. It has
+  //   kind, title, line   set, repeat, story, employer, sheet, last, break, free, night, or done: the sets that are enough are done
+  //   href, label         the main button. Free time and a night have none
+  //   set, what           the number of the set, and the first way that is open. segs: how far it is. count: the reader can choose how many
+  //   id                  a step that no answer shows: "Mark as done" ticks it (Day.mark). over: the main button does, on its way
+  //   other               [[text, href]], what can be done instead
+  function next(o, now, p) {
+    p = p || (o && A().plan(o)); now = now || Date.now();
     if (!p || !p.sets.length) return null;
-    if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say ' + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
-    if (p.roundDone) return { set: 0, what: 'plan', title: p.doneName, line: 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
-    s = p.sets[p.next.set - 1]; n = goingOn(o, s);
-    var ways = waysLeft(s), first = ways.filter(function (h) { return h !== 'sheet'; })[0], head = { set: s.num, what: first === 'read' ? 'learn' : first || 'sheet', title: 'Set ' + s.num + ': ' + s.title };
+    var l = window.Day && !SP.over(o, now) ? window.Day.list(p, now) : [], d = l[0], s = setNow(p);
+    drawn[SP.key(o)] = o;
+    if (!d) return s ? setStep(o, s) : doneStep(o, p);
+    if (d.day) return s || !daytime(now) ? nightStep(o, p, d, s, now) : doneStep(o, p);
+    if (d.kind === 'set') return setStep(o, p.sets[d.set - 1]);
+    if (d.kind === 'repeat') return repeatStep(o, p, d, now);
+    if (d.kind !== 'break') return { kind: d.kind, id: d.kind === 'last' ? '' : d.id, title: d.name, line: d.line + (d.kind === 'last' ? '' : ' About ' + P.mins(d.min) + '.'), href: d.href, label: d.label };
+    return d.id !== 'free' ? breakStep(o, p, d, l[1], now) : s ? freeStep(o, d, l[1], s) : doneStep(o, p, d);
+  }
+  var drawn = {}; // the plans whose step was shown on this page, by their keys: for "Mark as done"
+  // The set that comes next. null: those that are enough are done, and no extra one is begun.
+  function setNow(p) { return p.next && !p.roundDone ? p.sets[p.next.set - 1] : null; }
+  function setStep(o, s) {
+    var n = goingOn(o, s), ways = waysLeft(s), first = ways.filter(function (h) { return h !== 'sheet'; })[0], head = { kind: 'set', set: s.num, what: first === 'read' ? 'learn' : first || 'sheet', title: 'Set ' + s.num + ': ' + s.title };
     head.href = setHref(o, s.num, true); head.label = n ? 'Continue' : 'Start';
     if (n) head.segs = progress(n.f).segs;
     head.line = n ? progress(n.f).line
@@ -53,6 +70,50 @@
       : many(s.refs.length, 'question') + ', about ' + P.mins(s.left || s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
     return head;
   }
+  // The plan page has the full mock interview and the extra sets. d: the free time of the day, when there is one.
+  function doneStep(o, p, d) {
+    var free = d ? 'Free until ' + clock(d.at + d.min * 60000) + '. ' : '';
+    if (!p.next) return { kind: 'done', set: 0, what: 'again', title: 'You finished your plan', free: free, line: free + 'Say ' + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
+    return { kind: 'done', set: 0, what: 'plan', title: p.doneName, free: free, line: free + 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
+  }
+  function daytime(t) { var h = new Date(t).getHours(); return h >= 4 && h < window.PLANS.clock.to; }
+  function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  function low(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  // The name of a step inside a sentence: "set 4, Linux and logs", "a repeat of today's questions", "my stories".
+  function called(d) { return d.kind === 'set' ? 'set ' + d.set + ', ' + d.name : low(d.name).replace(/^repeat /, 'a repeat of '); }
+  function anyway(o, s) { return s ? [[(goingOn(o, s) ? 'Go on with set ' : 'Start set ') + s.num + ' now', setHref(o, s.num, true)]] : []; }
+  // Nothing more today. k: how many days later it goes on. What is a repeat of yesterday's questions tomorrow has today's questions.
+  function nightStep(o, p, d, s, now) {
+    var k = Math.round((new Date(d.at).setHours(12, 0, 0, 0) - new Date(now).setHours(12, 0, 0, 0)) / 86400000), worked = window.Day.here(p, now).first;
+    return { kind: 'night', title: 'Go on ' + (k === 1 ? 'tomorrow ' : k > 1 ? new Date(d.at).toLocaleDateString('en-US', { weekday: 'long' }) + ' ' : '') + 'at ' + clock(d.at),
+      line: (worked ? 'That\'s enough for today, and sleep helps you keep what you learned.' : 'It\'s late, and you learn more after a night of sleep.') + ' First: ' + (k === 1 ? called(d).replace('yesterday\'s', 'today\'s') : called(d)) + '.', other: anyway(o, s) };
+  }
+  function freeStep(o, d, after, s) { return { kind: 'free', title: 'Free until ' + clock(d.at + d.min * 60000), line: d.line + (after ? ' Then: ' + called(after) + '.' : ''), other: anyway(o, s) }; }
+  // The main button of a break opens what comes after it, and ends the break.
+  function breakStep(o, p, d, after, now) {
+    var n = !after ? { href: A().href.plan(o) } : after.kind === 'set' ? setStep(o, p.sets[after.set - 1]) : after.kind === 'repeat' ? repeatStep(o, p, after, now) : after;
+    return { kind: 'break', id: d.id, over: true, title: d.name + ', ' + P.mins(d.min), line: d.line + (after ? ' At ' + clock(d.at + d.min * 60000) + ': ' + called(after) + '.' : ''), href: n.href, label: 'Continue' };
+  }
+  // A repeat is one practice, like a set (practice.html?again=1). all: the questions that were answered so far, and not only those that wait. A
+  // task that went wrong comes with it, once its time has come. Before an online test it is a quick quiz.
+  function repeatStep(o, p, d, now) {
+    var f = repeating(o), all = /[?&]again=all/.test(d.href), task = A().dueTasks(now, o).length > 0, c = { kind: 'repeat', d: d.n }, n;
+    if (f) return { kind: 'repeat', id: 'repeat', title: d.name, line: progress(f.f).line, segs: progress(f.f).segs, href: f.step.href, label: 'Continue' };
+    if (!p.test) c.max = Math.max(d.n, all ? flat(p.sets.map(function (s) { return s.refs; })).filter(function (r) { return A().state(r) !== 'new'; }).length : uniq(A().due(now, o).concat(notYet(now, o))).length);
+    n = Math.min(P.many('repeat', d.n), c.max || P.ALL);
+    return { kind: 'repeat', id: 'repeat', title: d.name, line: P.manyWords('repeat', d.n, c) + (task ? ' and a task that you missed' : '') + ', about ' + P.mins(A().minutes(p.test ? 'quiz' : 'say', n) + (task ? A().minutes('task', 1) : 0)) + '. ' + d.line, href: A().href.repeat(o, n, all), label: 'Start', count: c };
+  }
+  // The repeat of this plan that was begun and not finished, in the last 12 hours.
+  function repeating(o) {
+    var l = P.load().flows || {}, k = SP.key(o), id = Object.keys(l).filter(function (x) { return l[x].of && SP.key(l[x].of) === k && live(l[x]) && Date.now() - used(l[x]) < 12 * 3600000; }).sort(function (a, b) { return used(l[b]) - used(l[a]); })[0];
+    return id ? { f: l[id], id: id, step: l[id].steps[partNow(l[id])] } : null;
+  }
+  // The quiet buttons of a step, for every card that shows one.
+  function extras(o, n) {
+    return (n.id && !n.over ? '<button type="button" class="linkish" data-over="' + P.esc(n.id) + '" data-of="' + P.esc(SP.key(o)) + '">' + (n.kind === 'repeat' ? 'Later' : 'Mark as done') + '</button>' : '') +
+      (n.other || []).map(function (x) { return '<a class="quiet" href="' + P.esc(x[1]) + '">' + P.esc(x[0]) + '</a>'; }).join('');
+  }
+  function overLink(o, n) { return n.over ? ' data-over="' + P.esc(n.id) + '" data-of="' + P.esc(SP.key(o)) + '"' : ''; }
 
   // ------------------------------------------------------------ a set of a plan
   // A plan says which questions come next and what is done. A set is practiced on practice.html like everything else:
@@ -83,11 +144,16 @@
   }
   function small(c) { return { max: c.max, small: true }; }
   // count: { kind, d, max, one } when the reader can choose how many. The number in the line and on the button then follows the choice.
-  function card(eyebrow, title, line, href, label, count) {
+  // x: { segs, attr, more }: how far it is, more for the main button, and the quiet buttons beside it. No href: no main button.
+  function card(eyebrow, title, line, href, label, count, x) {
     function text(t) { return count ? P.manyMark(P.esc(t), count.kind, count.d, count) : P.esc(t); }
-    return '<section class="nextup"><p class="eyebrow">' + P.esc(eyebrow) + '</p><h2>' + P.esc(title) + '</h2>' + (line ? '<p>' + text(line) + '</p>' : '') + (count ? P.manyField(count.kind, count.d, small(count)) : '') +
-      '<a class="btn primary big" href="' + P.esc(href) + '"' + (count ? P.manyLink(count.kind) : '') + '>' + text(label) + '</a></section>';
+    x = x || {};
+    var main = href ? '<a class="btn primary big" href="' + P.esc(href) + '"' + (count ? P.manyLink(count.kind) : '') + (x.attr || '') + '>' + text(label) + '</a>' : '';
+    return '<section class="nextup"><p class="eyebrow">' + P.esc(eyebrow) + '</p><h2>' + P.esc(title) + '</h2>' + (line ? '<p>' + text(line) + '</p>' : '') + (x.segs || '') + (count ? P.manyField(count.kind, count.d, small(count)) : '') +
+      (x.more ? '<div class="go">' + main + x.more + '</div>' : main) + '</section>';
   }
+  // The card of a step (next).
+  function stepCard(eyebrow, o, n) { return card(eyebrow, n.title, n.line, n.href, n.label, n.count, { segs: n.segs, attr: overLink(o, n), more: extras(o, n) }); }
   // Several ways in one practice, one after another: state.flows[id] = { t, steps: [{ name, line, label, href }] },
   // the last 20 of them, because two devices can be in different ones. Each address says which
   // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address. set: { o, plan, num, key } when it is a set of a plan.
@@ -95,19 +161,21 @@
   function begun(f) { return f.steps.some(function (x, k) { return partDone(f, k) || ((f.got || {})[k] || [0])[0] > 0 || (isSheet(x) && !!(f.keep || {})[k]); }); }
   // The part to go on with: the one that was open last, or else the first that is not done. -1: all are done.
   function partNow(f) { return f.steps[f.last] && !partDone(f, f.last) ? f.last : openPart(f, -1); }
-  // name: what it is about, for the list of what is going on.
-  function startFlow(steps, set, name) {
+  // name: what it is about, for the list of what is going on. of: the plan that a practice without a set belongs to, for the way on.
+  function startFlow(steps, set, name, of) {
     var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     steps = steps.map(function (s, i) { return { name: s.name, line: s.line, label: s.label, href: s.href + (s.href.indexOf('?') < 0 ? '?' : '&') + 'flow=' + id + '-' + i }; });
     P.update(function (s) {
       var l = s.flows = s.flows || {};
       l[id] = { t: Date.now(), done: {}, steps: steps, name: name || '' };
       if (set) l[id].set = set;
+      if (of) l[id].of = plainOf(of);
       // Any number can be open at the same time. The oldest go first: never begun, or done.
       Object.keys(l).sort(function (a, b) { return live(l[b]) - live(l[a]) || used(l[b]) - used(l[a]); }).slice(60).forEach(function (k) { if (k !== id) delete l[k]; });
     });
     return steps[0].href;
   }
+  function plainOf(o) { return { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; }
   // done: { 0: true }, the parts that are done, in any order: the reader can jump between them (steps.js). at: the same in older ones.
   // got: { 0: [2, 5] }, how many questions of a part are answered.
   function partDone(f, i) { return f.done ? !!f.done[i] : i < (f.at || 0); }
@@ -170,8 +238,8 @@
     return states.length > 60 ? '<span class="howfar" aria-hidden="true"><i style="width:' + Math.round(100 * n / states.length) + '%"></i></span>' : '<span class="segs" aria-hidden="true">' + states.map(function (s) { return '<i' + (s ? ' class="' + s + '"' : '') + '></i>'; }).join('') + '</span>';
   }
   function planRow(o) {
-    var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length, s = p && p.next && !p.roundDone && p.sets[p.next.set - 1], go = s && goingOn(o, s), begun = n || go;
-    return p ? rowOf('plan', SP.key(o), { kind: 'Plan', title: planName(o), segs: l.length ? lineOf(l.map(function (y) { return y.done ? 'on' : y === s && go ? 'now' : ''; })) : '', label: s ? (begun ? 'Continue' : 'Start') : 'Open', href: s ? next(o).href : A().href.plan(o),
+    var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length, s = p && setNow(p), go = s && goingOn(o, s), begun = n || go, x = s && next(o, 0, p), at = x && (x.kind === 'set' || x.kind === 'repeat');
+    return p ? rowOf('plan', SP.key(o), { kind: 'Plan', title: planName(o), segs: l.length ? lineOf(l.map(function (y) { return y.done ? 'on' : y === s && go ? 'now' : ''; })) : '', label: s && begun ? 'Continue' : at ? 'Start' : 'Open', href: at ? x.href : A().href.plan(o),
       line: !l.length ? 'Empty' : (n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done') + (go ? '. Set ' + s.num + ': ' + progress(go.f).count : s ? '. Next: ' + s.title : '') + '.' }) : '';
   }
   var LETTER = { g: 'on', a: 'again', d: 'done', '-': '' };
@@ -376,15 +444,20 @@
     return h && x && x.f.set ? h + '<p class="startover">' + resetButton(x.f, x.id) + '</p>' : h;
   }
   function flowNext(early) {
-    var x = flowNow(), f, i = x && x.i, k, n;
+    var x = flowNow(), f, i = x && x.i, k, n, o, d;
     if (!x) return '';
     if (!early) partOver(x);
-    f = flowNow().f;
-    if (f.steps.length === 1 && !f.set) return ''; // one part alone: the page has its own card
+    f = flowNow().f; o = f.set ? f.set.o : f.of; // the plan that it belongs to
+    if (f.steps.length === 1 && !o) return ''; // one part alone: the page has its own card
     k = openPart(f, i); if (k === i) k = -1;
     n = f.steps[k];
+    d = n && f.set && instead(o, f.set.num, /^learn/.test(f.steps[i].href));
+    if (d) {
+      if (d.over) d.href = n.href; else d.other = [['Go on with part ' + (k + 1) + ' of ' + f.steps.length, n.href]];
+      return stepCard('Next in my plan', o, d);
+    }
     if (n) return card('Next: part ' + (k + 1) + ' of ' + f.steps.length, n.name, n.line, n.href, n.label);
-    if (f.set && (early || openPart(f, i) < 0)) { n = next(f.set.o); if (n) return card((early ? '' : 'Set ' + f.set.num + ' is done. ') + 'Next in my plan', n.title, n.line, n.href, n.label, n.count); }
+    if (o && (early || openPart(f, i) < 0)) { n = next(o); if (n) return stepCard((early || !f.set ? '' : 'Set ' + f.set.num + ' is done. ') + 'Next in my plan', o, n); }
     return card('All ' + f.steps.length + ' parts are done', 'See how it went', 'Each part is in your history, with your answers.', P.href('review.html', 'tab=history'), 'Open my history');
   }
   // Notes that this part is done, and with the last one the set.
@@ -407,7 +480,40 @@
     return s ? { href: s.href, label: 'Next: ' + s.name } : { href: x.f.set ? A().href.plan(x.f.set.o) : P.href('practice.html'), label: x.f.set ? 'Back to my plan' : 'Back to Practice' };
   }
   function over() { var to = ahead().href; partOver(flowNow()); return to; }
-  function nextCard(o) { var n = next(o); return n ? card('Next in my plan', n.title, n.line, n.href, n.label, n.count) : ''; }
+  // Between two parts of a set the clock can say something else than to go on: a break, or the last hours before the interview. After the
+  // answers were read (read), it is asked as if the set had not begun. So what waits, such as a repeat, comes before the mock interview,
+  // and the answers are said after something else, and not right after they were read. null: the set goes on.
+  function instead(o, num, read) {
+    var p = A().plan(o), s = p && p.sets[num - 1], d;
+    if (!s || !window.Day) return null;
+    if (read) p.sets[num - 1] = copy(s, { key: '', minutes: s.left || s.minutes }); // no practice has begun a set without a key
+    d = next(o, 0, p);
+    return d && ['set', 'done', 'free'].indexOf(d.kind) < 0 ? d : null;
+  }
+  function nextCard(o) { var n = next(o); return n ? stepCard('Next in my plan', o, n) : ''; }
+  // "Mark as done" ends a step that no answer shows, and the card shows the next one at once. "Continue" ends a break on its way.
+  // onOver(fn): how a page with a card of its own draws it again.
+  var redraw = null;
+  function onOver(fn) { redraw = fn; }
+  function say(text, undo) { function go() { window.Marks.toast(text, undo); } if (window.Marks) go(); else P.fetchFiles(['marks.js'], go); }
+  if (document.addEventListener) document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-over]'), o = b && drawn[b.getAttribute('data-of')], id = o && b.getAttribute('data-over'), box = o && b.closest('.nextup'), name;
+    // The button goes away with the old card, so the keyboard goes on with the main button of the new one.
+    function again() {
+      var x;
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      if (redraw) redraw();
+      else { x = document.createElement('div'); x.innerHTML = nextCard(o); if (box && x.firstChild) box.replaceWith(x.firstChild); }
+      box = document.querySelector('.nextup'); x = box && box.querySelector('a, button');
+      if (x) x.focus({ preventScroll: true });
+    }
+    if (!o) return;
+    window.Day.mark({ o: o }, id);
+    if (b.tagName === 'A') return;
+    name = box && box.querySelector('h2').textContent;
+    again();
+    say(id === 'repeat' ? 'It comes back in an hour.' : (name || 'It') + ': done.', function () { window.Day.unmark({ o: o }, id); again(); });
+  });
 
   // ------------------------------------------------------------ what a mock interview asks
   var MINUTE = 60000, OLDER = 3;
@@ -723,7 +829,7 @@
 
   function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
   window.Practice = {
-    plan: plan, setOf: setOf, resetButton: resetButton, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, sheetHref: sheetHref, ahead: ahead, over: over, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, resetButton: resetButton, next: next, stepCard: stepCard, extras: extras, overLink: overLink, onOver: onOver, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, sheetHref: sheetHref, ahead: ahead, over: over, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, setKinds: setKinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

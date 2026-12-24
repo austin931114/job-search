@@ -6,6 +6,7 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const CLOCK = require('./lib/clock.js'); // it is ten in the morning
 const SITE = path.join(__dirname, '..', 'site'), read = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -57,6 +58,7 @@ class El {
   }
   removeChild(k) { this.kids = this.kids.filter((x) => x !== k); k.parentNode = null; return k; }
   remove() { if (this.parentNode) this.parentNode.removeChild(this); }
+  replaceWith(k) { this.parentNode.insertBefore(k, this); this.remove(); }
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
   setAttribute(k, v) { this.attrs[k] = String(v); }
   removeAttribute(k) { delete this.attrs[k]; }
@@ -155,7 +157,7 @@ function open(address, box, how) {
   El.active = body;
   const location = { protocol: u.protocol, search: u.search, pathname: u.pathname, hash: u.hash, origin: 'null', replace: (to) => { t.went = to; }, assign: (to) => { t.went = to; } };
   Object.defineProperty(location, 'href', { get: () => u.href, set: (to) => { t.went = to; } });
-  const w = t.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, setInterval: (fn) => { t.tick = fn; return 1; }, clearInterval: () => { t.tick = null; }, navigator: {}, scrollTo() {}, addEventListener() {}, confirm: () => true, alert() {},
+  const w = t.w = { console, Date, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, setInterval: (fn) => { t.tick = fn; return 1; }, clearInterval: () => { t.tick = null; }, navigator: {}, scrollTo() {}, addEventListener() {}, confirm: () => true, alert() {},
     Event: function (type, o) { Object.assign(this, { type }, o); }, performance: { getEntriesByType: () => [{ type: how || 'navigate' }] }, localStorage: store(box.local), sessionStorage: store(box.session), history: { replaceState() {}, pushState() {} }, location,
     document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (x) => new El(x), createDocumentFragment: () => new El('#all'), createTextNode: (x) => x, addEventListener: (k, fn) => { (onDocument[k] = onDocument[k] || []).push(fn); },
       head: { appendChild: (s) => { if (s.tag !== 'script') return; if (/^(gloss|search|sync)\.js$/.test(s.src)) { s.onload && s.onload(); return; } if (fs.existsSync(path.join(SITE, s.src))) { w.run(s.src); s.onload(); } else s.onerror(); } },
@@ -262,7 +264,10 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   const c = S.next(o);
   check('then set 2', c.set === 2 && c.what === 'learn', JSON.stringify(c));
   sets.forEach((s) => { s.refs.forEach((r) => Q.rate(r, 'got')); Q.mark(o, s.num, 'mocked'); });
-  const d = S.next(o);
+  // What comes besides the sets: the reader says that it is done, as with "Mark as done". Gives the last step and the names of the others.
+  const over = (plan) => { const l = []; let n = S.next(plan); while (n && /^(story|employer|break)$/.test(n.kind) && l.length < 20) { l.push(n.title); w.Day.mark({ o: plan }, n.id); n = S.next(plan); } return [n, l]; };
+  const [d, before] = over(o);
+  check('when all sets are done, first come your stories and why this job', before.some((x) => x === 'My stories') && before.some((x) => /Why this job/.test(x)), before.join());
   check('a plan that is done offers a mixed mock', d.what === 'again' && /^mock\.html\?job=aws-support.*&n=5/.test(d.href), JSON.stringify(d));
   const test = Object.assign({}, o, { kind: 'test' });
   if (Q.plan(test).test) {
@@ -272,7 +277,7 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   }
   const call = Object.assign({}, o, { kind: 'recruiter' });
   Q.plan(call).sets.filter((s) => !s.later).forEach((s) => Q.mark(call, s.num, 'mocked'));
-  const g = S.next(call);
+  const [g] = over(call);
   check('after the sets that are enough: back to the plan', g.what === 'plan' && g.title === 'Your ' + Q.plan(call).enough + ' sets are done' && g.label === 'Back to my plan' && /^plan\.html\?job=aws-support&kind=recruiter/.test(g.href), JSON.stringify(g));
   same('no plan, no next step', S.next(null), null);
 }
@@ -375,7 +380,7 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
 
 // ---------------------------------------------------------------- mock.html
 // Taps the button under a question of the mock interview, 6 seconds after it came: in less than 5, nobody can have said an answer.
-function answered(t) { t.w.Date = class extends Date { static now() { return Date.now() + 6000; } }; t.click('#done'); delete t.w.Date; }
+function answered(t) { t.w.Date = CLOCK.ahead(() => 6000); t.click('#done'); t.w.Date = Date; }
 // Goes through a mock interview. how: a letter for each question, g (Got it) or a (Not yet). The last one repeats.
 function mock(t, how, ticks) {
   const seenRefs = [];
@@ -432,7 +437,7 @@ function mock(t, how, ticks) {
   check('without a job it goes to Practice', /^practice\.html/.test(open('mock.html?role=all').went || ''));
   check('the set of an online test is a quick quiz', /^quiz\.html\?set=1&/.test(open('mock.html?set=1&job=aws-support&kind=test&time=1d&role=support').went || ''));
   const slow = open('mock.html?topic=dns&n=5&role=support');
-  slow.w.Date = class extends Date { static now() { return NOW + 121000 + (Date.now() - NOW); } };
+  slow.w.Date = CLOCK.ahead(() => 121000);
   check('the clock counts up', /^\d+:\d\d$/.test(slow.at('#clock')), slow.at('#clock'));
 }
 
@@ -658,8 +663,72 @@ function work(t, how) {
   const q = open(again.went, box); play(q, 'r');
   check('the last part makes the set done, and set 2 is next', done() && /^Set 1 is done\. Next in my plan$/.test(q.at('.nextup .eyebrow')) && /^practice\.html\?set=2&go=1&/.test(q.one('.nextup .primary').getAttribute('href')), q.at('.nextup'));
   check('the questions are the ones of the set', S0.refs.every((r) => w.Ask.state(r) !== 'new'));
-  { const z = open('practice.html?set=2&' + at, box); check('the plan can choose again', !!z.one('#auto') && (z.click('#auto'), !z.state.practice.setOwn && !z.state.many.setquiz && z.state.practice.setSheet === undefined && z.w.Ask.plan(o).sets[0].parts.map((x) => x.how).join() === 'sheet,read,mock' && z.w.Ask.plan(o).sets[1].parts.map((x) => x.how).join() === 'read,mock,tasks'), z.at('#setName')); }
+  { const z = open('practice.html?set=2&' + at, box); check('the plan can choose again', !!z.one('#auto') && (z.click('#auto'), !z.state.practice.setOwn && !z.state.many.setquiz && z.state.practice.setSheet === undefined && z.w.Ask.plan(o).sets[0].parts.map((x) => x.how).join() === 'sheet,read,mock' && z.w.Ask.plan(o).sets[1].parts.map((x) => x.how).join() === 'read,tasks,mock'), z.at('#setName')); }
   t.click('[data-from="job"]'); same('another choice has its own ways', on(), ['mock']);
+}
+
+// ---------------------------------------------------------------- the clock decides what comes between two parts, and after a practice
+// The interview is tomorrow at two. tests/next-test.js has the steps themselves.
+{
+  const at = PLAN + '&role=support', K = 'job:aws-support:tech', of = (h) => ({ html: h, eyebrow: text(parse(h).querySelector('.eyebrow')), title: text(parse(h).querySelector('h2')), buttons: parse(h).querySelectorAll('.nextup a, .nextup button').map(text), main: parse(h).querySelector('.primary') });
+  // A browser whose reader begins at nine. set(num, min, miss): reads a set and says it. The first ones (miss) are rated Not yet.
+  function morning() {
+    const box = { local: {}, session: {} }, r = { box, page: (a) => open((a || 'practice.html?') + at, box) }, w = () => r.page().w;
+    let hour = 9;
+    r.to = (h, d) => { hour = h; CLOCK.to(h, d); };
+    r.rate = (refs, min, miss) => { const x = w(); refs.forEach((ref, i) => { CLOCK.to(hour + (i + 1) * min / refs.length / 60); x.Ask.rate(ref, i < (miss || 0) ? 'again' : 'got', { secs: 60 }); }); hour += min / 60; };
+    r.set = (num, min, miss) => { const refs = w().Ask.plan(o).sets[num - 1].refs; r.rate(refs, min / 2); r.rate(refs, min / 2, miss); w().Ask.mark(o, num, 'mocked'); };
+    // Begins a set and reads it. Gives the card at the end of this part, and the parts.
+    r.read = (num, min) => { const go = r.page('practice.html?set=' + num + '&go=1&').went, id = /flow=(\w+)-/.exec(go)[1]; r.rate(w().Ask.plan(o).sets[num - 1].refs, min); r.flow = id; r.parts = JSON.parse(box.local['prepSite.v1']).flows[id].steps.map((s) => s.name); return of(open('practice.html?' + at + '&flow=' + id + '-0', box).w.Practice.flowCard()); };
+    r.over = (id) => w().Day.mark({ o }, id);
+    r.to(9); w().StudyPlan.setInterview(o, CLOCK.at(14, 1)); w().Prep.update((s) => { s.practice = { setSheet: false }; });
+    return r;
+  }
+  const a = morning(); a.set(1, 40); a.over('break'); a.over('story:1'); const c = a.read(2, 12);
+  same('a set has its task between reading and saying', a.parts, ['Read the answers', c.title, 'Mock interview']);
+  same('nothing waits: the set goes on', [c.eyebrow, c.buttons.length], ['Next: part 2 of 3', 1]);
+
+  const b = morning(); b.set(1, 40, 3); b.over('break'); b.over('story:1'); b.set(2, 40, 3); b.to(13); b.over('break'); const d = b.read(3, 12);
+  same('after reading, the questions that wait come first, and one tap goes on with the set', [d.eyebrow, d.title, d.buttons], ['Next in my plan', 'Repeat what you missed', ['Start', 'Later', 'Go on with part 2 of 3']]);
+  check('... at its next part', new RegExp('^[^?]+\\?.*flow=' + b.flow + '-1$').test(parse(d.html).querySelectorAll('.quiet')[0].getAttribute('href')), d.html);
+  check('... and the set counts as begun, not as done', !b.page().w.Ask.plan(o).sets[2].done && b.page().w.Practice.goingOn(o, b.page().w.Ask.plan(o).sets[2]).at === 1);
+
+  const e = morning(); e.set(1, 34); const f = e.read(2, 16);
+  check('a break can come between two parts: its button goes on with the set', /^Break, 10 min$/.test(f.title) && f.main.getAttribute('data-over') === 'break' && f.main.getAttribute('data-of') === K && new RegExp('flow=' + e.flow + '-1$').test(f.main.getAttribute('href')) && f.buttons.join() === 'Continue', f.html);
+
+  const g = morning(); g.set(1, 40); g.to(22.9); const h = g.read(2, 12);
+  same('at night the set waits for the morning', [h.title, h.buttons], ['Go on tomorrow at 9:00 AM', ['Go on with part 2 of 3']]);
+
+  // ---------- a repeat is one practice
+  const flows = (box) => { const l = JSON.parse(box.local['prepSite.v1']).flows; return Object.keys(l).map((id) => l[id]); };
+  const r = morning(); r.set(1, 40, 3); r.over('break'); r.over('story:1'); r.set(2, 40, 2); r.to(13);
+  const go = r.page('practice.html?again=1&n=5&').went, F = flows(r.box)[0];
+  same('the repeat of a plan starts at once, with its questions', [/^mock\.html\?list=[^&]+&job=aws-support&kind=tech&time=1d.*flow=\w+-0$/.test(go), F.steps.map((s) => s.name + ': ' + s.line), F.name], [true, ['Mock interview: 5 questions.'], 'Repeat, Cloud support engineer, technical round']);
+  const m = open(go, r.box); check('... the ones that were missed', m.at('.where') === 'Question 1 of 5'); mock(m, 'g', 0);
+  const n = look(m, 'mock.html, after a repeat'), was = n.at('.nextup h2');
+  same('at its end comes the next step of the plan', [n.at('.nextup .eyebrow'), was === n.w.Practice.next(o).title, was === 'Repeat what you missed'], ['Next in my plan', true, false]);
+  same('with nothing to repeat it is the plan page', morning().page('practice.html?again=1&').went.split('?')[0], 'plan.html');
+
+  // A missed task is part of it, once its time has come.
+  const t = morning(); t.set(1, 40, 3); const task = [].concat(...t.page().w.Ask.plan(o).sets.map((s) => s.refs)).map(A.topicOf).map((id) => A.topic(id).cases[0]).filter(Boolean)[0];
+  t.page().w.Ask.rate(task, 'again', { secs: 300 }); t.to(12);
+  t.page('practice.html?again=1&n=5&'); same('a missed task comes last', flows(t.box)[0].steps.map((s) => [s.name, s.href.split('?')[0]]), [['Mock interview', 'mock.html'], ['Task', 'case.html']]);
+
+  // Before an online test it is a quick quiz on what was learned so far.
+  { const q = morning(), x = PLAN.replace('tech', 'test') + '&role=support', ot = Object.assign({}, o, { kind: 'test' }), y = open('practice.html?' + x, q.box).w; y.Ask.plan(ot).sets[0].refs.forEach((ref) => y.Ask.rate(ref, 'got')); y.Ask.mark(ot, 1, 'mocked');
+    const z = open('practice.html?again=all&n=7&' + x, q.box).went, u = new URL(z, 'http://x/').searchParams; same('before an online test: a quick quiz on the topics of the sets that are done', [z.split('?')[0], u.get('count'), u.get('subjects').split(',').every((id) => y.Ask.plan(ot).sets[0].refs.map(A.topicOf).includes(id))], ['quiz.html', '7', true]); }
+
+  // ---------- "Mark as done" and Undo, on the last screen of a practice
+  const s = morning(), now = () => s.page().w.Practice.next(o); for (let i = 0; now().kind !== 'story' && i < 9; i++) if (now().kind === 'set') s.set(now().set, 40); else s.over(now().id);
+  s.page().w.Prep.update((y) => { y.flows = { z1: { t: 1, done: {}, steps: [{ name: 'Mock interview', line: '1 question.', label: 'Start', href: 'mock.html?list=' + P.putList([A.plan(o).sets[0].refs[0]]) + '&' + at + '&flow=z1-0' }], of: o, name: 'Repeat' } }; });
+  const v = open('mock.html?list=' + P.putList([A.plan(o).sets[0].refs[0]]) + '&' + at + '&flow=z1-0', s.box); mock(v, 'g', 0);
+  same('your stories come next, with "Mark as done"', [v.at('.nextup h2'), v.all('.nextup a, .nextup button').map(text)], ['My stories', ['Open My stories', 'Mark as done']]);
+  v.click('.nextup [data-over]');
+  const after = v.at('.nextup h2'), toast = text(v.body).includes('My stories: done.');
+  check('one tap marks them as done, and the card shows the next step', after !== 'My stories' && !!v.state.planDone[K]['day:story:1'] && toast, after + ' ' + JSON.stringify(v.state.planDone[K]));
+  const undo = v.all('button').filter((x2) => text(x2) === 'Undo')[0]; if (undo) v.click(undo);
+  same('... and Undo takes it back', [!!undo, v.at('.nextup h2'), !!v.state.planDone[K]['day:story:1']], [true, 'My stories', false]);
+  CLOCK.to(10);
 }
 
 // ---------------------------------------------------------------- the task of a set follows the interviews for the job (tasks in data/plans.js)

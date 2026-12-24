@@ -12,7 +12,6 @@
 main.one { padding-bottom: 3rem; }
 main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); }
 .quiet { display: inline-flex; align-items: center; min-height: 44px; }
-.nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 .nextup p.again { margin: 0.8rem 0 -0.6rem; padding-top: 0.3rem; border-top: 1px solid var(--hair); }
 .lab { display: block; margin: 0 0 0.45rem; font-weight: 600; }
 #job .site-search { margin: 0 0 0.6rem; }
@@ -45,6 +44,7 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
 <script src="ask.js"></script>
 <script src="focus.js"></script>
 <script src="practice.js"></script>
+<script src="day.js"></script>
 <script src="search.js"></script>
 <script>
 // The start page: the next step of the plan opened last, three choices that make a plan (the job, the round, the time left), the
@@ -225,17 +225,16 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
     var c = !p.o.mix && p.o.card && SP.card(p.o.card);
     return p.o.mix ? p.o.mix : (c ? c.employer : M.job(p.o.job).name) + ', ' + p.kindName.toLowerCase();
   }
-  // The next set, or null when the sets that are enough are done: before the extra ones, the plan page offers a full mock interview.
-  function setNow(p) { return p.next && !p.roundDone ? p.sets[p.next.set - 1] : null; }
-  // Where "Continue" leads: the next set, as on the plan page (next in practice.js). With these sets done, the plan page says what comes.
-  function step(p) { return setNow(p) ? window.Practice.next(p.o).href : A.href.plan(p.o); }
+  // Where the button leads: to the step that the plan page shows too (next in practice.js). With the sets done, that page says what comes.
+  function step(p, n) { n = n || window.Practice.next(p.o); return n && n.kind !== 'done' ? n.href : A.href.plan(p.o); }
   // The card "Next" of the plan opened last. p: Ask.plan(). due: how many questions rated Not yet wait to be repeated.
   function next(p, due) {
-    var s = setNow(p), n = s && window.Practice.next(p.o), quiz = n && n.count;
-    var head = s ? n.title : p.sets.length ? p.doneName : 'Your plan is empty';
-    var line = !p.sets.length ? 'Add a topic or an interview.' : s ? n.line : 'Now a full ' + (p.test ? 'quick quiz' : 'mock interview') + '.';
-    return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (quiz ? P.manyMark(esc(line), 'quiz', 10) : esc(line)) + '</p>' + ((n && n.segs) || '') + (quiz ? P.manyField('quiz', 10, { small: true }) : '') + '<div class="go"><a class="btn primary big"' + (quiz ? P.manyLink('quiz') : '') + ' href="' + esc(step(p)) + '">Continue</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
-      (due ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';
+    var X = window.Practice, n = X.next(p.o), over = !n || n.kind === 'done', c = over ? null : n.count, href = step(p, n);
+    var head = !n ? 'Your plan is empty' : over ? p.doneName : n.title;
+    var line = !n ? 'Add a topic or an interview.' : over ? n.free + 'Now a full ' + (p.test ? 'quick quiz' : 'mock interview') + '.' : n.line;
+    return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (c ? P.manyMark(esc(line), c.kind, c.d, c) : esc(line)) + '</p>' + ((n && n.segs) || '') + (c ? P.manyField(c.kind, c.d, { max: c.max, small: true }) : '') +
+      '<div class="go">' + (href ? '<a class="btn primary big"' + (c ? P.manyLink(c.kind) : '') + (n ? X.overLink(p.o, n) : '') + ' href="' + esc(href) + '">' + (over || n.kind === 'set' ? 'Continue' : esc(n.label)) + '</a>' : '') + (n ? X.extras(p.o, n) : '') + '<a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
+      (due && (over || n.kind === 'set') ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';
   }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also, change: the plan that gets a second interview, or
   // that is changed. other: another plan is made (#other), so the page has only its choices.
@@ -265,7 +264,8 @@ Ask.ready(function () {
   if (!what) going();
   if (change) line();
   // Another tab, or another device, went on: the cards show it at once.
-  if (!what && !other) Practice.fresh(function () { plan = o && Ask.plan(o); Practice.swap(main, X.body(plan, Ask.due(0, plan && plan.o).length, p, also), ['.nextup']); going(); });
+  function again() { plan = o && Ask.plan(o); Practice.swap(main, X.body(plan, Ask.due(0, plan && plan.o).length, p, also), ['.nextup']); }
+  if (!what && !other) { Practice.fresh(function () { again(); going(); }); Practice.onOver(again); }
   jobs();
   var find = document.getElementById('find');
   if (find) { if (S) S.mount(find, { inline: true }); else find.hidden = true; }

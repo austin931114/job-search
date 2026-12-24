@@ -40,7 +40,7 @@ function reader(x) {
     r.wait(t);
     if (s.kind === 'set') r.set(s.set, s.min);
     else if (s.kind === 'story') r.tell(Math.floor(s.min / 4), s.min);
-    else if (s.kind === 'repeat' && /^quiz/.test(s.href)) for (let i = 0; i < s.n; i++) { w.clock(t + (i + 1) * step / s.n - 1000); w.Prep.record({ kind: 'quiz', id: 'q' + i, topic: 'dns', ok: true, secs: 30 }); }
+    else if (s.kind === 'repeat' && r.p.test) for (let i = 0; i < s.n; i++) { w.clock(t + (i + 1) * step / s.n - 1000); w.Prep.record({ kind: 'quiz', id: 'q' + i, topic: 'dns', ok: true, secs: 30 }); }
     else if (s.kind === 'repeat') {
       const known = r.p.sets.flatMap((y) => y.refs).filter((ref) => A.last(ref)).sort((a, b) => A.last(a).at - A.last(b).at);
       [...new Set(A.due(t, o).concat(/again=1/.test(s.href) ? [] : known))].slice(0, s.n).forEach((ref, i) => r.rate(ref, true, t + (i + 1) * step / s.n - 1000));
@@ -138,9 +138,7 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
 }
 {
   const r = reader({ kind: 'test' }), test = r.list(), call = reader({ kind: 'recruiter' }).list();
-  check('an online test has no stories, and a quick quiz in place of each repeat', !only(test, 'story').length && only(test, 'repeat').length > 1 && only(test, 'repeat').every((s) => /^quiz\.html\?subjects=\w/.test(s.href) && /^Quick quiz/.test(s.name)), only(test, 'repeat').map((s) => s.name).join(' | '));
-  const quiz = only(test, 'repeat')[0], learned = only(test.slice(0, test.indexOf(quiz)), 'set').flatMap((s) => r.p.sets[s.set - 1].refs.map(r.w.Ask.topicOf)), asked = /subjects=([^&]*)/.exec(quiz.href)[1].split(',');
-  check('... on the topics of the sets before it, and on no other', asked.every((id) => learned.includes(id)) && asked.length === new Set(learned).size, asked.join());
+  check('an online test has no stories, and a quick quiz in place of each repeat', !only(test, 'story').length && only(test, 'repeat').length > 1 && only(test, 'repeat').every((s) => /^practice\.html\?again=/.test(s.href) && /^Quick quiz/.test(s.name)), only(test, 'repeat').map((s) => s.name).join(' | '));
   check('a recruiter call has why this job and your questions as two steps', /employer .*ask/.test(ids(call)), ids(call));
 }
 

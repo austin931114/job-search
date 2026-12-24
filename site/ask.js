@@ -951,7 +951,8 @@
   // The reader can choose how many questions the plan has (state.planMany). Then the time left does not count, and nothing is extra.
   // of: how many there are. minutes of a set: all its parts. left: what of it is still to do.
   // mixer(kind, role, depth, typed) gives the function that says what a set is made of. Called with the sets in order, it sets s.parts =
-  // [{ how, n, minutes }], s.minutes and s.left. The questions come first: read them, say them. An online test has no mock interview, but a
+  // [{ how, n, minutes }], s.minutes and s.left. The questions come first: read them, say them. A task stands between the two, because an
+  // answer that is said right after it was read is soon forgotten. An online test has no mock interview, but a
   // quick quiz with two questions for each one of the set. In a technical round and in a test, a task comes with every second set, from the
   // second one on. In a technical round the sets between them have a quick quiz. It is shorter, so there is less quiz than tasks (owner,
   // 2026-12-24). A round where people write code or SQL (typed) has a task there too, and no quiz. A recruiter call and a final loop have
@@ -974,9 +975,10 @@
       }
       function on(how) { return auto || own.indexOf(how) >= 0; }
       if (on('read')) add('read', n, minutes('read', s.refs, depth));
+      if (on('tasks') && !test) add('tasks', task, minutes('task', task));
       if (auto ? !test : on('mock')) add('mock', n, minutes('say', s.refs));
       if (on('quiz')) add('quiz', quiz, minutes('quiz', quiz));
-      if (on('tasks')) add('tasks', task, minutes('task', task));
+      if (on('tasks') && test) add('tasks', task, minutes('task', task));
       if (!l.length) add('read', n, minutes('read', s.refs, depth));
       s.parts = l;
       s.minutes = l.reduce(function (a, x) { return a + x.minutes; }, 0);
@@ -1282,6 +1284,8 @@
       var y = { plan: x.plan || (x.refs && SP().here()) };
       return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : x.mine ? 'mine=1' : '', planPart(y), x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], y);
     },
+    // The repeat of a plan, as one practice: n of the questions that wait, or of all that were answered so far.
+    repeat: function (o, n, all) { return address('practice.html', ['again=' + (all ? 'all' : 1), planPart({ plan: o }), 'n=' + (n >= P().ALL ? 'all' : n)], { plan: o }); },
     // The same questions as a mock interview, read aloud, for practice without hands.
     listen: function (x) { return href.mock(x).replace('mock.html', 'listen.html'); },
     // One page for the last 10 minutes before the interview of a plan.

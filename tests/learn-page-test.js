@@ -6,6 +6,7 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const CLOCK = require('./lib/clock.js'); // it is ten in the morning
 const SITE = path.join(__dirname, '..', 'site'), PAGE = fs.readFileSync(path.join(SITE, 'learn.html'), 'utf8');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -123,8 +124,7 @@ class Tab {
         head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (!fs.existsSync(path.join(SITE, s.src))) { if (s.onerror) s.onerror(); return; } if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
     w.window = w;
     vm.createContext(w);
-    w.late = () => tab.late;
-    vm.runInContext('(function () { var now = Date.now; Date.now = function () { return now() + late(); }; })();', w);
+    w.Date = CLOCK.ahead(() => tab.late);
     w.run = (f) => code(f).runInContext(w);
     TAGS.forEach(w.run);
     w.Prep.nav = (page) => { this.menu = page; };
@@ -431,7 +431,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('its first screen has the same next step now, and a way to learn it again', [card(again()), again().at('.howto'), again().w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).next], [card(t), 'Learn the ' + n + ' questions again', { set: 1, what: 'mock' }]);
   check('the set is ticked as learned', t.w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).sets[0].learned);
   t.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 1, 'mocked'); t.load();
-  same('after the mock interview the next set is next', [t.at('h1'), (/\d+ of \d+ sets done\.$/.exec(t.at('.last .lead')) || [''])[0]].concat(card(t)), ['Set 1 is done', '1 of ' + P.enough + ' sets done.', 'Set 2: ' + P.sets[1].title, P.sets[1].refs.length + ' questions, about ' + W.Prep.mins(P.sets[1].minutes), ['Learn the ' + P.sets[1].refs.length + ' questions'], 'learn.html?set=2&' + plan + '&role=support']);
+  same('after the mock interview the next set is next', [t.at('h1'), (/\d+ of \d+ sets done\.$/.exec(t.at('.last .lead')) || [''])[0]].concat(card(t)), ['Set 1 is done', '1 of ' + P.enough + ' sets done.', 'Set 2: ' + P.sets[1].title, P.sets[1].refs.length + ' questions, about ' + W.Prep.mins(P.sets[1].minutes) + '. Read the answers, then a task and a mock interview.', ['Start'], 'practice.html?set=2&go=1&' + plan + '&role=support']);
   // A reader who did set 2 first: set 1 is next. It begins with the cheat sheet, so its card starts the whole set (practice.js).
   { const x = goto('learn.html?set=2&' + plan + '&role=support').click('.btn.primary'); P.sets[1].refs.forEach(() => x.rate('got')); x.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 2, 'mocked'); x.load();
     same('a set that begins with the cheat sheet is offered with all its parts', card(x), ['Set 1: ' + s.title, n + ' questions, about ' + W.Prep.mins(s.minutes) + '. Read the cheat sheet and the answers, then a mock interview.', ['Start'], 'practice.html?set=1&go=1&' + plan + '&role=support']); }
@@ -476,10 +476,15 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   check('with more than one label among them', uniq(labels).length > 1 && labels.length > 9, labels.join());
   same('a set keeps the question of its address', [goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(s.refs[2]) + '&role=support').at('.where')], ['Question 3 of ' + n]);
   same('a question that has moved to another set opens there', goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(P.sets[1].refs[0]) + '&role=support').q, P.sets[1].refs[0]);
-  // After the last set of the round itself the plan is next, not a set with questions of other rounds.
-  const plans = t.w.Ask.plan, end = (more) => { t.w.Ask.plan = (o) => Object.assign(plans(o), more); const x = parse(t.w.LearnPage.last(t.w.LearnPage.run(t.w.LearnPage.read('?set=1&end=1&' + plan)), null, null)); t.w.Ask.plan = plans; return [text(x.querySelector('.nextup h2')), primary(x), x.querySelector('.nextup a').getAttribute('href')]; };
-  same('after the last set of a round the plan is next', end({ roundDone: true }), [P.doneName, ['Back to my plan'], 'plan.html?' + plan + '&role=support']);
-  same('and after the last set of all', end({ next: null })[0], P.doneName);
+  // After the last set of the round itself comes what the plan shows (Practice.next), and not a set with questions of other rounds.
+  {
+    const x = goto('learn.html?set=1&' + plan + '&role=support', JSON.parse(JSON.stringify(t.local))), o = { job: 'aws-support', kind: 'tech', time: '1d', role: 'support' }, B = x.w.Ask;
+    B.plan(o).sets.forEach((y) => { if (y.num <= P.enough) B.mark(o, y.num, 'mocked'); });
+    const all = []; let step;
+    do { step = x.w.Practice.next(o); x.load(); all.push(x.at('.nextup h2') === step.title && primary(x.box).join() === (step.label || '')); if (step.id) x.w.Day.mark({ o }, step.id); } while (step.id && all.length < 20);
+    check('after the last set of a round come the steps of the plan', all.length > 2 && all.every(Boolean), all.join());
+    same('and then the plan itself, with the full mock interview', [x.at('.nextup h2'), primary(x.box)], [P.doneName, ['Back to my plan']]);
+  }
   // Every set of some other plans.
   const bad = [];
   W.StudyMap.jobs().slice(0, 40).forEach((j) => ['recruiter', 'test', 'tech', 'final'].forEach((kind) => {
