@@ -140,7 +140,7 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the 90-minute pandas notebook test, the first gate in four 2026 reports, and live Python data wrangling.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the statistics role play: a regression table, its p-value and R-squared read aloud, an A/B test, and multicollinearity.
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: every 2025 and 2026 report that describes its case has arithmetic; its deeper guide has mental math practice.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: overfitting, precision and recall, data splits and leakage (one reason a model that tested well fails after launch), plus two or more follow-ups on any model you name; its deeper guide now covers encoders, imputers and scalers fitted on the training rows only, and gradient boosting.
+- More important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: overfitting, precision and recall, data splits and leakage (one reason a model that tested well fails after launch), plus two or more follow-ups on any model you name; its deeper guide now covers encoders, imputers and scalers fitted on the training rows only, and gradient boosting. Its tree models section covers bagging and random forests against boosting, and XGBoost with how it handles missing values, the reported follow-ups ([37], [43]).
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: live SQL with window functions and joins in a March 2026 round, and SQL items in the 2026 question bank.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the reported test is CodeSignal, and the site's CodeSignal section covers Capital One's data science test.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: the credit case: profit as revenue minus losses minus operating cost, and what a score cutoff trades away.
@@ -162,8 +162,7 @@ In order of importance:
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site; one report here is an analyst loop by its author's account, and another may be.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports, mostly before 2024, mention easy algorithm-style coding, and the nearby AI and machine learning track has 30 minutes of live coding; the 2025 and 2026 data science reports show pandas and SQL instead.
 
-Missing from the site:
-- Tree ensembles beyond gradient boosting: bagging and random forests against boosting, and XGBoost by name, with how it handles missing values: reported follow-ups ([37]) and pooled Glassdoor snippets ([43]). `ml`'s deeper guide now covers gradient boosting, its handling of gaps, a low learning rate and early stopping, and links scikit-learn's guide to ensembles, but no text explains bagging or random forests. Changed on 2026-12-23 (review): ordinal encoding and fit versus transform left this list, since `ml`'s deeper guide now covers OrdinalEncoder, TargetEncoder leakage, SimpleImputer and a scaler fitted on the training rows only.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

@@ -4,7 +4,10 @@
   G.topics = (G.topics || []).concat([
     { id: "pods", group: "k8s", imp: "more", title: "Pods, Deployments and what happens after apply",
       terms: ["pod", "k8s-deployment", "k8s-control-plane", "kubelet", "readiness-probe"],
+      why: "More important: the question bank has seven questions on Kubernetes architecture, more than on any other DevOps topic. IBM (2025) asked for the architecture and each part's job, and others ask why you'd use Kubernetes and what happens when the control plane fails. 66% of DevOps postings name Kubernetes.",
       what: "You declare what you want, and controllers keep fixing the difference. A Pod is one or more containers that share an IP address. A Deployment creates a ReplicaSet for each version, and that keeps the right number of Pods running. [[k-comp k-pods k-deploy]] **After `kubectl apply`:** the API server stores the object, a controller creates the Pods, the scheduler picks a node, the kubelet (the agent on that node) pulls the image and starts it, and the readiness probe has to pass before traffic arrives. [[k-comp k-sched k-probes]]",
+      short: "Five steps. The API server checks and stores my file, a controller creates the Pods, the scheduler picks a node for each one, the node pulls the image and starts the container, and the readiness probe has to pass before traffic arrives. Each step fails in its own way, so the status tells me where to look: Pending means no node fits, ImagePullBackOff a failed pull, and CrashLoopBackOff an app that dies.",
+      points: ["The API server checks the file and stores it, so a typing mistake stops there.", "A controller creates the Pods, and if a quota blocks that, no new Pod appears at all.", "The scheduler picks a node for each Pod, and if none fits, the Pod stays Pending.", "The node pulls the image and starts the container, where a wrong tag gives ImagePullBackOff and a dying app CrashLoopBackOff.", "The readiness probe has to pass, and until then the Pod shows zero of one ready and gets no traffic."],
       table: { head: ["You want to run", "Use"], rows: [
         ["An API or a website", "Deployment [[k-workloads]]"],
         ["One helper on every node, such as a log collector", "DaemonSet [[k-static]]"],
@@ -104,7 +107,10 @@
 
     { id: "probes", group: "k8s", imp: "more", title: "Probes: startup, readiness, liveness",
       terms: ["startup-probe", "readiness-probe", "liveness-probe"],
+      why: "More important: a 2025 DevOps interview asked for liveness against readiness probes, and a 2026 prep guide asks why a liveness probe with a short timeout keeps restarting a healthy app. A bad probe is also a common cause of the restarts and stuck rollouts that other questions describe.",
       what: "Probes are questions that Kubernetes keeps asking a container. **Startup:** have you finished starting? The others wait for it. **Readiness:** can you take traffic now? If not, you get none. **Liveness:** are you stuck? If yes, the container is restarted. [[k-probes]]",
+      short: "The Pods didn't crash, Kubernetes restarted them. My guess is that the liveness check runs a query: it took longer than one second, three checks in a row failed, and every container was restarted, each opening new connections to a busy database. I'd confirm it in the events, then point liveness at something that tests only the app, and at most let readiness look at the database.",
+      points: ["Twelve Pods restarting in the same minute share a cause: Kubernetes restarted them, and they didn't crash.", "Confirm it in the events, which say that the liveness probe failed.", "The liveness check probably runs a query that took longer than one second, three times in a row.", "The restarts made it worse, because each container opened new connections to a busy database.", "Point liveness at something that tests only the app, and at most let readiness look at the database."],
       ex: { label: "Three probes for an app that starts slowly", code: "startupProbe:            # up to 30 x 10 = 300 seconds to start\n  httpGet: { path: /healthz, port: 8000 }\n  periodSeconds: 10\n  failureThreshold: 30\nreadinessProbe:\n  httpGet: { path: /ready, port: 8000 }\n  periodSeconds: 5\nlivenessProbe:\n  httpGet: { path: /healthz, port: 8000 }",
         note: "The defaults: every 10 seconds, 1 second to answer, 3 failures in a row. [[k-probes]]" },
       breaks: [
@@ -202,7 +208,10 @@
 
     { id: "oomk", group: "k8s", imp: "more", title: "OOMKilled: over the memory limit",
       terms: ["oomkilled", "oom-killer", "resource-requests", "eviction"],
+      why: "More important: a 2026 prep guide lists a Pod that restarts every few minutes with exit code 137 among the questions candidates reported for Google SRE, and another 2026 guide asks what happens over a memory limit. Crashing Pods came up in 3 of 134 recorded DevOps interviews in a vendor's count.",
       what: "The container used more memory than its limit, so the kernel ended it. `describe` shows Last State `Terminated`, Reason `OOMKilled`, Exit Code 137. [[k-mem]]",
+      short: "Maybe, but I'd look at the memory graph first. If it climbs without end and drops only at each restart, it's a leak, and a higher limit only moves the crash. If it reaches the same level every day, the limit is too low, and raising it is right. If customers are affected now, I'd raise it first, say it's temporary, and write down who checks the graph and when.",
+      points: ["Look at the memory graph before you change the limit.", "If it climbs without end and drops only at restarts, it's a leak, and a higher limit only delays the crash.", "If it peaks at the same level every day, the limit is too low, so raise it with some room.", "If it dies only on certain inputs, look at their size and work through them in pieces.", "If customers are affected now, raise it first, call it temporary, and check that the node has room."],
       table: { head: ["Memory over time", "Likely cause", "What to do"], rows: [
         ["Climbs for hours, drops at the restart, climbs again", "A leak", "Fix the leak. A higher limit only buys time"],
         ["Dies while it starts", "The limit is below what the app loads", "Raise the limit, or load less"],

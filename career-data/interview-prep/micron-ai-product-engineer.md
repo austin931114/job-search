@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: context engineering and vector databases are named.
 - More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the posting asks for semiconductor industry experience; why memory is scarce, and a sentence for this job.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: adoption is named; the case to practice is an AI assistant for a business team, with a rollout plan.
+- More important: [Employer market: Micron](../../site/subject.html?id=market-micron) `market-micron`: what DRAM, NAND and HBM are and how they differ, who makes them and why prices swing; the posting asks for semiconductor industry experience.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Snowflake and Cortex are preferred, not required.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: for adoption and outcome measures.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: you partner with data engineering on both.
@@ -134,9 +135,7 @@ In order of importance:
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: a test-prep vendor claims SHL; not confirmed.
 - Can skip: none. No source shows a round that leaves one of these out.
 
-Missing from the site:
-- Semiconductor memory basics (what DRAM, NAND and HBM are and how they differ): the posting asks for semiconductor industry experience, and the site names these chips only in a table row. Now on the site: a fab's front end at outline level (deposition, lithography, etch, implant, polishing, measurement) in [Semiconductor fab basics](../../site/subject.html?id=fab), and why memory is scarce in 2026 and HBM is sold out for 2027, with a sentence for this job, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
-- Now on the site: product owner work after launch for an internal AI tool (training, rollout in waves, adoption measures) in [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

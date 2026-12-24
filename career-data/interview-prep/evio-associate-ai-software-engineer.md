@@ -108,6 +108,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: a practical Python task is the likeliest coding format [inferred from JD].
+- More important: [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: the practice endpoint as a build: FastAPI with an ORM, a 404 for an unknown id, and fakes for a provider or a model call in tests.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: joins and filters, parameterized and read-only, checked against expected results.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: Python REST APIs, and approved APIs connected to AI tools.
 - More important: [Lambda](../../site/subject.html?id=lambda) `lambda` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: the serverless stack the posting names.
@@ -133,7 +134,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database or an AI tool in a test. Narrowed on 2026-12-23: Online tests (`tests`) now has a part on tests and edge cases as the follow-up (name the cases first, write one parametrized pytest test, pass fakes for the clock), and pytest basics appear inside the AI engineer guide, but no subject covers tests for an API or fakes for a database or an AI tool.
+- Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database in a test. Narrowed on 2026-12-23: Online tests (`tests`) now has a part on tests and edge cases as the follow-up (name the cases first, write one parametrized pytest test, pass fakes for the clock), Build a small program in stages (`code-build`) tests a provider and a model call through fakes, and pytest basics appear inside the AI engineer guide, but no subject covers tests for an API or a fake database.
 
 ## Gaps and how to answer them (Less important)
 

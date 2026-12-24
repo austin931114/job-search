@@ -112,6 +112,7 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Power BI](../../site/subject.html?id=powerbi) `powerbi`: dashboards and Power BI or Tableau are named.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ETL pipelines are named.
 - More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: one Micron IE online assessment had reasoning questions of the IQ test kind; a test-prep vendor claims SHL.
+- More important: [Employer market: Micron](../../site/subject.html?id=market-micron) `market-micron`: DRAM versus NAND, what HBM is, and where Micron and its fabs stand, for questions about the products the fab makes.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: common in IE work; not named in the posting.
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI is a preferred skill.
 - Less important: [Data quality](../../site/subject.html?id=quality) `quality` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: for root cause work on 24/7 systems.
@@ -122,7 +123,6 @@ In order of importance:
 Missing from the site:
 - Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, and says to test a dispatching change in a simulation, but does not teach building one.
 - Now on the site: queue-time limits and how a fab manages them, a More important part of [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie).
-- Semiconductor memory basics (DRAM versus NAND, and what HBM is): the site names these chips only in a table row. Now on the site: the front-end process flow at outline level (deposition, lithography, etch, implant, polishing, measurement), cycle time, X-factor and equipment states in [Semiconductor fab basics](../../site/subject.html?id=fab); and what Manassas makes (DDR4 and LPDDR4) and why memory is scarce in 2026, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
 
 ## Gaps and how to answer them (Less important)
 

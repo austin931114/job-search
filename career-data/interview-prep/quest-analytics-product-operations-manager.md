@@ -114,7 +114,7 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`, [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: case numbers and the career move.
 - Can skip: none. No report shows that a Quest round leaves any of these out.
 
-Missing from the site (site search, 2026-12-23; [20]): product operations as a job (running the systems and processes that support product managers; [18]); the PDLC stages (`pm-agile` has only the "Milestone gate" term); portfolio reviews, quarterly planning and OKRs.
+Missing from the site: product operations as a job (running the systems and processes that support product managers; [18]); the PDLC stages (`pm-agile` has only the "Milestone gate" term); portfolio reviews, quarterly planning and OKRs (site search, 2026-12-23; [20]).
 
 ## Gaps and how to answer them (Less important)
 

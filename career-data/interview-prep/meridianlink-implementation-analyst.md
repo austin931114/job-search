@@ -129,10 +129,10 @@ In order of importance:
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: case sessions are possible; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no lending work and no project manager title.
+- Less important: [Employer market: MeridianLink](../../site/subject.html?id=market-meridianlink) `market-meridianlink`: loan origination and an indirect auto loan from dealer portal to funding, with stipulations and dealer reserve, in the product this job sets up.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Lending workflow basics: loan origination, indirect auto lending through dealer portals, stipulations, dealer reserve and funding. No site text mentions them.
 - Now on the site: adverse action rules for lenders (Regulation B notices and reasons, and FCRA) in [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin).
 - Billable professional services: utilization targets and tracking time on client projects. Now on the site: revenue and margin on a services project, including hours that cannot be billed, in [Budget and earned value](../../site/subject.html?id=pm-budget).
 

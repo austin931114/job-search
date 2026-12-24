@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: no report for the Support Engineer title; one 2020 Technical Support report (not re-read) had an introductory call and a challenge of up to about 10 hours; the other steps come from 2019 to 2025 reports for engineering, account and analyst roles, Spreedly's older careers text and the posting.
 **Process in one line:** introductory call, a work sample, an hour with a manager and an engineer, a culture-fit talk or a block of back-to-back interviews, a final hour with a director, then reference and background checks; 2 to 3 weeks in 2023 and 2025 reports [candidate reports only].
 **Study first:** [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser)
-**Biggest risk:** payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little payments operations material (in `ind-fin` and the `payments` quiz).
+**Biggest risk:** payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little payments operations material (in `ind-fin`, the `payments` quiz, and the Spreedly card form and gateway transcript parts of "Proxy and SDK debugging on web and mobile").
 
 ## The 15-minute version (More important)
 
@@ -101,7 +101,9 @@ In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Spreedly's older careers text and 2024 and 2025 reports include a work sample ([5], [19], [29]).
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: a Spreedly sentence for "What do you know about our industry?", a falling approval rate (soft and hard declines), 3-D Secure, tokens and PCI scope.
+- More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: the Checkout SDK and iFrame in the browser, seeing what a phone app sends, and reading a gateway transcript to tell a decline from a setup error.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: authorization, capture, void, refund and expiry.
+- Less important: [Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP](../../site/subject.html?id=sec-frameworks) `sec-frameworks`: what PCI DSS keeps in scope when a product stores card tokens, the vault included.
 - Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` (works in test, fails in production), `postmortem` (retrospectives), `monitoring` (Datadog).
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (Ruby), [Mobile apps](../../site/subject.html?id=mobile) `mobile` (Android and iOS SDKs), `websec`, `tls`, `signin`, `ai-tools`, `scripts`.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (the background and reference check), `hire-auth` (the sponsorship line in the Jobicy copy), `hire-fit` (support after engineering titles).
@@ -111,11 +113,11 @@ In order of importance:
 
 Missing from the site:
 - Orchestration and routing: `ind-fin` says only that an orchestrator routes each payment to the best gateway; how routing rules and a retry on a second gateway work is missing ([1]).
-- The vault: the `payments` quiz compares network tokens with vault tokens and says tokens shrink PCI scope; how the vault keeps the card and passes it to a gateway is missing ([9]).
+- The vault: the `payments` quiz compares network tokens with vault tokens and says tokens shrink PCI scope, and "Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP" (`sec-frameworks`) adds that the vault itself stays in scope; how the vault keeps the card and passes it to a gateway is missing ([9]).
 - 3DS2: `ind-fin` defines 3-D Secure only as the card's bank checking the online buyer; the frictionless and challenge flows and strong customer authentication are missing.
-- Declines and error mapping: `ind-fin` covers a falling approval rate and soft and hard declines. Missing: issuer declines, blocked payments and invalid API calls need different responses, and decline codes and API errors are separate lists (as of 2026-12-23; [18]); Spreedly maps gateway errors to its own codes ([9]).
+- Declines and error mapping: `ind-fin` covers a falling approval rate and soft and hard declines, and "Proxy and SDK debugging on web and mobile" (`proxy-debug`) tells a decline from a setup error or a timeout in a gateway transcript and shows Spreedly's normalized failure reasons. Missing: blocked payments need a response of their own, and decline codes and API errors are separate lists (as of 2026-12-23; [18]).
 - Account updater, which refreshes stored cards when a bank reissues them; the `payments` quiz has network tokens only ([14]).
-- Payment SDK debugging in the browser and on mobile (iFrames, hosted fields), and reading a gateway transcript.
+- Payment SDK debugging inside the mobile Checkout SDKs (iOS, Android, React Native). "Proxy and SDK debugging on web and mobile" (`proxy-debug`) covers the browser side, what a phone app sends, and reading a gateway transcript.
 - Ruby on Rails and Sidekiq stack traces, and Sentry errors (Datadog is on the site).
 
 ## Gaps and how to answer them (Less important)

@@ -4,7 +4,10 @@
   G.topics = (G.topics || []).concat([
     { id: "image", group: "docker", imp: "more", title: "Images, layers and the build cache",
       terms: ["image-layer", "build-cache", "multi-stage-build", "image-digest", "dockerfile"],
+      why: "More important: Docker images come up in four reported DevOps and platform interviews from 2025 and 2026, at IBM, Siemens, dunnhumby and an unnamed employer, from multi-stage builds to image optimization. 55% of DevOps postings name containers.",
       what: "An image is a stack of read-only layers plus a few settings, such as which command to run. A container is a running copy with a thin writable layer on top. When you build again, Docker reuses the steps up to the first one that changed and runs everything below it. [[d-drv d-cache d-inval]] **Tag or digest:** a tag such as `1.4` is a name that somebody can move to a new image. A digest always means one exact image. [[d-best]]",
+      short: "I'd measure first: the build log shows which steps came from the cache, and `docker history` shows which step is big. For the time, I'd copy the package list and install the packages before I copy the code, so a small change doesn't install everything again. For the size, I'd use two stages, so the final slim image takes only the result and leaves the build tools behind.",
+      points: ["Measure first: the build log shows which steps used the cache, and `docker history` shows which step is big.", "Copy the package list and install the packages before you copy the code, so a code change reuses the install.", "In a pipeline, each job starts on a new machine with an empty cache, so the cache has to be saved somewhere.", "Use two stages, so the last one starts from a slim image and takes only the result.", "For a machine learning image, check the GPU libraries, because a service that only uses the CPU may not need them."],
       ex: { label: "A Dockerfile in the right order", code: "FROM python:3.13-slim AS build\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir --prefix=/install -r requirements.txt\n\nFROM python:3.13-slim\nWORKDIR /app\nCOPY --from=build /install /usr/local\nCOPY . .\nUSER 1000\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]",
         note: "The package list is copied and installed before the code, so a change in the code doesn't install every package again. The second stage leaves the build leftovers behind. [[d-opt d-multi]]" },
       breaks: [
@@ -46,7 +49,10 @@
 
     { id: "dexit", group: "docker", imp: "more", title: "A container that stops: read the exit code",
       terms: ["exit-status", "sigterm", "sigkill", "oomkilled", "restart-policy"],
+      why: "More important: PwC (2025) asked what you do when a container starts and exits at once, Siemens (2026) asked you to walk through a container's life, and a 2026 prep guide lists a Pod with exit code 137 among the questions candidates reported for Google SRE.",
       what: "A container lives as long as its main process. When that process ends, the container stops and leaves an exit code. [[d-multisvc d-runref]]",
+      short: "It tells me the process was killed: 137 is 128 plus 9, and 9 is the kill signal. It doesn't tell me who sent it. I'd check the `OOMKilled` flag for memory first. If that's false, a common cause is an app that ignores the stop signal, so Docker kills it, on Linux after 10 seconds by default, and in Kubernetes a failed liveness probe is a third case.",
+      points: ["137 is 128 plus 9, so the process got the kill signal.", "The code doesn't say who sent the signal.", "Check the `OOMKilled` flag first: if it's true, the container ran out of memory.", "If it's false, think of a stop that took too long, or in Kubernetes a failed liveness probe.", "Save the logs and the flag before you restart anything, because the next start resets the flag."],
       table: { head: ["Code", "Meaning", "Look at"], rows: [
         ["0", "The process finished normally [[d-runref]]", "Did the server go to the background?"],
         ["1 or another small number", "The app stopped with its own error [[d-exit]]", "The last lines of `docker logs`"],
@@ -68,7 +74,10 @@
       basis: "know", s: "bash-exit d-stop d-src-state k-probes" },
 
     { id: "dnet", group: "docker", imp: "less", title: "Docker networking: names and ports",
+      why: "Less important: 53% of DevOps postings name networking in general, and one reported interview, for a junior DevOps job in 2025, asked what Docker Compose is and how it works, a follow-up here. The same checks of port and address come back in Services and DNS: finding a Pod, which is More important.",
       what: "Containers on the same network that you created find each other by name. Containers on the default network don't. From outside, nothing gets in until you publish a port with `-p HOST:CONTAINER`. [[d-bridge d-port]]",
+      short: "I'd check three things in order: whether the port is published, which address the app listens on, and whether it answers from inside. `docker ps` shows the published ports, the host port first. If the app listens on 127.0.0.1, only that container can reach it, so I'd change it to 0.0.0.0. If a request inside the container works, the app is fine, and the problem is the port, the address or a cloud firewall.",
+      points: ["Check that the port is published: `docker ps` shows the host port first, then the container's port.", "Check the address: an app that listens on 127.0.0.1 can be reached only inside its own container, so it needs 0.0.0.0.", "Run a request inside the container: if that works and the outside doesn't, the app is fine.", "If it fails inside too, stop looking at the network and read the app's log.", "On a cloud server, also check the firewall around it, such as the security group."],
       breaks: [
         "**The app listens on `127.0.0.1`.** Inside a container, that means only this container can reach it. It has to listen on `0.0.0.0`. [[k-podapi man-netns]]",
         "**`EXPOSE` was taken for a published port.** It's only a note in the Dockerfile. [[d-ref]]",
