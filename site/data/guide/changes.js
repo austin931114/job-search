@@ -2714,6 +2714,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Snowflake is ending sign-in with a password alone, account by account from August to October 2026 (the dates may be extended). People then need multi-factor authentication (MFA) or single sign-on (SSO), and service users, the accounts that tools use, can't use a password at all: they sign in with a key pair, OAuth, a programmatic access token or workload identity federation. So a nightly load that fails at sign-in may still be using a password.",
+          "In the last phase, each `LEGACY_SERVICE` user, a service user that could still sign in with a password, becomes type `SERVICE`, which can't. Reader accounts, trial accounts and Snowflake Postgres are not covered: a password alone still works there.",
           "Delta Live Tables is now called Lakeflow pipelines, and old code still runs. The new Python API is `from pyspark import pipelines as dp`, with `@dp.table` for streaming tables and `@dp.materialized_view` for materialized views; it matches Apache Spark Declarative Pipelines, which Lakeflow pipelines build on.",
           "The Iceberg v3 spec is complete: deletion vectors (deleted rows kept as a bitmap instead of extra delete files), row lineage, a variant type for semi-structured data and nanosecond timestamps. Version 4 is still being designed."
         ],
@@ -2745,7 +2746,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "sources": [
-      { "title": "Snowflake: MFA rollout", "url": "https://docs.snowflake.com/en/user-guide/security-mfa-rollout", "why": "The phases that end password-only sign-in." },
+      { "title": "Snowflake: MFA rollout", "url": "https://docs.snowflake.com/en/user-guide/security-mfa-rollout", "why": "The phases that end password-only sign-in, and the accounts they don't cover." },
       { "title": "Snowflake: overview of authentication", "url": "https://docs.snowflake.com/en/user-guide/security-authentication-overview", "why": "Which methods suit service-to-service sign-in." },
       { "title": "Snowflake 2026_03 bundle: Gen2 by default", "url": "https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_03/bcr-2250", "why": "New standard warehouses are Gen2." },
       { "title": "Databricks: where is DLT", "url": "https://docs.databricks.com/aws/en/ldp/where-is-dlt", "why": "The rename and the new Python API." },
@@ -3221,7 +3222,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: every call pays for the whole prompt, and some prices rise past a size (OpenAI bills the whole request at twice the input price once it passes 272,000 input tokens). Retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
-          "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"Defending your RAG pipeline: chunks, hybrid search, reranking and recall at k\" explains; Amazon S3 Vectors now does full-text search (BM25, a keyword ranking) and hybrid search in the same index."
+          "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"Defend your RAG choices with numbers\" explains; Amazon S3 Vectors now does full-text search (BM25, a keyword ranking) and hybrid search in the same index."
         ],
         "tier": "more"
       },

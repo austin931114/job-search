@@ -68,8 +68,11 @@
       ],
       basis: "know" },
 
-    { id: "u-hand", group: "customer", imp: "less", title: "Handing over without losing the customer",
+    { id: "u-hand", group: "customer", imp: "more", title: "Handing over without losing the customer",
+      why: "More important: 5 of 17 saved support engineer postings name hand-offs between people, shifts or teams, and 8 more ask you to escalate cases to another team (our count). Questions from 2025 come close: keep the customer and internal teams informed (Zendesk), a customer annoyed by slow progress (New Relic), and speaking up for the customer (Snowflake). [[r_depth r_qtsea r_qtam r_qtsed]]",
       what: "What goes into the note for the next engineer is in the guide Incidents on this site. This is the other half: the customer. A handover can be silent, with an introduction in the ticket, or in a short call for all three of you. The harder the case, the warmer the handover. [[j_handoff]]",
+      short: "First I ask the product team one clear question: is somebody working on it, and when will you look at it next? Then I answer the customer the same day, even if the news is thin: what we know, that I can't promise a date yet, when I'll write again, and what works until then. I ask if that's still good enough, because the damage may have grown, and take new numbers to the team.",
+      points: ["I find out what's true first: one clear question to the product team, then a call or their lead.", "I answer the customer the same day, even if the news is thin.", "I say what's certain, and that I don't have a date yet that I can promise.", "I say when I'll write again, and what still works until then.", "I ask if that's still good enough, and take new numbers to the product team."],
       breaks: [
         "Nobody tells the customer, because each side thinks that the other did.",
         "The customer has to tell the whole story again.",
