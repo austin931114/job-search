@@ -18,7 +18,7 @@ The employer cards of 2026-12-23 end with a list "Missing from the site", and th
 - [HR and benefits data](../site/subject.html?id=hr-data)
 - [Time to event](../site/subject.html?id=time-to-event)
 
-Two sections went into existing subjects: buying signals into [GTM engineering](../site/subject.html?id=gtm-build), and tree models into [Machine learning basics](../site/subject.html?id=ml). The study sheets named under each topic list them.
+Two sections went into existing subjects: buying signals into [GTM engineering](../site/subject.html?id=gtm-build), and tree models into [Machine learning basics](../site/subject.html?id=ml-basics). The study sheets named under each topic list them.
 
 ## The short version
 
@@ -293,7 +293,7 @@ Another session had turned the underlining off for "single source" in the BI too
 
 ### Tree models
 
-- **Subject:** the existing `ml` ("Machine learning basics"); the section went on its reading list. **Quiz topic:** the existing `dsml`.
+- **Subject:** `ml-basics` ("Machine learning basics", split off from `ml` later on 2026-12-23); the section went on its reading list. **Quiz topic:** the existing `dsml`.
 - **Section `gdb-trees`.** More important for analyst, Less important for solutions. It covers:
   - one tree;
   - bagging and random forests with the out-of-bag error;
