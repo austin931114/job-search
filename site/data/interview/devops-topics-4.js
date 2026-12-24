@@ -93,7 +93,10 @@
 
     { id: "incident", group: "ops", imp: "more", title: "Running an incident",
       terms: ["incident", "incident-lead", "blast-radius", "rollback"],
+      why: "More important: reported SRE interviews asked about incidents at Bloomberg (2025, a website down after a deployment), Cisco ThousandEyes (2025, scenarios on incident management) and Datadog (2026, a real past incident, decision by decision). On-call or incidents are named in 55% of the DevOps and platform postings counted for this guide.",
       what: "In a big outage, one person leads and doesn't fix. They keep the overview, give out the work and decide. One group changes the system, and nobody else does. Someone tells customers and managers what's going on, at fixed times. [[s-manage w-inc pd-roles]]",
+      short: "First I say in the channel that there's an incident, check if it's every customer or some, and make sure one person leads. Then I look at what changed in the last hour, and if there was a release, we save the logs and roll it back, even before we understand it. Meanwhile someone tells customers what's broken and when they'll hear from us again. When it's back, I test it like a customer would.",
+      points: ["Say early, in the channel where people look, that there's an incident.", "Check how bad it is: every customer or some, and since when.", "If it's big, ask for help and make sure one person leads, which in your first week may be somebody else.", "Look at what changed in the last hour, save the logs, and roll a release back even before you understand the cause.", "Tell customers what doesn't work, that you're on it, and when they'll hear from you again."],
       table: { head: ["Role", "Does", "Doesn't"], rows: [
         ["Incident commander", "Leads, decides, keeps the overview [[pd-roles s-manage]]", "Fix things [[pd-roles]]"],
         ["Operations", "The only ones who change the system [[s-manage]]", "Write to customers"],
