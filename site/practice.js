@@ -9,11 +9,12 @@
   function uniq(a) { var seen = {}; return a.filter(function (x) { if (Object.prototype.hasOwnProperty.call(seen, x)) return false; seen[x] = true; return true; }); }
   function flat(a) { return [].concat.apply([], a); }
   function many(n, one, more) { return n + ' ' + (n === 1 ? one : more || one + 's'); }
-  // A topic in a few words: "Pipelines: build, test, release" is Pipelines. names(ids, 2): "DNS, Linux and 3 more".
-  function short(id) { return ((M.subject(id) || {}).name || '').split(': ')[0]; }
+  // A topic in a few words, the same as in the titles of the sets: "Pipelines: build, test, release" is Build pipelines.
+  // names(ids, 2): "DNS, Linux and 3 more".
+  function short(id) { return A().capital(A().shortName(id)); }
   function names(ids, max) {
-    var all = uniq(ids.map(short).filter(Boolean)), n = max || 2;
-    return all.length === n + 1 ? all.join(', ') : all.slice(0, n).join(', ') + (all.length > n ? ' and ' + (all.length - n) + ' more' : '');
+    var all = uniq(ids.map(function (id) { return A().shortName(id); }).filter(Boolean)), n = max || 2;
+    return A().capital(all.length === n + 1 ? all.join(', ') : all.slice(0, n).join(', ') + (all.length > n ? ' and ' + (all.length - n) + ' more' : ''));
   }
 
   // ------------------------------------------------------------ the plan
@@ -246,7 +247,7 @@
   // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
     '.pick.hits{margin:.6rem 0 0}.pick.hits:empty,.pick.hits[hidden],.none:empty{display:none}' +
-    '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}.rows2 .m.read{color:var(--link,var(--accent));font-weight:600}' +
+    '.pick button:disabled{opacity:.5}.pick button[hidden]{display:none}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}.rows2 .m.read{color:var(--link,var(--accent));font-weight:600}' +
     '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li{margin:0;max-width:none}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}.two+details.fold{border-top:0}' +
     '@media(max-width:40rem){.two{grid-template-columns:1fr}.two li+li{border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:0}}' +
     '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +

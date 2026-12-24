@@ -187,6 +187,7 @@ same('one of many', [X.many(1, 'task'), X.many(3, 'task'), X.many(2, 'reply', 'r
 {
   const ids = A.plan(o).sets[0].refs.map(A.topicOf).concat(A.plan(o).sets.map((s) => A.topicOf(s.refs[0])));
   check('topics in a few words', X.names(['dns'], 2) === 'DNS' && / and \d+ more$/.test(X.names(ids, 1)) && !/:/.test(X.names(ids, 9)), X.names(ids, 1));
+  same('the same words as in the titles of the sets, so no name holds a comma', [X.names(['agents', 'rag', 'ml']), X.names(['ps-project', 'agents']), X.short('agents'), X.short('dbt'), X.names(['no-topic']), X.short('no-topic')], ['Agents, RAG, language models', 'Agents', 'Agents', 'dbt', '', '']);
 }
 same('the first sentence of a reason', X.sentence('Private DNS changes what a name means inside this VPC. The rest is long.'), 'Private DNS changes what a name means inside this VPC.');
 same('a very short one gets the next one too', X.sentence('Correct. A lease has an end date. More text here.'), 'Correct. A lease has an end date.');
@@ -254,6 +255,7 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
 // ---------------------------------------------------------------- practice.html
 {
   const t = look(open('practice.html?role=support', rated({}, 0, (s) => { s.quizHistory = [{ when: '2026-03-04 10:00', mode: 'quiz', right: 7, total: 10, topics: ['dns'] }, { when: '2026-03-04 10:01', mode: 'retry', right: 1, total: 3, topics: ['dns'] }, { when: '2026-03-05 10:00', mode: 'mock', right: 4, total: 6, topics: ['dns'] }]; })), 'practice.html', 20);
+  same('no choice that holds nothing: no question is rated Not yet, and no quiz question was missed', t.all('[data-from]').map(text), ['Most asked for my job', 'A topic', 'Everything for my job', 'A topic']);
   same('three choices, and the mock interview is the main one', [t.all('h2').map(text).filter((h) => /Mock interview|Quick quiz|Tasks/.test(h)).length, t.all('.primary').map(text)], [3, ['Start']]);
   same('my results stay closed until they are opened', t.all('.results li').length, 0);
   t.body.querySelectorAll('details').forEach((d) => { d.open = true; });
@@ -268,6 +270,13 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   const p = open('practice.html?' + PLAN + '&role=support');
   check('with a plan both start with the plan', /^mock\.html\?job=aws-support&/.test(start(p)[0]) && /^quiz\.html\?count=10&start=1&job=aws-support&/.test(start(p)[1]), start(p).join());
   check('a page without a job works too', open('practice.html?role=all').all('.go').length === 2);
+  same('and one choice alone is not shown', open('practice.html?role=all').all('#mock [data-from]').length, 0);
+  {
+    // Set 1 is learned, and a question of set 2 is rated Not yet.
+    const sets = A.plan(o).sets, half = open('practice.html?' + PLAN + '&role=support', rated(Object.assign({ [sets[1].refs[0]]: 'again' }, ...sets[0].refs.map((r) => ({ [r]: 'got' })))));
+    same('a set has the title of the plan page', half.at('#mock .what'), 'Set 1: ' + sets[0].title);
+    same('the questions rated Not yet are a choice, with their number', half.all('#mock [data-from]').map(text), ['From my plan', 'A topic', 'Rated Not yet (1)']);
+  }
   // A plan for an online test: the quick quiz is the main card, and the tasks of such tests come first.
   const e = look(open('practice.html?job=data-analyst&kind=test&time=1d&role=analyst'), 'practice.html, an online test', 20), shown = e.all('#kinds b').map(text), live = Object.values(A.KINDS);
   same('for an online test the quick quiz comes first, and it has the main button', [e.all('h2').map(text).slice(0, 3), e.all('.primary').map(text), e.one('#quiz').className], [['Quick quiz', 'Tasks', 'Mock interview'], ['Start 10 questions'], 'nextup']);

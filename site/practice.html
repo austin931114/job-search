@@ -18,6 +18,7 @@ main.one > h1 { margin-bottom: 0.9rem; }
 .choice.card { padding: 1.25rem 1.5rem 1.5rem; }
 .choice .btn { min-height: 2.75rem; }
 .listen { display: inline-flex; align-items: center; min-height: 44px; margin-left: 1rem; }
+@media (max-width: 40rem) { .listen { display: flex; margin: 0.35rem 0 -0.5rem; } }
 .listen[hidden] { display: none; }
 .what { margin: 0 0 0.9rem; }
 .what:empty { display: none; }
@@ -55,8 +56,10 @@ main.one > h1 { margin-bottom: 0.9rem; }
     var plan = X.plan(), again = X.notYet().length, offer = X.offers(plan, 4), first = plan ? 'plan' : 'job', job = !plan && offer.length, test = !!plan && (A.plan(plan) || {}).test;
     var mock = { from: plan || job ? first : 'topic', topic: '', n: 5 }, quiz = { from: first, topic: '' };
 
+    // Only choices that hold something: a third value in a choice hides it until its questions are counted. One choice alone is none.
     function from(id, list) {
-      return '<div class="pick" role="group" aria-label="Which questions" id="' + id + '">' + list.map(function (c) { return c ? '<button type="button" data-from="' + c[0] + '"' + (c[2] ? ' disabled' : '') + '>' + esc(c[1]) + '</button>' : ''; }).join('') + '</div>';
+      list = list.filter(Boolean);
+      return list.length < 2 ? '' : '<div class="pick" role="group" aria-label="Which questions" id="' + id + '">' + list.map(function (c) { return '<button type="button" data-from="' + c[0] + '"' + (c[2] ? ' hidden' : '') + '>' + esc(c[1]) + '</button>'; }).join('') + '</div>';
     }
     // The main one is a card with a border, and has the only main button.
     function part(id, isMain, name, text, choices, label, more) {
@@ -64,11 +67,11 @@ main.one > h1 { margin-bottom: 0.9rem; }
     }
     var parts = [
       part('mock', !test, 'Mock interview', test ? 'For the talks after the test: answer real questions out loud.' : 'Answer real questions out loud, one after another.',
-        from('mFrom', [plan ? ['plan', 'From my plan'] : job ? ['job', 'Most asked for my job'] : null, ['topic', 'A topic'], ['again', again ? 'Rated Not yet (' + again + ')' : 'Rated Not yet', !again]]) + '<div class="what"></div>' +
+        from('mFrom', [plan ? ['plan', 'From my plan'] : job ? ['job', 'Most asked for my job'] : null, ['topic', 'A topic'], again ? ['again', 'Rated Not yet (' + again + ')'] : null]) + '<div class="what"></div>' +
         '<div class="pick" role="group" aria-label="How many" id="mMany"><button type="button" data-n="5">5 questions</button><button type="button" data-n="10">10 questions</button></div>',
         test ? 'Start the mock interview' : 'Start', '<a class="quiet listen">Listen and answer, without hands</a>'),
       part('quiz', test, 'Quick quiz', test ? 'Multiple choice, as in most online tests. About 5 minutes.' : 'Multiple choice. For online tests, or to check facts in 5 minutes.',
-        from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed']]) + '<div class="what"></div>', 'Start 10 questions'),
+        from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed', true]]) + '<div class="what"></div>', 'Start 10 questions'),
       '<section class="choice" id="tasks"><h2>Tasks</h2><p>' + (test ? 'Write SQL or a script, work out numbers, pick the best answer. As in an online test.' : 'Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.') + '</p><div id="kinds"></div></section>'];
     main.innerHTML = '<h1>Practice</h1>' + (test ? [parts[1], parts[2], parts[0]] : parts).join('') + '<details class="fold" id="mine"><summary>My results</summary><div>' + X.results(10) + '</div></details>';
 
@@ -100,7 +103,7 @@ main.one > h1 { margin-bottom: 0.9rem; }
     }
     wire(document.getElementById('mock'), mock, function () {
       var c = X.pick({ again: mock.from === 'again', n: mock.n }, plan);
-      return !c || !c.refs.length ? '' : (c.set ? 'Set ' + c.set + ': ' : '') + X.names(c.refs.map(A.topicOf));
+      return !c || !c.refs.length ? '' : c.set ? 'Set ' + c.set + ': ' + A.plan(plan).sets[c.set - 1].title : X.names(c.refs.map(A.topicOf));
     }, function () { return mock.from === 'topic' ? A.href.mock({ topic: mock.topic, n: mock.n }) : mock.from === 'again' ? A.href.mock({ again: true, n: mock.n }) : X.mockHref(plan, mock.n); });
     var redraw = wire(document.getElementById('quiz'), quiz, function () { return ''; }, function () {
       return X.quizHref(quiz.from === 'topic' ? { topics: [quiz.topic] } : quiz.from === 'missed' ? { mode: 'missed' } : plan ? { plan: plan } : {});
@@ -119,8 +122,8 @@ main.one > h1 { margin-bottom: 0.9rem; }
       results = X.taskResults(log); tasks();
       Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { known[id] = true; }); });
       n = window.Learn.lists(st).missed.filter(function (id) { return known[id]; }).length;
-      b.disabled = !n;
-      b.textContent = 'The ones I missed' + (n ? ' (' + n + ')' : '');
+      b.hidden = !n;
+      b.textContent = 'The ones I missed (' + n + ')';
       if (!n && quiz.from === 'missed') { quiz.from = first; redraw(); }
     });
   }, { more: function () { return SP.cardFiles(X.plan()); } });

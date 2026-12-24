@@ -626,9 +626,11 @@
     salesops: 'sales forecasts', 'crm-data': 'CRM data', 'crm-admin': 'CRM setup', routing: 'lead routing', 'ops-case': 'sales operations', 'gtm-build': 'lead tools', attribution: 'attribution', 'growth-ops': 'contract awards', payments: 'payment networks', credit: 'credit risk', 'id-fraud': 'identity fraud', 'fraud-score': 'fraud scores', health: 'healthcare data', 'hc-exchange': 'health records', 'hc-payment': 'Medicare claims', 'hc-plans': 'health plans', 'hr-data': 'HR data', adtech: 'ad tech', gov: 'public sector data', 'audit-controls': 'audits', 'fin-records': 'message records', 'sec-frameworks': 'security frameworks', 'privacy-laws': 'privacy laws',
     'ind-how': 'the industry', 'ind-fin': 'fintech', 'ind-dc': 'cloud and chips', 'ind-health': 'healthcare', 'ind-saas': 'B2B SaaS', 'ind-gov': 'public sector', 'ind-sec': 'security', 'ind-ad': 'ad fees', 'ind-build': 'construction', 'ind-voice': 'voice agents', 'ind-human': 'human services', 'ind-grants': 'grants', 'ind-fedbuy': 'federal buying', 'ind-crypto': 'crypto', 'ind-market': 'order books', 'ind-tax': 'sales tax', 'ind-retail': 'retail data', 'ind-commerce': 'ecommerce', 'ind-xslt': 'XSLT', 'ind-ctv': 'connected TV'
   }, AREAS = { talk: 'interview', hire: 'first call', screens: 'online test', customer: 'customer', trouble: 'troubleshooting', net: 'networking', linux: 'Linux', web: 'web', aws: 'AWS', ship: 'deployment', db: 'database', data: 'data', ai: 'AI', code: 'coding', design: 'system design', pm: 'project', dc: 'data center', buying: 'buying', biz: 'business', industry: 'industry', market: 'market' };
-  function shortName(id) { var x = M().subject(id).name.split(': '); return at(NAMES, id) || (x[0] === 'Employer market' ? x[1] + ' market' : x[0].split(/, | \(/)[0]); }
+  function shortName(id) { var t = M().subject(movedTopic(id)), x = t ? t.name.split(': ') : ['']; return (t && at(NAMES, t.id)) || (x[0] === 'Employer market' ? x[1] + ' market' : x[0].split(/, | \(/)[0]); }
   function areaName(area) { return at(AREAS, area) || 'other'; }
-  function joined(l) { var s = l.join(l.length === 2 && !/ and /.test(l.join()) ? ' and ' : ', '); return s.charAt(0).toUpperCase() + s.slice(1); }
+  // The product dbt is written with a small letter, also at the start.
+  function capital(s) { return /^dbt\b/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1); }
+  function joined(l) { return capital(l.join(l.length === 2 && !/ and /.test(l.join()) ? ' and ' : ', ')); }
   // The title of a set names more than half of its questions, in 2 to 6 words: up to 3 of its topics, the ones with most questions first,
   // or else its areas.
   function setTitle(refs) {
@@ -783,7 +785,7 @@
 
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, last: last, useLog: useLog,
-    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
+    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how
   };
 })();

@@ -230,7 +230,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
       s.refs.forEach((r) => { const t = A.topicOf(r); c[t] = (c[t] || 0) + 1; if (Math.abs(i - Math.floor(place[r] / 5)) > 3) far.push(id + ' ' + r); });
       // In the first 6 sets, the other questions of a topic wait when there is something else to ask.
       if (i < 6 && kind !== 'test' && Object.keys(c).some((t) => c[t] > (/^(stories|lp)$/.test(t) ? 3 : 2))) five.push(id + ' set ' + s.num);
-      if (w < 2 || w > 6 || !/^[A-Z]/.test(s.title) || /[\u2013\u2014+]/.test(s.title)) title.push(id + ' ' + s.num + ' ' + s.title);
+      if (w < 2 || w > 6 || !/^([A-Z]|dbt )/.test(s.title) || /[\u2013\u2014+]/.test(s.title)) title.push(id + ' ' + s.num + ' ' + s.title);
       if (s.refs.filter((r) => says.includes(' ' + A.shortName(A.topicOf(r)).toLowerCase() + ' ') || says.includes(' ' + A.areaName(area(r)).toLowerCase() + ' ')).length * 2 <= s.refs.length) title.push(id + ' ' + s.num + ' names something else: ' + s.title);
       many[s.title] = (many[s.title] || 0) + 1;
     });

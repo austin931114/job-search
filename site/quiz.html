@@ -574,7 +574,7 @@ Prep.ready(function (R) {
     if (!ok || item.guess) {
       var ids = (Gloss.found([q.q].concat(q.a.map(function (i) { return q.o[i]; })).join('\n'), q.t) || []).slice(0, 4);
       if (ids.length) {
-        html += '<div class="refresh"><p class="label">Terms behind this question</p><ul>' + ids.map(function (id) {
+        html += '<div class="refresh"><p class="label">Words in this question</p><ul>' + ids.map(function (id) {
           var g = Gloss.terms[id];
           return '<li><button type="button" class="term-chip" data-g="' + P.esc(id) + '" aria-expanded="false">' + P.esc(g.term) + '</button> <span>' + P.fmt(g.short) + '</span></li>';
         }).join('') + '</ul></div>';
