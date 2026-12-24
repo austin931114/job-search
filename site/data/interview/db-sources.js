@@ -155,6 +155,8 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
       u: "https://www.postgresql.org/docs/current/checksums.html" },
     pg_amcheck: { g: "PostgreSQL", t: "pg_amcheck",
       u: "https://www.postgresql.org/docs/current/app-pgamcheck.html" },
+    pg_amdoc: { g: "PostgreSQL", t: "amcheck: what can cause damage",
+      u: "https://www.postgresql.org/docs/current/amcheck.html" },
     pg_upg: { g: "PostgreSQL", t: "Upgrading",
       u: "https://www.postgresql.org/docs/current/upgrading.html" },
     pg_pgupg: { g: "PostgreSQL", t: "pg_upgrade",

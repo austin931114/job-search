@@ -176,7 +176,7 @@ Outside the reports, a [VMware candidate][hn_vmware] was told that the business 
 People who got the offer, or passed the loop:
 
 - **Anduril, forward deployed.** Notes, mock interviews, and practice again and again.
-- **AWS, technical account manager, a loop they passed.** The post does not say if an offer followed. They wrote 22 stories, [used 13 of them, and recorded more than 75 practice runs][amir].
+- **AWS, technical account manager, a loop they passed.** The post does not say if an offer followed. They wrote 22 stories, [used 13 of them, and recorded more than 75 practice runs][aws_tamloop].
 - **IBM, an internship in customer success.** They came with specific stories, so the answers stayed concrete.
 - **Datadog, sales engineer.** A software engineer (a personal blog, 2022; no link, because its address names a private person) sent the panel an agenda with a made-up company, and gave each of the five people a role with its own worries.
 - **Databricks, forward deployed.** The [vague problem was the round that mattered most][c_dbx]: the people, the scope and the number to move, before any architecture.
@@ -214,7 +214,7 @@ You may also be interviewed by an AI. In a [survey by Greenhouse][gh_ai], which 
 
 ## Similar jobs
 
-- **Solutions architect.** At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS the account solutions architect advises the customer from the first meeting through production and after, so the job is before and after the sale, with more design ([AWS posting][aws_sa]). Google Cloud's version was not checked. Microsoft's [cloud solution architect](https://careers.microsoft.com/v2/global/en/locations/dc-metro.html) works mostly after the sale, so bring stories about getting people to use something. Amazon adds an online assessment and many questions on its Leadership Principles, and many teams there ask for a presentation or a written sample, says a [prep guide][ac_aws]. [One former architect][raj] says to build it around the customer's problem. A [former hiring manager there][exaws] says that a list of services fails. They want a few decisions, each with a reason from the customer's limits, such as cost or time.
+- **Solutions architect.** At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS the account solutions architect advises the customer from the first meeting through production and after, so the job is before and after the sale, with more design ([AWS posting][aws_sa]). Google Cloud's version was not checked. Microsoft's [cloud solution architect](https://careers.microsoft.com/v2/global/en/locations/dc-metro.html) works mostly after the sale, so bring stories about getting people to use something. Amazon adds an online assessment and many questions on its Leadership Principles, and many teams there ask for a presentation or a written sample, says a [prep guide][ac_aws]. [One former architect][aws_hire26] says to build it around the customer's problem. A [former hiring manager there][exaws] says that a list of services fails. They want a few decisions, each with a reason from the customer's limits, such as cost or time.
 - **Technical account manager and customer success.** Numbers about the accounts you looked after (Cursor), a presentation made from customer data (PagerDuty), and questions about how you keep customers and measure success (eBay). ClickHouse adds live SQL. A customer success manager at [Amazon][amz_csm] works with the companies whose products Amazon.com sells, not with AWS customers.
 - **Implementation.** Few accounts of these interviews exist. The postings name kickoff, data mapping, training and going live, so the cases on the site practice those. [Agave][agave] prints a mock onboarding call.
 - **Deployment strategist.** It differs a lot between companies: a vague problem at Palantir, live SQL at Scale AI, a chain of prompts, each working on the last answer, and AI design at Distyl, a presentation and a live agent design at Sierra, a panel with work prepared at home in most of the 2026 postings at [Mistral][mistral_jobs].
@@ -283,7 +283,7 @@ The Bureau of Labor Statistics counts all sales engineers in the United States. 
 [kore1]: https://www.kore1.com/sales-engineer-interview-questions/
 [pragmatic]: https://newsletter.pragmaticengineer.com/p/the-pulse-forward-deployed-engineering-887
 [hn_vmware]: https://news.ycombinator.com/item?id=36164477
-[amir]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
+[aws_tamloop]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
 [c_dbx]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
 [google]: https://www.google.com/about/careers/applications/how-we-hire/
 [anth_ai]: https://www.anthropic.com/candidate-ai-guidance
@@ -294,7 +294,7 @@ The Bureau of Labor Statistics counts all sales engineers in the United States. 
 [ac_stripe]: https://www.aced.io/guides/stripe-forward-deployed-engineer-interview
 [clicks]: https://www.ycombinator.com/companies/clicks-health/jobs/YsqWAXA-forward-deployed-strategist
 [gh_ai]: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
-[raj]: https://sabootcamp.kit.com/posts/the-aws-interview-process-changed-in-2026-here-is-what-nobody-is-telling-you
+[aws_hire26]: https://sabootcamp.kit.com/posts/the-aws-interview-process-changed-in-2026-here-is-what-nobody-is-telling-you
 [exaws]: https://dev.to/djinn/i-hired-aws-sas-for-5-years-now-that-ive-left-i-can-tell-you-the-truth-138o
 [amz_csm]: https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/customer-success-manager
 [agave]: https://www.ycombinator.com/companies/agave/jobs/CU8TDs5-customer-solutions-engineer

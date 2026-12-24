@@ -331,7 +331,7 @@
 
     { id: "corrupt", group: "copies", imp: "less", title: "Damaged data",
       why: "Less important: one interviewer of senior SQL Server administrators asks about the causes of damaged data. [[h_dantoni]] It's rare, but the wrong first move makes it permanent, so know what not to do.",
-      what: "The database finds a page on the disk that it can't trust any more. Usually the storage or the memory is to blame, not a query. [[pg_sum]]",
+      what: "The database finds data on the disk that it can't read correctly any more. Typical causes are faults in the storage or in the memory, not a query. [[pg_amdoc]]",
       short: "I slow down, because the first quick fix can make it permanent: no repair, no deleting files, no restarting again and again. I ask what is affected, take a copy of the files or a snapshot, and then look for clean data in a replica or in a backup from before the damage. An index can be rebuilt from its table. Afterwards somebody has to check the disk and the memory.",
       points: ["Don't run a repair, don't delete files, and don't restart again and again.", "Ask what is affected, because often it's one table or one index and the rest still works.", "Take a copy of the files or a snapshot, so nothing you do can lose more.", "Look for a clean copy in a replica or in a backup from before the damage.", "Check the disk and the memory afterwards, because the same hardware will do it again."],
       ex: { label: "Real output: I damaged one page of a table on purpose",

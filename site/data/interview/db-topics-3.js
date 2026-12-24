@@ -109,7 +109,7 @@
 
     { id: "iostat", group: "server", imp: "less", title: "Reading iostat and vmstat",
       why: "Less important: in 2 of the 116 candidate reports behind this guide, the interviewer handed over raw output to read, and at Elastic in 2025 it was `iostat` from two machines. [[r22]]",
-      what: "\"Here is the output. What do you see?\" `iostat` shows how busy the disks are and how long each request takes. `vmstat` shows the CPU, the memory and the waiting. [[m_iostat m_vmstat]]",
+      what: "\"Here is the output. What do you see?\" `iostat` shows how busy the disks are and how long each request takes. `vmstat` shows the CPU, the memory, and how many programs run or wait. [[m_iostat m_vmstat]]",
       short: "Server B. Both finish about the same number of reads and writes per second, but A answers each in about a millisecond, while B needs around forty and has more than a hundred requests in line. B's total is a round three thousand per second, which looks like a limit of the disk, not broken hardware. Next I'd compare the disk type and its limits, then look for a query that suddenly reads far more.",
       points: ["Compare line by line: both finish about the same number of reads and writes per second.", "Server B has the problem, because each request takes around forty milliseconds, with more than a hundred in line.", "B's total is a round three thousand per second, which looks like a limit of the disk, not broken hardware.", "Next, compare the disk type and its limits, and on AWS look at the queue depth and the IOPS metrics.", "Then look for a query that suddenly reads far more than before, and only then talk about a faster disk."],
       ex: { label: "Two servers, same workload (example numbers)",
