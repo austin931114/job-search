@@ -89,7 +89,6 @@ window.CONCEPTS.add('db', {
     'db-query-path': 'SQL is checked, planner picks the way, executor reads the pages',
     'transaction-log': 'Written before the data files, replayed after a crash',
     oltp: 'Many small, fast reads and writes of a few rows',
-    'data-warehouse': 'Database built for analysis of large amounts of history',
     'db-engines': 'PostgreSQL, MySQL, SQL Server, Oracle: mostly same parts, other names',
     'db-disk': 'Make it write again safely, then find what grew',
     'storage-full': 'RDS instance has used all its storage and needs more',
@@ -202,7 +201,6 @@ window.CONCEPTS.add('db', {
     'db-query-path': { name: 'Steps of a query', what: 'db#parts.points:2/1 db#parts.points:3', how: 'db#parts.points:4-5', ex: 'db#parts.deep:1', vs: '-', texts: 'db#parts' },
     'transaction-log': { name: 'Transaction log', what: 'db#wal.what:1', how: 'db#wal.what:2 db#wal.next:3', ex: 'db#wal.checks:2/1', vs: '-', texts: 'db#wal', also: 'db-checkpoint' },
     oltp: { what: '1', how: '1', ex: '1', vs: '1', not: 'OLAP', also: 'olap' },
-    'data-warehouse': { what: '1', how: '1', ex: '1-2', vs: '1', not: 'an OLTP database' },
     'db-engines': { name: 'Names in other engines', what: 'db#names.what:1', how: 'db#names.points:1', ex: 'db#names.breaks:3/2', vs: '-', texts: 'db#names' },
 
     // Server

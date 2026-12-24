@@ -70,7 +70,6 @@ window.CONCEPTS.add('dc', {
     'net-requirement': 'Gross requirement minus stock on hand minus scheduled receipts',
     'shortage-report': 'ERP list of parts whose supply does not cover demand',
     expediting: 'Pushing an order to arrive sooner',
-    incoterms: 'Eleven ICC terms that split costs, risks and delivery duties',
     fob: 'US: shipping point puts transit risk on buyer, destination on seller',
     server: 'Mounts in a 19-inch rack, sized in rack units',
     'hot-swap': 'Removing or installing a part while the server keeps running',
@@ -173,7 +172,6 @@ window.CONCEPTS.add('dc', {
     'net-requirement': { how: '1', ex: '1', vs: '-', also: 'scheduled-receipt' },
     'shortage-report': { how: '1', ex: '1', vs: '-', also: 'supply-gap' },
     expediting: { how: '1', ex: '1', vs: '-' },
-    'incoterms': { how: '2-3', ex: '1', vs: '1-2', not: 'payment terms', also: 'fob ltl freight-class demurrage hts bill-of-lading' },
     fob: { how: 'dcc-supply.trap:3/2', ex: '1', vs: 'fob.more:1', not: 'Incoterms FOB' },
 
     server: { how: '1-2', ex: '1', vs: '1', not: 'a blade server', also: 'cpu heatsink backplane riser cmos fru' },

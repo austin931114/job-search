@@ -16,14 +16,12 @@ window.CONCEPTS.add('customer', {
     'cu-complaint-answer': 'Damage in their words, what\'s true now, what happens next',
     'cu-testable': 'What they do, what they see, since when, what changed',
     triage: 'Sorts new cases quickly and decides the order; repairs nothing',
-    'repro-steps': 'Make the problem happen again, on another machine too',
     workaround: 'Temporary way to keep working; the cause is still there',
     'known-issue': 'Problem already written down; the cause may still be open',
     'cu-outside-in': 'Name, port, certificate, answer; each step proves the one before',
     'cu-live-call': 'Agree on problem and plan, take notes, send next steps',
     swarming: 'Several people look at hard cases together from the start',
     'follow-the-sun': 'Teams in different time zones take over from each other',
-    'on-call': 'Contacted at night or on weekends when something urgent breaks',
     'cu-first-reply': 'Shows you understood, moves the problem forward, says when they\'ll hear more',
     'first-meaningful-response': 'First reply that really moves a case forward',
     'cu-queue': 'By damage first, then by promises made, then by age',
@@ -111,11 +109,12 @@ window.CONCEPTS.add('customer', {
     'goods-issue': 'In SAP, records goods leaving the warehouse; reduces stock quantity and value'
   },
   cards: {
+    'train-the-trainer': { only: 'it-gov support solutions fde implementation' },
+    'learning-objective': { only: 'it-gov support solutions fde implementation' },
     // roleplay
     'cu-complaint-answer': { name: 'Parts of an answer to a complaint', what: 'support#p-line.frame:1-3', how: 'support#p-line.frame:4', ex: '-', vs: '-', texts: 'support#p-line' },
     'cu-testable': { name: 'Making a complaint testable', what: 'support#r-role.deep:4/1', how: 'support#r-role.deep:4/2-4 support#r-role.checks:3', ex: 'support#r-role.deep:5/1-2', vs: '-', texts: 'support#r-role' },
     'swarming': { ex: '1-2' },
-    'repro-steps': { how: '1-2', ex: '1-5', vs: '1-2', not: 'a description' },
     'cu-outside-in': { name: 'Outside-in check of a website', what: 'network#down.points:2', how: 'network#down.points:3 network#down.points:4', ex: 'network#down.checks:1', vs: '-', texts: 'network#down' },
     'cu-live-call': { name: 'Steps of a live call', what: 'support#u-call.what:2', how: 'support#u-call.deep:1 support#u-call.deep:2', ex: 'support#u-call.checks:2', vs: '-', texts: 'support#u-call' },
     // reply
@@ -127,7 +126,7 @@ window.CONCEPTS.add('customer', {
     'cu-handover': { name: 'Customer handover', what: 'support#u-hand.deep:1/1', how: 'support#u-hand.what:4 support#u-hand.deep:1/2', ex: 'support#u-hand.checks:3', vs: '-', texts: 'support#u-hand' },
     'cu-written-reply': { name: 'Written reply to a customer', what: 'incident#adv-write.what:1', how: 'incident#adv-write.points:3 incident#adv-write.points:4', ex: 'incident#adv-write.next:2', vs: '-', texts: 'incident#adv-write support#r-tickets psk-docs' },
     'cu-correction': { name: 'Message that corrects a wrong answer', what: 'support#u-wrong.checks:2', how: 'support#u-wrong.what:2 support#u-wrong.checks:1 support#u-wrong.checks:3', ex: 'incident#inc-update.next:2/1-3', vs: '-', texts: 'support#u-wrong' },
-    'case-severity': { how: 'sup-sup.next:1/2 first-response-target.more:1', ex: '1-2', vs: '1', texts: 'sup-sup', also: 'first-response-target support-case' },
+    'case-severity': { only: 'aws-support support solutions fde implementation tech test', how: 'sup-sup.next:1/2 first-response-target.more:1', ex: '1-2', vs: '1', texts: 'sup-sup', also: 'first-response-target support-case' },
     // angry
     'cu-calming': { name: 'Calming an angry customer', what: 'support#u-angry.what:1', how: 'support#u-angry.checks:1 support#u-angry.checks:3 support#u-angry.checks:5/1-2', ex: 'support#u-angry.checks:2', vs: '-', texts: 'support#u-angry' },
     'cu-refusal': { name: 'Refusing a risky request', what: 'incident#adv-hard.what:2', how: 'support#u-angry.next:4/4 +incident#adv-hard.points:4', ex: 'incident#adv-hard.points:1-3', vs: '-', texts: 'incident#adv-hard' },
@@ -137,10 +136,10 @@ window.CONCEPTS.add('customer', {
     'cu-data-loss': { name: 'First ten minutes after data loss', what: 'support#u-lost.what:2', how: 'support#u-lost.checks:1 support#u-lost.checks:2', ex: 'support#u-lost.points:3', vs: '-', texts: 'support#u-lost' },
     // explain
     'cu-plain': { name: 'Plain-words explanation', what: 'se#teach.what:1', how: 'support#p-plain.frame:2 support#p-plain.frame:3', ex: 'support#p-plain.short:1-3', vs: '-', texts: 'support#p-plain se#teach' },
-    'cu-training': { name: 'Customer training', what: 'gdb-training.deep:1/1', how: 'gdb-training.points:2', ex: 'gdb-training.deep:7/1', vs: 'gdb-training.deep:1/4', not: 'enablement', texts: 'gdb-training' },
-    'cu-adoption': { name: 'Adoption', what: 'gdb-training.deep:2/1', how: 'gdb-training.points:5', ex: 'gdb-training.deep:25/3', vs: '-' },
-    'kirkpatrick-model': { name: 'Kirkpatrick Model' },
-    'lms': { how: '1' },
+    'cu-training': { only: 'it-gov support solutions fde implementation', name: 'Customer training', what: 'gdb-training.deep:1/1', how: 'gdb-training.points:2', ex: 'gdb-training.deep:7/1', vs: 'gdb-training.deep:1/4', not: 'enablement', texts: 'gdb-training' },
+    'cu-adoption': { only: 'it-gov support solutions fde implementation', name: 'Adoption', what: 'gdb-training.deep:2/1', how: 'gdb-training.points:5', ex: 'gdb-training.deep:25/3', vs: '-' },
+    'kirkpatrick-model': { only: 'it-gov support solutions fde implementation', name: 'Kirkpatrick Model' },
+    'lms': { only: 'it-gov support solutions fde implementation', how: '1' },
     'cu-new-tool': { name: 'Learning a new tool fast', what: 'se#learning.points:1', how: 'se#learning.points:2 se#learning.points:3 se#learning.points:5', ex: 'se#learning.checks:3', vs: '-', texts: 'se#learning' },
     // discovery
     'open-ended-question': { how: '2' },

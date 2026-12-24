@@ -10,6 +10,7 @@ window.CONCEPTS.add('buying', {
     'trade-risk': 'sub-tier-supplier dual-sourcing by-screening sdn-list fifty-percent-rule entity-list uflpa ear eccn hts country-of-origin landed-cost'
   },
   lines: {
+    incoterms: 'Eleven ICC terms that split costs, risks and delivery duties',
     'procure-to-pay': 'Requisition, approval, PO, receipt, invoice, match, payment',
     'request-for-information': 'Asks vendors for information only; no award intended yet',
     'request-for-proposal': 'States requirements and evaluation factors, asks for full proposals',
@@ -79,6 +80,7 @@ window.CONCEPTS.add('buying', {
     'landed-cost': 'Price plus shipping, insurance, duties, taxes and fees'
   },
   cards: {
+    'incoterms': { how: '2-3', ex: '1', vs: '1-2', not: 'payment terms', also: 'fob ltl freight-class demurrage hts bill-of-lading' },
     'procure-to-pay': { how: 'dcc-proc.points:1 dcc-proc.points:5', ex: '1', vs: '1-2', texts: 'dcc-proc dcc-bids chg-vendors', also: 'addendum retainage performance-bond' },
     'request-for-information': { how: '1-2', ex: '1', vs: '1-2' },
     'request-for-proposal': { how: '1-2', ex: '1', vs: '1', also: 'weighted-scorecard best-value-tradeoff' },

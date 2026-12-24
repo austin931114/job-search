@@ -146,9 +146,9 @@ window.CONCEPTS.add('talk', {
     'rd-rev-skip': { name: 'Rarely asked RevOps topics', what: 'revops#leaveout.what:1', how: 'revops#leaveout.what:2', ex: 'revops#leaveout.checks:2', vs: '-', texts: 'revops#leaveout' },
 
     // data center
-    'rd-dc-tech': { name: 'Data center technician interviews', what: 'dct-hire.trap:1/2', how: 'dct-hire.trap:2/2', ex: '-', vs: '-', texts: 'dct-hire' },
-    'rd-dc-story': { name: 'Planner interview story', what: 'dcc-interview.points:2', how: 'dcc-interview.points:3-4', ex: 'dcc-interview.points:5', vs: '-', texts: 'dcc-interview' },
-    'rd-dc-system': { name: 'Self-rating on a system', what: 'dcc-interview.trap:2/1-2', how: 'dcc-interview.trap:2/3', ex: 'dcc-interview.next:4/2', vs: '-' }
+    'rd-dc-tech': { only: 'dc-tech', name: 'Data center technician interviews', what: 'dct-hire.trap:1/2', how: 'dct-hire.trap:2/2', ex: '-', vs: '-', texts: 'dct-hire' },
+    'rd-dc-story': { only: 'procure logistics ie dc-capacity controls pm', name: 'Planner interview story', what: 'dcc-interview.points:2', how: 'dcc-interview.points:3-4', ex: 'dcc-interview.points:5', vs: '-', texts: 'dcc-interview' },
+    'rd-dc-system': { only: 'procure logistics ie dc-capacity controls pm', name: 'Self-rating on a system', what: 'dcc-interview.trap:2/1-2', how: 'dcc-interview.trap:2/3', ex: 'dcc-interview.next:4/2', vs: '-' }
   },
   titles: { 'bi#p-people': 'Four steps with a stakeholder' },
   short: 'tcp dns raid dhcp',

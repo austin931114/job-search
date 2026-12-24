@@ -14,6 +14,7 @@ window.CONCEPTS.add('design', {
     'design-infra': 'nalsd ds-sharding replication consistent-hashing s3-consistency cap-theorem ds-logpipe ds-metrics ds-fleet ds-shortener ds-kv'
   },
   lines: {
+    'trade-off': 'More of one good thing, and you pay with another',
     'ds-steps': 'Ask about the need, follow one record, draw, break, choose',
     'non-functional-requirement': 'How fast, how safe, how often it may fail',
     'ds-clarify': 'Need, people, volume, freshness, other systems, rules, who runs it, success',
@@ -110,6 +111,7 @@ window.CONCEPTS.add('design', {
     'ds-kv': 'Hash of the key picks the server that holds it'
   },
   cards: {
+    'trade-off': { how: '1-2', ex: '1-2', vs: '1-2', not: 'a disadvantage' },
     // how to answer
     'non-functional-requirement': { how: '2', ex: '1', vs: '1', not: 'a functional requirement' },
     'ds-steps': { name: 'Steps of a design answer', what: 'design#structure.what:1', how: 'design#structure.points:2 design#structure.points:5', ex: 'design#structure.more:2/1-5', vs: '-', texts: 'design#structure' },

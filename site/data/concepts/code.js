@@ -10,6 +10,7 @@ window.CONCEPTS.add('code', {
     scripts: 'cd-script exit-status stdout-stderr shell-pipe grep sort-uniq awk jq regular-expression pipefail inverted-index sessionization'
   },
   lines: {
+    'exit-status': '0 means success, 1 to 255 means failure',
     'cd-group': 'Count with `Counter`, group with `defaultdict(list)`, in one pass',
     'py-counter': '`dict` subclass that maps each item to its count',
     'py-defaultdict': '`dict` that creates the value when `d[key]` is missing',
@@ -84,6 +85,7 @@ window.CONCEPTS.add('code', {
     sessionization: 'New session after a quiet gap, such as 30 minutes'
   },
   cards: {
+    'exit-status': { name: 'Exit code', what: '1', how: 'devops#dexit.what:1-2', ex: 'devops#dexit.points:1', vs: '-', texts: 'devops#dexit', also: 'exec-form' },
     'cd-group': { name: 'Counting and grouping', what: 'coding#plain.what:2', how: 'coding#hashmap.what:2', ex: 'coding#plain.points:2', vs: 'coding#plain.breaks:1', texts: 'coding#plain se#coding web#code-python sol-code bi#code dai-py', also: 'live-coding' },
     'py-csv-dictreader': { how: '1', ex: '1', vs: '1', not: 'csv.reader' },
     'py-json-load': { how: '2-3', ex: '1' },

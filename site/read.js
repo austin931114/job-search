@@ -53,19 +53,19 @@
   function lines(x, labels, say) {
     return x.parts.filter(function (p) { return p.pieces; }).map(function (p) { return '<p class="pt">' + (labels ? '<span class="k">' + text(p.name) + ':</span> ' : '') + pieces(p, say) + '</p>'; }).join('');
   }
-  // "Must know": the tag of the version that a concept starts in.
-  function tag(from) { return ' <span class="lv' + (from === C().VERSIONS[0].id ? ' top' : '') + '">' + versionOf(from).tag + '</span>'; }
+  // "Must know": the tag of a concept of the sheet.
+  function tag(c) { return ' <span class="lv' + (c.tag === C().VERSIONS[0].id ? ' top' : '') + '">' + versionOf(c.tag).tag + '</span>'; }
   // The long form of a name, unless the text starts with it: "TTL. Time to live: a limit attached to data".
   function named(x, link) {
     var p = (x.parts || []).filter(function (y) { return y.pieces; })[0], twice = p && x.full && p.pieces[0].text.replace(/\*/g, '').toLowerCase().indexOf(x.full.toLowerCase()) === 0;
     return link + (x.full && !twice ? ' <span class="fn">' + text(x.full) + '</span>' : '');
   }
   function link(id, ctx, name) { return '<a class="cn" href="' + esc(address(ctx, { c: id })) + '" data-c="' + esc(id) + '">' + text(name) + '</a>'; }
-  // In the list: the name, which opens the concept in full, and short lines. In 15 min all of them are Must know, so no tag says it.
+  // In the list: the name, which opens the concept in full, and short lines. 15 min has no tags: it has a line for every topic.
   // brief: only the line of the concept, for the matches in Full.
   function entry(c, ctx, say, brief) {
     var x = brief ? C().card(c.id, C().VERSIONS[0].id) : C().view(c, ctx.v.id, filters(ctx).kind, ctx.parts), labels = x.parts.length > 1 || (x.parts[0] || {}).id !== 'what';
-    return '<li class="c" id="c-' + esc(c.id) + '"><p class="ch"><span>' + named(x, link(c.id, ctx, x.name)) + '</span>' + (ctx.v.line ? '' : tag(c.from)) + '</p>' + lines(x, labels, say) + '</li>';
+    return '<li class="c" id="c-' + esc(c.id) + '"><p class="ch"><span>' + named(x, link(c.id, ctx, x.name)) + '</span>' + (ctx.v.line ? '' : tag(c)) + '</p>' + lines(x, labels, say) + '</li>';
   }
   // In full: the same lines, then the checked texts with their charts, tables, faults and commands, the smaller words and the sources.
   // seen: the texts that stand on the page already, each with the concept that shows it. all: a list that collects the sources, for a page with
@@ -127,19 +127,17 @@
     // On a topic about the interview itself, what you see is what the interviewer asks. That belongs to the questions.
     var see = C().talks(t.id) ? [] : more.see.filter(function (x) { return !C().advises('', plain([x.see, x.check, x['do']].join(' '))); });
     function step(name, html) { return html ? '<p><span class="k">' + name + ':</span> ' + html + '</p>' : ''; }
-    return t.concepts.map(function (c) { var x = C().card(c.id, last().id); return '<article class="full" id="c-' + esc(c.id) + '"><h4>' + named(x, text(x.name)) + tag(c.from) + '</h4>' + whole(c.id, ctx, seen, say, sources) + '</article>'; }).join('') +
+    return t.concepts.map(function (c) { var x = C().card(c.id, last().id); return '<article class="full" id="c-' + esc(c.id) + '"><h4>' + named(x, text(x.name)) + tag(c) + '</h4>' + whole(c.id, ctx, seen, say, sources) + '</article>'; }).join('') +
       table('commands', 'Commands', more.cmds.map(function (x) { return '<tr><th scope="row">' + x.c + '</th><td>' + x.m + '</td></tr>'; }).join('')) +
       table('signs', 'What you see, and what to do', see.map(function (x) { return '<tr><th scope="row">' + x.see + '</th><td>' + step('Check', x.check) + step('Do', x['do']) + '</td></tr>'; }).join('')) + origin(sources);
   }
-  // "Must know: 108 concepts from 81 topics, about 14 minutes." With filters: "12 matches in 3 areas."
+  // "108 concepts from 81 topics, about 14 minutes." With filters: "12 matches in 3 areas."
   function sum(ctx, l) {
-    var n = 0, words = 0, topics = 0, tags, end;
+    var n = 0, words = 0, topics = 0;
     l.forEach(function (a) { n += a.n; words += a.words; });
     if (filters(ctx).q || kind(ctx).id) return many(n, unit(ctx)) + ' in ' + many(l.length, 'area') + '.';
     ctx.sheet.areas.forEach(function (a) { if (l.some(function (x) { return x.id === a.id; })) topics += a.topics.filter(function (t) { return t.concepts.some(function (c) { return C().shows(ctx.v.id, c.from); }); }).length; });
-    tags = C().VERSIONS.filter(function (v) { return C().shows(ctx.v.id, v.id); }).map(function (v) { return v.tag; }); end = tags.pop();
-    return (ctx.v.words ? (tags.length ? tags.join(', ') + ' and ' : '') + end : 'Everything') + ': ' + many(n, 'concept') + ' from ' + many(topics, 'topic') +
-      (ctx.v.words ? ', about ' + many(Math.max(1, Math.round(words * Number(ctx.v.id) / ctx.v.words)), 'minute') : ', one topic at a time') + '.';
+    return many(n, 'concept') + ' from ' + many(topics, 'topic') + (ctx.v.words ? ', about ' + many(Math.max(1, Math.round(words * Number(ctx.v.id) / ctx.v.words)), 'minute') : ', one topic at a time') + '.';
   }
   function planName(o) { return o.mix || SP().name(o).replace(/,[^,]*$/, ''); }
   function group(name, items, now, key) {
@@ -180,6 +178,8 @@
   // ------------------------------------------------------------ the tab Customize
   function changes(mine) { return Object.keys(mine).reduce(function (n, k) { return n + Object.keys(mine[k]).length; }, 0); }
   function asked(t) { return t.auto ? (t.n ? 'asked ' + many(t.n, 'time') : 'in your plan') : 'not in your plan'; }
+  // since(v): "From 15 min", "Full only": where something starts.
+  function since(v) { return v.words ? 'From ' + v.name : v.name + ' only'; }
   // my: the area whose topics are shown. At first it is the most reported one of the plan.
   function custom(ctx, my) {
     var n = changes(ctx.mine), parts = ctx.parts || {}, all = C().VERSIONS, l = C().choices(ctx.o, ctx.mine), first = (ctx.sheet.areas[0] || {}).id, g;
@@ -187,7 +187,7 @@
     return '<p class="note">The sheet follows your plan by itself (Auto). Change only what you want to change.</p>' +
       '<p class="reset"' + (n ? '' : ' hidden') + '>' + many(n, 'change') + '. <button type="button" class="btn ghost" data-reset>Back to automatic</button></p>' +
       '<div class="cols"><section><h2 class="ct">What each length shows</h2><ul class="set">' + C().PARTS.filter(function (p) { return !p.list && p.id !== 'what'; }).map(function (p) {
-        return '<li><span>' + p.name + '</span>' + select('data-part', p.id, p.name, all.map(function (v) { return [v.id, v.words ? 'From ' + v.name : v.name + ' only']; }), parts[p.id] || p.from) + '</li>';
+        return '<li><span>' + p.name + '</span>' + select('data-part', p.id, p.name, all.map(function (v) { return [v.id, since(v)]; }), parts[p.id] || p.from) + '</li>';
       }).join('') + '</ul></section><section><h2 class="ct">Topics and concepts</h2><p class="note">Asked: how often interview reports for this job and round name a topic.</p><label class="myarea"><span>Area</span>' +
       select('data-my', 'area', 'Area', l.map(function (x) { return [x.id, brief(x.id) + ' (' + x.topics.filter(function (t) { return t.on; }).length + ' of ' + x.topics.length + ')']; }), g.id) + '</label><div class="set">' + g.topics.map(function (t) {
         return '<div class="tp"><label><input type="checkbox" data-on="' + esc(t.id) + '"' + (t.on ? ' checked' : '') + '><span><b>' + esc(t.name) + '</b> <small>' + asked(t) + '</small></span></label>' +
@@ -198,7 +198,7 @@
   function choice(ctx, id) {
     var t = flat(C().choices(ctx.o, ctx.mine).map(function (g) { return g.topics; })).filter(function (x) { return x.id === id; })[0];
     return { title: t.name, sub: asked(t), html: '<ul class="set">' + t.concepts.map(function (c) {
-      return '<li><span>' + text(c.name) + '</span>' + select('data-pin', c.id, c.name, [['', 'Auto: ' + versionOf(c.from).tag]].concat(C().VERSIONS.map(function (v) { return [v.id, v.tag]; }), [['hide', 'Hide']]), c.pin) + '</li>';
+      return '<li><span>' + text(c.name) + '</span>' + select('data-pin', c.id, c.name, [['', 'Auto: ' + (c.from === 'hide' ? 'hide' : since(versionOf(c.from)).replace('From', 'from'))]].concat(C().VERSIONS.map(function (v) { return [v.id, since(v)]; }), [['hide', 'Hide']]), c.pin) + '</li>';
     }).join('') + '</ul>' };
   }
 
@@ -285,7 +285,7 @@
   function concept(id, show) {
     var x = C().card(id, last().id), p = topics().filter(function (y) { return y.topic.concepts.some(function (c) { return c.id === id; }); })[0];
     load([id], [], last().id, function () {
-      show(text(x.name), named(x, text(x.name)), p ? esc(p.area.name + ', ' + p.topic.name) + tag(p.topic.concepts.filter(function (c) { return c.id === id; })[0].from) : '', '<article class="full">' + whole(id, ctx, {}) + '</article>' + (p ? '<p>' + questions(p.topic) + '</p>' : ''));
+      show(text(x.name), named(x, text(x.name)), p ? esc(p.area.name + ', ' + p.topic.name) + tag(p.topic.concepts.filter(function (c) { return c.id === id; })[0]) : '', '<article class="full">' + whole(id, ctx, {}) + '</article>' + (p ? '<p>' + questions(p.topic) + '</p>' : ''));
     });
   }
   function reading(id, show) {

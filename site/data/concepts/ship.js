@@ -29,7 +29,6 @@ window.CONCEPTS.add('ship', {
     'sh-deploy-checks': 'Order: network path, identity and permissions, artifact, then the app',
     'sh-container': 'Normal Linux process that the kernel keeps apart from others',
     'container-image': 'Packaged app with everything it needs to run',
-    'exit-status': '0 means success, 1 to 255 means failure',
     dockerfile: 'Text file with the steps to build an image',
     'sh-registry': 'Stores images so anyone with access can pull them',
     'image-layer': 'Files that one Dockerfile step added or changed',
@@ -152,7 +151,6 @@ window.CONCEPTS.add('ship', {
     bubbleup: 'Compares selected events with all others; shows which field values differ',
     'datadog-facet': 'Log tag or attribute that Datadog indexes for filtering and grouping',
     dql: 'Queries logs and spans in Dynatrace\'s Grail: `fetch`, then piped commands',
-    'trade-off': 'More of one good thing, and you pay with another',
     'sh-choice': 'Limit, options, choice, what you gave up, what happened, what you\'d change',
     'sh-live-fix': 'What\'s broken, first check, one change at a time, test, write down'
   },
@@ -178,7 +176,6 @@ window.CONCEPTS.add('ship', {
     'multi-stage-build': { how: 'devops#image.next:3/2', ex: 'devops#image.next:4/1-3', vs: '-' },
     'docker-volume': { how: '1 +2', ex: '1', vs: '1-2', not: 'a bind mount', texts: 'devops#dvol', also: 'bind-mount' },
     'published-port': { how: '1 devops#dnet.points:5', ex: '1', vs: '1', texts: 'devops#dnet', also: 'docker-compose restart-policy' },
-    'exit-status': { name: 'Exit code', what: '1', how: 'devops#dexit.what:1-2', ex: 'devops#dexit.points:1', vs: '-', texts: 'devops#dexit', also: 'exec-form' },
     'sh-build-errors': { name: 'Where a Docker error shows', what: 'devops#dfail.what:2-4', how: 'devops#dfail.breaks:1', ex: 'devops#dfail.points:2', vs: '-', texts: 'devops#dfail' },
     'sh-scan': { name: 'Image scanning', what: 'devops#supply.what:2', how: 'devops#supply.points:5', ex: 'devops#supply.points:2', vs: 'devops#supply.what:5', not: 'signing an image', texts: 'devops#supply', also: 'sbom vex backporting' },
     // k8s
@@ -306,7 +303,6 @@ window.CONCEPTS.add('ship', {
     'datadog-facet': { how: '1-2', ex: '1', vs: '1', not: 'a tag' },
     dql: { how: '1', ex: '1', vs: '1', not: 'a search box filter' },
     // why-that
-    'trade-off': { how: '1-2', ex: '1-2', vs: '1-2', not: 'a disadvantage' },
     'sh-choice': { name: 'Parts of a design choice', what: 'devops#p-why.frame:1-3', how: 'devops#p-why.frame:4 devops#p-why.frame:5/1', ex: '-', vs: '-', texts: 'devops#p-why' },
     'sh-live-fix': { name: 'Fixing a fault step by step', what: 'devops#p-live.frame:1/2', how: 'devops#p-live.frame:2 devops#p-live.frame:4', ex: 'devops#p-live.frame:5', vs: '-', texts: 'devops#p-live' }
   },

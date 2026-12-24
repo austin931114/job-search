@@ -76,12 +76,18 @@ check('a plain word starts with a capital letter on the sheet, and a command sta
 
 // ---------------------------------------------------------------- a new length is one line
 // The same site with a version of 30 min between the others: one line more in site/concepts.js, and nothing else.
-const W30 = page('read.html', {}, { 'concepts.js': (s) => s.replace(/(\n *)(\{ id: '60', name: '60 min')/, "$1{ id: '30', name: '30 min', tag: 'Should know', words: 5000, tables: 0.2 },$1$2") }), C30 = W30.Concepts;
+const W30 = page('read.html', {}, { 'concepts.js': (s) => s.replace(/(\n *)(\{ id: '60', name: '60 min')/, "$1{ id: '30', name: '30 min', tag: 'Should know', words: 5000, tables: 0.2, more: 0.06 },$1$2") }), C30 = W30.Concepts;
 const net30 = C30.sheet({ job: 'aws-support', kind: 'tech', time: '1d' }).areas.find((a) => a.id === 'net'), in30 = (v) => net30.topics.flatMap((t) => t.concepts).filter((c) => C30.shows(v, c.from)).map((c) => c.id);
 const words30 = (v) => nw(bareText(W30.ReadPage.list(W30.ReadPage.context({ job: 'aws-support', kind: 'tech', time: '1d' }, W30.ReadPage.versionOf(v), {}))));
 check('a version of 30 min is one line more', C30.VERSIONS.map((v) => v.id).join(' ') === '15 30 60 full' && in30('15').length < in30('30').length, C30.VERSIONS.map((v) => v.id + ':' + in30(v.id).length).join(' '));
 check('... it has everything of the shorter one, and the longer one has everything of it', in30('15').every((id) => in30('30').includes(id)) && in30('30').every((id) => in30('60').includes(id)));
 check('... and every version keeps its limit', C30.VERSIONS.every((v) => !v.words || words30(v.id) <= v.words), C30.VERSIONS.map((v) => v.words ? words30(v.id) + ' of ' + v.words : '').join(', '));
+// The same with a version of 90 min, longer than that of 60. A concept has at least as much in it as in the shorter ones.
+const W90 = page('read.html', {}, { 'concepts.js': (s) => s.replace(/(\n *)(\{ id: 'full', name: 'Full')/, "$1{ id: '90', name: '90 min', tag: 'More', words: 15000, tables: 0.145, more: 0.06 },$1$2") }), C90 = W90.Concepts, plan90 = { job: 'aws-support', kind: 'tech', time: '1d' };
+const all90 = C90.sheet(plan90).areas.flatMap((a) => a.topics.flatMap((t) => t.concepts)), parts90 = (c, v) => (C90.shows(v, c.from) ? C90.view(c, v, '', {}).parts.filter((p) => p.pieces).length : 0), less90 = all90.filter((c) => parts90(c, '15') > parts90(c, '60') || parts90(c, '60') > parts90(c, '90') || parts90(c, '90') > parts90(c, 'full'));
+check('with one of 90 min too, each concept has at least as much in the longer version', C90.VERSIONS.length === 4 && !less90.length && all90.filter((c) => parts90(c, '60') === 2 && parts90(c, '90') > 2).length > 5, less90.map((c) => c.id + ' ' + ['15', '60', '90', 'full'].map((v) => parts90(c, v)).join(' ')));
+const words90 = (v) => nw(bareText(W90.ReadPage.list(W90.ReadPage.context(plan90, W90.ReadPage.versionOf(v), {}))));
+check('... and each version keeps its limit there', C90.VERSIONS.every((v) => !v.words || words90(v.id) <= v.words), C90.VERSIONS.map((v) => v.words ? words90(v.id) + ' of ' + v.words : '').join(', '));
 
 // ---------------------------------------------------------------- every entry has a source that exists
 const FIELD = { what: 'short', how: 'more', ex: 'ex', vs: 'vs' }, own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);

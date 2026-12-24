@@ -156,7 +156,7 @@ window.CONCEPTS.add('talk', {
     'tk-followups': { name: 'Follow-up questions on a project', what: 'network#stories.what:1', how: 'se#manager.checks:6', ex: 'aieng#ps-project.breaks:2', vs: '-' },
     'tk-resume-depth': { name: 'Resume deep dive', what: 'support#y-resume.what:3', how: 'support#y-resume.deep:1', ex: 'support#y-resume.checks:4', vs: '-', texts: 'support#y-resume' },
     'tk-presentation': { name: 'Project presentation', what: 'se#present.what:1', how: 'se#present.points:1-3', ex: 'se#present.checks:3', vs: '-', texts: 'se#present' },
-    'tk-named-tools': { name: 'AWS services you name', what: 'support#y-aws.points:1-2', how: 'support#y-aws.points:3-4', ex: 'support#y-aws.points:5', vs: '-', texts: 'support#y-aws' },
+    'tk-named-tools': { only: 'aws-support support devops solutions fde implementation ai-eng swe data-eng', name: 'AWS services you name', what: 'support#y-aws.points:1-2', how: 'support#y-aws.points:3-4', ex: 'support#y-aws.points:5', vs: '-', texts: 'support#y-aws' },
 
     // stories
     'star-method': { how: 'star-method.more:2', ex: '1-4', vs: 'star-r.vs:1-2', not: 'STAR(R)', also: 'star-r growth-mindset', texts: 'se#p-story' },
@@ -206,12 +206,12 @@ window.CONCEPTS.add('talk', {
     'tk-coding-agent': { name: 'Coding agent at work', what: 'psk-aicode.points:1', how: 'psk-aicode.trap:1/2-3', ex: '-', vs: '-', texts: 'psk-aicode' },
     'tk-agent-rights': { name: 'Limits for an AI agent', what: 'incident#ai-work.deep:4', how: 'incident#ai-work.deep:5', ex: 'incident#ai-work.points:5', vs: '-' },
     'tk-ai-data': { name: 'Private data and AI tools', what: 'incident#ai-work.deep:2', how: 'support#y-ai.checks:4', ex: 'incident#ai-work.deep:10/6', vs: '-' },
-    'tk-ai-sql': { name: 'Checking AI-written SQL', what: 'bi#ai.points:2', how: 'bi#ai.points:3 bi#ai.deep:3/3', ex: 'bi#ai.deep:1/2-3', vs: '-', texts: 'bi#ai' },
-    'tk-ai-tables': { name: 'Tables that AI tools can read', what: 'bi#ai.what:1-2', how: 'bi#ai.next:4/1', ex: 'table-metadata.vs:1-2', vs: '-', also: 'semantic-layer table-metadata verified-query' },
+    'tk-ai-sql': { only: 'analytics-eng data-analyst data-eng data-sci bizops gtm ai-eng swe support solutions fde implementation', name: 'Checking AI-written SQL', what: 'bi#ai.points:2', how: 'bi#ai.points:3 bi#ai.deep:3/3', ex: 'bi#ai.deep:1/2-3', vs: '-', texts: 'bi#ai' },
+    'tk-ai-tables': { only: 'analytics-eng data-analyst data-eng data-sci bizops', name: 'Tables that AI tools can read', what: 'bi#ai.what:1-2', how: 'bi#ai.next:4/1', ex: 'table-metadata.vs:1-2', vs: '-', also: 'semantic-layer table-metadata verified-query' },
     'tk-prompt-test': { name: 'Prompt tested on a set', what: 'aieng#ps-prompt.what:1', how: 'aieng#ps-prompt.what:2', ex: 'aieng#ps-prompt.points:5', vs: '-', texts: 'aieng#ps-prompt' },
     'tk-ai-spec': { name: 'Spec first for an AI agent', what: 'revops#aiwork.points:1', how: 'revops#aiwork.points:2-3', ex: 'revops#aiwork.points:4', vs: '-', texts: 'revops#aiwork' },
     'tk-ai-news': { name: 'Keeping up with AI', what: 'aieng#ps-news.what:1', how: 'aieng#ps-news.more:1', ex: 'aieng#ps-news.points:3', vs: '-', texts: 'aieng#ps-news' },
-    'tk-kiro': { name: 'Kiro', what: 'chg-ai-tools.points:4', how: 'chg-ai-tools.points:3 chg-ai-tools.points:1-2', ex: '-', vs: 'chg-ai-tools.points:5', not: 'Amazon Q in the console', texts: 'chg-ai-tools' },
+    'tk-kiro': { only: 'aws-support support devops solutions fde implementation ai-eng swe data-eng', name: 'Kiro', what: 'chg-ai-tools.points:4', how: 'chg-ai-tools.points:3 chg-ai-tools.points:1-2', ex: '-', vs: 'chg-ai-tools.points:5', not: 'Amazon Q in the console', texts: 'chg-ai-tools' },
 
     // code-ai
     'tk-ai-round': { name: 'Coding round with AI', what: 'coding#airound.what:2', how: 'coding#airound.what:3', ex: 'coding#airound.more:7', vs: '-', texts: 'coding#airound' },
@@ -233,10 +233,10 @@ window.CONCEPTS.add('talk', {
 
     // worktools
     'tk-unused-tool': { name: 'A tool you have not used', what: 'network#limit.next:2/1', how: 'network#limit.next:2/2', ex: '-', vs: '-', texts: 'psk-tools' },
-    'tk-sla-views': { name: 'SLA policy and views', what: 'psk-tools.points:3', how: 'psk-tools.next:2', ex: 'psk-tools.next:3', vs: '-' },
+    'tk-sla-views': { only: 'aws-support it-gov support implementation', name: 'SLA policy and views', what: 'psk-tools.points:3', how: 'psk-tools.next:2', ex: 'psk-tools.next:3', vs: '-' },
 
     'tk-tool-resume': { name: 'Tools on a resume', what: 'support#y-resume.checks:2/1', how: 'support#y-resume.deep:2 support#y-resume.checks:3/2', ex: 'support#y-resume.breaks:1', vs: '-' },
-    'tk-delegation-limit': { name: 'Power Apps delegation', what: 'psk-power.short:1', how: 'psk-power.points:1-3', ex: 'psk-power.points:4', vs: 'psk-power.trap:3', not: 'handing over an approval', texts: 'psk-power' },
+    'tk-delegation-limit': { only: 'it-gov data-analyst bizops', name: 'Power Apps delegation', what: 'psk-power.short:1', how: 'psk-power.points:1-3', ex: 'psk-power.points:4', vs: 'psk-power.trap:3', not: 'handing over an approval', texts: 'psk-power' },
 
     // takehome
     'take-home': { how: '3', ex: '1', vs: '1-2', not: 'live coding', texts: 'se#takehome' },
@@ -271,12 +271,12 @@ window.CONCEPTS.add('talk', {
 
     // practice
     'tk-practice-aloud': { name: 'Practice out loud', what: 'support#g-how.checks:1/1', how: 'support#g-labs.what:1-2 support#g-how.checks:1/2', ex: 'support#g-how.checks:4/1', vs: '-', texts: 'support#g-how' },
-    'tk-break-server': { name: 'Breaking your own server', what: 'support#g-labs.deep:2/1-2', how: 'support#g-labs.deep:2/3', ex: '-', vs: '-', texts: 'support#g-labs' },
+    'tk-break-server': { only: 'aws-support it-gov support devops dc-tech', name: 'Breaking your own server', what: 'support#g-labs.deep:2/1-2', how: 'support#g-labs.deep:2/3', ex: '-', vs: '-', texts: 'support#g-labs' },
 
     'tk-after-notes': { name: 'Notes after each round', what: 'support#g-fail.checks:1', how: 'support#g-fail.checks:2', ex: '-', vs: '-', texts: 'support#g-fail' },
     'tk-naming-gap': { name: 'Naming your own gap', what: 'hire#manager.points:4', how: 'support#g-fail.deep:1', ex: 'se#manager.next:5/1', vs: '-' },
-    'tk-log-drill': { name: 'Log reading drill', what: 'sup-labs.points:1-2', how: 'sup-labs.points:3 sup-labs.points:5', ex: '-', vs: '-', texts: 'sup-labs' },
-    'tk-support-day': { name: 'A day in a support job', what: 'support#g-day.what:2', how: 'support#g-day.what:3', ex: 'support#g-day.what:4', vs: '-', texts: 'support#g-day' }
+    'tk-log-drill': { only: 'aws-support support devops solutions fde implementation ai-eng swe data-eng it-gov dc-tech', name: 'Log reading drill', what: 'sup-labs.points:1-2', how: 'sup-labs.points:3 sup-labs.points:5', ex: '-', vs: '-', texts: 'sup-labs' },
+    'tk-support-day': { only: 'aws-support support', name: 'A day in a support job', what: 'support#g-day.what:2', how: 'support#g-day.what:3', ex: 'support#g-day.what:4', vs: '-', texts: 'support#g-day' }
   },
   skip: 'sup-dep-lp oa#upcoming oa#likely oa#others oa#outofreach',
   titles: {

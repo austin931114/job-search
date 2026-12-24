@@ -15,6 +15,7 @@ window.CONCEPTS.add('biz', {
     'fraud-score': 'confusion-matrix precision-recall review-rate score-band-table retro-study ks-statistic gini-score false-positive-ratio score-lift outcome-seasoning reject-inference'
   },
   lines: {
+    'sales-quota': 'Amount to sell in a quarter or a year',
     'sales-pipeline': 'All open deals of a salesperson: size, stage, expected date',
     'bz-funnel': 'Follows possible customers by stage, first contact to signed deal',
     'win-rate': 'Won deals divided by closed deals, won or lost',
@@ -131,6 +132,7 @@ window.CONCEPTS.add('biz', {
     'reject-inference': 'Estimates how declined applicants would have performed'
   },
   cards: {
+    'sales-quota': { only: 'solutions fde implementation gtm bizops', how: '1', vs: '1-2', not: 'the pipeline' },
     // salesops
     'sales-pipeline': { how: '1', vs: '1-2', not: 'a data pipeline' },
     'bz-funnel': { name: 'Sales funnel', what: 'revops#funnel.what:1', how: 'revops#funnel.what:2-3', ex: '-', vs: '-', texts: 'revops#funnel' },
@@ -175,8 +177,8 @@ window.CONCEPTS.add('biz', {
     'ramp-time': { what: 'short:1', how: 'test:1', ex: 'short:2', vs: '-' },
     // ops-case
     'bz-bottleneck': { name: 'Sales operations case', what: 'revops#bottleneck.what:1', how: 'revops#bottleneck.points:2', ex: 'revops#bottleneck.points:3', vs: '-', texts: 'revops#bottleneck' },
-    'bz-crm-sql': { name: 'SQL on CRM data', what: 'revops#sqlops.what:1', how: 'revops#sqlops.what:2-3', ex: 'revops#sqlops.points:1 revops#sqlops.points:2', vs: '-', texts: 'revops#sqlops' },
-    soql: { what: 'short:1', how: 'short:2', ex: '-', vs: '-' },
+    'bz-crm-sql': { only: 'tech test', name: 'SQL on CRM data', what: 'revops#sqlops.what:1', how: 'revops#sqlops.what:2-3', ex: 'revops#sqlops.points:1 revops#sqlops.points:2', vs: '-', texts: 'revops#sqlops' },
+    soql: { only: 'tech test', what: 'short:1', how: 'short:2', ex: '-', vs: '-' },
     'gross-margin': { what: 'short:1', name: 'Margin and markup', how: 'short:2', ex: '1', vs: '-' },
     'operating-model': { how: 'ex:1', ex: '-', vs: '-' },
     'golden-case': { how: 'ex:1-2', ex: '-', vs: '1', not: 'an eval set' },

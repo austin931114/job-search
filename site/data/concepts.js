@@ -11,9 +11,15 @@
 // own     Areas, topics and texts that are about the interview itself, so that advice for it is what there is to know.
 // candidates  Words and texts in which a candidate is nobody at an interview: a passage that a search finds, or a server in an election.
 // topics  The concepts of a topic (its id in data/subjects.js), the most basic one first: the first ones become Must know. A concept
-//         may stand in several topics. Then it counts more, and it is shown once, in the topic that names it earliest.
+//         may stand in several topics, also of other areas. Then it counts more, and it is shown once: in a topic of its own area when the plan has one.
+// basic   What everybody has to know who is asked about an area, also when no report names a topic with it: { area, ids, asked }. These concepts are
+//         in every version, each in a topic that has it. asked: only when a report names a topic of the area.
+// business  What a recruiter call and a final round (rounds) are about besides the person. all: how to find out what the business of an employer is.
+//         jobs: the market of the job, unless the plan has a topic of these areas already. From research/41, which counts the industries of the
+//         saved postings: most of the employers sell software.
 // lines   The concept in one short line, for the 15 min version: { dns: 'Turns a name into an IP address' }. 12 words at most. Its source is what
-//         the concept says in the longer versions: after a correction there, read the line again.
+//         the concept says in the longer versions: after a correction there, read the line again. The file with the line says which area is the
+//         concept's own (home).
 // cards   What a concept shows. Without a card, a concept is a word of data/t/ with that id: its short, more, ex and vs.
 //           what, how, ex, vs   other sentences for that part. "1-2" or "2": these sentences of the word's own field. "test:1": of another
 //                               field. "tcp.vs:1", "network#dns.deep:2/1", "gi-vo-loop.points:2": of another word, text or section of the
@@ -22,6 +28,7 @@
 //           name, full          when the word's own name does not fit
 //           texts               the checked texts that Full adds, with their charts, tables, steps, faults and commands
 //           also                smaller words that Full adds at the end
+//           only                the jobs (ids in data/paths.js) or the rounds whose plans have the concept, when it is about them alone
 // capital Words of data/t/ that start with a small letter there and are no command: on the sheet, where they are names in a list, with a capital one.
 // titles  Other headings for texts whose title is a question or something that a customer says.
 // heads   Plain names for paragraphs of the texts that start with a question: { 'Why two kinds of keys?': 'Two kinds of keys' }. The question pages show
@@ -56,7 +63,19 @@ window.CONCEPTS = {
     'prior-authorization risk-adjustment saas-gross-margin usage-pricing outcome-pricing seat-compression data-processing-agreement fiscal-year ' +
     'continuing-resolution outcome-measure book-to-bill remediation-sla third-party-risk ssp dsp header-bidding ad-fill-rate reporting-discrepancy ' +
     'guaranteed-maximum-price design-build look-ahead-schedule recovery-schedule critical-chain iframe goroutine',
-  topics: {}, lines: {}, cards: {}, titles: {}, heads: {}, short: {}, drop: '', skip: '', rows: { facts: {}, commands: [], pairs: [] },
+  basic: [
+    { area: 'net', ids: 'ip-address subnet cidr port tcp udp dns tls http load-balancer nat firewall ipsec-vpn cdn' },
+    { area: 'aws', ids: 'region availability-zone ec2 s3 ebs rds', asked: true }
+  ],
+  business: {
+    rounds: 'recruiter final', areas: 'industry market', all: 'ind-how',
+    jobs: {
+      'aws-support': 'ind-dc', 'it-gov': 'ind-gov', support: 'ind-saas', devops: 'ind-saas', 'dc-tech': 'ind-dc', solutions: 'ind-saas', fde: 'ind-saas', implementation: 'ind-saas', gtm: 'ind-saas',
+      'analytics-eng': 'ind-saas', 'data-analyst': 'ind-gov ind-fin', 'data-eng': 'ind-saas', 'data-sci': 'ind-fin', 'ai-eng': 'ind-saas', swe: 'ind-saas', bizops: 'ind-saas', controls: 'ind-build',
+      procure: 'ind-dc', logistics: 'ind-dc', ie: 'ind-dc', 'dc-capacity': 'ind-dc'
+    }
+  },
+  topics: {}, home: {}, lines: {}, cards: {}, titles: {}, heads: {}, short: {}, drop: '', skip: '', rows: { facts: {}, commands: [], pairs: [] },
   forms: {
     all: {
       // on the site
@@ -119,6 +138,7 @@ window.CONCEPTS = {
   add: function (area, x) {
     var all = this, k;
     function into(to, from) { for (k in from) to[k] = from[k]; }
+    for (k in x.lines) all.home[k] = area;
     into(all.topics, x.topics); into(all.lines, x.lines); into(all.cards, x.cards); into(all.titles, x.titles); into(all.heads, x.heads);
     all.short[area] = (all.short[area] || '') + ' ' + (x.short || '');
     into(all.forms[area] = all.forms[area] || {}, x.forms);

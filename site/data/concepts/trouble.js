@@ -10,6 +10,8 @@ window.CONCEPTS.add('trouble', {
     survive: 'availability-zone region disaster-recovery rto rpo backup-and-restore pilot-light warm-standby multi-site-active-active failover tr-zones tr-nines'
   },
   lines: {
+    'on-call': 'Contacted at night or on weekends when something urgent breaks',
+    'repro-steps': 'Make the problem happen again, on another machine too',
     'tr-halfway': 'Three groups: finished, failed or half done, still old version',
     'tr-sometimes': 'Find what failed calls share and good ones don\'t',
     'tr-here': 'Put both cases side by side and list the differences',
@@ -64,6 +66,7 @@ window.CONCEPTS.add('trouble', {
     'tr-nines': '99.99 percent allows about 52 minutes down in a year'
   },
   cards: {
+    'repro-steps': { how: '1-2', ex: '1-5', vs: '1-2', not: 'a description' },
     'tr-halfway': { name: 'A change that stopped halfway', what: 'sup-dep-patterns.points:1', how: 'network#p-partial.frame:1 network#p-partial.frame:3', ex: 'sup-dep-patterns.points:2', vs: '-', texts: 'network#p-partial' },
     'tr-sometimes': { name: 'A fault that comes and goes', what: 'web#lam-sometimes.what:1-2', how: 'network#p-sometimes.frame:2', ex: 'network#p-sometimes.frame:3/2-5', vs: '-', texts: 'network#p-sometimes' },
     'tr-here': { name: 'Works here, fails there', what: 'network#p-here.frame:1', how: 'network#p-here.frame:2', ex: 'support#r-method.next:9/3-4', vs: '-', texts: 'network#p-here sup-web-cases' },

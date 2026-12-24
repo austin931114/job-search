@@ -19,7 +19,8 @@ const V = (id) => C.VERSIONS.find((v) => v.id === id), ctx = (o, v, mine) => R.c
 const topicsOf = (s, id) => (area(s, id) ? area(s, id).topics.map((t) => t.id) : []);
 // The sheet of every plan: 24 jobs with 4 rounds each.
 const KINDS = ['recruiter', 'test', 'tech', 'final'], JOBS = Object.keys(W.ASKED.jobs), PLANS = JOBS.flatMap((j) => KINDS.map((k) => ({ name: j + ' ' + k, kind: k, o: plan(j, k), s: C.sheet(plan(j, k)) })));
-let odd, sheet = C.sheet(AWS), net = area(sheet, 'net');
+const planOf = (name) => PLANS.find((p) => p.name === name).s;
+let odd, got, sheet = C.sheet(AWS), net = area(sheet, 'net');
 check('AWS support, technical round: the sheet has Networking', !!net && net.name === 'Networking', sheet.areas.map((a) => a.id));
 check('... its topics stand in the order of the reports', topicsOf(sheet, 'net').slice(0, 4).join(' ') === 'ip dns tcp open' && topicsOf(sheet, 'net').length === 14, topicsOf(sheet, 'net').join(' '));
 const BASIC = 'ip-address subnet cidr port tcp udp dns tls http load-balancer nat firewall ipsec-vpn cdn'.split(' ');
@@ -30,19 +31,52 @@ const homeOf = (id) => area(sheet, 'net').topics.find((t) => t.concepts.some((c)
 check('a concept of two topics stands in the one that names it earlier', homeOf('security-group') === 'firewalls' && homeOf('subnet') === 'ip', homeOf('security-group') + ' ' + homeOf('subnet'));
 const other = C.sheet(plan('devops'));
 check('another job gives another sheet: DevOps has other topics first', topicsOf(other, 'net')[0] !== topicsOf(sheet, 'net')[0] && shown(area(other, 'net'), '15').join() !== shown(net, '15').join(), topicsOf(other, 'net').join(' '));
-check('a job without a topic does not get it: a data center technician has five of the topics on networks', topicsOf(C.sheet(plan('dc-tech')), 'net').join(' ') === 'ip tcp dns vpc net-tools', topicsOf(C.sheet(plan('dc-tech')), 'net').join(' '));
+// The basics of an area do not depend on the reports: who is asked about Networking has to know what a port is.
+odd = PLANS.filter((p) => area(p.s, 'net')).flatMap((p) => BASIC.filter((id) => !shown(area(p.s, 'net'), '15').includes(id)).map((id) => p.name + ' ' + id));
+check('every plan with Networking has all its basic concepts, also in 15 min', !odd.length && PLANS.filter((p) => p.kind === 'tech' && area(p.s, 'net')).length === 10, odd);
+odd = PLANS.filter((p) => (area(p.s, 'aws') || { topics: [] }).topics.some((t) => t.n >= 1)).flatMap((p) => ['ec2', 's3', 'ebs', 'rds', 'region', 'availability-zone'].filter((id) => !shown(area(p.s, 'aws'), '15').includes(id)).map((id) => p.name + ' ' + id));
+check('... and every plan whose reports name AWS has EC2, S3, EBS and RDS', !odd.length && ['aws-support', 'support', 'devops'].every((j) => area(C.sheet(plan(j)), 'aws')), odd);
+got = C.sheet(plan('dc-tech'));
+check('... a topic that is there only for a basic concept stands behind those of the plan', topicsOf(got, 'net').slice(0, 5).join(' ') === 'ip tcp dns vpc net-tools' && area(got, 'net').topics.slice(5).every((t) => !t.n && t.concepts.filter((c) => c.from !== 'full').every((c) => BASIC.includes(c.id))), area(got, 'net').topics.map((t) => t.id + ':' + t.concepts.filter((c) => c.from !== 'full').map((c) => c.id).join(',')));
+check('... and is no reason to bring an area into a plan', !area(C.sheet(plan('procure')), 'net') && !shown(area(C.sheet(plan('data-analyst')), 'aws'), '60').includes('ebs'));
 check('business operations has no Networking', !area(C.sheet(plan('bizops')), 'net'));
 odd = PLANS.flatMap((p) => p.s.areas.flatMap((a) => ['15', '60'].filter((v) => !shown(a, v).length).map((v) => p.name + ' ' + a.id + ' ' + v)));
 check('every version has every area of its plan, so the reader always knows where they are', !odd.length, odd);
 // The reader may have only 15 minutes for all topics of a job.
 odd = PLANS.flatMap((p) => p.s.areas.flatMap((a) => a.topics).filter((t) => t.concepts.length && !t.concepts.some((c) => c.from === '15')).map((t) => p.name + ' ' + t.id));
 check('... and also the shortest one has every topic of the plan', !odd.length && PLANS.find((p) => p.name === 'support tech').s.areas.flatMap((a) => a.topics).length > 75, odd);
-// 60 min has every topic too. There the concepts that count most have all their parts, and the others one line.
-const lineOnly = (s, v) => s.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts)).filter((c) => C.shows(v, c.from) && !C.shows(v, c.more)).map((c) => c.id), full60 = (s) => s.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts)).filter((c) => C.shows('60', c.more)).map((c) => c.id);
-check('60 min has all parts of what is asked most, and one line of a topic that reports hardly name', ['tcp', 'dns', 'ip-address', 'http', 'troubleshoot'].every((id) => full60(sheet).includes(id)) && lineOnly(sheet, '60').length > 5 && full60(sheet).length > 60, full60(sheet).length + ' with parts, only a line: ' + lineOnly(sheet, '60').join(' '));
-check('... and Full has all parts of every concept', !lineOnly(sheet, 'full').length);
+// 60 min has every topic too. There the concepts that count most have all their parts, the first one of each topic that reports name has at least
+// two of them, and the others have one line.
+const lineOnly = (s, v) => s.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts)).filter((c) => C.shows(v, c.from) && !C.shows(v, c.more)).map((c) => c.id);
+const seen60 = (s) => s.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts)).filter((c) => C.shows('60', c.from)), partsIn = (c, v) => C.view(c, v, '', {}).parts.map((p) => p.id).join(' ');
+check('60 min has all parts of what is asked most', ['tcp', 'dns', 'ip-address', 'http', 'troubleshoot'].every((id) => { const c = seen60(sheet).find((x) => x.id === id); return c && /what how( ex)?( vs)?$/.test(partsIn(c, '60')) && partsIn(c, '60').split(' ').length > 2; }), ['tcp', 'dns', 'ip-address', 'http', 'troubleshoot'].map((id) => id + ': ' + partsIn(seen60(sheet).find((x) => x.id === id) || { id, from: '15', more: 'full' }, '60')));
+odd = PLANS.filter((p) => p.kind === 'tech').flatMap((p) => p.s.areas.flatMap((a) => a.topics).filter((t) => t.n >= 1 && t.concepts.length && !t.concepts.some((c) => C.shows('60', c.more))).map((t) => p.name + ' ' + t.id));
+check('... at least how it works for the first concept of every topic that reports name', !odd.length, odd);
+odd = PLANS.filter((p) => p.kind === 'tech' && p.name !== 'calls tech').filter((p) => { const n = (v) => p.s.areas.flatMap((a) => shown(a, v)).length; return n('60') < 1.15 * n('15') && n('60') < n('full'); }).map((p) => p.name + ' ' + LENGTHS.map((v) => p.s.areas.flatMap((a) => shown(a, v)).length).join(' '));
+check('... and clearly more concepts than 15 min', !odd.length, odd);
+check('... and Full has all parts of every concept', !lineOnly(sheet, 'full').length && partsIn({ id: 'tls', from: '15', more: '60', parts: { ex: 'full', vs: 'full' } }, 'full').startsWith('what how ex vs'));
 odd = PLANS.filter((p) => /recruiter|final/.test(p.kind) && area(p.s, 'net')).map((p) => p.name);
 check('a recruiter call and a final round get no Networking', !odd.length, odd);
+
+// ---------------------------------------------------------------- the business of the employer, and what is about one job only
+const inShort = (s) => s.areas.flatMap((a) => shown(a, '15')), CALLS = PLANS.filter((p) => /recruiter|final/.test(p.kind));
+odd = CALLS.filter((p) => !inShort(p.s).includes('in-business')).map((p) => p.name);
+check('a recruiter call and a final round have how to find out what the business of an employer is', !odd.length, odd);
+got = { 'aws-support recruiter': 'in-capacity', 'support recruiter': 'in-saas', 'it-gov recruiter': 'in-publicmoney', 'controls recruiter': 'in-builder', 'data-sci final': 'in-payments' };
+odd = Object.keys(got).filter((n) => !shown(area(planOf(n), 'industry'), '15').includes(got[n]));
+check('... and the market of the job: the cloud, software, counties, builders or payments', !odd.length, odd.map((n) => n + ': ' + shown(area(planOf(n), 'industry'), '15').join(' ')));
+// The page loads the text of the employer's card before it draws a sheet.
+W.StudyPlan.cardFiles({ card: 'databento-technical-support-engineer-l1' }).forEach(W.run);
+got = C.sheet({ card: 'databento-technical-support-engineer-l1', kind: 'recruiter', time: '1d' });
+check('... but a plan for one employer has the market of that employer', topicsOf(got, 'market').join() === 'market-databento' && topicsOf(got, 'industry').join() === 'ind-how', topicsOf(got, 'industry').concat(topicsOf(got, 'market')));
+check('a technical round and an online test do not get these topics', !PLANS.some((p) => /tech|test/.test(p.kind) && topicsOf(p.s, 'industry').includes('ind-how') && !W.Ask.list(p.o).some((x) => W.Ask.topicOf(x.ref) === 'ind-how')));
+const ONLY = Object.keys(D.cards).filter((id) => D.cards[id].only);
+odd = PLANS.flatMap((p) => p.s.areas.flatMap((a) => shown(a, 'full')).filter((id) => ONLY.includes(id) && !split(D.cards[id].only).some((x) => x === p.o.job || x === p.kind)).map((id) => p.name + ' ' + id));
+check('a concept about one job or one kind of round is only in the plans of it', !odd.length && ONLY.length > 5, odd);
+check('... a day in a support job is nothing for a project manager, and SQL nothing for a recruiter call', !shown(area(planOf('pm final'), 'talk'), 'full').includes('tk-support-day') && shown(area(planOf('support final'), 'talk'), '60').includes('tk-support-day') && !CALLS.some((p) => p.s.areas.some((a) => shown(a, 'full').includes('bz-crm-sql'))) && shown(area(planOf('bizops tech'), 'biz'), '60').includes('bz-crm-sql'));
+check('... All areas has it, as Extra', (() => { const c = C.sheet(plan('pm', 'final'), {}, true).areas.flatMap((a) => a.topics.flatMap((t) => t.concepts)).find((x) => x.id === 'tk-support-day'); return c && c.from + ' ' + c.tag === 'full full'; })());
+got = C.choices(plan('pm', 'final'), {}).flatMap((g) => g.topics.flatMap((t) => t.concepts)).find((c) => c.id === 'tk-support-day');
+check('... and the tab Customize says that it is hidden, and can show it', got.from === 'hide' && shown(area(C.sheet(plan('pm', 'final'), { concepts: { 'tk-support-day': '15' } }), 'talk'), '15').includes('tk-support-day'), got.from);
 
 // ---------------------------------------------------------------- a plan that the reader saved has its round in its choices, not in its address
 const saved = (m) => { W.StudyPlan.saveMix(m); return C.sheet({ mix: m.name, time: '1d' }); }, areasOf = (s) => s.areas.map((a) => a.id), topicsIn = (s) => s.areas.flatMap((a) => a.topics.map((t) => t.id));
@@ -80,6 +114,19 @@ check('a concept can be made Must know, hidden, or kept for Full, and nothing el
 check('... and the row of a hidden concept goes with it', area(sheet, 'net').rows.some((x) => x.id === 'curl') && !area(mine, 'net').rows.some((x) => x.id === 'curl'));
 check('an example from 15 min on makes the sheet longer, but no concept leaves it', same(places(C.sheet(AWS, { parts: { ex: '15' } })), AUTO) && C.card('tcp', '15', { ex: '15' }).parts.map((p) => p.id).join(' ') === 'what ex');
 
+// ---------------------------------------------------------------- the tag of a concept: Must know, Good to know or Extra
+// 15 min has a line for every topic of the plan. The tag says which of them the reports ask for.
+const conceptOf = (s, id) => s.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts.map((c) => Object.assign({ n: t.n, topic: t.id }, c)))).find((c) => c.id === id) || {}, how = (s, id) => conceptOf(s, id).from + ' ' + conceptOf(s, id).tag;
+const SUPPORT = C.sheet(plan('support'));
+check('a topic that no report names has a line in 15 min, but it is no Must know', how(SUPPORT, 'wb-django') === '15 60' && how(SUPPORT, 'dns') === '15 15', how(SUPPORT, 'wb-django') + ', ' + how(SUPPORT, 'dns'));
+check('... a basic concept is one in any case', BASIC.some((id) => conceptOf(SUPPORT, id).n < 1) && BASIC.every((id) => how(SUPPORT, id) === '15 15'), BASIC.map((id) => id + ' ' + Math.floor(conceptOf(SUPPORT, id).n) + ' ' + how(SUPPORT, id)));
+odd = PLANS.flatMap((p) => p.s.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts.filter((c) => (c.from !== '15' || t.n >= 1 ? c.tag !== c.from : !(c.tag === '60' || (c.tag === '15' && /^(net|aws)$/.test(a.id))))).map((c) => p.name + ' ' + c.id + ' ' + c.from + ' ' + c.tag))));
+check('... what starts in 60 min is Good to know, and what only Full has is Extra', !odd.length, odd);
+mine = C.sheet(plan('bizops'), { topics: { dns: true }, concepts: { bgp: '15' } });
+check('a topic that the reader adds has the tags of its versions, and so has a concept that the reader moves', how(mine, 'dns') === '15 15' && how(C.sheet(AWS, { concepts: { bgp: '15', udp: 'full' } }), 'bgp') === '15 15' && how(C.sheet(AWS, { concepts: { bgp: '15', udp: 'full' } }), 'udp') === 'full full', how(mine, 'dns'));
+mine = saved({ name: 'Django too', job: 'aws-support', kind: 'tech', more: ['django'] });
+check('... also one that was put into the plan itself', how(mine, 'wb-django') === '15 15', how(mine, 'wb-django'));
+
 // ---------------------------------------------------------------- all areas
 const WIDE = C.sheet(AWS, {}, true), idsIn = (s) => s.areas.flatMap((a) => a.topics.map((t) => t.id)), ofPlan = idsIn(sheet);
 check('All areas has every topic that has concepts', idsIn(WIDE).length === Object.keys(D.topics).length && idsIn(WIDE).length > ofPlan.length, idsIn(WIDE).length + ' of ' + Object.keys(D.topics).length);
@@ -89,10 +136,12 @@ check('... with every concept of the plan where it was', !diff.length, diff);
 check('... and each concept once', (() => { const l = WIDE.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts.map((c) => c.id))); return new Set(l).size === l.length; })());
 odd = WIDE.areas.flatMap((a) => a.topics).filter((t) => !ofPlan.includes(t.id) && t.concepts.length && !t.concepts.some((c) => c.from !== 'full')).map((t) => t.id);
 check('a topic that is not in the plan has something in the short versions too', !odd.length, odd);
+odd = WIDE.areas.flatMap((a) => a.topics).filter((t) => !ofPlan.includes(t.id)).flatMap((t) => t.concepts).filter((c) => c.tag !== 'full').map((c) => c.id);
+check('... but there everything of it is Extra', !odd.length && ofPlan.length < idsIn(WIDE).length, odd);
 check('... and a topic that the reader took off is there as well', idsIn(C.sheet(AWS, { topics: { dns: false } }, true)).includes('dns') && !idsIn(C.sheet(AWS, { topics: { dns: false } })).includes('dns'));
 
 // ---------------------------------------------------------------- the filters: they only leave something out
-let got; const pick = (o, v, f, own2) => C.pick(C.sheet(o, own2 || {}, f.all), v, f), conceptsOf = (l) => l.flatMap((a) => a.topics.flatMap((t) => t.concepts.map((c) => c.id))), rowsOf = (l) => l.flatMap((a) => a.rows);
+const pick = (o, v, f, own2) => C.pick(C.sheet(o, own2 || {}, f.all), v, f), conceptsOf = (l) => l.flatMap((a) => a.topics.flatMap((t) => t.concepts.map((c) => c.id))), rowsOf = (l) => l.flatMap((a) => a.rows);
 const FREE = Object.fromEntries(LENGTHS.map((v) => [v, pick(AWS, v, {})])), sum = (l) => l.reduce((n, a) => n + a.n, 0);
 check('without a filter, a version has its concepts and its tables', LENGTHS.every((v) => conceptsOf(FREE[v]).join() === sheet.areas.flatMap((a) => shown(a, v)).join() && rowsOf(FREE[v]).length === sheet.areas.flatMap((a) => a.rows).filter((x) => C.shows(v, x.from)).length));
 check('... and the count of an area is that of its concepts', FREE['60'].every((a) => a.n === a.topics.flatMap((t) => t.concepts).length && a.n > 0));
@@ -114,19 +163,23 @@ check('... and the lines of a table too', got.every((a) => ['facts', 'commands',
 got = pick(AWS, 'full', { sort: 'az' });
 check('... in Full its topics by name, each with its concepts by name', got.every((a) => az(a.topics.map((t) => t.name)) && a.topics.every((t) => t.name && az(t.concepts.map((c) => nameOf(c.id))))));
 got = pick(AWS, '60', { q: 'ttl' });
-const saysTtl = (id) => /\bttl/i.test([C.card(id, '60').name, C.card(id, '60').full].concat(said(id, '60')).join(' '));
+// What the sheet shows of a concept in 60 min: some of them have only their line there, or their first parts.
+const text60 = (id) => { const c = C.sheet(AWS, {}, true).areas.flatMap((a) => a.topics.flatMap((t) => t.concepts)).find((x) => x.id === id), k = C.view(c, '60', '', {}); return [k.name, k.full].concat(k.parts.flatMap((p) => (p.pieces || []).map((x) => x.text))).join(' '); };
+const saysTtl = (id) => /\bttl/i.test(text60(id));
 check('a typed word leaves what has it: in a name, in the text or in a table', conceptsOf(got).join() === conceptsOf(FREE['60']).filter(saysTtl).join() && conceptsOf(got).includes('ttl') && conceptsOf(got).length > 2 && got.every((a) => a.n === a.rows.length + a.topics.flatMap((t) => t.concepts).length && a.n), conceptsOf(got));
 check('... whatever its case, and with all the words that are typed', same(pick(AWS, '60', { q: ' TTL ' }), got) && conceptsOf(pick(AWS, '60', { q: 'ttl router' })).join() === 'ttl,request-path' && conceptsOf(pick(AWS, '60', { q: 'Router ttl' })).join() === 'ttl,request-path', conceptsOf(pick(AWS, '60', { q: 'ttl router' })));
-check('... at the start of a word: "ip" is not in "ship"', !conceptsOf(pick(AWS, '60', { q: 'ip', all: true })).some((id) => !/(^|[^a-z0-9])ip/i.test([C.card(id, '60').name, C.card(id, '60').full].concat(said(id, '60')).join(' '))));
+check('... at the start of a word: "ip" is not in "ship"', !conceptsOf(pick(AWS, '60', { q: 'ip', all: true })).some((id) => !/(^|[^a-z0-9])ip/i.test(text60(id))));
 check('... also a sign, as in a command', rowsOf(pick(AWS, '60', { q: '-zv' })).some((x) => /nc -zv/.test(C.cells(x)[0])) && pick(AWS, '60', { q: '(' }).length > 0);
 check('... and a word that nothing has leaves nothing', pick(AWS, '60', { q: 'zebra' }).length === 0);
 got = pick(AWS, '15', { q: 'udp', kind: 'pairs', area: 'net', sort: 'az' });
 check('filters work together', got.length === 1 && rowsOf(got).some((x) => x.left === 'TCP and UDP') && got[0].n < pick(AWS, '15', { kind: 'pairs', area: 'net' })[0].n, got.map((a) => a.n));
 
 // ---------------------------------------------------------------- nothing stands on a sheet twice
-// Topics of two areas can have the same concept: http-status-code is one of HTTP (Networking) and of API errors (Web).
-const spots = sheet.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts.map((c) => a.id + ' ' + t.id + ' ' + c.id)));
-check('a concept of two areas is drawn once, in the topic that names it earliest', ['http', 'api-fault'].every((t) => split(D.topics[t]).includes('http-status-code')) && spots.includes('web api-fault http-status-code') && !spots.includes('net http http-status-code') && new Set(spots.map((x) => x.split(' ')[2])).size === spots.length, spots.filter((x) => / http-status-code$/.test(x)));
+// Topics of two areas can have the same concept. It belongs to the area whose file has its line, so a webhook is no part of Buying and logistics.
+const spotsOf = (s) => s.areas.flatMap((a) => a.topics.flatMap((t) => t.concepts.map((c) => a.id + ' ' + t.id + ' ' + c.id))), spots = spotsOf(sheet);
+check('a concept of two areas is drawn once', ['http', 'api-fault'].every((t) => split(D.topics[t]).includes('http-status-code')) && PLANS.every((p) => { const l = spotsOf(p.s).map((x) => x.split(' ')[2]); return new Set(l).size === l.length; }));
+check('... in its own area: a webhook is in Web, an Availability Zone in AWS, a purchase order in Buying', spotsOf(planOf('support tech')).includes('web api webhook') && spots.includes('aws aws-core availability-zone') && spotsOf(planOf('procure tech')).includes('buying vendors purchase-order') && spotsOf(planOf('data-eng tech')).includes('data warehouse data-warehouse'), [spotsOf(planOf('support tech')).find((x) => / webhook$/.test(x)), spots.find((x) => / availability-zone$/.test(x)), spotsOf(planOf('procure tech')).find((x) => / purchase-order$/.test(x)), spotsOf(planOf('data-eng tech')).find((x) => / data-warehouse$/.test(x))]);
+check('... and in another one when the plan has no topic of its own area with it', spotsOf(planOf('logistics tech')).some((x) => /^buying last-mile webhook$/.test(x)) || !topicsIn(planOf('logistics tech')).includes('last-mile'), spotsOf(planOf('logistics tech')).filter((x) => / webhook$/.test(x)));
 // Two files may write a line for the same concept.
 odd = [WIDE].concat(PLANS.map((p) => p.s)).flatMap((x) => x.areas.flatMap((a) => { const seen = new Set(); return a.rows.map((r) => a.id + ' ' + r.table + ': ' + C.cells(r)[0].replace(/[`*]/g, '').toLowerCase()).filter((k) => seen.size === seen.add(k).size); }));
 check('no table of an area has two lines with the same name', !odd.length, [...new Set(odd)]);
@@ -143,7 +196,9 @@ check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most
 console.log('      AWS support, technical round: ' + ['15', '60'].map((v) => v + ' min ' + nw(bareText(R.list(ctx(AWS, v)))) + ' of ' + V(v).words + ' words').join(', '));
 check('15 min for AWS support tells TCP from UDP', R.list(ctx(AWS, '15')).includes('TCP and UDP'));
 check('... and 60 min a refused connection from a timeout, the gateway errors from each other, and 401 from 403', ['Refused and timeout', '502', '503', '504', '401 and 403'].every((x) => R.list(ctx(AWS, '60')).includes('<th scope="row">' + x + '</th>')));
-check('... and facts of three kinds: ports, status codes and limits', (() => { const h = R.list(ctx(AWS, '60')).split('Facts to remember')[1].split('</table>')[0]; return /Port \d/.test(h) && /<th scope="row">\d\d\d</.test(h) && /\d+ seconds/.test(h); })());
+odd = PLANS.filter((p) => p.kind === 'tech' && !p.s.areas.some((a) => a.rows.filter((r) => r.table === 'facts' && r.from === '15').length > 1)).map((p) => p.name);
+check('... 15 min has facts to remember in the areas that are asked about most', !odd.length, odd);
+check('... and facts of three kinds: ports, status codes and limits', (() => { const h = R.list(ctx(AWS, '60')).split('Facts to remember')[1].split('</table>')[0]; return /Ports? \d/.test(h) && /<th scope="row">\d\d\d</.test(h) && /\d+ seconds/.test(h); })());
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

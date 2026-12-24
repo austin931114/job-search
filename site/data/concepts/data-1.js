@@ -12,6 +12,7 @@ window.CONCEPTS.add('data', {
     dash: 'dm-dashboard-review dashboard-context visual-hierarchy dm-chart-choice drill-down bullet-chart filled-map contrast-ratio'
   },
   lines: {
+    'data-warehouse': 'Database built for analysis of large amounts of history',
     reconciliation: 'Explains the gap between two numbers, piece by piece',
     'system-of-record': 'One system the company agreed to trust for a number',
     'cut-off-rule': 'Decides which day or month something belongs to',
@@ -109,6 +110,7 @@ window.CONCEPTS.add('data', {
     'contrast-ratio': 'How far text stands out from its background, 1 to 21'
   },
   cards: {
+    'data-warehouse': { what: '1', how: '1', ex: '1-2', vs: '1', not: 'an OLTP database' },
     // reconcile
     reconciliation: { how: '1', ex: '1', vs: '1-2', not: 'validation', texts: 'bi#reconcile' },
     'system-of-record': { how: '1-2', ex: '1-2', vs: '1' , not: 'a team\'s source of truth' },

@@ -113,7 +113,8 @@ function problems(W, area, draft) {
 
   // cards
   say('a pointer names nothing, or a row of a table, which is no sentence', cards.flatMap((id) => FOUR.flatMap((k) => split(D.cards[id][k]).filter((p) => p !== '-' && !C.read(pointer(id, k, p)).some((x) => x.text)).map((p) => id + ' ' + k + ': ' + p))));
-  say('a field of a card is unknown', cards.flatMap((id) => Object.keys(D.cards[id]).filter((k) => !['name', 'full', 'what', 'how', 'ex', 'vs', 'not', 'texts', 'also'].includes(k)).map((k) => id + ' ' + k)));
+  say('a field of a card is unknown', cards.flatMap((id) => Object.keys(D.cards[id]).filter((k) => !['name', 'full', 'what', 'how', 'ex', 'vs', 'not', 'texts', 'also', 'only'].includes(k)).map((k) => id + ' ' + k)));
+  say('a card is only for a job or a round that does not exist', cards.flatMap((id) => split(D.cards[id].only).filter((x) => !W.PATHS.jobs.some((j) => j.id === x) && !own(D.areas, x)).map((x) => id + ' ' + x)));
   say('a text or a smaller word does not exist', cards.flatMap((id) => split(D.cards[id].texts).filter((r) => !isText(r)).concat(split(D.cards[id].also).filter((w) => !C.word(w))).map((x) => id + ': ' + x)));
   say('a checked text of a topic belongs to no concept (name it in texts of the concept that it is about)', topics.flatMap((t) => { const x = W.Ask.topic(t); return x.core.concat(x.extra).filter((r) => !texts.includes(r) && !split(D.skip).includes(r)).map((r) => t + ': ' + r); }));
   say('a smaller word has nothing to say', cards.flatMap((id) => split(D.cards[id].also).filter((w) => C.word(w) && !at(w, '15').length).map((w) => id + ': ' + w)));
