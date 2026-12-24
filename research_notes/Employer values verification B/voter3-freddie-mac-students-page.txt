@@ -1,9 +1,0 @@
-Voter 3/3 check, 2026-12-16: Freddie Mac students page claim
-Source: https://careers.freddiemac.com/us/en/students
-
-- Page text has the heading "Navigating Our Early Career Recruitment Process" and says the linked "step-by-step breakdown ... outlines the recruitment process". It lists no stages, assessments or interviews itself. That part of the claim is correct.
-- The guide URL IS in the page's HTML (LEARN MORE button, ph-href / data-ph-href):
-  https://careers.freddiemac.com/us/en/blogarticle/meet-freddie-mac%E2%80%99s-university-program-our-recruitment-process-and-timeline
-  https://careers.freddiemac.com/us/en/blogarticle/understanding-freddie-mac%E2%80%99s-university-recruitment-process-and-timeline
-  So "the guide's URL could not be read from the page" is wrong; only a text-only fetch misses it.
-- Both guide URLs return HTTP 200 but the article body renders by JavaScript; a static fetch shows only navigation (about 1.1 KB of text), no stages. The guide's content is still unverified.
