@@ -285,6 +285,8 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
 .nextup h2 { letter-spacing: -0.012em; }
 .nextup .eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
 .btn, .pick button, .ways4 button { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease-out; }
+/* A button that becomes the main one has white text at once, so its blue comes at once too. */
+.btn.primary { transition-property: transform; }
 .btn:active, .pick button:active, .ways4 button:active { transform: scale(0.97); transition-duration: 60ms; }
 .rows2 li > a:active, .going .face:active, .ptabs a:active { background: var(--hover); }
 @media (prefers-reduced-motion: reduce) { .btn:active, .pick button:active, .ways4 button:active, .track .segs button:active { transform: none; } }
