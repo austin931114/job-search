@@ -12,7 +12,7 @@
   ];
   G.topics = (G.topics || []).concat([
     { id: "sql", group: "sql", imp: "more", title: "SQL for analytics",
-      why: "This holds for every title. SQL is in 43 of 46 postings (our count), and in about 91% of analytics engineer ads in a larger count, read in December 2026. [[b-skill-ae]] Amazon's online assessment has two SQL parts, and SQL is a topic in its phone screens. [[amazon-bie]] Its prep video lists joins, unions, `WHERE` and `HAVING`, window functions and CTEs. [[amazon-bie-video]] BaubleBar calls it \"the most important technical qualifications\". [[j-baublebar]] Candidates report SQL rounds at DoorDash, Alma, Coinbase and Anduril. [[c-doordash c-alma c-coinbase c-anduril]]",
+      why: "SQL is in 43 of the 46 postings in our count. Amazon's online assessment has two SQL parts [[amazon-bie]], and its prep video lists joins, unions, `WHERE` and `HAVING`, window functions and CTEs [[amazon-bie-video]]. Candidates report SQL rounds at DoorDash, Alma, Coinbase and Anduril [[c-doordash c-alma c-coinbase c-anduril]].",
       what: "Decide what one row should mean. Get each table to that level. Then join, then add up, then check the total.",
       more: [
         [
@@ -64,7 +64,7 @@
         "**Distinct counts do not add up over time.** The example has 2 drivers in October and 3 in November, but 3 in total, not 5 (tested)."
       ] },
     { id: "reconcile", group: "sql", imp: "more", title: "When two numbers disagree",
-      why: "This holds for every title. Data quality or validation is in 67% of postings, and 13 of 46 name reconciling numbers or discrepancies: nine of 25 BI and four of 21 analytics engineer (our count). BaubleBar wants people to investigate \"discrepancies between reporting and source systems\". [[j-baublebar]] Woolpert lists \"data validation and reconciliation\". [[j-woolpert]] A US recruiting firm built its 2026 interview guides for BI analysts and Tableau developers around this one exercise [[k-bi k-tab]] (blogs only). One hiring manager plants broken joins in the analyst homework and watches \"whether they notice\". [[i-trustwill]] In a vendor's count of 186 data analyst interviews, data quality came up in 48%, ahead of SQL at 34%. [[v-ma-da]]",
+      why: "67% of postings ask for data quality or validation, and 13 of 46 name reconciling numbers (our count). One hiring manager plants broken joins in the analyst homework and watches \"whether they notice\" [[i-trustwill]]. In a vendor's count of 186 data analyst interviews, data quality came up in 48%, ahead of SQL at 34% [[v-ma-da]].",
       what: "Do not guess the cause. Agree what each number means, then compare the two lists row by row and put a dollar amount on every cause.",
       more: [
         "Data quality checks run every day. This topic is about the live question: two reports should match, and they do not.",
@@ -97,7 +97,8 @@
           ] },
         { title: "The query that does most of the work (tested)",
           code: "with dash as (\n    select s.session_id, sum(f.amount) as dash_amount\n    from sessions s\n    join session_fees f on f.session_id = s.session_id\n    where s.started_on >= '2026-11-01' and s.started_on < '2026-12-01'\n    group by s.session_id\n),\nledger as (\n    select session_id, sum(amount) as ledger_amount\n    from ledger_entries\n    where posted_on >= '2026-11-01' and posted_on < '2026-12-01'\n    group by session_id\n)\nselect coalesce(d.session_id, l.session_id) as session_id,\n       d.dash_amount,\n       l.ledger_amount,\n       coalesce(d.dash_amount, 0) - coalesce(l.ledger_amount, 0) as gap\nfrom dash d\nfull outer join ledger l on l.session_id = d.session_id\nwhere coalesce(d.dash_amount, 0) <> coalesce(l.ledger_amount, 0)\norder by 1;",
-          note: "Total each side to one row per ID first. Otherwise the comparison itself repeats rows." }
+          note: "Total each side to one row per ID first. Otherwise the comparison itself repeats rows." },
+        "**A whole guide around it.** A US recruiting firm built its 2026 interview guides for BI analysts and Tableau developers around this one exercise [[k-bi k-tab]] (blogs only)."
       ],
       breaks: [
         "**\"It is probably timing.\"** That is a guess. Ask first, then show the amount.",
@@ -137,7 +138,7 @@
         "**Set the tolerance first.** For example: \"stop when less than 0.1% is unexplained, and no single row over $500 is open\" (our advice). Agree on it before you know the answer."
       ] },
     { id: "speed", group: "sql", imp: "less", title: "Query speed and warehouse cost",
-      why: "It is close to the line for BI titles, so learn the Level 1 answer. 20 of 46 postings ask for faster queries, models or reports: 13 of 25 BI and 7 of 21 analytics engineer (our count). Four of those 13 come from one firm. Amazon says technical talks may cover \"troubleshooting/tuning\", and suggests learning \"SQL optimization techniques, and data modeling for dashboard performance\". [[amazon-bie]] One Amazon candidate got follow-up questions on tuning [[c-amzn-blind]] (candidate report only). Only two postings mention the cost of running the warehouse or its jobs (our count).",
+      why: "20 of 46 postings ask for faster queries, models or reports, 13 of them for BI titles (our count). For those, learn the Level 1 answer. Amazon suggests learning \"SQL optimization techniques, and data modeling for dashboard performance\" [[amazon-bie]], and one candidate got follow-up questions on tuning there [[c-amzn-blind]].",
       what: "Read less, repeat fewer rows, and do heavy work once. Look at the plan before you change anything.",
       more: [
         { head: ["What the plan shows", "Likely cause", "Fix"],
@@ -219,7 +220,7 @@
         "**Worked number.** A 2 TiB table has 40 equal columns and 365 equal days. `SELECT *` costs $12.50. Four columns cost $1.25. Four columns for seven days cost about 2 cents (worked out; real columns differ in size)."
       ] },
     { id: "star", group: "model", imp: "more", title: "Dimensional modeling",
-      why: "This holds for every title. 35 of 46 postings ask for data modeling, and 14 name star schemas, dimensional modeling or Kimball (our count). Industrial Electric Mfg. asks for \"grain, surrogate keys, slowly changing dimensions, star schemas\". [[j-iem]] Nine of the ten published rubrics grade the data model or its grain. One puts about 80% of its weight on the dimensional model. GitLab asks for years of Kimball experience. [[gitlab]] Candidates report a star schema round at Amazon [[c-amazon]] (candidate report only). In one small poll of a blog's readers, 65% named data modeling as the hardest part [[b-dbtips]] (blog only).",
+      why: "35 of 46 postings ask for data modeling, and 14 name star schemas, dimensional modeling or Kimball (our count). Nine of the ten published rubrics grade the data model or its grain. Candidates report a star schema round at Amazon [[c-amazon]].",
       what: "Say what one row means. Put the numbers in the middle and the descriptions around them.",
       more: [
         { title: "Pick the right kind of fact table",
@@ -296,7 +297,7 @@
         "**Late dimension changes** in a type 2 dimension mean adding a row and re-pointing the affected facts. [[kb-late]]"
       ] },
     { id: "scd", group: "model", imp: "less", title: "Keeping history when a value changes",
-      why: "The tag is for types 1 and 2. For type 3, the one-line definition is enough. Only 1 of 46 postings names slowly changing dimensions, [[j-coreweave]] and one more outside our count does. [[j-iem]] One published rubric grades point-in-time history. Candidates report it at Deliveroo [[c-deliveroo]] (candidate report only). It is quick to learn and it proves you understand history, so learn types 1 and 2 well (our advice).",
+      why: "It is quick to learn, and it proves that you understand history. Only 1 of 46 postings names slowly changing dimensions [[j-coreweave]], and candidates report it at Deliveroo [[c-deliveroo]]. Learn types 1 and 2 well. For type 3, the one-line definition is enough.",
       what: "When a detail changes, decide whether the past should change too.",
       more: [
         "Driver D1 moves from Basic to Plus on November 10. The type 2 table looks like this:",
@@ -349,7 +350,7 @@
         "**Late changes.** If you learn on November 20 that a change happened on November 5, you add or adjust rows and re-point the facts in between. [[kb-late]]"
       ] },
     { id: "semantic", group: "model", imp: "more", title: "Metric definitions and semantic layers",
-      why: "The tag is for defining a metric well. Writing the tool's code comes up less, unless the posting names the tool. 22 of 46 postings ask for semantic models, semantic layers or metric definitions, including 14 of 25 BI postings (our count). \"Visualization, metrics and reporting\" is a technical area in Amazon's loop. [[amazon-bie]] One published rubric grades business metrics and their grain. The dbt exam guide does not mention the Semantic Layer or metrics (we searched its text). [[dbt-exam]]",
+      why: "22 of 46 postings ask for semantic models, semantic layers or metric definitions, 14 of them for BI titles (our count). \"Visualization, metrics and reporting\" is a technical area in Amazon's loop [[amazon-bie]]. Learn to define a metric well. Writing the tool's code comes up less, unless the posting names the tool.",
       what: "Agree on what the number means, write it once, and make every tool use that definition.",
       more: [
         { title: "What a full definition covers (our advice)",
@@ -413,7 +414,7 @@
         "**AI use.** Snowflake says its Cortex Agents read the semantic view and write SQL from it. [[sf-sem]] A wrong definition then spreads to every answer."
       ] },
     { id: "saas", group: "model", imp: "less", title: "SaaS and finance metrics",
-      why: "Move it to More important if the job sits with finance or revenue teams, or if the company sells subscriptions. 11 of 46 postings name finance teams or financial data, and six name subscription or customer-value metrics (our count). Onebrief wants familiarity with \"ARR, retention, unit economics\". [[j-onebrief]] CoreWeave wants someone who can \"reconcile data to the general ledger and explain variances\". [[j-coreweave]] One analytics engineering writer names recurring revenue, churn and retention as common modeling prompts [[b-dbtips]] (blog only).",
+      why: "Move it to More important if the job sits with finance or revenue teams, or if the company sells subscriptions. 11 of 46 postings name finance teams or financial data, and six name subscription or customer-value metrics (our count). Onebrief wants familiarity with \"ARR, retention, unit economics\" [[j-onebrief]].",
       what: "Recurring revenue is a snapshot of what customers pay each month. Explain a change in it with five movements: new, returning, expansion, contraction and churn. If you bill in several currencies, add a sixth line for exchange rates. [[stripe-an]]",
       more: [
         { title: "A month of movements (worked out)",

@@ -15,7 +15,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A first draft of the monthly newsletter, which takes one person about two hours today"
     ],
     "a": [2],
-    "e": "It saves time for 40 people every week, the tool is there, and each person can check their own notes: high value, low effort, low risk. The loan bot may be worth more, but it decides something important about customers, so it waits for a full review.",
+    "e": "It saves time for 40 people every week, an approved tool exists, and each person can check their own notes: high value, low effort, low risk. The loan bot may be worth more, but it decides something important about customers, so it waits for a full review.",
     "w": [
       "It decides something important about customers, so it needs a full risk review first, however many hours it saves.",
       "The most exciting idea isn't the most valuable one, and here the data isn't ready.",
@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask it for three complete solutions, compare them, and hand in the one that runs best"
     ],
     "a": [2],
-    "e": "Canva, which expects AI in this round, says its best candidates asked clarifying questions and gave AI well-defined pieces while they kept control of the whole. Say your plan out loud, and read each piece before you run it.",
+    "e": "Canva expects candidates to use AI in such a round, and says that the best ones asked clarifying questions and gave AI well-defined pieces while they kept control of the whole. Say your plan out loud, and read each piece before you run it.",
     "w": [
       "The tool guesses at the vague parts, and you no longer know why the code looks the way it does.",
       "They want to see how you work with the tool, and this hides it until the end.",
@@ -211,7 +211,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "One passing test doesn't show that 10, 11 or 13 items get the discount.",
       "",
-      "It wrote the wrong fix, so its yes proves nothing, and a test does.",
+      "The tool that wrote the wrong fix can also approve it, so let a test decide.",
       "The list would never end, and the rule needs only one comparison."
     ],
     "s": "https://blog.angellist.com/the-interview-that-ships-to-production",
@@ -252,7 +252,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Write each number down with its unit, then say how you will use them",
       "Start on the first two at once, so that there is no silent moment",
       "Keep them in your head, and ask again later for the ones that you forgot",
-      "Ask for the numbers by email, so that you can open them in a sheet"
+      "Ask them to put the numbers on the screen, and wait until they do"
     ],
     "a": [0],
     "e": "Capital One warns that candidates who lose track of their numbers early can get stuck later, when they need them. Notes with units keep the numbers safe, and saying your plan first lets the interviewer follow you.",
@@ -260,7 +260,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "You start to calculate before you know which numbers the question needs.",
       "Six numbers are a lot to hold while you think, and asking twice costs time.",
-      "The case goes on now, and a page of notes does the same job."
+      "You can ask, but the case may go on without it, and your own notes solve the problem at once."
     ],
     "s": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
     "from": ["quiz-2026-12-24:arl-11"]
@@ -447,9 +447,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Move the other 2,750 by noon, and tell the leader about the 250 next week"
     ],
     "a": [2],
-    "e": "The leader may not know about the 250, so give the number and a safe way to still meet the deadline. Until the leader decides, those accounts stay as they are.",
+    "e": "Give the number, and a safe way to still meet the deadline for all the others. Until the leader decides about the 250, those accounts stay as they are.",
     "w": [
-      "The leader decided without knowing about the 250, and a new owner could cost them a deal this month.",
+      "The leader may not know about the 250, and a change of owner right now could cost those deals.",
       "The other 2,750 are safe to move, so this says no where a smaller yes works.",
       "",
       "The leader will think that all 3,000 moved, and hears the truth too late to decide."
@@ -521,7 +521,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [3],
     "e": "In Amazon's text, owners act for the whole company, beyond their own team, and think long term. You took on a job that was nobody's, and the permanent owner is the long-term part.",
     "w": [
-      "You acted quickly, but the point is whose job it was, not how fast you decided or what you risked.",
+      "You acted without waiting, but the point is whose job it was, not how fast you decided.",
       "Nothing was invented or made simpler: a service that nobody looked after got an owner.",
       "There was some digging, but the story turns on taking the job at all.",
       ""
@@ -801,9 +801,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "analyst": "less", "data-ai": "less", "support": "less" },
     "q": "Your ad server counts 500,000 impressions. The partner that hosts the ads counts 430,000. Your manager says that something is broken. What do you do first?",
     "o": [
-      "Stop the campaign until both systems show the same number",
+      "Stop the campaign until both of the systems show the same number",
       "Report the lower number, because it is the safer one",
-      "Check that both cover the same dates, time zone and ads",
+      "Check that both counts cover the same dates, time zone and ads",
       "Install the partner's tags again on every page of the site"
     ],
     "a": [2],
@@ -826,7 +826,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An exchange's log shows 10,000 wins for a bidder in one day. The bidder was billed for 8,900. Which explanation do you check first?",
     "o": [
       "The exchange lost 1,100 of its billing records that day",
-      "The bidder won 1,100 auctions in which it had not bid",
+      "The bidder paid less than it had bid for 1,100 of the ads",
       "The time limit ran out before 1,100 of its bids arrived",
       "A win isn't a billed ad yet, and some were never shown"
     ],
@@ -834,7 +834,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "In OpenRTB, a win notice doesn't say that the ad was delivered, seen or billable, and billing has its own notice. So compare the billing notices with the bill, not the wins.",
     "w": [
       "Records can get lost, but first check whether the two numbers should match at all.",
-      "A bidder can't win an auction without a bid.",
+      "That changes the price of a win, not how many wins are billed.",
       "A bid that comes too late can't win, so it isn't among the 10,000 wins.",
       ""
     ],

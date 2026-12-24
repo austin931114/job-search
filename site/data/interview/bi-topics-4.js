@@ -4,7 +4,7 @@
   var G = window.INTERVIEW.bi;
   G.topics = (G.topics || []).concat([
     { id: "case", group: "case", imp: "more", title: "Business cases: why did this number move?",
-      why: "This holds for every title. The tag rests on employer pages and candidate reports, because postings rarely describe rounds. Three employers describe such a round. Monzo runs a one-hour case study for analytics engineers and says it is not about the perfect answer. [[monzo]] Capital One says that business analyst positions typically include a case or a mini-case, and that two or three more cases follow on one long interview day. [[capitalone c1-ba]] Amazon's prep video describes a made-up but likely business question, where you ask for context first, then offer methods with the pros and cons of each. [[amazon-bie-video]] Candidates report business cases for analytics engineers at Netflix and Instacart [[c-netflix c-instacart]] and for BI engineers at Amazon. [[c-amzn-blind]] A Capital One data analyst candidate in McLean said the loop was more about business than advertised, and that the final case was the round they failed [[c-capone]] (candidate reports only). Someone who got a product data job in 2025 said questions about metrics and business cases were the hardest part. [[c-kdn]]",
+      why: "Monzo, Capital One and Amazon describe such a round themselves [[monzo capitalone amazon-bie-video]], and candidates report it at Netflix and Instacart, too [[c-netflix c-instacart]]. One Capital One candidate in McLean said that the final case was the round they failed [[c-capone]]. Someone who got a product data job in 2025 called metrics and business cases the hardest part [[c-kdn]].",
       what: "Clarify the metric, check that the data is right, split the number into parts, find the part that moved, then recommend something.",
       more: [
         { head: ["Step", "Say something like", "Time in a 45-minute case"],
@@ -30,7 +30,8 @@
         "**When the rate fell but no group changed.** App starts succeed 95% of the time and card starts 80%.",
         { head: ["", "App starts", "Card starts", "Overall success"],
           rows: [["Last month", "8,000", "2,000", "92.0%"], ["This month", "5,000", "5,000", "87.5%"]] },
-        "Neither rate moved. More people used the card reader. That is a mix shift, and \"success is falling everywhere\" would be the wrong story (worked out)."
+        "Neither rate moved. More people used the card reader. That is a mix shift, and \"success is falling everywhere\" would be the wrong story (worked out).",
+        "**What the employers say.** Monzo's case study for analytics engineers takes one hour, and is not about the perfect answer [[monzo]]. Capital One says that business analyst jobs typically include a case or a mini-case, and that two or three more cases follow on one long interview day [[capitalone c1-ba]]. In Amazon's prep video you ask for context first, then offer methods with the pros and cons of each [[amazon-bie-video]]."
       ],
       breaks: [
         "**Naming a cause in the first minute.** Ask what the number means first.",
@@ -68,7 +69,7 @@
         "**Length varies a lot.** About 30 minutes for Capital One's mini-cases, [[capitalone]] one hour at Monzo, [[monzo]] and two hours for the final Capital One case one candidate described [[c-capone]] (candidate report only)."
       ] },
     { id: "stats", group: "case", imp: "less", title: "Experiments and basic statistics",
-      why: "Move it to More important if the posting names experiments or statistics, or if the title is data analyst or product analyst. 28% of postings name statistics or experiments: 38% of analytics engineer postings and 20% of BI ones (our count). Carrot asks for \"experiment design, hypothesis testing, statistical significance, probability, and distributions\". [[j-carrot]] Amazon says it checks that BI engineers \"understand basic statistics and can apply statistical methods to business problems\", [[amazon-bie]] and one 2025 candidate had to read an A/B test there. [[c-amzn-blind]] Its prep video names distributions, outliers, significance, regression and A/B tests. [[amazon-bie-video]] In one count of 2,585 data analyst ads, 38% name statistics and 7% name A/B testing [[b-istack-da]] (39% of those ads are in the US). Netflix accounts differ by team: one had no experiment questions [[c-netflix]] and another did [[c-netflix2]] (candidate reports only).",
+      why: "Move it to More important if the posting names experiments or statistics, or if the title is data analyst or product analyst. 28% of postings name one of them (our count). Amazon checks that BI engineers \"understand basic statistics and can apply statistical methods to business problems\" [[amazon-bie]], and one 2025 candidate had to read an A/B test there [[c-amzn-blind]].",
       what: "Decide the metric, the unit and the length before you start. Check the split before you read the result. Report a range, not only \"significant\".",
       more: [
         { head: ["Decision", "Good default", "Why"],
@@ -86,7 +87,8 @@
             "**Average or median?** Six sessions average 18.3 kWh, and the median is 17.5. A seventh arrives as 25,000, because the charger sent watt-hours. The average jumps to 3,587. The median moves to 20 (tested).",
             "**Outliers.** First ask whether the value is wrong or only rare. Fix a wrong one at the source. Keep a real one, and show the result with and without it.",
             "**Regression.** Fit a line to all fees, and it says $4.53 plus about $0.24 per kWh. Fit it to energy fees only, and it says $0.40 per kWh, which is the real price (tested). Idle and session fees had bent the first line. A line shows what goes together. It does not show why."
-          ] }
+          ] },
+        "**What Amazon's prep video names:** distributions, outliers, significance, regression and A/B tests [[amazon-bie-video]]. In one count of 2,585 data analyst ads, 38% name statistics and 7% name A/B testing [[b-istack-da]]."
       ],
       breaks: [
         "**\"p is 0.05, so there is a 95% chance it works.\"** That is not what it means. [[asa-p]]",
@@ -131,7 +133,7 @@
         "**Analyze the same unit you assigned.** If you assign drivers, compare drivers. Sessions from one driver are alike, so counting sessions makes the result look more certain than it is."
       ] },
     { id: "ai", group: "case", imp: "less", title: "Data that AI tools can use, and checking AI-written SQL",
-      why: "It is rising, so move it up if the posting names AI tools or a semantic layer. Seven of 21 analytics engineer postings want data that AI tools can query, and none of the 25 BI ones do. Ten of all 46 want people who use AI tools in the work (our count). Perplexity's wants the warehouse \"AI-readable\", and BaubleBar's wants better \"metadata, descriptions, and semantic context\" for an AI tool. [[j-perplexity j-baublebar]] Onebrief wants people who \"verify every output against underlying data before trusting it\". [[j-onebrief]] One Coinbase thread says a manager-level modeling round also judged how well AI tools could use the model [[c-coinbase-mgr]] (candidate report only). Six managers on one coach's blog talk about it. Three warn against hiding your AI use. [[i-dbtlabs i-trustwill i-vercel]] One would turn down a person who calls AI useless. [[i-tulski]] One is fine with AI, as long as the thinking is yours. [[i-meir]] One wants to see it used well in a take-home. [[i-gldn]]",
+      why: "Move it up if the posting names AI tools or a semantic layer. 7 of 21 analytics engineer postings want data that AI tools can query, and 10 of all 46 want people who use AI tools in the work (our count). Onebrief wants people who \"verify every output against underlying data before trusting it\" [[j-onebrief]].",
       what: "An AI tool reads your table names, descriptions and metrics. If a new analyst would misread them, so will the tool. Checking its answers is the same job as checking anyone's numbers.",
       more: [
         { title: "What helps an AI tool read your data",
@@ -158,7 +160,9 @@
             "Is a rate total over total, or an average of averages?",
             "What did a filter leave out without telling you?",
             "What happens to rows with no match, or with a null?"
-          ] }
+          ] },
+        "**What six managers say** (all on one coach's blog). Three warn against hiding your AI use [[i-dbtlabs i-trustwill i-vercel]]. One would turn down a person who calls AI useless [[i-tulski]]. One is fine with AI, as long as the thinking is yours [[i-meir]]. One wants to see it used well in a take-home [[i-gldn]].",
+        "**What two employers want.** Perplexity's posting wants the warehouse \"AI-readable\" [[j-perplexity]]. A Coinbase thread says that a manager-level modeling round also judged how well AI tools could use the model [[c-coinbase-mgr]] (candidate report only)."
       ],
       breaks: [
         "**\"I do not use AI,\"** when you do. Say how you use it and how you check it.",
@@ -198,7 +202,7 @@
         "**Power BI.** You can mark a model \"Approved for Copilot\", a setting called Prepped for AI until January 2026. [[pbi-ai pbi-archive]] Microsoft plans to retire standalone Copilot (the full-screen one in the left menu) and Copilot in apps by the end of January 2027; Copilot inside a report stays. [[pbi-new]] The older Q&A feature is being retired. Microsoft's Q&A page, as updated on September 10, 2026, says it goes away in February 2027, later than the December 2026 first announced. [[pbi-qna]]"
       ] },
     { id: "walkthrough", group: "rounds", imp: "more", title: "Project walkthroughs and stakeholder rounds",
-      why: "This holds for every title. The tag rests on employer pages, hiring managers and candidate reports, because postings rarely describe rounds. Monzo's first interview after the recruiter call is 45 minutes about one or two of your projects, and behavioral questions get a full hour. [[monzo]] At Amazon, each interviewer asks two or three behavioral questions. [[amazon-bie]] Hilton's recruiters say \"We ask behavioral interview questions at Hilton\". [[hilton-tips]] A dbt Labs manager and a former Vercel manager describe a round that copies a meeting with a stakeholder [[i-dbtlabs i-vercel]] (both on one coach's blog). Candidates report stakeholder rounds at Netflix and Instacart [[c-netflix2 c-instacart]] (candidate reports only). Stakeholders are in 78% of postings (our count).",
+      why: "Monzo's first interview after the recruiter call is 45 minutes about one or two of your projects, and behavioral questions get a full hour [[monzo]]. At Amazon, each interviewer asks two or three behavioral questions [[amazon-bie]]. Candidates report rounds with stakeholders at Netflix and Instacart [[c-netflix2 c-instacart]], and 78% of postings name stakeholders (our count).",
       what: "Tell one project as a problem, a choice, a result and a lesson. Say \"I\" for your part.",
       more: [
         { title: "A five-minute walkthrough (the times are a suggestion)",
@@ -239,7 +243,8 @@
             ],
             ["Peraton [[peraton]]", "A first screening with the hiring team, then more interviews with the same team"]
           ] },
-        "**What candidates say about contractors there.** We found eleven short reports: four from Booz Allen, three from Guidehouse, two from Deloitte, and one each from SAIC and CACI. Where they give a number, there were one to three talks. Six were about the person's own resume or past work. Both at Deloitte had a case, one at Guidehouse asked about Excel and Power BI, and one there in 2022 had a live Python round [[c-bah c-bah-rds c-saic c-caci c-dgps c-guide-da c-guide-an c-guide-ds]] (candidate reports only). We read them only as search summaries, so treat them as hints."
+        "**What candidates say about contractors there.** We found eleven short reports: four from Booz Allen, three from Guidehouse, two from Deloitte, and one each from SAIC and CACI. Where they give a number, there were one to three talks. Six were about the person's own resume or past work. Both at Deloitte had a case, one at Guidehouse asked about Excel and Power BI, and one there in 2022 had a live Python round [[c-bah c-bah-rds c-saic c-caci c-dgps c-guide-da c-guide-an c-guide-ds]] (candidate reports only). We read them only as search summaries, so treat them as hints.",
+        "**A meeting, played.** A dbt Labs manager and a former Vercel manager describe a round that copies a meeting with a stakeholder [[i-dbtlabs i-vercel]] (both on one coach's blog). Hilton's recruiters say that they ask behavioral questions [[hilton-tips]]."
       ],
       breaks: [
         "**\"We built...\" from start to finish.** They cannot tell what you did.",
@@ -282,7 +287,7 @@
         "**A tool you have not used at work.** Say so, then show the bridge: \"I have not used Looker in a job. I have defined the same kind of metric in SQL views. The part I would need to learn is how Explores control joins.\""
       ] },
     { id: "live", group: "rounds", imp: "more", title: "Live rounds, timed tests and AI rules",
-      why: "This holds for every title. The tag rests on employer pages and candidate reports. Amazon's online assessment for BI engineers has two SQL parts, and its phone screens last 60 minutes. [[amazon-bie]] Capital One says some roles take an hour-long online test. [[capitalone]] Candidates report timed or live SQL at Instacart, Netflix, Coinbase and Capital One [[c-instacart c-netflix2 c-coinbase c-capone]] (candidate reports only). Rules on AI tools come from the employers' own pages, linked below.",
+      why: "Amazon's online assessment for BI engineers has two SQL parts, and its phone screens last 60 minutes [[amazon-bie]]. Capital One says that some roles take an hour-long online test [[capitalone]]. Candidates report timed or live SQL at Instacart, Netflix, Coinbase and Capital One [[c-instacart c-netflix2 c-coinbase c-capone]].",
       what: "They grade how you work, not only the final query. Read, ask, plan, build in steps, check.",
       more: [
         { title: "Formats you may meet",
@@ -405,7 +410,7 @@
         "**If you freeze under a clock,** practice the clock. Meta's advice to software engineers: practice under time pressure, do a mock interview with a friend if you can, and think out loud in the round. [[meta-prep]] One data engineer who kept freezing in live rounds says that explaining answers out loud under time pressure is what helped (a personal blog, not linked)."
       ] },
     { id: "takehome", group: "rounds", imp: "more", title: "Take-homes: formats and grading",
-      why: "The tag is for analytics engineer titles. BI titles vary more. The tag rests on employer pages, not on postings. Monzo, GitLab and incident.io all include a take-home. [[monzo gitlab incident]] We also read 17 that employers have published. Only employers that use take-homes can publish one, so this may overstate how common they are. For BI titles we found three examples, all different: a take-home of about 2 hours, an online assessment with two SQL parts at Amazon, [[amazon-bie]] and a 60-minute performance task at Carrot. [[j-carrot]] Only one of the 46 postings names a task (Carrot's), and one more says an assessment may be required, [[j-navyfed]] so ask the recruiter. Some teams use none: a dbt Labs manager and a former Vercel manager both say so [[i-dbtlabs i-vercel]] (both on one coach's blog).",
+      why: "Monzo, GitLab and incident.io all include one [[monzo gitlab incident]], and we read 17 that employers have published. For BI titles they vary more: we found a take-home of about 2 hours, an online assessment at Amazon [[amazon-bie]], and a 60-minute task at Carrot [[j-carrot]]. Some teams use none [[i-dbtlabs i-vercel]], so ask the recruiter.",
       what: "They are hiring your judgment. Get the number right, say how you know, and explain your choices in plain words.",
       more: [
         "This topic describes formats and grading. It does not name the published take-homes or link to them, because some may still be in use. If you find one from an employer you may apply to, do not open it until they send it to you.",
@@ -446,7 +451,8 @@
             ["2:00 to 2:25", "Add key tests and one total that matches the source."],
             ["2:25 to 2:50", "Write the README."],
             ["2:50 to 3:00", "Copy it to a new folder and run it from your own instructions."]
-          ] }
+          ] },
+        "**Few postings say so.** Of our 46, only Carrot's names a task, and Navy Federal's says that an assessment may be required [[j-carrot j-navyfed]]."
       ],
       breaks: [
         "**\"All my tests pass.\"** Say what they prove, and show the total.",

@@ -31,18 +31,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["planning"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "A program wants patients checked in within 5 minutes. It tracks four numbers. Which one is the guardrail, the number that must not get worse while you chase the goal?",
+    "q": "A program wants patients checked in within 5 minutes. It watches four numbers, and wants each of them to stay low. Which one is the guardrail, the number that must not get worse while you chase the goal?",
     "o": [
-      "The share of patients checked in within 5 minutes",
-      "The share of patients who start check-in on their own phone",
-      "The number of clinics that have moved to the new check-in",
+      "The share of patients who wait more than 5 minutes",
+      "The share of patients who still check in at the front desk",
+      "The number of clinics that are late with the new check-in",
       "The share of check-ins with wrong or missing details"
     ],
     "a": [3],
     "e": "A fast check-in is no win if the records get worse, and only this number would show that harm. A guardrail does not prove that the program works; it shows that you are not paying for speed somewhere else.",
     "w": [
-      "This is the outcome itself, the number that the program exists to move.",
-      "This is a leading number: it moves early and hints that the outcome will follow.",
+      "This is the goal itself, seen from the other side.",
+      "This is a leading number: when it falls, the outcome should follow, so it shows progress and not harm.",
       "This shows progress against the plan, not harm done on the way.",
       ""
     ],
@@ -106,9 +106,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A new device is in its production validation build (PVT), which tests the factory line. An engineer wants to change the molded case to stop a rattle. What does that mean for the plan?",
     "o": [
       "Nothing: this build is the place for the last design changes",
-      "Little, as long as the line keeps its planned speed and daily output",
+      "Little, as long as the line keeps its planned speed and its planned daily output",
       "Only a new quote from the mold maker, because testing is done",
-      "Back to design validation, because the design should be frozen"
+      "New design tests and a later date, because the design should be final by now"
     ],
     "a": [3],
     "e": "At this stage neither the product nor its molds should change, because the build has to prove the line, not the design. A new case needs a changed mold and fresh design tests, which belong to the stage before, design validation (DVT).",
@@ -154,17 +154,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Your go-live has to fit into a 48-hour weekend. The rehearsal, called a mock cutover, took 60 hours, and two steps had no owner. Go-live is three weeks away. What comes next?",
     "o": [
       "Fix the plan, name the owners, and rehearse again until it fits",
-      "Keep the plan, because more people will be on call on the real weekend",
-      "Take the data checks out of the plan, since they need the most hours",
-      "Go live as planned, and finish the open steps on Monday morning"
+      "Name the two owners, and ask the business for a window of 60 hours",
+      "Fix the plan, name the owners, and watch closely on the real weekend",
+      "Name the two owners, and leave the longest steps until after go-live"
     ],
     "a": [0],
     "e": "A rehearsal is there to find this, and Microsoft's guide says to practice several times, until you are confident that everything goes smoothly. Give each task an owner and a backup, move work out of the weekend where you can, and time it all again.",
     "w": [
       "",
-      "The rehearsal should use the same people as the real weekend, so more hands are only a hope.",
-      "Without the checks, nobody can say that the data arrived complete.",
-      "Users would start real work in a system that is not finished."
+      "The window is fixed, and a plan that just fits 60 hours has no time for a surprise.",
+      "A changed plan is untested, and the real weekend is the worst time to find the next gap.",
+      "The longest steps are often the data load and its checks, and users cannot start without them."
     ],
     "s": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy",
     "from": ["quiz-2026-12-24:prog-07"]
@@ -177,7 +177,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "pm": "less", "solutions": "less" },
     "q": "A new order system goes live on Monday. A manager says: \"If something goes wrong, we can still roll back later in the week.\" What do you answer?",
     "o": [
-      "Only until the first real orders come in; after that, going back loses work",
+      "Only until the first real orders come in; after that, going back costs work",
       "Yes, because every step of the rollback worked in the rehearsal last weekend",
       "Yes, as long as the old system stays switched on for the whole week",
       "No, because the decision is final once the sponsor has said go on Sunday"
@@ -225,17 +225,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "pm": "less", "solutions": "less" },
     "q": "A month after go-live, 95 percent of users sign in every day. But half of the orders still come from the old spreadsheet. What do you do first?",
     "o": [
-      "Report success, because nearly everybody now uses the new system",
+      "Show the sponsor the 95 percent, and aim for 100 percent next month",
       "Ask a few of those users why, and fix what gets in their way",
-      "Lock the old spreadsheet today, so that everybody has to switch",
-      "Repeat the full training for all users, with the same content"
+      "Set an end date for the spreadsheet today, and have the sponsor announce it",
+      "Book one more training on how to enter orders in the new system"
     ],
     "a": [1],
     "e": "Sign-ins show that people open the system, not that they work in it, so count transactions as well. Then find the reason, such as an extra step, a missing field or a habit, fix it, and set a date to retire the spreadsheet.",
     "w": [
       "A sign-in is not an order: half of the work still happens somewhere else.",
       "",
-      "You may stop orders that the new system cannot take yet, so learn the reason first and then set a date.",
+      "The end date comes later: first learn why, because the new system may not take some of these orders yet.",
       "Training helps only when people do not know how, and you have not asked them yet."
     ],
     "s": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/change-management-transition-handover",
@@ -319,7 +319,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["cost"],
     "roles": ["pm"],
     "imp": { "pm": "less" },
-    "q": "The contractor plans to train the building staff and hand over the test records in the month after opening. What do you answer?",
+    "q": "A building reaches substantial completion, the point at which the owner can use it, on June 1. The contractor plans to train the building staff and hand over the test records in July. What do you answer?",
     "o": [
       "Good: people learn best when the building is already in use",
       "Good, if the sessions are recorded and the files are sent to us",
@@ -327,7 +327,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Too late: most of it belongs before substantial completion"
     ],
     "a": [3],
-    "e": "Substantial completion is the point at which the owner can use the building, and from then on the staff must run it. GSA's guide puts most training and the commissioning records before it, with some training afterward.",
+    "e": "From that day on the staff must run the building, so the guide of GSA, which runs federal buildings, puts most training and the commissioning records before it, with some training afterward. A closeout log, started months earlier, gives each item an owner and a date.",
     "w": [
       "Follow-up training helps, but somebody has to run the building on the first day.",
       "Recording the sessions is good practice, but it does not cure the late date.",
@@ -343,7 +343,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["cost"],
     "roles": ["pm"],
     "imp": { "pm": "less" },
-    "q": "A federal building is substantially complete. A colleague wants to keep all the retainage, money held back from earlier payments, until the last warranty paper arrives. What does the federal payment clause allow?",
+    "q": "A federal building is substantially complete, so the owner can use it. A colleague wants to keep all the retainage, money held back from earlier payments, until the last warranty paper arrives. What does the federal payment clause allow?",
     "o": [
       "Keep only what protects the government, and release the rest",
       "Keep all of it until every single document has been handed over",
@@ -415,7 +415,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["delivery"],
     "roles": ["pm"],
     "imp": { "pm": "less" },
-    "q": "An engineer needs code inside PostgreSQL that archives old orders in batches and commits (makes the changes final) after each batch. Should it be a function or a stored procedure, and why?",
+    "q": "An engineer needs code inside PostgreSQL that archives old orders in batches. Each batch must be final as soon as it is done, even if the server stops during the next one. Should it be a function or a stored procedure, and why?",
     "o": [
       "A function, because it can run inside any query",
       "A function, because it can return a row count",
@@ -423,7 +423,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A procedure, because it runs faster than a function"
     ],
     "a": [2],
-    "e": "In PostgreSQL a procedure runs on its own with CALL, and it may commit or roll back as it goes, as long as the CALL is not inside a larger transaction block. A function runs as part of a query and cannot do that.",
+    "e": "In PostgreSQL a procedure runs on its own with CALL, and it may commit (make the changes final) as it goes, as long as the CALL is not inside a larger transaction block. A function runs as part of a query and cannot do that.",
     "w": [
       "Being part of a query is exactly why a function cannot commit on the way.",
       "Functions do return values, but this job needs commits, and a procedure can hand back a number too.",
@@ -487,20 +487,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["planning"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "A fitness app gives a badge for 300,000 steps in March. A walker had no signal on March 31, so the phone sent that day's steps on April 2. For which month do they count?",
+    "q": "A fitness app gives a badge for 300,000 steps in March. A walker had no signal on March 31, so the phone sent that day's steps on April 2. What should the design do with them?",
     "o": [
-      "April, because the server should trust only its own clock",
-      "March, because that is when the steps were walked",
-      "April, because the March badges were already given out",
-      "Neither, because data that arrives late should be dropped"
+      "Count them in April, the month in which the server received them",
+      "Add them to March in a correction step, because they were walked then",
+      "Drop them, because the March total was already closed and shown to users",
+      "Hold the whole March total back until every phone in the app has reported"
     ],
     "a": [1],
     "e": "Count by event time, the moment something happened, not by arrival time, because phones go offline and send late. The design needs a place for late events, such as a nightly recount from the stored raw events, and a clear word on which number is final.",
     "w": [
       "Arrival time depends on the network, so the same steps could land in either month.",
       "",
-      "A badge can be added later; announce the final list once late data has had time to arrive.",
-      "Dropping them punishes walkers for having no signal."
+      "A total can be corrected, and dropping the steps punishes walkers for having no signal.",
+      "Some phones will never report, so the total would never be ready."
     ],
     "s": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
     "from": ["quiz-2026-12-24:prog-21"]
@@ -511,7 +511,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["planning"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "Two families book the last campsite for the same night, and both get a confirmation. The code reads that the site is free, then writes the booking. What is the fix?",
+    "q": "Two families book the last campsite for the same night, and both get a confirmation. The database has one row for each site and night. The code reads that it is free, then writes the booking. What is the fix?",
     "o": [
       "Refresh the map of free sites on the page every second, so that both see the change",
       "Take both payments, and refund the family whose booking was written later",
@@ -559,12 +559,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["planning"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "A live quiz gives viewers 10 seconds to answer each question. The draft design uses standard live video (HLS), cut into 6-second segments. What do you say in the review?",
+    "q": "In a live quiz, answers close for everybody 10 seconds after the host asks the question. The draft design uses standard live video (HLS), cut into 6-second segments. What do you say in the review?",
     "o": [
       "It works: one segment is 6 seconds, so viewers are only about 6 seconds behind",
       "It works, once the segments are cached on servers close to the viewers",
-      "It misses: players start about three segments back, so 18 seconds or more",
-      "It misses: a server needs about a minute to encode each 6-second segment"
+      "It fails: players start about three segments back, so 18 seconds or more",
+      "It fails: a server needs about a minute to encode each 6-second segment"
     ],
     "a": [2],
     "e": "The HLS standard says that a player should not start less than three segment lengths from the end of a live playlist: 3 times 6 is 18 seconds, before any time for encoding and delivery. A concert can live with that, but this quiz cannot, so ask for a low-latency option and its cost.",
@@ -585,17 +585,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "pm": "more" },
     "q": "In a design round, your diagram is done and ten minutes are left. The interviewer asks: \"How would you launch this?\" What do you say?",
     "o": [
-      "To everybody on a quiet Sunday night, with the whole team on call until the morning",
-      "To all users on one day, when every test has passed, because tests find the faults first",
-      "To our own staff for a month, and then to all users at once if nobody complains",
-      "To 1 percent of users first, with a number to watch, a way back and an owner"
+      "To everybody on a quiet Sunday night, with the whole team on call and a way back",
+      "To our own staff for a month, and then to everybody, if they report no faults",
+      "To 1 percent of users for a day, and then to everybody, if nobody complains",
+      "To 1 percent of users, compared with the rest on one number, then step by step"
     ],
     "a": [3],
-    "e": "Tests do not find every fault, so let a small share of real users meet the new version first, compare it with the old one, and switch back if it is worse. Do not stop at the diagram: the launch is the program manager's part of the answer.",
+    "e": "The launch is the program manager's part of the answer: a small share of real users meets the new version first, and you compare them with the rest on a number that shows harm. If it looks bad, you switch back; if not, you widen it step by step.",
     "w": [
       "If the new version has a fault, every user meets it in the same minute.",
-      "Google's guide notes that tests do not cover every case, so some faults show up only with real traffic.",
       "Your own staff are few and use the product differently, and the last step is still everybody at once.",
+      "Many users leave without a word, so silence proves little, and the last step is still everybody at once.",
       ""
     ],
     "s": "https://sre.google/workbook/canarying-releases/",
@@ -607,7 +607,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "You take over a running project. The schedule says that it finishes on time. But nobody has updated it for ten weeks, and last month's tasks show no start or finish. What do you tell the sponsor this week?",
+    "q": "You take over a running project. The schedule says that it finishes on time. But nobody has updated it for ten weeks, and last month's tasks have no actual start or finish dates. What do you tell the sponsor this week?",
     "o": [
       "The project is on time, because the approved schedule still shows the same finish date",
       "I can't confirm the finish date until the real progress is in the schedule",
@@ -657,18 +657,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "pm": "more" },
     "q": "In an Amazon program manager interview you say: \"We launched the new billing system on time, and the customer was happy.\" The interviewer waits. What should you add?",
     "o": [
-      "What the company gained in its market from the new system",
+      "How the new system helped the customer, with two or three of the benefits",
       "What you decided yourself, why, and the result in numbers",
-      "How well the whole team worked together under time pressure",
-      "Which tools, meetings and methods the project used every week"
+      "How well the team worked together, so that they get the credit they deserve",
+      "Which risks the project had, and how the team dealt with each of them"
     ],
     "a": [1],
     "e": "Amazon's page tells candidates to focus on what they owned, not on what the team did, and to bring metrics. Name the decision that was yours, why you made it, and a number that shows the result, because \"we\" and \"happy\" give the interviewer little to score.",
     "w": [
-      "Useful context, but it says nothing about your own part.",
+      "Good context, but it still does not say what you did or decided.",
       "",
-      "Praise for the team still hides what you did.",
-      "A list of tools is neither a decision nor a result."
+      "Praise for the team still hides your own part.",
+      "This adds detail, but the answer is still about the team and not about you."
     ],
     "s": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager",
     "from": ["quiz-2026-12-24:prog-28"]

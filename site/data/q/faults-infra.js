@@ -631,20 +631,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "A candidate had a panel interview with Fairfax County last week. Now the county calls the references, and that is the only news. What does this tell the candidate?",
+    "q": "Fairfax County tells an applicant that the application is on the Referred List. There is no interview date yet. What does this mean, and what comes next?",
     "o": [
-      "Still in the running: the county checks references before it makes an offer",
-      "The job is won: references are called after the offer has been signed",
-      "The panel has doubts: references are called when the scores are close",
-      "Nothing yet: the references of all applicants are called after the closing date"
+      "It is the short list: more than half of it gets an interview, so prepare now",
+      "It is a waiting list: the county calls only if its first choice says no to the job",
+      "It is a soft no: the application has been passed on to another department",
+      "It is an invitation: everybody on the list is interviewed within a few days"
     ],
     "a": [0],
-    "e": "The county's own list of steps puts reference checks before the offer, and the background check after it, before the first day (page read in December 2026). So tell references early that a call may come, and what the job is about. Keep applying until there is an offer.",
+    "e": "HR passes the closest matches to the hiring department, usually 10 to 15 applications. At least half of them plus one get an interview. The others hear at the end, after 6 to 8 weeks (county page read in December 2026). So start to practice before the invitation comes.",
     "w": [
       "",
-      "It is the other way round, so the offer may still go to somebody else.",
-      "The check is a normal step before an offer and says nothing about doubts.",
-      "The check comes after the interviews, so it covers only people who got that far."
+      "The list is made before the interviews, so there is no first choice yet.",
+      "Referred means passed on to the department that is hiring for this job.",
+      "Not everybody on the list is interviewed, and the county promises no such date."
     ],
     "s": "https://www.fairfaxcounty.gov/hr/hiring-process-overview",
     "from": ["quiz-2026-12-24:fix-27"]
@@ -663,7 +663,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It needs a push: call the department every day until somebody answers"
     ],
     "a": [2],
-    "e": "The county says that it typically takes one to three weeks after the closing date to hear from the hiring department (page read in December 2026). The online account shows the status. In Fairfax County, people who aren't interviewed hear at the end, after 6 to 8 weeks.",
+    "e": "The county says that it typically takes one to three weeks after the closing date to hear from the hiring department (page read in December 2026). The online account shows the status, also when the job has been filled. So look there first, and don't wait for this one job.",
     "w": [
       "The county's own page says one to three weeks, so two weeks of silence is no answer yet.",
       "After the closing date, the county accepts no more applications for the job.",
@@ -706,7 +706,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "In an Amazon interview loop, one interviewer comes from another department and doesn't know the team's work. Why are they there, and how do you prepare?",
     "o": [
       "To keep the hiring standard equal: bring the same true stories as for the others",
-      "To look at you for a second job: read up on the work of that person's department",
+      "To look at you for a second job: read up on the work of that person's own department",
       "To watch the other interviewers: keep it short, since this round doesn't count",
       "To talk about pay and the start date: have your numbers ready"
     ],

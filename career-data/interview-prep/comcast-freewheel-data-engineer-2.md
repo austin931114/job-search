@@ -134,7 +134,7 @@ In order of importance:
 Missing from the site:
 - Data lineage: tracing a wrong number back through every job that touched it, and finding what a change breaks downstream. Named in the posting; the site gives lineage a few lines.
 - Reading a Spark job in Scala, the language of the team's log application. Low priority, since the posting accepts Python.
-- Teradata, the on-premises warehouse in the posting's second duty list. Low priority.
+- Teradata, the on-premises warehouse in the posting's second duty list.
 
 ## Gaps and how to answer them (Less important)
 

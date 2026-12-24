@@ -4,7 +4,7 @@
   var G = window.INTERVIEW.bi;
   G.topics = (G.topics || []).concat([
     { id: "powerbi", group: "tools", imp: "more", title: "Power BI: data models and DAX",
-      why: "The tag is for BI titles. Only a third of analytics engineer postings name Power BI. Power BI is in 18 of 25 BI postings and 7 of 21 analytics engineer postings. DAX is in 12 of 25 and 2 of 21 (our count). DAX depends on the title: a larger count has it in 78% of Power BI developer ads and 20% of BI analyst ads. [[b-skill-pbi b-skill-bia]] So the DAX questions below are tagged for roles that name Power BI. Power BI developers report questions on running totals, share of total, filter functions, row-level security and storage modes, [[c-deloitte-pbi]] and one forum post describes a 20-minute live build [[c-fabric]] (candidate reports only). No employer guide was found that describes a Power BI test.",
+      why: "Power BI is in 18 of 25 BI postings and 7 of 21 analytics engineer ones, and DAX in 12 and 2 (our count). So the tag is for BI titles. Power BI developers report questions on running totals, share of total, filter functions, row-level security and storage modes [[c-deloitte-pbi]].",
       what: "Build a star. Do cleanup before the model. Use measures for the math.",
       more: [
         { title: "Functions to know cold",
@@ -44,7 +44,8 @@
             ],
             ["Direct Lake", "Large tables in Microsoft Fabric", "Needs Fabric capacity, or an older Premium (P) capacity until Microsoft retires it, as of December 2026 [[pbi-lake pbi-pmig]]"]
           ] },
-        "DAX was not run for this guide. The formulas are checked against Microsoft's documentation."
+        "DAX was not run for this guide. The formulas are checked against Microsoft's documentation.",
+        "**DAX depends on the title.** A larger count has it in 78% of Power BI developer ads and in 20% of BI analyst ads [[b-skill-pbi b-skill-bia]]. One forum post describes a 20-minute live build [[c-fabric]]."
       ],
       breaks: [
         "**\"Calculated columns for everything.\"** The model grows and ratios break.",
@@ -96,7 +97,7 @@
         "**PL-300 exam weights since April 20, 2026 (checked December 2026):** prepare data 25 to 30%, model 25 to 30%, visualize 25 to 30%, manage and secure 15 to 20%. Passing is 700. [[pl300]]"
       ] },
     { id: "service", group: "tools", imp: "less", title: "Power BI service, Power Query and Excel",
-      why: "Move it to More important if the title says Power BI. Power Query is in 9 of 25 BI postings, the Power BI service in 6, and row-level security in 5 (our count). None of the 21 analytics engineer postings ask for them. Woolpert wants someone who \"Administers the Power BI service (workspaces, deployment pipelines, row-level security, refresh schedules)\". [[j-woolpert]] In a vendor's count of 68 Power BI interviews, slow reports came up in at least six, row-level security in at least five, and gateways in three. [[v-ma-pbi]] Microsoft Fabric is in six BI postings. Excel is asked for in four. Older Microsoft tools are rare: SSIS and SSAS in three postings each, and SSRS in one (our count).",
+      why: "Move it to More important if the title says Power BI. Power Query is in 9 of 25 BI postings, the Power BI service in 6, and row-level security in 5 (our count). In a vendor's count of 68 Power BI interviews, slow reports came up in at least six, row-level security in at least five, and gateways in three [[v-ma-pbi]].",
       what: "You build in Desktop. People use the service. Know how a report gets from one to the other safely, and what to check when it does not refresh.",
       more: [
         "Models and DAX have their own topic. This one is about getting data in, and getting reports out to people.",
@@ -143,7 +144,8 @@
             "Check three more things: security, what people click, and speed. Most reports should show their charts in under 10 seconds. [[pbi-migrate]]",
             "Run both for a short time. Tell people the end date, then turn the old one off."
           ] },
-        "The points without a link are our advice."
+        "The points without a link are our advice.",
+        "**Also in BI postings** (our count): Microsoft Fabric in six, and Excel in four. Older Microsoft tools are rare: SSIS and SSAS in three each, and SSRS in one."
       ],
       breaks: [
         "**\"I share the workspace with everyone.\"** Editors see every row, and anyone can change the report by accident.",
@@ -195,7 +197,7 @@
         "**Ready-made tests are short** (vendor pages as of December 2026). One vendor's Power BI test takes 10 minutes. [[v-testgorilla]] Another has 40 multiple-choice questions in 50 minutes. [[v-mettl]]"
       ] },
     { id: "tableau", group: "tools", imp: "less", title: "Tableau",
-      why: "Move it up if the posting names Tableau. Tableau is in 20 of 46 postings, split evenly between title groups (our count). In larger counts it is in 49% of BI engineer ads, 42% of BI analyst ads and 25% of analytics engineer ads. [[b-skill-bie b-skill-bia b-skill-ae]] Tableau developers report questions on performance, joins and relationships, level of detail expressions, extracts and parameters [[c-exl c-deloitte-tab]] (candidate reports only). An analytics engineer candidate at Home Depot put Tableau at about 10 to 15% of the interview [[c-homedepot]] (candidate report only).",
+      why: "Move it up if the posting names Tableau, as 20 of 46 do (our count). In larger counts it is in 49% of BI engineer ads and 42% of BI analyst ads [[b-skill-bie b-skill-bia]]. Tableau developers report questions on performance, joins and relationships, level of detail expressions, extracts and parameters [[c-exl c-deloitte-tab]].",
       what: "Know where each calculation happens and in what order the filters run.",
       more: [
         { title: "The three LOD types [[tab-lod]]",
@@ -210,7 +212,8 @@
           "**Relationships first.** Tableau recommends them as your first approach and says joined data can repeat or lose values. [[tab-rel]]",
           "**Slow dashboards** usually have too many charts or too much data. Start with the performance recorder. [[tab-perf]]"
         ],
-        "Tableau was not run for this guide. The logic is checked against Tableau's documentation, and the arithmetic was tested in SQL."
+        "Tableau was not run for this guide. The logic is checked against Tableau's documentation, and the arithmetic was tested in SQL.",
+        "**How much of an interview.** An analytics engineer candidate at Home Depot put Tableau at about 10 to 15% of it [[c-homedepot]] (candidate report only)."
       ],
       breaks: [
         "**\"`FIXED` respects every filter.\"** Only the first three kinds.",
@@ -255,7 +258,7 @@
         "**Extract refresh** can be full or incremental. Incremental adds the new rows. Since version 2024.2 it can also reload a recent period, such as the last two months. [[tab-refresh]] Corrections older than that are still missed, so plan a full refresh now and then."
       ] },
     { id: "looker", group: "tools", imp: "less", title: "Looker and LookML",
-      why: "Move it up if the posting names Looker or LookML. Looker is in 15 of 46 postings and LookML in 3 (our count). A larger count has Looker in 26% of analytics engineer ads. [[b-skill-ae]] Two of those three are Looker developer roles in Tysons. [[j-credence1 j-credence2]] Monzo lists Looker in its stack. [[monzo]] Almost no candidate reports about LookML questions were found, so the questions below come from the docs.",
+      why: "Move it up if the posting names Looker or LookML. Looker is in 15 of 46 postings, and LookML in 3 (our count), two of them Looker developer jobs in Tysons [[j-credence1 j-credence2]]. We found almost no candidate reports about LookML questions, so the questions below come from the docs.",
       what: "You describe the data once in code. Looker writes the SQL.",
       more: [
         { title: "A view and an Explore",
@@ -302,7 +305,7 @@
         "**Measure rules:** `filters` works on aggregate measures such as `sum`. It does not work on `type: number`. [[lk-meas]]"
       ] },
     { id: "dashboard", group: "tools", imp: "more", title: "Critiquing and improving a dashboard",
-      why: "The tag is for BI titles. About half of analytics engineer postings mention dashboards. Dashboards are in 22 of 25 BI postings and 11 of 21 analytics engineer postings (our count). Amazon's loop assesses \"visualization, metrics and reporting\". [[amazon-bie]] Its prep video tells you to be ready to talk about a dashboard you have built. [[amazon-bie-video]] One published BI analyst exercise ends with a panel that asks how you present data to people who are not technical. We found few reports of the exact exercise, reviewing a dashboard, so that part of the tag rests on postings.",
+      why: "Dashboards are in 22 of 25 BI postings and 11 of 21 analytics engineer ones (our count), so the tag is for BI titles. Amazon's prep video tells you to be ready to talk about a dashboard you have built [[amazon-bie-video]]. We found few reports of the exact exercise, reviewing a dashboard, so that part of the tag rests on postings.",
       what: "Ask who uses it and what they decide. Then check the number, the message and the design, in that order.",
       more: [
         { head: ["Look at", "Ask", "Common fault", "Fix"],

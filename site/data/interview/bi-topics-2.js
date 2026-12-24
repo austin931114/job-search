@@ -4,7 +4,7 @@
   var G = window.INTERVIEW.bi;
   G.topics = (G.topics || []).concat([
     { id: "dbt", group: "dbt", imp: "more", title: "dbt models, sources, refs and project structure",
-      why: "BI titles ask for it much less, so give it less time if you apply only to those. dbt is in 16 of 21 analytics engineer postings and 4 of 25 BI postings (our count). A larger count has it in 70% of analytics engineer ads. [[b-skill-ae]] 13 of 17 published take-homes mention it (our count). One published rubric grades layering, `ref` and `source`, tests and docs.",
+      why: "dbt is in 16 of 21 analytics engineer postings, and in 4 of 25 BI ones (our count). So give it less time if you apply only to BI titles. A larger count has it in 70% of analytics engineer ads [[b-skill-ae]]. 13 of 17 published take-homes mention it.",
       what: "dbt turns `SELECT` statements into tables and views, builds them in the right order, and tests them.",
       more: [
         { title: "Choosing how to store a model [[dbt-mat]]",
@@ -84,7 +84,7 @@
         "**Versions.** dbt v2.0 came out on September 14, 2026. [[dbt-versions]] As of December 2026, the certification exam page lists dbt 1.11 as its supported version, and its newest study guide file is labeled 1.12, so the exam still tests dbt v1. [[dbt-exam dbt-exam-guide]] Say which version you have used."
       ] },
     { id: "dbttests", group: "dbt", imp: "more", title: "dbt tests, unit tests and contracts",
-      why: "The tag is for analytics engineer titles. BI titles rarely ask for dbt. Eight of the ten published rubrics grade tests or data checks (our count). Tests are one of seven areas on dbt's exam, and contracts are part of another. [[dbt-exam]] One published rubric counts it against you when tests pass only because they check nothing.",
+      why: "Eight of the ten published rubrics grade tests or data checks (our count), and tests are one of seven areas on dbt's exam [[dbt-exam]]. One rubric counts it against you when tests pass only because they check nothing. BI titles rarely ask for dbt, so for them it is less important.",
       what: "Test the key, the links, the values and the totals. Most people stop after the first three.",
       more: [
         [
@@ -136,7 +136,7 @@
         "**Useful `dbt_utils` tests:** `unique_combination_of_columns`, `equal_rowcount`, `expression_is_true`, `recency`, `accepted_range`, `mutually_exclusive_ranges`. [[dbt-utils]]"
       ] },
     { id: "incremental", group: "dbt", imp: "less", title: "Incremental models",
-      why: "Study it first in this group, and move it up if the posting names dbt and large data. Three of the ten published rubrics grade it (our count). Choosing a strategy is an exam topic. [[dbt-exam]] Candidates report it at Checkout.com and Tala [[c-checkout c-tala]] (candidate reports only). Only 2 of 46 postings mention incremental work in any form (our count). One outside our count, from Industrial Electric Mfg., asks for incremental models, tests, macros and snapshots by name. [[j-iem]] One blog says the fastest way to fail a screen is an incremental model that \"quietly drops rows\" [[b-techinterview]] (blog only).",
+      why: "Study it first in this group, and move it up if the posting names dbt and large data. Three of the ten published rubrics grade it, and choosing a strategy is an exam topic [[dbt-exam]]. Candidates report it at Checkout.com and Tala [[c-checkout c-tala]]. Only 2 of 46 postings mention incremental work (our count).",
       what: "Process only what is new or changed. The hard part is deciding what counts as new when data arrives late.",
       more: [
         { title: "An incremental model that handles late and corrected rows",
@@ -237,7 +237,7 @@
         "**`dbt_valid_to_current`** (dbt 1.9 and later) puts a far-future date in place of null on current rows, which makes date joins simpler. [[dbt-snap]]"
       ] },
     { id: "macros", group: "dbt", imp: "less", title: "Macros and Jinja",
-      why: "Learn to read a macro. Nothing we found shows that writing clever ones is tested. None of the 46 postings names Jinja or macros (our count), but one outside our count asks for macros. [[j-iem]] The dbt exam guide lists a Jinja, macros and packages course in its learning path. [[dbt-exam]] Blogs include macros in their question lists [[b-datadriven]] (blog only).",
+      why: "Learn to read a macro. Nothing we found shows that interviews test writing clever ones, and none of the 46 postings names Jinja or macros (our count). The dbt exam guide lists a course on Jinja, macros and packages in its learning path [[dbt-exam]].",
       what: "Jinja writes the SQL before the database sees it. A macro saves you from writing the same SQL many times.",
       more: [
         { title: "A macro that builds one column per fee type (tested)",
@@ -273,7 +273,7 @@
         "**Lists pulled from data can change.** A new fee type adds a column, which can break a contract or a dashboard. A fixed list plus an `accepted_values` test fails loudly instead (our advice)."
       ] },
     { id: "quality", group: "dbt", imp: "more", title: "Data quality checks",
-      why: "This holds for every title. 31 of 46 postings ask for data quality, validation or integrity work (our count). Eight of the ten published rubrics grade tests or data checks. One gives 25% of its score to finding and measuring defects, and another gives 20% to data quality. In a dbt Labs survey of 363 data people, poor data quality was the most reported obstacle. [[dbt-survey]]",
+      why: "31 of 46 postings ask for data quality, validation or integrity work (our count). Eight of the ten published rubrics grade tests or data checks, and one gives 25% of its score to finding and measuring defects. In a dbt Labs survey of 363 data people, poor data quality was the most reported obstacle [[dbt-survey]].",
       what: "Check that the data arrived, that it is complete, and that the total is right. The last one matters most.",
       more: [
         "dbt tests, unit tests and contracts have their own topic. This one is about what to check, and what to do when a check fails.",
@@ -332,7 +332,7 @@
         "**AI-written SQL needs the same checks.** In the dbt Labs survey, 72% said they prioritize AI-assisted coding, and 24% said the same for AI-assisted pipeline work such as testing. [[dbt-survey]]"
       ] },
     { id: "code", group: "dbt", imp: "more", title: "Light Python, Git and scheduling",
-      why: "The tag is for analytics engineer titles, mainly because of Python. For BI titles, treat it as Less important unless the posting names it. Python is in 17 of 21 analytics engineer postings and 12 of 25 BI ones. Git is in 41% of all postings, CI/CD in 22%, and a scheduling tool such as Airflow in 9 of 21 analytics engineer postings and no BI ones (our count). Candidates report short Python tasks at DoorDash, Alma, Coinbase and Datadog, [[c-doordash c-alma c-coinbase c-datadog]] and none at one Netflix interview [[c-netflix2]] (candidate reports only). Amazon says a BI engineer may get \"a basic coding/scripting question\", in any language. [[amazon-bie]] Its prep video says this can mean finding errors in code, or writing pseudo-code for a case. [[amazon-bie-video]]",
+      why: "Python is in 17 of 21 analytics engineer postings and 12 of 25 BI ones, and Git in 41% of all (our count). For BI titles, treat it as Less important unless the posting names it. Candidates report short Python tasks at DoorDash, Alma, Coinbase and Datadog [[c-doordash c-alma c-coinbase c-datadog]].",
       what: "Python here means loops, dictionaries and messy rows, not puzzles. Git and scheduling questions ask one thing: how do you change something without breaking it?",
       more: [
         { title: "Four patterns that cover most small Python tasks (tested)",
@@ -348,7 +348,8 @@
           ] },
         { title: "Find the two faults (tested)",
           code: "def average_kwh(rows):\n    total = 0\n    for r in rows:\n        total += r[\"kwh\"]\n        return total / len(rows)" },
-        "For the six sessions this returns 3.33, and the right answer is 18.33. The `return` sits inside the loop, so the function stops after the first row. Move it out by one level. The second fault: with an empty list, it returns nothing now, and after the first fix it divides by zero. Decide what \"no sessions\" should give. Say the input you tried, what came back, and what you expected."
+        "For the six sessions this returns 3.33, and the right answer is 18.33. The `return` sits inside the loop, so the function stops after the first row. Move it out by one level. The second fault: with an empty list, it returns nothing now, and after the first fix it divides by zero. Decide what \"no sessions\" should give. Say the input you tried, what came back, and what you expected.",
+        "**At Amazon** a BI engineer may get \"a basic coding/scripting question\", in any language [[amazon-bie]]. Its prep video says that this can mean finding errors in code, or writing pseudo-code for a case [[amazon-bie-video]]."
       ],
       breaks: [
         "**Reaching for pandas before asking.** One manager watched 29 people get stuck that way [[i-trustwill]] (on a coach's blog).",

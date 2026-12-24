@@ -615,14 +615,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Withdraw, because a company that starts like this will go on like this"
     ],
     "a": [0],
-    "e": "Don't count on being told. In Greenhouse's 2026 survey of job seekers, 70% said that nobody had told them ahead of time that AI would evaluate them, and one in five noticed only when the interview had started. The question is a normal one, and so is asking for a person.",
+    "e": "Don't count on being told. In a 2026 survey by Greenhouse, which sells hiring software, 70% of US job seekers assessed by AI said that it had not been clearly disclosed before the interview, and one in five found out only after the start. The question is a normal one, and so is asking for a person.",
     "w": [
       "",
       "The rules differ from place to place, and many employers don't say it.",
       "It is a question about the format, like asking how long the call will take.",
       "That is your right, but it ends an application that one question might have saved."
     ],
-    "s": "https://www.hrdive.com/news/job-seekers-walk-away-from-AI-interviews/819443/",
+    "s": "https://www.greenhouse.com/blog/2026-candidate-ai-interview-report",
     "from": ["quiz-2026-12-24:hrc-26"]
   },
   {
