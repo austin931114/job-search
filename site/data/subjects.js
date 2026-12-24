@@ -126,7 +126,7 @@ window.SUBJECTS = [
       read: 'network#roleplay network#down support#u-call support#p-line', deeper: 'support#r-role', cases: 'support#s-live-role', q: 'sp-02 sp-06 sp-16 sp-19', rest: 'customers', ex: 'sup-j15 sup-j16 sup-j17 sup-m03' },
     { id: 'reply', name: 'First reply, updates and handover', can: 'Write a first reply that names the problem, the next step and the time of the next message.',
       read: 'support#u-first support#u-hand support#u-unsure support#u-wrong support#u-queue chg-reply sup-sup', q: 'sp-01 sp-06 sp-09 sp-12 sp-13 sp-14 supq-01', topics: 'support', find: 'severity|priorit|escalat|hand ?over|support plan|case|ticket', rest: 'support', ex: 'sup-w08 sup-j13 sup-j06 sup-j10 sup-r01 sup-j04 sup-m01 sup-m09 sup-j05 sup-j14 sol-w03 sol-r02' },
-    { id: 'writing', name: 'Written answers and ticket exercises', can: 'Write an answer that a tired customer understands, and that needs no second one.',
+    { id: 'writing', name: 'Written answers and ticket tasks', can: 'Write an answer that a tired customer understands, and that needs no second one.',
       read: 'incident#adv-write support#r-tickets psk-docs', deeper: 'devops#ticket', ex: 'sup-w05 sup-w07 sup-j19 sup-w01 sup-w03 sup-w04 sol-w02', q: 'talk-30 talk-31 talk-32 talk-33 talk-34' },
     { id: 'angry', name: 'Angry customers, and saying no', can: 'Stay on the problem, own what is yours, and refuse a risky request with a better offer.',
       read: 'incident#adv-hard support#u-idea se#upset', deeper: 'support#u-angry', cases: 'incident#p-why incident#p-repeat incident#p-again', q: 'sp-02 sp-13 sp-20 sp-21', ex: 'sup-w01 sup-w04 sup-j01 sup-j07 sup-j08 sup-j11 sup-j12 sol-j05 sol-r04' },
@@ -273,7 +273,7 @@ window.SUBJECTS = [
       read: 'web#s3-upload web#amp-host web#s3-web web#amp-backend web#email', deeper: 'chg-hosting', cases: 'web#s-amplify web#s-upload web#s-presign web#s-email', rest: 'web' }
   ] },
 
-  { id: 'aws', name: 'AWS and cloud building blocks', list: [
+  { id: 'aws', name: 'AWS and cloud services', list: [
     { id: 'aws-core', name: 'AWS core services', can: 'Say in one sentence each what the main services are for.',
       read: 'sup-core', deeper: 'chg-aws-core', all: 'aws-core' },
     { id: 'lambda', name: 'Lambda', can: 'Name the usual causes when a function fails only sometimes, and which line in the log shows which one.',
@@ -381,7 +381,7 @@ window.SUBJECTS = [
       read: 'design#pipeline design#batch dataeng#daily dataeng#cdc dataeng#airflow dataeng#flaky dataeng#temporal dataeng#answer dataeng#active dataeng#platform dataeng#docs dataeng#clicks', deeper: 'chg-pipes dai-pipe', cases: 'support#s-load support#s-flood', all: 'pipelines' },
     { id: 'legacy-move', name: 'Moving data off a legacy system', can: 'Run the discovery for a migration, write the field map, match patients across systems, decode old mainframe files, and prove with counts, sums and keys that nothing was lost.',
       read: 'gdb-legacy', all: 'legacymove',
-      links: [['Moves, upgrades and table changes', 'subject.html?id=db-change'], ['A web app that stays up', 'subject.html?id=design-cloud'], ['Implementation delivery: test, go live, hand over', 'subject.html?id=pm-implement'], ['When two numbers disagree', 'subject.html?id=reconcile'], ['Healthcare: who pays whom, health data and the 2027 deadlines', 'subject.html?id=ind-health'], ['Healthcare data and privacy rules', 'subject.html?id=health'], ['Discovery: what does the customer need?', 'subject.html?id=discovery'], ['Written answers and ticket exercises', 'subject.html?id=writing'], ['Data pipelines: load, schedule, repair', 'subject.html?id=pipes'], ['Practical code on messy data', 'subject.html?id=code-data']] },
+      links: [['Moves, upgrades and table changes', 'subject.html?id=db-change'], ['A web app that stays up', 'subject.html?id=design-cloud'], ['Implementation delivery: test, go live, hand over', 'subject.html?id=pm-implement'], ['When two numbers disagree', 'subject.html?id=reconcile'], ['Healthcare: who pays whom, health data and the 2027 deadlines', 'subject.html?id=ind-health'], ['Healthcare data and privacy rules', 'subject.html?id=health'], ['Discovery: what does the customer need?', 'subject.html?id=discovery'], ['Written answers and ticket tasks', 'subject.html?id=writing'], ['Data pipelines: load, schedule, repair', 'subject.html?id=pipes'], ['Practical code on messy data', 'subject.html?id=code-data']] },
     { id: 'stream', name: 'Spark and Kafka', can: 'Explain a shuffle, a skewed key and a consumer that falls behind.',
       read: 'dataeng#spark dataeng#kafka dataeng#trending', rest: 'hadoop bigdata', all: 'spark streaming', deeper: 'sup-spark chg-stream dai-strm sup-ch-spark', cases: 'support#s-skew support#s-lag' },
     { id: 'hadoop', name: 'Hadoop, YARN, Hive and HBase', can: 'Say where the blocks are, who gives out the machines, and why an application is stuck in ACCEPTED.', read: 'sup-hadoop', deeper: 'sup-bd sup-ch-hadoop', topics: 'hadoop bigdata', find: 'HDFS|Hadoop|YARN|\\bHive\\b|HBase|MapReduce|EMRFS|NameNode|DataNode|core nodes?' },
