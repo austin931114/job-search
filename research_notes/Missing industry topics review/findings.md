@@ -310,4 +310,8 @@ None of these files was changed.
 
 ## Checks
 
-CHECKS
+- `node check-data.js` names no problem in the three files. It still fails on other sessions' unfinished files: `data/q/faults-infra.js`, `data/q/program-work.js` and `data/q/ai-analyst-rounds.js` are not listed in `data/files.js`, and the quiz topic `hiring` has no subject.
+- `node tests/serve-test.js`: 58 passed. `node tests/plan-test.js`: 57 passed. `node tests/learn-test.js`: 14 passed. `node tests/pages-test.js`: 57 passed.
+- `node tools/study-modes.js`: none of the 35 sections lacks a part.
+- 8 of the changed subject pages were opened in a headless browser with a scratch answer log: all their sections showed, with no console errors.
+- Quiz options: the right option is the longest in none of the 76 questions.
