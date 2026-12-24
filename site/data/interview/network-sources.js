@@ -506,6 +506,7 @@ window.INTERVIEW.network = {
     "man-ping": { t: "ping manual", u: "https://man7.org/linux/man-pages/man8/ping.8.html" },
     "man-resolvconf": { t: "resolv.conf manual", u: "https://man7.org/linux/man-pages/man5/resolv.conf.5.html" },
     "man-resolvectl": { t: "resolvectl manual", u: "https://man7.org/linux/man-pages/man1/resolvectl.1.html" },
+    "x_nslookup": { t: "Microsoft: nslookup", u: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup" },
     "man-resolvedns": { t: "Microsoft: Resolve-DnsName", u: "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname" },
     "man-resolvedsvc": { t: "systemd-resolved manual", u: "https://man7.org/linux/man-pages/man8/systemd-resolved.service.8.html" },
     "man-soaprest": { t: "AWS: SOAP and REST compared", u: "https://aws.amazon.com/compare/the-difference-between-soap-rest/" },

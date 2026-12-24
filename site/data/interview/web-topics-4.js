@@ -5,6 +5,7 @@
     { id: "code-read", group: "code", imp: "more", title: "Read an error: stack traces and logs",
       terms: ["stack-trace", "request-id", "source-map"],
       what: "A stack trace is the list of functions that were running when the code failed, with file names and line numbers. It tells you where the program noticed the problem, and the cause is often a little earlier. [[mdn_callstack py_err]]",
+      why: "Customers send stack traces and log lines. A report from the same support area describes a phone interview on web, Git, Linux and a programming language, and reading an error out loud is where those meet.",
       ex: { label: "A Python trace. Read the last line first, then go up to the first file you own",
         code: "Traceback (most recent call last):\n  File \"/app/server.py\", line 41, in handler\n    total = price_of(order)\n  File \"/app/pricing.py\", line 12, in price_of\n    return order[\"price\"] * order[\"count\"]\nTypeError: can't multiply sequence by non-int of type 'str'" },
       breaks: [
@@ -21,6 +22,14 @@
       q: "Here is an error from a customer's log. Talk me through how you read it.",
       a: "I read a trace in three steps. First, the error itself. In Python that's the last line. It gives the type, such as TypeError, and a short reason. Second, I look for the last line that belongs to our own code, because that's usually where a bad value was passed on. Third, I ask where that value came from. In this example, a price was multiplied by a count, and both were text. So the line is right, and the data is wrong. I wouldn't fix that line. I'd find the door where text came in. The lasting fix is a strict type check at that door, so that a wrong value is refused when it arrives, not when it's used. For a customer, I'd send the line, the value and the request ID, because those three let their developer find it in minutes.",
       basis: "know",
+      short: "I read a trace in three steps. First the error itself: in Python, the last line gives the type and a short reason. Second, the last line in our own code, because that's usually where a bad value was passed on. Third, where it came from. Here, a price and a count arrived as text, so the line is right and the data is wrong. I'd send the line, the value and the request ID.",
+      points: [
+        "Reads the error type and reason first.",
+        "Knows Python puts the error last, and JavaScript first.",
+        "Finds the last line in the customer's own code.",
+        "Asks where the bad value came from, not only where it failed.",
+        "Sends the line, the value and the request ID."
+      ],
       next: [
         { q: "The log says only \"Internal Server Error\". What now?",
           a: "That's the message for the user. The real error is in the server's own log. Search by time and request ID, and if nothing's there, the code is hiding its errors." },
@@ -32,6 +41,7 @@
     { id: "code-logs", group: "code", imp: "more", title: "Search a log from the command line",
       terms: ["grep", "awk", "sort-uniq", "logs-insights", "http-status-code", "utc"],
       what: "A log is a text file with one event per line, so a few small commands can find the pattern in a million lines. First you filter the lines, then you cut out one field, then you count. [[man_grep man_awk]] In order: the last 20 lines with a 502, a count of every status code, the paths that fail most, and each crash with the lines around it.",
+      why: "Support work means reading large logs under time pressure. One report from an AWS Support Engineer I candidate mentions log files and shell scripts later in the process, though its details are unsure.",
       ex: { label: "An access log line, and the four searches you need most",
         code: "203.0.113.9 - - [22/Dec/2026:10:15:32 +0000] \"POST /orders HTTP/1.1\" 502 157 0.041\n\nawk '$9 == 502' access.log | tail -20\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\nawk '$9 == 502 {print $7}' access.log | sort | uniq -c | sort -rn | head\ngrep -B2 -A30 'Traceback' app.log | less" },
       breaks: [
@@ -47,6 +57,14 @@
       q: "You get an access log with a million lines. The customer says \"it's failing\". What do you do first?",
       a: "I don't read it. I count it. First, how many lines have each status code? That one command tells me if we have ten errors or a hundred thousand, and which kind. Then I take the biggest group of errors and count by path. Is it one page or all of them? Then by minute. Did it start at one moment, or has it always been there? It's the same idea as in SQL, which is a big part of my work: filter, group, count, sort. On the command line, that's grep, awk, sort and uniq. In CloudWatch it's a query with filter and stats. Only then do I read single lines, and I pick two: one that fails and one that works, close together in time. I'd also ask the customer for one exact failed call with its time and time zone. One exact time is worth more than a long description.",
       basis: "know",
+      short: "I don't read it, I count it. First, how many lines have each status code. That tells me ten errors or a hundred thousand, and which kind. Then I count the biggest error group by path, then by minute, to see whether it started at one moment. On the command line that's grep, awk, sort and uniq. In CloudWatch it's Logs Insights. Only then do I read two lines, one failing and one working.",
+      points: [
+        "Counts before reading any single line.",
+        "Groups by status code, then by path, then by minute.",
+        "Uses grep, awk, sort and uniq, or Logs Insights.",
+        "Compares one failing line with one working line.",
+        "Asks for one exact failed call with its time zone."
+      ],
       next: [
         { q: "What does `sort | uniq -c | sort -rn` do?", a: "It puts equal lines together, counts them, and shows the biggest count first." },
         { q: "How do you match two or more spellings?",
@@ -57,6 +75,7 @@
     { id: "code-git", group: "code", imp: "more", title: "Undo a change in Git without hurting anyone",
       terms: ["git-revert", "git-reset", "rollback", "git-reflog"],
       what: "Git keeps the history of your code as a chain of saved versions, called commits. To undo a commit that others already have, add a new commit that reverses it, and don't erase the old one. [[git_revert git_undo]]",
+      why: "A report from the same support area names Git in the phone interview. In cases, a bad release needs a safe undo that doesn't break other people's copies.",
       table: { head: ["Your situation", "Command", "What it does"],
         rows: [
           ["The bad change is already shared", "`git revert COMMIT`", "Adds a new commit that reverses it. History stays [[git_revert]]"],
@@ -78,6 +97,14 @@
       q: "A bad commit went to the main branch an hour ago. Three people have pulled it. How do you undo it?",
       a: "Three people already have it, so I wouldn't erase it. I'd use git revert. That makes a new commit that does the opposite of the bad one. Everybody pulls it like any other change, and the history shows what happened and why. If users are hurt right now, I wouldn't even wait for that. I'd redeploy the last good release first, and clean up the code after. One thing I'd always check is whether the change also touched data. Then rolling back the code is only the first step, because the old code would meet the same bad record. If nobody knew which commit was bad, I'd use git bisect. It checks the middle of the list, then the middle of the bad half, so 1,000 commits take about ten tests.",
       basis: "know",
+      short: "Three people already have it, so I wouldn't erase it. I'd use git revert, which adds a new commit that does the opposite. Everyone pulls it like any other change, and the history shows what happened. If users are hurt right now, I'd redeploy the last good release first. I'd also check whether the change touched data, because rolling back the code doesn't undo a change to the data.",
+      points: [
+        "Uses `git revert` for a commit others already have.",
+        "Avoids reset and a forced push on shared history.",
+        "Redeploys the last good release first if users are hurt.",
+        "Checks whether data changed too.",
+        "Mentions `git bisect` when the bad commit is unknown."
+      ],
       next: [
         { q: "What's the difference between revert and reset?",
           a: "Revert adds a commit. Reset moves your branch back, as if the commit never happened. Use revert for shared work and reset for your own." },
@@ -88,6 +115,7 @@
     { id: "code-python", group: "code", imp: "more", title: "Python basics that come up",
       terms: ["memory-leak", "connection-leak", "file-descriptor", "oomkilled", "execution-environment"],
       what: "They can ask about the language you name, so know how it fails and not only how to write it. Python runs your code line by line and finds a wrong type only when that line runs, which is why some errors reach users. [[py_err]]",
+      why: "A report from the same support area says the phone interview checked a programming language chosen from what the candidate was good at. Interviewers ask how it fails, such as a leak that grows until a restart.",
       table: { head: ["Question", "Answer"],
         rows: [
           ["List or tuple?", "A list can change. A tuple can't"],
@@ -112,6 +140,14 @@
       q: "A Python service is fine after each restart, but gets slower and dies after two days. What do you do?",
       a: "\"Fine after a restart\" tells me something builds up. It's memory, connections or open files. First I'd protect the users: restart it on a schedule for now, and set an alarm before the limit. That's a bandage, and I'd call it that. Then I'd find what grows. I'd put memory, open connections and traffic on one graph. If memory climbs while traffic is flat, it's a leak. In Python, I'd look for a global list or a cache without a limit, because those live as long as the process does. A tool called tracemalloc takes two snapshots and shows which lines hold the new memory. If connections climb, I'd look for code that opens one and doesn't close it when an error happens. In a container, I'd also check the memory limit. The platform kills the container when it goes over, and that looks like a random crash.",
       basis: "know",
+      short: "\"Fine after a restart\" tells me something builds up: memory, connections or open files. First I'd protect users with a scheduled restart and an alarm, and call it a bandage. Then I'd graph memory, connections and traffic together. Memory that climbs while traffic is flat is a leak, often a global list or a cache without a limit. tracemalloc compares two snapshots and shows which lines hold the new memory.",
+      points: [
+        "Names the suspects: memory, connections, open files.",
+        "Protects users first with a restart and an alarm.",
+        "Graphs memory against traffic to confirm a leak.",
+        "Looks for global lists or caches without a limit.",
+        "Uses `tracemalloc` to find the lines holding memory."
+      ],
       next: [
         { q: "Two calls to one function give different results for the same input. Why?",
           a: "It remembers something: a global variable, a default list, or a cache. In Lambda, that memory survives from one call to the next in the same environment. [[l_env]]" },
@@ -121,6 +157,7 @@
       ] },
     { id: "code-js", group: "code", imp: "less", title: "JavaScript basics: one thread, promises and fetch",
       what: "A web page runs its JavaScript on one main thread, so one slow task freezes clicks and scrolling. Work that waits, such as a network call, happens outside it, and your code continues when the answer is ready. [[mdn_exec mdn_thread]]",
+      why: "JavaScript is only one language in a long list, so the guide tags it Less important. Web cases still need it: a missing `await` or an unchecked `fetch` reply explains many \"random\" bugs.",
       ex: { label: "The two mistakes behind many \"random\" errors",
         code: "const res = await fetch(\"/api/orders\");\nif (!res.ok) throw new Error(\"HTTP \" + res.status);  // without this line, a 500 looks fine\nconst orders = await res.json();                     // without await, you get a promise, not the data" },
       breaks: [
@@ -138,6 +175,14 @@
       q: "A page works for the developer, but for some users the list is sometimes empty. No request failed. Why?",
       a: "No failed request, and only sometimes. That sounds like timing. I'd suspect that the page uses the data before it has arrived. I'd ask what the empty cases share. Slow phones? Slow networks? Then I'd slow down my own network in the browser tools and try to make it happen. If the list is empty now and then, I'd look at the code around that call. Is an await missing? Does it check whether the answer was OK, or does it treat an error page as an empty list? And if the user can trigger two calls, does the older answer overwrite the newer one? I'd fix the cause, and I'd also show three clear states on the screen: loading, empty and failed. If \"failed\" looks like \"empty\", nobody reports the real problem. The browser's Console and the Network panel are where I'd start, because they show the order in which things really happened.",
       basis: "know",
+      short: "No failed request, and only sometimes: that sounds like timing. I'd suspect the page uses the data before it arrives. I'd find what the empty cases share, then slow my own network in the browser tools to make it happen. In the code I'd look for a missing await, a reply not checked with `res.ok`, and an older answer that overwrites a newer one. And I'd show loading, empty and failed as separate states.",
+      points: [
+        "Suspects timing when it fails only sometimes.",
+        "Reproduces it by slowing the network in the browser tools.",
+        "Looks for a missing `await`.",
+        "Checks that the code tests `res.ok`, since `fetch` doesn't throw on a 500.",
+        "Shows loading, empty and failed as separate states."
+      ],
       next: [
         { q: "How can one thread handle many things?",
           a: "It never waits. It starts the call, does other work, and picks up the answer from a queue when it's ready. One job always finishes before the next one starts. [[mdn_exec]]" },
@@ -149,6 +194,7 @@
     { id: "code-sql", group: "code", imp: "more", title: "SQL or NoSQL, and what a transaction is",
       terms: ["relational-database", "nosql", "dynamodb", "transaction", "acid", "db-index"],
       what: "A SQL database, such as Postgres, keeps data in tables with fixed columns and can join them in any way you ask. A NoSQL database, such as DynamoDB, gives up most of that freedom so that it can stay fast at any size. [[cmp_sqlnosql ddb_nosql]] **A transaction** is a group of changes that all happen, or none of them does. The four promises are called ACID: all or nothing (atomic), rules are kept (consistent), others don't see half of it (isolated), and saved means saved (durable). [[pg_acid cmp_acid]]",
+      why: "Customers ask which database to choose. Many database cases trace back to that choice: a DynamoDB table designed like a SQL one, or two changes that weren't in one transaction.",
       table: { head: ["Ask the customer", "Points to SQL", "Points to NoSQL"],
         rows: [
           ["Do you know your questions in advance?", "No, reports change every week", "Yes, always by customer ID [[ddb_nosql]]"],
@@ -170,6 +216,14 @@
       q: "A customer asks whether to use Postgres or DynamoDB for a new mobile app. How do you help them decide?",
       a: "I'd ask what the app will ask the database. If they can list the questions, like \"show this user's last 20 orders\", and the traffic may grow a lot, DynamoDB fits. If they don't know the questions yet, or they need reports, joins and changes that belong together, I'd start with Postgres. I'd also ask who will run it. A small team that already knows SQL moves faster with SQL. With DynamoDB you design for your questions first. If the questions change later, you may have to add an index or rebuild the table. So I'd have the customer write down their top five questions before they choose.",
       basis: "know",
+      short: "I'd ask what the app will ask the database. If they can list the questions, like \"this user's last 20 orders\", and traffic may grow a lot, DynamoDB fits. If they don't know the questions yet, or need reports, joins and changes that belong together, I'd start with Postgres. I'd also ask who will run it. And I'd ask for their top five questions first.",
+      points: [
+        "Starts from the questions the app will ask.",
+        "Known questions and large growth point to DynamoDB.",
+        "Unknown questions, reports and joins point to Postgres.",
+        "Considers what the team already knows.",
+        "Explains a transaction as all of the changes or none."
+      ],
       next: [
         { q: "What does \"eventually consistent\" mean for a user?",
           a: "For a moment, a read can show the old value. For a like counter that's fine. For a bank balance it isn't. In DynamoDB you can ask for a strong read on a table, and it costs more. [[d_read]]" },
@@ -182,6 +236,7 @@
       ] },
     { id: "code-cs", group: "code", imp: "less", title: "Computer science in five minutes",
       what: "Amazon's posting for the sister job asks for \"knowledge of data structures, algorithms, and operating systems\". A full coding round is rare in reports from support candidates, so know the ideas and how they show up in a slow or broken app. [[z_dms]]",
+      why: "The posting for the sister Developer and Mobile Services job asks for data structures, algorithms and operating systems. [[z_dms]] Support interviews rarely have a full coding round, so the ideas matter as they show up in slow or broken apps.",
       table: { head: ["Idea", "In plain words", "Where it bites"],
         rows: [
           ["List", "Items in a row. To find one, you may look at all of them", "A page that gets slower as data grows"],
@@ -208,6 +263,14 @@
       q: "Our export takes 2 seconds for 1,000 rows and more than 3 minutes for 10,000. Why?",
       a: "Ten times the data takes about a hundred times as long. So the work grows with the square of the data. That's the mark of a loop inside a loop: for each row, the code looks through all the other rows. I'd ask to see the part that builds the export. Often it searches a list again and again. The fix is to put the data into a dictionary first, because finding a key there takes about the same time at any size. If the database does the searching, the same fix is called an index. I'd prove it with three sizes, for example 1,000, 2,000 and 4,000 rows, before and after. Not every slow job has this shape. If the parts don't depend on each other, doing them at the same time can help more than a better algorithm. So my first question is always the same: does it wait, or does it do too much work?",
       basis: "know",
+      short: "Ten times the data takes a hundred times as long, so the work grows with the square of the data. That's a loop inside a loop: for each row, the code searches all the others. The fix is to put the data in a dictionary first, because finding a key there takes about the same time at any size. In a database, that fix is an index. I'd prove it by timing three sizes.",
+      points: [
+        "Spots that 10 times the data took about 100 times as long.",
+        "Names the cause: a loop inside a loop, O(n²).",
+        "Fixes it with a dictionary, or an index in a database.",
+        "Proves it by timing three input sizes.",
+        "Asks whether the job waits, or does too much work."
+      ],
       next: [
         { q: "What is a race condition?",
           a: "Two things run at the same time, and the result depends on who is first. It fails rarely and never in a test. The fix is a lock, a transaction with strict isolation, or a \"save only if unchanged\" rule." },
@@ -218,6 +281,7 @@
       ] },
     { id: "code-write", group: "code", imp: "less", title: "Write a small function out loud",
       what: "Amazon's interview page for software developers tells you to practice code outside an IDE, the editor that checks and completes your code, because interviewers look at how you use what you know. [[amz_topics]] These five are small jobs from support work, so learn the shape and not every line.",
+      why: "Amazon's interview page for software developers says to practice code outside an IDE. [[amz_topics]] Support work also needs small scripts that count, compare and retry, explained while you write them.",
       ex: { label: "Five small functions in Python",
         code: "# 1. Count the status codes in a log\ncounts = {}\nfor line in open(\"access.log\"):\n    parts = line.split()\n    if len(parts) > 2:              # skip broken lines\n        counts[parts[2]] = counts.get(parts[2], 0) + 1\n\n# 2. Try a call again, but only when that can help\ndef call_with_retry(call, tries=4):\n    for attempt in range(tries):\n        try:\n            return call()\n        except HttpError as err:\n            last = attempt == tries - 1\n            if last or err.status not in (429, 500, 502, 503, 504):\n                raise\n            time.sleep(random.uniform(0, 2 ** attempt))\n\n# 3. Which orders came twice?\nseen, twice = set(), set()\nfor order in orders:\n    if order[\"id\"] in seen:\n        twice.add(order[\"id\"])\n    seen.add(order[\"id\"])\n\n# 4. Which orders never reached the second system?\narrived = {row[\"id\"] for row in target}\nmissing = [r[\"id\"] for r in source if r[\"id\"] not in arrived]\n\n# 5. Read every page of a list, not only the first\nrows, token = [], None\nwhile True:\n    page = get_page(token)\n    rows += page[\"items\"]\n    token = page.get(\"next\")\n    if not token:\n        break" },
       breaks: [
@@ -234,6 +298,14 @@
       q: "Write a function that counts the status codes in a log file, and talk while you write.",
       a: "Let me say it back. I get a log file with one request per line, and you want to know how often each status code appears. Is the status always the third word? Good. My plan is one pass over the file, with a dictionary that maps each status to its count. I go line by line, so a huge file doesn't fill the memory. I split each line. If a line has fewer than three parts, it's broken, so I skip it. I'd also count the skipped lines, so that nobody trusts a wrong total. Then I add one for that status. Let me test it with three lines: 200, 502, 200. I get two for 200 and one for 502. An empty file gives an empty result, and that's right. It reads the file once, so twice the file takes twice the time. For a quick look, I wouldn't write Python at all, because `awk` and `sort` do this in one line. If they add a condition, I'd say what changes and touch only that part. It shows that I understand my own code.",
       basis: "know",
+      short: "Let me say it back: one request per line, and you want how often each status code appears. Is the status always the third word? Then one pass over the file, with a dictionary from status to count. Going line by line, a huge file doesn't fill the memory. I skip broken lines and count them. A test with 200, 502, 200 gives two and one. Twice the file takes twice the time.",
+      points: [
+        "Repeats the task and asks about the input format.",
+        "Plans one pass with a dictionary of counts.",
+        "Handles broken lines and an empty file.",
+        "Tests out loud with a few sample lines.",
+        "States the cost: twice the file, twice the time."
+      ],
       next: [
         { q: "What if the file has 100 GB?",
           a: "The code still works, because it keeps only the counts in memory. To go faster, split the file, count the parts at the same time and add the results." },
@@ -243,6 +315,7 @@
       ] },
     { id: "sfn", group: "flow", imp: "less", title: "Step Functions: one process, many steps",
       what: "Step Functions runs a process as a list of steps, called a state machine, and remembers where each run is. It handles the waiting, the retries and the errors between the steps, so your functions don't have to. [[sfn_what sfn_err]] The limits in the table and below are as of December 2026. Sources for the table: [[sfn_types sfn_limits sfn_redrive]]",
+      why: "No report or posting names Step Functions, so the guide tags it Less important. It still appears in workflow cases, where a failed step leaves orders half done.",
       table: { head: ["Question", "Standard", "Express"],
         rows: [
           ["How long can one run take?", "Up to 1 year", "Up to 5 minutes"],
@@ -269,6 +342,14 @@
       q: "A workflow has five steps. Step four failed for 200 orders overnight. What do you do?",
       a: "I'd start with the state of those orders. Steps one to three are done, step four failed, and step five never ran. So first I'd ask what steps one to three did. If one of them charged a card, I must not run it twice. Next, the cause. I'd open one failed run and read the error and the input. Then I'd check whether all 200 failed the same way. If a service was down for ten minutes, the fix is a retry. If the input is bad, a retry won't help, and the function has to learn to handle it. Once the function or the service is fixed, I'd continue from step four. A Standard workflow can do that for 14 days with a redrive, and it doesn't repeat the finished steps. I'd try one order, check it end to end, and then do the rest. The order is the same as in any failure: stop the harm, see what state the data is in, repair it, and then close the gap.",
       basis: "know",
+      short: "I'd start with the state of those orders: steps one to three are done, four failed, five never ran. So I'd ask what the first three did, because a card must not be charged twice. Then the cause: one failed run's error and input, and whether all 200 failed the same way. A short outage needs a retry, and bad input needs a fix. Then a redrive, a restart from step four, on one order first.",
+      points: [
+        "Works out what the finished steps already did.",
+        "Reads the error and the input of one failed run.",
+        "Separates a short outage from bad input.",
+        "Uses redrive on a Standard run to continue from step four.",
+        "Tests one order end to end before the rest."
+      ],
       next: [
         { q: "How do you undo steps one to three if step four can never work?",
           a: "Add steps that reverse them, like a refund for a charge. `Catch` sends the run there. [[sfn_err]]" },
@@ -281,6 +362,7 @@
       ] },
     { id: "events", group: "flow", imp: "less", title: "EventBridge, and choosing between SNS, SQS and Step Functions",
       what: "EventBridge receives events, compares each one with your rules, and sends the matches to targets such as a Lambda function. If a rule doesn't match or a target can't be called, nothing crashes, so the only sign may be silence. [[eb_what]]",
+      why: "Silent failures in event routing are hard cases, because nothing crashes. The posting for the sister Developer and Mobile Services job names messaging among its preferred skills. [[z_dms]]",
       table: { head: ["Service", "Use it to", "Easy way to remember"],
         rows: [
           ["SQS", "Keep work until someone finishes it, for up to 14 days", "A to-do list"],
@@ -302,6 +384,14 @@
       q: "A rule should start a function for every new order. Some days nothing runs. Where do you look?",
       a: "I'd find out which half is broken: does the rule match, or does the call fail? The metrics tell me. If the rule never triggers on those days, the event didn't arrive or it doesn't match the pattern. I'd take one real event and compare it with the pattern, field by field. If the rule triggers and the call fails, I'd look at the target's permission. If EventBridge shows no failure, I'd look at the function's own metrics, because EventBridge only hands the event over. Next I'd ask what happened to the lost orders. Without a dead-letter queue, EventBridge drops an event after its retries. So I'd add that queue first, because it saves the next one, and it tells me the reason. Silence is the hard part here. So I'd suggest one simple check: orders created, compared with orders handled.",
       basis: "know",
+      short: "I'd find which half is broken: does the rule match, or does the call fail? If `TriggeredRules` shows nothing on those days, the event didn't arrive or doesn't match, so I'd compare one real event with the pattern, field by field. If the rule triggers and the call fails, I'd check the target's permission. Without a dead-letter queue, events are dropped after the retries, so I'd add one first.",
+      points: [
+        "Splits it: the rule doesn't match, or the target call fails.",
+        "Uses `TriggeredRules` and `FailedInvocations` to tell them apart.",
+        "Compares a real event with the pattern, field by field.",
+        "Adds a dead-letter queue so lost events are kept.",
+        "Suggests counting orders created against orders handled."
+      ],
       next: [
         { q: "EventBridge or SNS?",
           a: "SNS for one message to many subscribers at high speed. EventBridge when the content decides where an event goes, or when it comes from an AWS service or a partner. SNS can filter too, with a simple policy for each subscriber. [[n_filter]]" },
@@ -313,6 +403,7 @@
     { id: "iot", group: "flow", imp: "more", title: "AWS IoT Core: devices that can't connect",
       terms: ["mqtt", "certificate", "cognito-pools", "openssl-s-client"],
       what: "AWS IoT Core lets devices, such as sensors, send and receive small messages, usually over a protocol called MQTT. A device usually proves who it is with a certificate, a mobile app does it with Cognito, and a policy says what they may do. [[iot_what iot_mqtt iot_policies]]",
+      why: "The posting for the sister Developer and Mobile Services job names IoT among its preferred skills. [[z_dms]] Most IoT cases come down to three checks: can the device reach the address, is its certificate known, and does its policy allow the action.",
       breaks: [
         "**It never connects.** The certificate isn't active, no policy is attached, or the device uses the wrong address. [[iot_conn]]",
         "**It connects, but its messages go nowhere.** The policy doesn't allow that topic. Everything is refused until a policy allows it. The connection may also be cut, with the reason `AUTH_ERROR`. [[iot_conn iot_life]]",
@@ -326,9 +417,24 @@
         "`openssl s_client` with the device's certificate and key shows whether the connection itself works. [[iot_conn]]",
         "Turn on IoT logs in CloudWatch, and look for `AUTHORIZATION_FAILURE`. [[iot_conn]]"
       ],
+      deep: [
+        "The device connects to the account's own IoT Core address, which `aws iot describe-endpoint --endpoint-type iot:Data-ATS` returns. [[iot_conn]]",
+        "During the TLS handshake it shows its certificate. IoT Core accepts the connection only if that certificate is registered and active. [[iot_conn]]",
+        "It then sends an MQTT CONNECT with its client ID and a keep-alive time. If it sends nothing for one and a half times that, IoT Core closes the connection. [[iot_life]]",
+        "Each connect, publish and subscribe is checked against the policies attached to the certificate. Anything they don't allow is refused. [[iot_policies]]",
+        "The message broker passes each message to the subscribers of its topic. A persistent session keeps a device's subscriptions and its unconfirmed QoS 1 messages while it's offline. Rules can forward messages to other services, with a role that must be allowed to write there. [[iot_mqtt iot_rdiag]]"
+      ],
       q: "Two of our sensors keep connecting and disconnecting, every few seconds. The others are fine. Why?",
       a: "Two devices, on and off, every few seconds. That sounds like they're fighting over the same name. In IoT Core each connection has a client ID, and only one device can use it at a time. When the second one connects, the first is cut. It reconnects, and the second is cut. I'd confirm it in the logs. The disconnect reason would be \"duplicate client ID\". Then I'd ask how the devices get their names. Often someone copied the settings from one device to another. The fix is a unique ID for each device, for example its serial number. The order of checks is the same as for any client: can it reach us, do we know who it is, and is it allowed to do this?",
       basis: "know",
+      short: "Two devices, on and off every few seconds, sounds like they share a client ID. In IoT Core only one connection can use an ID, so when the second connects, the first is cut. It reconnects and cuts the second. I'd confirm it in the logs, where the disconnect reason is a duplicate client ID. Often someone copied settings between devices. The fix is a unique ID for each device, such as its serial number.",
+      points: [
+        "Suspects two devices sharing one client ID.",
+        "Explains that the newer connection cuts the older one.",
+        "Confirms it with the disconnect reason in the logs.",
+        "Fixes it with a unique ID, such as the serial number.",
+        "Checks reach, identity, then permission for any client."
+      ],
       next: [
         { q: "How sure can you be that a message arrived?",
           a: "With QoS 0 nobody confirms it, so it may be lost, and in IoT Core it may even arrive twice. With QoS 1 it's sent until it's confirmed, so it can arrive twice. IoT Core has no QoS 2. [[iot_mqtt]]" },

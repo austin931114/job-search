@@ -97,6 +97,7 @@ In order of importance:
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk is named in the posting.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: stakeholder communication is named.
 - More important: [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`: budgets are named.
+- More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: MS Project and Smartsheet are named in the posting.
 - More important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how panels judge project managers.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: no project manager title means "why this job" will come.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart from other financial firms; it explains credit unions, with a sentence for Navy Federal.
@@ -114,7 +115,7 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: Smartsheet basics (task lists, dependencies, baselines), because the posting names it; PMP and PMBOK terms (only passing mentions on the site), because the PMP is preferred. Now on the site: MS Project steps for the critical path, a baseline and the status date in [Primavera P6 schedules](../../site/subject.html?id=p6).
+Missing from the site: PMP and PMBOK terms (only passing mentions on the site), because the PMP is preferred. Now on the site: MS Project steps for the critical path, a baseline and the status date in [Primavera P6 schedules](../../site/subject.html?id=p6).
 
 ## Gaps and how to answer them (Less important)
 

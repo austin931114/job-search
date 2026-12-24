@@ -9,6 +9,14 @@
       title: "Lambda in a VPC",
       terms: ["lambda", "eni", "private-subnet", "public-subnet", "nat-gateway", "vpc-endpoint"],
       what: "AWS Lambda runs your code on demand, without a server that you manage. If you connect a function to your VPC, all its traffic goes through the VPC, and it has no internet unless the subnet gives it a way out.",
+      why: "A function that times out after it joins a VPC is a networking case in disguise: the fix is in the subnet's route table, a NAT gateway or a VPC endpoint, not in the code.",
+      deep: [
+        "When you connect a function to a VPC, Lambda creates a network interface, a Hyperplane ENI, for each combination of subnet and security group that you choose. Functions with the same combination share it. [[lam-configuration-vpc]]",
+        "The function's traffic now leaves through that interface with a private address only. Even in a public subnet it gets no public address. [[lam-configuration-vpc]]",
+        "The subnet's route table decides the rest: a route to a NAT gateway leads to the internet, an endpoint leads to one AWS service, and with neither the call waits until it times out. [[lam-configuration-vpc-internet]]",
+        "The function's security group and the subnet's network ACL apply too, as they do for an instance. [[lam-configuration-vpc]]",
+        "If the function is not called for 14 days, Lambda takes the interface back and marks the function Inactive. The next call fails, and the function stays Pending until a new interface is ready. [[lam-configuration-vpc]]"
+      ],
       breaks: [
         "The subnet has no route to a NAT gateway, and there is no VPC endpoint. Calls time out.",
         "Somebody put it in a public subnet. That does not give it internet.",
@@ -20,9 +28,22 @@
         "CloudWatch Logs: `Task timed out after 3.01 seconds`.",
         "`aws lambda get-function-configuration --function-name my-function --query VpcConfig`. Then check the route table of every subnet in the list."
       ],
+      next: [
+        { q: "How does the function get into your VPC at all?", a: "Lambda creates a network interface, a Hyperplane ENI, for each combination of subnet and security group, and functions with the same combination share it. For a new function this can take several minutes, and the function stays Pending and cannot be called until it is ready. [[lam-configuration-vpc]]" },
+        { q: "The function worked for months, then one call failed after a quiet period. Why?", a: "After 14 days without a call, Lambda takes back the unused network interface and sets the function to Inactive. The next call fails, and the function is Pending until a new interface is ready, so the caller should retry. [[lam-configuration-vpc]]" },
+        { q: "Which permissions does Lambda need to attach a function to a VPC?", a: "The execution role needs rights to create, describe and delete network interfaces, such as `ec2:CreateNetworkInterface`. The AWS managed policy AWSLambdaVPCAccessExecutionRole has them all. [[lam-configuration-vpc]]" }
+      ],
       q: "A Lambda function lost its internet access after somebody connected it to a VPC. Why?",
       a: "Without a VPC, a function runs in a network that Lambda manages, and that one has internet. When I connect the function to my VPC, all traffic goes through my subnets. And my subnets give it internet only if I build that. A public subnet does not help, because the function gets no public address. The right way is a private subnet with a route to a NAT gateway. If the function only calls AWS services, such as S3 or SQS, VPC endpoints are enough. I would also ask why it is in the VPC. If it does not need a private database or something else inside, I would take it out again. That is the simplest fix. And I check all subnets of the function, not only the first one. If one of them has no way out, the function fails only some of the time. I have not run Lambda in production. I would use the log to see on which line it hangs.",
       basis: "bridge",
+      short: "Once a function is attached to a VPC, all its traffic goes through my subnets, and it gets no public address. So it reaches the internet only from a private subnet with a route to a NAT gateway, or AWS services through VPC endpoints. A public subnet does not help. I check the route table of every subnet the function uses, and I ask whether it needs the VPC at all.",
+      points: [
+        "Attached to a VPC, all traffic goes through your subnets.",
+        "A public subnet gives no public address and no internet.",
+        "For internet: a private subnet with a route to a NAT gateway.",
+        "For AWS services only, VPC endpoints are enough.",
+        "Check every subnet of the function, not only the first."
+      ],
       s: "lam-configuration-vpc-internet lam-configuration-vpc lam-troubleshooting-networking lam-configuration-timeout"
     },
     {
@@ -32,6 +53,7 @@
       title: "Docker networks and published ports",
       terms: ["docker-bridge", "published-port", "loopback-address", "security-group", "connection-refused", "connection-timed-out"],
       what: "Docker normally puts a container into a private network inside the machine, the **bridge** network. Nobody outside can reach it there, until you **publish** a port: `-p 8080:80` connects port 8080 of the machine with port 80 of the container.",
+      why: "A container that works on the machine and not from outside is a standard deployment case. The cause is usually a port: not published, published only for the machine, or blocked by the security group.",
       table: {
         head: ["Network mode", "Address of the container", "How users reach it"],
         rows: [
@@ -61,6 +83,14 @@
       q: "A web app runs in a container on an EC2 instance. On the instance, curl gets the page. From outside, nobody can open it. What do you check?",
       a: "On the instance it works, so the app is fine. I look at what lies between the instance and the user. First I ask which address curl used. If it was the address of the container, this proves little, because that address exists only inside the machine. Then I run docker ps and read the ports. 0.0.0.0:8080 means that the port is open on every address of the machine. 127.0.0.1:8080 means that only the machine itself can use it. If I see no arrow at all, the port was never published. Then I look at AWS. The security group must allow the port of the machine, for example 8080, and not the port inside the container. And the instance needs a way in: a public address, or a load balancer in front. The error helps me to choose. A timeout points to the security group or the route. Refused means that the machine answered, but nothing is open on this port. I have run a web service in containers on an EC2 instance. There are always two ports to keep apart: the one of the machine and the one of the container.",
       basis: "work",
+      short: "Docker puts a container in a private bridge network inside the machine, so nobody outside reaches it until a port is published. With `-p 8080:80`, port 8080 of the machine leads to port 80 of the container. I check `docker ps` for the published port, that the app listens on 0.0.0.0 inside the container, and that the security group allows the machine's port, not the container's.",
+      points: [
+        "Bridge network: the container's address exists only inside the machine.",
+        "In `-p 8080:80`, the first number is the machine's port.",
+        "The app must listen on 0.0.0.0, not 127.0.0.1.",
+        "The security group must allow the machine's port.",
+        "Timeout points to the security group; refused means nothing listens."
+      ],
       s: "man-dockernet man-dockerbridge man-dockerhost man-dockerports man-dockertrouble amazonecs-developerguide-networking-networkmode-bridge amazonecs-developerguide-networking-networkmode-host amazonecs-developerguide-task-networking-awsvpc vpc-security-group-rules"
     },
     {
@@ -70,6 +100,13 @@
       title: "Containers in a VPC (ECS and EKS)",
       terms: ["ecs", "awsvpc-mode", "pod", "target-group", "health-check-grace-period", "stopped-reason"],
       what: "In ECS, the AWS container service, a **task** is a group of containers that run together, and with the network mode `awsvpc` each task has its own private address and security group. In EKS, the AWS service for Kubernetes, each **pod** also gets its own address from the VPC.",
+      why: "Tasks that start and stop again and again are a typical ECS case, and the reason is often the network: the load balancer cannot reach the task, or its health check stops it too early.",
+      deep: [
+        "With the network mode `awsvpc`, ECS gives each task its own network interface, with a private address from the subnet and its own security group. [[amazonecs-developerguide-task-networking-awsvpc]]",
+        "A target group of the type `ip` lists those task addresses, and the load balancer sends traffic straight to the container's port. [[amazonecs-developerguide-task-networking-awsvpc]]",
+        "The load balancer health checks each task. When the checks fail, ECS stops the task and starts a new one. A grace period tells ECS to ignore failed checks for a while after a task starts; the default is 0 seconds. [[amazonecs-developerguide-troubleshoot-service-load-balancers]]",
+        "In EKS, each pod gets its own address from the VPC, held on the node's network interfaces. So a node or a subnet can run out of addresses before it runs out of CPU. [[eks-userguide-cni-increase-ip-addresses]]"
+      ],
       breaks: [
         "The app starts slowly, and the health check stops it before it is ready. The **grace period** for new tasks is 0 seconds by default.",
         "The security group of the task does not allow the load balancer on the port of the container.",
@@ -90,6 +127,14 @@
       q: "An ECS service starts its tasks, stops them after a minute and starts new ones, again and again. What do you check?",
       a: "First I read the reason that ECS shows for the stopped task. The console keeps it only for one hour. If the health checks of the load balancer failed, there are two stories. The load balancer cannot reach the task, or the app gives a wrong or late answer. For the first story I ask if the task has its own address, as on Fargate. If yes, its security group must allow the load balancer, and the target group must use the type \"ip\". If not, I look at the security group of the machine. The load balancer must also cover the zones of the tasks. For the second story I compare the path, the port and the expected code of the health check with the app, and then the time. By default there is no grace period, so an app that needs a minute to start is stopped before it is ready. A longer grace period solves that. If it stops before any health check, I read its log. I have run a web service in containers on an EC2 instance. At Volvo Cars I worked with Azure Kubernetes. The question is the same: can the thing in front reach the container on its real port?",
       basis: "work",
+      short: "First I read why ECS stopped the task. If the load balancer's health checks failed, either it cannot reach the task, or the app answers wrong or too late. In `awsvpc` mode each task has its own address and security group, so that group must allow the load balancer, and the target group must use the type `ip`. A slow app needs a longer grace period, because the default is 0 seconds.",
+      points: [
+        "Read the stopped reason first; the console keeps it for an hour.",
+        "In `awsvpc` mode each task has its own address and security group.",
+        "The target group type must be `ip` for such tasks.",
+        "The task's security group must allow the load balancer on the container port.",
+        "A slow app needs a grace period; the default is 0 seconds."
+      ],
       s: "amazonecs-developerguide-troubleshoot-service-load-balancers amazonecs-developerguide-stopped-task-errors amazonecs-developerguide-task-networking-awsvpc amazonecs-developerguide-fargate-task-networking eks-userguide-cni-increase-ip-addresses eks-userguide-troubleshooting man-kubectl"
     },
     {
@@ -99,6 +144,7 @@
       title: "How traffic gets into a Kubernetes cluster",
       terms: ["pod", "k8s-service", "k8s-ingress", "readiness-probe", "label-selector", "k8s-network-policy"],
       what: "A pod gets a new address each time it is replaced, so nobody should call it directly. Clients call a **Service**, which is one fixed name and address in front of a group of pods.",
+      why: "The Deployment posting asks for container orchestration, and a broken request in a cluster is found by checking each part in turn: load balancer, Ingress, Service, pod.",
       table: {
         head: ["Piece", "What it does"],
         rows: [
@@ -136,6 +182,14 @@
       q: "An app runs in Kubernetes. The pods are healthy, but users cannot open it. How do you find the break?",
       a: "I know the way of a request: the name, the load balancer with its Ingress rules, the Service, the pod. I start inside the cluster, because this cuts the problem in half. I call one pod on its own address and port. If that works, I call the Service by its name. If that fails, I check if the pods are marked as ready, because a Service sends traffic only to ready pods. Then I look at the list of pods behind the Service. An empty list usually means that the labels do not match. If the list is fine, \"connection refused\" often means a wrong port in the Service. A timeout can be a network policy. If the Service works from inside, the fault is in front of it. Is there a controller for the Ingress? Do the host name and the path match? In EKS I also look at the target group of the load balancer and at the security groups. At Volvo Cars I worked with Azure Kubernetes. So I ask early: which rule allows this caller? I have not run EKS at work. These parts are the same there, but network policies work only after you switch them on.",
       basis: "bridge",
+      short: "I follow the request: name, load balancer with its Ingress rules, Service, pod. I start inside the cluster: one pod on its address, then the Service by name. If the Service fails, I check that the pods are ready and that its endpoint list is not empty; empty usually means the labels don't match. If it works inside, the fault is in front: the Ingress controller, the rules or the load balancer.",
+      points: [
+        "Path: load balancer, Ingress controller, Service, pod.",
+        "Test inside the cluster first: a pod, then the Service by name.",
+        "An empty endpoint list usually means the labels don't match.",
+        "Refused often means a wrong `targetPort`; a timeout can be a network policy.",
+        "An Ingress does nothing without a controller."
+      ],
       s: "man-ksvc man-kingress man-kdns man-knetpol man-kdebugsvc man-kpodlife eks-userguide-aws-load-balancer-controller eks-userguide-network-load-balancing eks-userguide-alb-ingress eks-userguide-cni-network-policy eks-userguide-cni-network-policy-configure"
     },
     {
@@ -145,6 +199,7 @@
       title: "The network that a deployment needs",
       terms: ["route-table", "nat-gateway", "vpc-endpoint", "security-group", "codedeploy-agent", "cannot-pull"],
       what: "Most deployment tools work from the inside out: a new machine or container must reach an AWS service before anything can be installed. If the subnet has no way out, the deployment hangs or fails, and the message often does not mention the network.",
+      why: "A deployment that fails in a new private subnet is a typical Deployment case, and the tool's message rarely names the network: CodeDeploy shows skipped steps, ECS shows `CannotPullContainer`.",
       table: {
         head: ["Tool", "It must reach", "What you see if it cannot"],
         rows: [
@@ -175,6 +230,14 @@
       q: "The same deployment works in the old subnet and fails in a new private subnet. What do you check?",
       a: "The tool and the code are the same, so I compare the two subnets. Most deployment tools need a way out. The agent on the new machine, or the container that wants its image, must reach AWS on port 443. So first I compare the route tables. Does the new subnet have a route to a NAT gateway, or endpoints for the services that this tool needs? Then I check the outgoing rules of the security group, the network ACL and the DNS settings. I prove it on the machine itself with curl to the address of the service. If I get any HTTP answer, even an error, the path is open, and I look at permissions next. If it times out, the path is closed. The message of the tool can be misleading. CodeDeploy may only say that too many instances failed, and it marks all steps as skipped. That does not sound like a network problem. But a machine that cannot reach CodeDeploy looks exactly like this. At Volvo Cars I worked with Azure Kubernetes. Here I must also look in the other direction: what is allowed to go out?",
       basis: "work",
+      short: "The tool and the code are the same, so I compare the subnets. Most deployment tools must reach AWS on port 443 from the new machine or container. I compare the route tables for a NAT gateway or the right VPC endpoints, then outbound security group rules, the network ACL and DNS. I prove it with curl to the service's address: any HTTP answer means the path works, a timeout means it is closed.",
+      points: [
+        "Deployment tools work from the inside out and need a way out.",
+        "Compare the route tables: a NAT gateway or the needed endpoints.",
+        "Check outbound port 443 in the security group and the network ACL.",
+        "curl to the service's address: any HTTP answer proves the path.",
+        "Tool messages, such as CodeDeploy's skipped steps, can hide a network cause."
+      ],
       s: "codedeploy-userguide-troubleshooting-deployments codedeploy-userguide-vpc-endpoints codedeploy-userguide-codedeploy-agent general-gr-codedeploy amazonecs-developerguide-task-cannot-pull-image amazonecs-developerguide-resource-initialization-error amazonecr-userguide-vpc-endpoints eks-userguide-troubleshooting elasticbeanstalk-dg-troubleshooting cfn-troubleshooting lam-troubleshooting-networking"
     },
     {
@@ -184,6 +247,7 @@
       title: "VPC Flow Logs, and how to read a line",
       terms: ["vpc-flow-logs", "network-acl", "security-group", "stateful-firewall", "ephemeral-port", "eni"],
       what: "Flow logs record which connections were accepted or rejected at a network interface, a subnet or a whole VPC. They show addresses, ports and the decision, but never the content.",
+      why: "When a customer and AWS disagree about whether traffic arrives, flow logs are the record of what each network interface accepted or rejected. The pair of ACCEPT and REJECT points straight to a network ACL.",
       table: {
         head: ["Part of the line", "Meaning"],
         rows: [
@@ -215,9 +279,22 @@
         "You can add fields to the format. Newer ones name the tag of the instance or the Kubernetes pod.",
         "In CloudWatch Logs Insights:"
       ],
+      next: [
+        { q: "How do you turn on flow logs, and where do they go?", a: "Create a flow log for a VPC, a subnet or one network interface, and choose accepted, rejected or all traffic. The records go to a destination such as CloudWatch Logs or an S3 bucket, and the first ones can take several minutes to arrive. [[vpc-flow-logs-basics]]" },
+        { q: "You need one more field in an existing flow log. Can you add it?", a: "No. After you create a flow log you cannot change its configuration or its record format. Delete it and create a new one with the fields you need. [[vpc-flow-logs-limitations]]" },
+        { q: "Which traffic never shows up in a flow log?", a: "Queries to the Amazon DNS server, instance metadata at 169.254.169.254, the Amazon Time Sync Service, DHCP and ARP, among others. So a missing line for DNS does not mean that the query failed. [[vpc-flow-logs-limitations]]" }
+      ],
       q: "The flow log shows ACCEPT for the request and REJECT for the reply. What does it tell you?",
       a: "It tells me that the request passed all rules on the way in. The security group and the network ACL both said yes. Then the answer was blocked on the way out. It cannot be the security group. A security group remembers the connection and lets the reply go. So it is the network ACL. It remembers nothing and needs its own rule for the reply. I open the outbound rules of the network ACL for that subnet. The reply goes to the client's temporary port. So I look for a rule that allows ports 1024 to 65535 to the client's address. Usually it is missing, or it covers only a part of the range. One exception: packets that arrive late, after the connection has closed, also show as REJECT. So I look for a pattern and not at one line. After the fix, I test again and wait, because flow logs come with some delay. I have not used flow logs in production. I learned to read the lines from the AWS examples, and this pair is the most useful one to know.",
       basis: "bridge",
+      short: "The request passed the security group and the network ACL on the way in, and the reply was blocked on the way out. A security group remembers the connection and lets the reply go, so it must be the network ACL, which remembers nothing. I check its outbound rules for ports 1024 to 65535 to the client. I look for a pattern, not one line, and wait a few minutes after the fix.",
+      points: [
+        "Read a line as: who, to whom, which port, and the decision.",
+        "ACCEPT for the request, REJECT for the reply: the network ACL blocks the way back.",
+        "Security groups remember connections; network ACLs do not.",
+        "Replies go to the client's temporary port, 1024 to 65535.",
+        "Lines arrive minutes late; look for a pattern, not one line."
+      ],
       s: "vpc-flow-logs-basics vpc-security-group-rules vpc-flow-log-records vpc-flow-logs-records-examples vpc-flow-logs-limitations amazoncloudwatch-logs-cwl-analyzelogdata-discoverable-fields"
     },
     {
@@ -226,6 +303,13 @@
       imp: "less",
       title: "Reachability Analyzer",
       what: "Reachability Analyzer checks if one resource can reach another one, and it names the part that blocks the way. It reads your settings and sends no real packets.",
+      why: "When a case turns into \"is it the network?\", Reachability Analyzer gives a clear yes or no for the AWS part and names the blocking rule, so nobody has to guess.",
+      deep: [
+        "You define a path: a source, a destination, the protocol and the port, for example from an internet gateway to an instance on TCP port 22. [[ra-how-reachability-analyzer-works]]",
+        "It builds a model of the network configuration and checks the path against that model. It sends no packets. [[ra-how-reachability-analyzer-works]]",
+        "If the destination is reachable, it shows the path hop by hop. If several paths work, it shows the shortest one. [[ra-how-reachability-analyzer-works]]",
+        "If not, it names the component that blocks the path, such as a security group, a network ACL, a route table or a load balancer, with an explanation code. [[ra-what-is-reachability-analyzer ra-explanation-codes]]"
+      ],
       breaks: [
         "It cannot see if the app is running, if a target is healthy, or what a firewall inside the machine does.",
         "It works for IPv4 and inside one Region.",
@@ -237,9 +321,22 @@
         "`aws ec2 start-network-insights-analysis --network-insights-path-id nip-0abc`",
         "Read the code, such as `ENI_SG_RULES_MISMATCH` (a security group has no matching rule)."
       ],
+      next: [
+        { q: "What can be a source or a destination?", a: "Instances, network interfaces, internet gateways, transit gateways and their attachments, virtual private gateways, VPC endpoints and endpoint services, and peering connections; an IP address can be a destination. Both ends must be in the same Region, in one VPC or in VPCs joined by peering or a transit gateway. [[ra-how-reachability-analyzer-works]]" },
+        { q: "Can it check a path between two accounts?", a: "Yes, if both accounts are in the same organization in AWS Organizations and trusted access is turned on. A delegated administrator account then creates and runs the paths. [[ra-how-reachability-analyzer-works]]" },
+        { q: "It says reachable, but the target group shows the target as unhealthy. Is that a contradiction?", a: "No. Reachability Analyzer does not consider the health of registered targets. It proves that the settings allow the path, so look next at the health check's path and port, and at the app. [[ra-how-reachability-analyzer-works]]" }
+      ],
       q: "The Reachability Analyzer says \"reachable\", but the client gets \"connection refused\". How can both be true?",
       a: "They answer different questions. The analyzer reads the settings: routes, security groups, network ACLs. It says that the way is open. It does not send a packet, and it does not look inside the machine. \"Refused\" comes from the machine. The packet arrived, and nothing listens on that port. So the two fit together well: the network is fine, and the app is the problem. On the server I check which programs listen, and on which address. If the app listens only on 127.0.0.1, it accepts nobody from outside. Or it has crashed, or it uses another port. This tool is a good way to end the discussion \"is it the network?\". It gives a clear yes or no for the AWS part. I have not used it in production. I would use it early in a case, because it names the exact rule and saves guessing.",
       basis: "bridge",
+      short: "They answer different questions. The analyzer reads the settings, the routes, security groups and network ACLs, and says the way is open. It sends no packet and does not look inside the machine. Refused comes from the machine: the packet arrived and nothing listens on that port. So the network is fine, and I check the app: is it running, on which port, and on which address?",
+      points: [
+        "It reads the configuration and sends no packets.",
+        "Reachable means routes, security groups and network ACLs allow the path.",
+        "Refused comes from the machine: nothing listens on the port.",
+        "It cannot see the app, target health or a firewall inside the machine.",
+        "When the path is blocked, it names the component and an explanation code."
+      ],
       s: "ra-what-is-reachability-analyzer ra-how-reachability-analyzer-works ra-getting-started-cli ra-explanation-codes rfc-9293"
     },
     {
@@ -248,14 +345,32 @@
       imp: "skip",
       title: "Network Access Analyzer",
       what: "Network Access Analyzer finds network paths in your account that should not exist, such as a database that the internet can reach. You describe what is not allowed in a **Network Access Scope**, and it shows paths that match, though not always every one.",
+      why: "After an incident or in a security review, a customer may ask whether other paths are open that should not be. That question belongs to Network Access Analyzer, not to the tool for one broken connection.",
+      deep: [
+        "You write a Network Access Scope. Its match paths describe the paths that break your rules, for example from an internet gateway to any network interface. [[vpc-network-access-analyzer-what-is-network-access-analyzer]]",
+        "Its exclude paths remove the legitimate exceptions, for example the paths to your web servers. [[vpc-network-access-analyzer-what-is-network-access-analyzer]]",
+        "The analysis reasons over the network configuration with automated reasoning. It sends no packets. [[vpc-network-access-analyzer-how-network-access-analyzer-works]]",
+        "Each finding is one path that matches the scope. It returns a representative set, not always every path, and only for IPv4 over TCP or UDP. [[vpc-network-access-analyzer-how-network-access-analyzer-works]]"
+      ],
       breaks: [
         "People use it for one broken connection. For that, the Reachability Analyzer is the right tool.",
         "Like the other one, it reads settings and sends no packets."
       ],
       checks: ["`aws ec2 start-network-insights-access-scope-analysis --network-insights-access-scope-id nis-0abc`"],
+      next: [
+        { q: "Give an example of a Network Access Scope.", a: "Match every path from an internet gateway to a network interface, then exclude the paths that end at the web servers. The findings are everything else that the internet can reach. [[vpc-network-access-analyzer-what-is-network-access-analyzer]]" },
+        { q: "It found no paths. Does that prove that the network is closed?", a: "Not fully. It returns a representative set of findings, and it leaves some things out, such as paths into other accounts or Regions and the rules inside AWS Network Firewall. Treat an empty result as strong evidence, not as proof. [[vpc-network-access-analyzer-how-network-access-analyzer-works]]" }
+      ],
       q: "What is the difference between the Reachability Analyzer and the Network Access Analyzer?",
       a: "They look in opposite directions. With the Reachability Analyzer I ask: can A reach B, and if not, why? That is for troubleshooting one connection that should work. With the Network Access Analyzer I ask: which connections are possible that should not be? For example, is there any way from the internet to the database subnets? That is for a security review. It can show many paths at once. Both read the settings and send no traffic. So both can be used on a production network without risk. In a support case, I would use the first one nearly every time. I would suggest the second one after an incident, when the customer wants to look for other open paths. I have not used either in production. I know them from the documentation.",
       basis: "bridge",
+      short: "They look in opposite directions. Reachability Analyzer asks whether A can reach B, and why not; that is for one connection that should work. Network Access Analyzer asks which paths exist that should not, such as a way from the internet to the database subnets; that is for a security review. Both read the settings and send no traffic, so both are safe on a production network.",
+      points: [
+        "Reachability Analyzer: can A reach B, and if not, why?",
+        "Network Access Analyzer: which paths exist that should not?",
+        "Both read the settings and send no traffic.",
+        "Use the first in support cases, the second in security reviews."
+      ],
       s: "vpc-network-access-analyzer-what-is-network-access-analyzer vpc-network-access-analyzer-how-network-access-analyzer-works ra-how-reachability-analyzer-works"
     },
     {
@@ -264,6 +379,7 @@
       imp: "less",
       title: "The network monitors in CloudWatch",
       what: "CloudWatch has several monitors that measure loss and delay for you, all the time. They answer the question that customers ask most: \"Is it our app, or is it the AWS network?\"",
+      why: "\"Was it our app or the AWS network?\" is the question these monitors answer. Together with the AWS Health Dashboard, they are where the facts for that answer come from.",
       table: {
         head: ["Monitor", "It watches"],
         rows: [
@@ -280,9 +396,21 @@
       checks: [
         "Console: CloudWatch, Network Monitoring. In Network Flow Monitor, look at the **network health indicator**. \"Degraded\" means that AWS itself had a network problem on at least one path that this monitor watches. Check which one."
       ],
+      next: [
+        { q: "How is Network Flow Monitor different from VPC Flow Logs?", a: "Flow logs record which connections were accepted or rejected, with no delay or loss. Network Flow Monitor uses an agent on the instance to measure TCP round-trip time, retransmissions, timeouts and bytes sent, and it says whether the AWS network had a problem. [[amazoncloudwatch-monitoring-cloudwatch-networkflowmonitor-what-is-networkflowmonitor vpc-flow-logs-basics]]" },
+        { q: "Where does a customer see whether AWS had an event that touched their account?", a: "In the AWS Health Dashboard. Every customer has it, at no extra cost and with no setup, and it shows events about AWS services and about the customer's own resources. [[health-ug-what-is-aws-health]]" }
+      ],
       q: "A customer says: \"Our app was slow at 10 o'clock. Was it the AWS network?\" How do you answer?",
       a: "I look for facts from that time. First I ask for the exact time with the time zone, the two ends of the slow connection and what \"slow\" means in numbers. Then I look at the AWS Health Dashboard: did AWS report an event for this Region or this account? If the customer runs Network Flow Monitor, I look at that time in its graph. It shows lost packets, delay, and an indicator that says if the AWS network had a problem on one of these paths. If the indicator is healthy, I look at the instances and the app. If they had no monitor at that time, I use what exists. Infrastructure Performance in CloudWatch shows the past delay between zones and between Regions. The metrics of the load balancer, the flow logs and the app's log add more facts. I tell them honestly what these can prove and what they cannot. And I suggest a monitor, so that we have facts the next time. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. For a report such as \"it was slow\", I ask for a time, a place and a number first.",
       basis: "work",
+      short: "I look for facts from that time. I ask for the exact time with the time zone, the two ends, and what slow means in numbers. I check the AWS Health Dashboard for an event. If they run Network Flow Monitor, its health indicator says whether AWS had a problem on those paths. Without a monitor, Infrastructure Performance shows the past delay between zones and Regions. I say what each source can prove.",
+      points: [
+        "Ask for the exact time, time zone, both ends and a number.",
+        "Check the AWS Health Dashboard for an event.",
+        "Network Flow Monitor's health indicator separates AWS problems from yours.",
+        "Without a monitor, Infrastructure Performance shows the past delay.",
+        "Say honestly what the data can prove, and suggest a monitor."
+      ],
       s: "amazoncloudwatch-monitoring-cloudwatch-network-monitoring-sections amazoncloudwatch-monitoring-cloudwatch-networkflowmonitor-what-is-networkflowmonitor amazoncloudwatch-monitoring-cloudwatch-infrastructureperformance-how-it-works health-ug-what-is-aws-health"
     },
     {
@@ -292,6 +420,7 @@
       title: "Look for risks before something breaks",
       terms: ["well-architected", "single-point-of-failure", "availability-zone", "trusted-advisor", "service-quota", "game-day"],
       what: "The job posting asks for this too: you check a customer's setup before there is a problem. AWS has a list of best practices for it, the **Well-Architected Framework**, and one part of it is about networks.",
+      why: "The Support Engineer II posting lists health reviews with the Well-Architected Framework and game days. A customer who expects a peak needs the list of risks before it comes, not after. [[man-usposting]]",
       table: {
         head: ["Ask the customer", "The risk if not"],
         rows: [
@@ -321,6 +450,14 @@
       q: "A customer expects ten times more visitors next week. They ask you to check their network. What do you look at?",
       a: "I look for two things: what exists only once, and what can run full. First the things that exist only once. Do the load balancer and the app run in two or more zones? Does each zone have its own NAT gateway? If there is a VPN, are both tunnels up? With Business Support+ or a higher plan (as of December 2026), Trusted Advisor checks this for me. If not, I do it by hand. Then the things that can run full: free addresses in each subnet, connections through the NAT gateway to one destination, and the limits of the account. A higher limit can take time, so I would ask for it today. Then I ask when they last tested a failure. I would suggest a game day in a copy of the real setup: we take one zone out on purpose, and everybody knows the time. I would not do this in production one week before the big day. At the end the customer gets a short list. Each line has the risk, what it would cost them, and what to do first. I have not done such a review on AWS yet. I would follow one request from the user to the database, and ask at each step what happens if this part is gone.",
       basis: "bridge",
+      short: "I look for two things: what exists only once, and what can run full. Once: are the load balancer and the app in two or more zones, does each zone have its own NAT gateway or a regional one, are both VPN tunnels up. Full: free addresses in each subnet, NAT gateway connections, account limits, which I would raise today. Then a game day in a copy of the setup, and a short list.",
+      points: [
+        "Find what exists only once: a zone, a NAT gateway, a tunnel.",
+        "Find what can run full: addresses, NAT ports, account limits.",
+        "Ask for higher limits early; they can take time.",
+        "Test a failure on purpose in a game day, not in production.",
+        "End with a short list: the risk, its cost, the first step."
+      ],
       s: "man-usposting wellarchitected-framework-rel02-bp01 wellarchitected-framework-rel02-bp02 wellarchitected-framework-fnd07-bp01 wellarchitected-framework-rel12-bp05 awssupport-user-trusted-advisor awssupport-user-fault-tolerance-checks vpc-nat-gateways-regional general-gr-aws-service-limits"
     },
     {
@@ -329,6 +466,7 @@
       imp: "less",
       title: "Older notes that are out of date",
       what: "AWS changes its network services many times a year, so older articles and notes can be wrong today. These are the changes from 2025 and 2026 that touch typical interview questions.",
+      why: "AWS network services change many times a year, and a wrong \"that is not possible\" can cost a customer weeks. Checking the current page before answering is part of the job.",
       table: {
         head: ["Older notes say", "Today"],
         rows: [
@@ -360,9 +498,22 @@
         "`aws.amazon.com/new` lists every announcement.",
         "The web and mobile guide on the study site has the changes for other services, in its topic \"What changed lately, and what older material still says\"."
       ],
+      next: [
+        { q: "Where do you check what changed in a service?", a: "The page \"Document history\" of each AWS guide lists the changes with dates. `aws.amazon.com/new` lists every announcement. [[vpc-whatsnew]]" },
+        { q: "A customer runs one NAT gateway per zone because older notes say that a NAT gateway lives in one zone. What do you tell them?", a: "That design still works, and there is now also a regional NAT gateway: AWS runs it in each zone where the VPC has workloads. It can take up to 60 minutes to reach a zone that is new to it. [[vpc-nat-gateways-regional]]" },
+        { q: "Why must the renewal of a public ACM certificate now work without a person?", a: "Public certificates are now valid for 198 days (as of December 2026), not 395, so renewals come about twice as often. One manual step that fails leaves an expired certificate. [[man-acm198]]" }
+      ],
       q: "A customer says: \"Route 53 cannot check a private address, so we cannot have failover inside our VPC.\" You remember it the same way. What do you do?",
       a: "I do not answer from memory, even if I agree with the customer. Limits like this one change. So I open the current AWS page first, and I look at its date or at the history of the document. Here we would both be wrong. For a long time, the health checkers could reach only public addresses. Since November 2026 there is a private kind. It runs from inside the VPC, so the server stays closed to the internet. So I tell the customer: that was true, and it has changed. I send the link. And I say what they need: a source for the checks in their VPC, and security groups that let it reach the server. If they cannot use it, I still know the older way: a CloudWatch alarm that the health check follows. If I am not sure, I say so and come back at a time that I promise. A wrong \"that is not possible\" can send a customer into weeks of extra work.",
       basis: "know",
+      short: "I don't answer from memory, even if I agree. I open the current AWS page and check its date or the document history. Here we would both be wrong: since November 2026, Route 53 has a private kind of health check that runs from inside the VPC. So I tell the customer that it was true and has changed, send the link, and say what they need to set up.",
+      points: [
+        "Check the current documentation, not your memory.",
+        "The page \"Document history\" shows what changed, and when.",
+        "Route 53 can now check private addresses from inside the VPC.",
+        "Tell the customer plainly that it changed, and send the link.",
+        "If you are unsure, say so and promise a time to come back."
+      ],
       s: "r53-health-checks-private-endpoints r53-dns-failover-determining-health-of-endpoints r53-hosted-zone-tiers tgw-tgw-nat vpc-nat-gateways-regional dx-prefix-controls man-acm198 man-acmemail alb-rule-transforms alb-load-balancer-cloudwatch-logs cvpn-cvpn-tgw lam-configuration-timeout vpc-whatsnew"
     },
     {
@@ -372,6 +523,7 @@
       title: "curl -v",
       terms: ["curl", "time-to-first-byte", "round-trip-time", "name-resolution-error", "connection-timed-out", "connection-refused"],
       what: "curl sends a web request from the command line. With `-v` it shows every step, so one command tests the name, the port, the certificate and the answer.",
+      why: "One `curl -v` tests the name, the port, the certificate and the answer, so it settles most \"network or app?\" questions in the first minute of a case. Interview reports and AWS postings both name command-line tools.",
       more: ["The wording differs a little between versions. What matters is **the last step that you see**."],
       ex: {
         label: "Example",
@@ -396,6 +548,14 @@
       q: "A site is slow. How do you use curl to find out where the time goes?",
       a: "curl can print a time for each step: name lookup, connection, certificate, first byte and total. I run it a few times, because one test says little. Then I look for the big jump. If the name lookup is slow, I look at DNS. If the connection is slow, the distance or the network is the reason. If the first byte takes long after that, the app or the database is slow, because the network is already done. If the first byte is fast and the total is slow, the page is big or the line is thin. I run the same command from a second place, for example from an instance near the server. If it is fast there and slow for the user, the way between them matters. At Proptimal, Cloudflare's CDN is in front of the site I work on. So I would run it once through the CDN and once against the app itself, and compare the first byte.",
       basis: "work",
+      short: "curl can print a time for each step: name lookup, connection, TLS, first byte and total. I run it a few times and look for the big jump. A slow lookup means DNS, a slow connection means distance or the network, a late first byte means the app or the database, and a slow total after a fast first byte means a big page or a thin line. Then I compare from a second place.",
+      points: [
+        "Use the `-w` timings: DNS, connect, TLS, first byte, total.",
+        "Run it several times; one test says little.",
+        "A late first byte after a fast connect: the app is slow.",
+        "Compare from a second place, near the server.",
+        "With `-v`, the last step you see is where it stopped."
+      ],
       s: "man-curl man-curlerr cf-http-504-gateway-timeout"
     },
     {
@@ -405,6 +565,7 @@
       title: "dig",
       terms: ["dig", "nxdomain", "servfail", "negative-caching", "authoritative-name-server", "split-horizon-dns"],
       what: "dig asks a DNS server a question and shows the full answer. You can choose the server that you ask, so you can compare two of them.",
+      why: "DNS is one of the two topics that AWS postings and interview reports name most, and dig is how you prove what a DNS server really answers.",
       more: ["Read three things: the **status**, the **TTL** (here 300 seconds) and the **server** that answered."],
       ex: {
         label: "Example",
@@ -428,6 +589,14 @@
       q: "dig gives you NXDOMAIN for one name and SERVFAIL for another. What does each one tell you?",
       a: "NXDOMAIN is a clear answer: this name does not exist in the zone that was asked. So I check the spelling, and whether the record is there. In a VPC I also check for a private zone with the same name, because it can hide the public record. And if the record is brand new, somebody may still have the old \"no such name\" in memory. SERVFAIL is no real answer. It says: I tried, and something went wrong. The resolver could not get a good answer from the domain's name servers. So I look at those. Are they the right ones at the registrar? Do they answer when I ask them directly? Is DNSSEC, the signature on DNS records, set up wrongly? In short: NXDOMAIN is about the record. SERVFAIL is about the servers. The site I work on at Proptimal uses Cloudflare for DNS, so there I would ask Cloudflare's name servers directly.",
       basis: "work",
+      short: "NXDOMAIN is a clear answer: the name does not exist in the zone that was asked. I check the spelling, the record, and a private zone that can hide it. SERVFAIL is no real answer: the resolver got no good answer from the domain's name servers. So I check those: the right ones at the registrar, do they answer directly, is DNSSEC broken. NXDOMAIN is about the record, SERVFAIL about the servers.",
+      points: [
+        "NXDOMAIN: the name does not exist in that zone.",
+        "A private hosted zone can hide a public record.",
+        "SERVFAIL: the resolver got no good answer from the name servers.",
+        "For SERVFAIL, check the registrar's name servers and DNSSEC.",
+        "Read the status, the TTL and which server answered."
+      ],
       s: "man-resolvedsvc man-dig rfc-1035 rfc-2308 r53-hosted-zone-private-considerations r53-dns-configuring-dnssec-troubleshoot"
     },
     {
@@ -437,6 +606,7 @@
       title: "nc and telnet",
       terms: ["nc", "telnet", "connection-refused", "connection-timed-out", "name-resolution-error", "security-group"],
       what: "nc (netcat) opens a connection to a port and tells you if it worked. Telnet can do the same on machines that have no nc.",
+      why: "\"Cannot connect\" errors appear in almost every kind of case, and nc splits them into four causes with one command. Interview reports name ports and command-line tools.",
       ex: { label: "Example", code: "$ nc -vz 10.0.2.15 5432\nConnection to 10.0.2.15 5432 port [tcp/postgresql] succeeded!" },
       breaks: [
         "It says nothing about the app behind the port. The port can be open while the app is broken.",
@@ -458,6 +628,14 @@
       q: "An app says \"cannot connect to the database\". How does nc help you?",
       a: "I run nc from the same place where the app runs, to the database's name and port. The place matters. A test from my laptop proves nothing about the app. If it connects, the network is fine. Then I look at the user name, the password, the encryption setting and the database's own limits. If it times out, I check the route and the security group of the database. It must allow the port from the app's security group. If it is refused, the database is not running, or it listens on another port. If the name does not resolve, it is DNS. So one command splits the problem into four different cases, and each has another next step. I would do this for my container service on EC2 as well. I would run the test inside the container, not only on the machine around it.",
       basis: "know",
+      short: "I run nc from where the app runs, to the database's name and port, because a test from my laptop proves nothing about the app. Connected: the network is fine, so I check the credentials, encryption and the database's limits. Timeout: the route or the database's security group. Refused: the database is not running or uses another port. The name does not resolve: DNS. One command, four cases.",
+      points: [
+        "Test from where the app runs, not from your laptop.",
+        "Connected: the path works; look at the app or the credentials.",
+        "Timeout: the route, a security group or a network ACL.",
+        "Refused: nothing listens on that port.",
+        "With UDP, \"succeeded\" proves little; test with the real protocol."
+      ],
       s: "man-nc rds-chap-troubleshooting rfc-9293 b-ncat"
     },
     {
@@ -467,6 +645,7 @@
       title: "ss",
       terms: ["ss", "socket", "loopback-address", "health-check", "security-group", "published-port"],
       what: "ss shows the network connections of a Linux machine and the ports on which programs wait. It answers the question: is my app really listening, and for whom?",
+      why: "An app that listens only on 127.0.0.1, or on the wrong port, is a very common reason for an unhealthy target, and ss shows it in one line.",
       more: [
         "0.0.0.0 means \"for everyone\". 127.0.0.1 means \"for this machine only\". So the program on 8080 cannot be reached from outside. (The output is shortened.)"
       ],
@@ -490,6 +669,14 @@
       q: "The app runs, but the load balancer says that the target is unhealthy. What do you check on the machine?",
       a: "First I check that the app listens where I think it does. ss shows me the port and the address. A very common mistake is an app that listens only on 127.0.0.1. Then my test on the machine itself works, and every test from outside fails. If it listens on all addresses, I compare the port with the target group. Then I call the health path on the machine's private address, not on localhost. If that works, I do the same from another machine in the VPC. If it fails there, I look at the security group. It must allow the health check port from the load balancer. If it allows only the load balancer, my own test fails although all is well. I have run a web service in containers on EC2. With containers there is one more step: the port inside the container must be passed on to the machine. So I check both sides.",
       basis: "work",
+      short: "First I check that the app listens where I think. `ss -ltnp` shows the port and the address. An app on 127.0.0.1 passes my test on the machine and fails every test from outside. If it listens on all addresses, I compare the port with the target group, call the health path on the private address, then from another machine in the VPC. If that fails, the security group must allow the load balancer.",
+      points: [
+        "`ss -ltnp` shows who listens, on which address and port.",
+        "0.0.0.0 means everyone; 127.0.0.1 means this machine only.",
+        "Compare the port with the target group's health check port.",
+        "Call the health path on the private address, then from another machine.",
+        "In a container, run it inside the container."
+      ],
       s: "man-ss rfc-1122 rfc-9293 alb-load-balancer-troubleshooting"
     },
     {
@@ -498,6 +685,13 @@
       imp: "less",
       title: "ping",
       what: "ping sends a small message and waits for the echo. It tells you that a machine can be reached and how long the way takes.",
+      why: "Ping is often taken as proof that something is down. Using ping to test a web port is a classic mistake in support answers, so know what it can and cannot show.",
+      deep: [
+        "ping sends an ICMP echo request, type 8, and the target answers with an echo reply, type 0. ICMP is the protocol for delivery messages, and it has no ports. [[rfc-792]]",
+        "For each reply it prints the round-trip time and the TTL of the reply. At the end it shows the packet loss and the minimum, average and maximum round-trip time. [[man-ping]]",
+        "`-c 4` stops after four requests. By default it sends 56 bytes of data, which makes 64 bytes with the 8-byte ICMP header. [[man-ping]]",
+        "`-M do` forbids splitting the packet on the way. With `-s 1472`, the 8-byte ICMP header and the 20-byte IP header make exactly 1500 bytes, so a failure shows that the path cannot carry 1500-byte packets. [[man-ping rfc-791]]"
+      ],
       breaks: [
         "No answer does not mean \"down\". Many firewalls block ping. A security group blocks it unless a rule allows it.",
         "An answer does not mean that the app works. Ping has no port.",
@@ -511,6 +705,13 @@
       q: "Ping fails, but the website opens. Is something broken?",
       a: "Probably not. Ping uses ICMP, and the website uses TCP on port 443. A firewall can allow one and block the other. In AWS this is normal, because a security group allows only what I write into it, and most people never add ping. So I do not use ping to decide if a service is up. I use it for two other things. It shows the delay between two places. And with a fixed packet size, it helps me to find an MTU problem. If a customer worries about it, I explain it in one sentence: the door for visitors is open, and the doorbell is switched off. At Volvo Cars I supported platform users with VPN and network problems. For them I would test the thing that they need, not the ping.",
       basis: "work",
+      short: "Probably not. Ping uses ICMP, and the website uses TCP on port 443. A firewall can allow one and block the other, and in AWS a security group blocks ping unless a rule allows it. So I don't use ping to decide whether a service is up. I use it for the delay between two places, and with a fixed packet size to find an MTU problem. I test what the user actually needs.",
+      points: [
+        "Ping uses ICMP, which has no port; a website uses TCP.",
+        "Security groups block ICMP unless a rule allows it.",
+        "No reply does not mean down; a reply does not mean the app works.",
+        "Use it for delay, packet loss and packet size tests."
+      ],
       s: "man-ping ec2-troubleshootinginstancesconnecting ec2-security-group-rules-reference vpc-nat-gateway-troubleshooting pl-create-interface-endpoint rds-chap-troubleshooting"
     },
     {
@@ -520,6 +721,7 @@
       title: "traceroute and mtr",
       terms: ["traceroute", "mtr", "icmp", "ttl", "ping"],
       what: "traceroute lists the routers on the way to a target, one line for each. The tool mtr does the same again and again, and it shows the loss and the delay for each line.",
+      why: "Customers send mtr and traceroute reports that look alarming. Reading them correctly prevents a false alarm about the AWS network, and AWS postings name routing among the basics.",
       more: [
         "How it works: every packet carries a small number, the TTL, and each router lowers it by one. (This is not the TTL of DNS.) traceroute first sends packets with the number 1. The first router throws them away and reports back. Then it sends the number 2, and so on. So each line is one step of the way. An address in the line means that this step reported back."
       ],
@@ -541,6 +743,14 @@
       q: "A customer sends you an mtr report with 60 percent loss at line 4 and no loss at the last line. What do you say?",
       a: "I say that the path is fine. If line 4 really lost 60 percent of the packets, every line after it would show loss as well. The last line shows none, so the packets get through. The router at line 4 answers only some of these test messages, because it has more important work. This is called rate limiting. I would explain it kindly, because the report looks alarming. Then I go back to what the customer sees: which app, which time, which users. If the loss started at one line and stayed until the end, it would be different. Then I would ask who owns that line, the customer's provider or AWS, and I would ask for the same test in the other direction. The way back can be different. I have not read such reports at work yet. The rule that I keep is: the last line decides.",
       basis: "bridge",
+      short: "The path is fine. If line 4 really lost 60 percent, every line after it would show loss too, and the last line shows none. The router at line 4 answers only some test messages: rate limiting. I explain that kindly and go back to what the customer sees. Loss that starts at one line and stays to the end would be different: then I find who owns that line.",
+      points: [
+        "Read the last line first; it decides.",
+        "Loss in a middle line only is rate limiting, not real loss.",
+        "Real loss starts at one line and stays until the end.",
+        "Stars mean a router did not answer; later lines may still work.",
+        "Ask for the test in the other direction; the way back can differ."
+      ],
       s: "man-traceroute man-mtr rfc-791 rfc-792 vpc-path-mtu-discovery"
     },
     {
@@ -549,6 +759,7 @@
       imp: "less",
       title: "iperf3",
       what: "iperf3 measures how much data a path can carry between two machines that you control. One machine runs as the server, and the other one sends test data and shows the speed.",
+      why: "AWS postings name iperf more often than candidates do, and \"the network between our instances is slow\" is a claim that needs a measurement before anyone changes anything.",
       more: ["ping shows the delay, and iperf3 shows the bandwidth. A file copy is not a clean test, because the disk can be the slow part."],
       breaks: [
         "It times out: the security group does not allow port 5201, which iperf3 uses.",
@@ -559,9 +770,22 @@
         "On the first machine: `iperf3 -s`",
         "On the second machine: `iperf3 -c 10.0.1.25 -P 10 -t 30`. This is ten connections for 30 seconds. Add `-R` to test the other direction."
       ],
+      next: [
+        { q: "How do you see whether the instance hit its own network limit?", a: "Read the counters of the network driver with `ethtool -S eth0`. `bw_in_allowance_exceeded`, `bw_out_allowance_exceeded` and `pps_allowance_exceeded` count packets that were queued or dropped because the instance went over its bandwidth or its packets per second. [[ec2-monitoring-network-performance-ena]]" },
+        { q: "How can one connection go faster than 5 gigabits per second?", a: "Put both instances in the same cluster placement group, which allows up to 10 gigabits per second for one flow. ENA Express between supported instances in the same zone allows up to 25. [[ec2-ec2-instance-network-bandwidth]]" },
+        { q: "The speed was fine for 20 minutes, then it dropped. Why?", a: "Smaller instances, listed as \"up to\" a bandwidth, have a baseline and can burst above it with network credits, typically for 5 to 60 minutes. When the credits run out, they fall back to the baseline. [[ec2-ec2-instance-network-bandwidth]]" }
+      ],
       q: "A customer says: \"The network between our two instances is slow.\" How do you find out if this is true?",
       a: "Slow can mean two things: a long delay, or too little data per second. So I measure both. ping shows the delay and the lost packets. iperf3 shows how much data gets through, without any disk or app in between. I run it with one connection first, and then with ten. If ten together are much faster, the path has room, and something holds back the single connection. In AWS, one connection normally gets at most 5 gigabits per second. If it stays far below that, I look for lost packets and a long delay. Both slow down each connection on its own. If ten are slow too, I compare the result with the limit of the instance type. Many smaller types are fast only for a while. After that they fall back to their base speed. If ping and iperf3 both look good, the path is probably not the cause. Then I look at the app: how many round trips it needs, the name lookups, the disk and the database. I ask the customer before I start, because this test fills the line. I have not used iperf3 at work yet, but I know what it shows and what it does not show.",
       basis: "bridge",
+      short: "Slow can mean a long delay or too little data per second, so I measure both: ping for delay and loss, iperf3 for throughput with no disk or app in between. I run one connection, then ten. If ten are much faster, the path has room; in AWS one connection normally gets at most 5 gigabits per second. If ten are slow too, I compare with the instance type's limit and its burst credits.",
+      points: [
+        "Measure delay with ping and throughput with iperf3.",
+        "Run one connection, then ten in parallel.",
+        "One connection normally gets at most 5 gigabits per second in AWS.",
+        "Smaller instances burst for a while, then fall back to their base speed.",
+        "Ask first: the test fills the line, and port 5201 must be open."
+      ],
       s: "man-iperf ec2-ec2-instance-network-bandwidth ec2-monitoring-network-performance-ena rfc-3819 rfc-7323 man-ping"
     },
     {
@@ -570,6 +794,7 @@
       imp: "less",
       title: "tcpdump",
       what: "tcpdump shows the packets that really arrive at and leave a machine. It is the last word when two people disagree about whether the traffic gets there.",
+      why: "When the customer says that the packet never arrives and the network team says that it does, a capture on the server settles it with one fact.",
       ex: {
         label: "Example",
         code: "$ sudo tcpdump -ni eth0 port 443\nIP 198.51.100.7.51000 > 10.0.1.25.443: Flags [S]   client knocks (SYN)\nIP 10.0.1.25.443 > 198.51.100.7.51000: Flags [S.]  server answers (SYN-ACK)\nIP 198.51.100.7.51000 > 10.0.1.25.443: Flags [.]   client confirms (ACK)"
@@ -584,9 +809,22 @@
         "`-n` shows numbers instead of names. `-c 20` stops after 20 packets. `-w file` saves them, and the program Wireshark can open that file.",
         "In a VPC you can also copy the packets of a network interface to another machine. This is called **Traffic Mirroring**."
       ],
+      next: [
+        { q: "How do you capture only the traffic of one client?", a: "Add a filter: `sudo tcpdump -ni eth0 host 198.51.100.7 and port 443`. `host` matches that address as sender or receiver, and `and` combines it with the port. [[man-pcapfilter man-tcpdump]]" },
+        { q: "How do you give the capture to someone else to read?", a: "Save it with `-w capture.pcap`, and keep it small with `-c` or a filter. Wireshark opens the file. Check it for private data before you share it. [[man-tcpdump]]" },
+        { q: "You cannot log in to the server to run tcpdump. What else is there in a VPC?", a: "Traffic Mirroring copies the packets of a network interface to another machine, where you capture them. Flow logs show the accept and reject decisions, but not the packets. [[vpc-mirroring-what-is-traffic-mirroring vpc-flow-logs-basics]]" }
+      ],
       q: "The client gets a timeout. On the server, tcpdump shows the SYN arriving and nothing going out. What does this tell you?",
       a: "It tells me that the whole way from the client to the server is fine. The route, the network ACL and the security group let the packet in. So the problem is inside the machine. The server is silent. If nothing listened on the port, the machine would normally send a reset, and the client would see \"refused\". Silence points to a firewall inside the operating system that drops the packet. Or the machine sends its answer somewhere else, because of a wrong route. So I check the local firewall rules and the routes on the machine. I would not change anything in the VPC now, because the way in is proven. The way back is not tested yet, because no answer has left the machine. I have not used tcpdump at work yet. I know how to read the handshake, and that answers the most important question: did it arrive, and was there an answer?",
       basis: "bridge",
+      short: "The whole way from the client to the server works: the route, the network ACL and the security group let the SYN in. So the problem is inside the machine. If nothing listened, the server would normally send a reset, and the client would see refused. Silence points to a firewall in the operating system that drops it, or a wrong route that sends the reply elsewhere. I check those, not the VPC.",
+      points: [
+        "The SYN arrives: the way in through the VPC is proven.",
+        "No reply and no reset: a firewall on the machine likely drops it.",
+        "If nothing listened, a reset would come back: refused.",
+        "Check the local firewall rules and routes on the machine.",
+        "Capture as little as you need; packets can hold private data."
+      ],
       s: "man-tcpdump rfc-9293 vpc-infrastructure-security vpc-mirroring-what-is-traffic-mirroring"
     },
     {
@@ -595,6 +833,13 @@
       imp: "less",
       title: "openssl s_client",
       what: "This command opens an encrypted connection and prints the certificate that the server sends. It shows you what the users get, not what you think is installed.",
+      why: "Certificates are among the network topics that interview reports name, and \"it works in the browser but not in our program\" is a classic case. openssl shows what the server really sends.",
+      deep: [
+        "The client opens a TLS connection and names the site it wants in its first message, in a field called server name indication (SNI). [[rfc-6066 man-openssl]]",
+        "The server picks the certificate for that name and sends it together with the intermediate certificates. Together they are the chain. [[rfc-8446 rfc-6066]]",
+        "The client follows the chain up to a root certificate that it already trusts, and it checks the dates and that the name matches the site. [[rfc-8446 man-opensslerr]]",
+        "If a link is missing or the root is unknown, the check fails, for example with \"unable to get local issuer certificate\". [[man-opensslerr]]"
+      ],
       breaks: [
         "If you connect to an IP address, or use an old version, add `-servername`. Otherwise you may get the default certificate and not the one for your name.",
         "You test the CDN or the load balancer in front, not the server behind it."
@@ -604,9 +849,22 @@
         "To read the names and the end date, add `</dev/null | openssl x509 -noout -text` to that command. Look for \"Subject Alternative Name\" and \"Not After\".",
         "\"unable to get local issuer certificate\": the chain is not complete, or the authority is not known."
       ],
+      next: [
+        { q: "How do you see every certificate that the server sends?", a: "Add `-showcerts`. It prints the list of certificates as the server sent it, so you can count them and see whether the intermediate one is there. [[man-openssl]]" },
+        { q: "How do you read only the end date of the certificate?", a: "Send the output into `openssl x509 -noout -enddate`, which prints the notAfter date. `-checkend 2592000` instead ends with an error if the certificate expires within the next 30 days. [[man-opensslx509]]" },
+        { q: "How do you test whether the server accepts TLS 1.2?", a: "Add `-tls1_2`, which allows only that version. If the handshake fails, the server does not accept it. [[man-openssl]]" }
+      ],
       q: "One customer's program rejects your certificate, but all browsers accept it. How do you find the reason?",
       a: "I look at what the server really sends, with openssl. My first idea is the chain. A certificate is signed by a middle authority, and that one is signed by a root that devices trust. The server should send its own certificate and the middle one. If the middle one is missing, some clients can fill the gap by themselves, and a simple program cannot. So I count the certificates in the output and read the check result at the end. If the chain is not complete, I install the full one. If the chain is fine, I check two more things. Does the program send the host name? An old one may not, and then it gets the default certificate. And does it trust this authority at all? The site I work on at Proptimal has Cloudflare in front. So there I would test two certificates, the one on the CDN and the one on the app.",
       basis: "work",
+      short: "I look at what the server really sends, with openssl s_client. My first suspect is the chain: the server should send its own certificate and the intermediate one. Browsers can fill a missing intermediate, and a simple program can't. So I count the certificates and read the check result. If the chain is fine, I check whether the program sends the host name, called SNI, and whether it trusts that authority.",
+      points: [
+        "Check what the server sends, not what you think is installed.",
+        "A missing intermediate certificate breaks simple clients first.",
+        "`Verify return code: 0 (ok)` checks the chain and dates, not the name.",
+        "A client that sends no host name may get the default certificate.",
+        "Test the CDN and the server behind it separately."
+      ],
       s: "man-openssl man-opensslerr rfc-8446 alb-https-listener-certificates"
     },
     {
@@ -615,14 +873,32 @@
       imp: "skip",
       title: "nslookup",
       what: "nslookup also asks a DNS server, with shorter output than dig. Its main advantage is that Windows has it already.",
+      why: "Windows has nslookup and not dig, so it is the DNS tool that you can ask any Windows user to run during a call.",
+      deep: [
+        "nslookup sends the question to the DNS server that the machine uses, or to the server that you name after the domain. [[x_nslookup]]",
+        "That server answers from its saved copy, or asks the other DNS servers for you. Either way it is not the official server for the name, so nslookup prints \"Non-authoritative answer\". [[rfc-1034]]",
+        "Only the domain's own name servers give an authoritative answer. You ask one of them directly by naming it as the server. [[rfc-1034 x_nslookup]]",
+        "If the lookup fails, the message says why: \"Nonexistent domain\" means that the name does not exist, \"timed out\" means that the server did not answer, and \"Server failure\" means that it could not give a valid answer. [[x_nslookup]]"
+      ],
       breaks: [
         "\"Non-authoritative answer\" is not an error. It only means that the server that answered is not the official one for this name.",
         "It shows less detail than dig, for example no TTL by default."
       ],
       checks: ["`nslookup www.example.com` asks your normal server. `nslookup www.example.com 8.8.8.8` asks another one."],
+      next: [
+        { q: "How do you ask for another record type, such as MX?", a: "`nslookup -type=MX example.com`. In interactive mode, type `set type=MX` first. [[x_nslookup]]" },
+        { q: "What does PowerShell offer instead?", a: "`Resolve-DnsName`. `-Server` picks the DNS server, `-Type` the record type, and `-NoHostsFile` skips the hosts file, which helps when an entry there may hide the real answer. [[man-resolvedns]]" }
+      ],
       q: "A customer on Windows has no dig. How do you test DNS with them?",
       a: "I use nslookup, because every Windows machine has it. I ask the customer to run it twice. Once with only the name, so we see what their normal DNS server says. And once with a public DNS server at the end, so we can compare. If the two answers differ, I first ask if the site uses a CDN, a load balancer or routing by location. Then different addresses are normal. If not, their server has an old copy, or it gives a private answer on purpose. If their server does not answer at all, the problem is between them and that server. I tell them not to worry about the words \"non-authoritative answer\". They look like an error, but they only say that this server is not the official one for the name. At Volvo Cars I supported more than 1,000 platform users. For a user on a laptop, one short command that always works is worth more than the perfect tool.",
       basis: "work",
+      short: "I use nslookup, because every Windows machine has it. I ask the customer to run it twice: with only the name, to see what their normal DNS server says, and with a public server at the end, to compare. Different answers can be normal with a CDN or routing by location. Otherwise their server has an old copy or a private answer. And \"Non-authoritative answer\" is not an error.",
+      points: [
+        "Every Windows machine has nslookup.",
+        "Run it once with the normal server, once with a public one.",
+        "Different answers can be normal behind a CDN.",
+        "\"Non-authoritative answer\" is not an error."
+      ],
       s: "man-dig rfc-1035 r53-routing-policy-edns0 elb-how-elastic-load-balancing-works"
     },
     {
@@ -632,6 +908,14 @@
       title: "\"My website is down\"",
       terms: ["curl", "name-resolution-error", "connection-timed-out", "connection-refused", "http-502", "http-504"],
       what: "This is the classic first question in support. It shows if you work in a fixed order and talk to the customer while you do it.",
+      why: "It is the classic first case in support and in interviews, and it shows whether you work in a fixed order and keep the customer informed while you do.",
+      deep: [
+        "Ask three questions: is it down for everyone or for some users, what exactly do they see, and what changed today?",
+        "Test the name: does it resolve to the right address? If not, the problem is DNS.",
+        "Test the port: does 443 connect? A timeout points to the route, the security group or the network ACL; refused means that nothing listens.",
+        "Read the answer: a 502 or 504 means that the load balancer works and its targets do not; a 500 means the app, so read its log, then check the database.",
+        "While you work, tell the customer what you know and when you will write again."
+      ],
       breaks: [
         "You start with a guess and not with questions.",
         "You jump between the network and the app, and nobody can follow you.",
@@ -646,6 +930,14 @@
       q: "A customer writes: \"My website is down.\" What do you do?",
       a: "First I ask three things. Is it down for everyone or for some users? What exactly do they see? And what changed today? Then I follow the path from the outside to the inside. Does the name resolve? Does port 443 connect? What does the server answer? One command, curl with the v option, shows me all three. If it times out, I look at the route, the security group and the network ACL. If it is refused, nothing listens on the port. If I get a 502 or a 504, the network to the load balancer is fine, and I go to the targets. If I get a 500, I read the app's log, and then I check the database. I go in this order because each step proves the one before it. While I work, I tell the customer what I know and when they will hear from me again. The site I work on at Proptimal is behind Cloudflare. So I also ask early which layer sent this error: the CDN in front or the app behind it?",
       basis: "work",
+      short: "First I ask three things: down for everyone or some users, what exactly they see, and what changed today. Then I follow the path from outside in, with one `curl -v`: does the name resolve, does port 443 connect, what does the server answer? Timeout: route, security group, network ACL. Refused: nothing listens. 502 or 504: the targets. 500: the app's log. And I say when they'll hear from me.",
+      points: [
+        "Ask who is affected, what they see, and what changed.",
+        "Follow the path from outside in: name, port, certificate, answer.",
+        "Timeout, refused and 5xx codes each point to a different layer.",
+        "Each step proves the one before it.",
+        "Tell the customer what you know and when you will write again."
+      ],
       s: "alb-load-balancer-troubleshooting ec2-troubleshootinginstancesconnecting man-curl"
     },
     {
@@ -655,6 +947,13 @@
       title: "Explaining a problem to a customer",
       terms: ["ttl", "recursive-resolver", "dns-record"],
       what: "In support you explain as much as you repair. A good explanation has no special words, one clear step for the customer, and a time for the next message.",
+      why: "Much of support work is writing and explaining for developers, managers and other teams, and an AWS interviewer asks candidates to explain a topic to someone who does not know it. [[man-awsinterviewer]]",
+      deep: [
+        "Start with the answer to the customer's real question, such as \"nothing is broken\".",
+        "Give the reason as one picture from daily life, such as an address book that many people have copied.",
+        "Say what it means for them, and give one clear step, such as keeping the old site running until tomorrow.",
+        "End with a time when they will hear from you, and keep it."
+      ],
       breaks: [
         "You explain the technology and not what it means for the customer.",
         "You use a word that the customer does not know, such as TTL.",
@@ -672,6 +971,14 @@
       q: "A customer who is not technical asks: \"We moved our website yesterday. Half of my customers still see the old page. Is it broken?\" What do you say?",
       a: "I would say: I checked your settings, and nothing is broken. It needs a little more time. Think of an address book. Yesterday your website moved, and we wrote the new address into the official book. But many people keep a copy of the old page, and they use it until it runs out. With your old settings, this takes up to one day. Please do one thing: keep the old website running until tomorrow evening. Then nobody sees an error, only the old version. I will check it tomorrow and write to you at ten in the morning. That is what I would tell the customer. I follow four rules. First the answer, then the reason. A picture from daily life, and no special words. One clear thing to do. And at the end, the time when they will hear from me again. For a technical customer I say the same in their language: the TTL of the old record was 86,400 seconds, so resolvers may keep it for a day. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. With so many people, plain words save time on both sides.",
       basis: "work",
+      short: "I'd say: I checked your settings, and nothing is broken. It needs a little more time. Many computers keep a copy of the old address until it runs out, up to one day with your old settings. Please keep the old site running until tomorrow evening, so nobody sees an error. I'll check tomorrow and write to you at ten. First the answer, then the reason, one action, and a time.",
+      points: [
+        "The answer first, then the reason.",
+        "A picture from daily life, and no special words.",
+        "One clear thing for the customer to do.",
+        "End with when they will hear from you.",
+        "For a technical customer, name the TTL and the numbers."
+      ],
       s: "r53-troubleshooting-new-dns-settings-not-in-effect"
     },
     {
@@ -681,6 +988,7 @@
       title: "\"It always fails after the same time\"",
       terms: ["alb-idle-timeout", "http-504", "api-gateway", "nat-gateway", "tcp-keepalive", "resolv-conf"],
       what: "Many failures come after the same number of seconds, again and again. That number is a limit that somebody has set, and a few of these numbers name the cause.",
+      why: "Many failures come after the same number of seconds, and that number names the first suspect, such as a load balancer's time limit or API Gateway's 29 seconds.",
       table: {
         head: ["Number", "What it points to"],
         rows: [
@@ -708,6 +1016,14 @@
       q: "A customer says: \"The request always fails after the same time.\" Why does the exact number of seconds help you?",
       a: "Because a failure at the same second again and again is almost never a coincidence. It is a time limit that somebody has set. So I ask for the exact number, and I measure it myself with curl. Then I compare. About 60 seconds and a 504: the Application Load Balancer waited for the app. About 10 seconds and a 504: it could not even connect to the app. 29 seconds: that is API Gateway. 350 quiet seconds: a NAT gateway or a Network Load Balancer dropped a connection without traffic. 5 extra seconds at the start of a call: the first DNS server does not answer, and the machine asks the next one. The number only gives me the first suspect. I still prove it. I look for the same time in the log of that service. Then I decide which side is wrong. Often the limit is fine, and the app is too slow. To raise the limit would only hide the problem. I learned these numbers from the documentation. The habit behind them works everywhere: ask for the exact time before you guess.",
       basis: "know",
+      short: "A failure at the same second again and again is a time limit that someone set. So I measure the exact number with curl. About 60 seconds and a 504: the Application Load Balancer waited for the app. About 10 and a 504: it could not connect. 29: API Gateway. 350 quiet seconds: a NAT gateway dropped the idle connection. 5 extra: the first DNS server did not answer. Then I prove it.",
+      points: [
+        "The same number every time means a limit that someone set.",
+        "60 seconds and a 504: the load balancer stopped waiting for the app.",
+        "350 quiet seconds: a NAT gateway or Network Load Balancer dropped the connection.",
+        "5 extra seconds: the first DNS server does not answer.",
+        "A higher limit can hide a slow app; decide which side is wrong."
+      ],
       s: "alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes apigw-api-gateway-execution-service-limits-table vpc-nat-gateway-troubleshooting nlb-update-idle-timeout ec2-security-group-connection-tracking man-resolvconf apigw-supported-gateway-response-types man-ipsysctl lam-configuration-timeout vpc-nat-gateway-basics vpc-amazondns-concepts vpc-amazon-vpc-limits ec2-network-mtu tgw-transit-gateway-quotas vpn-vpn-limits vpc-subnet-sizing"
     },
     {
@@ -717,6 +1033,14 @@
       title: "The interviewer plays the customer",
       terms: ["support-case", "connection-timed-out", "http-status-code", "root-cause", "mitigation"],
       what: "In some interviews you do not answer a question, you work a case: the interviewer plays a customer and gives you a fact only when you ask for it. It shows how you ask, how you sort the facts, and how you talk to a person who has a problem.",
+      why: "In support interviews outside AWS, for example at Microsoft and Nutanix, candidates report that the interviewer plays the customer. It tests how you ask, how you sort facts and how you talk to a person with a problem.",
+      deep: [
+        "Turn the complaint into one thing that you can test: what exactly fails, since when, and for whom.",
+        "Ask one question at a time, and ask for the fact that the interviewer holds back, such as the exact error.",
+        "After each answer, say out loud what it rules in or out, and name the next check.",
+        "If a new fact does not fit, drop the idea and say so.",
+        "Close by repeating the test that failed, then give the cause, the next step and when they will hear from you."
+      ],
       breaks: [
         "You name a solution before you know the error.",
         "You ask five questions at once.",
@@ -734,6 +1058,14 @@
       q: "The interviewer says: \"I am your customer. My app has not worked since this morning. Go.\" How do you start?",
       a: "I play it like a real case. First one sentence to the customer: I see that your app is down, and I stay on this with you. Then I turn the complaint into one thing that I can test. I ask one question at a time. What exactly do you do, and what do you see, word for word? Since when, and what changed before that? Is it everybody or only some users? Does anything still work? Often the interviewer holds something back, for example the error code. So I ask for it. If there is no log, I ask for the exact time, a picture of the screen, or the output of one command. After each answer I say what it tells me: \"A timeout. So nobody answers, and I look at the path first.\" Then I name the next check. If a new fact does not fit, I change my idea and say so. At the end I repeat the exact test that failed before. I tell the customer what the cause was, what to do now, and when they hear from me again. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. With so many users, the first questions decide how fast you are.",
       basis: "work",
+      short: "I play it like a real case. One sentence first: I see your app is down, and I'll stay on this with you. Then one question at a time: what exactly do you see, since when, what changed, who is affected? I ask for what is held back, like the error code. After each answer I say what it tells me and my next check. At the end I retest and set a time.",
+      points: [
+        "Open with one calm sentence to the customer.",
+        "Ask one question at a time.",
+        "Ask for the hidden fact, such as the error code.",
+        "Say what each answer tells you, and your next check.",
+        "End by repeating the failed test and setting a time."
+      ],
       s: "ec2-troubleshootinginstancesconnecting"
     },
     {
@@ -743,6 +1075,13 @@
       title: "You reach the end of what you know",
       terms: ["certificate", "certificate-authority", "digital-signature", "connection-timed-out"],
       what: "Interviewers at AWS often start with an easy question and go deeper until you no longer know, as a support candidate with an offer reported in 2024. This is normal, and an honest \"I do not know\" is much better than a wrong answer that sounds sure. [[man-cse2024 man-awsinterviewer]]",
+      why: "In reports about AWS support interviews, interviewers keep going deeper until the candidate no longer knows. How you handle that moment counts as much as what you know. [[man-cse2024 man-awsinterviewer]]",
+      deep: [
+        "Say plainly that you do not know this part, without a long excuse.",
+        "Step back to the closest thing that you do know, and say it.",
+        "Say how you would find out: the documentation, or a small test of your own.",
+        "If you can reason it out, say it as a guess and give your reason."
+      ],
       breaks: [
         "You make something up. The next question shows it.",
         "You excuse yourself for a minute, or you say after every answer that you would look it up.",
@@ -759,6 +1098,14 @@
       q: "The interviewer goes deeper and deeper: \"And how exactly does that work?\" At some point you do not know. What do you say?",
       a: "I say it in one short sentence: this part I do not know. No long excuse. Then I say what I do know, as close to the question as I can. For example: I know that the browser checks who signed the certificate. How the signature is calculated, I do not know. Then I say how I would find out. I would read the AWS documentation for it, or build a small test. If I can work it out, I say clearly that it is a guess: I have not seen this, but I would expect a timeout, because nobody answers. So you always know what I know and what I only think. What I do not do is make up an answer that sounds sure. A customer would act on it and lose hours. With a customer it is the same. I say: I do not know this yet. I will find out, and you hear from me by three o'clock.",
       basis: "bridge",
+      short: "I say it in one short sentence: this part I don't know. Then I say what I do know, as close to the question as I can, and how I'd find out: the AWS documentation or a small test. If I can reason it out, I say clearly that it's a guess. What I won't do is make up an answer that sounds sure, because a customer would act on it and lose hours.",
+      points: [
+        "Say \"I don't know this part\" in one sentence.",
+        "Then say what you do know, close to the question.",
+        "Say how you would find out.",
+        "Mark a guess clearly as a guess.",
+        "Never make up an answer that sounds sure."
+      ],
       s: "man-awsinterviewer man-loop"
     },
     {
@@ -768,6 +1115,14 @@
       title: "\"Tell me everything you know about load balancers\"",
       terms: ["load-balancer", "alb-listener", "target-group", "health-check", "alb", "network-load-balancer"],
       what: "Some interviewers ask a very wide question and listen to where you go. A fixed order keeps your answer short and complete: what it is, how it works, how it breaks, how you check it.",
+      why: "An AWS interviewer wrote that almost nobody asks what a very wide question is after. A fixed order keeps the answer short and complete. [[man-awsinterviewer]]",
+      deep: [
+        "Ask one question first: a short overview, or one part in depth?",
+        "What it is: one sentence, such as \"a load balancer spreads requests over several servers\".",
+        "How it works: the main parts, such as the listener, the target group and the health check.",
+        "How it breaks: two or three typical failures, each with its symptom.",
+        "How you check it: the first places you look. Then offer a part to go deeper."
+      ],
       breaks: [
         "You tell everything you know, without an order, for five minutes.",
         "You stay with the definition and never say how it breaks.",
@@ -781,6 +1136,13 @@
       q: "The interviewer says: \"Tell me everything you know about load balancers.\" How do you answer such an open question?",
       a: "First I ask what they are looking for: a short overview, or one part in depth? If it stays open, I answer in four steps: what it is, how it works, how it breaks, how I check it. A load balancer spreads the requests of all users over several servers. If one server fails, the site stays up. It listens on a port, for example 443, and it has a group of targets. A health check tests each one, and normally only healthy targets get requests. An Application Load Balancer reads the web request, so it can choose by host name or path. A Network Load Balancer looks only at addresses and ports, and it can have fixed addresses. It breaks in a few typical ways. The health check asks for the wrong path, so good servers look sick. A firewall blocks the way from the load balancer to the servers. Or the app is too slow, and the user gets a 504. To check it, I look at the health of the targets first, then at the code: 502, 503 or 504, then at the log of the app. Then I stop and ask where I should go deeper. The same four steps work for DNS, for TLS and for a VPC.",
       basis: "know",
+      short: "First I ask what they want: an overview, or one part in depth. If it stays open, I use four steps: what it is, how it works, how it breaks, how I check it. A load balancer spreads requests over several servers, health checks each target, and sends only to healthy ones. It breaks with a wrong health check path, a blocked security group, or a slow app: 504. Then I offer to go deeper.",
+      points: [
+        "Ask what they want before you start.",
+        "Four steps: what it is, how it works, how it breaks, how to check.",
+        "Name real failures, not only the definition.",
+        "Stop and offer a part to go deeper."
+      ],
       s: "man-awsinterviewer alb-introduction alb-target-group-health-checks alb-load-balancer-troubleshooting nlb-introduction"
     },
     {
@@ -790,6 +1152,7 @@
       title: "They test your own examples",
       terms: ["security-group", "network-acl", "cidr", "port", "firewall"],
       what: "Follow-up questions often go into your own stories. A candidate who was hired in 2025 was asked for the exact command and for the name of a setting from their own example. [[man-cse2025]]",
+      why: "Follow-up questions often go into your own examples: a candidate who was hired in 2025 was asked for the exact command and the name of a setting from their own story. [[man-cse2025]]",
       table: {
         head: ["Write down for each story", "Why"],
         rows: [
@@ -814,6 +1177,14 @@
       q: "You said in your example that you changed a network rule. Which rule was it exactly, and how did you know that it was the right one?",
       a: "I answer in the same order every time, so that I do not lose the details. First the symptom: who saw what, and the exact error message. Then the rule: its name, the direction, the port and the address range, before the change and after it. Then the proof. I say which test failed before and worked afterwards, and that I ran the same test both times. Then what I checked in addition: that everything that has to stay blocked is still blocked. If I no longer know one detail, I say so. For example: I do not remember the exact range, but it was the network of the VPN users. I do not guess, because the next question would show it. At the end I say what I learned. Before an interview I write these details down for each of my stories, because after a year nobody remembers a port number. My own examples come from VPN, sign-in and network problems of more than 1,000 platform users at Volvo Cars, and from a site behind Cloudflare that I work on at Proptimal.",
       basis: "frame",
+      short: "I answer in a fixed order. The symptom: who saw what, and the exact error. The rule: its name, direction, port and address range, before and after. The proof: which test failed before and worked after, run the same way both times, and that everything that must stay blocked still is. If I have forgotten a detail, I say so, and I don't guess.",
+      points: [
+        "The symptom first, with the exact error message.",
+        "Name the rule: direction, port, range, before and after.",
+        "Prove it: the same test failed before and worked after.",
+        "Check that what must stay blocked still is.",
+        "Say plainly what you no longer remember."
+      ],
       s: "man-cse2025 man-awsinterviewer man-azureinterviewer man-lpguide"
     }
   ]);

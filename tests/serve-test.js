@@ -74,6 +74,9 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
       ['bad id characters', [entry(14, { id: '<script>' })], null, 400],
       ['bad ok type', [entry(15, { ok: 'yes' })], null, 400],
       ['negative seconds', [entry(16, { secs: -1 })], null, 400],
+      ['bad confidence', [entry(17, { conf: 'maybe' })], null, 400],
+      ['bad rating', [entry(18, { kind: 'say', rate: 'great' })], null, 400],
+      ['bad key points', [entry(19, { kind: 'say', rate: 'got', pts: ['a'] })], null, 400],
       ['too many answers', Array.from({ length: 501 }, (x, i) => entry(100 + i)), null, 400],
       ['body over 256 KB', JSON.stringify([entry(20, { id: 'x' })]) + ' '.repeat(300 * 1024), null, 413],
       ['cross-site origin', [entry(21)], { 'Content-Type': 'application/json', Origin: 'http://evil.example' }, 403]
@@ -92,6 +95,16 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
     // The same origin, as a page served by serve.js sends it, is accepted.
     r = await req(port, 'POST', '/api/answers', [entry(40)], { 'Content-Type': 'application/json', Origin: 'http://127.0.0.1:' + port });
     check('POST with the same origin is 201', r.status === 201, r.status + ' ' + r.body);
+    // How sure an answer was, an answer said out loud (its key, rating, seconds and key points), and a term marked in the self-test.
+    r = await req(port, 'POST', '/api/answers', [entry(41, { conf: 'sure' }), entry(42, { kind: 'say', id: 'network#t-dns', ok: undefined, chosen: undefined, rate: 'partly', secs: 64, of: 5, pts: [0, 2] }),
+      entry(43, { kind: 'term', id: 'dns', ok: undefined, chosen: undefined, rate: 'missed' })]);
+    check('POST confidence, a spoken answer and a term is 201', r.status === 201, r.status + ' ' + r.body);
+    r = await req(port, 'GET', '/api/answers');
+    const by = {}; r.body.trim().split('\n').forEach((l) => { const e = JSON.parse(l); by[e.uid] = e; });
+    check('the log keeps how sure an answer was', by[uid(41)] && by[uid(41)].conf === 'sure', JSON.stringify(by[uid(41)]));
+    const sayE = by[uid(42)] || {};
+    check('the log keeps a spoken answer with its rating and key points', sayE.kind === 'say' && sayE.id === 'network#t-dns' && sayE.rate === 'partly' && sayE.secs === 64 && sayE.of === 5 && JSON.stringify(sayE.pts) === '[0,2]', JSON.stringify(sayE));
+    check('the log keeps a term marked not sure', (by[uid(43)] || {}).kind === 'term' && by[uid(43)].rate === 'missed', JSON.stringify(by[uid(43)]));
     // Answers of every role on the site are saved. A role that serve.js does not know would lose them without a word.
     const roles = fs.readdirSync(path.join(__dirname, '..', 'site', 'roles')).map((f) => f.replace(/\.js$/, ''));
     r = await req(port, 'POST', '/api/answers', roles.map((x, i) => entry(50 + i, { role: x })));

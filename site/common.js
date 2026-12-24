@@ -426,14 +426,22 @@
     flush();
     return x;
   }
+  // Kinds that a serve.js started before 2026-12-23 does not know. It refuses a whole batch with one of them, so they go
+  // out in batches of their own and never take quiz answers down with them.
+  var NEWER = { say: true, term: true };
   var flushing = false;
   function flush() {
     if (!served() || flushing) return;
     var box = load().outbox || [];
     if (!box.length) return;
-    var part = box.slice(0, 200);
+    var newer = !!NEWER[box[0].kind], part = box.filter(function (p) { return !!NEWER[p.kind] === newer; }).slice(0, 200), body = JSON.stringify(part);
     flushing = true;
-    fetch('/api/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(part) }).then(function (r) {
+    // keepalive: the request outlives the page, so an answer sent just before a tap on Next page still arrives. Browsers
+    // allow it for up to 64 KB of requests under way.
+    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body };
+    if (body.length < 50000) opts.keepalive = true;
+    fetch('/api/answers', opts).then(function (r) {
+      if (r.text) r.text().catch(function () { /* read to the end, so the request is not cut off */ });
       flushing = false;
       // 400 means the server refused these entries for good, so they leave the outbox too; the local log keeps them.
       if (!r.ok && r.status !== 400) return;

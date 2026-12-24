@@ -17,6 +17,7 @@
     { id: "web-open", group: "web", imp: "more", title: "What happens when you open a website",
       terms: ["dns", "tcp", "tls", "certificate", "http-status-code", "firewall"],
       what: "The browser looks up the name, opens a connection, agrees on encryption, asks for the page and draws it. Each step fails in its own way, so the error tells you which step to look at. [[w_browser]]",
+      why: "Amazon's list of topics for technical interviews calls knowing how a browser works, from DNS lookups and TCP/IP to socket connections, a requirement. [[amz_topics]] In a case, the same steps tell you which layer to check first.",
       table: { head: ["Step", "What it does", "What failure looks like"],
         rows: [
           ["DNS", "Turns the name into an IP address, the number a computer is reached by", "\"Could not resolve host\""],
@@ -40,6 +41,14 @@
       q: "A customer types their address and gets nothing. Walk me through what should happen, and where it can stop.",
       a: "I'd walk the steps in order, because the first one that fails is the one to fix. The browser looks up the name in DNS and gets an address. It opens a TCP connection, then agrees on encryption with TLS and checks the certificate. Then it sends an HTTP request and gets a status code. After that it downloads the scripts and draws the page. If the name doesn't resolve, it's DNS. If it hangs, I think of a firewall or a missing route. A certificate warning is TLS. If I get a status code, the path to the first server works. A 502 or 504 still makes me check the network behind it. \"How far did the request get?\" is the question that sorts these out.",
       basis: "know",
+      short: "I walk the steps in order, because the first failure is the one to fix. DNS turns the name into an address. TCP opens the connection. TLS sets up encryption and checks the certificate. HTTP sends the request and gets a status code. Then the page is drawn. \"Could not resolve\" is DNS, a hang is often a firewall, a certificate warning is TLS. Any status code means the path to the first server works.",
+      points: [
+        "Names the steps in order: DNS, TCP, TLS, HTTP, drawing the page.",
+        "Ties each error to its step, such as a timeout to a firewall.",
+        "Says a status code proves the path to the first server works.",
+        "Notes that a 502 or 504 can still mean a network problem behind it.",
+        "Asks how far the request got before it stopped."
+      ],
       next: [
         { q: "Which part of the address does DNS need?",
           a: "Only the host name. With HTTPS, the path, such as `/orders`, leaves the browser only after the connection is encrypted." },
@@ -51,6 +60,7 @@
     { id: "web-methods", group: "web", imp: "more", title: "HTTP methods and safe retries",
       terms: ["http-request", "idempotent", "idempotency-key", "rest-api"],
       what: "A method is the verb of a request: GET reads, POST creates, PUT replaces, PATCH changes a part and DELETE removes. GET, PUT and DELETE are idempotent, meaning that sending them twice has the same effect as once, and POST and PATCH are not. [[w_methods w_idem]]",
+      why: "The posting for the sister Developer and Mobile Services job names HTTP verbs and troubleshooting API calls. [[z_dms]] In cases, a wrong method gives a 403 or 404, and a blind retry of a POST can charge a customer twice.",
       breaks: [
         "The path accepts GET but not POST. A REST API answers 403 \"Missing Authentication Token\". An HTTP API answers 404. [[a_gwtypes a_routes]]",
         "CloudFront is set to allow only GET and HEAD, so a POST gets 403. [[f_403m]]",
@@ -61,9 +71,24 @@
         "Network panel: look at the method of the failing call, and for an OPTIONS row just before it.",
         "`curl -i -X POST <url> -H \"Content-Type: application/json\" -d '{}'` repeats the call with the method you choose."
       ],
+      deep: [
+        "A request names a method and a path together, such as `POST /orders`. In an API Gateway HTTP API, a route is that pair, so a path set up only for GET refuses a POST, unless an `ANY` or `$default` route catches it. [[a_routes]]",
+        "Safe methods only read: GET, HEAD and OPTIONS. HEAD asks for the same reply as GET, but without the body. [[w_methods]]",
+        "Idempotent methods have the same effect however often you send them: the safe ones, plus PUT and DELETE. POST and PATCH are not idempotent. [[w_methods w_idem]]",
+        "That decides what a client may retry on its own. A repeated GET is harmless. A repeated POST needs a unique key that the server remembers, so the second copy changes nothing. [[b_idem]]",
+        "OPTIONS has a special job in browsers. Before a call to another origin (another scheme, host or port) with a JSON body, a token header, or PUT, PATCH or DELETE, the browser sends an OPTIONS request to ask permission. [[w_cors]]"
+      ],
       q: "A customer's payment request timed out. Is it safe to send it again?",
       a: "Not until I know if the first one went through. A timeout tells me I didn't get an answer. The server may still have done the work. Reading data twice is harmless. A payment is usually a POST, and sending it twice can charge someone twice. So first I'd look up the order and see whether a payment exists. For the long term, I'd have the app create one unique key per payment and send the same key on every retry. The server saves the key with the result. When it sees that key again, it returns the first result and does nothing new.",
       basis: "know",
+      short: "Not until I know whether the first one went through. A timeout only means I got no answer, and the server may have done the work. A payment is usually a POST, which isn't idempotent, so sending it twice can charge twice. First I'd check whether the payment exists. For the long term, the app sends one unique key per payment on every retry, and the server answers a repeat with the first result.",
+      points: [
+        "A timeout means no answer, not that the work failed.",
+        "GET, PUT and DELETE are idempotent. POST and PATCH are not.",
+        "Checks whether the first payment exists before any retry.",
+        "Proposes a unique key per payment, sent again on every retry.",
+        "The server saves the key and returns the first result for a repeat."
+      ],
       next: [
         { q: "What makes a POST safe to repeat?",
           a: "A unique key that the client makes once and sends again with every retry. The server saves it, and answers a repeat with the first result. [[b_idem]]" },
@@ -72,6 +97,7 @@
     { id: "web-headers", group: "web", imp: "more", title: "Headers worth knowing",
       terms: ["content-type", "cache-control", "bearer-token", "cloudfront", "cache-key", "origin-request-policy"],
       what: "Headers are labels on a request or reply that say who's asking, what format the body is in and how long a copy may be kept. When two calls look the same but act differently, the difference is often a header.",
+      why: "The posting for the sister Developer and Mobile Services job names the parts of an HTTP request. [[z_dms]] When a call works one way and fails another, as with and without CloudFront, a dropped or wrong header is often the difference.",
       table: { head: ["Header", "What it does", "How it bites"],
         rows: [
           ["`Content-Type`", "Names the format of the body", "Wrong value: 415, or the server reads an empty body"],
@@ -85,7 +111,12 @@
           ["`X-Forwarded-For`", "Lists the real caller's address behind a proxy", "The app logs CloudFront's address as the user [[f_custom]]"],
           ["`Retry-After`", "Says when to try again", "Ignored by the app, so it keeps hitting the limit [[w_retryafter]]"]
         ] },
-      breaks: [],
+      breaks: [
+        "**Thinking the browser didn't send the token.** It did. CloudFront removed `Authorization` from the GET on the way, so only the API sees it missing. [[f_custom f_401]]",
+        "**Forwarding every header to API Gateway or Lambda.** If the origin request policy forwards all headers, it must leave out `Host` for these origins.",
+        "**Trusting the caller's address in the app's log.** Behind CloudFront, the app sees CloudFront's address. The real caller is listed in `X-Forwarded-For`. [[f_custom]]",
+        "**Sending JSON with the wrong `Content-Type`.** The server answers 415, or reads an empty body. [[mdn_415]]"
+      ],
       checks: [
         "Network panel, Headers tab, or `curl -i` for the reply headers.",
         "Compare the same call with and without CloudFront. A header that's missing at the backend was dropped on the way."
@@ -100,10 +131,19 @@
       ],
       q: "An API works when you call it directly but returns 401 through CloudFront. Why?",
       a: "I'd suspect the `Authorization` header. By default CloudFront removes it from GET requests before it calls the server behind it. So the API gets a request with no token and says 401, even though the browser sent one. If GET fails and POST works, that's a strong sign, because a POST keeps the header. To prove it, I'd make the same call twice, once straight to the API and once through CloudFront, and compare which headers reach the API's log. The fix is to tell CloudFront to pass that header on: in the cache key, or in the policy that says what goes to the server. If that policy forwards everything and the server is API Gateway or Lambda, it must leave out the `Host` header. I'd also check that signed-in replies aren't cached and shared between users.",
-      basis: "know" },
+      basis: "know",
+      short: "I'd suspect the `Authorization` header. By default CloudFront removes it from GET requests before it calls the origin, the server behind it, so the API sees no token and says 401. I'd prove it by comparing the headers that reach the API with and without CloudFront. The fix is to forward that header in the cache key or the origin request policy, and to keep signed-in replies out of the cache.",
+      points: [
+        "Names the `Authorization` header as the likely missing piece.",
+        "Knows CloudFront drops it from GET and HEAD by default.",
+        "Compares the headers that reach the API with and without CloudFront.",
+        "Fixes it in the cache key or the origin request policy.",
+        "Keeps signed-in replies from being cached and shared between users."
+      ] },
     { id: "web-status", group: "web", imp: "more", title: "Status codes: what the number tells you",
       terms: ["http-status-code", "http-502", "http-504", "upstream", "api-gateway", "proxy-integration"],
       what: "The status code is a three-digit answer from whoever handled the request last. The first digit gives the direction: 2 means it worked, 3 means look elsewhere or use your copy, 4 means the request was refused, and 5 means a server failed. [[w_status]] The nine codes that matter most for APIs are in the table under question 3. 502 and 504 come from something in the middle, such as a CDN or API Gateway. [[w_502 w_504]] These are the others that cause confusion:",
+      why: "Status codes are the first clue in most API cases, and the posting for the sister Developer and Mobile Services job names troubleshooting API calls. [[z_dms]] You have to say who made the code before you say what it means.",
       table: { head: ["Code", "What it means", "Why it misleads"],
         rows: [
           [
@@ -121,7 +161,12 @@
           ],
           ["503", "Not available now", "The server is overloaded or down for a short time. Look for `Retry-After` [[w_retryafter]]"]
         ] },
-      breaks: [],
+      breaks: [
+        "**Trusting a 200.** The body can still hold an error. GraphQL lists errors there, and a REST API without proxy integration, the setting that passes the whole request to the function, returns a failed function's output as 200. [[y_trouble a_proxyerr]]",
+        "**Reading a 403 from S3 as a permission problem only.** If the caller may not list the bucket, a missing file also comes back as 403. [[s_get]]",
+        "**Expecting 404 for an unknown route.** A REST API in API Gateway answers 403 \"Missing Authentication Token\" instead. [[a_gwtypes]]",
+        "**Reading `X-Cache: Error from cloudfront` as \"CloudFront failed\".** It only says the answer was an error. Call the server behind it directly to see who made it. [[f_502]]"
+      ],
       checks: [
         "Network panel, Status column. Then read the reply body, because the text is more exact than the number.",
         "`X-Cache: Error from cloudfront` only says that the answer was an error. CloudFront can add it to its own errors and to ones it passed on. Call the server directly to see who made it. [[f_502]]"
@@ -129,6 +174,14 @@
       q: "What's the difference between a 502 and a 504?",
       a: "Both come from something in the middle, like a load balancer, API Gateway or CloudFront. Your request reached it, and it had trouble with the server behind it. A 502 means it got an answer it couldn't use. With API Gateway and Lambda, that's usually a function that crashed or replied in the wrong shape. So I open the function's log. A 504 means no answer came in time. A REST API in API Gateway waits 29 seconds by default. So I look for what's slow, or for a network block. If the work is slow by nature, like building a large report, I'd move it to the background and let the app check for the result.",
       basis: "know",
+      short: "Both come from something in the middle, such as a load balancer, API Gateway or CloudFront, that had trouble with the server behind it. A 502 means it got an answer it couldn't use. With Lambda that's usually a crash or a reply in the wrong shape, so I read the function's log. A 504 means no answer came in time, so I look for the slow step or a network block.",
+      points: [
+        "Both codes come from a layer in the middle, not the app.",
+        "502: a bad or broken answer from the server behind it.",
+        "504: no answer before the timeout.",
+        "Opens the function's log for a 502 from API Gateway and Lambda.",
+        "Moves slow work to the background rather than waiting longer."
+      ],
       next: [
         { q: "You get a 502 from three possible places. How do you tell who made it?",
           a: "Read the reply's headers: `server`, `via`, `x-cache`, `x-amzn-requestid`. Then call each layer directly, starting next to the app." },
@@ -140,6 +193,7 @@
     { id: "web-cookies", group: "web", imp: "more", title: "Cookies and sessions",
       terms: ["cookie", "session-web", "refresh-token", "third-party-cookie", "sticky-session"],
       what: "A cookie is a small piece of text the server asks the browser to keep and send back with each request. A session is the server's memory of who you are, and the cookie usually carries only the session's ID. [[w_cookies]]",
+      why: "Random sign-outs and \"works in Chrome, fails in Safari\" are common web cases. Most trace back to a cookie setting, a browser rule, or a session kept in one server's memory.",
       breaks: [
         "**SameSite.** This setting says whether the cookie travels when the request starts on another site. With `Lax` or `Strict`, a page embedded elsewhere gets no cookie and the user looks signed out. `None` needs `Secure`, which means HTTPS only. [[w_setcookie]]",
         "**One browser only.** Safari blocks third-party cookies, the ones set by another site. As of December 2026, Chrome allows them in a normal window and blocks them in Incognito; in 2025 Google decided to keep it that way. So a sign-in that depends on them can work in Chrome and fail in Safari. [[w_third ps_update]]",
@@ -151,9 +205,24 @@
         "Browser: Application panel, Cookies. Is it there? What are its domain, expiry and SameSite?",
         "Network panel: tick the filter for blocked response cookies. The browser says why it refused one. [[g_net]]"
       ],
+      deep: [
+        "The server's reply carries a `Set-Cookie` header with a name and a value, one header per cookie. [[w_cookies]]",
+        "The browser stores it and sends it back in a `Cookie` header on later requests. Without a `Domain` setting, it goes only to the server that set it, not to its subdomains, and `Path` limits it to addresses under that path. [[w_cookies]]",
+        "A cookie with no `Expires` or `Max-Age` is a session cookie. The browser deletes it when its session ends, but some browsers restore sessions on restart, so it can last much longer. [[w_cookies]]",
+        "`HttpOnly` hides the cookie from the page's JavaScript, and `Secure` sends it only over HTTPS. [[w_cookies]]",
+        "For a session, the cookie usually holds only an ID. The server looks that ID up in its session store, so every server that can get the request must see the same store."
+      ],
       q: "Users say they get signed out at random. Where do you look?",
       a: "Random usually means I haven't found the pattern yet. So I'd ask who, which browser, and how long after signing in. If it's always after the same time, the session or token is expiring and the refresh isn't working. If it's only one browser, I'd look at cookie rules, because Safari blocks third-party cookies and others may not. If it's any user at any moment, I'd ask how many servers are running. When a session lives in one server's memory, the next request can land on a server that's never seen the user. I'd check the cookie in the browser's tools: is it there, is it sent, and when does it expire? The fix for several servers is a shared session store. Sticky sessions, where the load balancer keeps a user on one server, buy time but break when that server goes away.",
       basis: "know",
+      short: "Random usually means I haven't found the pattern. I'd ask who, which browser, and how long after signing in. Always after the same time points to an expiring session or a failed refresh. One browser only points to cookie rules, since Safari blocks third-party cookies, the ones set by another site. Any user at any moment points to sessions kept in one server's memory. I'd check the cookie in the browser tools.",
+      points: [
+        "Looks for the pattern: who, which browser, how long after sign-in.",
+        "Same time every time points to expiry or a failed refresh.",
+        "One browser points to cookie rules such as SameSite or third-party blocking.",
+        "In-memory sessions on several servers point to a shared session store.",
+        "Checks the cookie in the Application panel: present, sent, expiry."
+      ],
       next: [
         { q: "What does `SameSite` do?",
           a: "It controls whether the browser sends the cookie when the request comes from another site. `None` lets it go along from other sites too, and needs `Secure`. Safari and Firefox may still hold it back. [[w_setcookie w_third]]" },
@@ -165,6 +234,7 @@
     { id: "web-jwt", group: "web", imp: "more", title: "Tokens and JWT",
       terms: ["jwt", "claim", "access-token", "refresh-token", "bearer-token", "http-401"],
       what: "A token is a signed pass that the app sends with each call. A JWT (JSON Web Token) is the common format: a header, a set of facts called claims, and a signature that shows nobody changed them. [[j_jwt]]",
+      why: "A 401 after a fixed time is one of the most common sign-in cases. Reading a token's claims on your own machine is often the fastest way to tell an expired, wrong or oversized token apart.",
       ex: { label: "In the browser's Console: read a token's claims", code: "JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))" },
       breaks: [
         "**Expired.** The `exp` claim is in the past. It worked an hour ago, and now it's 401.",
@@ -179,6 +249,14 @@
       q: "A user gets a 401 after an hour in the app. Signing in again fixes it. What's going on?",
       a: "That sounds like the access token expiring, with the app failing to get a new one. Access tokens are short-lived on purpose. The app also holds a refresh token, which it swaps for a new access token without asking the user to sign in. If that swap fails, or the app never tries, the user sees a 401. I'd open the Network panel and wait for the 401. Then I'd decode the token and compare `exp` with the time now. Next I'd look for a refresh call just before. If there isn't one, it's a bug in the app. If there is one and it failed, I'd read its error, because the refresh token may be expired or revoked.",
       basis: "know",
+      short: "That sounds like the access token expiring while the app fails to get a new one. Access tokens are short-lived, and the app holds a refresh token to swap for a new one without asking the user. I'd wait for the 401 in the Network panel, decode the token and compare `exp` with the time now. Then I'd look for a refresh call just before. No call is an app bug.",
+      points: [
+        "Suspects an expired access token and a refresh that didn't happen.",
+        "Explains that the refresh token gets a new access token silently.",
+        "Decodes the token and compares `exp` with the current time.",
+        "Looks for a refresh call before the 401, and reads its error.",
+        "Decodes tokens on their own machine, never on a website."
+      ],
       next: [
         { q: "Can you cancel a JWT before it expires?",
           a: "Not easily, because the API checks the signature and doesn't ask anyone. So keep the lifetime short, and cancel the refresh token." },
@@ -189,6 +267,7 @@
     { id: "web-oauth", group: "web", imp: "more", title: "OAuth 2.0 and OpenID Connect",
       terms: ["oauth-2", "oidc", "access-token", "authorization-code-grant", "callback-url", "scope"],
       what: "OAuth 2.0 lets an app act for a user without seeing their password: the user signs in at a trusted server, which gives the app an access token. OpenID Connect adds an ID token on top, which tells the app who the user is. [[j_oauth j_oidc]]",
+      why: "\"Sign in with Google\" and similar buttons run on OAuth 2.0 and OpenID Connect, and their errors show up in sign-in cases. Explaining them plainly to a customer who isn't technical is part of the job.",
       table: { head: ["Step", "What happens"],
         rows: [
           ["1", "The app sends the browser to the sign-in page."],
@@ -210,6 +289,14 @@
       q: "How would you explain \"Sign in with Google\" to a customer who isn't technical?",
       a: "I'd use a hotel. You show your passport at the front desk, and the desk gives you a key card. The door doesn't need your passport. It only checks the card, and the card only opens your room. Google is the front desk. The app sends you there, you prove who you are to Google, and the app gets a card that works for a limited time. The app never sees your password. That also explains the common problems. If the app's return address isn't on Google's list, Google won't send you back. If the card has expired, you need a new one. And if the card doesn't cover a certain door, you're signed in but one page refuses you. Most people want to know what to do next, so I'd keep it that short and then give them the one step to take.",
       basis: "know",
+      short: "I'd use a hotel. You show your passport at the front desk, and the desk gives you a key card. The door only checks the card, and the card opens only your room. Google is the desk: the app sends you there, you prove who you are, and the app gets a card that works for a limited time. The app never sees your password. Then I'd give the customer the one step to take.",
+      points: [
+        "Uses a simple picture, such as a hotel desk and a key card.",
+        "Says the app never sees the user's password.",
+        "Says the card, the access token, expires and opens only some doors.",
+        "Maps common errors: return address not allowed, expired card, missing permission.",
+        "Ends with the one step the customer should take."
+      ],
       next: [
         { q: "What does PKCE protect against?",
           a: "Someone who steals the code on its way back to the app. Without the secret that only the real app knows, the code is worthless. [[j_pkce]]" },
@@ -223,6 +310,7 @@
     { id: "web-cors", group: "web", imp: "more", title: "CORS, and why it fails",
       terms: ["origin-web", "cors", "preflight", "curl", "http-401"],
       what: "A browser stops a page on one origin from reading replies from another, and an origin is the scheme, host and port together. CORS (cross-origin resource sharing) is the set of reply headers that says which other origins are allowed. [[w_cors]]",
+      why: "\"It works in a testing tool but not in the browser\" is a classic API Gateway case. A CORS error can also hide a real 401, 429 or 504, so it decides where you look next.",
       ex: { label: "Send the preflight by hand",
         code: "curl -i -X OPTIONS https://api.example.com/orders \\\n  -H \"Origin: https://app.example.com\" \\\n  -H \"Access-Control-Request-Method: POST\" \\\n  -H \"Access-Control-Request-Headers: content-type,authorization\"" },
       breaks: [
@@ -239,6 +327,14 @@
       q: "The same API call works in a testing tool but fails in the browser. Why?",
       a: "Because only the browser enforces CORS. A testing tool or curl sends the call and shows the reply. A browser first checks whether the server allows my page's address to read that reply. I'd open the Network panel and look for an OPTIONS request just before the failing call. If OPTIONS fails, the real call was never sent. Then I'd read the Console, which names the header that's missing. The fix is on the server or on API Gateway: allow the exact address of the site, the method and the headers the page sends. One more thing I'd check is whether CORS is the real problem. If a REST API refuses a call with a 401, that reply has no CORS headers by default, so the browser reports CORS. Curl shows the 401.",
       basis: "know",
+      short: "Because only the browser enforces CORS. A testing tool or curl sends the call and shows the reply. A browser first checks whether the server lets my page's origin read that reply. I'd look in the Network panel for an OPTIONS request just before the failing call, then read the Console, which names the missing header. The fix is on the server or API Gateway. I'd check that a plain 401 isn't hiding behind it.",
+      points: [
+        "Only browsers enforce CORS. Curl and testing tools don't.",
+        "Looks for a failed OPTIONS preflight before the real call.",
+        "Reads the Console for the exact missing header.",
+        "Fixes it on the server or API Gateway: origin, methods, headers.",
+        "Checks whether a 401 or 504 without CORS headers is the real error."
+      ],
       next: [
         { q: "Does CORS protect the API?",
           a: "No. The browser's own rule, same origin only, protects the user, and CORS loosens it for the sites you name. Anyone can call the API with curl, so the API still needs its own sign-in check. [[w_cors]]" },
@@ -250,6 +346,7 @@
     { id: "web-cache", group: "web", imp: "more", title: "Caching and cache headers",
       terms: ["cache-control", "cdn", "hash-web", "etag", "cloudfront-invalidation", "private-window"],
       what: "A cache keeps a copy of a reply so the next request is faster. The `Cache-Control` header tells the browser and the CDN (a network of servers close to users) how long they may reuse it. [[w_cache]] A hash is a short code made from the file's content. Next.js adds hashes and that long header to its own files. [[g_next w_cache]]",
+      why: "Old pages after a release, and private data in a shared cache, both come down to cache headers. Both are common CloudFront cases, and the second one is a security incident.",
       table: { head: ["File", "Header", "Why"],
         rows: [
           ["The HTML page", "`no-cache`", "The browser keeps it but asks \"still good?\" every time"],
@@ -273,6 +370,14 @@
       q: "After a release, some users still see the old site. Why, and what do you do?",
       a: "Some users have an old copy, and it can sit in two places: the CDN or their own browser. I'd test it in a private window first. If that shows the new site, the user's browser is holding the old copy. If it's still old, I'd ask the CDN, by reading the cache headers on the reply. To fix it now, I'd clear the page from the CDN. That doesn't reach people's browsers, so the lasting fix is in the headers. The HTML page should be checked every time. Script files should have a hash in their name, so a new release has new names and they can be kept for a year. Build tools such as Next.js name script files that way for you. On AWS I'd pair that with an invalidation of the HTML in CloudFront.",
       basis: "know",
+      short: "Some users have an old copy, in the CDN or in their own browser. A private window tells them apart: new there means the browser holds it, still old means the CDN. For now I'd invalidate the HTML in CloudFront. The lasting fix is in the headers: check the HTML every time, and give scripts a hash in their name so they can be kept for a year.",
+      points: [
+        "Names two places for the old copy: the CDN and the browser.",
+        "Uses a private window to tell them apart.",
+        "Invalidates the HTML in CloudFront as the quick fix.",
+        "HTML gets `no-cache`. Hashed script files can be kept a year.",
+        "Knows an invalidation doesn't reach users' browsers."
+      ],
       next: [
         { q: "How does a browser ask \"is my copy still good?\"",
           a: "It sends the file's tag back, the `ETag`. If nothing changed, the server answers 304 without the file. [[w_cache]]" },
@@ -286,6 +391,7 @@
     { id: "web-rest", group: "web", imp: "more", title: "REST, and how SOAP differs",
       terms: ["rest-api", "soap-web", "http-status-code", "stateless-app"],
       what: "REST is a style: each thing has its own address, such as `/orders/42`, and you use HTTP methods such as GET and POST on it. SOAP is a strict protocol: every call is an XML message in an envelope, and a contract file, called a WSDL, lists what you may send. [[cmp_soap w_rest]] Sources for the table: [[cmp_soap]]",
+      why: "REST APIs are what most customer apps call, and older systems at banks and large companies still use SOAP. Knowing how each one reports an error tells you where to look.",
       table: { head: ["Question", "REST", "SOAP"],
         rows: [
           ["What does the data look like?", "Usually JSON, other formats are fine", "Always XML"],
@@ -307,6 +413,14 @@
       q: "What makes an API RESTful? And why would a customer still use SOAP?",
       a: "In a REST API, each thing has an address, and the method says what you do with it. GET reads, POST creates, PUT or PATCH changes, DELETE removes. The server keeps no memory of the last call, so each request carries everything it needs, like the token. And the status code tells the caller what happened. SOAP is stricter. Every call is an XML message, and a contract file lists each field. That's heavy for a mobile app. But for a bank with a system that has run for fifteen years, the strict contract is a benefit, and there's no reason to rebuild it. When a SOAP call fails, I'd open the reply and look for the fault message, because it says whether our request was wrong or their server had a problem. Then I'd compare the request with the contract, one field at a time.",
       basis: "know",
+      short: "In a REST API, each thing has an address and the method says what you do with it: GET reads, POST creates, PUT or PATCH changes, DELETE removes. The server keeps no memory of the last call, so each request carries everything it needs, and the status code says what happened. SOAP sends every call as an XML message checked against a contract file. A strict contract suits an old bank system.",
+      points: [
+        "Each thing has its own address, and the method says the action.",
+        "Stateless: each request carries everything it needs, like the token.",
+        "In REST, the status code reports the result.",
+        "SOAP uses XML messages and a strict contract file, the WSDL.",
+        "A SOAP failure is read from the `Fault` in the reply body."
+      ],
       next: [
         { q: "What does \"stateless\" mean, and why does it help?",
           a: "The server doesn't remember the last call. So any server can answer the next one, and you can add or remove servers freely." },
@@ -319,23 +433,46 @@
       ] },
     { id: "web-styles", group: "web", imp: "less", title: "GraphQL and WebSocket next to REST",
       what: "REST gives each thing its own address and uses HTTP methods on it. GraphQL has one address where the app asks for exactly the fields it needs, and WebSocket keeps one connection open so both sides can send at any time. [[w_rest y_what w_ws]]",
+      why: "When a customer asks for live updates or uses AppSync, you need to know how GraphQL and WebSocket fail. Both hide failures where a REST habit doesn't look: in the body, or in a closed connection.",
       table: { head: ["Style", "Good for", "What failure looks like"],
         rows: [
           ["REST", "Most APIs", "A status code"],
           ["GraphQL", "Screens that need data from several places", "An `errors` list in the body, with empty fields [[y_trouble]]"],
           ["WebSocket", "Chat, live prices, alerts", "The connection closes, and messages are missed until the app reconnects"]
         ] },
-      breaks: [],
+      breaks: [
+        "**Trusting the status in GraphQL.** GraphQL reports a failure as an `errors` list in the body, with empty fields. Read the body, not only the status. [[y_trouble]]",
+        "**A field that is always null in AppSync.** Often no resolver, the code that fetches that field, is attached. A schema change that removes a field removes its resolver, and adding the field back doesn't restore it. [[y_trouble]]",
+        "**Expecting a WebSocket to stay open.** API Gateway ends it after 2 hours, or after 10 minutes without traffic, whatever the app does. [[a_wslimits]]",
+        "**Large messages on an API Gateway WebSocket.** A frame over 32 KB closes the connection with code 1009, so a larger message must be split into frames. [[a_wslimits]]"
+      ],
       checks: [
         "GraphQL: read the reply body, since the status alone won't tell you.",
         "WebSocket: Network panel, Socket filter (WS in older versions), Messages tab. [[g_net]] Note how long the connection lived before it closed."
       ],
       q: "A customer wants live order updates in their app. What would you suggest?",
       a: "I'd ask two things first: how fast must the update arrive, and does the app only listen, or does it send too? If a few seconds is fine, asking the API every few seconds is the simplest and the easiest to debug. If it must be instant, I'd suggest a WebSocket, or AppSync subscriptions if they already use GraphQL. With a live connection, the app has to plan for losing it. API Gateway closes a WebSocket after 2 hours, or after 10 quiet minutes. So the app must reconnect and then fetch whatever it missed. I'd test the reconnect path early, because that's where I'd expect trouble.",
-      basis: "know" },
+      basis: "know",
+      short: "I'd ask how fast the update must arrive, and whether the app only listens or sends too. If a few seconds is fine, asking the API every few seconds is simplest and easiest to debug. If it must be instant, I'd suggest a WebSocket, or AppSync subscriptions if they use GraphQL. API Gateway closes a WebSocket after 2 hours or 10 quiet minutes, so the app must reconnect and fetch what it missed.",
+      points: [
+        "Asks how fast updates must arrive, and in which direction.",
+        "Offers polling as the simplest choice when seconds are fine.",
+        "Suggests a WebSocket or AppSync subscriptions for instant updates.",
+        "Knows API Gateway closes WebSockets after 2 hours or 10 quiet minutes.",
+        "Plans the reconnect and the catch-up fetch from the start."
+      ],
+      next: [
+        { q: "Why does asking every few seconds still make sense?",
+          a: "It is the simplest to build and to debug. Every call is a normal request with a status code, so the usual tools work." },
+        { q: "How does an app recover after a WebSocket drops?",
+          a: "It reconnects, then asks the API for everything since the last message it saw. Without that second step, messages sent while it was away are lost." },
+        { q: "When would GraphQL fit better than REST?",
+          a: "When one screen needs data from several places. The app asks one address for exactly the fields it needs, where REST may need several calls. [[y_what]]" }
+      ] },
     { id: "web-render", group: "web", imp: "more", title: "Single-page apps and server rendering",
       terms: ["spa", "ssr", "url-rewrite", "http-404", "amplify", "cloudfront"],
       what: "A single-page app (SPA) loads one HTML page, and JavaScript draws every screen after that. With server-side rendering (SSR), a server builds the HTML for each page, and Next.js can do both. [[w_spa w_ssr]]",
+      why: "\"Refresh gives a 404\" and \"the page is blank\" are common hosting cases on Amplify and on CloudFront with S3. Whether the app is an SPA or server-rendered decides which log to read.",
       breaks: [
         "**SPA, refresh fails.** `/dashboard` exists only inside the JavaScript. On refresh, the browser asks the server for a file with that name, and there isn't one. [[h_redir]]",
         "**SPA, blank page.** One script failed to load or crashed. The HTML is nearly empty, so there's nothing else to show.",
@@ -346,9 +483,24 @@
         "View the page source. A nearly empty body means an SPA. Full text means the server built it.",
         "SPA errors show up in the browser's Console. SSR errors show up in the server's log."
       ],
+      deep: [
+        "An SPA loads one HTML document, then uses JavaScript, such as `fetch`, to get data and redraw the page, without loading new pages from the server. [[w_spa]]",
+        "Moving between screens changes the address in the browser only. The server never hears about `/dashboard` until the user refreshes or opens that link directly, which is why the host needs a rewrite to `index.html`. [[h_redir]]",
+        "With SSR, the server runs the page's code for each request and sends finished HTML, so the text is there before any script runs. [[w_ssr]]",
+        "Then comes hydration: JavaScript in the browser takes over the server's HTML, and buttons work only after that. [[react_hyd]]",
+        "So errors live in two places: SPA errors in the browser's Console, SSR errors in the server's log."
+      ],
       q: "The home page loads, but refreshing any other page gives a 404. What's wrong?",
       a: "That's the classic single-page app problem. When you click around, JavaScript changes the screen and the address without asking the server. When you refresh, the browser asks the server for that exact address, and there's no file with that name. The fix is a rewrite rule: for any address that isn't a real file, return `index.html` with a 200. The app then starts and shows the right screen. On Amplify that's a rewrite setting. On CloudFront with S3, it's a custom error response that turns the 403 or 404 into `index.html`. There's one trap. If the rule catches script files too, a missing script comes back as HTML, and you get a strange syntax error. A framework like Next.js can render pages on the server, so real page addresses exist there. That's why I'd first ask which kind of app it is.",
       basis: "know",
+      short: "That's the classic single-page app problem. When you click around, JavaScript changes the screen and the address without asking the server. On refresh, the browser asks the server for that exact address, and no such file exists. The fix is a rewrite: any address that isn't a real file returns `index.html` with a 200. On Amplify that's a rewrite rule, and on CloudFront with S3, a custom error response. It must not catch script files.",
+      points: [
+        "Explains that SPA routes exist only inside the JavaScript.",
+        "A refresh asks the server for a file that doesn't exist.",
+        "Fix: rewrite unknown addresses to `index.html` with a 200.",
+        "Names the setting on Amplify and on CloudFront with S3.",
+        "Warns that rewriting script files gives a strange syntax error."
+      ],
       next: [
         { q: "Is a blank page always a JavaScript problem?",
           a: "Most often. Look for a red line in the Console, or a script that returned 404 or HTML." },
@@ -358,6 +510,7 @@
     { id: "web-devtools", group: "web", imp: "more", title: "Browser developer tools",
       terms: ["devtools", "har", "private-window", "cookie", "bearer-token"],
       what: "These tools are built into every desktop browser and show each request, its headers, its timing and any script error. For a web problem, they're the fastest way to see which side failed. [[w_devtools g_net]]",
+      why: "Customers often describe a web problem in a few words, and in a support case you can't see their screen. A HAR file and the browser's tools turn \"it's broken\" into the first request that failed.",
       table: { head: ["Panel", "Use it for"],
         rows: [
           ["Console", "Script errors and CORS messages"],
@@ -378,6 +531,14 @@
       q: "A customer says \"the page is broken\" and nothing else. What do you ask for?",
       a: "I'd ask for things they can give me in two minutes. First, the exact address, the time it happened and what they expected to see. Second, does it happen in a private window, or in another browser? That tells me if it's their saved data or the site. Then I'd ask for a HAR file. It's a recording of every request the page made. I'd send the steps: open the developer tools, choose Network, tick Preserve log, repeat the problem, and export. I'd tell them to use the sanitized export, which leaves out cookies and the `Authorization` header. A token can still sit in an address, so I'd treat the file as private. With that, I can see the first request that failed and what it said.",
       basis: "know",
+      short: "I'd ask for things they can give me in two minutes: the exact address, the time, and what they expected. Then, does it happen in a private window or another browser? That splits their saved data from the site. Then a HAR file, a recording of every request the page made, with Preserve log ticked and the sanitized export. A token can still sit in an address, so I'd treat the file as private.",
+      points: [
+        "Asks for the address, the time and the expected result.",
+        "Asks whether a private window or another browser behaves the same.",
+        "Requests a HAR file with Preserve log ticked.",
+        "Asks for the sanitized export, and treats the file as private.",
+        "Uses it to find the first request that failed."
+      ],
       next: [
         { q: "What's a HAR file, and what's the risk?",
           a: "A recording of everything the Network panel saw. It can hold cookies and tokens, so ask the customer to remove them before they send it." },
@@ -387,6 +548,7 @@
     { id: "no-tool", group: "web", imp: "more", title: "They take your tool away: what you use instead",
       terms: ["request-id", "access-log", "throttling", "lambda-execution-role", "region", "lambda-alias"],
       what: "You name a check, and the interviewer says that it isn't possible here. A candidate for a support job at another company describes this, and it's good practice for every case in this guide.",
+      why: "A candidate for a support job at another company describes interviewers taking a check away. In real cases you often can't see the customer's screen or logs either, so the skill is the same.",
       table: { head: ["They say", "Then use", "What it still tells you"],
         rows: [
           [
@@ -439,6 +601,14 @@
       q: "A customer's function should have run, but there's nothing in CloudWatch Logs. What now?",
       a: "I'd start with the missing logs, because they're a clue. Either the function never ran, or its role may not write logs, or I'm looking in the wrong place: another Region, another log group, or a few minutes too early. The metrics work without logs. So I'd look at invocations, errors, throttles and duration for that minute. No invocations and no throttles means that the problem sits in front of the function, for example a missing permission. Throttles mean that there was no free capacity. A duration that ends exactly at the time limit usually means that it waited for something, or had too much to do. Then I'd ask their team to send one test event, and I'd compare it with a call that works. I'd get the logging fixed on the way, so that the next failure isn't silent. In a support case you often can't see the customer's screen at all. So I'd ask for one small test at a time, and compare the answers.",
       basis: "know",
+      short: "I'd start with the missing logs, because they're a clue: the function never ran, its role can't write logs, or I'm in the wrong Region or log group. Metrics work without logs. No invocations and no throttles means the problem is in front of the function. Throttles mean no free capacity. A duration that ends at the time limit means it waited or had too much to do. Then I'd ask for one test event.",
+      points: [
+        "Treats the missing logs as a clue, not a dead end.",
+        "Lists the causes: never ran, no log permission, wrong place.",
+        "Switches to metrics: invocations, errors, throttles, duration.",
+        "Asks for one test event and compares it with a working call.",
+        "Says what the other check can't tell, such as the exact error."
+      ],
       next: [
         { q: "And if the metrics are gone too?",
           a: "Then I'd use what the caller has: the time, the status code and the request ID in the reply. And I'd run one test call next to a call that works." },
@@ -450,6 +620,7 @@
     { id: "web-mobile", group: "web", imp: "more", title: "How a mobile app is different",
       terms: ["ipv6", "ip-address", "dns", "ip-allowlist", "certificate-chain"],
       what: "A mobile app calls the same APIs as the website, but on networks, devices and app versions that you don't control. A broken release can't be pulled back at once, because people update when they like.",
+      why: "The posting for the sister Developer and Mobile Services job names mobile among its preferred skills. [[z_dms]] Mobile cases differ because the network, the device and the app version are outside your control.",
       breaks: [
         "**Cellular networks.** Many carriers give phones only IPv6, the newer kind of address, and translate the rest. An app with a fixed IPv4 address in its code can fail there. Use names, never addresses. [[g_ipv6]]",
         "**Plain HTTP.** Apps built for Android 9 or later refuse it by default. [[g_android]]",
@@ -463,9 +634,23 @@
         "Open the same API address in the phone's browser on cellular. That separates the app from the network.",
         "Use AWS Device Farm to try real phones and change the network conditions. [[v_farm v_remote]]"
       ],
+      deep: [
+        "The app sends the request itself, through the phone's network, with no browser in between. So browser rules such as CORS don't apply. [[w_cors]]",
+        "The phone gets its DNS answers from the Wi-Fi or cellular network it's on. Many cellular networks give phones only IPv6, the newer kind of address, and translate the rest, so an IPv4 address written into the app can fail. [[g_ipv6]]",
+        "For TLS, Android checks the server's certificate chain against the root certificates it trusts, so a server that leaves out the middle certificate fails. Apps built for Android 9 or later also refuse plain HTTP by default. [[g_ssl g_android]]",
+        "The app on the phone stays as it is until the user updates it. So several versions call the API at once, and old ones keep using old paths for months."
+      ],
       q: "An app works on Wi-Fi but not on cellular. How do you find out why?",
       a: "The app and the server are the same in both cases, so the network path is what differs. First I'd open the API's address in the phone's browser on cellular. If that fails too, it's the network or DNS, and the app is fine. If it works, the app does something the browser doesn't. Then I'd check three things. Is the API reachable only from the office network or through a VPN? Does the call time out because the signal is slow? And does the app use a fixed IP address? Many cellular networks are IPv6 only, so that can break.",
       basis: "know",
+      short: "The app and the server are the same on both, so the network path is what differs. First I'd open the API address in the phone's browser on cellular. If that fails too, it's the network or DNS. If it works, the app does something the browser doesn't. Then I'd check for an API open only to an office network, timeouts on a slow signal, and a fixed IPv4 address in the app.",
+      points: [
+        "Says only the network path differs between Wi-Fi and cellular.",
+        "Tests the same address in the phone's browser on cellular.",
+        "Checks for an API open only to the office or a VPN.",
+        "Considers timeouts on a slow signal.",
+        "Knows IPv6-only cellular networks break fixed IPv4 addresses."
+      ],
       next: [
         { q: "How do you see what a phone really sends?",
           a: "Let the phone use a proxy on a computer, or use the app's own logs. Many apps refuse the proxy's certificate, so a test build may be needed. [[g_android]]" },
@@ -474,6 +659,7 @@
       ] },
     { id: "web-perf", group: "web", imp: "less", title: "Slow pages: where the time goes",
       what: "A page is slow because of the network, the server, the size of the download or the work the browser does. The Timing tab in the Network panel splits those apart. [[g_net]]",
+      why: "\"Slow for some users\" is a common case. The answer depends on splitting the time and finding what the slow users share, and averages hide the problem, so percentiles come up too.",
       table: { head: ["Longest part", "It means", "Next step"],
         rows: [
           ["Queueing or Stalled", "The browser is waiting its turn", "Too many requests at once"],
@@ -491,10 +677,27 @@
       ],
       q: "The app is slow, but only for some users. How do you approach it?",
       a: "\"Some users\" is the clue, so I'd find out what they share. I'd ask for three slow users and three fast ones, then compare country, device, network and how much data each account holds. Then I'd split the time. If the wait is before the server answers, it's the backend, and I'd look at X-Ray and the database. If it's the download, it's file size or distance. I'd also use p95 and not the average, because the average hides a small slow group. Account size is a common one. A page that's fine with 10 records can crawl with 10,000.",
-      basis: "know" },
+      basis: "know",
+      short: "\"Some users\" is the clue, so I'd find what they share. I'd compare three slow users with three fast ones: country, device, network and how much data each account holds. Then I'd split the time. A wait before the server answers is the backend, so X-Ray and the database. A long download is file size or distance. I'd use p95, the time 95 of 100 calls beat, because an average hides a small slow group.",
+      points: [
+        "Compares slow and fast users to find what they share.",
+        "Splits the time: waiting for the server, or downloading.",
+        "Points backend waits to X-Ray and the database.",
+        "Uses p95 or p99, not the average.",
+        "Thinks of account size: fine with 10 records, slow with 10,000."
+      ],
+      next: [
+        { q: "What does p99 tell you that the average doesn't?",
+          a: "The time that 99 of 100 calls beat, so it shows the slow few. An average can look fine while some users wait 10 seconds. [[o_stats]]" },
+        { q: "In API Gateway, how do you tell a slow backend from a slow gateway?",
+          a: "Compare IntegrationLatency with Latency. If they are close, the backend takes the time. A big gap points to API Gateway itself, such as the authorizer. [[a_metrics]]" },
+        { q: "Would a CDN fix it?",
+          a: "Only if the network part is long: the DNS lookup, the connection or the download. If the time goes to waiting for the server, the fix is in the backend." }
+      ] },
     { id: "web-attacks", group: "web", imp: "more", title: "Attacks on a web app, and what stops each one",
       terms: ["ddos", "web-waf", "rate-based-rule", "aws-shield", "xss", "idor"],
       what: "Some attacks trick the app, so that it runs a stranger's text as code or hands out data without asking whose it is, and these are fixed in the code. Others flood it with requests until real users can't get in, and these are stopped in front of the app. [[mdn_attacks sh_over]]",
+      why: "The posting for the sister Developer and Mobile Services job lists protecting applications against attacks among its preferred skills. [[z_dms]] Customers call during a flood or after a leaked key, and the first job is to tell an attack from a busy day.",
       table: { head: ["Attack", "What happens", "What stops it"],
         rows: [
           [
@@ -543,6 +746,14 @@
       q: "A customer calls: \"We're under attack. Traffic is ten times normal, and the shop is slow.\" What do you do?",
       a: "First I'd check that it is an attack. A sale can look the same. So I'd open the access log. Which paths, which addresses, and do these visitors act like people? Thousands of calls to one search page, and none for a picture, isn't a person. Then I'd protect the real users. I'd let CloudFront cache what it can, and add a rate rule in AWS WAF, so an address that sends too much gets blocked. Normally I'd run a new rule in count mode first. In an emergency I'd start with a high limit on that one path, and watch if real customers get caught. I'd check the back door too. If the load balancer answers the whole internet, an attacker can walk around CloudFront. So only CloudFront should reach it. AWS Shield Standard already stops the common floods at the network level, for every customer. A flood of normal-looking requests is different. There, we have to turn on the protection ourselves: a rate rule, or AWS's own rule group against floods. When it's over, I'd ask two questions with the customer. Which alarm should have told us before the users did? And could the rate rule have been there from the start?",
       basis: "know",
+      short: "First I'd check that it's an attack, because a sale looks the same. The access log shows which paths and addresses, and whether visitors act like people. Then I'd protect real users: let CloudFront cache what it can, and add a rate rule in AWS WAF, in count mode first if there's time. Only CloudFront should reach the load balancer. Shield Standard stops common network floods, but floods of normal-looking requests need our own rules.",
+      points: [
+        "Confirms it's an attack before blocking anything.",
+        "Reads the access log: paths, addresses, human-like behavior.",
+        "Uses CloudFront caching and an AWS WAF rate rule.",
+        "Closes the back door so only CloudFront reaches the load balancer.",
+        "Knows Shield Standard covers network floods, not floods of normal requests."
+      ],
       next: [
         { q: "Why isn't a firewall enough against SQL injection?",
           a: "It looks for known patterns, and a new spelling can get past it. The real fix is in the code. The firewall buys time." },
@@ -556,6 +767,7 @@
     { id: "web-200", group: "web", imp: "more", title: "The API says success, but nothing happened",
       terms: ["http-status-code", "sqs-queue", "dlq", "partial-success", "async-invoke"],
       what: "A 202 means only that the request was accepted, and a 200 means only that one server says it worked. The real work may still be waiting, may have failed later, or may have failed inside a reply that says 200. [[mdn_202]]",
+      why: "\"The API says success, but the order is missing\" shows up wherever work is handed on: to a queue, to a Lambda call that doesn't wait, or to a batch write. A status check can't see it, so the case tests whether you follow one item end to end.",
       table: { head: ["What you called", "What you see", "Where the truth is"],
         rows: [
           ["A job in the background", "202, then silence", "The queue, its dead-letter queue and the worker's log [[q_dlq]]"],
@@ -579,6 +791,14 @@
       q: "An API returns 200, but some orders never show up. How do you investigate?",
       a: "I'd first ask what that 200 really promises. Often it only means \"I got your request\". The work happens later, somewhere else. So I'd take one missing order and follow its ID. Did the API save it? Did a message reach a queue? Did a worker pick it up? If they have a dead-letter queue, I'd look there early, because that's where failed work ends up. I'd also read the body of the reply, because some APIs put an error inside a 200. Then I'd count. How many orders were accepted in that hour, and how many finished? That tells me if we lost one or a thousand. A status check can't show this kind of failure. You have to count what goes in and what comes out. For the customer, I'd suggest an alarm on the gap between accepted and finished.",
       basis: "know",
+      short: "I'd first ask what that 200 promises. Often it only means \"I got your request\", and the work happens later. So I'd follow one missing order by its ID: did the API save it, did a message reach a queue, did a worker pick it up? I'd look early in the dead-letter queue, where failed messages end up, and read the reply body for an error inside the 200. Then I'd count accepted against finished.",
+      points: [
+        "Says a 200 or 202 may mean only \"received\".",
+        "Follows one missing item by its ID through each step.",
+        "Checks the dead-letter queue early.",
+        "Reads the reply body, not only the status.",
+        "Counts accepted against finished, and suggests an alarm on the gap."
+      ],
       next: [
         { q: "How would you stop it from being lost again?",
           a: "Save the order first, then send the message. Give the queue a dead-letter queue, set an alarm on it, and make the worker safe to run twice." },
@@ -589,6 +809,7 @@
     { id: "api-slow", group: "web", imp: "more", title: "A slow API: find where the time goes",
       terms: ["curl", "aws-x-ray", "explain", "db-index", "n-plus-1-query", "p99"],
       what: "A slow call spends its time somewhere: in the browser, on the network, waiting for its turn, in your code or in the database. Split the total into those parts first, because each part has a different fix.",
+      why: "\"It used to be fast\" is a common API case, and the cause can sit in any of several layers. Splitting the time first keeps you from guessing.",
       table: { head: ["Part", "How to see it", "Usual fix"],
         rows: [
           ["Many calls, one after another", "Network panel: a staircase", "Fewer calls, or calls at the same time"],
@@ -618,6 +839,14 @@
       q: "An API that used to answer in 200 milliseconds now takes 5 seconds. Where do you look?",
       a: "I'd ask two things first. Is it slow for everyone, and since when? A sudden change points to a release. A slow climb points to more data. Then I'd split the time. Curl tells me how long the connection takes and when the first byte arrives. If the first byte is late, the server is thinking. A trace, or the log times, shows which step grew. Very often it's the database. I'd run EXPLAIN ANALYZE on the slow query. If it reads the whole table to find ten rows, an index is the likely fix. I'd also check if the code runs one query for every row. And if the work is slow by nature, I'd change its shape: split it into parts, or do it in the background. After the fix I'd compare the same numbers, p95 before and after, not my feeling.",
       basis: "know",
+      short: "I'd ask whether it's slow for everyone, and since when. A sudden change points to a release, a slow climb to more data. Then I'd split the time: curl shows the connection and the first byte, and a trace shows which step grew. Often it's the database, so I'd run EXPLAIN ANALYZE and look for a full table read or one query per row. Then I compare p95 before and after.",
+      points: [
+        "Asks who is affected and when it started.",
+        "Splits the time with curl and a trace.",
+        "Checks the database: EXPLAIN ANALYZE, a missing index, one query per row.",
+        "Considers changing slow work's shape, such as moving it to the background.",
+        "Proves the fix with p95 before and after."
+      ],
       next: [
         { q: "The query is fast by itself, but slow inside the app. Why?",
           a: "It may wait for a free connection, or run hundreds of times. A trace shows both." },
@@ -629,6 +858,7 @@
     { id: "alb", group: "web", imp: "more", title: "Load balancer errors: 502, 503 and 504",
       terms: ["load-balancer", "target-group", "http-502", "alb-idle-timeout", "http-keep-alive", "deregistration-delay"],
       what: "A load balancer takes each request and passes it to one healthy server, called a target. When it answers with an error of its own, the code tells you what went wrong between the load balancer and the target. [[elb_trouble]] Sources for the table: [[elb_trouble]]",
+      why: "Reports from related interviews name thin basics on load balancers as a reason for rejection, and Amazon's topic list names load balancing. [[amz_topics]] In cases, a 502, 503 or 504 from a load balancer each points to a different gap between it and its targets.",
       table: { head: ["Code", "What happened", "Check first"],
         rows: [
           ["502", "The target refused, hung up or sent a broken reply", "Is the app running, and on that port?"],
@@ -649,6 +879,14 @@
       q: "Users get a 502 about once in every 200 requests. The app's own log shows no error. What could it be?",
       a: "No error in the app's log is a clue. It tells me that the request may never have reached the app, or that the connection broke around it. First I'd find out who made the 502. The load balancer has one metric for its own errors and one for errors from the target. If it's the load balancer's own, I'd think about connections. A classic cause is timing: the app closes an idle connection at the same moment that the load balancer sends a new request on it. That gives a rare, random 502, with nothing in the app's log. The fix is to make the app keep idle connections open longer than the load balancer does. If the 502s come in groups, I'd compare them with releases, because servers that are removed too fast cause them too.",
       basis: "know",
+      short: "An empty app log says the request may never have reached the app. First I'd check who made the 502. The load balancer has one metric for its own errors and one for the target's. If it's its own, I'd think of timing: the app closes an idle connection just as the load balancer sends a new request on it. The fix: the app keeps idle connections open longer than the load balancer does.",
+      points: [
+        "Reads the empty app log as a clue.",
+        "Splits `HTTPCode_ELB_5XX_Count` from `HTTPCode_Target_5XX_Count`.",
+        "Names the race between the app's keep-alive and the idle timeout.",
+        "Fix: app keep-alive longer than the load balancer's idle timeout.",
+        "Checks whether the 502s cluster around releases."
+      ],
       next: [
         { q: "What's the difference between a health check and a real request?",
           a: "The health check asks for one path from inside. It can pass while a page that needs the database fails. A good check tests what the app needs, but not so much that one slow part takes out every server." },
@@ -660,6 +898,7 @@
     { id: "crypto", group: "web", imp: "more", title: "Encryption, hashing and signing",
       terms: ["symmetric-encryption", "hash-web", "password-hash", "digital-signature", "tls", "sse-kms"],
       what: "Encryption hides data so that only someone with the key can read it. Hashing makes a fixed-length fingerprint that you can't turn back, and a signature proves who sent something and that nobody changed it. [[mdn_hash mdn_sym mdn_sig]]",
+      why: "Cryptography is one of the subjects that reports or postings name. In cases it shows up as `SignatureDoesNotMatch`, an expired signature, or an S3 read refused because of a KMS key.",
       table: { head: ["Job", "Tool", "Where you meet it"],
         rows: [
           ["Hide data on its way", "Encryption with TLS", "Every HTTPS address"],
@@ -694,6 +933,14 @@
       q: "What's the difference between encrypting, hashing and signing? Where does a web app use each one?",
       a: "Encrypting hides data, and you can get it back with the key. Hashing makes a fingerprint, and you can't go back. Signing proves who wrote something and that nobody changed it. A web app uses all three when one person signs in. The connection is encrypted with TLS. The password is checked against a slow, salted hash, so a stolen database doesn't give away the passwords. And the token that comes back is signed, so the API can trust it without asking again. S3 encrypts every new file by itself, and one setting decides whose key it uses. With a KMS key, the part that goes wrong is usually the permission to use it. When I debug this, I keep one thing in mind: two separate permissions can be involved. A role can be allowed to read the file and still be refused, because it isn't allowed to use the key. And if a signed call fails, I check the clock before anything clever.",
       basis: "know",
+      short: "Encrypting hides data, and the key gets it back. Hashing makes a fingerprint you can't turn back. Signing proves who wrote something and that nobody changed it. One sign-in uses all three: TLS encrypts the connection, the password is checked against a slow, salted hash, and the token that comes back is signed. When I debug, I remember that a role may read an S3 file and still be refused the KMS key.",
+      points: [
+        "Encryption can be reversed with the key. Hashing can't.",
+        "Signing proves the sender and that nothing changed.",
+        "Passwords use a slow hash with a random salt.",
+        "Reading a file encrypted with KMS needs permission on the key too.",
+        "Checks the clock first when a signed call fails."
+      ],
       next: [
         { q: "Why a slow hash for passwords, and not a fast one?",
           a: "A thief can try billions of guesses with a fast hash. A slow one makes every guess expensive. [[owasp_pw]]" },
@@ -706,6 +953,7 @@
       ] },
     { id: "mobile-links", group: "web", imp: "less", title: "Mobile apps: links, sign-in and certificates",
       what: "A phone can open a web link in the app and not in the browser, if the website and the app both say that they belong together. Sign-in should happen in the phone's real browser and then come back to the app by such a link. [[and_links rfc8252]]",
+      why: "Sign-in on a phone, links that should open the app, and certificate changes are common mobile cases. The posting for the sister Developer and Mobile Services job names mobile among its preferred skills. [[z_dms]]",
       breaks: [
         "**The link opens the browser, not the app.** The file on the website that names the app is missing, blocked, or names the wrong app: by its app ID on iOS, by its signing fingerprint on Android. On iOS it's `apple-app-site-association`. On Android it's `assetlinks.json`. [[apple_ul and_links]]",
         "**Google sign-in fails inside the app.** The app shows the login page in an embedded web view. The standard says to use the browser. [[rfc8252]]",
@@ -717,9 +965,24 @@
         "Does it fail for one app version or for all? Old versions stay on phones for months.",
         "When was the certificate renewed, and does the app pin it?"
       ],
+      deep: [
+        "The website publishes a file that names the app: `apple-app-site-association` for iOS, and `assetlinks.json` at `https://SITE/.well-known/assetlinks.json` for Android. [[apple_ul and_links]]",
+        "On Android, that file must come over HTTPS as `application/json`, without a redirect, and list the app's package name and the SHA-256 fingerprint of its signing certificate. [[and_links]]",
+        "With Play App Signing, Google signs the app, so a fingerprint taken from the developer's own key usually doesn't match the one on users' phones. The right one is in the Play Console. [[and_links]]",
+        "For sign-in, the app opens the login page in the phone's browser, not in an embedded web view, and uses PKCE, a one-time secret that ties the end of the sign-in to its start. [[rfc8252]]",
+        "The sign-in server then sends the browser to a redirect address that the app has claimed, such as an `https` link on its own domain or its own scheme like `com.example.app:/callback`, and the phone opens the app. [[rfc8252]]"
+      ],
       q: "We renewed our certificate last night. The website works, but the Android app can't connect. Why?",
       a: "The website works, so the new certificate is fine for browsers. The app is stricter. My first thought is pinning: the app has the old certificate or key stored inside it, and refuses anything else. I'd confirm it with the app team, and with the phone's log, where it shows up as a certificate error. If that's it, there are two ways out. Go back to a certificate with the old key, if they still have it, which helps users at once. Or release a new app version, which takes days to reach everyone. If the app doesn't pin, I'd check the chain. A server that doesn't send the middle certificate can work in a browser and still fail in an app. My part is to narrow it down to the certificate check, prove it, and hand the app team one clear question.",
       basis: "know",
+      short: "The website works, so the certificate is fine for browsers. The app is stricter. My first thought is pinning: the app stores the old certificate or key and refuses anything else. I'd confirm with the app team and the phone's log. The ways out are a certificate with the old key, which helps at once, or a new app release, which takes days. Without pinning, I'd check that the server sends the middle certificate.",
+      points: [
+        "Says the browser working rules out the certificate itself.",
+        "Suspects pinning to the old certificate or key.",
+        "Confirms with the app team and the phone's log.",
+        "Offers the old key back, or a new app release.",
+        "Checks the chain for a missing middle certificate."
+      ],
       next: [
         { q: "Would you tell a customer to use pinning?",
           a: "Usually not. Android's own guide warns that a certificate change can cut the app off. If they must, they should pin a backup key too. [[g_ssl g_android]]" }

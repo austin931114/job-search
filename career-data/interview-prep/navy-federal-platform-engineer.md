@@ -110,6 +110,7 @@ In order of importance:
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: AKS, Azure networking and Azure Monitor are named.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named with Bicep.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Prometheus, Grafana and Azure Monitor are named.
+- More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: Dynatrace, which the posting names among its monitoring tools.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: incidents and root cause are named.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the way to answer every troubleshooting question.
 - More important: [Load balancers, health checks, 502, 503 and 504](../../site/subject.html?id=lb) `lb` and [DNS](../../site/subject.html?id=dns) `dns`: ingress, load balancing and DNS are named.
@@ -132,7 +133,7 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: Dynatrace (no mention), because the posting names it; AKS node image upgrades and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic "Azure for a DevOps or platform job: AKS, Pipelines and Bicep" in [Azure operations](../../site/subject.html?id=azure); drains, version skew and PodDisruptionBudgets in the topic "Drains, upgrades and disruption budgets" in [Kubernetes: how it works](../../site/subject.html?id=k8s).
+Missing from the site: AKS node image upgrades and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic "Azure for a DevOps or platform job: AKS, Pipelines and Bicep" in [Azure operations](../../site/subject.html?id=azure); drains, version skew and PodDisruptionBudgets in the topic "Drains, upgrades and disruption budgets" in [Kubernetes: how it works](../../site/subject.html?id=k8s).
 
 ## Gaps and how to answer them (Less important)
 
