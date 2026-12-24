@@ -232,7 +232,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   w2.Ask.rate(ref, 'got', { repeat: true });
   check('a repeat in the same sitting is saved, and the question stays Not yet', e.kind === 'say' && e.rate === 'got' && e.repeat === true && a.state(ref) === 'again' && a.last(ref).at === T0);
   check('also after a reload', open('', b2).Ask.state(ref) === 'again' && open('', b2).Ask.due(Date.now() + 11 * MIN).indexOf(ref) >= 0);
-  check('the short schedule counts it: the question is back in 1 hour, not in 10 minutes', back([['missed', 0], ['got', 5, true]], 30, all) === 69 || back([['missed', 0], ['got', 5, true]], 30, [15, 64, 65, 66]) === 65);
+  check('the short schedule counts it: the question is back in 1 hour, not in 10 minutes', back([['missed', 0], ['got', 5, true]], 30, [15, 64, 65, 66]) === 65);
   const task = A.cases({ kind: 'fault' })[0];
   a.rate(task, 'again'); a.rate(task, 'got', { repeat: true });
   check('the same for a task', a.state(task) === 'again' && w.Prep.load().scen.items[task].got === 0);
