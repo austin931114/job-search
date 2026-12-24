@@ -104,5 +104,5 @@ Dec 2021 -- Apr 2022
 - **Frameworks/Testing:** FastAPI, Next.js, React, .NET, SQLAlchemy, Alembic, Pytest, Playwright, Cypress, Postman, Tableau
 - **Data Engineering:** Apache Spark, SparkSQL, ETL Pipelines, Data Modeling, Data Warehousing, Data Quality (Great Expectations)
 - **Databases:** Relational Databases (PostgreSQL, Microsoft SQL Server), Azure Synapse Analytics, BigQuery, MongoDB
-- **Cloud/DevOps:** Azure, AWS (S3, EC2, Lambda, SageMaker), GCP, Terraform, Kubernetes, Helm, Docker, Linux, GitHub Actions
+- **Cloud/DevOps:** Azure, AWS (S3, EC2, SageMaker), GCP, Terraform, Kubernetes, Helm, Docker, Linux, GitHub Actions
 - **Spoken Languages:** English (fluent), Mandarin (fluent)

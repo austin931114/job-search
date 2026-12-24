@@ -176,7 +176,7 @@ Missing from the site:
 - IPsec, IKE and BGP are missing; the posting says they will teach them ([1], [26]). "These are new to me. I have started with how IKE brings a tunnel up and how BGP shares routes."
 - Changing a live system with staged rollouts is partial: production platform work, but no named migration story ([26]). "I have run production platforms; I have not led a live migration. I would stage it with canary customers, a way back per customer, and metrics that prove nothing changed on their side."
 - Kubernetes controllers or operators are partial: Crossplane XRD APIs, no custom controllers ([26]). "I have defined XRDs for self-service infrastructure; I have not written a custom controller."
-- AWS networking is partial: S3, EC2, Lambda and SageMaker, no VPC networking at work ([26]). Say so, and name what you studied.
+- AWS networking is partial: S3, EC2 and SageMaker, no VPC networking at work ([26]). Say so, and name what you studied.
 - Linux, Prometheus and Grafana are partial: Linux yes, logging and metrics yes, the tools not named ([26]). Say exactly that. Pulumi, Libreswan and strongSwan are not in the CV either: say how each works and which tool you know does the same job (Terraform for Pulumi).
 - Go: the posting asks for Go or Python, and Python is a strong match ([26]); Go is not in the CV. If asked, give a true level, what carries over from Python, and how you would learn it.
 - Pay: the posted base is $100,000 to $200,000 plus a discretionary bonus ([1]). If the recruiter asks for a number, keep it inside that range and the same in every round. The owner approved applying after weighing the range (tracker note).
