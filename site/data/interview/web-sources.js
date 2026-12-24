@@ -303,6 +303,7 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
       u: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools" },
     g_cachecol: { t: "Chrome DevTools: was it served from cache?", u: "https://developer.chrome.com/docs/performance/insights/cache" },
     g_cell: { t: "Apple: mobile data settings per app", u: "https://support.apple.com/en-us/109323" },
+    sup_faq: { t: "AWS Support: questions and answers", u: "https://aws.amazon.com/premiumsupport/faqs/" },
     v_faq: { t: "AWS Device Farm: FAQs", u: "https://aws.amazon.com/device-farm/faqs/" },
     mdn_202: { t: "MDN: 202 Accepted", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202" },
     mdn_fetch: { t: "MDN: using fetch", u: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" },
