@@ -335,6 +335,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // One thing to do next: the plan, the questions of the topic, or more tasks of the same kind.
   function next(had) {
     var id = x.topics && x.topics.length === 1 ? x.topics[0] : x.id ? A.topicOf(x.id) : '', used = S.list.map(function (y) { return y.ref; }), left;
+    if (X.flowCard()) return X.flowCard();
     if (plan) return X.nextCard(plan) || other();
     if (id && !x.kind) {
       left = A.topic(id).cases.filter(function (r) { return used.indexOf(r) < 0 && A.state(r) !== 'got'; }).length;
@@ -354,7 +355,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var id = x.topics && x.topics[0], practice = X.card('Next', 'Practice', 'Choose what to say out loud.', P.href('practice.html'), 'Go to practice');
     main.innerHTML = top('Tasks') + '<div class="score"><h1 tabindex="-1">' + (x.id ? 'This task is not here' : x.again ? 'Nothing to repeat' : id ? 'No tasks on this topic yet' : 'No tasks here') + '</h1><p>' +
       (x.id ? 'The link may be an old one.' : x.again ? 'You rated no task Not yet.' : id ? 'It has questions and answers.' : x.set && plan ? 'This set has questions only.' : 'The link may be an old one.') + '</p></div>' +
-      (id ? X.card('Next', A.topic(id).name, '', A.href.learn({ topic: id }), 'Open the questions') : x.set && plan ? X.nextCard(plan) || practice : practice);
+      (X.flowCard() ? X.flowCard() : id ? X.card('Next', A.topic(id).name, '', A.href.learn({ topic: id }), 'Open the questions') : x.set && plan ? X.nextCard(plan) || practice : practice);
     begin(false);
   }
   function lost() {

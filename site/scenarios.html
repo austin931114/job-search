@@ -745,7 +745,7 @@ Prep.ready(function (R) {
     $('missed').innerHTML = not.map(missedRow).join('');
     $('missed').classList.toggle('hidden', !not.length);
     // The one thing to do next: the next step of the plan. Without a plan, other tasks of the same choice.
-    var next = mine ? X.nextCard(mine) : '', c = same(topics), field = P.manyField('task', 5, { now: count, small: true }), one = (choice.topics || []).length === 1 && !here;
+    var next = X.flowCard() || (mine ? X.nextCard(mine) : ''), c = same(topics), field = P.manyField('task', 5, { now: count, small: true }), one = (choice.topics || []).length === 1 && !here;
     $('nextStep').innerHTML = next || '<section class="nextup"><p class="eyebrow">Next</p><h2>' + P.esc(c.title) + '</h2>' + field + '<button type="button" class="btn primary big" data-again></button></section>';
     $('manyAgain').innerHTML = next ? field : '';
     labels = function () {

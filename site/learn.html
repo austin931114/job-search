@@ -141,6 +141,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 <script src="learn/review.js"></script>
 <script src="marks.js"></script>
 <script src="ask.js"></script>
+<script src="practice.js"></script>
 <script src="old-links.js"></script>
 <script id="parts">
 // Questions one at a time: those of a topic (?topic=dns), of a set of a plan (?set=3&<plan>), or the topic of one question (?q=).
@@ -156,7 +157,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // end: the last screen. more: one of its closed parts, open. find, src: "Read again" of a quiz answer (with more: one item).
   function read(search) {
     var p = new URLSearchParams(search), x = {};
-    ['topic', 'list', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
+    ['topic', 'list', 'flow', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
     if (x.depth !== 'deep' && x.depth !== 'quick') x.depth = '';
     return x;
   }
@@ -179,7 +180,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     // A list of questions of any topics, made on the page Practice.
     if (!r && x.list) {
       l = (P.getList(x.list) || []).map(A.moved).filter(A.topicOf);
-      if (l.length) r = { kind: 'list', name: listName(l), refs: l, list: x.list, o: SP.here() };
+      if (l.length) r = { kind: 'list', name: listName(l), refs: l, list: x.list, flow: x.flow, o: SP.here() };
     }
     if (!r) {
       t = A.topic(home || x.topic);
@@ -210,7 +211,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var x = r.kind === 'set' ? { set: r.set.num, plan: r.o } : r.kind === 'list' ? { list: r.list } : { topic: r.topic.id }, end = at >= r.refs.length || (at < 0 && r.extra);
     if (at >= 0 && !end) x.q = r.refs[at];
     if (r.visit) x.depth = r.visit;
-    return A.href.learn(x) + (r.kind !== 'set' && r.o ? SP.ctx(r.o) : '') + (end ? '&end=1' : '');
+    return A.href.learn(x) + (r.kind !== 'set' && r.o ? SP.ctx(r.o) : '') + (r.flow ? '&flow=' + r.flow : '') + (end ? '&end=1' : '');
   }
 
   // ------------------------------------------------------------ one sitting
@@ -612,6 +613,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (more === n) h += '<p><a class="btn primary big" href="' + esc(to(r, 0)) + '" data-go="0">Start</a></p>';
     else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + plural(more * each, 'minute'), to(r, left), 'Go on with question ' + (left + 1), left);
     else if (set) h += afterSet(r);
+    else if (r.flow && window.Practice.flowCard()) h += window.Practice.flowCard();
     else if (r.kind === 'list') h += next('Mock interview', 'The same ' + (n === 1 ? 'question' : n + ' questions') + ', out loud, about ' + plural(n, 'minute'), P.href('mock.html', 'list=' + r.list + (r.o ? SP.ctx(r.o) : '')), 'Start the mock interview');
     else if (quizNext(r)) { k = { kind: 'quiz', d: 10, max: r.topic.quiz }; h += next('Quick quiz on this topic', P.manyWords('quiz', 10, k), M.quizHref([r.topic.id], Math.min(k.max, P.many('quiz', 10))), 'Start the quick quiz', undefined, k); }
     else { k = { kind: 'mock', d: 5, max: n + r.topic.extra.length }; h += next('Mock interview on this topic', P.manyWords('mock', 5, k) + ', out loud, about ' + P.manyWords('mock', 5, { max: k.max, one: 'minute' }), A.href.mock({ topic: r.topic.id }), 'Start the mock interview', undefined, k); }

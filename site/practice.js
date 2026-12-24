@@ -56,6 +56,26 @@
     return '<section class="nextup"><p class="eyebrow">' + P.esc(eyebrow) + '</p><h2>' + P.esc(title) + '</h2>' + (line ? '<p>' + text(line) + '</p>' : '') + (count ? P.manyField(count.kind, count.d, small(count)) : '') +
       '<a class="btn primary big" href="' + P.esc(href) + '"' + (count ? P.manyLink(count.kind) : '') + '>' + text(label) + '</a></section>';
   }
+  // Several ways in one practice, one after another: state.flows[id] = { t, steps: [{ name, line, label, href }] },
+  // the last 20 of them, because two devices can be in different ones. Each address says which
+  // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address.
+  function startFlow(steps) {
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    steps = steps.map(function (s, i) { return { name: s.name, line: s.line, label: s.label, href: s.href + (s.href.indexOf('?') < 0 ? '?' : '&') + 'flow=' + id + '-' + i }; });
+    P.update(function (s) {
+      var l = s.flows = s.flows || {};
+      l[id] = { t: Date.now(), steps: steps };
+      Object.keys(l).sort(function (a, b) { return l[b].t - l[a].t; }).slice(20).forEach(function (k) { delete l[k]; });
+    });
+    return steps[0].href;
+  }
+  // The card at the end of a part, or '' when this page is not part of such a practice.
+  function flowCard() {
+    var at = String(P.params.get('flow') || '').split('-'), f = (P.load().flows || {})[at[0]], i = Number(at[1]), n;
+    if (!at[1] || !f || !f.steps[i]) return '';
+    n = f.steps[i + 1];
+    return n ? card('Next: part ' + (i + 2) + ' of ' + f.steps.length, n.name, n.line, n.href, n.label) : card('All ' + f.steps.length + ' parts are done', 'See how it went', 'Each part is in your history, with your answers.', P.href('review.html', 'tab=history'), 'Open my history');
+  }
   function nextCard(o) { var n = next(o); return n ? card('Next in my plan', n.title, n.line, n.href, n.label, n.count) : ''; }
 
   // ------------------------------------------------------------ what a mock interview asks
@@ -306,7 +326,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

@@ -203,6 +203,7 @@
   // The one thing to do next: the next step of the plan, or the same choice again with other questions.
   function go(refs, topics) {
     var here = location.pathname.split('/').pop() + location.search, left = plan || x.refs ? 0 : X.rest(x, null, refs), names = X.names(x.topics || topics);
+    if (X.flowCard()) return X.flowCard();
     if (left) return X.card('Next', x.mine ? 'More to review' : x.again ? 'More that you rated Not yet' : x.topics ? names : 'Most asked for my job', '', here, 'Again with ' + P.manyWords('mock', x.n, { max: left, one: x.again || x.mine ? 'question' : 'new question' }), { kind: 'mock', d: x.n, max: left, one: x.again || x.mine ? 'question' : 'new question' });
     if (x.mine) return X.card('Next', 'Your review list', 'What you missed, marked and highlighted.', P.href('review.html'), 'Back to Review');
     return X.nextCard(plan || X.plan()) || (x.topics ? X.card('Next', names, '', here, 'Say them once more') : X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice'));
@@ -210,7 +211,7 @@
   function nothing() {
     main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div><div class="score"><h1>' + (x.again || x.mine ? 'Nothing to repeat' : 'No questions here') + '</h1><p>' +
       (x.mine ? 'You missed nothing, and nothing is marked.' : x.again ? 'You rated no question Not yet.' : 'This link names a topic or a set that does not exist.') + '</p></div>' +
-      (X.nextCard(X.plan()) || X.card('Next', 'Practice', 'Choose what to say out loud.', P.href('practice.html'), 'Go to practice'));
+      (X.flowCard() || X.nextCard(X.plan()) || X.card('Next', 'Practice', 'Choose what to say out loud.', P.href('practice.html'), 'Go to practice'));
   }
 })();
 </script>

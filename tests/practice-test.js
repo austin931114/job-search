@@ -257,10 +257,12 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
 const type = (x, sel, v) => { const f = x.one(sel); f.value = String(v); fire('input', f); fire('change', f); };
 // Where the button leads. And the same address opened as a page, with the same saved progress.
 const leads = (t) => { t.went = null; t.click('#start'); return t.went; }, follow = (t) => open(leads(t), t.box);
+// Only this way: it is added, then the others are taken away.
+const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'true'; if (!on(t.one('[data-how="' + h + '"]'))) t.click('[data-how="' + h + '"]'); t.all('[data-how]').filter((b) => on(b) && b.getAttribute('data-how') !== h).forEach((b) => t.click(b)); };
 {
   const t = look(open('practice.html?role=support'), 'practice.html', 20), pressed = () => t.all('[aria-pressed="true"]').map(text);
-  same('three questions on the page, one main button', [t.all('h2').map(text), t.all('.primary').map(text)], [['What do you want to practice?', 'How?', 'How many?'], ['Start 5 questions']]);
-  same('four ways, each with a line that says what it is', t.all('[data-how]').map((b) => [text(b.children[0]), text(b.children[1]).length > 30]), [['Read the answers', true], ['Mock interview', true], ['Quick quiz', true], ['Tasks', true]]);
+  same('three questions on the page, one main button', [t.all('h2').map(text), t.all('.primary').map(text)], [['What do you want to practice?', 'How? Choose one or more', 'How many?'], ['Start 5 questions']]);
+  same('four ways, each with a line that says what it is', t.all('[data-how]').map((b) => [text(b.querySelector('b')), text(b.querySelector('small')).length > 30]), [['Read the answers', true], ['Mock interview', true], ['Quick quiz', true], ['Tasks', true]]);
   check('without a plan it starts with the whole job', /^mock\.html\?n=5&role=support/.test(leads(t)), t.went);
   t.click('[data-from="topics"]');
   check('topics have to be chosen first', t.one('#start').disabled === true || 'disabled' in t.one('#start').attrs, t.at('#there'));
@@ -270,13 +272,13 @@ const leads = (t) => { t.went = null; t.click('#start'); return t.went; }, follo
   type(t, '#many input', 7);
   same('any number of topics, any number of questions', [new URL(leads(t), 'http://x/').searchParams.get('topic'), new URL(t.went, 'http://x/').searchParams.get('n')], [some.join(), '7']);
   check('and the mock interview has them', /of 7$/.test(follow(t).at('.where')));
-  t.click('[data-how="quiz"]'); type(t, '#many input', 9);
+  how(t, 'quiz'); type(t, '#many input', 9);
   { const q = follow(t), ids = q.w.Practice.uniq(some.flatMap((id) => q.w.PICKS[id].q.split(' ')));
     check('the quick quiz: 9 questions of the three topics', /of 9\b/.test(q.at('#qProgress')) && new URL(t.went, 'http://x/').searchParams.get('subjects') === some.join() && ids.length > 9, t.went); }
-  t.click('[data-how="read"]'); type(t, '#many input', 6);
+  how(t, 'read'); type(t, '#many input', 6);
   { const key = new URL(leads(t), 'http://x/').searchParams.get('list'), l = t.w.Prep.getList(key);
     check('reading: 6 questions of these topics', /^learn\.html\?list=/.test(t.went) && l.length === 6 && l.every((r) => some.includes(A.topicOf(r))) && new Set(l.map(A.topicOf)).size > 1, t.went); }
-  t.click('[data-how="tasks"]'); type(t, '#many input', 2);
+  how(t, 'tasks'); type(t, '#many input', 2);
   { const c = follow(t), u = new URL(t.went, 'http://x/').searchParams;
     check('tasks: 2 of these topics, of one kind', u.get('kind') === 'fault' && u.get('topic') === some.join() && /of 2$/.test(c.at('.where')), t.went + ' ' + c.at('.where')); }
   t.click('#picker .hits [data-topic="' + some[0] + '"]');
@@ -287,27 +289,47 @@ const leads = (t) => { t.went = null; t.click('#start'); return t.went; }, follo
   check('a whole area at once', t.w.SUBJECTS.find((g) => g.id === 'net').list.every((s) => t.state.practice.topics.includes(t.w.Ask.topic(s.id).id) || !t.w.Ask.topic(s.id)), t.state.practice.topics.join());
   const back = open('practice.html?role=support', t.box);
   same('the page keeps the choices for the next time', back.all('[data-from], [data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-from') || b.getAttribute('data-how')), ['topics', 'tasks']);
-  back.click('[data-from="missed"]'); back.click('[data-how="mock"]');
+  back.click('[data-from="missed"]'); how(back, 'mock');
   same('nothing missed: it says so', back.at('#there'), 'Nothing missed here. Well done.');
   // Every kind of task opens with these topics, with tasks of that kind.
-  t.click('[data-how="tasks"]'); const kinds = t.body.querySelector('#kindOf').querySelectorAll('option').map((x) => x.attrs.value), bad = [];
-  kinds.forEach((k) => { const s = t.one('#kindOf'); s.value = k; fire('change', s); const y = follow(t); if (!/of \d+$/.test(y.at('.where') || y.at('#pos')) && !y.at('h1') && !y.at('#title')) bad.push(k + ' ' + t.went); });
+  how(t, 'tasks'); t.body.querySelector('#kind details').open = true;
+  const pick = (k) => { t.body.querySelector('#kind details').open = true; t.click(t.all('[data-kind]').find((x) => x.getAttribute('data-kind') === k)); }, chosen = () => t.all('[data-kind]').filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.getAttribute('data-kind'));
+  const kinds = t.all('[data-kind]').map((x) => x.getAttribute('data-kind')), bad = [];
+  kinds.forEach((k) => { if (!chosen().includes(k)) pick(k); chosen().filter((z) => z !== k).forEach(pick); const y = follow(t); if (!/of \d+$/.test(y.at('.where') || y.at('#pos')) && !y.at('h1') && !y.at('#title')) bad.push(k + ' ' + t.went); });
   same('every kind in the list opens', [kinds.length > 1, bad], [true, []]);
 }
 {
   const p = open('practice.html?' + PLAN + '&role=support');
   check('with a plan it starts with the plan', /^mock\.html\?job=aws-support&/.test(leads(p)), p.went);
-  p.click('[data-how="quiz"]'); check('the quick quiz too', /^quiz\.html\?count=10&start=1&job=aws-support&/.test(leads(p)), p.went);
-  p.click('[data-how="read"]'); check('and reading', /^learn\.html\?list=\w+&job=aws-support/.test(leads(p)) && p.w.Prep.getList(new URL(p.went, 'http://x/').searchParams.get('list')).every((r) => A.list(o).some((y) => y.ref === r)), p.went);
-  p.click('[data-how="mock"]'); p.click('[data-from="job"]'); check('everything for the job is not only the plan', /^mock\.html\?list=/.test(leads(p)), p.went);
+  how(p, 'quiz'); check('the quick quiz too', /^quiz\.html\?count=10&start=1&job=aws-support&/.test(leads(p)), p.went);
+  how(p, 'read'); check('and reading', /^learn\.html\?list=\w+&job=aws-support/.test(leads(p)) && p.w.Prep.getList(new URL(p.went, 'http://x/').searchParams.get('list')).every((r) => A.list(o).some((y) => y.ref === r)), p.went);
+  how(p, 'mock'); p.click('[data-from="job"]'); check('everything for the job is not only the plan', /^mock\.html\?list=/.test(leads(p)), p.went);
   const all = open('practice.html?role=all'); check('a page without a job works too', !!leads(all) && /of 5$/.test(follow(all).at('.where')), all.went);
   const e = look(open('practice.html?job=data-analyst&kind=test&time=1d&role=analyst'), 'practice.html, an online test', 20);
   same('for an online test the quick quiz is chosen first', [e.one('[data-how="quiz"]').getAttribute('aria-pressed'), e.at('#start')], ['true', 'Start 10 questions']);
-  e.click('[data-how="tasks"]'); check('and its tasks start with SQL', /types=sql/.test(leads(e)), e.went);
+  how(e, 'tasks'); check('and its tasks start with SQL', /types=sql/.test(leads(e)), e.went);
 }
 {
   const seven = JSON.stringify({ many: { mock: 7, quiz: 12, task: 2 } }), y = (a) => open(a, { local: { 'prepSite.v1': seven } }), at = [y('mock.html?topic=dns,tls,http&role=support').at('.where'), y('quiz.html?topics=all&start=1&role=support').at('#qProgress'), y('scenarios.html?types=sql&start=1&role=support').at('#pos')];
   check('every start keeps the number', /of 7$/.test(at[0]) && /of 12\b/.test(at[1]) && /of 2$/.test(at[2]), at.join(' | '));
+}
+
+// Several ways in one practice: each part leads to the next one.
+{
+  const t = open('practice.html?role=support'); t.click('[data-from="topics"]'); t.click('#picker .hits [data-topic]');
+  ['read', 'quiz'].forEach((h) => t.click('[data-how="' + h + '"]')); t.click('[data-how="tasks"]'); look(t, 'practice.html, four ways', 30);
+  same('four ways at once, each with its number', [t.all('.parts label').map(text), t.all('.parts input').length, t.at('#start')], [['Read the answers', 'Mock interview', 'Quick quiz', 'Tasks'], 4, 'Start the 4 parts']);
+  type(t, '.parts [data-many="read"] input', 2); type(t, '.parts [data-many="mock"] input', 2); type(t, '.parts [data-many="quiz"] input', 3); type(t, '.parts [data-many="task"] input', 1);
+  const steps = () => Object.values(t.state.flows).sort((a, b) => b.t - a.t)[0].steps, first = leads(t), l = (h) => t.w.Prep.getList(new URL(h, 'http://x/').searchParams.get('list'));
+  check('it starts with reading, and the mock interview asks the same questions', /^learn\.html\?list=/.test(first) && l(steps()[1].href).join() === l(first).join() && l(first).length === 2, first);
+  same('the parts in order', steps().map((s) => s.href.split('.')[0]), ['learn', 'mock', 'quiz', steps()[3].href.split('.')[0]]);
+  const m = open(steps()[1].href, t.box); mock(m, 'g', 0);
+  same('after the mock interview comes the quick quiz', [m.at('.nextup .eyebrow'), m.at('.nextup .primary'), m.one('.nextup .primary').getAttribute('href')], ['Next: part 3 of 4', 'Start 3 questions', steps()[2].href]);
+  check('the same page outside of such a practice has no such card', open(steps()[1].href.replace(/&flow=.*/, ''), t.box).w.Practice.flowCard() === '');
+  t.click('[data-how="read"]'); t.click('[data-how="quiz"]'); t.click('[data-how="mock"]'); t.click('[data-how="tasks"]');
+  same('one way always stays', t.all('[data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').length, 1);
+  t.body.querySelector('#kind details').open = true; t.click(t.all('[data-kind]').find((b) => b.getAttribute('aria-pressed') !== 'true'));
+  same('two kinds of tasks are two parts', [t.at('#start'), (leads(t), steps().length)], ['Start the 2 parts', 2]);
 }
 
 // ---------------------------------------------------------------- the job field of the start page (index.html, with the results of search.js)
