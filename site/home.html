@@ -126,19 +126,27 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var c = !p.o.mix && p.o.card && SP.card(p.o.card);
     return p.o.mix ? p.o.mix : (c ? c.employer : M.job(p.o.job).name) + ', ' + p.kindName.toLowerCase();
   }
+  // The next set, or null when the sets of the round are done: a set after them, with later questions only (Ask.list), comes after
+  // the full mock interview that the plan page offers.
+  function setNow(p) {
+    var s = p.next && p.sets[p.next.set - 1], later = {};
+    A.list(p.o).forEach(function (x) { if (x.later) later[x.ref] = true; });
+    function extra(y) { return y.refs.every(function (r) { return later[r]; }); }
+    return s && s.num > 1 && !s.learned && extra(s) && !extra(p.sets[s.num - 2]) ? null : s;
+  }
   // Where "Go on" leads: the next step of the plan. With every set done, the plan page says what comes then.
   function step(p) {
-    var s = p.next && p.sets[p.next.set - 1];
+    var s = setNow(p);
     if (!s) return A.href.plan(p.o);
     if (p.next.what === 'learn') return A.href.learn({ set: s.num, plan: p.o });
     return !p.test ? A.href.mock({ set: s.num, plan: p.o })
-      : P.href('quiz.html', 'subjects=' + s.refs.map(A.topicOf).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(',') + '&count=' + s.refs.length + '&start=1&set=' + s.num + SP.ctx(p.o), p.o.role);
+      : P.href('quiz.html', 'subjects=' + s.refs.map(A.topicOf).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(',') + '&count=10&start=1&set=' + s.num + SP.ctx(p.o), p.o.role);
   }
   // The card "Next" of the plan opened last. p: Ask.plan(). due: how many questions rated Not yet wait to be repeated.
   function next(p, due) {
-    var s = p.next && p.sets[p.next.set - 1], learn = s && p.next.what === 'learn', say = p.test ? 'quick quiz' : 'mock interview';
+    var s = setNow(p), learn = s && p.next.what === 'learn', say = p.test ? 'quick quiz' : 'mock interview';
     var head = s ? 'Set ' + s.num + ': ' + s.title : p.sets.length ? 'Every set is done' : 'Your plan is empty';
-    var line = !p.sets.length ? 'Add a topic or an interview.' : !s ? 'Now a full ' + say + '.' : learn ? M.plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) : 'You learned it. Now the ' + say + ', about ' + P.mins(s.refs.length) + '.';
+    var line = !p.sets.length ? 'Add a topic or an interview.' : !s ? 'Now a full ' + say + '.' : learn ? M.plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) : 'You learned it. Now the ' + say + (p.test ? '.' : ', about ' + P.mins(s.refs.length) + '.');
     return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(step(p)) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
       (due ? '<p class="again">' + repeat(due) + '</p>' : '') + '</section>';
   }

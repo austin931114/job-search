@@ -69,6 +69,7 @@ details.fold > .fold { margin-bottom: 0; }
 @media (max-width: 40rem) {
   .sets summary { gap: 0.7rem; padding: 0.6rem 0.9rem; }
   .sets .in { padding: 0 0.9rem 0.8rem; }
+  .sets .qs a > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .steps { gap: 0.4rem 0.6rem; }
   .steps .btn { padding: 0 0.75rem; }
   .nextup .btn.big { width: 100%; justify-content: center; }
@@ -92,8 +93,8 @@ details.fold > .fold { margin-bottom: 0; }
 (function () {
   'use strict';
   var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, esc = P.esc, plural = M.plural;
-  // A day of up to ALL sets shows them all. A longer one shows AHEAD sets from the next one on, and closes the rest.
-  var ALL = 8, AHEAD = 5, DAYS = 3, LEFT = 15, MORE = 30;
+  // A day of up to ALL sets shows them all. A longer one shows AHEAD sets around the next one, and closes the rest.
+  var ALL = 7, AHEAD = 5, DAYS = 3, LEFT = 15, MORE = 30;
 
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
   function flat(a) { return [].concat.apply([], a); }
@@ -102,14 +103,15 @@ details.fold > .fold { margin-bottom: 0; }
   function isDone(s) { return s.done; }
   // A round with few questions does not fill a long plan. Ask.plan goes on with other questions for the same job then (later in
   // Ask.list). The sets of the round are the plan, and the others are more to do: own(p).sets and own(p).more. n: its questions.
+  // Two interviews take turns, so their plan has no such end.
   function own(p) {
     if (p.own) return p.own;
     var later = {}, k = 0;
     A.list(p.o).forEach(function (x) { if (x.later) later[x.ref] = true; });
     function mine(r) { return !later[r]; }
-    p.sets.forEach(function (s) { if (s.refs.some(mine)) k = s.num; });
+    if (interviews(p).length < 2) p.sets.forEach(function (s) { if (s.refs.some(mine)) k = s.num; });
     k = k || p.sets.length;
-    return (p.own = { sets: p.sets.slice(0, k), more: p.sets.slice(k), n: flat(p.sets.slice(0, k).map(function (s) { return s.refs; })).filter(mine).length || p.count, left: p.left.filter(mine) });
+    return (p.own = { sets: p.sets.slice(0, k), more: p.sets.slice(k), n: k < p.sets.length ? refsOf(p).filter(mine).length : p.count, left: p.left.filter(mine) });
   }
   function data(name, value) { return ' data-' + name + '="' + esc(value) + '"'; }
   function fold(id, name, note, body, open) {
@@ -162,7 +164,7 @@ details.fold > .fold { margin-bottom: 0; }
     // Every set of the round is done, and none of the others is begun: the full mock interview comes before more sets.
     if (!s || (y.more.length && s === y.more[0] && !s.learned)) {
       again = notYet(p);
-      on = (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, 10))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(learnHref(p, s)) + '">Go on with set ' + s.num + '</a>' : '');
+      on = (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, 10))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(learnHref(p, s)) + '">More questions: set ' + s.num + '</a>' : '');
       return p.test ? card('Every set is done', 'Now one quick quiz on all of it: 20 questions.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), 20), 'Start the quick quiz', on)
         : card('Every set is done', 'Now a full mock interview: ' + Math.min(10, p.count) + ' questions from all sets, out loud.', mockHref(p), 'Start the mock interview', on);
     }
@@ -210,7 +212,7 @@ details.fold > .fold { margin-bottom: 0; }
     function closed(id, name, sets, note) { return sets.length ? fold(id, name, note, rows(p, sets, show), has(sets, show)) : ''; }
     function day(d) {
       if (d.length <= ALL) return rows(p, d, show);
-      var i = !now || now > d[d.length - 1].num ? d.length : Math.max(0, now - d[0].num), from = i < 3 ? 0 : i, to = d.length - i - AHEAD < 3 ? d.length : i + AHEAD;
+      var i = !now || now > d[d.length - 1].num ? d.length : Math.max(0, now - d[0].num), from = i < 2 ? 0 : i, to = d.length - from - AHEAD < 2 ? d.length : from + AHEAD;
       return closed('done', plural(from, 'set') + ' done', d.slice(0, from), '') + rows(p, d.slice(from, to), show) + closed('later', plural(d.length - to, 'more set'), d.slice(to), P.mins(minutes(d.slice(to))));
     }
     function dayFold(d) {

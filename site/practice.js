@@ -9,6 +9,12 @@
   function uniq(a) { var seen = {}; return a.filter(function (x) { if (Object.prototype.hasOwnProperty.call(seen, x)) return false; seen[x] = true; return true; }); }
   function flat(a) { return [].concat.apply([], a); }
   function many(n, one, more) { return n + ' ' + (n === 1 ? one : more || one + 's'); }
+  // A topic in a few words: "Pipelines: build, test, release" is Pipelines. names(ids, 2): "DNS, Linux and 3 more".
+  function short(id) { return ((M.subject(id) || {}).name || '').split(': ')[0]; }
+  function names(ids, max) {
+    var all = uniq(ids.map(short).filter(Boolean)), n = max || 2;
+    return all.length === n + 1 ? all.join(', ') : all.slice(0, n).join(', ') + (all.length > n ? ' and ' + (all.length - n) + ' more' : '');
+  }
 
   // ------------------------------------------------------------ the plan
   // The plan in the address, else the one that was opened last: { job, card or mix, kind, time, role }. null: no plan yet.
@@ -134,9 +140,9 @@
   function day(when) { var t = String(when || '').slice(0, 10), d = t.split('-'); return t === P.today().slice(0, 10) ? 'Today' : d.length === 3 ? MONTHS[Number(d[1]) - 1] + ' ' + Number(d[2]) : t; }
   function sessionName(x) { return x.mode === 'mock' ? 'Mock interview' : x.mode === 'tasks' ? 'Tasks' : 'Quick quiz'; }
   function sessionTopics(x) {
-    var names = x.topics ? x.topics.map(function (id) { return (M.subject(id) || {}).name; }) : Object.keys(x.byTopic || {}).map(function (t) { return P.topicInfo(t).name; });
-    names = uniq(names.filter(Boolean));
-    return names.slice(0, 3).join(', ') + (names.length > 3 ? ' and ' + (names.length - 3) + ' more' : '');
+    if (x.topics) return names(x.topics, 3);
+    var all = Object.keys(x.byTopic || {}).map(function (t) { return P.topicInfo(t).name; });
+    return all.slice(0, 3).join(', ') + (all.length > 3 ? ' and ' + (all.length - 3) + ' more' : '');
   }
   function sessions() { return (P.load().quizHistory || []).filter(function (x) { return x && x.total; }).slice().reverse(); }
   function results(max) {
@@ -183,7 +189,7 @@
   // topics to tap under it. only: which topics count, such as those with quiz questions. Returns the field.
   function topicField(box, opts) {
     box.innerHTML = '<p class="lab">Which topic?</p><div class="find"></div><p class="hint none" role="status"></p><div class="pick hits" role="group" aria-label="Topics to choose">' +
-      (opts.offer || []).filter(function (id) { return !opts.only || opts.only(id); }).map(function (id) { return '<button type="button" data-topic="' + P.esc(id) + '">' + P.esc(M.subject(id).name) + '</button>'; }).join('') + '</div>';
+      (opts.offer || []).filter(function (id) { return !opts.only || opts.only(id); }).map(function (id) { return '<button type="button" data-topic="' + P.esc(id) + '">' + P.esc(short(id)) + '</button>'; }).join('') + '</div>';
     var hits = box.querySelector('.hits'), none = box.querySelector('.none');
     function choose(id) {
       if (!A().topic(id) || (opts.only && !opts.only(id))) { none.textContent = 'This topic has no quiz questions yet. Choose another one.'; return; }
@@ -199,14 +205,14 @@
     '.pick.hits{margin:.6rem 0 0}.pick.hits:empty,.pick.hits[hidden],.none:empty{display:none}' +
     '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}' +
     '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +
-    '.rows2 li>button:hover{background:var(--hover)}' +
+    '.rows2 li>button:hover{background:var(--hover)}.rows2 li>button:active{transform:none}.rows2 li>div{padding:.65rem 1.1rem}' +
     '.results{list-style:none;margin:0;padding:0}.results li{display:flex;align-items:center;gap:1rem;max-width:none;margin:0;padding:.55rem 0}.results li+li{border-top:1px solid var(--hair)}' +
     '.results .t{flex:1;min-width:0;line-height:1.35}.results b{display:block;font-weight:600}.results small{color:var(--muted);font-size:.88rem}.results .m{white-space:nowrap;font-weight:600}';
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
     plan: plan, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
-    brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, sessions: sessions, results: results, many: many, uniq: uniq,
+    brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, offers: offers, topicField: topicField
   };
 })();

@@ -24,16 +24,20 @@
 
   // ------------------------------------------------------------ words
   // Words that say nothing about the topic. They count only when a search has no other word, and in whole phrases.
-  var STOP = {};
+  var STOP = {}, BASE = Object.create(null);
   split('a an the and or but if then than that this these those there here is are was were be been being am to of in on at by for from with without into onto as it its their his her your you they them we our us not no nor so such can cant could should would may might must will wont shall cannot do dont does doesnt did didnt done has have had which who whom whose what when where why how i im me my he she one just very also about up out off some any all each more most other only own same too yes get got between').forEach(function (w) { STOP[w] = true; });
   // Words of any interview question. They count, but much less than the others.
   var SOFT = {};
   split('interview question answer explain describe difference example handle multiple several many different big biggest good best new way thing tell give use using make need want know time work working job team company approach').forEach(function (w) { SOFT[w] = SOFT[stem(w)] = true; });
   function words(text) {
-    return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/'(s|re|ve|ll|d|m)\b/g, '').replace(/'/g, '').split(/[^a-z0-9+#]+/).filter(Boolean);
+    text = String(text || '').toLowerCase();
+    if (/[^\x00-\x7f]/.test(text)) text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
+    if (text.indexOf("'") >= 0) text = text.replace(/'(s|re|ve|ll|d|m)\b/g, '').replace(/'/g, '');
+    return text.match(/[a-z0-9+#]+/g) || [];
   }
   // The base of a word, so that plural and singular, and "cache" and "caching", are the same.
-  function stem(w) {
+  function stem(w) { return BASE[w] || (BASE[w] = base(w)); }
+  function base(w) {
     if (w.length < 4 || /\d/.test(w) || w === 'cors') return w;
     function sound(s) { return s.length > 2 && /[aeiouy]/.test(s); }
     if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y'; else if (/(ss|x|ch|sh|zz)es$/.test(w)) w = w.slice(0, -2); else if (/[^sui]s$/.test(w)) w = w.slice(0, -1);
@@ -43,7 +47,11 @@
     return w.length > 4 && /e$/.test(w) ? w.slice(0, -1) : w;
   }
   // The words of a text of the index. A name such as AccessDenied counts as one word, and as its parts.
-  function stems(text) { return words(String(text || '').replace(/[A-Za-z]*[a-z][A-Z][A-Za-z]*/g, function (x) { return x + ' ' + x.replace(/([a-z])([A-Z])/g, '$1 $2'); })).filter(function (w) { return !STOP[w]; }).map(stem); }
+  function stems(text) {
+    text = String(text || '');
+    if (/[a-z][A-Z]/.test(text)) text = text.replace(/[A-Za-z]+/g, function (x) { return /[a-z][A-Z]/.test(x) ? x + ' ' + x.replace(/([a-z])([A-Z])/g, '$1 $2') : x; });
+    return words(text).filter(function (w) { return !STOP[w]; }).map(stem);
+  }
 
   // ------------------------------------------------------------ the index
   // How much a word counts, by where it stands.
@@ -87,7 +95,7 @@
     // A short form and its full name, from the list of words.
     docs.forEach(function (x) { if (x.kind === 'words' && x.full && /^[A-Z0-9][A-Za-z0-9]{1,5}$/.test(x.own)) same([x.own, x.full]); });
     var list = Object.keys(post);
-    IX = { from: S, docs: docs, post: post, list: list, same: at, rounds: rows(S.rounds), n: docs.length };
+    IX = { from: S, docs: docs, post: post, list: list, same: at, rounds: rows(S.rounds), n: docs.length, known: Object.create(null) };
     return IX;
   }
 
@@ -96,15 +104,21 @@
   function near(a, b, open) {
     var la = a.length, lb = b.length, i = 0;
     if (lb < la - 1 || (!open && lb > la + 1)) return false;
-    while (i < la && i < lb && a.charAt(i) === b.charAt(i)) i++;
-    if (i >= la - 1 && (open || lb <= la + 1)) return true;
-    var ra = a.slice(i), rb = b.slice(i);
-    function fits(x, y) { return open ? y.indexOf(x) === 0 : x === y; }
-    return fits(ra.slice(1), rb.slice(1)) || fits(ra.slice(1), rb) || fits(ra, rb.slice(1)) || (ra.charAt(0) === rb.charAt(1) && ra.charAt(1) === rb.charAt(0) && fits(ra.slice(2), rb.slice(2)));
+    while (i < la && i < lb && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+    return rest(a, i + 1, b, i + 1, open) || rest(a, i + 1, b, i, open) || rest(a, i, b, i + 1, open) || (a.charCodeAt(i) === b.charCodeAt(i + 1) && a.charCodeAt(i + 1) === b.charCodeAt(i) && rest(a, i + 2, b, i + 2, open));
+  }
+  // Is a from x on the same as b from y on?
+  function rest(a, x, b, y, open) {
+    var la = a.length, left = b.length - y - (la - x);
+    if (open ? left < 0 : left !== 0) return false;
+    while (x < la) if (a.charCodeAt(x++) !== b.charCodeAt(y++)) return false;
+    return true;
   }
   // The words of the index for one typed word: { stem: how well it fits, 0 to 1 }. last: the word is still being typed.
   function match(w, last) {
-    var I = index(), s = stem(w), out = {}, any = false;
+    var I = index(), had = I.known[w + (last ? '*' : '')], s = stem(w), out = {}, any = false;
+    if (had) return had;
+    I.known[w + (last ? '*' : '')] = out;
     function hit(x, q) { if (!(out[x] >= q)) out[x] = q; any = true; }
     if (I.post[s]) hit(s, 1);
     var exact = any;
@@ -180,11 +194,11 @@
       if (!f || cover < 0.55) return;
       if (cover > 0.99) {
         var norm = x.norm || (x.norm = ' ' + words(x.own).join(' ') + ' ');
-        // The same words in the same order, the whole name, or a name with few other words fit better.
+        // The same words in the same order, or a name with few other words, fit better.
         if (raw.length > 1 && norm.indexOf(phrase) >= 0) f += norm.indexOf(phrase) === 0 ? 0.5 : 0.4;
         f += 0.3 * S.own[d] / S.total * raw.length / Math.max(raw.length, split(norm).length);
       }
-      var is = exact(x, phrase, raw);
+      var is = cover > 0.99 && exact(x, phrase, raw);
       if (is) { f = Math.max(f, 1) + 0.5; cover = 1; }
       f *= cover * cover;
       (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is });
@@ -260,7 +274,7 @@
     if (state === 'loading') return;
     state = 'loading';
     var s = document.createElement('script');
-    function done(ok) { state = ''; if (!ok) s.remove(); waiting.splice(0).forEach(function (f) { f(ok && !!window.SEARCH); }); }
+    function done(ok) { state = ''; if (!ok) s.remove(); else setTimeout(index, 0); waiting.splice(0).forEach(function (f) { f(ok && !!window.SEARCH); }); }
     s.src = 'data/search.js'; s.onload = function () { done(true); }; s.onerror = function () { done(false); };
     document.head.appendChild(s);
   }

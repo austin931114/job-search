@@ -93,13 +93,9 @@ main.one > h1 { margin-bottom: 0.9rem; }
       draw();
       return draw;
     }
-    function names(refs) {
-      var all = X.uniq(refs.map(A.topicOf)).map(function (t) { return A.topic(t).name; });
-      return all.slice(0, 2).join(', ') + (all.length > 2 ? ' and ' + (all.length - 2) + ' more' : '');
-    }
     wire(document.getElementById('mock'), mock, function () {
       var c = X.pick({ again: mock.from === 'again', n: mock.n }, plan);
-      return !c || !c.refs.length ? '' : (c.set ? 'Set ' + c.set + ': ' : '') + names(c.refs);
+      return !c || !c.refs.length ? '' : (c.set ? 'Set ' + c.set + ': ' : '') + X.names(c.refs.map(A.topicOf));
     }, function () { return mock.from === 'topic' ? A.href.mock({ topic: mock.topic, n: mock.n }) : mock.from === 'again' ? A.href.mock({ again: true, n: mock.n }) : X.mockHref(plan, mock.n); });
     var redraw = wire(document.getElementById('quiz'), quiz, function () { return ''; }, function () {
       return X.quizHref(quiz.from === 'topic' ? { topics: [quiz.topic] } : quiz.from === 'missed' ? { mode: 'missed' } : { plan: plan });

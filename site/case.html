@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Task</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* This page only: a problem with its output, the steps of the answer, the words to say, and the list of topics. */
+.q h1:focus, .score h1:focus, .steps li:focus, .answer:focus { outline: none; }
+/* A long name of a topic is cut, so that the top line stays one line on a phone. */
+.stepline { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.stepline .back { justify-self: start; max-width: 100%; }
+.stepline .segs { grid-column: 1 / -1; }
+.stepline .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name { margin: 0; font-size: 0.92rem; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.who { margin: 0.75rem 0 0; }
+.q h1 { margin: 0.1rem 0 0; }
+.q h1.long { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.32rem); line-height: 1.38; font-weight: 600; letter-spacing: -0.01em; text-wrap: wrap; }
+.rule { margin: 0.9rem 0 0; }
+.prompt { margin: 1.1rem 0 0; font-size: 1.06rem; line-height: 1.45; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.tools .btn { min-height: 46px; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.tools .linkish { margin: 0.35rem 0 -0.6rem; font-size: 0.95rem; }
+/* Output and code keep their lines and scroll in their own box. A long command wraps between its words. */
+.ex { margin: 1.1rem 0 0; }
+.ex h3 { margin: 0 0 0.4rem; font-size: 0.92rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.answer .ex { margin: 0 0 1.25rem; }
+.q pre { margin: 0; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); white-space: pre; overflow-x: auto; font-size: 0.8125rem; line-height: 1.5; }
+.q pre code { padding: 0; background: none; font-size: 1em; overflow-wrap: normal; }
+.brief { margin: 0.9rem 0 0; }
+.brief pre { white-space: pre-wrap; font: inherit; line-height: 1.5; }
+.brief pre code { font: inherit; overflow-wrap: anywhere; }
+.cmd { overflow-x: auto; }
+.cmd code { display: inline-block; max-width: 100%; box-sizing: border-box; padding: 0.3em 0.6em; }
+code.long { white-space: normal; }
+code.long span { white-space: nowrap; }
+.q textarea { margin: 1rem 0 0; min-height: 9rem; font-size: 1rem; }
+.answer p { margin: 0 0 1.1rem; line-height: 1.5; }
+.answer .old { color: var(--muted); font-size: 0.94rem; }
+.steps { margin: 0 0 1.1rem; padding-left: 1.5rem; }
+.steps li { max-width: none; margin: 0 0 0.7rem; line-height: 1.45; }
+.steps li p { margin: 0.1rem 0 0; line-height: 1.45; }
+.steps li .cmd, .steps li pre { margin: 0.3rem 0; }
+.words { margin: 0 0 1.25rem; padding: 0.85rem 1rem 0.95rem; border-radius: var(--radius-sm); background: var(--accent-soft); line-height: 1.55; }
+.words b { display: block; margin-bottom: 0.15rem; color: var(--accent); }
+details.fold { margin: 0; }
+details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
+.answer details.fold > :last-child { margin-bottom: 0; }
+.fold h3 { margin: 0; font-size: 0.95rem; }
+.fold .to { display: inline-flex; align-items: center; min-height: 44px; }
+.score { margin: 0.5rem 0 1.25rem; }
+.score h1 { margin: 0 0 0.3rem; }
+.score p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.rows2 li { max-width: none; margin: 0; }
+.also { margin: -0.5rem 0 1rem; }
+.also a { display: inline-flex; align-items: center; min-height: 44px; }
+.topics h2 { margin: 1.75rem 0 0.6rem; font-size: 1.2rem; }
+.topics .find { width: 100%; min-height: 48px; margin: 0 0 0.9rem; padding: 0.4rem 0.9rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; -webkit-appearance: none; appearance: none; }
+.topics .fold:last-child { border-bottom: 1px solid var(--hair); }
+.topics .rows2 li > a { min-height: 52px; }
+@media (max-width: 40rem) { .q pre { padding: 0.65rem 0.75rem; font-size: 0.75rem; } .brief pre { font-size: 1rem; } }
+</style>
+</head>
+<body>
+<main id="main" class="one"><p class="muted">Loading.</p></main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="old-links.js"></script>
+<script src="practice.js"></script>
+<script>
+// Tasks to say out loud, as in a live round: find the cause of a fault, answer a customer, design a solution, write something.
+// One task on a screen: the problem, then the answer, then "Not yet" or "Got it". A task of a live round opens step by step.
+// case.html?id=<ref> | ?topic=dns or dns,tls | ?set=3&<plan> | ?kind=fault (role, design, write) | ?again=1 (the ones rated Not
+// yet), with n=5 | without all of these: the kinds and the topics that have tasks. Ask['case'] of ask.js draws the texts.
+// The session is kept in this tab (sessionStorage), and each task is a step in the browser's history. So back, forward and a
+// reload show the same task again. window.CasePage has the parts that tests/case-test.js calls.
+(function () {
+  'use strict';
+  var P = window.Prep, A = window.Ask, M = window.StudyMap, SP = window.StudyPlan, X = window.Practice, esc = P.esc;
+  function plain(html) { return String(html || '').replace(/<[^>]+>/g, ''); }
+  function link(href, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '">' + text + '</a>'; }
+
+  // ------------------------------------------------------------ the words around a task
+  var CHECKS = 'Order of checks', THEN = 'What does that tell you, and what is next?';
+  // The tasks with an output or a piece of code ask three things, always the same ones.
+  var ASKS = { 'What it rules out.': 'What does it rule out?', 'What users see.': 'What do users see?', 'The rule to keep.': 'What is the rule to keep?' };
+  // Does the output belong to the problem? The drawing of a design, or what a command showed, is a part of the answer.
+  function early(t) { return !!t.example && (t.sim || !/^(design|linux)#/.test(t.ref)); }
+  function brief(t) { return /^<h3>Your brief/.test(t.example); }
+  // The rule of a live round, which a reader needs before the first step.
+  function rule(t) { return t.sim && t.first && !/\?/.test(t.first); }
+  // ask and how: what to do before the answer opens. show, more: the button for the first and for each next step. head: the
+  // title of the steps.
+  function words(t) {
+    var w = { ask: '', how: 'Say it out loud.', show: 'Show a good answer', more: 'Show the next step', head: t.stepsName };
+    if (t.kind === 'design') { w.ask = 'What do you ask, and what do you build?'; w.how = 'Say it out loud, or draw it.'; }
+    else if (t.kind === 'write') { w.ask = 'Write it here or on paper.'; w.how = 'Say what you do while you write.'; w.show = 'Show the answer'; w.head = 'How to do it'; }
+    else if (t.kind === 'role') { w.ask = t.sim ? 'What do you say first?' : 'What do you say and do?'; if (t.sim) w.show = 'Show the first step'; }
+    else if (t.stepsName !== CHECKS || /^Hands-on/.test(t.title)) { w.ask = 'What do you do first?'; w.show = t.sim ? 'Show the first step' : 'Show the steps'; if (t.stepsName === CHECKS) w.head = 'How to do it'; }
+    else if (early(t)) { w.how = 'Say your answer out loud.'; w.show = w.more = 'Show the answer'; w.head = 'The answer'; }
+    else { w.ask = 'What do you check first?'; w.show = t.sim ? 'Show the first check' : 'Show the checks'; w.more = 'Show the next check'; }
+    return w;
+  }
+  function prompt(ask, how) { return '<p class="prompt">' + (ask ? '<b>' + ask + '</b> ' : '') + (how || '') + '</p>'; }
+
+  // ------------------------------------------------------------ one task as HTML. y: { ref, open, from, r, secs, run, took, draft }
+  // open: how many steps are shown. from: the first one of the last tap.
+  function example(t) { return '<div class="ex' + (brief(t) ? ' brief' : '') + '">' + t.example + '</div>'; }
+  function problem(t, y) {
+    var title = t.title.replace(/^(Live round|Simulation) \d+: /, ''), ex = early(t) ? example(t) : '';
+    return '<p class="name">' + title.charAt(0).toUpperCase() + title.slice(1) + '</p>' + (brief(t) ? ex : '') + (rule(t) ? '<p class="rule">' + t.first + '</p>' : '') +
+      '<p class="who">' + (/^[^.!?]*\?$/.test(plain(t.says)) ? 'They ask:' : 'They say:') + '</p><h1 tabindex="-1"' + (plain(t.says).length > 110 ? ' class="long"' : '') + '>' + t.says + '</h1>' + (brief(t) ? '' : ex) +
+      (t.kind === 'write' && (!y.open || y.draft) ? '<textarea class="code" id="draft" aria-label="Your answer" spellcheck="false" autocomplete="off" autocapitalize="off">' + esc(y.draft || '') + '</textarea>' : '');
+  }
+  function step(s) {
+    return s.tells || s.cmd || s.code ? '<b>' + s['do'] + '</b>' + (s.cmd ? '<p class="cmd">' + s.cmd + '</p>' : '') + s.code + (s.tells ? '<p>' + s.tells + '</p>' : '') : s['do'];
+  }
+  function mark(name, html, cls) { return html ? '<p' + (cls ? ' class="' + cls + '"' : '') + '><b>' + name + ':</b> ' + html + '</p>' : ''; }
+  function time(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function took(y) { return y.run ? Math.floor((Date.now() - y.run) / 1000) : y.took || 0; }
+  function clock(y) { return y.run ? time(took(y)) + ' Stop' : y.took ? time(y.took) + ' Start again' : 'Start the clock'; }
+  // The part under the problem: what to do now, or the answer as far as it is open.
+  function answer(t, y) {
+    var n = t.steps.length, w = words(t), done = y.open >= n, said = t.kind === 'role' && !t.sim, h = '';
+    var tools = '<div class="tools">' + (t.kind === 'role' ? '<button class="btn" type="button" data-do="clock" id="clock">' + clock(y) + '</button>' : '') + (t.sim ? '<button class="linkish" type="button" data-do="all">Show everything</button>' : '') + '</div>';
+    if (!y.open) return prompt(w.ask, w.how) + tools;
+    var tell = t.tell ? '<div class="words"><b>' + esc(t.tellName) + '</b>' + t.tell + '</div>' : '';
+    if (done && y.took) h += '<p class="old">You took ' + time(y.took) + '.</p>';
+    if (!rule(t)) h += mark(/\?/.test(t.first) ? 'Ask first' : 'First', t.first, y.from ? 'old' : '');
+    if (said) h += tell;
+    if (t.example && !early(t)) h += example(t);
+    h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i < y.from ? ' class="old"' : i === y.from ? ' id="new" tabindex="-1"' : '') + '>' + step(s) + '</li>'; }).join('') + '</ol>';
+    if (!done) return '<div class="answer" tabindex="-1">' + h + '</div>' + prompt(ASKS[plain(t.steps[y.open]['do'])] || THEN) + tools;
+    return '<div class="answer" tabindex="-1">' + h + mark(esc(t.fixName), t.fix) + (said ? '' : tell) + '<details class="fold"><summary>More detail</summary>' +
+      link(A.href.learn({ topic: t.topic }), 'Questions on this topic: ' + esc(t.topicName), 'to') + (t.sources ? '<h3>Sources</h3>' + t.sources : '') + '</details></div>';
+  }
+  function dock(t, y) {
+    if (y.open < t.steps.length) return '<button class="btn primary" type="button" data-do="open">' + (y.open ? words(t).more : words(t).show) + '</button>';
+    return '<button class="btn" type="button" data-do="again">Not yet</button><button class="btn primary" type="button" data-do="got">Got it</button>';
+  }
+
+  // ------------------------------------------------------------ which tasks
+  // The new ones first, then those rated Not yet, then those rated Got it.
+  function byState(refs) {
+    var rank = { 'new': 0, again: 1, got: 2 };
+    return refs.map(function (r, i) { return [rank[A.state(r)], i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (z) { return z[2]; });
+  }
+  // One from each topic in turn. first: the topics that take their turns before all others.
+  function turns(refs, first) {
+    var by = {}, ids = [];
+    refs.forEach(function (r) { var id = A.topicOf(r); if (!by[id]) { by[id] = []; ids.push(id); } by[id].push(r); });
+    first = first.filter(function (id) { return by[id]; });
+    return [first, ids.filter(function (id) { return first.indexOf(id) < 0; })].reduce(function (all, l) { return all.concat(SP.turns(l.map(function (id) { return by[id]; }))); }, []);
+  }
+  function rated(state) { return A.cases({}).filter(function (r) { return A.state(r) === state; }); }
+  // x: { id, set, topics, kind, again, n } from the address. A mix starts with the topics of the reader's own plan or job.
+  function pick(x, o) {
+    if (x.id) return A.cases({ id: x.id });
+    if (x.set) return o ? A.cases({ set: x.set, plan: o }) : [];
+    if (x.topics) return x.topics.length > 1 ? byState(turns(A.cases({ topic: x.topics }), x.topics)).slice(0, 3) : x.topics.length ? byState(A.cases({ topic: x.topics })) : [];
+    if (x.again) return rated('again').sort(function (a, b) { return A.last(a).at - A.last(b).at; }).slice(0, x.n);
+    return byState(turns(A.cases({ kind: x.kind }), X.offers(X.plan(), 999))).slice(0, x.n);
+  }
+  function read(q) {
+    function get(k) { return q.get(k) || ''; }
+    var topics = get('topic') ? X.uniq(get('topic').split(',').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean)) : null;
+    return { id: get('id'), set: Math.max(0, Math.floor(Number(get('set')))) || 0, topics: topics, again: get('again') === '1', kind: Object.keys(A.KINDS).indexOf(get('kind')) >= 0 ? get('kind') : '', n: Math.min(10, Math.max(1, Math.floor(Number(get('n'))) || 5)) };
+  }
+
+  window.CasePage = { words: words, early: early, problem: problem, answer: answer, dock: dock, pick: pick, read: read };
+
+  // ------------------------------------------------------------ the session in this tab
+  // S: { at, i, done, list }, i: the task on the screen, or the number of tasks for the last screen. T and Y: the task on the
+  // screen and its place in the list.
+  var main = document.getElementById('main'), KEEP = 'case' + location.search, HOUR = 3600000, x, plan, S, T = null, Y = null, since = 0, timer = 0;
+  function save() { try { sessionStorage.setItem(KEEP, JSON.stringify(S)); } catch (e) { /* no storage: only a reload starts again */ } }
+  // An unfinished session goes on for an hour. A finished one comes back only on the way back or on a reload.
+  function resume() {
+    var s = null, nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    try { s = JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) { /* no storage */ }
+    return s && s.list && s.list.length && Date.now() - s.at < HOUR && (!s.done || (nav && nav.type !== 'navigate')) && s.list.every(function (y) { return A.cases({ id: y.ref }).length; }) ? s : null;
+  }
+
+  A.ready(function () {
+    P.nav('case.html');
+    x = read(P.params);
+    if (!x.id && !x.set && !x.topics && !x.again && !x.kind) { overview(); return; }
+    plan = SP.here() || (x.set ? X.plan() : null);
+    S = resume();
+    var st = history.state, i = S && st && typeof st.at === 'number' ? st.at : -1;
+    if (!S) S = { at: Date.now(), i: 0, done: false, list: pick(x, plan).map(function (r) { return { ref: r, open: 0, from: 0 }; }) };
+    if (!S.list.length) { nothing(); return; }
+    if (!(i >= 0 && i <= S.list.length)) i = S.i;
+    history.replaceState({ at: i }, '');
+    window.addEventListener('popstate', function (e) { show(Math.min((e.state && e.state.at) || 0, S.list.length)); });
+    show(i);
+  }, { more: function () { return SP.cardFiles(X.plan()); } });
+
+  // ------------------------------------------------------------ the screens
+  function back() {
+    var id = x.topics && x.topics.length === 1 ? x.topics[0] : x.id ? A.topicOf(x.id) : '';
+    return plan ? link(A.href.plan(plan), 'My plan', 'back') : id ? link(P.href('learn.html', 'topic=' + id + '&more=cases'), '<span>' + esc(A.topic(id).name) + '</span>', 'back') : link(P.href('practice.html'), 'Practice', 'back');
+  }
+  function top(where, segs) { return '<div class="stepline">' + back() + '<span class="where">' + where + '</span>' + (segs || '') + '</div>'; }
+  function show(i) {
+    var n = S.list.length;
+    clearInterval(timer); T = null;
+    S.i = i; save();
+    if (i >= n) { end(); return; }
+    Y = S.list[i];
+    A.load([Y.ref], function () {
+      if (S.i !== i) return;
+      T = A['case'](Y.ref);
+      if (!T.loaded) { T = null; lost(); return; }
+      document.title = T.kindName;
+      main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 ? '<span class="segs" aria-hidden="true">' + S.list.map(function (z, k) { return '<i class="' + (k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : '') + '"></i>'; }).join('') + '</span>' : '') +
+        '<article class="q">' + problem(T, Y) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
+      since = Date.now();
+      if (Y.run) run();
+      begin(i > 0 || Y.open > 0);
+      // The other tasks load while this one is read.
+      A.load(S.list.map(function (z) { return z.ref; }));
+    });
+  }
+  // The top of a new screen. A screen reader starts at its title, also after a tap.
+  function begin(focus) {
+    A.fix(main);
+    window.scrollTo(0, 0);
+    var h = focus && main.querySelector('h1');
+    if (h) h.focus({ preventScroll: true });
+  }
+  function open(all) {
+    var n = T.steps.length, box = document.getElementById('answer'), field = document.getElementById('draft');
+    if (Y.secs == null) Y.secs = Math.round((Date.now() - since) / 1000);
+    Y.from = Y.open; Y.open = all || !T.sim ? n : Y.open + 1;
+    if (Y.open === n && Y.run) stop();
+    if (field && !Y.draft) field.parentNode.removeChild(field);
+    save();
+    box.innerHTML = answer(T, Y);
+    document.getElementById('dock').innerHTML = dock(T, Y);
+    A.fix(box);
+    bring(box, T.sim ? document.getElementById('new') : box.querySelector('.answer'));
+  }
+  // Scrolls only as far as needed: down to the end of what is new, but its start stays on the screen, under the menu.
+  function bring(box, el) {
+    var menu = document.querySelector('body > header'), bar = document.getElementById('dock');
+    if (!el || !el.getBoundingClientRect || !menu || !bar) return;
+    var room = bar.getBoundingClientRect().top - 16, start = el.getBoundingClientRect().top - menu.getBoundingClientRect().bottom - 16, by = Math.min(start, box.getBoundingClientRect().bottom - room);
+    if (!T.sim && el.getBoundingClientRect().top < room * 0.55) by = 0;
+    el.focus({ preventScroll: true });
+    if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function run() { clearInterval(timer); timer = setInterval(function () { var b = document.getElementById('clock'); if (b) b.textContent = clock(Y); }, 500); }
+  function stop() { clearInterval(timer); Y.took = Math.max(1, took(Y)); Y.run = 0; }
+  function rate(r) {
+    var had = Y.r;
+    T = null; Y.r = r;
+    // A task that the reader opened once more with the way back is saved again only when its rating changed.
+    if (had !== r) A.rate(Y.ref, r, { secs: Y.took || Y.secs || 0 });
+    history.pushState({ at: S.i + 1 }, '');
+    show(S.i + 1);
+  }
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-do]'), what = b && b.getAttribute('data-do');
+    if (!what || !T) return;
+    if (what === 'open' || what === 'all') open(what === 'all');
+    else if (what === 'clock') { if (Y.run) stop(); else { Y.run = Date.now(); run(); } b.textContent = clock(Y); save(); }
+    else rate(what);
+  });
+  main.addEventListener('input', function (e) { if (e.target.id === 'draft' && Y) { Y.draft = e.target.value; save(); } });
+  // Space or Enter opens the next step, 1 is Not yet, 2 is Got it. A key on a button, a link or a field keeps its own meaning.
+  document.addEventListener('keydown', function (e) {
+    if (!T || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('a, button, input, textarea, select, summary'))) return;
+    var done = Y.open >= T.steps.length;
+    if (!done && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); open(false); }
+    else if (done && (e.key === '1' || e.key === '2')) rate(e.key === '1' ? 'again' : 'got');
+  });
+
+  // ------------------------------------------------------------ the last screen
+  function row(ref, m) { var t = A['case'](ref); return '<li>' + link(A.href['case']({ id: ref }), '<span class="t"><b>' + t.title + '</b><small>' + esc(t.topicName) + '</small></span><span class="m">' + m + '</span>') + '</li>'; }
+  function end() {
+    var all = S.list, had = all.filter(function (y) { return y.r === 'got'; }).length, not = all.filter(function (y) { return y.r !== 'got'; }), kind = A['case'](all[0].ref).kindName;
+    if (!S.done) { S.done = true; save(); if (!x.id) X.keep({ mode: 'tasks', right: had, total: all.length, topics: X.uniq(all.map(function (y) { return A.topicOf(y.ref); })) }); }
+    document.title = x.kind || x.id ? kind : 'Tasks';
+    main.innerHTML = top(x.kind || x.id ? esc(kind) : 'Tasks') + '<div class="score"><h1 tabindex="-1">' + (all.length > 1 ? 'You had ' + had + ' of ' + all.length : had ? 'You had it' : 'Not yet') + '</h1><p>' +
+      (!not.length ? 'Well done.' : not.length === 1 ? 'Try this one again tomorrow.' : 'Try these ' + not.length + ' again tomorrow.') + '</p></div>' +
+      (not.length && !x.id ? '<ol class="rows2">' + not.map(function (y) { return row(y.ref, 'Try again'); }).join('') + '</ol>' : '') + next(had);
+    begin(true);
+  }
+  // One thing to do next: the plan, the questions of the topic, or more tasks of the same kind.
+  function next(had) {
+    var id = x.topics && x.topics.length === 1 ? x.topics[0] : x.id ? A.topicOf(x.id) : '', used = S.list.map(function (y) { return y.ref; }), left;
+    if (plan) return X.nextCard(plan) || other();
+    if (id) {
+      left = A.topic(id).cases.filter(function (r) { return used.indexOf(r) < 0 && A.state(r) !== 'got'; }).length;
+      var questions = A.href.learn({ topic: id }), tasks = A.href['case']({ topic: id }), name = A.topic(id).name;
+      if (had && left) return X.card('Next', name, X.many(left, 'more task') + ' on this topic.', tasks, 'Next task') + '<p class="also">' + link(questions, 'Questions on this topic') + '</p>';
+      return X.card('Next', name, 'Its questions and answers.', questions, 'Open the questions') + (left ? '<p class="also">' + link(tasks, X.many(left, 'more task') + ' on this topic') + '</p>' : '');
+    }
+    if (x.kind) {
+      left = A.cases({ kind: x.kind }).filter(function (r) { return A.state(r) === 'new'; }).length;
+      return X.card('Next', A.KINDS[x.kind], left ? X.many(left, 'new task') + ' left.' : 'You did them all.', A.href['case']({ kind: x.kind, n: x.n }), left ? X.many(Math.min(left, x.n), 'new task') : 'Do ' + x.n + ' of them again');
+    }
+    return other();
+  }
+  function other() { return X.nextCard(X.plan()) || X.card('Next', 'Practice', 'Choose what to say out loud.', P.href('practice.html'), 'Go to practice'); }
+  function nothing() {
+    var id = x.topics && x.topics[0], practice = X.card('Next', 'Practice', 'Choose what to say out loud.', P.href('practice.html'), 'Go to practice');
+    main.innerHTML = top('Tasks') + '<div class="score"><h1 tabindex="-1">' + (x.id ? 'This task is not here' : x.again ? 'Nothing to repeat' : id ? 'No tasks on this topic yet' : 'No tasks here') + '</h1><p>' +
+      (x.id ? 'The link may be an old one.' : x.again ? 'You rated no task Not yet.' : id ? 'It has questions and answers.' : x.set && plan ? 'This set has questions only.' : 'The link may be an old one.') + '</p></div>' +
+      (id ? X.card('Next', A.topic(id).name, '', A.href.learn({ topic: id }), 'Open the questions') : x.set && plan ? X.nextCard(plan) || practice : practice);
+    begin(false);
+  }
+  function lost() {
+    main.innerHTML = top('Task') + '<div class="score"><h1 tabindex="-1">This task did not load</h1><p>Check the connection, then try again.</p></div>' + X.card('Next', 'Load it again', '', location.pathname.split('/').pop() + location.search, 'Try again');
+    begin(false);
+  }
+
+  // ------------------------------------------------------------ no task named: the kinds and the topics
+  var LINES = { fault: 'Something is broken. What do you check first?', role: 'An upset customer, a first call, a test that stalls', design: 'Say or draw how you would build it', write: 'A Dockerfile, a workflow or a small script' };
+  function count(refs) { var got = refs.filter(function (r) { return A.state(r) === 'got'; }).length; return got ? got + ' of ' + refs.length + ' done' : X.many(refs.length, 'task'); }
+  function line(href, name, small, m) { return '<li>' + link(href, '<span class="t"><b>' + esc(name) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</span><span class="m">' + m + '</span>') + '</li>'; }
+  function topicLine(id) { return line(A.href['case']({ topic: id }), A.topic(id).name, '', count(A.topic(id).cases)); }
+  // The groups of topics, all closed. With a text in the field: the topics that fit it, in one list.
+  function topicList(text) {
+    var has = {}, fits;
+    A.cases({}).forEach(function (r) { has[A.topicOf(r)] = true; });
+    if (text.trim().length > 1) {
+      fits = X.uniq(M.findSubjects(text).map(function (z) { return z.s.id; })).filter(function (id) { return has[id]; });
+      return fits.length ? '<ol class="rows2">' + fits.map(topicLine).join('') + '</ol>' : '<p class="muted">No topic with tasks fits. Try a shorter word.</p>';
+    }
+    return window.SUBJECTS.map(function (g) {
+      var ids = X.uniq(g.list.map(function (s) { return (A.topic(s.id) || {}).id; })).filter(function (id) { return has[id]; }), all = [].concat.apply([], ids.map(function (id) { return A.topic(id).cases; }));
+      return ids.length ? '<details class="fold"><summary>' + esc(g.name) + ' <span>' + count(all) + '</span></summary><ol class="rows2">' + ids.map(topicLine).join('') + '</ol></details>' : '';
+    }).join('');
+  }
+  function overview() {
+    var again = rated('again').length;
+    document.title = 'Tasks';
+    main.innerHTML = '<h1>Tasks</h1><p class="lead">Say your answer out loud, then compare.</p><ol class="rows2">' +
+      Object.keys(A.KINDS).map(function (k) { return line(A.href['case']({ kind: k, n: k === 'fault' ? 5 : 3 }), A.KINDS[k], LINES[k], count(A.cases({ kind: k }))); }).join('') +
+      (again ? line(P.href('case.html', 'again=1'), 'Rated Not yet', 'Do them again', X.many(again, 'task')) : '') + '</ol>' +
+      '<div class="topics"><h2>Tasks on one topic</h2><input class="find" type="search" id="find" placeholder="DNS, SQL, Docker ..." aria-label="Find a topic" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="topics">' + topicList('') + '</div></div>';
+    document.getElementById('find').addEventListener('input', function () { document.getElementById('topics').innerHTML = topicList(this.value); });
+    A.fix(main);
+  }
+})();
+</script>
+</body>
+</html>

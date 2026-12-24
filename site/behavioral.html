@@ -17,7 +17,14 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 .count { margin: 0 0 1.1rem; }
 .count b { color: var(--text); }
 .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.5rem; }
+.rows2 li { margin: 0; max-width: none; }
+details.fold { margin: 0; }
+details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
+.sub .muted { float: right; font-size: 0.88rem; font-weight: 400; letter-spacing: 0; }
 .rows2 .m.got { color: var(--good); font-weight: 600; }
+.rows2 .my { color: var(--good); }
+h1 + .field { margin: 1rem 0 1.5rem; }
+.q h1 + .field { margin: 0 0 0.8rem; }
 .rows2 .res { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .four { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .four li { margin: 0; max-width: none; }
@@ -33,11 +40,11 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 .field select { min-height: 48px; padding-right: 2.4rem; }
 .field ::placeholder { color: var(--muted); opacity: 1; }
 .field :focus { outline: 2px solid var(--accent); outline-offset: 0; }
-.q .hint b, .state b { color: var(--text); }
+.q .hint b, .saveline b { color: var(--text); }
 .q .hint + .hint { margin-top: -0.5rem; }
 .shared { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
-.state { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
-.state .bad { color: var(--bad); font-weight: 600; }
+.saveline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
+.saveline .bad { color: var(--bad); font-weight: 600; }
 .trap { margin: 0 0 1rem; padding: 0.7rem 1rem; border-radius: var(--radius-sm); background: var(--warn-soft); line-height: 1.45; }
 .trap b { margin-right: 0.35rem; color: var(--warn); }
 .fold h2 { margin: 1.25rem 0 0.4rem; font-size: 1rem; }
@@ -105,15 +112,15 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
   var KINDS = [
     ['intro', 'you', 3, 'Tell me about yourself.', 'What you do now, two results that led here, and why this job. 60 to 90 seconds.', 'all-b02'],
     ['why', 'you', 12, 'Why do you want to work here, in this job?', 'One true reason that fits this employer, and one part of the posting that matches your work.', 'all-b04 dct-b11 all-b05 p12 cb-09 nf-04 dcc-b25'],
-    ['proudest', 'work', 11, 'Walk me through the most complex project you led, from start to end.', 'The goal, your own part, one hard choice, and a result with a number.', 'all-b06 pm-s01 ae-p01 sef-p06 ana-b12'],
+    ['proudest', 'work', 11, 'Walk me through the most complex project you led.', 'The goal, your own part, one hard choice, and a result with a number.', 'all-b06 pm-s01 ae-p01 sef-p06 ana-b12'],
     ['conflict', 'people', 8, 'Tell me about a conflict with a coworker or another team.', 'Both sides told fairly, what you said, and what was agreed.', 'all-b07 sup-b19 ana-b13 pm-s13'],
     ['mistake', 'wrong', 6, 'Tell me about a mistake you made at work.', 'A real mistake, how fast you told people, and what you changed after it.', 'pm-s09 dcc-b04 cc-02 p03 dct-b02 sup-b18 sef-p05 ana-b02'],
     ['hard', 'wrong', 6, 'Tell me about a hard problem, and how you solved it.', 'What broke, how you found the real cause, and what you changed afterwards.', 'sup-b02 dcc-b16 ae-p05 sup-b22'],
-    ['simplify', 'work', 5, 'Tell me about something you made simpler or faster for other people.', 'What the old way cost, how you got people to use the new one, and what it saved.', 'pm-s08 p10 cb-06 dcc-b21 dcc-b26 sup-b14 ana-b06'],
-    ['lead-team', 'people', 5, 'Tell me about leading people, and about someone who struggled.', 'Your real role, the help you gave, and what changed for the person.', 'all-b08 pm-s16 pm-s15 sef-p11 pm-s20'],
-    ['team', 'you', 5, 'How do you work with others, and in what kind of team do you do your best work?', 'Two or three habits, each with a short real example.', 'all-b09'],
-    ['difficult-customer', 'people', 5, 'Tell me about a customer or a stakeholder who was upset with you.', 'What upset them, how you listened first, and how things are between you now.', 'p05 sup-b17'],
-    ['urgent', 'wrong', 4, 'Tell me about a time several important things needed you at once.', 'What each one would cost if it was late, the rule you used, and who you told.', 'all-b10 dcc-b15 sup-b03'],
+    ['simplify', 'work', 5, 'Tell me about something you made simpler or faster.', 'What the old way cost, how you got people to use the new one, and what it saved.', 'pm-s08 p10 cb-06 dcc-b21 dcc-b26 sup-b14 ana-b06'],
+    ['lead-team', 'people', 5, 'Tell me about a time you led other people.', 'Your real role, the help you gave, and what changed for the person.', 'all-b08 pm-s16 pm-s15 sef-p11 pm-s20'],
+    ['team', 'you', 5, 'How do you work with other people?', 'Two or three habits, each with a short real example.', 'all-b09'],
+    ['difficult-customer', 'people', 5, 'Tell me about a customer who was upset with you.', 'What upset them, how you listened first, and how things are between you now.', 'p05 sup-b17'],
+    ['urgent', 'wrong', 4, 'Tell me about a time when everything was urgent.', 'What each one would cost if it was late, the rule you used, and who you told.', 'all-b10 dcc-b15 sup-b03'],
 
     ['leaving', 'you', 4, 'Why are you leaving your job, or why did you leave the last one?', 'One calm, true sentence. Then what you want next.', 'all-b01'],
     ['strengths', 'you', 4, 'What are your strengths, and why should we hire you?', 'Two strengths that the posting asks for, each with one real result.', 'all-b11 pm-s18 pm-s19'],
@@ -340,7 +347,11 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       o.name = full(o.title) ? o.title.trim() : short(o.s || o.text || o.a || o.t || o.r);
       return o;
     }
-    function short(t) { var w = str(t).trim().split(/\s+/), s = w.slice(0, 7).join(' '); return s.length > 48 ? s.slice(0, 46).replace(/\s+\S*$/, '') + '...' : w.length > 7 ? s.replace(/[,;:.]$/, '') + '...' : s; }
+    // The name of a story without a title: its first sentence, or the first words of a long one.
+    function short(t) {
+      var x = str(t).trim().replace(/^S(ituation)?:\s*/i, '').split(/(?:[.!?](?=\s|$)|\n)/)[0].replace(/\s+/g, ' ');
+      return x.length > 64 ? x.slice(0, 60).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '...' : x;
+    }
     function list(b) {
       return Object.keys(b.stories || {}).map(function (k) { return read(b, 's:' + k); })
         .concat((b.bank || []).map(function (x) { return read(b, 'b:' + x.id); })).filter(Boolean);
@@ -463,6 +474,11 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
         return seen[n] ? false : (seen[n] = true);
       });
     }
+    // The story behind a question, in a few words: "Tell me about a time you were wrong. What did you do?" gives "A time you were wrong".
+    function brief(q) {
+      var t = q.replace(/^Tell me about a time (when )?/, 'A time ').replace(/^(Tell me about|Describe) /, '').split(/[.?!](?:\s|$)/)[0];
+      return t.charAt(0).toUpperCase() + t.slice(1) + (/^(What|How|Why|Who|Do|Did|Would|Have|Are|Is) /.test(t) ? '?' : '');
+    }
     // Each value with the question to expect. Two values get two different questions while there are enough.
     function expect(e, role) {
       var used = {};
@@ -537,7 +553,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       would: WOULD, kinds: KINDS, groups: GROUPS, top: KINDS.slice(0, TOP), fields: FIELDS, emp: EMP, value: VALUE, prompt: PROMPT,
       kindOf: kindOf, lead: lead, own: own, values: valuesOf, ofRole: ofRole, question: question, name: name, freq: freq, clean: clean, words: words,
       hasText: hasText, told: told, read: read, list: list, forQ: forQ, fits: fits, count: count, fresh: fresh, write: write, use: use, remove: remove,
-      secs: secs, coach: coach, last: last, drill: drill, nextTell: nextTell, nextWrite: nextWrite, expect: expect, convert: convert
+      secs: secs, coach: coach, last: last, drill: drill, nextTell: nextTell, nextWrite: nextWrite, brief: brief, expect: expect, convert: convert
     };
   }
   window.Stories = { make: make };
@@ -623,7 +639,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
   function row(pid, o) {
     o = o || {};
     var b = beh(), x = S.forQ(b, pid), q = S.question(pid, ROLE, o.own), r = x && rated(pid);
-    return '<li' + (x ? ' class="done"' : '') + '><a ' + to('q=' + pid + (o.more || '')) + '><span class="tick"></span><span class="t"><b>' + esc(o.name || q.ask) + '</b>' + (o.sub || x ? '<small>' + esc(o.sub || x.name) + '</small>' : '') + '</span>' +
+    return '<li' + (x ? ' class="done"' : '') + '><a ' + to('q=' + pid + (o.more || '')) + '><span class="tick"></span><span class="t"><b>' + esc(o.name || q.ask) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + (x ? '<small' + (o.sub ? ' class="my"' : '') + '>' + esc(x.name) + '</small>' : '') + '</span>' +
       (x ? r ? '<span class="m' + (r === 'Got it' ? ' got' : '') + '">' + r + '</span>' : '<span class="sr">Written</span>' : '<span class="m none">' + (q.talk ? 'No answer yet' : 'No story yet') + '</span>') + '</a></li>';
   }
   function rows(l, o) { return '<ol class="rows2">' + l.map(function (pid) { return row(pid, o); }).join('') + '</ol>'; }
@@ -678,7 +694,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     function field(k, label, hint, n) { return '<label class="field"><b>' + esc(label) + '</b><textarea data-f="' + k + '" rows="' + n + '" placeholder="' + esc(hint) + '" autocapitalize="sentences" spellcheck="true">' + esc(x ? x[k] : '') + '</textarea></label>'; }
     return '<form class="story" id="story">' + (x && x.text ? field('text', 'My draft from before', '', 3) : '') +
       S.fields.map(function (k, i) { return field(k, q.fields[i][0], q.fields[i][1], q.talk ? 1 : rowsOf[i]); }).join('') +
-      '</form><p class="state"><span id="tip"></span> <span id="saved" role="status"></span></p>';
+      '</form><p class="saveline"><span id="tip"></span> <span id="saved" role="status"></span></p>';
   }
   function edit(sid, q, bind) {
     form = { sid: sid, q: q, bind: bind || '', timer: 0, last: '', seen: false };
@@ -841,10 +857,10 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
   function storyView(sid) {
     var b = beh(), x = S.read(b, sid), k = x.pid && S.kindOf(x.pid), q = S.question(k ? x.pid : S.lead('proudest', ROLE), ROLE), fit = S.fits(b, sid, ROLE);
     var l = S.top.concat(S.kinds.filter(function (y) { return S.top.indexOf(y) < 0 && (fit.indexOf(y) >= 0 || (y.n && S.ofRole(y.id, ROLE))); })).filter(function (y) { return !S.question(y.ids[0], ROLE).talk; });
-    put(top('view=bank', 'My story bank', q.talk ? '' : 'Story') + '<article class="q"><h1>' + esc(x.name) + '</h1><label class="field"><b>Name</b><input type="text" data-f="title" value="' + esc(x.title) + '" placeholder="Such as: the slow booking page" autocomplete="off"></label>' + formHtml(x, q) +
-      '<h2 class="sub" id="fitsHead">Which questions can it answer?</h2><div class="pick" id="fit" role="group" aria-labelledby="fitsHead">' + l.map(function (y) { return '<button type="button" data-k="' + y.id + '" aria-pressed="' + (fit.indexOf(y) >= 0) + '">' + esc(S.name(y)) + '</button>'; }).join('') + '</div>' +
-      '<p class="tools"><button type="button" class="btn" id="copy">Copy for feedback</button><button type="button" class="btn" id="drop">Delete</button></p></article>' +
-      '<div class="dock"><a class="btn" ' + to('view=bank') + '>My story bank</a>' + (fit.length ? '<a class="btn" id="tell" ' + to('q=' + S.lead(fit[0].id, ROLE) + '&tell=1') + '>Tell it out loud</a>' : '') + '</div>', true);
+    put(top('view=bank', 'My story bank') + '<article class="q"><h1>' + esc(x.name) + '</h1><label class="field"><b>Name</b><input type="text" data-f="title" value="' + esc(x.title) + '" placeholder="Such as: the slow booking page" autocomplete="off"></label>' + formHtml(x, q) +
+      fold('Which questions can it answer?', String(fit.length), '<div class="pick" id="fit" role="group" aria-label="Questions">' + l.map(function (y) { return '<button type="button" data-k="' + y.id + '" aria-pressed="' + (fit.indexOf(y) >= 0) + '">' + esc(S.name(y)) + '</button>'; }).join('') + '</div><p class="muted small" id="fitNote" role="status"></p>') +
+      fold('More detail', '', '<p class="tools"><button type="button" class="btn" id="copy">Copy for feedback</button><button type="button" class="btn" id="drop">Delete</button></p>') + '</article>' +
+      (fit.length ? '<div class="dock"><a class="btn" id="tell" ' + to('q=' + S.lead(fit[0].id, ROLE) + '&tell=1') + '>Tell it out loud</a></div>' : ''), fit.length);
     edit(sid, q);
     $('fit').onclick = function (e) {
       var z = e.target.closest('[data-k]'); if (!z) return;
@@ -853,7 +869,8 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       P.update(function (s) { S.use(s.beh = s.beh || {}, p, on ? '' : sid); });
       var is = S.fits(beh(), sid, ROLE).map(function (y) { return y.id; });
       each('[data-k]', function (w) { w.setAttribute('aria-pressed', is.indexOf(w.getAttribute('data-k')) >= 0); });
-      if (on && is.indexOf(z.getAttribute('data-k')) >= 0) $('saved').textContent = 'You wrote it for this question, so it stays there.';
+      main.querySelector('#fit').closest('details').querySelector('summary span').textContent = is.length;
+      $('fitNote').textContent = on && is.indexOf(z.getAttribute('data-k')) >= 0 ? 'You wrote it for this question, so it stays there.' : '';
     };
     $('copy').onclick = function () { keep(); var y = S.read(beh(), sid); if (y) P.copyText(ask4help(y, q, {}), this); };
     $('drop').onclick = function () { keep(); drop(S.read(beh(), sid) || x, 'view=bank'); };
@@ -866,10 +883,13 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     if (e && e.id !== saved) P.update(function (s) { var y = s.beh = s.beh || {}; (y.emp = y.emp || {})[ROLE] = e.id; });
     var mine = B.employers.filter(function (x) { return ROLE !== 'all' && x.roles.indexOf(ROLE) >= 0; }), rest = B.employers.filter(function (x) { return mine.indexOf(x) < 0; });
     function opts(l) { return l.slice().sort(function (x, y) { return x.name.localeCompare(y.name); }).map(function (x) { return '<option value="' + x.id + '"' + (e === x ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join(''); }
-    var h = top('', 'My stories') + '<h1>For one employer</h1><label class="field"><b>Employer</b><select id="emp"><option value="">Choose one</option>' + (mine.length ? '<optgroup label="' + esc(P.roleName(ROLE)) + '">' + opts(mine) + '</optgroup><optgroup label="Others">' + opts(rest) + '</optgroup>' : opts(rest)) + '</select></label>';
+    var h = top('', 'My stories') + '<h1>For one employer</h1><label class="field"><span class="sr">Employer</span><select id="emp"><option value="">Choose the employer</option>' + (mine.length ? '<optgroup label="' + esc(P.roleName(ROLE)) + '">' + opts(mine) + '</optgroup><optgroup label="Others">' + opts(rest) + '</optgroup>' : opts(rest)) + '</select></label>';
     if (e) {
       var l = S.expect(e, ROLE), w = S.would[e.id], sure = l.every(function (x) { return x.sure; });
-      h += (l.length ? '<h2 class="sub">' + (l.length === 1 ? 'What they look for' : 'Its ' + l.length + ' values, and what they may ask') + '</h2><ol class="rows2">' + l.map(function (x) { return row(x.pid, { own: true, name: x.v.name, sub: S.question(x.pid, ROLE, true).ask, more: '&employer=' + e.id + '&value=' + x.v.id }); }).join('') + '</ol>' : '<p>' + esc(e.name) + ' has no published list of values. Prepare the questions they ask most.</p>') +
+      var list = function (y) { return '<ol class="rows2">' + y.map(function (x) { return row(x.pid, { own: true, name: x.v.name, sub: S.brief(S.question(x.pid, ROLE, true).ask), more: '&employer=' + e.id + '&value=' + x.v.id }); }).join('') + '</ol>'; };
+      // A long list, such as the 16 principles of Amazon, shows its first half.
+      var cut = l.length > 10 ? Math.ceil(l.length / 2) : l.length, have = l.filter(function (x) { return S.forQ(b, x.pid); }).length;
+      h += (l.length ? '<h2 class="sub">' + (l.length === 1 ? 'What they look for' : 'A story for each of its ' + l.length + ' values') + (have ? ' <span class="muted">' + have + ' of ' + l.length + '</span>' : '') + '</h2>' + list(l.slice(0, cut)) + (cut < l.length ? fold('More values', String(l.length - cut), list(l.slice(cut))) : '') : '<p>' + esc(e.name) + ' has no published list of values. Prepare the questions they ask most.</p>') +
         (w ? fold('What would you do?', many(w.length, 'question'), '<div class="would">' + w.map(function (x) { return fold(x[1], '', '<p>' + esc(x[2]) + '</p><p class="muted small">' + esc(x[0]) + '</p>'); }).join('') + '</div>') : '') +
         fold('More detail', '', details(e, l, sure));
     }

@@ -48,7 +48,7 @@ adjusted for the applicable geographic differential associated with the location
 for an individual to be hired at or near the top of the range for their role and compensation decisions are dependent on each individual set of circumstances. 
 A reasonable estimate of the current range is: $54,785 - $91,309 Additional compensation: An annual or quarterly company bonus may apply based on position 
 assignment. Positions hired for alternative shift may be eligible for a shift premium based on the assigned shift and location. Export Statement: Must comply 
-with TTM Export Control Policies and Procedures and all applicable laws including ITAR, EAR and OFAC (the posting lists the duties). All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender 
+with TTM Export Control Policies and Procedures and all applicable laws including ITAR, EAR and OFAC. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender 
 identity, national origin, citizenship, disability or protected veteran status. TTM is always looking for top talent. Please let us know about yourself and we 
 will connect with you about future opportunities. TTM Technologies, Inc. is a leading global manufacturer of technology products, including mission systems, 
 radio frequency (“RF”) components, RF microwave/microelectronic assemblies, and technologically advanced interconnect products, including PCBs and substrates. 

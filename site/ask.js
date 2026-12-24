@@ -493,34 +493,57 @@
 
   // ------------------------------------------------------------ ratings
   // state, rate and last work for questions and for tasks. due gives questions only.
-  var SAID = null;
+  // SAID: the last rating of each one. HEARD: every rating of a question, as learn/review.js reads answers. A question that came back in
+  // the same sitting (repeat: true) was practice, not proof: its rating is saved, but the state stays as it was, as in Learn.said.
+  var SAID = null, HEARD = [];
+  function ms(at) { return typeof at === 'number' ? at : new Date(String(at).replace(' ', 'T')).getTime(); }
+  function note(ref, r, at) { if (at && (!SAID[ref] || at >= SAID[ref].at)) SAID[ref] = { r: r, at: at }; }
+  function heard(ref, r, at, repeat) {
+    if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got', at: at, repeat: !!repeat });
+    if (!repeat) note(ref, r, at);
+  }
   function useLog(log) {
-    var by = window.Learn.said(log || P().load().log || [], P().load().said);
-    SAID = {};
-    Object.keys(by).forEach(function (k) { note(refOf(k), by[k][by[k].length - 1]); });
-    var done = (P().load().scen || {}).items || {};
-    function result(id, x) { if (id && id.indexOf('#') > 0 && isTask(moved(id))) note(moved(id), { r: x.got >= x.max ? 'got' : 'missed', at: x.at }); }
+    log = log || P().load().log || [];
+    var by = window.Learn.said(log, P().load().said), done = (P().load().scen || {}).items || {};
+    SAID = {}; HEARD = [];
+    Object.keys(by).forEach(function (k) { by[k].forEach(function (x) { heard(refOf(k), x.r, ms(x.at)); }); });
+    function result(id, x) { if (id && id.indexOf('#') > 0 && isTask(moved(id))) note(moved(id), x.got >= x.max ? 'got' : 'missed', ms(x.at)); }
     Object.keys(done).forEach(function (id) { result(id, done[id]); });
-    (log || P().load().log || []).forEach(function (e) { if (e && e.kind === 'scen') result(e.id, e); });
+    log.forEach(function (e) {
+      if (e && e.kind === 'say' && e.repeat && e.id && e.rate) heard(refOf(e.id), e.rate, ms(e.at), true);
+      if (e && e.kind === 'scen' && !e.repeat) result(e.id, e);
+    });
     return SAID;
   }
-  function note(ref, x) { var at = new Date(String(x.at).replace(' ', 'T')).getTime(), had = SAID[ref]; if (!had || at >= had.at) SAID[ref] = { r: x.r, at: at }; }
   function last(ref) { return (SAID || useLog())[moved(ref)] || null; }
   function state(ref) { var x = last(ref); return !x ? 'new' : x.r === 'got' ? 'got' : 'again'; }
+  // more: { secs, of, pts, repeat }.
   function rate(ref, r, more) {
     ref = moved(ref);
-    var good = r === 'got' ? 1 : 0, e = isTask(ref) ? { kind: 'scen', id: ref, type: kindOf(ref), topic: topicOf(ref), got: good, max: 1, rate: good ? 'got' : 'missed' } : { kind: 'say', id: keyOf(ref), rate: good ? 'got' : 'missed' }, k;
+    var good = r === 'got' ? 1 : 0, e = isTask(ref) ? { kind: 'scen', id: ref, type: kindOf(ref), topic: topicOf(ref), got: good, max: 1, rate: good ? 'got' : 'missed' } : { kind: 'say', id: keyOf(ref), rate: good ? 'got' : 'missed' }, k, at;
     for (k in more || {}) if (own(more, k) && !own(e, k)) e[k] = more[k];
     if (!SAID) useLog();
-    note(ref, { r: e.rate, at: P().record(e).at });
-    if (e.kind === 'scen') P().update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; (s.scen.items = s.scen.items || {})[ref] = { got: good, max: 1, at: P().today() }; });
+    at = ms(P().record(e).at);
+    if (e.kind === 'say') { heard(ref, e.rate, at, e.repeat); return; }
+    if (e.repeat) return;
+    note(ref, e.rate, at);
+    P().update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; (s.scen.items = s.scen.items || {})[ref] = { got: good, max: 1, at: P().today() }; });
   }
-  // The questions to repeat now: rated Not yet at least 10 minutes ago, the longest wait first.
-  var WAIT = 10 * 60000;
+  // The next interview, from the clocks of all plans (state.planAt of plan.js). 0: none is known.
+  function nextInterview(now) {
+    var at = P().load().planAt || {};
+    return Object.keys(at).reduce(function (t, k) { var x = (at[k] || {}).t || 0; return x > now && (!t || x < t) ? x : t; }, 0);
+  }
+  // The questions to say again now, by the two schedules of learn/review.js: the ones rated Not yet first, then the longest wait first.
+  // With an interview in the next 48 hours: 10 minutes after Not yet, then 1 hour and 4 hours after each Got it, until it went well 3
+  // times in a row, and once 4 hours after a first Got it. Else 10 minutes after Not yet, and 1, 3 and 7 days after Got it.
   function due(now) {
     now = now || Date.now();
     if (!SAID) useLog();
-    return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && now - SAID[r].at >= WAIT && topicOf(r) && !isTask(r); }).sort(function (a, b) { return SAID[a].at - SAID[b].at; });
+    var L = window.Learn, at = nextInterview(now), st = L.states(HEARD, { now: now, interviewAt: at }), when = {}, wait = L.SETTINGS.short.missSteps[0] * 60000;
+    HEARD.forEach(function (e) { when[e.id] = Math.max(when[e.id] || 0, e.at); });
+    return L.redo(st, Object.keys(when).filter(function (r) { return topicOf(r) && !isTask(r) && (st[r].status !== 'missed' || now - when[r] >= wait); })
+      .sort(function (a, b) { return when[a] - when[b]; }), { interviewAt: at, now: now });
   }
 
   // ------------------------------------------------------------ addresses

@@ -184,7 +184,7 @@
   }
   // The one thing to do next: the next step of the plan, or the same choice again with other questions.
   function go(refs, topics) {
-    var here = location.pathname.split('/').pop() + location.search, left = plan || x.refs ? 0 : X.rest(x, null, refs), names = topics.slice(0, 2).map(function (id) { return A.topic(id).name; }).join(', ');
+    var here = location.pathname.split('/').pop() + location.search, left = plan || x.refs ? 0 : X.rest(x, null, refs), names = X.names(x.topics || topics);
     if (left) return X.card('Next', x.again ? 'More that you rated Not yet' : names, '', here, 'Again with ' + X.many(Math.min(left, x.n), x.again ? 'question' : 'new question'));
     return X.nextCard(plan || X.plan()) || (x.topics ? X.card('Next', names, '', here, 'Say them once more') : X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice'));
   }

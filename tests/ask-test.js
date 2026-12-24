@@ -186,7 +186,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const now = Date.now(), MIN = 60000;
   check('Not yet comes back after 10 minutes', a.state(part) === 'again' && !a.due(now + 5 * MIN).length && a.due(now + 11 * MIN).join() === part);
   a.rate(part, 'got');
-  check('until it is rated Got it', a.state(part) === 'got' && !a.due(now + 60 * MIN).length);
+  check('until it is rated Got it', a.state(part) === 'got' && !a.due(now + 50 * MIN).length);
   five.forEach((r) => a.rate(r, 'got'));
   let p = a.plan(o);
   check('five questions rated Got it are learned', p.sets[0].learned && !p.sets[0].mocked && !p.sets[0].done && p.doneCount >= 5 && p.next.set === 1 && p.next.what === 'mock', JSON.stringify(p.next));
@@ -204,6 +204,38 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a finished task is saved as the exercises are', e.kind === 'scen' && e.id === task && e.got === 1 && e.max === 1 && w3.Ask.state(task) === 'got' && w3.Ask.cases({ kind: 'fault' }).indexOf(task) === w3.Ask.cases({ kind: 'fault' }).length - 1);
   w3.Ask.rate(task, 'again');
   check('a task to repeat is not among the questions to repeat', w3.Ask.state(task) === 'again' && w3.Ask.due(Date.now() + 60 * MIN).indexOf(task) < 0);
+}
+
+// ---------------------------------------------------------------- when a question comes back
+{
+  const MIN = 60000, HOUR = 60, DAY = 24 * HOUR, T0 = new Date(2026, 11, 20, 9, 0).getTime(), ref = refs.filter((r) => /^network#(?!p-)/.test(r))[0];
+  // list: the ratings [rate, minutes after T0, repeat]. hours: from T0 to the interview, 0 without one. Gives the first of these minutes
+  // at which the question is due, or -1.
+  const box = (list, hours) => ({ 'prepSite.v1': JSON.stringify({ v: 1, planAt: hours ? { 'job:support:tech': { t: T0 + hours * HOUR * MIN, time: '2d' }, 'job:devops:tech': { t: T0 + 40 * DAY * MIN, set: true } } : {},
+    log: list.map((x, i) => ({ v: 1, uid: 'u' + i, kind: 'say', id: A.keyOf(ref), rate: x[0], at: new Date(T0 + x[1] * MIN).toISOString(), repeat: x[2] })) }) });
+  const back = (list, hours, minutes) => { const a = open('', box(list, hours)).Ask, on = minutes.filter((m) => a.due(T0 + m * MIN).indexOf(ref) >= 0); return on.length ? on[0] : -1; };
+  const all = [5, 9, 10, 11, 20, 60, 69, 70, 71, 120, 239, 240, 250, 309, 310, 311, 400, 600];
+  check('before an interview: 10 minutes after Not yet', back([['missed', 0]], 30, all) === 10);
+  check('then 1 hour after a Got it', back([['missed', 0], ['got', 10]], 30, all) === 70);
+  check('then 4 hours after the next one', back([['missed', 0], ['got', 10], ['got', 70]], 30, all) === 310);
+  check('until it went well 3 times in a row', back([['missed', 0], ['got', 10], ['got', 70], ['got', 310]], 30, all.filter((m) => m > 310)) === -1);
+  check('and once more in the last 3 hours', back([['missed', 0], ['got', 10], ['got', 70], ['got', 310]], 30, [26 * HOUR, 27 * HOUR, 28 * HOUR]) === 27 * HOUR);
+  check('Got it at the first try comes back once, after 4 hours', back([['got', 0]], 30, all) === 240 && back([['got', 0], ['got', 240]], 30, [250, 480, 490, 1000]) === -1);
+  const days = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((d) => d * DAY);
+  check('without an interview: 1, 3 and 7 days after Got it', back([['got', 0]], 0, all.concat(days)) === DAY && back([['got', 0], ['got', DAY]], 0, days.slice(1)) === 4 * DAY && back([['got', 0], ['got', DAY], ['got', 4 * DAY]], 0, days.slice(4)) === 11 * DAY);
+  check('and 10 minutes after Not yet', back([['missed', 0]], 0, all) === 10);
+  check('an interview in 40 days changes nothing', back([['got', 0]], 100, all.concat(days)) === DAY);
+  // The same sitting: 4 questions later the missed one comes back and goes well.
+  const w = open('', box([['missed', 0]], 0)), a = w.Ask, b2 = box([['missed', 0]], 0);
+  a.rate(ref, 'got', { repeat: true });
+  const e = w.Prep.load().log.slice(-1)[0], w2 = open('', b2);
+  w2.Ask.rate(ref, 'got', { repeat: true });
+  check('a repeat in the same sitting is saved, and the question stays Not yet', e.kind === 'say' && e.rate === 'got' && e.repeat === true && a.state(ref) === 'again' && a.last(ref).at === T0);
+  check('also after a reload', open('', b2).Ask.state(ref) === 'again' && open('', b2).Ask.due(Date.now() + 11 * MIN).indexOf(ref) >= 0);
+  check('the short schedule counts it: the question is back in 1 hour, not in 10 minutes', back([['missed', 0], ['got', 5, true]], 30, all) === 69 || back([['missed', 0], ['got', 5, true]], 30, [15, 64, 65, 66]) === 65);
+  const task = A.cases({ kind: 'fault' })[0];
+  a.rate(task, 'again'); a.rate(task, 'got', { repeat: true });
+  check('the same for a task', a.state(task) === 'again' && w.Prep.load().scen.items[task].got === 0);
 }
 
 // ---------------------------------------------------------------- progress saved by the old pages
