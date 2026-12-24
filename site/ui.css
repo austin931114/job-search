@@ -1,0 +1,79 @@
+/* The shared look of the question pages: home, plan, learn, mock, practice, topics. Loaded after style.css, whose colors it uses. */
+main.one { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem 7rem; }
+main.one > h1 { margin: 0.25rem 0 0.35rem; }
+main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
+.btn.big { min-height: 52px; padding: 0.8rem 1.5rem; font-size: 1.06rem; }
+
+/* Where am I: the way back, "Question 2 of 5", one segment for each question */
+.stepline { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); margin: 0 0 1rem; }
+.stepline .back { display: inline-flex; align-items: center; min-height: 44px; }
+.stepline .back::before { content: ""; width: 0.55em; height: 0.55em; margin-right: 0.45em; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
+.stepline .where { margin-left: auto; font-weight: 600; color: var(--text); }
+.segs { display: flex; gap: 4px; flex: 1 0 100%; }
+.segs i { flex: 1; height: 5px; border-radius: 3px; background: var(--hair-strong); }
+.segs i.on { background: var(--good); }
+.segs i.again { background: var(--warn); }
+.segs i.now { background: var(--accent); }
+
+/* One question */
+.q { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
+.q h1 { font-size: clamp(1.35rem, 1.05rem + 1.4vw, 1.75rem); line-height: 1.25; margin: 0.35rem 0 0.75rem; text-wrap: balance; }
+.q .hint { color: var(--muted); margin: 0 0 1rem; }
+.freq { display: inline-block; margin: 0; padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.82rem; font-weight: 600; background: var(--hover); color: var(--muted); }
+.freq.f3 { background: var(--accent); color: var(--on-accent); }
+.freq.f2 { background: var(--accent-soft); color: var(--accent); }
+
+/* Its answer */
+.answer { margin-top: 1.25rem; border-top: 1px solid var(--hair); padding-top: 1.25rem; }
+.answer .lead { font-size: 1.08rem; line-height: 1.55; margin: 0 0 1.25rem; color: var(--text); }
+.answer h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+.answer .pts { margin: 0 0 1.25rem; padding-left: 1.2rem; }
+.answer .pts li { margin: 0.4rem 0; line-height: 1.5; }
+.answer .trap { background: var(--warn-soft); border-radius: var(--radius-sm); padding: 0.8rem 1rem; margin: 0 0 1.25rem; line-height: 1.5; }
+.answer .trap b { color: var(--warn); margin-right: 0.35rem; }
+
+/* A part that stays closed until it is wanted */
+details.fold { border-top: 1px solid var(--hair); }
+details.fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; cursor: pointer; font-weight: 600; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s var(--ease-out); }
+details.fold[open] > summary::before { transform: rotate(45deg); }
+details.fold > summary > span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+details.fold > :not(summary) { margin-bottom: 1rem; }
+
+/* The bottom bar: always in view, at most 3 buttons */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 0.75rem; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)); background: var(--chrome); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--hair); }
+.dock .btn { flex: 1; max-width: 16rem; min-height: 52px; justify-content: center; text-align: center; }
+
+/* What to do next */
+.nextup { background: var(--card); border: 2px solid var(--accent); border-radius: var(--radius); padding: 1.25rem 1.5rem 1.5rem; margin: 0 0 1.5rem; }
+.nextup h2 { margin: 0.15rem 0 0.25rem; font-size: 1.35rem; }
+.nextup p { margin: 0 0 1rem; color: var(--muted); }
+.nextup .eyebrow { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+
+/* A list of things to open */
+.rows2 { list-style: none; margin: 0 0 1.5rem; padding: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.rows2 li + li { border-top: 1px solid var(--hair); }
+.rows2 li > a { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; padding: 0.65rem 1.1rem; color: var(--text); text-decoration: none; }
+.rows2 li > a:hover { background: var(--hover); }
+.rows2 .t { flex: 1; min-width: 0; line-height: 1.35; }
+.rows2 .t b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.rows2 .t small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
+.rows2 .m { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.rows2 .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--hair-strong); }
+.rows2 .now .tick { border-color: var(--accent); }
+.rows2 .done .tick { border-color: var(--good); background: var(--good); }
+.rows2 .done .tick::after { content: ""; display: block; width: 6px; height: 11px; margin: 2px auto 0; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(45deg); }
+
+/* Choices in a row that wraps */
+.pick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.1rem; }
+.pick button { min-height: 44px; padding: 0.5rem 1rem; border-radius: 99px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.pick button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+@media (max-width: 40rem) {
+  main.one { padding: 0.75rem 1rem 6.5rem; }
+  .q { padding: 1.15rem; }
+  .nextup { padding: 1rem 1.15rem 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { details.fold > summary::before { transition: none; } }
+@media print { .dock { position: static; } }

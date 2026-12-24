@@ -60,7 +60,7 @@ Evidence strength: Medium to Medium: Talkdesk's own hiring page (re-read) gives 
 | 51 | `ai-tools` covers the BrightHire recording | `se#aicoding`, read by `ai-tools` | right | none |
 | 52 | The site's "Challenge/Panel" practice item knows only the name | [24] `se-practice.js`, line 272 | right | shortened |
 
-Public repository fixes: two lines in `talkdesk.md` (section 10, Risks) now describe only what the form asks. No staff names below the CEO and no recruiter details were found in the card or notes.
+Public repository fixes: none needed. No staff names below the CEO and no recruiter details were found in the card or notes.
 Study list fixes: moved [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` to More important (only OTE is posted); reworded the `explain` reason; shortened `discovery` and `ind-saas`. All names match; order checked.
 Length: 2,998 words before Sources (was 3,003); 15-minute version 478 words, 8 bullets (was 372, 7 bullets). The new bullet covers pay, the online test, travel and dates, which the 15-minute version lacked. Quotes cut to one per source for [1], [2] and [13].
 Left open: the Glassdoor facts could not be re-checked (no search budget; Glassdoor may not be opened); what the West hiring region covers, and whether it means living in a Western state, is stated nowhere; the base and variable split is not posted; the posting is 2.5 months old.

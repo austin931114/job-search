@@ -254,7 +254,7 @@
       short: "Yes, I'm authorized to work in the US, and [no, I won't need sponsorship, now or in the future / yes, I will: I'm on (your status), so a new employer would need to (file an H-1B transfer, or sponsor me by a date)]. When we get to an offer, I'll complete Form I-9 like everyone else. Does the role need a security clearance, or citizenship for a government contract?",
       points: ["**Two answers.** One true sentence each: authorized to work, then sponsorship now or later.", "**Keep it short.** Say it plainly once, with no immigration history.", "**Documents later.** Form I-9 comes after you accept an offer; send no ID copies before.", "**Ask back.** Whether a clearance or a government contract requires citizenship."],
       basis: "frame",
-      own: "Keep only the part that is true for you. Your own answers are kept outside this public site.",
+      own: "Keep only the part that is true for you.",
       s: "ier_letter ier_fact eeoc_cit dla_h1b uscis_h1b gnf_order"
     },
     {
@@ -301,7 +301,7 @@
       short: "[Yes, I am / No, but I'm authorized to work, and I (will / won't) need sponsorship]. Does the role need a clearance, or citizenship for a federal contract? [A citizen: I (hold an active one / am willing to go through the investigation).] [Anyone else: If it does, I'm not eligible, but I'd like to be considered for work without a clearance.]",
       points: ["**True answer first.** A plain yes or no, never a false answer, even to a question that shouldn't be asked.", "**Ask what's behind it.** Whether a clearance or a federal contract makes citizenship a requirement.", "**Clearance status.** A citizen says whether they hold one, or will go through the investigation.", "**Not eligible? Redirect.** Say so early, and ask about work without a clearance or commercial clients.", "**US person, if true.** Under ITAR and the EAR, citizens, green card holders, refugees and people granted asylum are US persons."],
       basis: "frame",
-      own: "Say only the version that is true for you. Your own answer is kept outside this public site.",
+      own: "Say only the version that is true for you.",
       s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact osc_staff"
     },
     {

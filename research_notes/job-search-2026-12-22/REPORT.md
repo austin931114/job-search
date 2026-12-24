@@ -185,7 +185,7 @@ The owner asked for more applications with no daily cap ("if there is chance, sh
 
 ### 7.1 Applications submitted (12)
 
-| # | Company | Role | Score | Where | Pay | New form questions (answers kept private) |
+| # | Company | Role | Score | Where | Pay | New form questions |
 |---|---|---|---|---|---|---|
 | 069 | Alarm.com | Program Manager, Corporate IT | 3.9 | Tysons, office 4 days | $90K-$115K | Office 4 days a week; pay band |
 | 066 | Woolpert | Business Intelligence Developer | 3.6 | Remote US | $75.4K-$94.3K | Salary; privacy and CLEAR identity-check acknowledgements |
@@ -230,7 +230,7 @@ The owner said "Yes, keep going" to a second no-cap batch: jobs 080 to 100 from 
 
 ### 8.1 Applications submitted (19)
 
-| # | Company | Role | Score | Where | Pay | New form questions (answers kept private) |
+| # | Company | Role | Score | Where | Pay | New form questions |
 |---|---|---|---|---|---|---|
 | 080 | Exiger | Technical Account Manager | 4.3 | McLean, hybrid | not posted | Salary |
 | 082 | Sovos | AI Growth Engineer | 4.3 | Remote US | not posted | none |
@@ -275,7 +275,7 @@ The owner asked whether anything else should be applied to and chose "only 3.8 a
 
 ### 9.1 Submitted (3)
 
-| # | Company | Role | Score | Where | Pay | New form questions (answers kept private) |
+| # | Company | Role | Score | Where | Pay | New form questions |
 |---|---|---|---|---|---|---|
 | 101 | Canvas Medical | Technical Support Specialist | 4.2 | Remote US | $80K-$100K (estimated) | none (name, email and resume only) |
 | 110 | Alarm.com | DevOps Engineer | 3.8 | Tysons, office 4 days | $90K-$135K | Office 4 days; pay band. The second opening (8828043002) is the same job, so it was not sent twice |

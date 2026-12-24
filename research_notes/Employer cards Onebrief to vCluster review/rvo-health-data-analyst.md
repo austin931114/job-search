@@ -40,8 +40,7 @@ Evidence strength: Weak to Weak: a search summary confirms the April 2026 analys
 | 32 | Revelio: 928 staff in 2025, down 10.8% from 2024 | [19] | wrong: the page now gives 861 in June 2026, 955 in 2025 and 1,088 in 2024 | updated in card and note |
 | 33 | Tracker #50: Applied 2026-12-18, score 3.5/5 | [20] | right | none |
 
-Public repository fixes:
-- Card: no staff names below the CEO found.
+Public repository fixes: none needed. No staff names below the CEO found.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `data-analyst` is allowed, and "Can skip: none" stands.
 

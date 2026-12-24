@@ -37,8 +37,7 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 | 138 | Coinbase | Specialist, Custody Product Operations | 3.4 | Greenhouse | Thank you page (owner entered the email code) |
 | 135 | SentiLink | Fraud Intelligence Analyst, Insurance | 3.7 | Ashby | "successfully submitted" (owner typed the human check and submitted) |
 
-**Worth knowing for later calls (the answers themselves are kept private):**
-- **Oddball:** a federal Medicare (CMS) contract.
+**Worth knowing for later calls:**
 - **Appian:**
   - McLean office, pay $100K to $200K.
   - The form asks whether you meet the basic and the preferred qualifications.

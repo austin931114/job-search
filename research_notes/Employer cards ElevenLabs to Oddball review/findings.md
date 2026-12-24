@@ -33,7 +33,7 @@ Every change was a small edit in place, and the sync hook committed them.
 | Card | # | Reviewer | Facts checked | Wrong | Fixed | Not fixed, and why | Evidence strength | Main corrections |
 |---|---|---|---|---|---|---|---|---|
 | elevenlabs-forward-deployed-engineer.md | 79 | A | 42 | 8 | 8 | none | Medium | The online test's pass rule was reversed: a prep site says partial scores have not been enough. Reports differ on the platform (CodeSignal, or CoderPad or Codility). The Kotoba purchase closed on 2026-12-17. The limit of 2 applications in 90 days now cites ElevenLabs's application page. |
-| ethicrithm-foundry-deployment-strategist.md | 98 | A | 32 | 5 | 5 | none | Weak | Prepfully's topics were misquoted. The aggregator pay could not be tied to this job, so pay is unknown. Added the posting's travel condition (no visas or other documents that take processing time). |
+| ethicrithm-foundry-deployment-strategist.md | 98 | A | 32 | 5 | 5 | none | Weak | Prepfully's topics were misquoted. The aggregator pay could not be tied to this job, so pay is unknown. Added the posting's travel share. |
 | everhealth-data-engineer.md | 106 | B | 19 | 2 | 2 | none | Weak | The CTO's name removed. The sponsor stockholders are Providence and Silver Lake funds, not Providence alone. Posted pay added. |
 | evio-associate-ai-software-engineer.md | 49 | B | 23 | 4 | 4 | none | Weak | The one Glassdoor report belonged to another company named EVIO, so the card now has 0 candidate reports. The scam notice names Teams, SMS, WhatsApp and Telegram. Aetion, not Evio Compass, runs the evidence studies. |
 | evio-software-engineer-aws-python.md | 186 | B | 23 | 4 | 4 | none | Weak | Aetion wording fixed. The CMS source was read directly. |
@@ -72,7 +72,7 @@ Every change was a small edit in place, and the sync hook committed them.
 | nebius-logistics-planning-specialist.md | 97 | G | 66 | 6 | 6 | none | Weak | Location counts made exact: 9 of the 30 jobs located "United States", this one included, have neither a remote office nor a site, and no posting names a Virginia place. The deep dive covers impact, not trade-offs. `oa-ai` and `hire-pay` added. |
 | nice-ai-interactions-engineer-cx.md | 65 | D | 35 | 6 | 6 | none | Weak | The Cognigy claim is now cited to the call transcript. The definition of one value fixed. Glassdoor time to hire corrected. |
 | nice-product-solution-consultant.md | 184 | D | 33 | 2 | 2 | Indeed's "about two weeks" kept, because no source contradicts it | Weak | "No sale announced by 2026-12-23" added to the Actimize lines. Glassdoor gives 12 days, not 20. |
-| oddball-integration-engineer.md | 130 | A | 46 | 7 | 7 | none | Weak | Three postings for the same CMS team name a separate prime contractor, so the card now asks which contract this role is on. The pay line pointed to a form answer that does not exist. |
+| oddball-integration-engineer.md | 130 | A | 46 | 7 | 7 | none | Weak | Three postings for the same CMS team name a separate prime contractor. The pay line pointed to a form answer that does not exist. |
 | ovhcloud-product-enablement-engineer.md | 28 | A | 36 | 4 | 4 | none | Weak | The US general manager's name removed. The Indeed Canada count is 10 to 14 in different summaries. The 4-week reply comes from the group's FAQ. |
 | **Total** | | | **1,614** | **276** | **275** | **1** | 0 Strong, 11 Medium, 31 Weak | |
 
@@ -139,8 +139,6 @@ Every change was a small edit in place, and the sync hook committed them.
 12. **No date; settle at the first call:**
     - Machinify (#128): the job data says on site in Dallas, TX. The tracker note says to withdraw if on-site work is required.
     - Nebius (#97): the location is just "United States", with no remote tag. Pay is $30 to $40 an hour (about $62,400 to $83,200 a year), which fits your pay rule. No AI tools in screens, interviews or take-homes unless stated, or you may be removed from the process.
-    - Oddball (#130): ask which contract the role is on, since three postings for the team name a separate prime contractor.
-    - Exiger (#80): ask whether any account in the portfolio is a government account.
     - Keeper (#162): a timed cognitive test of about 50 questions may follow the HR screen, and a fail may remove you from every Keeper opening [candidate reports only]. That rests on one report, dated March 2025 by Glassdoor's role page and possibly older. No Keeper page names a test.
     - NICE (#184): NICE is selling Actimize, the unit this job sits in. Brookfield was reported in exclusive talks at about $2 billion (2026-09-23), NICE gave no update on 2026-11-04, and no sale had been announced by 2026-12-23. NICE also announced cuts of about 5% of its staff, about 500 people by press reports.
     - Level questions:
@@ -176,14 +174,13 @@ Every change was a small edit in place, and the sync hook committed them.
   - The same date is in report 086, jds/086, application draft 086 and `research_notes/job-search-2026-12-22/REPORT.md`.
   - The row's "3 days on site" reads as your form answer; the posting gives no number of office days.
 - Row 52 says "closes Continuous"; the posting closed on 2026-12-21 at 8:20 AM Eastern.
-- Row 130's note ("withdraw if this one does") implies your status in a public file; a neutral note would say "ask first, see the card". Its date column (2026-12-22) also differs from the note (applied 2026-12-23).
 - Row 106's note holds your salary answer.
 - Rows 12 (Legrand) and 16 (Holder) still use a $90,000 floor; your floor is now $80,000.
 - Row 92 says "McLean VA on-site"; the job record says Hybrid, while the text asks for on-site work at headquarters.
 - Row 40 says "hybrid Vienna VA"; the posting listed Vienna or Pensacola.
 - Row 2 says the posting is 89 days old; on 2026-12-23 it is 97.
 - Row 99 gives only the IC4 band; the posting also has IC5 ($116,900 to $203,600).
-- Rows 128 and 137: the date column differs from the applied date in the notes.
+- Rows 128, 130 and 137: the date column differs from the applied date in the notes.
 - Report 071 still calls MeridianLink public; it has been private since 2025-10-24.
 - Report 053 (line 12) and jds/053 (line 7) say the page header reads "Remote, United States"; the page now shows "Location: Reston, VA".
 - The Freestar application draft gives two different salary ranges; confirm which one was sent.
@@ -193,7 +190,6 @@ Every change was a small edit in place, and the sync hook committed them.
 At first this review edited none of these. Later on 2026-12-23 the parent session asked it to fix the items marked "Fixed" below, which was done by about 18:30 Eastern. It sent the `industry-ad.js`, `industry-fin.js` and `oa-sources.js` items to the industry and online tests reviews. `node tools/subject-picks.js` and `node check-data.js` ran clean afterward ("No problems found"), and each fix was read back on the served site.
 
 - `site/data/paths.js` line 300 says "Twilio and Navy Federal ban AI in live rounds". Navy Federal's guide says "Avoid using AI tools or other external assistance". The online tests review owns this line.
-- `site/data/interview/hire-topics-2.js` (subject `hire-auth`) and `site/data/interview/industry-gov.js` suggest lines in your voice that state your status. This needs your decision.
 - Sent to the industry review: `site/data/interview/industry-ad.js`, source `ad_stagwell`: "filing date not shown"; the 10-Q was filed 2026-10-29.
 - Sent to the online tests review: `site/data/interview/oa-sources.js` cites a Vervoe FAQ page that now returns 404.
 - Sent to the industry review: `site/data/interview/industry-fin.js` dates the end of Navy Federal's CFPB order June 30, 2025; the CFPB's page says July 1, 2025.
@@ -220,7 +216,6 @@ In case-sensitive order, Elastic (#10) and Eaton (#25) sort after ELLKAY and bef
   - GovConWire (403), VEDP (403), Data Center Map (429), Indeed Canada (403), Remote Rocketship (bot check) and TechPrep and Taro (rate limits);
   - the Palantir Learn FAQ (403), Hilton's 2019 CEO page (404) and the Loudoun Camp Guide (404);
   - the Nasdaq copy of Legrand's 2025 results (the AMF copy was read instead).
-- Which firm holds the prime contract for Oddball's CMS claims team.
 - Whether any application received a test link. Only your email or the candidate portals show that.
 - Whether Fairfax still applies its COVID-19 vaccination rule.
 - When the second phase of Loudoun's crisis center opens.

@@ -117,7 +117,7 @@
         ]
       },
       more: [
-        "**The tax half.** Comparing 1099 with W2 alone, a 1099 rate must be about 7.65% higher just to cover the employer half of Social Security and Medicare. That holds up to the Social Security wage base, $184,500 of earnings in 2026; above it, the gap falls to about 1.5%. [[irs_554]]",
+        "**The tax half.** Comparing 1099 with W2 alone, a 1099 rate must be about 7.65% higher just to cover the employer half of Social Security and Medicare. That holds up to the Social Security wage base, $184,500 of earnings in 2026 and $192,300 in 2027. Above it, the gap falls to about 1.5%. [[irs_554 ssa_base]]",
         "**Don't count vacation twice.** The factors already include paid leave, because BLS counts paid time off as a benefit. Use either the factor or a reduced count of about 1,920 paid hours, not both.",
         "**What the agency keeps.** Kforce, a large IT staffing firm, reported that its technology contractors billed about $91 an hour in the third quarter of 2026, and that it kept 26.7% of that revenue after pay, payroll taxes and some benefits. [[kforce_10q]] If those costs are 10% to 15% of pay, the markup on the worker's pay is roughly 50% to 57%. That is an estimate from one firm's figures, not a number Kforce gives.",
         "**Public rate caps.** Virginia's state IT contract publishes maximum bill rates by role and region. In Northern Virginia the cap for a level 2 AI engineer is $123.16 an hour, and for a level 2 data scientist $114.18. [[vita_rate]] If the agency's markup is 40% to 60% (an assumption for illustration; no public figure exists for this contract), that leaves roughly $71 to $88 an hour of W2 pay, and actual bill rates can be below the caps.",
@@ -163,8 +163,8 @@
         ]
       },
       more: [
-        "**What agencies charge.** Published agency terms are similar: Insight Global's pricing for an Iowa state contract starts at 23% and reaches zero at 960 billed hours, and KORE1's October 2026 terms start at 20% and end after 1,040 hours. [[ig_iowa kore1_terms]] Arizona's state program ends the fee after 640 hours, and some agencies charge none. [[az_conv]]",
-        "**How often it converts.** One recruiting firm's 2026 guide adds that six-month contracts are a common pattern; no second source confirms that. [[leon_c2h]] No current data shows how often contractors actually convert.",
+        "**What agencies charge.** Published agency terms are similar: Insight Global's pricing for an Iowa state contract starts at 23% and reaches zero at 960 billed hours. At KORE1 the fee falls as the hours build, and it ends after 1,040 hours (October 2026). [[ig_iowa kore1_terms]] Arizona's state program ends the fee after 640 hours, and some agencies charge none. [[az_conv]]",
+        "**How often it converts.** At KORE1, by its own records, 207 of 552 contract-to-hire placements converted, or 37.5%. The others ended or went on as contracts. [[kore1_terms]] We found no figure for all agencies. Another recruiting firm calls six-month contracts a common pattern; no second source confirms that. [[leon_c2h]]",
         "**Compare both sides the same way.** Take the contract's hourly rate times 2,080, divided by the benefit factor, and set it against the full-time salary. A $75 W2 rate equals a salary of about $113,000 to $117,300 with benefits, so a $115,000 offer at conversion is roughly even, not a pay cut.",
         "**Ask what limits a direct hire.** Ask the agency whether the client may hire you directly outside the conversion terms, and for how long that is barred.",
         "**Treat conversion as a maybe.** Plan as if the contract ends on its end date, and keep your search warm until you have a written full-time offer."

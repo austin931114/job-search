@@ -3,9 +3,9 @@
 **URL:** https://jobs.lever.co/tevora/da5652da-afe8-4e3e-8a96-690a31dfe134
 **Legitimacy:** High Confidence
 **Report:** [095](../reports/095-tevora-2026-12-22.md)
-**Tracker:** #95, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([26])
+**Tracker:** #95, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([20])
 **Researched:** 2026-12-23
-**Sources:** about 11 Glassdoor reviews (9 read one by one, about 2 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 9 employer pages, 3 news and other (about 11 candidate reports in all, 1 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
+**Sources:** about 11 Glassdoor reviews (9 read one by one, about 2 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [17]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 9 employer pages, 3 news and other (about 11 candidate reports in all, 1 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: the only Project Manager report is from 2020, and the one report from 2025 or 2026 is for the entry consultant program.
 **Process in one line:** recruiter screen, possibly a written exercise, the hiring manager or team managers, then a director or team round, then a likely background check; about 3 to 4 rounds over 3 to 4 weeks.
@@ -15,56 +15,56 @@
 ## The 15-minute version (More important)
 
 - What decides it: running several client security engagements at once without dropping a date: schedules, client communication, timelines and deliverables, daily work with Sales, Consulting and clients, regular C-level contact, and intermediate to advanced Excel and MS Project (as of 2026-12-22; [1]).
-- The rounds, from older reports for nearby jobs: recruiter screen, a written exercise in some teams, managers, then a director or the team; 3 to 4 weeks. Two reports describe slow or missing replies (as of 2026-12-08; [16], [19], [20]) [candidate reports only].
-- The one exercise: a weekly status for five engagements, one line each (phase, next date, risk, decision needed), then a one-page plan for one assessment: kickoff, evidence requests, fieldwork, draft report, final report, remediation follow-up [inferred from JD]. Writing prompts and take-homes are common in Tevora's consultant loops (as of 2026-12-08; [20], [21]) [candidate reports only].
-- Questions on record: why management consulting (PM, 2020), your leadership style (2021), the values you want and why Tevora (2023, 2024), a mistake you learned from. Consultant interviewers pushed on HTTPS and firewalls, so explain security terms plainly and never bluff (as of 2024-06-23; [16], [17], [19], [20], [21]) [candidate reports only].
-- Biggest gap: no Project Coordinator title, no MS Project and no CAPM (as of 2026-12-22; [25]). Answer: "As technical lead and product owner at Proptimal I ran a 4-engineer team: specs, assignments, reviews and dates, across client work. I have not used MS Project at work, so I learned its tasks, dependencies and baselines." Say the last part only once it is true.
-- Why us and pay: in 2026 Tevora added C3PAO status, Atlas (an AI client platform) and Atlas Unified Compliance, which reuses one set of evidence across PCI DSS, ISO 27001, ISO 42001, HITRUST, NIST 800-171, SOC 1 and SOC 2 (as of 2026-12-23; [6], [29]); your CrowdStrike threat data work is the link. Pay is $72,384 to $85,000, hybrid in Fairfax; the posting does not say how many office days (as of 2026-12-23; [1], [2]).
+- The rounds, from older reports for nearby jobs: recruiter screen, a written exercise in some teams, managers, then a director or the team; 3 to 4 weeks. Two reports describe slow or missing replies (as of 2026-12-08; [10], [13], [14]) [candidate reports only].
+- The one exercise: a weekly status for five engagements, one line each (phase, next date, risk, decision needed), then a one-page plan for one assessment: kickoff, evidence requests, fieldwork, draft report, final report, remediation follow-up [inferred from JD]. Writing prompts and take-homes are common in Tevora's consultant loops (as of 2026-12-08; [14], [15]) [candidate reports only].
+- Questions on record: why management consulting (PM, 2020), your leadership style (2021), the values you want and why Tevora (2023, 2024), a mistake you learned from. Consultant interviewers pushed on HTTPS and firewalls, so explain security terms plainly and never bluff (as of 2024-06-23; [10], [11], [13], [14], [15]) [candidate reports only].
+- Biggest gap: no Project Coordinator title, no MS Project and no CAPM (as of 2026-12-22; [19]). Answer: "As technical lead and product owner at Proptimal I ran a 4-engineer team: specs, assignments, reviews and dates, across client work. I have not used MS Project at work, so I learned its tasks, dependencies and baselines." Say the last part only once it is true.
+- Why us and pay: in 2026 Tevora added C3PAO status, Atlas (an AI client platform) and Atlas Unified Compliance, which reuses one set of evidence across PCI DSS, ISO 27001, ISO 42001, HITRUST, NIST 800-171, SOC 1 and SOC 2 (as of 2026-12-23; [6], [23]); your CrowdStrike threat data work is the link. Pay is $72,384 to $85,000, hybrid in Fairfax; the posting does not say how many office days (as of 2026-12-23; [1], [2]).
 
 ## Interview steps, in order (More important)
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter or HR screen | Phone or video; short in 2026 | Recruiter | Fit, why consulting, pay, hybrid days | PM 2020 [16]; consultant program 2026 [20] |
-| 2 | Written exercise (possible) | A writing prompt or take-home before the next interview; not reported for a PM | Nobody | Written communication | Consultant program 2019 to 2026 [16], [19], [20]; analyst [21] |
-| 3 | Hiring manager or team managers | Video or in person; an analyst loop had two 30-minute interviews | Team managers (not reported for a PM) | Project skills, fit | Coordinator 2021 [17]; consultant program 2023 [20]; analyst [21] |
-| 4 | Director or team round | A final round with a practice director (2024), or with the team (2021) | A director, or the team | Judgment, values, security basics | Consultant program 2024 [19]; coordinator 2021 [17] |
-| 5 | Background check (likely) | 1 of 4 PM stage entries on Glassdoor; the sister coordinator posting asks for a clean credit report | Not applicable | Background, credit | Glassdoor PM page [16]; postings [2] |
+| 1 | Recruiter or HR screen | Phone or video; short in 2026 | Recruiter | Fit, why consulting, pay, hybrid days | PM 2020 [10]; consultant program 2026 [14] |
+| 2 | Written exercise (possible) | A writing prompt or take-home before the next interview; not reported for a PM | Nobody | Written communication | Consultant program 2019 to 2026 [10], [13], [14]; analyst [15] |
+| 3 | Hiring manager or team managers | Video or in person; an analyst loop had two 30-minute interviews | Team managers (not reported for a PM) | Project skills, fit | Coordinator 2021 [11]; consultant program 2023 [14]; analyst [15] |
+| 4 | Director or team round | A final round with a practice director (2024), or with the team (2021) | A director, or the team | Judgment, values, security basics | Consultant program 2024 [13]; coordinator 2021 [11] |
+| 5 | Background check (likely) | 1 of 4 PM stage entries on Glassdoor; the sister coordinator posting asks for a clean credit report | Not applicable | Background, credit | Glassdoor PM page [10]; postings [2] |
 
-Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM title and 21 for the company (as of 2026-12-23; [16]) [candidate reports only]. The steps are inferred from PM and coordinator reports (2020, 2021) and consultant program reports (2023 to 2026).
+Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM title and 21 for the company (as of 2026-12-23; [10]) [candidate reports only]. The steps are inferred from PM and coordinator reports (2020, 2021) and consultant program reports (2023 to 2026).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- Reported (1 report, PM, 2020): why do you want to work for a management consulting firm; follow-ups: not reported (as of 2020-10-20; [16]) [candidate reports only]. Older source, the only PM report.
-- Reported (consultant program, 2023 and 2024; round not stated): why Tevora; what values you want at work; follow-ups: not reported (as of 2024-06-23; [19], [20]) [candidate reports only]. Another screen (role and year not shown) drew on the job description and the resume ([21]).
+- Reported (1 report, PM, 2020): why do you want to work for a management consulting firm; follow-ups: not reported (as of 2020-10-20; [10]) [candidate reports only]. Older source, the only PM report.
+- Reported (consultant program, 2023 and 2024; round not stated): why Tevora; what values you want at work; follow-ups: not reported (as of 2024-06-23; [13], [14]) [candidate reports only]. Another screen (role and year not shown) drew on the job description and the resume ([15]).
 - Your angle: why security consulting now, the Fairfax days you can do, and a pay number inside the posted range (as of 2026-12-22; [1]; `hire-pay`).
 
 ### Written exercise, if given (Less important)
-- Reported (consultant program 2019 to 2026, and an analyst loop): a writing prompt or take-home; content not reported (as of 2026-12-08; [16], [20], [21]) [candidate reports only]. For a PM: no reports either way.
+- Reported (consultant program 2019 to 2026, and an analyst loop): a writing prompt or take-home; content not reported (as of 2026-12-08; [10], [14], [15]) [candidate reports only]. For a PM: no reports either way.
 - Prepare [inferred]: a one-page status email for a client executive.
 
 ### Hiring manager or team managers (More important)
-- Reported (1 report, Project Coordinator, 2021): tell me about your leadership style; follow-ups: not reported (as of 2021-01-08; [17]) [candidate reports only]. Older source, kept because the coordinator sits in the same PMO.
-- Reported (1 report, Information Security Analyst, year not shown): what mistakes have you made, and what did you learn; follow-ups: not reported (as of 2026-12-23; [21]) [candidate reports only].
+- Reported (1 report, Project Coordinator, 2021): tell me about your leadership style; follow-ups: not reported (as of 2021-01-08; [11]) [candidate reports only]. Older source, kept because the coordinator sits in the same PMO.
+- Reported (1 report, Information Security Analyst, year not shown): what mistakes have you made, and what did you learn; follow-ups: not reported (as of 2026-12-23; [15]) [candidate reports only].
 - Likely [inferred from JD]: How do you track several engagements at once? A C-level client wants a deliverable a week early: what do you do? A project slipped: how did you recover it? A salesperson promised more than the statement of work: what now? How strong are you in MS Project and Excel? What do you know about PCI DSS or SOC 2?
 - One level deeper: your actual weekly routine and tool; for the mistake, what slipped, what you did that week, what you changed.
 
 ### Director or team round (Less important)
-- Reported (consultant program, 2024): a final round with the director of the SOC practice, with behavioral questions and cybersecurity topics such as firewalls; in 2019, interviewers on the same track pushed on HTTPS until a bluff showed (as of 2024-05-19; [16], [19]) [candidate reports only]. An Account Manager loop met directors after the recruiter and asked about past cybersecurity experience (as of 2023-01-23; [18]); a 2021 consultant loop had a candidate read a Linux error, consultant depth rather than PM (as of 2026-12-23; [22]) [candidate reports only].
+- Reported (consultant program, 2024): a final round with the director of the SOC practice, with behavioral questions and cybersecurity topics such as firewalls; in 2019, interviewers on the same track pushed on HTTPS until a bluff showed (as of 2024-05-19; [10], [13]) [candidate reports only]. An Account Manager loop met directors after the recruiter and asked about past cybersecurity experience (as of 2023-01-23; [12]); a 2021 consultant loop had a candidate read a Linux error, consultant depth rather than PM (as of 2026-12-23; [16]) [candidate reports only].
 - Prepare: HTTPS, a firewall and the main frameworks, each in two plain sentences.
 
 ## Values and the behavioral round (Less important)
 
 - Culture lines on the careers page: We Build Leaders, We Thrive on a Good Challenge, We Strive for Greatness Together, and "Culture is everything." (as of 2026-12-23; [3]). The about page stands for inclusion, representation and equity (as of 2026-12-23; [4]).
 - Stories: We Build Leaders, [Leadership] Technical lead and product owner at Proptimal; We Thrive on a Good Challenge, [Data Accuracy] Lost rows in the Proptimal extraction pipeline; We Strive for Greatness Together, [Community] Guiding the Aden/Hive open-source project.
-- Needed, not in the story bank: a missed date you recovered, competing priorities, and an unhappy client executive. A former Tevora PM named frustrated clients and short resources as the hard part (as of 2026-12-23; [24]) [employee reports only].
+- Needed, not in the story bank: a missed date you recovered, competing priorities, and an unhappy client executive. A former Tevora PM named frustrated clients and short resources as the hard part (as of 2026-12-23; [18]) [employee reports only].
 
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: cybersecurity and compliance consulting: assessments (PCI, SOC, ISO including ISO 42001, HITRUST and HIPAA, FedRAMP, CMMC), penetration testing, risk services, vCISO support and AI security; 2,000+ clients and 10,000+ audits (as of 2026-12-23; [5]). Founded in 2003 and based in Irvine; Ray Zadjmool is CEO (as of 2026-09-14; [7]). Its pages name no owner or investor (as of 2026-12-23; [4]).
 - (More important) The team: a Level 1 PM in the Project Management Office, in Operations; a bachelor's degree required, coordinator years, CAPM and security interest preferred (as of 2026-12-22; [1]). A sister Project Coordinator supports a Program Manager. Practices in the 21 open postings: Payments (PCI), SOC, Federal (FISMA, FedRAMP, DFARS, NERC, NYDFS, CMMC, StateRAMP), ISO, Healthcare, Threat, Enterprise Risk Management, Solutions, vGRC and AI security. A Managing Director's KPIs are pipeline, sold consulting revenue and utilization (as of 2026-12-23; [2]).
-- (More important) CMMC now: Tevora can run Level 2 certification assessments for companies that handle Controlled Unclassified Information, after doing readiness work (as of 2026-09-14; [7]). On 2026-07-13 the Defense Department suspended CMMC Phase II, due 2026-11-10, and set up a reform task force. The program stays in Phase 1 (begun 2025-11-10), with self-assessments: Level 1 yearly, Level 2 every three years against 110 NIST SP 800-171 Rev 2 requirements (as of 2026-07-14; [27], [28]). A search on 2026-12-23 found no new Phase II date; the Defense Department page [9] could not be read.
+- (More important) CMMC now: Tevora can run Level 2 certification assessments for companies that handle Controlled Unclassified Information, after doing readiness work (as of 2026-09-14; [7]). On 2026-07-13 the Defense Department suspended CMMC Phase II, due 2026-11-10, and set up a reform task force. The program stays in Phase 1 (begun 2025-11-10), with self-assessments: Level 1 yearly, Level 2 every three years against 110 NIST SP 800-171 Rev 2 requirements (as of 2026-07-14; [21], [22]). A search on 2026-12-23 found no new Phase II date; the Defense Department page [9] could not be read.
 - News: Atlas Unified Compliance (2026-10-05); a Trust Center, Atlas, Fast Company's Best Workplaces for Innovators (No. 12) and a twelfth Inc. 5000 listing (all 2026); CREST accreditation (2025-06-09); a Scottsdale office (2025-01-21). No acquisitions, investors or layoffs listed (as of 2026-12-23; [6]).
 - Fairfax: 4114 Legato Road, Suite 850 (as of 2026-12-23; [4]), a larger space for Washington, D.C. and East Coast clients (release dated 2025-06-03 in its text, 2026-06-02 on the list; [8]).
 
@@ -72,7 +72,7 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 
 1. "How many engagements does a Level 1 PM run at once, and in which practices?" ([1])
 2. "Which tools does the PMO use: MS Project, Salesforce, Atlas?" ([1], [2], [6])
-3. "With CMMC Phase II paused in July, how is the federal practice planning its C3PAO work for 2027?" ([7], [27])
+3. "With CMMC Phase II paused in July, how is the federal practice planning its C3PAO work for 2027?" ([7], [21])
 4. "What does hybrid mean for the Fairfax team: how many days a week in the office?" ([1])
 5. "Would this role take part in CMMC Level 2 assessments, or only in the readiness work before them?" ([7])
 
@@ -100,8 +100,8 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Coordinator years and CAPM: lead with the Proptimal team lead work; say whether you plan to start CAPM, as the evaluation report suggests ([25]).
-- Information security: your CrowdStrike CVE database and threat classifier show interest ([25]); learn the framework names before the panel.
+- Coordinator years and CAPM: lead with the Proptimal team lead work; say whether you plan to start CAPM, as the evaluation report suggests ([19]).
+- Information security: your CrowdStrike CVE database and threat classifier show interest ([19]); learn the framework names before the panel.
 - Background check: the sister coordinator posting requires a driver's license and no bankruptcies or negative credit reports; expect similar checks (as of 2026-12-23; [2]) [inferred].
 - Pay: ask where offers sit in the posted range and give a number inside it (as of 2026-12-22; [1]; `hire-pay`).
 
@@ -115,21 +115,18 @@ Missing from the site:
 6. Tevora, News and events, https://www.tevora.com/news-events/, accessed 2026-12-23. employer page
 7. Tevora, C3PAO release, https://www.tevora.com/news-events/tevora-authorized-to-conduct-official-cmmc-audits-for-defense-contractors-with-c3pao-status/, 2026-09-14. employer page
 8. Tevora, Fairfax office release, https://www.tevora.com/news-events/tevora-announces-new-office-in-fairfaxvirgina/, 2025-06-03 or 2026-06-02. employer page
-9. Defense Department CIO, About CMMC, https://dodcio.defense.gov/CMMC/About/, accessed 2026-12-23 (HTTP 403 in review on 2026-12-23; its facts were checked in [27] and [28]). other
-
-Numbers 10 to 15 are not used.
-
-16. Glassdoor, Tevora Project Manager interviews (the 2020 PM report, a 2019 consultant program report, summary of 2), https://www.glassdoor.com/Interview/Tevora-Project-Manager-Interview-Questions-EI_IE966150.0,6_KO7,22.htm, accessed 2026-12-23. candidate reports
-17. Glassdoor, review RVW40307565 (Project Coordinator), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW40307565.htm, 2021-01-08 (older; same PMO). candidate report
-18. Glassdoor, review RVW72912299 (Account Manager), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW72912299.htm, 2023-01-23. candidate report
-19. Glassdoor, review RVW87425487 (Consultant Development Program, March 2024), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW87425487.htm, 2024-05-19. candidate report
-20. Glassdoor, review RVW88512068 and the program reviews on its page (May 2023, two in 2024, November 2026), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW88512068.htm, accessed 2026-12-23. candidate reports
-21. Glassdoor (Brazil site), Tevora interviews (an Information Security Analyst report and one other; years not shown), https://www.glassdoor.com.br/Entrevista/Tevora-Perguntas-entrevista-E966150.htm, search summary 2026-12-23. candidate reports
-22. Glassdoor, Tevora Management Consulting Development Program (2021), https://www.glassdoor.ca/Interview/Tevora-Management-Consulting-Development-Program-Interview-Questions-EI_IE966150.0,6_KO7,48.htm, read as a search summary 2026-12-23. candidate report
-23. Blind, Tevora company page (1 review, no interview posts), https://www.teamblind.com/company/Tevora, read as a search summary 2026-12-23. other
-24. Glassdoor, Tevora employee reviews, https://www.glassdoor.com/Reviews/Employee-Review-Tevora-E966150-RVW48332535.htm, accessed 2026-12-23. other
-25. Evaluation report 095, [../reports/095-tevora-2026-12-22.md](../reports/095-tevora-2026-12-22.md), 2026-12-22. repository file
-26. Tracker row #95, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
-27. McGuireWoods, "DoW suspends CMMC Phase II requirements, launches 60-day review", https://blogs.mcguirewoods.com/2026/07/14/dow-suspends-cmmc-phase-ii-requirements-launches-60-day-review/, 2026-07-14, read 2026-12-23. news
-28. 32 CFR 170.15 and 170.16 (Level 1 and Level 2 self-assessments), Cornell Legal Information Institute, https://www.law.cornell.edu/cfr/text/32/170.15 and https://www.law.cornell.edu/cfr/text/32/170.16, read 2026-12-23. other
-29. Tevora, "Atlas Introduces Unified Compliance" release, https://www.tevora.com/news-events/atlas-introduces-unified-compliance-submit-evidence-once-apply-it-everywhere/, 2026-10-05, read 2026-12-23. employer page
+9. Defense Department CIO, About CMMC, https://dodcio.defense.gov/CMMC/About/, accessed 2026-12-23 (HTTP 403 in review on 2026-12-23; its facts were checked in [21] and [22]). other
+10. Glassdoor, Tevora Project Manager interviews (the 2020 PM report, a 2019 consultant program report, summary of 2), https://www.glassdoor.com/Interview/Tevora-Project-Manager-Interview-Questions-EI_IE966150.0,6_KO7,22.htm, accessed 2026-12-23. candidate reports
+11. Glassdoor, review RVW40307565 (Project Coordinator), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW40307565.htm, 2021-01-08 (older; same PMO). candidate report
+12. Glassdoor, review RVW72912299 (Account Manager), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW72912299.htm, 2023-01-23. candidate report
+13. Glassdoor, review RVW87425487 (Consultant Development Program, March 2024), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW87425487.htm, 2024-05-19. candidate report
+14. Glassdoor, review RVW88512068 and the program reviews on its page (May 2023, two in 2024, November 2026), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW88512068.htm, accessed 2026-12-23. candidate reports
+15. Glassdoor (Brazil site), Tevora interviews (an Information Security Analyst report and one other; years not shown), https://www.glassdoor.com.br/Entrevista/Tevora-Perguntas-entrevista-E966150.htm, search summary 2026-12-23. candidate reports
+16. Glassdoor, Tevora Management Consulting Development Program (2021), https://www.glassdoor.ca/Interview/Tevora-Management-Consulting-Development-Program-Interview-Questions-EI_IE966150.0,6_KO7,48.htm, read as a search summary 2026-12-23. candidate report
+17. Blind, Tevora company page (1 review, no interview posts), https://www.teamblind.com/company/Tevora, read as a search summary 2026-12-23. other
+18. Glassdoor, Tevora employee reviews, https://www.glassdoor.com/Reviews/Employee-Review-Tevora-E966150-RVW48332535.htm, accessed 2026-12-23. other
+19. Evaluation report 095, [../reports/095-tevora-2026-12-22.md](../reports/095-tevora-2026-12-22.md), 2026-12-22. repository file
+20. Tracker row #95, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
+21. McGuireWoods, "DoW suspends CMMC Phase II requirements, launches 60-day review", https://blogs.mcguirewoods.com/2026/07/14/dow-suspends-cmmc-phase-ii-requirements-launches-60-day-review/, 2026-07-14, read 2026-12-23. news
+22. 32 CFR 170.15 and 170.16 (Level 1 and Level 2 self-assessments), Cornell Legal Information Institute, https://www.law.cornell.edu/cfr/text/32/170.15 and https://www.law.cornell.edu/cfr/text/32/170.16, read 2026-12-23. other
+23. Tevora, "Atlas Introduces Unified Compliance" release, https://www.tevora.com/news-events/atlas-introduces-unified-compliance-submit-evidence-once-apply-it-everywhere/, 2026-10-05, read 2026-12-23. employer page

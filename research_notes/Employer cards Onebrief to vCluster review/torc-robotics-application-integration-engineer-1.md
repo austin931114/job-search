@@ -10,7 +10,7 @@ Evidence strength: Weak to Weak: search summaries show only software, machine le
 | 1 | Tracker #83, 4.0/5, Applied 2026-12-22 | tracker, read 2026-12-23 | right | none |
 | 2 | Legitimacy High Confidence | report 083, section G | right | none |
 | 3 | Open, Remote US, $89,600 to $107,500, published 2026-11-02, updated 2026-11-30 | [1] [2] Greenhouse API, read 2026-12-23 | right | none |
-| 4 | Torc is closed December 24 to January 3 | [1] says only "Company-wide holiday office closures"; dates from [24] [25] | partly wrong: given as a Torc fact | now credited to the application records |
+| 4 | Torc is closed December 24 to January 3 | [1] says only "Company-wide holiday office closures"; dates from [20] [21] | partly wrong: given as a Torc fact | now credited to the application records |
 | 5 | Export question lists Cuba, Iran, North Korea, Syria, Crimea, Donetsk, Luhansk | [2] with `?questions=true` | right | none |
 | 6 | Torc's process page: phone screen, a technical stage by role, on-site or Zoom with team leads | [4], 2019-06-21 | right | now says "an older source" |
 | 7 | Process length "3 to 6 weeks [inferred]" | [10] search summaries | partly wrong: most reports took 2 to 5 weeks; average 27 days | fixed in card and notes |

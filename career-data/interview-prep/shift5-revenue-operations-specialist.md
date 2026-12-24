@@ -88,14 +88,14 @@ Typical: 3 to 5 rounds over about 2 weeks to 2 months; Interview Query's summary
 
 ## Site topics to study for this job (More important)
 
-Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops). Its "Panel at a government contractor" round rests on Leidos reports, not Shift5, but its federal sales topics apply ([21]).
+Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops). Its "Panel at a government contractor" round rests on Leidos reports, not Shift5, but its federal sales topics apply ([17]).
 
 - More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`: the loop for this job family.
 - More important: [Pipeline and award numbers at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops`: federal pipeline, capture, gates, GovWin, SAM.gov, IDIQs and task orders.
 - More important: [Federal buying: contract vehicles, options and ARR](../../site/subject.html?id=ind-fedbuy) `ind-fedbuy`: the posting asks for federal sales knowledge: contract vehicles, the September rush, how orders and options become ARR and renewals, and what TechnoMile and Usul are.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the federal fiscal year, continuing resolutions, backlog and book-to-bill.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the Monday.com audit and the Salesforce move.
-- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau dashboards and data models are required. The site's topic "What to keep short, and what you can leave out" tags Tableau and Salesforce limits Less important, but this posting names both ([1] [21]).
+- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau dashboards and data models are required. The site's topic "What to keep short, and what you can leave out" tags Tableau and Salesforce limits Less important, but this posting names both ([1] [17]).
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Data quality](../../site/subject.html?id=quality) `quality` and [Data modeling](../../site/subject.html?id=model) `model`: dashboards, data integrity and data models in Tableau are all named.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` and [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: the dashboard and the forecast.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce administration, Monday.com, GovWin, TechnoMile, Usul and Belisar.
@@ -142,7 +142,7 @@ Missing from the site:
 14. HigherGov, on Shift5's Army award of up to $99 million, https://www.highergov.com/news/shift5-wins-up-to-99-million-army-commercial-offe-6492286/, 2026-10, read 2026-12-23. news
 15. Glassdoor, Shift5 interview reviews, all 10 (posted 2026: 1; 2025: 2; 2024: 3; 2023: 1; 2021: 3), read 2026-12-23; search summaries on 2026-12-23 re-checked the Field Engineer (2024), Analytics Engineer (2023) and software engineer (2021, 2025) reports, and facts from the other six are marked not re-read: https://www.glassdoor.com/Interview/Shift5-Interview-Questions-E3512335.htm and https://www.glassdoor.com/Interview/Shift5-Interview-Questions-E3512335_P2.htm. Roles: software, embedded, senior software and field engineers, analytics engineer, data analyst, marketing, HR business partner, office manager. candidate reports
 16. Interview Query, Shift5 software engineer interview guide, https://www.interviewquery.com/guides/shift5-software-engineer, read 2026-12-23 only as a search summary (the page answered "too many requests", so not re-read: blocked); its steps match the 2025-02-14 software engineer review in [15], so it is probably the same report. candidate report (third-party summary)
-21. Study site data: `site/data/interview/revops-topics-1.js` (topics "What to keep short, and what you can leave out" and "Growth operations at a government contractor") and `site/data/paths.js` (sheet `bizops`), read 2026-12-23. local file
-22. Search of the study site's data files (site/data/) for Monday.com, TechnoMile, Usul, Belisar, MIL-STD, sales enablement, contract vehicle and fiscal year, 2026-12-23. local check
+17. Study site data: `site/data/interview/revops-topics-1.js` (topics "What to keep short, and what you can leave out" and "Growth operations at a government contractor") and `site/data/paths.js` (sheet `bizops`), read 2026-12-23. local file
+18. Search of the study site's data files (site/data/) for Monday.com, TechnoMile, Usul, Belisar, MIL-STD, sales enablement, contract vehicle and fiscal year, 2026-12-23. local check
 
 Searches with no result (2026-12-23): no candidate report for any Shift5 sales or revenue operations role; no published time to offer; no report of follow-up depth for any Shift5 role; "Shift5 面经" found no Shift5 posts.

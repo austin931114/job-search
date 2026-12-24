@@ -167,9 +167,7 @@ Unverified leads: the links in sections 1, 3, 4.2 and 4.3 marked Unverified, plu
 
 ## 8. Leidos: the two jobs already found are the only fits
 
-Leidos's own site (careers.leidos.com) lists 2,258 jobs in its sitemap; its robots.txt blocks only `/search-jobs/`. I read every posting filed under a Northern Virginia city (417) whose title is near your targets and not senior (159):
-
-- Read more closely: **Buyer** (R-00198648, in `pipeline.md`), **Growth Operations Analyst** (R-00199234, applied today, tracker row 53), Compensation Program Manager (R-00192328, 8 to 12 years) and Communications Manager, Finance (R-00197198, not a target role).
+Leidos's own site (careers.leidos.com) lists 2,258 jobs in its sitemap; its robots.txt blocks only `/search-jobs/`. 417 are filed under a Northern Virginia city, and I read those whose title is near your targets and not senior. The four I read most closely: **Buyer** (R-00198648, in `pipeline.md`), **Growth Operations Analyst** (R-00199234, applied today, tracker row 53), Compensation Program Manager (R-00192328, 8 to 12 years) and Communications Manager, Finance (R-00197198, not a target role).
 
 So Leidos holds about 2 fits among some 400 local jobs, and you already have both. Not screened: Leidos remote-US jobs filed under cities outside Northern Virginia.
 
@@ -177,8 +175,8 @@ So Leidos holds about 2 fits among some 400 local jobs, and you already have bot
 
 | Contractor | What the sample showed | Checked |
 |---|---|---|
-| GDIT (Workday `gdit.wd5`, site `External_Career_Site`) | 46 sampled, no target role that fits | Verified |
-| CACI (Workday `caci.wd1`, site `External`) | 2 target jobs in Northern Virginia sampled, neither fits | Unverified |
+| GDIT (Workday `gdit.wd5`, site `External_Career_Site`) | 46 postings sampled, none added | Verified |
+| CACI (Workday `caci.wd1`, site `External`) | 2 postings in Northern Virginia sampled, none added | Unverified |
 | Booz Allen (Workday `bah.wd1`, site `BAH_Jobs`) | Dice showed Data Analyst R0253762 (McLean, $62,000 to $141,000); the posting was not read | Unverified |
 | Peraton (iCIMS), SAIC (jobs.saic.com) | Peraton's site was down; SAIC blocks scripts | Not checked |
 
@@ -240,7 +238,6 @@ Notes:
 
 ## Sources for part 2
 
-- 22 CFR 120.62 and 120.63: https://www.ecfr.gov/current/title-22/chapter-I/subchapter-M/part-120/subpart-C/section-120.62
 - Leidos: https://careers.leidos.com/sitemap.xml, https://careers.leidos.com/robots.txt, and each posting page (read 2026-12-18)
 - GDIT: https://gdit.wd5.myworkdayjobs.com/External_Career_Site/job/USA-VA-Falls-Church/Procurement-Analyst_RQ231342
 - PenFed: https://careers.penfed.org/jobs

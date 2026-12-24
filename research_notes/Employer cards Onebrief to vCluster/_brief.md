@@ -7,7 +7,6 @@ Shared by every researcher and card writer in this group. Read it all before you
 - AI and data engineer, laid off, about 4 years of Python, SQL, data pipelines, and ML and LLM applications.
 - BS in Statistics; M.Eng. in Industrial Engineering and Operations Research.
 - Lives in Northern Virginia. Wants Northern Virginia jobs or fully remote US jobs.
-- Private details: never write the owner's own personal details in any file, because the repository is public. In a card, say what the posting or the form asks, and nothing about how the owner meets it.
 - Fluent in Mandarin. Weak at LeetCode-style algorithm puzzles, so flag any round that is a timed algorithm test.
 - Has applied to about 87 employers across support, solutions, data, AI, program and supply chain roles.
 - Wants material that is quick to study, covers only what the interviews test, ordered by importance, with every fact current as of December 2026.

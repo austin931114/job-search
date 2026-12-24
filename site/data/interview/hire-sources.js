@@ -82,6 +82,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       irs_smllc: { g: LAW, t: "IRS: single member limited liability companies (updated July 27, 2026)", u: "https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies" },
       irs_1099: { g: LAW, t: "IRS: instructions for Forms 1099-MISC and 1099-NEC (December 2026)", u: "https://www.irs.gov/instructions/i1099mec" },
       irs427: { g: LAW, t: "IRS Topic 427: stock options (reviewed September 24, 2026)", u: "https://www.irs.gov/taxtopics/tc427" },
+      ssa_base: { g: LAW, t: "Social Security Administration: the wage base for each year, 1937 to 2027", u: "https://www.ssa.gov/oact/cola/cbb.html" },
       p15: { g: LAW, t: "IRS Publication 15 (2027): withholding on bonuses, and the 2027 Social Security wage base", u: "https://www.irs.gov/publications/p15" },
       irs_2027: { g: LAW, t: "IRS: the 401(k) limit rises to $25,500 for 2027 (November 12, 2026)", u: "https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" },
       dol_17e: { g: LAW, t: "Labor Department Fact Sheet 17E: overtime and computer workers (August 2024)", u: "https://www.dol.gov/agencies/whd/fact-sheets/17e-overtime-computer" },

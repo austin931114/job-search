@@ -47,7 +47,7 @@ Evidence strength: Medium to Medium: Sereact's own interview plans are still the
 | 38 | A candidate from April 2026 waited about two months | [8]; first-round search summary | not re-read: blocked | none (no tool may read Glassdoor) |
 | 39 | A German-language engineering review: less structured, friendly interviewers | [8]; first-round search summary | not re-read: blocked | none |
 
-Public repository fixes: the notes give the form's question and point to the tracker note; the travel options are described as the form lists them.
+Public repository fixes: the travel options are described as the form lists them.
 Study list fixes: added [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth` (Less important): the form asks for work authorization status. All subject links match the site's names; the sheets `implementation` and `ie` are valid.
 Length: 2,984 words before Sources (was 2,787); 15-minute version 433 words (was 374).
 Left open: the real travel share for this job is unknown until the first call. No tool may read Glassdoor, so [8], [9] and [10] could not be re-read; [10] and two reviews on [8] rest on first-round search summaries.

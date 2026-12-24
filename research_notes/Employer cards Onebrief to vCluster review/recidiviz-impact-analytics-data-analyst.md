@@ -39,9 +39,7 @@ Evidence strength: Medium to Medium: Recidiviz's own stages and the form's live 
 | 31 | A follow-up interview after the technical stage | [3] careers page, read 2026-12-23 | partly wrong | the page pairs the follow-up interview with the take-home project (a 45-minute technical interview, or a take-home and a follow-up interview); fixed in the card's 15-minute version and rounds table and in `recidiviz.md` |
 | 32 | Note: the study site's analyst guide calls live SQL and pandas Recidiviz's "first gate" | `site/data/guide/analyst.js` after commit 14ebed9 (2026-12-23) | wrong (out of date) | the guide was corrected the same day and now puts the coding after a 30-minute intro call; the note in the card and the disagreement line in `recidiviz.md` were rewritten |
 
-Public repository fixes:
-- `recidiviz.md`: the background check line is now a question for the recruiter.
-- Card: no staff names below the CEO found.
+Public repository fixes: none needed. No staff names below the CEO found.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `data-analyst` is allowed, and "Can skip: none" stands.
 

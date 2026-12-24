@@ -3,7 +3,7 @@
 **URL:** https://job-boards.greenhouse.io/torcrobotics/jobs/8924000002
 **Legitimacy:** High Confidence
 **Report:** [083](../reports/083-torc-robotics-2026-12-22.md)
-**Tracker:** #83, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([24])
+**Tracker:** #83, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([20])
 **Researched:** 2026-12-23
 **Sources:** 11 to 15 Glassdoor reviews (search summaries, 2018 to 2026), plus one 2025 IT Specialist report on a page that could not be re-read (blocked), 0 Blind posts (searched: the interview page has 6 posts and no interview content), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Torc Robotics 面经": only English Glassdoor results), 0 other candidate reports, 10 employer pages, 9 news and other (12 to 16 candidate reports in all, 4 to 6 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results; a third-party guide (Dataford) was seen and not used.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
@@ -14,11 +14,11 @@
 
 ## The 15-minute version (More important)
 
-- The closest report, for an IT Specialist, could not be re-read (blocked): a recruiter video call, a one-hour talk with the hiring manager, then two back-to-back one-hour interviews with IT team members, mostly situational and behavioral, over 4 weeks (as of 2025-03-28; [10]) [candidate reports only]. Expect nothing before early January: the application records say Torc is closed December 24 to January 3; the posting names only holiday closures (as of 2026-12-22; [1] [24] [25]).
+- The closest report, for an IT Specialist, could not be re-read (blocked): a recruiter video call, a one-hour talk with the hiring manager, then two back-to-back one-hour interviews with IT team members, mostly situational and behavioral, over 4 weeks (as of 2025-03-28; [10]) [candidate reports only]. Expect nothing before early January: the application records say Torc is closed December 24 to January 3; the posting names only holiday closures (as of 2026-12-22; [1] [20] [21]).
 - What decides it: whether you can design and support secure data flows between HR (HCM), finance (ERP), CRM and identity (IAM) systems, keep the data right, and look after IT's Ansible and GitHub tooling under a weekly change board (as of 2026-11-02; [1]).
 - The one exercise [inferred from JD]: a new hire entered in the HR system needs accounts, groups and a cost center downstream. Design the flow; then handle a changed or late HR record; then remove access safely on the last day; then prove both systems agree. Torc asked a Technical Product Manager how to turn a business request into a user story (undated; [10]) [candidate reports only], so also state the flow as a user story with an acceptance test.
-- Bring a project to present: a software loop included a presentation of past work (as of 2024-02; [10]) [candidate reports only], and Torc's page asks for work you are proud of (as of 2019-06-21; [4]). Use [Automation] Stampin' Up!: OAuth REST APIs into Azure Synapse, with checks that cut validation time 50 percent ([28]).
-- Biggest gap: HCM, ERP, CRM and IAM integrations are missing from your CV, and Ansible is partial (GitHub Actions, Terraform, Crossplane) (as of 2026-12-22; [23]). Say so plainly, then bridge with your API integrations, ETL work and data integrity checks. Torc has posted Workday administration roles for finance and HR, so Workday is likely in scope (search summaries; as of 2026-12-23; [3]); confirm with the recruiter.
+- Bring a project to present: a software loop included a presentation of past work (as of 2024-02; [10]) [candidate reports only], and Torc's page asks for work you are proud of (as of 2019-06-21; [4]). Use [Automation] Stampin' Up!: OAuth REST APIs into Azure Synapse, with checks that cut validation time 50 percent ([24]).
+- Biggest gap: HCM, ERP, CRM and IAM integrations are missing from your CV, and Ansible is partial (GitHub Actions, Terraform, Crossplane) (as of 2026-12-22; [19]). Say so plainly, then bridge with your API integrations, ETL work and data integrity checks. Torc has posted Workday administration roles for finance and HR, so Workday is likely in scope (search summaries; as of 2026-12-23; [3]); confirm with the recruiter.
 - Coding and AI: engineering roles may get a coding assessment (as of 2019-06-21; [4]); a Software Engineer 1 had an online test of multiple choice plus 4 LeetCode-style problems (as of 2025-02; [10]) [candidate reports only]. The IT Specialist report (not re-read: blocked) names no test, so ask this role's format and language. Torc's Candidate AI Policy (updated 2026-12-14) covers only its own AI resume matching, with people deciding and an opt-out; it is silent on candidates using AI, so ask first (as of 2026-12-23; [5]).
 - For "why us": Torc, part of Daimler Truck, builds software for self-driving heavy trucks; it opened its first autonomous truck hub near Fort Worth in May 2025 and aimed to run driverless trucks on public roads before the end of 2026, with paying freight in 2027 (as of 2026-09-30; [14] [15]). No source confirms the driverless public-road start as of 2026-12-23 ([9] [17]), so do not say it happened; ask what 2027 freight will need from Enterprise IT.
 - Export control: the form's export question covers Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions (as of 2026-12-23; [1] [2]).
@@ -55,7 +55,7 @@ Typical: about 3 to 4 rounds; most reports took 2 to 5 weeks, Glassdoor's averag
   - How would you organize GitHub repositories and approvals for IT automation? Then: branch protection, required reviews, audit trails, keeping secrets out of Ansible code.
   - An overnight integration failed and payroll data is missing. Then: who you tell, how you recover, what you change so it does not recur.
   - A vendor changed its API without notice, or a change at the weekly change board touches three downstream systems: what do you check?
-- Your angle: [Data Accuracy] Lost rows (40 of 301 rows read, then all 301), told as "how I found a pipeline silently losing data" ([28]).
+- Your angle: [Data Accuracy] Lost rows (40 of 301 rows read, then all 301), told as "how I found a pipeline silently losing data" ([24]).
 
 ### Project presentation (Less important)
 - Reported: a project presentation then a medium to hard coding question (software, Blacksburg, interviewed November 2023; as of 2024-02); a product manager's case presentation to a panel on prioritization, stakeholders and execution (undated) ([10]) [candidate reports only].
@@ -68,7 +68,7 @@ Typical: about 3 to 4 rounds; most reports took 2 to 5 weeks, Glassdoor's averag
 
 - Torc's values are Hungry, Humble and People Smart, from a 2023 Torc blog post and Built In's profile (as of 2026-12-23; [8] [12]). Current Torc pages do not show them (checked 2026-12-23; [6] [7]), so prepare a story for each but do not quote them as current wording.
 - One undated Blind employee review says leadership churn has hurt a culture it calls once humble and helpful (as of 2026-12-23; [11]) [candidate reports only].
-- Stories from your story bank ([28]):
+- Stories from your story bank ([24]):
   - Hungry: [Automation] Validation automation at Stampin' Up! (cut 50 percent).
   - Humble: [Data Accuracy] Lost rows: you checked the counts against the source instead of trusting the report.
   - People Smart: [Community] Reviewing community pull requests for Aden/Hive, or [Leadership] Technical lead and product owner at Proptimal (4 engineers).
@@ -78,8 +78,8 @@ Typical: about 3 to 4 rounds; most reports took 2 to 5 weeks, Glassdoor's averag
 
 - (More important) What it does: software for automated heavy trucks, as part of Daimler Truck; it calls itself the first self-driving software company to partner directly with a truck maker (as of 2026-11-02; [1]). It has 28 open roles, mostly autonomy, data and simulation, fleet operations and validation, and this is the only Enterprise IT opening (as of 2026-12-23; [3]).
 - (More important) The team: Enterprise IT. The role is technical steward of its integrations: API security standards, integration tickets and incidents, vendors, diagrams, runbooks and test plans, and IT's Ansible and GitHub tooling, shared with the Developer Experience team (as of 2026-11-02; [1]). Torc's self-service virtual desktops for engineers on Amazon DCV (November 2025) are an example of internal tooling to mention (as of 2026-12-23; [9]).
-- (More important) Where trucking stands: the first autonomous hub opened at AllianceTexas near Fort Worth on 2025-05-13 (as of 2025-05; [14]). The plan reported in September 2026 starts on Interstate 35 between Dallas-Fort Worth and Laredo; Daimler Truck's CEO made its timeline depend on the phased driver-out tests working (as of 2026-09-30; [13] [15]). Driver-out runs so far were on a closed course in Texas, validated in November 2024 at up to 65 mph, while public-road runs carry a safety driver (search summaries; as of 2026-12-23; [16] [18]). Since 2026-05-28 Texas requires a state authorization to run automated vehicles commercially, and its list of 2026-12-14 shows Torc with 32 vehicles ([29]). Supervised public-road testing includes Virginia and, since February 2026, Michigan (as of 2026-02-24; [15] [17]).
-- 2025 and 2026 news: joined Auto-ISAC for vehicle cybersecurity (2026-08-05); an autonomous trucking partnership with the Mila AI institute (2026-05-26); lidar partners Aeva (2026-05-07) and Innoviz (for series production, 2025-12-02); a GO Virginia workforce training effort (2026-03-10) (as of 2026-12-23; [9]). No layoff report was found for 2025 or 2026 (as of 2026-12-23; [26]).
+- (More important) Where trucking stands: the first autonomous hub opened at AllianceTexas near Fort Worth on 2025-05-13 (as of 2025-05; [14]). The plan reported in September 2026 starts on Interstate 35 between Dallas-Fort Worth and Laredo; Daimler Truck's CEO made its timeline depend on the phased driver-out tests working (as of 2026-09-30; [13] [15]). Driver-out runs so far were on a closed course in Texas, validated in November 2024 at up to 65 mph, while public-road runs carry a safety driver (search summaries; as of 2026-12-23; [16] [18]). Since 2026-05-28 Texas requires a state authorization to run automated vehicles commercially, and its list of 2026-12-14 shows Torc with 32 vehicles ([25]). Supervised public-road testing includes Virginia and, since February 2026, Michigan (as of 2026-02-24; [15] [17]).
+- 2025 and 2026 news: joined Auto-ISAC for vehicle cybersecurity (2026-08-05); an autonomous trucking partnership with the Mila AI institute (2026-05-26); lidar partners Aeva (2026-05-07) and Innoviz (for series production, 2025-12-02); a GO Virginia workforce training effort (2026-03-10) (as of 2026-12-23; [9]). No layoff report was found for 2025 or 2026 (as of 2026-12-23; [22]).
 - CEO: Dr. Peter Vaughan Schmidt, who replaced Michael Fleming as CEO in 2022 (as of 2026-12-23; [6]).
 - Offices: Blacksburg, Virginia; Montréal; Ann Arbor; Fort Worth (as of 2026-12-23; [7]). The role is remote, the nearest site is Blacksburg in southwest Virginia, and no travel is stated ([1]).
 
@@ -93,19 +93,19 @@ Typical: about 3 to 4 rounds; most reports took 2 to 5 weeks, Glassdoor's averag
 
 ## Site topics to study for this job (More important)
 
-Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation). Its "API build, for integration engineers" round fits, though the sheet is written for customer-facing roles ([27]).
+Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation). Its "API build, for integration engineers" round fits, though the sheet is written for customer-facing roles ([23]).
 
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keep systems in step and prove both agree, the heart of the job ([1]).
 - More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: its Integration engineer part is the site's closest round guide for this job (as of 2026-12-23).
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: integration tickets, errors and alerts ([1]).
-- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: IAM integrations; its deeper reading covers SCIM ([27]).
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: IAM integrations; its deeper reading covers SCIM ([23]).
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: ETL tools and data integrity are required ([1]).
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: database best practices are required ([1]).
-- More important: [Git](../../site/subject.html?id=git) `git` and [Terraform](../../site/subject.html?id=terraform) `terraform`: GitHub administration, and Terraform's page has the site's Ansible section ([27]).
+- More important: [Git](../../site/subject.html?id=git) `git` and [Terraform](../../site/subject.html?id=terraform) `terraform`: GitHub administration, and Terraform's page has the site's Ansible section ([23]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Walk me through your project](../../site/subject.html?id=project) `project`: the disagreement question and the project presentation ([10]).
 - More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: Workato, MuleSoft and Boomi, point to point against a hub, batch against events, and retries.
 - More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: joiner, mover and leaver flows from Workday into identity, a likely exercise.
-- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (its tickets section covers change approvals and the change advisory board, [27]) and [Lead an incident](../../site/subject.html?id=incident) `incident`: weekly change board meetings, and answering tickets, alerts and incidents, are named duties.
+- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (its tickets section covers change approvals and the change advisory board, [23]) and [Lead an incident](../../site/subject.html?id=incident) `incident`: weekly change board meetings, and answering tickets, alerts and incidents, are named duties.
 - Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`; [County application analyst jobs](../../site/subject.html?id=it-analyst) `it-analyst`; [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`; [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`; [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`; [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`; [Why this job, and why them?](../../site/subject.html?id=why) `why`; [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`; [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Online tests](../../site/subject.html?id=tests) `tests`, [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`, [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: Torc gives engineering roles coding assessments and named HackerRank CodePair in 2019 ([4]); no reports either way for this role, so treat them as a risk check. Add [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` for the AI question.
 - Less important: [Employer market: Torc Robotics](../../site/subject.html?id=market-torc) `market-torc`: Level 4 trucks, hub-to-hub lanes, driver-out and the safety case, for "why Torc".
@@ -117,10 +117,10 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- HCM, ERP, CRM and IAM integrations (core duty; missing; [23]): "I have not integrated Workday or an identity platform yet. I have built OAuth REST API integrations into Azure Synapse, with checks on every load."
-- Ansible (core duty; partial; [23]): "I automate infrastructure with Terraform, Crossplane and GitHub Actions. I have not used Ansible yet."
-- A formal change board (partial; [23]): "I wrote specs and reviewed code as a product owner; I have not sat on a change advisory board."
-- Level and pay: Engineer 1 tops out at $107,500, and with 4 years you may sit at the top of the band ([1] [23]).
+- HCM, ERP, CRM and IAM integrations (core duty; missing; [19]): "I have not integrated Workday or an identity platform yet. I have built OAuth REST API integrations into Azure Synapse, with checks on every load."
+- Ansible (core duty; partial; [19]): "I automate infrastructure with Terraform, Crossplane and GitHub Actions. I have not used Ansible yet."
+- A formal change board (partial; [19]): "I wrote specs and reviewed code as a product owner; I have not sat on a change advisory board."
+- Level and pay: Engineer 1 tops out at $107,500, and with 4 years you may sit at the top of the band ([1] [19]).
 
 ## Sources (Can skip)
 
@@ -142,10 +142,10 @@ Missing from the site:
 16. Daimler Truck, Torc driver-out validation milestone, https://www.daimlertruck.com/en/newsroom/pressrelease/autonomous-driving-daimler-truck-subsidiary-torc-robotics-achieves-driver-out-validation-milestone-52897342, November 2024 (older), search summary. news
 17. Daimler Truck newsroom, https://www.daimlertruck.com/en/newsroom, checked 2026-12-23 (no Torc driver-out release through 2026-12-21); and Business Wire, Torc testing in Michigan, https://www.businesswire.com/news/home/20260224569173/en, 2026-02-24, search summary. news
 18. CCJ, a ride in a Torc autonomous truck, https://www.ccjdigital.com/equipment-controls/autonomous/article/15303330/torc-robotics-autonomous-truck-delivers-a-safe-impressive-and-mostly-boring-ride, search summary (which trade article gave the safety driver detail is not confirmed). news
-23. Evaluation report 083, [../reports/083-torc-robotics-2026-12-22.md](../reports/083-torc-robotics-2026-12-22.md), 2026-12-22. repository file
-24. Tracker row #83, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
-25. Job search report for 2026-12-22, `research_notes/job-search-2026-12-22/REPORT.md` (Torc closed December 24 to January 3). repository file
-26. Research notes, `research_notes/Employer cards Onebrief to vCluster/torc-robotics.md` and `torc-robotics-followup.md`, 2026-12-23. repository file
-27. Site data, `site/data/subjects.js`, `site/data/paths.js` and a search of `site/data/` for integration and self-driving terms, 2026-12-23. repository file
-28. Story bank, [story-bank.md](story-bank.md), accessed 2026-12-23. repository file
-29. Texas Department of Motor Vehicles, Automated Vehicles Regulatory Program, https://www.txdmv.gov/AVprogram, and its company and vehicle report, https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf, data as of 2026-12-14, both read 2026-12-23. news and other
+19. Evaluation report 083, [../reports/083-torc-robotics-2026-12-22.md](../reports/083-torc-robotics-2026-12-22.md), 2026-12-22. repository file
+20. Tracker row #83, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
+21. Job search report for 2026-12-22, `research_notes/job-search-2026-12-22/REPORT.md` (Torc closed December 24 to January 3). repository file
+22. Research notes, `research_notes/Employer cards Onebrief to vCluster/torc-robotics.md` and `torc-robotics-followup.md`, 2026-12-23. repository file
+23. Site data, `site/data/subjects.js`, `site/data/paths.js` and a search of `site/data/` for integration and self-driving terms, 2026-12-23. repository file
+24. Story bank, [story-bank.md](story-bank.md), accessed 2026-12-23. repository file
+25. Texas Department of Motor Vehicles, Automated Vehicles Regulatory Program, https://www.txdmv.gov/AVprogram, and its company and vehicle report, https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf, data as of 2026-12-14, both read 2026-12-23. news and other

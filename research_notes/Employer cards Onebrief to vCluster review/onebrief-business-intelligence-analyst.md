@@ -38,13 +38,11 @@ Evidence strength: Weak to Weak: there is still no report for a BI, data or busi
 | 30 | Mission: make military command "superhuman" | [4] | right | none |
 | 31 | Onebrief's own site publishes no values list | [3] | right | none |
 | 32 | Products: the platform, Onebrief AI and Onebrief Connect | [4] | partly wrong: they appear in the site menu, not in the 2026-01-23 post | dated 2026-12-23, "site menu" |
-| 33 | Tracker #78: Applied 2026-12-22, score 3.7/5 | [18], was [22] | right | renumbered |
+| 33 | Tracker #78: Applied 2026-12-22, score 3.7/5 | [18] | right | none |
 
-Public repository fixes:
-- Card: 4 sources that nothing cited any more were removed. The tracker row moved from [22] to [18], and the header's "news and other" count went from 12 to 8.
-- `onebrief.md`: removed the name of the CTO, who is below the CEO.
+Public repository fixes: in `onebrief.md`, the name of the CTO, who is below the CEO, is removed.
 
-Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `analytics-eng` is allowed, `hire-auth` was already More important, and "Can skip: none" stands.
+Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `analytics-eng` is allowed, and "Can skip: none" stands.
 
 Length: 2,845 words before Sources (was 2,794); 15-minute version 428 words (was 395).
 
