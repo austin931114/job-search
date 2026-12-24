@@ -641,7 +641,7 @@
           ["The security clearance process", "Can skip", "The Leidos growth operations posting needs no clearance [[leidos_job]]"]
         ]
       },
-      why: "Four rows have no interview report in our counts: 0 of 21 process descriptions [[count]], and 0 of 51 GTM and operations rows in the 2026-12-23 question bank (research note 45) ask about commission math, OTE, Salesforce limits or a Leidos take-home. [[qb4_bank]] No report is not proof that a round never asks, so they are Less important, not Can skip. The last two rows are Can skip, because the postings give the work to other teams or don't need it. If a recruiter names one, it moves up.",
+      why: "Four rows have no interview report in our counts: none of 21 process descriptions and none of 51 reported questions is about commission math, OTE, Salesforce limits or a Leidos take-home [[count qb4_bank]]. No report is not proof, so they are Less important, not Can skip. The last two rows are Can skip, because the postings give the work to other teams or don't need it.",
       breaks: ["Spending an evening on commission formulas while the case and its walkthrough go unpracticed."],
       checks: [
         "Know the words only: OTE is on-target earnings, the pay at 100% of quota. An accelerator pays a higher rate above quota. A clawback takes back commission already paid, for example when the money is not collected or a signed contract changes, such as an early cancellation. [[varicent]]",

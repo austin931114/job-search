@@ -7,7 +7,7 @@
       group: "blocks",
       imp: "more",
       title: "Queues: let the sender finish before the receiver starts",
-      why: "It rests on grading, not on counts. Only 6% of the 269 postings name webhooks, message queues or events, and words such as reliable are in 17% [[postings]]. But Qualtrics tells candidates to \"anticipate various production failure scenarios\", and its example of a choice to explain is a queue instead of an API [[qualtrics]]. It is the usual answer to \"what if their system is down?\"",
+      why: "It is the usual answer to \"what if their system is down?\" Qualtrics tells candidates to \"anticipate various production failure scenarios\", and its example of a choice to explain is a queue instead of an API [[qualtrics]]. Only 6% of the 269 postings name webhooks, message queues or events [[postings]].",
       what: "A queue is a waiting line between two systems. The sender drops off a message and moves on. A worker takes it when it can. A slow or broken receiver then means a longer line, and not lost work.",
       terms: ["message-queue", "visibility-timeout", "dlq", "poison-message", "queue-backlog", "claim-check"],
       table: {
@@ -71,7 +71,7 @@
       group: "blocks",
       imp: "more",
       title: "Idempotency: twice has the same effect as once",
-      why: "It rests on grading. Idempotency is in one of the 269 postings by name [[postings]]. But two of our 16 exercises are built on the situation, and Cassi asks in its scoring table: \"Is a re-run safe?\" [[accounts cassi]] One prep site lists a payments design with retries and safe repeats for forward deployed engineers [[qlist_fde]]. Gusto's posting names \"idempotency, and failure modes, not just happy-path builds\" [[gusto]].",
+      why: "Two of our 16 employer exercises are built on it, and Cassi asks in its scoring table: \"Is a re-run safe?\" [[accounts cassi]] One prep site lists a payments design with retries and safe repeats for forward deployed engineers [[qlist_fde]]. By name it is in only one of the 269 postings [[postings]].",
       what: "An action is idempotent when doing it again changes nothing. Setting an address is. Adding ten dollars is not. You need it, because a lost reply forces you to send again.",
       terms: ["idempotent", "idempotency-key", "at-least-once", "transaction"],
       table: {
@@ -190,7 +190,7 @@
       group: "blocks",
       imp: "less",
       title: "Rate limits: treat them as a budget",
-      why: "Celonis asks its architects for \"pagination, rate limits, and incremental (delta) loads\", and one account of an OpenAI interview names API limits [[celonis cand_openai]]. Only 2 of the 269 postings use the words, and none of the 56 reports and exercises behind this guide is about them [[postings accounts]]. The question bank of 2026-12-23 has one: an implementation engineer round at Tennr asked for a rate limiting system at a high level, in one report [[qb3_tennr]]. So one sentence is enough in most rounds: \"First I check how many calls they allow.\" If they ask you to build the limiter, the follow-up questions on where the bucket lives, and how Stripe runs its limiters, show how.",
+      why: "One sentence is enough in most rounds: \"First I check how many calls they allow.\" Celonis asks its architects for \"pagination, rate limits, and incremental (delta) loads\" [[celonis]], and Tennr asked an implementation engineer for a rate limiting system at a high level [[qb3_tennr]]. Only 2 of the 269 postings use the words [[postings]].",
       what: "An API lets you make only so many calls. Find out what the limit covers, do the sum out loud, send batches, ask only for changes, and slow down before you are told to.",
       terms: ["rate-limit", "token-bucket", "retry-after", "backpressure", "batch-call"],
       table: {
@@ -353,7 +353,7 @@
       group: "blocks",
       imp: "more",
       title: "Quick questions: databases, storage, networks, servers",
-      why: "It rests on architect roles. 9 of all 99 accounts name such questions, and most are for architects [[accounts]]. In the question bank of 2026-12-23, 8 of 417 rows are these basics: SQL or NoSQL, TCP and UDP, warehouses and lakes, JSON, object-oriented code and ACID, and a database against Hadoop, from screens at MongoDB, Databricks and others [[qb3_bank qb3_mongo qb3_dbx_prep]]. One prep guide says that Amazon has a round of its own for them, on networks, storage, databases, security and recovery [[amazonguide]]. A former AWS hiring manager calls the network and access basics fair game [[djinn]]. Tagged More important: each answer is short, but they come up often, and a blank costs a lot.",
+      why: "It rests on architect roles. 9 of all 99 accounts name such questions, and most are for architects [[accounts]]. One prep guide says that Amazon has a round of its own for them, on networks, storage, databases, security and recovery [[amazonguide]]. Each answer is short, but a blank costs a lot.",
       what: "Some rounds start with short questions about the basics. One or two sentences are enough: what it is, and when you would choose it.",
       terms: ["load-balancer", "cdn", "encryption-at-rest", "latency-and-throughput", "data-warehouse", "data-lake", "hadoop"],
       table: {
@@ -379,7 +379,8 @@
         ]
       },
       more: [
-        "**Pick one area and know it well.** You can't be deep in all of them. Choose the one from your own work, such as databases, and be ready for five \"why\" questions in a row."
+        "**Pick one area and know it well.** You can't be deep in all of them. Choose the one from your own work, such as databases, and be ready for five \"why\" questions in a row.",
+        "**Which ones came up.** SQL or NoSQL, TCP and UDP, warehouses and lakes, JSON, object-oriented code and ACID, and a database against Hadoop, from screens at MongoDB, Databricks and others [[qb3_mongo qb3_dbx_prep]]."
       ],
       ex: {
         label: "Worked scenario: which database for a booking app?",
@@ -422,7 +423,7 @@
       group: "ai",
       imp: "more",
       title: "An assistant over a customer's documents (RAG)",
-      why: "By name, retrieval is in only 3 of our 56 reports and exercises and in 13% of the 269 postings. But an AI system is the most common subject, with 18 of 56, and AI models or agents are in 43% of the postings [[accounts postings]]. An assistant over the customer's own documents is the simplest of them. NALITS uses one as its whole exercise [[nalits]], and prep sites list one for forward deployed engineers and for Amazon architects [[qlist_fde amazonguide]].",
+      why: "An assistant over the customer's own documents is the simplest AI system, and an AI system is the most common subject in our count, in 18 of 56 reports and exercises [[accounts]]. NALITS uses one as its whole exercise [[nalits]], and prep sites list one for forward deployed engineers and for Amazon architects [[qlist_fde amazonguide]].",
       what: "Find the passages that this person may read, let the model answer only from them, show the source, and test both steps. The name for it is retrieval-augmented generation (RAG).",
       terms: ["rag", "rag-chunking", "embedding", "hybrid-search", "permission-filter", "hallucination"],
       table: {
@@ -486,7 +487,7 @@
       group: "ai",
       imp: "more",
       title: "An AI agent that acts: tools, steps, limits",
-      why: "AI agents are in 10 of our 56 reports and exercises, and 32% of the 269 postings name them [[accounts postings]]. One post on Blind about a Google interview, maybe second-hand, lists stuck agents, limits and handing over to a person [[b_google2]]. GitLab's instructions for the peer interview of solutions architects include a question on how you think about agentic workflows [[qb3_gitlab_peer]].",
+      why: "AI agents are in 10 of our 56 reports and exercises, and 32% of the 269 postings name them [[accounts postings]]. GitLab's instructions for the peer interview of solutions architects include a question on how you think about agentic workflows [[qb3_gitlab_peer]].",
       what: "An agent is a model in a loop. It picks a tool, looks at the result, and decides the next step. Give it a short list of tools and hard limits, and use one only when fixed steps are not enough.",
       terms: ["workflow-or-agent", "agentic-loop", "tool-allowlist", "step-limit", "mcp"],
       table: {
@@ -551,7 +552,7 @@
       group: "ai",
       imp: "more",
       title: "Safe actions: limits in code, and a person who approves",
-      why: "More important for forward deployed roles: 33% of their postings name guardrails or the evaluation of AI. For all 269 it is 15%, so for the other roles treat this topic as less important [[postings]]. In two of our 16 exercises a person checks or approves what the AI does, one of them from Ambit. In a third, from Forgepoint AI, requests that the assistant can't handle go to a person [[accounts ambit forgepoint]]. OWASP lists too much freedom for an AI as a top risk [[llm06]]. In one report, an Anthropic solutions architect HR screen was mostly about AI safety and ethics, so this topic also has follow-ups on bias, privacy and misuse [[qb6_anth]].",
+      why: "33% of forward deployed postings name guardrails or the evaluation of AI, but only 15% of all 269, so for the other roles treat this topic as less important [[postings]]. In two of our 16 employer exercises a person checks or approves what the AI does [[accounts]]. OWASP lists too much freedom for an AI as a top risk [[llm06]].",
       what: "Assume that the model will be wrong or tricked at some point. The design decides how much damage that can do. Keep the rules in code, give small rights, and ask a person before anything that can't be undone.",
       terms: ["human-approval", "least-privilege-agent", "indirect-prompt-injection", "audit-log"],
       table: {
@@ -570,6 +571,9 @@
         code: "A building insurer gets 2,000 damage reports a week. AI reads and proposes.\n\nREPORT --> AI: type, cost estimate, missing papers, reason with page links\n           |\n           +--> under $500, papers complete, sure --> paid, 1 in 20 checked\n           +--> $500 to $5,000                    --> a person says yes or no\n           +--> above, or an injury, or unsure    --> specialist, no proposal\n\nTHE SCREEN FOR THE PERSON\n  the proposal, the two sentences it rests on, what is missing,\n  [yes] [change] [no, because ...]\n\nThe reasons for \"no\" go into the test set each week.",
         note: "Start with every case in the middle row. Open the first row only when the numbers from a few weeks allow it."
       },
+      more: [
+        "**Other shapes.** In Forgepoint AI's exercise, requests that the assistant can't handle go to a person [[forgepoint]]. In one report, an Anthropic solutions architect HR screen was mostly about AI safety and ethics, so this topic also has follow-ups on bias, privacy and misuse [[qb6_anth]]."
+      ],
       breaks: [
         "**People click yes without looking.** Show the reason and the source, mix in cases with known errors, and watch how fast they click.",
         "**The reviewers can't keep up.** 2,000 cases at 3 minutes are 100 hours a week. Do that sum before you promise a review of everything.",
@@ -617,7 +621,7 @@
       group: "ai",
       imp: "more",
       title: "How do you know that the AI works: test sets and graders",
-      why: "It is in 5 of our 56 reports and exercises [[accounts]]. Together with guardrails it is in 15% of the 269 postings, and in 33% of the forward deployed ones [[postings]]. That decides it for this role. The lead of OpenAI's forward deployed team describes the job as: a first version, \"create an evaluation to measure how well it's working\", then improve it [[openaifde]].",
+      why: "33% of forward deployed postings name guardrails or evaluation, which decides the tag for that role [[postings]]. The lead of OpenAI's forward deployed team describes the job as: a first version, \"create an evaluation to measure how well it's working\", then improve it [[openaifde]].",
       what: "Collect real cases with the right result, run them after every change and before customers see it, and score the outcome. Start small. A few dozen real cases beat a feeling.",
       terms: ["eval-set", "llm-as-judge", "outcome-check", "regression-set"],
       table: {
@@ -675,7 +679,7 @@
       group: "ai",
       imp: "more",
       title: "How a language model works",
-      why: "In the question bank of 2026-12-23, 4 of 417 rows ask how a model works or how it is served, all for forward deployed and applied AI roles [[qb3_bank]]. Databricks and Mistral AI asked what a transformer is [[qb3_dbx_ai qb3_mistral_arch]]. Mistral AI also asked what the KV cache is, in an intro call, and about latency against requests per second when you serve a model. Each of those two rests on one report [[qb3_mistral_kv qb3_mistral_rps]]. Two solutions architect interviews asked what generative AI is, or how AI differs from machine learning, both seen only in search summaries. More important for forward deployed and AI roles. For other solutions rounds, the 60-second answer is enough.",
+      why: "Databricks and Mistral AI asked what a transformer is [[qb3_dbx_ai qb3_mistral_arch]]. Mistral AI also asked about the KV cache, and about latency against requests per second [[qb3_mistral_kv qb3_mistral_rps]]. It is More important for forward deployed and AI roles. For other solutions rounds, the 60-second answer is enough.",
       what: "A language model reads text as tokens, which are pieces of words, and writes its answer one token at a time. In each layer, attention lets each token take in the tokens before it. Serving has two phases. Prefill reads the whole prompt in one pass and sets the time to the first token. Decode writes the answer one token per step and sets how fast the text flows. A server that runs many requests together gets more done in total, but each user waits a little longer.",
       terms: ["llm-token", "context-window", "ml-inference", "latency-and-throughput", "prompt-caching"],
       table: {
@@ -735,7 +739,7 @@
       group: "ai",
       imp: "less",
       title: "Which model, how fast, how much",
-      why: "Only one of our reports names the choice of a model [[a_aws]]. Value, return or cost is in 39% of the 269 postings, but the word cost itself only in 12% [[postings]]. It is a follow-up: \"this is too expensive. What now?\" In the question bank of 2026-12-23, 3 of 417 rows are about it: a client who insists on another model, a plan for model updates, and serving latency against requests per second [[qb3_bank]]. Too few to raise it, except for roles that serve models themselves.",
+      why: "It is a follow-up: \"this is too expensive. What now?\" 39% of the 269 postings name value, return or cost [[postings]]. Only 3 of 417 reported questions are about it, such as a client who insists on another model [[qb3_bank]]. For roles that serve models themselves, treat it as more important.",
       what: "Start with a good model until the test set passes. Then make it cheaper: a shorter prompt, a smaller model for easy cases, a cached start, and overnight batches.",
       terms: ["llm-token", "prompt-caching", "model-routing"],
       table: {
@@ -790,7 +794,7 @@
       group: "ai",
       imp: "more",
       title: "A machine learning system: features, training, serving and drift",
-      why: "In the question bank of 2026-12-23, 6 of 417 rows ask for it [[qb3_bank]]. One forum post lists a scheduled AWS loop for a senior delivery consultant in GenAI and ML with three such rounds: ML system design, ML coding, and data science in depth and breadth [[qb3_aws_genai]]. Another post for the same kind of job, from secondhand advice, expected deployment, latency and throughput, and nightly against real-time scoring [[qb3_aws_phone]]. A Snowflake solutions architect was asked what a feature store is, and a Databricks resident solutions architect challenge needed Spark and MLflow, both seen only in search summaries [[qb3_snow_sa qb3_dbx_rsa]]. Databricks' own prep guide for field engineers asks about pipelines for machine learning applications [[qb3_dbx_prep]]. Not every loop has it: one review for the same AWS title saw no AI questions at all [[qb3_aws_noai]].",
+      why: "6 of 417 reported questions ask for it [[qb3_bank]]. One forum post lists an AWS loop for a senior GenAI and ML delivery consultant with three such rounds: ML system design, ML coding, and data science in depth and breadth [[qb3_aws_genai]]. Not every loop has it: one review for the same title saw no AI questions at all [[qb3_aws_noai]].",
       what: "The model is one box. Around it you need a clear label and the moment you predict it, features built only from data known at that moment, a test split by time, the same feature code for training and serving, a nightly or a live score, a registry that says which version is live, and a check that today's data still looks like the training data.",
       terms: ["data-splits", "data-leakage", "class-imbalance", "drift", "ml-inference"],
       table: {
@@ -808,7 +812,8 @@
         "**Training and serving skew.** The model does worse live than in the test because the live data differs. Google names three causes: different code for training and serving, data that changed in between, and a loop from the model back into its own data. Its advice: log the features at serving time and train on those, and reuse the same code [[qb3_rules_ml]].",
         "**The split.** scikit-learn's ordinary folds assume that rows do not depend on each other. For data over time it offers TimeSeriesSplit, which always tests on rows that come after the training rows. When the label looks ahead, such as a cancel within 30 days, leave that much time between the last training row and the first test row (its gap setting), or the last training labels already hold what happens in the test period. Fit cleaning steps, such as scaling, on the training rows only, inside a pipeline, or the test looks better than real use [[qb3_sk_cv]]. Google puts it as a rule: train on data up to January 5, test on January 6 and after [[qb3_rules_ml]].",
         "**Rare classes.** If 2 in 100 customers cancel, a model that says \"nobody cancels\" is 98% accurate and useless. Report precision and recall for the rare class, and keep the share of each class the same in every fold, as StratifiedKFold does [[qb3_sk_cv]].",
-        "**Nightly or live.** A score each night in a table is cheap and easy to check. A live endpoint is needed only when the answer must come back inside a user's request. Many first projects need only the table."
+        "**Nightly or live.** A score each night in a table is cheap and easy to check. A live endpoint is needed only when the answer must come back inside a user's request. Many first projects need only the table.",
+        "**Where else it came up.** A Snowflake solutions architect was asked what a feature store is, and a Databricks challenge for resident solutions architects needed Spark and MLflow, both seen only in search summaries [[qb3_snow_sa qb3_dbx_rsa]]. Databricks' prep guide for field engineers asks about pipelines for machine learning [[qb3_dbx_prep]]. For an AWS phone screen, one person expected deployment, latency and throughput, and nightly against real-time scoring, from secondhand advice [[qb3_aws_phone]]."
       ],
       ex: {
         label: "Worked scenario: a cancel score, planned before any code",

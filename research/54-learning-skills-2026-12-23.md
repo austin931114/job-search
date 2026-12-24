@@ -468,8 +468,10 @@ What it does:
 
 - **The answer log** (`serve.js`, `site/common.js`) takes three new things: the field `conf` of a quiz answer (sure,
   unsure, guess), the kind `say` (a spoken answer: its key, a rating, the seconds, the key points named) and the kind
-  `term` (marked Not sure, or cleared). Old entries keep their meaning. The new kinds go out in requests of their own,
-  because a `serve.js` started before the change refuses a whole request that holds a kind it does not know.
+  `term` (marked Not sure, or cleared). Old entries keep their meaning. A `serve.js` started before the change refuses
+  a whole request that holds a kind it does not know. So the new kinds go out in requests of their own, and they wait
+  in the browser until that server has been started again. When an entry is refused for good, the server names it and
+  only that one is dropped.
 - **`site/learn/terms.js`** hides the meanings of terms and marks the ones that are not sure, for the terms page and
   the subject pages.
 - **`site/plan.js`** knows the interview time (`interviewAt`), what each block brings back (`backIds`, `back`), the
@@ -483,18 +485,19 @@ What it does:
 
 Run at the end of 2026-12-23, after the last change.
 
-- **Tests without a browser**, all passing: `tests/serve-test.js` 58, `tests/plan-test.js` 57, `tests/pages-test.js` 57,
+- **Tests without a browser**, all passing: `tests/serve-test.js` 59, `tests/plan-test.js` 57, `tests/pages-test.js` 63,
   `tests/learn-test.js` 14 and the voice quiz's `test.mjs` 15. `pages-test.js` is new: it runs the real page scripts
   with a stand-in for the browser.
-- **Do the tests notice a break?** The scripts were broken in 29 places in a copy, one at a time. Each break made a
-  test fail.
+- **Do the tests notice a break?** The scripts were broken in 35 places in a copy, one at a time. Each break makes a
+  test fail now; three first got through, and the tests were made stricter.
 - **On an imitated iPad** (WebKit, the engine of Safari, with touch, at 1180x820 and 820x1180), with a scratch log:
   - a practice quiz with a sure miss and a guess, a test, the missed questions, the keys, "Check me" and the redo of a
     plan block, up to the entries in the log;
   - every subject page in both modes with "Only More important" on: 314 pages each, and no title, link or question is
     left behind by what it hides (in Chromium);
   - the 67 subjects with sections in html, in both modes and both sizes: no open answer, no sideways scroll, no error;
-  - 14 kinds of pages opened as plain files in WebKit and in Chromium: no request left the computer.
+  - 14 kinds of pages opened as plain files in WebKit and in Chromium: no request left the computer;
+  - the pages with the `serve.js` of 2026-12-22, then with the new one: a term mark waited and arrived after the restart.
 - **Not checked:** a real iPad, VoiceOver and Voice Control. The names and sizes they need are in the pages.
 - `node check-data.js` finds no problem in these files. It named question files of other sessions that were still being
   written.

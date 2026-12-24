@@ -509,7 +509,7 @@
           ["5. Recommend", "One action, its expected effect, its risk, and how you'd measure it"]
         ]
       },
-      why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]] A candidate's report, which we read only as a Glassdoor search summary, says Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]] A reply on Blind about preparing for LinkedIn's sales strategy and operations case advises structure, thought process and data mindset. [[b_linkedin]]",
+      why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend [[count]]. One report, seen only in a search summary, says that Rippling's case asked for bottlenecks in such data [[g_rippling]]. For LinkedIn's case, a reply on Blind advises structure, thought process and data mindset [[b_linkedin]].",
       more: [
         "**Start with the answer.** Open the presentation with your recommendation and the one number behind it. Then show how you got there.",
         "**Data traps are part of the test.** Duplicates that inflate counts, deals with close dates in the past, renamed stages, and a period that is not complete yet. Name the ones you found and what you did.",
@@ -604,7 +604,7 @@
           ["Lookups, the smallest and largest value, recording a macro, reading a SQL query", "An Excel task at S&P Global, likely for an implementation analyst, about mid 2024 [[qb4_g_spglobal]]", "Know MINIFS, MAXIFS and the macro recorder"]
         ]
       },
-      why: "Excel comes up in 3 of 51 GTM and operations rows of the 2026-12-23 question bank, and SQL in 1 (research note 45). [[qb4_bank]] Two tests for implementation analysts, one of them with the title not confirmed, add the task lists in the table. Each row rests on one review, read as a search summary, so treat the details as examples, not a syllabus.",
+      why: "Excel comes up in 3 of 51 reported questions for GTM and operations jobs, and SQL in 1 [[qb4_bank]]. Two tests for implementation analysts, one of them with the title not confirmed, add the task lists in the table. Each row rests on one review, read as a search summary, so treat the details as examples, not a syllabus.",
       more: [
         "**Before it starts, ask.** How long, which program and version, whether someone watches, and whether you may search the web. Microsoft lists TEXTSPLIT, for example, for Excel for Microsoft 365, Excel for the web and Excel 2024, but not for Excel 2021. [[qb4_ms_textsplit]]",
         "**Talk in short lines.** Say the task back, name the tool, then work: \"I'll split the name at the comma, then check that every row gave two parts.\" When you are stuck, say what you are trying, and move to the next task rather than going quiet.",

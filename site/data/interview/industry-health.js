@@ -136,7 +136,7 @@
       title: "Healthcare money: who pays whom, and the key numbers",
       terms: ["medical-loss-ratio", "value-based-care", "risk-adjustment", "ehr"],
       what: "Most money in US health care moves as **claims**: a **provider** (a doctor, hospital, lab or clinic) sends a bill, and a **payer** (a health plan or a government program) pays it. **Members** pay premiums, plus deductibles and copays when they get care. Employer plans cover almost 157 million people under 65 [[hc_kffehbs]]. An **employer** either buys **fully insured** coverage, paying an insurer premiums so the insurer carries the risk, or is **self-funded**: it pays its workers' claims itself, and pays an insurer or a TPA (third-party administrator) a monthly fee per employee to run them [[hc_unh10k]]. By law, insurers spend at least 80% to 85% of premiums on care, so a small rise in medical costs swings their profit [[hc_mlr hc_mamlr]]. At least 9 of your 14 employers sell software, data or services that handle patient or member data for health plans and providers.",
-      why: "More important: all 14 healthcare employers in the tracker earn their money somewhere in this flow [[count]]. Their postings name claims in 3 of 14, billing or revenue cycle in 4 and payers or health plans in 6, but none names the medical loss ratio, value-based care or risk adjustment [[count]]. So learn the flow, and the numbers in the table well enough to explain them, not to recite them.",
+      why: "All 14 healthcare employers in the tracker earn their money somewhere in this flow. 3 of their postings name claims, 4 billing or revenue cycle, and 6 payers or health plans, but none names the medical loss ratio, value-based care or risk adjustment [[count]]. So learn the flow, and the numbers in the table well enough to explain them, not to recite them.",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
@@ -202,7 +202,7 @@
       terms: ["x12-transactions", "prior-authorization", "fhir", "hl7-v2", "ehr"],
       see: "se#t-integration",
       what: "Around the claim, more standards do the work: X12 files check coverage and ask for approval, code sets name the illness and the service, and C-CDA, USCDI and TEFCA set what clinical data moves, and where. From January 1, 2027, CMS, the federal Medicare and Medicaid agency, requires four FHIR APIs from many health plans. HL7 v2, FHIR, EHRs and the 837 and 835 claim files are explained in the subject Healthcare data and privacy rules.",
-      why: "More important: 3 of the 14 saved postings name claims and 4 name an EHR, and the Canvas Medical posting also names insurance eligibility and C-CDA [[count]]. No posting names X12, ICD-10, SNOMED, LOINC, USCDI or TEFCA, so one example of each is enough [[count]]. The CMS FHIR APIs are the main 2027 deadline for 6 of the 14 employers: Optum, Inovalon, Machinify, Canvas, EverHealth and ELLKAY.",
+      why: "3 of the 14 saved postings name claims and 4 name an EHR. None names X12, ICD-10, SNOMED, LOINC, USCDI or TEFCA, so one example of each is enough [[count]]. The CMS FHIR APIs are the main 2027 deadline for 6 of the 14 employers: Optum, Inovalon, Machinify, Canvas, EverHealth and ELLKAY.",
       table: {
         head: ["Standard", "What it carries", "A short example"],
         rows: [
@@ -303,7 +303,7 @@
       title: "Healthcare in 2025 and 2026: what changed, by date",
       terms: ["risk-adjustment", "prior-authorization", "medical-loss-ratio"],
       what: "2025 was a shock year for insurers: UnitedHealth Group cut and then suspended its outlook and changed its CEO, the Department of Justice (DOJ) looked into its Medicare practices, and Congress cut future Medicaid spending while the extra ACA subsidies ran out. 2026 was a reset: a smaller Medicare Advantage raise for 2027, better margins at UnitedHealth, and new privacy, EHR and telemedicine rules that start in 2027.",
-      why: "Less important: no saved posting names CMS, Medicare, Medicaid or any 2025 or 2026 event [[count]], and the biggest changes for these jobs (the CMS FHIR APIs, the Privacy Rule changes and the 2027 Medicare Advantage rates) are also in the Quick review. The rows marked More important matter for the Optum and RVO Health interviews, 2 of the 14, and the Change Healthcare row matters for all of them [[count]].",
+      why: "No saved posting names CMS, Medicare, Medicaid or any 2025 or 2026 event, and the biggest changes for these jobs are also in the Quick review. The rows marked More important matter for the Optum and RVO Health interviews, and the Change Healthcare row matters for all 14 healthcare employers [[count]].",
       table: {
         head: ["Date", "What changed", "Who it touches"],
         rows: [

@@ -20,7 +20,7 @@
           ["Cognify", "3 games, about 10 minutes", "Scoring looks at more than right answers [[cognify]]"]
         ]
       },
-      why: "Sovos's privacy notice names Criteria, the maker of the CCAT, in its section on applicant data sent abroad, without naming a test [[sovos_privacy]]. An April 2026 applicant describes about 30 minutes of aptitude and personality questions that could not be paused, then a recorded video interview (a candidate report) [[sovos_gd]]. In 2024 Coinbase described a test of about 30 minutes on cognitive ability and culture fit, with stages that vary by role and no vendor named [[cb_blog]]; a prep site describes 50 questions in 15 minutes, the CCAT's format [[cb_prepfully]].",
+      why: "Sovos's privacy notice names Criteria, the maker of the CCAT [[sovos_privacy]], and an April 2026 applicant describes about 30 minutes of aptitude and personality questions that could not be paused [[sovos_gd]]. For Coinbase, a prep site describes 50 questions in 15 minutes, the CCAT's format [[cb_prepfully]]. Neither employer names the test itself [[sovos_privacy cb_blog]].",
       more: [
         "**What a score means.** Criteria's norm group of 106,740 adults has a median of 24 right and a standard deviation of 7 [[ccat_brief]]. With a normal spread, 31 right sits near the 84th percentile and 35 near the 94th. That is arithmetic, not a Criteria table. Criteria's sample report suggests a range for each of 42 job families, such as 20 to 50 for IT Support and for Software Development, 22 to 50 for Analyst and for Engineering, and 24 to 50 for Data Analytics and Statistics. Employers can set their own [[crit_sample ccat_guide]].",
         "**Practice pays a little.** A review of 50 studies found an average gain of 0.26 standard deviations when people retook a cognitive test [[hausknecht]]. At the CCAT's spread that is about 2 points, so drill the item types at the real pace.",
@@ -68,7 +68,7 @@
           ["Official practice", "A 20-item sample in 4 minutes 48 seconds, the real pace, in one sitting and with no score to compare [[pi_sample]]"]
         ]
       },
-      why: "Keeper makes this More important. A March 2025 candidate report, 1 of 6 Keeper reports, describes an adjective list and then a timed test of about 50 questions right after the HR screen. The candidate finished about half, and says a fail removes you from every Keeper opening [[keeper_gd]]. A prep site says Keeper uses PI [[keeper_dataford]], and Keeper's posting mentions assessment providers without naming one [[keeper_job]]. So PI is likely but not confirmed.",
+      why: "Keeper makes this More important. In a March 2025 report, a timed test of about 50 questions came right after the HR screen. The candidate finished about half, and says that a fail removes you from every Keeper opening [[keeper_gd]]. A prep site says that Keeper uses PI [[keeper_dataford]], but Keeper's posting names no provider [[keeper_job]], so PI is likely and not confirmed.",
       more: [
         "**The adjective list is PI too.** PI's Behavioral Assessment shows the same 86 adjectives twice and is untimed. The topic \"Personality questionnaires: answer the same way each time\" covers it. [[pi_beh]]",
         "**Ask first.** Ask the recruiter which test follows the HR screen, how long it is, and whether a fail affects other openings. One report is thin evidence."
@@ -398,7 +398,7 @@
           ["Retakes", "The employer's decision: retakes are a setting that it turns on or off [[hv_explain]]"]
         ]
       },
-      why: "A recorded video comes first in 4 of 9 Hilton analyst reports, 3 of them naming HireVue [[hilton_gd hilton_gd2]]. UnitedHealth Group's own pages describe recorded answers of up to 3 minutes, which in most cases you can re-record up to 3 times, reviewed by a person [[uhg_hire uhg_video]]. Sovos lists a video step [[sovos_job]], and an April 2026 applicant describes a self-paced recorded video after its aptitude test (a candidate report) [[sovos_gd]].",
+      why: "A recorded video comes first in 4 of 9 Hilton analyst reports, 3 of them naming HireVue [[hilton_gd hilton_gd2]]. UnitedHealth Group describes recorded answers of up to 3 minutes, which in most cases you can re-record up to 3 times [[uhg_hire uhg_video]]. Sovos lists a video step [[sovos_job]], and one applicant had it after the aptitude test [[sovos_gd]].",
       more: [
         { title: "The shape of a 90-second answer", items: [
           "Situation, about 15 seconds: where, when, and what was at stake.",
@@ -546,10 +546,11 @@
           ["Mercor", "About 20 minutes, and the AI result is the only screen [[mercor]]", "Up to 3 retakes per interview, shared by every application that uses it, and hiring managers see the count. A too-short interview doesn't count, and redoing it uses a retake. Practice interviews are unlimited and don't affect applications [[mercor]]"]
         ]
       },
-      why: "Lumen's FAQ names Vervoe when it answers whether Lumen uses AI or automated interviewing [[lumen_faq]], and a 2025 copy of a Coinbase posting says that for select roles Coinbase was piloting an AI tool to conduct initial screening interviews, and wouldn't use AI to make employment decisions [[cb_custody]]. AI also screens applications. Oddball's posting says it uses AI to review applications [[oddball]]. CircleCI's posting says it may use AI to score applications and gives a review by a person if you ask, and you can opt out of AI note-taking in interviews [[circleci]]. A Talkdesk posting says interviews may be recorded in BrightHire, now part of Zoom, with consent that you can withdraw [[talkdesk_job]]. One Coinbase report describes an AI-run recruiter screen [[cb_blind]].",
+      why: "Several of your employers use AI in some step. Lumen's FAQ names Vervoe when it answers whether Lumen uses AI or automated interviewing [[lumen_faq]]. One Coinbase report describes an AI-run recruiter screen [[cb_blind]]. CircleCI may use AI to score applications, and gives a review by a person if you ask [[circleci]]. Talkdesk may record interviews, with consent that you can withdraw [[talkdesk_job]].",
       more: [
         "**Candidates are uneasy.** In Greenhouse's 2026 survey of 2,950 job seekers in 5 countries, 63% of US job seekers had faced an AI interview, 70% of those who had one said it wasn't clearly disclosed beforehand, and 38% had withdrawn from a process because of one. [[greenhouse26]]",
-        "**Your rights depend on where the job is based.** Virginia has no AI hiring law: a 2025 bill was vetoed, and a 2026 bill on public employers died in committee [[va_veto va_hb1514]]. Virginia's law requires reasonable accommodation, with an interactive process for employees who ask. For a test while you apply, the federal disability law, the ADA, is the clearer right [[va_accom ada_ai]]. The topic \"When the first interviewer is an AI\" in First calls and final steps covers the laws and the human path."
+        "**Your rights depend on where the job is based.** Virginia has no AI hiring law: a 2025 bill was vetoed, and a 2026 bill on public employers died in committee [[va_veto va_hb1514]]. Virginia's law requires reasonable accommodation, with an interactive process for employees who ask. For a test while you apply, the federal disability law, the ADA, is the clearer right [[va_accom ada_ai]]. The topic \"When the first interviewer is an AI\" in First calls and final steps covers the laws and the human path.",
+        "**AI also reads applications.** Oddball's posting says that it uses AI to review them [[oddball]]. In a 2025 copy of a Coinbase posting, an AI tool ran the initial screening interviews for select roles as a pilot, and AI would not make employment decisions [[cb_custody]]."
       ],
       breaks: [
         "Long silences. Mercor's AI may cut in, so say that you weren't finished.",

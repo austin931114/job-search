@@ -9,13 +9,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "data-ai": "more", "analyst": "more" },
     "q": "Four teams each want an AI pilot, and you can run one this month. Which one do you pick?",
     "o": [
-      "A bot that tells customers whether their loan is approved, which would save the most hours",
+      "A bot that tells customers whether they will get the loan, which would save the most hours",
       "A sales forecast like one the CEO saw at a conference, with the data still in six systems",
-      "Meeting notes for 40 people who write them every week, in a tool that is already approved",
+      "Meeting notes for 40 people who write them every week, in a tool that is already allowed",
       "A first draft of the monthly newsletter, which takes one person about two hours today"
     ],
     "a": [2],
-    "e": "It saves time for 40 people every week, an approved tool exists, and each person can check their own notes: high value, low effort, low risk. The loan bot may be worth more, but it decides something important about customers, so it waits for a full review.",
+    "e": "It saves time for 40 people every week, the tool is already allowed, and each person can check their own notes: high value, low effort, low risk. The loan bot may be worth more, but it decides something important about customers, so it waits for a full review.",
     "w": [
       "It decides something important about customers, so it needs a full risk review first, however many hours it saves.",
       "The most exciting idea isn't the most valuable one, and here the data isn't ready.",

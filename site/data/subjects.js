@@ -17,7 +17,7 @@
 window.SUBJECTS = [
   { id: 'talk', name: 'The interview itself', list: [
     { id: 'recruiter', name: 'The recruiter call', can: 'Say who you are in one minute, why you want this job, and ask which rounds come next.',
-      read: 'hire#screen se#recruiter hire#aiscreen', also: 'support#r-path', q: 'hrc-22 hrc-23 hrc-24 hrc-25 hrc-26' },
+      read: 'hire#screen se#recruiter hire#aiscreen', also: 'support#r-path', q: 'hrc-22 hrc-23 hrc-24 hrc-25 hrc-26', rest: 'hiring' },
     { id: 'why', name: 'Why this job, and why them?', can: 'Give a reason that fits your past, and one thing about the company that you looked up.',
       read: 'se#why support#p-why support#y-why support#y-product', q: 'sp-03 so-50' },
     { id: 'project', name: 'Walk me through your project', can: 'Tell one project in three to five minutes: the problem, your choice, the result, and what you would change.',
@@ -26,7 +26,7 @@ window.SUBJECTS = [
       read: 'se#p-story se#stories support#y-reflect', deeper: 'network#stories support#y-stories sol-values ana-behav',
       links: [['Practice prompts, with a place for your own stories', 'behavioral.html'], ['Leadership Principles with Linux examples', 'interview.html?guide=linux#principles'], ['Leadership Principles with network examples', 'interview.html?guide=network#principles']], q: 'sp-15 sp-18 sp-22', term: 'star-method star-r growth-mindset' },
     { id: 'lp', name: 'Amazon Leadership Principles', can: 'Name the principles that fit support work, and give each one a true story with your own part and a number.',
-      read: 'sup-lp sup-dep-lp', links: [['Practice prompts, with a place for your own stories', 'behavioral.html?employer=amazon'], ['The work styles drill', 'workstyles.html']] },
+      read: 'sup-lp sup-dep-lp', links: [['Practice prompts, with a place for your own stories', 'behavioral.html?employer=amazon'], ['The work styles drill', 'workstyles.html']], q: 'arl-20 arl-21 arl-22 arl-23 arl-24 arl-25', all: 'lp' },
     { id: 'leader', name: 'The talk with a founder or a senior leader', can: 'Speak about results, cost and risk in a few sentences, without the technical detail.',
       read: 'se#leader analytics#ba-leaders' },
     { id: 'limit', name: 'When the questions go deeper than you know', can: 'Say what you know, where it ends, and how you would find out the rest.',
@@ -50,9 +50,9 @@ window.SUBJECTS = [
     { id: 'practice', name: 'How to practice, and why people get a no', can: 'Practice out loud on real systems, and avoid the reasons that others name for a no.',
       read: 'support#g-fail support#g-labs support#g-how support#g-day', deeper: 'sup-labs' },
     { id: 'rounds-support', name: 'Support interviews, round by round', can: 'Know what each round is for, and how the questions get harder until you stop.',
-      read: 'support#r-path support#r-ladder support#r-broken support#r-code', deeper: 'sup-dep-map', term: 'interview-loop' },
+      read: 'support#r-path support#r-ladder support#r-broken support#r-code', deeper: 'sup-dep-map', term: 'interview-loop', q: 'fix-17 fix-18 fix-19 fix-20' },
     { id: 'rounds-devops', name: 'DevOps and platform interviews, round by round', can: 'Know which rounds people met, and ask the recruiter about the coding round.',
-      read: 'devops#rounds devops#sre-code' },
+      read: 'devops#rounds devops#sre-code', q: 'fix-22 fix-21 fix-24 fix-23' },
     { id: 'rounds-solutions', name: 'Solutions engineer: the rounds', can: 'Know the usual order, and what each round is judged on.',
       read: 'sol-loop se#junior se#design', deeper: 'se#loopse se#leaveout', all: 'seloop' },
     { id: 'rounds-fde', name: 'Forward deployed interviews, round by round', can: 'Know how the job differs from a solutions engineer, and prepare the case and the code.',
@@ -62,17 +62,17 @@ window.SUBJECTS = [
     { id: 'rounds-data', name: 'Analytics and BI interviews, round by round', can: 'Know the live rounds, the timed tests and the rules on AI.',
       read: 'ae-rnd bi#live bi#p-people', deeper: 'ae-how', all: 'birounds' },
     { id: 'rounds-pm', name: 'Program manager interviews, employer by employer', can: 'Know the stages at the employers that publish them.',
-      read: 'pm-hiring' },
+      read: 'pm-hiring', q: 'prog-26 prog-27 prog-28' },
     { id: 'rounds-analyst', name: 'Analyst interviews: what each employer does', can: 'Know who gives a case, who gives a test, and who asks about values.',
-      read: 'ana-hiring analytics#rd-capone analytics#rd-gov' },
+      read: 'ana-hiring analytics#rd-capone analytics#rd-gov', q: 'arl-11 arl-12 arl-13 arl-14' },
     { id: 'rounds-ai', name: 'AI and software engineer interviews, and the rules on AI tools', can: 'Know which rounds come, how often each one does, and which employers allow AI tools in which round.',
-      read: 'ai-rnd' },
+      read: 'ai-rnd', q: 'arl-07 arl-08 arl-09 arl-10' },
     { id: 'rounds-revops', name: 'Sales and revenue operations: the rounds', can: 'Know the rounds, the two kinds of take-home, and how to make a small live change in the walkthrough.',
-      read: 'revops#loop revops#kinds revops#walkthrough revops#ownership', deeper: 'revops#leaveout', term: 'live-change' },
+      read: 'revops#loop revops#kinds revops#walkthrough revops#ownership', deeper: 'revops#leaveout', term: 'live-change', q: 'arl-15 arl-16 arl-17 arl-18 arl-19' },
     { id: 'rounds-dc', name: 'Data center interviews', can: 'Know what planners and technicians are asked, and in which order.',
-      read: 'dcc-interview dct-hire' },
+      read: 'dcc-interview dct-hire', q: 'fix-29 fix-31 fix-30 fix-32' },
     { id: 'rounds-it', name: 'County IT interviews: the application, the panel and the checks', can: 'Know how a county screens the application, runs the panel and checks references, and prepare for each.',
-      read: 'it-hire' }
+      read: 'it-hire', q: 'fix-26 fix-25 fix-27 fix-28' }
   ] },
 
   { id: 'hire', name: 'First calls, agencies and offers', list: [
@@ -160,7 +160,7 @@ window.SUBJECTS = [
   { id: 'trouble', name: 'Troubleshooting and incidents', list: [
     { id: 'patterns', name: 'Three shapes of a fault: halfway, sometimes, only here', can: 'Hear which of the three patterns a question follows, and start with the right first check.',
       read: 'network#p-partial network#p-sometimes network#p-here', deeper: 'sup-dep-patterns sup-web-cases',
-      also: 'web#p-partial web#p-inter web#p-compare linux#p-partial linux#p-sometimes linux#p-here db#p-half db#p-sometimes db#p-here' },
+      also: 'web#p-partial web#p-inter web#p-compare linux#p-partial linux#p-sometimes linux#p-here db#p-half db#p-sometimes db#p-here', q: 'fix-01 fix-02 fix-04 fix-03 fix-05 fix-06' },
     { id: 'method', name: 'How to search for a fault, out loud', can: 'Say your plan, change one thing at a time, and go on when the interviewer takes your tool away.',
       read: 'support#r-method web#no-tool support#t-proof', also: 'support#r-broken',
       cases: 'support#s-live-web support#s-live-log support#s-live-slow support#s-live-nolog devops#round-5 linux#sim-502 linux#sim-slow linux#sim-nginx linux#sim-dns linux#sim-boot', q: 'sp-06 sp-08 sp-10 sp-11 sp-16', ex: 'sup-m02 sup-m03 sup-m04 sup-m05 sup-r03' },
@@ -332,7 +332,7 @@ window.SUBJECTS = [
     { id: 'otel', name: 'OpenTelemetry by hand, sampling and tools by name', can: 'Add spans to a Python service, keep the traces that matter with head or tail sampling, and query Datadog, Honeycomb and Dynatrace by name.',
       read: 'ginf-otel', q: 'ginf-otel-01 ginf-otel-02 ginf-otel-03 ginf-otel-04 ginf-otel-05 ginf-otel-06', ex: 'ginf-otel-s1 ginf-otel-s2', term: 'span context-propagation semantic-conventions sample-rate dynamic-sampling refinery bubbleup datadog-facet dql', links: [['Monitoring, targets and alerts (signals, SLOs, burn rates, the Datadog Agent, the Collector)', 'subject.html?id=monitoring'], ['CloudWatch, X-Ray and CloudTrail (AWS tracing, and why new code uses OpenTelemetry)', 'subject.html?id=watch'], ['After the incident (reviews that use the traces)', 'subject.html?id=postmortem'], ['Read and repair code you did not write (the review side of the Honeycomb exercise)', 'subject.html?id=code-read']] },
     { id: 'why-that', name: 'Why did you build it that way?', can: 'Defend a tool choice: the limits, the other options, what broke, and what you would change.',
-      read: 'devops#p-why devops#p-live' }
+      read: 'devops#p-why devops#p-live', q: 'fix-13 fix-14 fix-16 fix-15' }
   ] },
 
   { id: 'db', name: 'SQL and databases', list: [
@@ -429,7 +429,7 @@ window.SUBJECTS = [
     { id: 'aidata', name: 'Data for AI tools, and AI-written SQL', can: 'Make tables that an AI tool can read, and check the SQL that it writes.',
       read: 'bi#ai', deeper: 'ae-aid', cases: 'bi#s-assistant', all: 'aidata' },
     { id: 'ai-biz', name: 'AI at work: use cases, value and rules', can: 'Say when an LLM is the wrong tool, rank use cases by value and risk, measure a rollout, and name the reviews that a risky use needs.',
-      read: 'aieng#ps-intake aieng#ps-nollm aieng#ps-govern aieng#ps-rollout' }
+      read: 'aieng#ps-intake aieng#ps-nollm aieng#ps-govern aieng#ps-rollout', q: 'arl-01 arl-02 arl-03 arl-04 arl-05 arl-06' }
   ] },
 
   { id: 'code', name: 'Coding', list: [
@@ -467,12 +467,12 @@ window.SUBJECTS = [
     { id: 'design-live', name: 'From a demo to real use', can: 'Say what a demo still needs before customers may use it, and find a fault in a design.',
       read: 'design#production design#golive design#debug design#productize', cases: 'design#s-demo design#s-solar', topics: 'design', find: 'production|go(ing|es)? live|launch|monitor|demo|roll ?out', q: 'design-40 design-41 design-42 design-43 design-45 design-46 design-48' },
     { id: 'design-infra', name: 'Infrastructure design with numbers', can: 'Size a system out loud, design a log or metrics pipeline, and roll a change across a fleet.',
-      read: 'devops#sre-nalsd devops#sre-logpipe devops#sre-metricsys devops#sre-fleet devops#sre-kv devops#sre-shortener', term: 'nalsd' }
+      read: 'devops#sre-nalsd devops#sre-logpipe devops#sre-metricsys devops#sre-fleet devops#sre-kv devops#sre-shortener', term: 'nalsd', q: 'fix-07 fix-08 fix-10 fix-09 fix-11 fix-12' }
   ] },
 
   { id: 'pm', name: 'Projects and programs', list: [
     { id: 'plan', name: 'Scope, schedule and critical path', can: 'Find the critical path in a small plan, and say what a delay does to the end date.',
-      read: 'pm-planning', all: 'planning', ex: 'pm-j02 pm-m01 pm-r01' },
+      read: 'pm-planning', rest: 'planning', ex: 'pm-j02 pm-m01 pm-r01' },
     { id: 'pm-risk', name: 'Risk, issues and change control', can: 'Tell a risk from an issue, and take a change request through the steps.',
       read: 'pm-risk', all: 'risk', ex: 'pm-j07 pm-m04 pm-r02 pm-r03 pm-w03' },
     { id: 'pm-people', name: 'Stakeholders and status reports', can: 'Write a status report that a director reads in one minute.',
@@ -481,9 +481,9 @@ window.SUBJECTS = [
       read: 'gdb-intake', all: 'intake',
       links: [['Stakeholders and status reports', 'subject.html?id=pm-people'], ['Agile basics and writing a user story', 'subject.html?id=pm-agile'], ['AI at work: use cases, value and rules', 'subject.html?id=ai-biz'], ['Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project', 'subject.html?id=pm-tools'], ['Scope, schedule and critical path', 'subject.html?id=plan'], ['Stories: mistakes, conflict, bad news', 'subject.html?id=stories']] },
     { id: 'pm-budget', name: 'Budget and earned value', can: 'Work out CPI and SPI, and say what they mean.',
-      read: 'pm-cost', all: 'cost', ex: 'pm-m02' },
+      read: 'pm-cost', rest: 'cost', ex: 'pm-m02' },
     { id: 'pm-agile', name: 'Agile basics and writing a user story', can: 'Say who does what in Scrum, and write a requirement that can be tested.',
-      read: 'pm-delivery analytics#ba-story analytics#ba-epic analytics#ba-jira analytics#ba-scrum analytics#ba-uat analytics#ba-process', deeper: 'ana-ba', all: 'delivery ba', ex: 'pm-j04 pm-m06' },
+      read: 'pm-delivery analytics#ba-story analytics#ba-epic analytics#ba-jira analytics#ba-scrum analytics#ba-uat analytics#ba-process', deeper: 'ana-ba', rest: 'delivery', all: 'ba', ex: 'pm-j04 pm-m06' },
     { id: 'vendors', name: 'Vendors, contracts and buying', can: 'Tell an RFI from an RFP and an RFQ, and compare offers with a scorecard.',
       read: 'pm-vendors dcc-proc', deeper: 'chg-vendors', all: 'vendors procurement', ex: 'pm-j01 dcc-c06 dcc-j02 dcc-m01 dcc-m04 dcc-m06 dcc-r01 dcc-w01 dcc-w03' },
     { id: 'p6', name: 'Primavera P6 schedules', can: 'Build a small P6 schedule, update it on a data date, and check it for open ends and high float.',
@@ -500,19 +500,19 @@ window.SUBJECTS = [
     { id: 'procore', name: 'Procore administration', can: 'Set up permissions templates by role, and find out why a user cannot see a tool.',
       read: 'pm-procore', deeper: 'chg-procore', q: 'cost-15 cost-16' },
     { id: 'pm-sysdesign', name: 'Design a system: nine worked questions', can: 'Design a counting, booking, feed, alerting, elevator, ad filter, ad exchange, live streaming or app store system, then say what fails, how fast it is and how you roll back.',
-      read: 'pm-sysdesign', also: 'design#structure design#clarify design#numbers design#queue design#idempotency design#cache design#golive design#ownproject design#debug design#mlsystem design#guardrails design#aieval design#reconcile design#app design#datamodel', links: [['The design round guide', 'interview.html?guide=design'], ['The same feed told for a design round: a social app, posts, follows and the home feed', 'subject.html?id=design-cloud#design-s-feed']] },
+      read: 'pm-sysdesign', also: 'design#structure design#clarify design#numbers design#queue design#idempotency design#cache design#golive design#ownproject design#debug design#mlsystem design#guardrails design#aieval design#reconcile design#app design#datamodel', links: [['The design round guide', 'interview.html?guide=design'], ['The same feed told for a design round: a social app, posts, follows and the home feed', 'subject.html?id=design-cloud#design-s-feed']], q: 'prog-21 prog-22 prog-23 prog-24 prog-25' },
     { id: 'pm-forecast', name: 'Cost forecasting, billing and month-end', can: 'Forecast the final cost bottom-up, work out over and under billing, price a delay, and close the month.',
       read: 'pm-forecast', also: 'pm-cost pm-changes', q: 'cost-17 cost-18 cost-19 cost-20 cost-21 cost-22 cost-23', ex: 'pm-c01' },
     { id: 'pm-commissioning', name: 'Commissioning: tests, failures and turnover', can: 'Turn a sequence of operations into a test script, sort out a failed test, and hand over with work still open.',
       read: 'pm-commissioning', also: 'pm-dcbuild', q: 'dc-15 dc-16 dc-17 dc-18' },
     { id: 'pm-techbasics', name: 'Technical basics for TPM interviews', can: 'Answer the impedance, master data, stored procedure, cloud model and threat model questions some TPM loops add.',
-      read: 'pm-techbasics', links: [['Monitoring, targets and alerts', 'subject.html?id=monitoring'], ['What happens when you open a website', 'subject.html?id=open'], ['SQL', 'subject.html?id=sql'], ['Algorithm puzzles and small functions', 'subject.html?id=code-puzzle']] },
+      read: 'pm-techbasics', links: [['Monitoring, targets and alerts', 'subject.html?id=monitoring'], ['What happens when you open a website', 'subject.html?id=open'], ['SQL', 'subject.html?id=sql'], ['Algorithm puzzles and small functions', 'subject.html?id=code-puzzle']], q: 'prog-16 prog-17 prog-18 prog-19 prog-20' },
     { id: 'program-sense', name: 'Plan a program from a vague idea', can: 'Turn a one-line brief into goals, workstreams, phases, metrics and risks, redo a business case aloud when an input changes, and take hardware from concept to production.',
-      read: 'pm-sense', also: 'analytics#c-breakeven analytics#c-return' },
+      read: 'pm-sense', also: 'analytics#c-breakeven analytics#c-return', q: 'prog-01 prog-02 prog-03 prog-04 prog-05' },
     { id: 'pm-implement', name: 'Implementation delivery: test, go live, hand over', can: 'Answer UAT with open defects, set go or no-go criteria, run hypercare, and present an onboarding plan.',
-      read: 'pm-implement', also: 'se#impl design#golive design#migrate' },
+      read: 'pm-implement', also: 'se#impl design#golive design#migrate', q: 'prog-06 prog-07 prog-08 prog-09 prog-10' },
     { id: 'pm-capital', name: "The owner's side of capital projects", can: 'Say who signs what on a capital project, explain MEP, plan work in an occupied building, and run closeout to final payment.',
-      read: 'pm-capital gi-cap-workplace', also: 'pm-changes pm-cost', q: 'gi-cap-05 gi-cap-06', term: 'space-utilization desk-sharing-ratio move-management certificate-of-occupancy stacking-plan', rest: 'capital' }
+      read: 'pm-capital gi-cap-workplace', also: 'pm-changes pm-cost', q: 'gi-cap-05 gi-cap-06 prog-11 prog-12 prog-13 prog-14 prog-15', term: 'space-utilization desk-sharing-ratio move-management certificate-of-occupancy stacking-plan', rest: 'capital' }
   ] },
 
   { id: 'dc', name: 'Data centers and hardware', list: [
@@ -603,7 +603,7 @@ window.SUBJECTS = [
       read: 'ghr-score-bands ghr-ks-gini ghr-retro-study', q: 'ghr-53 ghr-54 ghr-55 ghr-56 ghr-57 ghr-58 ghr-59 ghr-60 ghr-61', term: 'score-band-table capture-rate review-rate alert-precision score-lift false-positive-ratio ks-statistic gini-score retro-study outcome-seasoning reject-inference basis-point',
       links: [['Machine learning basics: trees, metrics and an ML system', 'subject.html?id=ml-basics'], ['Fintech: payments, lending, identity and insurance', 'subject.html?id=ind-fin'], ['Credit and fraud risk', 'subject.html?id=credit'], ['Statistics questions: p-values, spread and regression', 'subject.html?id=stats-basics'], ['Does the AI work? Test sets and graders', 'subject.html?id=aieval'], ['Proof of concept, business case and questionnaires', 'subject.html?id=pilot'], ['Identity fraud and verification checks', 'subject.html?id=id-fraud']] },
     { id: 'health', name: 'Healthcare data and privacy rules', can: 'Say what HIPAA covers, what you do when patient data turns up in a ticket or a log, and what HL7 and FHIR are.',
-      read: 'psk-health', all: 'health' },
+      read: 'psk-health', all: 'health', q: 'arl-26 arl-27 arl-28 arl-29 arl-30' },
     { id: 'hc-exchange', name: 'Health record exchange and rejected claims', can: 'Say what a C-CDA document holds, find why an exchange of records failed, and fix a claim that the clearinghouse rejected before the payer saw it.',
       read: 'ghr-ccda ghr-claim-rejects', q: 'ghr-01 ghr-02 ghr-03 ghr-04 ghr-05 ghr-06', term: 'c-cda continuity-of-care-document x12-999 x12-277ca claim-rejection clearinghouse payer-id timely-filing',
       links: [['Healthcare: who pays whom, health data and the 2027 deadlines', 'subject.html?id=ind-health'], ['Healthcare data and privacy rules', 'subject.html?id=health'], ['How to search for a fault, out loud', 'subject.html?id=method'], ['An API call fails, or is slow', 'subject.html?id=api-fault'], ['When two numbers disagree', 'subject.html?id=reconcile']] },
@@ -617,7 +617,7 @@ window.SUBJECTS = [
       read: 'gdb-hrdata gdb-hrdata-benefits', all: 'hrdata',
       links: [['Metric definitions and SaaS numbers', 'subject.html?id=metrics'], ['Excel', 'subject.html?id=excel'], ['Power BI', 'subject.html?id=powerbi'], ['Public sector data: rates, privacy and small counts', 'subject.html?id=gov'], ['Time to event: return within a window, and cohorts still in progress', 'subject.html?id=time-to-event'], ['Integration platforms: iPaaS, managed ELT and system flows', 'subject.html?id=ipaas'], ['A book of accounts: renewals, contacts and upsell', 'subject.html?id=renewals'], ['Healthcare: who pays whom, health data and the 2027 deadlines', 'subject.html?id=ind-health'], ['Healthcare data and privacy rules', 'subject.html?id=health'], ['Onboarding and customer success', 'subject.html?id=onboarding']] },
     { id: 'adtech', name: 'Ad tech: the auction, the impression and two counts that disagree', can: 'Say how one ad gets shown, work out fill rate and eCPM, and find why two impression counts differ.',
-      read: 'psk-adtech', links: [['Connected TV and video ads', 'subject.html?id=ind-ctv']] },
+      read: 'psk-adtech', links: [['Connected TV and video ads', 'subject.html?id=ind-ctv']], q: 'arl-31 arl-32 arl-33 arl-34 arl-35' },
     { id: 'gov', name: 'Public sector data: rates, privacy and small counts', can: 'Say which rules apply to personal data, and where a denominator comes from.',
       read: 'ana-gov', all: 'govdata', links: [['HR and benefits data: recruiting funnels, headcount plans and enrollment', 'subject.html?id=hr-data'], ['County human services', 'subject.html?id=ind-human'], ['Grants and program evaluation', 'subject.html?id=ind-grants']] },
     { id: 'audit-controls', name: 'SOX controls, SOC reports and audit data', can: 'Say which IT general controls auditors test under SOX and how, tell a SOC 1 from a SOC 2 and a Type I from a Type II, and explain a trial balance and a control matrix.',

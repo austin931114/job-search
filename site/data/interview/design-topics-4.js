@@ -7,7 +7,7 @@
       group: "cloud",
       imp: "more",
       title: "A web app that stays up: the standard cloud picture",
-      why: "It rests on architect roles. One prep site lists 17 design questions for them, and about nine are about a web or cloud app that has to grow or stay up [[qlist_sa]]. Most of our architect reports do not say what the system was, and only two name such an app [[accounts]]. The word \"scalable\" is in 28% of the 269 postings, often in a general sense. High availability, resilience or disaster recovery is in 3% [[postings]]. For a forward deployed or implementation role, treat this topic as less important.",
+      why: "It rests on architect roles. One prep site lists 17 design questions for them, and about nine are about a web or cloud app that has to grow or stay up [[qlist_sa]]. The word \"scalable\" is in 28% of the 269 postings [[postings]]. For a forward deployed or implementation role, treat this topic as less important.",
       what: "Copies of the app in two zones behind a load balancer, a managed database with a standby, files outside the servers, slow work on a queue. Learn to draw this one picture from memory, and to say what each box is for.",
       terms: ["load-balancer", "availability-zone", "stateless-app", "asg", "multi-az", "cdn"],
       table: {
@@ -70,7 +70,7 @@
       group: "cloud",
       imp: "less",
       title: "One picture, three clouds: the names at AWS, Azure and Google",
-      why: "23% of the 269 postings name AWS, Azure or Google Cloud, and almost all of those name more than one [[postings]]. We found no report that asks for a list of names. The names are from Google's own comparison page [[gcp_map]]. In the question bank of 2026-12-23, a Microsoft cloud solution architect was asked to pick one Microsoft service and say how to use it, and chose Microsoft Fabric, in one report seen only in a search summary [[qb3_ms_csa]]. Databricks' prep guide for field engineers lists questions on cloud and platform architecture [[qb3_dbx_prep]].",
+      why: "23% of the 269 postings name AWS, Azure or Google Cloud, and almost all of those name more than one [[postings]]. We found no report that asks for a list of names. A Microsoft cloud solution architect was asked to pick one Microsoft service and say how to use it, in one report seen only in a search summary [[qb3_ms_csa]].",
       what: "The parts are the same, and the names are not. Learn one column well. For the other two, know enough to follow the conversation.",
       terms: ["secrets-manager", "cognito-pools", "cdn"],
       table: {
@@ -183,7 +183,7 @@
       group: "cloud",
       imp: "less",
       title: "Replace an old system: move, check, switch, and a way back",
-      why: "A migration or a cutover is in 9% of the 269 postings, and in 18% of those for implementation roles. One of 16 exercises starts from the files of an old banking system, and in the parts that we can read, no interview report is built around it [[postings accounts]]. For an implementation role, learn it earlier. A prep site lists a question credited to HP on which cloud services you would put first in a migration [[qb3_prep_se]].",
+      why: "9% of the 269 postings name a migration or a cutover, and 18% of those for implementation roles, so learn it earlier for such a role [[postings]]. We found no interview report built around it [[accounts]]. A prep site lists a question credited to HP on which cloud services you would put first in a migration [[qb3_prep_se]].",
       what: "Do not switch and hope. Copy the data, run both side by side, compare them, switch in small steps, and keep a way back until you are sure.",
       terms: ["cutover", "parallel-run", "strangler-fig", "rollback", "user-acceptance-test"],
       table: {
@@ -290,7 +290,7 @@
       group: "cloud",
       imp: "less",
       title: "A data pipeline: one row, three layers, tests, late data",
-      why: "Data pipelines or data architecture are in 5 of our 56 reports and exercises [[accounts a_labelbox]]. SQL or data modeling is in 20% of the 269 postings, and in 39% of those for implementation roles [[postings]]. On Blind, a commenter with a Databricks tag says that its design round asks about data engineering as well [[b_dbx]]. In the question bank of 2026-12-23, a Snowflake sales engineer was asked how to get data into Snowflake, seen only in a search summary [[qb3_snow_se]], and Databricks' prep guide for field engineers asks about pipelines for analytics and for machine learning [[qb3_dbx_prep]]. The machine learning half is in A machine learning system: features, training, serving and drift. At a data company, such as Databricks, Snowflake or Labelbox, treat this topic as more important.",
+      why: "At a data company, such as Databricks, Snowflake or Labelbox, treat this topic as more important. Data pipelines or data architecture are in 5 of our 56 reports and exercises [[accounts a_labelbox]], and 39% of postings for implementation roles name SQL or data modeling [[postings]]. A commenter with a Databricks tag says that its design round asks about data engineering, too [[b_dbx]].",
       what: "Say what one row means. Keep the raw data, clean it in a second step, and build the tables people ask for in a third. Test each load, and make it safe to run again.",
       terms: ["fact-grain", "medallion-architecture", "pipe-idempotency", "airflow-backfill", "join-fan-out"],
       table: {
@@ -309,6 +309,9 @@
         code: "\"We want sales by store, every morning.\"   60 stores x 900 = 54,000 a day\n\nMachines ----(when online)-----+\nCard company --(file, 3 a.m.)--+--> RAW --> CLEAN --> READY --> dashboard\nList of stores --(sheet)-------+     |        |         |\n                                as it came  one row   sales by store\n                                + source    for each  and day\n                                            payment\n\nONE ROW    One payment. Not one wash: a customer can pay for three at once.\nLATE       A machine without network sends up to 3 days later. So build\n           again every day that got new rows since the last run.\nTIME       A day ends at midnight in the store's own time zone.\nTESTS      Payment ID is unique. Store exists. Card payments per store =\n           card file, for days that are more than 3 days old, both cut\n           at the hour when the card company's day ends. For the last\n           3 days, show the difference and do not stop.\nTEST FAILS Keep the old number of that store, show \"as of Tuesday\",\n           tell someone. The other 59 go on.",
         note: "54,000 rows a day is small. One warehouse and SQL are enough. Saying \"I would not use Spark here\" is a good answer."
       },
+      more: [
+        "**Where else it came up.** A Snowflake sales engineer was asked how to get data into Snowflake, seen only in a search summary [[qb3_snow_se]]. Databricks' prep guide for field engineers asks about pipelines for analytics and for machine learning [[qb3_dbx_prep]]. The machine learning half is in A machine learning system: features, training, serving and drift."
+      ],
       breaks: [
         "**The source changes a column.** The load stops at the test, not at the customer. Raw is saved, so you fix the step and run it again.",
         "**Two reports show different sales.** One counts the day of payment, the other the day of washing. Agree on one definition and put it in the ready layer.",
@@ -350,7 +353,7 @@
       group: "cloud",
       imp: "more",
       title: "Find the fault in a design: who, since when, what changed, one record",
-      why: "In 8 of our 56 reports and exercises the candidate gets a system that somebody else built, and all 8 are for forward deployed roles, one of them shared with solutions engineers [[accounts]]. One candidate's account of a Cohere interview names a round \"System Design Debugging\" [[gaij_cohere]]. Troubleshooting is in 27% of the 269 postings, and in 57% of those for implementation roles [[postings]].",
+      why: "In 8 of our 56 reports and exercises the candidate gets a system that somebody else built, all for forward deployed roles [[accounts]]. One candidate's account of a Cohere interview names a round \"System Design Debugging\" [[gaij_cohere]]. 57% of postings for implementation roles name troubleshooting [[postings]].",
       what: "They show you a drawing or a story, and something is wrong. Do not guess. Ask who is affected and since when, follow one record through the system, and split the path in half.",
       terms: ["request-id", "trace", "golden-signals", "root-cause"],
       table: {
@@ -413,7 +416,7 @@
       group: "cloud",
       imp: "more",
       title: "From a demo to real use: what is still missing?",
-      why: "Four of our 16 employer exercises ask what real use would need or what you would improve, and in four more the candidate's own text has a part about it [[accounts]]. Diagrid grades \"Future production considerations (scalability, resiliency, security, etc.)\" [[diagrid]]. A prep site's guide to the Google forward deployed interview lists how you would plug a foundation model into a customer's production pipeline [[qb3_aced_gfde]].",
+      why: "Four of our 16 employer exercises ask what real use would need, or what you would improve [[accounts]]. Diagrid grades \"Future production considerations (scalability, resiliency, security, etc.)\" [[diagrid]]. A guide to the Google forward deployed interview lists how you would plug a foundation model into a customer's production pipeline [[qb3_aced_gfde]].",
       what: "After an exercise they ask what it would need before real people use it. Have a fixed list in your head: rights, keys, repeats, tests, an alarm, limits, a way back, the next customer. Then name the two or three that matter most here.",
       terms: ["secrets-manager", "eval-set", "rate-limit", "on-call"],
       table: {
@@ -476,7 +479,7 @@
       group: "cloud",
       imp: "more",
       title: "Go live: small steps, a number to watch, a way back, a handover",
-      why: "A proof of concept or a pilot is in 53% of the 269 postings. Onboarding or going live is in 19%, but in half of those for implementation roles and in 35% for forward deployed ones [[postings]]. In the reports with a design round it is named only twice [[accounts]]. A design without a launch plan sounds like someone who never launched one.",
+      why: "A design without a launch plan sounds like someone who never launched one. 53% of the 269 postings name a proof of concept or a pilot, and half of those for implementation roles name onboarding or going live [[postings]]. In the reports with a design round it is named only twice [[accounts]].",
       what: "Start with a few users. Agree on the number that says \"go on\" and the one that says \"go back\". Practice going back. Then teach the team that will run it.",
       terms: ["shadow-run", "customer-pilot", "canary-deployment", "rollback", "slo", "runbook", "hypercare"],
       table: {
@@ -534,7 +537,7 @@
       group: "cloud",
       imp: "more",
       title: "One customer or many: settings, not a copy of the code",
-      why: "It rests on what two employers print. Cassi wants you to \"tell a one-off from a missing platform feature\", and Coframe wants to know how the design would work for other customers [[cassi coframe]]. No candidate report names it, but of most reports we can read only the first part [[accounts]]. It is also a good point to raise yourself in the last five minutes.",
+      why: "Cassi wants you to \"tell a one-off from a missing platform feature\", and Coframe wants to know how the design would work for other customers [[cassi coframe]]. No candidate report names it, but it is a good point to raise yourself in the last five minutes.",
       what: "The first customer gets a working solution. Before the third one, put the differences in settings. Otherwise you own a different product for each customer.",
       terms: ["feature-flag", "tenant", "api-versioning"],
       table: {
@@ -649,7 +652,7 @@
       group: "show",
       imp: "more",
       title: "Show that it works: normal, forbidden, twice, broken",
-      why: "Two employers that publish their exercises give it a place of its own. WorkOS plans 10 minutes to clarify, 35 to build and 15 to verify [[workos_live]]. It assesses \"the work and reasoning you can demonstrate, not just completion\" [[workos_live]]. Cassi has a part called \"Prove it\", and its scoring rows ask: \"Did you verify what you shipped\" [[cassi]]. No candidate report names it as a topic, so this tag rests on what employers print.",
+      why: "Two employers that publish their exercises give it a place of its own. WorkOS plans 10 minutes to clarify, 35 to build and 15 to verify [[workos_live]]. Cassi has a part called \"Prove it\", and its scoring rows ask: \"Did you verify what you shipped\" [[cassi]].",
       what: "\"It works\" is a claim. Show it: the normal case, a case that must be refused, the same thing twice, and one broken part. Then say what you did not test.",
       terms: ["happy-path", "outcome-check", "idempotent", "unit-test"],
       table: {

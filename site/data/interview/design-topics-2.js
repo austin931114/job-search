@@ -71,7 +71,7 @@
       group: "integ",
       imp: "more",
       title: "Keep two systems in sync",
-      why: "Integration is in 9 of our 56 reports and exercises, and one Google candidate reports exactly this kind of design [[accounts a_google]]. One prep site lists 14 system design questions and 11 broad ones for forward deployed engineers. Two of these 25 are about keeping two systems the same [[qlist_fde qlist_fdebroad]]. Only 2% of the postings use the word sync, but \"and what if they edit it on their side?\" is the natural next question in every integration.",
+      why: "One Google candidate reports exactly this kind of design [[a_google]]. Of the 25 questions that one prep site lists for forward deployed engineers, two are about keeping two systems the same [[qlist_fde qlist_fdebroad]]. \"And what if they edit it on their side?\" is the natural next question in every integration.",
       what: "Give every field one owner, match the records once, send only the changes, and never react to your own writes. Try one-way first, because two-way doubles the ways to fail.",
       terms: ["field-owner", "sync-loop", "pipe-high-watermark", "pipe-cdc", "soft-delete"],
       table: {
@@ -130,7 +130,7 @@
       group: "integ",
       imp: "more",
       title: "Webhooks and events: accept fast, work later",
-      why: "It rests on exercises. Webhooks, message queues or events are in only 6% of the 269 postings [[postings]]. But two of our 16 employer exercises are built on events: Cassi with webhooks for invoices, and a payments company with payment events. In a third, from Ethyca, you find out why a customer's API call fails [[accounts cassi]]. Cassi grades whether \"replayed / out-of-order events\" are handled [[cassi]]. It is also the standard answer to \"how does the change reach us?\" In the question bank of 2026-12-23, an Adyen implementation round asked why you need a webhook when you already have event handlers, in one report seen only in a search summary [[qb3_adyen]].",
+      why: "It is the standard answer to \"how does the change reach us?\" Two of our 16 employer exercises are built on events [[accounts]], and Cassi grades whether \"replayed / out-of-order events\" are handled [[cassi]]. Adyen asked why you need a webhook when you already have event handlers, in one report seen only in a search summary [[qb3_adyen]].",
       what: "A webhook is a call that another system makes to you when something happens. Check it, save it, put it in a queue, answer, and do the work after that. Expect repeats, and expect gaps.",
       terms: ["webhook", "webhook-signature", "at-least-once", "dlq", "transactional-outbox"],
       table: {
@@ -191,7 +191,7 @@
       group: "integ",
       imp: "more",
       title: "Prove that two systems agree: matching and reconciliation",
-      why: "It rests on exercises. Three of the 16 are built on it. At Cassi and at a payments company totals must match, and at Polar Analytics it is the same customer in several shops [[accounts polar]]. In the parts of the candidate reports that we can read, nobody names it. Cassi asks: \"Do the totals provably match, or is the drift surfaced?\" [[cassi]] For implementation work it is the daily question.",
+      why: "For implementation work it is the daily question. Three of our 16 employer exercises are built on it: at Cassi and at a payments company totals must match, and at Polar Analytics it is the same customer in several shops [[accounts polar]]. Cassi asks: \"Do the totals provably match, or is the drift surfaced?\" [[cassi]]",
       what: "Reconciliation compares both sides record by record and explains every difference. Compare by ID and not only by total, because two mistakes can cancel each other out.",
       terms: ["system-comparison", "record-matching", "data-migration-validation"],
       table: {
@@ -250,7 +250,7 @@
       group: "integ",
       imp: "less",
       title: "Old systems: files, SFTP and no API",
-      why: "SFTP, EDI or CSV is in 3% of the 269 postings, and in 7% of those for solutions and sales engineers. One solutions engineer exercise starts from the XML data of an old banking system [[postings accounts]]. An Ibotta employee names APIs, webhooks and flat files as the daily work of a technical account manager [[b_ibotta]].",
+      why: "It is rare in postings: 3% of the 269 name SFTP, EDI or CSV [[postings]]. One solutions engineer exercise starts from the XML data of an old banking system [[accounts]]. An Ibotta employee names APIs, webhooks and flat files as the daily work of a technical account manager [[b_ibotta]].",
       what: "Many customer systems can only drop a file at night. That is fine. Keep the file as it came, check it before you use it, and stop when it looks wrong.",
       terms: ["managed-file-transfer", "read-replica", "field-map"],
       table: {
@@ -305,7 +305,7 @@
       group: "integ",
       imp: "less",
       title: "API design: pages, long jobs, versions, REST or GraphQL",
-      why: "REST, GraphQL or an SDK is in 16% of the 269 postings, and at least four employer exercises work with an API or webhooks, among them Cassi, Coframe and Ethyca [[postings accounts]]. One prep site lists one API to design among its 14 system design questions for forward deployed engineers [[qlist_fde]]. Another lists a question credited to Meta on privacy and permissions when you open an API to partners [[qb3_prep_sa]].",
+      why: "At least four of our 16 employer exercises work with an API or webhooks, among them Cassi, Coframe and Ethyca, and 16% of the 269 postings name REST, GraphQL or an SDK [[accounts postings]]. Prep sites list few questions on designing one, such as privacy when you open an API to partners, credited to Meta [[qlist_fde qb3_prep_sa]].",
       what: "Sometimes you design the API that the customer will call. Be predictable: lists come in pages, long work gives a job ID, repeats do no harm, and a change never breaks an old client without notice.",
       terms: ["pagination", "long-running-operation", "api-versioning", "idempotency-key", "graphql"],
       table: {
@@ -360,7 +360,7 @@
       group: "access",
       imp: "less",
       title: "Sign-in and access: company accounts, roles, and a login of your own",
-      why: "Sign-in or access control is in 9% of the 269 postings, and only one of our 56 reports and exercises is about sign-in [[postings accounts]]. But a login system is 2 of the 14 system design questions that one prep site lists for forward deployed engineers [[qlist_fde]]. WorkOS says that it assesses \"organization-scoped authorization\" [[workos]]. In the question bank of 2026-12-23, a Blend integration engineer interview had a heavy focus on authentication against authorization, in one report seen only in a search summary [[qb3_blend]].",
+      why: "Only one of our 56 reports and exercises is about sign-in, and 9% of the 269 postings name it [[accounts postings]]. But a login system is 2 of the 14 system design questions that one prep site lists for forward deployed engineers [[qlist_fde]]. A Blend interview focused on authentication against authorization, in one report seen only in a search summary [[qb3_blend]].",
       what: "Four separate questions: who are you, do you have an account, which customer do you belong to, and may you do this? Staff of a company use single sign-on (SSO). Private people get a login of your own, or a sign-in service that you rent.",
       terms: ["saml", "oidc", "scim", "oauth-2", "role-based-access", "password-hash", "session-web", "credential-stuffing", "active-directory"],
       table: {
@@ -426,7 +426,7 @@
       group: "access",
       imp: "more",
       title: "Many customers, one product: nobody sees another's data",
-      why: "The word multi-tenant is in only 1% of the 269 postings. But two of the few employers that publish what they grade name it: Cassi with \"Multi-tenant isolation\", and WorkOS with \"organization-scoped authorization\" [[postings cassi workos]]. For any product with more than one customer, say one sentence about it: \"The server checks who the person belongs to, and the customer's ID is part of every query.\"",
+      why: "Two of the few employers that publish what they grade name it: Cassi with \"Multi-tenant isolation\", and WorkOS with \"organization-scoped authorization\" [[cassi workos]]. For any product with more than one customer, say one sentence about it: \"The server checks who the person belongs to, and the customer's ID is part of every query.\"",
       what: "A tenant is one customer inside a shared product. Every row, file, cache entry, search and job must carry the customer's ID, and the server must check that the signed-in person belongs to that customer.",
       terms: ["tenant", "tenant-isolation", "role-based-access", "blast-radius"],
       table: {
@@ -482,7 +482,7 @@
       group: "access",
       imp: "more",
       title: "The security review: what data, where, who, how long",
-      why: "Security or compliance is in a quarter of the 269 postings, and in 40% of those for architects and similar roles [[postings]]. The case that GitLab publishes for its architect panel is about risk and automated compliance at a financial company [[gitlabpanel]]. Expect it as a follow-up in other rounds too: some of this data is sensitive, so what changes? A prep site lists a question credited to AWS on how to secure a public S3 bucket that holds sensitive data [[qb3_prep_sa]].",
+      why: "A quarter of the 269 postings name security or compliance, and 40% of those for architects and similar roles [[postings]]. The case that GitLab publishes for its architect panel is about risk and automated compliance at a financial company [[gitlabpanel]]. Expect it as a follow-up in other rounds, too: some of this data is sensitive, so what changes?",
       what: "Before a large customer goes live, their security team asks questions. A good design already has the answers: a short list of fields, a map of every copy, and a date when each copy is gone.",
       terms: ["security-questionnaire", "soc-2-report", "audit-log", "encryption-at-rest", "data-residency", "business-associate-agreement", "fedramp", "s3-block-public-access", "sbom"],
       table: {
@@ -549,7 +549,7 @@
       group: "access",
       imp: "less",
       title: "Private access, and a version in the customer's own cloud",
-      why: "The customer's own cloud or data center is in 9% of the 269 postings, and private access is the heart of one of our 16 exercises and one of three parts in another [[postings accounts]]. The networking guide on this site has the details. A prep site lists a question for AWS solutions architects on laying out networks for production, staging and development [[qb3_prep_sa]].",
+      why: "9% of the 269 postings name the customer's own cloud or data center, and private access is the heart of one of our 16 employer exercises [[postings accounts]]. One prep site lists a question for AWS solutions architects on laying out networks for production, staging and development [[qb3_prep_sa]].",
       what: "Some customers do not allow a connection over the public internet, or want the product to run in their own account. Ask what the rule really says, then take the lightest option that meets it.",
       terms: ["ip-allowlist", "privatelink", "external-id", "customer-cloud"],
       table: {

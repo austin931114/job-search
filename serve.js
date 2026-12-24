@@ -137,7 +137,7 @@ function api(req, res) {
     if (!list.length || list.length > MAX_ITEMS) return json(res, 400, { error: 'Send 1 to ' + MAX_ITEMS + ' answers.' });
     const ok = list.map(clean);
     const badAt = ok.indexOf(null);
-    if (badAt >= 0) return json(res, 400, { error: 'Answer ' + badAt + ' has a missing or invalid field.' });
+    if (badAt >= 0) return json(res, 400, { error: 'Answer ' + badAt + ' has a missing or invalid field.', bad: badAt });
     const seen = loadKnown(), fresh = ok.filter((e) => { if (seen.has(e.uid)) return false; seen.add(e.uid); return true; });
     if (!fresh.length) return json(res, 200, { saved: 0, duplicate: ok.length });
     fs.mkdir(path.dirname(ANSWERS), { recursive: true }, (err) => {

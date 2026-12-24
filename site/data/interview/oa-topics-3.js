@@ -27,10 +27,11 @@
           ["Capital One and ElevenLabs", "No published rule found. Ask before each round [[c1_expect]]"]
         ]
       },
-      why: "Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]], and Sardine, which encouraged AI assistants in a coding interview format it was trying in 2025 [[sardine_blog]]. Where a penalty is stated, as at Twilio, Bold Orange and Micron, it is disqualification, while Snowflake, Appian and Navy Federal state none. A mistake here can end a candidacy, so it matters for every role.",
+      why: "A mistake here can end a candidacy, so it matters for every role. Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, and Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]]. Twilio, Bold Orange and Micron disqualify people who break the rule.",
       more: [
         "**Outside your tracker, the same split.** Meta allows AI in one of its two onsite coding rounds since October 2025, Canva in an AI-assisted coding screen since June 2025, while Goldman Sachs bans any outside source, ChatGPT and Google included, in its HireVue interviews. [[meta_hi canva fortune_gs]]",
-        "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]]"
+        "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]]",
+        "**More in your tracker.** Sardine encouraged AI assistants in a coding interview format that it was trying in 2025 [[sardine_blog]]. Snowflake, Appian and Navy Federal state a rule but no penalty."
       ],
       breaks: [
         "Assuming that an AI button on the platform means AI is allowed.",

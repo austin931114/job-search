@@ -427,12 +427,13 @@
     return x;
   }
   // Kinds that a serve.js started before 2026-12-23 does not know. It refuses a whole batch with one of them, so they go
-  // out in batches of their own and never take quiz answers down with them.
-  var NEWER = { say: true, term: true };
+  // out in batches of their own and never take quiz answers down with them. waits: this page met such a server, so they
+  // stay in the outbox and the next page tries again. They arrive once that server has been started again.
+  var NEWER = { say: true, term: true }, waits = false;
   var flushing = false;
   function flush() {
     if (!served() || flushing) return;
-    var box = load().outbox || [];
+    var box = (load().outbox || []).filter(function (p) { return !(waits && NEWER[p.kind]); });
     if (!box.length) return;
     var newer = !!NEWER[box[0].kind], part = box.filter(function (p) { return !!NEWER[p.kind] === newer; }).slice(0, 200), body = JSON.stringify(part);
     flushing = true;
@@ -440,15 +441,27 @@
     // allow it for up to 64 KB of requests under way.
     var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body };
     if (body.length < 50000) opts.keepalive = true;
-    fetch('/api/answers', opts).then(function (r) {
-      if (r.text) r.text().catch(function () { /* read to the end, so the request is not cut off */ });
+    // These entries leave the outbox, and the rest goes out. The local log keeps them all.
+    function done(list) {
+      var gone = {};
+      list.forEach(function (p) { gone[p.uid] = true; });
+      update(function (s) { s.outbox = (s.outbox || []).filter(function (p) { return !gone[p.uid]; }); });
       flushing = false;
-      // 400 means the server refused these entries for good, so they leave the outbox too; the local log keeps them.
-      if (!r.ok && r.status !== 400) return;
-      var sent = {};
-      part.forEach(function (p) { sent[p.uid] = true; });
-      update(function (s) { s.outbox = (s.outbox || []).filter(function (p) { return !sent[p.uid]; }); });
-      if ((load().outbox || []).length) flush();
+      flush();
+    }
+    fetch('/api/answers', opts).then(function (r) {
+      var text = r.text().catch(function () { return ''; }); // read to the end, so the request is not cut off
+      if (r.ok) return done(part);
+      if (r.status !== 400) { flushing = false; return; }
+      // Refused for good. The server names the entry that it can't take (bad), and only that one is dropped. An older
+      // server names none: it drops quiz answers as a whole, and the newer kinds wait.
+      return text.then(function (t) {
+        var bad = -1;
+        try { bad = JSON.parse(t).bad; } catch (e) { /* no JSON: no name */ }
+        if (part[bad]) return done([part[bad]]);
+        if (newer) { waits = true; return done([]); }
+        done(part);
+      });
     }, function () { flushing = false; });
   }
   // answers(cb): every recorded answer, oldest first, no duplicates. Served by serve.js, that is the server log of

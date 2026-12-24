@@ -85,6 +85,8 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
       r = await req(port, 'POST', '/api/answers', body, headers || undefined);
       check('POST refused: ' + name + ' is ' + code, r.status === code, r.status + ' ' + r.body.slice(0, 80));
     }
+    r = await req(port, 'POST', '/api/answers', [entry(28), entry(29, { kind: 'shell' })]);
+    check('a refusal names the bad entry, so that a page can send the others again', JSON.parse(r.body).bad === 1, r.body.slice(0, 120));
     r = await req(port, 'PUT', '/api/answers', [entry(30)]);
     check('PUT /api/answers is 405', r.status === 405, r.status);
     r = await req(port, 'DELETE', '/api/answers');

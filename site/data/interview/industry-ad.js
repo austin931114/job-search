@@ -82,7 +82,7 @@
       terms: ["dsp", "ecpm", "reporting-discrepancy", "reconciliation", "join-fan-out"],
       see: "bi#t-reconcile",
       what: "Every company between advertiser and publisher keeps a fee, so the publisher gets much less than the advertiser paid. The money runs back along the chain: the advertiser pays its agency and DSP, the DSP pays the SSP, and the SSP pays the publisher, each keeping its cut. Know two or three numbers: how much the middle keeps, how much spend reaches a quality impression, and what connected TV (CTV, streaming watched on a TV) costs. How one ad is sold, shown and counted is in the subject \"Ad tech: the auction, the impression and two counts that disagree\"; this topic covers who earns what.",
-      why: "Less important: 8 employers in this group: OpenX, Freestar, Confiant, FreeWheel, Productsup, Launchmetrics, the agency Bold Orange and the brand BaubleBar [[count]]. Their 8 postings name SQL (6), AI tools (5), discrepancies or reconciliation (4), DSPs (4), BigQuery (4), and SSPs, Prebid, programmatic, ticket tools and dbt (3 each); none names CPM, eCPM, page RPM or viewability [[count]]. Each employer's row is More important for its own interview.",
+      why: "8 employers are in this group: OpenX, Freestar, Confiant, FreeWheel, Productsup, Launchmetrics, Bold Orange and BaubleBar. Their postings name SQL (6), AI tools (5) and discrepancies or reconciliation (4), and none names CPM, page RPM or viewability [[count]]. Each employer's row is More important for its own interview.",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [

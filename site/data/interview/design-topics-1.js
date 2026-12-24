@@ -80,7 +80,7 @@
       group: "round",
       imp: "more",
       title: "Which round is this: eight shapes of the same interview",
-      why: "You need this in the first minute of every round. Of our 26 forward deployed reports with a design-type round, 9 name an AI system, 6 a talk about something you built, 5 a broad problem and 5 a system that somebody else built [[accounts]]. Most of our architect reports do not say what the system was. On one prep site's list for architects, about 9 of 17 design questions are about a web or cloud app [[qlist_sa]].",
+      why: "You need this in the first minute of every round. Of our 26 forward deployed reports with a design-type round, 9 name an AI system, 6 a talk about something you built, 5 a broad problem, and 5 a system that somebody else built [[accounts]]. For architects, one prep site lists 17 design questions, about 9 of them on a web or cloud app [[qlist_sa]].",
       what: "The same interview has many names: case, architecture, decomposition, technical scenario, role-play, take-home. Find out in the first minute which shape you have, because the first step is different.",
       terms: ["decomposition", "take-home", "mock-discovery", "live-coding"],
       table: {
@@ -144,7 +144,7 @@
       group: "round",
       imp: "more",
       title: "Questions that change the design: ask eight, then start",
-      why: "Discovery is in 49% of the 269 postings [[postings]]. Candidates at Databricks and Google say that questions came first, and two of the 16 employer exercises leave room for them, WorkOS and Algolia [[a_dbx a_google accounts]]. WorkOS gives 10 of its 60 live minutes to it [[workos]]. One author calls the cost of a wrong answer the most useful question of all [[vergadia]].",
+      why: "Candidates at Databricks and Google say that questions came first [[a_dbx a_google]]. WorkOS gives them 10 of its 60 live minutes [[workos]]. 49% of the 269 postings name discovery [[postings]], and one author calls the cost of a wrong answer the most useful question of all [[vergadia]].",
       what: "A good question changes a box. A weak question only fills time. Eight questions cover most prompts, and after them you say the goal back in one sentence.",
       terms: ["clarifying-question", "field-owner", "non-functional-requirement", "discovery-call"],
       table: {

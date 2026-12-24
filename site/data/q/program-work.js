@@ -108,7 +108,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Nothing: this build is the place for the last design changes",
       "Little, as long as the line keeps its planned speed and its planned daily output",
       "Only a new quote from the mold maker, because testing is done",
-      "New design tests and a later date, because the design should be final by now"
+      "New design tests, and probably a later date: the design should be final by now"
     ],
     "a": [3],
     "e": "At this stage neither the product nor its molds should change, because the build has to prove the line, not the design. A new case needs a changed mold and fresh design tests, which belong to the stage before, design validation (DVT).",
@@ -177,7 +177,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "pm": "less", "solutions": "less" },
     "q": "A new order system goes live on Monday. A manager says: \"If something goes wrong, we can still roll back later in the week.\" What do you answer?",
     "o": [
-      "Only until the first real orders come in; after that, going back costs work",
+      "Easily until the first real orders come in; after that, it costs work",
       "Yes, because every step of the rollback worked in the rehearsal last weekend",
       "Yes, as long as the old system stays switched on for the whole week",
       "No, because the decision is final once the sponsor has said go on Sunday"
@@ -490,7 +490,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A fitness app gives a badge for 300,000 steps in March. A walker had no signal on March 31, so the phone sent that day's steps on April 2. What should the design do with them?",
     "o": [
       "Count them in April, the month in which the server received them",
-      "Add them to March in a correction step, because they were walked then",
+      "Add them to March in a later correction, and say when a total is final",
       "Drop them, because the March total was already closed and shown to users",
       "Hold the whole March total back until every phone in the app has reported"
     ],
@@ -513,7 +513,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "pm": "more" },
     "q": "Two families book the last campsite for the same night, and both get a confirmation. The database has one row for each site and night. The code reads that it is free, then writes the booking. What is the fix?",
     "o": [
-      "Refresh the map of free sites on the page every second, so that both see the change",
+      "Check the cached copy that search reads, because it answers faster than the database",
       "Take both payments, and refund the family whose booking was written later",
       "Lock the row for that site and night, and check and book in one transaction",
       "Run the check twice, with a short pause before the booking is written"
@@ -521,7 +521,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [2],
     "e": "Between the read and the write, the other family slips in; with a row lock, the second request waits until the first one is finished, and then sees that the site is taken. A transaction is a group of steps that the database treats as one.",
     "w": [
-      "A fresher page makes the gap shorter but does not close it.",
+      "That copy can be some seconds old, which is fine for browsing but not for a booking.",
       "This turns a fault that you can prevent into refunds and an angry family at the gate.",
       "",
       "Both families can pass the second check as well."

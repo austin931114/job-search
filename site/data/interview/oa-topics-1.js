@@ -82,7 +82,7 @@
           ["5. A speed reasoning test, 12 to 15 minutes for the reasoning part", "Sovos names Criteria [[sovos_privacy]], and an April 2026 applicant describes about 30 minutes with a personality part [[sovos_gd]]. Keeper in one 2025 report [[keeper_gd]]. In 2024 Coinbase described a test of about 30 minutes on cognitive ability and culture fit, vendor not named [[cb_blog]]. Shopify candidates report a cognitive test, and test-prep sellers name the CCAT for Ping Identity [[cards]]", "Timed mixed sets at about 18 seconds an item, verbal items first, and a guess on every blank"]
         ]
       },
-      why: "The order counts employers, not reports, and it leans on what employers print. The first count ran out of searches before about 35 of the 45 employers from A to E, so their rows rested on postings alone. Their employer cards, written later the same day, add tests at several of them: see the topic \"Test steps at your other employers, from their cards\". Any employer may still send a test that nobody reported.",
+      why: "The order counts employers, not reports, and it leans on what employers print. For about 35 of the 45 employers from A to E, the first count rested on postings alone. Their employer cards add tests at several of them: see the topic \"Test steps at your other employers, from their cards\". Any employer may still send a test that nobody reported.",
       more: [
         "**Just outside the five:** Amazon's work style survey and work simulation, if the delivery consultant application moves on [[aws_hire]]; the exercise that a county panel may add, at Fairfax, Loudoun and Prince William [[ffx_board]]; Karat, which Exiger names [[exiger_job]]; and at Navy Federal, any test that a posting names, with a link after you apply, which you must finish before the application counts as complete [[navy_faq]].",
         "**One skill runs through most of them: SQL with exact output, under time.** Capital One's analyst test, Affirm's SQL round, Recidiviz's live SQL [[recid_post]], a Snowflake support test and Coinbase's analytics screen all use it, and HackerRank scores a SQL answer all or nothing by default. [[hr_db]]",
@@ -215,7 +215,7 @@
           ["Testlify", "Open the same test link on the phone and allow the camera. The test won't start until the phone is connected [[testlify_2cam]]", "Where the setup screen says. Don't move it, cover it, lock it or switch to another app [[testlify_2cam]]", "Don't go on while it's disconnected: pair it again first. Blocked, or need a new attempt: ask the employer who invited you [[testlify_2cam]]"]
         ]
       },
-      why: "BJAK's first step is the test, its card reads that step as the one that decides most outcomes, and its candidates describe this setup [[bjak_card]]. A test that needs the phone can refuse to start without it, or end the session, so the setup is part of passing [[testlify_2cam talview_2cam]]. No other employer card in your tracker mentions one, so it is More important for the AI engineer jobs at BJAK and worth a read before any proctored test.",
+      why: "BJAK's first step is the test, and its candidates describe this setup [[bjak_card]]. A test that needs the phone can refuse to start without it, or end the session, so the setup is part of passing [[testlify_2cam talview_2cam]]. No other employer card in your tracker mentions one.",
       breaks: [
         "Holding the phone, or moving it once the test has started. [[talview_2cam testlify_2cam]]",
         "The phone locking its screen, a call or a notification taking over, or the battery running out. [[talview_2cam testlify_2cam]]",
@@ -666,7 +666,7 @@
           ["Libraries", "Standard libraries only, unless the task says otherwise [[cod_libs]]"]
         ]
       },
-      why: "Blind threads, most of them old, name Codility for Microsoft software engineers: the 2022 thread cited here describes 2 problems in 70 minutes, and others 2 to 4 problems in 60 to 140 minutes. None is for procurement, which is your Microsoft role [[ms_blind]]. Your employer cards add a Codility test in an undated Inovalon internship report and in a 2020 Shift5 engineer report [[cards]].",
+      why: "Blind threads, most of them old, name Codility for Microsoft software engineers, such as 2 problems in 70 minutes in a 2022 thread. None is for procurement, which is your Microsoft role [[ms_blind]]. Your employer cards add a test in an undated Inovalon internship report and in a 2020 Shift5 engineer report [[cards]].",
       breaks: [
         "Code that doesn't compile when time runs out.",
         "A second monitor during a proctored test.",

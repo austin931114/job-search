@@ -97,7 +97,7 @@
       terms: ["usage-pricing", "outcome-pricing", "saas-gross-margin", "nrr", "grr", "arr", "churn", "contraction", "expansion-mrr", "time-to-first-value"],
       see: "bi#t-saas se#t-value design#t-modelcost",
       what: "Business software sold as a service over the internet (SaaS) earns most of its money from subscriptions, often a price per user, called a **seat**, paid a year ahead. Since 2025, prices have moved toward **usage**, **credits** and **outcomes**, because AI agents now do work that used to need a paid seat. The two numbers to know are net revenue retention and gross margin.",
-      why: "More important. The 44 saved postings of 41 employers in this group name the work: APIs at 33, demos at 22, Python at 16, AI agents and SQL at 15 each, implementation at 14 and MCP at 6. Revenue metrics are rare: Appfire's customer success posting names ARR and gross and net retention, Penn Foster's names net revenue retention and churn, and UserGems sets a net retention target; none names CAC or the Rule of 40 [[count saas_usergems_job]]. So the metrics matter most for customer success, sales operations, GTM and FinOps, and less for support and software jobs.",
+      why: "The 44 saved postings of 41 employers in this group name APIs at 33, demos at 22 and Python at 16, but rarely a revenue metric [[count]]. So the metrics matter most for customer success, sales operations, GTM and FinOps, and less for support and software jobs. Appfire's customer success posting names ARR and retention, and UserGems sets a net retention target [[count saas_usergems_job]].",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
@@ -164,7 +164,7 @@
       terms: ["data-processing-agreement", "soc-2-report", "security-questionnaire", "data-residency", "fedramp", "business-associate-agreement"],
       see: "se#t-rfp design#t-security",
       what: "Before a large customer buys, its security and legal teams ask for proof: a **SOC 2** report, a signed **data processing agreement** for personal data, where the data is stored, and now how AI is used. In support, solutions and success roles you rarely own these documents, but you send them, explain what they cover, and route the hard questions.",
-      why: "Less important: postings rarely name the rules. SOC 2 appears in the postings of 1 of the 41 employers (Chooch) and HIPAA in 2 (Chooch, Evio); none names GDPR, ISO 27001, FedRAMP or data residency. Security appears in the job text of 13 and privacy in 5; at 7 more, the word appears only in the employer's privacy notice [[count]]. The questions still come up in enterprise deals. AI laws matter more at ElevenLabs, NICE, Talkdesk, Dataiku, Sovos and vCluster Labs.",
+      why: "Postings rarely name the rules: SOC 2 appears at 1 of the 41 employers, HIPAA at 2, and GDPR, ISO 27001, FedRAMP and data residency at none [[count]]. The questions still come up in enterprise deals. AI laws matter more at ElevenLabs, NICE, Talkdesk, Dataiku, Sovos and vCluster Labs.",
       table: {
         head: ["Rule", "What it is", "What it means for you"],
         rows: [

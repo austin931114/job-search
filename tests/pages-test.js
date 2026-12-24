@@ -12,9 +12,11 @@ function check(name, ok, detail) {
 }
 
 // ---------------------------------------------------------------- the stand-in for a browser
-// page(address): the global object of a page opened at that address, with its own saved progress and its own requests.
-function page(address) {
-  const u = new URL(address), box = {}, node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {}, insertBefore() {}, removeChild() {} });
+// page(address, box): the global object of a page opened at that address, with its own requests. box: the saved progress of
+// the browser, for a second page in the same one; without it the page starts with none.
+function page(address, box) {
+  box = box || {};
+  const u = new URL(address), node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {}, insertBefore() {}, removeChild() {} });
   const w = {
     console, URLSearchParams, setTimeout, clearTimeout, requests: [], answer: { ok: true, status: 200 }, navigator: {}, history: { replaceState() {} }, addEventListener() {},
     location: { protocol: u.protocol, search: u.search, pathname: u.pathname, hash: u.hash, href: address },
@@ -22,12 +24,15 @@ function page(address) {
     document: { createElement: node, createDocumentFragment: node, createTreeWalker: () => ({ nextNode: () => null }), querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
       addEventListener() {}, head: node(), body: node(), documentElement: node(), title: '', readyState: 'complete' }
   };
-  // A request: kept in w.requests with what was read of its response, and answered as w.answer says (null: no network).
+  // A request: kept in w.requests with what was read of its response, and answered as w.answer says (null: no network; a
+  // function gets the entries and gives the answer).
   w.fetch = (url, opts) => {
     const r = { url, opts: opts || {}, body: opts && opts.body ? JSON.parse(opts.body) : null, read: false };
     w.requests.push(r);
-    if (!w.answer) return Promise.reject(new Error('no network'));
-    return Promise.resolve({ ok: w.answer.ok, status: w.answer.status, text: () => { r.read = true; return Promise.resolve(''); } });
+    const a = typeof w.answer === 'function' ? w.answer(r.body) : w.answer;
+    if (w.requests.length > 100) return new Promise(() => {}); // a page that asks without end gets no answer, so the test ends
+    if (!a) return Promise.reject(new Error('no network'));
+    return Promise.resolve({ ok: a.ok, status: a.status, text: () => { r.read = true; return Promise.resolve(a.text || ''); } });
   };
   w.window = w;
   vm.createContext(w);
@@ -90,6 +95,38 @@ function visible(html) {
     w.Prep.record({ kind: 'quiz', id: 'q4', ok: true });
     await soon();
     check('after an error on the server they wait for the next try', w.Prep.load().outbox.length === 1);
+    w.answer = { ok: true, status: 201 };
+    w.requests.length = 0;
+    w.Prep.record({ kind: 'quiz', id: 'q4b', ok: true });
+    await soon();
+    check('which sends them all', !w.Prep.load().outbox.length && w.requests.map((r) => r.body.map((e) => e.id).join()).join('|') === 'q4,q4b', JSON.stringify(w.requests.map((r) => r.body.map((e) => e.id))));
+    // The rules of serve.js itself, and those of a serve.js started before it knew spoken answers and terms.
+    const { clean } = require('../serve.js'), refused = (i, more) => ({ ok: false, status: 400, text: JSON.stringify(Object.assign({ error: 'Answer ' + i + ' has a missing or invalid field.' }, more)) });
+    const got = [], waiting = (p) => (p.Prep.load().outbox || []).map((e) => e.id).join();
+    const now = (list) => { const i = list.findIndex((e) => !clean(e)); if (i >= 0) return refused(i, { bad: i }); got.push(...list); return { ok: true, status: 201 }; };
+    const before = (list) => { const i = list.findIndex((e) => ['say', 'term'].includes(e.kind)); return i >= 0 ? refused(i) : now(list); };
+    const box = {}, old = page('http://localhost:8080/site/subject.html?role=support', box);
+    old.run('common.js');
+    old.answer = before;
+    old.Prep.record({ kind: 'say', id: 'web#t-x', rate: 'partly' });
+    await soon();
+    check('a server that does not know spoken answers yet refuses one, and it waits', waiting(old) === 'web#t-x', waiting(old));
+    old.Prep.record({ kind: 'quiz', id: 'q5', ok: true });
+    await soon();
+    check('a quiz answer still goes out behind it', got.map((e) => e.id).join() === 'q5' && waiting(old) === 'web#t-x', got.map((e) => e.id).join() + ' | ' + waiting(old));
+    check('the page asks that server once for it, not with every answer', old.requests.filter((r) => r.body.some((e) => e.kind === 'say')).length === 1);
+    const next = page('http://localhost:8080/site/quiz.html?role=support', box);
+    next.run('common.js');
+    next.answer = now; // the server was started again
+    next.Prep.record({ kind: 'quiz', id: 'q6', ok: true });
+    await soon(); await soon();
+    check('once the server is started again, the next page sends it', got.map((e) => e.id).sort().join() === 'q5,q6,web#t-x' && !waiting(next), got.map((e) => e.id).join() + ' | ' + waiting(next));
+    got.length = 0;
+    next.Prep.update((s) => { s.outbox = [{ kind: 'say', id: 'bad', rate: 'great' }, { kind: 'say', id: 'good', rate: 'got' }].map((e, i) => Object.assign({ uid: 'uidofentry' + i, at: new Date().toISOString(), role: 'support' }, e)); });
+    next.Prep.record({ kind: 'term', id: 'ttl', rate: 'missed' });
+    await soon(); await soon(); await soon();
+    check('the server names an entry that it can not take, and only that one is dropped', got.map((e) => e.id).join() === 'good,ttl' && !waiting(next), got.map((e) => e.id).join() + ' | ' + waiting(next));
+
     const f = page('file:///site/quiz.html');
     f.run('common.js');
     f.Prep.record({ kind: 'quiz', id: 'q1', ok: false });

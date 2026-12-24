@@ -266,7 +266,10 @@ window.DATA_FILES = {
     "data/q/gaps-infra.js",
     "data/q/gaps-health-risk.js",
     "data/q/gaps-industries.js",
-    "data/q/hiring-calls.js"
+    "data/q/hiring-calls.js",
+    "data/q/faults-infra.js",
+    "data/q/program-work.js",
+    "data/q/ai-analyst-rounds.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
