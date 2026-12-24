@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:,">
@@ -12,6 +12,17 @@
   #presets button { margin: 0 0.3rem 0.3rem 0; }
   #qHead .from-role, #qHead .tier { margin-left: 0.35rem; }
   .again { margin: 0 0 0.4rem; font-weight: 600; color: var(--warn); }
+  /* One row of actions that stays at the bottom of the screen, where a thumb reaches it: show the options, then how sure
+     you are (which checks the answer), then the next question. */
+  .q-bar { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 0.6rem; margin: 1rem -1.5rem -1.35rem; padding: 0.7rem 1.5rem calc(0.7rem + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
+  @media (max-width: 40rem) { .q-bar { margin: 1rem -1.05rem -1.1rem; padding-left: 1.05rem; padding-right: 1.05rem; } }
+  .q-bar button { min-height: 2.75rem; justify-content: center; }
+  .q-bar .act { flex: 1; display: flex; gap: 0.5rem; justify-content: flex-end; }
+  .q-bar .act button { flex: 1; max-width: 12rem; }
+  .conf button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .conf-hint { margin: 0.9rem 0 0; }
+  .conf-hint.flash { color: var(--accent); font-weight: 600; }
+  .q-hint { margin: 0.5rem 0 0; color: var(--muted); }
   #history td .from-role { margin-top: 0.2rem; }
 </style>
 </head>
@@ -32,8 +43,8 @@
       <h3>2. Choose a mode</h3>
       <label class="check"><input type="radio" name="mode" value="practice" checked> <span><b>Practice.</b> After each question you see the answer, the reason, why each other option is wrong, a diagram when one fits, and links to the study guide and the source.</span></label>
       <label class="check"><input type="radio" name="mode" value="test"> <span><b>Test.</b> No feedback until the end. You can go back and change answers. Use this to practice without help. For a timed screen, allow about 1 minute per question.</span></label>
-      <label class="check"><input type="radio" name="mode" value="missed"> <span><b>Missed questions.</b> Only questions you answered wrong, or right while marked "I'm guessing", the last time (<span id="missedCount">0</span> in the selected topics).</span></label>
-      <label class="check"><input type="radio" name="mode" value="due"> <span><b>Second pass.</b> Questions you last answered 1 or more days ago (<span id="dueCount">0</span> due in the selected topics). A second self-test 1 to 2 days after the first is the spacing the research supports for <span class="tw-word">a test</span> about a week away. With <span class="tw-word">a test</span> tomorrow, use Missed questions instead.</span></label>
+      <label class="check"><input type="radio" name="mode" value="missed"> <span><b>Missed questions.</b> Questions whose last answer was wrong, or right but a guess (<span id="missedCount">0</span> in the selected topics). The ones you were sure of come first. They come from every device whose answers reach this computer.</span></label>
+      <label class="check"><input type="radio" name="mode" value="due"> <span><b>Second pass.</b> Questions you got right that are due again (<span id="dueCount">0</span> in the selected topics): 1, 3 and 7 days after a right answer. With <span class="tw-word">a test</span> tomorrow, open a short plan instead: it brings back what you miss within the day.</span></label>
       <div class="row" style="margin-top:10px">
         <label>Questions: <select id="count">
           <option>10</option><option selected>24</option><option>40</option><option value="all">All in topics</option>
@@ -63,15 +74,20 @@
       <p class="small again hidden" id="qAgain"></p>
       <div class="q-text" id="qText"></div>
       <div id="qEx"></div>
-      <div class="muted small" id="qHint"></div>
+      <p class="q-hint" id="qHint"></p>
       <div id="qOpts"></div>
       <div id="qFeedback"></div>
-      <p class="small muted kbd-hint">Keys: <span class="kbd">A</span> to <span class="kbd">D</span> or <span class="kbd">1</span> to <span class="kbd">4</span> to choose, <span class="kbd">Enter</span> to show the options, check, and go on.</p>
-      <div class="spread" style="margin-top:12px">
+      <p class="muted conf-hint hidden" id="confHint" role="status"></p>
+      <p class="small muted kbd-hint" id="kbdHint">Keys: <span class="kbd">A</span> to <span class="kbd">D</span> or <span class="kbd">1</span> to <span class="kbd">4</span> to choose, then <span class="kbd">S</span> if you are sure, <span class="kbd">N</span> if not sure, <span class="kbd">G</span> if you guess. <span class="kbd">Enter</span> shows the options and goes on.</p>
+      <div class="q-bar">
         <button id="prev">Back</button>
-        <div class="row">
-          <label class="check guess" id="guessWrap"><input type="checkbox" id="guess"> <span>I'm guessing</span></label>
-          <button id="check" class="primary">Check answer</button>
+        <div class="act">
+          <button id="reveal" class="primary">Show the options</button>
+          <div class="act conf" id="confBox" role="group" aria-label="How sure are you? A tap checks your answer.">
+            <button type="button" data-conf="sure" aria-pressed="false">Sure</button>
+            <button type="button" data-conf="unsure" aria-pressed="false">Not sure</button>
+            <button type="button" data-conf="guess" aria-pressed="false">Guess</button>
+          </div>
           <button id="next" class="primary">Next</button>
         </div>
       </div>
@@ -82,6 +98,8 @@
     <h1>Results</h1>
     <div class="card">
       <div class="score-big" id="rScore"></div>
+      <p class="hidden" id="rCheck"></p>
+      <ul class="hidden" id="rFacts"></ul>
       <div class="muted" id="rLine"></div>
       <div id="rTopics"></div>
       <div class="row" style="margin-top:14px">
@@ -98,7 +116,7 @@
     <div id="rReview"></div>
   </div>
 
-  <footer class="note">Unofficial practice. Not affiliated with any employer named here. Progress is stored only in this browser. Nothing is sent anywhere.</footer>
+  <footer class="note">Unofficial practice. Not affiliated with any employer named here. Progress is kept in this browser. Opened through <code>node serve.js</code>, answers also go to the answer log on that computer, and nowhere else.</footer>
 </main>
 
 <script src="data/files.js"></script>

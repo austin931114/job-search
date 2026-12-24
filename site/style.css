@@ -314,8 +314,9 @@ pre { padding: 0.8rem 1rem; overflow-x: auto; white-space: pre-wrap; line-height
 .opt.right .mark { background: var(--good); border-color: var(--good); color: var(--card); }
 .opt.wrong .mark { background: var(--bad); border-color: var(--bad); color: var(--card); }
 .kbd { font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0.05rem 0.35rem; color: var(--muted); background: var(--card); }
-.kbd-hint { margin: 1rem 0 0; }
-@media (hover: none) { .kbd-hint { display: none; } }
+/* Key hints show after the first key press, on any device: an iPad can have a keyboard too. */
+.kbd-hint { margin: 1rem 0 0; display: none; }
+.kbd-hint.show { display: block; }
 
 .feedback {
   border: 1px solid var(--hair);
