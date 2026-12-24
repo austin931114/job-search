@@ -108,6 +108,11 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a question is no task, and a task is no question', A.case(refs[0]) === null && A.q(tasks[0]) === null);
   const kinds = Object.keys(A.KINDS), sum = kinds.reduce((n, k) => n + A.cases({ kind: k }).length, 0);
   check('the kinds of tasks together hold every task', sum === tasks.length && A.cases({ kind: 'role', n: 5 }).length === 5, sum);
+  // The title of the steps: what to check, or something else where the steps are no checks.
+  const by = {}, STEPS = { fault: ['Order of checks', 'Work through it', 'The answer', 'How to do it'], role: ['What to do, in order'], write: ['How to do it'], design: ['A model walk-through'] };
+  tasks.forEach((r) => { const c = A.case(r); (by[c.stepsName] = by[c.stepsName] || []).push(r); });
+  const odd = tasks.filter((r) => STEPS[A.case(r).kind].indexOf(A.case(r).stepsName) < 0), has = (name, list) => list.every((r) => (by[name] || []).indexOf(r) >= 0);
+  check('the title of the steps fits the task', !odd.length && has('The answer', ['web#r04', 'web#b07', 'devops#rv-docker']) && has('How to do it', ['devops#wr-k8s', 'db#s-build']) && has('What to do, in order', ['support#s-live-role', 'se#ss-1']) && has('Order of checks', ['network#nsc-17', 'support#s-role']), some(odd) + ' ' + JSON.stringify(Object.keys(by).map((k) => k + ' ' + by[k].length)));
 }
 
 // ---------------------------------------------------------------- the short items of a topic

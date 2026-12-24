@@ -285,7 +285,7 @@ KINDS.forEach((k) => {
   const b = t.main.querySelector('#clock');
   t.key(' ', b);
   same('Space on a button belongs to the button', t.shown, 0);
-  t.click('[data-do=open]');
+  t.click(t.main.querySelector('[data-do=all]') ? '[data-do=all]' : '[data-do=open]');
   check('it stops with the answer', /^You took 0:0\d\.$/.test(t.at('.answer .old') || text(t.main.querySelectorAll('.old')[0])) && !t.tick);
   t.click('[data-do=got]');
   check('its time is saved', t.log[0].secs >= 1 && !!clean(t.log[0]), JSON.stringify(t.log[0]));

@@ -111,10 +111,10 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function words(t) {
     var w = { ask: '', how: 'Say it out loud.', show: 'Show a good answer', more: 'Show the next step', head: t.stepsName };
     if (t.kind === 'design') { w.ask = 'What do you ask, and what do you build?'; w.how = 'Say it out loud, or draw it.'; }
-    else if (t.kind === 'write') { w.ask = 'Write it here or on paper.'; w.how = 'Say what you do while you write.'; w.show = 'Show the answer'; w.head = 'How to do it'; }
+    else if (t.kind === 'write') { w.ask = 'Write it here or on paper.'; w.how = 'Say what you do while you write.'; w.show = 'Show the answer'; }
     else if (t.kind === 'role') { w.ask = t.sim ? 'What do you say first?' : 'What do you say and do?'; if (t.sim) w.show = 'Show the first step'; }
-    else if (t.stepsName !== CHECKS || /^Hands-on/.test(t.title)) { w.ask = 'What do you do first?'; w.show = t.sim ? 'Show the first step' : 'Show the steps'; if (t.stepsName === CHECKS) w.head = 'How to do it'; }
-    else if (early(t)) { w.how = 'Say your answer out loud.'; w.show = w.more = 'Show the answer'; w.head = 'The answer'; }
+    else if (t.stepsName === 'The answer') { w.how = 'Say your answer out loud.'; w.show = w.more = 'Show the answer'; }
+    else if (t.stepsName !== CHECKS) { w.ask = 'What do you do first?'; w.show = t.sim ? 'Show the first step' : 'Show the steps'; }
     else { w.ask = 'What do you check first?'; w.show = t.sim ? 'Show the first check' : 'Show the checks'; w.more = 'Show the next check'; }
     return w;
   }

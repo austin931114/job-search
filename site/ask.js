@@ -311,10 +311,11 @@
     if (/^(EC2 console|CloudTrail|CloudWatch|Browser:|Phone:)/.test(c)) return '<b>' + P().esc(c) + '</b>';
     return c.length <= 28 ? '<code>' + P().esc(c) + '</code>' : '<code class="long">' + c.split(' ').map(function (w) { return w.length > 1 && w.length <= 34 ? '<span>' + P().esc(w) + '</span>' : P().esc(w); }).join(' ') + '</code>';
   }
-  // A guide has one title for the steps of all its tasks. Three kinds of tasks need another one.
-  function stepsName(x, k, name) {
+  // A guide has one title for the steps of all its tasks. Four kinds of tasks need another one: a talk with a customer, something to
+  // write, something to build, and an output or a file to read (x.ex), where the steps are the answer.
+  function stepsName(x, g, k, name) {
     if (name !== 'Order of checks') return name;
-    return k === 'role' ? 'What to do, in order' : k === 'write' || /^Hands-on/.test(x.title) ? 'How to do it' : name;
+    return k === 'role' ? 'What to do, in order' : k === 'write' || /^Hands-on/.test(x.title) ? 'How to do it' : x.ex && (x.sim || g !== 'linux') ? 'The answer' : name;
   }
   // task(ref): title, says, first (what to ask first), example, steps, fix and tell are HTML. sim: open the steps one by one.
   // stepsName, fixName and tellName are the titles for these parts. loaded says whether the texts are there.
@@ -331,7 +332,7 @@
     o.says = P().fmt(x.says); o.first = txt(x.first); o.fix = txt(x.fix); o.tell = txt(x.tell);
     o.example = x.ex ? '<h3>' + P().fmt(x.ex.label) + '</h3>' + pre(x.ex.code) : '';
     o.steps = x.steps.map(function (s) { return typeof s === 'string' ? { 'do': txt(s), cmd: '', code: '', tells: '' } : { 'do': txt(s['do']), cmd: s.cmd ? command(s.cmd) : '', code: pre(s.code), tells: txt(s.tells) }; });
-    o.stepsName = stepsName(x, k, L.steps || 'Order of checks'); o.fixName = (L.fix || 'Then').replace(/:$/, ''); o.tellName = (L.tell || 'Tell the customer').replace(/:$/, '');
+    o.stepsName = stepsName(x, g[0], k, L.steps || 'Order of checks'); o.fixName = (L.fix || 'Then').replace(/:$/, ''); o.tellName = (L.tell || 'Tell the customer').replace(/:$/, '');
     if (x.s) pen.cite(x.s);
     o.sources = sourceList(page.order);
     return o;
