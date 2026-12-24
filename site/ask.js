@@ -9,7 +9,8 @@
 //
 // In a page, after common.js, map.js, plan.js and learn/review.js:
 //   Ask.ready(function (R) { Ask.load(refs, function () { box.innerHTML = Ask.q(refs[0]).short; Ask.fix(box); }); });
-// title, ask, also, topicName and freqText are plain text: escape them. short, points, trap, next, deep, media and sources are HTML.
+// title, ask, also, topicName, freqText and trapName are plain text: escape them. short, points, trap, next, deep, media and
+// sources are HTML.
 (function () {
   'use strict';
   function P() { return window.Prep; }
@@ -114,10 +115,12 @@
     return html.replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, '').replace(/ data-imp="[^"]*"/g, '').replace(/<a [^>]*data-qbtn=[\s\S]*?<\/a>/g, '')
       .replace(/<div class="row"[^>]*>\s*<\/div>/g, '').replace(/<(\/?)h4\b/g, '<$1h3');
   }
+  // Is there a page to draw on? Without one (in the tests), a diagram or a video stays a placeholder that Prep.mount fills.
+  function drawn() { return !!document.createElement('div').querySelector; }
   function figures(html) {
     return html.replace(/<div data-diagram="([^"]*)"><\/div>/g, function (all, id) {
-      var D = window.DIAGRAMS, f = D && D.list && D.list[id] ? D.figure(id) : null;
-      return (f && f.outerHTML) || all;
+      var D = window.DIAGRAMS, f = drawn() && D && D.list && D.list[id] ? D.figure(id) : null;
+      return f ? f.outerHTML : all;
     });
   }
   function links(html) { return html.replace(/(<a\b[^>]*\shref=")([^"]*)(")/g, function (all, a, h, b) { return a + P().esc(old(h.replace(/&amp;/g, '&'))) + b; }); }
@@ -126,8 +129,8 @@
     return html.replace(/<div class="card learn" data-media="([^"]*)">\s*<\/div>/g, function (all, key) {
       var X = (window.MEDIA || {})[key], box;
       if (!X || !((X.videos || []).length || (X.docs || []).length)) return '';
+      if (!drawn()) { out.push('<div data-media="' + key + '"></div>'); return ''; }
       box = document.createElement('div');
-      if (!box.querySelector) { out.push('<div data-media="' + key + '"></div>'); return ''; } // no browser: Prep.mount fills it
       box.appendChild(P().media(key));
       out.push(box.innerHTML.replace(/<p class="learn-note">[\s\S]*?<\/p>/, ''));
       return '';
@@ -149,7 +152,7 @@
   function drawTopic(ref, t) {
     var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot, mode: 'deep' }, pen = window.InterviewGuide.pen(G, page);
     function txt(s) { return noCites(pen.txt(s)); }
-    var o = { short: txt(t.short || first(t.a || t.what, 75)), points: (t.points || []).map(txt), trap: (t.breaks || []).slice(0, 2).map(txt), next: (t.next || []).map(function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; }) };
+    var o = { short: txt(t.short || first(t.a || t.what, 75)), points: (t.points || []).map(txt), trap: (t.breaks || []).slice(0, 2).map(txt), trapName: /wrong|mistake|trap/i.test((G.labels || {}).breaks || '') ? MISTAKE : 'What goes wrong', next: (t.next || []).map(function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; }) };
     // The pen's deep dive, from the first line to its test, with the mistakes that are not shown above.
     var rest = {}, k; for (k in t) if (own(t, k)) rest[k] = t[k];
     rest.breaks = (t.breaks || []).slice(2); rest.why = ''; rest.next = []; rest.points = []; rest.short = '';
@@ -198,7 +201,7 @@
   // q(ref, o): one question. o: the plan to count in ({ job, card or mix, kind }); without it, the plan in the address, or all
   // reports. The answer (short to sources) is drawn when it is first read, so a list of questions costs nothing. loaded says
   // whether its files are there.
-  var EMPTY = { short: '', points: [], trap: [], next: [], deep: '', media: '', sources: '' };
+  var MISTAKE = 'Common mistake', EMPTY = { short: '', points: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
   function q(ref, o) {
     ref = moved(ref);
     var id = topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = count(ref, o);
@@ -314,7 +317,7 @@
   // The two steps of a set are ticked question by question, in the storage of plan.js (state.planDone), so a tick stays with its
   // question when a later version of the data cuts the sets in another way. l: learned, m: said in a mock interview.
   function ticks(o) { return (P().load().planDone || {})[key(o)] || {}; }
-  function setOf(o, num) { var p = plan(Object.assign({}, o, { time: 'all' })); return (p && p.sets[num - 1]) || null; }
+  function setOf(o, num) { var x = {}, k, p; for (k in o) if (own(o, k)) x[k] = o[k]; x.time = 'all'; p = plan(x); return (p && p.sets[num - 1]) || null; }
   function mark(o, num, what) {
     var s = setOf(o, num);
     if (!s) return;
