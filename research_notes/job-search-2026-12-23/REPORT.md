@@ -310,3 +310,14 @@ The owner picked three jobs from the public-board sweep (section 4.6): Wambi's D
 
 - Mindray's location: the page header shows a Chicago, IL metro tag, but Paylocity's own data names the location "Based Anywhere in U.S.", and the posting calls it a home-office role supporting installations across the US. Travel is 20-30%.
 - Workyard's pay is $70,000 to $80,000 plus equity, so the top of the range equals the $80,000 floor. The posting asks for 5+ years of SaaS implementation, which the CV does not show.
+
+## 7. Privacy cleanup (owner's rule, 2026-12-23)
+
+The owner asked for their work authorization, citizenship, residency and clearance status, and their form answers, to come out of every tracked file ("Remove it everywhere."). Done on 2026-12-23:
+
+- Reports, tracker notes, saved-posting notes, daily reports and interview cards now give check results without the status: "Passes" or "Fails", with the posting's or the form's own words.
+- Application drafts in `career-data/application-drafts/` keep only their header. The full drafts (questions, answers and open decisions) are in `private/application-drafts/`.
+- The status, the standing form answers and the salary scripts moved out of `career-data/config/profile.yml`, `career-data/modes/_profile.md` and `_brief.md` into `private/career-profile/profile-private.md`. The tracked files point there. Read it before a work-authorization check or a form draft, and ask the owner if it is missing.
+- The record of what was removed is in `private/status-cleanup-2026-12-23/` (see its README). The `private/` files exist only on this Mac, so copy them by hand to the Mac Studio.
+- Also corrected: report 071 (MeridianLink has been private since 2025-10-24), report 053 and its saved posting (Leidos now lists Reston, VA), and tracker rows 12, 16, 20, 40, 92 and 99.
+- The old text is still in git history on GitHub. Removing it needs a history rewrite and a force-push, which is the owner's decision.
