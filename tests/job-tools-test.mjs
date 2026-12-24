@@ -33,6 +33,7 @@ for (const [location, text, ok] of [
   ['Remote - US', 'Candidates must be located in the EST or CST time zone.', true], ['Remote', 'Our US team offers 401(k) and dental.', true], ['Remote', 'We work across Europe, CET hours.', null], ['Remote', 'Join us.', null],
   ['Austin, United States', '', false], ['Reston, United States', '', true], ['Austin, United States · Remote', 'Join us.', true], ['East Coast, United States', '', null], ['Springfield, United States', 'You work in our Missouri office.', null], ['Springfield, United States', 'You work in our Virginia office.', true],
   ['Milan · Remote', '', false], ['Tashkent, Uzbekistan · Georgia · Remote', '', false], ['Zugdidi · Remote', 'Join us.', null], ['Remote', 'A remote position for candidates based out of Argentina.', false],
+  ['Leesburg, United States', 'You work in our Leesburg, FL office.', false], ['Leesburg, VA', 'You work in our Leesburg office.', true], ['Ashland, VA', '', false],
   ['New York City · Remote', 'This role is hybrid out of NYC.', null], ['Remote - US', 'You work from our office 3 days per week.', null], ['Remote - US', 'People near Austin come to the office 2 days a week.', true], ['United States', '', null], ['', '', null],
 ]) same(`place: ${location || '(none)'}${text ? ` + "${text.slice(0, 40)}..."` : ''}`, checkPlace({ title: 'Data Analyst', location, text }).ok, ok);
 same('a remote label with office days elsewhere is unclear', checkPlace({ title: 'Data Analyst', location: 'New York · Remote', text: 'This is a hybrid role in our New York office three days a week.' }).ok, null);
@@ -58,6 +59,8 @@ const required = (...m) => yearsNeeded({ min: Math.min(...m.map((x) => x[0])), d
 same('"8+ years of analysis, 3+ years of healthcare" requires 8', required([8, '8+ years of analysis'], [3, '3+ years of healthcare']), 8);
 same('the years of the employer do not count', required([15, 'We have over 15 years of experience serving hospitals'], [2, '2 years of support work']), 2);
 same('one amount instead of a range', [pay('The wage for this position is $25.00 per hour.'), pay('Salary: $95,000'), pay('Your pay includes a bonus of $30,000'.padEnd(300, '.'))], [[52000, 52000], [95000, 95000], null]);
+check('"Remote Support Engineer" in Austin is not a remote job', checkPlace({ title: 'Remote Support Engineer', location: 'Austin, TX' }).ok === false);
+same('pay by the month', pay('Monthly rate: $1,600 - $2,000 (can be higher)'), [19200, 24000]);
 check('a title with a US city is not remote US', /Houston/.test(checkPlace({ title: 'Field Support Specialist - Houston Metro Area', location: 'Remote', text: 'Join us.' }).why));
 check('stops: a posting that is not in English', verdict('Data Analyst', { text: 'Nous cherchons une personne pour la gestion des données avec les équipes. '.repeat(12) }).stops.some((s) => s.startsWith('language')));
 same('"ideally 5+ years" requires none', yearsNeeded({ min: null, mentions: [{ kind: 'preferred', floor: 5, quote: 'ideally 5+ years of data work' }] }), null);

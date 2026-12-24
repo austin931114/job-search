@@ -37,7 +37,12 @@ import { each, openReader, postingKey } from './read-posting.mjs';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CO = join(ROOT, 'career-ops');
 const DATA = join(ROOT, 'career-data');
-const FILES = { pipeline: join(DATA, 'data', 'pipeline.md'), tracker: join(DATA, 'data', 'applications.md'), history: join(DATA, 'data', 'scan-history.tsv') };
+// The same variables as career-ops point both to other files, for a trial on copies.
+const FILES = {
+  pipeline: process.env.CAREER_OPS_PIPELINE || join(DATA, 'data', 'pipeline.md'),
+  tracker: process.env.CAREER_OPS_TRACKER || join(DATA, 'data', 'applications.md'),
+  history: process.env.CAREER_OPS_SCAN_HISTORY || join(DATA, 'data', 'scan-history.tsv'),
+};
 export const load = (rel) => import(pathToFileURL(join(CO, rel)).href);
 // Optional, and not in git: a file with more steps for this computer. It says itself what it does.
 const ADDON = join(ROOT, 'private', 'career-profile', 'local-steps.mjs');
@@ -110,7 +115,7 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
     if (posting.closed) return out.push({ ...job, verdict: 'skip', score: 0, stops: ['closed'], line: 'skip: closed' });
     if (posting.error) return out.push({ ...job, verdict: 'unread', score: 0, stops: [], line: `not read: ${posting.error}`, error: posting.error });
     const title = posting.title || job.title;
-    const place = [...new Set([posting.location, job.place].filter(Boolean))].join(' · ');
+    const place = [...new Set([posting.location, job.place].filter(Boolean).flatMap((x) => x.split(' · ')))].join(' · ');
     const result = checkJob({ title, company: job.company, location: posting.location || job.place, text: posting.text, pay: posting.pay }, { years: parseYearsRequirement(posting.text), cvTools });
     const posted = posting.posted || job.posted;
     const age = /^\d{4}-/.test(posted ?? '') ? Math.max(0, daysSince(posted, today)) : null;

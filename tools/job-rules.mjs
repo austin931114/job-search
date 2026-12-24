@@ -171,10 +171,10 @@ export function excludesVirginia(text) {
 }
 
 // Towns here that share their name with a town elsewhere.
-const SHARED_TOWN = /\b(springfield|arlington|alexandria|gainesville|sterling|fairfax|burke|woodbridge|vienna|manassas)\b/i;
+const SHARED_TOWN = /\b(leesburg|ashburn|centreville|bristow|herndon|springfield|arlington|alexandria|gainesville|sterling|fairfax|burke|woodbridge|vienna|manassas)\b/i;
 
 // "Austin, United States": a town, with its state left out.
-const TOWN_US = /^(?!.*\b(?:remote\w*|any\w*|nationwide|virtual|home|various|multiple|all|coast|east\w*|west\w*|central|americas?|time ?zones?|locations?)\b)[a-z][a-z .'’-]{2,40},\s*(?:united states(?: of america)?|usa?|u\.s\.(?:a\.)?)$/i;
+const TOWN_US = /^(?!.*\b(?:remote\w*|any\w*|nationwide|virtual|home|various|multiple|all|coast|east(?:ern)?|west(?:ern)?|central|americas?|time ?zones?|locations?)\b)[a-z][a-z .'’-]{2,40},\s*(?:united states(?: of america)?|usa?|u\.s\.(?:a\.)?)$/i;
 
 // One place of a location line: 'home' (Northern Virginia), 'town' (a shared town name with
 // no state), 'townUS' (another town with no state), 'us', 'remote' (no country named), 'abroad',
@@ -191,7 +191,7 @@ function segmentPlace(seg) {
   return REMOTE.test(seg) ? 'remote' : 'unclear';
 }
 const REGION = /\b(?:us|united states|remote)\b[^;·|]{0,12}\b(west|western|central|mountain|pacific|midwest|southwest|northwest)\b(?! virginia)/i;
-const OTHER_VIRGINIA = /\b(?:richmond|norfolk|virginia beach|chesapeake|newport news|hampton|suffolk|portsmouth|williamsburg|roanoke|blacksburg|lynchburg|charlottesville|harrisonburg|danville|bristol|abingdon|winchester|fredericksburg|stafford|quantico|dahlgren|king george|culpeper|warrenton|petersburg|glen allen|henrico|chesterfield|mechanicsville|staunton|waynesboro|boydton|clarksville|south hill|yorktown|wallops)\b/i;
+const OTHER_VIRGINIA = /\b(?:richmond|norfolk|virginia beach|chesapeake|newport news|hampton|suffolk|portsmouth|williamsburg|roanoke|blacksburg|lynchburg|charlottesville|harrisonburg|danville|bristol|abingdon|winchester|fredericksburg|stafford|quantico|dahlgren|king george|culpeper|warrenton|petersburg|glen allen|henrico|chesterfield|mechanicsville|staunton|waynesboro|boydton|clarksville|south hill|yorktown|wallops|ashland|midlothian|martinsville|wytheville|christiansburg|radford|farmville|emporia|south boston|chincoteague|gloucester|smithfield|hopewell|colonial heights|louisa|front royal|strasburg|luray|berryville)\b/i;
 
 // "Candidates must be located in PST, MST or CST": people elsewhere are not wanted.
 const ZONES = /\b(?:must|need to|required to|have to|only)\b[^.\n]{0,40}\b(?:reside|live|located|based|residing|living)\b[^.\n]{0,40}\b(?:PST|PDT|PT|Pacific|MST|MDT|MT|Mountain|CST|CDT|CT|Central)\b[^.\n]{0,60}/g;
@@ -211,6 +211,7 @@ const OFFICE_DAYS = new RegExp(`\\b${DAYS}\\b[^.\\n]{0,50}\\b${OFFICE}\\b|\\b${O
 // Where the job may be done: { ok: true | false | null, why }. null = not clear.
 export function checkPlace({ title = '', location = '', text = '' }) {
   const loc = String(location).trim();
+  title = String(title).replace(/\bremote (?=(?:support|hands|sensing|monitoring|diagnostics?|operat\w+|service desk|pilot)\b(?!.*\bremote\b))/gi, '');
   const where = `${loc} ${title}`;
   const segs = loc.split(/\s*(?:;|·|\||\n|\s\/\s|\bor\b|•)\s*/i).map((p) => p.trim()).filter(Boolean);
   let parts = segs.map(segmentPlace);
@@ -224,7 +225,8 @@ export function checkPlace({ title = '', location = '', text = '' }) {
   const names = [...locStates].slice(0, 4).join(', ');
   // "Vienna, Austria · Vienna" and "Springfield, OH · Springfield" are not here.
   const elsewhere = (town) => segs.some((x, i) => new RegExp(`\\b${town}\\b`, 'i').test(x) && (parts[i] instanceof Set || parts[i] === 'abroad'));
-  const home = parts.some((p, i) => p === 'home' || (p === 'town' && !elsewhere(SHARED_TOWN.exec(segs[i])[1])));
+  const inText = (town) => { const s = [...text.matchAll(new RegExp(`\\b${town}, ?([A-Z]{2}|[A-Z][a-z]+(?: [A-Z][a-z]+)?)\\b`, 'g'))].flatMap((m) => [...statesIn(` ${m[1]} `)]); return s.length > 0 && !s.includes('VA'); };
+  const home = parts.some((p, i) => p === 'home' || (p === 'town' && !elsewhere(SHARED_TOWN.exec(segs[i])[1]) && !inText(SHARED_TOWN.exec(segs[i])[1])));
   // "Tel Aviv, Israel · Remote" is remote in Israel.
   const wide = parts.includes('us') || (parts.includes('remote') && !parts.includes('abroad'));
   const remoteWord = REMOTE.test(where) || /\b(?:workplace type|work model|location type|remote)\s*:?\s*(?:fully )?remote\b/i.test(text.slice(0, 1500));
@@ -244,6 +246,8 @@ export function checkPlace({ title = '', location = '', text = '' }) {
   if (only && !US.test(only[0]) && !home) return { ok: false, why: `only in ${only[1].replace(/\b[a-z]/g, (c) => c.toUpperCase())}` };
   if (home && !sure && !remoteWord) return { ok: null, why: `${loc.slice(0, 30)}, state not stated`, office: true };
   if (home && sure) return { ok: true, why: remoteWord ? 'Virginia or remote' : 'Northern Virginia', home: true };
+  const far = !home && !remoteWord && segs.find((x, i) => parts[i] === 'town' && inText(SHARED_TOWN.exec(x)[1]));
+  if (far) return { ok: false, why: `${far.split(',')[0]} in another state` };
   if (remoteWord && excludesVirginia(text)) return { ok: false, why: 'does not hire in Virginia' };
   if (westOnly(text)) return { ok: false, why: 'only in time zones west of Virginia' };
   const region = REGION.exec(where);
@@ -275,7 +279,7 @@ export function checkPlace({ title = '', location = '', text = '' }) {
     if (/\b(?:fully remote|100% remote|remote (?:position|role|opportunity|within|in the|across|anywhere)|work remotely|remote-first|remote first)\b/i.test(text) && !/\bhybrid\b/i.test(text)) return { ok: null, why: `listed in ${names || loc.slice(0, 30)}, text says remote` };
     return { ok: false, why: `in ${loc.slice(0, 40)}` };
   }
-  if (wide) return { ok: null, why: 'United States, remote not stated' };
+  if (wide) return text.length > 1500 && !/\bremote(?:ly)?\b|work from home|telework|virtual/i.test(text) ? { ok: null, why: 'United States, and the text never says remote', office: true } : { ok: null, why: 'United States, remote not stated' };
   // A town without a state: elsewhere, unless the text says remote or names a place here.
   const named = parts.length > 0 && !/^\d+ locations?$/i.test(loc);
   if (named && text.length > 600 && !/\bremote(?:ly)?\b|work from home|telework/i.test(text) && !HOME.test(text)) return { ok: false, why: `in ${loc.slice(0, 40)}` };
@@ -296,7 +300,8 @@ export function payRanges(text) {
     const after = t.slice(m.index + m[0].length, m.index + m[0].length + 30);
     const hourly = hi < 400 && lo >= 12 && (/\b(?:hour|hourly|hr|\/h)\b/i.test(after) || /\b(?:hour|hourly|\/hr)\b/i.test(around));
     if (hourly) { lo *= 2080; hi *= 2080; }
-    if (!(lo >= 25_000 && hi >= lo && hi <= 900_000)) continue;
+    else if (hi >= 400 && hi < 20_000 && (/\b(?:month|mo)\b/i.test(after) || /\bmonthly\b/i.test(t.slice(Math.max(0, m.index - 40), m.index)))) { lo *= 12; hi *= 12; }
+    if (!(lo >= 12_000 && hi >= 15_000 && (lo >= 25_000 || /month/i.test(around)) && hi >= lo && hi <= 900_000)) continue;
     if (/\b(?:revenue|funding|raised|series [a-f]|arr\b|valuation|budget of|assets|savings|stipend|allowance|401|bonus of|portfolio|deal size|customers? with|contract value|reimburse)/i.test(t.slice(Math.max(0, m.index - 60), m.index + m[0].length + 25))) continue;
     out.push({ lo, hi, hourly, ote: /\b(?:ote|on[- ]target|total (?:target )?(?:cash|earnings|compensation))\b/i.test(around) && !/\bbase\b/i.test(t.slice(Math.max(0, m.index - 60), m.index)), near: around });
   }
@@ -432,7 +437,8 @@ export function checkJob(job, extra = {}) {
   // Pay
   const pay = payHere(job.pay) ?? payHere(text);
   if (pay) {
-    facts.pay = pay.hourly ? `$${Math.round(pay.lo / 2080)}-$${Math.round(pay.hi / 2080)} an hour` : `${usd(pay.lo)}-${usd(pay.hi)}${pay.ote ? ' with commission' : ''}`;
+    const amounts = [...new Set([pay.lo, pay.hi].map((v) => (pay.hourly ? `$${Math.round(v / 2080)}` : usd(v))))].join('-');
+    facts.pay = `${amounts}${pay.hourly ? ' an hour' : pay.ote ? ' with commission' : ''}`;
     const mid = (pay.lo + pay.hi) / 2;
     if (mid > LIMITS.payCeilingMidpoint * (pay.ote ? 1.15 : 1)) {
       if (pay.lo > LIMITS.payWideLow) stops.push(`pay: ${facts.pay}`);
