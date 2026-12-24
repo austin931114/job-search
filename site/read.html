@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-/* This page only. The list is made to scan: a bold name, short lines, and closed parts. */
+/* This page only. The list is made to scan: a bold name, short lines, and one area at a time. */
 .cheat h1 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.8rem); line-height: 1.15; margin: 0; }
 .cheat h1 .fn { display: block; margin-top: 0.2rem; }
 .cheat .head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; min-height: 44px; }
@@ -32,18 +32,31 @@
 .filters select, .myarea select { width: 100%; min-height: 44px; padding-right: 2rem; font-size: 1rem; }
 .myarea { margin: 0 0 0.75rem; }
 @media (min-width: 48rem) {
-  .cheat .filters { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cheat .filters { display: grid; grid-template-columns: repeat(3, 1fr); }
   .cheat [data-filters] { display: none; }
 }
 
-/* An area is a closed part with a count. Print shows it open. */
+/* One area is shown, chosen in the list beside it, or in a field above it on a phone. Print shows all. */
 .area { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 0 0.75rem; padding: 0 1.1rem; }
-.area h2 { margin: 0; font-size: 1.1rem; }
-.area h2 button { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 56px; padding: 0.4rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.area h2 button::before { content: ""; flex: none; width: 0.5em; height: 0.5em; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s var(--ease-out); }
-.area h2 button[aria-expanded="true"]::before { transform: rotate(45deg); }
+.area h2 { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; margin: 0; font-size: 1.1rem; }
+.area h2:focus { outline: none; }
 .area h2 span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; white-space: nowrap; }
-@media screen { .area:not(.open) > .in { display: none; } }
+@media screen { .area:not(.on) { display: none; } }
+[data-areas] { scroll-margin-top: 4.75rem; }
+.side { display: none; }
+.which { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; }
+.which select { flex: 1; min-width: 0; min-height: 48px; padding-right: 2rem; font-size: 1rem; font-weight: 600; }
+.after:empty { display: none; }
+@media screen and (min-width: 48rem) {
+  .by:has(.side) { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+  .by > [data-choose] { position: sticky; top: 4.75rem; }
+  .side { display: block; margin: 0; max-height: calc(100dvh - 6rem); overflow: auto; }
+  .side li { max-width: none; margin: 0; }
+  .side li > button { min-height: 44px; padding: 0.35rem 0.9rem; font-size: 0.95rem; line-height: 1.25; }
+  .side b { font-weight: 500; }
+  .side [aria-pressed="true"], .side [aria-pressed="true"]:hover { background: var(--accent-soft); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .which { display: none; }
+}
 .area > .in { padding-bottom: 1rem; }
 .in > .topic:first-child > h3 { margin-top: -0.5rem; }
 
@@ -139,7 +152,7 @@
   .tbs .pairs, .tbs > .tb:only-child { grid-column: 1 / -1; }
 }
 @media screen and (min-width: 66rem) {
-  main.one.cheat { max-width: 80rem; padding-left: 2rem; padding-right: 2rem; }
+  .by:has(.side) { grid-template-columns: 17rem minmax(0, 1fr); gap: 0 2rem; }
   .cheat[data-len="15"] .cs { columns: 3; }
   .cheat[data-len="60"] .cs { columns: 2; column-gap: 2.5rem; }
   .tl { columns: 2; column-gap: 2.5rem; }
@@ -151,12 +164,11 @@
   @page { margin: 11mm; }
   :root, body { background: #fff !important; }
   body * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
-  body > header, body > nav, .cheat .pick, .switch, .cheat .filters, .cheat .sum, .cheat [data-print], .pq { display: none !important; }
+  body > header, body > nav, .cheat .pick, .switch, .cheat .filters, .cheat .sum, .cheat [data-print], .pq, [data-choose], .after { display: none !important; }
   body { font-size: 9pt; margin: 0; }
   main.one.cheat { max-width: none; padding: 0; margin: 0; }
   .area { padding: 0; border-radius: 0; }
-  .area h2 button { min-height: 0; padding: 4pt 0 2pt; font-size: 12pt; }
-  .area h2 button::before { display: none; }
+  .area h2 { min-height: 0; padding: 4pt 0 2pt; font-size: 12pt; }
   .area > .in { columns: 2; column-gap: 7mm; }
   .topic > h3, .in > .topic:first-child > h3 { margin: 4pt 0 1pt; break-after: avoid; }
   .c { padding: 2pt 0; break-inside: avoid; font-size: 9pt; line-height: 1.25; }

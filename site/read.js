@@ -5,11 +5,12 @@
 // (window.ReadPage) that tests/read-test.js runs without a browser, and handles the taps. It saves under state.read:
 //   v      the length
 //   mine   the reader's changes, for each plan (as in Concepts.sheet)
-//   open   the areas that are open
+//   at     the area that is shown, for each plan: its id, or * for all of them
 //   y      how far down the reader was, for each plan and length
-//   f      the filters, for each plan: { all, area, kind, sort, q } as in Concepts.pick, and my, the area of the tab Customize
+//   f      the filters, for each plan: { all, kind, sort, q } as in Concepts.pick, and my, the area of the tab Customize
 // The last three stay on this device (SKIP in sync.js).
-// Nothing opens inside something that was opened: a concept, and in Full a topic, are pages of their own, with Back to the same place.
+// Nothing opens and closes (owner, 2026-12-24): one area is shown at a time, chosen in a list beside it, or in a field on a phone. Typed words
+// show every area that has them. A concept, and in Full a topic, are pages of their own, with Back to the same place.
 (function () {
   'use strict';
   var TABLES = [['facts', 'Facts to remember'], ['commands', 'Commands'], ['pairs', 'Don\'t confuse']], SORTS = [['', 'Important first'], ['az', 'A to Z']];
@@ -47,9 +48,9 @@
   // What one piece of the list is called, for the counts.
   function unit(ctx) { return filters(ctx).q ? 'match' : kind(ctx).one; }
 
-  // An area is a closed part: a button with its name and how much is in it, and the text that it opens.
-  function closable(a, ctx, open, html) {
-    return '<section class="area' + (open ? ' open' : '') + '"><h2><button type="button" data-area="' + esc(a.id) + '" aria-expanded="' + !!open + '" aria-controls="in-' + esc(a.id) + '">' + esc(a.name) + '<span>' + many(a.n, unit(ctx)) + '</span></button></h2><div class="in" id="in-' + esc(a.id) + '">' + html + '</div></section>';
+  // An area: its name, how much is in it, and its text. on: it is shown on the screen. Print shows all of them.
+  function section(a, ctx, on, html) {
+    return '<section class="area' + (on ? ' on' : '') + '" data-of="' + esc(a.id) + '"><h2 tabindex="-1">' + esc(a.name) + '<span>' + many(a.n, unit(ctx)) + '</span></h2><div class="in" id="in-' + esc(a.id) + '">' + html + '</div></section>';
   }
 
   // ------------------------------------------------------------ one concept
@@ -134,8 +135,14 @@
       return '<div class="fig"><p class="ch">' + link(x.id, ctx, C().nameOf(x.id)) + '</p>' + A().q(x.ref, null).chart + '</div>';
     }).join('');
   }
-  // open: { area: true } for the areas that are open.
-  function list(ctx, open) { return areas(ctx).map(function (a) { return closable(a, ctx, open && open[a.id], inside(a, ctx)); }).join(''); }
+  function list(ctx) { return areas(ctx).map(function (a) { return section(a, ctx, true, inside(a, ctx)); }).join(''); }
+  // The choice of an area: a list beside the text, or on a phone a field above it. l: the areas, at: the one that is shown, or ALL.
+  var ALL = '*';
+  function chooser(l, at) {
+    var rows = l.map(function (a) { return [a.id, a.name, a.n]; }).concat([[ALL, 'All at once', l.reduce(function (n, a) { return n + a.n; }, 0)]]);
+    return '<ul class="rows2 side">' + rows.map(function (x) { return '<li><button type="button" data-area="' + esc(x[0]) + '" aria-pressed="' + (x[0] === at) + '"><span class="t"><b>' + esc(x[1]) + '</b></span><span class="m">' + x[2] + '</span></button></li>'; }).join('') + '</ul>' +
+      '<label class="which"><span>Area</span>' + select('data-at', 'area', 'Area', rows.map(function (x) { return [x[0], (x[0] === ALL ? x[1] : brief(x[0])) + ' (' + x[2] + ')']; }), at) + '</label>';
+  }
   // The concepts of one topic in full, and what its texts say about commands and symptoms (Ask.more). seen as in whole().
   function topic(t, ctx, seen) {
     var ids = t.concepts.map(function (c) { return c.id; }), say = C().speller(C().areaOf(ids[0]), ids), more = A().more(t.id), sources = [];
@@ -169,7 +176,7 @@
   // The short name of an area, because a list on a phone is narrow.
   function brief(area) { return A().capital(A().areaName(area)); }
   // How many filters are on, without the typed words, which can be seen in their box.
-  function chosen(f) { return ['all', 'area', 'kind', 'sort'].filter(function (k) { return f[k]; }).length; }
+  function chosen(f) { return ['all', 'kind', 'sort'].filter(function (k) { return f[k]; }).length; }
   function controls(ctx, open) {
     var f = filters(ctx), n = chosen(f);
     return '<div class="switch">' + group('Length', C().VERSIONS.map(function (v) { return [v.id, v.name]; }), ctx.v.id, 'v') +
@@ -177,7 +184,6 @@
       '<button type="button" class="btn ghost" data-filters aria-expanded="' + !!open + '" aria-controls="filters">Filters' + (n ? ' (' + n + ')' : '') + '</button></div>' +
       '<div id="filters" class="filters' + (open ? ' open' : '') + '">' + [
         ['all', 'Show', [['', 'My plan'], ['1', 'All areas']], f.all ? '1' : ''],
-        ['area', 'Area', [['', 'Every area']].concat(ctx.sheet.areas.map(function (a) { return [a.id, brief(a.id)]; })), f.area],
         ['kind', 'Kind', C().KINDS.map(function (k) { return [k.id, k.name]; }), f.kind],
         ['sort', 'Order', SORTS, f.sort]
       ].map(function (x) { return '<label><span>' + x[1] + '</span>' + select('data-f', x[0], x[1], x[2], x[3]) + '</label>'; }).join('') + '</div>';
@@ -185,7 +191,7 @@
   // What stands between the controls and the areas l: how much it is, or that there is nothing.
   function summary(ctx, l) {
     var f = filters(ctx), on = !!f.q || chosen(f) > 0, clear = '<button type="button" class="linkish" data-clear>Clear filters</button>';
-    if (l.length) return '<p class="one-line sum">' + sum(ctx, l) + (l.length > 1 && !f.q ? ' <button type="button" class="linkish" data-all>Open all</button>' : '') + (on ? ' ' + clear : '') + '</p>';
+    if (l.length) return '<p class="one-line sum">' + sum(ctx, l) + (on ? ' ' + clear : '') + '</p>';
     return '<div class="nextup"><h2>' + (on ? 'Nothing found' : 'No cheat sheet for this round yet') + '</h2><p>' + (!on ? 'You can add topics by hand under Customize.' : (f.q ? 'Nothing on this sheet has these words.' : 'This sheet has nothing of that kind.') + (ctx.v.words ? ' Full has more.' : '')) + '</p>' +
       (on && !f.all ? '<button type="button" class="btn big" data-wide>Look in all areas</button> ' : '') + (on ? clear : '') + '</div>';
   }
@@ -224,9 +230,15 @@
   function saved() { var r = P().load().read; return r && typeof r === 'object' ? r : {}; }
   function keep(fn) { P().update(function (s) { s.read = s.read && typeof s.read === 'object' ? s.read : {}; fn(s.read); }); }
   function mineOf(o) { var m = (saved().mine || {})[SP().key(o)] || {}; return { topics: m.topics || {}, concepts: m.concepts || {}, parts: m.parts || {} }; }
-  function filtersOf(o) { var f = (saved().f || {})[SP().key(o)]; return f && typeof f === 'object' ? f : {}; }
-  function opened() { return saved().open || {}; }
+  // An older version had a filter for one area. A saved one is not used any more.
+  function filtersOf(o) { var f = (saved().f || {})[SP().key(o)]; f = Object.assign({}, f && typeof f === 'object' ? f : {}); delete f.area; return f; }
   function each(l, fn) { Array.prototype.forEach.call(l, fn); }
+  // The area that is shown: the one the reader chose for this plan, or else the first. Typed words show all.
+  function shown() {
+    var id = (saved().at || {})[SP().key(ctx.o)];
+    if (filters(ctx).q || id === ALL) return ALL;
+    return now.some(function (a) { return a.id === id; }) ? id : (now[0] || {}).id;
+  }
   function part(name) { return box.querySelector('[data-' + name + ']'); }
   function at() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
   // How far down the reader was the last time, with this plan and this length or tab.
@@ -240,33 +252,53 @@
   function goTo(y) { window.scrollTo(0, y || 0); }
   function put(el, html) { el.innerHTML = html; A().fix(el); P().mount(el); }
 
-  // The tab Customize, or the list with its controls. then: what to do once all open areas stand.
+  // The tab Customize, or the list with its controls. then: what to do once the text of the shown areas stands.
   function draw(then) {
     var body = part('body');
     clearTimeout(typing);
     part('head').innerHTML = head(ctx, tab); box.setAttribute('data-len', ctx.v.id);
     if (tab === 'custom') { turn++; body.innerHTML = custom(ctx, filters(ctx).my); if (then) then(); return; }
-    body.innerHTML = controls(ctx, panel) + '<div data-sum role="status"></div><div data-areas></div>';
+    body.innerHTML = controls(ctx, panel) + '<div data-sum role="status"></div><div class="by"><div data-choose></div><div><div data-areas></div><p class="after" data-after></p></div></div>';
     fill(then);
   }
-  // Everything under the controls. An area gets its text when it is open. The closed ones follow when the page is at rest, so that print has them.
+  // Everything under the controls. The shown area gets its text first. The others follow when the page is at rest, so that print has them.
   function fill(then) {
-    var mine = ++turn, f = filters(ctx), open = {};
+    var mine = ++turn, f = filters(ctx), at;
+    function on(a) { return at === ALL || a.id === at; }
     function go() {
       if (mine !== turn) return;
-      now = areas(ctx);
-      now.forEach(function (a) { open[a.id] = !!(f.q || f.area || opened()[a.id]); });
+      now = areas(ctx); at = shown();
       part('sum').innerHTML = summary(ctx, now);
-      part('areas').innerHTML = now.map(function (a) { return closable(a, ctx, open[a.id], ''); }).join('');
-      inTurn(now.filter(function (a) { return open[a.id]; }), 0, function () {
+      part('choose').innerHTML = now.length > 1 && !f.q ? chooser(now, at) : '';
+      part('areas').innerHTML = now.map(function (a) { return section(a, ctx, on(a), ''); }).join('');
+      after(at);
+      inTurn(now.filter(on), 0, function () {
         if (then) then();
-        if (ctx.v.words) inTurn(now.filter(function (a) { return !open[a.id]; }), 30);
+        if (ctx.v.words) inTurn(now.filter(function (a) { return !on(a); }), 30);
       });
     }
     // Typed words, the order and the comparisons depend on what the texts say, so these come first.
     if (!f.q && !f.sort && !kind(ctx).part) { go(); return; }
     part('sum').innerHTML = '<p class="one-line sum">Loading.</p>';
     load(flat(ctx.sheet.areas.map(conceptsOf)).filter(function (c) { return C().shows(ctx.v.id, c.from); }), flat(ctx.sheet.areas.map(function (a) { return a.rows; })), ctx.v.id, go);
+  }
+  // The way to the next area, at the end of the one that is shown.
+  function after(at) {
+    var i = now.findIndex(function (a) { return a.id === at; }), next = i < 0 ? null : now[i + 1];
+    part('after').innerHTML = next ? '<button type="button" class="btn big" data-next="' + esc(next.id) + '">Next: ' + esc(next.name) + '</button>' : '';
+  }
+  // Shows another area in the same place. to: go to its title, for a reader who comes from the end of the one before.
+  function choose(id, to) {
+    var top = part('areas');
+    keep(function (r) { r.at = r.at && typeof r.at === 'object' ? r.at : {}; r.at[SP().key(ctx.o)] = id; });
+    each(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
+    each(box.querySelectorAll('.area'), function (el) { el.classList.toggle('on', id === ALL || el.getAttribute('data-of') === id); });
+    box.querySelector('[data-at]').value = id;
+    after(id);
+    inTurn(now.filter(function (a) { return id === ALL || a.id === id; }), 0);
+    if (to || top.getBoundingClientRect().top < 0) top.scrollIntoView();
+    if (to) focusOn('.area.on h2');
+    stay();
   }
   // Fills these areas one after the other, with so many milliseconds between them, unless the page is drawn anew in the meantime.
   function inTurn(l, wait, then) {
@@ -352,16 +384,8 @@
     renew();
   }
   function stay() { if (!box.hasAttribute('data-c')) keep(function (r) { var k = SP().key(ctx.o); r.y = r.y || {}; r.y[k] = r.y[k] || {}; r.y[k][place()] = Math.round(at()); }); }
-  function openAt(id, on) { keep(function (r) { r.open = r.open || {}; r.open[id] = on; }); }
   // Draws the page anew, with the focus on this control.
   function redraw(sel) { draw(function () { focusOn(sel); }); }
-  function toggle(b, on) {
-    var id = b.getAttribute('data-area'), f = filters(ctx);
-    b.setAttribute('aria-expanded', String(on)); b.closest('.area').classList.toggle('open', on);
-    // Typed words and a chosen area open the areas by themselves. That is not what the reader opened.
-    if (!f.q && !f.area) openAt(id, on);
-    if (on) into(now.filter(function (a) { return a.id === id; })[0]);
-  }
   // Goes to a concept or a topic. Each step of the history knows how far down the page was, and how many steps ago the list was (back).
   function follow(t) {
     var k = t.hasAttribute('data-t') ? 't' : 'c', id = t.getAttribute('data-' + k), to = {}, s = here(), back = box.hasAttribute('data-c') ? s.back && s.back + 1 : 1;
@@ -390,10 +414,10 @@
       draw(function () { goTo(depth()); focusOn('[data-tab="' + tab + '"]'); });
     } else if (t.hasAttribute('data-filters')) {
       panel = !panel; t.setAttribute('aria-expanded', String(panel)); document.getElementById('filters').classList.toggle('open', panel);
-    } else if (t.hasAttribute('data-clear')) { setFilter({ all: '', area: '', kind: '', sort: '', q: '' }); redraw('[data-v="' + ctx.v.id + '"]'); }
-    else if (t.hasAttribute('data-wide')) { setFilter({ all: '1', area: '' }); redraw('[data-v="' + ctx.v.id + '"]'); }
-    else if (t.hasAttribute('data-area')) { y = t.getBoundingClientRect().top; toggle(t, t.getAttribute('aria-expanded') !== 'true'); window.scrollBy(0, t.getBoundingClientRect().top - y); }
-    else if (t.hasAttribute('data-all')) each(box.querySelectorAll('.area:not(.open) [data-area]'), function (b) { toggle(b, true); });
+    } else if (t.hasAttribute('data-clear')) { setFilter({ all: '', kind: '', sort: '', q: '' }); redraw('[data-v="' + ctx.v.id + '"]'); }
+    else if (t.hasAttribute('data-wide')) { setFilter({ all: '1' }); redraw('[data-v="' + ctx.v.id + '"]'); }
+    else if (t.hasAttribute('data-area')) choose(t.getAttribute('data-area'));
+    else if (t.hasAttribute('data-next')) choose(t.getAttribute('data-next'), true);
     else if (t.hasAttribute('data-mine')) {
       id = t.getAttribute('data-mine'); y = choice(ctx, id); y.inside = box;
       P().sheet(y).addEventListener('close', function () { focusOn('[data-mine="' + id + '"]'); });
@@ -401,7 +425,8 @@
   }
   function change(e) {
     var t = e.target, id = t.getAttribute('data-f'), x;
-    if (id) { x = {}; if (id === 'all') x.area = ''; x[id] = t.value; setFilter(x); redraw('[data-f="' + id + '"]'); return; }
+    if (id) { x = {}; x[id] = t.value; setFilter(x); redraw('[data-f="' + id + '"]'); return; }
+    if (t.hasAttribute('data-at')) { choose(t.value); return; }
     if (t.hasAttribute('data-my')) setFilter({ my: t.value });
     else if (t.hasAttribute('data-on')) {
       id = t.getAttribute('data-on'); x = null;

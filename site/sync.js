@@ -13,7 +13,7 @@
   var P = window.Prep, KEY = 'prepSync.v1', WAIT = 1500, SOON = 700;
   // Of this browser alone: the log (it has its own way to the server), what was copied from pages before 2026-12-16, and where the
   // reader was on the cheat sheet. A name with a dot is a branch of a branch.
-  var SKIP = { log: 1, outbox: 1, device: 1, role: 1, migrated: 1, 'read.open': 1, 'read.y': 1, 'read.f': 1 };
+  var SKIP = { log: 1, outbox: 1, device: 1, role: 1, migrated: 1, 'read.open': 1, 'read.at': 1, 'read.y': 1, 'read.f': 1 };
   // The depth at which a branch is one part. Without an entry the parts are the single values.
   var ATOM = { planPick: 1, planRecent: 1, home: 1, quizHistory: 1, ws: 2, said: 2, qstats: 2, mixes: 2, lists: 2, flows: 2, planAt: 2, planState: 2, planQuiz: 3, scen: 3, ownSpecs: 2 };
   // Lists that only grow: both sides are kept.

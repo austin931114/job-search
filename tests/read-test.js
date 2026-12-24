@@ -100,13 +100,13 @@ check('... of each short form in it, and none that the name explains itself', C.
 // ---------------------------------------------------------------- the page: from data to HTML
 const count = (h, re) => (h.match(re) || []).length;
 let html = R.list(ctx(AWS, '15'));
-check('15 min: an area is a closed part with its count', /<button[^>]*data-area="net"[^>]*aria-expanded="false"[^>]*>Networking<span>\d+ concepts<\/span>/.test(html), html.slice(0, 300));
+check('15 min: an area has its name and its count, and nothing that opens and closes', !/aria-expanded|<details/.test(html) && /<section[^>]*data-of="net"[^>]*><h2[^>]*>Networking<span>\d+ concepts<\/span>/.test(html), html.slice(0, 300));
 check('... each concept has its name in bold and its line with the source', /<a class="cn"[^>]*data-c="dns"[^>]*>DNS<\/a>/.test(html) && html.includes('>' + D.lines.dns + '</span>') && count(html, /<li class="c"/g) === count(html, /<p class="pt"><span data-from="[^"]+">/g), D.lines.dns);
 check('... one line of 12 words at most, for every concept of every plan', !ALL.some((id) => !D.lines[id] || nw(D.lines[id]) > 12), ALL.filter((id) => !D.lines[id] || nw(D.lines[id]) > 12));
 check('... with what not to confuse', html.includes('<h3>Don&#39;t confuse</h3>') || html.includes("<h3>Don't confuse</h3>"));
 check('... and a long form of a name only when the name is a short form', /data-c="dns"[^>]*>DNS<\/a> <span class="fn">Domain Name System/.test(html) && /data-c="cloudwatch"[^>]*>CloudWatch<\/a><\/span>/.test(html) && !/Amazon CloudWatch/.test(html));
 const other = R.context(plan('aws-support', 'recruiter'), V('60'), {}, { area: 'net' });
-check('an area that the sheet does not have is no filter', !other.f.area && !/Filters \(/.test(R.controls(other)) && !/Clear filters/.test(R.summary(other, R.areas(other))) && /Filters \(1\)/.test(R.controls(R.context(AWS, V('60'), {}, { area: 'net' }))));
+check('an area that the sheet does not have is no filter', !other.f.area && !/Filters \(/.test(R.controls(other)) && !/Clear filters/.test(R.summary(other, R.areas(other))) && /Filters \(1\)/.test(R.controls(R.context(AWS, V('60'), {}, { kind: 'pairs' }))));
 check('... without tags, and the line above says how much it is', !/Must know|Good to know|class="lv/.test(html) && /^<p class="one-line sum">\d+ concepts from \d+ topics, about 1\d minutes\./.test(R.summary(ctx(AWS, '15'), R.areas(ctx(AWS, '15')))), R.summary(ctx(AWS, '15'), R.areas(ctx(AWS, '15'))));
 check('... without headings and links for topics, because every topic has only a line or two', !/class="topic"/.test(html) && !/Practice questions/.test(html));
 html = R.list(ctx(AWS, '60'));
@@ -131,7 +131,7 @@ check('... but not on a topic about the interview itself, where these are questi
 // ---------------------------------------------------------------- the controls and the filters
 const controls = (f, open) => R.controls(R.context(AWS, V('60'), {}, f), open), sumOf = (v, f) => { const x = R.context(AWS, V(v), {}, f); return R.summary(x, R.areas(x)); };
 html = controls({});
-check('the controls have the three lengths, a box for words and four filters', ['15 min', '60 min', 'Full'].every((x) => html.includes('>' + x + '</button>')) && count(html, /<input type="search" data-q/g) === 1 && ['all', 'area', 'kind', 'sort'].every((k) => count(html, new RegExp('<select data-f="' + k + '"', 'g')) === 1), html.slice(0, 200));
+check('the controls have the three lengths, a box for words and three filters', ['15 min', '60 min', 'Full'].every((x) => html.includes('>' + x + '</button>')) && count(html, /<input type="search" data-q/g) === 1 && ['all', 'kind', 'sort'].every((k) => count(html, new RegExp('<select data-f="' + k + '"', 'g')) === 1), html.slice(0, 200));
 check('... My plan and the most important first are chosen', /<option value="" selected>My plan<\/option>/.test(html) && /<option value="" selected>Important first<\/option>/.test(html) && /<option value="" selected>Everything<\/option>/.test(html));
 check('... and the kinds that the owner asked for', ['Concepts', 'Commands', 'Facts', 'Comparisons', 'Charts'].every((x) => html.includes('>' + x + '</option>')));
 check('the button says how many filters are on, and the filters stay open', /Filters<\/button>/.test(html) && /Filters \(2\)<\/button>/.test(controls({ kind: 'facts', sort: 'az', q: 'ttl' })) && /class="filters open"/.test(controls({}, true)) && !/class="filters open"/.test(html));
