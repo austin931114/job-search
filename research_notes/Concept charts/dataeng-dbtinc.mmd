@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: What an incremental run reads
+  accDescr: The first build takes all events. Later runs take events newer than the latest loaded, minus a three day lookback, and merge them on event id so repeats update rows instead of duplicating them.
+  q{{Is it the first build?}}
+  q -->|yes| f[Build from all events]
+  q -->|no| n[Newer than latest loaded]
+  n --> l[Minus 3 days lookback]
+  l --> m[Merge on event id]:::key
+  m --> r[Repeats update, not duplicate]:::good

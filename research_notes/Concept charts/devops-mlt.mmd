@@ -1,0 +1,5 @@
+flowchart TD
+  accTitle: The app is slow: wide to narrow
+  accDescr: Metrics show when it started and which pages and users it hits. A trace of a slow request shows which step took the time. The trace ID leads to the log lines that say what the request was doing.
+  m[Metrics: when, which pages] --> t[Traces: which step]:::key
+  t -->|trace ID| l[Logs: what it tried]

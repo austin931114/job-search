@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Rolling, blue/green or canary?
+  accDescr: Rolling updates the same servers in batches: cheap, but a failure leaves a mixed fleet. Blue/green builds a second environment, so going back only moves traffic. Canary gives a small share of traffic the new version first.
+  a{{What if it fails?}}:::key
+  a -->|keep it cheap| r[Rolling,<br/>in batches]
+  a -->|undo it fast| b[Blue/green,<br/>second fleet]
+  a -->|limit the harm| c[Canary,<br/>small share]
+  r --> r2[Mixed<br/>fleet]
+  b --> b2[Move traffic<br/>back]
+  c --> c2[Few users<br/>hit]

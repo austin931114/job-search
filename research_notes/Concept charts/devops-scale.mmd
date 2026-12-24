@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: HPA or VPA?
+  accDescr: If more copies can share the work, the HPA changes the number of Pods. If the app cannot be split, the VPA changes requests and limits. A node autoscaler adds machines when Pods do not fit.
+  a{{Can more copies share work?}}:::key
+  a -->|yes| h[HPA: more Pods]
+  a -->|no| v[VPA: changes requests, limits]
+  h -->|Pods don't fit| n[Node autoscaler adds machines]

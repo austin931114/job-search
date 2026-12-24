@@ -448,7 +448,9 @@ window.DATA_FILES = {
   "charts": [
     "data/charts/index.js",
     "data/charts/aieng.js",
+    "data/charts/bi.js",
     "data/charts/coding.js",
+    "data/charts/dataeng.js",
     "data/charts/db.js",
     "data/charts/design.js",
     "data/charts/devops.js",

@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Do you really need real time?
+  accDescr: Ask how soon somebody acts on the number. Within seconds needs events or streaming. Within half an hour, a job every five minutes is enough. For a morning meeting, a nightly job is cheaper.
+  q{{How soon does someone act?}}:::key
+  q -->|seconds| s[Events or streaming]
+  q -->|half an hour| m[Job every 5 minutes]
+  q -->|next morning| n[Nightly job]

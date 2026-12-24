@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Snowflake: from landed file to clean table
+  accDescr: Snowpipe loads files into the raw table. A stream shows the rows changed since it was last consumed. A task runs a MERGE into the clean table, and the offset moves when the MERGE commits.
+  f([Files land]) -->|Snowpipe| r[(Raw table)]
+  r --> s[Stream: changed rows]
+  s --> t[Task, if stream has rows]
+  t --> m[MERGE into clean table]
+  m -->|commit| o[Stream offset moves]:::key

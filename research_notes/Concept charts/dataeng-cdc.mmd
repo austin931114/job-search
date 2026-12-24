@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Change data capture, from log to table
+  accDescr: A tool such as Debezium reads the database's change log, so every insert, update and delete arrives in order. Keep each key's latest event, delete the deletes and upsert the rest.
+  l[(Database change log)] --> d[Debezium reads it]
+  d --> e[Events, in log order]
+  e --> k[Latest event per key]:::key
+  k -->|delete| x[Delete the row]
+  k -->|otherwise| u[Upsert the row]

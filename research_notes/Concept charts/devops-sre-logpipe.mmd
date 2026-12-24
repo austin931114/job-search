@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: A log pipeline for 20,000 servers
+  accDescr: An agent on each server buffers on disk and sends batches to a broker with three copies. Two independent readers build the search index and fill cheap storage. Alert on the lag before retention runs out.
+  s[Agent on each server] -->|batches| b[(Broker, three copies)]:::key
+  b --> i[Reader builds search index]
+  b --> c[Reader fills cheap storage]
+  i --> q[Engineers search]

@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: The daily type 2 load
+  accDescr: Compare the extract with the current rows by customer id. In one transaction, close each changed current row, then insert a new current row with a new surrogate key for changed and new customers.
+  c{{Compare by customer id}}
+  subgraph s1 [One transaction]
+    x[Close the old row]
+    i[Insert new row, new key]:::key
+  end
+  c -->|changed| x
+  c -->|new customer| i
+  x --> i

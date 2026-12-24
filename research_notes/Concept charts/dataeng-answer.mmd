@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: A data pipeline on AWS, step by step
+  accDescr: Ask who uses the data and how fresh it must be, then do the numbers. Events go to Kinesis or Kafka, land raw in S3 by date, and Spark or Glue builds clean files and warehouse tables.
+  a[Who uses it, how fresh]:::key --> n[Do the numbers]
+  n --> k[Kinesis or Kafka]
+  k --> s[(S3 raw, by date)]
+  s --> g[Spark or Glue]
+  g --> w[Clean Parquet, warehouse tables]

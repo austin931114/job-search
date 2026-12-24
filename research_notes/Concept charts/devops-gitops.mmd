@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Push or pull: who deploys?
+  accDescr: With push, the pipeline logs in to the cluster and needs the right to change production. With pull, the pipeline only writes to Git, and a program inside the cluster applies it.
+  a{{Who changes the cluster?}}
+  a -->|push| p[Pipeline logs in]
+  a -->|pull| c[Pipeline writes to Git]
+  p --> p2[Needs production rights]
+  c --> g[Cluster program applies it]:::key

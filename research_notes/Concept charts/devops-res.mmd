@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: At the limit: slow or killed?
+  accDescr: At the CPU limit the container is slowed down but keeps running. At the memory limit it is killed and started again, so requests in progress fail.
+  a([Service reaches a limit]) --> q{{Which limit?}}
+  q -->|CPU| c[Slowed down]
+  q -->|memory| m[Killed and restarted]:::key
+  c --> c2[Slow, but keeps running]
+  m --> m2[Requests in progress fail]:::bad

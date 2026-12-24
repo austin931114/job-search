@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Role, binding, service account
+  accDescr: A role lists allowed actions, here get, list, watch and patch on deployments in one namespace. A binding gives the role to a service account, which is the identity of a Pod.
+  r[Role: get, list,<br/>watch, patch]:::key
+  r -->|binding gives it to| s[Service account]
+  s -->|is the identity of| p[A Pod]
+  d[(Deployments, one namespace)]
+  r -.->|only on| d

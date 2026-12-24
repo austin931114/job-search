@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: From raw app events to dashboards
+  accDescr: Events land raw by arrival hour. They are deduplicated on event id, bad ones go to quarantine, sessions split at 30 minute gaps, and gold tables feed a few fixed metrics.
+  a[Events land raw] --> d[Dedupe and check events]:::key
+  d -->|bad events| q[Quarantine]:::bad
+  d --> s[Split sessions, 30 min]
+  s --> g[Gold: event, session, daily]
+  g --> m[Dashboards: fixed metrics]

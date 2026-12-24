@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Should this alert wake somebody?
+  accDescr: Ask if a user noticed and if a person had to act. If both are no, make it a graph or delete it. If it can wait, make it a ticket. What still wakes somebody gets a runbook.
+  a{{User noticed, or must act?}}:::key
+  a -->|both no| g[Graph, or delete]
+  a -->|either yes| w{{Can it wait?}}
+  w -->|yes| t[Ticket]
+  w -->|no| p[Wake, with a runbook]

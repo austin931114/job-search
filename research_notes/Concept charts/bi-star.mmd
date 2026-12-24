@@ -1,0 +1,13 @@
+erDiagram
+  accTitle: A star for charging sessions
+  accDescr: The session fact table has one row per session and points to driver, station and date. Fees have several lines per session, so they sit in their own fact table.
+  dim_driver ||--o{ fact_session : has
+  dim_station ||--o{ fact_session : has
+  dim_date ||--o{ fact_session : has
+  fact_session ||--o{ fact_fee : "several lines"
+  fact_session:::key {
+    int session_id PK
+    int driver_key FK
+    int station_key FK
+    int date_key FK
+  }

@@ -1,0 +1,15 @@
+erDiagram
+  accTitle: Tables for ride sharing
+  accDescr: Requests and completed trips are separate fact tables joined by a unique request id. A trip points to one version of a vehicle, has riders through trip_rider, and has payments in their own table.
+  fact_ride_request ||--o| fact_trip : "becomes"
+  dim_vehicle ||--o{ fact_trip : "used in"
+  fact_trip ||--o{ trip_rider : has
+  fact_trip ||--o{ payment : has
+  fact_trip:::key {
+    int request_id UK
+    int vehicle_sk FK
+  }
+  trip_rider {
+    int rider_id FK
+    number fare_share
+  }

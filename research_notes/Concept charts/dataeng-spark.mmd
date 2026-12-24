@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Spark: what needs a shuffle?
+  accDescr: A filter or map works inside each partition with no data moved. A group by or most joins need equal keys together, so rows are shuffled. For a slow join, broadcast a small side, or look for skew.
+  a{{Need equal keys together?}}
+  a -->|no| n[Narrow: rows stay put]
+  a -->|yes| s[Wide: shuffle rows]:::key
+  s -->|slow join| j{{One side small?}}
+  j -->|yes| b[Broadcast it]
+  j -->|no| k[Check skew, AQE splits]

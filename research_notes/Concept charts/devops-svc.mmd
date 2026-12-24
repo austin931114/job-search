@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Pods run, but Service calls fail
+  accDescr: Start with the Service's endpoints. With none, the labels don't match or no Pod is ready. With endpoints, check targetPort, then call one Pod, the Service address and the name. If only the name fails, it is DNS.
+  a{{Does it have endpoints?}}:::key
+  a -->|no| n[Labels wrong or<br/>none ready]
+  a -->|yes| p[Check targetPort]
+  p --> d[Call one Pod directly]
+  d --> i[Call Service by address]
+  i --> m[Call Service by name]
+  m -->|only this fails| dns[It's DNS]

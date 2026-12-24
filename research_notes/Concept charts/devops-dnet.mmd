@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: The browser can't reach the container
+  accDescr: Check that the port is published, then that the app listens on 0.0.0.0, then call it inside the container. If that fails read the app's log. If it works there, look at the cloud firewall.
+  p{{Port published? docker ps}}
+  p -->|no| p2[Publish it with -p]
+  p -->|yes| l{{Listens on 127.0.0.1?}}:::key
+  l -->|yes| l2[Change to 0.0.0.0]
+  l -->|no| i{{Works inside the container?}}
+  i -->|no| log[Read the app's log]
+  i -->|yes| f[Check the cloud firewall]

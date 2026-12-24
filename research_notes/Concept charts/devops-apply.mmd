@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: An apply stops halfway: what now?
+  accDescr: The finished resources exist and are recorded, and nothing is undone. Fix the permission through a reviewed change, run a new plan that should show only the rest, apply it and plan once more.
+  a([Apply stops: access error]) --> s[8 done, recorded, kept]:::key
+  s --> f[Fix the permission, reviewed]
+  f --> p[New plan: only the rest]
+  p --> ap[Apply]
+  ap --> c[Plan again: nothing left]:::good

@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Sessions fell 15%: how to find why
+  accDescr: Clarify the metric and what it is compared with, then rule out a data problem. Split sessions into active drivers times sessions per driver, find the slice that moved, test causes and recommend.
+  c[Clarify: compared with what?] --> d{{Data problem?}}:::key
+  d -->|yes| f[Fix the data first]
+  d -->|no| s[Drivers x sessions each]
+  s --> p[Find the slice that moved]
+  p --> t[Test causes, cheapest first]
+  t --> r[Recommend what to do]

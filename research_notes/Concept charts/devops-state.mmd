@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Error acquiring the state lock
+  accDescr: Access denied means the role cannot write the lock file. With Lock Info, find the run that holds it: wait if it is still working, and if it was canceled, read its log, tell the team, unlock with the ID and run a plan.
+  a{{What does the message say?}}
+  a -->|access denied| p[Fix the permission]
+  a -->|Lock Info| r{{Run still working?}}:::key
+  r -->|yes| w[Wait]
+  r -->|canceled| l[Read log, tell team]
+  l --> u[Unlock with the ID]
+  u --> n[Plan: what is undone?]

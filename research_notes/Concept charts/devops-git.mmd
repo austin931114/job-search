@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Revert or reset?
+  accDescr: If others already have the commit, use git revert, which adds a new commit that undoes it, with -m 1 for a merge commit. Keep git reset for commits that nobody else has yet.
+  a{{Do others have the commit?}}:::key
+  a -->|yes| r[git revert: new commit]
+  a -->|no| s[git reset: branch back]
+  r -->|merge commit| m[Add -m 1]

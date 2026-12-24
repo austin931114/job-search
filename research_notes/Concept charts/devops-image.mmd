@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Why a code change can reinstall everything
+  accDescr: Docker reuses steps up to the first one that changed and runs everything below it. Copy all the code before the install and every change reinstalls. Copy only the package list first and the install is reused.
+  a([You change the code]) --> q{{Copied before the install?}}
+  q -->|all files| b[Install runs again]
+  q -->|package list only| c[Install comes from cache]:::key
+  c --> d[Copy the code, continue]

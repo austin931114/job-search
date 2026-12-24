@@ -1,0 +1,6 @@
+flowchart TD
+  accTitle: Where Terraform stops and Ansible starts
+  accDescr: Terraform makes the machine and keeps a record of what it made. Ansible sets up what is inside, with no such record: it looks at the server and changes only what is different.
+  t[Terraform makes the machine]:::key --> a[Ansible sets it up]
+  t -.->|keeps| r[(Record of what it made)]
+  a -->|looks at the server| s[Changes only what differs]

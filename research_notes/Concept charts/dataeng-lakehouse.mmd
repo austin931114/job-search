@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Warehouse or lakehouse?
+  accDescr: Mostly SQL work with less to run points to a warehouse with managed tables. Lots of raw data, machine learning or several engines point to a lakehouse: open files plus a table format.
+  a{{What is the work?}}
+  a -->|mostly SQL| w[Warehouse: managed tables]
+  a -->|raw data, ML| f[(Open files, own storage)]
+  w --> w2[Less to run]
+  f --> t[Add a table format]:::key
+  t --> l[Lakehouse: transactions, schema checks]
