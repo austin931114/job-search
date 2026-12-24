@@ -553,9 +553,9 @@
         s += rect(x, 8, 180, 260, 'zone solid', 12);
         s += txt(x + 90, 36, '#' + p[0], 'tc') + txt(x + 90, 56, p[1], 'tc');
         p[4].forEach(function (row, ri) {
-          var n = row[0] + row[1], w = 34, gap = 6, total = n * w + (n - 1) * gap, x0 = x + 90 - total / 2, y = 76 + ri * 48;
+          var n = row[0] + row[1], two = p[4].length > 1, w = two ? 32 : 34, gap = two ? 5 : 6, total = n * w + (n - 1) * gap, x0 = x + (two ? 97 : 90) - total / 2, y = 76 + ri * 48;
           for (var k = 0; k < n; k++) s += rect(x0 + k * (w + gap), y, w, 34, 'box ' + (k < row[0] ? 'blue' : 'green'), 6);
-          if (p[4].length > 1) s += txt(x + 12, y + 22, ri ? 'B' : 'A');
+          if (two) s += txt(x + 8, y + 22, ri ? 'B' : 'A');
         });
         s += txt(x + 90, 190, '~' + p[2], 'tc') + txt(x + 90, 208, '~' + p[3], 'tc');
         s += txt(x + 90, 236, 'Share of installed capacity', 'tc') + txt(x + 90, 254, '*usable for load: ' + p[5], 'tc');
