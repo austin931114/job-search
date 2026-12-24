@@ -247,10 +247,10 @@
       more: [
         "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. The FTC adds high pay for little work, an offer you never applied for, and any job reshipping packages. [[ftc_scam ftc_text ftc_jobs kforce_fraud]]",
         "**Why clients check faces now.** The FBI has warned that North Korean IT workers use stolen identities, face-swapping in video interviews and paid stand-ins to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk ic3_nk26]]",
-        "**A copy of your green card, passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" Federal law bars running Form I-9 or E-Verify before an offer is accepted, and you choose the documents. [[eeoc_cit]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
+        "**A copy of your passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" Federal law bars running Form I-9 or E-Verify before an offer is accepted, and you choose the documents. [[eeoc_cit]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
       ],
       breaks: [
-        "Sending a photo of your green card, passport or driver's license by email.",
+        "Sending a photo of your passport or driver's license by email.",
         "Giving your full date of birth on a first call.",
         "Following a link to an \"application portal\" on an unknown domain."
       ],

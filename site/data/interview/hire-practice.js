@@ -71,7 +71,7 @@
       a: "Like a structured interview: answer the exact question, in full sentences, with one example and its result. The tool scores what you say, so don't skip the result or the numbers." },
     { level: "medium", imp: "more", q: "The background check report shows wrong employment dates. What are your rights?",
       a: "Under the federal Fair Credit Reporting Act, before rejecting you because of the report, the employer must give you a copy and a summary of your rights. Answer that notice at once, with documents: an offer letter, a pay stub or a tax form. If it still rejects you, you may get a free copy of the report from the screening company within 60 days and dispute the wrong dates with it." },
-    { level: "medium", imp: "less", q: "The recruiter asks for a scan of your green card or passport before the first interview. What do you say?",
+    { level: "medium", imp: "less", q: "The recruiter asks for a scan of your passport or another ID before the first interview. What do you say?",
       a: "\"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" A request for ID images before an offer is also a scam warning sign." },
     { level: "medium", imp: "less", q: "A startup offers 10,000 options at a $2 strike, four years with a one-year cliff. How do you value them?",
       a: "At zero in the base case. They can't be sold easily, sit behind investors' preferences, and shrink with each funding round. Ask what percentage of the company they are, the latest 409A value, and how long you have to buy them after you leave." },

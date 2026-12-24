@@ -228,7 +228,7 @@ What to share, step by step (built from the sources above):
 ## 7. Immigration documents before an offer (DOJ IER and Form I-9 timing)
 
 ### Takeaway
-Before an offer, an agency may ask only two questions about immigration: whether you are authorized to work in the US and whether you will need sponsorship now or in the future. It should not ask for a green card copy or any other specific document, and it may not limit a job to citizens or to green card holders unless a law, regulation, executive order or government contract requires it. Form I-9 and E-Verify cannot start until you accept an offer, and then you choose which acceptable documents to show. Staffing agencies are covered both as employers and as recruiters or referrers for a fee.
+Before an offer, an agency may ask only two questions about immigration: whether you are authorized to work in the US and whether you will need sponsorship now or in the future. It should not ask for a copy of any specific document, and it may not limit a job to citizens or to green card holders unless a law, regulation, executive order or government contract requires it. Form I-9 and E-Verify cannot start until you accept an offer, and then you choose which acceptable documents to show. Staffing agencies are covered both as employers and as recruiters or referrers for a fee.
 
 ### Cited Findings
 - [More important | Strong] IER has identified two pre-employment questions as appropriate: "Are you legally authorized to work in the United States?" and "Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?" IER cautions against other screening questions, for example asking whether a candidate has permanent authorization, because they can confuse or deter protected people and can lead to discrimination. Source: [IER technical assistance letter](https://www.justice.gov/media/1248166/dl), DOJ Civil Rights Division, IER, 2022-09-09, opened 2026-12-23.
@@ -242,7 +242,7 @@ Before an offer, an agency may ask only two questions about immigration: whether
 - [Less important | Weak] IER has settled cases with staffing firms over citizenship-based document demands, for example Masterson Staffing (Minnesota; required specific documents from newly hired non-citizens), Infinity Employment Solutions (Texas; rejected a permanent resident's valid driver's license and unrestricted Social Security card), Onin Staffing (Texas), and Adecco (asked non-citizens for unnecessary documents during E-Verify). Source: DOJ press releases such as [Justice Department secures agreement with Minnesota staffing agency](https://www.justice.gov/opa/pr/justice-department-secures-agreement-minnesota-staffing-agency-resolve-immigration-related), DOJ Office of Public Affairs, dates not checked, search results only.
 
 ### Inferences
-- If an agency asks for a copy of a green card, passport or other ID before any offer, a calm answer is: "I am authorized to work in the US[, and I won't need sponsorship: only if true]. I will complete Form I-9 with my choice of documents after I accept an offer." That matches IER and USCIS guidance.
+- If an agency asks for a copy of your ID before any offer, a calm answer is: "I am authorized to work in the US[, and I won't need sponsorship: only if true]. I will complete Form I-9 with my choice of documents after I accept an offer." That matches IER and USCIS guidance.
 - Exceptions are real but narrow: a job that legally requires US citizenship (for example some federal or cleared work) can say so.
 - A request to send an image of an ID by email or text before an offer is both a legal and a scam warning sign (see section 6).
 
@@ -300,10 +300,10 @@ Experis
 Federal-focused firms
 - [Less important | Weak] Everforth ECS (formerly ECS, the federal segment of ASGN, now Everforth) is based in Fairfax, VA (2750 Prosperity Avenue per a third-party listing) and serves defense, intelligence and civilian agencies; it is a federal contractor that hires its own staff rather than a staffing agency. Sources: [About](https://everforthecs.com/about/), Everforth ECS, search result only; Business Wire release dated 2026-04-28, search result only.
 - [Less important | Medium] Kelly Government Solutions places science, engineering, technology, health and mission services workers for civil, energy, defense, federal health and preparedness clients. Source: [Kelly Government Solutions](https://government.kellyservices.us), Kelly Services, no date, opened 2026-12-23 (helper).
-- [Can skip | Weak] Cleared Northern Virginia postings appear on ClearanceJobs for Insight Global (Fort Belvoir, Reston), TEKsystems through Allegis Group, and Everforth. Source: [ClearanceJobs listings](https://www.clearancejobs.com/jobs/teksystems-co-allegis-group-13/virginia), ClearanceJobs, no date, search results only.
+- [Less important | Weak] Cleared Northern Virginia postings appear on ClearanceJobs for Insight Global (Fort Belvoir, Reston), TEKsystems through Allegis Group, and Everforth. Source: [ClearanceJobs listings](https://www.clearancejobs.com/jobs/teksystems-co-allegis-group-13/virginia), ClearanceJobs, no date, search results only.
 
 ### Inferences
-- For anyone without a clearance, the mainstream firms (Insight Global, TEKsystems, Robert Half, Apex, Randstad Digital, Kforce, Akkodis, Motion Recruitment, Experis) are the main route to commercial contract AI and data roles in Reston, Herndon and Tysons; federal-focused firms often need US citizenship for cleared work.
+- The mainstream firms (Insight Global, TEKsystems, Robert Half, Apex, Randstad Digital, Kforce, Akkodis, Motion Recruitment, Experis) are the main route to commercial contract AI and data roles in Reston, Herndon and Tysons; federal-focused firms do more cleared work.
 - Because most firms do not publish contractor benefits, ask each recruiter: when medical starts, what it costs per paycheck, whether there is a 401(k) match, whether holidays and sick time are paid, and whether pay is weekly.
 - Use each firm's official email domains (section 6) to check any recruiter who contacts you.
 

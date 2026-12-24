@@ -107,7 +107,7 @@ None of this has had a test scan, because career-ops is not installed on this co
 | Volkswagen Group of America and VW Credit (Reston, Herndon) | The VW Group SuccessFactors portal the scanner already reads for Electrify America and CARIAD | `successfactors` | Unverified | 8 Reston jobs and 1 Herndon job on 2026-12-18 |
 | Southland Industries (Dulles) | Workday `southland.wd504`, site `External`: 34 Virginia jobs | `workday` | Unverified | Mechanical and electrical contractor on data center projects |
 | HITT Contracting (Falls Church) | Workday `hitt.wd503`, site `HITT`: 121 Virginia jobs | `workday` | Unverified | Falls Church is next to Tysons; its data center managers are posted elsewhere now |
-| Johnson Controls | Workday `jci.wd5`, site `JCI`: 4 Ashburn jobs | `workday` | Unverified | 0 to 2 fits at a time. Leave out its Federal Systems jobs |
+| Johnson Controls | Workday `jci.wd5`, site `JCI`: 4 Ashburn jobs | `workday` | Unverified | 0 to 2 fits at a time |
 | MWAA (Dulles, Reagan) | Workday `mwaa.wd1`, site `MWAA`: 26 jobs | `workday` | Unverified | The plain page returns an error; the JSON endpoint works |
 | George Mason University | PageUp RSS, instance 1128: about 125 jobs | `pageup` | Unverified | 5 to 10 fits at a time |
 | Northern Virginia Community College | VCCS PeopleAdmin Atom feed (`jobs.vccs.edu/postings/search.atom`): 72 NOVA jobs | None | Unverified | 3 to 6 fits at a time; watch by hand |
@@ -184,7 +184,7 @@ So Leidos holds about 2 fits among some 400 local jobs, and you already have bot
 
 Not reached: ManTech, Parsons, Northrop Grumman, RTX, Boeing, BAE, L3Harris, Lockheed Martin, KBR, ICF, Guidehouse, Maximus, Accenture Federal, Deloitte, CGI, DXC, Unisys, Iron Bow, Carahsoft.
 
-**Takeaway.** The few fits at the big contractors can only be found by reading each posting. The commercial employers in section 10 gave far more fits for the effort.
+**Takeaway.** The employers in section 10 gave more fits for the effort.
 
 ## 10. New openings that fit
 

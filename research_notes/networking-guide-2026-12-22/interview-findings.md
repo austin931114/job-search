@@ -11,7 +11,7 @@ Evidence for `research/25-support-interviews-networking-2026-12-22.md`. All page
 
 Confidence: high. Three votes on three of the reports, the others read once.
 
-- An AWS interviewer with about 250 interviews (December 2020, jobs with customer contact) goes on with every candidate until they say that they do not know ([article][who]).
+- An AWS interviewer (public advice, 2020, jobs with customer contact) goes on with every candidate until they say that they do not know.
 - A candidate for a Deployment job, and a person in the same thread who had just passed a loop (June 2021), describe it for networking ([thread][blind]).
 - A candidate with an offer (June 2024, Taiwan) describes it for the phone interview ([report][c24]). In the newest report about a support engineer (March 2025, Taiwan, hired), the follow-up questions went only into details of their own stories ([report][c25]).
 - A technical account manager who passed in February 2025 met it in the deep technical interview: each good answer brought a harder question ([report][tam2]).
@@ -34,16 +34,16 @@ Confidence: medium. The counts are a tally made for this research. Nobody voted 
 
 Confidence: high. Three votes on two of the sources.
 
-- A person who later worked in AWS Support (applied in October 2021, Taiwan) writes that most questions were about troubleshooting ([report][leo]).
+- A person who later worked in AWS Support (interviews in 2021, outside the US) writes that most questions were about troubleshooting (a personal blog, 2024).
 - An Amazon-labelled comment (June 2021) says that such scenarios are common in every interview for cloud support engineers ([thread][dms]).
-- An AWS support insider (2023) wants real cases for each protocol and tool ([page][ins]).
+- An AWS support insider (a personal blog, 2023) wants real cases for each protocol and tool.
 - In the newest report (March 2025), most questions in the phone interview were about basics, and several were cases ([report][c25]).
 
 ## 4. The phone interview: one call of 45 to 60 minutes with an engineer
 
 Confidence: medium. Three votes on the interviewer, the others read once.
 
-- The interviewer: one or two calls with somebody close to the team. Either one or two very long scenarios, or many smaller questions ([article][who]).
+- The interviewer: one or two calls with somebody close to the team. Either one or two very long scenarios, or many smaller questions (public advice, 2020).
 - March 2025: one hour, mostly basic questions, and several scenarios ([report][c25]). June 2024: only networking basics ([report][c24]). March 2022: about one hour ([thread][ana]).
 - A technical account manager (February 2025, passed): one hour with one person, about 15 technical questions in 40 to 45 minutes, and one question about an earlier project ([report][tam1]).
 - Amazon: usually one or two phone interviews ([FAQ][faq]). If there is a special exercise, the recruiter says so in advance ([page][phone]).
@@ -68,15 +68,15 @@ Confidence: high for the job, not for what they ask. Three votes.
 - Eight of the 24 postings for cloud support engineers and associates name no single network topic. One of them is for Developer and Mobile Services in Seoul.
 - A candidate who was hired in 2025 says that the questions differ by team ([report][c25]).
 - The Networking area adds VLAN, IPsec, SSL, BGP and packet captures. Deployment adds no line about networks. Developer and Mobile Services adds HTTP in detail.
-- The insider agrees: networking teams go deeper, and other teams need the basics ([page][ins]).
+- The insider agrees: networking teams go deeper, and other teams need the basics (the insider's blog, 2023).
 
 ## 7. Deployment adds Linux, containers, pipelines and infrastructure as code
 
 Confidence: medium. Three votes on the posting and two reports.
 
 - The posting asks for two or more of: DevOps or deployment, container orchestration, configuration management. Kubernetes by name and scripting are only preferred ([posting][dep]).
-- The insider worked about six years in the team for containers and deployment. The page names Linux, container networks, performance, Kubernetes, Docker, deployment strategies, version control and infrastructure as code ([page][ins]).
-- One candidate reached the last technical interview for Deployment, found it too hard, changed to Developer and Mobile Services and passed ([report][leo]).
+- The insider worked in the team for containers and deployment. Their page names Linux, container networks, performance, Kubernetes, Docker, deployment strategies, version control and infrastructure as code (the insider's blog, 2023).
+- One candidate reached the last technical interview for Deployment, found it too hard, changed to Developer and Mobile Services and passed (a personal blog, 2024).
 
 ## 8. Developer and Mobile Services adds HTTP, REST, API calls and a language
 
@@ -108,15 +108,15 @@ Confidence: low.
 
 Confidence: medium. Three votes on the interviewer and one candidate, the others read once.
 
-- Few candidates ask what the interviewer wants to hear ([article][who]). Amazon's loop page says that asking is fine ([page][loop]).
-- A wrong answer is worse than "I do not know", and looking it up during the call is worse still ([article][who]). A person who passed gives the credit to honesty ([thread][blind]). The technical account manager says: admit it, then explain how you would find the answer ([report][tam1]).
-- Know why you check A and not B, what the result means, and what comes next. Typical mistakes: `ping` to test a web port, and blaming the app when DNS is set up wrongly ([insider][ins]).
+- Few candidates ask what the interviewer wants to hear (the AWS interviewer's advice, 2020). Amazon's loop page says that asking is fine ([page][loop]).
+- A wrong answer is worse than "I do not know", and looking it up during the call is worse still (the same advice). A person who passed gives the credit to honesty ([thread][blind]). The technical account manager says: admit it, then explain how you would find the answer ([report][tam1]).
+- Know why you check A and not B, what the result means, and what comes next. Typical mistakes: `ping` to test a web port, and blaming the app when DNS is set up wrongly (the insider's blog, 2023).
 
 ## 12. People fail because of a pattern, not because of one bad answer
 
 Confidence: medium. Partly three votes.
 
-- The interviewer: a phone interview is rarely lost on one or two bad answers. Common problems are answers that are too long, too vague or beside the question, and stories without a result ([article][who]).
+- The interviewer: a phone interview is rarely lost on one or two bad answers. Common problems are answers that are too long, too vague or beside the question, and stories without a result (public advice, 2020).
 - Amazon gives no feedback. So the reasons that candidates name are their own guesses.
 
 ## 13. Similar jobs test the same base
@@ -138,16 +138,16 @@ Confidence: medium. Read once.
 - 12 to 16 different stories (hired in 2025, [report][c25]). 26 stories, 16 of them used, and practice with a coach (network engineer, 2022, [thread][nde]).
 - The reading list from the recruiter (offers in 2022 and 2024, [thread][rk], [report][c24]).
 - After a failed try: more work on the areas where they asked the most follow-up questions ([thread][blind]).
-- One small web service, built from end to end ([insider][ins]). Stories of two to three minutes, with numbers ([Amazon][guide]).
+- One small web service, built from end to end (the insider's blog, 2023). Stories of two to three minutes, with numbers ([Amazon][guide]).
 - Three people (2022 and 2023) say that there are no coding puzzles. The three small coding tasks were all in reports about beginners' jobs in India.
 
 ## 15. The daily work
 
 Confidence: low. Two people, read once.
 
-- Shifts include weekends, and other countries take over at night ([2023, in Chinese][five], [2024][leo]).
-- The customer chooses the severity. Many choose the fastest answer because of a deadline and not because of an outage ([2023][five]).
-- What one of them stresses: staying calm in an outage, explaining problems to different people, and a lot of writing ([2023][five]).
+- Shifts include weekends, and other countries take over at night (two personal blogs, 2023 and 2024).
+- The customer chooses the severity. Many choose the fastest answer because of a deadline and not because of an outage (the blog of 2023).
+- What one of them stresses: staying calm in an outage, explaining problems to different people, and a lot of writing (the blog of 2023).
 
 ## Limits
 
@@ -157,15 +157,13 @@ Confidence: low. Two people, read once.
 - These sites refused automated readers, and nobody worked around it: Glassdoor, Medium, Indeed, Quora, LeetCode, 1point3acres, AmbitionBox, IGotAnOffer, Taro, Reddit.
 - The search limit ran out near the end. So Cloudflare, Datadog, DigitalOcean, Fastly, Akamai, Oracle, MongoDB and HashiCorp have no report here that could be read.
 
-[who]: https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews
-[ins]: https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/
+*The addresses of four pages in this note were removed on 2026-12-23: the AWS interviewer's advice of 2020, two posts of an AWS support engineer in Chinese (2023), and the blog of a former AWS support engineer outside the US (2024). Each address holds a person's name or handle, and this public repository names no staff below the CEO and the founders.*
+
 [c24]: https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac
 [c25]: https://interview.tw/c/QOLX
-[leo]: https://leozzmc.github.io/en/posts/c0ef3a5f.html
 [cmd]: https://www.teamblind.com/post/aws-technical-interview-vi7sozbp
 [tam1]: https://newsletter.bigtechcareers.com/p/the-aws-technical-phone-interview-tam-role
 [tam2]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
-[five]: https://easoncao.com/five-years-at-amazon-as-cloud-support-engineer-in-aws/
 [blind]: https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr
 [dms]: https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-DMS-6c3xYNwd
 [cand]: https://www.teamblind.com/post/cloud-support-associateengineer-aws-recruiter-interview-eucgsmyo
