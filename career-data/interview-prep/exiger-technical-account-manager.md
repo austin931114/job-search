@@ -120,6 +120,8 @@ In order of importance:
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the job title; technical account health at QBRs, and a first-90-days plan.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the phone screen tests industry knowledge; it has a sentence for Exiger and explains third-party risk.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the phone screen asks for salary expectations.
+- More important: [Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP](../../site/subject.html?id=sec-frameworks) `sec-frameworks`: its FedRAMP section says what FedRAMP means for a government client's data; the phone screen tests industry knowledge.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake), [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring` (ML monitoring), [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding` (QBRs); no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the authorization questions on the form.
@@ -127,8 +129,7 @@ In order of importance:
 
 Missing from the site:
 - Suppliers below the first tier and forced labor screening. Clients' data and questions use these words. Now on the site: third-party risk basics and software supply chain lists (SBOM) in [Security and identity](../../site/subject.html?id=ind-sec).
-- What government cloud rules such as FedRAMP mean for data access. Now on the site: what FedRAMP is, and that a certification covers one product, in [Security and identity](../../site/subject.html?id=ind-sec).
-- Change orders and credential rotations as a client process (the site's `changes` subject is about construction change orders).
+- Credential rotations as a client process.
 
 ## Gaps and how to answer them (Less important)
 

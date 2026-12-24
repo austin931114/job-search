@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: NICE publishes no hiring steps; 10 Glassdoor reports for NICE presales, sales engineer, solution architect and older engineering roles (read as search summaries, only 2 dated 2025 or 2026) and one Indeed summary; none for this exact title; no Mandarin post found.
 **Process in one line:** no published steps; NICE presales and sales engineer reports describe 3 to 5 interviews: a recruiter screen, a hiring manager call, peer and technical calls, then a demo or presentation of 30 to 60 minutes; about two weeks for NICE Actimize on Indeed (candidate reports only; none for this title).
-**Study first:** [The mock demo](../../site/subject.html?id=demo), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot)
+**Study first:** [The mock demo](../../site/subject.html?id=demo), [Recordkeeping rules for messages at financial firms](../../site/subject.html?id=fin-records), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
 **Biggest risk:** the posting asks for 5+ years of presales, deal wins and DCGA knowledge that you do not have, and the Actimize unit this job sits in is up for sale.
 
 ## The 15-minute version (More important)

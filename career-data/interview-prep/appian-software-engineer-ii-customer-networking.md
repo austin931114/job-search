@@ -141,6 +141,7 @@ In order of importance:
 - More important: [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`: routes, iptables and nftables on the server itself; a Technical Support loop (March 2023) was asked terminal commands for opening ports ([36]).
 - More important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`: packet captures are named; tcpdump and the other tools for one-sided debugging.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: basic Kubernetes is required; node drains matter for pods that hold tunnels.
+- More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: Stratus is built on Crossplane and Kubernetes; it explains how a controller reconciles, and how Crossplane XRDs and compositions turn a request into cloud resources.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: changing a live system with staged rollouts and a way back is required.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the networking will go past what you know, and the posting wants learners.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Appian" is a reported question, and the recruiter call covers your motivation ([27]).
@@ -167,7 +168,6 @@ In order of importance:
 Missing from the site:
 - Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels ([5]); the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.
 - Using Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs to keep customers with overlapping addresses apart. `linux-net` covers listening ports and firewall rules. Narrowed on 2026-12-23 (review): the site explains a network namespace only for containers, in a glossary term and in a support question on Docker's bridge and host network modes; no page covers ip rule, SNAT, DNAT or masquerade rules, or VRFs.
-- Writing or running a Kubernetes controller, and Crossplane compositions and XRDs with their reconcile loops: the base of Stratus. The `k8s` page defines an operator (a controller loop for a resource type you add) and has a follow-up on how an operator differs from a controller, but nothing shows how to write one, and no page mentions Crossplane.
 
 ## Gaps and how to answer them (Less important)
 

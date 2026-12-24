@@ -311,7 +311,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     2
    ],
-   "e": "Carta treats the HRIS as the source of truth but holds terminations as pending until a company admin reviews them, because a termination changes equity. Check the pending terminations before you suspect the sync itself.",
+   "e": "Carta treats the HRIS as the source of truth but holds terminations as pending until a company admin reviews them. Check the pending terminations before you suspect the sync itself.",
    "w": [
     "Carta does receive terminations; it holds them for review.",
     "Carta and Lattice each read from the HRIS; they do not feed each other.",
@@ -843,9 +843,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     3
    ],
-   "e": "A validation rule checks every save, including saves from the mobile app, imports and the API, and it can test the stage. Path only guides, a page layout requirement does not cover imports or the API and cannot depend on the stage, and a report finds the gap after the fact. Show the same fields on Path too, so reps see them before the error.",
+   "e": "A validation rule checks every save, including saves from the mobile app, imports and the API, and it can test the stage. Path only guides, a page layout requirement does not cover saves through the API, such as Data Loader imports, and cannot depend on the stage, and a report finds the gap after the fact. Show the same fields on Path too, so reps see them before the error.",
    "w": [
-    "A page layout requirement does not cover imports or the API, and it cannot depend on the stage.",
+    "A page layout requirement does not cover saves through the API, such as Data Loader imports, and it cannot depend on the stage.",
     "Path shows key fields and tips but does not block a save.",
     "A weekly report finds the gaps after the fact; it does not stop them.",
     ""
@@ -1227,7 +1227,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     3
    ],
-   "e": "A schedule-triggered flow runs at a time and frequency you set, so each night it can find contracts ending in 120 days with no renewal and create one. A record-triggered flow would need a scheduled path set 120 days before the end date, and it misses contracts last saved before the flow existed. A screen flow depends on someone remembering to run it.",
+   "e": "A schedule-triggered flow runs at a time and frequency you set, so each night it can find contracts ending within 120 days with no renewal and create one. A record-triggered flow would need a scheduled path set 120 days before the end date, and it misses contracts last saved before the flow existed. A screen flow depends on someone remembering to run it.",
    "w": [
     "Without a scheduled path it runs only when the contract is saved or deleted, not as time passes.",
     "It needs a person to run it, which is the step that gets forgotten.",
@@ -2015,7 +2015,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "After a test load, the row counts per client match the legacy system for every client. What does that prove?",
    "o": [
     "That no rows were lost or duplicated, so the load can be signed off.",
-    "Little on its own: a missing row and a duplicated row cancel out in a count.",
+    "Little on its own: a missing row and a doubled row cancel out.",
     "That the amounts are right too, because each row carries its own amount.",
     "That the field map is complete, because every source row found a target."
    ],
@@ -2082,7 +2082,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Your matcher links pairs automatically at a score of 11 or more and sends 6 to 10 to a person. To shorten the review list, a teammate proposes linking automatically at 8 or more. Which error becomes more common?",
    "o": [
-    "False positives: more pairs of different people are linked, and one patient's data lands in another's record.",
+    "False positives: more pairs of different people are linked, which mixes their records.",
     "False negatives: more records of the same person stay apart as duplicates in the new system.",
     "Neither, because the scores of the pairs stay the same and only the person who checks them changes.",
     "Blocking errors: fewer candidate pairs are found, so some true matches are never compared at all."
@@ -2117,7 +2117,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A mainframe claims file was sent by FTP in text mode, which converted EBCDIC to ASCII. Claim numbers and names read correctly, but every paid amount fails to decode. What happened?",
    "o": [
     "The file uses code page 1047, not 037, so the numbers map to the wrong characters.",
-    "The amounts are packed decimal: their bytes hold digits, and the text conversion changed them.",
+    "The amounts are packed decimal, and the text conversion changed their bytes.",
     "The copybook's V puts an implied decimal point in each amount, so all are off by 100.",
     "The file has variable-length records, so every amount starts 4 bytes later than expected."
    ],
@@ -2260,7 +2260,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "A build check that compares the tracking calls in the code with the plan",
     "A DebugView session on the newest build of the app",
-    "A check of live events against the plan, such as Protocols violations or Observe",
+    "A check of live events against the tracking plan",
     "A monthly review of the sign-up dashboard with product"
    ],
    "a": [
@@ -2402,10 +2402,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Marketing reports $3.1 million of influenced pipeline, the SDR team $2.4 million and partners $0.9 million. The CRM holds $4.0 million of open pipeline in all. What should you do?",
    "o": [
-    "Call it an error: the teams overstated $2.4 million of pipeline",
+    "Call it an error: together the teams overstated the pipeline by $2.4 million",
     "Scale each team down by 4.0 / 6.4 so the three match the CRM total",
     "Report $6.4 million, since the CRM must be missing deals",
-    "Explain the overlap, and add a sourced view that adds up to $4.0 million"
+    "Explain the overlap, and add a sourced view that totals $4.0 million"
    ],
    "a": [
     3
@@ -2472,7 +2472,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Retargeting ads show a return on ad spend of 8 in the ad platform. A geographic test turns them off in half of the areas for 4 weeks. The areas with ads sell $30,000 more than the areas without them predict, and the ads cost $60,000. What is the incremental return?",
    "o": [
-    "0.5: most sales the platform credits would have happened anyway",
+    "0.5: most of the credited sales would have come anyway",
     "8: the platform already counts only the sales its ads caused",
     "2.0: the cost divided by the extra sales",
     "4: the platform's 8 halved, since half the areas had no ads"

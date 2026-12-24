@@ -118,11 +118,12 @@ In order of importance:
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`; no reports either way.
 - Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: for "why Freestar": who keeps how much of an ad dollar, the Google case and the Stagwell deal.
 - Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the Culture Index Survey that the application asked about.
+- Less important: [Employer market: Freestar](../../site/subject.html?id=market-freestar) `market-freestar`: how the revenue share and the month-end money flow work, from partner estimates to the publisher payout; the posting names month-end reconciliation.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
 - Now on the site: the ad revenue chain (header bidding, Prebid, Google Ad Manager and AdX, SSPs and DSPs, key-values and line items) in [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) and [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad).
-- Revenue share, payout and invoice reconciliation at month end with partners (`reconcile` is general).
+- A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout (`reconcile` teaches the method on other data).
 - Now on the site: Google Dataflow in [Google Cloud for an AWS person](../../site/subject.html?id=gcp).
 
 ## Gaps and how to answer them (Less important)

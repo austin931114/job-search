@@ -125,6 +125,7 @@ In order of importance:
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: timelines, milestones and several implementations at once are named.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements gathering, use cases and success criteria are named.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations and data mapping are named, and the product keeps a web store in step with the ERP.
+- More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: integrations and data mapping are named: the distributor web store and its ERP (contract prices, stock, web orders, ship-tos, punchout and PIM), and invoice payments with dunning.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: data imports are named; it shows a bulk load with a backup and a dry run.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: proving that a test import arrived complete and its totals match.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: integration concepts and APIs are required.
@@ -133,6 +134,7 @@ In order of importance:
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: being the voice of the customer and handling change requests are named.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: turning technical detail into clear guidance for non-technical people is named.
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements gathering is named; it shows a requirement that can be tested, and its Jira part covers one of the preferred tools.
+- More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: Asana, Jira and Monday.com are the project tools the posting names; how the same work is set up in each.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce, HubSpot, NetSuite, Asana, Jira and Monday.com are named, and they are gaps ([18]).
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI literacy is a listed competency: check AI-generated steps before advising a customer.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: background is a reported question ([17]).
@@ -157,10 +159,7 @@ In order of importance:
 Changed on 2026-12-23 (review): `leader` moved to Less important, because the posting does not name it and the only executive call reported was in a President-level loop; `hire-follow` was added; the reasons for `pm-implement`, `onboarding`, `why` and `hire-manager` were corrected to match the reports and the posting.
 
 Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js and the subject id list, and of the guide texts behind the subjects):
-- Distributor ecommerce tied to an ERP: a B2B web store that shows each buyer its own contract prices and live stock from the ERP, sends web orders into the ERP, and offers punchout and PIM product data. No match for punchout, PIM or B2B store, and the 3 hits for distributor are about other things; `products` covers ERP order-to-cash in SAP and NetSuite records, not the web store side.
-- Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with: no match for any of them.
-- Online invoice payment portals: paying open invoices online, partial payments, automated dunning emails for past-due invoices, and posting payments back to the ERP. No match for dunning or an invoice portal.
-- Asana and Monday.com, two of the three project tools the posting names: no match (`worktools` covers Jira).
+- Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens.
 
 ## Gaps and how to answer them (Less important)
 

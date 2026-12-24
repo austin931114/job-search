@@ -27,7 +27,6 @@ You are finding OPEN job postings at a list of employers for one job seeker. You
 
 ## Hard limits: a posting that breaks one goes in NEAR MISSES with the reason, not in FITS
 - Location: on-site or hybrid must be within about 25 miles of Aldie: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket. Borderline (keep but flag "borderline commute"): Fairfax, Tysons, McLean, Vienna. EXCLUDED: Arlington, Alexandria, Washington DC, Maryland, and everywhere else. Fully remote in the US is fine.
-- No US citizenship requirement, no clearance, no clearance eligibility, no public trust.
 - No role needing 3+ years of something the candidate lacks: cloud architecture, formal program management, critical facilities engineering.
 - No senior, staff, principal, or director roles; no base pay mostly above $150,000.
 - No hands-on technician, field service, electrical, mechanical, or cabling work.
@@ -48,7 +47,7 @@ Microsoft Site Procurement Manager 200066498 (Dulles); Aligned Associate Procure
 - Search terms to try per employer: analyst, planner, planning, procurement, sourcing, supply chain, capacity, program manager, data engineer, data analyst, business intelligence, analytics, automation, support engineer, technical account manager, customer success, solutions engineer, AI engineer. Filter to Virginia locations near Aldie or remote US.
 
 ## What to record for each posting you confirm
-Employer | Title | Job ID | Location exactly as posted | Workplace type (on-site / hybrid / remote / not stated) | Commute status (OK / borderline / excluded / remote) | Base pay exactly as posted, or "not posted" | Years required exactly as posted | Citizenship / clearance / public trust wording, quoted, or "none found" | Travel % or "not stated" | Top 3 requirements | Weakest requirement for this candidate | Role type rank (1-4) | Date posted if shown | Employer posting URL | Status: CONFIRMED OPEN / UNCONFIRMED (why)
+Employer | Title | Job ID | Location exactly as posted | Workplace type (on-site / hybrid / remote / not stated) | Commute status (OK / borderline / excluded / remote) | Base pay exactly as posted, or "not posted" | Years required exactly as posted | Other conditions, quoted | Travel % or "not stated" | Top 3 requirements | Weakest requirement for this candidate | Role type rank (1-4) | Date posted if shown | Employer posting URL | Status: CONFIRMED OPEN / UNCONFIRMED (why)
 
 ## Output
 1. Write your full results to the output file named in your task, in Markdown: a FITS table, a NEAR MISSES table (with the hard limit each breaks), an UNCONFIRMED list, and an "ATS boards found" list (employer -> careers board URL, e.g. the exact Workday URL `https://tenant.wdN.myworkdayjobs.com/Site`). Note any employer you could not search and why.

@@ -52,7 +52,7 @@ Notes:
 | Starburst | Customer Support Engineer | 5455394008 | Pacific time zone only. A required question asks "Are you in PST timezone?" Pay $95,000 to $125,000 would fit | https://job-boards.greenhouse.io/starburst/jobs/5455394008 |
 | Starburst | AI Agent Engineer | 5430686008 | $180,000 to $225,000; 5+ years; 25% travel | https://job-boards.greenhouse.io/starburst/jobs/5430686008 |
 | Lenovo | AI Data Specialist | Req WD00108341 | Remote, US, but pay is $120,600 to $184,920 (mostly above $150,000) and 5+ years | https://jobs.lenovo.com/en_US/careers/JobDetail/AI-Data-Specialist/83607 |
-| Deltek (Herndon) | IT Business Systems Analyst, Data Migration & Analysis | 11404BR | Says "US Citizenship is required"; 4 to 6 years; $72,000 to $127,000; remote | https://careers.deltek.com/job/24305697/it-business-systems-analyst-data-migration-analysis-remote/ |
+| Deltek (Herndon) | IT Business Systems Analyst, Data Migration & Analysis | 11404BR | 4 to 6 years; $72,000 to $127,000; remote | https://careers.deltek.com/job/24305697/it-business-systems-analyst-data-migration-analysis-remote/ |
 | City of Manassas | Buyer I, II, Senior | site ID 5537567 | Research figures: Buyer I tops out at $80,433.60 (below your floor); Senior Buyer needs a CPPB certification | https://www.governmentjobs.com/careers/manassas/jobs/5537567/buyer-i-ii-senior |
 | CelerData (StarRocks) | Presales Solutions Architect; Database Support Engineer | Rippling | Research figures: both $150,000 to $200,000; the support role asks 5+ years | https://ats.rippling.com/celerdataopenroles/jobs |
 
@@ -125,11 +125,11 @@ Grafana Labs, Cockroach Labs, Pure Storage, Together AI and NetBox Labs did not 
 ## 6. Sources the scanner cannot read (check by hand or set an alert)
 
 - **CBRE (careers.cbre.com):** its site blocks automated reads. Save a search for "data center" coordinator and analyst roles in Ashburn, Sterling and Manassas. An older lead, Project Coordinator - Data Center, Ashburn (273782), dates from April 2026 and is likely filled.
-- **CPG (Ashburn, Paycor board):** 133 postings, mostly technician, citizenship-required or high-travel. Nothing fits.
-- **Deltek (Herndon):** I checked all 107 postings on 2026-12-15 and none fits. Some roles require US citizenship, and the solutions engineer roles need 40% to 50% travel.
+- **CPG (Ashburn, Paycor board):** 133 postings, mostly technician or high-travel. Nothing fits.
+- **Deltek (Herndon):** I checked all 107 postings on 2026-12-15 and none fits. The solutions engineer roles need 40% to 50% travel.
 - **Sparks Group (Herndon staffing):** places contract and contract-to-hire IT and office staff. Its job board blocks automated reads. One lead, an HR Data Engineer contract in Herndon (hybrid, $42 to $48 an hour), was seen only on CareerBuilder and is unconfirmed. Set an alert at jobs.sparksgroupinc.com.
 - **IBM, for Confluent jobs:** Confluent job links now go to IBM's careers site, so search "Confluent" there. Two remote-US leads are unconfirmed because their pages timed out for the research: Technical Support Professional (jobId 144891) and Technical Support Specialist (jobId 148794).
-- **Microsoft (Reston and Ashburn):** nothing fits. The Reston roles are federal and require citizenship, and the Ashburn roles are technician work.
+- **Microsoft (Reston and Ashburn):** nothing fits. The Ashburn roles are technician work.
 
 ## 7. Channels and events
 

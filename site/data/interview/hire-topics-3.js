@@ -284,6 +284,8 @@
       ],
       q: "Describe one of your projects in Mandarin, with Taiwan words.",
       a: "Taiwan words: 我之前帶過一個專案，目標是把每天的報表從手動改成自動化。我負責設計資料流程和寫程式，最後我們把處理時間縮短了一半。 Pinyin: Wǒ zhīqián dàiguò yí ge zhuān'àn, mùbiāo shì bǎ měitiān de bàobiǎo cóng shǒudòng gǎichéng zìdònghuà. Wǒ fùzé shèjì zīliào liúchéng hé xiě chéngshì, zuìhòu wǒmen bǎ chǔlǐ shíjiān suōduǎn le yíbàn. In English: I led a project to turn the daily reports from manual work into an automated process. I designed the data flow and wrote the code, and in the end we cut the processing time in half. With a mainland team, say 项目, 数据 and 代码 instead of 專案, 資料 and 程式.",
+      short: "我之前帶過一個專案，目標是把每天的報表從手動改成自動化。我負責設計資料流程和寫程式，最後我們把處理時間縮短了一半。 (I led a project to turn the daily reports from manual work into an automated process. I designed the data flow and wrote the code, and in the end we cut the processing time in half.) With a mainland team, say 项目, 数据 and 代码 instead of 專案, 資料 and 程式.",
+      points: ["**Taiwan words.** 專案, 資料 and 程式 for project, data and code.", "**One clear story.** What the project aimed at, and your part in it.", "**A result.** End on the result, such as processing time cut in half.", "**Mainland swap.** With a mainland team, say 项目, 数据 and 代码 instead."],
       basis: "sample",
       s: "cg_it gmw naer termonline"
     }

@@ -605,7 +605,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Trap",
-     "trap": "\"Terminations sync like any other field.\" Carta holds HRIS terminations as pending until a company admin reviews them, because they change equity.",
+     "trap": "\"Terminations sync like any other field.\" Carta holds HRIS terminations as pending until a company admin reviews them.",
      "tier": "more",
      "part": "trap"
     },
@@ -2622,7 +2622,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Create the pipeline in the deal pipeline settings, add the stages in order, and give each stage a probability from past data.",
       "For each stage, add its conditional stage properties and mark the must-haves required: owner and next step from the first stage, amount and expected start date later.",
       "Create association labels for the roles each deal links to, such as Hospital and Relief vet.",
-      "Build a report of deals missing required properties, and a workflow that gives the owner a task, to catch deals that arrived by import or integration.",
+      "Build a report of deals missing required properties, and a workflow that gives the owner a task, to catch deals that a workflow, an import or an older integration moved.",
       "Build the reports the team needs (deals by stage, stage conversion, time in stage) before go-live, so the old spreadsheet has no reason to live."
      ],
      "tier": "less",
@@ -3876,7 +3876,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "Solutions (implementation and fde families): OVHcloud's Product Enablement Engineer posting (read 2026-12-23) asks for webinars and workshops, short how-to videos, competitive battle cards, quizzes, and tracking of video views, battle card downloads and module completion, then impact on win rates; the group's hiring steps include a practical assessment if relevant to the role, and 4 of 12 similar enablement sources had a teaching session. Beam's Customer Success Manager posting (2026-12-22) names training among the levers for frontline staff, and its hands-on exercise is probably an adoption plan [inferred]. Evolv (posted 2026-12-18), iManage (2026-12-22) and Solen (2026-12-15) ask for live or virtual end-user training, Solen also for short training videos, and Maven Clinic (2026-12-10) for monthly employee webinars and a video library. Support: Cordance's Customer Support Specialist posting (2026-12-17) requires remote or live training in Teams or Zoom, and its card lists a mini training as a possible step [inferred]. Reports are thin either way, so the tags follow the postings.",
+     "p": "Solutions (implementation and fde families): OVHcloud's Product Enablement Engineer posting (read 2026-12-23) asks for webinars and workshops, short how-to videos, competitive battle cards, quizzes, and tracking of video views, battle card downloads and module completion, then impact on win rates; the group's hiring steps include a practical assessment if relevant to the role, and 4 of 12 similar enablement sources, most read only as search results, had a teaching session. Beam's Customer Success Manager posting (2026-12-22) names training among the levers for frontline staff, and its hands-on exercise is probably an adoption plan [inferred]. Evolv (posted 2026-12-18), iManage (2026-12-22) and Solen (2026-12-15) ask for live or virtual end-user training, Solen also for short training videos, and Maven Clinic (2026-12-10) for monthly employee webinars and a video library. Support: Cordance's Customer Support Specialist posting (2026-12-17) requires remote or live training in Teams or Zoom, and its card lists a mini training as a possible step [inferred]. Reports are thin either way, so the tags follow the postings.",
      "tier": "more",
      "part": "who"
     },
@@ -4623,7 +4623,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: customers run by boards: MLSs and REALTOR associations",
-     "p": "A multiple listing service (MLS) is a shared database in which real estate brokers in an area share their listings under common rules; NAR (the National Association of REALTORS) says there are hundreds of them. NAR's handbook on MLS policy is written for MLSs that are committees of REALTOR associations and for MLSs owned by one or more associations, so many MLS customers answer to an association board. Lone Wolf, one of the employers, sells to both.",
+     "p": "A multiple listing service (MLS) is a shared database in which real estate brokers in an area share their listings under common rules; NAR (the National Association of REALTORS) says there are hundreds of them. NAR's 2024 handbook on MLS policy is written for MLSs that are committees of REALTOR associations and for MLSs owned by one or more associations, so many MLS customers answer to an association board. Lone Wolf, one of the employers, sells to both.",
      "tier": "less",
      "part": "deep"
     },
@@ -5635,7 +5635,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Consent sets what may be sent at all. Google's consent mode passes 4 signals (ad_storage, analytics_storage, ad_user_data, ad_personalization). In basic mode tags wait for consent; in advanced mode they send calls without cookies while consent is denied, which Google uses for modeling. Since early March 2024, Google's ads features need these signals for users in the European Economic Area (consent mode v2). Ad tech: fees, privacy signals and the Google case covers consent strings and browser privacy signals.",
+     "p": "Consent sets what may be sent at all. Google's consent mode passes 4 signals (ad_storage, analytics_storage, ad_user_data, ad_personalization). In basic mode tags wait for consent; in advanced mode they send calls without cookies while consent is denied, which Google uses for modeling. Since early March 2024, Google's ads features need consent signals for users in the European Economic Area; consent mode v2 added the last two. Ad tech: fees, privacy signals and the Google case covers consent strings and browser privacy signals.",
      "tier": "less",
      "part": "deep"
     },
@@ -8408,7 +8408,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "More important for analyst: Hilton, Analyst, Workforce Insights & Analytics (applied 2026-12-22) delivers weekly and monthly workforce and recruiting reports, and Hilton analyst and HR data reports from 2023 to 2026 describe a small data set analyzed and presented to the team; the posting requires Excel and names SQL, Oracle Recruiting Cloud and OTBI. Less important for data-ai: Deepgram, People AI Operations Specialist (applied 2026-12-23) names an applicant tracking system and an HR system, and its card only guesses at a SQL task on a people metric. Cards researched 2026-12-23.",
+     "p": "More important for analyst: Hilton, Analyst, Workforce Insights & Analytics (applied 2026-12-22) delivers weekly and monthly workforce and recruiting reports, and candidate reports on Hilton analyst and HR data roles from 2023 to 2026 describe a small data set analyzed and presented to the team; the posting requires Excel and names SQL, Oracle Recruiting Cloud and OTBI. Less important for data-ai: Deepgram, People AI Operations Specialist (applied 2026-12-23) names an applicant tracking system and an HR system, and its card only guesses at a SQL task on a people metric. Cards researched 2026-12-23.",
      "tier": "more",
      "part": "who"
     },
@@ -9103,7 +9103,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "More important for analyst, from two open applications. Recidiviz, Impact Analytics Data Analyst (applied 2026-12-18): the technical stage is live SQL and pandas, the card's practice exercise is the share of a release year that returned to prison within 12 months, and the posting asks for quasi-experimental rollout analysis. Roo, Revenue Operations Analyst (applied 2026-12-23): every recent business or analytics loop had a case study, and the card's likely prompt is a new cohort with a lower placement rate. Both cards, researched 2026-12-23, list time-to-event analysis as missing.",
+     "p": "More important for analyst, from two open applications. Recidiviz, Impact Analytics Data Analyst (applied 2026-12-18): the technical stage is live SQL and pandas, the card's practice exercise is the share of a release year that returned to prison within 12 months, and the posting asks for quasi-experimental rollout analysis. Roo, Revenue Operations Analyst (applied 2026-12-23): every recent business or analytics loop in candidate reports, which were not read again, had a case study, and the card's likely prompt is a new cohort with a lower placement rate. Both cards, researched 2026-12-23, list time-to-event analysis as missing.",
      "tier": "more",
      "part": "who"
     },
@@ -9166,7 +9166,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Roo runs a veterinary staffing marketplace whose placements take time to convert, so last month's matches have not had time to place. Every recent business or analytics loop at Roo had a case study, and the card's likely prompt is a new cohort with a lower placement rate. The card's suggested question for the interviewer is how long a typical match takes to become a placement: that is a time-to-event question.",
+     "p": "Roo runs a veterinary staffing marketplace whose placements take time to convert, so last month's matches have not had time to place. Every recent business or analytics loop at Roo in candidate reports had a case study, and the card's likely prompt is a new cohort with a lower placement rate. The card's suggested question for the interviewer is how long a typical match takes to become a placement: that is a time-to-event question.",
      "tier": "less",
      "part": "deep"
     },

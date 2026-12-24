@@ -571,16 +571,21 @@ Every claim in the 22 primers, their questions and their term cards was checked 
 | Count | Number |
 | --- | --- |
 | Claims checked | 932 |
-| Wrong | 35 |
-| Outdated | 29 |
-| Not supported by the source given | 41 |
-| Not confirmed at the first check | 41 |
-| Fixes applied to the site files | 291 |
-| More edits: facts in other words, labels, shorter points and sources | @@ |
+| Fixes for a wrong fact | 48 |
+| Fixes for an outdated fact | 39 |
+| Fixes for a claim that its source did not support | 53 |
+| Arithmetic or unclear wording | 5 |
+| Answers shortened to the format's limits | 71 |
+| Quiz options rewritten because the right one stood out | 75 |
+| All fixes from the checkers | 291 |
+| Further edits (the same fact in other words, labels, shorter points, sources) | 60 |
+| Claims still unconfirmed, and marked or cut | 31 |
+
+The fixes count places in the files, so a fact in a primer, a question and a term card counts three times.
 
 What changed most:
 
-- YipitData owns its receipt and business panels, but it licenses data such as card transactions.
+- YipitData says that it owns its panels, but it licenses data such as card transactions.
 - Kin gave legal reforms and fewer lawsuits as the reason for its South Florida rate cut, not cheaper reinsurance.
 - Aurora ran with an observer in the driver's seat until July 2026. It runs its own trucks today, and plans driver as a service from 2027.
 - Atlassian's migration assistant does move dashboards, filters and webhooks. Support for Connect apps ends on 2027-01-31.

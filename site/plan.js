@@ -182,10 +182,14 @@
   function setModes(o, m, ids) {
     P().update(function (s) { var a = s.planMode = s.planMode || {}; if (!m) { delete a[key(o)]; return; } var x = a[key(o)] = a[key(o)] || {}; ids.forEach(function (id) { x[id] = m; }); });
   }
-  // The keys under which the answers said out loud are kept (interview.js), for the read items of a subject.
+  // The keys under which the answers said out loud are kept (interview.js), for the read items of a subject: the likely question
+  // of each ("network#t-dns", "sec:dns"), what they ask next ("network#t-dns:next"), and your story ("story:dns").
   function saidKeys(id) {
     var s = SM().subject(id);
-    return split(s && s.read).map(function (ref) { var i = ref.indexOf('#'); return i < 0 ? 'sec:' + ref : ref.slice(i + 1).indexOf('p-') === 0 ? '' : ref.slice(0, i) + '#t-' + ref.slice(i + 1); }).filter(Boolean);
+    return [].concat.apply([], split(s && s.read).map(function (ref) {
+      var i = ref.indexOf('#'), k = i < 0 ? 'sec:' + ref : ref.slice(i + 1).indexOf('p-') === 0 ? '' : ref.slice(0, i) + '#t-' + ref.slice(i + 1);
+      return k ? [k, k + ':next'] : [];
+    })).concat(s ? ['story:' + id] : []);
   }
   // The state of a subject from the answer log (learn/review.js, the rules of the Study next page) and the answers said out
   // loud: new (nothing yet), missed (a question missed last time, or an answer rated Partly or Missed last time), learning

@@ -114,6 +114,7 @@ In order of importance:
 - More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops usually run.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: testing cycles and go-live prep are named duties.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager or team round, step 2.
+- More important: [SOX controls, SOC reports and audit data](../../site/subject.html?id=audit-controls) `audit-controls`: trial balances, chart of accounts mapping, control matrices and how SOC 2 and SOX engagements run, all named in the posting.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`, [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no implementation title and no audit work; "why implementation?" is a likely question.
@@ -121,7 +122,6 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Audit data basics: trial balance, chart of accounts mapping, control matrix, and how SOC 2 and SOX engagements are organized. No subject mentions trial balances or control matrices.
 - Setting up a customer's account in a SaaS product: engagement templates and role-based permissions for a firm's own staff (`design-access` covers keeping customers apart, not this). Now on the site: a short glossary entry on role-based access (rights belong to a role, taken from the customer's sign-in groups) in [How to answer a design question](../../site/subject.html?id=design-how); engagement templates are still missing.
 
 ## Gaps and how to answer them (Less important)

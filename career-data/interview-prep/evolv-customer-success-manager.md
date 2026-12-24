@@ -121,17 +121,16 @@ In order of importance:
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting asks for clean CRM records; the record-keeping parts matter most.
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: QBRs, at-risk accounts and renewals are named duties; it has a mock business review.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting says the recruiter shares the pay range for your location.
+- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the job runs onsite and virtual training and certifications for frontline staff who change often.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: success plans start from the customer's goals; no reports either way.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how these loops usually run; no reports either way for Evolv.
 - Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "Why customer success now?" is a likely question.
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: it has a sentence for Evolv, its four-year subscriptions and the FTC order.
+- Less important: [Employer market: Evolv](../../site/subject.html?id=market-evolv) `market-evolv`: venue screening, alert rates against settings, lane staffing and what Evolv may claim about detection; every QBR and training session is about this.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site:
-- Venue security screening: walk-through screening, secondary bag checks, alert rate against sensitivity setting, lane staffing. Every QBR and training session is about this.
-- Training delivery for frontline staff who change often: the job runs onsite and virtual sessions and certifications.
-- What a vendor may and may not claim about detection performance, in detail. Now on the site: the 2024 FTC order in short (no money, a bar on misleading or unsubstantiated claims) in [Security and identity](../../site/subject.html?id=ind-sec).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

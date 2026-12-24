@@ -242,6 +242,14 @@
   // The keys among these whose last rating was Partly or Missed.
   function saidAgain(by, keys) { return (keys || Object.keys(by)).filter(function (k) { var l = by[k]; return l && l.length && l[l.length - 1].r !== 'got'; }); }
 
+  // termsAgain(log): { term id: true } for the terms marked Not sure (kind term, rate missed) and not cleared since (rate got).
+  function termsAgain(log) {
+    var last = {}, out = {};
+    (log || []).forEach(function (e) { if (e && e.kind === 'term' && e.id && e.rate && (!last[e.id] || time(e.at) >= time(last[e.id].at))) last[e.id] = e; });
+    Object.keys(last).forEach(function (id) { if (last[id].rate !== 'got') out[id] = true; });
+    return out;
+  }
+
   // interleave(items, keyOf): the same items in an order that changes key (subject, topic or job) as often as it can,
   // keeping the order inside each key. Mixed practice teaches which method fits which problem (Rohrer and Taylor 2007).
   function interleave(items, keyOf) {
@@ -257,5 +265,5 @@
 
   return { SETTINGS: SETTINGS, LABELS: LABELS, isMiss: isMiss, group: group, state: state, states: states, lists: lists,
     redo: redo, isShortNotice: isShortNotice, calibration: calibration, tally: tally, againAt: againAt, missedOn: missedOn,
-    said: said, saidAgain: saidAgain, interleave: interleave, dayKey: dayKey };
+    said: said, saidAgain: saidAgain, termsAgain: termsAgain, interleave: interleave, dayKey: dayKey };
 });

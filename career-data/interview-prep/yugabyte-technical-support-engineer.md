@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: one Yugabyte support report (2021) and two from a peer (Cockroach Labs, 2020); the steps rest on those, Yugabyte's three published steps, and a detailed posting.
 **Process in one line:** recruiter screen, a behavioral or hiring manager talk, one or two troubleshooting rounds, perhaps a written exercise, then a support leader or executive; about 4 to 5 rounds; Yugabyte says it replies in 7 to 14 business days and decides within 14.
-**Study first:** [How to search for a fault, out loud](../../site/subject.html?id=method), [Written answers and ticket exercises](../../site/subject.html?id=writing), [Replicas, failover and backups](../../site/subject.html?id=db-copies)
+**Study first:** [How to search for a fault, out loud](../../site/subject.html?id=method), [Written answers and ticket exercises](../../site/subject.html?id=writing), [Distributed SQL: shards, Raft and clocks](../../site/subject.html?id=distsql)
 **Biggest risk:** on-call and weekend work are possible, not settled: the current posting says Monday to Friday, but the 2025 US posting for this title required a global rotation with weekend support.
 
 ## The 15-minute version (More important)

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: about 12 Glassdoor reports agree that Vantage builds its behavioral rounds on its four values, and one analyst report gives the full sequence; none is for a data role, and the case study's content is unknown.
 **Process in one line:** an HR screen, the hiring manager, a technical interview with a case study, then three competency-based behavioral interviews on the values, over several months (1 analyst report); other roles report 3 to 4 conversations, and some candidates heard nothing after interviews.
-**Study first:** [SQL](../../site/subject.html?id=sql), [When two numbers disagree](../../site/subject.html?id=reconcile), [Moves, upgrades and table changes](../../site/subject.html?id=db-change)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Facility data: BMS, SCADA, meters and design phases](../../site/subject.html?id=dc-data), [When two numbers disagree](../../site/subject.html?id=reconcile)
 **Biggest risk:** the 3+ years on PostgreSQL, MySQL, MariaDB or SQL Server is partial on your CV, and the recruiter screen can end on that question.
 
 ## The 15-minute version (More important)

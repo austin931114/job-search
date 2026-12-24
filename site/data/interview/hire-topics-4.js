@@ -9,6 +9,7 @@
       group: "agency",
       imp: "more",
       title: "The first call with a staffing agency",
+      why: "Staffing agencies are the usual route into contract work in Northern Virginia. Their first call moves fast, and the rate and answers you give go straight into the submission to the client.",
       terms: ["vendor-management-system", "right-to-represent"],
       what: "A staffing recruiter's first call collects what the client's system needs to submit you: your rate and whether it is W2 or corp-to-corp, your start date, interview times, location and onsite days, the two work authorization answers, whether you have worked for or applied to that client, and your consent, the right to represent. Many large clients run contractors through a vendor management system (VMS), which records the pay rate, the markup and the bill rate, and flags duplicate candidates. [[vita_sa beeline_dup]] So the call moves fast, and the numbers you say go straight into the submission.",
       table: {
@@ -44,6 +45,8 @@
       ],
       q: "A recruiter calls about a contract AI engineer role in Reston: \"Is this a good time? Tell me a bit about yourself, and what you're looking for.\"",
       a: "Yes, this is a good time. I'm a [your title] with [years] years of experience in [the three skills this role names first]. Most recently I [one result, with its number]. I'm open to contract work, including contract-to-hire, for roles like [the kind of role], and I can start [your start date]. [Your two work authorization answers, in one sentence.] Before we talk about rate, could you tell me who the client is, the requisition number, whether it's W2 or corp-to-corp, how long the contract runs, and how many days a week are onsite in Reston? Then I can tell you whether it fits, and give you my rate for that setup.",
+      short: "Yes, this is a good time. I'm a [your title] with [years] years in [the three skills this role names first], and most recently I [one result, with its number]. I'm open to contract and contract-to-hire work, and I can start [your start date]. Before we talk rate, could you tell me the client, the requisition number, whether it's W2 or corp-to-corp, how long it runs, and the onsite days in Reston?",
+      points: ["**Short intro.** Title, years, the three skills the role names first, and one result.", "**What you want.** Open to contract and contract-to-hire, with your true start date.", "**Authorization.** Both work authorization answers, in one true sentence.", "**Ask before the rate.** Client, requisition number, W2 or corp-to-corp, length and onsite days.", "**Then the rate.** Give it only once you know the setup."],
       basis: "frame",
       own: "Your own rate for the Reston contract is worked out outside this public site.",
       s: "vita_sa beeline_dup ier_letter insight_consult rh_10k efor_10k kforce_10k efor_brand"
@@ -53,6 +56,7 @@
       group: "agency",
       imp: "more",
       title: "W2, 1099 and corp-to-corp contracts",
+      why: "Every agency call asks whether you would work W2, 1099 or corp-to-corp. The answer decides who pays the employer taxes and benefits, so a 1099 or C2C rate must be clearly higher than a W2 rate to come out even.",
       terms: ["w2-contract", "contract-1099", "corp-to-corp"],
       what: "On a W2 contract through an agency, the agency is your legal employer. It pays the employer half of Social Security and Medicare (7.65%), unemployment taxes and workers' compensation, completes Form I-9, and may offer benefits. [[irs_ic irs_940]] On 1099 you pay both halves yourself, as self-employment tax of 15.3% on 92.35% of net earnings, make estimated tax payments, and get no unemployment coverage. [[irs_554 irs_est]] On corp-to-corp (C2C) your own company is paid and carries those costs; a single-member LLC is taxed like 1099 by default. [[irs_smllc]] A US citizen or a green card holder may work in any of the three ways. Someone on a visa should check what their status allows before agreeing to 1099 or C2C work. Whether an agency or a client accepts 1099 or C2C is a business choice.",
       table: {
@@ -88,6 +92,8 @@
       ],
       q: "\"Would you work W2 or corp-to-corp on this contract?\"",
       a: "I'd prefer W2 through your company. On W2 you handle the payroll taxes and unemployment insurance, and I can compare the offer on one number. On corp-to-corp I'd pay both halves of Social Security and Medicare myself, plus my own health insurance, bookkeeping and the time between contracts, so a C2C rate would need to be noticeably higher to come out even. If C2C is the only option for this client, I'm open to it, but let's talk about the rate on that basis. Could you also tell me which benefits come with your W2 contracts, when medical starts, what it costs per paycheck, and whether holidays are paid?",
+      short: "I'd prefer W2 through your company: you handle the payroll taxes and unemployment insurance, and I can compare offers on one number. On corp-to-corp I'd pay both halves of Social Security and Medicare, plus my own insurance and bookkeeping, so the rate would need to be noticeably higher. If corp-to-corp is the only option, I'm open to it on that basis. Which benefits come with your W2 contracts, and when does medical start?",
+      points: ["**Prefer W2.** The agency handles payroll taxes and unemployment insurance, so you compare on one number.", "**What C2C costs.** Both halves of Social Security and Medicare, plus insurance and bookkeeping.", "**A rate to match.** C2C only at a noticeably higher rate, so it comes out even.", "**Ask about benefits.** Which come with W2, when medical starts, and what it costs."],
       basis: "sample",
       s: "irs_ic irs_554 irs_smllc irs_ein dol_17e va_misclass va_payday dol_ic hlc"
     },
@@ -96,6 +102,7 @@
       group: "agency",
       imp: "more",
       title: "The hourly rate, and turning it into a salary",
+      why: "Every agency call asks for your rate, and the rate you submit is hard to raise later. Turning your salary target into W2 and C2C rates before the call keeps you from treating benefits as free.",
       terms: ["bill-rate"],
       what: "Divide a salary by 2,080 hours (52 weeks of 40 hours) for a base hourly figure. To match a salaried job with typical benefits, a W2 contract with no benefits needs about 1.33 to 1.38 times that figure, and 1099 or C2C about 1.43 to 1.47 times, based on the federal data on employer benefit costs for September 2026. [[ecec ecec_t4]] Comparing 1099 with W2 alone, a 1099 rate must be about 7.65% higher just to cover the employer half of Social Security and Medicare. That holds up to the Social Security wage base, $184,500 of earnings in 2026; above it, the gap falls to about 1.5%. [[irs_554]] The agency's bill rate to the client is your pay rate plus its markup.",
       table: {
@@ -130,6 +137,8 @@
       ],
       q: "\"What rate are you looking for on this contract?\"",
       a: "It depends on the setup, so let me check two things first: is this W2 or corp-to-corp, and which benefits come with it? On W2 with medical and paid holidays, I'm looking at [your W2 range] an hour. That's based on what similar full-time roles pay here, adjusted for the benefits a contract doesn't include. If it's corp-to-corp, the rate would need to be about [your C2C range], because I'd carry the employer taxes and my own insurance. What range does the client have for this requisition? If we're close, I'm glad to talk it through. And could you confirm the rate in writing before I sign the right to represent?",
+      short: "First, is this W2 or corp-to-corp, and which benefits come with it? On W2 with medical and paid holidays, I'm looking at [your W2 range] an hour, based on similar full-time pay adjusted for missing benefits. On corp-to-corp it would be about [your C2C range], because I'd carry the employer taxes. What range does the client have, and could you confirm the rate in writing before I sign the right to represent?",
+      points: ["**Setup first.** W2 or corp-to-corp, and which benefits come with it.", "**W2 range.** An hourly range worked out from similar full-time pay and the missing benefits.", "**C2C range.** Higher, since you'd carry the employer taxes and your own insurance.", "**Their budget.** The range the client has for this requisition.", "**In writing.** The rate confirmed in writing before you sign the right to represent."],
       basis: "frame",
       s: "ecec ecec_t4 irs_554 kforce_10q vita_rate doli_pay"
     },
@@ -138,6 +147,7 @@
       group: "agency",
       imp: "less",
       title: "Contract-to-hire: the conversion",
+      why: "It matters only for contract-to-hire jobs. No current data shows how often contractors actually convert, and a falling conversion fee gives the client a reason to wait, so the terms need to be in writing.",
       terms: ["contract-to-hire"],
       what: "In contract-to-hire, you start as the agency's contractor, and the client may later hire you as its own employee. The client then owes the agency a conversion fee that usually shrinks to zero after a set period. Virginia's state IT contract sets the fee at 20% of first-year salary in the first 30 days, falling in steps to 0% after 180 days. [[vita_conv]] Published agency terms are similar: Insight Global's pricing for an Iowa state contract starts at 23% and reaches zero at 960 billed hours, and KORE1's October 2026 terms start at 20% and end after 1,040 hours. [[ig_iowa kore1_terms]] Arizona's state program ends the fee after 640 hours, and some agencies charge none. [[az_conv]] One recruiting firm's 2026 guide adds that six-month contracts are a common pattern; no second source confirms that. [[leon_c2h]] No current data shows how often contractors actually convert.",
       table: {
@@ -167,6 +177,8 @@
       ],
       q: "\"This one is contract-to-hire. Any questions about that?\"",
       a: "Yes, a few, because it changes how I think about the rate. How long is the contract period before the client decides, and is that written into the agreement? Is there a conversion fee, and when does it end? If they convert me, what salary band and benefits does the full-time job have, and is the level set now or at conversion? What happens if they decide not to convert: an extension, the end, or a move to another client? And while I'm on the contract, when do medical and the 401(k) start? With those answers I can compare the hourly rate with the full-time offer on the same basis.",
+      short: "Yes, a few, because it changes how I think about the rate. How long is the contract before the client decides, and is that in the agreement? Is there a conversion fee, and when does it end? What salary band and benefits would the full-time job have, and what happens if they don't convert me?",
+      points: ["**Decision date.** How long before the client decides, and whether it's in writing.", "**Conversion fee.** Whether there is one, and when it ends.", "**Full-time terms.** The salary band, the benefits, and whether the level is set now.", "**If not converted.** An extension, the end, or a move to another client.", "**Benefits now.** When medical and the 401(k) start on the contract."],
       basis: "sample",
       s: "vita_conv ig_iowa kore1_terms az_conv leon_c2h insight_consult"
     },
@@ -175,6 +187,7 @@
       group: "agency",
       imp: "more",
       title: "The right to represent, and duplicate submissions",
+      why: "Every agency submission needs one, and Virginia's state IT program asks suppliers to upload one with each candidate. [[vita_sa]] If two agencies submit you to the same job, many clients then reject you rather than settle a fee dispute, by one recruiting firm's account. [[leon_dup]]",
       terms: ["right-to-represent", "duplicate-submission"],
       what: "A right to represent (RTR) is your written permission for one agency to submit you to one named client for one named job. A good one names the end client, the job title or requisition number, the rate and tax type, and an end date. Virginia's state IT program asks suppliers to upload one with each candidate. [[vita_sa]] Public program forms, such as Michigan's, ask only for the job's posting number and your yes, and an email reply is enough [[mi_rtr]], so the client, the rate and the end date are there only if you ask for them. One recruiting firm says that an RTR for one position usually lasts 30 to 90 days, and calls a broad RTR that covers many roles for 6 to 12 months the risky kind. [[leon_rtr]] If two agencies submit you to the same job, client systems often catch it by matching your name with your email, phone or other details [[workday_dup beeline_dup]], and, by one recruiting firm's account, many clients then reject you rather than settle a fee dispute. [[leon_dup]]",
       table: {
@@ -209,6 +222,8 @@
       ],
       q: "A recruiter sends an RTR email for a role at \"a leading company in Reston\", with no requisition number. What do you reply?",
       a: "Thanks for sending this, and I'm interested in the role. Before I confirm, could you add three things to the email? First, the client's name and the requisition number, so I can make sure no one else has submitted me to the same job. Second, the rate we discussed, $90 an hour on W2, so the submission matches what we agreed. Third, an end date: 30 days for this one position works for me. Once those are in, I'll reply with my confirmation right away. And once I know the client, I'll also tell you if I've ever applied there directly, so we avoid a duplicate.",
+      short: "Thanks, I'm interested. Before I confirm, could you add three things: the client's name and requisition number, so I can make sure no one else has submitted me; the rate we discussed, $90 an hour on W2; and an end date, such as 30 days for this one position? Once those are in, I'll confirm right away, and I'll tell you if I've ever applied there directly.",
+      points: ["**Client and requisition.** Both in writing, so you can rule out a duplicate.", "**The agreed rate.** The rate and tax type you agreed, written in.", "**An end date.** One position, for a set time such as 30 days.", "**Then confirm.** Reply with your confirmation as soon as those are added.", "**Direct applications.** Tell the agency if you ever applied to that client directly."],
       basis: "sample",
       s: "vita_sa mi_rtr leon_rtr workday_dup beeline_dup leon_dup"
     },
