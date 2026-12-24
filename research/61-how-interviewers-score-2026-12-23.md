@@ -46,4 +46,4 @@ of the site's own answers decide.
 - The feedback always names one good part and one missing part, like the pros and cons on GitLab's scorecard.
 - English, accent and speed don't count. The question is whether the answer is right, specific and easy to follow.
 
-All pages were read on 2026-12-23. OPM's guide is from 2008 and is still the version on its site.
+The parts on scoring were read on 2026-12-23, not every page in full. OPM's guide is from 2008 and is still the version on its site.
