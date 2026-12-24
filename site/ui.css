@@ -1,5 +1,7 @@
 /* The shared look of the question pages: home, plan, learn, mock, practice, topics. Loaded after style.css, whose colors it uses. */
 main.one { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem 7rem; }
+main.one:not(:has(.dock)) { padding-bottom: 2.5rem; }
+main.one select, main.one textarea, main.one input { font-size: 1rem; } /* below 16 px, Safari zooms in on the field */
 main.one > h1 { margin: 0.25rem 0 0.35rem; }
 main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 .btn.big { min-height: 52px; padding: 0.8rem 1.5rem; font-size: 1.06rem; }
@@ -7,6 +9,7 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 /* Where am I: the way back, "Question 2 of 5", one segment for each question */
 .stepline { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); margin: 0 0 1rem; }
 .stepline .back { display: inline-flex; align-items: center; min-height: 44px; }
+.stepline .back { max-width: 60%; }
 .stepline .back::before { content: ""; width: 0.55em; height: 0.55em; margin-right: 0.45em; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
 .stepline .where { margin-left: auto; font-weight: 600; color: var(--text); }
 .segs { display: flex; gap: 4px; flex: 1 0 100%; }
@@ -33,8 +36,8 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 .answer .trap b { color: var(--warn); margin-right: 0.35rem; }
 
 /* A part that stays closed until it is wanted */
-details.fold { border-top: 1px solid var(--hair); }
-details.fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; cursor: pointer; font-weight: 600; list-style: none; }
+details.fold { margin: 0; border-top: 1px solid var(--hair); }
+details.fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; margin: 0; padding: 0; text-indent: 0; cursor: pointer; font-weight: 600; list-style: none; }
 details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s var(--ease-out); }
 details.fold[open] > summary::before { transform: rotate(45deg); }
@@ -53,6 +56,7 @@ details.fold > :not(summary) { margin-bottom: 1rem; }
 
 /* A list of things to open */
 .rows2 { list-style: none; margin: 0 0 1.5rem; padding: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.rows2 li { margin: 0; max-width: none; }
 .rows2 li + li { border-top: 1px solid var(--hair); }
 .rows2 li > a { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; padding: 0.65rem 1.1rem; color: var(--text); text-decoration: none; }
 .rows2 li > a:hover { background: var(--hover); }

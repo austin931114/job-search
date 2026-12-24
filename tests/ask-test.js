@@ -121,8 +121,8 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
 
 // ---------------------------------------------------------------- the short items of a topic
 {
-  const G = W.INTERVIEW, items = [];
-  Object.keys(G).forEach((g) => { [G[g].practice, G[g].symptoms, G[g].ideas].concat((G[g].commands || []).map((c) => c.rows), (G[g].drill || []).map((c) => c.rows)).forEach((l) => (l || []).forEach((x) => items.push([g, x]))); });
+  const G = W.INTERVIEW, itemsOf = (g) => [].concat(...[g.practice, g.symptoms, g.ideas].concat((g.commands || []).map((c) => c.rows), (g.drill || []).map((c) => c.rows)).filter(Boolean));
+  const items = [].concat(...Object.keys(G).map((g) => itemsOf(G[g]).map((x) => [g, x])));
   const at = (x) => [...new Set([].concat(x.at || []).join(' ').split(/\s+/).filter(Boolean).map((id) => (A.topic(id) || {}).id))];
   const want = items.filter(([, x]) => x.at && !x.same).reduce((n, [, x]) => n + at(x).length, 0), html = [];
   const got = topics.reduce((n, id) => { const m = A.more(id); ['short', 'see', 'cmds', 'say', 'ideas'].forEach((k) => m[k].forEach((x) => { n++; Object.keys(x).forEach((f) => { if (f !== 'text' && f !== 'imp' && broken(x[f])) html.push(id + ' ' + k + ' ' + x.text); }); })); return n; }, 0);
@@ -135,9 +135,15 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   p.at = 'dns'; delete p.same; i.at = 'dns'; i.same = 'network#dns';
   check('an item with same is not shown, one with at is', A.more('dns').short.length === base[0] + 1 && A.more('dns').ideas.length === base[1]);
   [p.at, p.same, i.at, i.same] = old;
-  // The files that Ask.loadMore names hold every item of the topic.
-  const missing = topics.filter((id) => { const m = A.more(id), n = m.short.length + m.see.length + m.cmds.length + m.say.length + m.ideas.length; if (!n) return false; const w = open(''); let k = 0; w.Ask.loadMore(id, () => { const x = w.Ask.more(id); k = x.short.length + x.see.length + x.cmds.length + x.say.length + x.ideas.length; }); return k !== n; }).slice(0, 5);
-  check('Ask.loadMore loads all short items of a topic', !missing.length, missing.join(', ') + '. Run node tools/build-asked.mjs');
+  // The files that Ask.loadMore names hold every item of the topic: by the list in asked.js for all topics, and on a page for some.
+  const one = page(''), seen = new Set(), short = [], more = W.ASKED.more;
+  ['data/files.js', 'common.js'].forEach(one.run);
+  if (more) W.DATA_FILES.interview.forEach((f) => {
+    one.run(f);
+    Object.values(one.INTERVIEW || {}).forEach((g) => itemsOf(g).forEach((x) => { if (seen.has(x)) return; seen.add(x); if (x.at && !x.same) at(x).forEach((id) => { if (id && (more[id] || '').split(' ').indexOf(f.slice('data/interview/'.length, -3)) < 0) short.push(id + ' ' + f); }); }));
+  });
+  const missing = topics.filter((id, i) => { if (i % 20) return false; const m = A.more(id), n = m.short.length + m.see.length + m.cmds.length + m.say.length + m.ideas.length; if (!n) return false; const w = open(''); let k = 0; w.Ask.loadMore(id, () => { const x = w.Ask.more(id); k = x.short.length + x.see.length + x.cmds.length + x.say.length + x.ideas.length; }); return k !== n; }).concat([...new Set(short)]);
+  check('Ask.loadMore loads all short items of a topic', !missing.length, some(missing) + '. Run node tools/build-asked.mjs');
 }
 
 // ---------------------------------------------------------------- the plan of every interview
