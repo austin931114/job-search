@@ -129,7 +129,7 @@ planning and capacity modeling.
 - **Target base:** about $100,000.
 - **Acceptable base:** $80,000 and up (owner, 2026-12-18). A posted range that includes $80,000 is fine. Below $80,000 is under the floor: noted and listed as Consider, not skipped. The ceiling below still applies.
 - **When a form asks for a range or a number:** use the pay answer rule in `private/career-profile/profile-private.md`.
-- **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (see Hard Limits).
+- **Ceiling signal:** a role whose base pay is mostly above $150,000 is over-leveled (see Hard Limits).
 - Score comp against the base pay as posted. Never invent a pay figure when the JD has none; write "not posted".
 
 ## Your Negotiation Scripts

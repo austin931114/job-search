@@ -605,7 +605,7 @@ How to read the paths, from the repository root:
 - R39 = research/39-online-assessments-and-screening-tests-2026-12-23.md
 - GT = research_notes/Online assessments and screening tests/government-tests.md
 
-These files were being edited while I worked: lines moved, and SRC lost ffx_faq and cfr73. The line numbers below are from my last read. I edited nothing.
+These files were being edited while I worked: lines moved, and SRC lost two sources. The line numbers below are from my last read. I edited nothing.
 
 | # | Claim (short) | File:line (every place it appears) | Source checked (URL, date on page) | Verdict | Correct text or fix |
 |---|---|---|---|---|---|

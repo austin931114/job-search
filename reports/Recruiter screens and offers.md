@@ -135,7 +135,7 @@ Clearance work has the strictest rule. Executive Order 12968 limits security cle
 
 **The two standard questions (More important).**
 
-These drafts are frames for any candidate: keep only the version that is true for you. (Changed in the review of 2026-12-23, so that no draft states one person's status.)
+These drafts are frames for any candidate: keep only the version that is true for you.
 
 > **Draft:** "Are you legally authorized to work in the United States?" "Yes." "Will you now or in the future require sponsorship?" A citizen or a permanent resident: "No." Someone on a temporary or employer-tied status, such as OPT or H-1B: usually "Yes", with one sentence on what a new employer would need to file, and when.
 

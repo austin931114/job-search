@@ -33,7 +33,7 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 | Range tops out below $80,000 | Under the owner's floor: noted, Consider at most |
 
 **Pay floor: $80,000 base (owner, 2026-12-18: "I can do job anywhere above 80,000. If the 80,000 is in the range, then it's also fine").** A posted range that reaches $80,000 or more gets no pay penalty. Low pay is noted, not a FAIL: a posted top below $80,000 is listed as Consider with a "below your $80,000 floor" flag, never Apply.
-**Ceiling signal: base pay mostly above $150,000 means the role is over-leveled: FAIL.** The owner does not apply to higher-paid roles because they do not expect to get them.
+**Ceiling signal: base pay mostly above $150,000 means the role is over-leveled: FAIL.**
 
 ## Location Scoring
 - Fully remote, open to US residents -> **5.0**
