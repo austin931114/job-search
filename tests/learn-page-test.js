@@ -166,7 +166,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [] };
   const titles = new Set(topics.map((id) => A.topic(id).name).concat(refs.map((ref) => A.q(ref).title)));
   refs.forEach((ref) => {
-    const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {}, fill = {};
+    const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {}, fill = {}, size = (h) => plain(h).replace(/\s/g, '').length, whole = d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0);
     ['quick', 'deep'].forEach((depth) => {
       const r = L.run(L.read('?q=' + encodeURIComponent(ref) + '&depth=' + depth)), say = (k, x) => { if (bad[k].length < 40) bad[k].push(ref + ' ' + depth + (x ? ': ' + x : '')); };
       if (r.kind !== 'topic' || r.refs[r.at] !== ref) { say('draw', 'opens ' + r.kind + ' ' + r.refs[r.at]); return; }
@@ -187,16 +187,18 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
       // The closed parts have what their names say, and every one of them opens to something.
       const shut = a.querySelectorAll('details[data-fill]').map((d) => d.getAttribute('data-fill'));
       if (shut.indexOf('next') >= 0 !== q.next.length > 0 || shut.some((k) => !text(fill[k]) && !fill[k].querySelector('[data-media], svg')) || (text(fill.detail) && shut.indexOf('detail') < 0)) say('tail', shut.join());
-      const trees = quick ? [ask, a].concat(Object.keys(fill).map((k) => fill[k])) : [a, fill.detail], links = flat(trees.map((t) => wrong(t, W)));
+      // The deep text is cut into parts, and none of them gets lost.
+      const room = quick ? 24 : 57, l = L.layout(d.parts, room);
+      if (size(l.open) + l.rest.reduce((n, p) => n + size(p.html) + (p.name === 'Read on' ? 0 : size(p.name)), 0) !== whole) say('cut');
+      if (!quick && L.lines(l.open) > room + 12) say('deep', L.lines(l.open) + ' lines');
+      // Links and words: both modes have the same texts, so once is enough.
+      if (!quick) return;
+      const trees = [ask, a].concat(Object.keys(fill).map((k) => fill[k])), links = flat(trees.map((t) => wrong(t, W)));
       if (links.length) say('links', links[0]);
       // A closed part of a text has the text's own title, and a link may have the title of a question. All other names are the page's.
       const names = flat(trees.map((t) => t.querySelectorAll('a, button, summary').filter((c) => !c.is('.asks summary, .model summary, button.term') && !/^http/.test(c.getAttribute('href') || '')).map((c) => c.textContent)));
       names.filter((n) => heads.indexOf(n.trim()) < 0 && !titles.has(n.trim())).forEach((n) => { if (OLD.test(n) || /[\u2013\u2014]/.test(n)) say('words', n.slice(0, 60)); });
       if (gap(x.html + x.fill.detail + x.fill.next)) say('gap');
-      // The deep text is cut into parts, and none of them gets lost.
-      const room = quick ? 24 : 57, l = L.layout(d.parts, room), size = (h) => plain(h).replace(/\s/g, '').length;
-      if (size(l.open) + l.rest.reduce((n, p) => n + size(p.html) + (p.name === 'Read on' ? 0 : size(p.name)), 0) !== d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0)) say('cut');
-      if (!quick && L.lines(l.open) > room + 12) say('deep', L.lines(l.open) + ' lines');
     });
     if (alone.quick !== alone.deep) bad.alone.push(ref + ' differs');
     // What a text says is on the page, but for buttons, the tag of the old pages and a summary that repeats the answer.
@@ -224,7 +226,11 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
 
 // ---------------------------------------------------------------- the first and the last screen of every topic
 {
-  const bad = { first: [], last: [], few: [], parts: [], find: [], links: [], words: [], gap: [] }, KINDS = ['short', 'see', 'cmds', 'say', 'ideas'], state = A.state;
+  const bad = { first: [], last: [], few: [], parts: [], find: [], how: [], links: [], words: [], gap: [] }, areas = {}, KINDS = ['short', 'see', 'cmds', 'say', 'ideas'], state = A.state, how = A.how, ways = {};
+  // For speed: each text is drawn once, and the cards of the words, which the short items do not use, are away for a while.
+  const cards = W.GLOSSARY_ALL;
+  W.GLOSSARY_ALL = [];
+  A.how = (id) => (id in ways ? ways[id] : (ways[id] = how(id)));
   let items = 0;
   topics.forEach((id) => {
     A.loadMore(id);
@@ -241,6 +247,14 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     const missed = parse(L.last(last, null, m));
     A.state = state;
     if (controls(end).length > 10 || controls(missed).length > 10 || missed.querySelectorAll('[data-back]').length !== Math.min(n, 3)) bad.few.push(id + ' ' + controls(end).length + ' and ' + controls(missed).length);
+    // How to answer: a link on both screens, and a screen of its own, the same for all topics of an area.
+    const h = A.how(id), links = [one, end].map((x) => x.querySelectorAll('[data-go="how"]').length);
+    if (links.join() !== (h ? '1,1' : '0,0') || (h && text(end.querySelector('.rest a, .rest .line')) !== 'How to answer questions like these')) bad.how.push(id + ' has ' + links.join(' and ') + ' links');
+    if (h && !areas[h.about]) {
+      const src = L.how(L.run(L.read('?more=how&topic=' + id)), h), x = parse(src);
+      areas[h.about] = true;
+      if (primary(x).join() !== 'Start the questions' || ['ol', 'ul'].some((k) => x.querySelector('.how').kids.find((e) => e.tag === k).kids.length < 4) || !text(x.querySelector('.tip')) || x.querySelectorAll('details').some((d) => d.open) || gap(src) || wrong(x, W).length || OLD.test(text(x)) || /[\u2013\u2014]/.test(text(x))) bad.how.push(h.about + ': ' + (wrong(x, W)[0] || (OLD.exec(text(x)) || [primary(x).join()])[0]));
+    }
     // The search opens an item by its first words.
     KINDS.forEach((k) => m[k].forEach((x, i) => { items++; const at = L.item(m, k, plain(x.text).split(' ').slice(0, 8).join(' ')); if (at !== i) bad.find.push(id + ' ' + k + ' ' + i + ' opens ' + at); }));
     [one, end].forEach((tree) => {
@@ -249,12 +263,15 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     });
     if (gap(html.join(''))) bad.gap.push(id);
   });
+  A.how = how; W.GLOSSARY_ALL = cards;
   none('the first screen of a topic names it, says that its list is everything, and has one button', bad.first);
   none('the questions that are asked less often are on the last screen, and on no other', bad.last);
   none('its parts are closed, none of them is empty, and each kind that a topic has is there', bad.parts);
   none('it has at most 10 links and buttons, also with 3 questions rated Not yet', bad.few);
   none('an address with the first words of a short item finds it', bad.find);
   check('the short items are in the data', items > 500, items);
+  none('how to answer: a link on both screens of a topic, and steps, sentences and a tip for each area', bad.how);
+  check('all areas have it', Object.keys(areas).length > 14, Object.keys(areas).length);
   none('the links of these screens work', bad.links);
   none('and they use the words of the new site', bad.words);
   none('without a gap in the text', bad.gap);
@@ -398,12 +415,14 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   const row = (k) => ({ short: { q: 'Q', a: 'A' }, see: { see: 'S', check: 'C', do: '' }, cmds: { c: 'ls', m: 'M', q: '' }, say: { q: 'Q', c: 'ls', m: 'M' }, ideas: { t: 'T', d: 'D' } })[k], m = { sayName: 'Say the command', sources: '' };
   ['short', 'see', 'cmds', 'say', 'ideas'].forEach((k) => { m[k] = ['one', 'two port 53', 'three'].map((x) => Object.assign({ text: x }, row(k))); });
   const id = topics.filter((x) => A.topic(x).extra.length && A.topic(x).cases.length && A.topic(x).quiz && A.topic(x).core.length > 1)[0], r = L.run(L.read('?topic=' + id + '&end=1')), state = A.state;
-  const none_ = Object.assign({}, m, { short: [], see: [], cmds: [], say: [], ideas: [] }), names = (x) => x.kids.map((k) => k.getAttribute('data-part') || k.tag), all = ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas'], tree = parse(L.rest(r, null, m));
+  const none_ = Object.assign({}, m, { short: [], see: [], cmds: [], say: [], ideas: [] }), names = (x) => x.kids.map((k) => k.getAttribute('data-part') || k.tag), all = ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas'], way = A.how;
+  A.how = () => null;
+  const tree = parse(L.rest(r, null, m));
   same('they come in a fixed order, and the quick quiz is one line at the end', names(tree), ['h2'].concat(all, 'a'));
   same('each only when it has something', names(parse(L.rest(r, null, none_))), ['h2', 'refs', 'cases', 'a']);
   A.state = (ref) => (ref === r.refs[0] ? 'again' : 'got');
   const many = parse(L.rest(r, null, m));
-  A.state = state;
+  A.state = state; A.how = way;
   same('they wait together in one part when questions rated Not yet need the room', [names(many), many.querySelectorAll('[data-part="all"] [data-part]').map((d) => d.getAttribute('data-part'))], [['all', 'a'], all]);
   const cited = parse(L.rest(r, null, Object.assign({}, m, { ideas: [], sources: '<ol><li>S</li></ol>' })));
   same('the sources of the short items are closed at the end of the last ones', [cited.querySelectorAll('summary').filter((s) => text(s) === 'Sources').length, text(cited.querySelector('[data-part="say"] .fold summary'))], [1, 'Sources']);
@@ -438,29 +457,23 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('and Close leads back to the answer', [t.has('dialog'), t.has('.answer .lead'), El.active === svg], [false, true, true]);
 }
 
-// ---------------------------------------------------------------- how to answer, with a made-up text
+// ---------------------------------------------------------------- how to answer
 {
-  const t = goto('learn.html?topic=' + four + '&role=support'), real = t.w.Ask.how, made = { intro: 'Say your steps.', steps: [{ t: 'Scope it.', d: 'Who has it?' }, { t: 'Prove it.', d: 'Name the test.' }], phrases: ['First I would check X.'], tip: 'Then stop.', table: { title: 'A good update', head: ['Part', 'Example'], rows: [['What you see', 'A 504']], note: '' } };
-  t.w.Ask.how = () => null;
-  t.go(0);
-  check('without a text for it there is no link to it', !t.has('.howto') && !/How to answer/.test(text(t.box)));
-  t.w.Ask.how = () => made;
-  t.go(0);
+  const t = goto('learn.html?topic=' + four + '&role=support'), made = { title: 'How to answer', about: 'A', loaded: true, intro: 'Say your steps.', steps: [{ t: 'Scope it', d: 'Who has it?' }, { t: 'Prove it', d: 'Name the test.' }], phrases: ['"First I would check X."'], tip: 'Then stop.', table: { title: 'A good update', head: ['Part', 'Example'], rows: [['What you see', 'A 504']], note: '' }, sources: '<ol><li>S</li></ol>' }, way = t.w.Ask.how;
+  t.w.Ask.how = () => made; t.go(0);
   same('the first screen has a plain link to it, and still one large button', [t.at('.howto a'), primary(t.box)], ['How to answer questions like these', ['Start']]);
   t.click('.howto a');
-  t.w.Ask.how = () => made; t.go(0);
-  same('it has the steps, sentences to say, a tip, and the table closed at the end', [t.at('h1'), t.box.querySelectorAll('.how ol li').map(text), t.at('.how ul'), t.at('.how .tip p'), t.box.querySelectorAll('.how details').map((d) => text(d.querySelector('summary')) + (d.open ? ' open' : ''))], ['How to answer', ['Scope it. Who has it?', 'Prove it. Name the test.'], 'First I would check X.', 'Then stop.', ['A good update']]);
+  same('it has the steps, sentences to say and a tip, and then the table and the sources, closed', [t.at('h1'), t.box.querySelectorAll('.how ol li').map(text).slice(0, 2), t.at('.how ul'), t.at('.how .tip p'), t.box.querySelectorAll('.how details').map((d) => text(d.querySelector('summary')) + (d.open ? ' open' : ''))], ['How to answer', ['Scope it Who has it?', 'Prove it Name the test.'], '"First I would check X."', 'Then stop.', ['A good update', 'Sources']]);
   same('its one large button starts the questions, and the way back is the topic', [primary(t.box), t.at('.stepline .back'), /more=how/.test(t.address)], [['Start the questions'], F.name, true]);
   t.click('.dock .primary');
   same('it opens the first question', [t.q, t.has('.answer')], [F.core[0], false]);
   t.rate('got'); t.go(-2);
   same('when some are answered it goes on with the next one', primary(t.box), ['Go on with question 2']);
-  t.w.Ask.how = () => made;
-  const end = parse(t.w.LearnPage.last(t.w.LearnPage.run(t.w.LearnPage.read('?end=1&topic=' + four)), null, t.w.Ask.more(four)));
-  same('on the last screen it is the first line of More on this topic', [text(end.querySelector('.rest h2')), text(end.querySelector('.rest').kids[1])], ['More on this topic', 'How to answer questions like these']);
-  t.w.Ask.how = () => null;
-  const none_ = new Tab().open('learn.html?topic=' + four + '&more=how&role=support');
-  if (!real) same('an address of it without a text opens the first screen of the topic', [none_.at('h1'), /more=/.test(none_.address)], [F.name, false]);
+  t.click('.stepline .back');
+  same('the way back leads to the first screen', [t.at('h1'), primary(t.box)], [F.name, ['Go on with question 2']]);
+  t.w.Ask.how = () => null; t.go(-1);
+  same('without a text its address opens the first screen of the topic, and no link to it', [t.at('h1'), /more=/.test(t.address), t.has('[data-go="how"]')], [F.name, false, false]);
+  t.w.Ask.how = way;
 }
 
 console.log('\n' + pass + ' passed' + (fail ? ', ' + fail + ' FAILED' : ''));

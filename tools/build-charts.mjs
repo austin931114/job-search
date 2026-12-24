@@ -17,8 +17,9 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = path.join(ROOT, 'site');
 export const SRC = path.join(ROOT, 'research_notes', 'Concept charts'), OUT = path.join(SITE, 'data', 'charts');
-// width: 306 px is what a card leaves on a phone of 375 px, so 322 at 14 px gives text of 13.3 px there. All sizes in px.
-export const LIMIT = { boxes: 9, words: 5, width: 322, height: 640, bytes: 8192, actors: 4, messages: 10, label: 7, title: 60, alt: 230 };
+// width: 306 px is what a card leaves on a phone of 375 px, so 322 at 14 px gives text of 13.3 px there. height: a page shows a
+// picture at most 60% as high as the screen, 490 px on both devices, so 520 gives 13.2 px. All sizes in px.
+export const LIMIT = { boxes: 9, words: 5, width: 322, height: 520, bytes: 8192, actors: 4, messages: 10, label: 7, title: 60, alt: 230 };
 const FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', SCALE = 1.15;
 
 // ------------------------------------------------------------ sources
@@ -63,12 +64,12 @@ async function browser(fn) {
 // ------------------------------------------------------------ one chart, inside the browser
 // Mermaid finds the places of boxes, lines and texts. This draws them again with the fewest marks: no styles, no markers, no
 // script and only two ids, so that the same file fits light and dark mode. Classes: see the block "charts" of site/ui.css.
-async function draw({ id, src, wrap, font }) {
+async function draw({ src, wrap, rank, font }) {
   const actors = (src.match(/^\s*participant\b/gm) || []).length, one = { fontFamily: font, fontSize: 14, htmlLabels: false };
   const gap = actors > 3 ? 6 : actors > 2 ? 16 : 70, width = actors > 3 ? 71 : actors > 2 ? 94 : 116;
   mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', ...one, themeVariables: { fontFamily: font, fontSize: '14px' },
-    flowchart: { htmlLabels: false, useMaxWidth: false, nodeSpacing: 14, rankSpacing: 30, padding: 6, wrappingWidth: wrap, diagramPadding: 4, subGraphTitleMargin: { top: 2, bottom: 6 } },
-    state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: 32, padding: 6 }, er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
+    flowchart: { htmlLabels: false, useMaxWidth: false, nodeSpacing: 14, rankSpacing: rank, padding: 6, wrappingWidth: wrap, diagramPadding: 4, subGraphTitleMargin: { top: 2, bottom: 6 } },
+    state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: rank + 2, padding: 6 }, er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
     sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, noteFontWeight: 650, actorFontSize: 14, actorFontWeight: 650 } });
   if (/^\s*erDiagram/m.test(src)) src = src.replace(/^(\s+)\w+ (\w+)(?: (PK|FK|UK))?\s*$/gm, (all, a, name, key) => a + (key ? key + '_ ' : 'o ') + name);
   // A state gets its class only when the class has a style.
@@ -224,14 +225,14 @@ export async function render(charts, sheet) {
     await pg.addScriptTag({ path: mermaidFile() });
     for (const c of charts) {
       let d, last;
-      // The widest texts that still fit a phone, as long as no word is cut. A source can fix it: %% wrap: 90
-      const fixed = Number((/^\s*%%\s*wrap:\s*(\d+)/m.exec(c.src) || [])[1]);
-      for (const wrap of fixed ? [fixed] : [150, 132, 118, 106, 96, 88, 80, 72]) {
+      // The widest texts and the widest gaps that fit, as long as no word is cut. A source can fix the width of the texts: %% wrap: 90
+      const fixed = Number((/^\s*%%\s*wrap:\s*(\d+)/m.exec(c.src) || [])[1]), fits = (x) => x.w <= LIMIT.width && x.h <= LIMIT.height, tries = [30, 23].flatMap((rank) => (fixed ? [fixed] : [150, 132, 118, 106, 96, 88, 80, 72]).map((wrap) => ({ rank, wrap })));
+      const over = (x) => Math.max(0, x.w - LIMIT.width) + Math.max(0, x.h - LIMIT.height) + 1000 * x.broken.length;
+      for (const t of tries) {
         let x;
-        try { x = await pg.evaluate(draw, { id: c.name, src: c.src, wrap, font: FONT }); last = null; } catch (e) { last = String(e.message || e).split('\n').slice(0, 4).join(' '); break; }
-        if (d && x.broken.length > d.broken.length) break;
-        d = x;
-        if (d.w <= LIMIT.width || !/flowchart/.test(d.kind)) break;
+        try { x = await pg.evaluate(draw, { src: c.src, ...t, font: FONT }); last = null; } catch (e) { last = String(e.message || e).split('\n').slice(0, 4).join(' '); break; }
+        if (!d || over(x) < over(d)) d = x;
+        if (!x.broken.length && fits(x) || !/flowchart|state/.test(x.kind)) break;
       }
       if (last) { out.push({ ...c, problems: ['Mermaid cannot draw it: ' + last] }); continue; }
       d.svg = frame(c, d); out.push({ ...c, ...d, problems: problemsOf(c, d) });
@@ -245,11 +246,11 @@ async function sheets(br, charts, dir) {
   fs.mkdirSync(dir, { recursive: true });
   const css = ['style.css', 'ui.css'].map((f) => fs.readFileSync(path.join(SITE, f), 'utf8')).join('\n');
   for (const [name, scheme, col] of [['phone-light', 'light', 343], ['ipad-dark', 'dark', 650]]) {
-    const across = col > 400 ? 2 : 3, pg = await br.newPage({ viewport: { width: across * (col + 14) + 14, height: 800 }, colorScheme: scheme });
+    const across = col > 400 ? 2 : 3, pg = await br.newPage({ viewport: { width: across * (col + 14) + 14, height: 816 }, colorScheme: scheme });
     for (let i = 0; i < charts.length; i += 6) {
       const part = charts.slice(i, i + 6);
-      await pg.setContent('<!doctype html><meta charset="utf-8"><style>' + css + '</style><style>body{overflow:visible}main{max-width:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(' + across + ',' + col + 'px);gap:14px;align-items:start}.q{padding:1.15rem;margin:0}.q p{margin:0 0 .5rem;font-size:13px;line-height:1.3}</style><main>' +
-        part.map((c) => '<article class="q"><p><b>' + escape(c.title) + '</b> ' + escape(c.name) + (c.problems.length ? ' (' + c.problems.length + ')' : '') + '</p>' + c.svg + '</article>').join('') + '</main>');
+      await pg.setContent('<!doctype html><meta charset="utf-8"><style>' + css + '</style><style>body{overflow:visible}main{max-width:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(' + across + ',' + col + 'px);gap:14px;align-items:start}.q{padding:1.15rem;margin:0}.q .answer{margin:0;padding:0;border:0}.q .answer .chart{margin:0}.q figcaption{font-size:14px;line-height:1.3}small{color:var(--muted);font-weight:400}</style><main>' +
+        part.map((c) => '<article class="q"><div class="answer"><figure class="chart"><figcaption>' + escape(c.title) + ' <small>' + escape(c.name) + (c.problems.length ? ' (' + c.problems.length + ')' : '') + '</small></figcaption>' + c.svg + '</figure></div></article>').join('') + '</main>');
       await pg.screenshot({ path: path.join(dir, name + '-' + String(i / 6 + 1).padStart(2, '0') + '.png'), fullPage: true });
     }
     await pg.close();

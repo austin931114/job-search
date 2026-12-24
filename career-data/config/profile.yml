@@ -134,9 +134,8 @@ location:
   country: "United States"
   city: "Aldie"
   timezone: "America/New_York (ET)"
-  # This file is read together with the private profile,
-  # private/career-profile/profile-private.md at the repository root. Any key
-  # that is not in either file is unstated: ask the owner.
+  # Form answers: private/career-profile/profile-private.md at the repository
+  # root, not in git.
   # For remote roles outside your country:
   # onsite_availability: "1 week/month in any city"
 
@@ -380,12 +379,11 @@ cover_letter:
 
 # ── Hard limits (user-stated 2026-12-15) ────────────────────────────────────
 # Each line is a dealbreaker: a JD sentence that states the fact means
-# "do not apply" (tracker status SKIP). modes/_profile.md has the detail, and
-# names the file to read with it.
+# "do not apply" (tracker status SKIP). modes/_profile.md has the detail.
 dealbreakers:
-  # Narrowed 2026-12-18. Missing years,
-  # coding interviews, travel up to about 30%, and well-paid data center technician
-  # work are flags now (see modes/_profile.md, Flags).
+  # Narrowed 2026-12-18: missing years, coding interviews, travel up to about 30%,
+  # and well-paid data center technician work are flags now (see modes/_profile.md,
+  # Flags).
   - "On-site or hybrid work location outside Northern Virginia (Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them). Washington DC and anywhere in Maryland are a hard no. Fully remote in the US is fine."
   - "Senior, staff, principal, or director level, or base pay mostly above $150,000."
   # The Amazon and AWS rule was lifted by the owner on 2026-12-22.

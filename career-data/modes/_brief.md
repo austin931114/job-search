@@ -3,7 +3,7 @@
 <!-- USER LAYER. Written 2026-12-15 from cv.md, config/profile.yml and
      modes/_profile.md. Keep short: read once per role in triage. -->
 
-**Read `../private/career-profile/profile-private.md` before the first posting** (the path is from `career-ops/`; from the repository root it is `private/career-profile/profile-private.md`). It completes this brief, with the same force, and says how to record what it decides. If it is missing, say so and ask the owner; an unattended run stops there and leaves the postings waiting.
+**Read `../private/career-profile/profile-private.md` before the first posting.** The path is from `career-ops/`; from the repository root it is `private/career-profile/profile-private.md`. It holds the owner's notes for triage and the form answers, and it is not in git. If it is missing on this computer, stop and ask the owner.
 
 ## Identity
 AI and data engineer, entry-to-mid level. Resume says 4+ years; about 3 years full-time non-internship plus freelance since Aug 2023. Aldie, VA 20105 (Eastern). Fluent English and Mandarin. Available immediately. Weak at LeetCode-style interviews.

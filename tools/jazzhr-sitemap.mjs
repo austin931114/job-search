@@ -8,21 +8,19 @@
 // What a run does:
 //   1. Reads the sitemap and keeps the links whose title passes title_filter.
 //   2. Leaves out every link already in career-data/data/scan-history.tsv (any
-//      status), pipeline.md, applications.md or the log of the local steps.
+//      status), pipeline.md or applications.md.
 //   3. Reads each remaining employer's board once, for each job's real title and
 //      place, and applies title_filter and location_filter again. It also drops a
 //      place whose every named state is outside Virginia, unless the place or the
 //      title says remote. location_filter lets "Arlington, TX" and "Gainesville, FL"
 //      through, because its allow list names bare town names
 //      (research_notes/job-search-2026-12-23/NEW-SOURCES.md, section 7).
-//   4. Opens each job that passes. It applies max_posting_age_days and the
-//      blacklist, then this computer's local steps, if it has any (LOCAL_STEPS
-//      below), to the description and the employer's own application-form
-//      questions. The local check is a plain word search, so the run prints the
-//      words it found for each job it drops.
+//   4. Opens each job that passes, and applies max_posting_age_days and the
+//      blacklist.
 //   5. Adds the rest to pipeline.md for triage, with experience_filter's years
-//      label. Every other job it checked is logged, most of them in
-//      scan-history.tsv (portal `jazzhr-sitemap`), so the next run skips it.
+//      label. The jobs it drops go to scan-history.tsv (portal
+//      `jazzhr-sitemap`), so the next run skips them.
+// An add-on file (ADDON below) can add steps to these.
 // Links whose title fails title_filter are not recorded, so the public scan log
 // gets only the title-matching jobs, not all 100,000 links in the sitemap.
 //
@@ -58,19 +56,14 @@ const { parseScanHistoryLine, scanHistoryDataLines } = await load('lib/scan-hist
 const http = await load('providers/_http.mjs');
 const jazz = await load('providers/jazzhr.mjs');
 const { htmlToText } = await load('providers/_html-to-text.mjs');
-const { decodeEntities } = await load('providers/_html-entities.mjs');
 const { DEFAULT_USER_AGENT } = await load('user-agent.mjs');
 const { resolveExperienceFilter, applyExperienceFilter } = await load('jd-years.mjs');
 const { withPipelineLock } = await load('pipeline-lock.mjs');
 
 const SOURCE = 'jazzhr-sitemap';
-// This computer's own steps, if it has any (private/ is not in git). The file may export
-//   titles          more words for title_filter.negative
-//   log             a file with the columns of scan-history.tsv, for the jobs `check` drops
-//   before(tools)   a step to run first; returns the lines to print
-//   check(sentences, questions)   returns { drop: [words], notes: [words] }
-const LOCAL_STEPS = 'private/career-profile/local-steps.mjs';
-const local = existsSync(join(ROOT, LOCAL_STEPS)) ? await import(pathToFileURL(join(ROOT, LOCAL_STEPS)).href) : null;
+// Optional, and not in git: a file with more steps for this computer. It says itself what it does.
+const ADDON = join(ROOT, 'private', 'career-profile', 'local-steps.mjs');
+const addon = existsSync(ADDON) ? await import(pathToFileURL(ADDON).href) : null;
 const ROBOTS_URL = 'https://app.jazz.co/robots.txt';
 const CACHE_DIR = join(tmpdir(), 'job-search-jazzhr-sitemap');
 const CACHE_MS = 12 * 60 * 60 * 1000;
@@ -122,26 +115,25 @@ const localDate = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).t
 const today = localDate(new Date());
 const cfg = loadYaml(readFileSync(scan.PORTALS_PATH, 'utf8')) ?? {};
 const titleOk = scan.buildTitleFilter(cfg.title_filter);
-const localTitleOk = scan.buildTitleFilter({ negative: local?.titles ?? [] });
 const locationOk = scan.buildLocationFilter(cfg.location_filter);
 const ageOk = scan.buildPostingAgeFilter(cfg.max_posting_age_days);
 const blacklist = scan.loadBlacklist();
 const experience = resolveExperienceFilter(cfg.experience_filter, scan.loadCandidateYears());
 
-// A JazzHR job counts as checked when any row in the scan log, the local log, the
-// pipeline or the tracker names it, whatever its status. Matched on employer and job
-// id, so a job whose title (and so its link) changed is not checked twice.
+// A JazzHR job counts as checked when any row in the scan log, the pipeline or the
+// tracker names it, whatever its status. Matched on employer and job id, so a job
+// whose title (and so its link) changed is not checked twice.
 function loadCheckedIds() {
   const ids = new Set();
   const add = (url) => {
     const job = parseJobUrl(url);
     if (job) ids.add(idKey(job));
   };
-  for (const path of [scan.SCAN_HISTORY_PATH, local?.log]) {
-    for (const line of scanHistoryDataLines(path && existsSync(path) ? readFileSync(path, 'utf8') : '')) {
-      if (line.includes('.applytojob.com/')) add(parseScanHistoryLine(line).url);
-    }
+  const history = existsSync(scan.SCAN_HISTORY_PATH) ? readFileSync(scan.SCAN_HISTORY_PATH, 'utf8') : '';
+  for (const line of scanHistoryDataLines(history)) {
+    if (line.includes('.applytojob.com/')) add(parseScanHistoryLine(line).url);
   }
+  for (const url of addon?.seen?.() ?? []) add(url);
   for (const key of scan.loadSeenUrls(scan.scanHistoryPolicy(cfg)).seen) add(key);
   return ids;
 }
@@ -242,25 +234,6 @@ function otherStateOnly(location, title = '') {
   return found.size > 0 && !found.has('VA');
 }
 
-// ── The local check ─────────────────────────────────────────────────
-
-// The posting's sentences: block tags end one, and so does a full stop after a
-// lowercase word ("U.S. based" stays whole). A description sent as escaped
-// markup is unescaped first, so its tags still end sentences.
-function sentences(title, html) {
-  let raw = String(html ?? '');
-  if (/&lt;\s*\/?[a-z]/i.test(raw)) raw = decodeEntities(raw);
-  const marked = raw.replace(/<\/?(?:p|div|li|ul|ol|br|h[1-6]|tr|td|table|section)\b[^>]*>/gi, ' ¶ ');
-  const text = htmlToText(marked, { cap: 200_000 });
-  return [title, ...text.split(/¶|(?<=[a-z0-9)]{2}[.!?;])\s+(?=[A-Z])|\s[•·▪●]\s/)]
-    .map((s) => String(s ?? '').trim())
-    .filter(Boolean);
-}
-
-// `questions` are the employer's own application-form questions. JazzHR's standard
-// questions, which are on every form, are not among them.
-const screen = (title, html, questions) => local?.check?.(sentences(title, html), questions) ?? { drop: [], notes: [] };
-
 // ── Job pages ───────────────────────────────────────────────────────
 
 function jobPostingNode(html) {
@@ -287,14 +260,10 @@ function salaryOf(node) {
   return { min: min * factor, max: max * factor, currency: base.currency || 'USD' };
 }
 
-// JazzHR job pages come in two layouts. The first marks the description
-// `id="job-description"` and each employer question with a label whose id is
-// `resumator-questionnaire-q<number>-label`. The second marks the description
-// `id="resumator-job-description"`, the place `id="resumator-job-location"`, and
-// puts each question's text in a `resumator-label` block inside `id="resumator-q<number>"`.
-// Questions with a number are the employer's own; JazzHR's standard ones have names.
-
 // The job description on the page: from the description block to the application form.
+// JazzHR job pages come in two layouts. The first marks the description
+// `id="job-description"`; the second marks it `id="resumator-job-description"` and the
+// place `id="resumator-job-location"`.
 function pageDescription(html) {
   const start = html.search(/id=["'](?:resumator-)?job-description["']/i);
   if (start < 0) return '';
@@ -303,15 +272,12 @@ function pageDescription(html) {
     .map((re) => rest.search(re)).filter((i) => i > 0);
   return rest.slice(rest.indexOf('>') + 1, ends.length ? Math.min(...ends) : undefined);
 }
-const formQuestions = (html) => [
-  ...html.matchAll(/<label\b[^>]*id=["']resumator-questionnaire-q\d+-label["'][^>]*>([\s\S]*?)<\/label>/gi),
-  ...html.matchAll(/id=["']resumator-q\d+["'][^>]*>\s*<div\b[^>]*class=["'][^"']*resumator-label[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi),
-].map((m) => htmlToText(m[1]).replace(/\*\s*$/, '').trim()).filter(Boolean);
 
 // Fills the offer from its job page: description, posting and closing dates,
 // employer name, pay, job type, and the place when the board gave none. Some
 // employers' pages carry no structured job details (JSON-LD); the page's own
-// header and description block are read then. Null when the page shows no job.
+// header and description block are read then. Returns the description, or null when
+// the page shows no job.
 function readJobPage(html, offer) {
   const node = jobPostingNode(html);
   const described = node?.description || pageDescription(html);
@@ -337,7 +303,7 @@ function readJobPage(html, offer) {
     if (place) offer.location = htmlToText(place[1]);
   }
   if (!offer.description) offer.description = htmlToText(described);
-  return { html: described, questions: formQuestions(html) };
+  return described;
 }
 
 const boardCompany = (html) => htmlToText((/<title>([\s\S]*?)<\/title>/i.exec(html) || [])[1] || '')
@@ -351,10 +317,9 @@ const isRefusal = (err) => err?.status === 403 || err?.status === 429 || http.is
 const isGone = (err) => err?.status === 404 || err?.status === 410;
 const brief = (err) => String(err?.message ?? err).split('\n')[0].slice(0, 120);
 
-const STATUSES = ['skipped_title', 'skipped_location', 'skipped_age', 'skipped_content', 'skipped_expired'];
+const STATUSES = ['skipped_title', 'skipped_location', 'skipped_age', 'skipped_expired'];
 let pending = { kept: [], text: new Map(), ...Object.fromEntries(STATUSES.map((s) => [s, []])) };
-const totals = { boards: 0, kept: 0, added: 0, blacklisted: 0, otherState: 0, failed: [], ...Object.fromEntries(STATUSES.map((s) => [s, 0])) };
-const dropsForWording = [];
+const totals = { boards: 0, kept: 0, added: 0, blacklisted: 0, addon: 0, otherState: 0, failed: [], ...Object.fromEntries(STATUSES.map((s) => [s, 0])) };
 const keptForReport = [];
 let refusals = 0;
 let stopped = '';
@@ -394,9 +359,9 @@ async function checkJob(offer, { onBoard }) {
     if (isGone(err)) return record('skipped_expired', offer);
     return totals.failed.push(`${offer.url}: ${brief(err)}`);
   }
-  const page = readJobPage(html, offer);
+  const description = readJobPage(html, offer);
   // A job missing from its employer's board whose page shows no job is closed.
-  if (!page) return onBoard ? totals.failed.push(`${offer.url}: no job details on the page`) : record('skipped_expired', offer);
+  if (description === null) return onBoard ? totals.failed.push(`${offer.url}: no job details on the page`) : record('skipped_expired', offer);
   if (!onBoard && !titleOk(offer.title)) return record('skipped_title', offer);
   if ((!onBoard || !hadPlace) && !placeOk(offer)) return record('skipped_location', offer);
   if (!ageOk(offer.postedAt)) return record('skipped_age', offer);
@@ -404,14 +369,12 @@ async function checkJob(offer, { onBoard }) {
     totals.blacklisted++;
     return;
   }
-  const { drop, notes } = screen(offer.title, page.html, page.questions);
-  if (drop.length === 0 && !localTitleOk(offer.title)) drop.push('title');
-  if (drop.length > 0) {
-    dropsForWording.push({ offer, words: drop });
-    return record('skipped_content', offer);
+  offer.note = `src: JazzHR sitemap ${today}`;
+  if (addon?.takes?.(offer, description, html)) {
+    totals.addon++;
+    return;
   }
-  offer.note = [`src: JazzHR sitemap ${today}`, ...notes].join('; ');
-  pending.text.set(offer.url, htmlToText(page.html, { cap: 200_000 }));
+  pending.text.set(offer.url, htmlToText(description, { cap: 200_000 }));
   pending.kept.push(offer);
   totals.kept++;
 }
@@ -485,11 +448,11 @@ async function flush(final = false) {
   for (const status of ['skipped_title', 'skipped_location', 'skipped_age']) {
     if (batch[status].length > 0) await scan.appendUnrecordedToScanHistory(batch[status], today, status);
   }
-  if (batch.skipped_content.length > 0) await scan.appendToScanHistory(batch.skipped_content, today, 'skipped_content', { historyPath: local.log });
+  await addon?.save?.({ scan, today });
   if (batch.skipped_expired.length > 0) await scan.appendToScanHistory(batch.skipped_expired, today, 'skipped_expired');
 }
 
-for (const line of (await local?.before?.({ scan, withPipelineLock, dryRun: opts.dryRun })) ?? []) console.log(line);
+await addon?.start?.({ scan, withPipelineLock, dryRun: opts.dryRun });
 const checked = loadCheckedIds();
 const byTenant = new Map();
 let summary;
@@ -510,7 +473,8 @@ if (opts.jobs.length > 0) {
   }
   const links = sitemap.links;
   const open = links.filter((job) => !closedId(job.id));
-  const matching = open.filter((job) => titleOk(slugTitle(job.slug)) && localTitleOk(slugTitle(job.slug)));
+  const wanted = (title) => titleOk(title) && (addon?.titleOk?.(title) ?? true);
+  const matching = open.filter((job) => wanted(slugTitle(job.slug)));
   const fresh = matching.filter((job) => !checked.has(idKey(job)));
   for (const job of fresh) byTenant.set(job.tenant, [...(byTenant.get(job.tenant) || []), job]);
   const boards = new Set(links.map((job) => job.tenant)).size;
@@ -521,7 +485,6 @@ if (opts.jobs.length > 0) {
     + ` ${fresh.length.toLocaleString('en-US')} new on ${byTenant.size.toLocaleString('en-US')} boards.`;
 }
 console.log(summary);
-if (!local) console.log(`${LOCAL_STEPS} is not on this computer, so the local check is off. Read each added job against the private profile in triage.`);
 
 const queue = [...byTenant.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(0, opts.maxBoards);
 if (queue.length < byTenant.size) console.log(`Reading the first ${queue.length} of those boards (--max-boards).`);
@@ -551,9 +514,9 @@ await flush(true);
 // ── Report ──────────────────────────────────────────────────────────
 
 const clip = (s, n) => (String(s ?? '').length > n ? `${String(s).slice(0, n - 1)}…` : String(s ?? ''));
-console.log(`\nBoards read: ${totals.boards} of ${queue.length}. Jobs checked: ${STATUSES.reduce((n, s) => n + totals[s], 0) + totals.kept + totals.blacklisted}.`);
+console.log(`\nBoards read: ${totals.boards} of ${queue.length}. Jobs checked: ${STATUSES.reduce((n, s) => n + totals[s], 0) + totals.kept + totals.blacklisted + totals.addon}.`);
 console.log(`  dropped: ${totals.skipped_title} on title, ${totals.skipped_location} on location (${totals.otherState} of them in another state), ${totals.skipped_age} on posting age,`
-  + ` ${totals.skipped_content} on the local check, ${totals.skipped_expired} closed, ${totals.blacklisted} on the blacklist`);
+  + ` ${totals.skipped_expired} closed, ${totals.blacklisted} on the blacklist`);
 console.log(`  passed: ${totals.kept}${opts.dryRun ? ' (dry run: nothing written)' : `; ${totals.added} added to pipeline.md`}`);
 if (keptForReport.length > 0) {
   console.log('\nPassed (triage these in pipeline.md):');
@@ -562,12 +525,7 @@ if (keptForReport.length > 0) {
     console.log(`  ${clip(o.company, 30)} | ${clip(o.title, 60)} | ${clip(o.location, 30)}${pay ? ` | ${pay}` : ''}${o.years?.label ? ` | yrs: ${o.years.label}` : ''} | ${o.url}`);
   }
 }
-if (dropsForWording.length > 0) {
-  console.log('\nDropped on the local check (it is a word search; open any that look wrong):');
-  for (const { offer: o, words } of dropsForWording) {
-    console.log(`  ${clip(o.company, 30)} | ${clip(o.title, 60)} | ${clip(o.location, 25)} | "${clip(words.join('", "'), 60)}" | ${o.url}`);
-  }
-}
+addon?.finish?.();
 if (totals.failed.length > 0) {
   console.log(`\n${totals.failed.length} pages could not be read; their jobs stay unchecked and the next run tries them again:`);
   for (const line of totals.failed.slice(0, 15)) console.log(`  ${line}`);

@@ -10,7 +10,7 @@
 
 ## Read This First
 
-Read `private/career-profile/profile-private.md` together with this file, before you score, skip or draft anything. The path is from the repository root; from `career-ops/` it is `../private/career-profile/profile-private.md`. It completes the sections below, every one with the same force as here, and says how to record what it decides. If it is missing on this computer, say so and ask the owner. An unattended run stops there: no triage, no evaluation and no draft without it.
+Read `private/career-profile/profile-private.md` together with this file, before any triage, evaluation or draft. It holds the form answers, the pay answers and the owner's notes for this work, and it is not in git. The path is from the repository root; from `career-ops/` it is `../private/career-profile/profile-private.md`. If it is missing on this computer, stop and ask the owner.
 
 ## Your Target Roles
 
@@ -66,8 +66,7 @@ These were hard limits until 2026-12-17. Now they lower the score a little and g
 ## Form Answers
 
 - The standing form answers are in the private profile. Never write an answer into a tracked file.
-- When a posting or a form says who may apply, a report quotes it and stops there: no tier, symbol, rating or conclusion. Leave the `work_auth` field out of the Machine Summary, and mark such a row `➖ N/A` in the requirements table. This replaces the tiers in the report template (`modes/oferta.md`, `batch/batch-prompt.md`).
-- Citizenship, demographic (gender, race, veteran status, disability), and legal disclosure questions: ask the candidate every time. Never answer them on the candidate's behalf.
+- Demographic questions (gender, race, veteran status, disability) and legal disclosures: ask the candidate every time. Never answer them on the candidate's behalf.
 
 ## Your Adaptive Framing
 

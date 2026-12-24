@@ -268,7 +268,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     function li(l) { return l.map(function (x) { return '<li>' + (x.t ? '<b>' + x.t + '</b>' + x.d : x) + '</li>'; }).join(''); }
     return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead">' + h.intro + '</p>' : '') +
       '<article class="q how"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
-      (t ? fold(t.title, '', '<table><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') +
+      (t ? fold(t.title, '', '<table><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') + (h.sources ? fold('Sources', '', h.sources) : '') +
       '</article><div class="dock"><a class="btn primary" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start the questions') + '</a></div>';
   }
 
@@ -480,7 +480,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (m.sources) h.filter(function (x) { return m[x[0]]; }).slice(-1).forEach(function (x) { x[3] += fold('Sources', '', m.sources); });
     var way = howLink(r, 'line'), many = h.length + (way ? 1 : 0) > room, html = way + h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
     quiz = quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '';
-    return many ? fold('More on this topic', '', html, 'all') + quiz : html + quiz ? '<h2>More on this topic</h2>' + html + quiz : '';
+    return many ? fold('More on this topic', [t.extra.length + m.short.length ? 'questions' : '', tasks.length + t.tasks ? 'tasks' : ''].filter(Boolean).join(', '), html, 'all') + quiz : html + quiz ? '<h2>More on this topic</h2>' + html + quiz : '';
   }
   // The item of a closed part that starts with these words, or else the one that has nearly all of them, and every number. -1 for
   // none: an item that repeats a question is not on the page.
@@ -646,6 +646,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       var h = mine === turn && A.how && A.how(R.topic.id);
       if (mine !== turn) return;
       if (!h) { history.replaceState(state(), '', L.to(R, -1)); show(); return; }
+      if (!h.loaded) { paint('<h1 tabindex="-1">How to answer</h1><p>The text did not load. Load the page again.</p>', 'How to answer'); return; }
       paint(L.how(R, h), 'How to answer: ' + R.name);
       dress(box.querySelector('.how'));
     });
