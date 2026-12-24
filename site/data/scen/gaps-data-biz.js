@@ -355,7 +355,7 @@ window.SCEN = (window.SCEN || []).concat([
      "re": "partial"
     },
     {
-     "label": "Says when the open question will be answered",
+     "label": "Says when the parked question will be answered",
      "re": "friday"
     },
     {
@@ -381,7 +381,7 @@ window.SCEN = (window.SCEN || []).concat([
    "rubric": [
     "Can someone who missed the session act on it?",
     "Is there exactly one task for this week?",
-    "Does every open question have an answer or a date?",
+    "Does every parked question have an answer or a date?",
     "Would the finance manager see the goal and when progress gets checked?"
    ],
    "model": "Subject: Invoice payments training: recording, guide and one task\n\nHi all,\n\nThank you for joining yesterday's session on paying invoices in the portal. Here is everything in one place.\n\n- Recording (45 minutes): [link]. The payment steps start at minute 15.\n- One-page guide: [link].\n\nYour one task this week: by Friday, set up online payment for 2 of your own customers, using the guide.\n\nAnswers to your questions:\n- Can a customer pay part of an invoice? Yes. Partial payments are turned on for your account.\n- Can reminders go to a second email address? I don't know yet. Our product team will answer by Friday, and I'll send you the answer that day.\n\nIf you had sign-in trouble and left early, reply to this email and I'll book 15 minutes with you this week to go through it.\n\nOur goal, agreed with [finance manager], is 40% of invoices paid online within 60 days. We'll look at the first numbers together on our call on Thursday, January 14, at 10:00 am Eastern.\n\nBest regards,\n[Name]",
@@ -469,7 +469,7 @@ window.SCEN = (window.SCEN || []).concat([
    "scenario": "You are the CSM for Harbor Logistics (made up): $180,000 a year, renewing in 60 days, usage steady. This morning your champion, the operations director who bought the product and runs your monthly calls, wrote that Friday is their last day; they are moving to another company. You met the CFO, who signs, once, a year ago.",
    "options": [
     {
-     "t": "Today, ask the champion who takes over and for a handover meeting this week. Then meet the new owner and the CFO with a one-page summary of results and the renewal steps, and pass the champion's new company to sales as a possible lead.",
+     "t": "Today, ask the champion who takes over and for a meeting this week to hand over the relationship. Then meet the new owner and the CFO with a one-page summary of results and the renewal steps, and pass the champion's new company to sales as a possible lead.",
      "why": "Best. It uses the champion's last days to hand over the relationship, brings in the person who signs while there is still time, and turns the departure into a lead."
     },
     {

@@ -197,7 +197,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "An MSP's old PowerShell script creates users with the MSOnline module. It has failed for every client since mid 2025. What is the right fix?",
    "o": [
-    "Rewrite it with the Microsoft Graph PowerShell SDK or Microsoft Entra PowerShell",
+    "Rewrite it with Microsoft Graph PowerShell or Microsoft Entra PowerShell",
     "Reinstall the MSOnline module from the PowerShell Gallery",
     "Give the script's account the Global Administrator role",
     "Point the script at the Azure AD Graph API instead"
@@ -205,7 +205,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     0
    ],
-   "e": "Microsoft retired MSOnline PowerShell between early April and late May 2025 and named the Microsoft Graph PowerShell SDK and Microsoft Entra PowerShell as its replacements. The older Azure AD Graph API is gone too: its last extended access ended on 2025-08-31.",
+   "e": "Microsoft retired MSOnline PowerShell between early April and late May 2025 and named Microsoft Graph PowerShell and Microsoft Entra PowerShell as its replacements. The older Azure AD Graph API is gone too: its last extended access ended on 2025-08-31.",
    "w": [
     "",
     "Reinstalling does not help: the module itself was retired and stopped working.",
@@ -241,7 +241,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ],
    "e": "`DUPLICATES_DETECTED` is Salesforce's own error, returned when a duplicate rule blocks a create. Ask the Salesforce admin which rule fired, then merge with the existing records or change the rule, as Adobe's guidance says.",
    "w": [
-    "A record that is waiting for the next cycle shows no sync error.",
+    "Records waiting for the next cycle show no sync error.",
     "A merge inside Marketo would not produce a Salesforce error.",
     "Lost access gives an access error on every lead, not a duplicate error.",
     ""
@@ -1467,7 +1467,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     3
    ],
-   "e": "By default Gong allows 3 requests per second and 10,000 per 24 hours, shared by all of the company's keys and integrations, and it rejects requests over the limit with 429 and a Retry-After header. Pulling only what changed cuts the requests, and waiting the Retry-After seconds avoids more rejections.",
+   "e": "By default Gong allows 3 requests per second and 10,000 per 24 hours, shared by all of the company's keys and integrations, and it rejects requests over the limit with HTTP 429 and a Retry-After header. Pulling only what changed cuts the requests, and waiting the Retry-After seconds avoids more rejections.",
    "w": [
     "All keys share one company limit, so more keys do not help.",
     "Retrying at once keeps hitting the limit and wastes the day's quota.",
@@ -2470,12 +2470,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "analyst": "more",
     "solutions": "less"
    },
-   "q": "Retargeting ads show a return on ad spend of 8 in the ad platform. A geographic test turns them off in half of the regions for 4 weeks. The regions with ads sell $30,000 more than the regions without them predict, and the ads cost $60,000. What is the incremental return?",
+   "q": "Retargeting ads show a return on ad spend of 8 in the ad platform. A geographic test turns them off in half of the areas for 4 weeks. The areas with ads sell $30,000 more than the areas without them predict, and the ads cost $60,000. What is the incremental return?",
    "o": [
     "0.5: most sales the platform credits would have happened anyway",
     "8: the platform already counts only the sales its ads caused",
     "2.0: the cost divided by the extra sales",
-    "4: the platform's 8 halved, since half the regions had no ads"
+    "4: the platform's 8 halved, since half the areas had no ads"
    ],
    "a": [
     0
@@ -2514,7 +2514,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     2
    ],
-   "e": "Two tools can both be right because they answer different questions: who started the deal, and who touched it. Put the rules side by side, show sourced and influenced separately, and tie both to cost, as a pipeline-to-spend ratio. UserGems's own help pages call attribution directional and say models will always disagree.",
+   "e": "Two tools can both be right because they answer different questions: who started the deal, and who touched it. Put the rules next to each other, show sourced and influenced separately, and tie both to cost, as a pipeline-to-spend ratio. UserGems's own help pages call attribution directional and say models will always disagree.",
    "w": [
     "Redefining sourced to match inflates it and breaks the comparison with earlier reviews.",
     "Attacking the customer's tool loses trust and does not settle which question each report answers.",
@@ -3254,7 +3254,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "imp": {
     "data-ai": "less"
    },
-   "q": "A manager types 'revenue by region last quarter' into ThoughtSpot's Spotter. What lets you check where its number came from?",
+   "q": "A manager types 'revenue by market last quarter' into ThoughtSpot's Spotter. What lets you check where its number came from?",
    "o": [
     "It always returns the same number as last quarter's Liveboard",
     "Its search tokens come from the semantic model and become SQL",
@@ -3264,7 +3264,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     1
    ],
-   "e": "ThoughtSpot's documentation says Spotter turns a question into search tokens checked against the semantic model, then into SQL. So the meaning of revenue and region comes from the model, and you can read the tokens and the query behind the number.",
+   "e": "ThoughtSpot's documentation says Spotter turns a question into search tokens checked against the semantic model, then into SQL. So the meaning of revenue and market comes from the model, and you can read the tokens and the query behind the number.",
    "w": [
     "A Liveboard is a dashboard built earlier; it is not what Spotter answers from, and the numbers can differ.",
     "",
@@ -3298,7 +3298,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     2
    ],
-   "e": "Oracle's time to fill counts the days between the requisition opening and its being filled: 2026-09-01 to 2026-10-13 is 42 days. The posting date and the acceptance date are milestones inside that clock, not its ends.",
+   "e": "Oracle's time to fill counts the days between the requisition opening and its being filled: 2026-09-01 to 2026-10-13 is 42 days. The posting date and the acceptance date are steps inside that clock, not its ends.",
    "w": [
     "33 days starts at the posting date, 9 days after the requisition opened.",
     "35 days stops at the offer acceptance, before the requisition was filled.",
@@ -3776,7 +3776,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     1
    ],
-   "e": "Bagging, and the random forest built on it, trains deep trees side by side on resampled rows and averages them, so their separate errors partly cancel. Boosting is sequential: each small tree is fitted to what the model so far still gets wrong (the negative gradient of the loss). That is why boosting can overfit if it runs too long, while adding trees does not make a forest overfit.",
+   "e": "Bagging, and the random forest built on it, trains deep trees independently on resampled rows and averages them, so their separate errors partly cancel. Boosting is sequential: each small tree is fitted to what the model so far still gets wrong (the negative gradient of the loss). That is why boosting can overfit if it runs too long, while adding trees does not make a forest overfit.",
    "w": [
     "It is the other way around: a random subset of inputs at each split is the forest's own rule (max_features).",
     "",
