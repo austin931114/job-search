@@ -99,6 +99,7 @@ In order of importance:
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the auction, OpenRTB fields, Prebid, the discrepancy case. The site now tags its ads.txt, sellers.json and VAST part Less important (as of 2026-12-23); read it anyway, because this posting names VAST and CTV and OpenX's docs list ads.txt ([1], [14]).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [SQL](../../site/subject.html?id=sql) `sql`: discrepancies and custom reports.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: reproducing issues, response codes, timeouts.
+- More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: Charles and editing JavaScript and the DOM are named in the posting; SSL proxying, DOM change breakpoints and the Console's frame context.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: engineering titles for a seat that asks for 3 to 5 years of support work ([1]).
@@ -114,8 +115,7 @@ Missing from the site:
 - Ad quality and invalid traffic controls: required ([1]). The `ind-ad` guide now defines viewability and the quality share ("How adtech makes money: fees, quality and CTV"), names TAG's fraud certification ("Adtech rules: consent, state privacy laws and audits") and has a practice question on an ad that sends phones to a fake virus warning; how an exchange filters invalid traffic and screens creatives is still missing.
 - Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 added a file for server-side ad insertion, and SIMID replaces the deprecated VPAID (as of 2026-12-17; [19]); OpenRTB 2.6 added ad pods ([17]). "How adtech makes money: fees, quality and CTV" now gives CTV prices and the share of CTV spend that could not be measured, not these formats.
 - ads.txt, app-ads.txt and `schain` in depth: who may sell a publisher's inventory, and every seller on the path (as of 2026-09-14; [18]).
-- JavaScript and DOM debugging: console errors are in "Browser developer tools" and "JavaScript basics: one thread, promises and fetch" (`browser`); breakpoints and editing the DOM are missing, and the site's "DOM" pages mean optical monitoring.
-- Charles (only a key term on the site), Looker Studio (two lines) and GCP Logs Explorer (named once, in the `ind-ad` guide).
+- Looker Studio (two lines) and GCP Logs Explorer (named once, in the `ind-ad` guide).
 
 ## Gaps and how to answer them (Less important)
 
