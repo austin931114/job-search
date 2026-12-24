@@ -133,9 +133,15 @@
     (String(text || '').match(/.+?[.!?]["\])]*(?=\s+["\[A-Z`*]|$)/g) || [String(text || '')]).some(function (s) { var w = split(s).length; if (n && n + w > max) return true; out += (out ? ' ' : '') + s.trim(); n += w; return false; });
     return (out.match(/<[a-z]/g) || []).length === (out.match(/<\//g) || []).length ? out : text;
   }
+  // The texts still say the tags of the old pages and the names of their parts. The same in the words of this site.
+  var WORDS = [[/\b(is|are|it's|also|as|be|was|look|looks|stay|stays|becomes|(?:makes?|made) (?:this|it|them))((?:\s|<[^>]+>)+)(More|Less) important\b/g, function (all, a, b, x) { return a + b + (x === 'More' ? 'important' : 'less important'); }],
+    [/(^|>)(\s*)(?:More important|Less important|Can skip): (\w)/g, function (all, a, b, c) { return a + b + c.toUpperCase(); }], [/\b(More|Less) important for\b/g, function (all, x) { return 'Matters ' + (x === 'More' ? 'most' : 'less') + ' for'; }],
+    [/\bnot Can skip\b/g, 'but not useless'], [/\bCan skip for\b/g, 'Not needed for'], [/(^|>\s*|[.:] )Can skip\b/g, '$1Not needed'], [/(^|>|[.:] )(More|Less) important\b/g, function (all, a, x) { return a + 'Matters ' + x.toLowerCase(); }], [/\bMore important\b/g, 'important'], [/\bLess important\b/g, 'less important'], [/\bCan skip\b/g, 'not needed'],
+    [/\bWorked scenario\b/g, 'Worked example'], [/\b(this|This) (?:interview |study )?guide\b/g, '$1 site'], [/\b(this|This) section\b/g, '$1 text'], [/\bthe subject (?=<a |&quot;)/g, 'the topic '], [/\b(this|This) subject\b/g, '$1 topic']];
   // No tags, no timers, no quiz buttons, and headings that fit under "More detail".
   function clean(html) {
-    return html.replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, '').replace(/ data-imp="[^"]*"/g, '').replace(/<a [^>]*data-qbtn=[\s\S]*?<\/a>/g, '')
+    html = WORDS.reduce(function (h, w) { return h.replace(w[0], w[1]); }, html.replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, ''));
+    return html.replace(/ data-imp="[^"]*"/g, '').replace(/<a [^>]*data-qbtn=[\s\S]*?<\/a>/g, '')
       .replace(/<div class="row"[^>]*>\s*<\/div>/g, '').replace(/<(\/?)h4\b/g, '<$1h3');
   }
   // Is there a page to draw on? Without one (in the tests), a diagram or a video stays a placeholder that Prep.mount fills.

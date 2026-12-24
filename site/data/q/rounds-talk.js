@@ -12,10 +12,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "How you designed a system that ten million people can use at once",
       "How a team that had dropped a tool came back to it and stayed",
       "How your demo won a customer who was looking at two rivals, too",
-      "How you held your price, and the customer signed with a small discount"
+      "How you held your price to the end, and the customer signed after all"
     ],
     "a": [1],
-    "e": "Adoption means that people really use what their company bought. Microsoft's cloud solution architects belong to its customer success organization, and its postings speak of leading customers from first pilots to lasting use across the company. Demos and prospects would point to a job before the sale.",
+    "e": "Adoption means that people really use what their company bought. Microsoft's cloud solution architects belong to its customer success organization, and its postings (December 2026) speak of guiding customers from first pilots to lasting use across their whole organization. Demos and prospects would point to a job before the sale.",
     "w": [
       "Design matters here, too, but the posting asks for someone who gets people to use what they have.",
       "",
@@ -39,7 +39,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Find what blocks them, show a working example, and agree on a new date"
     ],
     "a": [3],
-    "e": "In this job, the partner's engineers do the building. Shopify's posting says that its partner architect advises during the build, without necessarily doing it, and works along a timeline to adoption. So you clear the way: find the block, show how it works, and agree on the next date.",
+    "e": "In this job, the partner's engineers do the building. Shopify's posting (December 2026) says that its partner architect advises during the build, without necessarily doing it, and works along a timeline to adoption. So you clear the way: find the block, show how it works, and agree on the next date.",
     "w": [
       "It helps once, but the code is then yours, and they still can't build the next part.",
       "More people don't help while nobody knows what blocks the ones who are there.",
@@ -55,7 +55,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["seloop"],
     "roles": ["solutions"],
     "imp": { "solutions": "more" },
-    "q": "In a customer success interview, you tell how you helped a customer to start with a product. They ask: \"And how did it go?\" Which answer is strongest?",
+    "q": "In a customer success interview, you tell how you helped a customer get started with a product. They ask: \"And how did it go?\" Which answer is strongest?",
     "o": [
       "\"By week three, 31 of their 40 people worked in it every day.\"",
       "\"Very well. Their director thanked all of us in the last meeting.\"",
@@ -63,7 +63,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"They had signed for two years before the first session took place.\""
     ],
     "a": [0],
-    "e": "What counts is whether the customer set the product up and uses it. PostHog says just that on its page about hiring for customer success: a call that went great isn't the point. Daily use is the best sign, and here it comes with a number.",
+    "e": "What counts is whether the customer set the product up and uses it. PostHog says just that on its page about hiring for customer success (October 2026): a call that went great isn't the point. Daily use is the best sign, and here it comes with a number.",
     "w": [
       "",
       "Thanks are nice to get, but they don't show that anybody uses the product.",
@@ -87,7 +87,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Please send us a full list of what you have, and we'll see what is possible.\""
     ],
     "a": [2],
-    "e": "The question finds what can't wait, and everything else gets a date instead of a no. One posting for such a job asks for this balance between what the customer needs and what works well in practice, with a project plan that runs to the day of going live.",
+    "e": "The question finds what can't wait, and everything else gets a date instead of a no. Ashby's posting for such a job (November 2026) asks for this balance between what the customer needs and what works well in practice, with a project plan that runs to the day of going live.",
     "w": [
       "You promise it before you know how much there is and what can wait.",
       "It may be true, but it argues with the customer, and you still don't know what they need.",
@@ -103,22 +103,22 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["seloop"],
     "roles": ["solutions"],
     "imp": { "solutions": "more" },
-    "q": "Tomorrow is your last round at AWS, several interviews in a row. One interviewer is a \"bar raiser.\" What does that mean for you?",
+    "q": "You interview for a consultant job in AWS Professional Services. They ask: \"Why this job, and not solutions architect?\" Which answer shows that you know the difference?",
     "o": [
-      "This person gives the hardest technical test, so save your strength for it",
-      "This person is neutral, so tell true stories with numbers here as well",
-      "This person is still learning to interview, so these answers count less",
-      "This person speaks for the customers, so show how you calm an angry one"
+      "\"I like to find out what customers need, and to show them what our product can do.\"",
+      "\"I want to build the solution with the customer's team, and stay until it runs.\"",
+      "\"I'd like to keep the same customers for years, and see that they renew each time.\"",
+      "\"I want to write the services themselves, so that my work reaches every customer.\""
     ],
     "a": [1],
-    "e": "AWS calls bar raisers neutral parties. They look at the long term and not at the opening that has to be filled, and they keep the interviews fair. AWS doesn't describe a special test, so bring what it asks of everyone: specific examples, with numbers where they fit.",
+    "e": "This team delivers projects together with the customer's team. One of its postings, for a machine learning consultant (December 2026), speaks of whole projects, from the business need to a solution that runs. An architect at AWS mostly advises and designs. So bring a story about something that you built and that a customer used.",
     "w": [
-      "AWS describes this person as a neutral third party, not as the technical examiner.",
+      "That describes the architect, who finds the need, advises and shows what is possible.",
       "",
-      "This person is there to keep the interviews accurate and fair, so take these answers as seriously as the others.",
-      "The role is that of a neutral judge, and not of a customer."
+      "That is account work. A consultant's part ends when the project is delivered.",
+      "The product teams write the services. This team puts them to work for one customer."
     ],
-    "s": "https://aws.amazon.com/careers/how-we-hire/",
+    "s": "https://www.amazon.jobs/en/jobs/10626473/consultant-machine-learning-proserve-shared-delivery-team-data-ai",
     "from": ["quiz-2026-12-24:talk-05"]
   },
   {
@@ -135,7 +135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"A customer says: 'We copy our files to a second disk.' What do you say?\""
     ],
     "a": [3],
-    "e": "To be ready is to be able to do the thing that comes next: answer a customer. One posting for this job asks for quizzes and practical exercises that show whether salespeople are ready. A sentence from a real customer tests that better than a fact they can look up.",
+    "e": "To be ready is to be able to do the thing that comes next: answer a customer. OVHcloud's posting for this job (December 2026) asks for quizzes and practical exercises that show whether salespeople are ready. A sentence that a customer might say tests that better than a fact they can look up.",
     "w": [
       "It tests memory, and they can read that from a sheet during the call.",
       "It shows how they feel about the training, and not what they can do.",
@@ -159,7 +159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"What are the next steps, and when can I expect an answer from the company?\""
     ],
     "a": [0],
-    "e": "This person has seen many engineers at work in front of customers, so the answer tells you what a good one does here. PreSales Collective, a community for sales engineers, suggests a question like this for a sales leader, and then answers that fit what you hear.",
+    "e": "This person has seen many engineers at work in front of customers, so the answer tells you what a good one does here. PreSales Collective, a community for sales engineers, suggested a question like this for a sales leader in 2023. Then make your own answers fit what you hear.",
     "w": [
       "",
       "It is private, and the answer doesn't tell you how to work well with them.",
@@ -177,13 +177,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "solutions": "more", "analyst": "more", "support": "less", "bi-ae": "less" },
     "q": "A salesperson in your interview wants to know one thing: would you help them in front of a customer? Which story do you tell?",
     "o": [
-      "\"They promised what we didn't have. I corrected it in the meeting, politely and at once.\"",
+      "\"A salesperson promised what we didn't have. I corrected it in the meeting, politely.\"",
       "\"I built a small tool that saves our team a day a week, and twelve people use it.\"",
-      "\"They needed a demo by Friday, I needed real data. We cut it down, and had both.\"",
+      "\"Sales needed a demo by Friday, I needed real data. One small screen gave us both.\"",
       "\"In one month, I answered 60 questions from customers without asking sales once.\""
     ],
     "a": [2],
-    "e": "You and a colleague had different goals, and both got what they needed. PreSales Collective writes that managers look for people who can stand their ground and still be an equal partner to sales. It advises you to bring clear, short examples of such work.",
+    "e": "You and a colleague had different goals, and both got what they needed. PreSales Collective wrote in 2023 that managers look for people who can stand their ground and still be an equal partner to sales. It advises you to bring clear, short examples of such work.",
     "w": [
       "It was honest, but this person hears somebody who will correct them in front of a customer.",
       "It is a good result, but there is no customer and no salesperson in it.",
@@ -231,7 +231,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Nothing, unless they ask, because two minutes are too short for risks"
     ],
     "a": [1],
-    "e": "A leader needs to know which risk matters most, and that you have an answer to it. A guide for analysts asks for the same on a single slide: the strongest evidence, the effect on the business and the main risk. The other eight wait in your backup material.",
+    "e": "A leader needs to know which risk matters most, and that you have an answer to it. A prep site for analysts asks for the same on a single slide: the strongest evidence, the effect on the business and the main risk. The other eight wait in your backup material.",
     "w": [
       "A list of nine fills the two minutes, and doesn't say which one matters.",
       "",
@@ -251,15 +251,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "A test with the newest AI model, which you built alone and which never went live",
       "The booking tool that you planned and built, and that twelve clinics use daily",
-      "The move of 300 reports to a new tool, which you led and finished on time",
+      "The move of 300 reports to a new tool, which you did along the vendor's plan",
       "A large platform that 40 people built, where you joined for the last three months"
     ],
     "a": [1],
-    "e": "Its decisions were yours, and you saw how they turned out. Ashby, which asks engineers for such a talk, wants a project that you led and in which you made critical decisions. It finds projects that were never fully released less useful, because you couldn't see the result.",
+    "e": "Its decisions were yours, and you saw how they turned out. Ashby's guide to such a talk (July 2025) asks engineers for a project that they led, with critical decisions of their own. It finds projects that were never fully released less useful, because you couldn't see the result.",
     "w": [
       "Nobody used it, so you can't say how your choices turned out.",
       "",
-      "A move from one tool to another holds few decisions about the product, so Ashby finds such projects less useful.",
+      "The plan was the vendor's, so you have few decisions of your own to explain.",
       "Most decisions were made before you came, so the first \"why?\" may leave you without an answer."
     ],
     "s": "https://www.ashbyhq.com/resources/engineer-past-projects-deep-dive",
@@ -271,7 +271,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["seloop"],
     "roles": ["support", "devops", "solutions", "bi-ae", "data-ai", "analyst"],
     "imp": { "support": "more", "devops": "more", "solutions": "more", "bi-ae": "more", "data-ai": "more", "analyst": "more" },
-    "q": "You describe the order system that you built for a shop. The interviewer asks: \"What was the hardest part?\" Which answer is strongest?",
+    "q": "You describe the order system that you built for a shop. The interviewer wants to see how you decide, and asks: \"What was the hardest part?\" Which answer is strongest?",
     "o": [
       "\"A bug that showed only at the end of a month. It took me three days to find, and one line to fix.\"",
       "\"Fourteen people had a say in it. I wrote all of them a short note each Friday, so nobody was surprised.\"",
@@ -295,7 +295,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["seloop"],
     "roles": ["support", "devops", "solutions", "bi-ae", "data-ai", "analyst"],
     "imp": { "support": "more", "devops": "more", "solutions": "more", "bi-ae": "more", "data-ai": "more", "analyst": "more" },
-    "q": "You have five minutes to present a project. In it, you lost a week to a wrong guess about the data. Nobody has asked about mistakes. What do you do?",
+    "q": "You have five minutes to show, with one past project, how you work. In it, you lost a week to a wrong guess about the data. Nobody has asked about mistakes. What do you do?",
     "o": [
       "Tell it: what you guessed, what it cost, and what you check first now",
       "Leave it out, and keep the story ready in case somebody asks about mistakes",
@@ -303,7 +303,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Say that the data team had told you something wrong, and how you repaired it"
     ],
     "a": [0],
-    "e": "Monzo, which gives a whole interview to past projects, says that examples in which not all went well are often the most insightful, together with what you did next. A story without a fault gives the listeners nothing to ask about.",
+    "e": "Monzo's interview guide (May 2026) says about its behavioral interview that examples in which not all went well, and what you did next, are often the most insightful. That holds for a short talk, too: a story without a fault leaves the listeners little to ask about.",
     "w": [
       "",
       "Perhaps nobody asks, and then they heard a story without its most useful minute.",
@@ -327,7 +327,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"From the log: five hours before, two after, four weeks each. Month end isn't in it.\""
     ],
     "a": [3],
-    "e": "It names the source, the two periods and what the number leaves out, and five hours to two is 60 percent less. A Microsoft engineer who interviews for support jobs advised in 2022 to know every item on your resume in depth, and a number invites this question.",
+    "e": "It names the source, the two periods and what the number leaves out, and five hours to two is 60 percent less. In a forum post from 2022, a Microsoft engineer who interviews for support jobs told a candidate to know every item on the resume in depth. A number invites this question.",
     "w": [
       "That shows that people are happy, and not where the 60 comes from.",
       "The resume states the number as a fact, so an estimate comes as a surprise now.",
@@ -343,22 +343,22 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["seloop"],
     "roles": ["support", "devops", "solutions", "bi-ae", "data-ai", "analyst"],
     "imp": { "support": "more", "devops": "more", "solutions": "more", "bi-ae": "more", "data-ai": "more", "analyst": "more" },
-    "q": "You present a project to two engineers and a finance director. After five minutes about the design, the finance director has stopped taking notes. What do you say next?",
+    "q": "Two years ago, you built an import that loads the orders of several shops. The interviewer asks: \"What would you change if you built it again?\" Which answer is strongest?",
     "o": [
-      "\"Late orders cost us $9,000 a month. Now it's $2,000, and it took two people six weeks.\"",
-      "\"In plain words: each order waits in a line, and a small program works through the line.\"",
-      "\"I'll come to the money on the last slide. First, let me finish this picture for you.\"",
-      "\"The warehouse likes it a lot, and two other teams asked for it in the first month.\""
+      "\"I'd load the shops in parallel. One by one was fine for 3 of them, and now there are 90.\"",
+      "\"Nothing big. It has run for two years now, and nobody has had to repair it in all that time.\"",
+      "\"I'd take newer tools, because today there are better ones for nearly every part of it.\"",
+      "\"More tests, better documentation and more time for planning, as in every project.\""
     ],
     "a": [0],
-    "e": "The cost before, the cost after and what it took: now the project makes sense to someone who watches money. A guide to such interviews says that you should show why the project mattered within the first five minutes, before you explain how you built it.",
+    "e": "One change, with its reason: the old way was fine for three shops, and is too slow for 90. So the first version was no mistake, and you still learned from it. Monzo's interview guide (May 2026) asks for this kind of reflection: what you would do differently next time.",
     "w": [
       "",
-      "The words are simpler, but it still explains how it works and not what it brought.",
-      "It asks the person who cares most about the money to wait until the end.",
-      "It is a good sign, but without a number nobody can compare it with the cost."
+      "It may be true, but they asked what you have learned since, and this says nothing about it.",
+      "It names no problem that a newer tool would solve.",
+      "That fits almost every project, so they learn nothing about this one."
     ],
-    "s": "https://www.aced.io/guides/cognition-forward-deployed-engineer-interview",
+    "s": "https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo",
     "from": ["quiz-2026-12-24:talk-15"]
   },
   {
@@ -372,7 +372,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Each order waits in a line, and a worker takes it out once billing answers again.\"",
       "\"It's like the line in a post office: people wait until the next clerk is free.\"",
       "\"If billing stops for an hour, no order is lost. The invoices go out a bit later.\"",
-      "\"We'd rent the queue from a cloud company, and pay for each million of messages.\""
+      "\"We'd rent the queue from a cloud company, and pay for every million messages.\""
     ],
     "a": [2],
     "e": "The listener changed, so the same point needs other words: what happens to the orders and to the invoices. GitLab tells candidates for its technical interview that they may have to explain technical ideas at different levels of complexity.",
@@ -391,7 +391,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["seloop"],
     "roles": ["solutions"],
     "imp": { "solutions": "more" },
-    "q": "A job copies orders to a dashboard every full hour. An order from 10:20 is in the shop's database. At 10:40, the customer says: \"It's missing. Your dashboard has a bug.\" What do you answer?",
+    "q": "A job copies orders to a dashboard once an hour, on the hour. An order from 10:20 is in the shop's database. At 10:40, the customer says: \"It's missing. Your dashboard has a bug.\" What do you answer?",
     "o": [
       "\"Then it got lost on the way. Let me look for it in the log of the 10:00 copy.\"",
       "\"It comes with the 11:00 copy. How fresh do these numbers have to be for you?\"",
@@ -415,7 +415,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["seloop"],
     "roles": ["solutions"],
     "imp": { "solutions": "more" },
-    "q": "A shop has one database and six reports, and all of them are quick. The interviewer asks: \"Would you add a second database, only for reports? Yes or no?\" Which answer is strongest?",
+    "q": "A shop has one database and six reports, and every report is quick. The interviewer asks: \"Would you add a second database, only for reports? Yes or no?\" Which answer is strongest?",
     "o": [
       "\"It depends. I'd have to know much more about the shop before I can say that.\"",
       "\"Yes. Sooner or later, most companies have a second one for their reports.\"",
@@ -423,7 +423,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"No, not yet. I'd change my mind if the reports began to slow down the shop.\""
     ],
     "a": [3],
-    "e": "It makes a choice, and it names the fact that would change it. A former AWS hiring manager writes that a new condition should change the design, and that clear thinking about trade-offs is the hard part. Today the reports are quick, so a second system would only bring work.",
+    "e": "It makes a choice, and it names the fact that would change it. A former AWS hiring manager wrote in November 2025 that a new condition should change the design, and that clear thinking about trade-offs is the hard part. Today the reports are quick, so a second system would only bring work.",
     "w": [
       "They asked for a choice, and this answer makes none and doesn't say which fact is missing.",
       "What most companies do later is no reason for this shop today.",
@@ -441,13 +441,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "solutions": "more" },
     "q": "An engineer asks: \"What did you build your last system with?\" Which answer is strongest?",
     "o": [
-      "\"One Postgres database, even for the job queue. We were two, so we kept it small.\"",
-      "\"Python, Postgres, Redis, Airflow, Docker and Terraform, all on two AWS accounts.\"",
+      "\"Postgres, even for the job queue. There were only two of us, so we kept it small.\"",
+      "\"Python, Postgres, Redis, Airflow, Docker and Terraform, all of it on two AWS accounts.\"",
       "\"The usual tools for a team of our size, so that new people could start quickly.\"",
       "\"The tools matter less to me. What counts is that the customer was happy with it.\""
     ],
     "a": [0],
-    "e": "It names the tool, the choice and the reason, so the next question goes into something that you know. A former AWS hiring manager gives this advice for such interviews: list decisions, and not components.",
+    "e": "It names the tool, the choice and the reason, so the next question goes into something that you know. A former AWS hiring manager gave this advice for such interviews in November 2025: list decisions, and not components.",
     "w": [
       "",
       "They learn what you used, but not why, and each name may bring a question.",
@@ -463,7 +463,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["design"],
     "roles": ["devops", "solutions", "data-ai", "analyst", "pm"],
     "imp": { "devops": "more", "solutions": "more", "data-ai": "more", "analyst": "less", "pm": "less" },
-    "q": "A new price in any of 300 shops must reach you within a minute. Their system allows 50,000 calls a day. You want webhooks: their system calls yours. The interviewer asks: \"Why not ask each shop every minute?\"",
+    "q": "A new price in any of 300 shops must reach you within a minute. Their system allows 50,000 calls a day for all shops together. You want webhooks: their system calls yours. The interviewer asks: \"Why not ask each shop every minute?\"",
     "o": [
       "\"Webhooks are the modern way to do this, and asking all the time is bad practice.\"",
       "\"We could. That's 18,000 calls a day, and it's simpler to look after than webhooks.\"",
@@ -487,7 +487,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["design"],
     "roles": ["devops", "solutions", "data-ai", "analyst", "pm"],
     "imp": { "devops": "more", "solutions": "more", "data-ai": "more", "analyst": "less", "pm": "less" },
-    "q": "An AI agent suggests refunds, and a person approves each one. The person agreed in 297 of 300 cases. The other three were all above $400. The manager asks: \"Why do we still click?\" What do you suggest?",
+    "q": "An AI agent suggests refunds, most of them under $50, and a person approves each one. The person agreed in 297 of 300 cases. The other three were all above $400. The manager asks: \"Why do we still click?\" What do you suggest?",
     "o": [
       "Small refunds need no click, but a daily limit and spot checks. Large ones keep the click.",
       "Nothing changes for now. One wrong refund costs more than the few seconds of a click does.",
@@ -519,7 +519,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "An alert to your team when the oldest order has waited too long"
     ],
     "a": [3],
-    "e": "The answer covers the shopper, the place where the work waits, and the restart. What is missing: who finds out, and how fast. For work in the background, Prometheus names one key number for an alert: how long the data takes to get through.",
+    "e": "The answer covers the shopper, the place where the work waits, and the restart. What is missing: who finds out, and how fast. For work in the background, the guide of Prometheus, a monitoring tool, names one key number to alert on: how long the data takes to get through.",
     "w": [
       "It guards against another failure, while nobody has noticed this one yet.",
       "Nothing here says that the queue is too small, so this is a question for later.",
@@ -561,7 +561,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "devops": "more", "solutions": "more", "data-ai": "more", "analyst": "less", "pm": "less" },
     "q": "Twenty customers share one queue, and your workers do 3,000 jobs an hour. This hour, nineteen customers send 100 jobs each, and one sends 5,000. How do you keep the nineteen from waiting long?",
     "o": [
-      "Give each customer a fair share of the workers, and let the large one wait for the rest",
+      "Give each customer a fair share of the workers, so that only the large one has to wait",
       "Take the jobs in the order in which they arrive, so that everybody is treated the same way",
       "Double the workers for this hour, because 6,000 jobs are enough for everything that came in",
       "Do the 5,000 jobs first, so that the rush is over before the small customers get their turn"
@@ -687,7 +687,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Write to the customer today, with the salesperson in copy, so nobody is surprised"
     ],
     "a": [1],
-    "e": "Settle it inside first. GitLab's services team does this when it disagrees with a design: a call with the account team, the reasons, better ways, and a plan for telling the customer, with one person responsible for it.",
+    "e": "Settle it inside first. GitLab's services team does this when it disagrees with an approach that a customer has proposed: a call with the account team, the reasons, better ways, and one person who tells the customer. It fits a salesperson's promise just as well.",
     "w": [
       "The customer would watch two of you disagree in the first meeting.",
       "",
@@ -775,7 +775,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["support"],
     "roles": ["support", "devops", "solutions", "analyst", "pm"],
     "imp": { "support": "more", "devops": "less", "solutions": "less", "analyst": "less", "pm": "less" },
-    "q": "A written exercise has ten made-up tickets and 75 minutes. Eight minutes are left, and you have answered six. What do you do?",
+    "q": "A written exercise has ten made-up tickets and 75 minutes. Eight minutes are left. You have answered six, all the urgent ones among them. What do you do?",
     "o": [
       "Check the six replies, and note the next step for each of the other four",
       "Give each of the other four your best guess, so that all ten have a reply",
@@ -783,7 +783,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Improve the wording of the six, because the style is what they see first"
     ],
     "a": [0],
-    "e": "Somebody who designs such exercises measures accuracy first, and finds half the speed of a trained colleague plenty. So six replies that are right beat ten quick ones. The notes show how you would hand over the rest.",
+    "e": "Somebody who designs such exercises wrote in 2021 that accuracy counts first, and that half the speed of a trained colleague is plenty. So six replies that are right beat ten quick ones. The notes show how you would hand over the rest.",
     "w": [
       "",
       "A wrong guess does more harm than an open ticket, because accuracy counts first.",
@@ -799,11 +799,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["support"],
     "roles": ["support", "devops", "solutions", "analyst", "pm"],
     "imp": { "support": "more", "devops": "less", "solutions": "less", "analyst": "less", "pm": "less" },
-    "q": "An upload fails. The file has 140 MB, and the customer's plan allows 100. How does your reply begin?",
+    "q": "An upload fails. The file is 140 MB, and the customer's plan allows 100. How does your reply begin?",
     "o": [
       "\"Thank you for your message. We have looked at your case and checked a few things.\"",
       "\"Uploads can fail for many reasons, such as the network, the browser or the file.\"",
-      "\"Your file has 140 MB, and your plan allows 100. Split it, or ask for a larger plan.\"",
+      "\"Your file is 140 MB, and your plan allows 100. Split it, or ask for a larger plan.\"",
       "\"Each plan has its own limits. You will find all of them on the page that is linked below.\""
     ],
     "a": [2],

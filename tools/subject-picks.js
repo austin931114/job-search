@@ -124,6 +124,10 @@ function findCase(W, ref) {
   return s ? { kind: 'case', x: s, imp: s.imp, g, at: ref } : null;
 }
 
+// A subject with `all` takes every item of a quiz topic. These questions were written for a subject of their own, so the
+// larger subject leaves them out, and nobody meets the same question twice in one plan.
+const LEAVE_OUT = { 'rounds-solutions': /^talk-/, onboarding: /^talk-/, pipes: /^tool-/, warehouse: /^tool-/ };
+
 function compute(data) {
   const { W, from, parts, keys, base, needs } = data, list = [].concat(...W.SUBJECTS.map((g) => g.list)), out = {};
   // The order of data/files.js: the first file of a guide creates it, so it has to run before the others.
@@ -137,7 +141,7 @@ function compute(data) {
   const S = list.map((s) => {
     out[s.id] = { q: [], ex: [], term: [] };
     const o = { id: s.id, re: s.find ? new RegExp(s.find, 'i') : null };
-    ['topics', 'all', 'rest', 'not', 'q', 'ex', 'term'].forEach((k) => { o[k] = split(s[k]); });
+    ['topics', 'all', 'rest', 'q', 'ex', 'term'].forEach((k) => { o[k] = split(s[k]); });
     return o;
   });
   [['q', W.QUESTIONS], ['ex', W.SCEN], ['term', W.GLOSSARY]].forEach(([kind, items]) => items.forEach((x) => {
@@ -145,7 +149,7 @@ function compute(data) {
     S.forEach((s) => { if (s[kind].indexOf(x.id) >= 0 || (s.re && s.topics.some((t) => ts.indexOf(t) >= 0) && s.re.test(tx)) || s.all.indexOf(first(x)) >= 0) got.add(s.id); });
     if (!got.size) { const r = S.filter((s) => s.rest.indexOf(first(x)) >= 0)[0]; if (r) got.add(r.id); }
     S.forEach((s) => { if (s.all.some((t) => ts.indexOf(t) >= 0)) got.add(s.id); });
-    S.forEach((s) => { if (got.size > 1 && s.not.indexOf(x.id) >= 0) got.delete(s.id); });
+    S.forEach((s) => { if (got.size > 1 && LEAVE_OUT[s.id] && LEAVE_OUT[s.id].test(x.id)) got.delete(s.id); });
     got.forEach((id) => { out[id][kind].push(x.id); });
   }));
   list.forEach((s) => {

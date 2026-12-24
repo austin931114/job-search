@@ -99,6 +99,18 @@ details.fold > .fold { margin-bottom: 0; }
   function flat(a) { return [].concat.apply([], a); }
   function minutes(sets) { return sets.reduce(function (a, s) { return a + s.minutes; }, 0); }
   function refsOf(p) { return flat(p.sets.map(function (s) { return s.refs; })); }
+  function isDone(s) { return s.done; }
+  // A round with few questions does not fill a long plan. Ask.plan goes on with other questions for the same job then (later in
+  // Ask.list). The sets of the round are the plan, and the others are more to do: own(p).sets and own(p).more. n: its questions.
+  function own(p) {
+    if (p.own) return p.own;
+    var later = {}, k = 0;
+    A.list(p.o).forEach(function (x) { if (x.later) later[x.ref] = true; });
+    function mine(r) { return !later[r]; }
+    p.sets.forEach(function (s) { if (s.refs.some(mine)) k = s.num; });
+    k = k || p.sets.length;
+    return (p.own = { sets: p.sets.slice(0, k), more: p.sets.slice(k), n: flat(p.sets.slice(0, k).map(function (s) { return s.refs; })).filter(mine).length || p.count, left: p.left.filter(mine) });
+  }
   function data(name, value) { return ' data-' + name + '="' + esc(value) + '"'; }
   function fold(id, name, note, body, open) {
     return '<details class="fold"' + (id ? ' id="' + id + '"' : '') + (open ? ' open' : '') + '><summary>' + esc(name) + (note ? ' <span>' + esc(note) + '</span>' : '') + '</summary>' + body + '</details>';
@@ -114,16 +126,11 @@ details.fold > .fold { margin-bottom: 0; }
   // ------------------------------------------------------------ the addresses of the steps
   function learnHref(p, s, ref) { return A.href.learn({ set: s.num, plan: p.o, q: ref }); }
   // The second step: a mock interview, or for an online test a quick quiz on the topics of the set.
-  function sayHref(p, s) { return p.test ? quizHref(p, s.refs, s.refs.length, s.num) : A.href.mock({ set: s.num, plan: p.o }); }
+  function sayHref(p, s) { return p.test ? quizHref(p, s.refs, 10, s.num) : A.href.mock({ set: s.num, plan: p.o }); }
   function quizHref(p, refs, n, num) { return P.href('quiz.html', 'subjects=' + uniq(refs.map(A.topicOf)).join(',') + '&count=' + n + '&start=1' + (num ? '&set=' + num : '') + SP.ctx(p.o), p.o.role); }
-  // A mock interview on some questions of the plan. The address keeps the plan, for the way back.
-  function mockHref(p, refs) { return A.href.mock({ refs: refs, n: refs.length > 5 ? 10 : 5, plan: p.o }) + SP.ctx(p.o); }
-  // n questions from all parts of the plan: every k-th one, from a random start.
-  function across(p, n) {
-    var all = refsOf(p), k = Math.max(1, all.length / n), at = Math.random() * k, out = [];
-    for (; at < all.length && out.length < n; at += k) out.push(all[Math.floor(at)]);
-    return out;
-  }
+  // A mock interview on some questions of the plan, or without refs on 10 of all those learned so far (pick in practice.js). The
+  // address keeps the plan, for the way back.
+  function mockHref(p, refs) { return refs ? A.href.mock({ refs: refs, plan: p.o }) + SP.ctx(p.o) : P.href('mock.html', SP.ctx(p.o).slice(1) + '&n=10', p.o.role); }
   function notYet(p) { return refsOf(p).filter(function (r) { return A.state(r) === 'again'; }); }
 
   // ------------------------------------------------------------ the top: what, how much, when
@@ -134,14 +141,15 @@ details.fold > .fold { margin-bottom: 0; }
     return (days === 0 ? 'today' : days === 1 ? 'tomorrow' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   }
   function top(p, now) {
-    var xs = interviews(p), x = xs[0], m = mixOf(p), left = p.sets.filter(function (s) { return !s.done; }), sets = plural(p.sets.length, 'set');
-    var where = xs.length > 1 ? 'in these rounds' : x ? 'in this round' : 'on these topics', n = plural(p.count, 'question');
-    var line = !p.sets.length ? '' : p.setsDone ? p.setsDone + ' of ' + sets + ' done.' + (left.length ? ' About ' + P.mins(minutes(left)) + ' left.' : '')
-      : (p.left.length ? 'The ' + n + ' asked most ' + where + ', in ' : 'All ' + n + ' asked ' + where + ', the most asked first, in ') + sets + '. About ' + P.mins(p.minutes) + '.';
+    var xs = interviews(p), x = xs[0], m = mixOf(p), y = own(p), done = y.sets.filter(isDone).length, extra = y.more.filter(isDone).length, sets = plural(y.sets.length, 'set');
+    var where = xs.length > 1 ? 'these rounds' : x ? 'this round' : 'these topics', n = plural(y.n, 'question'), on = extra ? y.more : y.sets;
+    var line = !p.sets.length ? '' : done === y.sets.length ? 'Done: all the sets for ' + where + '.' + (extra ? ' And ' + extra + ' of ' + y.more.length + ' more.' : '')
+      : done ? done + ' of ' + sets + ' done. About ' + P.mins(minutes(y.sets.filter(function (s) { return !s.done; }))) + ' left.'
+      : (y.left.length ? 'The ' + n + ' asked most ' + (x ? 'in ' : 'on ') + where + ', in ' + sets + '. About ' : n + ' for ' + where + ', the most asked first, in ' + sets + '. About ') + P.mins(minutes(y.sets)) + '.';
     var who = xs.length > 1 ? xs.map(nameOf).join(', ') + '. ' : x && x.card ? x.card.title + '. ' : '';
     return '<h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who + line) + '</p>' +
       '<p class="when">' + (p.at ? 'Interview: ' + esc(whenText(p.at, (SP.clockOf(p.o, now) || {}).set, now)) + '.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (p.at ? 'Change' : 'Set it') + '</a></p>' +
-      (p.setsDone && p.sets.length <= 24 ? '<div class="segs" aria-hidden="true">' + p.sets.map(function (s) { return '<i' + (s.done ? ' class="on"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
+      (p.setsDone && on.length <= 24 ? '<div class="segs" aria-hidden="true">' + on.map(function (s) { return '<i' + (s.done ? ' class="on"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
   }
 
   // ------------------------------------------------------------ the card "Next", with the one big button of the page
@@ -149,17 +157,18 @@ details.fold > .fold { margin-bottom: 0; }
     return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
   }
   function next(p) {
-    var s = p.next && p.sets[p.next.set - 1], again, ten;
+    var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on;
     if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', '#topics', 'Add a topic', '<a class="quiet" href="' + esc(alsoHref(p)) + '">Add an interview</a>', data('open', 'topicFind'));
-    if (!s) {
-      again = notYet(p); ten = across(p, 10);
-      again = again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, 10))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '';
-      return p.test ? card('Every set is done', 'Now one quick quiz on the whole plan: 20 questions.', quizHref(p, refsOf(p), 20), 'Start the quick quiz', again)
-        : card('Every set is done', 'Now a full mock interview: ' + plural(ten.length, 'question') + ' from the whole plan, out loud.', mockHref(p, ten), 'Start the mock interview', again);
+    // Every set of the round is done, and none of the others is begun: the full mock interview comes before more sets.
+    if (!s || (y.more.length && s === y.more[0] && !s.learned)) {
+      again = notYet(p);
+      on = (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, 10))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(learnHref(p, s)) + '">Go on with set ' + s.num + '</a>' : '');
+      return p.test ? card('Every set is done', 'Now one quick quiz on all of it: 20 questions.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), 20), 'Start the quick quiz', on)
+        : card('Every set is done', 'Now a full mock interview: ' + Math.min(10, p.count) + ' questions from all sets, out loud.', mockHref(p), 'Start the mock interview', on);
     }
     var name = 'Set ' + s.num + ': ' + s.title, n = plural(s.refs.length, 'question');
     if (p.next.what === 'learn') return card(name, n + ', about ' + P.mins(s.minutes), learnHref(p, s), 'Learn the ' + n);
-    return p.test ? card(name, 'You learned it. Now a quick quiz on its topics, about ' + P.mins(s.refs.length) + '.', sayHref(p, s), 'Start the quick quiz')
+    return p.test ? card(name, 'You learned it. Now a quick quiz on its topics: 10 questions.', sayHref(p, s), 'Start the quick quiz')
       : card(name, 'You learned it. Now answer the same questions out loud, about ' + P.mins(s.refs.length) + '.', sayHref(p, s), 'Start the mock interview');
   }
 
@@ -177,8 +186,8 @@ details.fold > .fold { margin-bottom: 0; }
   function inside(p, s) {
     var say = s.refs.length;
     return '<ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps">' +
-      '<a class="btn" href="' + esc(learnHref(p, s)) + '">' + (s.learned ? 'Learn again' : 'Learn') + '<small>' + P.mins(s.minutes - say) + '</small></a>' +
-      '<a class="btn" href="' + esc(sayHref(p, s)) + '">' + (p.test ? 'Quick quiz' : 'Mock interview') + '<small>' + P.mins(say) + '</small></a>' +
+      '<a class="btn" href="' + esc(learnHref(p, s)) + '">' + (s.learned ? 'Learn again' : 'Learn') + ' <small>' + P.mins(s.minutes - say) + '</small></a>' +
+      '<a class="btn" href="' + esc(sayHref(p, s)) + '">' + (p.test ? 'Quick quiz <small>10 questions' : 'Mock interview <small>' + P.mins(say)) + '</small></a>' +
       '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>' + tasks(p, s);
   }
   function row(p, s, open) {
@@ -188,15 +197,15 @@ details.fold > .fold { margin-bottom: 0; }
       '<span class="m">' + P.mins(s.minutes) + (s.done ? '<span class="sr-only">, done</span>' : s.learned ? '<small>Learned</small>' : '') + '</span></summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
   }
   function rows(p, sets, open) { return sets.length ? '<ol class="rows2 sets">' + sets.map(function (s) { return row(p, s, s.num === open); }).join('') + '</ol>' : ''; }
-  // The sets by day of study (set.day in data/plans.js).
-  function days(p) {
+  // Sets by day of study (set.day in data/plans.js).
+  function days(sets) {
     var most = window.PLANS.set.day, out = [], m = 0;
-    p.sets.forEach(function (s) { if (!out.length || m + s.minutes > most) { out.push([]); m = 0; } m += s.minutes; out[out.length - 1].push(s); });
+    sets.forEach(function (s) { if (!out.length || m + s.minutes > most) { out.push([]); m = 0; } m += s.minutes; out[out.length - 1].push(s); });
     return out;
   }
   // open: the number of the set that is open, else the next one.
   function list(p, open) {
-    var ds = days(p), now = p.next ? p.next.set : 0, show = open || now, at = 0;
+    var y = own(p), now = p.next ? p.next.set : 0, show = open || now, more = y.sets.length < now;
     function has(sets, num) { return sets.some(function (s) { return s.num === num; }); }
     function closed(id, name, sets, note) { return sets.length ? fold(id, name, note, rows(p, sets, show), has(sets, show)) : ''; }
     function day(d) {
@@ -208,11 +217,17 @@ details.fold > .fold { margin-bottom: 0; }
       var i = ds.indexOf(d), n = d.filter(function (s) { return s.done; }).length;
       return fold('day-' + (i + 1), 'Day ' + (i + 1), n === d.length ? 'done' : (n ? n + ' of ' : '') + plural(d.length, 'set') + (n ? ' done' : ', ' + P.mins(minutes(d))), rows(p, d, show), has(d, show));
     }
-    if (ds.length < 2) return day(ds[0] || []);
-    ds.forEach(function (d, i) { if (has(d, now)) at = i; });
-    var before = ds.slice(0, at), after = ds.slice(at + 1), far = after.slice(DAYS);
-    return (before.length > 2 ? fold('before', 'Day 1 to ' + before.length, 'done', before.map(dayFold).join('')) : before.map(dayFold).join('')) + '<h2 class="day">Day ' + (at + 1) + '</h2>' + day(ds[at]) +
-      after.slice(0, DAYS).map(dayFold).join('') + (far.length ? fold('far', plural(far.length, 'more day'), '', far.map(dayFold).join('')) : '');
+    function part(ds) {
+      if (ds.length < 2) return day(ds[0] || []);
+      var at = 0, before, after, far;
+      ds.forEach(function (d, i) { if (has(d, now)) at = i; });
+      before = ds.slice(0, at); after = ds.slice(at + 1); far = after.slice(DAYS);
+      return (before.length > 2 ? fold('before', 'Day 1 to ' + before.length, 'done', before.map(dayFold).join('')) : before.map(dayFold).join('')) + '<h2 class="day">Day ' + (at + 1) + '</h2>' + day(ds[at]) +
+        after.slice(0, DAYS).map(dayFold).join('') + (far.length ? fold('far', plural(far.length, 'more day'), '', far.map(dayFold).join('')) : '');
+    }
+    var ds = days(more ? y.more : y.sets), name = 'More for this job';
+    return more ? closed('own', 'The sets for this round', y.sets, 'done') + '<h2 class="day">' + name + '</h2>' + part(ds)
+      : part(ds) + closed('more', name, y.more, plural(y.more.length, 'set') + ', ' + P.mins(minutes(y.more)));
   }
 
   // ------------------------------------------------------------ change this plan
@@ -255,8 +270,8 @@ details.fold > .fold { margin-bottom: 0; }
 
   // ------------------------------------------------------------ what did not fit
   function left(p, n) {
-    var l = p.left.slice(0, n || LEFT), more = p.left.length - l.length;
-    return !p.left.length ? '' : fold('left', 'Not in this plan', plural(p.left.length, 'question'), '<p class="muted">With more time left, these come next.</p><ul class="qs">' + l.map(function (r) { return question(p, r, A.href.learn({ q: r })); }).join('') + '</ul>' +
+    var all = own(p).left, l = all.slice(0, n || LEFT), more = all.length - l.length;
+    return !all.length ? '' : fold('left', 'Not in this plan', plural(all.length, 'question'), '<p class="muted">With more time left, these come next.</p><ul class="qs">' + l.map(function (r) { return question(p, r, A.href.learn({ q: r })); }).join('') + '</ul>' +
       (more ? '<p><button type="button" class="btn"' + data('more', l.length + MORE) + '>Show ' + Math.min(MORE, more) + ' more</button></p>' : ''));
   }
 
@@ -403,7 +418,7 @@ details.fold > .fold { margin-bottom: 0; }
 
   window.PlanPage = {
     body: body, top: top, next: next, list: list, days: days, inside: inside, change: change, found: found, inPlan: inPlan, left: left, about: about, aboutOne: aboutOne, stepsOf: stepsOf, morning: morning,
-    whenText: whenText, tidy: tidy, clip: clip, fact: fact, across: across, notYet: notYet, interviews: interviews, nameOf: nameOf,
+    whenText: whenText, tidy: tidy, clip: clip, fact: fact, own: own, notYet: notYet, interviews: interviews, nameOf: nameOf,
     withInterview: withInterview, withTopics: withTopics, mark: mark, carry: carry
   };
 })();
@@ -461,7 +476,6 @@ Ask.ready(function () {
   }
   var joined = P.params.get('add') ? X.withInterview(o, P.params.get('add')) : null;
   if (joined) { location.replace(Ask.href.plan(joined)); return; } // the new address also loads the card of the second job
-  SP.startClock(o);
   X.carry(o);
   draw();
   var h = location.hash.slice(1);

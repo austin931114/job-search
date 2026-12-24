@@ -11,7 +11,7 @@
 //   topics, find   items of these quiz topics (data/topics.js) whose text matches the pattern
 //   all            every item of these quiz topics
 //   rest           items of these quiz topics that no other subject took
-//   not            ids that the fields above would bring here, but that another subject already has
+//                  (LEAVE_OUT in tools/subject-picks.js keeps a few questions out of a subject that takes all)
 // After a change here, run: node tools/subject-picks.js
 // The order of the study sheets is in paths.js. check-data.js makes sure that every topic, pattern, case, section, question,
 // exercise and term belongs to a subject, and that no text is shown by two subjects.
@@ -55,7 +55,7 @@ window.SUBJECTS = [
     { id: 'rounds-devops', name: 'DevOps and platform interviews, round by round', can: 'Know which rounds people met, and ask the recruiter about the coding round.',
       read: 'devops#rounds devops#sre-code', q: 'fix-22 fix-21 fix-24 fix-23' },
     { id: 'rounds-solutions', name: 'Solutions engineer: the rounds', can: 'Know the usual order, and what each round is judged on.',
-      read: 'sol-loop se#junior se#design', deeper: 'se#loopse se#leaveout', all: 'seloop', not: 'talk-01 talk-02 talk-03 talk-04 talk-05 talk-06 talk-07 talk-08 talk-09 talk-10 talk-11 talk-12 talk-13 talk-14 talk-15 talk-16 talk-17 talk-18 talk-19' },
+      read: 'sol-loop se#junior se#design', deeper: 'se#loopse se#leaveout', all: 'seloop' },
     { id: 'rounds-fde', name: 'Forward deployed interviews, round by round', can: 'Know how the job differs from a solutions engineer, and prepare the case and the code.',
       read: 'se#loopfde se#strategist', topics: 'seloop', find: 'forward deployed|strategist|trial', q: 'sel-17' },
     { id: 'rounds-similar', name: 'Related jobs: architect, implementation, integration, delivery', can: 'Know what changes when the title is solutions architect, partner solutions architect, technical account manager, implementation engineer, integration engineer, delivery consultant or product enablement engineer.',
@@ -146,7 +146,7 @@ window.SUBJECTS = [
     { id: 'pilot', name: 'Proof of concept, business case and questionnaires', can: 'Plan a test with an end date, a measure for success and a decision at the end.',
       read: 'se#pilot se#value se#rfp', cases: 'se#ss-11 se#ss-12 se#ss-13 se#ss-14 se#ss-29', topics: 'demo discovery', find: 'proof|pilot|trial|success criteria|poc|pov', ex: 'sol-j04 sol-r03' },
     { id: 'onboarding', name: 'Onboarding and customer success', can: 'Bring a customer from the contract to daily use, and see early when they are about to leave.',
-      read: 'sol-cs', cases: 'se#ss-15 se#ss-16 se#ss-17 se#ss-18 se#ss-28', all: 'cs', not: 'talk-25 talk-26 talk-27 talk-28 talk-29', ex: 'sol-j03 sol-j05 sol-j07 sol-j10 sol-m02 sol-r02' },
+      read: 'sol-cs', cases: 'se#ss-15 se#ss-16 se#ss-17 se#ss-18 se#ss-28', all: 'cs', ex: 'sol-j03 sol-j05 sol-j07 sol-j10 sol-m02 sol-r02' },
     { id: 'tam-account', name: 'Keeping a customer: account interviews', can: 'Say how the job differs from support, rescue an account that may not renew, split your week across many accounts, and run a mock business review or onboarding.',
       read: 'support#a-role support#a-churn support#a-book support#a-review support#a-present support#a-plan', also: 'se#tam', q: 'sp-24 sp-25', term: 'presentation-round' },
     { id: 'renewals', name: 'A book of accounts: renewals, contacts and upsell', can: 'Take over a book of accounts with a 30-60-90 day plan, keep several contacts in each, run renewal, price and downsell talks against a retention target you own, and size whitespace in dollars.',
@@ -378,7 +378,7 @@ window.SUBJECTS = [
       read: 'gdb-events', all: 'events',
       links: [['Data pipelines: load, schedule, repair', 'subject.html?id=pipes'], ['Data quality', 'subject.html?id=quality'], ['Attribution: who gets credit for pipeline and revenue', 'subject.html?id=attribution'], ['The browser: cookies, CORS and developer tools', 'subject.html?id=browser'], ['When a mobile app fails', 'subject.html?id=mobile'], ['TLS and certificates', 'subject.html?id=tls'], ['Ad tech: fees, privacy signals and the Google case', 'subject.html?id=ind-ad']] },
     { id: 'pipes', name: 'Data pipelines: load, schedule, repair', can: 'Design a daily load that can run twice without harm, and handle late rows.',
-      read: 'design#pipeline design#batch dataeng#daily dataeng#cdc dataeng#airflow dataeng#flaky dataeng#temporal dataeng#answer dataeng#active dataeng#platform dataeng#docs dataeng#clicks', deeper: 'chg-pipes dai-pipe', cases: 'support#s-load support#s-flood', all: 'pipelines', not: 'tool-05 tool-06 tool-07 tool-08 tool-09' },
+      read: 'design#pipeline design#batch dataeng#daily dataeng#cdc dataeng#airflow dataeng#flaky dataeng#temporal dataeng#answer dataeng#active dataeng#platform dataeng#docs dataeng#clicks', deeper: 'chg-pipes dai-pipe', cases: 'support#s-load support#s-flood', all: 'pipelines' },
     { id: 'legacy-move', name: 'Moving data off a legacy system', can: 'Run the discovery for a migration, write the field map, match patients across systems, decode old mainframe files, and prove with counts, sums and keys that nothing was lost.',
       read: 'gdb-legacy', all: 'legacymove',
       links: [['Moves, upgrades and table changes', 'subject.html?id=db-change'], ['A web app that stays up', 'subject.html?id=design-cloud'], ['Implementation delivery: test, go live, hand over', 'subject.html?id=pm-implement'], ['When two numbers disagree', 'subject.html?id=reconcile'], ['Healthcare: who pays whom, health data and the 2027 deadlines', 'subject.html?id=ind-health'], ['Healthcare data and privacy rules', 'subject.html?id=health'], ['Discovery: what does the customer need?', 'subject.html?id=discovery'], ['Written answers and ticket exercises', 'subject.html?id=writing'], ['Data pipelines: load, schedule, repair', 'subject.html?id=pipes'], ['Practical code on messy data', 'subject.html?id=code-data']] },
@@ -386,7 +386,7 @@ window.SUBJECTS = [
       read: 'dataeng#spark dataeng#kafka dataeng#trending', rest: 'hadoop bigdata', all: 'spark streaming', deeper: 'sup-spark chg-stream dai-strm sup-ch-spark', cases: 'support#s-skew support#s-lag' },
     { id: 'hadoop', name: 'Hadoop, YARN, Hive and HBase', can: 'Say where the blocks are, who gives out the machines, and why an application is stuck in ACCEPTED.', read: 'sup-hadoop', deeper: 'sup-bd sup-ch-hadoop', topics: 'hadoop bigdata', find: 'HDFS|Hadoop|YARN|\\bHive\\b|HBase|MapReduce|EMRFS|NameNode|DataNode|core nodes?' },
     { id: 'warehouse', name: 'Warehouses: speed and cost', can: 'Say why a query is slow or expensive in Snowflake, BigQuery or Redshift, and what you would change.',
-      read: 'bi#speed dataeng#scale dataeng#snowflake dataeng#sfchange dataeng#lakehouse dataeng#retention', deeper: 'chg-warehouse dai-cloud sup-an sup-ch-dw', cases: 'support#s-morning', all: 'cloud', rest: 'analytics', not: 'tool-20 tool-21 tool-22 tool-23 tool-24' },
+      read: 'bi#speed dataeng#scale dataeng#snowflake dataeng#sfchange dataeng#lakehouse dataeng#retention', deeper: 'chg-warehouse dai-cloud sup-an sup-ch-dw', cases: 'support#s-morning', all: 'cloud', rest: 'analytics' },
     { id: 'snowflake-more', name: 'Snowflake beyond SQL: Cortex, Streamlit and data shares', can: 'Call Cortex AI Functions from SQL at a known cost, set up and test a Cortex Search service, explain who can see what in a Streamlit app, and find why a data share is stale or missing rows.',
       read: 'gdb-snowflake', all: 'snowflake',
       links: [['Warehouses: speed and cost', 'subject.html?id=warehouse'], ['Assistants over documents (RAG)', 'subject.html?id=rag'], ['Does the AI work? Test sets and graders', 'subject.html?id=aieval'], ['Metric definitions and SaaS numbers', 'subject.html?id=metrics'], ['Data for AI tools, and AI-written SQL', 'subject.html?id=aidata'], ['Google Cloud for an AWS person', 'subject.html?id=gcp'], ['Integration platforms: iPaaS, managed ELT and system flows', 'subject.html?id=ipaas'], ['Data pipelines: load, schedule, repair', 'subject.html?id=pipes'], ['Tools in the posting that you have not used', 'subject.html?id=worktools']] },

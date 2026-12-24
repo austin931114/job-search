@@ -1639,7 +1639,7 @@ action hDdz
 address e)%F4dr
 adequacy mk
 admin m@
-administration fRhT
+administrat fRhT
 ads nT"
 adtech n5!!
 affect jR
@@ -1667,7 +1667,7 @@ api gF
 apis fg#-"eO
 app f/QF+%:&2d,
 apparmor f/
-application fZfYE
+applicat fZfYE
 appsync gP
 architect c2&
 armor f/
@@ -1679,7 +1679,7 @@ associat c-
 attention k;
 attribution mP
 audit mz
-authorization cR
+authorizat cR
 autoscal h.
 availability dz
 away de
@@ -1742,14 +1742,13 @@ carry h~
 case VFcN5g?c?!#<coc=#
 category m9
 caus dhdq
-causation j_
+causat j_
 ccat cw
 cd hJ
 cdk hY
 center lu'
 central jZ
-certificat e=
-certification mw
+certificat e=jw
 chain lw
 chang CcnHc8_B!*6&8"8**K7&7S!(2;:9*J546'E'C%1%&M#cE"
 chat k5
@@ -1772,7 +1771,7 @@ client ed9
 clock hq
 clon j3
 cloud ej<cp%"!!!c5!cwdFcv
-cloudformation hZ!
+cloudformat hZ!
 cloudfront ej
 cloudtrail gY'
 cloudwatch gY%#!!
@@ -1783,13 +1782,13 @@ codebuild hB
 codedeploy hK
 codepipelin hB
 codesignal co#
-colocation lu%
+colocat lu%
 color mT
 column f@
 come kU
 command f-h.
 common g%
-communication lR
+communicat lR
 compact k5
 compar ebeV
 comparison gvc6
@@ -1799,7 +1798,7 @@ concurrency g<
 confidenc jW
 config h*
 configmap h*
-configuration hO
+configurat hO
 confirm m]
 conflict jPC
 confus gv
@@ -1818,7 +1817,7 @@ cooky f[
 cool lx
 copy iM
 core g94G
-correlation j_
+correlat j_
 cors f]
 cost dne9dgc;cpC
 count k}cS
@@ -1889,7 +1888,7 @@ distribution jZe*
 dns e4"!!OZd!
 docker esdI%!I
 document jt!d/c9
-documentation d8
+documentat d8
 down dXih
 drain h/
 drift hS
@@ -1931,7 +1930,7 @@ equipment lh
 error fo4c8cLfG
 escalat dk
 etl kP
-evaluation n@
+evaluat n@
 event gN%eK
 eventbridg gN
 every cld<
@@ -1975,10 +1974,10 @@ flow eaj_
 follow Vc0gO
 forecast m,
 form cw
-formation hZ!cy
+format hZ!cy
 forward c9
 four Seue6
-fragmentation e,
+fragmentat e,
 framework k!
 fraud mX
 free c!
@@ -2011,7 +2010,6 @@ hacker cp
 hackerrank cp
 hadoop j."
 halfway dZ#f1
-hallucination k*
 hand d0Zf:dY
 handl d4
 handshak e/
@@ -2067,20 +2065,20 @@ insist d;
 install lh
 institution nE
 intak kJcH
-integration c4es(ga
+integrat c4es(ga
 interfac eSc,
 internal iK
 interval jW
 interview BG2)'?9k-
 intun fW
 inventory l|
-invitation ck
+invitat ck
 io gL
 iostat f@
 iot gL
 ip e(Kc-d8
 iperf3 e~
-isolation i*
+isolat i*
 issu lQ
 java fc
 javascript fc
@@ -2197,7 +2195,7 @@ nalsd lJ
 name hhf:
 nat eQ&
 need d6cx
-negotiat c_kc
+negotiat c_
 nest Q
 network d|!!(L="cbc&gs
 never i,
@@ -2234,12 +2232,11 @@ open e!d9d*
 openid f{
 openssl e|
 opentelemetry hh
-operat fN
-operation m7
+operat fNi&
 opportunity m=&
 ops gnZ
 option jj
-orchestration j%
+orchestrat j%
 order c."4ifd7
 origin ei%
 outsid d'f+hG
@@ -2291,11 +2288,11 @@ practical d)im!
 precision m^
 prepar a
 present ,DkV
-presentation dT
+presentat dT
 primavera ld
 principl 6
 printer fT
-prioritization kJcH
+prioritizat kJcH
 priority fX
 privacy mb
 privat eM0d*g5
@@ -2326,7 +2323,7 @@ python fle;d#&%
 q ju
 ql fi
 qmsr m)
-qualification dF
+qualificat dF
 quality iq"0ev
 query c'hfc-
 question /cF9fCfK7d!
@@ -2338,7 +2335,7 @@ rack m%
 rag jn&
 ramp jQee
 ran jT
-randomization jQ
+randomizat jQ
 rang eg
 rank cpeW
 rate l<
@@ -2370,7 +2367,7 @@ reliability h_
 render fa
 repair e3
 repeat eA
-replication i3!
+replicat i3!
 reply d/(
 report c)kh3%cF
 represent cY
@@ -2590,7 +2587,7 @@ valu dHgI0c1d<]
 vector jr
 vehicl nA
 velocity m8
-verification m[
+verificat m[
 verify ce6
 version jQd-
 vfs f?
@@ -2998,7 +2995,7 @@ accommodat c}
 account %D@/c:!+)7%')',VHF)/)'%,'".C!!!##!&'!2,/cX:A%O4#].@('#!"#7.U#("!,!%4"#'"/2/&)
 accountability l_
 accredit nm
-accreditation n6
+accreditat n6
 accumulat i^
 accuracy ?jx-d##P
 accurat nI
@@ -3038,11 +3035,10 @@ additiv iY
 address Bc3']E!"#1)!#!%!#)#!",!!%(!!!&'("!#!!""#-;"1)"&6(%!%(""151"/&"+c7"'c.d7"8"+%1^,&%-!!&X'!!1!
 adexchanger n7
 adjectiv c|
-adjudicat mf
-adjudication md
+adjudicat md"
 adjust c^?kV/=#&[1
 admin f)BRcM9%d,+[cI1d;
-administration m[cD
+administrat m[cD
 administrativ me
 administrator 6g%
 admit R:j#8
@@ -3066,7 +3062,7 @@ aerodrom nF
 affect 1&@cR"&"#c*cu3=S%#,Cc;cec-cf/cB]
 affiliat m3
 affirm d]k^#
-affirmation mx
+affirmat mx
 afford iIc]
 africa X
 after "!'#%'%*!"&+,!#"&#!("!#,*')#!+.!(%)1("#-"('"!/%")3#"&:1."".")&!"3+"!%%.&!(%!&!!7..(&!))&#%'##"!#!'#!!"!&!!'#%!&"%6!%#3"#*>"#"#%%!*#!,("+'!+.#"!%%("/&%""!''&!0*'*!%"!!!!8/""#'"!"/#+!"%!"&%(!,"!(#&!,%"#+%"%%%"!##&#-'%&
@@ -3084,8 +3080,7 @@ agent2agent nR
 agentcor k.
 agentforc c9lB
 agentless hW
-aggregat hq#!cke-T
-aggregation hycMcece
+aggregat hq#!%cM9cKce8T
 aggressor nH
 aging lgcD
 agio nh
@@ -3114,7 +3109,7 @@ alik h=ghc.
 aliv eKdxdAcF
 allergy mc
 alliant nA
-allocation ePg0f9
+allocat ePg0f9
 allow A!"#1,,'0H!#"(!MM#0/"%!7"&%!)&!),J"++"#%%#!/.0!/"#.%"2+03D:"&.K#D<:8",81:(b%%(//7;%%*Z%!
 allowabl mg
 allowanc jE
@@ -3195,12 +3190,12 @@ appli _R*gu8g@
 applianc eb
 applicability m3
 applicant kLdK!2.
-application Tc&ce!cn(4*2[*!L&&e|+.B!c/&!/2]
+applicat Tc&ce!cn(4*2[*!L&&e|+.B!c/&!/2]
 applicationstop gsL+
 apply >O30V9dO9IY^"!""cZcOcQc1N&A%"D9
 appoint m1
 approach c<U,(2(iLde
-appropriation mg
+appropriat mg
 approv 8-cxUdNcTcrc&>""#!#?##^:=##%9,@#"%11#04)%:
 approval @g}#"!dp(cRCB2c!)%E.,'
 approver d:g?gF
@@ -3253,8 +3248,7 @@ asset g-e*,dx+1cJ>
 assign cffD!e'WF"cW
 assist fXjP
 assistant LPcJhwc0e-)
-associat g:hecE
-association dVf>dA%d{ci
+associat dVd~cZdA%d{AcE"
 assum c^DG*g4cR=cAd.
 assumption PN'kj;<
 assuranc my
@@ -3297,21 +3291,20 @@ august gQe"c,eDK()
 aurora i50gT
 ausearch f/
 auth fec"c#+%
-authentication fz'gZcs2
+authenticat fz'gZcs2
 author dtdxc;ef
 authoritativ f!
 authority eEjX
 authoriz d]d,ik#5
-authorization cUcDc%"=c9?""c(foc.FB#*!"Q
+authorizat cUcDc%"=c9?""c(foc.FB#*!"Q
 authorizer fs'1
 auto cmczdjQ0fFd4#+
 autocomplet @
 autodiscover fW
 autograd k?
-automat g1cuc<d_+c{&P
+automat HfgTc@c<cVCc"+NT%#!P&!O
 automatic c-d#!#HcGcXT&c!?d1=[c#
 automatically efhUdd
-automation Hg=eXCc-NT#!#!V
 autoreplay l3
 autoscaler h.F
 autostor ni
@@ -3581,11 +3574,10 @@ cach dAA;!4&,DcG'.-@HJ!"#R0!cLL"2,!%!)!#2c&2
 cachescop k'
 cafe jr
 cake jZ
-calculat d_gx*dH^
-calculation grdk%
+calculat d_eOdf&%dH^
 calculator cy
 calendar dVfV'c&?e"c3+%'R%3
-calibration k+
+calibrat k+
 california m{_0
 call %!7(!(6"!!'*&<&*"!!;)!"!!(%+"&%""'!''&"#%'1.!O&!%11%.!#0"#%#&!"&&!"#!"%!+!&!#!(!+#"'%'%5*%H%0/"#"c"/8%+<"4!!!!&%.#)"'((!"&!.)'&!!,#"%!"&;'%&94+)"!11%%U%!!(
 callback c9f)e,fg
@@ -3599,7 +3591,7 @@ canada nQ2"
 canary gu#BLf"
 cancel c:f!cpU(+6cWc1Qc=F-V,
 cancell k^!e.
-cancellation hYcE%e,Zcq
+cancellat hYcE%e,Zcq
 candidat S&0idDPdg
 cannotpullcontainererror gsE#
 cap cn+c?d*[&di1^0%8%;7c9c0@,V2
@@ -3671,8 +3663,7 @@ central nK
 ceo hzg})(!
 certain d0!fDd#c8cvd(
 certifi jEee,!BO
-certificat ;Wc67.0"";"#!c&%c1:"#+#N+!KhZ
-certification cIf.hf'0!"6!K
+certificat ;W8_7.0"";"#!c&%c1:"#+#)F+!Kgg'0!"6!C)
 certify lhcL"
 ceva ni
 cf ep
@@ -3746,7 +3737,7 @@ clarity kw
 clash e;e^f7;
 class %2g[Xd'cI-c*c{
 classic gQ
-classification k:d7
+classificat k:d7
 classify j;
 claud k3!%!!(ec%
 claus cfgrc{e>
@@ -3780,7 +3771,7 @@ closest c^fOf}
 closur kXdA#
 cloud "%&+dH#BN;+>"E#C%)%.1.!/,-7&=cPIc/1T-,L"cK%"*"c"!
 cloudflar e?'dj
-cloudformation d^#eO
+cloudformat d^#eO
 cloudfront e&c)c/#C-%
 cloudtrail eSdM
 cloudwatch f9"cH1/e}T
@@ -3823,7 +3814,7 @@ collaps hu
 colleagu +(JcM!"##!#)*>+!c-e{
 collect c9ch>cF!dHDcFcF;*cz7c0]
 collection f;f/c*
-colocation n&
+colocat n&
 color jF
 colorado m{
 column -KMLc&d6cac4#*@8"!&/!!#%#+4#"1cI-:")+Sc4#b
@@ -3831,7 +3822,7 @@ columnar j8
 com d:918"5*cm]FTRQd}c/B2<=!&
 comala nj
 combin -fmhr9!
-combination kl
+combinat kl
 come &?*!&!214("%!,!*#"'"!%5D%),*!&0/%&/>&S',A"0!(+2*#"#+)*('5,((++'*;(+;.3/%!%6Z.*##24!00(),"(#?%"&,!"'-!#'!!-8/%"*#"!%"(
 comfort ms
 comfortabl cH
@@ -3846,7 +3837,7 @@ committe m_3*c&*
 common c6KeV#,0cjce!>c9%#:X4c=(
 commonly m&
 commonwell mc
-communication nF
+communicat nF
 community n@>
 commut ca
 compact j8c>eT
@@ -3869,7 +3860,7 @@ completion lV-"J
 complex IctdRfccSOY
 complianc lQHc:#.!)+*
 compliant fSi_
-complication mh
+complicat mh
 comply nh
 component c9d^cGd,eMcN
 compos h!!"
@@ -3884,7 +3875,7 @@ computer ck"cM"4cZ%PhG
 computernam fR
 concept lq
 concern cQ#kz
-conciliation m{
+conciliat m{
 conclusion L
 concret cLSe[
 concurrency dudd&!!"#cK
@@ -3903,9 +3894,9 @@ confidentiality ms
 config fAc@AQ&/ejd>Z
 configmap h>
 configur e_du
-configuration c(c}c0d?g^"c8Z
+configurat c(c}c0d?g^"c8Z
 confirm c28/"Ec9!ct"N!%#=.9(/c9dmc.".,,0!!#'*I%S
-confirmation cYjkc7)cT
+confirmat cYjkc7)cT
 conflict 2fAdMe/Wcs
 conform iY
 conformanc mz
@@ -3919,16 +3910,15 @@ consensus nE
 consent item7?!8
 consequenc c2k^
 consider ScQe&>dN
-consideration mk
+considerat mk
 consigne m4
 consistency k:
 consistent Uf}"co-)eL
 consol CeN1%)"83"PI?A).*gV_
-consolidat m3O%H
-consolidation n4J
+consolidat m3O%H#J
 constant fkdNe*Z
 constantly i%
-constellation nd
+constellat nd
 constraint hle/c1cc
 construction lhcl"
 consult mD
@@ -3957,7 +3947,7 @@ contributor gS#6
 control du/(-cdc;H-&?d(1J-c^'G7-<8!"!5&#"#"
 controll g1
 controller etdN)%&d1e1!#cU
-conversation c.hsc]eC!
+conversat c.hsc]eC!
 conversational jC
 conversion cXhQe~c;
 convert cXiLc%d+!cE*
@@ -3967,8 +3957,7 @@ cookieless n7
 cooky f]"iY7
 cool lu!+
 cooldown kc
-coordinat dpgY
-coordination lsc2
+coordinat dpgYe#c2
 copay mg!
 copi dwehcEadS
 copilot If1f".fC
@@ -3979,8 +3968,7 @@ core d]cbOc}c6c9%!c<cXFcD(_!
 coretyp d]
 corner nM
 corp cU"g;hI
-corporat ltKP
-corporation cV
+corporat cVkYKP
 correct >"/cd8cz'd?cK745cg/!dFO&
 correction iTf<0
 correctiv mw
@@ -4167,8 +4155,7 @@ defin cwf]ce)1.:;,8GdK9
 definition :c"c%<ex=cS*F/3&:"86'A]<_(5?)D#3
 degre cK
 delay 2ej#ScLRd#.Md8"8cSN7
-delegat I
-delegation fR
+delegat fR
 delet QdF,NY%#O#/.c%#"C-,"*!&,(/3'+0"2"*!>""Y+#D=G!(P
 delete+insert ik
 deletion hV#cxe{
@@ -4200,12 +4187,11 @@ deploy c(!cs"!&.Tc4ci"(;*!"&%'.c}d"c)PR
 deployer gYf*
 deposit hqg84"C
 deprecat gCcL#!dj
-deprecation gC
 depreciat lj
 depth hzKd8
 dequ kd,
 deriv jBe,cO
-derivation k>
+derivat k>
 descend hm
 describ H10,<dMds%"d@"E^dhI+,5
 describeendpoint kG
@@ -4216,7 +4202,7 @@ designer lod1,
 desir dFf0
 desk f{dveXd2
 desktop j>
-destination d~S'ca>!'c5f}
+destinat d~S'ca>!'c5f}
 destroy fld)fw
 detail dCc(<fHc*dlS1&(14
 detect fPi^#
@@ -4228,7 +4214,7 @@ deterministic i}
 dev '=fAc=
 develop fd!eud@Y
 developer d3[dO&)gi#d1#!'
-deviation cA
+deviat cA
 devic dGb*48&#?57"O+;6;coHcbcy&/J"3Q3!))
 devop '=gA
 dewberry nc
@@ -4285,7 +4271,7 @@ disconnectedcallback c9
 discount dJgO&%e,c?0c'
 discover e+jj
 discovery dHb"g5f/
-discrimination n"
+discriminat n"
 dish j)
 disk f"!!""!(""!"#&*&c]M?#?2#(&&#Yd*X
 dismiss n+
@@ -4317,7 +4303,7 @@ dockerfil g|(J
 doctor me
 docu nl
 document #)2c62Y=d^c%'czMc;!!0#+"#8VS,(c'-,"#(.7,/*!
-documentation W-!%"a8f'csft'
+documentat W-!%"a8f'csft'
 docusign nl
 dog dX
 doge n1
@@ -4426,7 +4412,7 @@ ediscovery mu
 edit @&e}c?d3c?^2ESac6%
 edition nR
 editor I#Pc(g"e.
-education nm
+educat nm
 eeoc kL
 effect Kd?e&dDc2!(!!(!0(dP<T#'-
 effectiv iYcVe/-Z
@@ -4449,8 +4435,8 @@ electrical lW;"!
 electrician n8"
 electronically mb
 element nT5
+elevat nc
 elevatic nj
-elevation nc
 elevator lm
 eleven -A
 eligibility mo86C
@@ -4525,10 +4511,9 @@ error 1%.&")2#/.!I4)/G&!((&""""!!!)!#+)%!!&N'#""/")!%"!#+#%,+!!6("(,!(""!%!,%!%,
 erroraction fR
 errorcod gY
 errormessag gY
-errorportallocation eP
+errorportallocat eP
 es fej#
-escalat cFT?c%co%dd;eR!cq
-escalation 54c"kD!;c2
+escalat 54_%P?c%co%dd;eR!;c2D
 esd m#
 esh7 nJ
 esim n_
@@ -4554,8 +4539,7 @@ euro n_
 europ X4k<d{
 european na
 eval j{,6!=
-evaluat e:hBd'
-evaluation k.
+evaluat e:h12d'
 evaluator jx4de
 evasion mZ
 even &O!L3#8<!"("%IJ2C;%!cEZG6IOc/#*@!c9c3YXc/
@@ -4603,7 +4587,7 @@ exp f|
 expand hL
 expansion dO!gH'%ewc-
 expect "!),1+&+"!"-,);AG8c%cL"#cFFY'47Lc/%6c+c9-%!?!/+)!##*>""0I
-expectation iq2
+expectat iq2
 expedit ne
 expens d]hLd:
 expensiv d-gMc*c#48cG
@@ -4613,10 +4597,10 @@ expir d]#Z!cUD!%-G+f/*c2^c,c%
 expiry e?cYC%cPe"]e-
 explain ?##+&,!<!%#(=+#.!"%(E&".cg//+./,Cc1U#@%,#!8I,9'a%'1)'.%+-CE3+5C03,
 explainabl n#
-explanation eYiL
+explanat eYiL
 explicit fRc#?&
 explod j2
-exploitation g-
+exploitat g-
 explor j=&cg
 exponential klc^
 export fR,Uccd0cy)+c2)X471#
@@ -4653,7 +4637,7 @@ factory ik5e4'
 fad k;
 fade k;
 fail 1&*!&"0&9/L"7?%2(!.#'%",#&,&"'/#!!'!)!+""+&/%%##!"'"!8(!!(!!'#!#&))"''"(!!'&")!*!&!"#"!!"%!!"#!/#!*""!:-("*'=!!&!!",*""*"#Q"#!0%!:%#0#5%,%&(")'"%-'."'"+!-!*+=c/
-failedinvocation gN
+failedinvocat gN
 failover e9Teq
 failur 0+Icz"5Wc5!*4S"!##8-/#?"&6"!""cN,%c2))!?59&#',*T'*
 failurereason kG
@@ -4694,8 +4678,7 @@ february geKDd'%crd,DL
 fed m_O!!!
 federal cA3+j|A(-c0"%!(%"-&""!#(!A"!
 federally n^
-federat jE
-federation gni=
+federat gndsff
 fedramp n1!!!
 fee c;>fMcAc!,&#ea(/7&+"!"35"-*/#*
 feed i_APBd5+)#c#N2)&&
@@ -4747,7 +4730,7 @@ firmly cw
 firmwar f"i<
 firstquartil nT
 fiscal me18&/7
-fiscalization nL
+fiscalizat nL
 fischer nl
 fiss me
 fit [!+##%/Z",5(Q!d.c>-0.:ac,G0"!(*%N%#("4<6((4%&1#G!.#&'G(-;
@@ -4794,8 +4777,7 @@ forgotten kbZ
 fork f-dS&%*
 form T_0Z9cPcbcZc9Mcmc&C;^50c*'%
 formally nC
-format P!6"cXfAd)%2%Q;3884dV#
-formation d^#eO
+format P!6"cX:#eORd)%2%Q;3884dV#
 former io
 formerly nl
 formula If2e}.
@@ -4807,7 +4789,7 @@ forum (
 forward !d]#'6=*"@d=0#-7e2eY&
 forwarder hdfd
 found '#W,?#M.bc-O@+6cM'1McJUE@"LK=c/)/&P/(#7""+#
-foundation gj
+foundat gj
 founder c+m{
 foundry gpeE4
 four !)-%+"(Dc/4'22/7%WR*/8cO8A*)+a)4#;D"-"8/@"/E%!c%!>")7)KI
@@ -4887,8 +4869,7 @@ gen g6gj
 gen2 j7fk
 general XcWe<hw(!9T%#
 generally jCc(eT!
-generat mz
-generation g6ew&#eH_
+generat g6ew&#e?*_
 generativ d?i.
 generator j!cp&:c2/!
 generic m_(#
@@ -4896,7 +4877,7 @@ genius n#
 genuin fj
 geofenc m|
 geographic mP
-geolocation e9
+geolocat e9
 geospatial nc
 germany m{P
 get I%D))N)0IO"c#%0#(.&)."0R!4#'6%?*#&!&"%#M%M'(+="I0%(-#""'%9#1J"*#)''%*63#"#&*!+;"8%4*&(
@@ -5138,7 +5119,7 @@ hundr <Nh:Ach%,A(#7,Y5
 hung e@fB
 hurt #/Dd)*#.e/*%c#cGcBFc67cP^%
 hybrid iKca!#%!
-hydration fa
+hydrat fa
 hygien mw
 hynix nX
 hyper fOel
@@ -5166,7 +5147,7 @@ idempotency fg#fPR,U
 idempotent d^Ed#"c%c#?cb'#%dD
 idempotently j(
 identical hyfG
-identification m[
+identificat m[
 identifier j&eHc^
 identify mN30,
 identity da!Bc'c(I&E-!!"1"!)@#f?cYDO
@@ -5188,13 +5169,13 @@ illinois m{NA
 imag dtc;aV9U&"!"+&"!!""!&"""*#e-eG
 imagepullbackof h(4
 imbalanc kE
-immigration cR
+immigrat cR
 immutabl gh!
 imp nU
 impact 5"ci33dOgZ]+)Ac-(=!
 impair d3
 implement mw
-implementation dOlK
+implementat dOlK
 implicit f~9
 import -chg%!ce7!e4-#?c(>
 importanc kB
@@ -5237,15 +5218,14 @@ infer m2c*c+
 inferenc k>("dU
 infini m"
 infiniband m"
-inflat d(g,
-inflation nm
+inflat d(g,h6
 infliximab mf
 influenc lRc;
 influencer nn
 info hP
 inform dd-
+informat .dGhaAcc!P.@!!&1#R
 informatica l6
-information .dGhaAcc!P.@!!&1#R
 infrastructur gd-
 infus mf
 ingest hge(
@@ -5257,7 +5237,7 @@ inheritanc khdL
 init f#cT("c0
 initial l6
 initializ k&!
-initialization h:
+initializat h:
 initiativ mz
 initramf f""
 inject m[*
@@ -5280,7 +5260,7 @@ inspect dce^!h+c"
 inspection eViXd.
 inspector m)
 install ey#&H)["c('-))@cJdzG%
-installation lo.
+installat lo.
 instanc d^"!C25!&!+#N'cH:,b/d'dz
 instant fij(
 instead 0Z0P04@M0V,0/4/!cGM"3(H#%!#%/*F+!6('+-!'#*>"S*%!!*3,*#!S;8#!!%&!2!34!/%&*+
@@ -5291,7 +5271,7 @@ instru hhg~
 instruct k>
 instructgpt k>
 instruction c}i89%&cGdG
-instrumentation he#
+instrumentat he#
 insufficient h5
 insulin mg
 insult d=
@@ -5301,8 +5281,7 @@ insurer mZ.=S
 intak dXjH
 intap nk
 integer nI
-integrat dJji
-integration fm&&"!c5dNd;-cI#!#!!c_"
+integrat dJd_&&"!c5dNd;-c&D#!#!!c_"
 integrationlatency fr
 integrity ms
 intelligenc ni
@@ -5332,17 +5311,15 @@ intro cU
 introduc +mk
 invalid g%+dpf?CM
 invalidat eo
-invalidation eo
 invent ^hn
 invention cf
 inventory hTc^e@cD(
 invest l_d#3
-investigat mpL
-investigation cScHeDh48#
+investigat cScHeDh43&#D
 investor cblb](
 invit ci]Jg?eNcR
-invitation cn*#
-invocation dee(E
+invitat cn*#
+invocat dee(E
 invoic cNfWd:dl(@#''..&cB8"!
 invok fR
 involv f~i7(";
@@ -5370,7 +5347,6 @@ island kd
 isnt 'C=39Q%%)0>)#+G'7cb%U#'91%0..)70,%!%fQ
 iso cblR5%
 isolat fOdvf5
-isolation m"
 iss g&
 issu c>c0(Ef6fK")7cI)2
 issuer dcYc~hs
@@ -5416,7 +5392,7 @@ junction iV
 june 8e(c!cFN5Jgw%_.!%
 junk mO
 justic n0
-justification nA
+justificat nA
 jvm ky
 jwic na
 jwt fs''
@@ -5675,7 +5651,7 @@ major mh
 majority iK_
 mak f0dbc0c)
 make %5#"4&1*&&!##!24(,&3I!*&3-23++!'="!"!-(/")&%#D,((.!5)&%3,-&##9!",!#+-%!:5-#%!!9'*.(%"#/%8!#%+"(%!*!--""'"%%!!!&!*&!&!&#)%*'-&"32"!3+%&#;+)(
-makemigration fl
+makemigrat fl
 maker kEcKc/*8a1("("
 malaysia m4
 man g2
@@ -5709,7 +5685,7 @@ master cQf]g(#cB
 mat nl
 match ":0-C!1!+&%#!.+)R*X7#!<76(("&44'%!%5*B#3?!G%--.2!-!:%*0%0!,F-(,.I))*!"4;0,.&#(*"!!#""#!*'"!,3J""
 material la(="!K=
-materialization ip
+materializat ip
 math c10WgLc{T
 matic nY
 matrix fXiW
@@ -5746,7 +5722,7 @@ mediavin nY
 medicaid md*<4
 medical cV"lI':
 medicar cVlI"!!#"9#
-medication mc
+medicat mc
 medicin mc
 medicus nh
 medium TgEPfhd"
@@ -5801,8 +5777,7 @@ middlewar flfQ
 midnight fgdM!X
 midpoint nT
 mig m"
-migrat flhn
-migration 6f:<eTfw
+migrat 6f:<eTeUc^
 mile mDFc/
 mileston i^e1cd
 mill n:
@@ -5817,7 +5792,7 @@ mine 6d&#gK
 mini nJ
 minimal lUc'
 minimis nL
-minimization m{
+minimizat m{
 minimum hAdJdna(""!6P
 minor h<
 minority nk
@@ -5863,7 +5838,7 @@ modul Ec}d]OcjfWcm8
 modulo i7
 moment %dC7cqRd~d7!FAde
 monday dRgUcscl%
-monetization nY
+monetizat nY
 money cB>J2:%-')c#dQc4@L2+1a#"/<4#cH"c/&!"!%.!6&&'/"/&
 monitor Rc8+cXc_dF#"cQcgdp&&>M
 monopoly n7
@@ -5939,7 +5914,7 @@ near cnc"ca?ZcccOZ*0P"ccH6QRL
 nearest iKc:IPeC
 nearly c|LdBe%e~
 necessary mb
-need "'!#=")<&%%)&#)'(1!!#&"#("+"""#'"#!##&!#+#+#"'.%'""(#&!!&!!"&!"'&!%#)#)!,""!'!&-&*"%(%""!+%("%!%"*%)#"!""(#&!!!#(#!"*!,#"%!"##,%'D!""&+!#&#0-&!'%"'!!!!'%"%!!!##%!/%!!)&&3!!("!&/",+:"(*%'!"+#!!4"%"##&!'"("%'!""#"!##&%!!%'-""!!'"!"!(!!#!#+%""(!#!%!!!*&*
+need "'!#=")<&%%)&#)'(1!!#&"#("+"""#'"#!##&!#+#+#"'.%'""(#&!!&!!"&!"'&!%#)#)!,""!'!&-&*"%(%""!+%("%!%"*%)#"!""(#&!!!#(#!"*!,#"%!"##,%'D!""&+!#&#0-&!'%"'!!!!'%!!%!!!##%!/%!!)&&3!!("!&/",+:"(*%'!"+#!!4"%"!"#&!'"("%'!""#"!##&%!!%'-""!!'"!"!(!!#!#+%""(!#!%!!!*&*
 negativ R%c9gydOdP
 negotiabl l_
 negotiat cclD
@@ -6013,7 +5988,7 @@ notebook jE/
 noth Q',*,%@(*#'"8)%!)&4.&(,)?-9!&/#!#*!'%&%(6=%82.A%!).#'&83#%'!*'-#)="(*%)7>"#"7!^D"!#'+2&!>*31"%6X")#!)#
 notic "-+)'c?NT')ckcX_.*#cNcZMC*##TF_1D)
 noticeably cV
-notification idcD:e5
+notificat idcD:e5
 notify nh
 notready h>
 noun k[
@@ -6053,15 +6028,14 @@ obey l<
 object d@dNc#EP"(:c^7*_Y]3XA!!#cJ
 objectiv mv
 objectively m{
-obligat mUc)!
-obligation na
+obligat mUc)!>
 observability hd
-observation mt
+observat mt
 observer n[
 obsession 5
 obtain cS
 occ n#
-occupation c^
+occupat c^
 oclock d.
 ocr j"c0"
 ocsp e?
@@ -6112,8 +6086,7 @@ openssh f#
 openssl e>M
 opentelemetry gec=
 opentofu hU
-operat 3U,d>c0Icie/d:*c<!
-operation =c''c'd5cf=cvd2=cOZF]*
+operat 3+K,1'c'c>c0%Ec@=,ckc_P=cJ&%VF![*
 operator h0Vc0eRd.
 opm mn
 opportunity dVhPdf+'
@@ -6136,10 +6109,10 @@ ordinarily mu
 ordinary jZ
 oregon g1
 org cHgZft
-organization gqh?c1
+organizat gqh?c1
 origin e%@!F%c+"&39e-eO
 original f4ggcMc3!!c!
-origination n=
+originat n=
 orphan f.
 os f#Id=hG
 osaro ni
@@ -6296,7 +6269,7 @@ permian n[
 permission *7cxJ0JT6J5#"+.B'&%5)5,7'"P,cv"%cZS!Q
 permissiv f/
 permit f+jo
-permutation kB
+permutat kB
 persistent jB
 person &)0!''0!!1?*0A(4'"#!%'!#+%!!cici'-c&&5cFQ7""(!%!"!"!"!%"!2*A6!##&!%#%'!.#/+%!=8%-!!(%'")"!!=@
 personal Dixc1e)!
@@ -6386,7 +6359,7 @@ poor e-
 pop d%i|)'d_
 popitem ke
 popular gSdp
-population m_3"'
+populat m_3"'
 port 1cxU4"'#&!&#+","(!&"!"0&!"&!!#B#&!&!3RM!(1&"2:.IeFdD:
 portal f}i|.
 portfolio le
@@ -6504,7 +6477,6 @@ promptfoo k.
 promtail he
 proof /).;2?!7:Gd%*-_S_c=cNcW-/AAHKQ!"
 propagat e4;)
-propagation eN
 proper j<cK
 property h[cTe<!J9cB
 proportion jT
@@ -6539,7 +6511,7 @@ pubmatic nY
 pue lu
 pull @c0Nc3c;d9&0#3!""%!#!#!'c7;"6+c=0:A"RQE1PA(()
 punchout l7
-punctuation k9Oc}
+punctuat k9Oc}
 punish dA
 puppet c(
 purchas cH3h@6clc0G#D!!9533T&)
@@ -6570,12 +6542,12 @@ qr cm
 qsa mv
 quadrupl n%"
 qualifi j)e:#%B=W
-qualification D
+qualificat D
 qualify dVjj
 quality 3dxgDc(0%#d1)(-<8=&"
 quantify dF
 quantity lb%@""cb
-quantization k>
+quantizat k>
 quantum e?
 quarantin iy
 quarter 8ahhc=*cVc2;;@!1"'50)0
@@ -6595,7 +6567,7 @@ quit h:g~
 quorum i7
 quot Qd&chcSPeB8%c.c"53(cT
 quota cGcVdO[9;gL1
-quotation la
+quotat la
 r c@e'"*,/dPRc_fO
 r1 n>
 r2 grhBE
@@ -6678,7 +6650,7 @@ reciprocal jo*
 recit e(
 recogniz nB
 recommend c<fw6da6!#c3ci(+6c.5
-recommendation L#Qiec[c<
+recommendat L#Qiec[c<
 recompet mU
 recomput i~cY
 reconcil gjMd*eZcJ
@@ -6734,8 +6706,8 @@ registrar ew
 registry gn/'2&ctcm
 regression j~))d;
 regular dRhOeQ.8
-regularization kE
-regulation mVcI%
+regularizat kE
+regulat mVcI%
 rehears c6cOg-c+d[MG)
 rehearsal m;
 reimburs d]kH
@@ -6760,7 +6732,7 @@ relocat !
 rely fxd3db
 remain koc2
 remap m"cf
-remediation gf
+remediat gf
 remedy n7
 remember 1&eCW)cQco2do
 reminder crfj
@@ -6789,7 +6761,7 @@ replaceunhealthy gg
 replay eCcX.Le!dN)
 repli fo
 replica i2""4!
-replication i8/&Y4
+replicat i8/&Y4
 reply =,"8c9(3c'"/3!'+"*;"a'%('@Hd?cT*0eB:
 repo hH
 report ')0:!9#**5B^*<AFc%!%.S*c-&2R5)"!""!%.#&&5,/'"#,#*%K;+c+6'''+'''.!##)!"!!"%#!"#%%!#"('""'"!"!!*"!#"!!!!&""#)+"""!#!"!!!#"
@@ -6876,7 +6848,7 @@ revert hF(!!eG
 review >><0+/T";5'c+cM:c.9A!c.D9Q>.)';")(<W+)!-!'1(("'":!!+((!B);"
 reviewer kvcz)!
 revision hA+
-revocation e?
+revocat e?
 revok e?cUMeP
 revolver mY
 reward k*5cTd/
@@ -6994,7 +6966,7 @@ sar f;
 sas cAkz
 sat eJ
 sata l~
-saturation fNdK)
+saturat fNdK)
 sav <-I#cV!d*]D6HNZ+c1>V!K#0G#(H!*!'1N)
 save c/(#Z#Kc?cx,=RG"'c*c7)+V7G-Cc,">
 saver j|
@@ -7060,7 +7032,7 @@ seek k>eD
 seem ey
 seen d;adLczc]cb"/#c#cU
 segment dHc[d5e/7di#)*%-cO
-segmentation mv
+segmentat mv
 segregat nE
 select e[cw"cq'!15SA)edb
 selection d]h,
@@ -7088,9 +7060,8 @@ senti mZ&
 sentilink mZ&
 sentiment dO
 sentinel iI
-separat d8c@Pc,)0!B+/48Sc+=D:X)@@8>Q#+"G+E-86*
+separat d8c@Pc,)0!B+/48Sc+=D:X)@@8>Q#+"G+51"+86*
 separately d)d3i5Lc8
-separation m_3
 september f7Lc,3dGe3LcAU
 sequenc d]?hY"&cb)]cF
 serenity nf
@@ -7153,7 +7124,7 @@ shortlist mo
 shouldnt cSee
 show #'&!"*/+,(!&!*!!!"!!!(!##7*"."#!!!5&%!"!"*!#!!&%-&%'"".,(50."!)!##!"&""&%!!!#("!"")!#8*'##(5,(!!!)!"%&%#!&.#'!"!!*&+"#'2!!&"8,!##+"##&#+"&6")(!""**#")!&%!@/"(%B"!"*(&-/)##!#%!!!!"0'!",!!!-##"!""!!&"%*+#'"##.##!#("0&/!&"
 showback gj
-showmigration fl
+showmigrat fl
 shown J#ScBe:GeGd#4
 shrink dOc~fYcU!c&cbc3
 shuffl j'#"#!
@@ -7198,7 +7169,7 @@ sipr na
 siprec n=
 sit %Dc9*cE3,>'(cHO+c=c/;cb%1c_9c4!%)+*9*!!
 site -/GY7,_"':"!4%/cE)#%'F"^/Z%d*d5<',&#'%!#"#-2A4%H'"/
-situation #1c.]
+situat #1c.]
 six )!"(&W!I')H<=g'd3d<%I
 sixteen dY
 siz nP
@@ -7208,7 +7179,7 @@ skew iKX&#!E*dR
 skild ni
 skill !^%.<!%&'"ime-=
 skim E
-skip d@cn@.3!6Zc8!*0)6@!L(3"*!!YE%GP.%0."QcX
+skip d@cn@.3!6Zc8!*0)6@!L(3"+!YE%GP.%00QcX
 sku nN!%
 skus nO
 sky nl
@@ -7264,7 +7235,7 @@ solana nD
 sold c3eee;cG+eR"I9
 sole nA
 solera mi
-solicitation mD
+solicitat mD
 solidigm nX
 solution c*!cRicESd="
 solv 7c)#D266M%dwep5I'Yd2)
@@ -7301,7 +7272,7 @@ specialist dk&j#dN
 specialty mk
 specifi ms
 specific c?C>c;V/d3epdq&8>
-specification lbD!
+specificat lbD!
 speculativ k=
 speech n;!
 speed 3Kc6dGe@?dGUc(+cy
@@ -7599,8 +7570,7 @@ terabyt grfu
 teradyn ni
 term cX*f41cmc-c1"Lc<+O(Jc!%-
 terminal c(!
-terminat fR
-termination gghr
+terminat fRj(
 terraform d^#3e7AA"5
 terribl i&
 territory mF
@@ -7679,10 +7649,10 @@ tofu hU
 together McNdSH@N)*c-Uc0c(6KA-.:/_Y331#
 tok nQ
 token Dd>#X%QU&3(.!%#"!(L&<B#!""!d/)R&!!-'!&"!"#2=Kcw:"()!
-tokenization mv
+tokenizat mv
 told 0"c9a!lD
 toleranc m0
-toleration h5
+tolerat h5
 tomorrow ^c%c'ip
 tone XjM#1
 took _c?e9cA+F.dwM'cyc)
@@ -7723,14 +7693,14 @@ transactor mY
 transcript XfVhPc3
 transfer d^!?ae&fF*<c_"(!
 transform P"h*cP
-transformation j*&eBc]
+transformat j*&eBc]
 transformer lv!
 transit d^"c;%%ifcp
 transition hB
 transitiv e^
 transmission n&
 transport k'dAWcC
-transportation myc(
+transportat myc(
 trap cw
 trapez nd
 trapezoid m_
@@ -7927,7 +7897,7 @@ utah nK;
 utc e#dxgYcp
 util iGF
 utility lq%'
-utilization fNcWgG0(
+utilizat fNcWgG0(
 uuid f1!eL
 v c&d;cjg+eJ<
 v1 f#d>.cz
@@ -7938,13 +7908,12 @@ v5 g-
 vacuum i;c:
 vagu c/ki
 valid d]AFd*Yd+#4"e0c:9
-validat e?cjc<aeC'dQ+S
-validation e>dqei##"cJc%#C&9
+validat e>!cjc<(Xe0##",'c9c%#C&'+)K
 validationerror kG
 validator nC%
 valu 2c)!!%U>/,d'(F&c./=R3&!)="'!)6&!#!##".C!0(X"!""(!#&%"4&"!+&)>#+,"'.*2"&#!,#!!"#'++"0%'(*(##%:
 valuabl l_
-valuation n]
+valuat n]
 valueerror ku
 vantagepoint mD
 var f(/7
@@ -7953,7 +7922,7 @@ variability m&
 variabl ]Kf*E%c+!*.Wcdc413d.
 varianc jN,'ace%@^
 variant j7fV
-variation nQ
+variat nQ
 variety k:+(
 vary eoemcVOcy5cg
 vat nM
@@ -7968,7 +7937,7 @@ venu nI!3(
 verbal mB
 verdict k+
 verifi g7f4dzO
-verification nT*
+verificat nT*
 verify cNVd4c+cBg5)c0c-
 version *954+3H&*901!#!!#'&W#">"%2J6"B#!##!0C!(&"!+&(!!'#%,!"%##@1#*#)1!&,*##%(!5+'..0!0!!%&!)*,)!#+(4&&(!%-c/*M)++D#,
 versus c3i*fY4
@@ -8134,7 +8103,7 @@ workload gn"gs
 workplac lt
 workshop %dM
 workspac hL%
-workstation fO
+workstat fO
 workstream lq!
 world eQd_i7
 worldwid ng
@@ -8341,7 +8310,7 @@ additional gi
 address 1#d/^%!-#C+0c43B(Icke:c1
 adjust cW
 admin fRj;
-administration m4
+administrat m4
 administrativ mi
 administrator mic<
 adob ng
@@ -8415,7 +8384,7 @@ app 6%IcEc!**'()(0PO)3:N,>,e3%/d:c>H-
 apparel nQ
 appear hcd#cZ
 applicant n#
-application XdVeUf)]
+applicat XdVeUf)]
 apply cQ4e/Bc/,NMche&cg
 approach d&
 approv g!f>FcE>?c!&)D
@@ -8455,16 +8424,15 @@ attacker fVix
 attempt c}
 attendanc nd
 attende ng
-attestation mv
+attestat mv
 audit l?c}
 august n^
-authenticat g"
-authentication gpdc
+authenticat gpdc
 authority e|i'cP
 authoriz cS!la
-authorization g!
+authorizat g!
 authorizer g&
-automat cjlM@
+automat cjln
 automatic ecdMhe
 automatically j8
 availabl j,
@@ -8700,7 +8668,7 @@ column Ic]g!*"cQ//
 com e>K#
 combat na
 combin m+c,
-combination f/
+combinat f/
 come 5#d)%4+/!#+'!"0'!*c&A7.)!(HQ:-1)V;;,4"1J-!;IF#%.)39#!,*?/.'D*B
 comfort dt
 comfortabl cT
@@ -8736,7 +8704,7 @@ condition ht#f7
 conferenc ng
 configur d]
 confirm d>dj?cKg*+c:
-confirmation lX
+confirmat lX
 confluenc nj
 connect c&cBR@)&#!!)1!#<d.ebe{
 connection da6-!!..%'-##8c5)33.
@@ -8759,11 +8727,11 @@ contractor mxc+
 control g1[[dkct()+%cUV
 controll m)c/
 controller h2
-conversation cg
+conversat cg
 conversion ja
 convert jW
 cool ly
-coordination lq
+coordinat lq
 copi gLg6
 copy Dc|S-c:c.2H(,cG#Vc-(d-,!
 copybook j&
@@ -8834,8 +8802,7 @@ declar ip
 declin m^
 decod j&
 deduct nL
-deduplicat nP
-deduplication kX
+deduplicat kXe5
 default Idc>d9%RdfO(
 defend d<;
 defin jF!c&cn(cD
@@ -8861,7 +8828,7 @@ description eSeA
 design cjcHe9eMcX
 desir h=
 desk fV"jK
-destination d_c5
+destinat d_c5
 destroy nG
 detail 1W!cLfPg"cc
 detect h[
@@ -8912,7 +8879,7 @@ dns e'J@cWd<
 dock m1
 docker hi
 document cIkNcV]
-documentation 9*gH
+documentat 9*gH
 doing cQgwdnXdf
 dollar dJgIf<c!(+
 domain ewcXgx
@@ -8990,12 +8957,11 @@ equipment luc-
 equity ml
 eras hM
 error 6d->E<%!cZ^.&&/-@c,Oc[c!";8%
-escalat cJ
-escalation dO
+escalat dO
 establish ef
 estimat lP#ZB
 etc f%.
-evaluation lb
+evaluat lb
 even aAc,4TBdn>c#3d3)!7(d0!:
 event g@.dZd^C^=
 every 4-&;c'(Q6/9F/:*"3D,("1'U5>>0'+604!0I+(.(K00'-'G(.82%%>-*#%)3#:'&"%*%&V
@@ -9025,7 +8991,7 @@ experienc &c:-1!
 expir e'c#c/
 expiry g"gW
 explain @[&dud'dsdhcG>
-explanation cA
+explanat cA
 explicit k_
 exponential fg
 exponentially kl
@@ -9059,7 +9025,7 @@ fear dn
 featur 'd=dpc2:d:
 february nd
 federal mb7*^
-federation j7
+federat j7
 fee JPikf3&#
 feed gMddcc
 feel dXim
@@ -9146,8 +9112,7 @@ gave 'c7fA
 gb R
 gear n8
 generaliz kE
-generat E
-generation na
+generat En;
 genesy n<
 get Dc1[#c!A+.6!,c/!2"%###-&%)N3c=&*!3#8*0c%-"&-7'+.L,""-)+>/'I3?U)
 gift nb
@@ -9285,7 +9250,7 @@ index IhW%c@dj
 industry mLI
 inflat mm
 inform cd
-information hVg^
+informat hVg^
 injury mh
 inlin @
 inner hmch
@@ -9294,7 +9259,7 @@ insert i3
 insertion nU
 insid d=!cBY4@d?)."e!)cT/c7
 install g1Kc--+%fL
-installation lh
+installat lh
 instanc e"UfrcU
 instant e9i<
 instead 6=c3Se5c?(:50Z9cCc=cw
@@ -9596,8 +9561,7 @@ openid gZ
 openly l4
 openrtb nU
 opentelemetry g_cD
-operat e}>c9c+h2
-operation )'f)g_
+operat )'eo8'c9c+epd]
 opinion kvd9!
 opportunity mD
 opposit eZe0eI
@@ -9608,7 +9572,7 @@ opus jx
 oracl ng
 order 1c+b?-!1/c7=d<K+c%!P.;-cl4#)]K'c.@'
 ordinary gJdp1
-organization g]iL
+organizat g]iL
 original jJ
 orm fl
 other d^c.Y9YdHdzdK
@@ -9719,7 +9683,7 @@ policyholder nZ
 pool nC
 poor iJ
 popular i>
-population mn!
+populat mn!
 port d_>'*<9c9cbi"
 portal cZmH
 portfolio c@mg
@@ -9741,7 +9705,7 @@ prefer U
 prefetch fl
 prefix eV&
 prepaid gj
-preparation c.
+preparat c.
 prepay me
 presenc nK
 present 4mL
@@ -9756,7 +9720,7 @@ print ev5jY
 privat e"O%=-c4c8hCL
 probability lQc0
 probably _de.63<c3cE,>Rci
-probation nb
+probat nb
 problem &0cN^AcS"*<%.cg9(!/d%K.cH&"
 procedur fV
 process f/DdAcDI'czZdP
@@ -9807,7 +9771,7 @@ quickest m+
 quickly n!
 quiet f9c<e[dg
 quot gCi>9
-quotation lb
+quotat lb
 raid lQ
 rais dvRgG,f*
 ran LZe@GM!&*(]Rc"C?dBd@
@@ -9845,8 +9809,8 @@ recent (gTetd77
 recently !c>-+
 reciprocal nZ
 recommend efd7feJA
-recommendation la)
-reconciliation nP
+recommendat la)
+reconciliat nP
 reconnect cle|
 record Hd=?7c^GR&5]5cEdW'P%4/5%>'*=R
 recover gv
@@ -9858,10 +9822,9 @@ refus fj&&5&c2!c&gL
 region dedGc+(c8cw
 regional dve8hN
 register fki}
-registration mAMc5
+registrat mAMc5
 registry hJ
-regulat nE
-regulation m),c,
+regulat m4c,C
 regulator n#CA
 reinsert iW
 relat fl
@@ -10000,7 +9963,7 @@ sender e,
 sens dwdl
 sent e/8ci')eBex9
 sentenc 84:FX!g~dZcC
-separat edfpe9^Q
+separat edfpe9cN
 separately cb3e-PeL
 september nB7,
 sequenc li
@@ -10046,12 +10009,12 @@ simpl dX?cxA*Hd+d=
 simpler dwc(hddk
 simplest cogUe9T
 simply fYc@f;c,
-simulation d]
+simulat d]
 sinc c+c(HcIcO2c:!Hc-c+5>+Yc)8XW3V:
 singl h1c"f5d:
 sit *,d]c#cCeQAc+!."cSc&Oc4"
 site cHc7[+<<c9jK
-situation dA"
+situat dA"
 six d-1d8h-CdO
 siz jT
 size cpej*I,7esc}c:
@@ -10161,7 +10124,7 @@ subject c/W
 submit cY8
 submittal m(
 subnet e"Xc{U
-subrogation mh
+subrogat mh
 subscrib nl
 subscription ljd,-'
 subseg g_
@@ -10201,7 +10164,7 @@ tabl KcUch"!%)8c6O*HcOV-B#'#d:c%.
 tableau c?
 tablet g1
 tablewriteprovisionedthroughputexceed gV
-tabulation m(
+tabulat m(
 tag h6%0
 tailor mw
 taint h3
@@ -10282,7 +10245,7 @@ transcrib mE
 transfer cRlf
 transform l6
 transit eN
-transportation m0
+transportat m0
 trap gYc_X
 travel Jm@
 treat GcU&d#c-f6c9c-G8
@@ -10363,8 +10326,7 @@ uyghur m3
 v d+cS
 vacuum j9
 valid fj7#dl
-validat k?
-validation cg
+validat cg
 valu f8#cV]d:-#WcYc:c6S,
 varbinary nD
 variabl fHdA
@@ -11001,7 +10963,7 @@ dai-dbg-s06	185	debug	429Ƞ belowÃĨʫ quota
 dai-des-s01	158	design	Cardɕ star˦É history-trackedð
 dai-des-s02	158	design	Ad impressionsÅ clicksŋŚ grains
 dai-des-s03	164	design	KafkaƑěç hourly lakehouseë
-dai-des-s04	202	design	Nightly batchŲÄá idempotentÅ backfillable
+dai-des-s04	164	design	Nightly batchŲÄá idempotentÅ backfillable
 dai-des-s05	181	design	Member-help RAG chatbotÈ aʙ unionêʻ
 sup-d01	197	design	Fiveą: a photoÏêŝ
 sup-d02	200	design	Fiveą: receiveǒ webhooks
@@ -11207,14 +11169,14 @@ sef-d02	63	design	Ì solarĒÉ wasted trips
 sef-d03	63	design	Swimming classes: aʃΖĵÅçͱ pool
 sef-d04	63	design	AÏί, spareʧÅçǆ
 sef-d05	63	design	Ì radio archiveÐÃ cellar
-sef-d06	63	design	Eight wishesÅŚЦ
+sef-d06	60	design	Eight wishesÅŚЦ
 sef-b01	190	debug	SomeĞðī˭Ѕ
 sef-b02	190	debug	Ì importȆŋÑÊ
 sef-b03	162	debug	Ìǜáբ,Å 307Ŷīƿ
 sef-b04	183	debug	ÌƓ quotesǙ year'sǈ
 sef-r01	63	rank	ÌñҶÍ a vagueƱ
 sef-r02	190	rank	Aɗ codingʇ,ǦĸǦ
-sef-w01	20	write	Ì noteÄɹÉèǸ
+sef-w01	19	write	Ì noteÄɹÉèǸ
 sef-w02	63	write	Յ añɮăÃƋč
 sef-j01	19	judge	SilenceêÃΰŁ
 sef-j02	63	judge	TwentyąÐÃƶ direction
@@ -11245,7 +11207,7 @@ sef-s19	192	script	GroupÃ codesÄťÃĶ letters
 sef-s20	190	script	Fixä,Ƕԓ aů
 sef-b05	192	debug	Ìղ finderÄƀÃʃǼ
 sef-b06	194	write	Review a pullãĀȿ
-sef-l01	54	write	AŐǊÆĥƠ seen
+sef-l01	19	write	AŐǊÆĥƠ seen
 sef-d07	63	design	Shift swapsÈ nurses
 sef-d08	63	design	DoesÃ reorder button÷?
 sef-d09	63	design	A research stationÐ Antarctica
@@ -11257,7 +11219,7 @@ sef-d14	63	design	A subwayǇϨʭÎ՗
 sef-s21	192	script	RainwaterÐÃ dipsÍ aͲ
 sef-s22	190	script	Ordersê ař: loading,Ń,ͱ,Ƕ aЬ
 sef-s23	190	script	A chatřÐ React:Ω,ј,ǶΡÃĚ
-sef-l02	54	write	A research paperÐ fifteeną
+sef-l02	19	write	A research paperÐ fifteeną
 dev-dbg-01	133	debug	α PodɀŭêÃĞʮ
 dev-dbg-02	133	debug	Ì rolloutȆŋÑÍϘ
 dev-dbg-03	140	debug	TakingÑÔƛÍÃĵ
@@ -11427,12 +11389,12 @@ certificate-chain	Certificate chain	ChainÍ trust	intermediate certificate	72	0	
 subject-alternative-name	Subject alternative name	SAN		72	0	ÌĵÍ hostnames aȈá validÈ,ÕÃŕƏǱÇ
 cipher-suite	Cipher suite			72	0	AǷŪÍ algorithmsÄ a TLSŉǌÎ agreeêʝ, encryptÇ
 session-key	Session key	TLS		72	0	Ìɔ secretÄ΂ sidesÍ a TLSŉ deriveΞÃ handshakeÇ
-http-status-code	HTTP status code		4xx 5xx 2xx 3xx	64	0	Ì three-digitúŋÃŭÍßʌƣ;Ãñ digitżÇ
+http-status-code	HTTP status code		4xx 5xx 2xx 3xx	19	0	Ì three-digitúŋÃŭÍßʌƣ;Ãñ digitżÇ
 http-400	HTTP 400	Bad Request		72	0	ÌʌŗĦǷ Bad Request:ÃÔʉđĂÃãÇ
 http-401	HTTP 401	Unauthorized		72	0	ÌʌŗĦǷ Unauthorized, returnedÝ aã lacks validÇ
 http-403	HTTP 403	Forbidden		72	0	ÌʌŗĦǷ Forbidden:ÃÔ understoodÃãďÇ
 http-404	HTTP 404	Not Found		72	0	ÌŗĦÈ aΨăÃÔĮƅ:ÃãЀÃÇ
-http-429	HTTP 429	Too Many Requests	rate limiting	72	0	ÌʌŗĦǷ Too Many Requests:ÃŕшƄþÐ aÇ
+http-429	HTTP 429	Too Many Requests	rate limiting	19	0	ÌʌŗĦǷ Too Many Requests:ÃŕшƄþÐ aÇ
 http-500	HTTP 500	Internalμ Error		72	0	ÌʌŗĦǷ Internalμ Error,Ã genericĦÈ a˯Ç
 http-502	HTTP 502	Badȃ		72	0	ÌʌŗĦǷ Badȃ, returnedĸ a proxyæŲŦÇ
 http-503	HTTP 503	Service Unavailable		72	0	ÌʌŗĦǷ΀ Unavailable, returnedĸ aÔæĸÃÇ
@@ -11738,7 +11700,7 @@ vector-database	Vector database	Alsoȟ a vectorɧ	vector index	186	4	AÒɧÄȣ e
 semantic-search	Semantic search			186	4	SearchĸҎưÍ exact words:ÃŐÅÃǟī turnedÇ
 rag	RAG	Retrieval-augmented generation		186	4	AιÄ retrieves passages relevantÎ aŇËèŽǟÇ
 fine-tuning	Fine-tuning		fine-tune	186	4	FurtherūÍ a pretrainedāêèŽ labeled examples,ÕÇ
-hallucination	Hallucination		hallucinate	183	4	OutputË a generativeāÄ sounds fluentÅ confidentďá falseæÇ
+hallucination	Hallucination			183	4	OutputË a generativeāÄ sounds fluentÅ confidentďá falseæÇ
 grounding	Grounding		contextual grounding check grounding check	186	4	Making aāĚĽË suppliedҙ,ÙĈ retrievedǟÇ
 bedrock-guardrails	Amazon Bedrock Guardrails		content filter denied topic word filter sensitive information filter Automated Reasoning check	186	4	ConfigurableӁƳÄǝȂ appliesÎ promptsÅāÇ
 bedrock-knowledge-bases	Amazon Bedrock Knowledge Bases			186	4	AƾǝȂůÄɒ RAGÈÆ:ä chunksèÇ
@@ -12017,7 +11979,7 @@ request-for-information	Request for information	RFI	RFIs	213	11	AãÎ vendorsÈ�
 request-for-proposal	Request for proposal	RFP	RFI RFIs RFx	213	11	A solicitationÄ statesèʩÅȖ factorsÅƷÇ
 request-for-quotation	Request for quotation	RFQ	request for quote	213	11	AãÈ aǈê a clearlyӢϚ, quantityÅŻ.
 best-value-tradeoff	Best value tradeoff		tradeoff process	213	11	AnȖΟÄ˒ÆɃ a higher priced bidÝø non-priceÇ
-service-level-agreement	Service level agreement	SLA	service credit service credits first response time	213	11	ÌƊÍ aĉÄʯթÏԁ,ÙĈҐÇ
+service-level-agreement	Service level agreement	SLA	service credit service credits first response time	60	11	ÌƊÍ aĉÄʯթÏԁ,ÙĈҐÇ
 submittal	Submittal		shop drawing shop drawings	213	11	Documents aкőÈǺéǧæ installing,ÙĈÇ
 change-order	Change order			213	11	AŹĝÄĎÃ scope,Ο,ſæǈÍ aĉÇ
 acceptance-criteria	Acceptance criteria		acceptance test acceptance testing	212	11	ÌթҬ a deliverableȦ meetéÆ acceptäÅՆÇ
@@ -12081,7 +12043,7 @@ cte	CTE	Commonëҳ	WITH clause	145	15	AǷ subqueryŹÉ WITHÄÃΉŐĔƟ· aë.
 union-all	UNION ALL		UNION DISTINCT INTERSECT EXCEPT	145	15	Ì operatorÄ stacksÃşÍŚȅÅĜßȼ,ϕÇ
 timestamptz	timestamptz	timestampÉî zone		145	15	ÌˑȾÈç exactЮÐî,ȵ internallyĈ UTC.
 explain	EXPLAIN	SQLü	EXPLAIN ANALYZE	145	15	ÌˑüÄĖÃƋÃÛ choseÈ aŐ.
-data-migration-validation	Migration validation		validating a migration	145	15	ChecksÄ proveÃÒÐÃĞÚуÃʠÚà a˔.
+data-migration-validation	Migration validation			145	15	ChecksÄ proveÃÒÐÃĞÚуÃʠÚà a˔.
 bom	BOM	Byteĝ mark		145	15	Three bytesŋÃŭÍɉ UTF-8ΔœÄ markÃ encoding.
 sql-partition-by	PARTITION BY			145	15	Ì OVERԙƊÄ splitsşěϷɳÈ aτô.
 sql-window-frame	Window frame		frame clause default frame	145	15	Ì subsetÍÃɐÄç aggregateτô, FIRST_VALUEÇ
@@ -12260,7 +12222,7 @@ discovery	Discovery		technical discovery discovery calls	57	26	ÌōÆΛ aӵéά�
 demo	Demo	Demonstration		57	26	Aɗ showingÍÃĆÄ provesä solvesÃϡÃÊÇ
 feature-tour	Feature tour		feature dump	57	26	AмÄ walksâ menusÅ featuresÑĸÑĀ linkingŅÎÇ
 parking-lot	Parking lot			57	26	A visibleĵÍōÅ topicsÆ agreeÎĚϹǅÃɮÇ
-demo-environment	Demo environment		demo instance sandbox	57	26	A preparedĆûÉ realistic sampleÒÅР,Ҍ readyÇ
+demo-environment	Demo environment		demo instance sandbox	19	26	A preparedĆûÉ realistic sampleÒÅР,Ҍ readyÇ
 workshop	Workshop		hands-on workshop hands-on workshops	57	26	A hands-on˴,ɥҶ aȔ,ăÃóŽħťÃÇ
 trial	Trial		free trial guided trial	59	26	Time-limitedŵÎÃĆǅÃÊĔ tryä,ÉæĀ help.
 proof-of-value	POV	ProofÍĤ		59	26	A time-boxed,ғȖÄˍΙқ criteriaÅϖÇ
@@ -12274,7 +12236,7 @@ evaluation-plan	Evaluation plan	TechnicalȖƋ	POV plan mutual plan	59	26	ÌɔŹ�
 objection-handling	Objection handling			58	26	RespondingÎ aó concernÐ aǼÄ resolvesäæĎėÇ
 fud	FUD	Fear, uncertainty,Å doubt		57	26	A tacticÍ steering aͰ awayË a competitorĸ raising fearsÅ doubtsÇ
 security-questionnaire	Security questionnaire		trust center	57	26	AĵÍĴÅ complianceō aÊő aʹéÇ
-handoff	Pre-sales to post-sales handoff		hand-off	57	26	Passing a wonæ nearly wonÊËÃ pre-salesƜÎÃ post-salesÇ
+handoff	Pre-sales to post-sales handoff		hand-off	19	26	Passing a wonæ nearly wonÊËÃ pre-salesƜÎÃ post-salesÇ
 csm	CSM	Ԇ SuccessͿ		60	27	ÌǷ post-saleԩÍ aó adoption, outcomes,Å satisfaction.
 cse	CSE	Ԇ Success Engineer		60	27	Aǣ post-sale advisorųԥĘðŋ scaleÉ focusedÇ
 solutions-architect	Solutions architect		SA SAs	60	27	Ì pre-salesǣҹųԥÃ Account Executive winÃӡ.
@@ -12302,7 +12264,7 @@ rest-api	REST API	Representational State TransferĬ programmingɎ	REST APIs REST
 idempotent	Idempotent method		idempotency safe method safe methods	79	28	AãÄĮÃĶ intended effectêÃÔĻÆΩäÇ
 retry-after	Retry-After			202	28	AƣϵÄЄÃŕòʃÎјé tryingȄ.
 content-type	Content-Type		media type media types Accept header	79	28	ÌãæƣϵÄɤÃʳÍÃ body,ÙĈÇ
-pagination	Pagination		paginate paginated keyset pagination cursor pagination Link header	79	28	Returning aʃĵÐ pages,ǅÃŕ fetchesäÐƧþÇ
+pagination	Pagination		keyset pagination cursor pagination Link header	79	28	Returning aʃĵÐ pages,ǅÃŕ fetchesäÐƧþÇ
 rate-limit	Rate limit		throttled	202	28	A capêòĘþ aŕʄΩÐ aîτ;þłÃÇ
 idempotency-key	Idempotency key			79	28	A uniqueĤÃŕőÉ a POSTǅÃÔĔ spot a retryÍÃÇ
 api-key	API key		personal access token personal access tokens	108	28	Aʃ secret string,˭Ț,Ä aɞőÉÖãÎÇ
@@ -12321,7 +12283,7 @@ webhook	Webhook			200	28	AnʌãÄ aÏőÎè URLÝçȮŰ,ǅÆ×Ç
 webhook-signature	Webhook signature		signing token HMAC	108	28	A hashÍÃԄ bodyϼÉ aɔ secret,шÐ aϵǅÃÇ
 curl-verbose	curl -v		--verbose verbose output	104	28	Ì curlρÄΠÃãÅƣ headersÅŉÇ
 ip-allowlist	IP allowlist		IP restriction IP address restriction	104	28	AĵÍ IPù rangesδÎǍ aÏ;þËάŌÇ
-api-deprecation	API deprecation		deprecated Sunset header Deprecation header	79	28	AnnouncingÄçƇıæǩǄːϻΜŴÅʉÇ
+api-deprecation	API deprecation		Sunset header Deprecation header	79	28	AnnouncingÄçƇıæǩǄːϻΜŴÅʉÇ
 jwks	JWKS and key ID	JSON Web Key Set		104	28	ÌǓʝÍ aˊÏ,ŋ aȯù.
 partial-success	Partial success		partial failure	104	28	αŁϬĘ entries.
 polling	Polling			104	28	AskingçƇȄÅȄĻϐáŬĞ.
@@ -12402,10 +12364,10 @@ connection	Connection			187	31	AȵҮ,Ūɪĸç administrator,ÄЄγòÎǍÇ
 recipe	Recipe		visual recipe visual recipes code recipe code recipes plugin recipe plugin recipes	187	31	AǦÐÃ FlowÄȣΎ logicÅˎˡ datasetsěÇ
 recipe-engine	Recipe engine		execution engine execution engines in-database engine push-down pushdown	187	31	ÌÚÄѩõ a recipe:ÃγÔȋ,ÃƤÇ
 partition-dsml	Partition			187	31	A sliceÍ aѿ,ÙĈÑȔÍÒ,ÄγĔƔêøŽ.
-schema-propagation	Schema propagation		propagate schema	187	31	PushingƐĎËÑѿÎßѿ downstreamÍäÐÃÇ
+schema-propagation	Schema propagation			187	31	PushingƐĎËÑѿÎßѿ downstreamÍäÐÃÇ
 lab	Lab			187	31	Aɛ˹Î aѿÈ experiments: visual analyses, visual ML,ÅÇ
 saved-model	Saved model		score recipe scoring recipe predict recipe	187	31	AāʓËÃ LaběÃ Flow,ȵÉø lineageÅѴÇ
-evaluate-recipe	Evaluate recipe		evaluation recipe	187	31	A recipeÄõ aԯāêçȖѿÅċò welläÇ
+evaluate-recipe	Evaluate recipe			187	31	A recipeÄõ aԯāêçȖѿÅċò welläÇ
 model-evaluation-store	Model evaluation store			187	31	A FlowȌÄĜßȖÍ aāłî,ÉɯÇ
 drift	Drift	Dataæā drift	input drift prediction drift performance drift concept drift	187	31	AïłîÐ aх inputs, outputs,æ accuracyѪÉÜÇ
 scenario	Scenario		triggers reporter reporters	187	31	An΁Ð aİÄǉê aԃ,õ aĵÍɁ,ÅÇ
@@ -12548,7 +12510,7 @@ airflow-pool	Airflow pool		default_pool pool_slots	164	35	AǷͳêòĘǕ slots a�
 airflow-asset	Airflow asset		data-aware scheduling asset-aware scheduling	164	35	A logical groupingÍÒ,Ƿĸ a URI,ŴÎԃ DAGsÝ producersÇ
 airflow-task-mapping	Dynamic task mapping			164	35	Creating a variableúÍǕʘŋ runtimeËçˡĵ.
 airflow-deadline-alert	Deadline Alert		sla_miss_callback	164	35	AnՈ 3.1ůÄõ a callbackÝ a DAGũˤ aî threshold.
-pipe-idempotency	Idempotent task		idempotency	202	35	AǕÄ leavesÃĶɜĻäõȚæĘƘÈÃÇ
+pipe-idempotency	Idempotent task		idempotency	164	35	AǕÄ leavesÃĶɜĻäõȚæĘƘÈÃÇ
 pipe-high-watermark	High-watermark incremental load		late-arriving data	164	35	LoadingĽş newerǻÃ newestĤɬÐÃǮ.
 pipe-elt	ELT	Extract,Ų, transform		164	35	Loading rawÒěÃǹñ,Ƕ transformingäϐ.
 pipe-cdc	CDC	ChangeÒӜ	AUTO CDC APPLY CHANGES	164	35	Reading a feedÍ inserts,ɰ,Å՝Ë aƤÅ applyingŅÇ
@@ -12916,7 +12878,7 @@ business-support-plus	Business Support+	ՇӒǰ+Ƌ		50	54	Ì entry-levelіŝǰƋ:
 enterprise-support	Enterprise Support	ՇҥǰƋ		50	54	ÌŝǰƋÈ business-critical workloads:ŮÐӒÇ
 unified-operations	Unified Operations	ՇՏՋƋ		50	54	Ì highestŝǰƋ: a designatedƜ,΃ a TAMÅ a DomainÇ
 legacy-support-plans	Older support plans	Developerǰ,Ӓǰ,ҥ On-Ramp		50	54	Threeґŝǰё, Developerǰ,ӒǰÅҥÇ
-tam	Technical Account Manager	TAM		50	54	A designatedŝʖÈҥǰÅՏՋðÇ
+tam	Technical Account Manager	TAM		19	54	A designatedŝʖÈҥǰÅՏՋðÇ
 domain-specialist-engineer	Domain Specialist Engineer	DSE,ՏՋ		50	54	A designatedǣ expertÐÃՏՋƋųҍÃÇ
 aws-countdown	AWS Countdown		AWS Countdown Premium	50	54	TAM-ledŝȶÈГņƑ,ÙĈ launches, migrationsÇ
 security-incident-response	AWS Security Incident Response			67	54	AnŝÏÄԥðϿÈ, respondÎ,Å recoverËÇ
@@ -12930,7 +12892,7 @@ coe	Correction of error	COE, Amazon's post-incidentǨ		50	54	Amazon'sŹ post-inc
 five-whys	5 Whys	Rootʼ technique		50	54	A techniqueÄƷȧ aƱȺ,ǶȧÄʼȺ,ÅÇ
 game-day	Game day			50	54	A˳ exerciseÄ simulates a˯æȮÎĩƩ,ƲÇ
 root-cause	Root cause		root cause analysis contributing factor	50	54	Ì underlyingѣçѮȺ,ÕȚȯȆäΏÇ
-mitigation	Mitigation		mitigate	50	54	ActionÄȆæ reducesç incident'sҷéÃ underlyingʼáÇ
+mitigation	Mitigation			50	54	ActionÄȆæ reducesç incident'sҷéÃ underlyingʼáÇ
 spark-lineage	Lineage			166	55	Ìѳ chainÍɁÄȏ aѿ,ÕȩĔũȄÎÇ
 spark-deploy-mode	Deploy mode		client mode cluster mode	166	55	ÌĠÄƽăÃȩ driverõ:ÉÃļų submitsÇ
 spark-sort-merge-join	Sort merge join		SortMergeJoin	166	55	AтÄ shuffles΂ȢĸǑ, sortsŅ,Å walksâŅÇ
@@ -13135,7 +13097,7 @@ session-web	Session (web)		session store session's ID	102	65	Ì server'sĲÍ a s
 claim	Claim			115	65	αҴŤ aʫ,ÙĈ exp (whenäϖ)æ aud (who it'sÈ).
 pkce	PKCE			115	65	A one-time secretÄ provesÃĿ finishing aˊáÃÑÄˋÇ
 token-scope	Scope (token)			108	65	αǷϟÐçŵʫ,ÙĈŶ.read.
-access-token	Access token and ID token			108	65	ÌŵʫýÜÃśʄ×.
+access-token	Access token and ID token			19	65	ÌŵʫýÜÃśʄ×.
 cache-control	Cache-Control			85	65	ÌʆϵÄýųʄǳ aɿÅÈòʃ.
 etag	ETag			115	65	Aı tagÈ aČ.
 cdn	CDN			85	65	ContentŻí:ķÐĘ placesÄǳʘÍèœÇ
@@ -13295,8 +13257,8 @@ presentation-round	Presentation round		mock QBR mock onboarding	61	72	AʇăÆ pr
 payback-period	Payback period		paid back pays for itself	19	73	ÌîɩÃ savingsĥ coveredÜɂ spentŋÃŭ.
 account-executive	Account executive	AE	AEs	19	73	Ì salespersonųիÃӡ,ÃǈÅÃ relationshipÉÃÊ.
 solutions-engineer	Solutions engineer	SE,Φơȕæ pre-salesȕ		19	73	ÌǣļÐ aճ.
-forward-deployed-engineer	Forward deployed engineer	FDE		20	73	AnȕųēŤÑóƜÅƩ,ÅɒÜÇ
-deployment-strategist	Deployment strategist			20	73	ÌʅÍÃ forwardʓȕ.
+forward-deployed-engineer	Forward deployed engineer	FDE		19	73	AnȕųēŤÑóƜÅƩ,ÅɒÜÇ
+deployment-strategist	Deployment strategist			19	73	ÌʅÍÃ forwardʓȕ.
 recruiter-screen	Recruiter screen		recruiter call	19	73	ÌñŁ, mostlyì 30ą.
 mock-discovery	Mock discovery call	role-play		19	73	AѱŁÐÃɏ.
 mock-demo	Mock demo		demo round	19	73	AĆмÎ interviewersų playÃÊ.
@@ -13308,7 +13270,7 @@ sales-quota	Quota	salesǮ		19	73	ÌΚÄ a salespersonæ aƜĮÎՃÐ aկæ aɱ.
 sales-pipeline	Sales pipeline			19	73	AllÃƉԜÍ a salesperson,ÉėΪ,԰Å expectedΧ.
 sales-stage	Sales stage		deal stage	19	73	ň far aӡĮ come:ÈǐñŁ,м, pilot, proposal,Ѓ.
 coachability	Coachability		coachable	19	73	ň wellÆ˵ advice,ÅòрäĖÐè÷.
-partner-solutions-architect	Partner solutions architect			21	73	Aǣ advisorųēÉʅψ,ÙĈ consulting firmsÇ
+partner-solutions-architect	Partner solutions architect			19	73	Aǣ advisorųēÉʅψ,ÙĈ consulting firmsÇ
 decomposition	Decomposition interview		decomp	63	74	AʇÉÑ vagueƱË aÊ.
 problem-statement	Problem statement			63	74	αӽÄýųĮÕƱ,ÅÜäʏŅ.
 work-and-waiting-time	Work time and waiting time			63	74	WorkîáÝ somebodyÞŬ.
@@ -13945,7 +13907,7 @@ ndc	NDC	National Drug Code		264	103	FDA's 10-digit, three-segmentĦÈ a drugĆÅ
 hcpcs	HCPCS Level II code	Healthcare Common Procedure Codingν		264	103	ÌĦŪÈ medicalʰ.
 j-code	J code			264	103	A HCPCS Level IIĦϥÉ JÄ bills a drug a clinicianż,ÙÇ
 ncpdp-reversal	NCPDP B2 reversal	the reversalŏÍÃ NCPDP Telecommunication Standard	reversed claim NCPDP D.0	264	103	InÃ NCPDP Telecommunication StandardÄ pharmaciesťÈ real-time drugÇ
-claim-adjudication	Claim adjudication		adjudicated claim adjudicates the claim adjudicated in real time	264	103	Ì payer'sɽê aЏ:áÃļ covered,áÃÏ coveredÇ
+claim-adjudication	Claim adjudication		adjudicated in real time	264	103	Ì payer'sɽê aЏ:áÃļ covered,áÃÏ coveredÇ
 pbm	Pharmacy benefit manager (PBM)			264	103	ÌĒÄõ a plan's drug benefit:äʎ pharmacyʰ,ɒÃÇ
 manufacturer-rebate	Manufacturer rebate		drug rebate	264	103	Money a drug makerʎǲàÃճ, mostlyÎ a PBMÐςÈ aϙÇ
 spread-pricing	Spread pricing			264	103	A PBMĉÐÕÃ PBM billsÃƋƄÈ aЏǻäʎÃÇ
@@ -13955,7 +13917,7 @@ nadac	NADAC	National Average Drug Acquisition Cost		264	103	CMS's nationalȓÍÜ
 ms-drg	MS-DRG	Medicare Severity Diagnosis Related Group		264	103	ÌĺÄʯ Medicare'sǒÈç inpatient stay.
 apc	APC	Ambulatory Payment ւ	OPPS	264	103	AĺÍ hospital outpatientŞÄī alike clinicallyÅÐƯÇ
 coordination-of-benefits	Coordination of benefits (COB)		birthday rule	264	103	ÌƳÄȫÕÍ aϠƭёʎñ (primary)ÅÇ
-subrogation	Subrogation		subrogate third-party liability	264	103	A plan'sƖÎ recoverÜäіÈç injuryËÃ partyÄȦՆÇ
+subrogation	Subrogation		third-party liability	264	103	A plan'sƖÎ recoverÜäіÈç injuryËÃ partyÄȦՆÇ
 eob	Explanation of benefits (EOB)			264	103	Ì˨ aƋőÃ memberàäƲ aЏ:ÜɂÇ
 carc-rarc	CARC and RARC	claim adjustmentѣĦÅ remittance advice remarkĦ		264	103	Ì codesêç 835 remittanceæç EOBÄΐȧ aǒ differsËÃÇ
 stop-loss-insurance	Stop-loss insurance		specific stop-loss aggregate stop-loss stop-loss policy stop-loss carrier	265	103	Insurance a self-fundedȹ buysǅÄäʎʰĽɪÎ aŪÇ

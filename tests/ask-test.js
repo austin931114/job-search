@@ -74,7 +74,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     [q.short, q.deep, q.media, q.sources].concat(q.points, q.trap, ...q.next.map((x) => [x.q, x.a])).forEach((h) => {
       const b = broken(h);
       if (b) bad.html.push(ref + ' ' + b);
-      if (/class="tier|data-timer|data-imp=|data-r="|data-qbtn/.test(h)) bad.old.push(ref);
+      if (/class="tier|data-timer|data-imp=|data-r="|data-qbtn|\b(More|Less) important\b|\bCan skip\b/.test(h)) bad.old.push(ref);
     });
   });
   check('every question of the ' + topics.length + ' topics has a topic', refs.length > 900 && !bad.topic.length, some(bad.topic));

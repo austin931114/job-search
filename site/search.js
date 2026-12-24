@@ -39,7 +39,7 @@
     if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y'; else if (/(ss|x|ch|sh|zz)es$/.test(w)) w = w.slice(0, -2); else if (/[^sui]s$/.test(w)) w = w.slice(0, -1);
     if (/ing$/.test(w) && sound(w.slice(0, -3))) w = w.slice(0, -3); else if (/[^e]ed$/.test(w) && sound(w.slice(0, -2))) w = w.slice(0, -2);
     if (w.length > 3 && /([bdfgkmnprt])\1$/.test(w)) w = w.slice(0, -1);
-    if (w.length > 9 && /ment$/.test(w)) w = w.slice(0, -4);
+    if (w.length > 9 && /ment$/.test(w)) w = w.slice(0, -4); else if (w.length > 8 && /ation$/.test(w)) w = w.slice(0, -3);
     return w.length > 4 && /e$/.test(w) ? w.slice(0, -1) : w;
   }
   // The words of a text of the index. A name such as AccessDenied counts as one word, and as its parts.
@@ -140,9 +140,10 @@
 
   // ------------------------------------------------------------ the search
   // For each document: how well it fits. All words in its own name or question give about 1, a match in the key points 0.3.
+  // cover: the part of the search that it holds anywhere, and own: in its own name or question.
   function scores(slots) {
-    var I = index(), n = I.n, sum = new Float32Array(n), cover = new Float32Array(n), total = 0, seen = {};
-    slots.forEach(function (s) {
+    var I = index(), n = I.n, sum = new Float32Array(n), cover = new Float32Array(n), own = new Float32Array(n), mark = new Uint8Array(n), total = 0, seen = {};
+    slots.forEach(function (s, at) {
       var best = new Float32Array(n), df = 0, d;
       s.ways.forEach(function (way, typed) {
         var low = null;
@@ -152,7 +153,7 @@
             var p = I.post[w];
             if (!typed || way.length < 2) seen[w] = true;
             // A word that also stands in the name of the topic counts a little more.
-            if (p) for (var i = 0; i < p.d.length; i++) { var v = p.g[i] * ws[w], d = p.d[i], had = one[d]; one[d] = !had ? v : v > had ? v + had * 0.2 : had + v * 0.2; }
+            if (p) for (var i = 0; i < p.d.length; i++) { var v = p.g[i] * ws[w], d = p.d[i], had = one[d]; one[d] = !had ? v : v > had ? v + had * 0.2 : had + v * 0.2; if (p.g[i] === OWN) mark[d] = at + 1; }
           });
           if (!low) low = one; else for (var k = 0; k < n; k++) low[k] = Math.min(low[k], one[k]);
         });
@@ -162,9 +163,9 @@
       if (!df) return; // a word that stands nowhere says nothing
       s.weight = (0.4 + 0.6 * Math.log((n + 1) / (df + 1)) / Math.log(n + 1)) * (s.soft ? 0.25 : 1);
       total += s.weight;
-      for (d = 0; d < n; d++) if (best[d]) { sum[d] += best[d] * s.weight; cover[d] += s.weight; }
+      for (d = 0; d < n; d++) if (best[d]) { sum[d] += best[d] * s.weight; cover[d] += s.weight; if (mark[d] === at + 1) own[d] += s.weight; }
     });
-    return { sum: sum, cover: cover, total: total || 1, seen: seen };
+    return { sum: sum, cover: cover, own: own, total: total || 1, seen: seen };
   }
   function find(text, o) {
     o = o || {};
@@ -176,12 +177,12 @@
       if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
       var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN;
       if (x.rx && x.rx.test(text)) { f = Math.max(f, 1); cover = 1; }
-      if (!f || cover < 0.5) return;
+      if (!f || cover < 0.55) return;
       if (cover > 0.99) {
         var norm = x.norm || (x.norm = ' ' + words(x.own).join(' ') + ' ');
         // The same words in the same order, the whole name, or a name with few other words fit better.
         if (raw.length > 1 && norm.indexOf(phrase) >= 0) f += norm.indexOf(phrase) === 0 ? 0.5 : 0.4;
-        if (f > 0.7) f += 0.3 * raw.length / Math.max(raw.length, split(norm).length);
+        f += 0.3 * S.own[d] / S.total * raw.length / Math.max(raw.length, split(norm).length);
       }
       var is = exact(x, phrase, raw);
       if (is) { f = Math.max(f, 1) + 0.5; cover = 1; }
@@ -199,11 +200,11 @@
       // names, then questions that hold the words themselves.
       var q = k[0] === 'questions', few = k[0] === 'topics' && first.cover > 0.99 && first.f > 0.8 && l.filter(function (r) { return r.cover > 0.99 && r.f > 0.8; }).length < 4;
       var rank = first.is && !q && k[0] !== 'words' ? 4 : few ? 3.5 : q && first.f > 0.75 ? 3 : first.is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
-      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, list: keep.slice(0, o.full === k[0] ? 200 : max).map(function (r) { return result(r.x); }) });
+      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : max).map(function (r) { return result(r.x); }) });
     });
-    // A group that fits much worse than the best one says nothing.
+    // A group that fits much worse than the best one, and does not hold all the words, says nothing.
     var most = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
-    out.groups = out.groups.filter(function (g) { return g.rank > most * 0.25; }).sort(function (a, b) { return b.rank - a.rank || a.order - b.order; });
+    out.groups = out.groups.filter(function (g) { return g.rank > most * 0.25 || g.cover > 0.99; }).sort(function (a, b) { return b.rank - a.rank || a.order - b.order; });
     if (!out.groups.length) out.near = nearest(raw);
     return out;
   }

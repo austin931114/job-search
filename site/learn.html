@@ -66,11 +66,12 @@ header.top { position: sticky; }
 .again-say p { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
 
 /* The lists of the first and the last screen */
-#learn .rows2 b { font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+#learn .rows2 b { font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+#learn .rows2 .ny { color: var(--warn); font-weight: 600; }
 #learn .rows2 small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #learn .rows2 .tick { display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
 #learn .rows2 .done .tick { font-size: 0; }
-#learn .rows2 .done .tick::after { margin: -2px auto 0; }
+#learn .rows2 .done .tick::after { margin: 0 0 3px; }
 #learn .rows2 .again .tick { border-color: var(--warn); color: var(--warn); }
 #learn .rows2 .act { color: var(--accent); font-weight: 600; }
 #learn .rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
@@ -136,7 +137,8 @@ header.top { position: sticky; }
     if (!r) {
       t = A.topic(home || x.topic);
       if (!t) return { kind: 'lost', what: x.q ? 'question' : x.set ? 'set' : 'topic', refs: [], at: -1, depth: depth };
-      r = { kind: 'topic', name: t.name, topic: t, refs: t.core, extra: false };
+      // An address can name a topic and a plan: then the way back is the plan.
+      r = { kind: 'topic', name: t.name, topic: t, refs: t.core, extra: false, o: SP.here() };
       if (ref && t.core.indexOf(ref) < 0 && t.extra.indexOf(ref) >= 0) { r.refs = t.extra; r.extra = true; }
     }
     r.at = x.end || x.more ? r.refs.length : ref ? r.refs.indexOf(ref) : -1;
@@ -154,7 +156,7 @@ header.top { position: sticky; }
     var x = r.kind === 'set' ? { set: r.set.num, plan: r.o } : { topic: r.topic.id }, end = at >= r.refs.length || (at < 0 && r.extra);
     if (at >= 0 && !end) x.q = r.refs[at];
     if (r.visit) x.depth = r.visit;
-    return A.href.learn(x) + (end ? '&end=1' : '');
+    return A.href.learn(x) + (r.kind === 'topic' && r.o ? SP.ctx(r.o) : '') + (end ? '&end=1' : '');
   }
 
   // ------------------------------------------------------------ small parts
@@ -163,15 +165,15 @@ header.top { position: sticky; }
   // A closed part whose text is drawn when it is opened.
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
   function topline(r, where) {
-    var up = r.kind === 'set' ? [A.href.plan(r.o), 'My plan'] : r.at < 0 && !r.extra ? [P.href('topics.html'), 'All topics'] : [P.href('topics.html#' + r.topic.id), esc(r.name)];
+    var group = r.topic && M.groupOf(r.topic.id), up = r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), r.at < 0 && !r.extra ? 'All topics' : esc(r.name)];
     return '<div class="stepline">' + link(up[0], '<span>' + up[1] + '</span>', 'back') + (where ? '<span class="where">' + where + '</span>' : '') +
       (r.at < 0 ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
   }
   // One line of a list of questions. back: after the rating, the page goes back to the last screen.
   function row(r, ref, i, act, back) {
-    var q = A.q(ref), s = A.state(ref), small = [r.kind === 'set' ? esc(q.topicName) : '', q.freq ? esc(q.freqText) : ''].filter(Boolean).join(', ');
-    return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + '<a href="' + esc(to(r, i)) + '" data-go="' + i + '"' + (back ? ' data-back="1"' : '') + '><span class="tick">' + (i + 1) + '</span><span class="t"><b>' + esc(q.ask) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
-      (act ? '<span class="m act">' + act + '</span>' : s === 'again' ? '<span class="m">Not yet</span>' : s === 'got' ? '<span class="m">Got it</span>' : '') + '</a></li>';
+    var q = A.q(ref), s = A.state(ref), small = [s === 'again' && !act ? '<span class="ny">Not yet</span>' : '', q.freq ? esc(q.freqText) : '', r.kind === 'set' ? esc(q.topicName) : ''].filter(Boolean).join(' · ');
+    return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + '<a href="' + esc(to(r, i)) + '" data-go="' + i + '"' + (back ? ' data-back="1"' : '') + '><span class="tick"' + (s === 'got' ? ' role="img" aria-label="Got it"' : '') + '>' + (i + 1) + '</span><span class="t"><b>' + esc(q.ask) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
+      (act ? '<span class="m act">' + act + '</span>' : '') + '</a></li>';
   }
   function rows(list) { return '<ol class="rows2">' + list.join('') + '</ol>'; }
   function next(head, line, href, word) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + line + '</p>' + link(href, word || 'Start', 'btn primary big') + '</section>'; }
@@ -324,7 +326,7 @@ header.top { position: sticky; }
   function afterSet(r) {
     var p = A.plan(r.o) || r.plan, n = r.refs.length, s = p.next && p.sets[p.next.set - 1], ids = uniq(r.refs.map(A.topicOf));
     if (!A.setDone(r.o, r.set.num)) {
-      if (p.test) return next('Quick quiz on ' + (ids.length === 1 ? 'this topic' : 'these ' + ids.length + ' topics'), '10 questions, about 10 minutes', P.href('quiz.html', 'subjects=' + ids.join(',') + '&count=10&start=1&set=' + r.set.num + SP.ctx(r.o), r.o.role));
+      if (p.test) return next('Quick quiz on ' + (ids.length === 1 ? 'this topic' : 'these ' + ids.length + ' topics'), plural(n, 'question'), P.href('quiz.html', 'subjects=' + ids.join(',') + '&count=' + n + '&start=1&set=' + r.set.num + SP.ctx(r.o), r.o.role));
       return next('Mock interview: ' + (n === 1 ? 'this question' : 'these ' + n + ' questions, mixed'), 'Out loud, about ' + plural(n, 'minute'), A.href.mock({ set: r.set.num, plan: r.o }));
     }
     if (!s) return next('Every set is done', plural(p.count, 'question') + ' in your plan', A.href.plan(r.o), 'My plan');
