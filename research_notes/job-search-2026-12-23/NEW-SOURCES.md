@@ -14,7 +14,7 @@ The question was whether the job search misses any legitimate job sources. Two t
 
 Writing the reader found an error in this note, corrected below. The first word search read each whole job page, so it also counted text that is on every application form. Counted again with the reader's check, 22 of the 125 postings read pass, not 14 (section 3).
 
-The reader's first full run, the same day, read 1,338 employer boards and checked 3,976 new jobs. It added 15 to `pipeline.md` and dropped the rest: 3,668 on place (8 of them because they named only another state), 143 as closed, 101 on the text of the posting, 27 on posting age and 22 on title. It could not read 26 pages, which use a second page layout. The reader now reads that layout too, and a second run dropped all 26 on place. Every job it checked has a row in `career-data/data/scan-history.tsv` (portal `jazzhr-sitemap`), so the next run checks only new links.
+The reader's first full run, the same day, read 1,338 employer boards and checked 3,976 new jobs. It added 15 to `pipeline.md` and dropped the rest: 3,668 on place (8 of them because they named only another state), 143 as closed, 123 on title or posting text and 27 on posting age. It could not read 26 pages, which use a second page layout. The reader now reads that layout too, and a second run dropped all 26 on place. The jobs it checked are on record, most of them in `career-data/data/scan-history.tsv` (portal `jazzhr-sitemap`), so the next run checks only new links.
 
 ## 1. Short answer
 

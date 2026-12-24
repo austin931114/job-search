@@ -8,7 +8,7 @@
 // What a run does:
 //   1. Reads the sitemap and keeps the links whose title passes title_filter.
 //   2. Leaves out every link already in career-data/data/scan-history.tsv (any
-//      status), pipeline.md or applications.md.
+//      status), pipeline.md, applications.md or the private log of step 4.
 //   3. Reads each remaining employer's board once, for each job's real title and
 //      place, and applies title_filter and location_filter again. It also drops a
 //      place whose every named state is outside Virginia, unless the place or the
@@ -19,10 +19,11 @@
 //      blacklist, and the word filter in private/career-profile/posting-filter.json
 //      to the description and the employer's own application-form questions. The
 //      filter is a word search, so the run prints the words it found for each job
-//      it drops. The file is not in git: on a computer without it, the run says so
+//      it drops, and logs those jobs in private/career-profile/word-filter-log.tsv.
+//      Neither file is in git: on a computer without the filter, the run says so
 //      and leaves that check to triage.
 //   5. Adds the rest to pipeline.md for triage, with experience_filter's years
-//      label. Every job it checked gets one row in scan-history.tsv (portal
+//      label. Every other job it checked gets one row in scan-history.tsv (portal
 //      `jazzhr-sitemap`), so the next run skips it.
 // It starts with one more step, for every source: the private filter file also has a
 // list of title words. The scanner cannot read it, so a run first takes the waiting
@@ -69,6 +70,8 @@ const { withPipelineLock } = await load('pipeline-lock.mjs');
 
 const SOURCE = 'jazzhr-sitemap';
 const FILTER_FILE = 'private/career-profile/posting-filter.json';
+// Same columns as scan-history.tsv. Kept beside the filter, so not in git either.
+const FILTER_LOG = join(ROOT, 'private/career-profile/word-filter-log.tsv');
 const ROBOTS_URL = 'https://app.jazz.co/robots.txt';
 const CACHE_DIR = join(tmpdir(), 'job-search-jazzhr-sitemap');
 const CACHE_MS = 12 * 60 * 60 * 1000;
@@ -128,8 +131,8 @@ const ageOk = scan.buildPostingAgeFilter(cfg.max_posting_age_days);
 const blacklist = scan.loadBlacklist();
 const experience = resolveExperienceFilter(cfg.experience_filter, scan.loadCandidateYears());
 
-// A JazzHR job counts as checked when any row in the scan log, the pipeline or the
-// tracker names it, whatever its status. Matched on employer and job id, so a job
+// A JazzHR job counts as checked when any row in the scan log, the word filter's log,
+// the pipeline or the tracker names it, whatever its status. Matched on employer and job id, so a job
 // whose title (and so its link) changed is not checked twice.
 function loadCheckedIds() {
   const ids = new Set();
@@ -137,9 +140,10 @@ function loadCheckedIds() {
     const job = parseJobUrl(url);
     if (job) ids.add(idKey(job));
   };
-  const history = existsSync(scan.SCAN_HISTORY_PATH) ? readFileSync(scan.SCAN_HISTORY_PATH, 'utf8') : '';
-  for (const line of scanHistoryDataLines(history)) {
-    if (line.includes('.applytojob.com/')) add(parseScanHistoryLine(line).url);
+  for (const path of [scan.SCAN_HISTORY_PATH, FILTER_LOG]) {
+    for (const line of scanHistoryDataLines(existsSync(path) ? readFileSync(path, 'utf8') : '')) {
+      if (line.includes('.applytojob.com/')) add(parseScanHistoryLine(line).url);
+    }
   }
   for (const key of scan.loadSeenUrls(scan.scanHistoryPolicy(cfg)).seen) add(key);
   return ids;
@@ -529,9 +533,10 @@ async function flush(final = false) {
     totals.added += await scan.appendToPipeline(kept);
     await scan.appendToScanHistory(kept, today, 'added');
   }
-  for (const status of ['skipped_title', 'skipped_location', 'skipped_age', 'skipped_content']) {
+  for (const status of ['skipped_title', 'skipped_location', 'skipped_age']) {
     if (batch[status].length > 0) await scan.appendUnrecordedToScanHistory(batch[status], today, status);
   }
+  if (batch.skipped_content.length > 0) await scan.appendToScanHistory(batch.skipped_content, today, 'skipped_content', { historyPath: FILTER_LOG });
   if (batch.skipped_expired.length > 0) await scan.appendToScanHistory(batch.skipped_expired, today, 'skipped_expired');
 }
 

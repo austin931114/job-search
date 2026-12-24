@@ -204,7 +204,7 @@ These files belong to other sessions, so nothing in them was changed.
 - `index-elevenlabs-to-oddball.md`, item 11, says no page mentions VAWA. "Public sector rules" (`industry#gov-rules`) has a row on it.
 - `guide/dc-capacity.js`, `dcc-freight`: still right. It could add that a CBP rule made the end of the $800 exemption indefinite from 2026-06-24.
 
-**Term cards that open on the wrong words.** Each case was seen in a browser on 2026-12-23, with every role in scope. The fix is `local: true` or a longer spelling. The new texts avoid these words or carry their own card.
+**Term cards that open on the wrong words.** Each case was seen in a browser on 2026-12-23, with every role in scope. The fix is `local: true` or a longer spelling. For `x12-transactions` it is a new wording that starts with X12 in general; it was tested on a copy of the site, against x12.org's list of sets and 45 CFR part 162. The new texts avoid these words or carry their own card.
 
 | Term card | Opens on | Example of a wrong place |
 |---|---|---|

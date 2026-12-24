@@ -126,7 +126,7 @@
       q: "\"Your last role probably paid more than this one. Is that a problem?\"",
       a: "No, it isn't. I saw the range of [the posted range] before I applied, and it works for me. I've planned for the change. What I'm choosing here is [the work, the team or the growth path], because [one true reason tied to this job]. Pay matters to me, of course, so I'd hope to land [where in the range you are aiming], given my experience with [the skill the posting asks for most]. But I'd rather do work I'm good at, on a team I want to stay with, than chase a title. I'm also flexible on [something true: the start date, onsite days, or the timing of the first review], and I'm glad to talk about the full offer when we get there.",
       short: "No, it isn't. I saw the range of [the posted range] before I applied, and it works for me. What I'm choosing here is [the work, the team or the growth path], because [one true reason tied to this job]. I'd rather do work I'm good at, on a team I want to stay with, than chase a title.",
-      points: ["**Plain yes.** Answer first: no, it isn't a problem.", "**The posted range.** You saw it before you applied, and it works for you.", "**A work reason.** What you're choosing here besides the pay, tied to this job.", "**Where in the range.** Where you hope to land, given the skill the posting asks for most.", "**No old salary.** Don't name what you earned before."],
+      points: ["**Plain yes.** Answer first: no, it isn't a problem.", "**The posted range.** You saw it before you applied, and it works for you.", "**A work reason.** What you're choosing here besides the pay, tied to this job.", "**Where in the range.** Where you hope to land, given the skill the posting asks for most.", "**Still flexible.** One true thing, such as the start date, onsite days or the first review."],
       basis: "frame",
       s: "rgtrends zip_q4 express va_law"
     },
@@ -174,7 +174,7 @@
       group: "hard",
       imp: "more",
       title: "Tell me about your freelance work",
-      why: "Any line of freelance or contract work on a resume draws this question. Background check companies verify self-employment with documents, not with a call to HR, so your answer must match your 1099s and contracts. [[hireright_self]]",
+      why: "Any line of freelance or contract work on a resume draws this question. Your answer must match your 1099s and contracts, because the background check after the offer looks at them.",
       terms: ["contract-1099"],
       what: "Freelance work counts as real experience when it reads like a job: a title with Freelance or Contract in it, true dates, named or clearly described clients, the scope, the results and proof. Background check companies verify self-employment with documents, not with a call to HR. HireRight, for example, asks for 1099 forms covering the start and end years, a business name record, a business license, or a Schedule C prepared by someone else. [[hireright_self]]",
       table: {
@@ -219,9 +219,9 @@
       group: "hard",
       imp: "more",
       title: "Work authorization: the two questions",
-      why: "Almost every application, and many first calls, ask these two questions, which the Justice Department's office for immigrant and employee rights calls appropriate. [[ier_letter]] A wrong click on either one can end the application before a person reads it.",
+      why: "Almost every application, and many first calls, ask these two questions. A wrong click on either one can end the application before a person reads it.",
       terms: ["form-i-9", "e-verify"],
-      what: "Almost every application, and many first calls, ask two questions that the Justice Department's office for immigrant and employee rights (IER) calls appropriate: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa. [[ier_letter]] A US citizen or a green card holder answers yes, then no. Someone whose permission to work is temporary or tied to one employer, such as a student on OPT or an H-1B worker, usually answers yes, then yes. IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]] This is general information, not legal advice.",
+      what: "The two questions are: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa? The Justice Department's office for immigrant and employee rights (IER) calls both appropriate. [[ier_letter]] A US citizen or a green card holder answers yes, then no. Someone whose permission to work is temporary or tied to one employer, such as a student on OPT or an H-1B worker, usually answers yes, then yes. IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]] This is general information, not legal advice.",
       table: {
         head: ["Question", "A US citizen or a green card holder", "Someone who needs a visa now or later"],
         rows: [
@@ -261,9 +261,9 @@
       group: "hard",
       imp: "more",
       title: "\"Are you a US citizen?\" Clearances and Northern Virginia",
-      why: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions, and so do federal competitive service jobs. [[cfr117 cfr5_73]] Asking early whether citizenship is a real requirement saves both sides weeks.",
+      why: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Asking early whether it is a real requirement saves both sides weeks.",
       terms: ["us-person"],
-      what: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions tied to one contract, and federal competitive service jobs require citizenship too. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR cover US persons, a wider group than US citizens, and they contain no hiring rules. [[itar ear ier_export]]",
+      what: "Some jobs can lawfully require US citizenship: a security clearance does, with only rare exceptions tied to one contract, and so do federal competitive service jobs. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR cover US persons, a wider group than US citizens, and they contain no hiring rules. [[itar ear ier_export]]",
       table: {
         head: ["The job needs", "Who is eligible", "What to say"],
         rows: [
@@ -308,7 +308,7 @@
       group: "hard",
       imp: "less",
       title: "Personal questions they shouldn't ask",
-      why: "These questions are not common, but they are useful to recognize. Employers may not base decisions on the answers, and the questions themselves can be evidence of discrimination [[eeoc_prohib eeoc_marital]], so the skill is a calm answer to the job concern behind them.",
+      why: "These questions are not common, but they are useful to recognize. Behind most of them is a job concern, such as your schedule or your experience, so the skill is a calm answer to that concern.",
       what: "Most personal questions, such as age, birthplace, marriage and children, are not banned outright by federal law, but employers may not base decisions on the answers, and the questions themselves can be evidence of discrimination. Disability questions before an offer are banned. [[eeoc_prohib eeoc_marital]] Since July 1, 2026, the Virginia Human Rights Act covers employers with 5 or more employees, down from 15, and gives two years to file a complaint. [[crowell]] It protects marital status, age (40 and over), national origin, pregnancy and more, but not citizenship. [[va_2905]]",
       table: {
         head: ["They ask", "The concern behind it", "A calm answer"],
@@ -347,10 +347,10 @@
       group: "offer",
       imp: "more",
       title: "Negotiating the offer, and the sign-on bonus",
-      why: "It comes with every offer, and most people who ask get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit. Yet only 30.4% negotiated. [[zip_q4]]",
+      why: "It comes with every offer, and most people who negotiate get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit, and 69% got better base pay. Yet only 30.4% negotiated. [[zip_q4]]",
       terms: ["sign-on-clawback"],
       see: "se#t-pay",
-      what: "Most people who negotiate get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit, and 69% got better base pay. Yet only 30.4% negotiated. [[zip_q4]] In a 2026 Resume Genius survey of 1,000 hiring managers (its dates were not stated), the median raise they would accept over a first offer was about 22%, and only 10% would accept 40% or more. [[rg_insights]] Ask once, for one number, with a reason.",
+      what: "Negotiating an offer means asking once, for one number, with a reason. In a 2026 Resume Genius survey of 1,000 hiring managers (its dates were not stated), the median raise they would accept over a first offer was about 22%, and only 10% would accept 40% or more. [[rg_insights]]",
       table: {
         head: ["Step", "What to say or do"],
         rows: [
