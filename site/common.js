@@ -260,7 +260,7 @@
   // One row on an iPad. Below 48rem: the name and the search in the first row, the four links in the second, which stays when
   // the page scrolls. Everything that can be tapped is at least 44 px high.
   var NAV_CSS =
-    'header.top{flex-wrap:nowrap;gap:0 .75rem;padding:.3rem max(1.25rem,env(safe-area-inset-right)) .3rem max(1.25rem,env(safe-area-inset-left))}' +
+    'header.top{flex-wrap:nowrap;gap:0 .75rem;background:var(--raised);-webkit-backdrop-filter:none;backdrop-filter:none;padding:.3rem max(1.25rem,env(safe-area-inset-right)) .3rem max(1.25rem,env(safe-area-inset-left))}' +
     'header.top .brand{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;line-height:1.2}' +
     'header.top nav{flex:none;gap:.1rem;overflow:visible}' +
     'header.top nav a,header.top nav a.here{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:0;border-radius:12px;font-size:.9375rem}' +

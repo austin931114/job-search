@@ -1,10 +1,10 @@
 // Reads one job posting as data: title, place, full text, pay and posting date.
-// tools/prescreen.mjs and tools/greenhouse-sweep.mjs use it. It writes nothing except a
+// tools/prescreen.mjs and tools/board-sweep.mjs use it. It writes nothing except a
 // 12-hour copy of each posting in the system's temporary folder.
 //
-// Greenhouse, Ashby and Lever keep the pay in a field of its own, which the text often
-// leaves out. Reading that field is what tells a $160,000 job from one without pay. Other
-// sites go through career-ops' own readers (fetchJdText in jd-years.mjs). A site they do not
+// Greenhouse, Ashby, Lever, BambooHR and Paylocity keep the pay in a field of its own, which the
+// text often leaves out. Reading that field is what tells a $160,000 job from one without pay.
+// Other sites go through career-ops' own readers (fetchJdText in jd-years.mjs). A site they do not
 // know is opened as a page, where most employers put the posting for Google in a block of
 // data (JobPosting). That happens only where the site's robots.txt allows the page.
 //
@@ -31,8 +31,10 @@ const PATTERNS = [
   ['gh', /greenhouse\.io\/(?:embed\/job_app\?for=)?([^/?&#]+)\/jobs\/(\d+)/i],
   ['as', /ashbyhq\.com\/([^/?#]+)\/([0-9a-f]{8}-[0-9a-f-]{27})/i],
   ['lv', /lever\.co\/([^/?#]+)\/([0-9a-f]{8}-[0-9a-f-]{27})/i],
+  ['bh', /\/([a-z0-9-]+)\.bamboohr\.com\/careers\/(\d+)/i],
+  ['pl', /recruiting\.(paylocity)\.com\/recruiting\/jobs\/details\/(\d+)/i],
 ];
-// { system, board, id } for the three systems read here, else null.
+// { system, board, id } for the five systems read here, else null.
 export function parseLink(url) {
   for (const [system, re] of PATTERNS) {
     const m = re.exec(String(url ?? ''));
@@ -44,7 +46,7 @@ export function parseLink(url) {
 export function postingKey(url) {
   const u = String(url ?? '').trim();
   const link = parseLink(u);
-  if (link) return `${link.system}:${link.id}`;
+  if (link) return `${link.system}:${link.system === 'bh' ? `${link.board.toLowerCase()}:` : ''}${link.id}`;
   let m;
   if ((m = /[?&]gh_jid=(\d+)/.exec(u))) return `gh:${m[1]}`;
   if ((m = /myworkdayjobs\.com\/.*_([A-Z0-9-]+?)(?:-\d)?(?:\/apply.*)?(?:\?.*)?$/i.exec(u))) return `wd:${m[1].toUpperCase()}`;
@@ -72,7 +74,7 @@ export function textOf(html) {
   return decode(s).replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n[\n ]*/g, '\n').trim();
 }
 
-// ── The three systems ───────────────────────────────────────────────
+// ── The five systems ────────────────────────────────────────────────
 
 const usd = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 const list = (parts) => [...new Set(parts.filter(Boolean))].join(' · ');
@@ -112,6 +114,49 @@ export function fromLever(j) {
   };
 }
 
+// BambooHR. A locationType of 1 is remote, 0 is on site, 2 is both.
+export function bambooPlace(j) {
+  const a = j.atsLocation ?? {}, l = j.location ?? {};
+  return list([[a.city ?? l.city, a.state ?? a.province ?? l.state, a.country ?? l.addressCountry].filter(Boolean).join(', '), String(j.locationType) === '1' || j.isRemote ? 'Remote' : '']);
+}
+export function fromBamboo(data) {
+  const j = data?.result?.jobOpening;
+  if (!j || (j.jobOpeningStatus && j.jobOpeningStatus !== 'Open')) return { closed: true };
+  const questions = [];
+  const walk = (x) => { if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if ((k === 'label' || k === 'question') && typeof v === 'string') questions.push(v); else walk(v); };
+  walk(data.result.formFields);
+  return {
+    title: j.jobOpeningName ?? '',
+    location: bambooPlace(j),
+    text: [j.employmentStatusLabel && `Employment: ${j.employmentStatusLabel}`, textOf(j.description), j.minimumExperience && `Experience: ${j.minimumExperience}`].filter(Boolean).join('\n'),
+    pay: j.compensation ?? '',
+    posted: day(j.datePosted),
+    questions,
+  };
+}
+// Paylocity. A board is a page that carries its jobs as data, a posting is a page with marked parts.
+const pageData = (html) => { try { return JSON.parse(/window\.pageData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(html)[1]); } catch { return null; } };
+export function paylocityJobs(html) {
+  const d = pageData(html);
+  return (d?.Jobs ?? []).filter((j) => j.JobId && j.JobTitle && !j.IsInternal).map((j) => {
+    const l = j.JobLocation ?? {}, shown = j.ShouldDisplayLocation !== false;
+    return { url: `https://recruiting.paylocity.com/Recruiting/Jobs/Details/${j.JobId}`, company: d.ModuleTitle ?? '', title: j.JobTitle, place: list([shown ? [l.City, l.State].filter(Boolean).join(', ') || j.LocationName : '', j.IsRemote && j.IndeedRemoteType !== 1 ? 'Remote' : '']), posted: day(j.PublishedDate) };
+  });
+}
+export function fromPaylocity(html) {
+  const d = pageData(html);
+  if (!d?.jobTitle) return null;
+  const part = (from, to) => { const i = html.indexOf(from); return i < 0 ? '' : html.slice(html.indexOf('>', i) + 1, html.indexOf(to, i)); };
+  return {
+    title: d.jobTitle,
+    company: d.moduleName ?? '',
+    location: textOf(part('class="preview-location"', '</div>')).replace(/\s*•\s*/g, ' · ').replace(/\s+/g, ' '),
+    text: textOf(part('class="job-preview-details"', 'class="preview-bottom-apply-btn"')),
+    pay: textOf(/Salary Description<\/div>\s*<div>([\s\S]*?)<\/div>/i.exec(html)?.[1]),
+    posted: '',
+  };
+}
+
 // ── Any other page ──────────────────────────────────────────────────
 
 const flat = (x) => (Array.isArray(x) ? x.flatMap(flat) : x && typeof x === 'object' && x['@graph'] ? flat(x['@graph']) : x ? [x] : []);
@@ -148,7 +193,9 @@ export function fromPage(html) {
 // ── The reader ──────────────────────────────────────────────────────
 
 // Sites whose robots.txt asks for a longer pause between two requests, in milliseconds.
-export const PAUSE = { 'api.lever.co': 1000 };
+export const PAUSE = { 'api.lever.co': 1000, 'recruiting.paylocity.com': 400 };
+// Every employer on BambooHR has an address of its own, but it is one site.
+export const siteOf = (url) => { const { host } = new URL(url); return /\.bamboohr\.com$/i.test(host) ? 'bamboohr.com' : host; };
 
 // open({ delayMs }) returns { read(url), refused }. read() gives { title, company, location,
 // text, pay, posted, questions } with '' for what the site does not say, { closed: true } for
@@ -158,9 +205,9 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
   const refused = new Map();
   const next = new Map(); // the pause is kept for each site by itself
   const turn = async (url) => {
-    const { host } = new URL(url);
-    const at = Math.max(next.get(host) ?? 0, Date.now());
-    next.set(host, at + (delayMs && Math.max(delayMs, PAUSE[host] ?? 0)));
+    const site = siteOf(url);
+    const at = Math.max(next.get(site) ?? 0, Date.now());
+    next.set(site, at + (delayMs && Math.max(delayMs, PAUSE[site] ?? 0)));
     if (at > Date.now()) await new Promise((r) => setTimeout(r, at - Date.now()));
   };
   const ask = async (url) => { await turn(url); return get(url); };
@@ -173,7 +220,9 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
       return fromAshby(await boards.get(link.board), link.id);
     }
     if (link?.system === 'lv') return fromLever(await ask(`https://api.lever.co/v0/postings/${encodeURIComponent(link.board)}/${link.id}`));
+    if (link?.system === 'bh') return fromBamboo(await ask(`https://${link.board}.bamboohr.com/careers/${link.id}/detail`));
     await turn(url);
+    if (link?.system === 'pl') return fromPaylocity(await page(url)) ?? { closed: true };
     const text = await fallback(url, boards);
     if (text) return { title: '', location: '', text: textOf(text), pay: '', posted: '' };
     if (!await allowed(url)) return { error: "the site's robots.txt does not allow this page" };
@@ -182,7 +231,7 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
 
   async function read(url) {
     let host = '';
-    try { host = new URL(url).host; } catch { return { error: 'not a link' }; }
+    try { host = siteOf(url); } catch { return { error: 'not a link' }; }
     if (BY_HAND.test(host)) return { error: `${host} does not allow programs, open it by hand` };
     if ((refused.get(host) ?? 0) >= MAX_REFUSALS) return { error: `${host} refused earlier requests, left alone` };
     const file = join(CACHE_DIR, `${createHash('md5').update(postingKey(url)).digest('hex')}.json`);
@@ -207,6 +256,8 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
 export async function getJson(url) {
   const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(30_000) });
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  // A board that is gone often leads to the system's own home page instead.
+  if (/html/i.test(res.headers.get('content-type') ?? '')) throw Object.assign(new Error('a page instead of data'), { status: 404 });
   return res.json();
 }
 export async function getPage(url) {

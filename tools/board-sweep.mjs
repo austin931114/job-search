@@ -1,15 +1,17 @@
 #!/usr/bin/env node
-// Finds new jobs on every public Greenhouse, Ashby and Lever job board and in Workable's public feed.
+// Finds new jobs on every public Greenhouse, Ashby, Lever, BambooHR and Paylocity job board and in
+// Workable's public feed.
 // career-ops has a sweep of its own (scan-ats-full.mjs), but it asks without a pause: on
-// 2026-12-22 Greenhouse refused 7,751 of its 8,333 boards. This tool asks Greenhouse and Ashby 5
-// times a second, and Lever once a second, as Lever's robots.txt asks. On 2026-12-23 Greenhouse
-// answered for all 8,091 names that way, in 27 minutes.
+// 2026-12-22 Greenhouse refused 7,751 of its 8,333 boards. This tool asks each system 5 times a
+// second, except Lever (once, as its robots.txt asks) and Paylocity (2 or 3 times). On 2026-12-23
+// Greenhouse answered for all 8,091 names that way, in 27 minutes.
 //
 // What a run does:
 //   1. Takes the board names from career-ops' own list of employers. Workable needs no list: one
 //      file, renewed every hour, holds every job of every employer (about 35 seconds to read).
 //   2. Reads the boards that are due. A board that had a fitting job in the last 45 days is due every
-//      day, any other board once a week, and a name without a board every 60 days. A run stops
+//      day, any other board once a week (Paylocity: every 2 weeks), and a name without a board every
+//      60 days. A run stops
 //      after --minutes; what is left comes first in the next run.
 //   3. Keeps the jobs that pass the title and place rules (job-rules.mjs), are not too old
 //      (max_posting_age_days in portals.yml), are not blacklisted, and are not in the scan log,
@@ -37,7 +39,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { checkJob } from './job-rules.mjs';
-import { PAUSE, fromAshby, fromLever, getJson, openReader, postingKey } from './read-posting.mjs';
+import { PAUSE, bambooPlace, fromAshby, fromLever, getJson, getPage, openReader, paylocityJobs, postingKey, siteOf } from './read-posting.mjs';
 import { ROOT, addToPipeline, bestFirst, isoDay, load, openRecords, reason, report, screen } from './prescreen.mjs';
 
 const INDEX = join(ROOT, 'career-data', 'data', 'cache', 'job-boards.json');
@@ -70,6 +72,17 @@ export const SYSTEMS = {
       return list.flatMap((c) => (c.jobs ?? []).map((j) => { const posted = dayOf(j.postedAt); return { url: j.url, company: c.company, title: j.title, place: j.location ?? '', posted, posting: { title: j.title, location: j.location ?? '', posted, pay: '', text: j.description ?? '', questions: [] } }; }));
     },
   },
+  bamboohr: {
+    board: (b) => `https://${enc(b)}.bamboohr.com/careers/list`,
+    jobs: (data, b) => (data.result ?? []).map((j) => ({ url: `https://${b}.bamboohr.com/careers/${j.id}`, company: b, title: j.jobOpeningName, place: bambooPlace(j), posted: '' })),
+  },
+  paylocity: {
+    name: (row) => row.guid, // its list holds { guid, name, jobs }
+    get: getPage,
+    quietDays: 14,
+    board: (b) => `https://recruiting.paylocity.com/Recruiting/Jobs/All/${enc(b)}`,
+    jobs: (html) => paylocityJobs(html),
+  },
   lever: {
     board: (b) => `https://api.lever.co/v0/postings/${enc(b)}?mode=json`,
     jobs: (data, b) => (Array.isArray(data) ? data : []).map((j) => { const posting = fromLever(j); return { url: `https://jobs.lever.co/${enc(b)}/${j.id}`, company: b, title: j.text, place: posting.location, posted: posting.posted, posting }; }),
@@ -83,7 +96,7 @@ export function looksRight(job) {
 }
 
 // Which boards to read now, the most useful first. known = { name: [status, last read, newest fitting job] }
-export function dueBoards(names, known, today) {
+export function dueBoards(names, known, today, quietDays = QUIET_DAYS) {
   const age = (day) => (day ? (Date.parse(today) - Date.parse(day)) / DAY : Infinity);
   const what = (name) => (Object.hasOwn(known, name) ? known[name] : []); // a board may be called "constructor"
   const rank = (name) => {
@@ -92,7 +105,7 @@ export function dueBoards(names, known, today) {
     if (age(read) < 1) return null;
     if (status === 404) return age(read) >= GONE_DAYS ? 3 : null;
     if (age(fit) <= BUSY_DAYS) return 0;
-    return age(read) >= QUIET_DAYS ? 2 : null;
+    return age(read) >= quietDays ? 2 : null;
   };
   return names.map((name) => ({ name, rank: rank(name), read: what(name)[1] ?? '' }))
     .filter((b) => b.rank !== null)
@@ -101,10 +114,10 @@ export function dueBoards(names, known, today) {
 }
 
 // Reads the boards of one system until the list or the time is over, or the system refuses.
-export async function sweep(system, names, known, { today, until, get = getJson, gapMs = GAP_MS, log = () => {} }) {
+export async function sweep(system, names, known, { today, until, get = system.get ?? getJson, gapMs = GAP_MS, log = () => {} }) {
   const jobs = [];
   const count = { read: 0, gone: 0, failed: 0, refused: 0, jobs: 0 };
-  const gap = gapMs && Math.max(gapMs, PAUSE[new URL(system.board('a')).host] ?? 0);
+  const gap = gapMs && Math.max(gapMs, PAUSE[siteOf(system.board('a'))] ?? 0);
   let next = 0, slot = Date.now();
   const worker = async () => {
     while (next < names.length && count.refused < MAX_REFUSALS && Date.now() < until) {
@@ -150,7 +163,7 @@ const readIndex = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (!opts) {
-    console.error('Usage: node tools/board-sweep.mjs [--minutes 10] [--ats greenhouse,ashby,lever,workable] [--add 40] [--dry-run] [--index file] [--json file]');
+    console.error('Usage: node tools/board-sweep.mjs [--minutes 10] [--ats greenhouse,ashby,workable,bamboohr,paylocity,lever] [--add 40] [--dry-run] [--index file] [--json file]');
     process.exit(1);
   }
   if (!existsSync(join(ROOT, 'career-ops', 'scan-ats-full.mjs'))) {
@@ -189,8 +202,8 @@ async function main() {
     }
     const { list, status } = await directory.loadCompanyList(ats, source.dataset, source.parseDataset, opts.dryRun ? { cacheDir: join(tmpdir(), 'job-search-boards') } : {});
     const known = (index.boards[ats] ??= {});
-    const names = [...new Set([...list.map(String), ...Object.keys(known)])];
-    const due = dueBoards(names, known, today);
+    const names = [...new Set([...list.map(SYSTEMS[ats].name ?? String), ...Object.keys(known)])];
+    const due = dueBoards(names, known, today, SYSTEMS[ats].quietDays);
     log(`${ats}: ${due.length} of ${names.length} boards are due${status === 'ok' ? '' : ` (board list: ${status})`}`);
     const r = await sweep(SYSTEMS[ats], due, known, { today, until, log: (s) => log(`${ats}: ${s}`) });
     log(`${ats}: ${r.count.read} boards with ${r.count.jobs.toLocaleString('en-US')} jobs read, ${r.count.gone} gone, ${r.count.failed} failed${r.left ? `, ${r.left} left for the next run` : ''}${r.count.refused ? `, ${r.count.refused} REFUSED${r.count.refused >= MAX_REFUSALS ? ', stopped' : ''}` : ''}`);

@@ -204,7 +204,8 @@
     var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page);
     function txt(s) { return noCites(pen.txt(s)); }
     var qs = p.qs || [], lead = qs.filter(function (q) { return q.imp === 'more'; })[0] || qs[0] || {}, others = qs.filter(function (q) { return q !== lead; });
-    return { basis: lead.basis, short: txt(first(lead.a, 75)), points: (p.frame || []).slice(0, 5).map(txt), trap: [], next: others.map(function (q) { return { q: P().fmt(q.q), a: txt(first(q.a, 60)) }; }),
+    // short: a 30-second answer of its own. Without one, the first sentences of its first question.
+    return { basis: lead.basis, short: txt(p.short || first(lead.a, 75)), points: (p.frame || []).slice(0, 5).map(txt), trap: [], next: others.map(function (q) { return { q: P().fmt(q.q), a: txt(first(q.a, 60)) }; }),
       deep: '<p class="what">' + pen.txt(p.ask) + '</p>' + ((p.frame || []).length > 5 ? pen.list(p.frame.slice(5)) : '') + (p.word ? '<p>' + pen.txt(p.word) + '</p>' : '') + (p.table ? pen.table(p.table.head, p.table.rows.map(function (r) { return r.map(pen.txt); })) : '') +
         [lead].concat(others).filter(function (q) { return q.a; }).map(function (q) { return '<h3>' + P().fmt(q.q) + '</h3>' + answerOf(pen, q); }).join(''), sources: sourceList(page.order) };
   }

@@ -44,8 +44,8 @@ details.fold[open] > summary::before { transform: rotate(45deg); }
 details.fold > summary > span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 details.fold > :not(summary) { margin-bottom: 1rem; }
 
-/* The bottom bar: always in view, at most 3 buttons */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 0.75rem; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)); background: var(--chrome); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--hair); }
+/* The bottom bar: always in view, at most 3 buttons. It is solid, so that no text shows between the buttons. */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 0.75rem; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)); background: var(--raised); border-top: 1px solid var(--hair-strong); }
 .dock .btn { flex: 1; max-width: 16rem; min-height: 52px; justify-content: center; text-align: center; }
 
 /* What to do next */

@@ -94,6 +94,11 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('every question says how often it was asked', !bad.freq.length, some(bad.freq));
   check('the HTML of every answer is whole', !bad.html.length, some(bad.html));
   check('no answer shows the tags, timers and buttons of the old pages', !bad.old.length, some([...new Set(bad.old)]));
+  // A pattern may have a short answer of its own (short in data/interview/). It goes before the first sentences of its first question.
+  const part = W.INTERVIEW.support.patterns.filter((p) => p.id === 'plain')[0], had = part.short, before = A.q('support#p-plain', null);
+  part.short = 'I explain it with a **picture** of [an everyday thing] first.'; const with30 = A.q('support#p-plain', null), text = with30.short, sort = with30.shortKind;
+  part.short = undefined; const without = A.q('support#p-plain', null).short; part.short = had;
+  check('the short answer that a pattern has itself is the one shown', /^I explain it with a <\w+>picture<\/\w+> of \[an everyday thing\] first\.$/.test(text) && sort === 'frame' && words(without) > 5 && without !== text && with30.deep === before.deep, text + ' | ' + sort + ' | ' + without.slice(0, 80));
   check('a ref that does not exist gives nothing', A.q('network#nothing') === null && A.q('nothing') === null && A.topicOf('nothing') === '' && A.topic('nothing') === null);
 }
 

@@ -16,6 +16,7 @@
 .stepline .segs { grid-column: 1 / -1; }
 .stepline .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .name { margin: 0; font-size: 0.92rem; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.name i { font-style: normal; color: var(--accent); }
 .who { margin: 0.75rem 0 0; }
 .q h1 { margin: 0.1rem 0 0; }
 .q h1.long { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.32rem); line-height: 1.38; font-weight: 600; letter-spacing: -0.01em; text-wrap: wrap; }
@@ -51,6 +52,9 @@ code.long span { white-space: nowrap; }
 .steps li .cmd, .steps li pre { margin: 0.3rem 0; }
 .words { margin: 0 0 1.25rem; padding: 0.85rem 1rem 0.95rem; border-radius: var(--radius-sm); background: var(--accent-soft); line-height: 1.55; }
 .words b { display: block; margin-bottom: 0.15rem; color: var(--accent); }
+/* The end of a fault: the cause is the largest text of the answer. */
+.cause { font-size: 1.12rem; font-weight: 600; line-height: 1.4; }
+.steps + h2 { padding-top: 1.1rem; border-top: 1px solid var(--hair); }
 details.fold { margin: 0; }
 details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .answer details.fold > :last-child { margin-bottom: 0; }
@@ -123,9 +127,10 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // ------------------------------------------------------------ one task as HTML. y: { ref, open, from, r, secs, run, took, draft }
   // open: how many steps are shown. from: the first one of the last tap.
   function example(t) { return t.example ? '<div class="ex' + (brief(t) ? ' brief' : '') + '">' + t.example + '</div>' : ''; }
-  function problem(t, y) {
+  // many: this task is one of several, so the top line has the count and not the kind.
+  function problem(t, y, many) {
     var title = t.title.replace(/^(Live round|Simulation) \d+: /, ''), ex = early(t) ? example(t) : '';
-    return '<p class="name">' + title.charAt(0).toUpperCase() + title.slice(1) + '</p>' + (brief(t) ? ex : '') + (rule(t) ? '<p class="rule">' + t.first + '</p>' : '') +
+    return '<p class="name">' + (many ? '<i>' + esc(t.kindName) + '.</i> ' : '') + title.charAt(0).toUpperCase() + title.slice(1) + '</p>' + (brief(t) ? ex : '') + (rule(t) ? '<p class="rule">' + t.first + '</p>' : '') +
       '<p class="who">' + (/^[^.!?]*\?$/.test(plain(t.says)) ? 'They ask:' : 'They say:') + '</p><h1 tabindex="-1"' + (plain(t.says).length > 110 ? ' class="long"' : '') + '>' + t.says + '</h1>' + (brief(t) ? '' : ex) +
       (t.kind === 'write' && (!y.open || y.draft) ? '<textarea class="code" id="draft" aria-label="Your answer" spellcheck="false" autocomplete="off" autocapitalize="off">' + esc(y.draft || '') + '</textarea>' : '');
   }
@@ -139,6 +144,13 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return s.tells ? '<div' + (s.code ? '' : ' class="pair"') + '><div>' + own + '</div><p>' + s.tells + '</p></div>' : own;
   }
   function mark(name, html, cls) { return html ? '<p' + (cls ? ' class="' + cls + '"' : '') + '><b>' + name + ':</b> ' + html + '</p>' : ''; }
+  // The end of a task. A fault ends with its cause, what showed it and the fix. The data of the task has the first two (cause and
+  // proof), and Ask['case'] doesn't pass them on. Without a cause, only what comes next is there.
+  function cause(t) { var g = t.ref.split('#'), G = (window.INTERVIEW || {})[g[0]] || {}; return (G.scenarios || []).filter(function (s) { return s.id === g[1] && s.cause; })[0]; }
+  function ending(t) {
+    var x = cause(t);
+    return x ? '<h2>The cause</h2><p class="cause">' + P.fmt(x.cause) + '</p>' + mark(t.sim ? 'What showed it' : 'What shows it', P.fmt(x.proof)) + mark('The fix', t.fix) : mark(esc(t.fixName), t.fix);
+  }
   function time(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function took(y) { return y.run ? Math.floor((Date.now() - y.run) / 1000) : y.took || 0; }
   function clock(y) { return y.run ? time(took(y)) + ' Stop' : y.took ? time(y.took) + ' Start again' : 'Start the clock'; }
@@ -154,7 +166,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (t.kind === 'design') h += example(t);
     h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i < y.from ? ' class="old"' : i === y.from ? ' id="new" tabindex="-1"' : '') + '>' + step(s, flat(t)) + '</li>'; }).join('') + '</ol>';
     if (!done) return '<div class="answer" tabindex="-1">' + h + '</div>' + prompt(ASKS[plain(t.steps[y.open]['do'])] || THEN) + tools;
-    return '<div class="answer" tabindex="-1">' + h + mark(esc(t.fixName), t.fix) + (said ? '' : tell) + '<details class="fold"><summary>More detail</summary>' +
+    return '<div class="answer" tabindex="-1">' + h + ending(t) + (said ? '' : tell) + '<details class="fold"><summary>More detail</summary>' +
       link(A.href.learn({ topic: t.topic }), 'Questions on this topic: ' + esc(t.topicName), 'to') + (t.kind !== 'design' && !early(t) ? example(t) : '') + (t.sources ? '<h3>Sources</h3>' + t.sources : '') + '</details></div>';
   }
   function dock(t, y) {
@@ -224,7 +236,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       if (!T.loaded) { T = null; lost(); return; }
       document.title = T.kindName;
       main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 ? '<span class="segs" aria-hidden="true">' + S.list.map(function (z, k) { return '<i class="' + (k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : '') + '"></i>'; }).join('') + '</span>' : '') +
-        '<article class="q' + (Y.open ? ' open' : '') + '">' + problem(T, Y) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
+        '<article class="q' + (Y.open ? ' open' : '') + '">' + problem(T, Y, n > 1) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
       since = Date.now();
       if (Y.run) run();
       begin(i > 0 || Y.open > 0);

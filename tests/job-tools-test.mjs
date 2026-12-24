@@ -3,7 +3,7 @@
 // Run from the repository root: node tests/job-tools-test.mjs
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
-import { fromAshby, fromGreenhouse, fromLever, fromPage, openReader, postingKey, textOf } from '../tools/read-posting.mjs';
+import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
 import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason } from '../tools/prescreen.mjs';
 import { dueBoards, looksRight, sweep, SYSTEMS } from '../tools/board-sweep.mjs';
 
@@ -88,6 +88,16 @@ const ashby = { jobs: [{ id: 'AB', title: 'Analyst', location: 'Boston', isRemot
 same('Ashby: place with the remote flag, and pay', [fromAshby(ashby, 'ab').location, fromAshby(ashby, 'ab').pay], ['Boston · Remote', '$80K - $100K']);
 same('Ashby: a job that is gone', fromAshby(ashby, 'cd'), { closed: true });
 same('Lever: pay by the hour', fromLever({ text: 'Analyst', categories: { location: 'Reston' }, salaryRange: { min: 40, max: 50, interval: 'per-hour-wage' }, createdAt: 1766275200000 }).pay, '$40 - $50 an hour');
+const bamboo = fromBamboo({ result: { jobOpening: { jobOpeningName: 'Analyst', jobOpeningStatus: 'Open', atsLocation: { city: 'Albany', state: 'New York', country: 'United States' }, locationType: '1', employmentStatusLabel: 'Full-Time', description: '<p>Hi</p>', compensation: '$40-$50/hr', datePosted: '2026-12-20' }, formFields: { a: { label: 'First Name' }, custom: [{ question: 'Why us?' }] } } });
+same('BambooHR: place, pay, date and questions', [bamboo.location, bamboo.pay, bamboo.posted, bamboo.text, bamboo.questions], ['Albany, New York, United States · Remote', '$40-$50/hr', '2026-12-20', 'Employment: Full-Time\nHi', ['First Name', 'Why us?']]);
+same('BambooHR: pay by the hour is read', [payHere(bamboo.pay).lo, payHere(bamboo.pay).hi], [83200, 104000]);
+same('BambooHR: a job that is gone', fromBamboo({ result: null }), { closed: true });
+same('BambooHR: one number can mean a job at two employers', postingKey('https://a.bamboohr.com/careers/9') === postingKey('https://b.bamboohr.com/careers/9'), false);
+const board = paylocityJobs('<script>window.pageData = {"ModuleTitle":"Acme LLC","Jobs":[{"JobId":5,"JobTitle":"Analyst","JobLocation":{"City":"Reston","State":"VA"},"IsRemote":false,"IndeedRemoteType":2,"PublishedDate":"2026-12-22T14:00:18-06:00"},{"JobId":6,"JobTitle":"Hidden","IsInternal":true},{"JobId":7,"JobTitle":"Planner","LocationName":"Home office","IsRemote":true,"IndeedRemoteType":2}]};</script>');
+same('Paylocity: the jobs of a board', board.map((j) => [j.company, j.title, j.place, j.posted]), [['Acme LLC', 'Analyst', 'Reston, VA', '2026-12-22'], ['Acme LLC', 'Planner', 'Home office · Remote', '']]);
+const paylo = fromPaylocity('<script>window.pageData = {"jobTitle":"Analyst","moduleName":"Acme LLC"};</script><div class="preview-location">Fully Remote <span> &bull; </span> Reston, VA </div><div class="job-preview-details"><div>Description</div><p>Hi</p><div class="job-listing-header">Salary Description</div> <div>Starting at $95,000</div></div><div class="preview-bottom-apply-btn">');
+same('Paylocity: a posting', [paylo.title, paylo.company, paylo.location, paylo.pay, /Hi/.test(paylo.text)], ['Analyst', 'Acme LLC', 'Fully Remote · Reston, VA', 'Starting at $95,000', true]);
+same('Paylocity: one key for two links of one job', postingKey('https://recruiting.paylocity.com/recruiting/jobs/Details/5/Acme/Analyst'), postingKey(board[0].url));
 const page = fromPage('<script type="application/ld+json">{"@type":"JobPosting","title":"Analyst","description":"&lt;p&gt;Hi&lt;/p&gt;","datePosted":"2026-12-01","jobLocationType":"TELECOMMUTE","applicantLocationRequirements":{"name":"USA"},"baseSalary":{"currency":"USD","value":{"minValue":90000,"maxValue":99000,"unitText":"YEAR"}}}</script>');
 same('a page with a JobPosting block', [page.location, page.pay, page.text], ['Remote · USA', '$90,000 - $99,000', 'Hi']);
 same('a page without one', fromPage('<p>Jobs</p>'), null);
