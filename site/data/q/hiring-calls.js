@@ -15,7 +15,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Tell how you found your way into this field, from school on, because people like stories"
     ],
     "a": [1],
-    "e": "Penn's career office suggests past, present and future, in about 30 to 90 seconds, and you may start with the present. It should have a point, like a story, and not repeat the resume. One result and the reason for this job also give the recruiter something to ask about next.",
+    "e": "A guide on Penn's career site suggests past, present and future, in about 30 to 90 seconds, and says you may start with the present. The answer should feel like a story, not a list, and not repeat the resume. One result and the reason for this job also give the recruiter something to ask about next.",
     "w": [
       "That is the resume read aloud, and the recruiter has it on the screen.",
       "",
@@ -39,7 +39,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A few words on character, such as calm, careful and good with people"
     ],
     "a": [0],
-    "e": "Now and before are there, with a number. What is missing is the reason for this call. Ending without a link back to the job is one of the mistakes that Penn's career office names. One line is enough: \"Your team is rolling out laptops to 40 schools, and that is the work I like most.\"",
+    "e": "Now and before are there, with a number. What is missing is the reason for this call. Ending without a link back to the job is one of the mistakes that a guide on Penn's career site names. One line is enough: \"Your team is rolling out laptops to 40 schools, and that is the work I like most.\"",
     "w": [
       "",
       "Good material for the next question. In an introduction, the number is enough.",
@@ -63,10 +63,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Nothing: the recruiter will break in with a question when they have heard enough"
     ],
     "a": [2],
-    "e": "Penn's career office says that 30 to 90 seconds are enough in most cases, and that an answer starts to feel long after two minutes. The older jobs are on the resume. One result and the reason for this job are what the recruiter should remember, so they stay.",
+    "e": "A guide on Penn's career site says that 30 to 90 seconds are enough in most cases, and that an answer starts to feel long after two minutes. The older jobs are on the resume. One result and the reason for this job are what the recruiter should remember, so they stay.",
     "w": [
       "Fast speech is hard to follow, and a list of everything is still a list.",
-      "That part makes it an answer for this job. Penn names an ending without it as a mistake.",
+      "That part makes it an answer for this job. The same guide names an ending without it as a mistake.",
       "",
       "Many recruiters listen politely to the end, and then the time for your other answers is gone."
     ],
@@ -87,7 +87,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The first example and the last line: the rest and all of the facts stay"
     ],
     "a": [3],
-    "e": "The answer should not sound the same in every interview, says Penn's career office: connect it to the role. But your facts are the same, so it is enough to lead with another example and to end with another reason. That gives you one version for each kind of job, which is easy to remember.",
+    "e": "The answer should not sound the same in every interview, says a guide on Penn's career site: connect it to the role. But your facts are the same, so it is enough to lead with another example and to end with another reason. That gives you one version for each kind of job, which is easy to remember.",
     "w": [
       "It saves work, but one of the two recruiters hears an answer made for the other job.",
       "Two texts that you learned in one night are easy to mix up, and most of the old one still fits.",
@@ -111,7 +111,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"I was laid off in May. I know that a layoff looks bad, but I can explain how it came about.\""
     ],
     "a": [2],
-    "e": "It is true and short, and it ends at the job in front of you. WGU's career office suggests two or three sentences that are honest, brief and look ahead. \"My team of eight\" also says, without a defense, that the cut was not about you.",
+    "e": "It is true and short, and it ends at the job in front of you. The career office of Western Governors University suggests two or three sentences that are honest, brief and look ahead. \"My team of eight\" also says, without a defense, that the cut was not about you.",
     "w": [
       "It may all be true, but blame is what they will remember, and it says nothing about this job.",
       "It sounds as if you resigned. One call to a reference can show the layoff, and then you look dishonest.",
@@ -135,7 +135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"I'd rather look ahead. Let me tell you what I could do for your team.\""
     ],
     "a": [0],
-    "e": "A calm no, the reason, and one thing that they can check. WGU's career office suggests the same: answer directly, say that the decision came from changes in the organization, and offer references if they help. Then stop, so that a small question stays small.",
+    "e": "A calm no, the reason, and one thing that they can check. The career office of Western Governors University suggests the same: answer directly, say that the decision came from changes in the organization, and offer references if they help. Then stop, so that a small question stays small.",
     "w": [
       "",
       "It opens a doubt that nobody had. You know the answer, so give it.",
@@ -159,7 +159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"A course in project management. And as a volunteer, I ran the move of a food bank.\""
     ],
     "a": [3],
-    "e": "It names what you did and calls it what it was, and the move gives them something to ask about. For a longer gap, WGU's career office suggests a short, factual note on what you did in that time, such as training. Say the word \"volunteer\" yourself, before a check does.",
+    "e": "It names what you did and calls it what it was, and the move gives them something to ask about. For a longer gap, the career office of Western Governors University suggests a short, factual note on what you did in that time, such as training. Say the word \"volunteer\" yourself, before a check does.",
     "w": [
       "Everybody knows the market. The course and the food bank are missing.",
       "Volunteer work is now a consulting job. If they ask about the contract, the answer falls apart.",
@@ -231,7 +231,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"I saw 62 to 78. With five years in the field, I'd expect the upper half.\""
     ],
     "a": [3],
-    "e": "You start from their range, say where in it you belong, and give a reason. That keeps you inside the budget: in Resume Genius's 2026 poll, 82% of US hiring managers had stopped replying to a candidate whose pay expectations were above it. Then ask how the level is set for this job.",
+    "e": "You start from their range, say where in it you belong, and give a reason. The upper half starts at $70,000, so even its lower end is fine for you. And you stay inside the budget: in Resume Genius's 2026 poll, 82% of US hiring managers had stopped replying to a candidate whose pay expectations were above it.",
     "w": [
       "You named their lowest number yourself, and from now on it is your price.",
       "It is above a printed range. Many managers stop there, even if you would have come down.",
@@ -284,7 +284,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "You don't have to say it, and the talk is now about your old pay and not about this job.",
       "It is not true, and a false number can cost you the job later.",
       "",
-      "You may be right, but a calm turn to the range gets the same result without a quarrel."
+      "You are right, but a calm turn to the range gets the same result without a quarrel."
     ],
     "s": "https://doli.virginia.gov/fact-sheet-pay-transparency-salary-history-ban/",
     "from": ["quiz-2026-12-24:hrc-12"]
@@ -303,7 +303,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Any number in the range, because only your negotiating counts"
     ],
     "a": [1],
-    "e": "The county's HR page says that new hires normally start at the minimum. An agency may go up to the midpoint when somebody clearly brings more than the job asks for, or when the job is hard to fill. Above the midpoint it needs extra approvals. So check that the lower half works for you.",
+    "e": "The county's HR page says that new hires normally start at the minimum. An agency may go up to the midpoint when somebody is well above the required and the preferred qualifications, or when the job is hard to fill. Above the midpoint it needs extra approvals. So check that the lower half works for you.",
     "w": [
       "Above the midpoint, the agency needs extra approvals, so the top is a rare case.",
       "",
@@ -351,7 +351,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Data is where the jobs are, and I want a field with a safe future.\""
     ],
     "a": [2],
-    "e": "It points to the new work and shows that you have done some of it. Boston University's career center advises saying briefly why the new career suits you, and giving examples of skills that carry over. You don't have to explain why you left the old one.",
+    "e": "It points to the new work and shows that you have done some of it. A guide on Boston University's career site advises saying briefly why the new career suits you, and giving examples of skills that carry over. You don't have to explain why you left the old one.",
     "w": [
       "It is about the old job, and a complaint makes them wonder what you will say about theirs.",
       "It sounds as if any job would do until a better one turns up.",
@@ -439,7 +439,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "On Monday you told the recruiter about your best project. On Thursday the hiring manager says: \"Walk me through a recent project.\" What do you do?",
+    "q": "On Monday you told the recruiter about your latest project, which fits this job best. On Thursday the hiring manager says: \"Walk me through a recent project.\" What do you do?",
     "o": [
       "Take another project, because the manager has surely heard about the first one",
       "Point to the recruiter's notes, and sum the project up in one or two sentences",
@@ -447,7 +447,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Name four projects in one sentence each, and let the manager pick one of them"
     ],
     "a": [2],
-    "e": "Don't count on the recruiter's notes. Interviewers score on their own, and often differently: in Ashby's hiring data from 2021 to 2026, 38% of pairs of scorecards were at least one point apart. The manager also needs more depth than the recruiter did: what you did yourself, what you decided, and what came out of it.",
+    "e": "Don't assume that the story reached the manager. Go deeper than with the recruiter: your own part, what you decided, and what came out of it. Interviewers also judge on their own: in data from Ashby, a hiring software company (2021 to 2026), 38% of pairs were at least one point apart on a scale of 1 to 4.",
     "w": [
       "You would give the most important listener your second-best story.",
       "The manager asked to hear it from you, and depth is the point of this call.",
@@ -465,13 +465,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "The hiring manager asks: \"Why do you want to work on this team?\" The first duty in the posting is the monthly sales report. Which answer is strongest?",
     "o": [
-      "\"Your posting starts with the sales report. I ran one for 30 stores.\"",
-      "\"Your company leads its market, and I have liked its products for years.\"",
+      "\"Your posting starts with the sales report. I liked running one for 30 stores.\"",
+      "\"Your company leads its market, and I have used and liked its products for years.\"",
       "\"I'm looking for a team where I can learn a lot and take the next step.\"",
       "\"The office is close to my home, and the hours would suit my family.\""
     ],
     "a": [0],
-    "e": "It ties this team's work to work that you have done. Capital One, for example, says that its 30-minute call with the hiring manager is about the position and your background, to see if you fit the role and the company. The other three answers would fit many other teams as well.",
+    "e": "It ties this team's work to work that you have done and liked. Capital One, for example, says that its 30-minute call with the hiring manager is about the position and your background, to see if you fit the role and the company. The other three answers would fit many other teams as well.",
     "w": [
       "",
       "A good second sentence, but it is about the company, and this team is missing.",
@@ -519,7 +519,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"That part is quite technical. I'd rather explain it to the engineers in the next round.\""
     ],
     "a": [0],
-    "e": "A Cresta recruiter's advice is to give enough detail that a non-technical recruiter can write useful notes for the hiring manager. What you linked and what changed fit into one line, and anybody can repeat it. One tool that the posting asks for is enough. The others are for the engineers.",
+    "e": "This advice comes from one workshop, with a recruiter at Cresta, an AI company: give enough detail that a non-technical recruiter can write useful notes for the hiring manager. What you linked and what changed fit into one line that anybody can repeat. Leave out tool names that this listener would have to look up.",
     "w": [
       "",
       "Strong for an engineer. This listener can't tell what it was good for, so it gets lost in the notes.",
@@ -562,7 +562,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "The recruiter asks: \"Three jobs in four years. Why so many moves?\" One was a fixed contract, one team was cut, and you left the third for more responsibility. Which answer is best?",
     "o": [
       "\"That's normal these days. Most people in this field move every year or two.\"",
-      "\"One contract ended, one team was cut, once I left to grow. Now I want to stay.\"",
+      "\"One contract ended, one team was cut, and I left one to grow. Now I want to stay.\"",
       "\"I get restless when I stop learning, so I like to move on a little early.\"",
       "\"It's a long story. Each job had its own reasons, and I learned a lot in all of them.\""
     ],
@@ -574,7 +574,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It confirms the worry: you will be gone as soon as the work is routine.",
       "It sounds as if there is something to hide, and the three reasons take ten seconds."
     ],
-    "s": "https://www.cpapracticeadvisor.com/2026/08/13/ai-written-applications-are-now-the-2-red-flag-in-hiring/188492/",
+    "s": "https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026",
     "from": ["quiz-2026-12-24:hrc-24"]
   },
   {
@@ -663,7 +663,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask about something they said, such as your part in a project they named"
     ],
     "a": [3],
-    "e": "The best question comes out of the talk, so write down one thing while you listen. Asking nothing costs you: a Cresta recruiter says that interviewers flag it in their feedback, and advises asking something even if you know a lot about the company.",
+    "e": "The best question comes out of the talk, so write down one thing while you listen. Asking nothing can count against you: a recruiter at Cresta, an AI company, sees it in interviewers' feedback again and again, and advises asking something even if you already know a lot about the company.",
     "w": [
       "Polite, but interviewers notice when somebody asks nothing.",
       "It shows that you did not listen to the answer.",

@@ -157,7 +157,7 @@ Date of the check: 2026-12-22. 389 claims checked on a page. F numbers point to 
 | bi#t-quality | dbt freshness is recommended, dbt source freshness is legacy | holds | https://docs.getdbt.com/reference/resource-properties/freshness |
 | bi#t-quality | 72% and 24% in the dbt Labs survey | holds | https://www.getdbt.com/resources/state-of-analytics-engineering-2026 |
 | bi#t-quality | Snowflake metric functions and expectations; Databricks keeps the row by default | holds | https://docs.snowflake.com/en/user-guide/data-quality-intro https://docs.databricks.com/aws/en/ldp/expectations |
-| bi#t-code | 29 people went straight to pandas | holds | https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer |
+| bi#t-code | 29 people went straight to pandas | holds | https://getthedataoffer.substack.com/archive#interview-2026-08-07 (the newsletter's archive and the date of the interview, because the interview's own address names the guest; the same in the rows below) |
 | bi#t-code | Airflow 3: catchup is off; Airflow 2: on | holds | https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html https://airflow.apache.org/docs/apache-airflow/2.11.0/core-concepts/dag-run.html |
 | bi#t-code | use an upsert, never read the latest data | holds | https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html |
 | bi#t-code | csv.DictReader gives text (also run) | holds | https://docs.python.org/3/library/csv.html |
@@ -182,7 +182,7 @@ Date of the check: 2026-12-22. 389 claims checked on a page. F numbers point to 
 | bi#t-walkthrough | Amazon: five interviews, two or three behavioral questions each | holds | https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer |
 | bi#t-walkthrough | Monzo: 45 minutes and one hour, quotes | holds | https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo |
 | bi#t-walkthrough | Booz Allen, Deloitte and Peraton wording | holds | https://www.boozallen.com/careers/candidate-resources.html https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html https://www.careers.peraton.com/experienced-professionals |
-| bi#t-walkthrough | four levels, stories you already have, printed resumes | holds | https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon https://getthedataoffer.substack.com/p/data-interviews-secrets-revealed https://getthedataoffer.substack.com/p/inside-the-data-interview-eric-tucker |
+| bi#t-walkthrough | four levels, stories you already have, printed resumes | holds | https://getthedataoffer.substack.com/archive#interview-2026-03-25 https://getthedataoffer.substack.com/p/data-interviews-secrets-revealed https://getthedataoffer.substack.com/archive#interview-2026-08-10 |
 | bi#t-live | AI rules of GitLab, Datadog, Anthropic, Elastic, Monzo and Toast | holds | https://about.gitlab.com/jobs/ai-interview-process/ https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/ https://www.anthropic.com/candidate-ai-guidance https://www.elastic.co/blog/ai-guidelines-interview-process https://monzo.com/blog/the-ultimate-guide-on-using-ai-to-ace-an-interview-at-monzo https://builtin.com/job/senior-analytics-engineer-product-analytics/13775226 |
 | bi#t-live | BAE, Deloitte and ICF rule out AI in interviews | holds | https://jobs.baesystems.com/global/en/faq https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/using-ai-tools-in-recruitment-process.html https://builtin.com/job/senior-data-analyst-databricks-remote-usa/9847035 |
 | bi#t-live | CoderPad 34, 46 and 20%; Karat 62% | holds | https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026 https://read.futureproofds.com/p/how-ai-is-changing-data-science-interviews |
@@ -361,7 +361,7 @@ Date of the check: 2026-12-22. 389 claims checked on a page. F numbers point to 
 | db#t-names | SQL Server: Query Store and the transaction log | holds | https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store?view=sql-server-ver16 https://learn.microsoft.com/en-us/sql/relational-databases/logs/the-transaction-log-sql-server?view=sql-server-ver16 |
 | db#t-nosql | Snowflake: a query can wait in a queue | holds | https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue |
 | db#t-nosql | DynamoDB: a hot key range needs a key that spreads the writes | holds | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-key-range-limit-exceeded-mitigation.html |
-| bi/idea 12 | two managers describe a round in which they play the stakeholder | holds | https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon |
+| bi/idea 12 | two managers describe a round in which they play the stakeholder | holds | https://getthedataoffer.substack.com/archive#interview-2026-04-08 https://getthedataoffer.substack.com/archive#interview-2026-03-25 |
 | bi/idea 16 | Amazon: be ready to talk about a dashboard | holds | https://static.jobs.production.amazon-jobs.brightspot.cloud/bf/5d/07e4c33e47d6bbe40ddfb4754170/transcript-amazon-prep-video-business-intelligence-engineer.docx |
 | bi/symptom 12 | the direction of a relationship decides which table is filtered | holds | https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand |
 | bi/symptom 20 | Performance Analyzer shows the time of each visual | holds | https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer |
@@ -376,7 +376,7 @@ Date of the check: 2026-12-22. 389 claims checked on a page. F numbers point to 
 | bi#t-case | a prep company's list of what panels score | holds | https://www.aced.io/blog/data-analyst-case-study-interview |
 | bi#t-walkthrough | five questions in every data analyst interview; a walkthrough takes 10 to 15 minutes | holds | https://www.kore1.com/data-analyst-interview-questions-2026/ https://www.analyticsengineering.com/guides/analytics-engineering-interview-kit |
 | bi#t-live | 30 to 60 minutes of live SQL | holds | https://getthedataoffer.substack.com/p/what-interviewers-are-actually-looking |
-| bi#t-live | a former Meta manager gives a coding task without AI | holds | https://getthedataoffer.substack.com/p/inside-the-data-interview-slawomir |
+| bi#t-live | a former Meta manager gives a coding task without AI | holds | https://getthedataoffer.substack.com/archive#interview-2026-08-17 |
 | bi#t-live | explaining out loud under time pressure helped one engineer | holds | a data engineer's personal blog (no link: the address names a private person) |
 | bi#t-takehome | Carrot: a 60-minute performance task; incident.io: a write-up with numbers | holds | https://job-boards.greenhouse.io/carrotfertility/jobs/6144245004 https://incident.io/blog/our-data-interview-process |
 | bi#t-speed | BigQuery advises against reading and writing the same data again and again | holds | https://cloud.google.com/bigquery/docs/best-practices-performance-compute |

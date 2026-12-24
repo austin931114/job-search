@@ -4,7 +4,7 @@ The output of the run behind [note 32](../../research/32-bi-analytics-engineer-i
 
 **The question, in short:** what do candidates, hiring managers and employers report about interviews for analytics engineers, BI engineers, BI developers, BI analysts and data analysts? Which rounds are there, what is each one judged on, and what is missing from a study list made of tools?
 
-**Read this first.** None of the 24 confirmed statements is a candidate's own report. They come from seven pages by five publishers: Monzo and Amazon (employer pages), MeetAssist (a vendor's own counts), KORE1 (a recruiting firm) and one newsletter with interviews of hiring managers.
+**Read this first.** None of the 24 confirmed statements is a candidate's own report. They come from seven pages by five publishers: Monzo and Amazon (employer pages), MeetAssist (a vendor's own counts), KORE1 (a recruiting firm) and one newsletter with interviews of hiring managers. The links to those interviews go to the newsletter's archive, with the date of the interview after the #, because their own addresses name the guests.
 
 ## What held
 
@@ -16,7 +16,7 @@ The largest gap in a SQL-and-tools study list is the talking rounds: behavioral 
 - **Vote:** 3-0 on each of the 4 merged claims
 - https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo
 - https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle
+- https://getthedataoffer.substack.com/archive#interview-2026-04-08
 
 ### 2. Confidence: medium
 
@@ -25,7 +25,7 @@ Interviewers say people pass for how they reason through an unclear problem, not
 - **Evidence:** Basis: one employer page and one former hiring manager (two independent sources). Monzo (UK, analytics engineer, May 25, 2026) calls its one-hour case study a collaborative discussion and says how you think matters more than a perfect answer. It wants you to clarify the problem, state assumptions, work in steps, discuss risks, link to customer or business impact, and be comfortable with uncertainty. It does not say what the case is about. Its behavioral round looks for outcomes, your own contribution and reflection, and it says examples that did not go perfectly are often the most insightful. A former senior analytics engineering manager at Vercel (US, April 8, 2026, paraphrased by the author) uses one deliberately vague problem, plays the stakeholder and adds 'what if' questions. People stand out by reasoning about trade-offs out loud, asking the right questions and sketching a way forward. The article lists no rejection reasons, but it hints at three weaknesses: freezing, hiding AI use, and accepting an AI answer without question. Limit: this is what interviewers say they value, not proof of how anyone was scored.
 - **Vote:** 3-0 on each of the 4 merged claims
 - https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle
+- https://getthedataoffer.substack.com/archive#interview-2026-04-08
 
 ### 3. Confidence: high
 
@@ -35,7 +35,7 @@ There is no standard loop. The two analytics engineer loops confirmed here list 
 - **Vote:** 3-0 on both merged claims; the Vercel stage list was read in the article, not voted on separately
 - https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo
 - https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle
+- https://getthedataoffer.substack.com/archive#interview-2026-04-08
 
 ### 4. Confidence: medium
 
@@ -43,7 +43,7 @@ Spotting and explaining what is wrong is a test of its own, separate from writin
 
 - **Evidence:** Basis: one hiring manager, one vendor count, one recruiter and one older employer video. They are independent of each other, but each is limited on its own. The director of data and analytics at Trust & Will (US, August 7, 2026) gives analysts and data scientists homework with planted faults, such as broken joins in generated data. The director does not mark the code, and watches whether people notice. MeetAssist (vendor count, 68 interviews that touched Power BI, February to November 2026): testing and troubleshooting is the largest of nine topic groups by number of different questions, 23 of 145. Of those, 14 describe a report with missing, wrong or differing numbers, and nearly all of these ask for the cause. That does not make it the most asked topic: none of the 23 is in the page's top 20, and 19 were last asked on just four dates. KORE1 (US recruiter, October 13, 2026) builds its Power BI hour on predicting a result, explaining the cause, then fixing it. Amazon's BI engineer video (uploaded June 2022, older) says scripting can mean reviewing code for errors.
 - **Vote:** 3-0 on each of the 4 merged claims
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer
+- https://getthedataoffer.substack.com/archive#interview-2026-08-07
 - https://meetassist.io/interview-questions/power-bi
 - https://www.kore1.com/power-bi-developer-interview-questions/
 - https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer
@@ -55,8 +55,8 @@ There is no shared rule on using AI in these interviews, so ask before each roun
 
 - **Evidence:** Basis: two hiring managers in one newsletter and one recruiter, plus one employer policy and one survey that I read directly (not voted on). Not allowed live: Monzo's AI guide (UK, July 30, 2024, older, but linked from its June 2026 analytics engineer advert) says AI may refine but not replace your own work, and asks candidates not to use it live in the interview. Assumed: The Trust & Will director (US, August 7, 2026) expects most people to use AI on analyst homework, so faults are planted to see who checks. Tested: The former Vercel manager (US, April 8, 2026) looks for people who push back on an AI answer, notice when it does not fit, and reason from first principles. The article calls pretending not to use AI the wrong instinct. Split by task: KORE1 (US recruiter, October 13, 2026) tells employers to allow AI tools on a Power BI build task but not on code-reading questions. That is advice for one role, not a count of what employers do. Survey: of the recruiters and hiring leaders CoderPad asked for its 2026 report (tech hiring in general), 34% do not allow AI, 29% allow it with limits, 17% allow it broadly and 20% decide case by case.
 - **Vote:** 3-0 on each of the 3 merged claims
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer
+- https://getthedataoffer.substack.com/archive#interview-2026-04-08
+- https://getthedataoffer.substack.com/archive#interview-2026-08-07
 - https://www.kore1.com/power-bi-developer-interview-questions/
 - https://monzo.com/blog/the-ultimate-guide-on-using-ai-to-ace-an-interview-at-monzo
 - https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026
@@ -68,10 +68,10 @@ Whether you get a take-home depends on the employer and the role, so ask instead
 - **Evidence:** Basis: one employer page and two hiring managers. Monzo (UK, May 25, 2026) allows one week and does not say how many hours to spend. The Trust & Will director (US, August 7, 2026) sets homework for analysts and data scientists, while engineers talk through scenarios on a shared drawing board. The article does not mention analytics engineers or BI developers. The former Vercel manager (US, April 8, 2026) says they do not use take-homes, SQL puzzles or query-improvement tasks. That is their own practice: another Vercel hiring manager in the same newsletter mentions a technical take-home, 'if there is one'. Read directly, not voted on: The head of data and analytics at GLDN (US, August 10, 2026) plans an open-ended take-home for final-round analysts and wants to see how well they use AI.
 - **Vote:** 3-0 on each of the 3 merged claims
 - https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-eric-tucker
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-slawomir
+- https://getthedataoffer.substack.com/archive#interview-2026-08-07
+- https://getthedataoffer.substack.com/archive#interview-2026-04-08
+- https://getthedataoffer.substack.com/archive#interview-2026-08-10
+- https://getthedataoffer.substack.com/archive#interview-2026-08-17
 
 ### 7. Confidence: medium
 
@@ -130,9 +130,9 @@ No confirmed source reports algorithm-style coding for analytics engineer, BI or
 - **Vote:** 3-0 on each of the 6 merged claims
 - https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo
 - https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle
+- https://getthedataoffer.substack.com/archive#interview-2026-04-08
 - https://meetassist.io/interview-questions/data-analyst
-- https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer
+- https://getthedataoffer.substack.com/archive#interview-2026-08-07
 
 ## What could not be checked
 
