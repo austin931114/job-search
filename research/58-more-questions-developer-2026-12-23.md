@@ -143,7 +143,8 @@ About 100 more questions are single ones or too vague to answer.
 
 - **India is strong in this list** (213 reports), most of all among the knowledge questions. Decorators, generators and "overloading or overriding" may be less common elsewhere.
 - **162 reports were read only as summaries,** because Glassdoor, LeetCode, Indeed and Reddit refuse automated reading or need a login. No login and no robot check was used.
-- **59 reports have no date.** On GeeksforGeeks the date is often the last change of the page and not the day of the interview.
+- **The dates are rough.** 59 reports have none. For many others the year is when the page was posted or last changed, not when the interview was. In a random sample of seven reports, two pages name the month of the interview.
+- **The questions hold up in that sample:** all 36 that were written down stand on the seven pages, and none was invented. The other reports were not read a second time.
 - **About 50 reports from North America** are short public previews of 1Point3Acres threads. Their month and country are partly inferred.
 - PracHub, Aced and FastPrep retell what candidates posted. Five Chinese posts come from accounts of training companies.
 - The task with the courier router and the one with the employee records each come from one employer (DoorDash and Rippling).
