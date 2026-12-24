@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/cordance-customer-support-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["cordance-customer-support-specialist"] = {
- "id": "cordance-customer-support-specialist",
- "employer": "Cordance",
- "title": "Customer Support Specialist",
- "tracker": 174,
- "score": "3.1",
- "status": "Applied",
- "job": "support",
- "line": "candidate reports only, for other Cordance roles (2026 and undated): an HR or recruiter call, then probably the support manager and perhaps a short scenario or a talk with customer success (inferred), then a background check for the final candidate (posting); no test reported; time to offer not reported.",
- "risk": "the posting requires 3 or more years in a support role and a background in running customer trainings, and you have neither by title, so lead with the support tools you built and offer to run a 10-minute training in the call.",
  "first": [
   "reply",
   "it-desk",
@@ -29,13 +19,6 @@ window.CARD["cordance-customer-support-specialist"] = {
   "Both Cordance applications went to Aldrich teams on the same day: this one and Onboarding Specialist, both applied 2026-12-23. Together they reach the owner's limit of 2 applications to one employer in 30 days, so apply to no other Cordance job before 2027-01-22 unless the owner says yes. Decide before the call what you will say if asked why both, or which you prefer (a suggested answer is under the steps). Neither posting gives pay, and the evaluation warns that frontline support often pays less."
  ],
  "steps": {
-  "lead": "Typical: not published by Cordance or Aldrich (as of 2026-12-23). Other Cordance roles report one to three short calls and no test: an HR screen, then a manager, then an executive; one April 2026 HR interview was set up within a week of applying [candidate reports only]. Time from application to offer: not reported. No report covers this title or any support or Aldrich role: the steps come from a Customer Success Manager in Boston (interviewed April 2026, review dated 2026-06-09; probably one report, not two) and a President-level role in Raleigh (date not shown in the first search; one summary on 2026-12-23 dates it 2026-01-22) [candidate reports only]. How sure: Low.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "HR or recruiter screen",
@@ -61,14 +44,6 @@ window.CARD["cordance-customer-support-specialist"] = {
     "Not reported",
     "A pre-employment check"
    ]
-  ],
-  "notes": [
-   "Corrected on 2026-12-23 (review): the question on your approach to customer success moved from step 2 to step 1, because two search summaries place it in the Boston candidate's only call, an HR interview; steps 2 and 3 are now marked inferred, since no report covers them for this role [candidate reports only].",
-   "Not reported for any Cordance role: an online test, a take-home or a presentation. The evaluation found no coding test in the posting.",
-   "Hiring for the Aldrich team runs through Cordance's board: Aldrich's careers page says it has no openings, and Cordance's careers page gives no steps (as of 2026-12-23) [inferred].",
-   "The form asks your salary expectations and whether you meet its employment requirements: work authorization, a pre-employment background check, and no contractual restrictions (as of 2026-12-23). On pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git), and ask for the range in the first call.",
-   "Posting check: still open on 2026-12-23 (posted 2026-12-17, requisition 407), no pay posted, unchanged since the evaluation.",
-   "Both applications: the tracker shows this job and Onboarding Specialist (row 195), both for the Aldrich group, both applied 2026-12-23, so the same people may see both [inferred]. The evaluations rated onboarding the closer fit (report 195 against report 174). A true answer if asked: \"I applied to both because both teams serve the same distributors and product. Onboarding is closest to my implementation and data work; support fits my troubleshooting and the support tools I've built. For support, here is why I'd do it well: I find root causes, I test before I answer, and I explain in plain words.\""
   ]
  },
  "ask": [
@@ -83,200 +58,169 @@ window.CARD["cordance-customer-support-specialist"] = {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "tracking open issues with clear follow-up is named, and a 30-minute turnaround is promised; email and ticket replies, knowledge base articles and FAQs are named; it covers help articles."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "it-desk"
-   ],
-   "why": "read its part on tickets, priorities and changes, and its ITIL terms: many tickets at once is required, and ITIL or help desk coursework is a plus; skip the Windows and PC parts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "leading trainings and webinars on product features is required: a 45-minute remote session in Teams or Zoom, from the agenda to the follow-up note; simplifying complex issues for non-technical users is named; its \"teach me something\" part practices a short lesson."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "leading trainings and webinars on product features is required; a training is a demo with a lesson plan."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "prompt, courteous and empathetic handling is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "phone support is named, and a mock call is a possible step [inferred from JD]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "training delivery is required; its presentation part plans a short session and covers \"teach us something in ten minutes\", and it says how account work differs from support; your approach to customer success was asked in a 2026 Cordance HR interview [candidate reports only], and this team works with Customer Success."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "finding root causes under pressure is a named competency."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "it-analyst"
-   ],
-   "why": "testing new features and releases is named; read only its part on testing a change before release."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Kayako, Zendesk, Freshdesk, Salesforce, HubSpot, Teams and Zoom are named; its ticketing and HubSpot parts fit, and these tools are gaps."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "Foundational AI Literacy is a listed competency."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the change-management question is behavioral, and Aldrich's values stress owning mistakes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "background is a reported question; an HR screen is the reported first step."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "you applied to two Aldrich jobs on the same day, so expect \"why support\" and \"why both\"; the reports name only background and customer success questions; a General Manager call was the second step in the President-level loop, and a support manager round is likely here [inferred]; a support title is new to you, and the evaluation expects lower pay; no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "no pay is posted, the form asks your expectations, and frontline support may pay less."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-checks"
-   ],
-   "why": "the posting requires a background check for the final candidate."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-support"
-   ],
-   "why": "how support loops run elsewhere; no Cordance support report."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "products"
-   ],
-   "why": "its Schneider Electric order-to-cash part explains ERP orders, ship-tos, prices and backorders behind likely tickets [inferred]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "design-connect"
-   ],
-   "why": "ERP sync tickets [inferred from the Aldrich product pages]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ipaas"
-   ],
-   "why": "the distributor web store tied to the ERP: wrong contract prices, stock that did not sync, web orders missing in the ERP, ship-tos, and invoice payments and dunning [inferred from the Aldrich product pages]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reconcile"
-   ],
-   "why": "a price or an invoice that differs between the site and the ERP [inferred]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-implement"
-   ],
-   "why": "read its parts on hypercare and on users who resist: new customers come to support after go-live [inferred]; change management came up only in a President-level loop, and the posting does not name implementation."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "browser"
-   ],
-   "why": "web store problems in a buyer's browser [inferred]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "incident"
-   ],
-   "why": "every plan has 24/7 site monitoring; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "the posting prefers experience supporting SaaS or B2B software, and Cordance buys B2B SaaS companies, but this topic covers SaaS prices and metrics, which the posting does not name; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "leader"
-   ],
-   "why": "an executive (the COO) closed only the President-level loop; not reported for any other Cordance role."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "questions"
-   ],
-   "why": "no reports either way; start with which product the team supports; the April 2026 report says \"no follow-up\", which may mean no word after the HR call [candidate reports only], so a short note and one polite check-in fit."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "limit"
-   ],
-   "why": "for ERP detail you have not used; no reports either way."
+   ]
   }
- ],
- "missing": [
-  "Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets, on their own screens. The site says what the web store syncs with them (prices, stock, ship-tos, orders and payments)."
  ]
 };

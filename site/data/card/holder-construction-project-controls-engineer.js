@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/holder-construction-project-controls-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["holder-construction-project-controls-engineer"] = {
- "id": "holder-construction-project-controls-engineer",
- "employer": "Holder Construction",
- "title": "Project Controls - Engineer",
- "tracker": 16,
- "score": "3.4",
- "status": "Applied",
- "job": "controls",
- "line": "application, then a short recruiter or HR phone screen, then interviews at an office or project with several people (often about five, up to VP level), then a drug test and background screening: 2 interview steps and 4 weeks to 2 months to an offer [candidate reports only, from other Holder jobs, 2015 to 2026; no report for this title]; no test or take-home is reported.",
- "risk": "the posting is about five months old and its 2026-12-02 refresh was a board-wide update, so the Manassas seat may already be filled; ask the recruiter, and keep the Bristow Cost Engineer posting (same duties, opened 2026-11-03) as the alternative.",
  "first": [
   "changes",
   "reconcile",
@@ -29,13 +19,6 @@ window.CARD["holder-construction-project-controls-engineer"] = {
   "Pay and place: the posting gives no pay range, only \"highly competitive compensation\" with an annual bonus program; full-time and in person on the Manassas, VA project (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 2 steps after the application (a short recruiter or HR phone screen, then interviews at an office or project with several people, often about five, up to VP level), then a drug test and background screening; 4 weeks to 2 months from application to offer (reports from 2015 to 2024) [candidate reports only]. No report covers this title: the steps come from project engineer, office engineer, field office and project controls manager reports from 2020 to 2026, plus some undated ones.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or HR phone screen",
@@ -67,8 +50,7 @@ window.CARD["holder-construction-project-controls-engineer"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "What does the MEP manifest track on MCC7, and how is billing checked against it?",
@@ -82,121 +64,103 @@ window.CARD["holder-construction-project-controls-engineer"] = {
    "tier": "more",
    "ids": [
     "changes"
-   ],
-   "why": "the first duty; it covers pay applications, the schedule of values and retainage, how Holder's SCOs and PCCOs map to Procore, and billing for MEP equipment before it is installed (the MEP manifest)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "the cash flow discrepancy question and billing against work done."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-budget"
-   ],
-   "why": "cost projections and owner billing are named; it works a cash flow check and over and under billing, the closest site text to the one reported technical question; cost projections and forecasts to complete."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "change logs and cost data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-build"
-   ],
-   "why": "what drives a data center build and late equipment."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "procore"
-   ],
-   "why": "Holder names Procore in its cost manager posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-risk"
-   ],
-   "why": "the posting asks you to mind company and project risk."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "conflict with an outside party, calmly."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "why construction is asked in most reports; a move into construction, and \"why construction\" comes up in most reports."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-build"
-   ],
-   "why": "why Holder and why construction are asked; it has a sentence for Holder and the data center market."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "plan"
-   ],
-   "why": "late equipment and its cost; schedule basics for change time impact."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "p6"
-   ],
-   "why": "Holder's schedulers use it; not named for this job; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "vendors"
-   ],
-   "why": "how subcontracts are bought."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "dc-power"
-   ],
-   "why": "vocabulary for the MEP scope."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-dc"
-   ],
-   "why": "what planners are asked elsewhere."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks"
-   ],
-   "why": "the drug test and background screening after the offer."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "the one project controls report describes its technical questions, finding discrepancies in cash flow projections and reasoning to a solution (2024), the other reports describe fit and experience questions, and the posting asks only for \"computer skills\"; none of this is an algorithm puzzle."
+   ]
   }
- ],
- "missing": []
+ ]
 };

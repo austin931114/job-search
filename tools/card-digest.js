@@ -9,12 +9,12 @@
 // Run it after any change to a card. check-data.js says so when it is due.
 //
 // What it takes from each card, and nothing else:
-//   the header       Tracker (number, score, status), Process in one line, Study first, Biggest risk
-//   the 15-minute version, the interview steps (the lead line, the table without its # and Evidence columns, the notes
-//   under it), the five questions to ask, and the study list (tier, subject ids, why) with its job family.
+//   the header       Tracker (number, score, status) and Study first
+//   the 15-minute version, the table of the interview steps without its # and Evidence columns, the five questions to ask,
+//   and the study list (tier and subject ids) with its job family.
 // From the site itself: the employer's market subject (market), when a study guide section names the card's file in its
 // cards field and one subject reads that section (site/data/guide/gaps-markets.js and the group market of subjects.js).
-// The values, company facts, gaps and sources stay on the card. Links to pages outside the site (reports, sources) keep
+// Everything else stays on the card: no page shows it. Links to pages outside the site (reports, sources) keep
 // only their text, and citation numbers such as [3] are dropped, because the site has no source list for them. Tags such
 // as [candidate reports only] and [inferred from JD] stay: they say how far to trust a line.
 //
@@ -82,32 +82,29 @@ function read(file) {
   if (!/^# Interview Intel: /.test(lines[0])) return null;
   const head = lines[0].replace(/^# Interview Intel: /, ''), comma = head.indexOf(', ');
   const t = /#(\d+), score ([\d.]+)\/5, status (\w+)/.exec(field(lines, 'Tracker')) || [];
-  // The interview steps: the line that starts "Typical", the table, and the notes after it.
+  // The interview steps: the rows of the table.
   const st = section(lines, 'Interview steps'), rows = st.filter((l) => /^\s*\|/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
   const table = rows.filter((r) => !r.every((c) => /^:?-{2,}:?$/.test(c) || c === ''));
   const cols = table.length ? table[0].map((h, i) => (/^#$|^evidence$/i.test(h) ? -1 : i)).filter((i) => i >= 0) : [];
-  const lead = st.filter((l) => l.trim() && !/^\s*\|/.test(l) && !/^\s*[-*] /.test(l)).map(clean).filter(Boolean);
-  const after = st.slice(st.findIndex((l) => /^\s*\|/.test(l)) + 1).filter((l) => !/^\s*\|/.test(l));
   // The study list: "- More important: [name](../../site/subject.html?id=x) `x`: why" (one line may name two subjects).
   const topics = section(lines, 'Site topics to study'), study = [];
-  let job = '', missing = [];
-  topics.forEach((l, i) => {
+  let job = '';
+  topics.forEach((l) => {
     const j = /(?:prepare|plan)\.html\?job=([a-z0-9-]+)/.exec(l); if (j && !job) job = j[1];
     const m = /^\s*-\s*(More important|Less important|Can skip):\s*(.*)$/.exec(l);
     if (m) {
-      const ids = subjectIds(m[2]), why = clean(m[2].replace(/^.*`[a-z0-9-]+`\s*:?\s*/, ''));
-      if (ids.length) study.push({ tier: { 'More important': 'more', 'Less important': 'less', 'Can skip': 'skip' }[m[1]], ids, why });
+      const ids = subjectIds(m[2]);
+      if (ids.length) study.push({ tier: { 'More important': 'more', 'Less important': 'less', 'Can skip': 'skip' }[m[1]], ids });
     }
-    if (/^Missing from the site/.test(l)) missing = bullets([l.replace(/^Missing from the site:\s*/, '- ')].concat(topics.slice(i + 1).filter((x) => !/^\s*-\s*(More|Less|Can)/.test(x)))).filter((x) => x && !/^none\.?$/i.test(x));
   });
   return {
     id: file.replace(/\.md$/, ''), employer: comma > 0 ? head.slice(0, comma) : head, title: comma > 0 ? head.slice(comma + 2) : '',
     tracker: Number(t[1]) || 0, score: t[2] || '', status: t[3] || '', job,
-    line: clean(field(lines, 'Process in one line')), risk: clean(field(lines, 'Biggest risk')), first: subjectIds(field(lines, 'Study first')),
+    first: subjectIds(field(lines, 'Study first')),
     short: bullets(section(lines, 'The 15-minute version')),
-    steps: { lead: lead.filter((x) => /^Typical/i.test(x)).join(' '), head: cols.map((i) => table[0][i]), rows: table.slice(1).map((r) => cols.map((i) => clean(r[i] || ''))), notes: bullets(after) },
+    steps: { rows: table.slice(1).map((r) => cols.map((i) => clean(r[i] || ''))) },
     ask: bullets(section(lines, 'Five questions to ask')).map((q) => q.replace(/\s*\[[^\]]*\]\s*$/, '')),
-    study, missing
+    study
   };
 }
 
@@ -131,6 +128,7 @@ function all() {
 // Two kinds of file, so that the start page stays small: data/cards.js lists every card in a few words (the start page
 // loads it), and data/card/<id>.js holds one card's text (the plan page loads only the card it shows).
 const INDEX = ['id', 'employer', 'title', 'job', 'tracker', 'score', 'status'];
+const TEXT = ['first', 'market', 'short', 'steps', 'ask', 'study'];
 const DIR = path.join(ROOT, 'site', 'data', 'card');
 function draw(cards) {
   return '// Written by tools/card-digest.js from the employer cards in career-data/interview-prep/. Do not edit by hand: change the card,\n' +
@@ -140,11 +138,10 @@ function draw(cards) {
 }
 function drawOne(c) {
   return '// Written by tools/card-digest.js from career-data/interview-prep/' + c.id + '.md. Do not edit by hand: change the card, then\n' +
-    '// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer\'s market\n' +
-    '// subject when the site has one (market), the 15-minute version\n' +
-    '// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject\n' +
-    '// ids, in the card\'s order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.\n' +
-    'window.CARD = window.CARD || {};\nwindow.CARD[' + JSON.stringify(c.id) + '] = ' + JSON.stringify(c, null, 1) + ';\n';
+    '// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer\'s market subject when\n' +
+    '// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study\n' +
+    '// list (study: tier and subject ids, in the card\'s order). Citation numbers are left out; the card has the sources.\n' +
+    'window.CARD = window.CARD || {};\nwindow.CARD[' + JSON.stringify(c.id) + '] = ' + JSON.stringify(TEXT.reduce((o, k) => { if (c[k] !== undefined) o[k] = c[k]; return o; }, {}), null, 1) + ';\n';
 }
 // Every file the cards give, by path from the repository root.
 function files(cards) {
@@ -174,7 +171,7 @@ if (require.main === module) {
   Object.keys(want).forEach((f) => { const p = path.join(ROOT, f); if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== want[f]) { fs.writeFileSync(p, want[f]); changed++; } });
   stale(want).forEach((f) => { fs.unlinkSync(path.join(ROOT, f)); changed++; });
   const watch = [];
-  cards.forEach((c) => [c.line, c.risk].concat(c.short, c.steps.notes, c.ask, c.steps.rows.map((r) => r.join(' | '))).forEach((x) => { if (WATCH.test(x)) watch.push(c.id + ': ' + x.slice(0, 160)); }));
+  cards.forEach((c) => c.short.concat(c.ask, c.steps.rows.map((r) => r.join(' | '))).forEach((x) => { if (WATCH.test(x)) watch.push(c.id + ': ' + x.slice(0, 160)); }));
   console.log(cards.length + ' cards (' + changed + ' files written or removed): ' + cards.filter((c) => !c.job).length + ' without a job family, ' + cards.filter((c) => !c.short.length).length + ' without a 15-minute version, ' + cards.filter((c) => !c.steps.rows.length).length + ' without interview steps.');
   if (watch.length) { console.log('\nLines with a word from the local list. Read each one:'); watch.forEach((w) => console.log('  ' + w)); }
 }

@@ -24,11 +24,6 @@
     { same: "hire#expect", imp: "less", t: "Ask what the pay rests on", d: "Ask for the split between base and variable pay, and how the team did against its targets this year and last. [[psc_pay]]" }
   ];
 
-  G.patternLines = [
-    { t: "A story: \"Tell me about a time...\" or \"Why...?\"", d: "Pick one real case. Say what changed in the first sentence, then how you did it." },
-    { t: "A vague problem: \"How would you fix...?\"", d: "Say it back in one sentence. Ask who it hurts and what they would count as better. Then plan something small." },
-    { t: "A push: \"It's too expensive\", or the demo breaks", d: "Do not answer yet. Ask what is behind it, then answer that." }
-  ];
 
   G.symptoms = [
     { same: "hire#intro", imp: "more", see: "\"Tell me about yourself.\"", check: "Can you be brief, and aim it at this job?", do: "90 seconds: what you do, one result, why this job." },

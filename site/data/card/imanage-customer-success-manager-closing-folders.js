@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/imanage-customer-success-manager-closing-folders.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["imanage-customer-success-manager-closing-folders"] = {
- "id": "imanage-customer-success-manager-closing-folders",
- "employer": "iManage",
- "title": "Customer Success Manager, Closing Folders (West Coast)",
- "tracker": 167,
- "score": "3.2",
- "status": "Applied",
- "job": "implementation",
- "line": "likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days).",
- "risk": "the job needs Pacific hours and you work on Eastern time, so the screen may end early unless you offer a fixed window of Pacific hours.",
  "first": [
   "explain",
   "tam-account",
   "discovery"
  ],
+ "market": "market-imanage",
  "short": [
   "\"West Coast\" means hours, not a location. The job is remote in the United States; the posting wants someone in Pacific time or able to cover some Pacific hours, with location flexible; pay is $90,000 to $125,000; and it asks for travel to company events, offices and customers 4 to 5 times a year (as of 2026-12-23). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.",
   "What decides it: training legal professionals and growing their use of Closing Folders: journey maps, rollout and training plans, webinars and demos \"from C Suite to IT administrators\", and account plans that raise adoption and find expansion for Sales (as of 2026-12-22).",
@@ -29,13 +20,6 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
   "Why us: Closing Folders automates what deal lawyers do by hand (closing checklists, signature pages, closing books) and now offers AI checklist import and AI signature detection (as of 2026-06-25); iManage is used by 79% of the Am Law 100, the largest US law firms by revenue (as of 2026-03-10)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 interviews; stages: phone 29%, one on one 21%, group panel 12%, skills test 11%, presentation 9% (as of 2026-12-15) [candidate reports only]. A 2026 support hire took 4 weeks, and slow or missing updates are a repeated complaint; Comparably's snippet says 2 rounds on average and a reply in 1 to 2 weeks [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or HR screen",
@@ -67,10 +51,6 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
     "Not reported",
     "Training and demo skill"
    ]
-  ],
-  "notes": [
-   "iManage's one Customer Success Engineer report listed phone, skills test, one on one, presentation and panel stages (as of 2026-12-23) [candidate reports only], and 5 of 7 customer success jobs elsewhere that print their steps include a demo or a presentation.",
-   "This application counts toward iManage's limit of two in any 30 days, and the form showed an AI Talent Matching notice (as of 2026-12-22)."
   ]
  },
  "ask": [
@@ -85,65 +65,56 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "rollout, adoption, health scores, renewals; a mock business review, and an account that may not renew."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "webinars and demos are named duties; presentations are 9% of iManage stages; journey maps and account plans start here."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "one feature told to a partner, a paralegal and IT; training and webinars from partners to IT administrators are named duties; plan a session, train the trainer and prove adoption."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "iManage's sample questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "scenarios reported for a 2026 support panel."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "objections"
-   ],
-   "why": "a partner who prefers the old way; expansion with Sales."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "no customer success title."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-imanage"
-   ],
-   "why": "how a deal closes (checklist, signature pages, closing book), how a law firm works and buys, what workspaces, versions and ethical walls are, and why adoption is hard."
+   ]
   },
   {
    "tier": "less",
@@ -153,32 +124,26 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
     "leader",
     "ai-tools",
     "hire-leaving"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it does not name iManage, but it explains seat prices, net revenue retention and why customers buy fewer seats as AI agents do part of the work, and a practice question in the industry guide has a customer cut seats by 30% at renewal (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-auth"
-   ],
-   "why": "the form asks the two authorization questions, and the posting says the job offers no visa sponsorship, now or later (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle",
     "code-data"
-   ],
-   "why": ". Evidence: the posting asks for no technical skill beyond a passion for technology; Glassdoor's summary says iManage's non-engineering rounds focus on scenarios, experience and fit; even a 2025 engineering intern reported no coding problem [candidate reports only]."
+   ]
   }
- ],
- "missing": [],
- "market": "market-imanage"
+ ]
 };

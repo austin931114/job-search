@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/adaption-gtm-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["adaption-gtm-engineer"] = {
- "id": "adaption-gtm-engineer",
- "employer": "Adaption",
- "title": "GTM Engineer",
- "tracker": 93,
- "score": "3.5",
- "status": "Applied",
- "job": "gtm",
- "line": "Not reported; a likely loop is an intro call, a deep dive on what you built, a practical GTM build or design, then team and values talks, perhaps with a founder and an SF visit (inferred); time to offer unknown.",
- "risk": "the job is judged on meetings booked and pipeline created and you have no GTM, Clay or CRM work, so build a small enrichment and scoring demo on public data before the first call and be ready to walk through it.",
  "first": [
   "gtm-build",
   "worktools",
@@ -27,13 +17,6 @@ window.CARD["adaption-gtm-engineer"] = {
   "For \"why us\": AutoScientist launched on 2026-05-13 and was free for its first 30 days, so trial and product signals are likely the richest scoring input, and as the only open GTM posting you would build the sales data stack from the start (as of 2026-12-23) [inferred from source 4 and source 9]."
  ],
  "steps": {
-  "lead": "Typical: not reported. No source gives the number of rounds, a take-home, a paid trial or the time to offer; no posting on the Ashby board, read in full twice on 2026-12-23 (10 postings, then 9), describes steps, a take-home, a trial, references or an assessment, and the GTM Engineer posting was still listed at the second read. The application was an Ashby form with six basic fields and no essays (applied 2026-12-22).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application review",
@@ -71,8 +54,7 @@ window.CARD["adaption-gtm-engineer"] = {
     "not reported",
     "not reported"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "AutoScientist launched in May 2026 with a free 30-day period. Which trial signals best predict a paying account today, and are they in a CRM yet?",
@@ -86,179 +68,151 @@ window.CARD["adaption-gtm-engineer"] = {
    "tier": "more",
    "ids": [
     "gtm-build"
-   ],
-   "why": "the core of the job: enrich, score, route and measure; it also explains how a build in Clay is shaped, with tables, waterfalls, credits and Claygent, the tool the posting names."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "the posting asks for deep Clay fluency, and Clay is not on your CV; it shows how to answer for a tool you have not used."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "Adaption cares most about what you built and its impact."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "one clean source of truth for every account."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "model"
-   ],
-   "why": "the posting asks you to design clean data models."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "the posting asks you to notice when a number looks wrong."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "routing"
-   ],
-   "why": "route the right people to the right next step."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agents for sellers, and when a person must take over."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "Claude Code, agents and MCP every day; it explains how MCP works and how to work with a coding agent such as Claude Code."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "mcp-build"
-   ],
-   "why": "the posting asks you to build with MCP servers every day; it builds a small server with one tool and says how to make it safe for real data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "APIs and webhooks are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "SQL is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "Python or TypeScript on real account data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "salesops"
-   ],
-   "why": "meetings booked and pipeline created are the scorecard."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats"
-   ],
-   "why": "the posting asks for experiments on every play; test each one against a holdout group."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-biz"
-   ],
-   "why": "the posting measures the work in hours saved and asks you to know when automation should step aside for a human; this covers when an LLM is the wrong tool, ranking use cases by value and risk, and measuring a rollout."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay; one thing about Adaption you looked up, such as the AutoScientist launch."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "leader"
-   ],
-   "why": "a founding hire often meets the CEO [inferred from JD]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "takehome"
-   ],
-   "why": "a practical exercise is likely [inferred from JD]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "aieval"
-   ],
-   "why": "check account research before sellers use it."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-offer"
-   ],
-   "why": "pay is not posted, and a seed-stage startup's offer may include stock options [inferred]; this shows how to compare offers on one year of cash and why to value startup options at zero."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "langs"
-   ],
-   "why": "TypeScript is named only as an alternative to Python, which you use; have an honest answer ready if asked."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "discovery"
-   ],
-   "why": "no reports either way; the posting names no demo, and the job builds tools for sellers rather than selling."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way; the posting asks for SQL plus Python or TypeScript but names no puzzle round."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "no reports either way, and the posting names no pricing or retention topic; it explains why AI agents now do research and outreach that once needed more sales seats, and how software prices moved to usage and outcomes, which can help with why Adaption."
+   ]
   }
- ],
- "missing": [
-  "A Claude Code skill that gives sellers account research. The site shows how to build an MCP server and how coding agents work, but not how to write a skill."
  ]
 };

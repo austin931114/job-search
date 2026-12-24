@@ -1,23 +1,14 @@
 // Written by tools/card-digest.js from career-data/interview-prep/appfire-customer-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["appfire-customer-success-manager"] = {
- "id": "appfire-customer-success-manager",
- "employer": "Appfire",
- "title": "Customer Success Manager",
- "tracker": 202,
- "score": "3.3",
- "status": "Applied",
- "job": "implementation",
- "line": "Appfire's careers page: a talent acquisition call, the hiring manager, \"show us your craft\" (a case study, technical assessment or interview deep-dive), meet the team, the background check and offer; a senior leader came last in one 2026 loop [candidate reports only]; about two weeks to offer in one 2025 CSM report, 27 days on average for all roles [candidate reports only].",
- "risk": "the posting is built on renewals, forecasts and Salesforce, none of which you have done, so a weak craft case would show it; prepare the case as a renewal plan at 90, 60 and 30 days with GRR and NRR worked out, and say plainly what is new to you.",
  "first": [
   "tam-account",
   "metrics"
  ],
+ "market": "market-appfire",
  "short": [
   "What decides it: Appfire's join and careers pages list six steps: a first conversation, meeting the hiring manager, \"show us your craft\", meeting the team, the background check and offer, and the first week (as of 2026-12-23). Appfire says the craft step is a case study, a technical assessment or an interview deep-dive, depending on the role, and that it tells you which one and how to prepare. Both pages were seen only as search summaries, because a bot checkpoint blocked direct reads. For a CSM, a case study such as an account or renewal plan is the most likely form [inferred from JD]; ask at the first call which form you get.",
   "Corrected on 2026-12-23 (review): the card said Appfire does not describe the craft step. Search summaries of appfire.com/careers on 2026-12-23 give its three forms.",
@@ -28,13 +19,6 @@ window.CARD["appfire-customer-success-manager"] = {
   "Where the evidence is thin: how sure on the steps is Medium (the employer lists them, seen only through search summaries), and on what each round asks, Low. Only one 2025 report gives questions; Glassdoor was read only as search summaries; Blind, Reddit and Indeed were not searched; 0 Mandarin posts were found."
  ],
  "steps": {
-  "lead": "Typical: six steps on Appfire's join and careers pages (as of 2026-12-23). About two weeks in one 2025 CSM report, and about six rounds (another summary says seven) in one 2026 Málaga loop [candidate reports only]. Time from application to offer: Glassdoor's average for all roles is 27 days (search summaries, 2026-12-23) [candidate reports only]; nothing more specific was found. No report is for this posting (published 2026-12-23): the steps come from Appfire's own page and from reports for a CSM (2), a Senior CSM (1) and two loops whose role is not shown. How sure: Medium on the steps, Low on what each round asks.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "First conversation",
@@ -72,15 +56,6 @@ window.CARD["appfire-customer-success-manager"] = {
     "Not reported",
     "Checks"
    ]
-  ],
-  "notes": [
-   "The sixth step on the join page is the first week. The careers page lists the same six steps in the same order, with \"meet the team\" as the fourth, and calls them six steps with no surprises.",
-   "Corrected on 2026-12-23 (review): the card said a careers-page summary dropped the team step, so the order might vary by role. Search summaries of appfire.com/careers on 2026-12-23 show all six steps in this order.",
-   "Other reports [candidate reports only]: a CSM in March 2026 called the interview uncomfortable, with one interviewer who seemed disengaged; a Senior CSM in Barcelona (March 2026, through a referral) called it very positive; one undated report (role not shown) had four virtual stages (a recruiter screen, then technical and hiring manager interviews) and a fifth step to verify credentials. Glassdoor's interview pages, for all roles (search summaries, 2026-12-23): 34 ratings and a mixed experience on one page; 37 to 39 interviews on others, 50% to 51.3% positive, difficulty 2.66 to 2.68 of 5, and 27 days on average to hire. The same summaries also showed an HR screen, then the hiring manager, the team and last an area manager (role and date not shown), a CSM process of about 3 weeks (date not shown) and a Manager, Customer Success loop in May 2026 that ended in a declined offer; they are not counted, because they may repeat the reports above.",
-   "Corrected on 2026-12-23 (review): the card said no percentages were seen; the statistics above come from search summaries read on 2026-12-23.",
-   "Online test or take-home: not reported. A third-party guide for Customer Success Engineer (not CSM) claims 4 steps and 67% behavioral questions; it is an aggregator, not counted.",
-   "The form (as of 2026-12-23) asked for desired pay in fixed bands, a start date, your time zone, whether you have worked with channel or partner-led accounts, whether you have worked in a technical SaaS environment, your years in customer success or account management, a privacy notice acknowledgment, and your location and eligibility without sponsorship. Give the same answers you gave on the form, including the same pay band; the tracker note does not record them, so look them up in the full application draft (`private/application-drafts/202-appfire-2026-12-23.md`, not in git).",
-   "Posting check: open on 2026-12-23 (requisition 916, rolling applications), pay unchanged since the evaluation; a twin CSM posting for Canada was published the same day."
   ]
  },
  "ask": [
@@ -95,175 +70,145 @@ window.CARD["appfire-customer-success-manager"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study, most likely about an account [inferred from JD]; health, adoption, renewals and GRR against NRR are named; its risk part fits the reported question on a struggling customer; renewal plans, the renewal talks and a retention forecast; the CSM forecasts renewals each week."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "GRR, NRR and ARR are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "Appfire's craft step is a case study, a technical assessment or an interview deep-dive, and Appfire says how to prepare; a case study needs the same planning (moved up on 2026-12-23, review)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "net revenue retention and renewal talks; the posting names SaaS metrics."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "salesops"
-   ],
-   "why": "weekly renewal forecasts and pipeline management are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "keeping Salesforce the source of truth is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Salesforce and Sigma are named and Atlassian is a bonus; its Jira and Confluence, HubSpot and Gainsight, and BI tool parts fit, and these are gaps."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "objections"
-   ],
-   "why": "cross-sell and upsell with Sales is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "learning each customer's business objectives is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "escalations and customer concerns are named, and a struggling customer is a reported question; sharing customer feedback and product needs is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "educating customers on the products is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "monitoring account health in Sigma and other analytics tools is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "Data Center to Cloud migrations are named; read its go or no-go, rollback and hypercare parts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the struggling-customer question is reported."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "\"what made you apply\" is reported; the hiring manager is Appfire's second step; a commercial CSM job is new to you; no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-appfire"
-   ],
-   "why": "how the Atlassian Marketplace works and pays, the end of Data Center on 2029-03-28, and how app makers move customers to Cloud."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "Appfire's first step is a talk with a Talent Acquisition Partner about the role, your experience and what you want next; that first talk covers your experience and what you want next; moved up from Less important on 2026-12-23 (review)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader"
-   ],
-   "why": "the CRO closed one 2026 loop."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "the form asked for desired pay in fixed bands, and part of the pay is commission."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-checks"
-   ],
-   "why": "Appfire lists a background check before the offer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "looker"
-   ],
-   "why": "Sigma is the analytics tool the posting names for watching account health; the topic gives it a few lines."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "bizcase"
-   ],
-   "why": "why NRR moved in a quarter [inferred]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "risk"
-   ],
-   "why": "two options with cost and risk for a customer's leader [inferred]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "limit"
-   ],
-   "why": "Atlassian detail you have not used; no reports either way."
+   ]
   }
- ],
- "missing": [
-  "Forecasting renewals each week: calling each renewal likely, at risk or lost. The site teaches plans worked back from the renewal date, a retention forecast, and forecast categories for new deals.",
-  "Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. The site explains what solution partners do, not how a CSM shares an account with one.",
-  "Appfire's flagship apps (JXL, Comala Document Management, 7Pace Time Tracker, Jira Misc Workflow Extensions, BigPicture): read their product pages before the craft step."
- ],
- "market": "market-appfire"
+ ]
 };

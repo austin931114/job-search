@@ -11,19 +11,12 @@ window.INTERVIEW = window.INTERVIEW || {};
   var VA = "https://law.lis.virginia.gov/vacode/";
   window.INTERVIEW.hire = { id: "hire", roles: ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"], topic: "hiring", name: "First calls and final steps",
     title: "Recruiter calls, staffing agencies, pay and offers",
-    lead: "What the first calls and the last steps of a hiring process ask, with answers to say out loud: the recruiter and hiring manager screens, the hard questions, staffing agencies and contracts, pay, the offer and its checks, what to do after each round, and interviews in Mandarin. Every job family shares it.",
     checked: "2026-12-23",
     sourceGroups: [LAW, DATA, OWN, FIRM, SURV, PREP],
     labels: {
-      answerSub: "Six steps for any screening question, from \"Tell me about yourself\" to the pay question.",
-      topicsSub: "What each call or step is, how people fail it, how to prepare, and one likely question with an answer to say out loud.",
       breaks: "How people fail it",
       checks: "How to prepare",
-      steps: "What to do, in order",
-      practiceSub: "{n} quick questions, easy to hard. Say your answer out loud before you open the model.",
-      sourcesSub: "{n} sources, from the strongest evidence to the weakest. A law or a government page is the strongest. A survey by a vendor is one company's sample. Each page was opened on 2026-12-23 unless its title says otherwise.",
-      sourcesTip: "Tap one to open the page.",
-      footer: "Unofficial study notes, not legal or tax advice. Every company, name and number in a sample answer is made up for practice. Not affiliated with any employer, agency or site named here."
+      steps: "What to do, in order"
     },
     sources: {
       // Laws, regulations and government guidance

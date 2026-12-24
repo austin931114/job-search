@@ -1,25 +1,16 @@
 // Written by tools/card-digest.js from career-data/interview-prep/rfa-automation-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["rfa-automation-engineer"] = {
- "id": "rfa-automation-engineer",
- "employer": "RFA",
- "title": "Automation Engineer",
- "tracker": 149,
- "score": "3.4",
- "status": "Applied",
- "job": "devops",
- "line": "unknown. RFA's job board says AI tools may help review applications and resumes, with people making the final decisions; the rest is a guess from the posting, not from any RFA source: a recruiter, a hiring manager, a technical talk that may include a scripting or automation design exercise, then a senior leader. Ask the recruiter for every step.",
- "risk": "most of the required tool list (MSP years, RMM, Intune, Windows scripting, SOAR, RPA tools) is not on your CV, and nothing is known about how RFA tests it.",
  "first": [
   "agents",
   "scripts",
   "patch",
   "it-desk"
  ],
+ "market": "market-rfa",
  "short": [
   "Right company first: RFA is Richard Fleischman & Associates, a managed IT and security services provider (MSP) for financial firms, founded in 1989 (as of 2026-08-04). Glassdoor's \"RFA Engineering\" is an unrelated Iowa company; ignore its reviews (as of 2026-12-23).",
   "No interview report exists for this RFA, or for its owner Titan, in any source that could be read (as of 2026-12-23). Every step and question below is inferred. Ask the recruiter for each round, any hands-on test, and the rules on AI tools. RFA's job board says AI tools may help with parts of hiring and that people make the final decisions (as of 2026-12-23).",
@@ -31,13 +22,6 @@ window.CARD["rfa-automation-engineer"] = {
   "Open practical points: pay is not posted, so ask for the range at the recruiter screen and give a number inside it (The pay question, Virginia's pay law and market pay); the duties include client on-site meetings, with place and frequency not stated; RFA's U.S. offices are in New York, Boston, Connecticut, San Francisco, Raleigh and Miami, none in Northern Virginia (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical number of rounds and time to offer: no reports either way (as of 2026-12-23). The Lever form had no custom questions (as of 2026-12-23). Every step after the first is [inferred from JD].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application screen",
@@ -69,8 +53,7 @@ window.CARD["rfa-automation-engineer"] = {
     "A senior leader",
     "Client communication, judgment"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "How does the Automation team split work with the engineers who build Titan's agentic core? Would I build on that platform, on the RMM and PSA tools, or both?",
@@ -84,120 +67,103 @@ window.CARD["rfa-automation-engineer"] = {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "AI ticket triage with a person in the loop."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "mcp-build"
-   ],
-   "why": "the posting names the Model Context Protocol among the AI skills it wants."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "scripts"
-   ],
-   "why": "scripts that fail safely."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "it-desk"
-   ],
-   "why": "Windows, tickets, and change steps with ITIL words and the change advisory board; its deeper reading covers Microsoft 365, Entra ID and Intune."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "azure"
-   ],
-   "why": "Azure is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "release"
-   ],
-   "why": "staged rollout for fixes pushed to client machines."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "PSA, RMM and documentation tools joined through APIs and webhooks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "daily AI use and review of AI-written code are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-biz"
-   ],
-   "why": "responsible AI and guardrails are required; this topic covers when an LLM is the wrong tool and which reviews a risky use needs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "how to answer for RMM, SOAR and Rewst; its deeper reading covers Power Automate and Copilot Studio."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "its deeper reading covers no-code automation in Zapier, Make and n8n."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-sec"
-   ],
-   "why": "it does not name RFA, but covers which flaws to fix first (CISA's KEV list of exploited flaws) and fixing findings by their due date."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "patch"
-   ],
-   "why": "patching and automated remediation on client machines are named; rings, pilot groups, compliance reports and rollback."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "vuln"
-   ],
-   "why": "reviewing known vulnerabilities and automating the fixes is a named duty: which findings to fix first, and why two scanners disagree."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "windows"
-   ],
-   "why": "PowerShell is required; remoting, error handling, scripts that are safe to run twice, and logging."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ipaas"
-   ],
-   "why": "Rewst, Azure Logic Apps and Microsoft Graph, named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-rfa"
-   ],
-   "why": "how an MSP for investment firms earns its fee, Regulation S-P, the rivals, and RMM, PSA and IT Glue in plain words."
+   ]
   },
   {
    "tier": "more",
@@ -213,8 +179,7 @@ window.CARD["rfa-automation-engineer"] = {
     "boot",
     "sql",
     "excel"
-   ],
-   "why": "incident response playbooks, RMM monitors, version control and CI/CD for scripts, review of AI-written code, networking and DNS, Linux servers, and data analysis in Excel or SQL are all named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -228,14 +193,7 @@ window.CARD["rfa-automation-engineer"] = {
     "why",
     "hire-pay",
     "stories"
-   ],
-   "why": "."
+   ]
   }
- ],
- "missing": [
-  "How an MSP runs many client tenants in practice. The site only defines a tenant.",
-  "Intune scripts and app deployment. The site covers enrollment, compliance policies and Remote Help.",
-  "SOAR playbook design: Microsoft Sentinel playbooks, Tines and Cortex XSOAR; enrich, triage, contain, open a ticket."
- ],
- "market": "market-rfa"
+ ]
 };

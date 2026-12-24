@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/nash-technical-support-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["nash-technical-support-specialist"] = {
- "id": "nash-technical-support-specialist",
- "employer": "Nash",
- "title": "Technical Support Specialist, US East Coast",
- "tracker": 85,
- "score": "4.2",
- "status": "Applied",
- "job": "support",
- "line": "not reported for any Nash support role; expect a recruiter screen, a technical interview, a ticket or incident exercise and a final interview, about 4 rounds [inferred from JD]; a backend engineer reported video interviews with coding, system design and a take-home [candidate reports only, late 2025]; time to offer not reported.",
- "risk": "no job titled technical support, and Datadog and ticketing tools are not in your record (report 085), with no candidate report to show how Nash tests support skills.",
  "first": [
   "api",
   "api-fault",
@@ -28,13 +18,6 @@ window.CARD["nash-technical-support-specialist"] = {
   "Know the schedule: Friday to Tuesday, 8 AM to 5 PM Eastern, after 4 weeks of Monday to Friday training; living in the Eastern time zone is a hard requirement because of customer data access contracts (as of 2026-10-20)."
  ],
  "steps": {
-  "lead": "Typical: not reported for this role. No candidate report for a Nash support role was found (as of 2026-12-23). One 1point3acres post for a backend engineer at \"Nash AI\" (probably this Nash) names video interviews with a coding problem, a system design discussion and a take-home project, but its round details need a sign-in (interview October to December 2025, listed 2025-12-22) [candidate reports only, 1 of 1]. The careers page lists no steps (as of 2026-12-23). The rows show the usual support steps, all unconfirmed for Nash.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -60,8 +43,7 @@ window.CARD["nash-technical-support-specialist"] = {
     "Not reported",
     "Not reported"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which issues reach Technical Support most often: webhook delivery, provider behavior, or merchant configuration?",
@@ -75,102 +57,88 @@ window.CARD["nash-technical-support-specialist"] = {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "webhook and API issues are the first duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api-fault"
-   ],
-   "why": "compare a working call with a failing one."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "http"
-   ],
-   "why": "401, 403, 404, 409, 429 and 5xx all have set meanings in Nash's API."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "last-mile"
-   ],
-   "why": "the product's own steps: quotes, dispatch, courier events, webhooks and proof of delivery, and which step a ticket belongs to."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method",
     "patterns"
-   ],
-   "why": "the detective work the posting asks for."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "P1 coordination is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect",
     "postmortem"
-   ],
-   "why": "integration issues are the daily work, and post-mortem experience is a nice-to-have."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "calm writing and clean escalations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "monitoring"
-   ],
-   "why": "Datadog dashboards and alerts are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "otel"
-   ],
-   "why": "Datadog dashboards and log search, which the posting names."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "frustrated customers are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-support"
-   ],
-   "why": "how support loops usually run."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Datadog is named, and Datadog and ticketing tools are not in your record; it covers how to answer, and Zendesk-style ticketing tools."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "signin",
     "scripts"
-   ],
-   "why": "not named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -178,16 +146,13 @@ window.CARD["nash-technical-support-specialist"] = {
     "stories",
     "why",
     "questions"
-   ],
-   "why": "no job titled technical support; say why support, and why now."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "Nash is in its row for sales, commerce and workplace software, as delivery logistics (the vertical software row until the 2026-12-23 review); for \"why Nash\"."
+   ]
   }
- ],
- "missing": []
+ ]
 };

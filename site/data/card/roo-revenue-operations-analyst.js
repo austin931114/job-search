@@ -1,25 +1,16 @@
 // Written by tools/card-digest.js from career-data/interview-prep/roo-revenue-operations-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["roo-revenue-operations-analyst"] = {
- "id": "roo-revenue-operations-analyst",
- "employer": "Roo",
- "title": "Revenue Operations Analyst",
- "tracker": 201,
- "score": "3.5",
- "status": "Applied",
- "job": "bizops",
- "line": "not published; business and analytics reports (2025, 2026) describe a recruiter or HR screen, the hiring manager, a case study, a call or presentation to review it, then a \"super day\" or several cross-functional interviews; one 2025 loop had 8 steps, ending with a one-hour HR resume deep dive [candidate reports only; not re-read].",
- "risk": "hands-on HubSpot or Salesforce administration, cohort analysis and holdout tests are all required, and your CV shows no CRM administration and no cohort or test work at a job, so the case and the hiring manager will probe exactly there (as of 2026-12-23).",
  "first": [
   "ops-case",
   "stats",
   "crm-data",
   "salesops"
  ],
+ "market": "market-roo",
  "short": [
   "Scam warning: the posting says scammers have posed as Roo employees and run fake interviews by text message. Treat a text-message \"interview\" or any lifeatroo.com address as fake; official Roo messages come only from roo.vet addresses. Send no personal details (as of 2026-12-22). The careers page carries a scam banner too.",
   "What decides it: whether you can turn a placement process that \"runs through messages and spreadsheets\" into a CRM pipeline with four stages (relief match; interest from one side; interest from both sides; closed placement), one deal per hospital and provider pair, a weekly scorecard and forecast, and tests on fees with the holdout (the group kept out of the test) fixed before launch (as of 2026-12-22).",
@@ -30,13 +21,6 @@ window.CARD["roo-revenue-operations-analyst"] = {
   "Why Roo: over 30,000 veterinary professionals and more than 5 million hours of coverage at over 10,000 hospitals. This seat builds and owns the pipeline for Relief-to-Hire, the business that turns relief shifts into hires, which today runs on messages and spreadsheets; the posting says it extends to Canada when Locum-to-Hire launches there, and Roo began locum staffing around Toronto on 2026-09-10 (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 4 to 8 steps, over 1 week (Technician Coordinator, 2026-01-17), 14 days (Senior Product Manager, 2025-08-22) or two months with seven interviewers (Client Support, 2024-06-17) (as of 2026-12-23). Rows that cite use candidate reports only, not re-read.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -80,8 +64,7 @@ window.CARD["roo-revenue-operations-analyst"] = {
     "Someone from HR",
     "Your history and results"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which CRM holds Relief-to-Hire today, HubSpot or Salesforce, and who administers it?",
@@ -96,112 +79,97 @@ window.CARD["roo-revenue-operations-analyst"] = {
    "tier": "more",
    "ids": [
     "rounds-revops"
-   ],
-   "why": "the loop for this job family."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ops-case",
     "takehome"
-   ],
-   "why": "every recent Roo business or analytics loop had a case, reviewed in a call or a presentation (2025, 2026;, not re-read)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "one deal per hospital-provider pair, data standards, retiring spreadsheets."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "salesops"
-   ],
-   "why": "stages, conversion and the forecast."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats",
     "metrics"
-   ],
-   "why": "fee tests planned before launch, holdouts, randomizing by hospital (cluster tests), and cohorts compared at the same age."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "the posting asks you to check a surprising number against a second source."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql",
     "excel"
-   ],
-   "why": "strong SQL and spreadsheet skills are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash",
     "bizcase"
-   ],
-   "why": "the weekly scorecard, and what fixing each stalled step is worth."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "its HubSpot card gives the CRM words."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories",
     "why"
-   ],
-   "why": "a values-heavy panel."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats-basics"
-   ],
-   "why": "the likely case is a new cohort with a lower placement rate; mark young cohorts as in progress and draw a time-to-placement curve."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-admin"
-   ],
-   "why": "hands-on CRM administration is required; a HubSpot pipeline with required properties per stage, and one deal linked to the clinic and the vet."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "attribution"
-   ],
-   "why": "placement revenue must be credited correctly across the business units that share it, without double counting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-roo"
-   ],
-   "why": "how Roo earns from shifts and placement fees, the match from interest on both sides to a hire, who works in a clinic, and the rivals."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-agile",
     "reply"
-   ],
-   "why": "invoicing requirements and clear, concise writing."
+   ]
   },
   {
    "tier": "less",
@@ -210,35 +178,27 @@ window.CARD["roo-revenue-operations-analyst"] = {
     "quality",
     "model",
     "routing"
-   ],
-   "why": "invoicing automation with Platform and Finance, and clean records."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "looker",
     "powerbi"
-   ],
-   "why": "experience with a BI tool."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ai-tools"
-   ],
-   "why": "fluency with AI as a way of working, and a move from engineering into operations."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay",
     "ind-how"
-   ],
-   "why": "pay is posted by tier, and the form has an optional desired salary; how Roo earns money, with one dated number."
+   ]
   }
- ],
- "missing": [
-  "Supply and demand of veterinary technicians, city by city. The site gives national numbers only."
- ],
- "market": "market-roo"
+ ]
 };

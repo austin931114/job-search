@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/nice-product-solution-consultant.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["nice-product-solution-consultant"] = {
- "id": "nice-product-solution-consultant",
- "employer": "NICE",
- "title": "Product Solution Consultant",
- "tracker": 184,
- "score": "3.0",
- "status": "Applied",
- "job": "solutions",
- "line": "no published steps; NICE presales and sales engineer reports describe 3 to 5 interviews: a recruiter screen, a hiring manager call, peer and technical calls, then a demo or presentation of 30 to 60 minutes; about two weeks for NICE Actimize on Indeed (candidate reports only; none for this title).",
- "risk": "the posting asks for 5+ years of presales, deal wins and DCGA knowledge that you do not have, and the Actimize unit this job sits in is up for sale.",
  "first": [
   "discovery",
   "fin-records"
@@ -28,13 +18,6 @@ window.CARD["nice-product-solution-consultant"] = {
   "If pay comes up: give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). The posted range is $104,793 to $141,471 a year, and the role may also be eligible for a bonus (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 5 interviews, ending with a demo or presentation (2024 to 2025 where dated); 12 days to hire across NICE on Glassdoor, and about two weeks for NICE Actimize on Indeed (date not shown; read 2026-12-23 as search summaries) [candidate reports only]. One Solutions Engineer report says strong candidates may skip some rounds. No report covers this exact title: the steps come from NICE solutions engineer, sales engineer and Actimize sales engineer reports.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -72,8 +55,7 @@ window.CARD["nice-product-solution-consultant"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The SEC's December proposal rewards policies that detect and prevent off-channel messages. Are your buyers now asking for proof of detection, such as capture coverage reports, more than for capture itself?",
@@ -87,143 +69,121 @@ window.CARD["nice-product-solution-consultant"] = {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "the demo or presentation is the most reported round; the posting leads with discovery and requirements."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "fin-records"
-   ],
-   "why": "capture, archiving, retention, supervision, eDiscovery and legal holds, SEC and FINRA rules, CFTC rules and off-channel messages, all named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-voice"
-   ],
-   "why": "how calls are captured: SIPREC, session border controllers, trader turrets and Teams compliance recording."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pilot"
-   ],
-   "why": "POC success criteria and sign-off, RFI and RFP answers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-solutions"
-   ],
-   "why": "how these loops run elsewhere."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "objections"
-   ],
-   "why": "team selling with account executives; rivals in the Gartner report."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-access"
-   ],
-   "why": "security talks with IT and architecture."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-cloud"
-   ],
-   "why": "cloud, hybrid and on-premises deployment and sizing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "integration discussions are a named duty: links to enterprise archives and surveillance platforms."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain",
     "leader"
-   ],
-   "why": "from C-level to front-line staff."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why",
     "project"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools",
     "limit"
-   ],
-   "why": "NTR-X, Teams recording and the rules are new to you."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "a reported NICE call asked why NICE and your view of the future of AI; NICE is in its customer experience row, and it covers what a buyer asks before signing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply",
     "vendors"
-   ],
-   "why": "answering RFIs and RFPs is a named skill; the second topic shows them from the buyer's side."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "azure",
     "aws-core"
-   ],
-   "why": "knowledge of AWS or Azure is a plus in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "roleplay"
-   ],
-   "why": "a demo panel may play the buyer."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "survive"
-   ],
-   "why": "a recorder must not lose calls."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "stories",
     "questions"
-   ],
-   "why": "a 2025 Actimize loop ended with no reply after its fifth interview; follow up politely if a step goes quiet."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-speed"
-   ],
-   "why": "older NICE engineering reports had aptitude or numeracy tests; none reported for presales."
+   ]
   }
- ],
- "missing": [
-  "Communications surveillance: alerts on risky words or behavior in captured messages and calls, and how a reviewer closes them. The site covers supervisor reviews and how calls and Teams meetings are recorded."
  ]
 };

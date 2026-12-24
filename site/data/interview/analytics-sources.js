@@ -18,20 +18,12 @@ window.INTERVIEW = window.INTERVIEW || {};
   var PSU = "https://online.stat.psu.edu/";
   window.INTERVIEW.analytics = { id: "analytics", roles: ["analyst", "data-ai", "bi-ae"], topic: "stats", name: "Statistics, tests and cases",
     title: "Statistics, tests, metrics and cases",
-    lead: "The follow-up questions that analyst and data scientist interviews ask after the first answer: business cases with numbers read aloud, A/B tests and what goes wrong in them, statistics explained to a business partner, product metrics, user stories and agile, and the rounds that ask them. Each topic has the opening question, an answer to say out loud, and the deeper questions in the order an interviewer asks them.",
     checked: "2026-12-23",
     sourceGroups: [OWN, STAT, RES, FIN, AGILE, BANK],
     labels: {
-      answerSub: "Six steps for any case, metric or statistics question.",
-      topicsSub: "What each topic is, the wrong moves people make, how to prepare, the follow-up questions with short answers, and one likely opening question with an answer to say out loud.",
       breaks: "Common wrong moves",
       checks: "How to prepare",
-      next: "What they ask next",
-      steps: "Work through it",
-      practiceSub: "{n} quick questions, easy to hard, most of them with numbers. Work each one on paper or out loud before you open the answer.",
-      sourcesSub: "{n} sources. The employers' own pages and the statistics courses come first. The last group is where candidates reported the questions; it is cited only as evidence that a topic was asked. Each page was opened on 2026-12-23.",
-      sourcesTip: "Tap one to open the page.",
-      footer: "Unofficial study notes. Every company, name and number in an example or a sample answer is made up for practice. Not affiliated with any employer or site named here."
+      steps: "Work through it"
     },
     sources: {
       // Employers' own pages

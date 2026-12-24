@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/appspace-junior-sales-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["appspace-junior-sales-engineer"] = {
- "id": "appspace-junior-sales-engineer",
- "employer": "Appspace",
- "title": "Junior Sales Engineer",
- "tracker": 38,
- "score": "3.7",
- "status": "Applied",
- "job": "solutions",
- "line": "employer page: a pre-screen with a Talent Acquisition Specialist, Google Meet interviews with the hiring manager, a team leader, a peer or a stakeholder, for some specialty roles a skills assessment, a mock demo or an in-person lunch, then feedback and the offer; no sales engineer report; one customer success loop took about two weeks (February 2022) [candidate reports only].",
- "risk": "the pay may sit below your $80,000 floor and the loop will probe a pre-sales record you do not have, so ask for the range at the first call and back every customer-facing claim with one concrete client story.",
  "first": [
   "discovery",
   "explain"
@@ -27,13 +17,6 @@ window.CARD["appspace-junior-sales-engineer"] = {
   "Pay is not posted; the posting says a general range may be given early in the process. Ask for it at the first call."
  ],
  "steps": {
-  "lead": "Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for this role; one report for another role described 1 phone screen and 4 interviews spread over about five months (date not shown), a customer success loop took about two weeks (February 2022), and in another the offer came the day after the final call (March 2022) [candidate reports only]. The steps below come from the employer's own description plus reports for customer success, developer and unnamed roles [candidate reports only]. Likely loop: a TA pre-screen with a pay range, the CSE hiring manager, a peer CSE or team lead, a sales stakeholder such as an account executive, and probably a mock demo or mock discovery exercise [inferred from JD and the careers page].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -77,8 +60,7 @@ window.CARD["appspace-junior-sales-engineer"] = {
     "The Talent Acquisition Specialist",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The posting says Junior CSE and experienced CSEs. What does CSE stand for here, and are CSEs split by product (Signage, Intranet, Workspace, Visitors) or by region?",
@@ -92,159 +74,133 @@ window.CARD["appspace-junior-sales-engineer"] = {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "discovery and technical qualification are the first duties named; the most likely special round."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting asks you to present technical concepts in an accessible way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "limit"
-   ],
-   "why": "the posting says documentation won't always have the answer, and it values how you learn over what you know."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pilot"
-   ],
-   "why": "proofs of concept and RFP answers are duties."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "the posting asks for 1 to 2 years, and the evaluation's first red-flag question is why a junior role after 4+ years of engineering; moved up 2026-12-23, because Appspace Customer Success Manager loops asked who the clients are (date uncertain); know the customer facts in the \"why us\" bullet above."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "pay is not posted, and the posting says a range may be shared early; ask for it first."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "objections"
-   ],
-   "why": "working with an account executive, including one who over-promises."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "a consultative approach and work with Product and Sales are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "integrations and solution design are named; keep Appspace and a customer's systems in step."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-how"
-   ],
-   "why": "the reported question on who Appspace's clients are; it builds a one-minute answer: who pays whom, one number with its date, one change from 2025 or 2026, and where your work fits."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "a SaaS environment and RFP answers are named; it names Appspace among the seat-priced employers that the 2026 seat compression touches, and its deal rules cover the SOC 2 report, data processing agreement and security questions a buyer sends before signing."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "signin"
-   ],
-   "why": "single sign-on is the integration buyers ask about first [inferred from JD]; the posting does not name it."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-solutions"
-   ],
-   "why": "how these loops run elsewhere, including junior SE loops, since Appspace has no report; how content gets from an editor to a screen."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "roleplay"
-   ],
-   "why": "a mock discovery call is a role-play."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "api"
-   ],
-   "why": "the API side of integrations; the posting does not name APIs."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "design-access"
-   ],
-   "why": "security questions inside RFPs [inferred from JD]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "agents"
-   ],
-   "why": "Appspace's assistants and agents act within user permissions."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ai-tools"
-   ],
-   "why": "an AI-forward product; say how you check AI answers."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "stories"
-   ],
-   "why": "the behavioral questions."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "tam-account"
-   ],
-   "why": "Appspace customer success loops asked how you plan customer success work, and its presentation topic includes a mock demo; but account reviews are post-sale work, and this posting is pre-sales."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sql"
-   ],
-   "why": "a prep site's Appspace Customer Success Engineer guide centers on SQL for customer issues (prep-site claim); the posting does not name SQL."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "the posting names no coding test, and coding questions appear only in Appspace developer reports; no reports either way for this role."
+   ]
   }
- ],
- "missing": [
-  "Workplace experience software: intranet and employee communications, desk and room booking, and visitor management, and how they connect to Microsoft 365 (Teams, Outlook room calendars). The site covers only the seat pricing of such products.",
-  "Digital signage: screen players and kiosks, enrolling a device, scheduling content, and checking that a screen is online. Signage is one of the four products, and the posting names devices."
  ]
 };

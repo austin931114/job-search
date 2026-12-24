@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/fairfax-county-statistical-and-data-specialist-ii.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
- "id": "fairfax-county-statistical-and-data-specialist-ii",
- "employer": "Fairfax County Government",
- "title": "Statistical and Data Specialist II",
- "tracker": 20,
- "score": "3.4",
- "status": "Applied",
- "job": "data-analyst",
- "line": "the county publishes its steps: DHR and the hiring supervisor review the application and supplemental answers (about 10 business days after the 2026-12-18 close), usually 10 to 15 people go on a Referred List, at least half plus one of them get a panel interview of usually three or more people, which may include an exercise, then references, the offer and background checks; the county puts the whole selection at 6 to 8 weeks without saying when it starts counting (situational questions asked in turn rest on candidate reports for other jobs; the exercise topics are not published).",
- "risk": "the Referred List is drawn from the application and supplemental answers alone, ranked on the preferred qualifications, and the first of them is Power BI dashboard work, a gap in report 020, so a referral is not certain.",
  "first": [
   "stories",
   "gov",
@@ -27,13 +17,6 @@ window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
   "\"Why us\": DSVS is finishing its 2021 to 2026 strategic plan; \"Manage with Data\" is one of its seven values, and its Priority Area 4 is becoming more data-informed (as of 2026-12-23). Say you want to build the reporting that helps the division run that work."
  ],
  "steps": {
-  "lead": "Typical: a screen of the application (about 10 business days), then usually one panel interview, sometimes an exercise; the county gives 6 to 8 weeks for the whole selection and does not say when it starts counting (as of 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application and supplemental questions",
@@ -101,8 +84,7 @@ window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
     "HR and agency",
     "Up to the midpoint with a reason; above the midpoint needs extra approval"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which grant reports take the most staff time today, and which parts are still built by hand?",
@@ -116,154 +98,128 @@ window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the panel is mostly behavioral and situational questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gov"
-   ],
-   "why": "rules for personal data and denominators; the job handles survivor data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the first duty in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "powerbi"
-   ],
-   "why": "named in the duties and the preferred qualifications."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "data cleansing and quality assurance are a main duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "the job builds and maintains dashboards."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats-basics"
-   ],
-   "why": "the posting names statistical analysis skills."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "named in the posting; the likeliest tool for an exercise."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "the posting lists query development and maintaining data queries, and the county's class specification for this title says it \"Designs and runs database queries\" and names SQL among its tools (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "\"accurate, auditable reporting\" for grants."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-gov"
-   ],
-   "why": "the posting names a panel that may include an exercise; supplemental answers are checked against your history."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "\"tell us about yourself\" is reported at Fairfax panels for other jobs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-gov"
-   ],
-   "why": "grant reporting is named; county money, grants and a sentence for Fairfax."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-grants"
-   ],
-   "why": "grant data, metric development and outcome tracking are named duties: agreements, deliverables, numbers that trace to a source, and logic models."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reply"
-   ],
-   "why": "for a written exercise."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-analyst"
-   ],
-   "why": "Fairfax's steps in short."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks"
-   ],
-   "why": "3 business days to accept, then criminal background and Child Protective Services Registry checks."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "market-woolpert"
-   ],
-   "why": "only its words to know and its trap on coordinate systems: what GIS, map layers and coordinate systems are, for ArcGIS, which the posting names among other tools."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-human"
-   ],
-   "why": "background on county human services: how a Virginia county runs social services and what a caseworker records; the job sits in the Department of Family Services."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-techbasics"
-   ],
-   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
+   ]
   }
- ],
- "missing": [
-  "Victim services reporting: the measures that domestic and sexual violence grants ask for. The site covers VAWA confidentiality and grant reports in general.",
-  "SPSS basics and working in ArcGIS, because the posting names both. The site explains only the words behind ArcGIS, such as map layers and coordinate systems.",
-  "Data governance, a duty in the posting: owners, shared definitions and checks on every source. The site has a short part on it."
  ]
 };

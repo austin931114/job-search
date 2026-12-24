@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/yugabyte-technical-support-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["yugabyte-technical-support-engineer"] = {
- "id": "yugabyte-technical-support-engineer",
- "employer": "Yugabyte",
- "title": "Technical Support Engineer",
- "tracker": 7,
- "score": "4.3",
- "status": "Applied",
- "job": "support",
- "line": "recruiter screen, a behavioral or hiring manager talk, one or two troubleshooting rounds, perhaps a written exercise, then a support leader or executive; about 4 to 5 rounds; Yugabyte says it replies in 7 to 14 business days and decides within 14.",
- "risk": "on-call and weekend work are possible, not settled: the current posting says Monday to Friday, but the 2025 US posting for this title required a global rotation with weekend support.",
  "first": [
   "method",
   "reply",
@@ -29,13 +19,6 @@ window.CARD["yugabyte-technical-support-engineer"] = {
   "Why Yugabyte: support engineers are the incident commanders, run customer calls and write escalations straight to database engineering (as of 2026-12-23), and the company reports its strongest first half yet in 2026 (company claim, as of 2026-09-17)."
  ],
  "steps": {
-  "lead": "Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own numbers (as of 2026-12-23), not from a report. Rounds are inferred from the 2021 support report, the Cockroach Labs peer and the posting. Not re-read: Glassdoor's average for all Yugabyte roles, 26 days from 33 interviews (as of 2026-10-18), and a 2026 peer loop of a screen, the hiring manager, two technical rounds and a director.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -67,8 +50,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "A support leader or executive [inferred]",
     "Fit, judgment"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The posting says Monday to Friday with overnight hand-offs, but the 2025 US posting asked for a global on-call rotation with weekend support. Does this seat join a rotation today, how often, and is it paid?",
@@ -83,29 +65,25 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    "ids": [
     "method",
     "rounds-support"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "notes, handovers to offshore teams, escalations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "support engineers here are incident commanders. The site says the lead does not debug; here the lead also investigates."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "the posting wants a calm, professional voice for a customer under stress."
+   ]
   },
   {
    "tier": "more",
@@ -114,15 +92,13 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "db-slow",
     "db-connect",
     "sql"
-   ],
-   "why": "replication lag, PostgreSQL plans (YSQL reuses PostgreSQL's query layer), connection tickets."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-products"
-   ],
-   "why": "tablets and how they split, Raft leaders and majorities, hybrid logical clocks and read restarts, xCluster and read replicas."
+   ]
   },
   {
    "tier": "more",
@@ -130,8 +106,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "linux-logs",
     "boot",
     "tls"
-   ],
-   "why": "find, grep, large logs, expiring certificates."
+   ]
   },
   {
    "tier": "more",
@@ -139,22 +114,19 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "code-read",
     "stories",
     "why"
-   ],
-   "why": "support after engineering titles"
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it names Yugabyte, with NRR and GRR medians for \"What do you know about our industry?\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "the range includes variable pay for some roles, so ask for the base."
+   ]
   },
   {
    "tier": "less",
@@ -166,8 +138,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "disk",
     "load",
     "process"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
@@ -181,16 +152,14 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "linux-net",
     "firewalls",
     "aws-core"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "recruiter",
     "hire-auth"
-   ],
-   "why": "(the posting has a paragraph on sponsorship)."
+   ]
   },
   {
    "tier": "less",
@@ -201,20 +170,14 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "scripts",
     "limit",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle",
     "oa-code"
-   ],
-   "why": "no reports either way for US support; one light session, more if the recruiter names HackerRank."
+   ]
   }
- ],
- "missing": [
-  "YugabyteDB by name: leaderless and under-replicated tablets, its three isolation levels, and change data capture. The site covers distributed SQL in general.",
-  "Support bundles and severity levels at a database vendor. The site shows how to read a bundle from a Kubernetes install, and covers severity and log reading in general."
  ]
 };

@@ -1075,7 +1075,6 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 1,
-    "workLabel": "Model recommendation",
     "work": "Weighted score = sum of weight × score.\nX: 0.4 × 5 + 0.3 × 2 + 0.2 × 4 + 0.1 × 3 = 2.0 + 0.6 + 0.8 + 0.3 = 3.7\nY: 0.4 × 4 + 0.3 × 4 + 0.2 × 4 + 0.1 × 4 = 4.0\nZ: 0.4 × 3 + 0.3 × 5 + 0.2 × 3 + 0.1 × 2 = 1.2 + 1.5 + 0.6 + 0.2 = 3.5\nThe exhibit shows Z as 3.7. That total is wrong: Z is 3.5. It does not change the ranking here, but always recompute a scorecard you are handed.\n\nRecommendation (three lines): \"Award to Y. It scores highest on the agreed weights (4.0 against X 3.7 and Z 3.5) and its 56 week lead time meets our week 60 need with 4 weeks of float. X is cheaper over 10 years but arrives 12 weeks late; Z is fastest but carries the most risk. Next step: negotiate liquidated damages tied to the 56 week date and a milestone schedule.\"",
     "src": "https://www.acquisition.gov/far/15.305",
     "from": [
@@ -1110,7 +1109,6 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 1,
-    "workLabel": "Model approach",
     "work": "1. Confirm the facts in writing: the defect, the new ship date, and the supplier's confidence in it.\n2. Map the effect: arrival week 46 + transport and setting + commissioning. Is there float before week 52?\n3. Options, each with a cost and a date: expedited freight, partial shipment of the sections that passed testing, second shift at the factory, resequencing commissioning, temporary power for testing.\n4. Decide with the project lead, then tell stakeholders what changed, the effect, and the plan.\n5. Record it for the supplier scorecard and check the contract for delay remedies.",
     "src": "https://ww3.rics.org/uk/en/journals/construction-journal/what-is-owner-furnished-contractor-installed-procurement.html",
     "from": [

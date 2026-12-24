@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/beam-customer-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["beam-customer-success-manager"] = {
- "id": "beam-customer-success-manager",
- "employer": "Beam",
- "title": "Customer Success Manager (US)",
- "tracker": 139,
- "score": "3.5",
- "status": "Applied",
- "job": "implementation",
- "line": "careers page: a talent partner call, an interview about your past work, one or two hands-on exercises (a take-home, perhaps then a role-play or presentation), then the final round with leaders, probably two interviews (inferred from Beam's Account Manager postings and one London report [candidate reports only]); time to offer not published.",
- "risk": "your CV shows no account portfolio or public sector work, so the take-home and the finals will test whether you can lift adoption and show value to a budget holder; prepare a short 30-60-90 adoption plan with one measure per step and a value case with numbers, and say plainly that account management is new.",
  "first": [
   "tam-account",
   "takehome"
@@ -28,13 +18,6 @@ window.CARD["beam-customer-success-manager"] = {
   "Where the evidence is thin: one candidate report, from London, and none from the US. Glassdoor's \"Beam (UK)\" page lists Beam's founder as its CEO in two search summaries of 2026-12-23, so it is this Beam (checked 2026-12-23, review); 0 Mandarin posts; what the take-home asks is not public, and none of Beam's five customer success postings prints its steps. This Beam is not Beamery or Beam AI; the Glassdoor pages for Beam Benefits, Beam Solutions, Beam Impact, NorthBeam and two pages named only Beam are other companies too."
  ],
  "steps": {
-  "lead": "Typical: 4 stages, per the careers page and its US version (as of 2026-12-23); the London CSM candidate called the process rigorous and multi-stage [candidate reports only]. Time from application to offer: not reported for this role; the \"Beam (UK)\" Glassdoor page shows about 14 days on average across 3 interviews (unverified, shown next to a 2025 review) [candidate reports only]. Beam's pages give no durations and no timeline. Other Beam postings say roles stay live until an offer is made and applications are reviewed on a rolling basis.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Talent partner call",
@@ -60,13 +43,6 @@ window.CARD["beam-customer-success-manager"] = {
     "Probably the CEO and the CCO [inferred from]; not confirmed for this role",
     "Motivation, career goals and fit with Beam (careers page)"
    ]
-  ],
-  "notes": [
-   "Changed on 2026-12-23: stage 4 was \"a chat with a leader, or finals\". The careers page still says a chat with leadership, but the London CSM report describes two final-round interviews [candidate reports only], which matches the individual finals with the CEO and the CCO in Beam's commercial postings, so this card now expects two finals. Whether a role-play follows the take-home is unknown.",
-   "Corrected on 2026-12-23 (review): the careers page describes the last stage as a conversation with one of Beam's leaders; the individual finals with the CEO and the CCO are printed only in the four US Founding and Senior Founding Account Manager postings, while the three US Account Executive postings list one final round with both, the older US CSM posting ended with one final with the COO, and the older UK CSM posting with three final culture and values meetings. Two finals stays the best guess, but who sits in them for a CSM is not known. The older posting writes only \"CCO\", so this card no longer spells it out as Chief Customer Officer.",
-   "The CSM posting itself lists no steps, and neither do Beam's other four customer success postings (Senior CSM US, CSM and Senior CSM London, CSM Melbourne); its four US Account Manager postings and its account executive postings do, while its three London account manager postings do not (corrected on 2026-12-23, review). The posting says AI helps the talent team review applications and screening calls, but a person makes every decision not to move a candidate forward; reasonable adjustments go through your Talent Partner (as of 2026-12-22).",
-   "The Glassdoor \"Beam (UK)\" page is this Beam: two search summaries of its reviews page on 2026-12-23 list Beam's founder as its CEO, its software engineer report matches Beam's own engineering steps, and its CSM report matches the commercial template [candidate reports only] (updated on 2026-12-23, review; it said \"probably, not confirmed\").",
-   "An older UK customer success posting for Magic Notes (London, hybrid; expired, undated) listed a 30-minute video call with a member of the team, a timed practical remote test, a presentation with the Customer Success team, and three final culture and values meetings (read in full 2026-12-23)."
   ]
  },
  "ask": [
@@ -81,163 +57,139 @@ window.CARD["beam-customer-success-manager"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "adoption, champions, health scores and renewals are the job; the posting names a portfolio of accounts, early risk and evidence ahead of renewals and expansions, and the London report says the loop tested commercial thinking; it covers an account that may not renew and a mock business review."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "the London CSM report and other US roles have a take-home task."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "the London report says the loop tested implementation logic, and the posting names launches; it covers an onboarding plan, hypercare and users who resist."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting names training among the levers for frontline staff; it plans a session on the learners' own cases for staff who never asked for the tool, with a follow-up visit and usage numbers that prove adoption; making technology relevant to people who never asked for it."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "other US roles have a role-play, and a steering call is a likely one."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "the posting names steering calls with operational leaders, and the London report says the loop tested stakeholder communication."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "the posting names KPIs, adoption, renewals and expansion."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "the posting names conversions, expansions and renewals; it explains net revenue retention and what a buyer asks before signing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "a slipping account and its recovery."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "the posting asks you to learn each team's workflows, usage and barriers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "the posting asks you to read dashboards and check what sits behind the numbers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "the posting asks for mission-driven people, and the form asked how you would help Beam's mission; the careers page names a first interview that digs into your past work, how you approached it and the trade-offs; walk through one project in depth (added 2026-12-23, review); the posting says you need not have done this exact role, and the report lists no account portfolio as a risk; give the pull toward the work and proof you have done some of it."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "the posting names being the voice of the customer to Product and Engineering; the posting wants you to challenge when it is right for the customer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pilot"
-   ],
-   "why": "the posting asks you to run adoption experiments and build evidence ahead of conversions and renewals; use its business case part for the value case."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader"
-   ],
-   "why": "the careers page ends with a conversation with one of Beam's leaders; the London report has two finals, and the US Account Manager postings have finals with the CEO and the CCO."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "the careers page names a talent partner call that asks about your background."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "questions"
-   ],
-   "why": "the careers page asks you to come to the first call with questions, and calls the first interview your chance to learn about the role."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-gov"
-   ],
-   "why": "the posting calls US public sector or human services experience a big plus; it covers where county money comes from, budget years, contracts and grants, the 2026 pressure on human services work, and AI that drafts case notes with a person approving."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-human"
-   ],
-   "why": "the customers themselves: what a caseworker must record and by when, who approves a new tool, and why adoption is the real risk."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gov"
-   ],
-   "why": "the posting calls US public sector or human services experience a big plus; this covers the rules on personal data."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "account manager and implementation rounds."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-ai"
-   ],
-   "why": "the take-home's AI rule is not published; ask for it in writing before you start (added 2026-12-23, review)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-grants"
-   ],
-   "why": "only its evaluation part: a baseline, a measure chosen up front and small tests, for the evidence the posting wants ahead of renewals."
+   ]
   }
- ],
- "missing": []
+ ]
 };

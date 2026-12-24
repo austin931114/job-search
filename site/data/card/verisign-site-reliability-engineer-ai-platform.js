@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/verisign-site-reliability-engineer-ai-platform.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
- "id": "verisign-site-reliability-engineer-ai-platform",
- "employer": "Verisign",
- "title": "Site Reliability Engineer, AI Platform",
- "tracker": 39,
- "score": "3.7",
- "status": "Applied",
- "job": "devops",
- "line": "recruiter or HR screen, hiring manager, one or two technical rounds with engineers, a director, then checks after the offer; 3 to 5 conversations over about 4 weeks to 2 months [candidate reports only].",
- "risk": "Ansible is required and is not on your CV; build a small playbook before the screen.",
  "first": [
   "k8s",
   "boot",
@@ -30,13 +20,6 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
   "Timed coding: no reports either way for SRE; software, intern and campus loops from 2024 to 2026 used easy to medium LeetCode-style problems [candidate reports only]. Do one light session."
  ],
  "steps": {
-  "lead": "Typical: 3 to 5 conversations over about 4 weeks to 2 months for experienced hires (4 weeks for a Herndon software engineer in July 2024, about 1 month for another in November 2024, about 2 months for an older networking-heavy loop); a 2024 university hire took about 3 months (as of 2026-12-23) [candidate reports only]. Verisign publishes no hiring steps (as of 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or HR screen",
@@ -68,8 +51,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "None",
     "References, criminal record, background, credit if required"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The Kubernetes SRE posting describes bare-metal clusters with Kyverno, GitOps and monthly patching. Does the AI platform share them or run its own GPU clusters, and what serves the models?",
@@ -84,8 +66,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
    "ids": [
     "k8s",
     "k8s-bad"
-   ],
-   "why": "(it has a pod Pending on a GPU request)."
+   ]
   },
   {
    "tier": "more",
@@ -96,22 +77,19 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "load",
     "linux-logs",
     "linux-net"
-   ],
-   "why": "the posting requires Linux administration and desires RHEL."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "terraform"
-   ],
-   "why": "it holds the site's Ansible topic. The site tags Ansible Less important overall; for this job it is More important."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dns"
-   ],
-   "why": ", with its section on DNS at a company that runs DNS (zone transfers, DNSSEC, anycast). That section names Verisign and now covers the 2026 root key change: KSK and ZSK, and who maintains the root zone."
+   ]
   },
   {
    "tier": "more",
@@ -120,8 +98,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "monitoring",
     "incident",
     "postmortem"
-   ],
-   "why": "alert response and problem isolation."
+   ]
   },
   {
    "tier": "more",
@@ -131,36 +108,31 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "rounds-devops",
     "project",
     "stories"
-   ],
-   "why": "(the architecture drill, the director)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-sec"
-   ],
-   "why": "Verisign's line for \"What do you know about our industry?\": a registry paid a fee for each \".com\" and \".net\" name registered or renewed, 182.5 million names in Q3 2026, its renewal rate, and \".web\" (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "access-life"
-   ],
-   "why": "onboarding, access reviews and offboarding for platform users, which the posting names."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "patch"
-   ],
-   "why": "monthly patching in change windows, in batches, with health checks and rollback."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s-self"
-   ],
-   "why": "certificate rotation, etcd snapshots and upgrades on clusters you run yourself."
+   ]
   },
   {
    "tier": "more",
@@ -168,8 +140,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "open",
     "docker",
     "scripts"
-   ],
-   "why": "a basic understanding of networking, containers, and scripting in Python or Bash are named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -184,8 +155,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "iam",
     "signin",
     "aicost"
-   ],
-   "why": "(what the platform's users weigh)."
+   ]
   },
   {
    "tier": "less",
@@ -200,27 +170,19 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "questions",
     "hire-pay",
     "aws-core"
-   ],
-   "why": "(lowest; a 2017 systems engineer report asked AWS security questions,)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "gpu"
-   ],
-   "why": "device plugins and GPU quotas per team, for model serving on your own hardware; the posting names no GPUs."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way for SRE; one light session."
+   ]
   }
- ],
- "missing": [
-  "Model storage shared by many teams when you serve LLMs on your own hardware. The closest site text is the case \"The model server never finishes starting\".",
-  "Admission policies such as Kyverno for bare-metal Kubernetes.",
-  "Registry against registrar. The site covers registrars only as where name servers are set, and the registry's fee for each name."
  ]
 };

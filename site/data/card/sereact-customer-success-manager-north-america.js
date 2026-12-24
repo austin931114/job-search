@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/sereact-customer-success-manager-north-america.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["sereact-customer-success-manager-north-america"] = {
- "id": "sereact-customer-success-manager-north-america",
- "employer": "Sereact",
- "title": "Customer Success Manager, North America",
- "tracker": 169,
- "score": "3.3",
- "status": "Applied",
- "job": "implementation",
- "line": "likely a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, then an on-site visit to work on a real problem and meet a founder; about 4 steps over 5 to 8 weeks (Glassdoor average 39 days).",
- "risk": "the job asks for a proven record of growing enterprise accounts through renewals and expansion, which your CV does not show; and the travel share is not stated, while Sereact's Europe-based customer jobs state about 50% and its North America sales jobs say only that travel is as needed or occasional.",
  "first": [
   "tam-account",
   "bizcase",
   "ie"
  ],
+ "market": "market-sereact",
  "short": [
   "Expect Sereact's own plan: this posting prints none, but its Strategic Accounts Manager and Account Executive postings list a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, and an on-site visit to work on a real problem and meet a founder (as of 2026-12-23). Ask the recruiter whether this job follows it, and where the on-site is.",
   "What decides it: owning warehouse robot sites after the sale: go-live and ramp-up, each station's KPIs against service levels (with Deployment and Support), return on investment shown in quarterly and executive business reviews (QBRs and EBRs), renewals, and expansion with Sales (as of 2026-12-22).",
@@ -29,13 +20,6 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
   "Why us: a $110M Series B in April 2026 to scale Cortex 2.0 and enter the US, raised to $116M when Zalando joined in July (as of 2026-07-20), and a US headquarters opened in June 2026 in Charlestown, Boston, to grow from 10 staff toward as many as 60 within a year (as of 2026-06-12). You would help build its North American customer success from the start."
  ],
  "steps": {
-  "lead": "Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's Sereact average is 39 days from 23 interviews, mostly robotics engineers; stages: skills test 34%, one on one 28%, phone 9%, presentation 6% (as of 2026-12-01) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Cultural fit interview",
@@ -61,11 +45,6 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
     "The team and a founder (some postings: a founder or VP)",
     "How you work with the team"
    ]
-  ],
-  "notes": [
-   "The order varies: the Account Executive plan starts with a 30 minute cultural fit call, the Strategic Accounts Manager plan with the take-home, and Strategy and Execution Manager adds a 30 minute founder interview (as of 2026-12-23).",
-   "The December 2026 North America postings, this one included, print no plan.",
-   "Senior hires get a working session on a real site instead: a layout, a range of items and a target, then what to build and what to promise (Director Solutions, as of 2026-11-04)."
   ]
  },
  "ask": [
@@ -80,72 +59,62 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "handover, go-live, ramp-up, health scores, NRR and renewals; a mock business review, and an account that may not renew."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "bizcase"
-   ],
-   "why": "a KPI that dropped."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ie"
-   ],
-   "why": "station throughput and bottlenecks; your IEOR degree is your best \"why me\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "define a KPI the way the customer does."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "a take-home and an on-site working session."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pilot"
-   ],
-   "why": "sites go from pilot to production in about six months."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "a missed pick explained to an operator; the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "objections",
     "discovery"
-   ],
-   "why": "operators who distrust the robots; expansion with Sales."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "an engineer moving into a commercial seat."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader"
-   ],
-   "why": "the founder at the on-site."
+   ]
   },
   {
    "tier": "more",
@@ -153,23 +122,20 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
     "recruiter",
     "stories",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-sereact"
-   ],
-   "why": "what Sereact sells and how customers pay for it, warehouse basics such as goods-to-person ports, WCS and induction, the station numbers, and how a second site is sold."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools",
     "crm-data"
-   ],
-   "why": "experience with a CRM is named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -177,26 +143,19 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
     "ml",
     "method",
     "roleplay"
-   ],
-   "why": "(no reports either way) (silences are reported)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-auth"
-   ],
-   "why": "the form asks for your work authorization status (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle"
-   ],
-   "why": ". Evidence: Sereact's plans for its customer-facing jobs describe a role-relevant take-home and a technical fit interview about skills for the role, with no coding step; coding and design take-homes are reported only for engineering [candidate reports only]."
+   ]
   }
- ],
- "missing": [
-  "The safety part of change management on a warehouse floor. The site covers training shift leads and operators."
- ],
- "market": "market-sereact"
+ ]
 };

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/testlio-data-quality-analyst-measurement-operations.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
- "id": "testlio-data-quality-analyst-measurement-operations",
- "employer": "Testlio",
- "title": "Data Quality Analyst, Measurement Operations",
- "tracker": 166,
- "score": "3.3",
- "status": "Applied",
- "job": "data-analyst",
- "line": "printed in the posting: application, recruiter interview, hiring manager interview, stakeholder interview, reference checks, then offer and background check, which \"typically takes 3-4 weeks\"; no test is listed for this role, though two 2025 reports for other Testlio roles had online tests before the interviews.",
- "risk": "this is an hourly contractor seat in a candidate pool, not a salaried job: weekly pay through PayPal or Payoneer, your own taxes, no benefits, your own MacBook and test device, through 2027-12-31, with pay not posted, so it may not meet your $80,000 salaried floor at all (as of 2026-12-23).",
  "first": [
   "proxy-debug",
   "quality",
@@ -29,13 +19,6 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
   "Why Testlio: its analytics testing service checks event, video and ad tracking with Charles Proxy, Adobe, Segment and Amplitude, and its case study for a \"Big-6\" broadcaster covers 12,000 data calls each run and 150 data issues found in a quarter across 20+ apps on mobile, Roku and Apple TV (as of 2026-12-23, page undated)."
  ],
  "steps": {
-  "lead": "Typical: \"our interview process typically takes 3-4 weeks to complete\"; reports for other roles run from 1 week (developer, 2025) to 2+ months (testing manager, May 2024) (as of 2026-12-23) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -73,8 +56,7 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
     "Not stated",
     "Final checks"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "How are hours set and paid, is there a weekly minimum or cap, and do any of the listed benefits (paid time off, stock options, the learning stipend) apply to contractors?",
@@ -89,68 +71,59 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
    "ids": [
     "quality",
     "reconcile"
-   ],
-   "why": "gaps, duplicates and undercounts; tracking specs and proving each event fires as specified, the core duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "browser",
     "http"
-   ],
-   "why": "the network panel, and reading requests and payloads."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api",
     "api-fault"
-   ],
-   "why": "Postman and reading calls and responses."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tls"
-   ],
-   "why": "a proxy needs a trusted root certificate to read HTTPS; the \"Certificate pinning\" term explains why a pinned app hides its traffic."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "mobile"
-   ],
-   "why": "iPhone and Android testing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-ad"
-   ],
-   "why": "media measurement and counts that disagree; CTV ad prices, unmeasured CTV spend and video viewability, for \"What do you know about our industry?\" at a media client (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply",
     "method"
-   ],
-   "why": "reproducible bug reports, and the root cause, not the symptom."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "scripts",
     "ai-tools"
-   ],
-   "why": "raw logs and session data, and AI in testing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-agency"
-   ],
-   "why": "hourly contractor terms; its \"1099 contract\" term covers self-employment tax and insurance."
+   ]
   },
   {
    "tier": "more",
@@ -158,37 +131,32 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
     "oa-start",
     "oa-code-other",
     "oa-self"
-   ],
-   "why": "two 2025 reports for other Testlio roles had tests before the interviews, including likely TestGorilla logic, reading and personality tests."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "proxy-debug"
-   ],
-   "why": "Charles Proxy setup on iPhone and Android, which the posting requires."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-ctv"
-   ],
-   "why": "connected TV is named in the posting: getting a test build onto Roku, Fire TV, Apple TV and Chromecast, and checking the ad calls in order."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sql",
     "code-data"
-   ],
-   "why": "finding duplicates in session data at scale."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "patterns"
-   ],
-   "why": "events that fire only sometimes."
+   ]
   },
   {
    "tier": "less",
@@ -196,36 +164,27 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
     "dash",
     "metrics",
     "stats-basics"
-   ],
-   "why": "what a dashboard drop means."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay"
-   ],
-   "why": "an hourly rate is asked."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "tests",
     "oa-speed"
-   ],
-   "why": "no reports either way for this role; the 2025 logic and reading tests were likely TestGorilla's."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "stories",
     "why"
-   ],
-   "why": "."
+   ]
   }
- ],
- "missing": [
-  "The full order of events in a video session around the ads: session start, content start, progress, pause, buffering and complete. The site covers the order of ad events, and checks only that a start comes before its complete.",
-  "Media analytics platforms: Adobe's media analytics and Nielsen. An outside reference: Adobe's \"Test 1: standard playback\" validation page.",
-  "Contractor pay through payment platforms such as PayPal and Payoneer. The site covers W2, 1099 and self-employment tax."
  ]
 };

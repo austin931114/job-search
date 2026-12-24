@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/chooch-forward-deployed-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["chooch-forward-deployed-engineer"] = {
- "id": "chooch-forward-deployed-engineer",
- "employer": "Chooch",
- "title": "Forward Deployed Engineer - Inventory Control Tower",
- "tracker": 146,
- "score": "3.5",
- "status": "Applied",
- "job": "fde",
- "line": "not published, and no report exists for this job or the current team; expect (inferred) an intro call, a technical deep dive on Django, PostgreSQL and Helm, a practical exercise in an existing codebase, a customer scenario and a leadership talk; time to offer not reported (about two weeks for a 2022 interview for another job [candidate reports only, 1]).",
- "risk": "Django, DRF, Celery and TypeScript are must-haves that your CV lacks, so build a small Django, DRF and Celery practice app before the technical round, and settle how often you would travel on the first call.",
  "first": [
   "db-slow",
   "db-change",
@@ -28,13 +18,6 @@ window.CARD["chooch-forward-deployed-engineer"] = {
   "For \"why us\": Chooch's home page now leads with camera-based inventory tracking for hospital supply rooms (as of 2026-12-23), and Henry Schein began offering it to health systems in October 2026. Corrected on 2026-12-23 (review): this line said Chooch sells one product; its Solutions menu still lists vision AI for safety and security, manufacturing and remote patient monitoring."
  ],
  "steps": {
-  "lead": "Typical: not published. The steps below are inferred, three to five rounds; time to offer not reported (as of 2026-12-23). The one candidate report, for an ML Ops job in Istanbul, describes an April 2022 interview: a friendly process that felt like a conversation, about two weeks long, ending in an offer the candidate declined [candidate reports only, 1; 2022 interview, a different job, may not apply]. Corrected on 2026-12-23: this card called it a 2022 review; a second search shows the review itself dated 2024-03-22, likely its posting date, for the April 2022 interview.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Intro call",
@@ -66,13 +49,6 @@ window.CARD["chooch-forward-deployed-engineer"] = {
     "The CEO or another leader [inferred from JD]",
     "Judgment and fit with a small company"
    ]
-  ],
-  "notes": [
-   "Whether there is a live coding test, a take-home or a paid trial is not reported. The evaluation report notes that the posting mentions no coding test, and none of Chooch's 11 Workable postings mentions interview steps, a coding test, a paid trial or background checks; this one is the only posting that mentions hiring at all, in its travel line (read 2026-12-23).",
-   "Chooch had 11 open jobs on Workable on 2026-12-23 :",
-   "this job; a Backend Software Engineer (Integrations), a DevOps / Cloud Engineer and a Frontend Engineer (Product UI), all remote US and posted 2026-12-17;",
-   "three on-site Field Deployment Technicians (San Francisco, Los Angeles, and Cary, NC) and a Healthcare Field Implementation Specialist (San Francisco);",
-   "a Healthcare Implementation Project Coordinator (remote, 2026-11-25), a Machine Learning Engineer (Pleasanton, hybrid, 2026-10-20) and a Technical Operations Engineer (San Mateo, hybrid, 2026-12-17)."
   ]
  },
  "ask": [
@@ -87,208 +63,175 @@ window.CARD["chooch-forward-deployed-engineer"] = {
    "tier": "more",
    "ids": [
     "db-slow"
-   ],
-   "why": "query plans and indexing are must-haves."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-change"
-   ],
-   "why": "data migrations on a live database."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "taking over an existing codebase safely."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "release"
-   ],
-   "why": "staged rollouts with customer sign-off."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "the 90-day goal is to lead a customer rollout or integration, with customer sign-off and current onboarding notes; go or no-go criteria, cutover, rollback and hypercare."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "langs"
-   ],
-   "why": "JavaScript, TypeScript and React basics, a must-have; your CV has React but no TypeScript project."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "django"
-   ],
-   "why": "the backend: Django, DRF, the ORM and migrations, Celery schedules, and the drf-spectacular contract with generated TypeScript types; Django is a must-have."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "frontend"
-   ],
-   "why": "strong React and TypeScript are required, and features go from the API to the React screen."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "how to answer about Django and Celery, which you have not used; Django is a must-have."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipeline"
-   ],
-   "why": "CI/CD is a must-have: GitHub Actions and preview builds."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s"
-   ],
-   "why": "basic Kubernetes is a must-have, and releases go out with Helm; one of your strengths."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "production incidents, and on-call from day 60."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "PAR and ERP integrations that must agree."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "requirements from hospital supply-chain and IT teams."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "postmortem"
-   ],
-   "why": "the incident notes the posting asks for."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "daily rollups on Celery schedules that can run twice without harm."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "customer-requested features, and feedback turned into shipped changes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-access"
-   ],
-   "why": "tenants, HIPAA and SOC 2."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-supply"
-   ],
-   "why": "reorder points, the nearest idea to PAR levels and replenishment."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "azure"
-   ],
-   "why": "Azure Container Registry, AKS, and a dedicated Microsoft cloud."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "HIPAA awareness, a nice-to-have; the product processes no patient data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "the posting names AI coding tools used with strong testing and review."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-fde"
-   ],
-   "why": "how FDE loops run elsewhere, since Chooch publishes none."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "the intro call may be with the hiring manager [inferred from JD]; walk through one Kubernetes and Helm project in depth; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "takehome"
-   ],
-   "why": "whether the practical exercise is live, a take-home or a trial is not reported; the posting names none."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reconcile"
-   ],
-   "why": "ERP counts against Chooch's counts."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "leader"
-   ],
-   "why": "a talk with the CEO of a small company."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "demand"
-   ],
-   "why": "the product flags replenishment needs, and this topic covers forecasts by item and location, the kind that replenishment and safety stock rest on; the posting names replenishment only as a nice-to-have, and forecasting not at all."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "the site files Chooch under vertical software, where the edge is deep knowledge of one industry's rules and AI features must be accurate and easy to audit; no reports either way, and the posting names no SaaS measures."
+   ]
   }
- ],
- "missing": [
-  "Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these. The site covers reorder points, forecasts for replenishment and patient data rules, but no hospital supply room.",
-  "Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this."
  ]
 };

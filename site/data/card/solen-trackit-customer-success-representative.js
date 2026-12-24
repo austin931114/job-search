@@ -1,23 +1,14 @@
 // Written by tools/card-digest.js from career-data/interview-prep/solen-trackit-customer-success-representative.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["solen-trackit-customer-success-representative"] = {
- "id": "solen-trackit-customer-success-representative",
- "employer": "Solen Software Group (Trackit)",
- "title": "Customer Success Representative",
- "tracker": 134,
- "score": "3.5",
- "status": "Applied",
- "job": "implementation",
- "line": "application review (CV, questionnaire, possible skills assessment), recruiter conversation, functional interview, case study, career-history deep dive, then the offer; 4 conversations, with no published timeline.",
- "risk": "pay is not posted; \"may be under $80,000\" is the evaluation report's own guess, not a sourced figure, and two other Solen postings, a software developer and a renewals specialist, list $65,000 to $85,000; the job is also less technical than your background, so interviewers may doubt you will stay.",
  "first": [
   "reply",
   "explain"
  ],
+ "market": "market-solen",
  "short": [
   "What decides it: whether you own an agency's problem from the first call to the closed loop. The posting's first duties are taking requests by phone, email and ticket, resolving them or escalating \"with clear, well-documented tickets\", and keeping the customer informed until the fix; then implementation meetings by video, training staff from system administrators to front-line supervisors, testing releases, and writing how-to guides and short videos (as of 2026-12-22).",
   "The process is Solen's own: six published steps: application review (CV, questionnaire, skills assessments), a recruiter conversation, a functional interview, a case study, a deep dive on your career history, and the offer, where Solen says it moves quickly (as of 2026-12-23). No report shows how Trackit runs it for this job. A possible test: a 2026 Solen sales candidate got a personality assessment and 5 essay questions after two calls (as of 2026-06-26;; not re-read: blocked) [candidate reports only].",
@@ -29,13 +20,6 @@ window.CARD["solen-trackit-customer-success-representative"] = {
   "Confirm early: the pay range. None is posted or found for Trackit; the evaluation report's \"may be under $80,000\" is its own guess, not a sourced figure; two other Solen postings, a software developer and a renewals specialist, list $65,000 to $85,000 (as of 2026-12-23). Ask how often you travel: the posting says \"Travel occasionally\" to customer sites and conferences. It is fully remote in the United States or Canada (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 4 conversations after the application review. Solen publishes no timeline, and no report gives the time to offer (as of 2026-12-23). Whether the six steps apply to portfolio companies such as Trackit, or only to Solen's own staff, is not stated.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application review",
@@ -73,8 +57,7 @@ window.CARD["solen-trackit-customer-success-representative"] = {
     "Recruiter",
     "Terms"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "For the recruiter: \"What is the pay range for this role?\"",
@@ -88,83 +71,72 @@ window.CARD["solen-trackit-customer-success-representative"] = {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "owning requests and writing escalation tickets are the first duties, and a written case study is likely; the writing page also covers help articles."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay",
     "angry"
-   ],
-   "why": "phone and video support for agencies; customer feedback to product"
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "training non-technical users; training agency staff, a named duty: planning a session and recording a short how-to video."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "module rollouts and training."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "a ready sentence for Solen and other vertical software, and net and gross revenue retention, the numbers a customer success team protects at renewal (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method",
     "patterns"
-   ],
-   "why": "diagnosing a report before you escalate."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "Solen's case study step."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-leaving",
     "stories"
-   ],
-   "why": "the career-history deep dive."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why",
     "hire-pay"
-   ],
-   "why": "a less technical job with no posted pay."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter",
     "questions"
-   ],
-   "why": "two Solen candidates never heard back"
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-solen"
-   ],
-   "why": "what Trackit sells to transit agencies, the safety plan and drug and alcohol testing rules behind its records, and its rivals."
+   ]
   },
   {
    "tier": "less",
@@ -175,13 +147,7 @@ window.CARD["solen-trackit-customer-success-representative"] = {
     "vague",
     "rounds-similar",
     "oa-self"
-   ],
-   "why": "(a 2026 Solen sales candidate got a personality assessment; no reports either way for this job)."
+   ]
   }
- ],
- "missing": [
-  "Transit agency records other than the safety plan, safety reporting and drug and alcohol testing: attendance and discipline, accidents and claims, vehicle inspections. The customers live by these records.",
-  "A career-history deep dive: going job by job through goal, result, low point and reason for leaving. It is one of Solen's six steps."
- ],
- "market": "market-solen"
+ ]
 };

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/comcast-freewheel-data-engineer-2.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["comcast-freewheel-data-engineer-2"] = {
- "id": "comcast-freewheel-data-engineer-2",
- "employer": "Comcast (FreeWheel)",
- "title": "Data Engineer 2, Reston, VA",
- "tracker": 5,
- "score": "4.0",
- "status": "Applied",
- "job": "data-eng",
- "line": "from FreeWheel reports (2017 and 2018) and Comcast data engineer reports [candidate reports only]: an online test (HackerRank in the FreeWheel reports) or possibly a take-home, a recruiter or HR call (the order varies), a hiring manager talk with a project walkthrough, then SQL, Python and Spark rounds, sometimes system design; about 2 to 4 weeks.",
- "risk": "the first screen is likely a timed test with SQL and one or two algorithm problems, the kind of test you find hardest: ask the recruiter which test comes, then practice SQL window functions first and a short set of easy to medium problems in Python.",
  "first": [
   "sql",
   "code-puzzle",
@@ -28,13 +18,6 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
   "Open questions to settle early: office days in Reston (not stated), what \"nights and weekends as necessary\" means, and how the move with NBCUniversal changes the team. Comcast's release does not say where FreeWheel goes, but AdExchanger reported on 2026-10-27, citing internal Comcast communications and a FreeWheel blog post, that FreeWheel will go with NBCUniversal when the new company lists in 2027. Corrected on 2026-12-23 (industry review): the card called FreeWheel's new home an open question."
  ],
  "steps": {
-  "lead": "Typical: two to four or more rounds after the first test, sometimes with system design; about 2 to 3 weeks in a 2024-03-05 reply to a Blind thread on Comcast data engineer interviews, 4 weeks for a Philadelphia Lead Data Engineer (January 2024), and four rounds over about three weeks in another Comcast data engineer report, which one 2026-12-23 summary credits to an aggregator site rather than Glassdoor (as of 2026-12-23) [candidate reports only; 2024 sources, older or undated]. No report covers FreeWheel data engineers after 2018, so the steps come from FreeWheel engineering and Comcast data engineering reports.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Online test, or possibly a take-home",
@@ -66,13 +49,6 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
     "Not reported",
     "Data warehousing"
    ]
-  ],
-  "notes": [
-   "Changed on 2026-12-23: row 1 said the 2017 test had one easy, one hard and one SQL task. Two search summaries of the same review now disagree (medium in one, tough in the other), so it now reads one medium or hard. Row 1 also adds the take-home: Interview Query's 2025 guide, seen only through search summaries, describes one instead of an online test. That is a prep site that was not read, so it is weak; ask the recruiter.",
-   "Corrected on 2026-12-23 (review): row 1 said Comcast data engineer reviews rate HackerRank easy to medium (30 to 60 minutes) in one and medium to hard in another. Four new search summaries found neither rating. The 30 to 60 minute item is a written first round in a Chennai review whose role is not shown, and the HackerRank-first Comcast loop is the Philadelphia Lead Data Engineer page (January 2024, 4 weeks), although one summary gives the same steps (HackerRank, a behavioral hiring manager talk, then live coding, a project walkthrough and a case study) for a 2020 data scientist. Rows 3 and 4's Philadelphia details come from that page. One summary also says the 2025 guide's take-home is a presentation on a technical topic, followed by one-on-one meetings with leads and managers, and a fourth says the guide lists only topics. Ask the recruiter.",
-   "HireVue: third-party guides say Comcast's first interview is often a HireVue recorded video. That is about Comcast in general, not FreeWheel, and earlier local research found nothing on HireVue at Comcast, so it is weak.",
-   "Comcast's careers FAQ (read in full): no process for experienced hires. Assessments appear only as a stage where accommodations apply; the accommodations listed include extended time, breaks between questions, interpreters, scribes or readers, text-based interviews and special equipment. The only advice is to read the job description. Comcast does not hire through messaging apps and never asks candidates for payment (as of 2026-12-23).",
-   "The job record shows the posting open: posted 2026-12-14, end date 2027-01-15 (as of 2026-12-23)."
   ]
  },
  "ask": [
@@ -88,195 +64,163 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "SQL is in every reported round and in the test."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "one or two algorithm problems in the test, the main risk."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "older reports name a HackerRank test, and Comcast's FAQ confirms assessments; ask which test comes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-code"
-   ],
-   "why": "HackerRank is the platform in the 2017 and 2018 FreeWheel reports and in a 2024 Comcast Lead Data Engineer report."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "Python and PySpark data problems."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "the posting names code reviews, and a 2022 FreeWheel software engineer screen had debugging questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stream"
-   ],
-   "why": "streaming is the first duty and your biggest gap."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "real-time and batch log delivery, reruns and late rows; the ETL optimization question."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-blocks"
-   ],
-   "why": "Kafka and Kinesis are named; duplicates and exactly-once delivery."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-slow"
-   ],
-   "why": "stored procedures and query tuning are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "data quality through ingestion, processing and loading is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse"
-   ],
-   "why": "Redshift, Databricks and data warehouses are named, and Comcast data engineer reviews ask about warehousing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "model"
-   ],
-   "why": "data modeling techniques are required, and a Comcast report names slowly changing dimension types."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-how"
-   ],
-   "why": "system design appears in some reports."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "a project walkthrough, end to end, is reported in the technical and hiring manager rounds."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "the hiring manager round is reported, with one project in depth; \"Why data engineering?\""
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-ad"
-   ],
-   "why": "the platform's data is ad events from a demand-side platform, and ad tech is new to you; the posting names the programmatic ecosystem and compliance with industry regulations; this topic covers who keeps which fee, the privacy strings each ad request carries, and the 2026 Google remedy, with a one-sentence answer for FreeWheel."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "monitoring"
-   ],
-   "why": "monitoring and troubleshooting pipelines is a duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Databricks, Teradata, Redshift and minIO are named and not on your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "langs"
-   ],
-   "why": "Java and Scala are named, and \"Java or Scala?\" is a likely question; Python is accepted."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s"
-   ],
-   "why": "named in the second duty list."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "limit"
-   ],
-   "why": "streaming questions past your experience."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "takehome"
-   ],
-   "why": "only an unread 2025 prep guide describes a take-home; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-video"
-   ],
-   "why": "third-party guides say Comcast's first interview is often a HireVue video (all Comcast roles); no FreeWheel report has one."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "objstore"
-   ],
-   "why": "minIO, the on-premises object store in the posting's second duty list, and pointing S3 tools at it. Low priority."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-ctv"
-   ],
-   "why": "what TV ads look like in the data: quartile events, ad pods and server-side insertion, behind the ad events this team processes."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-techbasics"
-   ],
-   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
+   ]
   }
- ],
- "missing": [
-  "Data lineage: tracing a wrong number back through every job that touched it, and finding what a change breaks downstream. Named in the posting; the site gives lineage a few lines.",
-  "Reading a Spark job in Scala, the language of the team's log application. Low priority, since the posting accepts Python.",
-  "Teradata, the on-premises warehouse in the posting's second duty list."
  ]
 };

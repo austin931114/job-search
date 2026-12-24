@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/pointclickcare-database-analyst-data-operations.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["pointclickcare-database-analyst-data-operations"] = {
- "id": "pointclickcare-database-analyst-data-operations",
- "employer": "PointClickCare",
- "title": "Database Analyst, Data Operations (SQL Server)",
- "tracker": 157,
- "score": "4.0",
- "status": "Applied",
- "job": "data-analyst",
- "line": "not published; Database Analyst reports describe an HR phone screen, a SQL test and a hiring manager round on past work, and recent reports for other roles describe 3 to 4 rounds ending with a director or manager talk; Glassdoor estimates about 20 days on average [candidate reports only].",
- "risk": "two required screening questions ask your years writing SQL in Microsoft SQL Server (less than 3, or 3+) and whether you have changed live production data with SQL scripts; your CV names SQL Server at one employer, and the core of the job (transaction-safe production data fixes) is not described in your CV, so a SQL test will decide it (as of 2026-12-23).",
  "first": [
   "sql",
   "db-change",
@@ -29,13 +19,6 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
   "Why PointClickCare: the team calls itself \"a small, experienced team: many of us have spent more than a decade here\" and keeps Senior Care and Senior Living customers' data \"accurate and moving\"; the company says more than 30,000 provider organizations trust it and launched AI products in 2026 such as Advisor Suite (2026-06-02). Pay is posted at $84,300 to $105,400, \"Remote - US\", with a shared on-call rotation (as of 2026-12-22)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 4 rounds; Glassdoor estimates about 20 days on average from few reviews, a 2025 co-op process took about 3 weeks, and one 2024 candidate reached a sixth round (as of 2026-12-23) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -67,8 +50,7 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
     "A director",
     "Fit"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "What share of the work is implementation imports and what share is escalated fixes, and how is it assigned?",
@@ -84,52 +66,45 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "hand-written SQL from a schema, with joins, functions and keys."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-locks"
-   ],
-   "why": "transactions, rollback and blocking during big changes; the database guide covers SQL Server isolation levels."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-change"
-   ],
-   "why": "SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches, and large changes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality",
     "reconcile"
-   ],
-   "why": "validating before and after."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "imports for implementations, half-finished loads, reruns that are safe to repeat."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "model"
-   ],
-   "why": "tracing screens to tables in a large schema."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read",
     "ai-tools"
-   ],
-   "why": "scripts from teammates, Git or AI tools."
+   ]
   },
   {
    "tier": "more",
@@ -137,81 +112,70 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
     "explain",
     "angry",
     "reply"
-   ],
-   "why": "the consultant role, notes, due dates and updates."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "patient data in tickets and logs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "the EHR, clinical and billing data rules behind what the posting prefers; skilled nursing is in Health plans, networks and the numbers behind them."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-plans"
-   ],
-   "why": "skilled nursing and senior living data, which the posting prefers: residents, census, MDS 3.0 and PDPM."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "a SQL test is in every database report found."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "taking part in the shared on-call rotation is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "git",
     "scripts"
-   ],
-   "why": "Git, and scripting in Bash or PowerShell, are preferred in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-start",
     "oa-code"
-   ],
-   "why": "in case the SQL test arrives as a timed online test; no reports either way on its platform."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "postmortem"
-   ],
-   "why": "the review after a bad on-call night; not named in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "db-slow",
     "db-server"
-   ],
-   "why": "a slow fix script, and the server under it."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "tam-account"
-   ],
-   "why": "imports for new customers."
+   ]
   },
   {
    "tier": "less",
@@ -219,16 +183,13 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
     "rounds-data",
     "stories",
     "why"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "powerbi"
-   ],
-   "why": "only its paragraph on older Microsoft tools, which says what SSIS and SSRS are; old tests named them."
+   ]
   }
- ],
- "missing": []
+ ]
 };

@@ -26,24 +26,13 @@ window.INTERVIEW = window.INTERVIEW || {};
   window.INTERVIEW.dataeng = {
     id: "dataeng", roles: ["data-ai", "bi-ae"], topic: "pipelines", name: "Data engineering",
     title: "Data engineer interviews: models, pipelines and tools",
-    lead: "The follow-up chains of data engineer and analytics engineer interviews, in plain English: product data models and the SQL on them, pipelines that can run twice, Snowflake, dbt, Spark and Kafka questions, data system design rounds, and data take-homes. Each topic has the opening question, an answer to say out loud, and the questions that come next, with short answers.",
     checked: "2026-12-23", answerFirst: true,
     sourceGroups: [EMP, CAND, SUM, VEND, SF, DBT, SPK, KAF, AF, DOC, METH],
     labels: {
-      quickSub: "The things to know before a data engineering round. Read them first, and again right before the call.",
-      answerSub: "Seven steps for a modeling question, a pipeline design and a data system design round.",
-      topicsSub: "Each topic starts with the opening question and an answer to say out loud. Then how it works, the wrong moves, the terms, and the follow-up chain: the questions an interviewer asks next, in the order they go deeper.",
-      ask: "The opening question",
       more: "How it works",
       breaks: "Wrong moves",
       checks: "Terms to know",
-      next: "The follow-up chain",
-      nextHead: ["They go deeper", "Say"],
-      deep: "Go deeper",
-      practiceSub: "{n} quick drills, easy to hard. Say your answer out loud before you open it.",
-      sourcesSub: "{n} sources, in groups. An employer's page or a candidate's own report is the strongest evidence that a topic is asked. Prep sites show which questions they say candidates reported, without the original posts. Vendor documentation is the evidence for every fact about a tool.",
-      sourcesTip: "Tap one to open the page.",
-      footer: "Unofficial study notes, written on 2026-12-23. Every question, company and number in the examples is made up for practice. \"Our count\" means the 74 rows of the data engineering question bank, or the 8 saved data engineer postings, read on that day. \"Tested\" means the SQL was run in SQLite 3.54 and the Python with Python 3.14 on small made-up data. Snowflake, dbt, Spark and Airflow code was checked against the vendor's documentation and not run. Not affiliated with any employer or vendor named here."
+      deep: "Go deeper"
     },
     sources: {
       // Employers' own pages

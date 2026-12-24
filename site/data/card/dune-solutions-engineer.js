@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/dune-solutions-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["dune-solutions-engineer"] = {
- "id": "dune-solutions-engineer",
- "employer": "Dune",
- "title": "Solutions Engineer",
- "tracker": 59,
- "score": "4.2",
- "status": "Applied",
- "job": "solutions",
- "line": "two engineering reports show a screening call or none, the engineering lead or manager, technical rounds (pair programming, system design), then a last call with the founders or the CEO or CTO, about three weeks in 2024 [candidate reports only]; for this job, expect the Solutions Engineering Lead and a practical exercise before that last call (inferred).",
- "risk": "no report exists for a Dune go-to-market role, and onchain data, a must-have in the posting, is the gap in your CV, so a hands-on DuneSQL or datashare exercise could expose it unless you practice from Dune's docs first.",
  "first": [
   "sql",
   "ind-crypto",
@@ -28,13 +18,6 @@ window.CARD["dune-solutions-engineer"] = {
   "\"Why us\" fact: after Dune let about a quarter of its staff go in May 2026, CEO Fredrik Haga said it is refocusing on core data products and a high-touch service for institutions; he named its AI investments as one reason for the cuts and called AI a core part of Dune's data products, with Dune MCP letting teams and agents build dashboards without writing SQL (as of 2026-05-14). The posting asks the SE to build AI tools that the whole GTM team uses. Corrected on 2026-12-23 (review): this line said AI tools such as Dune MCP are at the center of the refocus; the article names core data products and service for institutions as the refocus, and ties AI to the cuts."
  ],
  "steps": {
-  "lead": "Typical: not reported for this role. Of the two Dune reports with steps, the 2024 software engineer's took about three weeks and the French-language one gives no length ([candidate reports only]). A prep site claims 4 to 6 weeks, with a recruiter screen, the hiring manager, an assessment, a panel of 3 to 4 and a founder round, but it shows no sources and its page is gone, so treat that as unverified ( [prep-site retelling]). An early 2026 report, role not shown, says only: applied online, negative experience, no offer ( [candidate reports only]). Checked on 2026-12-23 (review): search summaries date it January 2026 in one case and March 2026 in another, so the month is not settled. Dune's Ashby board and careers page describe no process, and Dune publishes no hiring or interview prep page (as of 2026-12-23). The application had a required question on blockchain data (applied 2026-12-22).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Screening call",
@@ -78,11 +61,6 @@ window.CARD["dune-solutions-engineer"] = {
     "A founder, the CEO or the CTO",
     "Why onchain finance; ambition"
    ]
-  ],
-  "notes": [
-   "The 2024 engineering report also mentions a question on CRUD APIs ( [candidate reports only]).",
-   "Likely steps for this role [inferred from JD]: (1) possibly a short screening call, as in the French-language report; (2) a call with the Solutions Engineering Lead; (3) a practical exercise that matches the job; (4) talks with Account Executives, Customer Success, Engineering or Product, the groups the role works with; (5) a final with a founder, the CEO or the CTO, as in both reports with steps.",
-   "Two copies of an October 2025 Dune \"Blockchain Data Solutions Engineer\" posting describe no interview process. A search summary claimed one Dune listing mentions an \"AI interview\" in the application, but neither copy nor your posting does, so treat that as unverified."
   ]
  },
  "ask": [
@@ -98,163 +76,139 @@ window.CARD["dune-solutions-engineer"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "joins, groupings and window functions you can trust; DuneSQL is Trino SQL."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-crypto"
-   ],
-   "why": "working knowledge of blockchain data is a must-have: transactions, event logs and token transfers as table rows, and a DuneSQL query that stays fast."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse"
-   ],
-   "why": "why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters; how a customer receives Dune's tables by share in Snowflake, BigQuery or Databricks, or as files, and what to check when a share is stale or missing rows."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "the API is one of the three delivery channels."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "working Python is a must-have; for a hands-on exercise."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "getting customers from contract to production is half the job."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "missing-data complaints and freshness checks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api-fault"
-   ],
-   "why": "delivery issues to investigate with Engineering."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "queries, dashboards and demos that prove a use case; the first call with an institution."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "Dune's customers include banks, asset managers, trading firms and regulators; the posting names stablecoin payments, tokenized assets, trading and compliance as use cases and prefers experience with financial institutions. This has a Dune row and covers the GENIUS Act on payment stablecoins, which takes effect on January 18, 2027."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "clear writing is a must-have, coverage statements and long-form guides are duties, and its longer text now covers help articles, runbooks and READMEs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pilot"
-   ],
-   "why": "trials and POCs with senior SEs and Account Executives."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "fluent AI tool use is a must-have, and the GTM team is AI first; the posting asks you to build AI tools the GTM team uses, and Dune Agent writes DuneSQL that you will check."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gcp"
-   ],
-   "why": "BigQuery is a datashare target the posting names; this covers Google Cloud access (projects, IAM, service accounts)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "the honest answer for Snowflake, Databricks and dbt, named in the posting and not in your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dbt"
-   ],
-   "why": "a nice-to-have, and Dune has a dbt connector."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader"
-   ],
-   "why": "the founder call; both Dune reports with steps end with a founder, the CEO or the CTO."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reconcile"
-   ],
-   "why": "when a customer's figure differs from Dune's."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it does not name Dune, but it explains credit and usage prices, which Dune brought to its self-serve plans in Feb 2026, and what a buyer's security and legal teams ask before signing; the posting names neither, and there are no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "recruiter"
-   ],
-   "why": "for the screening call that opens one of the two reports with steps, and for the intro call."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay"
-   ],
-   "why": "pay is not posted, so ask for the range first."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way for this role; the posting names SQL, Python and APIs, and the two Dune reports with steps, both apparently for engineers, describe pair programming, system design and technical rounds."
+   ]
   }
- ],
- "missing": []
+ ]
 };

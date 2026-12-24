@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/canvas-medical-technical-support-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["canvas-medical-technical-support-specialist"] = {
- "id": "canvas-medical-technical-support-specialist",
- "employer": "Canvas Medical",
- "title": "Technical Support Specialist",
- "tracker": 101,
- "score": "4.2",
- "status": "Applied",
- "job": "support",
- "line": "not published; likely a recruiter screen, a hiring manager talk, a troubleshooting exercise (perhaps live and paired with an engineer), then team or leader talks [inferred from JD]; time to offer not reported.",
- "risk": "healthcare: the posting asks for clinical workflows, EMR systems, FHIR, HL7 or CCDA, and billing, and your CV shows none of them, so study them before the hiring manager talk and say plainly what is new to you.",
  "first": [
   "method",
   "health",
@@ -27,13 +17,6 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   "For \"why us\": Canvas Studio, in beta since 2026-05-21, lets clinicians and staff build EMR workflows that run as plugins, powered by Claude Code and the Canvas SDK. Your Python and AI coding agent work fits the plugin tickets that will bring. Canvas was also named 2026 Best in KLAS for Ambulatory Specialty EHR (as of 2026-02-04)."
  ],
  "steps": {
-  "lead": "Typical: about 3 to 5 talks after the application; time from application to offer not reported (as of 2026-12-23) [inferred from JD]. No candidate report covers any Canvas Medical role, so no step below is confirmed. Canvas's only posting that says how it hires, for a Founding Security Engineer (published 2026-12-08), names one step, its main technical interview: a paired threat-modeling session with an engineer, worked as on the job.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or talent screen",
@@ -65,11 +48,6 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
     "A senior leader",
     "Motivation and fit, as is common at a small company"
    ]
-  ],
-  "notes": [
-   "The posting mentions no coding test, and the Ashby form asked only for name, email and resume (as of 2026-12-22).",
-   "Canvas's older job board on Lever now returns a not-found page, but that page still carries Canvas's notice that it may use AI tools to support parts of the hiring process and that people make the final hiring decisions (read 2026-12-23). The board's 6 postings, created 2025-06-04 to 2025-09-09, describe no interview steps (read in full 2026-12-23).",
-   "The same title was open earlier: a listing on Upfront's job board, read 2026-12-23, shows Technical Support Specialist at Canvas Medical, remote, at $80K to $100K a year plus equity, posted 6+ months ago and no longer accepting applications. So the 2026-12-22 posting is a new opening or a repost. The 2026-04-03 date for it came from a search summary and was not on the page; no candidate from an earlier round has posted."
   ]
  },
  "ask": [
@@ -84,159 +62,133 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "the posting wants logs, data and code checked before any guess."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "FHIR resources, calls and errors, HL7 v2, and what to do when patient data turns up in a ticket or a log; the posting asks for familiarity with FHIR, HL7 or CCDA."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "the posting asks for familiarity with medical billing and names insurance eligibility and C-CDA: the claim path from the eligibility check (270 and 271) and prior authorization (278) to the 837 and 835, a worked case on denied claims, C-CDA in one line, and the CMS FHIR API deadline of January 1, 2027."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-exchange"
-   ],
-   "why": "the posting asks for familiarity with FHIR, HL7 or CCDA and with medical billing; it covers what a C-CDA holds, where a record exchange fails, and a claim the clearinghouse rejects before the payer sees it."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "http"
-   ],
-   "why": "read a 401, a 403 or a 422 and its JSON body."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api-fault"
-   ],
-   "why": "compare a FHIR call that works with one that fails."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "read-only queries that confirm the data state."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "scripts"
-   ],
-   "why": "the posting names log analysis with Elastic; this topic teaches finding and counting errors in a log, with shell rather than ES|QL. Added on 2026-12-23 (review)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "stack traces, and Django or React code read with a co-pilot."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "django"
-   ],
-   "why": "the posting asks support to read Django code with AI co-pilots; it follows a request from the URL to the view and its ORM query, and finds a slow query or a failing view."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "co-pilot assisted stack tracing, listed under technical expertise in the posting, and asking for the rules first."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "escalations and knowledge base articles; ranking 10 to 20 open issues by urgency, and updates on urgent clinical tickets."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "how to answer \"have you used Sentry or Elastic?\" honestly; the posting asks for familiarity with both."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "clinicians need answers without jargon."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "developer questions on the FHIR API and the SDK, and GraphQL errors that come back inside a 200 answer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "signin"
-   ],
-   "why": "SSO setup, account unlocks and permission changes, all duties in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "a clinician who cannot work; the posting asks for empathy with people who cannot afford downtime."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "limit"
-   ],
-   "why": "healthcare questions past what you know; the posting asks you to say you do not know yet, then find out."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "incident"
-   ],
-   "why": "setting how bad a problem is, as Canvas's help center does on its Patient Safety Scale; no reports either way, and the posting names triage by urgency and impact, which \"Write to a customer: first reply, updates, handover\" covers. Added on 2026-12-23 (review)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-support"
-   ],
-   "why": "the usual support rounds, since Canvas publishes none."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "patterns"
-   ],
-   "why": "three common shapes of a support question, each with its first check; a lab order that stops between the EMR and the lab is the first shape; no reports either way, and the posting does not name it."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "how a software company charges and keeps its customers; the site's healthcare topic notes that Canvas prices by monthly active patients, a usage price; no reports either way, and the posting does not name it."
+   ]
   }
- ],
- "missing": [
-  "ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system. Named in the posting. The site mentions lab results only as a message type and in code lists.",
-  "Sentry issues and Elastic ES|QL log queries, named in the posting. The site reads logs with the shell, journald and CloudWatch."
  ]
 };

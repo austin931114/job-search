@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/fieldguide-implementation-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["fieldguide-implementation-analyst"] = {
- "id": "fieldguide-implementation-analyst",
- "employer": "Fieldguide",
- "title": "Implementation Analyst",
- "tracker": 37,
- "score": "3.7",
- "status": "Applied",
- "job": "implementation",
- "line": "not known for this title; for this job expect a first screen, a hiring manager or team interview on the Director of Implementation's team, and perhaps a SQL or Excel test, about 3 rounds [inferred from JD and other employers]; engineering reports add a coding round and once a CTO call [candidate reports only, 2024 to 2026], and one engineer's process took about 1 week.",
- "risk": "the posting came down by 2026-12-23 (HTTP 404), so the role may be closed, and if it is open, no implementation title and no financial audit work are the gaps the form already asked about.",
  "first": [
   "audit-controls",
   "tam-account",
@@ -27,13 +17,6 @@ window.CARD["fieldguide-implementation-analyst"] = {
   "Why us: a $75M Series C in February 2026 and a fast run of AI agent launches in 2026 (Field Orchestrator, Field Financials, Fieldguide MCP, Field Auditor for SOX). Implementation analysts are the people who put those into firms' daily work."
  ],
  "steps": {
-  "lead": "Typical: not known for this title. A senior software engineer's process took about 1 week (late 2025) [candidate reports only, 1 of 5]. No report covers implementation; the rows below come from engineering, recruiting and forward deployed reports (one of them on 1point3acres), and from the posting.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "First screen",
@@ -65,8 +48,7 @@ window.CARD["fieldguide-implementation-analyst"] = {
     "CTO",
     "Not reported"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The posting came off the job board this week. Is the role still open, or has the work moved into another team?",
@@ -80,93 +62,80 @@ window.CARD["fieldguide-implementation-analyst"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "the job is onboarding firms onto the platform."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "\"quality gatekeeper\" is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "validating migrated data against the source."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "spreadsheets are named; Excel tests are common at other employers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "not named in the posting, but timed SQL tests appear in 6 of 8 implementation analyst loops elsewhere (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "AI coding agents with checked output are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "building and using AI coding agents for configuration tasks is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-access"
-   ],
-   "why": "the roles and access parts, since roles and permissions are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply",
     "explain"
-   ],
-   "why": "clear writing and client calls are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "how implementation loops usually run."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "testing cycles and go-live prep are named duties."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "the hiring manager or team round, step 2; no implementation title and no audit work; \"why implementation?\" is a likely question."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "audit-controls"
-   ],
-   "why": "trial balances, chart of accounts mapping, control matrices and how SOC 2 and SOX engagements run, all named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -174,26 +143,20 @@ window.CARD["fieldguide-implementation-analyst"] = {
     "tests",
     "crm-data",
     "leader"
-   ],
-   "why": "not named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "stories",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "the site files Fieldguide under software for one industry, and explains SOC 2 reports."
+   ]
   }
- ],
- "missing": [
-  "Setting up a customer's account in a SaaS product: engagement templates, and role-based permissions for a firm's own staff."
  ]
 };

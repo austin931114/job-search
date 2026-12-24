@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/micron-industrial-engineer-new-college-grad.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["micron-industrial-engineer-new-college-grad"] = {
- "id": "micron-industrial-engineer-new-college-grad",
- "employer": "Micron Technology",
- "title": "New College Grad - Industrial Engineer",
- "tracker": 46,
- "score": "3.6",
- "status": "Applied",
- "job": "ie",
- "line": "a recruiter screen, an online assessment (reported in 2 Micron IE reports; platform not confirmed), a manager round, then a team panel or a director round; about 4 weeks to an offer in one Manassas report (candidate reports only; none for this title).",
- "risk": "Micron publishes no graduation window for new college grad roles, so the recruiter may decide that your graduation date and work years put you outside the program.",
  "first": [
   "why",
   "ie",
   "tests"
  ],
+ "market": "market-micron",
  "short": [
   "Settle eligibility first. Micron publishes no graduation window for new college grad roles. Its only stated rule is for interns, who must still be students through the internship, and this posting names no window and no limit on work years (as of 2026-12-23). Ask the recruiter in the first call whether your graduation date and work years fit (report 046 lists this gap).",
   "What decides it: fab scheduling math plus data skills. The posting names cycle time, throughput, equipment utilization, dispatching, queue-time management, simulation, statistics, SQL, one programming language, and Power BI or Tableau (as of 2026-12-07).",
@@ -27,13 +18,6 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
   "For \"why Micron\": Manassas will make the first US LPDDR5X for Apple from 2028, and Micron already combines data from more than 600,000 equipment sensors with agentic AI and factory simulation to find bottlenecks (as of 2026-12-17)."
  ],
  "steps": {
-  "lead": "Typical: an online assessment, then 2 interviews (managers, then a director, in one IE report; date not shown) or a manager round and then a team panel (a Manassas planning engineer; as of 2025-04); about 4 weeks in one Manassas report (date not shown); and 15 to 21 days in Glassdoor's averages, with 19 days across 55 Engineer interviews and no average for industrial engineers (date not shown; Glassdoor pages read 2026-12-23 as a search summary) [candidate reports only]. Micron recruits new college grads all year; the August to March window on its page is for internships (as of 2026-11-25).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -65,8 +49,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "With LPDDR5X for Apple coming to Manassas from 2028, how will the new product mix change the scheduling team's work?",
@@ -80,120 +63,100 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "the eligibility gate; a new college grad job with work years behind you can bring \"overqualified\", and the recruiter's answer can end the application."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ie"
-   ],
-   "why": "the core of every technical round; the posting names cycle time, throughput, utilization and dispatching; shifts, cleanroom pace and how a fab runs come up at Manassas."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "two Micron IE reports start with an online assessment."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-start"
-   ],
-   "why": "the online assessment is a gate and its platform is not confirmed, so ask which test it is before you study for it."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "a minimum qualification."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats-basics"
-   ],
-   "why": "statistics is named for capacity planning."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "one programming language is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash",
     "powerbi"
-   ],
-   "why": "dashboards and Power BI or Tableau are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "ETL pipelines are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-speed"
-   ],
-   "why": "one Micron IE online assessment had reasoning questions of the IQ test kind; a test-prep vendor claims SHL."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-micron"
-   ],
-   "why": "DRAM versus NAND, what HBM is, and where Micron and its fabs stand, for questions about the products the fab makes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "a good understanding of agentic AI, or the will to learn it, is named in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "excel"
-   ],
-   "why": "common in IE work; not named in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "quality",
     "scripts"
-   ],
-   "why": "for root cause work on 24/7 systems."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-code",
     "oa-ai"
-   ],
-   "why": "a prep site says HackerRank, 60 to 90 minutes, with no AI assistants allowed; Micron has not confirmed it, and SQL and Python are required."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-dc"
-   ],
-   "why": "its table has a row for this Manassas job; for \"why Micron\"."
+   ]
   }
- ],
- "missing": [
-  "Discrete-event simulation of a tool group, because the posting names simulation. The site covers tool counts, critical ratio and control charts, but not building a simulation."
- ],
- "market": "market-micron"
+ ]
 };

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/circleci-support-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["circleci-support-engineer"] = {
- "id": "circleci-support-engineer",
- "employer": "CircleCI",
- "title": "Support Engineer",
- "tracker": 22,
- "score": "4.2",
- "status": "Applied",
- "job": "support",
- "line": "pieced together from 2019 to 2023 support and nearby-role reports and CircleCI's 2023 engineer guide [candidate reports only]: a recruiter screen, a hiring manager screen, a practical troubleshooting exercise (take-home or live, then a walkthrough), possibly a presentation, team interviews and a wrap-up; about 1 week for support (2019), 2 to 6 weeks for other roles (2024 and 2025).",
- "risk": "the posting's header asks for Mountain or Central time and the job names iOS code signing and SSO troubleshooting, which your CV lacks: settle the time question in the first call, and learn the signing and sign-in basics before any technical round.",
  "first": [
   "agents",
   "aieval",
@@ -29,13 +19,6 @@ window.CARD["circleci-support-engineer"] = {
   "Ask early about time: the posting's header asks for Mountain or Central time (as of 2026-12-23), and the form asked whether you are located in, and willing to work in, the posted location. Ask whether the header means where you live or the hours you work. If the recruiter asks, give the same answer you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). Corrected on 2026-12-23 (review): this card no longer repeats the form answer, which a public repository must not hold."
  ],
  "steps": {
-  "lead": "Typical: about 4 to 6 steps after the application. For support, Glassdoor's Support Engineer page gave 7 days on average to hire (from 2 interviews), against 20 days for CircleCI overall, and a customer engineer applicant in January 2021 said three weeks [candidate reports only] [2021 source]. 2024 reviews for other roles give a recruiter intro of about 30 minutes and a hiring manager screen of about 60 minutes (an engineering manager, June 2024), then deep-dive interviews [candidate reports only]. Process lengths in 2024 and 2025 reviews for other roles: 2 weeks (Toronto, December 2024), 3 weeks (June 2024), 5 weeks (Seattle, May 2025) and 6 weeks (a 2025 review), and one review gave about two months [candidate reports only, read as search summaries]. Changed on 2026-12-23: this card said 1 to 3 weeks; allow up to 6. Corrected on 2026-12-23 (review): the longer times come from 2024 and 2025 reviews for other roles, not support; the only support figures are still 1 week (2019) and the 7-day average. No support source is newer than 2023, so the steps are pieced together from CircleCI's engineer guide and from support, customer engineer, solutions engineer and engineer reports.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -73,12 +56,6 @@ window.CARD["circleci-support-engineer"] = {
     "Hiring manager or department director",
     "Two-way fit"
    ]
-  ],
-  "notes": [
-   "Changed on 2026-12-23: row 4 used to give the presentation as a common support stage. Two summaries of the same Glassdoor page now disagree, and both rest on one or two old reviews, so plan for it as possible, not expected. Corrected on 2026-12-23 (review): a new summary of the page gives its stage figures from 2 interviews, one-on-one 50% and presentation 50%; the earlier \"1 interview, a phone interview\" reading could not be found again. The conclusion stands: possible, not expected.",
-   "How decisions are made (engineers, November 2019): each interviewer rates you privately within 24 hours, then the group discusses [2019 source]. Engineering managers (2020): an applicant review, a hiring manager phone screen, a product thinking and work breakdown talk, then a final round [2020 source]. Corrected on 2026-12-23 (review): the card listed a pairing exercise here; the post's August 2020 update removed that collaborative exercise to shorten the process.",
-   "Online test: not reported for any support role. A 2025 Senior Software Engineer had a first screen run by Karat with an easy LeetCode-style problem [candidate reports only].",
-   "AI in hiring: an AI tool may score applications for recruiters, but no one is rejected on an AI score alone. With advance notice an AI note-taker may join interviews; you may opt out at any stage and it does not affect you (as of 2026-12-17)."
   ]
  },
  "ask": [
@@ -93,198 +70,169 @@ window.CARD["circleci-support-engineer"] = {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "half the job is building and fixing support agents."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval"
-   ],
-   "why": "testing agent answers for accuracy is a listed duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "agents answer from sources and help articles that you keep current, a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "the posting requires hands-on use of AI tools at work, and a 2026 prep site reports a 90-minute round building with AI tools for engineers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "the old reports describe a walkthrough of each troubleshooting step."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "scripts"
-   ],
-   "why": "reading logs and writing scripts to reproduce problems are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "linux-inside"
-   ],
-   "why": "the posting requires the Linux command line; a build killed by a signal or stuck on open files is read with these tools [inferred from JD]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s-bad"
-   ],
-   "why": "kubectl and failing installs are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s"
-   ],
-   "why": "Helm and self-hosted installs are required; Helm is covered here."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s-self"
-   ],
-   "why": "a CircleCI server install that fails on Kubernetes, read through its support bundle; self-hosted installs and support bundles are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipeline"
-   ],
-   "why": "the product is CI/CD, and a build that turns red with no code change is a typical ticket."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ci"
-   ],
-   "why": "CircleCI's own config, orbs, executors, contexts and runners, and an iOS build that fails at signing; iOS code signing is named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "otel"
-   ],
-   "why": "experience with tracing and monitoring tools is a plus in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "signin"
-   ],
-   "why": "SSO and OAuth troubleshooting is named, and it is a gap."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "incident updates and handoffs across time zones."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "incident updates and the on-call rotation are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "docker"
-   ],
-   "why": "named in the posting and in the old take-home."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "git"
-   ],
-   "why": "Git and code hosting sign-in are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dns"
-   ],
-   "why": "networking basics are required and a gap; builds that fail on name lookups."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tls"
-   ],
-   "why": "certificate problems are a nice to have, and security basics are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-sec"
-   ],
-   "why": "the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this topic explains the CVE and KEV lists and which flaws to fix first."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "vuln"
-   ],
-   "why": "CVE triage, a nice to have in the posting: whether a customer's build image is affected by a CVE."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "the posting names iOS code signing, support bundles and identity providers, which are gaps for you."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "\"why support\" after engineering work; a gap is that your CV has no support title, and the posted band is below your usual target (report 022)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it uses CircleCI's price in credits a minute as its example of usage pricing; the posting names no pricing, and there are no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-ai"
-   ],
-   "why": "the AI-tools round is reported for engineers only; no reports either way for support, so ask for each round's AI rule in writing."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no support reports either way; the posting names no algorithms; a 2025 Senior Software Engineer screen had an easy one, and a 2026 prep site says CircleCI asks fewer of them than many companies."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-code-other"
-   ],
-   "why": "a 2025 Senior Software Engineer's first screen ran on Karat; no reports either way for support. Added on 2026-12-23 (review)."
+   ]
   }
- ],
- "missing": []
+ ]
 };

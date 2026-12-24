@@ -7,7 +7,6 @@ window.INTERVIEW.network = {
   topic: "netdeep",
   name: "Networking",
   title: "Networking for the technical interview",
-  lead: "Everything on one page, in plain English: a quick review, how to answer, the topics, the three question patterns, troubleshooting scenarios, Leadership Principles and practice questions.",
   checked: "2026-12-22",
   sources: {
     "b-chrome154": { t: "Chrome 154: asks before it opens an http page", u: "https://developer.chrome.com/release-notes/154" },

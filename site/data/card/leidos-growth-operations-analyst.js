@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/leidos-growth-operations-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["leidos-growth-operations-analyst"] = {
- "id": "leidos-growth-operations-analyst",
- "employer": "Leidos",
- "title": "Growth Operations Analyst",
- "tracker": 53,
- "score": "3.8",
- "status": "Applied",
- "job": "bizops",
- "line": "Leidos publishes no steps; reports for other Leidos jobs describe a Workday application with export-control questions, a background call of about 30 minutes, then an interview of about an hour with the hiring manager or a panel of two to four, with situational, competency, behavioral, industry and values questions, and Reston financial analyst loops add a group case; then the offer and E-Verify (the rounds rest on candidate reports only).",
- "risk": "the posting asks for typically 4 to 8 years of relevant experience (2 to 6 with a master's) and makes the analyst the Sector WinIT CRM focal point, and report 053 finds no business development or capture job and no WinIT, so the panel's pipeline, gate review and CRM questions are where the gap will show.",
  "first": [
   "growth-ops",
   "salesops",
@@ -27,13 +17,6 @@ window.CARD["leidos-growth-operations-analyst"] = {
   "\"Why us\": Homeland sector revenue grew 32 percent in the third quarter of 2026, with the ENTRUST Solutions purchase and air traffic management demand (as of 2026-11). Inference: fast growth makes clean pipeline data and quick reporting matter more."
  ],
  "steps": {
-  "lead": "Typical: a background call, then one interview of about an hour, in the clearest 2025 report (Leidos UK); Reston financial analyst loops add a group case. Leidos says response time \"depends on the position and the number of applicants\" (as of 2026-12-23). The steps below come from reports for other Leidos jobs [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -65,8 +48,7 @@ window.CARD["leidos-growth-operations-analyst"] = {
     "Recruiter",
     "Not a test"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which parts of the monthly Sector and annual CGO pipeline reviews take the most manual work today?",
@@ -80,147 +62,126 @@ window.CARD["leidos-growth-operations-analyst"] = {
    "tier": "more",
    "ids": [
     "growth-ops"
-   ],
-   "why": "pipeline reviews, win rate, PWin, gate reviews and color teams."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "salesops"
-   ],
-   "why": "pipeline health and forecasts are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "the WinIT focal point duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "improving data quality in the CRM is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "every Leidos report describes a behavioral panel."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "ChatGPT and Claude are basic qualifications."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "a basic qualification; one report asked about VLOOKUP."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash",
     "explain"
-   ],
-   "why": "dashboards and leadership updates are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "awards reconciliation with Finance."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "resume questions in the panel."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-revops"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "WinIT is a named duty you have not used; Power Automate, a preferred skill, is in its SharePoint and Power Platform part."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-gov"
-   ],
-   "why": "a 2025 Leidos UK interview asked what you know of the industry; Leidos is in its table."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-how"
-   ],
-   "why": "the same 2025 interview question, answered in about a minute."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-admin"
-   ],
-   "why": "WinIT and Deltek Vantagepoint, what a capture CRM holds, and a focal point's measures for data quality, adoption, reporting and integration; the posting names them."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "powerbi",
     "api"
-   ],
-   "why": "Power BI and APIs are preferred in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ops-case",
     "bizcase"
-   ],
-   "why": "4 Reston financial analyst reports had a group case; none for this kind of job."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "metrics",
     "sql"
-   ],
-   "why": "not named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-auth"
-   ],
-   "why": "the application asks export-control questions on birthplace, residence and citizenships, and the first call may ask about work authorization."
+   ]
   }
- ],
- "missing": []
+ ]
 };

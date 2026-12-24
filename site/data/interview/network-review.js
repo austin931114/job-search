@@ -79,17 +79,6 @@
       d: "This solves \"it fails sometimes\" and \"it works here but not there\". List what differs: source, subnet, target, name, size, time, identity. Then change one thing at a time."
     }
   ];
-  G.patternLines = [
-    {
-      t: "It stopped halfway.",
-      d: "What was changed, what was not, and what is half done? Then go forward or go back, whichever is quick and easy to undo."
-    },
-    {
-      t: "It fails sometimes.",
-      d: "Get numbers and split the failures: by target, zone, client, size and time. The group that fails points to the cause."
-    },
-    { t: "It works here but fails there.", d: "Put the two cases side by side. List what differs, and change one thing at a time." }
-  ];
   G.symptoms = [
     {
       same: "network#handshake", imp: "more",

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/telnyx-forward-deployed-engineer-gtm-revops.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
- "id": "telnyx-forward-deployed-engineer-gtm-revops",
- "employer": "Telnyx",
- "title": "Forward Deployed Engineer, GTM (RevOps)",
- "tracker": 156,
- "score": "4.2",
- "status": "Applied",
- "job": "fde",
- "line": "not published; other Telnyx roles report a recruiter call, one practical technical step (an assessment, an at-home test or take-home, or live coding), a team interview and a manager talk; a May 2026 engineering loop had recruiter, technical and team-fit rounds; about 3 to 4 steps over about 4 weeks [candidate reports only].",
- "risk": "the posting text never says remote, though Telnyx says each listing states remote, hybrid or office; US remote rests on the Greenhouse office tag \"United States - Remote\" and Built In's \"In-Office or Remote\", and Telnyx's US offices are in Chicago, Denver and San Francisco, so confirm remote US on the first call; an office-only answer ends it (as of 2026-12-23).",
  "first": [
   "agents",
   "api",
@@ -30,13 +20,6 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
   "Why Telnyx: the GTM agents \"run on Telnyx's own voice, messaging, and AI APIs\", so you would be an internal customer of what Telnyx shipped this month, such as an open-source Telnyx Agent CLI for Claude Code, Codex and Cursor (2026-12-11) and Agent Skills on the Telnyx MCP server (2026-12-16) (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 4 steps over about 4 weeks in several reports on other Telnyx roles (two sales loops took 2 weeks); Telnyx publishes no steps (search summaries, 2026-12-23) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -68,8 +51,7 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
     "Team, manager",
     "Past work, plans, work ethic"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "For the recruiter: is this role fully remote in the US, and is there travel to Chicago, Denver or San Francisco?",
@@ -83,59 +65,51 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
    "tier": "more",
    "ids": [
     "rounds-fde"
-   ],
-   "why": "the likely shape of the loop."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agents trusted to act, not only suggest."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-voice"
-   ],
-   "why": "the posting's agents run on Telnyx's own voice and messaging APIs: the speech loop, SIP trunks, signed caller ID and the rules for business texts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "mcp-build"
-   ],
-   "why": "MCP servers are named among the posting's nice-to-haves."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api",
     "design-blocks"
-   ],
-   "why": "rate limits, retries, and sends that are safe to repeat."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "its CRM topic covers integration users, writes by external ID, Salesforce's API limits and Bulk API 2.0."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval",
     "ai-live"
-   ],
-   "why": "evaluation, A/B tests and model comparisons."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gtm-build"
-   ],
-   "why": "the workflows the agents run."
+   ]
   },
   {
    "tier": "more",
@@ -143,30 +117,26 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
     "code-data",
     "takehome",
     "project"
-   ],
-   "why": "take-homes, live coding, and your past work."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "\"strong SQL\" is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data",
     "routing"
-   ],
-   "why": "connecting the CRM and routing meetings are named duties."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "pay is not posted, so ask for the band before you name a number."
+   ]
   },
   {
    "tier": "more",
@@ -176,23 +146,20 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
     "pipeline",
     "monitoring",
     "incident"
-   ],
-   "why": "you deploy and watch your own services with Docker, Kubernetes and CI/CD, and investigate your own incidents."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats",
     "worktools"
-   ],
-   "why": "running A/B tests is a named duty, and Salesforce, HubSpot, Apollo and Lusha are named tools."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "postmortem"
-   ],
-   "why": "the review after an incident; not named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -200,22 +167,19 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
     "aicost",
     "signin",
     "messages"
-   ],
-   "why": "token budgets, API auth and async work."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "salesops"
-   ],
-   "why": "the words of a sales pipeline."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-ai"
-   ],
-   "why": "no report says whether AI tools are allowed in the technical step; ask for the rule in writing."
+   ]
   },
   {
    "tier": "less",
@@ -223,25 +187,19 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
     "why",
     "hire-auth",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way for this role, and no Telnyx report seen mentions a timed puzzle test, so give it an hour or two."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "usage pricing (Twilio's price per text) and the EU AI Act duty to tell callers they are talking to an AI."
+   ]
   }
- ],
- "missing": [
-  "A Slack bot: slash commands, buttons and events. The posting names Slack bots as a bonus; the site covers agents and MCP servers."
  ]
 };

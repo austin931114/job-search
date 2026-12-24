@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/woolpert-business-intelligence-developer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["woolpert-business-intelligence-developer"] = {
- "id": "woolpert-business-intelligence-developer",
- "employer": "Woolpert",
- "title": "Business Intelligence Developer",
- "tracker": 66,
- "score": "3.6",
- "status": "Applied",
- "job": "analytics-eng",
- "line": "other roles describe an HR or recruiter screen, then the hiring manager, then team members or leaders, about 3 rounds in about 22 days on average; for this job expect the Director of Data Analytics and a technical round on Power BI, SQL and reconciliation (inferred), plus a CLEAR identity check before any offer.",
- "risk": "Power BI and DAX are required, and neither is on your CV.",
  "first": [
   "powerbi",
   "model",
   "reconcile"
  ],
+ "market": "market-woolpert",
  "short": [
   "What decides it: a Power BI developer (3+ years required) on Snowflake or a similar cloud warehouse who owns the semantic layer and reports for the Data Analytics team: semantic models and DAX, SQL and stored procedures, running the Power BI service (workspaces, deployment pipelines, row-level security, refresh schedules), and numbers that reconcile with Finance (general ledger, budgets, forecasts, project profitability) (as of 2026-12-22).",
   "Process: no report exists for a BI role. Other roles describe an HR or recruiter screen, the hiring manager, then team members or leaders, about 3 rounds, about 22 days on average (as of 2026-12-23) [candidate reports only]. Older engineering and geospatial reports put a general round first and a technical or panel round second (older sources, 2021 and 2023).",
@@ -30,13 +21,6 @@ window.CARD["woolpert-business-intelligence-developer"] = {
   "Why Woolpert: a 1911 architecture, engineering and geospatial firm with 3,500+ staff in 75+ locations (as of 2026-12-23), No. 36 on ENR's 2026 Top 500 Design Firms under President and CEO Neil Churman (as of 2026-04-24), and growing by acquisition, from Bluesky and Dawood in 2025 to UMC Architects and B-Global Tech in 2026. Many acquired firms mean many source systems, which is why reconciliation and governance sit at the center of this job [inferred]."
  ],
  "steps": {
-  "lead": "Typical: about 3 rounds; about 22 days on average across Woolpert; one older report took 6 weeks, and a December 2025 referral took 2 weeks (as of 2026-12-23) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "HR or recruiter screen",
@@ -62,8 +46,7 @@ window.CARD["woolpert-business-intelligence-developer"] = {
     "No interviewer",
     "Identity only"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"Who uses these reports most today, project managers, Finance, executives or clients, and which report matters most to them?\"",
@@ -77,53 +60,46 @@ window.CARD["woolpert-business-intelligence-developer"] = {
    "tier": "more",
    "ids": [
     "powerbi"
-   ],
-   "why": "DAX, Power Query, semantic models, row-level security, the service; required and missing; how Power BI content moves from development to production, with a rule per stage for the data source, and from Azure DevOps through the REST APIs or the Power BI automation tools extension."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "how to talk about Power BI honestly."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "model"
-   ],
-   "why": "star schemas, hierarchies and grain; project profitability."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "queries and stored procedures."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile",
     "quality"
-   ],
-   "why": "reports against the ledger; validation duties."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse",
     "dash"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "limit"
-   ],
-   "why": "DAX questions past what you know."
+   ]
   },
   {
    "tier": "more",
@@ -133,22 +109,19 @@ window.CARD["woolpert-business-intelligence-developer"] = {
     "stories",
     "recruiter",
     "why"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-build"
-   ],
-   "why": "the guide's Woolpert line, its data center growth through B-Global Tech, and what backlog and margins mean for builders, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-woolpert"
-   ],
-   "why": "how a design and mapping firm wins and bills work, staff utilization and the net multiplier, and the mapping words (lidar, map layers, coordinate systems, Esri)."
+   ]
   },
   {
    "tier": "more",
@@ -160,8 +133,7 @@ window.CARD["woolpert-business-intelligence-developer"] = {
     "git",
     "explain",
     "reply"
-   ],
-   "why": "fast queries, Excel, Azure Data Factory, CI/CD and version control, work with business stakeholders, and documentation are all named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -173,20 +145,13 @@ window.CARD["woolpert-business-intelligence-developer"] = {
     "hire-checks",
     "hire-pay",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-techbasics"
-   ],
-   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
+   ]
   }
- ],
- "missing": [
-  "Microsoft Fabric parts named in the posting beyond OneLake, lakehouses and Direct Lake: Data Warehouse, Dataflows Gen2, Notebooks.",
-  "Data governance standards applied to Power BI: owners, certified semantic models, sensitivity labels and who may publish. Named in the posting; the site covers row-level security."
- ],
- "market": "market-woolpert"
+ ]
 };

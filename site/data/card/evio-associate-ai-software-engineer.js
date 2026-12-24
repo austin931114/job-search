@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/evio-associate-ai-software-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["evio-associate-ai-software-engineer"] = {
- "id": "evio-associate-ai-software-engineer",
- "employer": "Evio",
- "title": "Associate AI Software Engineer",
- "tracker": 49,
- "score": "3.7",
- "status": "Applied",
- "job": "ai-eng",
- "line": "application review (AI-assisted tools, with people involved) in the first week of January, then a recruiter or HR call by phone or video, then a technical round on Python, SQL, APIs and tests [inferred from JD]; the number of rounds, any test and the time to offer are not reported.",
- "risk": "no healthcare data or PHI work, and no API Gateway or Redshift in production (report 049).",
  "first": [
   "code-data",
   "sql",
@@ -27,13 +17,6 @@ window.CARD["evio-associate-ai-software-engineer"] = {
   "Why us: Evio is owned by six Blue Cross plans and works on the cost of specialty drugs (as of 2026-12-23). Blue Cross Blue Shield of Michigan says its biosimilar work with Evio moved about 99% of members on Humira and Stelara to biosimilars and saved $80 million in 2025 (as of 2026-02-17). The posting's drug pricing tools, with sources and effective dates, serve that work (as of 2026-12-17)."
  ],
  "steps": {
-  "lead": "Typical: not published, and no candidate report exists for Evio Pharmacy Solutions (as of 2026-12-23). The Glassdoor employer page \"EVIO\" holds a sales manager report from Andheri, India (interview in 2019) and project engineer reports from India, so it is another company; Evio's team page lists no VP either. Time to offer: not reported. Applications close January 4 and are reviewed in the first week of January. The steps below come from Evio's own postings.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application review",
@@ -65,8 +48,7 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "For the drug reference and pricing tools, where do the prices and effective dates come from, and how do you test that an answer shows the right source and date?",
@@ -80,29 +62,25 @@ window.CARD["evio-associate-ai-software-engineer"] = {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "a practical Python task is the likeliest coding format [inferred from JD]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-build"
-   ],
-   "why": "the practice endpoint as a build: FastAPI with an ORM, a 404 for an unknown id, and fakes for a provider or a model call in tests."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "joins and filters, parameterized and read-only, checked against expected results."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "Python REST APIs, and approved APIs connected to AI tools."
+   ]
   },
   {
    "tier": "more",
@@ -110,59 +88,51 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "lambda",
     "lambda-ship",
     "apigw"
-   ],
-   "why": "the serverless stack the posting names."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval"
-   ],
-   "why": "known-answer tests for AI workflows."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "PHI, minimum necessary, HL7 and FHIR."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-payment"
-   ],
-   "why": "the posting's drug reference and pricing tools: NDC and HCPCS codes, medical against pharmacy benefit, rebates, and the price in effect on a date."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "signin",
     "iam"
-   ],
-   "why": "role-based access, tested allowed and denied."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "http"
-   ],
-   "why": "HTTP, REST and JSON are named; 401 against 403."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools",
     "code-read"
-   ],
-   "why": "Codex output checked before review."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "watch"
-   ],
-   "why": "logs and monitoring to find failures."
+   ]
   },
   {
    "tier": "more",
@@ -170,53 +140,46 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "terraform",
     "pipeline",
     "git"
-   ],
-   "why": "GitHub, automated checks and reviewed Terraform."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project",
     "why"
-   ],
-   "why": "the posting asks you to explain technical choices; an early-career title."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "API Gateway and Redshift."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse",
     "hosting"
-   ],
-   "why": "Redshift and S3 are named; the work is read-only queries and files, so the basics are enough."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "langs",
     "frontend"
-   ],
-   "why": "TypeScript and React are named as a plus: read the JavaScript and TypeScript part of the first topic and the React part of the second."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-biz"
-   ],
-   "why": "following Evio's AI governance rules is a named duty: who may use what data in AI tools."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-ai"
-   ],
-   "why": "how such loops run elsewhere; no Evio reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -225,33 +188,26 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "code-puzzle",
     "rag",
     "agents"
-   ],
-   "why": "not named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "stories",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-health"
-   ],
-   "why": "for \"why Evio\": health plans and who pays whom; Evio is owned by six Blue Cross plans."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "recruiter"
-   ],
-   "why": "the one-minute pitch for the recruiter call."
+   ]
   }
- ],
- "missing": [
-  "Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database in a test. The site covers naming the cases first, a parametrized pytest test, and fakes for a provider or a model call."
  ]
 };

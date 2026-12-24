@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/shopify-partner-solutions-architect.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["shopify-partner-solutions-architect"] = {
- "id": "shopify-partner-solutions-architect",
- "employer": "Shopify",
- "title": "Partner Solutions Architect",
- "tracker": 24,
- "score": "3.3",
- "status": "Applied",
- "job": "solutions",
- "line": "an online assessment (a cognitive and personality test in 2025 and 2026 reports), a Life Story conversation about your career, a craft assessment, then craft interviews that may include project deep dives, a design critique, a SQL dataset exercise or solving a problem with an interviewer; the order varies; about 4 to 6 steps over 2 weeks to a few months.",
- "risk": "the job onboards cross-border commerce and tax partners, and you have no ecommerce, Shopify or cross-border tax work; the form's required question already asked about it, and one Solutions Engineer candidate was turned down for \"lack of ecommerce experience\".",
  "first": [
   "ind-commerce",
   "ind-tax",
@@ -31,13 +21,6 @@ window.CARD["shopify-partner-solutions-architect"] = {
   "Limits: \"Remote - Americas\"; no pay posted (Mastery-based pay, with Flex Comp mixing cash, RSUs and options); no years or level stated, and report 024 reads the scope as mid to senior, so if the band sits mostly above $150,000, that is over your pay ceiling; travel up to 20%, possibly international; no closing date shown, still open on 2026-12-23."
  ],
  "steps": {
-  "lead": "Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks [candidate reports only]; a prep site says several weeks, with some reports of 3 to 4 months (read 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Read the culture guide",
@@ -81,8 +64,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "Hiring manager, panel",
     "Platform limits, large integrations, ecommerce sense"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"Which partners would I own first: Merchant of Record providers, duties and landed-cost providers, or tax calculation and filing providers? How many are in a dedicated portfolio?\"",
@@ -96,45 +78,39 @@ window.CARD["shopify-partner-solutions-architect"] = {
    "tier": "more",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "the site's partner architect text, including Shopify's printed steps."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-commerce"
-   ],
-   "why": "the platform the partners build on: the Admin API, apps, checkout, Functions, webhooks and Markets; also how partners earn and how AI assistants buy."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-tax"
-   ],
-   "why": "the core of the posting: merchants of record, duties and landed cost, nexus and VAT, for an order from the Buy button to the tax being paid."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "payments",
     "ship-data"
-   ],
-   "why": "shipping, logistics, payments and duties are named in the posting; the second topic has HS codes, Incoterms and landed cost."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "the craft deep dives and the spine of the Life Story."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect",
     "api"
-   ],
-   "why": "partner integrations on Shopify's APIs; the site's webhook text uses Shopify's own retry rules."
+   ]
   },
   {
    "tier": "more",
@@ -142,15 +118,13 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "tam-account",
     "plan",
     "pm-people"
-   ],
-   "why": "leading a partner's onboarding on an agreed timeline, and strong stakeholder management, are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "the SQL dataset option."
+   ]
   },
   {
    "tier": "more",
@@ -158,15 +132,13 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "oa-speed",
     "oa-self",
     "tests"
-   ],
-   "why": "for the overview."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-defend"
-   ],
-   "why": "the design critique."
+   ]
   },
   {
    "tier": "more",
@@ -174,37 +146,32 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "why",
     "stories",
     "hire-leaving"
-   ],
-   "why": "the Life Story's decisions, moves and lessons."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools",
     "vague"
-   ],
-   "why": "AI at work, and solving a problem with an interviewer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "no pay posted and the level unknown."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "git"
-   ],
-   "why": "the posting asks for version control and calls Git or GitHub a plus."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "angry"
-   ],
-   "why": "the partner after launch, and a partner's need brought to the product team; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -217,19 +184,14 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "code-read",
     "oa-ai",
     "ind-saas"
-   ],
-   "why": "(names Shopify, but not merchants or cross-border selling)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "recruiter",
     "questions"
-   ],
-   "why": "(Mastery level and Flex Comp)."
+   ]
   }
- ],
- "missing": [
-  "How partners and apps get listed on Shopify: the app review and the partner directory. The site covers how partners are paid."
  ]
 };

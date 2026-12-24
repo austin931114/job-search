@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/socure-data-scientist-ii-client-analysis.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["socure-data-scientist-ii-client-analysis"] = {
- "id": "socure-data-scientist-ii-client-analysis",
- "employer": "Socure",
- "title": "Data Scientist II, Client Analysis",
- "tracker": 77,
- "score": "3.6",
- "status": "Applied",
- "job": "data-sci",
- "line": "recruiter call, a live SQL and Python screen with a medium Python problem (PySpark in two 2025 reports), hiring manager, a take-home that compares classification models (length not reported for data scientists), a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks.",
- "risk": "the live screen had an easy-to-medium or medium Python problem in 3 reports from 2024 to 2025, and once tested PySpark without warning (January 2025), which makes it a timed algorithm test in practice.",
  "first": [
   "sql",
   "code-puzzle",
@@ -30,13 +20,6 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
   "Logistics: hybrid on Tuesday and Wednesday at a hub (the Washington, DC hub is in Tysons, Virginia), travel up to about 30 percent, $130,000 to $155,000 base outside New York and San Francisco (as of 2026-12-22); ask for the range at the recruiter screen and keep your number the same as on the form (check the tracker note; The pay question, Virginia's pay law and market pay)."
  ],
  "steps": {
-  "lead": "Typical: a February 2025 referral called it a standard four-round process, starting with an HR call and a technical round and ending with the hiring manager; summaries put it at 2 to 4 weeks; a Senior Data Scientist was promised a reply within 72 hours and got none (January 2025); an Associate Machine Learning Engineer's process took 4 days (August 2025); a guide lists six unconfirmed stages (search summaries, as of 2026-12-23) [candidate reports only]. Socure's application form asks for consent to identity verification and to keeping contact data for 5 years, so expect an identity check during hiring (as of 2026-12-22).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter call",
@@ -74,8 +57,7 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
     "A VP",
     "Plain explanations; ML cases in a \"behavioral\" final (November 2025 in a summary, not re-read)"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Walk me through a typical prospect analysis: what the client sends, how long from file to readout, and who presents it?",
@@ -90,50 +72,43 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "window-function questions in two 2024 screens."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "a LeetCode-medium problem in February 2025 and medium Python in 2024; your weak spot."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stream"
-   ],
-   "why": "PySpark in January and February 2025; Spark and Databricks in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "pandas-style tasks the PracHub guide suggests."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ml-basics"
-   ],
-   "why": "AUC and regression questions, precision, recall and splits, and reading SHAP output, which the posting names, to explain one applicant's score."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "credit"
-   ],
-   "why": "cutoffs and review bands, the posting's threshold tuning."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats-basics"
-   ],
-   "why": "p-value questions."
+   ]
   },
   {
    "tier": "more",
@@ -141,29 +116,25 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
     "takehome",
     "takehome-data",
     "explain"
-   ],
-   "why": "the take-home and panel; \"explain AUC to a non-technical person\" was asked."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "\"What do you know about our industry?\", KYC and CIP, synthetic identity fraud, and fraud capture at a review rate (added 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "id-fraud"
-   ],
-   "why": "identity verification and fraud prevention, strongly preferred in the posting: how document checks work, and first-party fraud."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "fraud-score"
-   ],
-   "why": "score band tables, KS and Gini, and retro study design, the client work behind the posting's backtesting."
+   ]
   },
   {
    "tier": "more",
@@ -172,15 +143,13 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
     "pipes",
     "dash",
     "agents"
-   ],
-   "why": "Snowflake and Redshift, Airflow and SFTP files, dashboards, and LLM and agent workflows are all named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "looker"
-   ],
-   "why": "Tableau and Looker are named for visualization."
+   ]
   },
   {
    "tier": "less",
@@ -194,18 +163,13 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
     "hire-pay",
     "hire-checks",
     "stories"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "legacy-move"
-   ],
-   "why": "only its patient matching part: matching rules and scores, blocking and the two errors, the method behind entity resolution."
+   ]
   }
- ],
- "missing": [
-  "Graph analytics, named in the posting. The site covers only link analysis: grouping applications that share a phone, email, address, device or SSN."
  ]
 };

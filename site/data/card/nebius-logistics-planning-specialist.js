@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/nebius-logistics-planning-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["nebius-logistics-planning-specialist"] = {
- "id": "nebius-logistics-planning-specialist",
- "employer": "Nebius",
- "title": "Logistics Planning Specialist",
- "tracker": 97,
- "score": "3.2",
- "status": "Applied",
- "job": "logistics",
- "line": "application, then a recruiter call (about 30 minutes for engineers; raise location and remote needs here), several one-hour Zoom interviews whose number depends on the role, and a final meeting with a team leader or heads of teams, with contact within a week after the interviews; these are Nebius's published steps for engineers, and technical-role reports (dates not shown) give 5 weeks to 2 months [inferred for this job; no report for any Nebius logistics job].",
- "risk": "the job's base is not stated, so if the recruiter ties it to a site or office outside Northern Virginia, it fails your location rule; settle that in the first call.",
  "first": [
   "ship-data",
   "dc-supply",
@@ -28,13 +18,6 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   "Why Nebius: it is building fast in the US, with more than 4 GW of power contracted and 5 GW expected by the end of 2026, new owned sites in Missouri and Alabama from 2027, and colocation dates that slipped into 2027, as in New Jersey (as of 2026-11-12); this job keeps deliveries in step with those dates [inferred from JD]."
  ],
  "steps": {
-  "lead": "Typical, for engineers only: a reply within three business days, a recruiter call, several one-hour interviews on Zoom (the number depends on the role), a final meeting with a team leader or heads of teams, then the offer, with contact within a week after the interviews (as of 2026-12-23). Reports for technical roles, cited second-hand: recruiter, hiring manager, technical interview, another department head, onsite final; 5 weeks to 2 months (dates not shown) [candidate reports only]. Nebius's engineering interviews page adds that the recruiter call lasts about 30 minutes and needs no preparation, and that one of the last stages is a 90-minute deep dive on a project you worked on; it covers engineering roles only (as of 2026-12-23). No report covers this title or any Nebius logistics job.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter call",
@@ -72,8 +55,7 @@ window.CARD["nebius-logistics-planning-specialist"] = {
     "Recruiter",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The posting says \"United States\" with no city. Is the job remote, and if not, which site or office is home?",
@@ -87,156 +69,133 @@ window.CARD["nebius-logistics-planning-specialist"] = {
    "tier": "more",
    "ids": [
     "ship-data"
-   ],
-   "why": "the core of the job; the site's guide was built from this posting; the posting names a TMS, Project44, slot booking and pre-arrival information: where tracking data comes from, how far to trust an ETA, and how an RMA return works; freight is a bonus skill in the posting; no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-supply"
-   ],
-   "why": "lead times per lane and mode, Incoterms, FOB and customs codes; shortages and what to do when a part runs short."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "trade-risk"
-   ],
-   "why": "when a GPU server shipment needs an export license, and what the importer must declare; customs and trade compliance are a bonus in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "advanced Excel is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "the specialist owns data quality."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "demand against PO data in ERP, forecast against actual."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "plan versus actual, open gaps, vendor confirmations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "the location and scope questions go here."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-ai"
-   ],
-   "why": "Nebius bars AI tools in screens, interviews and take-home work unless it says otherwise, and breaking the rule may end the process."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "the pay is hourly, $30 to $40, about $62,400 to $83,200 a year at 2,080 hours, so know the yearly figure before the recruiter asks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "ownership and raising problems early."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hw"
-   ],
-   "why": "GPU exposure is a bonus; know the item families you will plan."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gpu"
-   ],
-   "why": "GPU exposure is a bonus in the posting; what a GPU cluster build needs, and when a failed GPU goes back under RMA."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "demand"
-   ],
-   "why": "the posting names forecast accuracy and a weekly supply-demand review; bias, MAD and the S&OP cycle."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "vendors"
-   ],
-   "why": "OEM and ODM confirmations."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "dc-build"
-   ],
-   "why": "why a late site moves hardware plans."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "dc-capacity"
-   ],
-   "why": "site readiness and power."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-dc"
-   ],
-   "why": "the site's table has Nebius's published steps."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ai-tools"
-   ],
-   "why": "how you use AI at work and check its answers, if asked; the interview rule itself is in \"AI tools, proctoring and disclosure in tests\"."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sc-case"
-   ],
-   "why": "the likely questions (a slipped ETA, an unconfirmed ship date) are short cases; work them in its order."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-dc"
-   ],
-   "why": "Nebius is in its table; the 2026 chip and metal tariffs touch customs, a bonus skill in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "logistics planning is new to you, and the pay is hourly."
+   ]
   }
- ],
- "missing": []
+ ]
 };

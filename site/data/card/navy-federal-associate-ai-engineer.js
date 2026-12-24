@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/navy-federal-associate-ai-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["navy-federal-associate-ai-engineer"] = {
- "id": "navy-federal-associate-ai-engineer",
- "employer": "Navy Federal Credit Union",
- "title": "Associate AI Engineer",
- "tracker": 13,
- "score": "4.1",
- "status": "Applied",
- "job": "ai-eng",
- "line": "Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. 2025 reports for Vienna technical jobs describe a recruiter call, sometimes a video call with one team member, then a panel of three or four mixing technical and behavioral questions: 2 to 3 rounds in all, a few weeks to about 3 months to an answer (candidate reports only; none for this title).",
- "risk": "the panel goes deep into your own projects, and the posting's core duties (evaluation datasets, monitoring and Responsible AI) are where report 013 finds the least evidence, so a project story without a test set and a before-and-after number is the likeliest way to fall short.",
  "first": [
   "project",
   "rag",
@@ -27,13 +17,6 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   "\"Why us\": the role sits in the AI Center for Enablement (C4E), whose members \"contribute to platform, engineering, and operations\" to drive the adoption of AI (as of 2026-12-23), and Navy Federal serves more than 15 million members (as of 2026-05). Tie your answer to members first, the \"Integrity\" value (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: a recruiter screen, then one or two interviews (as of 2025) [candidate reports only, 4 of 8]; the employer says the interview stage \"can typically take about 2-3 weeks\" and may have several rounds (as of 2026-12-23); reports run from a few weeks to about 3 months (as of 2025) [candidate reports only, 2 of 8].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Online assessment",
@@ -65,8 +48,7 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
     "Recruiter, onboarding team",
     "Not a test"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which AI solutions has the team put into production, and how are they evaluated before each release?",
@@ -80,86 +62,74 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "the most reported round at Navy Federal is a deep look at your projects."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval"
-   ],
-   "why": "evaluation datasets and automated evaluation are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agents and chatbots are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "Python is named; one report had Python problems."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "Navy Federal asks you to avoid AI tools in interviews; GitHub Copilot is named for the job."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql",
     "api"
-   ],
-   "why": "SQL, NoSQL and REST APIs are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "frontend"
-   ],
-   "why": "React or Angular with Node.js is named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "django"
-   ],
-   "why": "Django or Flask is named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-how"
-   ],
-   "why": "for \"how would you build\" questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "every panel has behavioral questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipeline"
-   ],
-   "why": "CI/CD is named."
+   ]
   },
   {
    "tier": "more",
@@ -168,43 +138,37 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
     "pipes",
     "azure",
     "explain"
-   ],
-   "why": "monitoring AI solutions, data pipelines, Azure AI Foundry, and presenting to business and technical people are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-ai"
-   ],
-   "why": "round patterns across employers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "the guide asks you to know what sets Navy Federal apart; it has a sentence for Navy Federal and SR 26-2, the 2026 model risk guidance."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-biz"
-   ],
-   "why": "the posting names AI governance and Responsible AI (report 013); fairness tests and when to delay a launch."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "the guide asks for an elevator pitch about you, your goals and how you will contribute."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-how"
-   ],
-   "why": "the guide's top tip is to know what sets Navy Federal apart from other financial firms; this gives the one-minute shape, and \"Fintech: payments, lending, identity and insurance\" the facts."
+   ]
   },
   {
    "tier": "less",
@@ -212,68 +176,56 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
     "design-live",
     "design-defend",
     "aicost"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ml-basics"
-   ],
-   "why": "one 2025 data scientist report asked about classic models."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-read"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "tests",
     "oa-start"
-   ],
-   "why": "only if a test link came; the FAQ says it must be done before the application counts."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay"
-   ],
-   "why": "the posting gives the range; give the same number as on the form."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "questions"
-   ],
-   "why": "the guide asks for a thank-you email to the recruiter the next day."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "the recruiter may ask why an associate title (report 013)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks"
-   ],
-   "why": "a verbal offer, a letter, then a check of employment, education, criminal and credit history."
+   ]
   }
- ],
- "missing": [
-  "Graph databases, because the posting names vector and graph databases."
  ]
 };

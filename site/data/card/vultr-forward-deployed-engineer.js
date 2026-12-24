@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/vultr-forward-deployed-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["vultr-forward-deployed-engineer"] = {
- "id": "vultr-forward-deployed-engineer",
- "employer": "Vultr",
- "title": "Forward Deployed Engineer",
- "tracker": 100,
- "score": "3.5",
- "status": "Applied",
- "job": "support",
- "line": "no published process; the January 2026 Vultr report had four video interviews (recruiter, a peer, the hiring manager, a director) on Zoom or Google Meet, no puzzles, one listed question on a conflict with another engineer, about 2 weeks.",
- "risk": "the job needs hands-on GPU server, BMC/IPMI and InfiniBand or RoCE skills you do not have yet, on fixed 24/7 shifts that include weekends and may include nights.",
  "first": [
   "gpu",
   "rounds-support",
@@ -30,13 +20,6 @@ window.CARD["vultr-forward-deployed-engineer"] = {
   "Your other Vultr applications: the Technical Program Manager role (row 26, card vultr-technical-program-manager-dc-architecture.md) is Applied; the Customer Reliability Engineer role (row 190) is held, because Vultr's form allows at most 2 applications in any 30 days (as of 2026-12-23). Have an answer ready if asked which role comes first."
  ],
  "steps": {
-  "lead": "Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 report (older); a March 2026 candidate was disappointed with the professionalism of the process [candidate reports only] (search summaries, read 2026-12-23). The team is new and its manager will hire most of it (as of 2026-12-22), so the loop may move fast.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter",
@@ -74,8 +57,7 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "None",
     "Not a test"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"Which shift is this opening, day, evening or night, and what hours in Eastern time? How often does the weekend rotation come around?\"",
@@ -89,38 +71,33 @@ window.CARD["vultr-forward-deployed-engineer"] = {
    "tier": "more",
    "ids": [
     "rounds-support"
-   ],
-   "why": "the closest round guide."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gpu"
-   ],
-   "why": "the core of the job: nvidia-smi, DCGM and XID codes, ECC errors, when to drain a node and send it back (RMA), NVLink, InfiniBand and RoCE, and Slurm next to Kubernetes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hw"
-   ],
-   "why": "GPU node faults, RMAs, BMC and IPMI, ECC memory."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method",
     "patterns"
-   ],
-   "why": "fast, methodical troubleshooting; link flaps and slow nodes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s",
     "k8s-bad"
-   ],
-   "why": "cordon and drain, and a GPU job that stays Pending."
+   ]
   },
   {
    "tier": "more",
@@ -129,8 +106,7 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "load",
     "linux-logs",
     "linux-net"
-   ],
-   "why": "the posting's Linux troubleshooting."
+   ]
   },
   {
    "tier": "more",
@@ -141,8 +117,7 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "ip",
     "net-tools",
     "hybrid"
-   ],
-   "why": "(the site's only BGP and VLAN material)."
+   ]
   },
   {
    "tier": "more",
@@ -150,8 +125,7 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "incident",
     "postmortem",
     "reply"
-   ],
-   "why": "incident bridges, the 5-minute response and shift handoffs."
+   ]
   },
   {
    "tier": "more",
@@ -159,15 +133,13 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "monitoring",
     "scripts",
     "limit"
-   ],
-   "why": "Grafana and Prometheus, runbook scripts, and how to answer GPU questions past your depth."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-dc"
-   ],
-   "why": "the guide's Vultr line (a failing GPU node must be caught within minutes), why Vultr is a neocloud, not a hyperscaler, and GPU allocation, for \"What do you know about our industry?\"."
+   ]
   },
   {
    "tier": "less",
@@ -177,8 +149,7 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "dc-power",
     "hw-safety",
     "ready"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
@@ -190,27 +161,19 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "questions",
     "hire-pay",
     "rounds-fde"
-   ],
-   "why": "(title only; its software loops do not fit)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ship-data"
-   ],
-   "why": "only its RMA part: what happens after you open an RMA, which the posting names."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle"
-   ],
-   "why": ". Evidence: the January 2026 Vultr report says the technical part had no puzzles [candidate reports only], and the posting asks for Python or Bash scripting, not algorithms. The report does not name its role, so keep \"Log files and small scripts\"."
+   ]
   }
- ],
- "missing": [
-  "AMD GPU servers: rocm-smi, ROCm next to CUDA, and Instinct nodes. The site teaches the NVIDIA side only.",
-  "A link flap on a GPU fabric: how to find the bad cable, port or driver. The site explains the fabrics, not this search.",
-  "Bare metal provisioning: network boot (PXE), and setting up a node through its BMC (IPMI, Redfish). The site defines BMC and Redfish in two terms."
  ]
 };

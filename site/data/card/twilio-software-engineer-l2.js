@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/twilio-software-engineer-l2.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["twilio-software-engineer-l2"] = {
- "id": "twilio-software-engineer-l2",
- "employer": "Twilio",
- "title": "Software Engineer (L2)",
- "tracker": 44,
- "score": "3.6",
- "status": "Applied",
- "job": "swe",
- "line": "maybe a timed HackerRank test, a recruiter call on values, a hiring manager deep dive, 3 to 5 team interviews (coding, debugging or pair programming, system design, values), maybe a technical assessment or take-home, then the offer; 45 to 60 minutes per interview.",
- "risk": "a timed coding test at LeetCode medium level, on HackerRank in most reports, from 50 minutes to about 3 hours long (90 minutes most often), with no AI help unless Twilio allows it [candidate reports only].",
  "first": [
   "code-puzzle",
   "code-read",
@@ -30,13 +20,6 @@ window.CARD["twilio-software-engineer-l2"] = {
   "**Best \"why us\" fact:** this team builds the company-wide AI/ML platform, where every AI capability gets \"rigorous offline and online evals\" (as of 2026-12-18). Twilio's head of AI says models that look strong offline but underperform in production are not shipped (as of 2025-12-01)."
  ],
  "steps": {
-  "lead": "Typical: about 5 to 7 sessions after the test [inferred from and reports]. 2022 L2 onsites had four rounds, two technical and two behavioral, or \"something like a batch hiring day\" (older sources, 2022) [candidate reports only]. Time to offer: not published.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application review",
@@ -80,8 +63,7 @@ window.CARD["twilio-software-engineer-l2"] = {
     "Recruiter",
     "Not a test"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"Which product teams use the AI/ML platform first, and what is the hardest LLM workload problem today: cost, latency or routing?\"",
@@ -95,67 +77,58 @@ window.CARD["twilio-software-engineer-l2"] = {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "the HackerRank test; its LRU cache and rate limiter patterns match reported tasks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-code"
-   ],
-   "why": "how HackerRank scores; it names Twilio."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-ai"
-   ],
-   "why": "it quotes Twilio's rule that a short disclosure note is enough."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "the no-AI debugging round and pair programming with tests."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "calling an API with pages and retries, then filtering the data, like the reported task that pulls data from a backend service."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-build"
-   ],
-   "why": "its staged in-memory store is the closest drill to the chat server round, and its FastAPI part builds create and read endpoints."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-ai",
     "ai-tools"
-   ],
-   "why": "the no-AI rule in live rounds, and AI at work."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-how",
     "design-blocks"
-   ],
-   "why": "a rate limiter was reported."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval",
     "ai-live"
-   ],
-   "why": "offline and online evals and LLM-as-judge in the posting."
+   ]
   },
   {
    "tier": "more",
@@ -165,15 +138,13 @@ window.CARD["twilio-software-engineer-l2"] = {
     "incident",
     "postmortem",
     "sql"
-   ],
-   "why": "(a reported database design)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it uses Twilio's per-message price as its usage pricing example and explains net revenue retention, close to Twilio's dollar-based net expansion."
+   ]
   },
   {
    "tier": "more",
@@ -187,29 +158,25 @@ window.CARD["twilio-software-engineer-l2"] = {
     "monitoring",
     "aicost",
     "stream"
-   ],
-   "why": "all named in the posting (Docker and Kubernetes, GitOps and CI/CD, storage for many tenants, DynamoDB, monitoring, inference cost, Spark or Kafka); no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gpu"
-   ],
-   "why": "serving self-hosted LLMs with TGI or vLLM, named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse"
-   ],
-   "why": "Parquet files and Iceberg or Delta tables with versions, for the versioned datasets the posting names; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "iam"
-   ],
-   "why": "secure access to training data on AWS, which the posting asks for without naming IAM; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -218,20 +185,13 @@ window.CARD["twilio-software-engineer-l2"] = {
     "project",
     "questions",
     "hire-pay"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-voice"
-   ],
-   "why": "what Twilio's customers build: phone agents, signed caller ID and business texts; for \"why Twilio\"."
+   ]
   }
- ],
- "missing": [
-  "A timed build of a small HTTP service with update, delete and an aggregate query (latest, minimum, maximum), or a chat server. The site has a program built in stages and a FastAPI create and read.",
-  "Machine learning workflow tools: experiment tracking, Metaflow and Kubeflow, named in the posting. The site has only a model registry row and a short MLflow note.",
-  "Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit)."
  ]
 };

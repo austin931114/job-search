@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/talkdesk-associate-solutions-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["talkdesk-associate-solutions-engineer"] = {
- "id": "talkdesk-associate-solutions-engineer",
- "employer": "Talkdesk",
- "title": "Associate Solutions Engineer, Mixed Industries (West)",
- "tracker": 23,
- "score": "4.0",
- "status": "Applied",
- "job": "solutions",
- "line": "recruiter, hiring manager and/or team (sometimes a director or VP), then the \"Challenge/Panel\": a demo you build on a Talkdesk instance for a made-up client and present to a panel, sometimes followed by a sales director; then a verbal and a written offer; 4 weeks to more than 2 months; no coding or online test reported.",
- "risk": "the panel demo is the main test, and you have not given a sales demo or worked on a contact center platform before.",
  "first": [
   "discovery",
   "ind-voice"
@@ -29,13 +19,6 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
   "Pay, test, travel and dates: OTE (on-target earnings, base plus commission or bonus) is $124,000 to $164,000 and the base is not posted; a common 70/30 to 80/20 split would put the base near $87,000 to $131,000, an estimate, not a Talkdesk figure (as of 2026-12-23), so get the base before naming a number. No account from 2023 to 2026 mentions a coding or online test [candidate reports only]. Travel is as needed, with no percentage. There is no closing date: posted in October 2026, still open on 2026-12-23."
  ],
  "steps": {
-  "lead": "Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 to more than 2 months in an undated account that ended in a headcount cancellation; another reviewer waited long after hours of work on a panel demo [candidate reports only] (search summaries, read 2026-12-23). Talkdesk's page gives no timelines (read 2026-12-23), and Blind holds no Talkdesk interview detail (seen 2026-12-23; not re-read: blocked).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter",
@@ -79,8 +62,7 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
     "None",
     "None"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"The title says Mixed Industries (West). Which time zone do the AEs and customers work in, and how does someone based in Northern Virginia cover it?\"",
@@ -94,50 +76,43 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "the Challenge/Panel; the demo must start from the client's pain; the site's clinic call center role-play fits."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-voice"
-   ],
-   "why": "the words every demo uses (IVR, routing, handle time, first contact resolution), Talkdesk's products in a few lines, and how its main competitors describe themselves."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-solutions"
-   ],
-   "why": "the loop, including its junior SE part."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "objections"
-   ],
-   "why": "the Salesforce-integration objection and the competitors the posting names."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting asks for it."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "CXA is agents, and the CXA question is asked."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "the panel plays the client."
+   ]
   },
   {
    "tier": "more",
@@ -146,22 +121,19 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
     "stories",
     "project",
     "recruiter"
-   ],
-   "why": "the early rounds."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it names Talkdesk among contact center vendors: AI agents take the simple calls, vendors charge per resolution, and since 2026-08-02 the EU AI Act requires telling people they are talking to an AI."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "only OTE is posted, not the base."
+   ]
   },
   {
    "tier": "more",
@@ -169,8 +141,7 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
     "crm-data",
     "design-connect",
     "reply"
-   ],
-   "why": "CRM systems, integrations, and follow-up and technical documents are named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -179,8 +150,7 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
     "rag",
     "api",
     "pilot"
-   ],
-   "why": "; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -191,8 +161,7 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
     "metrics",
     "questions",
     "ai-tools"
-   ],
-   "why": "(it covers the BrightHire recording) (why an associate role)."
+   ]
   },
   {
    "tier": "skip",
@@ -201,20 +170,14 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
     "code-data",
     "code-read",
     "tests"
-   ],
-   "why": ". Evidence: the accounts from 2023, 2025 and 2026 list each step and none includes code or an online test [candidate reports only]; the site's own tally of junior SE loops at Talkdesk and Salesforce finds no coding round; the posting asks for no code."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "design-how",
     "design-blocks"
-   ],
-   "why": ". Evidence: no design round in any of the same accounts [candidate reports only]."
+   ]
   }
- ],
- "missing": [
-  "Talkdesk's Agent Builder and AI Gateway in depth. The site covers the rest of the product map in a few lines, and how the main competitors describe themselves.",
-  "Pay for an associate solutions engineer: how the variable part and the team quota are set. The site defines OTE and the usual splits."
  ]
 };

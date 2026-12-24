@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/deepgram-people-ai-operations-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["deepgram-people-ai-operations-specialist"] = {
- "id": "deepgram-people-ai-operations-specialist",
- "employer": "Deepgram",
- "title": "People AI Operations Specialist",
- "tracker": 158,
- "score": "4.2",
- "status": "Applied",
- "job": "ai-eng",
- "line": "(inferred) a recruiter screen, a hiring manager talk, a practical exercise, a cross-functional panel and a live demo of a past win, as in Deepgram's Singapore process (2026-12-02), with the walk-through of a workflow you built that every posting promises; time to offer 22 days on average for all Deepgram roles [candidate reports only].",
- "risk": "no one has reported a People interview at Deepgram and its People tools are new to you, so the walk-through of the Proptimal agent has to carry the loop; and follow-up is often slow, so ask for the timeline in the first call.",
  "first": [
   "project",
   "ai-tools",
@@ -29,13 +19,6 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   "Corrected on 2026-12-23 (review): the card counted four of five; a search summary on 2026-12-23 added an October 2026 Marketing report of a rejection more than two weeks after the second round."
  ],
  "steps": {
-  "lead": "Typical: not published for this role, and timing not reported for it (as of 2026-12-23). Glassdoor gives an average of 22 days for all Deepgram roles (search summary, 2026-12-23) [candidate reports only]. A third-party guide for engineering roles says 3 to 5 weeks (published 2026-05-06, updated 2026-07-12; aggregator, not counted). No report covers this title or any People role, so every step below comes from nearby roles: the Singapore Senior Pre-Sales Solutions Engineer process that Deepgram prints in that posting (2026-12-02;; an earlier repo note recorded the same pattern,) and Glassdoor search summaries for engineering, sales and customer success loops [candidate reports only]. The shape for this role is inferred from the posting.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -67,11 +50,6 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
     "Possibly Talent, IT, Security and Finance, the groups the posting names [inferred from JD]",
     "The four principles, work across teams, care with employee data"
    ]
-  ],
-  "notes": [
-   "Online test: none reported by name for any Deepgram role. One engineering candidate described a coding task with six conflicting test cases (date not shown) [candidate reports only]; it may have been a test or a take-home.",
-   "The careers page gives no steps, only a warning about fake recruiters; real recruiting mail comes only from an @deepgram.com address.",
-   "Posting check: still listed on 2026-12-23 in the People department, remote in the US, pay unchanged."
   ]
  },
  "ask": [
@@ -86,265 +64,223 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "every posting says to expect a walk-through of a workflow you built."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "the posting's AI-first block asks you to verify and stand behind what an agent produces, and to say where AI stopped and your judgment began; people analytics that an AI tool reads; not named; no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agents that answer, gather, start processes and complete defined actions, with human-in-the-loop controls and escalation paths."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "mcp-build"
-   ],
-   "why": "MCP is named among the AI tooling the posting asks for."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why-that"
-   ],
-   "why": "the walk-through will ask why each choice, what broke and what you would change [inferred from JD]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "the walk-through may be live; Deepgram's one published process ends with a live demo of a past win, and an engineering loop had a 90-minute demo adding features."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the four principles are what you are judged on, and difficult stakeholders is a reported question."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-biz"
-   ],
-   "why": "picking high-impact uses, measuring time saved, and safeguards for sensitive workflows are all named duties."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "REST APIs, webhooks and JSON are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "connecting People tools through APIs, webhooks and platforms such as Zapier, Workato or n8n is named; its deeper text covers Zapier, Make and n8n."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ipaas"
-   ],
-   "why": "the People tools the posting names (Ashby, BambooHR, Lattice, Pave and Carta), what each holds, how a hire's record moves between them through APIs and webhooks, and onboarding and offboarding as one flow."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "working Python is required, and a light hands-on task is possible [inferred from JD]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "working SQL is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "internal knowledge bases are named, and an agent over policy documents must respect who may see what."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval"
-   ],
-   "why": "you must verify what an agent produces and measure quality and consistency."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-access"
-   ],
-   "why": "access controls and security work with IT and Security are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-live"
-   ],
-   "why": "turning successful prototypes into production tools with Engineering and IT is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "people analytics and dashboards are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "ARR per employee is the posting's example; define it so two people get the same number."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "vague"
-   ],
-   "why": "the role turns messy People processes into workflows and asks for comfort with ambiguity."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "explaining technical trade-offs to non-technical partners is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "documenting what you build so others can maintain it is named; its help-article and runbook parts fit."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "signin"
-   ],
-   "why": "Okta and Google Workspace are in the stack the posting lists as a plus, and onboarding and access controls are named duties; its SCIM part covers creating and removing accounts for joiners and leavers. Moved down on 2026-12-23 (review), because the posting lists the identity stack only as a plus."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "access-life"
-   ],
-   "why": "onboarding is a named duty : accounts from the HR record on day one, and the leaver's last day, with the laptop and data handover."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Ashby, BambooHR, Lattice, Pave, Carta and the identity stack are named and not in your CV; its Google Workspace part covers Apps Script, a plus in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "People is a new domain for you, and the role asks 1 to 3 years; interest in the role was asked in the same screen; the published process and the sales and customer success loops have a manager talk; here, probably the Director of People Operations [inferred from JD]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "Deepgram's one published process starts with a recruiter screen on experience, motivation and logistics, and most reported Deepgram loops start with a recruiter; background and experience were asked in a January 2026 Deepgram screen."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "takehome"
-   ],
-   "why": "engineering loops had take-homes; no reports either way for this role."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "not named in the posting; one engineering task had six conflicting test cases; no reports either way for this role."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "leader"
-   ],
-   "why": "sales loops met the COO and customer success loops senior leadership; no reports either way for this role."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "limit"
-   ],
-   "why": "questions on the People tools will pass what you know; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "aicost"
-   ],
-   "why": "not named, but it backs the prompt caching number in your walk-through; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "gov"
-   ],
-   "why": "written for public data, but its personal data rules and its hiding of small counts apply to people dashboards, which must protect employee data; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "Deepgram sells API services and the posting's example metric is ARR per employee; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-voice"
-   ],
-   "why": "what Deepgram's customers build: turning speech into text, and deciding when a caller has finished; for \"why Deepgram\"."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-revops"
-   ],
-   "why": "written for sales operations; its part on a small live change during a walkthrough fits [inferred]; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "questions"
-   ],
-   "why": "five 2026 reports describe slow or no follow-up."
+   ]
   }
- ],
- "missing": [
-  "People systems by name, a plus in the posting: Metaview (interview notes, beside the applicant tracking system), OysterHR, SequoiaOne and Ethena.",
-  "First-week tasks and a new hire's policy questions as steps of the onboarding workflow. The site covers the records, the accounts, the laptop and the last day.",
-  "A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events)."
  ]
 };

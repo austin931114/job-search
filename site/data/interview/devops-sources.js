@@ -11,15 +11,10 @@ window.INTERVIEW.devops = {
   topic: "k8s",
   name: "Containers and pipelines",
   title: "Containers, pipelines and running services",
-  lead: "Docker, Kubernetes, Helm, CI/CD, Terraform and monitoring, in plain English: a quick review, how to answer, the topics, what real interviews were like, live rounds to run yourself, files and small scripts to write from memory, code to review, and practice questions.",
   checked: "2026-12-22",
   labels: {
     breaks: "How it goes wrong",
-    scenarios: "Live rounds, cases and reviews",
-    scenariosSub: "{n} cases. In a live round, say your next check out loud before you open it. The outputs are examples.",
-    scenariosShort: "Cases",
-    fix: "Then:",
-    sourcesSub: "{n} pages: official documentation, source code, what employers say about their own interviews, and reports from candidates. Each one was opened on 2026-12-22, except Glassdoor, Taro, Blind and PracHub. They block automated reading, so they were read through search results."
+    fix: "Then:"
   },
   sourceGroups: ["Kubernetes",
     "Docker",

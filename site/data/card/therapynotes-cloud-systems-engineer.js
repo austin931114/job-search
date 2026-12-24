@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/therapynotes-cloud-systems-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["therapynotes-cloud-systems-engineer"] = {
- "id": "therapynotes-cloud-systems-engineer",
- "employer": "TherapyNotes",
- "title": "Cloud Systems Engineer, Infrastructure",
- "tracker": 91,
- "score": "3.8",
- "status": "Applied",
- "job": "devops",
- "line": "an automated application screen (knock-out questions and Tofu Technologies verification and fraud checks), then, in engineering reports, an HR screen, a recorded behavioral video, a timed technical test of about 1.5 hours, and a manager or panel conversation; 3 days to 2 weeks in most reports.",
- "risk": "a timed technical test (multiple choice plus two coding problems, about 1.5 hours, in a 2026 developer report) whose cloud version is unknown, on top of tool gaps in Windows Server, PowerShell, Packer and Azure networking [candidate reports only for the test].",
  "first": [
   "terraform",
   "azure",
@@ -29,13 +19,6 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
   "**Best \"why us\" fact:** a behavioral health EHR company founded in 2010 by a clinical psychologist and a web technologist (as of 2026-12-23) that earned a HITRUST AI security certification for the AI features in TherapyFuel in April 2026 (as of 2026-04-23). Audited controls likely mean your infrastructure work feeds audit evidence (inference)."
  ],
  "steps": {
-  "lead": "Typical: four rounds in engineering reports, and the Cloud Engineer was told there are 4 rounds (as of 2025-03) [candidate reports only]. Process length: 3 days for a Lead Database Engineer (January 2025) and 2 weeks for a Software Engineer (September 2025) and a Senior Developer (January 2024) (search summaries); Indeed's summary says about two weeks (as of 2026-12-23) [candidate reports only]. Time to offer: not published.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application screen",
@@ -73,8 +56,7 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "Leadership",
     "Fit"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"What is the split today between Windows Server and RHEL, and between virtual machines and AKS, and where is the platform heading next year?\"",
@@ -88,24 +70,21 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
    "tier": "more",
    "ids": [
     "rounds-devops"
-   ],
-   "why": "only a partial cloud loop is reported here."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "terraform",
     "azure"
-   ],
-   "why": "IaC with modules, review and pipelines on an Azure platform; the form screened on Kubernetes plus IaC."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s",
     "k8s-bad"
-   ],
-   "why": "AKS."
+   ]
   },
   {
    "tier": "more",
@@ -115,16 +94,14 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "endpoints",
     "hybrid",
     "dns"
-   ],
-   "why": "private connectivity and resource discovery; these pages are written for AWS, so map each part to Azure."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "survive",
     "db-copies"
-   ],
-   "why": "backup, recovery, restore tests and retention."
+   ]
   },
   {
    "tier": "more",
@@ -132,23 +109,20 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "incident",
     "postmortem",
     "monitoring"
-   ],
-   "why": "on-call, Datadog, and learning from incidents."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "otel"
-   ],
-   "why": "Datadog is the monitoring tool the posting names: traces, sampling and Datadog queries by name."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method",
     "patterns"
-   ],
-   "why": "troubleshooting across layers."
+   ]
   },
   {
    "tier": "more",
@@ -158,15 +132,13 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "disk",
     "linux-logs",
     "os"
-   ],
-   "why": "RHEL and Windows Server."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "windows"
-   ],
-   "why": "Windows Server and PowerShell are in the posting's stack: safe scripts, running them on many servers, and service accounts."
+   ]
   },
   {
    "tier": "more",
@@ -175,8 +147,7 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "tests",
     "oa-start",
     "oa-video"
-   ],
-   "why": "scripts, the timed test and the recorded video."
+   ]
   },
   {
    "tier": "more",
@@ -185,37 +156,32 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "git",
     "iam",
     "why-that"
-   ],
-   "why": "delivery as code, least privilege and auditability, and reasons for every choice."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health",
     "ind-how"
-   ],
-   "why": "for the one-minute answer to \"what do you know about us\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "patch"
-   ],
-   "why": "patching Windows Server and RHEL without an outage, which the posting names."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "vuln"
-   ],
-   "why": "vulnerability remediation is named in the posting: which findings to fix first, with KEV, EPSS and CVSS."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sec-frameworks"
-   ],
-   "why": "read \"Audit evidence from cloud work: what passes and fails\" for access reviews, patch records and restore tests under HIPAA and HITRUST."
+   ]
   },
   {
    "tier": "less",
@@ -226,8 +192,7 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "load",
     "release",
     "docker"
-   ],
-   "why": "no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -239,22 +204,14 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "why",
     "questions",
     "oa-ai"
-   ],
-   "why": "(the Tofu checks)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle",
     "langs"
-   ],
-   "why": "the developer test had two coding problems. If the recruiter says the cloud test includes C#, review C# basics first."
+   ]
   }
- ],
- "missing": [
-  "Packer, for building machine images.",
-  "Spacelift, and OpenTofu as a daily tool.",
-  "Azure networking specifics: Virtual WAN, Azure Firewall, hub-and-spoke and private DNS zones.",
-  "Restore tests for Azure VMs and files. The site's restore-test text covers databases, and the record a restore test leaves for an auditor."
  ]
 };

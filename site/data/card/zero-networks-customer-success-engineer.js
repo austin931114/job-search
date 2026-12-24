@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/zero-networks-customer-success-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["zero-networks-customer-success-engineer"] = {
- "id": "zero-networks-customer-success-engineer",
- "employer": "Zero Networks",
- "title": "Customer Success Engineer",
- "tracker": 198,
- "score": "3.6",
- "status": "Applied",
- "job": "support",
- "line": "likely an HR or recruiter screen, a Customer Engineering manager with firewall and Windows questions, a senior director, the CEO, then HR; about 4 to 5 conversations over 2 to 4 weeks (company average 13 days).",
- "risk": "Active Directory, PowerShell and Windows are listed under \"Must have\" and your CV shows none of them; Comeet also tags the job Senior (Built In says Mid level), and Charlotte is preferred.",
  "first": [
   "open",
   "dns",
@@ -30,13 +20,6 @@ window.CARD["zero-networks-customer-success-engineer"] = {
   "Why us, and the CEO: two of three customer-facing reports went up to the CEO (as of 2026-12-23) [candidate reports only]. Revenue rose 100% in a year, net dollar retention is above 120%, and the median time to a segmented asset is 45 days (company figures; as of 2026-09-04)."
  ],
  "steps": {
-  "lead": "Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 interviews, 37.5% positive; stages: skills test 30%, phone 28%, one on one 28%, personality test 8% (as of 2026-09-28); the 2 Customer Engineer interviews average 16 days, split evenly between phone, skills test and one on one (as of 2026-12-23) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "HR or recruiter screen (likely)",
@@ -74,11 +57,6 @@ window.CARD["zero-networks-customer-success-engineer"] = {
     "HR",
     "Offer details"
    ]
-  ],
-  "notes": [
-   "Reported loops [candidate reports only]: the June 2024 Customer Engineer loop took 4 weeks with good communication, and the candidate declined the offer (as of 2024-06-26); a 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18).",
-   "A training or presentation exercise: no reports either way; training is a core duty.",
-   "Zero Networks prints no hiring process (as of 2026-12-23). R&D candidates in 2025 and 2026 report no answer after final rounds [candidate reports only]."
   ]
  },
  "ask": [
@@ -96,15 +74,13 @@ window.CARD["zero-networks-customer-success-engineer"] = {
     "dns",
     "ip",
     "tcp"
-   ],
-   "why": "the OSI question, twice; a drop gives a timeout, a closed port \"refused\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "firewalls"
-   ],
-   "why": "written for AWS; stateful filtering and proving a block carry over."
+   ]
   },
   {
    "tier": "more",
@@ -112,47 +88,41 @@ window.CARD["zero-networks-customer-success-engineer"] = {
     "it-desk",
     "os",
     "worktools"
-   ],
-   "why": "for the honest answer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api",
     "scripts"
-   ],
-   "why": "the REST API and scripting must-haves."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "from purchase to protected assets."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "patterns",
     "incident"
-   ],
-   "why": "a block rule that stops a business system."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay",
     "explain"
-   ],
-   "why": "training and calming an admin."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader",
     "limit"
-   ],
-   "why": "(Active Directory depth)."
+   ]
   },
   {
    "tier": "more",
@@ -161,15 +131,13 @@ window.CARD["zero-networks-customer-success-engineer"] = {
     "why",
     "stories",
     "questions"
-   ],
-   "why": "why move from engineering into post-sale customer success, with no CSM title yet."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "windows"
-   ],
-   "why": "Windows Firewall profiles, precedence, Group Policy and logs, service accounts, and PowerShell with CSV and a REST token, all must-haves."
+   ]
   },
   {
    "tier": "less",
@@ -179,28 +147,19 @@ window.CARD["zero-networks-customer-success-engineer"] = {
     "net-tools",
     "linux-net",
     "discovery"
-   ],
-   "why": "(presales overlap in 2024)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no customer-facing report mentions one, but Customer Engineer stages include a skills test [candidate reports only]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-sec"
-   ],
-   "why": "how security companies earn renewals (NRR, GRR, customer health) and what changed in 2025 and 2026 (platform deals, stolen app tokens), for \"What do you know about our industry?\"; it does not name Zero Networks (added to the site 2026-12-23)."
+   ]
   }
- ],
- "missing": [
-  "Microsegmentation and zero trust: east-west traffic, lateral movement, allow lists, and SSH and PsExec among the admin protocols. The site covers learning then enforcement, and the Windows admin protocols (RDP, SMB, WinRM, WMI, RPC).",
-  "Active Directory for segmentation: the traffic to and from domain controllers that segmentation rules must allow.",
-  "PowerShell modules for admins.",
-  "OT segmentation, and customer success for a security rollout: milestones, break-glass plans, change windows and progress reports. The site covers change windows only for an IT desk."
  ]
 };

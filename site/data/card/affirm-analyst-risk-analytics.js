@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/affirm-analyst-risk-analytics.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["affirm-analyst-risk-analytics"] = {
- "id": "affirm-analyst-risk-analytics",
- "employer": "Affirm",
- "title": "Analyst (Risk & Analytics)",
- "tracker": 87,
- "score": "3.6",
- "status": "Applied",
- "job": "data-analyst",
- "line": "a recruiter or HR screen; in some loops a mostly SQL online test and a separate HR behavioral round; a hiring manager round with live SQL, pandas or a metrics case; a 24 to 48 hour take-home that you present; a panel, once 4 interviews in one day; about 4 weeks to offer [candidate reports only].",
- "risk": "No payments or fraud experience, which the posting lists first: say so plainly, then show your measured classifier work, and practice a fraud score cutoff and an identity check funnel in SQL before the hiring manager round.",
  "first": [
   "sql",
   "code-data",
@@ -29,13 +19,6 @@ window.CARD["affirm-analyst-risk-analytics"] = {
   "This is one of your two Affirm applications allowed until 2027-01-21 unless you say yes to more (as of 2026-12-22)."
  ],
  "steps": {
-  "lead": "Typical: about 4 to 5 steps after the application, in an order that differs by loop. Glassdoor shows about 27 days to hire for Affirm data analyst roles, from 4 interviews, with difficulty 3.5 out of 5; 28 days on its Analyst page, from 7 interviews, where a phone interview (38 percent) and a group panel (25 percent) are the commonest stages; and 28 days on the Senior Risk Analyst page, from one interview. For Affirm as a whole it shows 21 days on one page and 26 on another. A Data Analyst review dated April 2025 took 4 weeks, and reviews with no role stated give about 2 to 7 weeks (all search summaries, the pages were not seen) [candidate reports only]. Corrected on 2026-12-23 (review): the data analyst figure was marked unverified with no count; a later search summary gives its count, and the company-wide figure differs by page. One Analyst report (Toronto, October 2025) called the process tedious, with long waits between steps [candidate reports only]. The steps come from nearby Affirm titles (Analyst, Data Analyst, Senior Risk Analyst, Credit Analyst, Credit Risk Analyst and fraud-titled roles), not from Trust and Safety.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or HR screen",
@@ -79,8 +62,7 @@ window.CARD["affirm-analyst-risk-analytics"] = {
     "Partners named in the posting: ML, Product, Engineering, data engineering",
     "Collaboration; presenting a use case"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The posting mentions tiered cutoffs for proprietary fraud models. How are cutoffs set and reviewed today, and by which segments?",
@@ -95,164 +77,140 @@ window.CARD["affirm-analyst-risk-analytics"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "live SQL is the most reported item: about LeetCode medium with the hiring manager (2024), a SQL-only onsite round (2023), SQL phone screens with CTEs and window functions (2025), whiteboard SQL and an online test of mostly SQL [candidate reports only]; it includes a signup funnel query and approval rate by channel and month."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "Python problems are reported with the hiring manager (2023), simple pandas tasks done live with the hiring manager (2024), Python in phone screens (2024 and 2025), and a 24-hour take-home in Python in a Jupyter notebook [candidate reports only]; fluent Python is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "the 2025 hiring manager asked for five metrics for a new in-app feature, and a Toronto case asked for metrics of company health and user engagement [candidate reports only]; you would define and own success metrics."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats"
-   ],
-   "why": "the posting's online experiments, and a hiring manager round on documentation and experimentation (Toronto, July 2025) [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "bizcase"
-   ],
-   "why": "the reported metric cases, a small case with the hiring manager (2024), and a probability question that came down to an expected value (2024), which it covers too [candidate reports only]; plus a loan application funnel and a drop in approvals to break down by step and segment."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome",
     "takehome-data"
-   ],
-   "why": "take-homes of 24 to 48 hours are reported, and they are presented [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "credit"
-   ],
-   "why": "covers this posting's tiered fraud cutoffs and what a cutoff trades away."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "fraud-score"
-   ],
-   "why": "tiered cutoffs for fraud models are a named duty: a score band table, and precision at each cutoff."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "the posting names fraud, identity and payment processing; this explains synthetic identity and account takeover, why much synthetic fraud is booked as credit loss, how a pay-over-time lender earns, and score cutoffs with precision and recall."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "id-fraud"
-   ],
-   "why": "the posting names fraud and identity conversion, and the hiring manager may ask about step-up verification; it places each identity check in a lender's application with its step-up rules, and shows how a lender confirms fraud and counts the loss."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-code"
-   ],
-   "why": "a 2025 loop had an online test of mostly SQL, platform not named [candidate reports only]; its part on SQL in a timed test, where the output must match exactly, applies to any platform."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-start"
-   ],
-   "why": "the 2025 online test is reported without its platform or length [candidate reports only]; ask which test it is and its rules before you start."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ml-basics"
-   ],
-   "why": "precision and recall for fraud model cutoffs, and what to monitor while fraud labels are still arriving."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "Python problems are reported but their kind is not [candidate reports only], and a prep site says data analyst candidates got list manipulation questions [prep-site retelling]; practice small functions on lists and dictionaries."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the posting names collaboration, influence and juggling priorities, and a risk-role candidate was asked about several priorities and keeping stakeholders informed [candidate reports only]; have a true story for each, and for No fine print and It's on us."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "payments"
-   ],
-   "why": "payment processing basics are in the posting; its deeper reading, Ecommerce basics, explains where a drop in checkout conversion points."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting asks you to explain findings to technical and non-technical audiences."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "the posting asks for actionable dashboards and reports."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "products"
-   ],
-   "why": "the posting asks you to understand how the product works; this covers Affirm's checkout and money flow."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "the posting asks you to help data engineering maintain the pipelines for core datasets."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "2024 HR screens asked why Affirm and how much you know about it [candidate reports only]; use the transformer underwriting result as the fact you looked up."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-analyst"
-   ],
-   "why": "the site's own notes on analyst loops, Affirm included."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reconcile"
-   ],
-   "why": "fraud counts that differ between sources."
+   ]
   }
- ],
- "missing": []
+ ]
 };

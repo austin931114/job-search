@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/bjak-applied-ai-engineer-ai-finance-agent.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
- "id": "bjak-applied-ai-engineer-ai-finance-agent",
- "employer": "BJAK",
- "title": "Applied AI Engineer - AI Finance Agent",
- "tracker": 76,
- "score": "3.7",
- "status": "Applied",
- "job": "ai-eng",
- "line": "posting: an online assessment or practical task, a technical interview, then a CEO or final round, with an offer within 1 week for strong candidates; reports for other roles add a timed TestGorilla test, live coding and system design, and an HR call before or after the test, over 2 to 4 weeks [candidate reports only].",
- "risk": "the timed online test comes first and decides most outcomes, and HR may undersell it, so practice timed Python problems on heaps and graphs plus ML and PyTorch basics with no AI help, and take the test in a long, quiet slot the day the link arrives.",
  "first": [
   "code-puzzle",
   "ml",
@@ -28,13 +18,6 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
   "Where the evidence is thin: all reports are for other titles or regions, read as Glassdoor search summaries except one page of 3 product designer reports read in full; a second search found no US report and 0 Mandarin posts; BJAK's careers page has no hiring guide or candidate FAQ; nothing public says what the CEO round asks; reports describe no feedback, missed interviews and unclear next steps [candidate reports only]. This is your second BJAK application, so BJAK may treat both as one candidacy [inferred from and]."
  ],
  "steps": {
-  "lead": "Typical: 3 rounds after the application, and for strong candidates BJAK aims to finish and make an offer within 1 week from the start of interviews (as of 2026-12-21). It can take longer: a US product designer (interviewed October 2025, review dated 2025-12-11) had 4 rounds over 3 weeks, an HR call, a 3-day design task, then rounds with an executive director and the chairman, and got a verbal offer that was withdrawn a day later when the job was canceled; another product designer took 4 weeks (October 2025); and an AI and ML candidate who came through a recruiter reported about 2 weeks and no offer (August 2025 in one summary) [candidate reports only]. Corrected on 2026-12-23 (review): the card said the US product designer got no offer. The same steps are printed on at least 1,319 of BJAK's 1,543 postings (as of 2026-12-23), including your other BJAK application (row 62, card bjak-applied-ai-engineer.md).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Online assessment or practical task",
@@ -60,8 +43,7 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
     "HR",
     "Behavioral and past-experience questions (one 2026 report); efficiency and overtime (one 2026 product designer)"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The role covers claims, renewals and payments. Is the AI Finance Agent for consumers, for your operations team, or both, and which workflow comes first?",
@@ -75,210 +57,178 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic \"A puzzle you have not seen: choose the approach from its words\" walks through Dijkstra's method with a heap."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ml",
     "ml-basics"
-   ],
-   "why": "ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. The longer text of the first topic, \"PyTorch basics for an LLM application engineer\", covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-code-other"
-   ],
-   "why": "candidate reports name TestGorilla; its topic \"TestGorilla: short tests where a skip counts as wrong\" covers no going back, webcam snapshots and one display."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-start"
-   ],
-   "why": "HR once quoted far too short a length, and a product designer's clock started when the email was sent [candidate reports only]; it covers what to ask, the setup the day before, and the time per item."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "the first step is a timed test, and fast finishers go first."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "the first step may be a practical task instead of a test."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data",
     "code-build"
-   ],
-   "why": "the posting asks for Python and backend work, and comfort with messy real-world data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-ai"
-   ],
-   "why": "candidates describe a proctored test (screen share, a phone camera, in one report AI proctoring), and the AI rule for this test is not reported; ask for it in writing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agents for claims, renewals and payments, with dangerous steps behind code and a person; its topic \"Design an agent for a claims, support or finance task\" walks through a claims agent."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval",
     "ai-live"
-   ],
-   "why": "evaluation and monitoring are named, and they are your main gap."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "documents and knowledge bases are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "the agent connects to internal APIs and business systems."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-how"
-   ],
-   "why": "the posting asks you to design evaluation, monitoring and fallback flows, and candidates describe a system design talk."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-live"
-   ],
-   "why": "the posting asks you to prototype, test with users or operators, then productionize what works, and rules out treating AI as demos."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "the technical call may open your own code."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aicost"
-   ],
-   "why": "the posting names latency and cost; the study sheet marks it More important for BJAK."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "langs"
-   ],
-   "why": "this posting prefers Python, but the shared form asked about Node.js and one AI and ML candidate's technical interview turned to it [candidate reports only]; answer at your true level."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader"
-   ],
-   "why": "the last round is with a CEO."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "payments"
-   ],
-   "why": "payments are one of the named workflows."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "the posting names claims, renewals and payments, with insurance on the plus list; it covers how an insurer earns (premiums against claims and expenses, the combined ratio), the US rules on insurers' AI, and how payment companies earn. Its sample answer has a sentence for BJAK with the same figure as BJAK's own pages, more than 9 million users (checked 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "the posting names building with AI tools; ask the rules before the test."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the behavioral questions in that HR call; give each story your own part and a number."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-ai"
-   ],
-   "why": "it has a row on BJAK's printed steps."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why-that"
-   ],
-   "why": "defend the design of your own agent."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "limit"
-   ],
-   "why": "for insurance and US finance questions beyond your experience."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay"
-   ],
-   "why": "no US posting shows pay, and the report says it may be below US norms; ask for the range first."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks"
-   ],
-   "why": "a US product designer's verbal offer was withdrawn a day later when the job was canceled (October 2025) [candidate reports only]; get any offer in writing (added 2026-12-23 in the review)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "questions"
-   ],
-   "why": "reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review)."
+   ]
   }
- ],
- "missing": [
-  "How an insurance policy renews, what moves one customer's premium, and what an agent may tell a customer about either. The posting names renewals. The site covers a claims agent with policy checks, and how an insurer earns."
  ]
 };

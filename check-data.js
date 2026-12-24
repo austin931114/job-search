@@ -251,7 +251,7 @@ const IV = W.INTERVIEW || {};
 Object.keys(IV).forEach((k) => {
   const g = IV[k], w = 'interview ' + k, src = g.sources || {}, used = new Set();
   tags({ roles: g.roles, topics: g.topic ? [g.topic] : [] }, w);
-  ['name', 'title', 'lead', 'checked'].forEach((f) => { if (!isStr(g[f])) bad(w, 'no ' + f); });
+  ['name', 'title', 'checked'].forEach((f) => { if (!isStr(g[f])) bad(w, 'no ' + f); });
   Object.keys(src).forEach((s) => { if (!src[s] || !isStr(src[s].t) || !isUrl(src[s].u)) bad(w, 'source ' + s + ' needs a title and an https link'); });
   const cite = (keys, at) => keys.split(/\s+/).filter(Boolean).forEach((s) => { used.add(s); if (!src[s]) bad(at, 'unknown source ' + s); });
   (function look(x, at, key) {

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/alarmcom-devops-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["alarmcom-devops-engineer"] = {
- "id": "alarmcom-devops-engineer",
- "employer": "Alarm.com",
- "title": "DevOps Engineer (JR106244)",
- "tracker": 110,
- "score": "3.8",
- "status": "Applied",
- "job": "devops",
- "line": "no DevOps report; Alarm.com engineering reports [candidate reports only] show possibly a HackerRank test, a recruiter or HR screen, a phone or video interview with an engineer or the hiring manager, 2 or 3 technical interviews ending in an onsite day in Tysons, and sometimes a final behavioral round with directors; about 2 to 5 weeks.",
- "risk": "the build and release tools the posting names and the CV lacks (Jenkins, Bamboo, ArgoCD, RKE2, Grafana, PowerShell, Windows Server), in a loop where coding can come early; map each one to a tool you have run, and practice a short log-parsing script out loud.",
  "first": [
   "pipeline",
   "k8s-bad"
@@ -27,13 +17,6 @@ window.CARD["alarmcom-devops-engineer"] = {
   "Plan for a behavioral last round: a Software Engineer II loop ended with behavioral questions from some company directors on culture fit and leadership potential (the page shows both March 2024 and May 2025), another loop ended with a video interview with a director on your resume and behavioral questions (date not shown), and a web development loop also ended with a behavioral interview [candidate reports only, 3]. Bring one story about leading without authority and one about a hard call [inferred from these reports]."
  ],
  "steps": {
-  "lead": "Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]. Indeed says the process usually takes about two weeks (from 29 interviews; its medium difficulty comes from 36 and its favorable experience from 26, so the three counts belong to three measures), Glassdoor's Software Engineer page gives an average of 29 days against 27 for Alarm.com overall, and single reports say 3 to 5 weeks [candidate reports only]. Software Engineer stage mix (not company-wide), from Glassdoor's summary of 65 Software Engineer interviews: phone interview 30%, one-on-one 24%, skills test 13%, presentation 11%; 55% positive, difficulty 3 of 5 [candidate reports only]. One software engineer report gives the order as an online test, an HR screen, a phone interview, then 3 in-person interviews back to back; another had an onsite in Tysons of 5 interviews of about 30 minutes each (dates not shown) [candidate reports only]. After each interview the recruiter calls to schedule the next one, per one report. Likely loop: a recruiter or phone screen, possibly with an engineer, a hiring manager screen from the Tooling Team, possibly a HackerRank or scripting test, two or three technical interviews (one could be onsite in Tysons), a behavioral final round, then an offer [inferred from JD and candidate reports].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or phone screen",
@@ -71,8 +54,7 @@ window.CARD["alarmcom-devops-engineer"] = {
     "Team members; directors in two reported final rounds",
     "Behavior, culture fit, leadership potential, communication"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The posting names both RKE2 and AKS, and the 10-K describes network operations centers in Phoenix and Ashburn. Which workloads run on self-managed RKE2 and which on AKS, and is anything moving between them?",
@@ -86,78 +68,67 @@ window.CARD["alarmcom-devops-engineer"] = {
    "tier": "more",
    "ids": [
     "pipeline"
-   ],
-   "why": "the core of build and release work; it includes the Jenkins, GitHub Actions and GitOps (Argo CD) topics."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ci"
-   ],
-   "why": "the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and C#/.NET builds on a Windows build machine."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s-bad"
-   ],
-   "why": "debugging a failed rollout."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s"
-   ],
-   "why": "RKE2 and AKS clusters; it includes Helm and node drains."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "k8s-self"
-   ],
-   "why": "the posting names RKE2 next to AKS; it says who runs the control plane, etcd backups, certificates and upgrades on each."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "terraform"
-   ],
-   "why": "state, plan and apply in CI, drift."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "release"
-   ],
-   "why": "deployments and the way back."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "monitoring"
-   ],
-   "why": "Grafana dashboards and alerts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "scripts"
-   ],
-   "why": "Bash or PowerShell scripting, and the likely test."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "windows"
-   ],
-   "why": "PowerShell scripting and Windows Server are named: a script that is safe to run twice, running it on many servers, and service accounts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "troubleshooting escalations with limited direction."
+   ]
   },
   {
    "tier": "more",
@@ -165,151 +136,127 @@ window.CARD["alarmcom-devops-engineer"] = {
     "boot",
     "process",
     "disk"
-   ],
-   "why": "Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "the posting asks for a programming language, HackerRank tests appear in Alarm.com engineering loops, and one 2024 technical interview held a coding problem from each of two interviewers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-code"
-   ],
-   "why": "HackerRank is the test platform named in Alarm.com engineering reports from 2019 to 2025."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-start"
-   ],
-   "why": "ask which test this team sends and its rules; one reported test ran 90 minutes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "open"
-   ],
-   "why": "a 2024 Alarm.com technical interview, probably for a device engineer intern, asked how the internet works."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "engineering loops end with a behavioral round, held by directors in two reports."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "Alarm.com reports describe a call or interview with the hiring manager before the final rounds; walk through one pipeline you built in depth and say why the Tooling Team."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "docker"
-   ],
-   "why": "containers in build and release environments."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "azure"
-   ],
-   "why": "Azure and AKS are named; its Azure topic covers AKS, ACR and Azure Pipelines."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "os"
-   ],
-   "why": "Windows Server and PowerShell are named, with a topic on them for a Linux person; it also covers threads and race conditions, which came up in Alarm.com intern and embedded loops."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "the on-call rotation."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "a recent Alarm.com phone screen asked how you use AI; the posting does not name AI."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "how to answer about Jenkins, Bamboo, ArgoCD, RKE2 and Grafana, which the posting names and your CV does not; its worked examples are support and sales tools, not build tools."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "postmortem"
-   ],
-   "why": "blameless reviews."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "git"
-   ],
-   "why": "GitOps starts with Git; the GitOps topics themselves are in \"Pipelines: build, test, release\"."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why-that"
-   ],
-   "why": "defending tool choices."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "linux-inside"
-   ],
-   "why": "the posting asks for Linux administration and troubleshooting, which \"Boot, services and user data\" and \"Processes, users and permissions\" cover first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "design-infra"
-   ],
-   "why": "the posting asks you to design pipelines, not systems; a 2024 onsite covered higher-level topics, but no report names an infrastructure design prompt."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-devops"
-   ],
-   "why": "how these loops run elsewhere."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "cfn"
-   ],
-   "why": "the posting names Terraform for infrastructure as code and Azure or AWS as clouds, not CloudFormation; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-sec"
-   ],
-   "why": "for \"why us\": its practice question written for a DevOps engineer works out that 68% of Alarm.com's Q3 2026 revenue was SaaS and license revenue, so an outage or a bad release reaches many dealers' customers at once. The posting names no security industry topic; no reports either way."
+   ]
   }
- ],
- "missing": [
-  "Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops [candidate reports only]. The Tooling Team works with Quality Engineering, and the site covers only the test stages of a pipeline."
  ]
 };

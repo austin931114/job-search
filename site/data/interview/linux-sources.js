@@ -7,14 +7,7 @@ window.INTERVIEW.linux = {
   topic: "linux",
   name: "Linux",
   title: "Linux for the technical interview",
-  lead: "Everything on one page, in plain English: a quick review, how to answer, the topics with follow-up questions, the three question patterns, troubleshooting scenarios and simulations, Leadership Principles and practice questions.",
   checked: "2026-12-22",
-  labels: {
-    drill: "Fast round",
-    drillSub: "Some interviewers ask many short questions, about one each minute. Read the question, say one or two sentences or the command, then open it.",
-    scenariosSub: "{n} cases. Say your order of checks first, then open it. The last group has five simulations: say your next check, then open the output. These outputs are real. They come from practice servers and are only shortened. In the real job, the customer runs these commands and sends you the output.",
-    footer: "Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here. The server commands were tried on practice systems with Amazon Linux 2023 and Ubuntu 24.04 (containers), not on a real EC2 instance. The AWS commands were checked against the documentation, not run."
-  },
   sources: {
     "al-crontimers": { t: "Amazon Linux 2023 guide: systemd timers replace cron", u: "https://docs.aws.amazon.com/linux/al2023/ug/cron.html" },
     "al-determ": { t: "Amazon Linux 2023 guide: Deterministic upgrades through versioned repositories on AL2023", u: "https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html" },

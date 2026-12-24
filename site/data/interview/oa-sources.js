@@ -16,22 +16,11 @@ window.INTERVIEW = window.INTERVIEW || {};
     PUB = "https://pubmed.ncbi.nlm.nih.gov/";
   window.INTERVIEW.oa = { id: "oa", roles: ["support", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "devops", "bi-ae"], topic: "oatests", name: "Online tests and screens",
     title: "Online tests and screens, test by test",
-    lead: "The tests that employers send before or between interviews: what each one measures, how it is timed and scored, the habits that change the score, and one original practice item for each. The tags follow how many employers in your tracker use the test.",
     checked: "2026-12-23",
     sourceGroups: [OWN, LAW, VEND, DATA, CAND, PREP],
     labels: {
-      ask: "Practice item",
-      quickSub: "Read this first, and again right before a test.",
-      answerSub: "Six steps for any test, from the invitation to the follow-up questions.",
-      topicsSub: "What each test is, how it is timed and scored, how people lose points, how to prepare, and one original practice item with a worked answer.",
       breaks: "How people lose points",
-      checks: "How to prepare",
-      next: "Common follow-ups",
-      nextHead: ["If", "Then"],
-      practiceSub: "{n} quick questions, easy to hard. Time the speed test items: most should take under 20 seconds.",
-      sourcesSub: "{n} sources, from the strongest evidence to the weakest. An employer's or a vendor's own page is the strongest. A candidate report is one person's experience. The pages were opened in December 2026.",
-      sourcesTip: "Tap one to open the page.",
-      footer: "Unofficial study notes. Every practice item here is original: none is copied from an employer's or a vendor's test, and every company, name and number in a task is made up. Not affiliated with any employer, vendor or site named here."
+      checks: "How to prepare"
     },
     sources: {
       // Employers' own postings and hiring pages

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/ping-identity-customer-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["ping-identity-customer-success-manager"] = {
- "id": "ping-identity-customer-success-manager",
- "employer": "Ping Identity",
- "title": "Customer Success Manager",
- "tracker": 151,
- "score": "3.5",
- "status": "Applied",
- "job": "implementation",
- "line": "recruiter call, possibly a reasoning test, the VP or a manager of Customer Success, a senior or principal CSM, then sometimes cross-functional colleagues or a product talk; about 4 rounds over 3 to 4 weeks.",
- "risk": "the posting requires 4 years of customer success (you have client-facing years but no CSM title) and SFDC, Gainsight or an equivalent CRM (none on your CV), and 2 of 4 CSM reports had a reasoning test.",
  "first": [
   "signin",
   "tam-account",
@@ -29,13 +19,6 @@ window.CARD["ping-identity-customer-success-manager"] = {
   "Confirm early: $76,000 to $95,000 plus variable is the posted Colorado range; it includes your $80,000 floor but starts below it, and tops out under your $100,000 target, so ask what applies in Virginia and how large the variable part is (as of 2026-12-23). Some after-hours or weekend coverage; occasional travel to customer sites (as of 2026-12-22). 2026 reports for other roles describe weeks of silence, so follow up politely (as of 2026-06-08) [candidate reports only]."
  ],
  "steps": {
-  "lead": "Typical: about 4 rounds over 3 to 4 weeks. Glassdoor averages 25 days for CSMs (6 interviews). IQ and personality tests are 11% each of CSM stages and 13% each across all 229 Ping reports, where presentations are 9% (as of 2026-12-23) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter call",
@@ -73,8 +56,7 @@ window.CARD["ping-identity-customer-success-manager"] = {
     "Not reported",
     "A talk on one Ping product"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"On my accounts, how is the work split between me, the renewals account manager and the technical account manager?\"",
@@ -88,23 +70,20 @@ window.CARD["ping-identity-customer-success-manager"] = {
    "tier": "more",
    "ids": [
     "signin"
-   ],
-   "why": "SAML and OIDC in a 2026 TAM loop, CIAM in a 2023 CSM loop."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "success plans, health scores, EBRs, churn. The site's CSM card calls the job advisory (\"guides and enables but does not change the customer's systems\"); Ping wants a hands-on technical resource who leads incident communication, so prepare that version. Its renewal line (supporting a renewals manager) does match Ping; a week across many accounts, a renewal at risk, a mock business review."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident",
     "reply"
-   ],
-   "why": "the posting's first duty."
+   ]
   },
   {
    "tier": "more",
@@ -112,66 +91,57 @@ window.CARD["ping-identity-customer-success-manager"] = {
     "metrics",
     "bizcase",
     "crm-data"
-   ],
-   "why": "renewals and at-risk accounts, trends in support cases and surveys, and Salesforce or Gainsight are all named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "a reasoning test in 2 of 4 CSM reports."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-speed"
-   ],
-   "why": "pace and practice items in case the test is the CCAT, as sellers claim (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-start"
-   ],
-   "why": "ask the recruiter which test it is, how long it runs and whether it is watched by webcam."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay",
     "why"
-   ],
-   "why": "(a first CSM title, from consulting and solution engineering)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "identity terms for business stakeholders."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "SFDC (Salesforce), Gainsight or an equivalent CRM is required; the page has a HubSpot and Gainsight card."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "questions",
     "hire-leaving"
-   ],
-   "why": "most reported."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-sec"
-   ],
-   "why": "Ping's line for \"What do you know about our industry?\", the renewal risk signals in Ping's posting, NRR and GRR, and the 2025 theft of app tokens through Salesloft Drift, which the guide ties to Ping (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "less",
@@ -181,13 +151,7 @@ window.CARD["ping-identity-customer-success-manager"] = {
     "discovery",
     "stories",
     "hire-offer"
-   ],
-   "why": "(a 2026 TAM offer was withdrawn after an email negotiation, so counter briefly by phone; [candidate reports only])."
+   ]
   }
- ],
- "missing": [
-  "Ping's product map and the ForgeRock history: which product a customer runs shapes every adoption talk.",
-  "Customer identity (CIAM) against workforce identity, in plain words: asked in a 2023 CSM loop.",
-  "Identity for AI agents (agent identities, acting for a person, allow, confirm or deny): Ping's 2026 focus."
  ]
 };

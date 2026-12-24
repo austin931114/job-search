@@ -4,19 +4,9 @@
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic: "customers", name: "Rounds and customers",
   title: "Support engineer interviews: the rounds, you, and the customer",
-  lead: "What really happens in support interviews, from people who went through them and people who run them. The rounds, the questions about you, the customer on the line, practice cases, and free places to train.",
   checked: "2026-12-22",
   labels: {
-    patternLines: "The three kinds of question", patternLinesSub: "Everything in the interview that isn't a technical question is one of these.", patternLinesHead: ["Kind", "What to do first"],
-    symptoms: "If they say this, start like this", symptomsHead: ["If they say", "What they want to know", "Start with"],
-    answerSub: "Eight steps that carry you through a live round, and what interviewers say they score.",
-    topicsSub: "What it is, what goes wrong, what to do, what they ask next, and one question with a model answer. \"Go deeper\" is the last level.",
-    breaks: "What goes wrong", checks: "What to do",
-    patterns: "Three kinds of question", patternsSub: "The parts that aren't about technology. Learn the frame, then answer out loud before you open the answer.",
-    scenarios: "Practice cases", scenariosShort: "Cases", simStep: "Say your next step, then open",
-    scenariosSub: "{n} cases. The first five are simulations: say your next step, then open it to see what you'd get. For the others, say your whole order of checks first.",
-    sourcesSub: "{n} pages. Each one was opened and read on 2026-12-22.", sourcesTip: "Tap one to open the page. A candidate account is one person's memory, so read it as an example, not a rule.",
-    footer: "Unofficial study notes. The questions, tickets, customers and numbers in the cases are made up for practice. They aren't an employer's questions. Not affiliated with any employer or vendor named here. The outputs in the first four simulations were recorded on test machines that were broken on purpose. Some lines are left out or shortened."
+    breaks: "What goes wrong", checks: "What to do"
   },
   sourceGroups: ["Companies that publish how they interview", "Interviewers and support managers", "Candidate accounts, one person each", "The daily work, and how teams handle tickets", "Practice and reading", "Product and protocol documentation", "This site's question bank: reports from 2024 to 2026, counted"],
   sources: {

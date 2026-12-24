@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/evolv-customer-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["evolv-customer-success-manager"] = {
- "id": "evolv-customer-success-manager",
- "employer": "Evolv Technology",
- "title": "Customer Success Manager, Sports & Entertainment",
- "tracker": 137,
- "score": "3.5",
- "status": "Applied",
- "job": "implementation",
- "line": "not known for this title; the posting confirms a recruiter screen that covers the pay range for your location, and the one report (Senior Account Executive) had recruiter contact, then 3 interviews, with an offer about 1 week after the first interview [candidate reports only, April 2023].",
- "risk": "no account portfolio, CRM or renewal history in your record, in a job that also needs 25 to 30 percent travel with some nights, weekends and holidays, which the recruiter will check first.",
  "first": [
   "tam-account",
   "metrics",
   "dash"
  ],
+ "market": "market-evolv",
  "short": [
   "What decides this loop: whether you can bring stadium and arena security teams from contract to confident daily use, run value reviews from their dashboards, and keep renewals safe. It is a customer success job, not a technical one (as of 2026-12-18).",
   "The one thing to practice: a 10-minute mock QBR for a stadium, built on visitor scans, alerts, detections and training completion. Use only the venue's own measured numbers. The 2024 FTC order bars unsupported claims about detection and false alarm rates (as of 2024-11-26) [inferred from JD].",
@@ -28,13 +19,6 @@ window.CARD["evolv-customer-success-manager"] = {
   "Confirm at the first call: travel of 25 to 30 percent, with some nights, weekends and holidays. The job is remote, ideally near Chicago or Atlanta, with other Central or Eastern US markets welcome, preferably near a major airport; the posted base range is $79,000 to $129,000 plus a target bonus and equity (as of 2026-12-18)."
  ],
  "steps": {
-  "lead": "Typical: not known for this title. The one report, for a Senior Account Executive, had recruiter contact, then 3 interviews, with the offer about 1 week after the first interview (interview April 2023, posted 2025-08-09) [candidate reports only, 1 of 1]. Glassdoor lists only about 2 Evolv interviews in all (as of 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -66,8 +50,7 @@ window.CARD["evolv-customer-success-manager"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Hollywood Park and Bank of America Stadium renewed with Gen2 and eXpedite upgrades this year. In a renewal like that, what does the CSM own and what does Sales own?",
@@ -81,71 +64,61 @@ window.CARD["evolv-customer-success-manager"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "the core of the job, and where the site covers QBRs and health scores; QBRs, at-risk accounts and renewals are named duties; it has a mock business review."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "renewal, churn and retention, defined so two people get the same number."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "value reviews are built on customer dashboards."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "alerts and settings explained to security staff and venue leaders; the job runs onsite and virtual training and certifications for frontline staff who change often."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "escalations are a named duty; no reports either way on a role play."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "at-risk accounts and get-well plans are named duties."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the one reported question is about how others see you."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "the posting asks for clean CRM records; the record-keeping parts matter most."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "the posting says the recruiter shares the pay range for your location."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "discovery"
-   ],
-   "why": "success plans start from the customer's goals; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -153,24 +126,19 @@ window.CARD["evolv-customer-success-manager"] = {
     "recruiter",
     "why",
     "questions"
-   ],
-   "why": "\"Why customer success now?\" is a likely question."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-sec"
-   ],
-   "why": "it has a sentence for Evolv, its four-year subscriptions and the FTC order."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "market-evolv"
-   ],
-   "why": "venue screening, alert rates against settings, lane staffing and what Evolv may claim about detection; every QBR and training session is about this."
+   ]
   }
- ],
- "missing": [],
- "market": "market-evolv"
+ ]
 };

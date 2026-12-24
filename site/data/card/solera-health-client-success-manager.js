@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/solera-health-client-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["solera-health-client-success-manager"] = {
- "id": "solera-health-client-success-manager",
- "employer": "Solera Health",
- "title": "Client Success Manager",
- "tracker": 170,
- "score": "3.2",
- "status": "Applied",
- "job": "implementation",
- "line": "likely a recruiter screen, a hiring manager (a Client Success Director), a second leader or a small panel, then an offer and a background check; about 3 to 4 conversations over 2 to 4 weeks (company average 19 days).",
- "risk": "pay is not posted and the job asks only 1 to 3 years, so the range may sit under your $80,000 floor; ask for it at the recruiter screen.",
  "first": [
   "tam-account",
   "plan",
@@ -29,13 +19,6 @@ window.CARD["solera-health-client-success-manager"] = {
   "Why us: Solera's network is pay-for-performance: health plans and their employer clients pay for digital health programs through claims-based billing tied to clinical results, and its HALO platform matches each member to a program (as of 2026-06-24). Your statistics background fits outcome reports that decide payment."
  ],
  "steps": {
-  "lead": "Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health average is 19 days from 52 interviews; stages: phone 24%, one on one 22%, background check 16%, group panel 15%, skills test 8%, presentation 5% (as of 2026-06-07); the 4 Client Success Director interviews average 21 days, with phone, one on one, panel and background check stages only (as of 2026-12-23) [candidate reports only]. Glassdoor has no Client Success Manager report.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -67,10 +50,6 @@ window.CARD["solera-health-client-success-manager"] = {
     "None",
     "Checks"
    ]
-  ],
-  "notes": [
-   "The 2025 candidate declined offered meetings with the team [candidate reports only]; ask whether you will meet peers.",
-   "A skills test or presentation: no reports either way for client success (stages 8% and 5% company-wide)."
   ]
  },
  "ask": [
@@ -85,22 +64,19 @@ window.CARD["solera-health-client-success-manager"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "implementation to launch, and early warning signs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "plan"
-   ],
-   "why": "a checklist with owners, dates and dependencies."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "status, risks and issues to the director and other teams."
+   ]
   },
   {
    "tier": "more",
@@ -108,58 +84,50 @@ window.CARD["solera-health-client-success-manager"] = {
     "pm-risk",
     "crm-data",
     "worktools"
-   ],
-   "why": "reporting risks during an implementation, keeping the CRM up to date, and PowerPoint are all named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "a named requirement."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash",
     "reconcile"
-   ],
-   "why": "client reports built from several data sources."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "the reported challenging-client question."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "HIPAA, business associates, minimum necessary, and member data in reports."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "who pays whom among providers and health plans, value-based care (paying for results, the idea behind pay-for-performance), and what 2027 brings health plan clients, such as a 2.48% Medicare Advantage raise and Medicaid work rules (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "the range is not posted."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "you are above the 1 to 3 year bar."
+   ]
   },
   {
    "tier": "more",
@@ -167,15 +135,13 @@ window.CARD["solera-health-client-success-manager"] = {
     "recruiter",
     "stories",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-plans"
-   ],
-   "why": "self-funded employers, ASO, TPA and stop-loss, how plans and employers buy programs up to pay-for-performance, and what member data an employer may see in your reports."
+   ]
   },
   {
    "tier": "less",
@@ -185,34 +151,26 @@ window.CARD["solera-health-client-success-manager"] = {
     "explain",
     "discovery",
     "hire-leaving"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hc-payment"
-   ],
-   "why": "what a pharmacy benefit manager does, part of the insurance basics."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hr-data"
-   ],
-   "why": "member eligibility files and enrollment rates."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle",
     "code-data"
-   ],
-   "why": ". Evidence: the posting names no coding or technical skill; the 4 Client Success Director interviews on Glassdoor show only phone, one on one, panel and background check stages, and the reports read describe conversations only [candidate reports only]."
+   ]
   }
- ],
- "missing": [
-  "Digital health programs themselves: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, and the outcomes each one tracks. The site covers how such a program is bought and paid for.",
-  "Building a client PowerPoint deck for a status or business review. The site covers what the deck holds and how to present it."
  ]
 };

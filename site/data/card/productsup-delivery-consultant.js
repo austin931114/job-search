@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/productsup-delivery-consultant.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["productsup-delivery-consultant"] = {
- "id": "productsup-delivery-consultant",
- "employer": "Productsup",
- "title": "Delivery Consultant",
- "tracker": 81,
- "score": "4.0",
- "status": "Applied",
- "job": "implementation",
- "line": "a 30-minute talent acquisition screen with behavioral questions (the pay range is shared there), then a Professional Services hiring manager, likely a practical data task, then team or cross-functional conversations; about 3 to 4 rounds over 2 to 8 weeks.",
- "risk": "XSLT, the job's core tool, is not on your CV (the posting accepts the aptitude to pick it up quickly), and pay for this entry-level (IC1) job is not posted until the first interview.",
  "first": [
   "ind-xslt",
   "ind-commerce",
@@ -31,13 +21,6 @@ window.CARD["productsup-delivery-consultant"] = {
   "Frame the level: a planned step into delivery, using the posting's path to independent delivery or technical implementation roles (as of 2026-12-22)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 months (infrastructure, three interviews); Glassdoor's company average is 21 days over 79 interviews, and one-on-one (27%), phone (19%), group panel (15%), presentation (14%) and skills test (11%) lead the named stages (as of 2026-12-23) [candidate reports only]. Glassdoor's customer-side pages (3 Implementation Consultant and 3 Client Success Manager reports) were last updated in 2022 and could not be read (as of 2026-12-23). An older Berlin developer loop, kept only for its shape, had a phone screen, a team lead, a code challenge and team members over 2 weeks (as of August 2019) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Talent acquisition screen",
@@ -63,8 +46,7 @@ window.CARD["productsup-delivery-consultant"] = {
     "Likely a senior consultant or a CSM",
     "Fit, communication"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "For the first screen: \"What is the pay range for IC1, and what does the step to the next level or to Implementation Consultant take?\"",
@@ -78,50 +60,43 @@ window.CARD["productsup-delivery-consultant"] = {
    "tier": "more",
    "ids": [
     "ind-xslt"
-   ],
-   "why": "the posting's core task: templates, paths, loops, conditions and variables, with a worked product feed."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-commerce"
-   ],
-   "why": "the daily work: mapping a client's data to a channel's feed rules, and why items are rejected; also marketplace listings, and AI shopping in plain words."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "mapping and transforming structured files."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "double-checking details, and counts against the source."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "APIs and feeds are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "model"
-   ],
-   "why": "the posting names data models twice."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "ticket work, escalation and internal documentation."
+   ]
   },
   {
    "tier": "more",
@@ -129,51 +104,44 @@ window.CARD["productsup-delivery-consultant"] = {
     "recruiter",
     "stories",
     "explain"
-   ],
-   "why": "(Productsup for an 80-year-old)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why",
     "hire-pay"
-   ],
-   "why": "an IC1 job whose pay comes in the first call."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Jira or Zendesk is a plus, and the page has cards for both."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-ad"
-   ],
-   "why": "the guide's Productsup line (the product feed is the ad: a price that does not match the landing page, or an invalid GTIN, breaks the channel's rules) and the dates of AI channels and AI Enrich, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ipaas"
-   ],
-   "why": "ERP and PIM are named as a strong plus; what each holds, and how a web store syncs with an ERP."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-retail"
-   ],
-   "why": "its EDI part: the messages that stores and suppliers exchange; the posting counts EDI exposure as a plus."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "its \"Delivery consultant\" topic is built on AWS Professional Services and says 3 of 4 similar delivery jobs at software companies have a case study you present. For this IC1 ticket and mapping job there are no reports either way, so do not count on one."
+   ]
   },
   {
    "tier": "less",
@@ -189,9 +157,7 @@ window.CARD["productsup-delivery-consultant"] = {
     "http",
     "dns",
     "questions"
-   ],
-   "why": "."
+   ]
   }
- ],
- "missing": []
+ ]
 };

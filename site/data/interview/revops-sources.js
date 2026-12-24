@@ -11,19 +11,12 @@ window.INTERVIEW = window.INTERVIEW || {};
   var SF = "https://help.salesforce.com/s/articleView?id=";
   window.INTERVIEW.revops = { id: "revops", roles: ["analyst", "solutions"], topic: "salesops", name: "Sales and revenue operations",
     title: "Sales, revenue and GTM operations interviews, round by round",
-    lead: "What the case, the take-home and its walkthrough test, the pipeline and CRM work behind them, and answers to say out loud. It covers sales operations, revenue operations (RevOps), growth operations at a government contractor, and GTM engineers.",
     checked: "2026-12-23",
     sourceGroups: [OWN, TASK, DOCS, DATA, CAND, PREP],
     labels: {
-      answerSub: "Six steps for a case, a walkthrough or a \"how would you\" question.",
-      topicsSub: "What each round or subject is, how people fail it, how to prepare, and one likely question with an answer.",
       breaks: "How people fail it",
       checks: "How to prepare",
-      steps: "What to do, in order",
-      practiceSub: "{n} quick questions, easy to hard. Work the numbers on paper before you open the answer.",
-      sourcesSub: "{n} sources, from the strongest evidence to the weakest. An employer's own page is the strongest. A candidate report is one person's experience. Each page was opened between 2026-12-21 and 2026-12-23.",
-      sourcesTip: "Tap one to open the page.",
-      footer: "Unofficial study notes. Every company, number and case in an answer here is made up for practice. Nothing is copied from an employer's assessment. Not affiliated with any employer, vendor or site named here."
+      steps: "What to do, in order"
     },
     sources: {
       // Employers' own postings and hiring pages

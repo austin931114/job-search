@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/tevora-project-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["tevora-project-manager"] = {
- "id": "tevora-project-manager",
- "employer": "Tevora",
- "title": "Project Manager",
- "tracker": 95,
- "score": "3.5",
- "status": "Applied",
- "job": "pm",
- "line": "recruiter screen, possibly a written exercise, the hiring manager or team managers, then a director or team round, then a likely background check; about 3 to 4 rounds over 3 to 4 weeks.",
- "risk": "MS Project is a required skill and Project Coordinator years are preferred, and your CV shows neither.",
  "first": [
   "plan",
   "pm-people",
@@ -28,13 +18,6 @@ window.CARD["tevora-project-manager"] = {
   "Why us and pay: in 2026 Tevora added C3PAO status, Atlas (an AI client platform) and Atlas Unified Compliance, which reuses one set of evidence across PCI DSS, ISO 27001, ISO 42001, HITRUST, NIST 800-171, SOC 1 and SOC 2 (as of 2026-12-23); your CrowdStrike threat data work is the link. Pay is $72,384 to $85,000, hybrid in Fairfax; the posting does not say how many office days (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM title and 21 for the company (as of 2026-12-23) [candidate reports only]. The steps are inferred from PM and coordinator reports (2020, 2021) and consultant program reports (2023 to 2026).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or HR screen",
@@ -66,8 +49,7 @@ window.CARD["tevora-project-manager"] = {
     "Not applicable",
     "Background, credit"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"How many engagements does a Level 1 PM run at once, and in which practices?\"",
@@ -81,53 +63,46 @@ window.CARD["tevora-project-manager"] = {
    "tier": "more",
    "ids": [
     "plan"
-   ],
-   "why": "tracking schedules and deliverables."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "Sales, Consulting and clients daily."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-risk"
-   ],
-   "why": "RAID logs and scope changes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader",
     "angry"
-   ],
-   "why": "C-level and frustrated clients."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel",
     "worktools"
-   ],
-   "why": "Excel and MS Project are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "p6"
-   ],
-   "why": ", read only the parts \"Other tools: MS Project and the tools around P6\" (where MS Project shows the critical path, slack, baselines and the status date) and \"Hands-on practice: build, baseline and update a small schedule\" (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay",
     "why"
-   ],
-   "why": "(a Level 1 PM job after technical lead work); why consulting, why Tevora"
+   ]
   },
   {
    "tier": "more",
@@ -135,29 +110,25 @@ window.CARD["tevora-project-manager"] = {
     "stories",
     "recruiter",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-sec"
-   ],
-   "why": "Tevora's line for \"What do you know about our industry?\", and SOC 2 Type II, ISO 27001, FedRAMP and CMMC with its 2026 pause, each in plain words (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sec-frameworks"
-   ],
-   "why": "PCI DSS, HITRUST, the CMMC levels, and each assessment's steps, which Tevora sells."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-tools"
-   ],
-   "why": "entering tasks and links in MS Project, which the posting requires."
+   ]
   },
   {
    "tier": "less",
@@ -173,12 +144,7 @@ window.CARD["tevora-project-manager"] = {
     "tls",
     "firewalls",
     "design-access"
-   ],
-   "why": "(its SOC 2 term card)."
+   ]
   }
- ],
- "missing": [
-  "Consulting engagement basics: running the kickoff meeting, utilization targets and tracking time on client projects. The Woolpert market primer only defines utilization and billable hours.",
-  "CAPM basics: a desirable certificate."
  ]
 };

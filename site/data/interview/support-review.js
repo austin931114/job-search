@@ -27,11 +27,6 @@
     { same: "hire#ask", imp: "less", t: "Bring real questions", d: "What happens when the same bug brings the tenth ticket? The answer tells you whether you want the job." }
   ];
 
-  G.patternLines = [
-    { t: "Why you, and why this?", d: "One true reason, one real example, one sentence about this job. Two minutes at most." },
-    { t: "Explain it simply", d: "What it's for, one picture from daily life, what goes wrong. Then stop." },
-    { t: "The customer on the line", d: "Say the damage back. Say what's true. Say what happens next, and when." }
-  ];
 
   G.symptoms = [
     { at: "recruiter", imp: "more", see: "Tell me about yourself.", check: "Can you sum up? One AWS interviewer's public advice: three to four minutes, and they don't read the resume before.", do: "What you do, one example with a person in it, why you're here. Stop after a minute or two and ask if they want more." },

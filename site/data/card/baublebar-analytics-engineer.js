@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/baublebar-analytics-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["baublebar-analytics-engineer"] = {
- "id": "baublebar-analytics-engineer",
- "employer": "BaubleBar",
- "title": "Analytics Engineer - Remote",
- "tracker": 61,
- "score": "4.1",
- "status": "Applied",
- "job": "analytics-eng",
- "line": "not published (the posting prints no steps); company-wide reports suggest an HR or recruiter phone screen, then one-on-one interviews [candidate reports only]; a hiring manager round with analytics leadership and some SQL test are likely (inferred); about a week to 25 days across all roles on Indeed and Glassdoor [candidate reports only].",
- "risk": "the posting has been open since 2026-10-20, so the seat may fill before a loop starts, and it puts SQL first, so a SQL test on grain and duplicates is likely [inferred from JD]; at the first call ask where the process stands and whether there is a SQL test, and practice timed window-function and deduplication queries now.",
  "first": [
   "sql",
   "model",
@@ -27,13 +17,6 @@ window.CARD["baublebar-analytics-engineer"] = {
   "Where the evidence is thin: no data-role report in two searches, in English or Mandarin, and no BaubleBar hiring page; company-wide statistics only, seen in search snippets; the steps below are inferred from the posting, and the recruiter call is the only way to learn whether there is a SQL test or a take-home [inferred]. The posting is two months old, so the process may be late or near its end [inferred from]."
  ],
  "steps": {
-  "lead": "Typical: not reported for data roles. Company-wide statistics, unverified, seen in a search snippet: Glassdoor counts 54 interviews, about 25 days on average, with a one-on-one interview the most common stage and a phone interview next; Indeed counts 12 interviews, medium difficulty, a favorable experience, about a week (as of 2026) [candidate reports only]. Both sites refused direct reads on 2026-12-23, so these figures could not be checked again. One job site shows a modeled four-stage, 14-day process but says it has no verified reports for BaubleBar, so it is not evidence. An Assistant Designer report, date not shown, says the process took about 4 weeks, which fits the Glassdoor average [candidate reports only]. A prep site says its BaubleBar guide is built from 59 reports but lists only Software Engineer and UX/UI Designer roles; its dates conflict and it could not be opened, so it is not evidence for this role.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter or HR phone screen",
@@ -65,9 +48,6 @@ window.CARD["baublebar-analytics-engineer"] = {
     "Older reports for other roles met the co-founders, the COO and the CTO [candidate reports only, 2023 and earlier]",
     "not reported"
    ]
-  ],
-  "notes": [
-   "The older Glassdoor reports describe an HR phone screen, then in-person rounds; a 2023 New York design candidate got a sample project instead of a formal interview [candidate reports only, 2023 source]. None of this is for a data role, and this role is remote."
   ]
  },
  "ask": [
@@ -83,177 +63,151 @@ window.CARD["baublebar-analytics-engineer"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "the posting's most important skill, with grain and duplication named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "model"
-   ],
-   "why": "staging to reporting layers; its topics include a retail sales star and a daily inventory snapshot."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-retail"
-   ],
-   "why": "the posting lists NetSuite, Shopify and Klaviyo data as helpful: what one row means in each, sell-through, and joining them without double counting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "discrepancies between reports and source systems."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "tests and documentation are a listed duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "the posting names failed transformations and scheduled jobs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ipaas"
-   ],
-   "why": "Fivetran is in the stack; it covers managed ELT into Snowflake: connectors, initial and incremental syncs, sync frequency, schema changes, deleted rows and a full reload."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "the posting asks you to refactor existing SQL and models and troubleshoot failed transformations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "git"
-   ],
-   "why": "practical Git is a required qualification, and branches, pull requests and reviews are a listed duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dbt"
-   ],
-   "why": "in the stack and the team's standards, and not in cv.md."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse"
-   ],
-   "why": "Snowflake is the warehouse in the stack."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "the posting asks for consistent definitions of key business metrics across seven teams."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "the posting asks for metadata and semantic context for Snowflake Cortex AI."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "dbt, Snowflake, Fivetran and Power BI are not in cv.md, and the posting says the exact stack is not required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "powerbi"
-   ],
-   "why": "Power BI is the BI tool in the stack."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-data"
-   ],
-   "why": "what these rounds usually ask, since BaubleBar prints no steps."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "its topic on files and SFTP covers nightly file feeds, which the posting lists as helpful."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "payments"
-   ],
-   "why": "read its deeper part, Ecommerce basics (an order from cart to refund, conversion rate, average order value); the posting lists e-commerce data and Shopify as helpful."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "APIs are on the posting's helpful list."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "Python and semi-structured data are on the posting's helpful list."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "the role works closely with analytics leadership, so a hiring manager round is likely; walk through one modeling project in depth (no reports either way; added 2026-12-23, review); the report reads the seat as a little junior for you; have a true reason this seat fits."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "bizcase"
-   ],
-   "why": "for business partners who ask why a number changed."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "takehome"
-   ],
-   "why": "only if the recruiter names a take-home."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-start"
-   ],
-   "why": "if the recruiter names a timed SQL test, ask which one it is, how long, and whether AI help is allowed (no reports either way; added 2026-12-23, review)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "looker"
-   ],
-   "why": "Sigma is one of the example tools in the posting; Power BI is the one in the stack."
+   ]
   }
- ],
- "missing": []
+ ]
 };

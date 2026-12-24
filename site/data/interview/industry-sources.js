@@ -11,19 +11,11 @@ window.INTERVIEW = window.INTERVIEW || {};
   var COUNT = "Our own counts";
   window.INTERVIEW.industry = { id: "industry", roles: ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"], topic: "industry", name: "Industry knowledge",
     title: "What do you know about our industry? Eight industries, as of December 2026",
-    lead: "What interviewers expect you to know about the industry of the employer: how it makes money, the numbers it watches, the rules people name, and what changed in 2025 and 2026. Eight industries, taken from the employers you applied to, the most important first.",
     checked: "2026-12-23",
     sourceGroups: ["Regulators, laws and standards bodies", "Employers' own filings, pages and postings", "Industry data and surveys", "News and trade press", COUNT],
     labels: {
-      quickSub: "Read this first, and again right before the call: three facts for each industry, the most important industry first.",
-      answerSub: "Six steps for \"What do you know about our industry?\" They work for an employer in any of the eight industries.",
-      topicsSub: "Each industry has a topic on how it makes money, one on the rules people name, and one on what changed in 2025 and 2026; fintech and healthcare have one more. Each topic ends with a likely question and a spoken answer.",
       breaks: "Mistakes that cost points",
-      checks: "Before the interview",
-      practiceSub: "{n} quick questions, easy to hard. Say the answer out loud before you open it.",
-      sourcesSub: "{n} sources, from the strongest evidence to the weakest. A regulator's or an employer's own page is the strongest. Each page was opened on 2026-12-23, unless the text says it was only reported.",
-      sourcesTip: "Tap one to open the page.",
-      footer: "Unofficial study notes. Every company and number in a sample answer that is not cited is made up for practice. Not affiliated with any employer, regulator or site named here."
+      checks: "Before the interview"
     },
     sources: {
       count: { g: COUNT, t: "Research note 41: the employers in each industry, what their postings name, the counts behind the tags, and every source with its date", u: "https://github.com/austin931114/job-search/blob/main/research/41-industry-knowledge-2026-12-23.md" },

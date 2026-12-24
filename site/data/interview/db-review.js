@@ -39,11 +39,6 @@
     { same: "db#disk", imp: "less", t: "Never delete WAL files by hand.",
       d: "PostgreSQL may need them to start again after a crash. Add disk, then find out what keeps them. [[pg_wal]]" }
   ];
-  G.patternLines = [
-    { t: "It stops halfway.", d: "\"What was saved, and what wasn't? I'd look at the data before anyone runs it again.\"" },
-    { t: "It works sometimes.", d: "\"What do the bad moments share: a time, a server, a customer, or a piece of data?\"" },
-    { t: "It works here and fails there.", d: "\"Same query, same user, same database? I'd change one difference at a time.\"" }
-  ];
   G.symptoms = [
     { same: "db#blocking", imp: "more", see: "Queries hang, CPU is low", check: "Who holds the lock", s: "pg_info", cmd: "select pid, state, pg_blocking_pids(pid), query from pg_stat_activity;" },
     { same: "db#cpu", imp: "more", see: "CPU at 100%", check: "The statement with the most total time", s: "pg_stmt kc_pgcpu", cmd: "select calls, total_exec_time, query from pg_stat_statements order by 2 desc limit 10;" },

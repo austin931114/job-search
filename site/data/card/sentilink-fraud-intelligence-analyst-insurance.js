@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/sentilink-fraud-intelligence-analyst-insurance.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
- "id": "sentilink-fraud-intelligence-analyst-insurance",
- "employer": "SentiLink",
- "title": "Fraud Intelligence Analyst, Insurance",
- "tracker": 135,
- "score": "3.7",
- "status": "Applied",
- "job": "data-analyst",
- "line": "no published steps; the one FIT report (June 2026) describes long behavioral rounds and a take-home that took the candidate 3 days, about 5 steps in all; other loops ended with founders, such as the CEO and CTO in a May 2026 engineering loop; SentiLink loops average 27 days.",
- "risk": "fraud, identity and insurance are all new to you, in a job judged on fraud calls, and the take-home's content, time limit and AI rule are unknown.",
  "first": [
   "id-fraud",
   "credit",
@@ -30,13 +20,6 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
   "Level and logistics: the job is built for early-career people who learn fast, so expect \"why this level?\" (as of 2026-12-12); answer with the pull toward fraud and the paths from FIT into Product, Data Science or Solutions that the posting names. It is remote in the US at $110,000 to $120,000 plus equity, with in-person SentiWeeks twice a year and team offsites (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 weeks. Glassdoor counts 62 SentiLink interviews: 58.1 percent positive, difficulty 3.11 of 5, 27 days on average; named stages are phone 22 percent, one-on-one 21, skills test 16, panel 12, background check 11, presentation 7 (as of 2026-12-17) [candidate reports only]. SentiLink's careers page calls interviews a two-way conversation, with a high bar for preparation and clear thinking (as of 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -74,8 +57,7 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
     "Not applicable",
     "Not applicable"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "What does an insurance case look like here: policy applications, quotes, claims, or all three, and which fraud types do carriers bring most?",
@@ -89,94 +71,81 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
    "tier": "more",
    "ids": [
     "credit"
-   ],
-   "why": "cutoffs, a review band, precision and recall."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "strongly preferred in the posting; live coding in a Model Risk Analyst loop."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "SQL or Python experience is strongly preferred in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome",
     "takehome-data"
-   ],
-   "why": "it took one FIT candidate 3 days."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "long behavioral rounds and a values question."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "bizcase"
-   ],
-   "why": "size a pattern and the loss it avoids."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ml-basics"
-   ],
-   "why": "reading a model result is the reported chain."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "narratives for partners, and advice to the client."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "limit"
-   ],
-   "why": "fraud is new, and the values reward saying where your knowledge ends."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "why fraud, and why an early-career role."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "\"What do you know about our industry?\", synthetic identity fraud and what eCBSV confirms, KYC and CIP, and a retro study answer (added 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "id-fraud"
-   ],
-   "why": "the posting's first duty, investigating and labeling cases: fraud types as they look in an application, insurer fraud, link analysis and label checks by sampling."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "fraud-score"
-   ],
-   "why": "precision and recall in the riskiest basis points, outcome labels and seasoning for retrostudies."
+   ]
   },
   {
    "tier": "less",
@@ -188,16 +157,13 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
     "ai-tools",
     "rounds-analyst",
     "hire-pay"
-   ],
-   "why": "(the range is posted,)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way for FIT; an unnamed role's 10-round loop had an easy LeetCode-style question, so treat it as a risk check only."
+   ]
   }
- ],
- "missing": []
+ ]
 };

@@ -2,13 +2,8 @@
 // Load this file before the other incident-*.js files. In the texts, [[key]] points to one of these sources.
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.incident = { id: "incident", roles: ["support", "devops"], topic: "support", name: "Incidents", title: "Incidents and customer advice for the technical interview",
-  lead: "Lead an outage, write the update, review it afterwards, and advise a customer on risk, recovery and trade-offs. It fits every support area, from Deployment to Web and mobile.",
   checked: "2026-12-22", min: { symptoms: 12, topics: 19, scenarios: 8, practice: 20 },
-  labels: { answerSub: "Seven steps for every \"What would you do?\" question.", symptoms: "If they say X, do Y first",
-    symptomsHead: ["They say", "Do this first", "You say"], scenarios: "Role plays",
-    scenariosSub: "{n} calls. Read the quote and answer as if the customer were on the phone. Then open it.", steps: "What to do, in order",
-    practiceSub: "{n} quick questions, easy to hard. The answers are in the next section.",
-    footer: "Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here." },
+  labels: { steps: "What to do, in order" },
   sources: { l_conc: { t: "Lambda: concurrency", u: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html" },
     a_deploy: { t: "API Gateway: deploying a REST API", u: "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html" },
     w_cors: { t: "MDN: CORS", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" },

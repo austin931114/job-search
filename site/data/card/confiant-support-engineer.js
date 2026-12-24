@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/confiant-support-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["confiant-support-engineer"] = {
- "id": "confiant-support-engineer",
- "employer": "Confiant",
- "title": "Support Engineer",
- "tracker": 73,
- "score": "3.7",
- "status": "Applied",
- "job": "support",
- "line": "no report covers a Confiant support role, so every step is inferred from the posting: a recruiter screen, a hiring manager from Customer Operations, a practical investigation (a redirect, a HAR file, ad markup), a written update, a product demo or whiteboard, perhaps a talk with Security (inferred); engineering reports give about four weeks to six months, with no offer in any of them [candidate reports only].",
- "risk": "ad operations or ad tech experience is required and missing from your CV: learn how a header-bidding auction and a forced redirect work, practice one HAR walkthrough in Chrome DevTools, and say plainly that ad tech is new to you.",
  "first": [
   "ind-ad",
   "browser",
@@ -28,13 +18,6 @@ window.CARD["confiant-support-engineer"] = {
   "Contact may be slow: older Glassdoor reports describe a six-month process (a Jr Engineer, May 2024) and being ignored (a Detection Engineer, October 2023) [candidate reports only, 2 of 3, read as search summaries]. A polite follow-up after one or two weeks of silence is reasonable. Corrected on 2026-12-23 (review): added the roles and dates the rule requires."
  ],
  "steps": {
-  "lead": "Typical: not reported for support. Glassdoor snippets give six months (a Jr Engineer, May 2024) and about four weeks (role not shown, May 2025); the third, a Detection Engineer (October 2023), applied online and rated the interview easy; none of the three got an offer (as of 2026-12-23) [candidate reports only]. No report covers this title or any support role, so every step below is [inferred from JD].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -72,10 +55,6 @@ window.CARD["confiant-support-engineer"] = {
     "Security team",
     "Security judgment"
    ]
-  ],
-  "notes": [
-   "AI in hiring: Confiant may use AI and machine learning tools to help screen applications against the job's criteria; people review, and the tools make no decisions. A New York City notice gives residents 10 business days to decide whether to go on (as of 2026-12-22).",
-   "On 2026-12-23 this was the only job on Confiant's job board, published 2026-12-21, in Customer Operations, team Technical Escalations."
   ]
  },
  "ask": [
@@ -90,154 +69,127 @@ window.CARD["confiant-support-engineer"] = {
    "tier": "more",
    "ids": [
     "ind-ad"
-   ],
-   "why": "ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ; the posting requires ad tech experience and staying current with malvertising and industry trends; this topic gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "browser"
-   ],
-   "why": "DevTools and HAR analysis are required, and both are gaps."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "proxy-debug"
-   ],
-   "why": "reading ad tags and iframes in DevTools, and in-app SDK ad debugging with Charles, a nice to have in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-ctv"
-   ],
-   "why": "the posting asks for VAST and video ad debugging: read a VAST response, its wrappers and its events in order."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "http"
-   ],
-   "why": "redirects are status codes and headers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "reproducing a report step by step."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "patterns"
-   ],
-   "why": "cloaked ads show up only for some users and places."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "live malvertising incidents and timely updates."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "a high-volume queue and clear updates during live incidents are required; excellent written communication is required; the written incident update."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "root causes for non-technical publishers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "false-positive disputes and calm judgment during escalations are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "the posting asks for a product demo or whiteboard."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Google Ad Manager, Prebid.js and APS are named and new to you."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "scripts"
-   ],
-   "why": "Python or PHP scripting and regular expressions for blocklists are nice to haves."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "basic SQL for discrepancy analysis is a nice to have."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "debugging with Claude is a nice to have."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "websec"
-   ],
-   "why": "security concepts are a nice to have; this covers web app attacks such as XSS, not ad attacks."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "a gap is that you have never held a support desk title."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "roleplay"
-   ],
-   "why": "a likely way to test the escalation work; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-sec"
-   ],
-   "why": "Confiant sells security, and this topic explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-support"
-   ],
-   "why": "how support loops usually run, since Confiant publishes none."
+   ]
   }
- ],
- "missing": [
-  "Malvertising and ad security: how forced redirects, scareware, scam and prohibited creatives and cloaking work, and how to reproduce a report across device, browser, location and network.",
-  "Following a redirect chain from the ad markup through creative JavaScript to the creative itself. The site covers the tools for it (iframes, ad tags, DOM breakpoints, the Initiator column), but works no chain to its end.",
-  "Creative review as trust and safety work: blocking rules, disputes with platforms over false positives and false negatives, and consistent decisions.",
-  "Buy-side transparency: buyers.json and the DemandChain object, which Confiant asks DSPs to adopt."
  ]
 };

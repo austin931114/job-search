@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/vultr-technical-program-manager-dc-architecture.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["vultr-technical-program-manager-dc-architecture"] = {
- "id": "vultr-technical-program-manager-dc-architecture",
- "employer": "Vultr",
- "title": "Technical Program Manager, Data Center Architecture",
- "tracker": 26,
- "score": "3.5",
- "status": "Applied",
- "job": "pm",
- "line": "no published process; the January 2026 Vultr report had four video interviews (recruiter, a peer, the hiring manager, a director) on Zoom or Google Meet, no puzzles, one listed question on a conflict with another engineer, about 2 weeks.",
- "risk": "the posting's first ideal-candidate line asks for a background in data center architecture and program management, and you have no data center design work; the role sits beside the Director, Data Center Architecture, who will test whether you understand the designs well enough to schedule them.",
  "first": [
   "rounds-pm",
   "pm-people",
@@ -30,13 +20,6 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
   "Your other Vultr applications: the Forward Deployed Engineer role (row 100, card vultr-forward-deployed-engineer.md) is Applied; the Customer Reliability Engineer role (row 190) is held, because Vultr's form allows at most 2 applications in any 30 days (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 report (older); a March 2026 candidate was disappointed with the professionalism of the process [candidate reports only] (search summaries, read 2026-12-23). The posting went up on 2026-11-11 and was still listed on 2026-12-23.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter",
@@ -74,8 +57,7 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
     "None",
     "Not a test"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"Where do design requirements come from today, customer contracts, site deals or internal plans, and how many active designs does the team carry? Are the Helios racks and the Ohio site in the queue now?\"",
@@ -89,52 +71,45 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
    "tier": "more",
    "ids": [
     "rounds-pm"
-   ],
-   "why": "the archetype, since Vultr prints no stages."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "plan"
-   ],
-   "why": "one accurate view across every active build."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "status to Construction, Infrastructure & Operations, Procurement and leaders; intake and a prioritized queue for a pooled team of architects, the posting's bar."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-build",
     "dc-power"
-   ],
-   "why": "what drives a build schedule and where design packages sit in it."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-capacity"
-   ],
-   "why": "the vocabulary, MW and rack density."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-dc"
-   ],
-   "why": "the guide's Vultr line (cloud servers and GPUs, 33 locations), why Vultr is a neocloud and not a hyperscaler, and why power and memory now limit new builds, for \"What do you know about our industry?\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-risk",
     "pm-agile"
-   ],
-   "why": "contract changes after design starts, and an intake queue with requirements you can check."
+   ]
   },
   {
    "tier": "more",
@@ -142,22 +117,19 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
     "stories",
     "project",
     "rounds-dc"
-   ],
-   "why": "the behavioral rounds and how data center employers hire."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-data"
-   ],
-   "why": "its design phases part: schematic design, design development and construction documents, with percent-complete reviews."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gpu"
-   ],
-   "why": "what goes into a GPU cluster build and its BOM: power and cooling first, then GPUs, fabric and storage."
+   ]
   },
   {
    "tier": "less",
@@ -168,8 +140,7 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
     "changes",
     "pm-budget",
     "ship-data"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
@@ -183,32 +154,25 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
     "recruiter",
     "questions",
     "hire-pay"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "p6"
-   ],
-   "why": "Vultr's delivery TPMs name Smartsheet and Jira Plans, not P6, so read it only for scheduling terms."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-tools"
-   ],
-   "why": "Smartsheet and Jira Plans, which Vultr's delivery TPMs name."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle"
-   ],
-   "why": ". Evidence: the January 2026 Vultr report had no puzzles [candidate reports only], and the posting asks for no coding."
+   ]
   }
- ],
- "missing": [
-  "Parts lists (BOMs) for a GPU cluster build, and which parts have the longest lead times. The site says only to get dated quotes from suppliers."
  ]
 };

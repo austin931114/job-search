@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/coinbase-custody-product-operations-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["coinbase-custody-product-operations-specialist"] = {
- "id": "coinbase-custody-product-operations-specialist",
- "employer": "Coinbase",
- "title": "Specialist, Custody Product Operations",
- "tracker": 138,
- "score": "3.4",
- "status": "Applied",
- "job": "pm",
- "line": "employer guide (2024): application review (about 5% pass), a recruiter screen (possibly run by AI first), a 30-minute reasoning and culture test, up to four 1:1 interviews, a work trial presented to the same panel (its format varies [candidate reports only]), possibly one more interview [candidate reports only], then an offer review; about 60 days on average, about two weeks in two 2025 reports.",
- "risk": "The posting requires working knowledge of institutional digital assets, custody or asset lifecycle operations, which your background lacks, and the work trial will show it; study the Vault and Prime Custody facts on this card and draft one launch readiness plan and one delisting plan before the recruiter call.",
  "first": [
   "takehome",
   "ind-crypto",
@@ -30,13 +20,6 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
   "Application limit: the posting allows at most 3 applications within a 6-month period (as of 2026-12-22), and all 216 Coinbase postings open on 2026-12-23 say the same; this is your second Coinbase application of the 3, and the second to Coinbase in 30 days, which is your own limit without a new yes. Other Coinbase card: Data Analytics Engineer."
  ],
  "steps": {
-  "lead": "Typical: about 5 steps after the application review (Coinbase says only about 5% of applicants pass that review), and about 60 days (about 8 to 9 weeks) on average, in an order that may vary by role (2024 guide, still linked 2026-12-14). Two nearby 2025 reports said about two weeks, and one counted over 7 hours of interviews, presentations, assessments and preparation in all [candidate reports only, read as search summaries]. Report 138 expects no coding test, and the job sits in Coinbase's Finance and Accounting department on its job board, not in Product, Engineering or Design (as of 2026-12-23). No report covers this team, so the steps are Coinbase's published ones plus what the nearby reports add.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen, possibly AI-run first",
@@ -74,10 +57,6 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
     "No one",
     "Not a round"
    ]
-  ],
-  "notes": [
-   "Changed on 2026-12-23: the table used to end with the work trial and then the offer review, and gave the work trial only as one scenario in a 30-minute call. Two 2025 reports had another interview after the case or work trial, and reports describe three other work trial formats [candidate reports only]. Row 4 now lists them, and row 5 is new. Coinbase's guide snippet still calls the work trial the final part of most panels, so ask.",
-   "Corrected on 2026-12-23 (review): the guide itself, not only a snippet, calls the work trial the final part of most panels and asks you to present for no more than half the time (Wayback copy of 2026-07-26); it says the 1:1s may be back to back where possible, not that they often are. Row 4 now gives the 2021 product manager's presentation as of unstated length and adds the 2021 operations replies."
   ]
  },
  "ask": [
@@ -92,184 +71,157 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "the work trial most likely decides this loop [inferred from JD], and reports describe a take-home case, a case with about two hours of set work time, and a data set to turn into recommendations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-crypto"
-   ],
-   "why": "the core of the job: who holds the keys, how a withdrawal is approved, Prime Vault against Prime Custody, and how a migration or a delisting is run."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-risk"
-   ],
-   "why": "migrations and delistings with decision records and checkpoints."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "plan"
-   ],
-   "why": "launch readiness with testing, approvals and go-live."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "seven partner teams and documented handoffs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "procedures and client notices."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting asks for clear training and client communications on complex changes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "supported-asset data reconciled against approved sources."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ready"
-   ],
-   "why": "name the biggest risks in a launch plan."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "AI or automation without weakening controls."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "the posting asks when to escalate and names post-launch monitoring; client updates during a disruption."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the tenet questions; Coinbase's guide says the recruiter checks tenet fit."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "Coinbase's guide says the recruiter asks how the mission resonates and about crypto; why custody, honestly; a 2025 Analyst met a hiring manager first and a second manager after the case, and a 2025 operations loop added an interview after the work trial; the gaps are launch coordination and custody; report 138 calls it the right level with the wrong background so far."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-how"
-   ],
-   "why": "Coinbase's guide says the recruiter asks about your crypto experience or interest; have a one-minute answer on how Coinbase earns money."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "the posting names Legal and Compliance checkpoints, controls and risk partners in financial services; this topic says what each fintech rule changes in your work, including the GENIUS Act's stablecoin rules, and how Coinbase earns money from USDC and staking. It does not explain custody."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "trackers and spreadsheets are required; already a strength."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "the reasoning assessment that every candidate takes; one timed practice set is the preparation."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-speed"
-   ],
-   "why": "a 2026 report gave 50 reasoning questions in 15 minutes, the pace of a CCAT, though no source names the vendor."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-self"
-   ],
-   "why": "Coinbase's 30-minute assessment also measures culture alignment, and a 2025 Senior Operations Associate's loop included personality assessments. Added on 2026-12-23 (review)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-start"
-   ],
-   "why": "every candidate takes the timed assessment; ask which test comes and what its rules are, and set up the computer the day before."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-video"
-   ],
-   "why": "a 2025 posting for this same team said an AI tool runs first screens for some roles, and a Senior Analytics Engineer's first screen was run by AI."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-pm"
-   ],
-   "why": "how operations and program loops run."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-sec"
-   ],
-   "why": "it explains what a SOC 2 audit proves, and the Help Center says Coinbase Custody Trust Company's controls are audited under SOC 1 Type II and SOC 2 Type II; the posting names controls but no audit, and there are no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "audit-controls"
-   ],
-   "why": "what the custodian's SOC 1 Type II report means and how to read one; the posting names controls but no audit, and there are no reports either way."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "the employer says so. Coinbase's guide gives CodeSignal only to Product, Engineering and Design roles and live coding only to Engineering roles, and most other panels end in a work trial; this job sits in the Finance and Accounting department on Coinbase's job board (as of 2026-12-23); report 138 also expects no coding test. Checked again on 2026-12-23 (review) in the newest copy of the guide."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "oa-code"
-   ],
-   "why": "for the same reason. CodeSignal is the coding test the guide names, and only for Product, Engineering and Design roles; this job is in Finance and Accounting. Added on 2026-12-23 (review)."
+   ]
   }
- ],
- "missing": []
+ ]
 };

@@ -2,9 +2,7 @@
 // Load this file before the other web-*.js files. In the texts, [[key]] points to one of these sources.
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web and mobile", title: "Web and mobile apps for the technical interview",
-  lead: "Web and mobile apps on AWS, in plain English: a quick review, how to answer, the topics, the three question patterns, customer scenarios and practice questions.",
-  checked: "2026-12-22", labels: { simStep: "Say it first, then open", sim: "Open the case" },
-  sources: { l_30: { t: "AWS news: 30-minute Lambda functions (November 2026)",
+  checked: "2026-12-22", sources: { l_30: { t: "AWS news: 30-minute Lambda functions (November 2026)",
       u: "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/" },
     l_api: { t: "Lambda API: Invoke errors", u: "https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html" },
     l_env: { t: "Lambda: how the execution environment works", u: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html" },

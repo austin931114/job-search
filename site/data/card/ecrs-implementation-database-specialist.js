@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/ecrs-implementation-database-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["ecrs-implementation-database-specialist"] = {
- "id": "ecrs-implementation-database-specialist",
- "employer": "ECRS",
- "title": "Implementation Database Specialist",
- "tracker": 89,
- "score": "3.6",
- "status": "Applied",
- "job": "implementation",
- "line": "from other ECRS jobs only: an HR or phone screen, a department interview with a director or manager (with job shadowing in 2025), a lunch interview only in a 2011 report, then a final with the CEO in 2025; about 4 to 6 weeks to an offer; no test reported [candidate reports only].",
- "risk": "With 255 applicants by 2026-12-23 and no retail or point-of-sale work on the CV, a vague answer on item data loses: bring a step-by-step plan for cleaning a supplier file, learn the item data terms in the Missing list, and ask for the pay range in the first call.",
  "first": [
   "excel",
   "quality",
@@ -28,13 +18,6 @@ window.CARD["ecrs-implementation-database-specialist"] = {
   "Pay is not posted, and the evaluation expects it to be low for your level, so ask early (as of 2026-12-22). If asked for a number, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git)."
  ],
  "steps": {
-  "lead": "Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from the first interview to the offer; 2011: about 4 weeks) ( [candidate reports only]). This rests on candidate reports only, all read as search summaries: a Customer Care Representative (review dated 2025-05-30; ECRS approached the candidate, who rated the difficulty average and the experience negative) and a Deployment Coordinator (a 2015 review of a January 2011 interview, called \"the old review\" below). The first pass read the 2011 details as a third report; they may come from the same 2015 review, so the EVP of HR, the department manager and the lunch interview below may all describe one 2011 interview. None is for an implementation or database role. The posting and the careers page list no steps, and ECRS publishes no interview prep page (as of 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "HR or phone screen",
@@ -72,9 +55,6 @@ window.CARD["ecrs-implementation-database-specialist"] = {
     "The CEO",
     "Not reported"
    ]
-  ],
-  "notes": [
-   "Likely steps for this role [inferred from JD]: an HR phone screen; the implementation or database team manager; possibly an Excel or data exercise; maybe a project manager or an installer and trainer, the people this role works with; a final with a senior leader, since the 2025 report names the CEO."
   ]
  },
  "ask": [
@@ -89,156 +69,133 @@ window.CARD["ecrs-implementation-database-specialist"] = {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "advanced Excel is required, and an Excel task is the likeliest test."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "evaluating supplier data, and checking that an import is complete and its totals right."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-retail"
-   ],
-   "why": "the data this job loads: barcodes, store and supplier item codes, packs, prices and price batches, and supplier EDI."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "manipulating and importing customer data, which the posting names: duplicates, bad data at entry, bulk changes with a backup and a dry run."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "when the supplier's item count and the customer's do not match."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "bringing a new store and its suppliers to go-live."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "customer implementation and supplier onboarding are the posting's core duties; this covers go or no-go, hand-over and an onboarding plan, though the posting does not name UAT or hypercare."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "the email updates and data requests the job sends every day."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "regular status updates to project managers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "data set management via API is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "supplier connections to the Universal Product Database, which the posting names; its text touches file exchange."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-change"
-   ],
-   "why": "importing a customer's data to create its CATAPULT database, which the posting names, with a way back."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "the honest answer about CATAPULT and point-of-sale systems, which you have not used."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "de-escalation is one of the two topics the only recent ECRS report names (2025, for a customer care job; which round asked it is not shown) [candidate reports only], and this job keeps customers informed by phone when their data is late."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "expect \"why this role\", since the evaluation calls it below your level; why ECRS, for the final."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it lists ECRS among software vendors for one industry, whose edge is deep knowledge of that industry's rules, which helps for why ECRS; its pricing and contract parts are far from the posting's data work, and there are no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-data"
-   ],
-   "why": "reading a messy product file, joining it to another and counting it, if Python is allowed; the posting names Excel and APIs, not code."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sql"
-   ],
-   "why": "in case the role writes SQL; ask."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "what implementation interviews ask at other employers."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "tests"
-   ],
-   "why": "if the recruiter names an Excel or data test."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay"
-   ],
-   "why": "pay is not posted and may be low, so ask for the range first."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "questions"
-   ],
-   "why": "the short recap after each round, with 190 applicants in the first day and 255 by the second."
+   ]
   }
- ],
- "missing": []
+ ]
 };

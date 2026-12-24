@@ -7,32 +7,14 @@ window.INTERVIEW = window.INTERVIEW || {};
     CAND = "Candidate reports and our count of them", PREP = "Prep sites and open guides", HOW = "How the work is done";
   window.INTERVIEW.se = { id: "se", roles: ["solutions"], topic: "seloop", name: "Solutions and forward deployed",
     title: "Solutions engineer and forward deployed engineer interviews, round by round",
-    lead: "What each round tests, how people fail it, how to prepare, and answers to say out loud. It covers solutions engineers (SE), associate ones included, forward deployed engineers (FDE) and the jobs next to them: solutions architect, partner solutions architect, technical account manager, implementation and integration engineer, delivery consultant, product enablement engineer and deployment strategist.",
     checked: "2026-12-23",
     sourceGroups: [OWN, TASK, HIRE, CAND, PREP, HOW],
     labels: {
-      patternLines: "Three kinds of question",
-      patternLinesSub: "Hear which kind it is. It tells you how to start.",
-      patternLinesHead: ["Kind of question", "How to start"],
-      symptoms: "What you hear, and what it tests",
-      symptomsHead: ["What you hear", "What it tests", "Do this first"],
-      answerSub: "Seven steps that work in every round, from the recruiter call to the final panel.",
-      topicsSub: "What each round is, how people fail it, how to prepare, and one likely question with an answer.",
       breaks: "How people fail it",
       checks: "How to prepare",
-      patterns: "Three kinds of question",
-      patternsSub: "Most questions in these interviews are one of these. Learn the frame, then practice out loud.",
-      scenarios: "Customer situations",
-      scenariosShort: "Situations",
-      scenariosSub: "{n} situations with made-up customers. Say what you would do first, then open the steps. In a role-play, each step stays closed so you can say your next line. A case without a source line is our own advice.",
       steps: "What to do, in order",
-      sim: "Start the role-play",
-      simStep: "Say your next line, then open",
       fix: "What good looks like:",
-      tell: "Words you can use:",
-      sourcesSub: "{n} sources, from the strongest evidence to the weakest. An employer's own page is the strongest. A candidate report is one person's experience. Each page was opened on 2026-12-22 or 2026-12-23.",
-      sourcesTip: "Tap one to open the page.",
-      footer: "Unofficial study notes. Every customer, question and case here is made up for practice. Nothing is copied from an employer's assessment. Not affiliated with any employer or site named here."
+      tell: "Words you can use:"
     },
     sources: {
       // Employers' own hiring pages

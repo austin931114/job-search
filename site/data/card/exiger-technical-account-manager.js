@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/exiger-technical-account-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["exiger-technical-account-manager"] = {
- "id": "exiger-technical-account-manager",
- "employer": "Exiger",
- "title": "Technical Account Manager",
- "tracker": 80,
- "score": "4.3",
- "status": "Applied",
- "job": "implementation",
- "line": "a phone screen on background, salary and industry knowledge, then a round with one technical and one behavioral interviewer, then a mostly behavioral panel or one-on-ones, 2 to 3 rounds [candidate reports only, intern 2025 and research associate 2026; none for a TAM]; time to offer from about 3 weeks to 12 months in other roles' reports.",
- "risk": "the posting asks for 3 to 6 years in a client-facing technical role, and SFTP, SAML and webhooks are not yet in your record, so the technical round is where the gap shows.",
  "first": [
   "rounds-similar",
   "api",
@@ -27,13 +17,6 @@ window.CARD["exiger-technical-account-manager"] = {
   "Why us: 1EXIGER.AI (launched 2026-09-10) turns the platform into an AI execution layer for supply chain work, and the TAM keeps each client's integrations stable as it changes."
  ],
  "steps": {
-  "lead": "Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 2025) to 12 months (director of customer success, 2024) [candidate reports only, 2 of 7]. No report covers a TAM; the steps below come from intern, research, implementation and customer success reports at Exiger.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Phone screen",
@@ -65,8 +48,7 @@ window.CARD["exiger-technical-account-manager"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which industries are the accounts in this portfolio in, and how does the work differ between them?",
@@ -80,129 +62,111 @@ window.CARD["exiger-technical-account-manager"] = {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "REST and webhooks are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api-fault"
-   ],
-   "why": "integrations that break after a change."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "the technical round's likely shape."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "keeping two systems in step, including files and SFTP."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql",
     "code-data"
-   ],
-   "why": "Python and SQL are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "Airflow, Spark and dbt are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "signin"
-   ],
-   "why": "SSO/SAML and credential rotation."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "release"
-   ],
-   "why": "release readiness is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "escalation owner under SLAs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "linux-logs"
-   ],
-   "why": "reading logs is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "non-technical audiences are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "the job title; technical account health at QBRs, and a first-90-days plan."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-sec"
-   ],
-   "why": "the phone screen tests industry knowledge; it has a sentence for Exiger and explains third-party risk."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "trade-risk"
-   ],
-   "why": "what Exiger's clients screen for: suppliers below the first tier, the forced labor import rules, and how a sanctions match is worked."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "the phone screen asks for salary expectations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sec-frameworks"
-   ],
-   "why": "its FedRAMP section says what FedRAMP means for a government client's data; the phone screen tests industry knowledge."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse",
     "monitoring"
-   ],
-   "why": "Snowflake, watching machine learning models in the cloud, and quarterly business reviews are all named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -210,18 +174,13 @@ window.CARD["exiger-technical-account-manager"] = {
     "stories",
     "why",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-auth"
-   ],
-   "why": "the authorization questions on the form."
+   ]
   }
- ],
- "missing": [
-  "Credential rotations as a client process: the notice, the days when the old and the new one both work, and the check before the old one is turned off. The site covers rotating a secret on AWS."
  ]
 };

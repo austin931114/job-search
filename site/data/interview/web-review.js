@@ -109,12 +109,6 @@
       check: "The server doesn't check the owner, or a cache mixes people up. First: the owner check in the code, then the cache key.", s: "mdn_idor",
       cmd: "Test account: sign in as user A, ask for the record of user B. Expect 403 or 404" }
   ];
-  G.patternLines = [
-    { t: "It stops halfway.", d: "Make three lists: done, not done, can't tell. Check the real system before you run anything again." },
-    { t: "It works sometimes.",
-      d: "Get a number, such as 2% since 10:00. Then put failed calls next to good ones and find what the failed ones share." },
-    { t: "It works here and fails there.", d: "Name the two cases. Cross off what is the same, and swap one difference at a time." }
-  ];
   G.method = { intro: "Interviewers can't see your thinking, so say it. These steps work for every scenario in this guide.",
     steps: [
       { imp: "more", t: "Size it.", d: "Who's affected, since when, how badly? What changed just before?" },

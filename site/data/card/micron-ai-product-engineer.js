@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/micron-ai-product-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["micron-ai-product-engineer"] = {
- "id": "micron-ai-product-engineer",
- "employer": "Micron",
- "title": "AI Product Engineer",
- "tracker": 2,
- "score": "4.2",
- "status": "Applied",
- "job": "ai-eng",
- "line": "a recruiter screen, possibly an online test (HackerRank, says a prep site; not confirmed), a hiring manager round of 30 minutes or more, then a technical panel of team members: 2 to 3 rounds after the recruiter and about 4 weeks to an offer in Manassas reports for other engineering roles (candidate reports only; none for this title).",
- "risk": "no semiconductor background and no product you owned through adoption, for a posting that has been open 97 days, so the team may have moved on or changed the scope.",
  "first": [
   "project",
   "agents",
   "aieval"
  ],
+ "market": "market-micron",
  "short": [
   "This is a product owner job and a builder job in one. One half is discovery, user stories, backlog and adoption; the other is Python, SQL, LLM APIs, tool calling and testing agents (as of 2026-09-17). Expect both halves in the same loop [inferred from JD].",
   "No report covers this title. Manassas engineers report a recruiter, a manager round of 30 minutes or more, then a technical panel of team members, about 4 weeks in all (as of 2025-04) [candidate reports only, 2 of 13]. Micron tells students that some roles add a technical assessment (as of 2026-11-25), so ask the recruiter whether one comes first.",
@@ -28,13 +19,6 @@ window.CARD["micron-ai-product-engineer"] = {
   "The posting is 97 days old. In the recruiter call, ask whether the team or the scope has changed since it opened (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 2 to 3 rounds after the recruiter for Manassas engineers (as of 2025-04); about 4 weeks from first contact to offer in one Manassas report (date not shown); and 15 to 21 days in Glassdoor's averages, with 19 days across 55 Engineer interviews (date not shown; Glassdoor pages read 2026-12-23 as a search summary) [candidate reports only]. No source covers this title.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -72,8 +56,7 @@ window.CARD["micron-ai-product-engineer"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Micron says its AI spending paid back more than 10 times last year, mostly in manufacturing. For a product in the business function, which measure counts most: hours saved, a business number, or how many people use it?",
@@ -87,145 +70,123 @@ window.CARD["micron-ai-product-engineer"] = {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "the manager round asks for a project like this job and your proudest one."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agentic AI, tool calling and workflow agents are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this topic is more about using APIs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aieval"
-   ],
-   "why": "the posting asks you to test and validate agents."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "user research, personas and requirements are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "adoption and measurable outcomes are part of the named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-agile"
-   ],
-   "why": "user stories, acceptance criteria and sprint planning are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "a minimum qualification."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "Python and data manipulation are named, and a short test is possible."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "context engineering and vector databases are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-dc"
-   ],
-   "why": "the posting asks for semiconductor industry experience; why memory is scarce, and a sentence for this job."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-biz"
-   ],
-   "why": "adoption is named; the case to practice is an AI assistant for a business team, with a rollout plan."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-micron"
-   ],
-   "why": "what DRAM, NAND and HBM are and how they differ, who makes them and why prices swing; the posting asks for semiconductor industry experience."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "Snowflake Cortex is preferred in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes",
     "quality"
-   ],
-   "why": "working with data engineering on pipelines and data quality is a named duty."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "aicost"
-   ],
-   "why": "Micron measures AI payback, so cost can come up."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ie"
-   ],
-   "why": "the posting asks for semiconductor or related experience, but this team serves business functions."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-ai"
-   ],
-   "why": "its row for this job says no process is printed; Micron's only AI rule found covers application materials."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-code",
     "oa-ai"
-   ],
-   "why": "a prep site says the online test is on HackerRank, 60 to 90 minutes, with no AI assistants allowed; Micron has not confirmed it."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-speed"
-   ],
-   "why": "a test-prep vendor claims SHL; not confirmed."
+   ]
   }
- ],
- "missing": [],
- "market": "market-micron"
+ ]
 };

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/loudoun-county-data-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["loudoun-county-data-analyst"] = {
- "id": "loudoun-county-data-analyst",
- "employer": "Loudoun County Government",
- "title": "Data Analyst",
- "tracker": 41,
- "score": "3.6",
- "status": "Applied",
- "job": "data-analyst",
- "line": "the posting is Continuous and still open (2026-12-23): HR reviews new applications weekly, everyone who meets the minimum qualifications goes on the eligible list for the hiring manager, who may take up to two weeks to pick whom to interview; some jobs add a phone screen; then one or more panels with the department, HR and other stakeholders, virtual or in person; then background checks on the final candidate, 3 professional references and a formal offer (from the county's process guide; no candidate report covers this title or department).",
- "risk": "the hiring manager chooses whom to call from everyone who meets the minimum, and program evaluation and Power BI, both named in the posting, are gaps in report 041.",
  "first": [
   "stories",
   "stats",
@@ -27,13 +17,6 @@ window.CARD["loudoun-county-data-analyst"] = {
   "\"Why us\": the county finished building its Crisis Receiving and Stabilization Center in Leesburg, with a total budget of about $20.9 million, and held the ribbon cutting on September 19, 2026 (as of 2026-09). The operator says adult crisis stabilization is now open and walk-in urgent care and 23-hour observation will follow, dates not yet set (as of 2026-12-23). A new service needs new measures, which is this team's work."
  ],
  "steps": {
-  "lead": "Typical: an HR screen, a hiring manager review of up to two weeks, sometimes a phone screen, then one or more panels; the county gives no total length (as of 2025-07;, linked from).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application and supplemental questions",
@@ -113,8 +96,7 @@ window.CARD["loudoun-county-data-analyst"] = {
     "HR",
     "Pay is set on your qualifications and skills and on internal equity"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "With the crisis center's adult stabilization services now open and walk-in care still to come, which new measures will the Quality Assurance Program report on?",
@@ -128,144 +110,123 @@ window.CARD["loudoun-county-data-analyst"] = {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "county panels are behavioral."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats",
     "stats-basics"
-   ],
-   "why": "the posting asks for statistics and outcome evaluation."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-grants"
-   ],
-   "why": "program evaluation, outcomes development and quality improvement are named duties: logic models, process or outcome measures, and PDSA cycles."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "powerbi"
-   ],
-   "why": "named twice in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "named in the posting and the supplemental questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "cleaning and transforming data is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gov"
-   ],
-   "why": "privacy rules and denominators for client data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "reports and dashboards are a main duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "present findings to staff and stakeholders."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-gov"
-   ],
-   "why": "the county panel and its possible exercise; its table gives a likely one for a Loudoun data analyst."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "the posting names familiarity with health records and with federal and state rules."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reconcile"
-   ],
-   "why": "recurring reports that must match."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "metrics"
-   ],
-   "why": "how to define a measure clearly."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reply"
-   ],
-   "why": "for a possible writing sample."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-gov"
-   ],
-   "why": "where county money comes from, the July fiscal year, and outcome measures."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-human"
-   ],
-   "why": "background on the department behind the job: how the county delivers behavioral health services and what its community services board does."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks"
-   ],
-   "why": "fingerprinting, credit, NCIC and DMV checks and three references come before the formal offer."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "legacy-move"
-   ],
-   "why": "its health record parts: what an export from an electronic health record holds, duplicate patients and placeholder values, told for a migration."
+   ]
   }
- ],
- "missing": []
+ ]
 };

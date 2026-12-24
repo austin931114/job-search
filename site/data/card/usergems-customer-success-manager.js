@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/usergems-customer-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["usergems-customer-success-manager"] = {
- "id": "usergems-customer-success-manager",
- "employer": "UserGems",
- "title": "Customer Success Manager",
- "tracker": 141,
- "score": "3.5",
- "status": "Applied",
- "job": "implementation",
- "line": "recruiter or agency screen (possibly a recorded video), hiring manager, one or two team conversations, a presentation or mock account review, then the head of Customer Success with a team lead; about 4 to 5 rounds over 4 to 8 weeks.",
- "risk": "a commercial CSM job (renewals, finding upsell and a net retention target from day 60, while an expansion account manager closes the upsells) that requires customer success years and Salesforce, which you do not have.",
  "first": [
   "tam-account",
   "attribution",
@@ -29,13 +19,6 @@ window.CARD["usergems-customer-success-manager"] = {
   "Pay: $100,000 to $125,000 posted (as of 2026-12-23). Ask whether part is variable and tied to retention; the posting does not say. Location and travel: remote, with employees across the Americas and Europe and in-person company and team off-sites around the world (as of 2026-12-23); ask how often."
  ],
  "steps": {
-  "lead": "",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Screen",
@@ -67,8 +50,7 @@ window.CARD["usergems-customer-success-manager"] = {
     "Head of CS and another team lead (2026); the CEO (2024)",
     "Judgment and fit"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"What net retention target does a new CSM carry by day 60, and how is it measured?\"",
@@ -82,51 +64,44 @@ window.CARD["usergems-customer-success-manager"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "the closest practice for the mock account review: a renewal at risk, finding upsell, a mock business review; health scores, success plans, EBRs, churn. The site's CSM card puts renewal strategy \"in support of the AE or Renewals Manager, not as a salesperson\"; at UserGems the CSM owns renewals and a net retention target and finds upsell, which an expansion account manager closes, so practice the commercial version; a book run against a net retention target, renewal and upsell talks, and mutual action plans, which the posting names."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "NRR, GRR, churn and expansion, for the day-60 target."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "the presentation and the mock account review."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gtm-build",
     "salesops"
-   ],
-   "why": "the product is signals, scoring and pipeline, so its ROI is pipeline math."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "objections"
-   ],
-   "why": "renewal and upsell pushback."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Salesforce is required and Catalyst is used; the page covers HubSpot and Gainsight."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "a recorded video screen is on record for a 2025 sales candidate, and a recorded recruiter call for a 2024 CSM candidate."
+   ]
   },
   {
    "tier": "more",
@@ -134,37 +109,32 @@ window.CARD["usergems-customer-success-manager"] = {
     "stories",
     "why",
     "questions"
-   ],
-   "why": "slow replies"
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it names UserGems among go-to-market tools and as the only employer in its group whose posting sets a net retention target, with NRR and GRR medians and why AI agents cut seat counts at renewal (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "attribution"
-   ],
-   "why": "pipeline sourced, return on cost, and credit when several tools touched a deal, for the mock account review."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data",
     "pilot"
-   ],
-   "why": "a year of work with Salesforce, and talks about ROI and business value with decision makers, are named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-admin"
-   ],
-   "why": "its renewal opportunities part covers the Salesforce views a CSM works from; Salesforce is required."
+   ]
   },
   {
    "tier": "less",
@@ -176,9 +146,7 @@ window.CARD["usergems-customer-success-manager"] = {
     "ai-tools",
     "hire-pay",
     "oa-video"
-   ],
-   "why": "(the 2025 Loom video screen for a sales job; no reports either way for this job)."
+   ]
   }
- ],
- "missing": []
+ ]
 };

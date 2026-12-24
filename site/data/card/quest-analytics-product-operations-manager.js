@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/quest-analytics-product-operations-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["quest-analytics-product-operations-manager"] = {
- "id": "quest-analytics-product-operations-manager",
- "employer": "Quest Analytics",
- "title": "Product Operations Manager",
- "tracker": 200,
- "score": "3.4",
- "status": "Applied",
- "job": "pm",
- "line": "printed in the posting: recruiter video interview, hiring manager video interview, team or panel interviews, an assessment, presentation or case study \"if applicable\", reference checks through SkillSurvey, then a final with executive leadership; the form says interviews require in-person attendance in Overland Park, Kansas, without saying which.",
- "risk": "the application form says this remote role \"requires in-person attendance in Overland Park, KS for interviews, orientation, and quarterly meetings\", so it is not fully remote; ask on the first call which steps are in person, who pays for travel, and how long the quarterly visits are (as of 2026-12-23).",
  "first": [
   "rounds-pm",
   "pm-people",
@@ -31,13 +21,6 @@ window.CARD["quest-analytics-product-operations-manager"] = {
   "Why Quest: 90% of U.S. health plans use its tools, including the eight largest; CMS renewed Quest's network adequacy contract for five years on 2025-12-02; a new owner (2025-11-10) and a new Chief Product Officer (2026-05-12) with a mandate for AI-powered solutions explain why this role exists (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: six printed steps. Reports for other Quest roles took 14 to 28 days (2024-10-04, 2026-02-26), 5 weeks for the 2020 Product Designer, and 20 days on average (as of 2026-12-23). Rows that cite use candidate reports only, not re-read.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -81,8 +64,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
     "Executives",
     "Judgment, fit"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "For the recruiter: which interview steps are in person in Overland Park, who pays for travel, and how many days do the quarterly meetings take?",
@@ -97,8 +79,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
    "tier": "more",
    "ids": [
     "rounds-pm"
-   ],
-   "why": "the closest loop on the site."
+   ]
   },
   {
    "tier": "more",
@@ -106,74 +87,64 @@ window.CARD["quest-analytics-product-operations-manager"] = {
     "plan",
     "pm-risk",
     "pm-people"
-   ],
-   "why": "planning, risks, influence and status reports; prioritization is named, and the manager round likely asks for your scoring method; RICE against WSJF and MoSCoW."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-agile"
-   ],
-   "why": "the PDLC and requirements; it holds the MoSCoW term."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "vague"
-   ],
-   "why": "the posting asks you to bring structure to ambiguity."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pilot",
     "bizcase"
-   ],
-   "why": "business cases are required; the second topic has the topic \"A required return, payback and NPV\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics",
     "dash"
-   ],
-   "why": "operating metrics."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "healthcare is required; HIPAA and data standards."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "how health plans, Quest's buyers, earn and spend money, and the 2027 changes; network adequacy is in Health plans, networks and the numbers behind them."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-plans"
-   ],
-   "why": "network adequacy, the rule Quest's software measures: time and distance, minimum counts and provider directory data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "pay is not posted, and the form already asked for a figure."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome",
     "explain"
-   ],
-   "why": "a case or presentation is in the printed process."
+   ]
   },
   {
    "tier": "more",
@@ -181,8 +152,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
     "ai-biz",
     "ai-tools",
     "agents"
-   ],
-   "why": "agentic AI is required."
+   ]
   },
   {
    "tier": "more",
@@ -190,36 +160,27 @@ window.CARD["quest-analytics-product-operations-manager"] = {
     "leader",
     "stories",
     "why"
-   ],
-   "why": "the CPO, the executive final and the repeated behavioral questions."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks"
-   ],
-   "why": "SkillSurvey references come before the final."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "angry",
     "discovery"
-   ],
-   "why": "client requests feed the roadmap."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "excel",
     "stats-basics"
-   ],
-   "why": "case numbers and the career move."
+   ]
   }
- ],
- "missing": [
-  "Product operations as a job: running the systems and processes that support product managers.",
-  "The PDLC stages. The site has only the \"Milestone gate\" term.",
-  "Portfolio reviews, a quarterly planning cycle, and OKRs."
  ]
 };

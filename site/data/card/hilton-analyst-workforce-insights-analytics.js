@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/hilton-analyst-workforce-insights-analytics.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["hilton-analyst-workforce-insights-analytics"] = {
- "id": "hilton-analyst-workforce-insights-analytics",
- "employer": "Hilton",
- "title": "Analyst, Workforce Insights & Analytics",
- "tracker": 68,
- "score": "3.8",
- "status": "Applied",
- "job": "data-analyst",
- "line": "application, then possibly a one-way recorded video (some Hilton jobs; 3 to 8 questions; about 3 days to finish in several reports, 7 in one), a recruiter screen, a hiring manager interview, and a data case presented to the wider team: 3 to 4 steps, a few days to several weeks to an offer [candidate reports only, 2016 to 2026; no report for this title]; the posting closes 2027-01-31.",
- "risk": "if a one-way video link comes first, several reports give only about 3 days to finish it, so a missed or unpracticed recording would end the application before any live round [candidate reports only, mostly 2016 to 2023].",
  "first": [
   "excel",
   "hr-data",
@@ -29,13 +19,6 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
   "Pay and place: $67,500 to $95,000 a year plus the Hilton Annual Incentive (Bonus) Plan; hybrid in McLean, VA, with no number of office days given (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 4 steps after the application (sometimes a recorded video, a recruiter screen, a hiring manager interview, then a case or a talk with the wider team); a few days to several weeks from application to offer (as of 2026-12-23) [candidate reports only for the timeline]. No report covers this title: the steps come from Hilton analyst, HR data analyst, LAUNCH analytics and intern reports from 2020 to 2026.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recorded video screen (some jobs)",
@@ -73,8 +56,7 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
     "Recruiter",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which systems feed the recurring reports today, Oracle HCM, Oracle Recruiting Cloud or OTBI, and where do their numbers most often disagree?",
@@ -88,158 +70,133 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "pivot tables and VLOOKUP are the one required tool."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-video"
-   ],
-   "why": "a one-way video (HireVue in three reports) opens some Hilton processes, with about 3 days to finish in several reports [candidate reports only], so prepare it before the link comes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "headcount and turnover defined so two people get the same number; the site's turnover term and question are here."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "data audits and validations are a core duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "HR and recruiting systems disagree."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "dashboards for HR leaders."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-analyst"
-   ],
-   "why": "the site's Hilton entry on the video screen and rounds."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "recorded video screens and timed tests."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "powerbi"
-   ],
-   "why": "preferred; a 2024 Hilton HR analyst report asked about DAX."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "behavioral answers with numbers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Oracle HCM, Oracle Recruiting Cloud and OTBI are preferred and new to you."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-how"
-   ],
-   "why": "the recruiter asks why Hilton and why hospitality."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "a hiring manager interview follows the recruiter screen in Hilton analyst reports, with past data work and a tool-rating question [candidate reports only]; the 130,000 hires fact; the evaluation says you may be seen as over-qualified."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hr-data"
-   ],
-   "why": "time to fill, offer acceptance and requisition aging, headcount against plan, hiding small groups in HR reports, and Oracle Recruiting Cloud basics, for the posting's recruiting and workforce reports."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "it-analyst"
-   ],
-   "why": "OTBI subject areas, for the Oracle gap."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "bizcase"
-   ],
-   "why": "why turnover rose this month."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "stats-basics"
-   ],
-   "why": "trends and simple forecasts."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "looker"
-   ],
-   "why": "Tableau is accepted in place of Power BI."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "gov"
-   ],
-   "why": "its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the topic is about public data."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "questions"
-   ],
-   "why": "Hilton's own tips ask for a thank-you note after the interview."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "where Hilton analyst and HR data reports describe the technical step (2023 to 2026), it is a data case presented with slides or Power BI, plus a DAX question in 2024, not an algorithm puzzle; Hilton's own tips describe a recruiter prescreen and behavioral interviews; and the posting requires Excel and names only SQL besides it."
+   ]
   }
- ],
- "missing": [
-  "A workforce forecasting method, named in the posting: how to project headcount ahead, not only compare it with the plan."
  ]
 };

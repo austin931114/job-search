@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/sardine-it-helpdesk-technician.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["sardine-it-helpdesk-technician"] = {
- "id": "sardine-it-helpdesk-technician",
- "employer": "Sardine",
- "title": "IT Helpdesk Technician",
- "tracker": 168,
- "score": "3.0",
- "status": "Applied",
- "job": "it-gov",
- "line": "likely a recruiter call, the hiring manager (probably the IT Operations Lead), a practical troubleshooting talk, maybe on a shared screen with AI allowed, then a final talk; about 3 to 4 rounds; time to offer not reported.",
- "risk": "fit: the core asks (Jamf, Okta and Google Workspace administration, 2 to 4 years of Mac helpdesk work) are not in your CV, and the application form asked about two of them.",
  "first": [
   "worktools",
   "it-desk",
@@ -30,13 +20,6 @@ window.CARD["sardine-it-helpdesk-technician"] = {
   "Why us: Sardine sells fraud, AML and KYC software to FIS, GoDaddy, Intuit and others; after its 2025 Series C, customers doubled and ARR grew 130%, and National Bank of Canada led a $25M extension in May 2026 (as of 2026-12-22). \"Our customers audit us closely\" (as of 2026-12-23): a careful IT desk is part of the product."
  ],
  "steps": {
-  "lead": "",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application screen",
@@ -74,9 +57,6 @@ window.CARD["sardine-it-helpdesk-technician"] = {
     "Recruiter",
     "Pay tier, equity"
    ]
-  ],
-  "notes": [
-   "The only Sardine reports with rounds in search snippets are older engineering ones: coding, then system design and coding (2023;; 2022); an earlier read of Glassdoor also listed a five-step Software Engineer report from July 2026 (not re-read: blocked) [candidate reports only]."
   ]
  },
  "ask": [
@@ -92,16 +72,14 @@ window.CARD["sardine-it-helpdesk-technician"] = {
    "ids": [
     "worktools",
     "it-desk"
-   ],
-   "why": "(ticket order and the identity check before a reset; Windows, but the logic carries over)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "access-life",
     "patch"
-   ],
-   "why": "failed Mac updates in Jamf and getting Macs back into compliance."
+   ]
   },
   {
    "tier": "more",
@@ -111,8 +89,7 @@ window.CARD["sardine-it-helpdesk-technician"] = {
     "tcp",
     "dns",
     "net-tools"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
@@ -120,8 +97,7 @@ window.CARD["sardine-it-helpdesk-technician"] = {
     "signin",
     "ai-tools",
     "ai-biz"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
@@ -129,8 +105,7 @@ window.CARD["sardine-it-helpdesk-technician"] = {
     "reply",
     "explain",
     "roleplay"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
@@ -140,15 +115,13 @@ window.CARD["sardine-it-helpdesk-technician"] = {
     "recruiter",
     "stories",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "id-fraud"
-   ],
-   "why": "device and behavior signals, which are Sardine's product; no round is known to test them."
+   ]
   },
   {
    "tier": "less",
@@ -156,20 +129,13 @@ window.CARD["sardine-it-helpdesk-technician"] = {
     "ind-fin",
     "ind-sec",
     "scripts"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle"
-   ],
-   "why": ". Evidence: Sardine dropped LeetCode-style puzzles even for engineers in June 2025; the posting names no coding; the only puzzle reports are 2022 and 2023 engineering jobs."
+   ]
   }
- ],
- "missing": [
-  "Mac fleet work in Jamf beyond updates: enrollment, smart groups, configuration profiles, Self Service and FileVault keys. The site covers enforced updates and the bootstrap token.",
-  "Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes and group rules. The site covers what Okta does when an account is deactivated, suspended or deleted.",
-  "Mac network tools (Wireless Diagnostics, networkQuality, scutil --dns). The site covers curl, dig and traceroute."
  ]
 };

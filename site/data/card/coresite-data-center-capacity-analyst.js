@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/coresite-data-center-capacity-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["coresite-data-center-capacity-analyst"] = {
- "id": "coresite-data-center-capacity-analyst",
- "employer": "CoreSite",
- "title": "Data Center Capacity Analyst",
- "tracker": 1,
- "score": "4.2",
- "status": "Applied",
- "job": "dc-capacity",
- "line": "reports for other CoreSite roles show a recruiter phone screen, the hiring manager (once after a team member), then a team panel or an on-site day with several departments [candidate reports only]; a skills test is possible (inferred); a background check and a drug test follow the offer; about 17 days on average across all roles.",
- "risk": "AutoCAD and Revit, the posting's first skill, and facility space and power data are both new to you, so the hiring manager and the panel may doubt that you can keep the inventory and the drawings accurate soon after you start.",
  "first": [
   "dc-capacity",
   "dc-power"
@@ -27,13 +17,6 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
   "Plan your follow-ups: 2 of the 3 reports read in full describe no reply after the last round (the researcher counted 3 of the 4 recent reports), and CoreSite's own replies admit slow steps (as of 2026-12-23; [candidate reports only])."
  ],
  "steps": {
-  "lead": "Typical: 2 to 4 rounds after the application; about 17 days on average across 34 CoreSite interviews for all roles, with the fastest title at 3 days and the slowest at 30 (page updated 2026-12-08). Glassdoor rates the difficulty Average, 2.97 of 5, and the experience Mixed, 54.6% positive; 47% of candidates applied online. The rounds come from reports for other CoreSite roles (Procurement Manager, Business Development Representative, Salesforce Developer, Program Manager) [candidate reports only]; no report covers this title, and a second search on 2026-12-23 found none either.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -71,13 +54,6 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
     "HR",
     "Offer conditions"
    ]
-  ],
-  "notes": [
-   "Stage mentions on Glassdoor for all CoreSite roles: phone interview 25%, one-on-one 18%, drug test 16%, group panel 12%, background check 11%, skills test 10%, presentation 4% (page updated 2026-12-08).",
-   "Likely sequence for this job [inferred from JD]: a recruiter phone screen; a hiring manager video call; a panel or on-site day in Reston with people from Product, Sales Engineering and General Management, the three groups the posting names; possibly a skills test; checks after the offer.",
-   "Delays: in a reply to a June 2026 Procurement Manager report, CoreSite said it had switched applicant tracking systems over the last month and some steps had slowed (read as a search summary, 2026-12-23). It told a candidate in Nov 2026 that it keeps people in consideration until the chosen candidate accepts (read on the Glassdoor page by the first pass; a search on 2026-12-23 did not find it again). Checked on 2026-12-23 (review): the reply answers a report dated 2026-06-11 and was posted about a month later, so about July 2026; it also apologized for missed communication at the end of that process.",
-   "The posting says AI tools may help review applications and assess responses, and that humans make the final decision (as of 2026-12-15).",
-   "Employer prep pages: CoreSite and American Tower publish no interview guide, tips page or candidate FAQ (searched 2026-12-23). The posting is the only employer text on the process."
   ]
  },
  "ask": [
@@ -92,159 +68,133 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
    "tier": "more",
    "ids": [
     "dc-capacity"
-   ],
-   "why": "when a hall runs out and whether space or power ends first, the core of the inventory and dashboard work; its longer text now covers DCIM tools (space, power and cooling records, stranded capacity)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-power"
-   ],
-   "why": "the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty; racks, power, cooling and cross-connects in plain words, for the recruiter and the panel; one CoreSite question page reports several data center questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-dc"
-   ],
-   "why": "the business behind the building: who pays whom from the cloud to the landlord, why power limits growth in 2026, and what Virginia changes on January 1, 2027; it has a CoreSite row and cites this posting, and one CoreSite question page reports several data center questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "the capacity and inventory dashboards for three teams."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ship-data"
-   ],
-   "why": "the posting asks for trends in capacity use and order tracking."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "looker"
-   ],
-   "why": "Tableau is named in the posting and is in your CV; the dashboards may be built in it or in Power BI."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "powerbi"
-   ],
-   "why": "named in the posting, not in your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "the honest answer about AutoCAD, Revit, an inventory (DCIM) tool and Power BI, the posting's tools that are not in your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "inventory records, drawings and readings that do not match."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "the posting asks for accurate reports and dashboards, and process changes that improve data accuracy."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "the posting asks you to present findings to stakeholders at all levels, General Management included; its guide has a follow-up chain on competing priorities, a question reported at CoreSite (Nov 2025)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "candidates report past project examples in the hiring manager round, and one reviewer advises preparing strong ones."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "\"walk me through your resume\" is reported at the CoreSite recruiter screen (Jun 2026)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "candidates report being asked what they know about CoreSite; the evaluation's red-flag question on moving from AI engineering to an analyst seat."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-how"
-   ],
-   "why": "the same reported question; this gives the one-minute answer: how the employer earns its money, one number with its date, one change from 2025 or 2026, and where your work fits."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "excel"
-   ],
-   "why": "not named in the posting, but a quick table task in a skills test may use it [inferred from JD]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-dc"
-   ],
-   "why": "what planners are asked, and in which order."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "dc-build"
-   ],
-   "why": "how new halls such as DE3 come online."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-build"
-   ],
-   "why": "only its part on lead times fits: long-lead electrical gear and scarce electricians now set the pace of many builds, data centers among them, which bears on how far ahead a capacity forecast must look; the posting names no construction work, and there are no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-capital"
-   ],
-   "why": "only its MEP part fits, the mechanical and electrical systems behind the schematics; the posting names no capital project work."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ai-tools"
-   ],
-   "why": "CoreSite is cautious about AI tools."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "questions"
-   ],
-   "why": "2 of the 3 reports read in full describe no reply after the last round."
+   ]
   }
- ],
- "missing": [
-  "AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. The site explains the systems behind the schematics and what as-built drawings are, not how to read or update a drawing.",
-  "Colocation order tracking, which the posting asks for: how an order for space, power or a cross connect moves from signature to installation, and which counts and intervals to trend."
  ]
 };

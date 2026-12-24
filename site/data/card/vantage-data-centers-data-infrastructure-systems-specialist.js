@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/vantage-data-centers-data-infrastructure-systems-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
- "id": "vantage-data-centers-data-infrastructure-systems-specialist",
- "employer": "Vantage Data Centers",
- "title": "Data Infrastructure and Systems Specialist, NA",
- "tracker": 3,
- "score": "4.2",
- "status": "Applied",
- "job": "data-eng",
- "line": "an HR screen, the hiring manager, a technical interview with a case study, then three competency-based behavioral interviews on the values, over several months (1 analyst report); other roles report 3 to 4 conversations, and some candidates heard nothing after interviews.",
- "risk": "the 3+ years on PostgreSQL, MySQL, MariaDB or SQL Server is partial on your CV, and the recruiter screen can end on that question.",
  "first": [
   "sql",
   "dc-data",
@@ -29,13 +19,6 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
   "Why Vantage: 40 campuses in 26 markets (as of 2026-12-23), and a $2 billion, 192 MW Stafford County campus (VA4) whose first building is due in late 2027 (as of 2025-11-06). Every new building needs its meters mapped and mock bills checked before billing starts, which is this job [inferred]."
  ],
  "steps": {
-  "lead": "Typical: 3 to 4 conversations for most roles; several months for the analyst; one Critical Facility Engineer's process took 1 day. Several candidates heard nothing after interviews; in March 2025 Vantage told one it would improve its communication (as of 2026-12-23) [candidate reports only]. No algorithm round is reported for any Vantage role.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "HR or recruiter screen",
@@ -61,8 +44,7 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "Several interviewers",
     "The four values"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"Could the job be based at the Ashburn campus (VA11)?\"",
@@ -77,75 +59,65 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "interval data, totals and gaps."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile",
     "quality"
-   ],
-   "why": "a bill against the readings; complete, unique, in-range data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "loads that can run twice, late rows."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-change",
     "db-slow"
-   ],
-   "why": "changes with a way back; Liquibase changesets, the tracking and lock tables, contexts, rollback and checksums, and a database release through a pipeline; a year of interval data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "scripts",
     "method"
-   ],
-   "why": "Python and Bash jobs that fail safely; root cause across layers."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "intermediate to advanced Excel is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools",
     "langs"
-   ],
-   "why": "Liquibase and Azure DevOps; Go basics."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-power"
-   ],
-   "why": "where meters sit between the utility and the rack; how customers pay for power."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dc-data"
-   ],
-   "why": "interval meter data and its gaps, meter tags, Ignition and historians, and the checks before a bill goes out."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-dc"
-   ],
-   "why": "the guide's Vantage line (meter readings turned into monthly power bills) and Dominion's GS-5 minimum demand charges from 2027, which bill reserved power even when it goes unused, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
@@ -154,8 +126,7 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "project",
     "recruiter",
     "why"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
@@ -168,8 +139,7 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "incident",
     "postmortem",
     "reply"
-   ],
-   "why": "Python, watching the data pipelines, CI/CD and GitHub, Azure Data Lake, critical incidents and their root causes, and CoreDB documentation are all named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -187,19 +157,13 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "limit",
     "questions",
     "hire-pay"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-techbasics"
-   ],
-   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
+   ]
   }
- ],
- "missing": [
-  "The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill, the mock bill check before release, flat-rate against metered pricing, and what Dominion bills a large site.",
-  "Tracing data lineage from a source meter tag to the bill, to find a gap or a wrong mapping. Named in the posting; the site gives lineage a few lines."
  ]
 };

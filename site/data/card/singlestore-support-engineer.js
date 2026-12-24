@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/singlestore-support-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["singlestore-support-engineer"] = {
- "id": "singlestore-support-engineer",
- "employer": "SingleStore",
- "title": "Support Engineer",
- "tracker": 11,
- "score": "4.0",
- "status": "Applied",
- "job": "support",
- "line": "recruiter screen, a written assignment or sample tickets, 2 to 3 technical conversations with support engineers (one may be hands-on or a role play), then the hiring manager and sometimes a vice president; 5 to 6 interviews over 4 to 9 weeks [candidate reports only].",
- "risk": "the posting wants 4+ years of advanced customer-facing support plus database internals and memory allocators, and the hours are noon to 9 PM Eastern, with on-call in earlier postings.",
  "first": [
   "db-slow",
   "db-server",
@@ -29,13 +19,6 @@ window.CARD["singlestore-support-engineer"] = {
   "Why SingleStore: Vector Capital's growth buyout closed on 2025-10-16 and CEO Raj Verma stayed; cloud is more than 35% of ARR, and its net new ARR grew more than 80% (as of 2025-09-04). Support sits on the front line of a product that is moving to the cloud and to AI features."
  ],
  "steps": {
-  "lead": "Typical: 5 to 6 interviews over 4 to 9 weeks (2017 to 2023) [candidate reports only]. Not re-read: 4 weeks in 2017, 2019 and 2023, about 2 months for a 2018 Customer Support Engineer, and Glassdoor's average for all roles, 23 days from 140 interviews (as of 2026-11-07).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter call, or the hiring manager",
@@ -73,8 +56,7 @@ window.CARD["singlestore-support-engineer"] = {
     "A vice president",
     "Fit"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Earlier support postings mentioned an on-call rotation that can include weekends and holidays. Is this seat on one, how often, and how is it paid or given back?",
@@ -89,23 +71,20 @@ window.CARD["singlestore-support-engineer"] = {
    "ids": [
     "db-slow",
     "db-server"
-   ],
-   "why": "query tuning, disks and memory under a database."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "SQL query optimization is required in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method",
     "code-read"
-   ],
-   "why": "unfamiliar systems and SingleStore's code base."
+   ]
   },
   {
    "tier": "more",
@@ -114,8 +93,7 @@ window.CARD["singlestore-support-engineer"] = {
     "linux-logs",
     "disk",
     "net-tools"
-   ],
-   "why": "memory, large logs, disk I/O and throughput (iperf3), all hands-on."
+   ]
   },
   {
    "tier": "more",
@@ -123,8 +101,7 @@ window.CARD["singlestore-support-engineer"] = {
     "k8s",
     "k8s-bad",
     "process"
-   ],
-   "why": "a solid Kubernetes and system administration skill set is required."
+   ]
   },
   {
    "tier": "more",
@@ -132,44 +109,38 @@ window.CARD["singlestore-support-engineer"] = {
     "reply",
     "roleplay",
     "rounds-support"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome",
     "scripts"
-   ],
-   "why": "take-homes in the 2017, 2018, 2019 and 2023 support loops, and script tasks in 2017 and 2018; the posting asks for Python, Bash or Go."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "why support after engineering titles, against the posting's 4+ years."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-choose"
-   ],
-   "why": "the base for row and column storage."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "it names SingleStore, and its NRR and GRR medians set SingleStore's 114% and 95% in context."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-products"
-   ],
-   "why": "aggregators, leaves, shard keys and skew, rowstore against columnstore, and reading EXPLAIN and PROFILE for rows moving between leaves."
+   ]
   },
   {
    "tier": "more",
@@ -178,8 +149,7 @@ window.CARD["singlestore-support-engineer"] = {
     "explain",
     "aws-core",
     "survive"
-   ],
-   "why": "email and live support, critical outages, plain explanations for many kinds of users, AWS or Google Cloud, and removing single points of failure are all named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -188,15 +158,13 @@ window.CARD["singlestore-support-engineer"] = {
     "db-change",
     "db-locks",
     "db-connect"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "k8s-self"
-   ],
-   "why": "custom resources and the controller behind an operator, the way a database runs on Kubernetes."
+   ]
   },
   {
    "tier": "less",
@@ -204,8 +172,7 @@ window.CARD["singlestore-support-engineer"] = {
     "stream",
     "linux-net",
     "linux-inside"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
@@ -218,20 +185,13 @@ window.CARD["singlestore-support-engineer"] = {
     "questions",
     "hire-pay",
     "limit"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way for support since 2023; one light session."
+   ]
   }
- ],
- "missing": [
-  "Database memory and allocators: memory limits, and a leaf that runs out of memory. The site says only that rowstore tables live in memory, and names version 10's view of the largest memory users.",
-  "Native ingest pipelines: CREATE PIPELINE from Kafka or S3, then START PIPELINE, and a pipeline that stalls.",
-  "A database run on Kubernetes by an operator: its volumes and upgrades. The site explains custom resources and the controller behind an operator."
  ]
 };

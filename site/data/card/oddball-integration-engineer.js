@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/oddball-integration-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["oddball-integration-engineer"] = {
- "id": "oddball-integration-engineer",
- "employer": "Oddball",
- "title": "Integration Engineer",
- "tracker": 130,
- "score": "3.7",
- "status": "Applied",
- "job": "implementation",
- "line": "four interview steps that Oddball does not name, \"measured in weeks, not months\", with about 21 days to fill a seat on average (employer); for other Oddball roles, an HR screen, a technical or pair programming round with engineers, and a manager or VP round, over 2 weeks to 2 months [candidate reports only, other roles, 2022 to 2025-06].",
- "risk": "health care claims data, Java and COBOL are pluses in the posting that your record does not show (report 130), and no candidate has reported an interview for this title.",
  "first": [
   "rounds-similar",
   "api",
@@ -27,13 +17,6 @@ window.CARD["oddball-integration-engineer"] = {
   "Why Oddball: it holds the CWF task orders, including a new one that started on 2026-12-01 (as of 2026-11-25). Other postings for this team mention a separate prime contractor, so ask how the work is split (as of 2026-12-23) and what follows when that task order ends in March 2027."
  ],
  "steps": {
-  "lead": "Typical: four interview steps, \"measured in weeks, not months\" (as of 2026-12-23); Oddball fills a seat in about 21 days on average (as of 2026-12-23); Glassdoor reports usually say about 2 weeks (dates not shown) [candidate reports only], but a June 2025 DevOps process took about 2 months (as of 2025-06) [candidate reports only, 1 of 4]. Oddball does not name the four steps, and no report covers this title, so the table lists only what sources show.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Four interview steps (names not published)",
@@ -77,8 +60,7 @@ window.CARD["oddball-integration-engineer"] = {
     "Manager",
     "Not applicable"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "What are the four interview steps, and who runs each one?",
@@ -92,158 +74,135 @@ window.CARD["oddball-integration-engineer"] = {
    "tier": "more",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "start with the topic \"Integration engineer\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "REST API design, named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "reading and mapping data files."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "integrations that keep the new system and the old one in step."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "ingestion and pipelines on AWS, named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "troubleshooting data issues during testing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "proving the new claims flow agrees with the legacy one."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api-fault"
-   ],
-   "why": "interoperability problems, named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "Copilot and Claude Code, named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aws-core",
     "pm-agile"
-   ],
-   "why": "AWS and Agile ceremonies, named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "the job maps and loads CMS claims files, and health care data is a plus in the posting; HIPAA, the 837 and 835 claim files, HL7 and FHIR."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "knowing healthcare or claims data is a plus in the posting: how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-payment"
-   ],
-   "why": "the work is most likely on the CWF; how Part A and B claims flow and what the CWF checks before payment."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "legacy-move"
-   ],
-   "why": "COBOL or mainframe work is a plus in the posting; reading copybook files and proving the new flow lost nothing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "taking part in code reviews is a named duty."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "git"
-   ],
-   "why": "the posting names code reviews, not Git itself."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sql"
-   ],
-   "why": "ETL work; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "docker"
-   ],
-   "why": "fault cases reported for other Oddball roles."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-gov"
-   ],
-   "why": "Oddball is in its table; where federal money comes from, and what a continuing resolution or a shutdown does to the work."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-implement"
-   ],
-   "why": "a parallel run compares old and new outputs, for proving the new claims flow matches the legacy one."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-start"
-   ],
-   "why": "one Oddball software engineer report mentions a skills test, platform not known; ask which test it is."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks",
     "hire-auth"
-   ],
-   "why": "the background check and Form I-9 after an offer, and the authorization questions every form asks."
+   ]
   }
- ],
- "missing": []
+ ]
 };

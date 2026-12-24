@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/salesforce-forward-deployed-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["salesforce-forward-deployed-engineer"] = {
- "id": "salesforce-forward-deployed-engineer",
- "employer": "Salesforce",
- "title": "Forward Deployed Engineer (FDE) (Mid/Senior Level)",
- "tracker": 17,
- "score": "4.2",
- "status": "Applied",
- "job": "fde",
- "line": "recruiter call, hiring manager on one past AI project, a timed HackerRank test, one or two technical rounds on your AI work, agentic AI and the Salesforce platform, a final round on requirements, and an in-person interview at a Salesforce office before any offer; about 4 to 5 rounds and about 2 months.",
- "risk": "the Salesforce platform (Agentforce, Apex, Flow, Data 360) is new to you, and two 2026 reviews (not re-read) say the final interviewer wanted prior Salesforce experience, after a timed test and before a required on-site.",
  "first": [
   "rounds-fde",
   "agents",
@@ -30,13 +20,6 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
   "Limits to check: open until 2027-03-31; travel about 25%, inside your 30% limit; \"Office - Flexible\" means about three office days a week under Salesforce's hybrid guidelines (as of 2026-12-23 and 2024-07-09). Ask how the travel is spread and what that means for Virginia - Remote."
  ],
  "steps": {
-  "lead": "Typical: 4 to 5 rounds; a 2026 Glassdoor FDE report lists 5 rounds including HackerRank [candidate reports only] (as of 2026-03-25). Time to offer: Glassdoor's FDE page showed an average of 29 days across 8 reviews (35 for Salesforce overall), and a 2025 candidate reports 2 months (seen 2026-12-23; not re-read: blocked); decisions come 1 to 2 weeks after the loop.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Resume screen",
@@ -80,8 +63,7 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "Not stated for FDE",
     "A demo and a project in one December 2026 report"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"How are pods staffed now, and how many accounts does a mid-level FDE carry at once?\"",
@@ -95,31 +77,27 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
    "tier": "more",
    "ids": [
     "rounds-fde"
-   ],
-   "why": "the loop shape."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents",
     "aieval"
-   ],
-   "why": "the core of the technical rounds; the posting asks for rigorous checks of AI output."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "the hiring manager round."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery",
     "vague"
-   ],
-   "why": "the final round on requirements."
+   ]
   },
   {
    "tier": "more",
@@ -128,30 +106,26 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "tests",
     "code-puzzle",
     "code-ai"
-   ],
-   "why": "the HackerRank step; confirm the test with the recruiter first."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "daily work with AI coding tools such as Cursor and Claude is named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-ai"
-   ],
-   "why": "the 2026 test had an AI-assisted coding part, and a 2025 candidate got written AI rules; ask for them in writing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data",
     "design-connect"
-   ],
-   "why": "integration code and Salesforce API limits."
+   ]
   },
   {
    "tier": "more",
@@ -162,30 +136,26 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "model",
     "dash",
     "worktools"
-   ],
-   "why": "data pipelines on Data 360, Snowflake and Databricks, API design, data models, and KPI reports for customers are named in the posting; the last topic shows how to answer for a tool you have not used."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag",
     "stories"
-   ],
-   "why": "a reported prep tip, and the STAR rounds."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "Salesforce's agent prices and latest quarter, for \"What do you know about our industry?\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-admin"
-   ],
-   "why": "Flow, Salesforce's no-code automation, and how an org's objects, fields and access are set up; 2026 finals asked for Salesforce experience."
+   ]
   },
   {
    "tier": "less",
@@ -195,8 +165,7 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "aicost",
     "explain",
     "objections"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
@@ -206,20 +175,13 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "questions",
     "hire-pay",
     "hire-offer"
-   ],
-   "why": "(a 2025 report of a first offer one level down)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ipaas"
-   ],
-   "why": "Informatica, and how Salesforce pairs it with Data 360 and MuleSoft."
+   ]
   }
- ],
- "missing": [
-  "Agentforce in depth: the reasoning engine, Agent Script, testing and Observability. The site gives Agentforce one row and a short text on what changed in 2025 and 2026.",
-  "Data 360 with zero-copy access to Snowflake and Databricks.",
-  "Agentic Work Units, one paragraph."
  ]
 };

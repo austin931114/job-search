@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/shift5-revenue-operations-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["shift5-revenue-operations-specialist"] = {
- "id": "shift5-revenue-operations-specialist",
- "employer": "Shift5",
- "title": "Revenue Operations Specialist",
- "tracker": 175,
- "score": "3.1",
- "status": "Applied",
- "job": "bizops",
- "line": "not published; search summaries of reports for other roles (2021 to 2025) describe a recruiter screen, the hiring manager, a technical assessment or take-home, team interviews, and a final with a senior engineering leader or, once, the CEO, over about 2 weeks to 2 months [candidate reports only].",
- "risk": "the posting requires 3+ years of revenue operations, deep Salesforce administration, federal sales and sales enablement, and your CV shows none of them, so expect the hiring manager to test exactly those (as of 2026-12-23).",
  "first": [
   "rounds-revops",
   "growth-ops",
@@ -30,13 +20,6 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   "Why Shift5: the timing. A $75M Series C (2025-09-03) named \"scaling go-to-market operations\", the leadership release of 2026-06-23 named a Chief Growth Officer for federal sales, and a $99M Army IDIQ (a contract with a ceiling, paid through task orders) for Next Generation Command and Control (2026-10-15) all point to a revenue process being built now (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: 3 to 5 rounds over about 2 weeks to 2 months; Interview Query's summary of a software engineer loop gives 5 rounds over about two months, with long gaps (as of 2026-12-23) [candidate reports only]. Not re-read: a marketing offer about a week after a 15-minute screen (2020-11) and Glassdoor's 21-day average. Shift5 publishes no steps.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -68,8 +51,7 @@ window.CARD["shift5-revenue-operations-specialist"] = {
     "The CEO (2024) or a senior engineering leader (software engineer loop)",
     "Mission fit"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "What is in Monday.com today, and what is the timeline and budget for Salesforce?",
@@ -84,43 +66,37 @@ window.CARD["shift5-revenue-operations-specialist"] = {
    "tier": "more",
    "ids": [
     "rounds-revops"
-   ],
-   "why": "the loop for this job family."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "growth-ops"
-   ],
-   "why": "federal pipeline, capture, gates, GovWin, SAM.gov, IDIQs and task orders."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fedbuy"
-   ],
-   "why": "the posting asks for federal sales knowledge: contract vehicles, the September rush, how orders and options become ARR and renewals, and what TechnoMile and Usul are."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-gov"
-   ],
-   "why": "the federal fiscal year, continuing resolutions, backlog and book-to-bill."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "the Monday.com audit and the Salesforce move."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "looker"
-   ],
-   "why": "Tableau dashboards and data models are required. The site's topic \"What to keep short, and what you can leave out\" tags Tableau and Salesforce limits Less important, but this posting names both."
+   ]
   },
   {
    "tier": "more",
@@ -128,30 +104,26 @@ window.CARD["shift5-revenue-operations-specialist"] = {
     "dash",
     "quality",
     "model"
-   ],
-   "why": "dashboards, data integrity and data models in Tableau are all named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "salesops",
     "ops-case"
-   ],
-   "why": "the dashboard and the forecast."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Salesforce administration, Monday.com, GovWin, TechnoMile, Usul and Belisar."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "mission fit is a reported theme."
+   ]
   },
   {
    "tier": "more",
@@ -159,39 +131,34 @@ window.CARD["shift5-revenue-operations-specialist"] = {
     "stories",
     "explain",
     "takehome"
-   ],
-   "why": "influence, presenting to leaders, and the take-home or case reported for other roles; sales training and battle cards, part of the sales enablement the posting asks for."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-admin"
-   ],
-   "why": "the Monday.com to Salesforce move, and an org with a contract vehicle object, permission sets and TechnoMile's WinIt."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "routing",
     "design-connect"
-   ],
-   "why": "SLAs for the handoff from marketing to sales, and joining the sales and marketing tools, are named duties."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "metrics",
     "reconcile"
-   ],
-   "why": "the numbers behind the revenue reports; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-people",
     "plan"
-   ],
-   "why": "rolling out playbooks and training."
+   ]
   },
   {
    "tier": "less",
@@ -199,28 +166,19 @@ window.CARD["shift5-revenue-operations-specialist"] = {
     "bizcase",
     "excel",
     "sql"
-   ],
-   "why": "a case is the most common round in this family."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "leader"
-   ],
-   "why": "CEO finals are reported; this is a new kind of job for you."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-code-other"
-   ],
-   "why": "engineers got a coding test first (2021 reports; the platform not re-read); no reports either way for this role [candidate reports only]."
+   ]
   }
- ],
- "missing": [
-  "Sales enablement: playbooks, and internal SLAs such as the handoff from marketing to sales.",
-  "The Salesforce Administrator certification: its topics and how the exam is taken.",
-  "Belisar, a federal sales tool named in the posting. The site covers Usul, TechnoMile, GovWin and the September buying rush.",
-  "Operational technology basics: what a vehicle data bus such as MIL-STD-1553 or CAN is, and why passive capture matters."
  ]
 };

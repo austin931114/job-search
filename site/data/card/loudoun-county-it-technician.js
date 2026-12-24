@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/loudoun-county-it-technician.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["loudoun-county-it-technician"] = {
- "id": "loudoun-county-it-technician",
- "employer": "Loudoun County Government",
- "title": "IT Technician",
- "tracker": 52,
- "score": "3.1",
- "status": "Applied",
- "job": "it-gov",
- "line": "the posting was listed as Continuous but closed at 8:20 AM Eastern on 2026-12-21; by the county's guide, HR screens within about 3 days of a close and puts everyone who meets the minimum on the eligible list, the PRCS hiring manager may take up to two weeks after the close to pick whom to interview, some jobs add a phone screen, then one or more panels with PRCS staff, HR and stakeholders, then fingerprint, criminal, credit and DMV checks, 3 references and a formal offer (no candidate report covers an IT job at Loudoun).",
- "risk": "the posting closed five days after it opened, so the shortlist comes from applications already in, and a panel will probe the gaps report 052 lists: internal IT support years, RecTrac and ServiceNow.",
  "first": [
   "oa-gov",
   "it-desk",
@@ -28,13 +18,6 @@ window.CARD["loudoun-county-it-technician"] = {
   "\"Why us\": PRCS runs three recreation centers, seven community centers and five senior centers, and opened the Ashburn Recreation and Community Center in 2025 (as of 2026-02). Many sites with front desks and payments means support that people notice right away."
  ],
  "steps": {
-  "lead": "Typical: an HR screen, usually within 3 days of the close, a hiring manager review of up to two weeks after the close, sometimes a phone screen, then one or more panels; no total length is given (as of 2025-07;, linked from). This posting closed on 2026-12-21 (as of 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application and supplemental questions",
@@ -108,8 +91,7 @@ window.CARD["loudoun-county-it-technician"] = {
     "HR",
     "Based on qualifications, skills and internal equity"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "How many sites and front-desk stations does this role support, and how much of the week is spent driving between centers?",
@@ -123,71 +105,61 @@ window.CARD["loudoun-county-it-technician"] = {
    "tier": "more",
    "ids": [
     "oa-gov"
-   ],
-   "why": "how a county runs this exact process; the panel may add an exercise; its row for Loudoun's IT Technician II class gives a likely one."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "it-desk"
-   ],
-   "why": "lockouts, PCs that will not start, which ticket first."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "the panel's behavioral questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "troubleshooting a user's problem out loud."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "os"
-   ],
-   "why": "laptops, desktops, tablets and phones."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "\"customer service skills\" in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "reporting the status of service requests; tip sheets and FAQs are a duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "staff training on department apps."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "a data background will raise this question; a data background in an hourly technician job can bring \"why this job\" and \"overqualified\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "RecTrac is a named duty and ServiceNow is preferred; SharePoint, also preferred, is in its SharePoint and Power Platform part."
+   ]
   },
   {
    "tier": "less",
@@ -196,35 +168,26 @@ window.CARD["loudoun-county-it-technician"] = {
     "tcp",
     "ip",
     "dns"
-   ],
-   "why": "for a device that cannot reach the network; not named in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "it-analyst"
-   ],
-   "why": "closer to RecTrac administration than this role."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "tests",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-gov"
-   ],
-   "why": "where county money comes from, for \"why the county\"."
+   ]
   }
- ],
- "missing": [
-  "Point-of-sale device setup and faults: card readers, cash drawers, barcode readers and receipt printers. The site has one short paragraph and one practice question.",
-  "RecTrac accounts and modules, because the posting names RecTrac. The site only says how to answer if you have not used it.",
-  "ServiceNow basics, which the site names only in passing."
  ]
 };

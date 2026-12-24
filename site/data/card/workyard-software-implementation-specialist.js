@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/workyard-software-implementation-specialist.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["workyard-software-implementation-specialist"] = {
- "id": "workyard-software-implementation-specialist",
- "employer": "Workyard",
- "title": "Software Implementation Specialist (United States)",
- "tracker": 207,
- "score": "3.0",
- "status": "Applied",
- "job": "implementation",
- "line": "not published; one engineering report (April 2026) had a recruiter screen and a technical interview within 3 days [candidate reports only; not re-read]; for this job expect a recruiter screen, the hiring manager, perhaps a practical part such as a mock kickoff or a support ticket, and a last talk [inferred].",
- "risk": "the job is two jobs, onboarding and support, so an answer that covers only one half falls short; and payroll for field crews has rules that sound simple and are not, such as overtime counted by the day in one state and by the week in another [inferred from JD].",
  "first": [
   "rounds-similar",
   "pm-implement",
@@ -30,13 +20,6 @@ window.CARD["workyard-software-implementation-specialist"] = {
   "Pay and place: $70,000 to $80,000 base plus benefits and equity, fully remote in the US, on Central time business hours (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: not published. Glassdoor shows an average of 12 days for the whole company; one engineering candidate finished in 3 days (April 2026), and one in Sydney took 3 weeks (April 2025) [candidate reports only; not re-read].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application",
@@ -68,11 +51,6 @@ window.CARD["workyard-software-implementation-specialist"] = {
     "Perhaps a founder; the company has about 70 people",
     "Feedback to the product team, fit [inferred]"
    ]
-  ],
-  "notes": [
-   "Why a practical part is likely: of 24 employers of implementation engineers, consultants and specialists that the site counted, 12 use a case, a take-home or a work sample, 11 a recruiter screen, 7 a presentation and 3 a mock customer call.",
-   "Ask in the first call: how many steps there are, whether there is an exercise, and how the week splits between new customers and support.",
-   "The posting went up on 2026-12-23 and names no closing date."
   ]
  },
  "ask": [
@@ -88,192 +66,162 @@ window.CARD["workyard-software-implementation-specialist"] = {
    "tier": "more",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "read \"Implementation and onboarding\": how these interviews run at other employers, and a one-page plan to practice."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "bringing new customers live is the first half of the job; it also compares two payrolls for the same period."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "legacy-move"
-   ],
-   "why": "business process and data mapping are required; use its field map and its checks that nothing is missing."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "you are the main contact for support questions, and you pass faults on to engineering; improving the self-service content is a duty; read \"Documentation people use: help articles, runbooks and READMEs\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "the stages after the sale, and what to do when a new customer goes quiet; handling many tasks at once is required; read \"Many accounts at once: where your week goes\" and \"The presentation round: a mock review, onboarding or demo\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "troubleshooting with more than one option is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "understanding a customer's process starts with the questions at kickoff; a walkthrough of a product could be the exercise [inferred]; no reports either way."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry",
     "roleplay"
-   ],
-   "why": "patience with hard cases or customers is required, and a mock call is possible [inferred]; feedback to the product team is a duty, and an out-of-scope request is a reported question elsewhere."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the office gets a walkthrough of approvals, payroll and reports during onboarding; excellent communication is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ipaas",
     "design-connect"
-   ],
-   "why": "payroll and accounting connections are part of every setup."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-build"
-   ],
-   "why": "knowledge of construction or payroll is a bonus; read how builders make money, and the line on prevailing wages."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-support"
-   ],
-   "why": "the other half of the job is support."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "mobile"
-   ],
-   "why": "crews use the product on their phones, and the help center has whole articles on battery and location."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "custom Excel and CSV files are built during onboarding."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "the posting wants better content in the automated support tools; learn which half of such a tool gave a wrong answer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter",
     "why"
-   ],
-   "why": "a recruiter screen is the only first step reported."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "patience, several tasks at once and a changing pace are all shown through stories."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "reconcile",
     "quality"
-   ],
-   "why": "two payroll totals that disagree are a likely support case [inferred]; not named, no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "api-fault"
-   ],
-   "why": "a sync that fails [inferred]; not named, no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "pm-risk"
-   ],
-   "why": "scope and changes, asked at another employer; not named here."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-voice"
-   ],
-   "why": "read only its support numbers, such as questions solved at the first contact or without a person; the posting says key performance metrics are watched, but names none."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ai-tools"
-   ],
-   "why": "a sister posting says Claude is used across the business; this one asks only for an appetite for new technology."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "leader"
-   ],
-   "why": "a founder may join at the end [inferred]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "limit"
-   ],
-   "why": "pay rules differ by state, and nobody knows them all by heart."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-saas"
-   ],
-   "why": "the posting names SaaS, but this topic covers prices and customer numbers."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay",
     "questions"
-   ],
-   "why": "the range is posted; no reports either way."
+   ]
   }
- ],
- "missing": [
-  "Payroll for field crews: overtime by the day and by the week, double time, meal breaks, pay codes, prevailing wage and certified payroll, and hours sent to QuickBooks or ADP. The site has one paragraph on prevailing wages; the full card works through one week of pay rules.",
-  "Location on a phone: geofences, the permissions an app needs, gaps in the track, and battery use. The site's topic on mobile apps covers networks, versions, links and push messages."
  ]
 };

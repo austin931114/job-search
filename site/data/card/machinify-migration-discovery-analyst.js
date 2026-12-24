@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/machinify-migration-discovery-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["machinify-migration-discovery-analyst"] = {
- "id": "machinify-migration-discovery-analyst",
- "employer": "Machinify",
- "title": "Migration Discovery Analyst",
- "tracker": 128,
- "score": "3.8",
- "status": "Applied",
- "job": "implementation",
- "line": "application questions, a recruiter screen by video, a hiring manager interview, possibly a work sample or assessment, then a final round [steps 3 to 5 inferred from JD and Machinify's candidate notice; no report for this title or any analyst role]; time to offer not reported.",
- "risk": "the job data lists the office as Dallas, TX and the work arrangement as On-site, which means withdrawing unless the recruiter confirms remote work (as of 2026-12-23).",
  "first": [
   "recruiter",
   "discovery",
@@ -28,13 +18,6 @@ window.CARD["machinify-migration-discovery-analyst"] = {
   "Why us: Machinify combined The Rawlings Group, Apixio's payment integrity business and VARIS under one name in 2025 (as of 2025-01-10), then bought Performant for about $670 million (as of 2025-08-01), closing on 2025-10-21. This job moves those clients from the legacy platforms onto the Machinify Platform (as of 2026-12-18)."
  ],
  "steps": {
-  "lead": "Typical: not reported for this title; no candidate report was found for any analyst or implementation role at Machinify. Machinify's \"How we hire\" page, read only as a search summary, says it aims for interviews that feel close to real work, so it can see how you would work on the team (as of 2026-12-23, date read). Reports for other roles [candidate reports only]: a Machinify software engineer process took about 2 months, with a behavioral round and technical screens, and another took one day, starting with an intro call on background and favorite projects (as of 2022-11) [2 of 7]; a reply on a Blind thread started 2025-12-24 mentions a product manager interview where an interviewer arrived 10 minutes late (as of 2025-12-24) [1 of 7]; at Performant, before the merger, a 2025 billing recovery role had a group interview of about five candidates with cameras off and took about 1 week, a 2025 collector role had a one-on-one with a manager, and older reports (2011 to 2019) describe a phone screen, a group session, then individual interviews (as of 2025) [4 of 7]; Comparably's Performant summary rates the interview experience A+ (88 out of 100) on a small sample (as of 2026-12-23, date read). Machinify's candidate notice says interviews run by video conference, it may ask you to keep your camera on with your background visible, to show identification or to interview in person, recordings or transcripts may be kept, online assessments, coding exercises and work samples may be used, and AI may help prepare questions and evaluate answers while a person makes the decision (as of 2026-12-01). Time to offer: not reported for this title. After an offer is accepted: background checks, drug tests where lawful, credit history for some roles, and screening against regulatory and exclusion lists (as of 2026-12-01).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application questions",
@@ -66,8 +49,7 @@ window.CARD["machinify-migration-discovery-analyst"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The job data lists Dallas and on-site, while the page says US. Is the role remote, and if not, how many days a week in the office?",
@@ -81,165 +63,142 @@ window.CARD["machinify-migration-discovery-analyst"] = {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "the location question comes first."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "discovery is in the job title."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "structured requirements and templates."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "sources that contradict each other; old and new outputs compared."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-agile"
-   ],
-   "why": "requirements that can be tested, and Jira tickets."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-risk"
-   ],
-   "why": "open items, workarounds and changes."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "data readiness and letter checks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "training and go-live."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "feature requests to Product with evidence."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "plain-language explanations are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools"
-   ],
-   "why": "Claude and Copilot daily, and the rule against AI in interviews unless allowed."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "Jira; Notion, Smartsheet and Miro."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "health"
-   ],
-   "why": "HIPAA and claims data basics."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "a 2025 Performant interview asked about claim denials; Machinify is in its table, and it explains why payment integrity is a business."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "the posting names data readiness, testing and go-live."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-ai"
-   ],
-   "why": "a gate that can end the application: Machinify may stop considering an applicant who uses AI tools in an interview or assessment without the interviewer's permission (as of 2026-12-01)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-payment"
-   ],
-   "why": "its payment integrity section: DRG and APC audits, coordination of benefits, subrogation and reading an explanation of benefits (EOB), which a 2025 Performant interview asked about."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "legacy-move"
-   ],
-   "why": "discovery for a client migration after a merger, the field map and the proof that nothing was lost; the job is this work."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "db-change"
-   ],
-   "why": "migration plans with a way back."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "plan",
     "pm-people"
-   ],
-   "why": "go-live dates and updates."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sql",
     "excel"
-   ],
-   "why": "not named in the posting; this site's implementation sheet counts SQL tests in 6 of 8 and Excel tests in 4 of 8 implementation analyst loops at other employers (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-similar",
     "rounds-analyst"
-   ],
-   "why": "how such loops run elsewhere."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-checks"
-   ],
-   "why": "background, drug, credit and exclusion list checks after an offer."
+   ]
   },
   {
    "tier": "less",
@@ -247,18 +206,13 @@ window.CARD["machinify-migration-discovery-analyst"] = {
     "stories",
     "why",
     "questions"
-   ],
-   "why": "your titles were in engineering, not analyst roles."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-start"
-   ],
-   "why": "Machinify runs technical assessments and coding exercises on online platforms (as of 2026-12-01); none is known for this role."
+   ]
   }
- ],
- "missing": [
-  "Letters and the mail room: print and mail readiness, and how to check letters for accuracy after go-live. The site lists letters and templates in the migration inventory, without these checks."
  ]
 };

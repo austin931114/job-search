@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/yipitdata-solutions-engineering-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["yipitdata-solutions-engineering-analyst"] = {
- "id": "yipitdata-solutions-engineering-analyst",
- "employer": "YipitData",
- "title": "Solutions Engineering Analyst",
- "tracker": 60,
- "score": "4.4",
- "status": "Applied",
- "job": "solutions",
- "line": "no published process; a March 2026 data specialist loop had a screening interview, a take-home, one technical interview and two HR interviews; 2020 and 2021 loops added a short case or screening task, a week-long take-home and a live review; reference calls with former managers are the stated final step.",
- "risk": "alternative data is a new domain and you have no sales engineering history, and in nearby loops the take-home is judged on your method as well as your answer; an earlier search excerpt says a different method led to a no (not re-read) [candidate reports only].",
  "first": [
   "excel",
   "sql",
   "reconcile"
  ],
+ "market": "market-yipitdata",
  "short": [
   "What the job is: the title says Solutions Engineering Analyst, but the text hires \"a Data Validation Analyst (Junior Sales Engineer)\" for the GTM Data Validation team in the Corporate practice, to support new-logo sales. You help prospects \"gain trust in our data, methodologies, and product outputs\" and \"Troubleshoot data quality issues to overcome skepticism\" (as of 2026-12-23).",
   "What decides it: the data exercise. No one has reported this title's loop. A March 2026 data specialist loop had a screening interview, a take-home, one technical interview and two HR interviews; 2020 and 2021 loops had a short case or task, then a week-long take-home, and one candidate called the live review \"basically a case study\" (search summaries, as of 2026-12-23) [candidate reports only]. Defend your method before your results (an earlier search excerpt says a different method led to a no; not re-read).",
@@ -29,13 +20,6 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
   "Best \"why us\" fact: on 2026-10-27 YipitData published a pre-IPO analysis of Anthropic's business spend, and on 2026-05-12 it announced an Ulta Beauty partnership (as of 2026-12-23). Its latest named raise is the Carlyle-led Series E of \"up to $475 million\", announced 2021-12-06 (older source, still the latest round found), so do not call it recent funding. In August 2026 Reuters reported that YipitData had hired Goldman Sachs to explore a sale at $2.5 billion to $3 billion; no deal was announced as of 2026-12-23."
  ],
  "steps": {
-  "lead": "Typical: Glassdoor's summary of 88 YipitData data specialist reports gives one-on-one interviews 25%, presentation 17%, skills test 15% and phone 13%, difficulty 3.5 of 5 (search summaries, as of 2026-12-23) [candidate reports only]. Time to offer: not reported.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application questions",
@@ -79,8 +63,7 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
     "Your references",
     "Your track record"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"When a prospect doubts the data, what is the most common doubt, and which analysis settles it most often?\"",
@@ -96,32 +79,28 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
     "excel",
     "sql",
     "worktools"
-   ],
-   "why": "the stand-in take-homes use a spreadsheet or SQL, and the reports name Google Sheets."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile",
     "quality"
-   ],
-   "why": "convincing a skeptical prospect and \"Troubleshoot data quality issues\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome",
     "takehome-data"
-   ],
-   "why": "the take-home (a week long in 2020 and 2021 stand-in loops)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "bizcase",
     "stats-basics"
-   ],
-   "why": "the review's trends and forecast; sampling, bias and error ranges behind a panel estimate."
+   ]
   },
   {
    "tier": "more",
@@ -129,45 +108,39 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
     "discovery",
     "objections",
     "explain"
-   ],
-   "why": "skeptical prospects, Account Executives, and explaining a method to a buyer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-analyst",
     "rounds-solutions"
-   ],
-   "why": "the closest round guides; neither covers YipitData."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why",
     "recruiter"
-   ],
-   "why": "the form asked why this role and why now."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "context for YipitData's B2B software and AI spend data; nothing on alternative data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-yipitdata"
-   ],
-   "why": "card and receipt panels, coverage, scaling, backtests, retail calendars and MNPI, the job's whole domain."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "guiding the onboarding journey and early customer success is a named duty."
+   ]
   },
   {
    "tier": "less",
@@ -178,8 +151,7 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
     "ai-tools",
     "hire-pay",
     "hire-checks"
-   ],
-   "why": "(reference calls are required)."
+   ]
   },
   {
    "tier": "less",
@@ -190,10 +162,7 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
     "dash",
     "vague",
     "reply"
-   ],
-   "why": "(no reports either way on a demo)."
+   ]
   }
- ],
- "missing": [],
- "market": "market-yipitdata"
+ ]
 };

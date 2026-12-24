@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/openx-support-engineer-ii.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["openx-support-engineer-ii"] = {
- "id": "openx-support-engineer-ii",
- "employer": "OpenX",
- "title": "Support Engineer II",
- "tracker": 48,
- "score": "3.6",
- "status": "Applied",
- "job": "support",
- "line": "inferred: recruiter, hiring manager, one or two technical rounds, perhaps a partner email or mock call, then a senior leader; about 4 to 5 remote conversations, time to offer unknown.",
- "risk": "the posting asks for 3 to 5 years of technical support, support engineering or technical operations, and working knowledge of programmatic ads; you have neither a support title nor ad tech work.",
  "first": [
   "ind-ad",
   "reconcile",
@@ -29,13 +19,6 @@ window.CARD["openx-support-engineer-ii"] = {
   "Why OpenX: a new CEO, Robert Horler, since 2026-11-02, and a new Global Head of Customer Success Engineering asked to build discrepancy and reporting tools (as of 2026-12-23). This seat helps build them."
  ],
  "steps": {
-  "lead": "Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only loops on record are engineering: recruiter, manager, one technical round (February 2026); HR, hiring manager, a technical round with coding, 3 weeks (Krakow, February 2025) (as of 2026-12-23) [candidate reports only]. Not re-read: Glassdoor's average for all roles is 20 days from 87 interviews (as of 2026-12-10).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -67,8 +50,7 @@ window.CARD["openx-support-engineer-ii"] = {
     "A senior leader [inferred]",
     "Values, ownership, learning speed"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The new Global Head will be measured by net revenue and cloud cost. How is Support Engineering measured today, and will that change?",
@@ -82,23 +64,20 @@ window.CARD["openx-support-engineer-ii"] = {
    "tier": "more",
    "ids": [
     "ind-ad"
-   ],
-   "why": "the auction, OpenRTB fields, Prebid, the discrepancy case. The site now tags its ads.txt, sellers.json and VAST part Less important (as of 2026-12-23); read it anyway, because this posting names VAST and CTV and OpenX's docs list ads.txt; the guide's OpenX line, the 2026 Google remedies, the CEO change and OpenX's lawsuit (stay neutral), plus fee, ad quality and CTV numbers, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-ctv"
-   ],
-   "why": "the posting names VAST and CTV integrations: the response and its events, ad pods, server-side insertion, and testing on TV devices."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile",
     "sql"
-   ],
-   "why": "discrepancies and custom reports."
+   ]
   },
   {
    "tier": "more",
@@ -106,45 +85,39 @@ window.CARD["openx-support-engineer-ii"] = {
     "browser",
     "http",
     "api-fault"
-   ],
-   "why": "reproducing issues, response codes, timeouts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "reading and changing scripts on your own is a required skill."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "proxy-debug"
-   ],
-   "why": "Charles and editing JavaScript and the DOM are named in the posting; SSL proxying, DOM change breakpoints and the Console's frame context."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method",
     "rounds-support"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply",
     "roleplay"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "engineering titles for a seat that asks for 3 to 5 years of support work."
+   ]
   },
   {
    "tier": "more",
@@ -154,8 +127,7 @@ window.CARD["openx-support-engineer-ii"] = {
     "dash",
     "warehouse",
     "worktools"
-   ],
-   "why": "scripts for reporting needs, AI tools that speed up troubleshooting, dashboards that save time, BigQuery, and Salesforce, Jira and Charles are all named in the posting."
+   ]
   },
   {
    "tier": "more",
@@ -163,22 +135,19 @@ window.CARD["openx-support-engineer-ii"] = {
     "open",
     "dns",
     "tcp"
-   ],
-   "why": "basic TCP/IP is named in the posting, and networking came up in 11 of 15 support accounts elsewhere."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gcp"
-   ],
-   "why": "the posting asks for BigQuery, Logs Explorer and Cloud Storage; this gives BigQuery and Cloud Storage next to the AWS services you know."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "langs"
-   ],
-   "why": "its JavaScript part (the event loop and promises); the posting asks for one language, and Python counts."
+   ]
   },
   {
    "tier": "less",
@@ -189,20 +158,13 @@ window.CARD["openx-support-engineer-ii"] = {
     "stories",
     "questions",
     "hire-pay"
-   ],
-   "why": "(the pay question)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way; the posting asks for scripts, not algorithms."
+   ]
   }
- ],
- "missing": [
-  "Why a deal does not deliver. A deal has an ID, a floor in CPM and a list of allowed buyer seats; bcat and badv block categories and advertiser domains (as of 2026-12-23). The site names only a deal's place in the bid request and floors.",
-  "Ad quality and invalid traffic controls, which the posting requires: how an exchange filters invalid traffic and screens creatives.",
-  "Looker Studio (two lines on the site) and GCP Logs Explorer (named once)."
  ]
 };

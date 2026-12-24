@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/meridianlink-implementation-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["meridianlink-implementation-analyst"] = {
- "id": "meridianlink-implementation-analyst",
- "employer": "MeridianLink",
- "title": "Implementation Analyst",
- "tracker": 71,
- "score": "3.8",
- "status": "Applied",
- "job": "implementation",
- "line": "a confirmation email, then Talent Acquisition sets up a virtual interview on camera that may include a skills-based exercise; Glassdoor shows a recruiter screen, one or two interviews and sometimes a final round, about 2 weeks in older reports [candidate reports only, 2021 and undated]; any offer depends on background, credit and drug screens.",
- "risk": "no bank, credit union or lending software work, and no project manager title (report 071).",
  "first": [
   "tam-account",
   "plan",
   "pm-risk"
  ],
+ "market": "market-meridianlink",
  "short": [
   "What decides this loop [inferred from JD]: whether you can run a client deployment of DecisionLender: project plan, configuration, core connectivity and third-party integrations, timelines and client communication, inside a billable services team that tracks productivity and utilization (as of 2026-12-19).",
   "The one thing to practice: plan a DecisionLender deployment for a new credit union out loud: kickoff, requirements, configuration of decision rules and dealer settings, integration testing with the dealer portals, credit bureaus and the core, training, go-live and handover (report 071; as of 2026-12-23). MeridianLink says interviews may include a skills-based exercise (as of 2026-12-23).",
@@ -27,13 +18,6 @@ window.CARD["meridianlink-implementation-analyst"] = {
   "Why us: more than 1,800 community financial institutions use MeridianLink (as of 2026-08). DecisionLender automates indirect auto lending decisions; Axos Bank decisions 50% of its loans automatically, and Greater Iowa Credit Union cut indirect funding time by about half (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: MeridianLink's careers FAQ describes a confirmation email after you apply, then an email from Talent Acquisition to set up a virtual, on-camera interview about experience, education, problem solving and communication, which may include a skills-based exercise; no timeline is given (as of 2026-12-23). Glassdoor, read as search summaries, shows a recruiter screen, one or two interviews and sometimes a final round, about 2 to 4 conversations (as of 2026-12-23, date read) [candidate reports only]; three older reports, one for this exact title, took about 2 weeks (as of 2021 and undated) [candidate reports only, 3 of 14] [2021 and undated sources; the timing may have changed]. Integration and software roles, found on 2026-12-23 [candidate reports only]: an Associate Core Integration Programmer had one 45-minute interview that began with the interviewer describing the company, about 3 weeks in all (as of 2024-01); a software integration engineer had an online screen and a short phone call, then a 1-hour in-person interview mostly on the resume (undated; as of 2026-12-23, date read); a Full Stack Software Engineer in New York had two technical rounds, the second a front-end assignment, then a behavioral round, and found the process fast (as of 2026-03) [3 of 14]. Two 1point3acres posts from software candidates describe a phone screen on computer science basics, then onsite algorithm rounds in C++ (as of 2016), and an online coding round whose content is hidden (date not shown; as of 2026-12-23, date read) [candidate reports only, 2 of 14]. The offer depends on background, credit and drug screens, as the application form states (as of 2026-12-23).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -65,8 +49,7 @@ window.CARD["meridianlink-implementation-analyst"] = {
     "None",
     "Checks"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "On a typical DecisionLender deployment, which parts does the analyst own, and which go to the integration specialists on the Deployment team?",
@@ -80,128 +63,110 @@ window.CARD["meridianlink-implementation-analyst"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "client deployments and onboarding are the job."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "plan"
-   ],
-   "why": "project schedules and the deployment life cycle."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-risk"
-   ],
-   "why": "issues solved before they become escalations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-people"
-   ],
-   "why": "internal and external stakeholder communication."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "requirements at kickoff."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-connect",
     "api"
-   ],
-   "why": "core connectivity and third-party integrations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "method"
-   ],
-   "why": "researching issues on your own."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "educating client staff."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "credit"
-   ],
-   "why": "lending words and score cutoffs."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "strong skill with Microsoft systems is required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "proactive client communication."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "best practice advice and client requests; clients who miss deadlines or ask for too much."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "a 2025 recruiter screen for another role asked why MeridianLink; it covers how lenders and MeridianLink earn money, and decline notices under Regulation B."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-implement"
-   ],
-   "why": "client deployments through testing and go-live are the job."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-checks"
-   ],
-   "why": "a gate that can end the offer: the application form says every offer depends on passing a credit check, a background screen and a drug screen (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sql"
-   ],
-   "why": "not named in the posting; common in implementation loops elsewhere (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "how such loops run elsewhere."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "roleplay"
-   ],
-   "why": "case sessions are possible; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -209,19 +174,13 @@ window.CARD["meridianlink-implementation-analyst"] = {
     "stories",
     "why",
     "questions"
-   ],
-   "why": "no lending work and no project manager title."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "market-meridianlink"
-   ],
-   "why": "loan origination and an indirect auto loan from dealer portal to funding, with stipulations and dealer reserve, in the product this job sets up."
+   ]
   }
- ],
- "missing": [
-  "Billable professional services: utilization targets and tracking time on client projects. The Woolpert market primer only defines utilization and billable hours."
- ],
- "market": "market-meridianlink"
+ ]
 };

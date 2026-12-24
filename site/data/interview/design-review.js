@@ -45,12 +45,6 @@
       d: "Hours x price x how often, compared with the cost. End every design with one number that should move. Value, return or cost is in 39% of the 269 postings. [[postings a_amzfde]]" }
   ];
 
-  G.patternLines = [
-    { t: "A vague customer problem", d: "\"Let me say it back.\" Then: who has it, how often, what does it cost, and one real case from last week." },
-    { t: "What happens when it breaks?", d: "Three parts: what the user sees, where the work waits, who notices and how it heals." },
-    { t: "Why this and not that?", d: "What I took, what I did not take, the reason from your numbers, and what would change my mind." },
-    { t: "Now we change one thing", d: "What stays, what breaks first, and the smallest change that repairs it." }
-  ];
 
   G.symptoms = [
     { at: "design-access", imp: "more", see: "Everyone may see everything", check: "\"Salaries and contracts too? And other customers' data?\"",

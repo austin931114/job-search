@@ -51,11 +51,6 @@
     { same: "oa#airules", imp: "more", t: "Ask before you use an AI tool.",
       d: "The rules differ by company and by round. Datadog says no in live rounds unless you're told in advance. Red Hat forbids it in panel interviews, and some of its teams allow it in technical ones. [[e-dd e-rh]]" }
   ];
-  G.patternLines = [
-    { t: "Fix it while we watch", d: "\"I'll say what I see, what I think it means, and what I'll check next.\" Then ask who's affected and what changed." },
-    { t: "Is this ready for production?", d: "\"Not yet.\" Then go through five questions: does it work, who can get in, what happens when it fails, how do we undo it, and how will we know?" },
-    { t: "Walk me through a decision", d: "The limit you worked under, the options, what you gave up, what happened, and what you'd change." }
-  ];
   G.symptoms = [
     { same: "devops#pending", imp: "more", see: "Pod stays `Pending`", check: "The events: CPU, memory, a taint, or a disk in another zone", s: "k-life k-res k-taint", cmd: "kubectl describe pod POD" },
     { same: "devops#pull", imp: "more", see: "`ImagePullBackOff`", check: "The exact image name first, then permission, then the network from that node", s: "k-images", cmd: "kubectl describe pod POD" },

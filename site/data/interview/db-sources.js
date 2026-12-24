@@ -2,17 +2,7 @@
 // Load this file before the other db-*.js files. In the texts, [[key]] points to one of these sources.
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: "Databases", title: "Databases for the technical interview",
-  lead: "Database problems the way a support engineer meets them, in plain English: a quick review, how to answer, the topics with SQL, the three question patterns, customer scenarios and practice questions.",
   checked: "2026-12-22",
-  labels: {
-    quickSub: "Read this first. If you have only 30 minutes, stop after \"How to answer\".",
-    scenariosSub: "{n} cases, written like the messages customers send. In the first six, open one step at a time and say what you'd do next before you look.",
-    drill: "Say it before you open it",
-    sourcesSub: "{n} pages, most of them official documentation. Each one was opened and checked on December 22, 2026.",
-    sourcesTip: "Tap one to open the page.",
-    drillSub: "One AWS candidate reports about 12 short questions in a 30-minute phone screen, so practice being quick. [[r22]] The queries use two small tables: customers (id, name, city, email) and orders (id, customer_id, status, amount, created_at).",
-    footer: "Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here. The PostgreSQL commands and error texts were tried on version 16. The others were checked against the documentation on December 22, 2026. Check them again before you quote them."
-  },
   sourceGroups: ["How employers interview", "PostgreSQL", "MySQL", "SQL Server", "Oracle, MongoDB, Redis and Snowflake", "Data on many machines", "AWS", "Linux tools and app libraries"],
   sources: {
     // How employers interview

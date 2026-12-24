@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/optum-associate-ai-ml-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["optum-associate-ai-ml-engineer"] = {
- "id": "optum-associate-ai-ml-engineer",
- "employer": "Optum (UnitedHealth Group)",
- "title": "Associate AI/ML Engineer",
- "tracker": 47,
- "score": "3.6",
- "status": "Applied",
- "job": "ai-eng",
- "line": "posting closed as of 2026-12-23; if the application moves: maybe an online assessment, a review of days to weeks, maybe a recorded video, a recruiter call, one or two technical interviews (basic coding, ML and LLM concepts, an AI design), then a manager or HR round.",
- "risk": "the posting is closed (HTTP 404, and UHG's job search finds no requisition 2394474, as of 2026-12-23), so this loop may never start; if it does, the posting requires 2+ years of Java with Spring Boot and Kafka, which you do not have, and a 2025 Optum Java loop went from each concept straight to \"now write it\" [candidate reports only].",
  "first": [
   "rag",
   "agents",
@@ -28,13 +18,6 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
   "**Best \"why us\" fact:** UnitedHealth plans $3.6 billion of AI spending across 2026 and 2027, with about $8 billion of returns expected through 2028 (as of 2026-12-16), and more than 80% of its 22,000 software engineers already use AI to write code or build agents (as of 2026-04-06). This team, Optum Health Financial Tech, builds \"GenAI, Agentic AI, LLM, and RAG-based solutions\" (as of 2026-12-18)."
  ],
  "steps": {
-  "lead": "Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026) [candidate reports only]. An Optum-tagged reply on Blind says \"There is no standardized interview process\" (as of 2025-11-13) [candidate reports only]. Time to offer: not published; one December 2025 loop took four days from recruiter contact to rejection [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Online assessment (some positions)",
@@ -78,8 +61,7 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
     "Recruiter",
     "Not a test"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"How much of the daily work is Java and Spring Boot versus Python, and which service would I touch first?\"",
@@ -93,30 +75,26 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "a 2026 associate loop asked for a design that ingests internal documents."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agentic design reported; a manager round screened on agent tooling."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "resume grilling in every detailed report."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ml",
     "ml-basics"
-   ],
-   "why": "probability, bias and variance, LoRA and QLoRA reported."
+   ]
   },
   {
    "tier": "more",
@@ -124,30 +102,26 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
     "code-data",
     "code-build",
     "code-puzzle"
-   ],
-   "why": "Python and pandas coding, the clean-then-serve task, and easy array and stack problems under time."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "tests",
     "oa-video"
-   ],
-   "why": "an assessment for some positions and recorded interviews; the video topic cites UHG's rules."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "langs"
-   ],
-   "why": "the honest answer to \"do you know Java?\" and Java's core ideas."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "frontend"
-   ],
-   "why": "React, Angular and Node.js are named in the posting; Angular's building blocks next to React."
+   ]
   },
   {
    "tier": "more",
@@ -156,39 +130,34 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
     "sql-more",
     "health",
     "stories"
-   ],
-   "why": "SQL coding reported; PHI rules at a health company; six values and preset video questions."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api",
     "pipeline"
-   ],
-   "why": "REST APIs and CI/CD are named in the posting, and both were steps of the December 2025 data engineering loop."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "it names Optum throughout: claims and the medical loss ratio, the January 2027 FHIR API deadline, the rule that a licensed clinician makes the medical call when AI assists a coverage decision, and a ready Optum sentence for \"why us\"."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "azure",
     "stream"
-   ],
-   "why": "Azure and Kafka are named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "docker",
     "k8s"
-   ],
-   "why": "also steps of that December 2025 loop; the posting does not name them."
+   ]
   },
   {
    "tier": "less",
@@ -198,8 +167,7 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
     "oa-code-other",
     "ai-tools",
     "hire-leaving"
-   ],
-   "why": "(the March 2026 question)."
+   ]
   },
   {
    "tier": "less",
@@ -208,18 +176,13 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
     "aieval",
     "design-access",
     "aicost"
-   ],
-   "why": "building secure, monitored AI apps is the job, but the posting names none of these by name; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hc-plans"
-   ],
-   "why": "health savings accounts and how Optum Financial earns from its accounts; no round is known to test them."
+   ]
   }
- ],
- "missing": [
-  "Spring Boot basics (dependency injection, REST controllers, exception handlers) and Java streams. A 2025 Optum loop asked about each, then asked for code. The site covers Java's core ideas but not Spring."
  ]
 };

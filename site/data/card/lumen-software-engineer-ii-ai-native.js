@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/lumen-software-engineer-ii-ai-native.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["lumen-software-engineer-ii-ai-native"] = {
- "id": "lumen-software-engineer-ii-ai-native",
- "employer": "Lumen Technologies",
- "title": "Software Engineer II - AI-Native Development & Rapid Prototyping (344886)",
- "tracker": 96,
- "score": "3.8",
- "status": "Applied",
- "job": "swe",
- "line": "for some roles a Vervoe skills assessment, due within 3 days of applying, then a recruiter pre-screen and hiring manager interviews by video, over several weeks (Lumen's own pages); software engineer reports add 1 to 3 technical rounds and a panel (candidate reports only; none for this title).",
- "risk": "missing the Vervoe assessment: if one is assigned, only candidates who complete it are considered, and Lumen asks for it within 3 days of applying, so about 2026-12-25.",
  "first": [
   "tests",
   "oa-start",
@@ -28,13 +18,6 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
   "If pay comes up: give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). Lumen's posted base range for Virginia is $73,013 to $97,350 (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: a Vervoe assessment for some roles, a recruiter pre-screen, then hiring manager interviews; the FAQ says the process takes several weeks (as of 2026-12-23). Glassdoor's software engineer average is 11 days across 52 interviews, against 24 days for all Lumen roles (date not shown), and Interview Query describes two rounds over about a month (date not shown) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Vervoe skills assessment",
@@ -66,8 +49,7 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
     "",
     ""
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The chief technology and product officer aims to cut new product development time by 50%. Where does this rapid prototyping work fit in that goal?",
@@ -81,145 +63,124 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
    "tier": "more",
    "ids": [
     "tests"
-   ],
-   "why": "the Vervoe step comes first and is due within 3 days."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-start"
-   ],
-   "why": "a known test with a deadline, about 2026-12-25; read its rules and set up a computer and a quiet room before you open it."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ai-tools",
     "code-ai"
-   ],
-   "why": "the posting names Copilot, Claude Code and Cursor; know how you check their output."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "data structures and algorithms are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-data"
-   ],
-   "why": "a short coding task is likely in Vervoe and the technical round."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "the prototype demo story."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-read"
-   ],
-   "why": "reviewing AI-written code; code quality and testing are named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "API work is named."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents",
     "rag"
-   ],
-   "why": "RAG and AI agents are named as preferred."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-video"
-   ],
-   "why": "the Vervoe step mixes video answers with written and code tasks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "langs"
-   ],
-   "why": "most reports ask Java basics and OOP, and the posting accepts Java, JavaScript or TypeScript."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "frontend"
-   ],
-   "why": "a small page in front of an AI prototype that calls your backend; the posting names frontend work, and a likely task is a small prototype."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aws-core",
     "azure"
-   ],
-   "why": "the posting prefers familiarity with a cloud platform such as Azure, AWS or Google Cloud; one is enough."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "rounds-ai"
-   ],
-   "why": "its Lumen row gives the Vervoe step and the rounds; no Lumen rule on AI tools was found."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-self"
-   ],
-   "why": "Lumen's audit of its Vervoe scores lists five personality scales beside the skills, so a work style part is possible."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "git"
-   ],
-   "why": "modern engineering tools are preferred."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "takehome"
-   ],
-   "why": "not reported, but a prototype task would fit the role."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "design-how"
-   ],
-   "why": "for \"how would you build it\" questions."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "the posting asks for 0 to 2 years; say why this level and this work."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-dc"
-   ],
-   "why": "Lumen is in its table, selling fiber to businesses; for \"why Lumen\"."
+   ]
   }
- ],
- "missing": []
+ ]
 };

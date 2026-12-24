@@ -26,22 +26,13 @@ window.INTERVIEW = window.INTERVIEW || {};
   window.INTERVIEW.aieng = {
     id: "aieng", roles: ["data-ai", "analyst"], topic: "llm", name: "Applied AI engineering",
     title: "Applied AI engineer interviews: LLMs, RAG, agents and evals",
-    lead: "What applied AI, agentic AI and AI business analyst interviews ask, in plain English. The topics are in six groups, in the order our bank of 119 reported questions asks them most: agents, RAG, evals, LLM system design, LLM basics, and AI product and business work. Each topic has a likely question, a spoken answer, and the questions that come next.",
     checked: "2026-12-23", answerFirst: true,
     sourceGroups: [OURS, CAND, EMP, DOC, GUIDE, PAPER, LAW],
     labels: {
-      quickSub: "The points to know before any AI engineer or AI analyst interview. Read them first, and again right before the call.",
-      answerSub: "Seven steps that work for most AI questions: a definition, a design round, a debug question or your own project.",
-      topicsSub: "Each topic starts with the likely question and a spoken answer. Under it: how it works, how it fails, how to check it, and what they ask next. Learn every More important answer before you read any Go deeper part.",
-      ask: "Likely question: say this in about a minute",
       more: "How it works",
       breaks: "How it fails, and common wrong answers",
       checks: "How to check it",
-      next: "What they ask next",
-      deep: "Go deeper",
-      practiceSub: "Quick drills on all six groups, easy to hard. Say your answer out loud before you open the next section.",
-      sourcesTip: "Our counts come from this site's question bank. A candidate report is one person's memory of one interview: it shows that a topic was asked, not how it is graded.",
-      footer: "Unofficial study notes. Every question here is an original practice question written from reported topics, not an employer's test. Not affiliated with any employer or vendor named here. Model names, prices and API rules were checked on 2026-12-23 and change often. The Python and SQL examples were run on small made-up data."
+      deep: "Go deeper"
     },
     sources: {
       // ---------------------------------------------------------------- our counts

@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/amazon-web-services-associate-delivery-consultant-ai-ml.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
- "id": "amazon-web-services-associate-delivery-consultant-ai-ml",
- "employer": "Amazon Web Services",
- "title": "Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery",
- "tracker": 118,
- "score": "4.2",
- "status": "Applied",
- "job": "implementation",
- "line": "maybe a work style assessment and a work sample simulation; one or two phone screens of 30 to 45 minutes (about 1 hour in three reports from 2021 and 2022 [candidate reports only]), with questions from your resume and the Leadership Principles, and in one 2025 report a medium LeetCode-style problem; then a loop of 4 to 6 interviews of 45 to 60 minutes with a Bar Raiser; a decision within 2 business days after a phone screen and 5 after the loop, about 3 to 6 weeks in all (as of 2025).",
- "risk": "every interview scores the Leadership Principles, and the story bank has no story yet for Have Backbone; Disagree and Commit, the weakest principle in your practice runs, so find a real disagreement and write it up before the phone screen.",
  "first": [
   "stories",
   "rounds-similar",
@@ -28,13 +18,6 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   "Before the recruiter call: decide on five office days a week, the Amazon rule since 2025-01-02, which the A2C manager posting of 2026-09-17 repeats as at least 5 days a week in an AWS office or at customer sites, and on travel. This posting lists only on-site locations and says nothing about travel, while the A2C intern postings say the full-time role has up to 75% travel (2026-10-21). Ask."
  ],
  "steps": {
-  "lead": "Typical: for some roles, online assessments when you apply or after; one or two phone screens, which Amazon's 2025 article says may be followed by role-specific assessments; then a loop; about 3 to 6 weeks in all (as of 2025-02-19). Amazon's own pages give the steps, lengths and decision times ( to). The ProServe detail comes from reports for nearby associate and consultant titles; none is for this AI/ML associate title ( to).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Online assessments (some roles)",
@@ -66,11 +49,6 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
     "Recruiter; employee groups",
     "Not an interview"
    ]
-  ],
-  "notes": [
-   "Decisions: within 2 business days after a phone screen and 5 after the loop, as Amazon's Candidate Promise. Some teams add role-specific exercises or assessments, and the recruiter says so in advance.",
-   "Ask the recruiter three things: whether this seat has the assessments, whether the phone screen has a coding problem, and whether the loop is in Arlington or by video. AWS's page still says in-person interviews are held by video because of the pandemic, which is old text; Amazon's 2025 guide says loops can be either.",
-   "AI tools: Amazon's internal guidelines, as reported in March 2025, ask candidates not to use generative AI tools during interviews \"unless explicitly permitted\", and say breaking this may mean disqualification (a news report of an internal document). Some Zoom interviews are transcribed, only if you consented in Amazon's AI preferences."
   ]
  },
  "ask": [
@@ -86,179 +64,154 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "stories",
     "lp"
-   ],
-   "why": "one true story per principle, with your own part and a number; every interview scores them."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "start with its topic \"Delivery consultant\", built on 9 ProServe reports."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aws-core"
-   ],
-   "why": "the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and the topic's terms list the Well-Architected Framework's six pillars, which report 118 asks you to learn."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "project"
-   ],
-   "why": "the phone screen asks technical questions from your resume."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "oa-self"
-   ],
-   "why": "AWS lists a work style assessment and a work sample simulation."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "iam"
-   ],
-   "why": "named in the posting, not in your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "vpc"
-   ],
-   "why": "named in the posting, not in your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "cfn"
-   ],
-   "why": "named in the posting; your Terraform work is the bridge."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "lambda",
     "lambda-ship"
-   ],
-   "why": "named in the posting."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ml",
     "ml-basics"
-   ],
-   "why": "the AI/ML title and the posting's ML pipelines."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rag"
-   ],
-   "why": "A2C Delivery says its consultants use generative AI on customer work."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "agents"
-   ],
-   "why": "agentic AI in the A2C pages, and the Delivery Agent."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes"
-   ],
-   "why": "the posting names data or ML pipelines and data platforms."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
-   ],
-   "why": "gathering requirements and assessing current systems are duties."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting prefers someone who explains technical ideas to technical and non-technical audiences."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-how"
-   ],
-   "why": "the whiteboard session."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "design-cloud"
-   ],
-   "why": "scalable, secure AWS solutions; its topic Replace an old system: move, check, switch, and a way back lists AWS's seven migration choices."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-change"
-   ],
-   "why": "migration strategies are a duty, and you have no migration project."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "the trusted advisor duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "a 2025 associate phone screen had a medium LeetCode-style problem, and a November 2025 Glassdoor summary that the site cites names 2 coding rounds in the loop [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "the posting names SQL and PostgreSQL."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "db-choose"
-   ],
-   "why": "RDS is named in the posting, not in your CV, and this topic's terms cover RDS."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dynamo"
-   ],
-   "why": "named in the posting, not in your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stream",
     "hadoop"
-   ],
-   "why": "Hadoop is named in the posting, not in your CV; your Spark work is close."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse"
-   ],
-   "why": "large-scale data analytics and warehousing."
+   ]
   },
   {
    "tier": "more",
@@ -266,53 +219,43 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
     "open",
     "dns",
     "tcp"
-   ],
-   "why": "the site's AWS round lists it, and a 2022 phone screen covered networking (search summary) [candidate reports only]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "aieval"
-   ],
-   "why": "how you would show a customer that an AI build works; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "survive"
-   ],
-   "why": "resilience questions in a design round; no reports either way."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "terraform"
-   ],
-   "why": "your strength; say how its state compares with CloudFormation's stacks."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "why"
-   ],
-   "why": "an early-career program, for \"why an associate seat?\"."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ai-tools"
-   ],
-   "why": "Amazon's rule against generative AI during interviews."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "hire-pay"
-   ],
-   "why": "pay talks of a few days to a week and a half."
+   ]
   }
- ],
- "missing": [
-  "AWS Transform, the ProServe Delivery Agent and AI-DLC, which no site text names. Learn what each is in one sentence."
  ]
 };

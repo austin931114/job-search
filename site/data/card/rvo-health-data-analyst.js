@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/rvo-health-data-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["rvo-health-data-analyst"] = {
- "id": "rvo-health-data-analyst",
- "employer": "RVO Health",
- "title": "Data Analyst (Optum Perks)",
- "tracker": 50,
- "score": "3.5",
- "status": "Applied",
- "job": "data-analyst",
- "line": "recruiter call, hiring manager, team interview, a technical interview rated average, then an executive interview, about 5 rounds (1 analyst report, April 2026); a June 2026 marketing candidate's 4 rounds took over a month; one round may be in person in Charlotte, NC.",
- "risk": "the strategic half of the job (experiments, decision engines, LTV, retention and churn) is missing from your CV, and the hiring manager and executive rounds are where it will be tested.",
  "first": [
   "sql",
   "stats",
@@ -30,13 +20,6 @@ window.CARD["rvo-health-data-analyst"] = {
   "Why RVO Health: consumer health at scale (Healthline Media, Healthgrades, Optum Perks; over 40 million people a month, as RVO's own pages and this posting say as of 2026-12-23) and a push into AI, such as the Healthline AI agent launched on 2026-06-04 (as of 2026-06-04)."
  ],
  "steps": {
-  "lead": "Typical: about 4 to 5 rounds; a marketing candidate's process took about four rounds over more than a month and felt a little long (as of 2026-06), and a Senior UX Researcher had interviews cancelled several times before hearing that someone else was hired (as of 2023-07) [candidate reports only]. Dataford, an aggregator, rates RVO Health interviews 5.1 out of 10 for difficulty from 40 reports (as of 2026). RVO plans to fill this job by 2027-02-18 (as of 2026-12-18).",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter call",
@@ -68,8 +51,7 @@ window.CARD["rvo-health-data-analyst"] = {
     "A business leader [inferred]",
     "A finding turned into a recommendation; values"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "\"Which decisions would this analyst own first at Optum Perks: offer logic, on-site tests, or retention?\"",
@@ -84,44 +66,38 @@ window.CARD["rvo-health-data-analyst"] = {
    "ids": [
     "sql",
     "sql-more"
-   ],
-   "why": "2+ years of advanced SQL is the first requirement; cohorts, windows and ratios."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stats"
-   ],
-   "why": "test design, sample size, guardrails and holdouts; the main gap."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "LTV, retention, churn and cohorts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "model",
     "dbt"
-   ],
-   "why": "models in dbt or a semantic layer; dbt is partial on your CV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "bizcase"
-   ],
-   "why": "the likely executive question."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader"
-   ],
-   "why": "the executive round."
+   ]
   },
   {
    "tier": "more",
@@ -131,36 +107,31 @@ window.CARD["rvo-health-data-analyst"] = {
     "why",
     "project",
     "stories"
-   ],
-   "why": "the posted top is below your target"
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-health"
-   ],
-   "why": "a ready RVO Health sentence for \"What do you know about our industry?\", and the consumer health privacy laws beyond HIPAA, such as Washington's My Health My Data Act (added to the site 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hc-plans"
-   ],
-   "why": "how Optum Perks earns per fill through the pharmacy benefit manager, and the funnel and per-fill numbers behind LTV."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "quality"
-   ],
-   "why": "the posting asks you to set up tracking upstream: what to log, who owns the spec, how events are tested."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "privacy-laws"
-   ],
-   "why": "what consumer health privacy laws require of marketing data from health sites and apps."
+   ]
   },
   {
    "tier": "more",
@@ -169,8 +140,7 @@ window.CARD["rvo-health-data-analyst"] = {
     "warehouse",
     "code-data",
     "ai-tools"
-   ],
-   "why": "LookML and Tableau, BigQuery or Snowflake, Python or R, and AI assistants whose work you check are all named in the posting."
+   ]
   },
   {
    "tier": "less",
@@ -183,19 +153,13 @@ window.CARD["rvo-health-data-analyst"] = {
     "health",
     "hire-pay",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "attribution"
-   ],
-   "why": "the attribution part of marketing analytics for RVO's brands."
+   ]
   }
- ],
- "missing": [
-  "Health content and marketing analytics, the core of RVO's brands: search traffic, and conversion from an article to a coupon. The site covers the steps from a drug search to a fill.",
-  "Decision engines, a named duty: rules or models that pick an offer, and how to prove they work."
  ]
 };

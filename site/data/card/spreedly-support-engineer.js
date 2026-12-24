@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/spreedly-support-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["spreedly-support-engineer"] = {
- "id": "spreedly-support-engineer",
- "employer": "Spreedly",
- "title": "Support Engineer",
- "tracker": 56,
- "score": "4.0",
- "status": "Applied",
- "job": "support",
- "line": "introductory call, a work sample, an hour with a manager and an engineer, a culture-fit talk or a block of back-to-back interviews, a final hour with a director, then reference and background checks; 2 to 3 weeks in 2023 and 2025 reports [candidate reports only].",
- "risk": "payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little on running payments day to day (in `ind-fin`, `payments`, and the Spreedly card form and gateway transcript parts of `proxy-debug`).",
  "first": [
   "api",
   "api-fault",
@@ -30,13 +20,6 @@ window.CARD["spreedly-support-engineer"] = {
   "Why Spreedly: the support team is tiered (Tier 1 round the clock, Tier 2 deeper investigations), and this seat adds engineering depth and lays groundwork for a possible Tier 3 (as of 2026-12-23). A chance to shape that tier."
  ],
  "steps": {
-  "lead": "Typical: 2 weeks (Account Manager, July 2025, Durham) to 3 weeks (Partner Manager, 2023, who felt strung along for weeks); a search summary of Glassdoor gives about 36 days on average from 25 interviews, date not shown [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Introductory call",
@@ -74,8 +57,7 @@ window.CARD["spreedly-support-engineer"] = {
     "None",
     "Checks"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "The posting says this role lays groundwork for a possible Tier 3. What would make leadership approve it, and how will you judge this role in six months?",
@@ -89,30 +71,26 @@ window.CARD["spreedly-support-engineer"] = {
    "tier": "more",
    "ids": [
     "api"
-   ],
-   "why": "retries with idempotency keys keep a payment from being charged twice; webhooks."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api-fault",
     "http"
-   ],
-   "why": "compare a failing call with a working one."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "browser"
-   ],
-   "why": "the Checkout SDK and the iFrame run in the merchant's page."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "the escalation, the work sample, long investigations."
+   ]
   },
   {
    "tier": "more",
@@ -120,57 +98,49 @@ window.CARD["spreedly-support-engineer"] = {
     "method",
     "code-read",
     "rounds-support"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "incident"
-   ],
-   "why": "helping run incidents and keeping customers informed."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "postmortem"
-   ],
-   "why": "leading retrospectives is a named duty."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "Spreedly's older careers text and 2024 and 2025 reports include a work sample."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "hire-pay"
-   ],
-   "why": "pay is not posted."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "a Spreedly sentence for \"What do you know about our industry?\", a falling approval rate (soft and hard declines), 3-D Secure, tokens and PCI scope."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "payments"
-   ],
-   "why": "payments experience is strongly preferred: authorization, capture, void, refund and expiry."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "proxy-debug"
-   ],
-   "why": "the Checkout SDK and iFrame in the browser, seeing what a phone app sends, and reading a gateway transcript to tell a decline from a setup error."
+   ]
   },
   {
    "tier": "more",
@@ -178,23 +148,20 @@ window.CARD["spreedly-support-engineer"] = {
     "langs",
     "mobile",
     "ai-tools"
-   ],
-   "why": "Ruby on Rails, the Android and iOS SDKs, and AI in support are nice-to-haves in the posting."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "sec-frameworks"
-   ],
-   "why": "what PCI DSS keeps in scope when a product stores card tokens, the vault included."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "patterns",
     "monitoring"
-   ],
-   "why": "(Datadog)."
+   ]
   },
   {
    "tier": "less",
@@ -203,8 +170,7 @@ window.CARD["spreedly-support-engineer"] = {
     "tls",
     "signin",
     "scripts"
-   ],
-   "why": "not named in the posting; no reports either way."
+   ]
   },
   {
    "tier": "less",
@@ -212,8 +178,7 @@ window.CARD["spreedly-support-engineer"] = {
     "hire-checks",
     "hire-auth",
     "why"
-   ],
-   "why": "(support after engineering titles)."
+   ]
   },
   {
    "tier": "less",
@@ -230,24 +195,13 @@ window.CARD["spreedly-support-engineer"] = {
     "stories",
     "recruiter",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way for support; one light session."
+   ]
   }
- ],
- "missing": [
-  "Orchestration and routing: how routing rules work, and a retry on a second gateway. The site says only that an orchestrator routes each payment to the best gateway.",
-  "The vault: how it keeps the card and passes it to a gateway. The site compares network tokens with vault tokens and says the vault stays in PCI scope.",
-  "3DS2: the frictionless and challenge flows, and strong customer authentication. The site defines 3-D Secure in one line.",
-  "Declines and error mapping: blocked payments need a response of their own, and decline codes and API errors are separate lists (as of 2026-12-23). The site covers soft and hard declines, and how to tell a decline from a setup error.",
-  "Account updater, which refreshes stored cards when a bank reissues them.",
-  "Payment SDK debugging inside the mobile Checkout SDKs (iOS, Android, React Native). The site covers the browser side, what a phone app sends, and a gateway transcript.",
-  "Ruby on Rails and Sidekiq stack traces, and Sentry errors."
  ]
 };

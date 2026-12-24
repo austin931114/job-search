@@ -1,22 +1,13 @@
 // Written by tools/card-digest.js from career-data/interview-prep/penn-foster-group-client-success-manager-veterinary.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
- "id": "penn-foster-group-client-success-manager-veterinary",
- "employer": "Penn Foster Group",
- "title": "Client Success Manager, Veterinary Vertical",
- "tracker": 179,
- "score": "3.1",
- "status": "Applied",
- "job": "implementation",
- "line": "likely a recruiter screen, the hiring manager (probably a client success leader or the Director of Strategic Accounts), a second leader or panel, maybe a presentation such as a mock business review; every video interview is recorded; about 3 to 4 rounds; a 2025 product loop ran 4 interviews over about 6 weeks.",
- "risk": "pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen, and the job is scored on renewals, net revenue retention and forecasts, which your CV does not show.",
  "first": [
   "tam-account"
  ],
+ "market": "market-penn-foster",
  "short": [
   "What decides it: being the business owner of a book of strategic veterinary accounts: account plans and joint success plans, regular business reviews, health and adoption tracking, early risk plans, renewal planning \"to protect recurring bookings\", expansion with Sales, and clean CRM records and forecasts (as of 2026-11-12).",
   "The scorecard is printed: net revenue retention (NRR: revenue from the same clients a year later, after losses and growth, as a share of the start) and renewal performance; less risk and churn; client outcomes and adoption; relationship depth; account plan quality; forecast accuracy and CRM discipline. Have a number ready for each.",
@@ -27,13 +18,6 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
   "Why us: the CEO's goal is 150,000 learner completions a year by 2029 (2025-08-12); about 78,000 learners completed in 2025, up 23%. Penn Foster's October 2026 research with The Harris Poll found 55% of credentialed vet techs say their skills are underused, and 65% of pet owners have booked or would book a visit with one : material for a business review on why credentialed staff pay off."
  ],
  "steps": {
-  "lead": "",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -65,9 +49,6 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
     "Recruiter, HR",
     "Eligibility"
    ]
-  ],
-  "notes": [
-   "Reports for other jobs: product marketing, April 2026: a recruiter and a senior director, then no offer; product manager, 2025: about 6 weeks with good feedback each round, then no word after the fourth interview; an enrollment role, 2025: \"very thorough\" but friendly and conversational, though the search summaries disagree on whether this is a separate review [candidate reports only]. Older reports (2010 to 2023) describe short talks about experience, motivation and salary, in processes of a few days to 2 weeks [candidate reports only; older]."
   ]
  },
  "ask": [
@@ -82,8 +63,7 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "(an account that may not renew, a week across many accounts, a mock business review) (from contract to daily use, and spotting a client about to leave); the posting scores renewals, NRR and relationship depth; a 30-60-90 plan for the book and several contacts per account."
+   ]
   },
   {
    "tier": "more",
@@ -91,8 +71,7 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
     "metrics",
     "salesops",
     "crm-data"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
@@ -101,8 +80,7 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
     "pm-risk",
     "discovery",
     "angry"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
@@ -112,15 +90,13 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
     "recruiter",
     "stories",
     "questions"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "market-penn-foster"
-   ],
-   "why": "who pays for staff training, the vet tech credential path (CVTEA, VTNE, externships) and the rivals, for \"why Penn Foster\"."
+   ]
   },
   {
    "tier": "less",
@@ -131,18 +107,14 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
     "oa-video",
     "ind-how",
     "hire-checks"
-   ],
-   "why": "(background check and Form I-9)."
+   ]
   },
   {
    "tier": "skip",
    "ids": [
     "code-puzzle",
     "code-data"
-   ],
-   "why": ". Evidence: the posting names no coding, and none of the Penn Foster reports found, 2010 to 2026, mentions a coding test."
+   ]
   }
- ],
- "missing": [],
- "market": "market-penn-foster"
+ ]
 };

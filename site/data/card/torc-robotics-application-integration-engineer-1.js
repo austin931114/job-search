@@ -1,24 +1,15 @@
 // Written by tools/card-digest.js from career-data/interview-prep/torc-robotics-application-integration-engineer-1.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["torc-robotics-application-integration-engineer-1"] = {
- "id": "torc-robotics-application-integration-engineer-1",
- "employer": "Torc Robotics",
- "title": "Application Integration Engineer 1",
- "tracker": 83,
- "score": "4.0",
- "status": "Applied",
- "job": "implementation",
- "line": "Torc's 2019 page (an older source) lists a recruiter phone screen, a technical stage that depends on the role, then on-site or Zoom interviews with team leads; a 2025 IT Specialist report (not re-read: blocked) had a recruiter video call, a one-hour hiring manager talk and two one-hour IT team interviews; about 3 to 4 rounds over 2 to 5 weeks [candidate reports only]; expect nothing before January (the application records say Torc is closed December 24 to January 3).",
- "risk": "HR, finance, CRM and identity system integrations and Ansible are core duties not on your CV, and a coding assessment of unknown format is possible.",
  "first": [
   "access-life",
   "design-connect",
   "api"
  ],
+ "market": "market-torc",
  "short": [
   "The closest report, for an IT Specialist, could not be re-read (blocked): a recruiter video call, a one-hour talk with the hiring manager, then two back-to-back one-hour interviews with IT team members, mostly situational and behavioral, over 4 weeks (as of 2025-03-28) [candidate reports only]. Expect nothing before early January: the application records say Torc is closed December 24 to January 3; the posting names only holiday closures (as of 2026-12-22).",
   "What decides it: whether you can design and support secure data flows between HR (HCM), finance (ERP), CRM and identity (IAM) systems, keep the data right, and look after IT's Ansible and GitHub tooling under a weekly change board (as of 2026-11-02).",
@@ -30,13 +21,6 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
   "Export control: the form's export question covers Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: about 3 to 4 rounds; most reports took 2 to 5 weeks, Glassdoor's average is 27 days, and some candidates heard nothing after interviews (search summaries; as of 2026-12-23) [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Application review",
@@ -68,8 +52,7 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
     "IT team members; team leads",
     "Fit, working style, willingness to learn, interest in self-driving"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Which systems would I own first: Workday for people and finance, the identity platform, the CRM? Do you build integrations on an integration platform or in code?",
@@ -83,83 +66,72 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
    "tier": "more",
    "ids": [
     "design-connect"
-   ],
-   "why": "keep systems in step and prove both agree, the heart of the job."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "rounds-similar"
-   ],
-   "why": "its Integration engineer part is the site's closest round guide for this job (as of 2026-12-23)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "api",
     "api-fault"
-   ],
-   "why": "integration tickets, errors and alerts."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "signin"
-   ],
-   "why": "IAM integrations; its deeper reading covers SCIM."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pipes",
     "quality"
-   ],
-   "why": "ETL tools and data integrity are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "database best practices are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "git",
     "terraform"
-   ],
-   "why": "GitHub administration, and Terraform's page has the site's Ansible section."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories",
     "project"
-   ],
-   "why": "the disagreement question and the project presentation."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ipaas"
-   ],
-   "why": "Workato, MuleSoft and Boomi, point to point against a hub, batch against events, and retries."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "access-life"
-   ],
-   "why": "joiner, mover and leaver flows from Workday into identity, a likely exercise."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "it-desk",
     "incident"
-   ],
-   "why": "weekly change board meetings, and answering tickets, alerts and incidents, are named duties."
+   ]
   },
   {
    "tier": "less",
@@ -174,8 +146,7 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
     "why",
     "hire-auth",
     "hire-pay"
-   ],
-   "why": "."
+   ]
   },
   {
    "tier": "less",
@@ -186,20 +157,13 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
     "oa-code",
     "code-puzzle",
     "ai-tools"
-   ],
-   "why": "for the AI question."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "market-torc"
-   ],
-   "why": "Level 4 trucks, hub-to-hub lanes, driver-out and the safety case, for \"why Torc\"."
+   ]
   }
- ],
- "missing": [
-  "HR to finance flows: how a hire, a job change or a departure reaches the finance systems.",
-  "GitHub organization administration: rulesets, required reviews and audit logs. The site covers protected branches and code owners for GitLab."
- ],
- "market": "market-torc"
+ ]
 };

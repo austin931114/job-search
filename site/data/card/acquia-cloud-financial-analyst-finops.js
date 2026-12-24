@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/acquia-cloud-financial-analyst-finops.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["acquia-cloud-financial-analyst-finops"] = {
- "id": "acquia-cloud-financial-analyst-finops",
- "employer": "Acquia",
- "title": "Cloud Financial Analyst (FinOps)",
- "tracker": 148,
- "score": "3.5",
- "status": "Applied",
- "job": "data-analyst",
- "line": "Acquia's page: apply, recruiter conversations, a hiring manager meeting, role and culture meetings (for this job most likely a case study or a presentation, inferred), a final check-in with leadership, then the offer; a CLEAR ID identity check may come at a stage Acquia picks; time to offer not published, about 1 to 4 weeks in other roles' reports [candidate reports only].",
- "risk": "the hiring manager, the Senior Director of FP&A, is likely to probe GAAP accruals and finance work you have not done, so before the first call learn the month-end accrual cycle for a usage bill and practice explaining, on one page, why a cloud bill moved.",
  "first": [
   "cloud-cost",
   "bizcase",
@@ -27,13 +17,6 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   "For \"why us\": Acquia launched Acquia AI in April 2026, so model and inference costs will likely join cost to serve, and its Cloud Next platform runs on Amazon EKS, where a shared cluster's cost has to be split across customers (as of 2026-04-28 and 2021-07-28) [inferred from JD and source 4]."
  ],
  "steps": {
-  "lead": "Typical: Acquia's page lists six steps: Apply; Recruiter Conversations; Hiring Manager Meeting; Role & Culture Meetings, which vary by role (its examples are a coding assessment, case studies or presentations); Final Check-In, described as leadership conversations; and the offer (undated page read 2026-12-23). It gives no round lengths, platforms or test names, and \"Meetings\" is plural, so the role step may hold several [inferred from source 17]. Reports for other roles add about 30 minutes a round and about 1 to 4 weeks from application to a decision (dated about 2018 to 2025). Comparably's undated figures, from 124 Acquia employees rating their own hiring: an average of 4 rounds, an answer within a week, an overall grade of B (76 out of 100) and Finance respondents at 80 out of 100; on difficulty, about 44 to 45 percent rated the questions average and about 45 percent difficult or very difficult. These figures rest on candidate reports only, and none describes a finance interview [candidate reports only].",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter conversations",
@@ -65,8 +48,7 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
     "none",
     "Identity only"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Usage costs are allocated to divisions on the first business day of the month. Which parts of that close are still manual, and what would you automate first?",
@@ -80,202 +62,169 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
    "tier": "more",
    "ids": [
     "bizcase"
-   ],
-   "why": "the case of the bill that rose 20 percent is exactly this skill."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "pm-budget"
-   ],
-   "why": "it explains an accrual and a budget variance, your biggest gap; the posting names accruals, month-end bills and the monthly forecast; its month-end part works an accrual for work done before the invoice and its reversal, and it explains budget against forecast, with construction examples rather than cloud bills."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "cloud-cost"
-   ],
-   "why": "the posting's core duties: allocation and showback, a shared EKS cluster, Savings Plans and Reserved Instances, anomalies and tag coverage, month-end accruals, a driver-based forecast, cost to serve, CloudZero and Cost Explorer."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "CloudZero, AWS Cost Explorer, Domo, Adaptive Insights and Salesforce are named, and none is on your CV; it shows how to answer for a tool you have not used, and has a Google Sheets section."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "looker"
-   ],
-   "why": "the posting asks for Domo and CloudZero dashboards as the one trusted source for cloud cost; it covers where Domo keeps the data, the shared logic and the cost."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reconcile"
-   ],
-   "why": "the accrual against the invoice, and one dashboard against another."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "unit economics and one source of truth need one definition per number."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "Acquia names case studies and presentations for its role step; if the case comes ahead of time, plan the hours, hand in one page that works, and defend each number."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "Acquia publishes a Hiring Manager Meeting as its second step, with the FP&A director named in the posting; walk through one project in depth, here your prompt caching cost cut, and say why this team; the move from data and AI engineering into FinOps and FP&A is a likely recruiter question [inferred from JD]; give the pull toward finance, the cost work you have done (prompt caching), and a reason to stay; one thing about Acquia you looked up, such as Acquia AI or Cloud Next on Amazon EKS."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "strong Excel and Google Sheets are required."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting asks you to explain a cloud bill to an engineer, an accountant and an executive."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "risk"
-   ],
-   "why": "the monthly cost review and the commitment recommendations."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "leader"
-   ],
-   "why": "Acquia's last step is a final check-in with leadership, and a September 2025 customer success candidate met a VP last [candidate reports only]; say the number, the cause and the risk in a few sentences."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-saas"
-   ],
-   "why": "the posting asks for margin by customer and unit economics; this explains gross margin, why AI features lower it, and how to report AI costs to finance with tags, unit costs and FOCUS billing data."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aws-core"
-   ],
-   "why": "the posting asks for core cloud concepts (compute, storage, data transfer, tagging); say what each line on the bill is for."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "dash"
-   ],
-   "why": "the posting asks for Domo and CloudZero dashboards for leaders."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "warehouse"
-   ],
-   "why": "Snowflake spend is in scope."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "gcp"
-   ],
-   "why": "GCP spend is in scope; the project, Google Cloud's unit of billing, is close to an AWS account."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "sql"
-   ],
-   "why": "the posting calls SQL a plus with Domo, and the October 2022 role-play report (role not shown) mentions many example SQL questions [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "aicost"
-   ],
-   "why": "the posting names AI foundation models and prompting; Acquia AI adds model costs, and your prompt caching story fits here."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "candidates in non-engineering roles describe questions about their past experience at the recruiter step [candidate reports only]; have a 60-second version for FinOps."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "roleplay"
-   ],
-   "why": "no reports either way for finance; one Acquia candidate (October 2022, role not shown) studied the company's documentation, then role played with five people [candidate reports only]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "survive"
-   ],
-   "why": "what running across two availability zones costs."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "design-cloud"
-   ],
-   "why": "no reports either way, and the posting names no design round, but its follow-ups work through a bill that doubled with traffic: check cost per user first, then what grows faster than users, and which fixes are safe this week."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "ind-dc"
-   ],
-   "why": "no reports either way; the posting names cloud spend, not the data center business, but this explains why memory and power grew scarce in 2025 and 2026 and how one cloud provider adjusted its prices for rising memory and storage costs, one reason a bill can move without a change in use."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "k8s"
-   ],
-   "why": "no reports either way; the posting does not name Kubernetes, but Cloud Next runs on Amazon EKS, and its scaling topic asks why a cluster's cloud bill doubled (requests against real use)."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "oa-speed"
-   ],
-   "why": "no reports either way for finance; an Acquia engineering report from Mumbai described a test of 50 questions in 15 minutes, platform not named [candidate reports only], which is the length of the speed tests this covers [inferred]."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "code-puzzle"
-   ],
-   "why": "no reports either way; Acquia names a coding assessment as one example of its role step, but only engineering reports describe one, and the posting names no coding test."
+   ]
   }
- ],
- "missing": [
-  "Gross margin by customer and by subscription. The site works out the cloud cost to serve each customer, and a gross margin for a whole company, but not the two together.",
-  "Month-end accruals for GCP and Snowflake usage, and GAAP itself. The site works an accrual and its true-up for an AWS bill only.",
-  "A 3-year cloud cost plan. The site builds a forecast for the next year from unit cost, growth and the roadmap."
  ]
 };

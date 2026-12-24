@@ -44,18 +44,6 @@
       d: "An incremental model that filters on the event date misses rows that arrive late. If the same row is loaded again and the model has no key, it is stored twice." }
   ];
 
-  G.patternLines = [
-    { t: "A query, or two totals: \"Write...\", \"Why is this higher?\"",
-      d: "Say what one row is. Then say how you will check the total." },
-    { t: "Build or change: \"How would you load, test or release this?\"",
-      d: "Say where the logic belongs, and what happens if it runs twice." },
-    { t: "Design or define: \"Design a model\", \"Define an active driver\"",
-      d: "Ask which decision it supports. Then say what one row is." },
-    { t: "A tool: \"What does this measure show?\"",
-      d: "Say which filters are active. Work it out for one row, then for the total row." },
-    { t: "A case or a person: \"Why did it fall?\", \"I need it by Friday\"",
-      d: "Ask what they will do with the answer. Then split the problem into parts." }
-  ];
 
   G.symptoms = [
     { same: "bi#reconcile", imp: "more", see: "Your total is higher than the source", check: "A join repeats rows.",

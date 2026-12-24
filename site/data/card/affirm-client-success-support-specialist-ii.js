@@ -1,19 +1,9 @@
 // Written by tools/card-digest.js from career-data/interview-prep/affirm-client-success-support-specialist-ii.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
-// subject when the site has one (market), the 15-minute version
-// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
-// ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
+// run node tools/card-digest.js. What a page shows of the card: the subjects to study first, the employer's market subject when
+// the site has one (market), the 15-minute version (short), the rows of the interview steps, the questions to ask, and the study
+// list (study: tier and subject ids, in the card's order). Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
 window.CARD["affirm-client-success-support-specialist-ii"] = {
- "id": "affirm-client-success-support-specialist-ii",
- "employer": "Affirm",
- "title": "Client Success Support Specialist II",
- "tracker": 147,
- "score": "3.5",
- "status": "Applied",
- "job": "implementation",
- "line": "a recruiter or hiring manager call; a hiring manager round on priorities and difficult clients; a prepared exercise, such as a mock QBR (November 2024) or a 2 to 3 day data take-home presented to a panel (January 2025); then a final round with partners; about 1 to 4 weeks to an answer [candidate reports only].",
- "risk": "No account management title and no Salesforce on the CV: give a true reason for wanting merchant work, and bring one merchant business review you built from numbers, so the exercise round shows what the CV does not.",
  "first": [
   "tam-account",
   "angry",
@@ -29,13 +19,6 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
   "This is your second Affirm application in 30 days, and it uses the last slot until 2027-01-21 (as of 2026-12-23)."
  ],
  "steps": {
-  "lead": "Typical: about 3 to 4 rounds [inferred from JD and source 11]; about 1 to 4 weeks in most reports (3 weeks in a 2025 report, about a month across four steps in Toronto in 2024), and Glassdoor's Customer Success Manager page shows about 21 days to get hired and difficulty 3 out of 5, from 2 interviews, about half of them rated positive (search summaries, page date not shown) [candidate reports only]. Affirm reviews with no role stated give about 2 to 7 weeks [candidate reports only]. A prep site says non-technical Affirm roles get behavioral interviews, case studies or presentations, and situational questions, and that detailed feedback may not be given [prep-site retelling]. The steps come from Customer Success Manager and other client success roles at Affirm, not from this title.",
-  "head": [
-   "Step",
-   "Format, length, platform",
-   "Who you meet",
-   "What it tests"
-  ],
   "rows": [
    [
     "Recruiter screen",
@@ -67,8 +50,7 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
     "none",
     "not reported"
    ]
-  ],
-  "notes": []
+  ]
  },
  "ask": [
   "Active merchants grew 48 percent to 620.8 thousand in the September 2026 quarter. How many merchants does a Specialist II cover, and how is the portfolio split?",
@@ -82,145 +64,121 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
    "tier": "more",
    "ids": [
     "tam-account"
-   ],
-   "why": "the reported mock QBR (Toronto, November 2024) is its business review role play, and it also covers an account at risk, like the reported client who wants to leave (2019), and a book of many accounts handled in tiers [candidate reports only]; the posting itself asks for merchant business reviews and retention; account health, expansion, and seeing early when a merchant may leave."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "angry"
-   ],
-   "why": "a difficult client and a client unhappy with an outcome are both reported [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "takehome"
-   ],
-   "why": "a take-home exercise (2019), a mock QBR (November 2024) and a 2 to 3 day data take-home presented to a panel (January 2025, for a QA Manager in Customer Success) are reported [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "roleplay"
-   ],
-   "why": "the reported merchant who wants to leave Affirm (2019)."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "stories"
-   ],
-   "why": "a difficult client, an unhappy outcome, priorities, competing demands and a book of business you grew are all reported [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "bizcase"
-   ],
-   "why": "a merchant whose Affirm sales fell, the case to practice for the business review."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "products"
-   ],
-   "why": "Affirm's product and checkout flow, the basics a merchant asks about."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "why"
-   ],
-   "why": "why Affirm is a reported opening question [candidate reports only]; one fact, such as the 48 percent growth in active merchants; a recruiter may ask why a technical person wants this job; give the pull toward merchant work, proof from your client work, and a reason to stay."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-how"
-   ],
-   "why": "the reported question on which market vertical Affirm fits best asks what you know about its market [candidate reports only]; this gives a one-minute frame: how the employer earns, one number with its date, one change, and a question back."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "ind-fin"
-   ],
-   "why": "for the same question and for why Affirm, this explains how a pay-over-time lender earns from merchant fees and interest, and which numbers it watches."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
-   ],
-   "why": "walk through your background and tell me about yourself are reported opening questions [candidate reports only]."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "worktools"
-   ],
-   "why": "the posting names Salesforce and Google Workspace, and Salesforce is not on your CV; it shows how to answer for a tool you have not used, explains CRM objects and workflows, and has a Google Sheets section."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "crm-data"
-   ],
-   "why": "Salesforce is named; this covers its data model and clean records."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "metrics"
-   ],
-   "why": "retention and churn, defined so that two people get the same number."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "reply"
-   ],
-   "why": "the posting asks you to coordinate fixes with internal teams and communicate progress; the posting asks for clear writing, such as answers to merchants."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "explain"
-   ],
-   "why": "the posting asks you to explain performance and Affirm's solutions to merchants."
+   ]
   },
   {
    "tier": "more",
    "ids": [
     "excel"
-   ],
-   "why": "Google Workspace is named, and its spreadsheet uses the same lookups and pivot tables for performance reviews."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "payments"
-   ],
-   "why": "its deeper reading, Ecommerce basics, explains checkout conversion and average order value, two numbers of a merchant business review."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "dash"
-   ],
-   "why": "a merchant performance dashboard."
+   ]
   },
   {
    "tier": "less",
    "ids": [
     "api"
-   ],
-   "why": "no reports either way; the posting names no API or coding work, the evaluation report expects no coding test, and products already covers the checkout calls merchants ask about."
+   ]
   }
- ],
- "missing": [
-  "A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales. The site teaches the business review, checkout conversion and approval rates separately.",
-  "Merchant categories for paying over time, for the reported question on which market vertical Affirm fits best. The site gives only a general way to answer questions about an employer's market."
  ]
 };

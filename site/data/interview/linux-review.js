@@ -62,12 +62,6 @@
     { at: "process", imp: "less", see: "`Exec format error`", check: "The CPU type of the server and of the program.", cmd: "uname -m; file PROGRAM", s: "m-execve w-file" }
   ];
 
-  // The three question patterns, one line each, for the quick review.
-  G.patternLines = [
-    { t: "It stopped halfway.", d: "What is finished, what is half done, what never started? Make it safe first. Then run it again or go back." },
-    { t: "It fails sometimes.", d: "Put good and bad cases side by side: time, load, server, input. Find what is always there in the bad cases." },
-    { t: "It works here but fails there.", d: "List what differs: user, folder, version, network, settings. Change one thing at a time." }
-  ];
 
   // ---------------------------------------------------------------- how to answer
   G.method = {
