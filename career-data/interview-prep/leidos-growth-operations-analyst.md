@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Leidos publishes no interview steps; 11 candidate reports read as search summaries (4 known to be from 2025 or 2026, one of those from Leidos UK), none for a growth or business development operations job and none from the Homeland sector.
 **Process in one line:** Leidos publishes no steps; reports for other Leidos jobs describe a Workday application with export-control questions, a background call of about 30 minutes, then an interview of about an hour with the hiring manager or a panel of two to four, with situational, competency, behavioral, industry and values questions, and Reston financial analyst loops add a group case; then the offer and E-Verify (the rounds rest on candidate reports only).
-**Study first:** [Growth operations at a government contractor](../../site/subject.html?id=growth-ops), [Pipeline and forecast numbers](../../site/subject.html?id=salesops), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data)
+**Study first:** [Pipeline and award numbers at a government contractor](../../site/subject.html?id=growth-ops), [Pipeline and forecast numbers](../../site/subject.html?id=salesops), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data)
 **Biggest risk:** the posting asks for typically 4 to 8 years of relevant experience (2 to 6 with a master's) and makes the analyst the Sector WinIT CRM focal point, and report 053 finds no business development or capture job and no WinIT, so the panel's pipeline, gate review and CRM questions are where the gap will show.
 
 **Export-control questions in the application:** the posting says "Clearance: None" (as of 2026-12-23; [1]). Leidos's FAQ says US citizenship is not required to apply, "but there may be eligibility requirements"; for export-control rules its hiring process asks about place of birth, residence, and current and past citizenships and permanent residencies, and Leidos screens employees and contractors for eligibility to access export-controlled material (as of 2026-12-23; [2]).
@@ -104,7 +104,7 @@ Take-home: none in any report read (as of 2026-12-23; [11] [12]) [candidate repo
 Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops) (its "Panel at a government contractor" round fits Leidos)
 
 In order of importance:
-- More important: [Growth operations at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops`: pipeline reviews, win rate, PWin, gate reviews and color teams.
+- More important: [Pipeline and award numbers at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops`: pipeline reviews, win rate, PWin, gate reviews and color teams.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: pipeline health and forecasts are named.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the WinIT focal point duty.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every Leidos report describes a behavioral panel.
@@ -113,7 +113,7 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: dashboards and leadership updates are named.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: awards reconciliation with Finance.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: resume questions in the panel.
-- More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`.
+- More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: WinIT is a named duty you have not used; Power Automate, a preferred skill, is in its SharePoint and Power Platform part.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: a 2025 Leidos UK interview asked what you know of the industry; Leidos is in its table.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same 2025 interview question, answered in about a minute.

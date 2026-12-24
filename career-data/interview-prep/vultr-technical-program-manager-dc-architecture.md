@@ -103,7 +103,7 @@ Study sheet: [Program or project manager](../../site/prepare.html?job=pm); add [
 - More important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build` and [Power and cooling](../../site/subject.html?id=dc-power) `dc-power`: what drives a build schedule and where design packages sit in it.
 - More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics` and [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: the vocabulary, MW and rack density.
 - More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the guide's Vultr line (cloud servers and GPUs, 33 locations), why Vultr is a neocloud and not a hyperscaler, and why power and memory now limit new builds, for "What do you know about our industry?".
-- More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: contract changes after design starts, and an intake queue with requirements you can check.
+- More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: contract changes after design starts, and an intake queue with requirements you can check.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Walk me through your project](../../site/subject.html?id=project) `project` and [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: the behavioral rounds and how data center employers hire.
 - More important: [Facility data: BMS, SCADA, meters and design phases](../../site/subject.html?id=dc-data) `dc-data`: its design phases part: schematic design, design development and construction documents, with percent-complete reviews.
 - More important: [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu) `gpu`: what goes into a GPU cluster build and its BOM: power and cooling first, then GPUs, fabric and storage.
@@ -116,9 +116,7 @@ Study sheet: [Program or project manager](../../site/prepare.html?job=pm); add [
 - Not on the list (outside the posting; no reports either way): support troubleshooting, Linux, networking, AI and SQL.
 
 Missing from the site:
-- Hardware BOMs for a GPU cluster build: which parts have the longest lead times; `gpu` says to get dated quotes from suppliers.
-
-Where the site and the record differ: none found. The site names Vultr in `ind-dc`, which agrees with this card on 33 locations; the tracker and report 026 agree with the live posting on pay ([2] [12] [13]).
+- Parts lists (BOMs) for a GPU cluster build, and which parts have the longest lead times. The site says only to get dated quotes from suppliers.
 
 ## Gaps and how to answer them (Less important)
 

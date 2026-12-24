@@ -5,11 +5,11 @@
 **Report:** [163](../reports/163-hologram-2026-12-23.md)
 **Tracker:** #163, score 3.8/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 17 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 19 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** hiring-manager, take-home, peer-tech, cross-team, leadership, executive
 **Evidence strength:** Medium: Hologram prints all six steps and their lengths for this posting, but no candidate has reported a solutions engineer loop; the 2 Glassdoor reports found are for data engineering (2022 and 2023). Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** six printed steps: a 15-minute hiring manager intro, a 45 to 60 minute take-home, a 60-minute peer technical interview, a 30-minute cross-team interview, a 60-minute area leadership interview and a 30-minute executive interview, with no recruiter screen printed and time to offer not reported (as of 2026-12-11; [1]).
-**Study first:** [Take-home work and trial days](../../site/subject.html?id=takehome), [How to search for a fault, out loud](../../site/subject.html?id=method), [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns)
+**Study first:** [Take-home work and trial days](../../site/subject.html?id=takehome), [How to search for a fault, out loud](../../site/subject.html?id=method), [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns)
 **Biggest risk:** the posting asks for hands-on cellular networks, IoT devices, radio access technologies, eUICC, TCP/IP, UDP and MQTT, which you have not used (report 163), and the take-home and the 60-minute peer technical interview come right after the 15-minute intro.
 
 ## The 15-minute version (More important)
@@ -125,7 +125,7 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 
 In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: step 2 of 6.
-- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: the core of the peer technical round.
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: the core of the peer technical round.
 - More important: [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp` and [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip`: TCP/IP and UDP are named requirements.
 - More important: [Employer market: Hologram](../../site/subject.html?id=market-hologram) `market-hologram`: cellular networks, radio technologies and eUICC are named requirements ([1]): SIM and device numbers, registration and the data session, the APN, roaming profiles, LTE-M and NB-IoT, the 2G and 3G shutdowns, SGP.32 and AT commands.
 - More important: [Queues, events and workflows](../../site/subject.html?id=messages) `messages`: has MQTT, under AWS IoT Core.
@@ -134,7 +134,7 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI tooling in support is a named requirement.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: first order to production.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: runbooks, Help Center articles, customer replies.
-- More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`.
+- More important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the 15-minute hiring manager intro, step 1 of 6.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: onboarding from first order to production is named; an onboarding plan.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: a fleet outage case; no reports either way.

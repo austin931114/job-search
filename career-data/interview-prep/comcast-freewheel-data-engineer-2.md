@@ -101,13 +101,13 @@ Typical: two to four or more rounds after the first test, sometimes with system 
 Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng)
 
 In order of importance:
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is in every reported round and in the test.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: SQL is in every reported round and in the test.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: one or two algorithm problems in the test, the main risk.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: older reports name a HackerRank test, and Comcast's FAQ confirms assessments; ask which test comes.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: HackerRank is the platform in the 2017 and 2018 FreeWheel reports and in a 2024 Comcast Lead Data Engineer report ([15] [24]).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and PySpark data problems.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the posting names code reviews, and a 2022 FreeWheel software engineer screen had debugging questions ([20]).
-- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: streaming is the first duty and your biggest gap.
+- More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: streaming is the first duty and your biggest gap.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: real-time and batch log delivery, reruns and late rows; the ETL optimization question ([19]).
 - More important: [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: Kafka and Kinesis are named; duplicates and exactly-once delivery.
 - More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: stored procedures and query tuning are named.
@@ -128,10 +128,11 @@ In order of importance:
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only an unread 2025 prep guide describes a take-home ([16]); no reports either way.
 - Less important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: third-party guides say Comcast's first interview is often a HireVue video (all Comcast roles; [23]); no FreeWheel report has one.
 - Less important: [Object storage outside AWS: B2, R2 and MinIO](../../site/subject.html?id=objstore) `objstore`: minIO, the on-premises object store in the posting's second duty list, and pointing S3 tools at it. Low priority.
+- Less important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: what TV ads look like in the data: quartile events, ad pods and server-side insertion, behind the ad events this team processes.
 
-Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day; ad tech basics are covered by `adtech` and `ind-ad`):
-- Reading a Spark job in Scala, the language of the team's log application: no match for Scala beyond a few lines on Datasets (`langs` covers Java, JavaScript and Go, not Scala). Low priority, since the posting accepts Python.
-- Teradata, the on-premises warehouse in the posting's second duty list: no match as a tool (Teradata appears only as an employer in the AI engineer guide and in the note on this posting in Object storage outside AWS: B2, R2 and MinIO (`objstore`), which now covers minIO; an earlier check counted a data center page, but that match was inside the word "Dominion"). `worktools` gives the general way to talk about an unused tool. Low priority.
+Missing from the site:
+- Reading a Spark job in Scala, the language of the team's log application. Low priority, since the posting accepts Python.
+- Teradata, the on-premises warehouse in the posting's second duty list. Low priority.
 
 ## Gaps and how to answer them (Less important)
 

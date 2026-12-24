@@ -378,7 +378,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Tie the main number to the goal: drivers find a free charger. Add two numbers that explain it, such as the share of reservations used. Add one that would show harm, such as minutes a charger sits reserved but empty. incident.io's interview includes a question of this kind: how to measure a new feature. In experiment terms, the main number is the Overall Evaluation Criterion (OEC), and the number that would show harm is a guardrail metric.",
+    "e": "Tie the main number to the goal: drivers find a free charger. Add two numbers that explain it, such as the share of reservations used. Add one that would show harm, such as minutes a charger sits reserved but empty. In experiment terms, the main number is the Overall Evaluation Criterion (OEC), and the number that would show harm is a guardrail metric.",
     "w": [
       "People can tap and still find the charger busy.",
       "Many other things move downloads.",
@@ -487,7 +487,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A drop that starts at a release, on one platform only, points first at the data: the app may have stopped sending the event while real applications kept coming. Compare the event count with a second source, such as the applications table. If both fell, the form itself broke in the new version. If only the events fell, fix the tracking and correct the report. Microsoft's experimentation team checks data quality before it reads any result, because tracking gaps and bugs in a new feature are not uncommon.",
+    "e": "A drop that starts at a release, on one platform only, points first at the data: the app may have stopped sending the event while real applications kept coming. Compare the event count with a second source, such as the applications table. If both fell, the form itself broke in the new version. If only the events fell, fix the tracking and correct the report. Microsoft's experimentation team also checks data quality first.",
     "w": [
       "A competitor would affect web and app alike, and would not start at the hour of a release.",
       "",
@@ -555,7 +555,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "A case answer is a recommendation with reasons. Count both sides in the same unit: fraud saved, $150,000; margin lost, 4,000 x $30 = $120,000; net, $30,000 a month. Then name what the numbers leave out, such as good customers who stop buying after a decline, and a way to soften it, such as a review queue for orders near the cutoff. Capital One says your answer should be a recommendation about what steps the business owner should take, and why.",
+    "e": "Count both sides in the same unit: fraud saved, $150,000; margin lost, 4,000 x $30 = $120,000; net, $30,000 a month. Then name what the numbers leave out, such as good customers who stop buying after a decline, and a way to soften it, such as a review queue for orders near the cutoff. Capital One says your answer should be a recommendation about what steps the business owner should take, and why.",
     "w": [
       "That ignores the $120,000 of margin lost on good orders each month.",
       "The count is not the decision; the dollars are. The rule still saves about $30,000 a month before any loss of goodwill.",
@@ -590,7 +590,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Cover growth, credit quality and profit, each with a clear definition. Growth: volume this period against the same period last year. Quality: delinquency by vintage, meaning loans made in the same month compared at the same age, so a flood of new loans does not dilute the rate. Profit: revenue per loan minus losses and the cost of funding it. The OCC calls vintage tables and charts the most fundamental tools for managing a loan portfolio.",
+    "e": "Cover growth, credit quality and profit, each with a clear definition. Growth: volume against the same period last year. Quality: delinquency by vintage, meaning loans made in the same month compared at the same age, so a flood of new loans does not dilute the rate. Profit: revenue per loan minus losses and the cost of funding it. The OCC calls vintage tables and charts the most fundamental tools for managing a loan portfolio.",
     "w": [
       "These measure attention, not whether loans are repaid or make money.",
       "",

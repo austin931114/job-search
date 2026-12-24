@@ -97,10 +97,10 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 
 - More important: [Excel](../../site/subject.html?id=excel) `excel`, [SQL](../../site/subject.html?id=sql) `sql`, and the Google Sheets part (QUERY, XLOOKUP and pivot tables) of [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the stand-in take-homes use a spreadsheet or SQL, and the reports name Google Sheets.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: convincing a skeptical prospect and "Troubleshoot data quality issues".
-- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the take-home (a week long in 2020 and 2021 stand-in loops).
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` and [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the review's trends and forecast; sampling, bias and error ranges behind a panel estimate.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [A data take-home: layout, loading and the review call](../../site/subject.html?id=takehome-data) `takehome-data`: the take-home (a week long in 2020 and 2021 stand-in loops).
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` and [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: the review's trends and forecast; sampling, bias and error ranges behind a panel estimate.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: skeptical prospects, Account Executives, and explaining a method to a buyer.
-- More important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst` and [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the closest round guides; neither covers YipitData.
+- More important: [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst` and [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the closest round guides; neither covers YipitData.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the form asked why this role and why now.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: context for YipitData's B2B software and AI spend data; nothing on alternative data.
 - More important: [Employer market: YipitData](../../site/subject.html?id=market-yipitdata) `market-yipitdata`: card and receipt panels, coverage, scaling, backtests, retail calendars and MNPI, the job's whole domain.
@@ -108,8 +108,9 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [The mock demo](../../site/subject.html?id=demo) `demo` (no reports either way on a demo).
 - Can skip: none (no reports either way). Algorithm puzzles are left off: the posting asks for no coding.
 
+Consumer receipts, not email receipts: YipitData's own pages say consumer receipts ([3] [13]), although report 060 says email receipts.
+
 Missing from the site: none.
-Where the record differs: report 060 says email receipts; YipitData's own pages say consumer receipts ([3] [13]).
 
 ## Gaps and how to answer them (Less important)
 

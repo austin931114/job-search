@@ -118,12 +118,13 @@ In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the old reports describe a walkthrough of each troubleshooting step.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: reading logs and writing scripts to reproduce problems are required.
 - More important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting requires the Linux command line; a build killed by a signal or stuck on open files is read with these tools [inferred from JD].
-- More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: kubectl and failing installs are named in the posting.
+- More important: [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad) `k8s-bad`: kubectl and failing installs are named in the posting.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm and self-hosted installs are required; Helm is covered here.
 - More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: a CircleCI server install that fails on Kubernetes, read through its support bundle; self-hosted installs and support bundles are named in the posting.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: the product is CI/CD, and a build that turns red with no code change is a typical ticket.
 - More important: [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci) `ci`: CircleCI's own config, orbs, executors, contexts and runners, and an iOS build that fails at signing; iOS code signing is named in the posting.
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO and OAuth troubleshooting is named, and it is a gap.
+- More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: experience with tracing and monitoring tools is a plus in the posting.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: SSO and OAuth troubleshooting is named, and it is a gap.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: incident updates and handoffs across time zones.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: incident updates and the on-call rotation are named.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: named in the posting and in the old take-home.

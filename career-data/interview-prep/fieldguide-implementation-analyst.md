@@ -111,7 +111,7 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI coding agents with checked output are named.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: the roles and access parts, since roles and permissions are named.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clear writing and client calls are named.
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops usually run.
+- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops usually run.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: testing cycles and go-live prep are named duties.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager or team round, step 2.
 - More important: [SOX controls, SOC reports and audit data](../../site/subject.html?id=audit-controls) `audit-controls`: trial balances, chart of accounts mapping, control matrices and how SOC 2 and SOX engagements run, all named in the posting.
@@ -122,7 +122,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Setting up a customer's account in a SaaS product: engagement templates and role-based permissions for a firm's own staff (`design-access` covers keeping customers apart, not this). Now on the site: a short glossary entry on role-based access (rights belong to a role, taken from the customer's sign-in groups) in [How to answer a design question](../../site/subject.html?id=design-how); engagement templates are still missing.
+- Setting up a customer's account in a SaaS product: engagement templates, and role-based permissions for a firm's own staff.
 
 ## Gaps and how to answer them (Less important)
 

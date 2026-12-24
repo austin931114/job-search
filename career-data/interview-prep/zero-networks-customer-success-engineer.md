@@ -95,22 +95,22 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 - More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` and [Operating system basics](../../site/subject.html?id=os) `os`: AD accounts and groups, a few AD PowerShell commands, Windows differences; [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` for the honest answer.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: the REST API and scripting must-haves.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: from purchase to protected assets.
-- More important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` and [Lead an incident](../../site/subject.html?id=incident) `incident`: a block rule that stops a business system.
+- More important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns` and [Lead an incident](../../site/subject.html?id=incident) `incident`: a block rule that stops a business system.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training and calming an admin.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (CEO rounds in 2 of 3 customer-facing reports) and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit` (Active Directory depth).
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager` (a hiring manager step in both 2024 Customer Engineer reports), [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: Windows Firewall profiles, precedence, Group Policy and logs, service accounts, and PowerShell with CSV and a REST token, all must-haves.
-- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024).
+- Less important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions one, but Customer Engineer stages include a skills test ([19]) [candidate reports only].
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: how security companies earn renewals (NRR, GRR, customer health) and what changed in 2025 and 2026 (platform deals, stolen app tokens), for "What do you know about our industry?"; it does not name Zero Networks (added to the site 2026-12-23).
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why move from engineering into post-sale customer success, with no CSM title yet ([3]).
 - Can skip: none; no report shows what the CSE rounds leave out ([17]).
 
 Missing from the site:
-- Microsegmentation and zero trust: east-west traffic, lateral movement, allow lists, and SSH and PsExec among the admin protocols. `windows` covers learning then enforcement and the Windows admin protocols (RDP, SMB, WinRM, WMI, RPC).
+- Microsegmentation and zero trust: east-west traffic, lateral movement, allow lists, and SSH and PsExec among the admin protocols. The site covers learning then enforcement, and the Windows admin protocols (RDP, SMB, WinRM, WMI, RPC).
 - Active Directory for segmentation: the traffic to and from domain controllers that segmentation rules must allow.
-- PowerShell for admins: modules.
-- OT segmentation, and customer success for a security rollout: milestones, break-glass plans, change windows, progress reports. Change windows are now in `it-desk` ("Tickets, priorities and changes"), but for IT desk changes, not a rollout.
+- PowerShell modules for admins.
+- OT segmentation, and customer success for a security rollout: milestones, break-glass plans, change windows and progress reports. The site covers change windows only for an IT desk.
 
 ## Gaps and how to answer them (Less important)
 

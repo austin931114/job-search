@@ -86,6 +86,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: mapping and transforming structured files.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: double-checking details, and counts against the source.
+- More important: [Ecommerce: Shopify, product feeds and agentic commerce](../../site/subject.html?id=ind-commerce) `ind-commerce`: the daily work: mapping a client's data to a channel's feed rules, and why items are rejected; also marketplace listings, and AI shopping in plain words.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs and feeds are named in the posting.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: the posting names data models twice.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: ticket work, escalation and internal documentation.
@@ -94,15 +95,13 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira or Zendesk is a plus, and the page has cards for both.
 - More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the guide's Productsup line (the product feed is the ad: a price that does not match the landing page, or an invalid GTIN, breaks the channel's rules) and the dates of AI channels and AI Enrich, for "What do you know about our industry?" (added to the site 2026-12-23).
 - More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: ERP and PIM are named as a strong plus; what each holds, and how a web store syncs with an ERP.
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: its "Delivery consultant" topic is built on AWS Professional Services and says 3 of 4 similar delivery jobs at software companies have a case study you present. For this IC1 ticket and mapping job there are no reports either way, so do not count on one.
+- More important: [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail) `ind-retail`: its EDI part: the messages that stores and suppliers exchange; the posting counts EDI exposure as a plus.
+- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: its "Delivery consultant" topic is built on AWS Professional Services and says 3 of 4 similar delivery jobs at software companies have a case study you present. For this IC1 ticket and mapping job there are no reports either way, so do not count on one.
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [SQL](../../site/subject.html?id=sql) `sql`, [Excel](../../site/subject.html?id=excel) `excel`, [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`, [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`, [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`, [DNS](../../site/subject.html?id=dns) `dns` (the DNS question was for an infrastructure job), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer`.
 - Can skip: none. No source shows a round that leaves a topic out. Kubernetes, Terraform and algorithm puzzles are left off because the posting does not ask for them (no reports either way).
 
 Missing from the site:
 - XSLT and XPath basics: templates, match and select, value-of, for-each, choose, variables. The posting's core task.
-- Product feed specifications: Google Merchant Center's required attributes and common rejection reasons, and marketplace listings (Walmart, Amazon, TikTok Shop). The `ind-ad` guide's Productsup sentence names only two reasons: a price that does not match the landing page and an invalid GTIN.
-- EDI in plain words, beyond the carrier messages in Freight cost analysis: named as a strong plus.
-- Agentic commerce and AI channels in plain words: Productsup's 2026 direction.
 
 ## Gaps and how to answer them (Less important)
 

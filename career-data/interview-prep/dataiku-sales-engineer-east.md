@@ -119,9 +119,9 @@ In order of importance:
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: skeptical personas, competitors, and splitting work with the Account Executive; its row on "We can build this ourselves" is the closest drill for the open-source objection a prep site names.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the POCs and evaluations the posting names, with an end date and a measure for success.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: proving an AI result in the POCs and evaluations the posting names.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: leading the agreed course of action in a POC, which the posting names, and a customer request beyond it.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: leading the agreed course of action in a POC, which the posting names, and a customer request beyond it.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting asks for industry-specific use cases and the business value each delivers; this ranks use cases by value and risk and names the reviews a risky use needs.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer texts are the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment, and a table of feature engineering steps) and PyTorch basics.
+- More important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: the classic ML lifecycle; its longer text is the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment, and a table of feature engineering steps). PyTorch basics is the longer text of [How language models work](../../site/subject.html?id=ml) `ml`.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic orchestration with a person in control, Dataiku's 2026 message; its longer text covers LangChain, LangGraph and LlamaIndex, which the posting names.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG pipelines are named in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for AWS Bedrock, Azure Foundry, GCP Vertex AI, TensorFlow and Hugging Face, named in the posting and not in your CV, and for the reported question on your experience with Dataiku.
@@ -134,18 +134,16 @@ In order of importance:
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: a background question is reported for a nearby role (Customer Success Manager); for this job, your background in pre-sales is the biggest gap.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the pull toward pre-sales and proof you have done some of it, for the biggest gap (no quota or deal history).
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why Dataiku.
-- Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the usual order and what each round is judged on.
+- Less important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the usual order and what each round is judged on.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: practice for the persona part of the role-play.
-- Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: cost per run, an early question in enterprise AI deals.
+- Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: cost per run, an early question in enterprise AI deals.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it puts Dataiku in its row of developer and data software, whose sample answer is about prices that follow use, and among the employers where AI laws matter more; useful for what a buyer's security and legal teams ask before signing. The posting names business value but not pricing or security reviews, and there are no reports either way.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Kubernetes experience is reported only for a Technical Support Engineer (Tokyo), and a prep site's design question names it; the posting does not.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting names ML and agent frameworks but no coding round.
 
 Missing from the site:
-- TensorFlow and Hugging Face by name: what each is for, in a sentence or two. LangChain, LangGraph and LlamaIndex are now in the longer text of Agents that act, and their limits, and PyTorch in Machine learning basics, but that PyTorch section says TensorFlow was not researched, and Hugging Face appears only in passing (as a model provider in the LLM Mesh term and in cited docs).
-- AI use cases for Life Sciences and Manufacturing (for example equipment and quality data in a plant, or lab data), to pick a demo story for those two verticals. Credit and fraud risk and `ind-fin` give Financial Services material, and AI at work: use cases, value and rules gives the general method for ranking use cases, but nothing gives examples for the other two verticals. Checked on 2026-12-23: none of the new industry subjects covers them; Healthcare: who pays whom, health data and the 2027 deadlines (`ind-health`) is about payers, providers and health data, not drug makers or research labs.
-
-Removed on 2026-12-23 (review): feature engineering is no longer missing. The site's Dataiku platform section, one of the longer texts of Machine learning basics, has a table of the feature steps: scaling, categories, many categories, missing values, dates and times, and leakage.
+- TensorFlow and Hugging Face by name: what each is for, in a sentence or two. The site covers PyTorch, LangChain, LangGraph and LlamaIndex.
+- AI use cases for Life Sciences and Manufacturing, such as equipment and quality data in a plant or lab data, to pick a demo story for those two verticals.
 
 ## Gaps and how to answer them (Less important)
 

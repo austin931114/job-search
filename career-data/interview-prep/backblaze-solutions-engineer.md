@@ -128,12 +128,12 @@ In order of importance:
 - More important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: the principal solutions architect will ask how compute, storage and networking fit together.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a technical problem you dug into yourself.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: programming fluency to script tests is required, so be ready to describe a test script out loud.
-- More important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: the S3 API is a plus in the posting; this covers presigned URLs and multipart uploads.
+- More important: [Hosting a web app on AWS](../../site/subject.html?id=hosting) `hosting`: the S3 API is a plus in the posting; this covers presigned URLs and multipart uploads.
 - More important: [Object storage outside AWS: B2, R2 and MinIO](../../site/subject.html?id=objstore) `objstore`: B2 is sold as S3-compatible, and the S3 API is a plus; it shows how to point an S3 SDK or CLI at another store, what breaks, and how to test it in ten minutes.
 - More important: [Cloud cost: allocation, commitments and egress](../../site/subject.html?id=cloud-cost) `cloud-cost`: the posting compares Backblaze's cost with AWS and Google; its storage and egress part works out a B2 bill against an Amazon S3 bill.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a technical result for an engineer or an executive.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: the posting names adoption and expansion after the sale.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting asks you to carry gaps and requests to Product with evidence.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting asks you to carry gaps and requests to Product with evidence.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting names AWS among the clouds that count, and compares Backblaze's cost with AWS and Google.
 - More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the posting names AI infrastructure providers, neoclouds, GPU workloads and CoreWeave; it covers who pays whom among clouds, neoclouds and data centers, and why power and memory limit growth in 2026.
 - More important: [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu) `gpu`: the posting names GPU workloads and lists checkpointing as a plus; its storage part covers checkpoints and the read and write speeds a GPU cluster needs.
@@ -141,17 +141,17 @@ In order of importance:
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting asks how Backblaze fits into a customer's AI data pipeline.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the posting names a recruiter screen as the first of the four conversations.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting says a sales background is not required, and the report's red-flag questions include why you, when you have not held a Solutions Engineer title.
-- More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: it names Backblaze's four conversations and the missing demo round.
+- More important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: it names Backblaze's four conversations and the missing demo round.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: for the recruiter and the hiring manager.
-- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: your Spark platform is the pipeline you can draw.
+- Less important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: your Spark platform is the pipeline you can draw.
 - Less important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the report lists why your last full-time role ended as a red-flag question.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the current posting asks for scripting, and a 2020 Backblaze post adds reading code ([24]); no reports either way.
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: the posting says the job is not demos and hand-offs and names no demo round, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified; [20]); read it if the recruiter adds one.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer prints four conversations and none is a coding round, but the posting names programming fluency and one company-wide report (role not shown) had an interviewer focused on Python; no reports either way for this role.
 
 Missing from the site:
-- Object storage in AI training and inference pipelines (how training data moves from object storage to the GPU servers, and where model artifacts live): the posting asks where a storage layer sits; GPU clusters: health, fabrics and sharing now covers checkpoints and the read and write speeds a GPU cluster's storage needs, but no subject covers where object storage sits in the pipeline, the site mentions model artifacts only in passing, and `ind-dc` covers who pays whom among clouds and neoclouds, not the pipeline.
-- A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark.
+- Object storage in AI training and inference pipelines: how training data moves from object storage to the GPU servers, and where model artifacts live. The posting asks where a storage layer sits. The site covers checkpoints and the read and write speeds that a GPU cluster needs from its storage.
+- A fair storage throughput test: object sizes, parallel requests, part size, time to first byte against total time, and cost per TB. PoCs and benchmarks are the core duty.
 
 ## Gaps and how to answer them (Less important)
 

@@ -115,7 +115,7 @@ In order of importance:
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data audits and validations are a core duty.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: HR and recruiting systems disagree.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards for HR leaders.
-- More important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: the site's Hilton entry on the video screen and rounds.
+- More important: [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: the site's Hilton entry on the video screen and rounds.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: recorded video screens and timed tests.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred; a 2024 Hilton HR analyst report asked about DAX.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting; no reports either way.
@@ -124,17 +124,18 @@ In order of importance:
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the recruiter asks why Hilton and why hospitality.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: a hiring manager interview follows the recruiter screen in Hilton analyst reports, with past data work and a tool-rating question [candidate reports only] ([6] [7]).
 - More important: [HR and benefits data: recruiting funnels, headcount plans and enrollment](../../site/subject.html?id=hr-data) `hr-data`: time to fill, offer acceptance and requisition aging, headcount against plan, hiding small groups in HR reports, and Oracle Recruiting Cloud basics, for the posting's recruiting and workforce reports.
-- Less important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: OTBI subject areas, for the Oracle gap.
+- Less important: [County application analyst jobs](../../site/subject.html?id=it-analyst) `it-analyst`: OTBI subject areas, for the Oracle gap.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why turnover rose this month.
-- Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: trends and simple forecasts.
+- Less important: [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: trends and simple forecasts.
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is accepted in place of Power BI.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the 130,000 hires fact.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation says you may be seen as over-qualified.
-- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the subject is about public data.
+- Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the subject is about public data.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: Hilton's own tips ask for a thank-you note after the interview ([2]).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: where Hilton analyst and HR data reports describe the technical step (2023 to 2026), it is a data case presented with slides or Power BI, plus a DAX question in 2024, not an algorithm puzzle; Hilton's own tips describe a recruiter prescreen and behavioral interviews; and the posting requires Excel and names only SQL besides it ([1] [2] [4] [5] [6] [7]).
 
-Missing from the site: a workforce forecasting method (how to project headcount ahead, not only compare it with the plan), named in the posting.
+Missing from the site:
+- A workforce forecasting method, named in the posting: how to project headcount ahead, not only compare it with the plan.
 
 ## Gaps and how to answer them (Less important)
 

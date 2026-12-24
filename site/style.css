@@ -1076,14 +1076,17 @@ ol.rows.follow details.model > summary { min-height: 2.75rem; }
 @media (pointer: coarse) {
   button:not(.term), .btn, select, .chips a, .toc-top a, .toc-side a, .prio-steps .links a, a.term-chip { min-height: 2.75rem; }
   header.top { padding-top: 0.15rem; padding-bottom: 0.15rem; }
-  header.top .brand, header.top nav a, .crumb a, .tier-line a, .gp-all, label.check a.small { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  header.top .brand { line-height: 2.75rem; }
+  header.top nav a, .crumb a, .tier-line a, .gp-all, label.check a.small { display: inline-flex; align-items: center; min-height: 2.75rem; }
   /* The pill keeps its height: the rest of the target is a border you do not see. */
   header.top nav { gap: 0; }
-  header.top nav a { border: 0.3rem solid transparent; background-clip: padding-box; padding: 0 0.55rem; }
+  header.top nav a { border: 0.3rem solid transparent; padding: 0 0.55rem; }
+  header.top nav a, header.top nav a.here { background-clip: padding-box; }
   header.top .role-chip { border: 0.45rem solid transparent; background-clip: padding-box; margin: 0 -0.15rem 0 -0.45rem; padding: 0 0.65rem; line-height: 1.85rem; }
   .crumb a { margin: -0.55rem 0; }
+  p > button.linkish { margin: -0.7rem 0; }
   .tier-line a { margin: -0.7rem 0; }
-  label.check a.small { margin: -0.75rem 0; padding: 0 0.6rem; }
+  label.check a.small { margin: -0.75rem 0; padding-right: 0.6rem; }
   label.check { min-height: 2.75rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
   label.check input { width: 1.35rem; height: 1.35rem; margin-top: 0.18rem; }
   .row > label.check { align-items: center; }

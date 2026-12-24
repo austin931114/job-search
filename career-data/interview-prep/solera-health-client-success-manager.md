@@ -112,8 +112,8 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`. Evidence: the posting names no coding or technical skill ([1]); the 4 Client Success Director interviews on Glassdoor show only phone, one on one, panel and background check stages ([10]), and the reports read describe conversations only ([12]) [candidate reports only].
 
 Missing from the site:
-- Digital health programs themselves: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, and the outcomes each one tracks. How such a program is bought and paid for, up to pay-for-performance, is in "Self-funded employer plans: stop-loss, ERISA and member data" (`hc-plans`); a site search finds no "point solution" (2026-12-23).
-- A client PowerPoint deck (status or business review). [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account` covers what a business review deck holds and how to present it; a site search finds no "PowerPoint", so the tool itself is missing (2026-12-23).
+- Digital health programs themselves: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, and the outcomes each one tracks. The site covers how such a program is bought and paid for.
+- Building a client PowerPoint deck for a status or business review. The site covers what the deck holds and how to present it.
 
 ## Gaps and how to answer them (Less important)
 

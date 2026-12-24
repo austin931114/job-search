@@ -100,26 +100,27 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 
 In order of importance:
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the test reportedly has grid, tree and graph tasks.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the live round is a Python task with rules that interact.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: the live round is a Python task with rules that interact.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the case starts from one vague customer pain.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the case is graded on discovery first.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the 60-minute online test (CodeSignal, or CoderPad or Codility on one prep site).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the 60-minute CodeSignal test, medium tasks with runnable tests.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the sources disagree on the test platform, so ask which test it is and its rules, and set up the day before.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: ElevenAgents is the product you would deploy.
+- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the product you would deploy: how a voice agent answers in about a second, takes turns, handles interruptions and hands over to a person.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the posting asks for a deep understanding of API integration.
 - More important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how the job differs from a solutions engineer (asked in the CTO round).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the final round.
 - Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: one prep site names CoderPad or Codility for the test (as of 2026-06; [5]).
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the Excalidraw sketch in the case.
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: testing agents is part of the product; no reports either way.
-- Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: speed matters for voice; no reports either way.
+- Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: speed matters for voice; no reports either way.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: an AI-first company; rules not stated.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the AI rules for the test and the live rounds are not stated; ask before each round.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: for "why ElevenLabs": priced in credits per character of speech, and the EU AI Act rule for AI voice agents.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: voice agents (speech to text, text to speech, turn-taking, interruptions and the time budget of a spoken reply), which is the core of ElevenAgents; no subject covers voice, and the nearest item is one Less important practice question on streaming speech to text [inferred from JD].
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

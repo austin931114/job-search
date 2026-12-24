@@ -532,7 +532,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Profit = loans x ($60 revenue - loss rate x $1,000). At 640: 10,000 x ($60 - $30) = $300,000. At 660: 9,200 x ($60 - $24) = $331,200. At 680: 8,000 x ($60 - $20) = $320,000. Raising the cutoff lowers both the number of approvals and the loss rate, and the best cutoff balances the two. The OCC's credit card booklet says that when scores are used to grant credit, quality is controlled by setting the cutoff score based on the desired loss rate.",
+    "e": "Profit = loans x ($60 revenue - loss rate x $1,000). At 640: 10,000 x ($60 - $30) = $300,000. At 660: 9,200 x ($60 - $24) = $331,200. At 680: 8,000 x ($60 - $20) = $320,000. Raising the cutoff lowers both the number of approvals and the loss rate, and the best cutoff balances the two.",
     "w": [
       "The most approvals, but losses take half of the revenue: $300,000 of profit.",
       "",
@@ -566,7 +566,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Precision = true positives / (true positives + false positives) = 200 / 1,000 = 20%: one flag in five is fraud. Recall = true positives / (true positives + false negatives) = 200 / 250 = 80%: the model catches four in five fraud orders. Lowering the cutoff usually raises recall and lowers precision. The business picks the point by comparing the cost of missed fraud with the cost of blocking or reviewing good orders.",
+    "e": "Precision divides the caught fraud by all flags: 200 / 1,000 = 20%, so one flag in five is fraud. Recall divides it by all the real fraud: 200 / 250 = 80%, so the model catches four in five fraud orders. Lowering the cutoff usually raises recall and lowers precision. The business picks the point by comparing the cost of missed fraud with the cost of blocking or reviewing good orders.",
     "w": [
       "Swapped. Precision divides by the flags (1,000), recall by all the fraud (250).",
       "",
@@ -663,7 +663,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It ends the validation of vendor models, because vendors will not share their code or data"
     ],
     "a": [1],
-    "e": "SR 26-2, from the Federal Reserve, the OCC and the FDIC, supersedes SR 11-7 and is aimed at banks with more than $30 billion in assets. It says generative and agentic AI models are novel and rapidly evolving, so they are not within its scope; each bank's own governance should cover them. It keeps effective challenge, validation that generally occurs before a model's first use, ongoing monitoring, an inventory, documentation and the validation of vendor models. It does not set enforceable standards, and the NCUA did not sign it.",
+    "e": "SR 26-2, from the Federal Reserve, the OCC and the FDIC, is aimed at banks with more than $30 billion in assets. It says generative and agentic AI models are novel and rapidly evolving, so they are not within its scope; each bank's own governance should cover them. It keeps effective challenge, validation that generally occurs before a model's first use, ongoing monitoring, an inventory, documentation and the validation of vendor models.",
     "w": [
       "Generative and agentic AI models are outside its scope.",
       "",
@@ -687,7 +687,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Our automated model reviewed your file and decided not to approve"
     ],
     "a": [2],
-    "e": "Regulation B, in section 1002.9, requires a written notice within 30 days of a completed application, with the specific principal reasons for the decision or the applicant's right to get them. It says that reasons such as \"internal standards or policies\" or \"failed to achieve a qualifying score\" are not specific enough. So a credit model needs reason codes: the inputs that pushed the score down most, mapped to plain reasons. The 2026 Regulation B rule did not change these notice rules.",
+    "e": "Regulation B requires a written notice within 30 days of a completed application, with the specific principal reasons for the decision or the applicant's right to get them. Reasons such as \"internal standards or policies\" are not specific enough. So a credit model needs reason codes: the inputs that pushed the score down most, mapped to plain reasons. The 2026 Regulation B rule did not change these notice rules.",
     "w": [
       "Regulation B says that failing to reach a qualifying score is not a specific enough reason.",
       "Regulation B says that \"internal standards or policies\" is not a specific enough reason.",
@@ -711,7 +711,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "None: identity-related reports fell to under 10% of all reports filed in 2025"
     ],
     "a": [1],
-    "e": "In 2025 FinCEN received about 5 million Bank Secrecy Act reports covering about $950 billion of suspicious activity. About 2.3 million of them (46%), worth about $319 billion, involved identity. Account takeover, a criminal getting into a real customer's account, grew fastest: up 268.5% in reports and 425% in value since 2019, with about 237,000 reports and $25.14 billion in 2025. Only about 450 reports used the deepfake key term, and about 2,000 were labeled synthetic identity.",
+    "e": "In 2025 about 2.3 million of roughly 5 million Bank Secrecy Act reports (46%), worth about $319 billion, involved identity. Account takeover, a criminal getting into a real customer's account, grew fastest: up 268.5% in reports and 425% in value since 2019, with about 237,000 reports and $25.14 billion in 2025. Deepfakes and synthetic identities were named in far fewer reports.",
     "w": [
       "Only about 2,000 reports were labeled synthetic identity in 2025, down from about 4,500 in 2023.",
       "",
@@ -735,7 +735,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Lenders must report the denial reasons and the pricing of every small business application they decide"
     ],
     "a": [0],
-    "e": "The 2023 rule's dates (October 1, 2024 for the largest lenders, then April 1, 2025 and January 1, 2026) were pushed back twice. The final rule of May 1, 2026, effective June 30, 2026, sets one compliance date for every covered lender, January 1, 2028. It covers only lenders with at least 1,000 covered loans in each of two consecutive years (it was 100), defines a small business as one with $1 million or less in gross annual revenue (it was $5 million), and drops several data points, among them denial reasons and pricing.",
+    "e": "The final rule of May 1, 2026, effective June 30, 2026, sets one compliance date for every covered lender, January 1, 2028. It covers only lenders with at least 1,000 covered loans in each of two consecutive years (it was 100), and defines a small business as one with $1 million or less in gross annual revenue (it was $5 million). It drops several data points, among them denial reasons and pricing.",
     "w": [
       "",
       "Those were the 2023 rule's dates; they were pushed back, and the 2026 rule replaced them with January 1, 2028.",
@@ -759,7 +759,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Lenders need a report from only one credit bureau, as long as they use VantageScore 4.0 for it"
     ],
     "a": [0],
-    "e": "On July 8, 2025 FHFA let lenders choose VantageScore 4.0 or Classic FICO, both under the tri-merge requirement (reports from all three credit bureaus). VantageScore 4.0 began a limited rollout on April 22, 2026 and opened to all approved lenders on September 9, 2026. Classic FICO has no announced retirement date, FICO 10T is not currently eligible for delivery, and lenders must use one model for all borrowers on a loan. A move to two bureaus is tied to retiring Classic FICO.",
+    "e": "On July 8, 2025 FHFA let lenders choose VantageScore 4.0 or Classic FICO, both under the tri-merge requirement (reports from all three credit bureaus). VantageScore 4.0 opened to all approved lenders on September 9, 2026. Classic FICO has no announced retirement date, FICO 10T is not currently eligible for delivery, and lenders must use one model for all borrowers on a loan. A move to two bureaus is tied to retiring Classic FICO.",
     "w": [
       "",
       "Classic FICO has no announced retirement date, and FICO 10T is not currently eligible for delivery.",

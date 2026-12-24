@@ -121,7 +121,8 @@ In order of importance:
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Azure operations](../../site/subject.html?id=azure) `azure`: CI/CD in Azure DevOps or Azure Pipelines.
 - More important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: backup, DR and business continuity.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Python, PowerShell or shell scripting.
-- More important: [Operating system basics](../../site/subject.html?id=os) `os` and [Linux in short](../../site/subject.html?id=linux-short) `linux-short`: Windows and Linux administration; `os` leads to the DevOps guide's section on Windows Server and PowerShell.
+- More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell scripting and Windows administration are named: safe scripts, running them on many servers, and service accounts.
+- More important: [Operating system basics](../../site/subject.html?id=os) `os` and [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows and Linux administration; `os` leads to the DevOps guide's section on Windows Server and PowerShell.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: hands-on AWS is required.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: cost efficiency and governance.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the level and office questions come first.
@@ -134,12 +135,12 @@ In order of importance:
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a test was reported only for an internship.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: for "why Inovalon": it has a sentence for Inovalon and the 2027 CMS FHIR deadline.
-- Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: the posting's body calls the person a Senior Software Reliability Engineer; no design round is reported.
+- Less important: [Infrastructure design with numbers](../../site/subject.html?id=design-infra) `design-infra`: the posting's body calls the person a Senior Software Reliability Engineer; no design round is reported.
 - Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: Codility was reported only for an internship.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- AWS rightsizing in practice: finding oversized instances and resizing them (the site names it only as removing waste). The posting names cost efficiency. Now on the site: S3 storage classes, their minimum storage times and Intelligent-Tiering, in [AWS core services](../../site/subject.html?id=aws-core).
+- AWS rightsizing in practice: finding oversized instances and resizing them. The posting names cost efficiency.
 
 ## Gaps and how to answer them (Less important)
 

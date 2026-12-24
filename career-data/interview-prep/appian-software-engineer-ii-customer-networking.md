@@ -152,7 +152,7 @@ In order of importance:
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the on-call rotation.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI coding tools are a required qualification.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: design reviews and design notes are duties, and senior reports had a design question.
-- More important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: design notes, the observability stack, capacity scaling and moving live customers are named duties; its metrics pipeline and fleet rollout designs are the nearest practice; no reports either way.
+- More important: [Infrastructure design with numbers](../../site/subject.html?id=design-infra) `design-infra`: design notes, the observability stack, capacity scaling and moving live customers are named duties; its metrics pipeline and fleet rollout designs are the nearest practice; no reports either way.
 - More important: [DNS](../../site/subject.html?id=dns) `dns`: each VPN pod configures DNS, and DNS-based routing is one fix for address conflicts; the posting says it will teach DNS, and a Technical Support loop (March 2023) was asked to explain it ([36]).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Prometheus, Grafana, Pulumi, Libreswan and strongSwan, which the posting names and your CV does not; its worked examples are support and sales tools.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: the posting asks for Go or Python; Python covers it, but be ready for "do you know Go?".
@@ -166,8 +166,8 @@ In order of importance:
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the service also runs in GovCloud ([1]), the AWS Regions built for US government agencies and regulated customers, so some customers are likely public sector [inferred]; the posting names no budget, contract or federal rule.
 
 Missing from the site:
-- Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels ([5]); the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.
-- Using Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs to keep customers with overlapping addresses apart. `linux-net` covers listening ports and firewall rules. Narrowed on 2026-12-23 (review): the site explains a network namespace only for containers, in a glossary term and in a support question on Docker's bridge and host network modes; no page covers ip rule, SNAT, DNAT or masquerade rules, or VRFs.
+- Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based against route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels ([5]). The site covers IKE and BGP only for AWS Site-to-Site VPN.
+- Keeping customers with overlapping addresses apart on Linux: network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs. The site explains a network namespace only for containers.
 
 ## Gaps and how to answer them (Less important)
 

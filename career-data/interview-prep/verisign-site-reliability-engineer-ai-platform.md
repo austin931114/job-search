@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no Verisign SRE or platform report exists; the steps come from software, analyst and intern loops, and the questions from the posting and its sister SRE postings. No candidate report goes past DNS basics; the DNS chain with follow-ups came from an AI interview-practice site.
 **Process in one line:** recruiter or HR screen, hiring manager, one or two technical rounds with engineers, a director, then checks after the offer; 3 to 5 conversations over about 4 weeks to 2 months [candidate reports only].
-**Study first:** [Kubernetes: how it works](../../site/subject.html?id=k8s), [Linux in short](../../site/subject.html?id=linux-short), [Terraform](../../site/subject.html?id=terraform), [DNS](../../site/subject.html?id=dns)
+**Study first:** [Kubernetes: how it works](../../site/subject.html?id=k8s), [Linux quick review](../../site/subject.html?id=linux-short), [Terraform](../../site/subject.html?id=terraform), [DNS](../../site/subject.html?id=dns)
 **Biggest risk:** Ansible is required and is not on your CV; build a small playbook before the screen.
 
 ## The 15-minute version (More important)
@@ -91,8 +91,8 @@ Spare: what data may go into the platform, and how are models vetted before they
 Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/prepare.html?job=devops)
 
 In order of importance:
-- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` (RBAC) and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad` (it has a pod Pending on a GPU request).
-- More important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Processes, users and permissions](../../site/subject.html?id=process) `process` (SELinux), [Boot, services and user data](../../site/subject.html?id=boot) `boot` (systemctl, journalctl, dnf), plus `disk`, `load`, `linux-logs` and `linux-net`: the posting requires Linux administration and desires RHEL.
+- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` (RBAC) and [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad) `k8s-bad` (it has a pod Pending on a GPU request).
+- More important: [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`, [Processes, users and permissions](../../site/subject.html?id=process) `process` (SELinux), [Boot, services and user data](../../site/subject.html?id=boot) `boot` (systemctl, journalctl, dnf), plus `disk`, `load`, `linux-logs` and `linux-net`: the posting requires Linux administration and desires RHEL.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: it holds the site's Ansible topic. The site tags Ansible Less important overall; for this job it is More important.
 - More important: [DNS](../../site/subject.html?id=dns) `dns`, with its section on DNS at a company that runs DNS (zone transfers, DNSSEC, anycast). That section names Verisign and now covers the 2026 root key change: KSK and ZSK, and who maintains the root zone ([30]).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: alert response and problem isolation.
@@ -104,13 +104,13 @@ In order of importance:
 - Less important: `net-short`, `tcp`, `tls`, `lb`, `firewalls`, `net-tools` (foundational networking); `docker`; `release`; `design-infra` (rolling a change across a fleet); `iam` and `signin` (least privilege; both lean on AWS and web apps); `aicost` (what the platform's users weigh).
 - Less important: `hw` and `hw-diag` (bare-metal servers, GPU hosts; no reports either way); `pm-risk` (change control, for projects); `explain` (onboarding engineers); `scripts`; `ai-tools`; `ready`; `why-that`; `why`; `recruiter`; `questions`; `hire-pay`; `aws-core` (lowest; a 2017 systems engineer report asked AWS security questions, [24]).
 - Less important: [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu) `gpu`: device plugins and GPU quotas per team, for model serving on your own hardware; the posting names no GPUs.
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for SRE; one light session.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Coding for SRE rounds: files that grow, and small puzzles](../../site/subject.html?id=code-sre) `code-sre`: no reports either way for SRE; one light session.
 - Can skip: none with evidence. No report shows a Verisign SRE round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Serving LLMs on your own hardware: model storage shared by many teams. The closest site text is the case "The model server never finishes starting" in `k8s-bad` (a model file loaded over the network).
-- Bare-metal Kubernetes upkeep: admission policies such as Kyverno ([3]).
-- Registry versus registrar: the site covers registrars only as where name servers are set, and `ind-sec` the registry's fee for each name.
+- Model storage shared by many teams when you serve LLMs on your own hardware. The closest site text is the case "The model server never finishes starting".
+- Admission policies such as Kyverno for bare-metal Kubernetes ([3]).
+- Registry against registrar. The site covers registrars only as where name servers are set, and the registry's fee for each name.
 
 ## Gaps and how to answer them (Less important)
 

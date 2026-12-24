@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, founder
 **Evidence strength:** Medium: Beam publishes its four stages and its US commercial postings print concrete steps; one 2026 London Customer Success Manager report on Glassdoor's "Beam (UK)" page gives the shape of the loop and the skills it tested but no questions, and no US report exists.
 **Process in one line:** careers page: a talent partner call, an interview about your past work, one or two hands-on exercises (a take-home, perhaps then a role-play or presentation), then the final round with leaders, probably two interviews (inferred from Beam's Account Manager postings and one London report [candidate reports only]); time to offer not published.
-**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Take-home work and trial days](../../site/subject.html?id=takehome), [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account)
+**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Take-home work and trial days](../../site/subject.html?id=takehome), [Keeping a customer: account interviews](../../site/subject.html?id=tam-account)
 **Biggest risk:** your CV shows no account portfolio or public sector work, so the take-home and the finals will test whether you can lift adoption and show value to a budget holder; prepare a short 30-60-90 adoption plan with one measure per step and a value case with numbers, and say plainly that account management is new.
 
 ## The 15-minute version (More important)
@@ -117,7 +117,7 @@ One candidate report, from a London CSM, names the skills its loop tested (comme
 In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption, champions, health scores and renewals are the job.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the London CSM report and other US roles have a take-home task.
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio of accounts, early risk and evidence ahead of renewals and expansions, and the London report says the loop tested commercial thinking; it covers an account that may not renew and a mock business review.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio of accounts, early risk and evidence ahead of renewals and expansions, and the London report says the loop tested commercial thinking; it covers an account that may not renew and a mock business review.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the London report says the loop tested implementation logic, and the posting names launches; it covers an onboarding plan, hypercare and users who resist.
 - More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the posting names training among the levers for frontline staff; it plans a session on the learners' own cases for staff who never asked for the tool, with a follow-up visit and usage numbers that prove adoption.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: other US roles have a role-play, and a steering call is a likely one.
@@ -129,7 +129,7 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the posting asks you to read dashboards and check what sits behind the numbers.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the posting asks for mission-driven people, and the form asked how you would help Beam's mission.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: making technology relevant to people who never asked for it.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting names being the voice of the customer to Product and Engineering.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting names being the voice of the customer to Product and Engineering.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting wants you to challenge when it is right for the customer.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting asks you to run adoption experiments and build evidence ahead of conversions and renewals; use its business case part for the value case.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the careers page ends with a conversation with one of Beam's leaders; the London report has two finals, and the US Account Manager postings have finals with the CEO and the CCO.
@@ -138,12 +138,13 @@ In order of importance:
 - More important: [Your questions to them](../../site/subject.html?id=questions) `questions`: the careers page asks you to come to the first call with questions, and calls the first interview your chance to learn about the role.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting says you need not have done this exact role, and the report lists no account portfolio as a risk; give the pull toward the work and proof you have done some of it.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the posting calls US public sector or human services experience a big plus; it covers where county money comes from, budget years, contracts and grants, the 2026 pressure on human services work, and AI that drafts case notes with a person approving.
-- More important: [Public sector data](../../site/subject.html?id=gov) `gov`: the posting calls US public sector or human services experience a big plus; this covers the rules on personal data.
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: account manager and implementation rounds.
+- More important: [County human services: casework, records and sign-off](../../site/subject.html?id=ind-human) `ind-human`: the customers themselves: what a caseworker must record and by when, who approves a new tool, and why adoption is the real risk.
+- More important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: the posting calls US public sector or human services experience a big plus; this covers the rules on personal data.
+- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: account manager and implementation rounds.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the take-home's AI rule is not published; ask for it in writing before you start (added 2026-12-23, review).
+- Less important: [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants) `ind-grants`: only its evaluation part: a baseline, a measure chosen up front and small tests, for the evidence the posting wants ahead of renewals.
 
-Missing from the site:
-- How US county human services work day to day (child protective and adult services, what caseworkers record in case notes, and who in a county signs off on a new tool): the posting calls US public sector or human services experience a big plus; `ind-gov` now covers county money, budget years, contracts and grants, and AI drafting case notes with a person approving, and `gov` covers data privacy, but no subject covers the services themselves. (Narrowed on 2026-12-23.)
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

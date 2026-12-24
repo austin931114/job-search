@@ -122,14 +122,17 @@ In order of importance:
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: a data background will raise this question.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: RecTrac is a named duty and ServiceNow is preferred; SharePoint, also preferred, is in its SharePoint and Power Platform part.
 - Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`, [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip` and [DNS](../../site/subject.html?id=dns) `dns`: for a device that cannot reach the network; not named in the posting.
-- Less important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: closer to RecTrac administration than this role.
+- Less important: [County application analyst jobs](../../site/subject.html?id=it-analyst) `it-analyst`: closer to RecTrac administration than this role.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a data background in an hourly technician job can bring "why this job" and "overqualified".
 - Less important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the panel may add an exercise; its row for Loudoun's IT Technician II class gives a likely one.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, for "why the county".
 - Can skip: none.
 
-Missing from the site: point-of-sale device setup and faults (card readers, cash drawers, barcode readers, receipt printers) beyond one short paragraph in [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) and one practice question; RecTrac accounts and modules, because the posting names RecTrac (the site only says how to answer if you have not used it); ServiceNow basics, which appear only in passing.
+Missing from the site:
+- Point-of-sale device setup and faults: card readers, cash drawers, barcode readers and receipt printers. The site has one short paragraph and one practice question.
+- RecTrac accounts and modules, because the posting names RecTrac. The site only says how to answer if you have not used it.
+- ServiceNow basics, which the site names only in passing.
 
 ## Gaps and how to answer them (Less important)
 

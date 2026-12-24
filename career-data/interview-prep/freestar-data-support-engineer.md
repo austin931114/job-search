@@ -103,7 +103,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the heart of the job.
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: window functions, deduplication, join grain and fan-out.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: window functions, deduplication, join grain and fan-out.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: BigQuery partitions and bytes scanned.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: Airflow runs, late rows and backfills.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: validating data before stakeholders find problems.
@@ -122,9 +122,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Now on the site: the ad revenue chain (header bidding, Prebid, Google Ad Manager and AdX, SSPs and DSPs, key-values and line items) in [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) and [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad).
-- A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout (`reconcile` teaches the method on other data).
-- Now on the site: Google Dataflow in [Google Cloud for an AWS person](../../site/subject.html?id=gcp).
+- A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout. The site teaches the method on other data.
 
 ## Gaps and how to answer them (Less important)
 

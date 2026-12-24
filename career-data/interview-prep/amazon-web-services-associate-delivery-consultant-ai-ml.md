@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium to Weak: Amazon publishes its steps, round lengths and decision times (2025), and 4 AWS Professional Services reports read in full (2020 to 2025) agree on the shape, but only 1 of them is from 2025, none is for this exact title (the closest is a 2022 A2C data and ML engineer screen), and Glassdoor, Reddit and 4 Blind posts could be seen only as search summaries.
 **Process in one line:** maybe a work style assessment and a work sample simulation; one or two phone screens of 30 to 45 minutes (about 1 hour in three reports from 2021 and 2022 [candidate reports only]), with questions from your resume and the Leadership Principles, and in one 2025 report a medium LeetCode-style problem; then a loop of 4 to 6 interviews of 45 to 60 minutes with a Bar Raiser; a decision within 2 business days after a phone screen and 5 after the loop, about 3 to 6 weeks in all (as of 2025; [5], [6], [7], [20], [21], [24], [25]).
-**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) (its topic "Delivery consultant"), [AWS core services](../../site/subject.html?id=aws-core)
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) (its topic "Delivery consultant"), [AWS core services](../../site/subject.html?id=aws-core)
 **Biggest risk:** every interview scores the Leadership Principles, and the story bank has no story yet for Have Backbone; Disagree and Commit, the weakest principle in your practice runs, so find a real disagreement and write it up before the phone screen ([11], [32], [33]).
 
 ## The 15-minute version (More important)
@@ -107,16 +107,16 @@ Typical: for some roles, online assessments when you apply or after ([5]); one o
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation), round [AWS Professional Services](../../site/prepare.html?job=implementation&round=aws)
 
 In order of importance:
-- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: one true story per principle, with your own part and a number; every interview scores them.
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with its topic "Delivery consultant", built on 9 ProServe reports.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Amazon Leadership Principles](../../site/subject.html?id=lp) `lp`: one true story per principle, with your own part and a number; every interview scores them.
+- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with its topic "Delivery consultant", built on 9 ProServe reports.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and the subject's terms list the Well-Architected Framework's six pillars, which report 118 asks you to learn.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the phone screen asks technical questions from your resume.
 - More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: AWS lists a work style assessment and a work sample simulation.
 - More important: [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: named in the posting, not in your CV.
 - More important: [VPC: subnets, route tables and gateways](../../site/subject.html?id=vpc) `vpc`: named in the posting, not in your CV.
 - More important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: named in the posting; your Terraform work is the bridge.
-- More important: [Lambda](../../site/subject.html?id=lambda) `lambda`: named in the posting.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the AI/ML title and the posting's ML pipelines.
+- More important: [Lambda](../../site/subject.html?id=lambda) `lambda` and [Ship a Lambda function: packages, versions and limits](../../site/subject.html?id=lambda-ship) `lambda-ship`: named in the posting.
+- More important: [How language models work](../../site/subject.html?id=ml) `ml` and [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: the AI/ML title and the posting's ML pipelines.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: A2C Delivery says its consultants use generative AI on customer work.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI in the A2C pages, and the Delivery Agent.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names data or ML pipelines and data platforms.
@@ -125,12 +125,12 @@ In order of importance:
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the whiteboard session.
 - More important: [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`: scalable, secure AWS solutions; its topic Replace an old system: move, check, switch, and a way back lists AWS's seven migration choices.
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migration strategies are a duty, and you have no migration project.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the trusted advisor duty.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the trusted advisor duty.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a 2025 associate phone screen had a medium LeetCode-style problem, and a November 2025 Glassdoor summary that the site cites names 2 coding rounds in the loop [candidate reports only].
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting names SQL and PostgreSQL.
 - More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: RDS is named in the posting, not in your CV, and this subject's terms cover RDS.
 - More important: [DynamoDB and caches](../../site/subject.html?id=dynamo) `dynamo`: named in the posting, not in your CV.
-- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: Hadoop is named in the posting, not in your CV; your Spark work is close.
+- More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream` and [Hadoop, YARN, Hive and HBase](../../site/subject.html?id=hadoop) `hadoop`: Hadoop is named in the posting, not in your CV; your Spark work is close.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: large-scale data analytics and warehousing.
 - More important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: the site's AWS round lists it, and a 2022 phone screen covered networking (search summary; [24]) [candidate reports only].
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: how you would show a customer that an AI build works; no reports either way.
@@ -140,7 +140,8 @@ In order of importance:
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Amazon's rule against generative AI during interviews ([19]).
 - Less important: [Pay, references and the offer](../../site/subject.html?id=offer) `offer`: pay talks of a few days to a week and a half ([6]).
 
-Missing from the site: AWS Transform, the ProServe Delivery Agent and AI-DLC, which no site text names ([14], [15]); learn what each is in one sentence.
+Missing from the site:
+- AWS Transform, the ProServe Delivery Agent and AI-DLC, which no site text names ([14], [15]). Learn what each is in one sentence.
 
 ## Gaps and how to answer them (Less important)
 

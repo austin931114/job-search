@@ -137,13 +137,13 @@ In order of importance:
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 1 to 2 years, and the evaluation's first red-flag question is why a junior role after 4+ years of engineering.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, and the posting says a range may be shared early; ask for it first.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with an account executive, including one who over-promises.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a consultative approach and work with Product and Sales are named.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a consultative approach and work with Product and Sales are named.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations and solution design are named; keep Appspace and a customer's systems in step.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: moved up 2026-12-23, because Appspace Customer Success Manager loops asked who the clients are (date uncertain; [11]); know the customer facts in the "why us" bullet above.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the reported question on who Appspace's clients are ([11]); it builds a one-minute answer: who pays whom, one number with its date, one change from 2025 or 2026, and where your work fits.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a SaaS environment and RFP answers are named ([1]); it names Appspace among the seat-priced employers that the 2026 seat compression touches, and its deal rules cover the SOC 2 report, data processing agreement and security questions a buyer sends before signing.
-- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD]; the posting does not name it.
-- Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.
+- Less important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD]; the posting does not name it.
+- Less important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a mock discovery call is a role-play.
 - Less important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: how content gets from an editor to a screen.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the API side of integrations; the posting does not name APIs.
@@ -151,13 +151,13 @@ In order of importance:
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: Appspace's assistants and agents act within user permissions.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: an AI-forward product; say how you check AI answers.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral questions.
-- Less important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: Appspace customer success loops asked how you plan customer success work ([12]), and its presentation topic includes a mock demo; but account reviews are post-sale work, and this posting is pre-sales.
+- Less important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: Appspace customer success loops asked how you plan customer success work ([12]), and its presentation topic includes a mock demo; but account reviews are post-sale work, and this posting is pre-sales.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: a prep site's Appspace Customer Success Engineer guide centers on SQL for customer issues ([17], prep-site claim); the posting does not name SQL.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting names no coding test, and coding questions appear only in Appspace developer reports; no reports either way for this role.
 
 Missing from the site:
-- Workplace experience software: intranet and employee communications, desk and room booking, and visitor management, and how they connect to Microsoft 365 (Teams, Outlook room calendars). `ind-saas` covers only the business side (seat pricing, with Appspace among the seat-priced employers); no page mentions intranets, desk booking, visitor management or room calendars, and SharePoint appears only in a Power Platform topic, AI design exercises and IT postings, never as an intranet. Narrowed on 2026-12-23 (review): signing in with Microsoft Entra ID over SAML or OpenID Connect is covered by [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin), so it is no longer listed here.
-- Digital signage: screen players and kiosks, enrolling a device, scheduling content, and checking that a screen is online. Signage is one of the four products and the posting names devices; the site mentions signage only in two project schedule examples.
+- Workplace experience software: intranet and employee communications, desk and room booking, and visitor management, and how they connect to Microsoft 365 (Teams, Outlook room calendars). The site covers only the seat pricing of such products.
+- Digital signage: screen players and kiosks, enrolling a device, scheduling content, and checking that a screen is online. Signage is one of the four products, and the posting names devices.
 
 ## Gaps and how to answer them (Less important)
 

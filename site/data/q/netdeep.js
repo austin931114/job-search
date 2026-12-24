@@ -91,7 +91,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "One network works, so the tunnel, the key and the encryption are good. What differs is the new range. It must be in the static routes or announced with BGP, in the VPC route table, and in the traffic selectors (the list of ranges that may use the tunnel). AWS allows only one pair of selectors for each tunnel, so do not add the new range as a second pair. Use one range that covers both networks, such as `10.20.0.0/20`. Then check that security groups and network ACLs allow it.",
+    "e": "One network works, so the tunnel, the key and the encryption are good. What differs is the new range: it must be in the static routes or announced with BGP, in the VPC route table, and in the traffic selectors (the ranges that may use the tunnel). AWS allows only one pair of selectors for each tunnel, so use one range that covers both networks, such as `10.20.0.0/20`. Then check security groups and network ACLs.",
     "w": [
       "",
       "The first network works through the same tunnel, so the key is fine.",
@@ -465,7 +465,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Each path has a largest packet size, the MTU. A VPN lowers it, because it adds its own headers. When a packet is too big and may not be split, a router should send back the ICMP message \"fragmentation needed\". If this message is blocked on its way back, the sender never finds out and sends the same large packet again and again, even though `ping` gets through. Small traffic works and large traffic hangs: that pattern is the clue.",
+    "e": "Each path has a largest packet size, the MTU, and a VPN lowers it, because it adds its own headers. When a packet is too big and may not be split, a router should send back the ICMP message \"fragmentation needed\". If this message is blocked, the sender never finds out and sends the same large packet again and again. Small traffic works and large traffic hangs: that pattern is the clue.",
     "w": [
       "",
       "A full disk gives an error message. It does not make the copy hang.",
@@ -500,7 +500,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       0,
       1
     ],
-    "e": "The first change lets the sender learn the right size by itself (path MTU discovery). The second makes both ends agree on smaller TCP segments during the handshake, so the packets fit from the start. It helps only TCP. AWS Site-to-Site VPN does not support path MTU discovery, so MSS clamping is the usual fix there. To test, send pings of different sizes that may not be split, with `ping -M do -s <size>` on Linux.",
+    "e": "The first change lets the sender learn the right size by itself (path MTU discovery). The second makes both ends agree on smaller TCP segments during the handshake, so the packets fit from the start; it helps only TCP. AWS Site-to-Site VPN does not support path MTU discovery, so MSS clamping is the usual fix there. To test, send pings that may not be split, with `ping -M do -s <size>` on Linux.",
     "w": [
       "",
       "",
@@ -2882,7 +2882,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A listening socket keeps a queue of connections that finished the handshake but that the app has not accepted yet. Its length is the backlog that the app passes to `listen`, capped by `net.core.somaxconn`. When the queue is full, Linux by default does not refuse a new TCP client: it ignores the request, the client sends it again a second or more later, and that later try may get in. That is the wait the clients see. The lasting fix is an app that accepts faster, then a larger backlog.",
+    "e": "A listening socket keeps a queue of connections that finished the handshake but that the app has not accepted yet. Its length is the backlog that the app passes to `listen`, capped by `net.core.somaxconn`. When it is full, Linux by default ignores a new request, and the client sends it again a second or more later: that is the wait. The lasting fix is an app that accepts faster, then a larger backlog.",
     "w": [
       "",
       "A blocking rule would stop those clients every time, not only under load.",

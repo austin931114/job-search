@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed (a director round)
 **Evidence strength:** Weak: about six Glassdoor reports, all read as search summaries, none for a business analyst role; the steps come from project manager reports, one old data migration engineer report and reports whose role is not shown.
 **Process in one line:** [candidate reports only] a recruiter screen or a first round on your work history, the hiring manager (most likely the Senior Director, ePMO, inferred), then a director; no test reported for this role; about 2 to 4 weeks in 2021 reports.
-**Study first:** [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile), [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz), [Agents that act, and their limits](../../site/subject.html?id=agents)
+**Study first:** [Agile basics and writing a user story](../../site/subject.html?id=pm-agile), [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz), [Agents that act, and their limits](../../site/subject.html?id=agents)
 **Biggest risk:** the posting requires no-code workflow building and prefers advanced Asana, and neither is on your CV, so learn Asana's rules, AI Studio and AI Teammates and show how your coded agents map onto them.
 
 ## The 15-minute version (More important)
@@ -105,23 +105,24 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops) (the site files business analyst titles here; its pipeline, territory and lead routing subjects are sales work, which this posting does not name). Less important: the [Program or project manager](../../site/prepare.html?job=pm) sheet, for the project office side.
 
 In order of importance:
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements, acceptance criteria and a backlog; which project method you use is reported for ELLKAY project managers (Sep 2024, Jan 2026); its longer text uses this ELLKAY posting as its process-mapping example.
+- More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: requirements, acceptance criteria and a backlog; which project method you use is reported for ELLKAY project managers (Sep 2024, Jan 2026); its longer text uses this ELLKAY posting as its process-mapping example.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting requires knowing how generative AI supports business operations, and asks for a prioritized backlog of automation ideas, baselines, adoption and value, and review of exceptions; this ranks use cases by value and risk, measures a rollout and names the reviews a risky use needs.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: AI Teammates, and keeping risky actions behind a person.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its longer text covers no-code automation (Zapier, Make and n8n: triggers, actions, failed steps, and no-code versus code), the required skill you lack.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Asana AI Studio and Power BI; its longer text covers Power Automate flows (triggers, actions, connectors).
 - More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: advanced Asana is preferred: automations (trigger, conditions, actions), custom fields, portfolios, AI Studio and AI Teammates, and a project intake flow built from them.
-- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: monitoring the accuracy of AI workflows.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` and [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`: monitoring the accuracy of AI workflows.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards and scorecards for operational and executive leaders.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: baselines and success criteria that two people compute the same way.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality standards, validation rules and exception reports.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: executive reporting and stakeholder engagement, both named in the posting.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk identification is one of the four automation targets.
+- More important: [Prioritization and intake: RICE, one front door and a capacity budget](../../site/subject.html?id=pm-intake) `pm-intake`: automating project intake and keeping a prioritized backlog are named duties: scoring requests, one front door, and saying "not now" with a reason.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: baselines and success criteria, which the posting names, for piloting an AI workflow.
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: analyzing delivery metrics, which the posting names, and explaining a change.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: prompting and human review are preferred skills.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: strong problem-solving is required; for an open case such as "automate our project intake".
-- More important: [Program sense: plan from a vague brief](../../site/subject.html?id=program-sense) `program-sense`: the posting prefers leading cross-functional initiatives and translating strategy into measurable goals; this turns a one-line brief into goals, workstreams, phases, metrics and risks. Its hardware part does not apply.
+- More important: [Plan a program from a vague idea](../../site/subject.html?id=program-sense) `program-sense`: the posting prefers leading cross-functional initiatives and translating strategy into measurable goals; this turns a one-line brief into goals, workstreams, phases, metrics and risks. Its hardware part does not apply.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7 and FHIR. ELLKAY is a healthcare data company, and the posting names healthcare technology experience as a plus.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the industry around ELLKAY, for the same plus in the posting: it has an ELLKAY row (links between EHRs, labs, hospitals and health plans, and moving old systems' data), explains TEFCA and the QHINs, CommonWell among them, and names the CMS FHIR API rules of January 1, 2027 as ELLKAY's main 2027 deadline.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred, and not in your CV.
@@ -134,7 +135,7 @@ In order of importance:
 - Less important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: context for the archive and decommission side of ELLKAY's portfolio: how an old system's data is moved, checked and kept read-only until the system is turned off; no round is known to test it.
 
 Missing from the site:
-- Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: Moving data off a legacy system (`legacy-move`) now covers the migration side (the inventory, the field map, patient matching, reconciliation, and keeping the old system read-only until it is turned off), but not an archive that keeps old records viewable after the system is gone; `ind-health` explains TEFCA and QHINs and names CommonWell, and Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR.
+- Legacy archiving, as context for ELLKAY's project portfolio (the LKOasis side of the business): an archive that keeps old records viewable after a clinical system is turned off. The site covers the migration side.
 
 ## Gaps and how to answer them (Less important)
 

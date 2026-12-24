@@ -115,7 +115,7 @@ END CATCH;
 
 Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-analyst) (its "SQL, Excel or data test" round fits), plus the database interview guide at `site/interview.html?guide=db` ([18]).
 
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: hand-written SQL from a schema, with joins, functions and keys.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: hand-written SQL from a schema, with joins, functions and keys.
 - More important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks`: transactions, rollback and blocking during big changes; the database guide covers SQL Server isolation levels.
 - More important: [Data fixes and database releases: SQL Server, Liquibase, Power BI](../../site/subject.html?id=db-release) `db-release`: SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches.
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: large changes and batches.
@@ -123,7 +123,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: imports for implementations, half-finished loads, reruns that are safe to repeat.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: tracing screens to tables in a large schema.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: scripts from teammates, Git or AI tools.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the consultant role, notes, due dates and updates.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the consultant role, notes, due dates and updates.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: patient data in tickets and logs.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the EHR, clinical and billing data rules behind what the posting prefers; skilled nursing is in Health plans, networks and the numbers behind them.
 - More important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: skilled nursing and senior living data, which the posting prefers: residents, census, MDS 3.0 and PDPM.

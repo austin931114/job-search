@@ -47,7 +47,14 @@
       ],
       q: "The invitation to a live coding round says nothing about AI. Last week's take-home from the same employer allowed it. What do you do?",
       a: "I treat the live round as AI-free until someone tells me otherwise, because in 2026 the rules are set round by round, and a round that nobody called an AI round isn't one. Then I ask the recruiter in writing, a day or two before: for the live round on this date, may I use AI tools, and if so only the platform's assistant or my own, and are documentation and web search allowed? If the answer is no, I close every AI app before the call, so nothing pops up on a shared screen. If it's yes, I use only what they named, and I say out loud what I ask it and why I accept or reject its answer. Either way I keep their reply, so that if a flag comes up later I can show that I followed the rule I was given. The penalty employers publish for misuse is disqualification, and Elastic adds dismissal if it comes to light after hire.",
+      short: "I treat the live round as AI-free until someone tells me otherwise, because in 2026 the rules are set round by round. I ask the recruiter in writing, a day or two before, whether AI tools, documentation and web search are allowed. If the answer is no, I close every AI app before the call; if it's yes, I use only what they named. Either way I keep their reply.",
+      points: ["**Assume none.** A round that nobody called an AI round isn't one.", "**Ask in writing.** A day or two before: AI tools, documentation and web search.", "**If no.** Close every AI app before the call, so nothing pops up on a shared screen.", "**If yes.** Use only what they named, and say out loud what you ask it and why.", "**Keep the reply.** It shows that you followed the rule you were given."],
       basis: "know",
+      next: [
+        { q: "The platform shows an AI button?", a: "That isn't permission: read the rules screen, and ask the recruiter in writing. When nobody said yes, use no AI." },
+        { q: "You only need it for syntax?", a: "Still no, unless the round allows it: CodeSignal's general test, for one, bans AI even for syntax. Ask whether documentation and web search are allowed, and use those instead." },
+        { q: "What does a mistake cost?", a: "Where employers print a penalty it's disqualification, as at Twilio, Bold Orange and Micron [[twilio_ai boldorange micron_job]]. Elastic adds dismissal if misuse comes to light after hire [[elastic_ai]], while Snowflake, Appian and Navy Federal state no penalty [[snow_ai appian_job navy_int]]." }
+      ],
       s: "karat_trends twilio_ai"
     },
     {
@@ -90,7 +97,14 @@
       ],
       q: "After a take-home, the recruiter writes that the platform flagged your submission for similarity. You wrote it yourself. How do you reply?",
       a: "I reply the same day, calmly and with facts. I say that I wrote the solution myself, following the test's rules, and that I'd be glad to show it: I can walk through the code live, explain each choice, and change it on the spot, for example by adding a case or swapping a data structure. I offer my working files, such as drafts or a commit history, if I kept them. If there's an obvious reason for a match, such as a standard approach to a common problem, I mention it in one sentence, without arguing about the detector. Then I ask what the next step is and when. Most vendors say a person at the employer decides what a flag means, so a short, open reply with an offer to explain usually does more than a long defense.",
+      short: "I reply the same day, calmly: I wrote the solution myself, following the test's rules, and I'd be glad to walk through it live and change it on the spot. I offer my drafts or commit history, if I kept them. If there's an obvious reason for a match, such as a standard approach, I mention it in one sentence. Then I ask what the next step is and when.",
+      points: ["**Same day, calm.** Say that you wrote it yourself, following the test's rules.", "**Offer a walkthrough.** Explain each choice live, and change the code on the spot.", "**Show your files.** Offer drafts or a commit history, if you kept them.", "**One-line reason.** If a standard approach explains the match, say so without arguing about the detector.", "**Next step.** Ask what it is and when: most vendors say a person at the employer decides what a flag means."],
       basis: "know",
+      next: [
+        { q: "Who sees a flag?", a: "Only the employer that ran the test, and vendors say a person reviews it. So a flag isn't a verdict: offer a live walkthrough of your code." },
+        { q: "You wrote a helper in your own editor first?", a: "Type it in again, because pastes are tracked, by default on HackerRank since October 2025 [[hr_oct25]]. Pasting your own code from a file is an innocent habit that can look like outside help." },
+        { q: "You're simply a fast coder?", a: "Work in the open: type, run, fix and run again. An unsigned HackerRank marketing article warns that its detector may flag a legitimate fast coder [[hr_detect]], so avoid long typing bursts after a silent pause." }
+      ],
       s: "cod_integrity hr_detect"
     },
     {
@@ -129,7 +143,14 @@
       ],
       q: "In a take-home walkthrough the interviewer asks, \"Which parts did the AI write?\" Answer in under a minute.",
       a: "The AI drafted [two parts, for example the CSV parsing and the first set of unit tests]. I wrote [the data model, the main logic and the checks], and I chose [the approach to the join] over [the option the AI suggested], because [one reason]. Where its code was wrong, I fixed it: [one example, in a sentence]. I checked everything by [running the tests, comparing row counts and checking two results by hand]. The conclusions in the README are mine. I'm happy to walk through any of those lines now, or to change one live.",
+      short: "The AI drafted [two parts, for example the CSV parsing and the first set of unit tests]. I wrote [the data model, the main logic and the checks], and I chose [the approach to the join] because [one reason]. Where its code was wrong, I fixed it: [one example, in a sentence]. I checked everything by [running the tests and comparing row counts], and I can walk through any line or change it live.",
+      points: ["**What AI drafted.** Name the parts, such as the CSV parsing and the first unit tests.", "**What you did.** The parts you wrote, and one choice you made over the AI's option, with the reason.", "**What was wrong.** One example of its code that you fixed.", "**How you checked.** The tests, the row counts, and two results by hand.", "**Offer to show.** Walk through any line now, or change one live."],
       basis: "frame",
+      next: [
+        { q: "You only polished the wording with AI?", a: "Say it in one line, where the form allows polishing: I wrote this answer myself and used an AI assistant to tighten the wording; every example is my own." },
+        { q: "There's a part you can't explain?", a: "Learn it or replace it before the walkthrough, because you must be ready to explain any line. Claiming parts that you can't explain is one of the ways to lose points." },
+        { q: "You forgot to mention AI when you handed it in?", a: "Tell them now, before they ask: the tool, what it did, and how you checked it. Disclosing allowed use costs nothing, and hiding it carries the full risk." }
+      ],
       s: "twilio_ai gitlab"
     },
 
@@ -269,6 +290,8 @@
       ],
       q: "A friend says you can skip HireVue practice because Amazon doesn't use HireVue. Is that right for you?",
       a: "Only partly. Amazon's own assessment FAQ limits HireVue to some roles in Europe, the Middle East and Africa, so for my Amazon applications in the US I can skip HireVue practice. But that's evidence about Amazon, not about HireVue in general. Hilton puts HireVue first in about six candidate reports, and UnitedHealth Group describes recorded video questions on its own hiring pages, so for those applications a recorded interview is among the likeliest screens. What I can skip everywhere is trying to impress HireVue's AI with my face, tone or background, because HireVue says its AI scores the transcript only. So I keep practicing short spoken STAR answers with clean audio, and I skip the tricks.",
+      short: "Only partly. Amazon limits HireVue to some roles in Europe, the Middle East and Africa, so for my US applications there I can skip it. But Hilton candidates report HireVue, and UnitedHealth Group describes recorded video questions on its own pages, so I keep practicing short spoken answers. What I can skip everywhere is trying to impress HireVue's AI with my face or tone, because it scores only the transcript.",
+      points: ["**Only partly.** That's evidence about Amazon, not about HireVue in general.", "**Amazon's limit.** HireVue only for some roles in Europe, the Middle East and Africa.", "**Others use it.** Hilton candidates report it, and UnitedHealth Group describes recorded video on its own pages.", "**Keep practicing.** Short spoken STAR answers, with clean audio.", "**Skip the tricks.** HireVue says its AI scores the transcript, not your face, tone or background."],
       basis: "know",
       s: "amazon_faq hilton_gd uhg_video hv_explain"
     }

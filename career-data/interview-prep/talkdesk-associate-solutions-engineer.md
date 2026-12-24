@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Talkdesk's own hiring page and several solutions engineering reports from 2023 to 2026 agree on the steps and on a demo built on a Talkdesk instance, but every report comes through Glassdoor search summaries, none is for this associate title, and no follow-up depth is recorded.
 **Process in one line:** recruiter, hiring manager and/or team (sometimes a director or VP), then the "Challenge/Panel": a demo you build on a Talkdesk instance for a made-up client and present to a panel, sometimes followed by a sales director; then a verbal and a written offer; 4 weeks to more than 2 months; no coding or online test reported.
-**Study first:** [The mock demo](../../site/subject.html?id=demo), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions)
+**Study first:** [The mock demo](../../site/subject.html?id=demo), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions)
 **Biggest risk:** the panel demo is the main test, and you have not given a sales demo or worked on a contact center platform before.
 
 ## The 15-minute version (More important)
@@ -99,7 +99,8 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the Challenge/Panel.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the demo must start from the client's pain; the site's clinic call center role-play fits.
-- More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the loop, including its junior SE part.
+- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the words every demo uses (IVR, routing, handle time, first contact resolution), Talkdesk's products in a few lines, and how its main competitors describe themselves.
+- More important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the loop, including its junior SE part.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the Salesforce-integration objection and the competitors the posting names.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks for it.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: CXA is agents, and the CXA question is asked.
@@ -114,12 +115,8 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 - Not on the list: networking, Linux, cloud and data center topics. They are outside the posting; there are no reports either way.
 
 Missing from the site:
-- Contact center basics: phone menus (IVR), queues and routing, workforce engagement, quality management, average handle time and first contact resolution. Every demo uses these words. Only CSAT is defined (`onboarding`, `roleplay`).
-- Talkdesk's product map: CXA, Autopilot, Copilot, Agent Builder, Automation Flows, Navigator, Voyager, Data Cloud, AI Gateway and Insights.
-- How Genesys, NICE, Five9 and Amazon Connect compete: the posting names them and the panel raises competitors.
-- OTE for an associate SE: the site defines OTE and the usual base and variable splits, but not how an associate's variable pay and team quota are set.
-
-Where the site differs: the site's "Challenge/Panel" practice item knows only the name; 2025 and 2026 reports say it is a demo on a Talkdesk instance for a made-up client ([13] [24]).
+- Talkdesk's Agent Builder and AI Gateway in depth. The site covers the rest of the product map in a few lines, and how the main competitors describe themselves.
+- Pay for an associate solutions engineer: how the variable part and the team quota are set. The site defines OTE and the usual splits.
 
 ## Gaps and how to answer them (Less important)
 

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Ping publishes no interview steps, the 4 CSM reports date from 2017 to 2024, and every 2025 or 2026 report is for a nearby role.
 **Process in one line:** recruiter call, possibly a reasoning test, the VP or a manager of Customer Success, a senior or principal CSM, then sometimes cross-functional colleagues or a product talk; about 4 rounds over 3 to 4 weeks.
-**Study first:** [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Lead an incident](../../site/subject.html?id=incident)
+**Study first:** [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Lead an incident](../../site/subject.html?id=incident)
 **Biggest risk:** the posting requires 4 years of customer success (you have client-facing years but no CSM title) and SFDC, Gainsight or an equivalent CRM (none on your CV), and 2 of 4 CSM reports had a reasoning test.
 
 ## The 15-minute version (More important)
@@ -94,9 +94,9 @@ Spare: "How has the CS team changed in 2026, and how long has this book had one 
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SAML and OIDC in a 2026 TAM loop, CIAM in a 2023 CSM loop.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: SAML and OIDC in a 2026 TAM loop, CIAM in a 2023 CSM loop.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: success plans, health scores, EBRs, churn. The site's CSM card calls the job advisory ("guides and enables but does not change the customer's systems"); Ping wants a hands-on technical resource who leads incident communication, so prepare that version. Its renewal line (supporting a renewals manager) does match Ping.
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a week across many accounts, a renewal at risk, a mock business review.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: a week across many accounts, a renewal at risk, a mock business review.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the posting's first duty.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a reasoning test in 2 of 4 CSM reports.
 - More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: pace and practice items in case the test is the CCAT, as sellers claim (added to the site 2026-12-23).

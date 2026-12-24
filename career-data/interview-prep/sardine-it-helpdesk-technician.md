@@ -99,7 +99,7 @@ Study sheet for the job family: [IT technician or IT analyst, as at a county](..
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Jamf, Okta, Google Workspace); [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (ticket order and the identity check before a reset; Windows, but the logic carries over).
 - More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: onboarding and offboarding, a leaver checklist in order, and the record an auditor checks; [Patch management: rings, pilots and compliance](../../site/subject.html?id=patch) `patch`: failed Mac updates in Jamf and getting Macs back into compliance.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`; [Networking in short](../../site/subject.html?id=net-short) `net-short`; [DNS](../../site/subject.html?id=dns) `dns`; [Network commands](../../site/subject.html?id=net-tools) `net-tools`.
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (SSO and SCIM behind app access and offboarding); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`; [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` (SSO and SCIM behind app access and offboarding); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`; [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`; [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`; [Explain it in plain words](../../site/subject.html?id=explain) `explain`; [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`; [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the US tier starts at $82,400, near your floor); [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`; [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`; [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`; [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Identity fraud and verification checks](../../site/subject.html?id=id-fraud) `id-fraud`: device and behavior signals, which are Sardine's product; no round is known to test them.
@@ -107,9 +107,9 @@ Study sheet for the job family: [IT technician or IT analyst, as at a county](..
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sardine dropped LeetCode-style puzzles even for engineers in June 2025 ([7]); the posting names no coding ([1]); the only puzzle reports are 2022 and 2023 engineering jobs ([16], [17]).
 
 Missing from the site:
-- Mac fleet work in Jamf beyond updates: enrollment, smart groups, configuration profiles, Self Service and FileVault keys. `patch` covers enforced updates and the bootstrap token.
-- Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes and group rules. `access-life` covers what Okta does when an account is deactivated, suspended or deleted.
-- Mac network tools (Wireless Diagnostics, `networkQuality`, `scutil --dns`); `net-tools` covers curl, dig and traceroute.
+- Mac fleet work in Jamf beyond updates: enrollment, smart groups, configuration profiles, Self Service and FileVault keys. The site covers enforced updates and the bootstrap token.
+- Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes and group rules. The site covers what Okta does when an account is deactivated, suspended or deleted.
+- Mac network tools (Wireless Diagnostics, networkQuality, scutil --dns). The site covers curl, dig and traceroute.
 
 ## Gaps and how to answer them (Less important)
 

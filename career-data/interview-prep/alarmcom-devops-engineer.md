@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: after two searches, no DevOps, build, SRE or platform report with questions exists at Alarm.com; one Build and Release Engineer report (September 2024) shows no content, and the rest are software, device, embedded and quality engineer reports from 2019 to 2026, all read as search summaries.
 **Process in one line:** no DevOps report; Alarm.com engineering reports [candidate reports only] show possibly a HackerRank test, a recruiter or HR screen, a phone or video interview with an engineer or the hiring manager, 2 or 3 technical interviews ending in an onsite day in Tysons, and sometimes a final behavioral round with directors; about 2 to 5 weeks.
-**Study first:** [Pipelines: build, test, release](../../site/subject.html?id=pipeline), [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad), [Kubernetes: how it works](../../site/subject.html?id=k8s)
+**Study first:** [Pipelines: build, test, release](../../site/subject.html?id=pipeline), [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Kubernetes: how it works](../../site/subject.html?id=k8s)
 **Biggest risk:** the build and release tools the posting names and the CV lacks (Jenkins, Bamboo, ArgoCD, RKE2, Grafana, PowerShell, Windows Server), in a loop where coding can come early; map each one to a tool you have run, and practice a short log-parsing script out loud.
 
 Same employer, other card: [Alarm.com, Program Manager, Corporate IT](alarmcom-program-manager-corporate-it.md), applied the same day.
@@ -133,15 +133,16 @@ Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/pr
 In order of importance:
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: the core of build and release work; it includes the Jenkins, GitHub Actions and GitOps (Argo CD) topics.
 - More important: [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci) `ci`: the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and .NET builds on a Windows build machine.
-- More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: debugging a failed rollout.
+- More important: [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad) `k8s-bad`: debugging a failed rollout.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: RKE2 and AKS clusters; it includes Helm and node drains.
 - More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: the posting names RKE2 next to AKS; it says who runs the control plane, etcd backups, certificates and upgrades on each.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: state, plan and apply in CI, drift.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: deployments and the way back.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Grafana dashboards and alerts.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash or PowerShell scripting, and the likely test.
+- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` and [Coding for SRE rounds: files that grow, and small puzzles](../../site/subject.html?id=code-sre) `code-sre`: Bash or PowerShell scripting, and the likely test.
+- More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell scripting and Windows Server are named: a script that is safe to run twice, running it on many servers, and service accounts.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: troubleshooting escalations with limited direction.
-- More important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`: Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions.
+- More important: [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting asks for a programming language, HackerRank tests appear in Alarm.com engineering loops, and one 2024 technical interview held a coding problem from each of two interviewers ([18]).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: HackerRank is the test platform named in Alarm.com engineering reports from 2019 to 2025 ([10], [13]).
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask which test this team sends and its rules; one reported test ran 90 minutes ([10]).
@@ -158,13 +159,13 @@ In order of importance:
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitOps starts with Git; the GitOps topics themselves are in `pipeline`.
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defending tool choices.
 - Less important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks for Linux administration and troubleshooting, which `linux-short` covers first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way.
-- Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: the posting asks you to design pipelines, not systems; a 2024 onsite covered higher-level topics ([12]), but no report names an infrastructure design prompt.
+- Less important: [Infrastructure design with numbers](../../site/subject.html?id=design-infra) `design-infra`: the posting asks you to design pipelines, not systems; a 2024 onsite covered higher-level topics ([12]), but no report names an infrastructure design prompt.
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how these loops run elsewhere.
 - Less important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: the posting names Terraform for infrastructure as code and Azure or AWS as clouds, not CloudFormation; no reports either way.
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: for "why us": its practice question written for a DevOps engineer works out that 68% of Alarm.com's Q3 2026 revenue was SaaS and license revenue, so an outage or a bad release reaches many dealers' customers at once. The posting names no security industry topic; no reports either way.
 
 Missing from the site:
-- Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops ([22]) [candidate reports only]; the Tooling Team works with Quality Engineering ([1]). `pipeline` covers the test stages of a pipeline, and no page covers test design for a product.
+- Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops ([22]) [candidate reports only]. The Tooling Team works with Quality Engineering ([1]), and the site covers only the test stages of a pipeline.
 
 ## Gaps and how to answer them (Less important)
 

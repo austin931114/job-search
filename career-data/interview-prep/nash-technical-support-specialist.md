@@ -102,7 +102,8 @@ In order of importance:
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: webhook and API issues are the first duty.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: compare a working call with a failing one.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: 401, 403, 404, 409, 429 and 5xx all have set meanings in Nash's API.
-- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: the detective work the posting asks for.
+- More important: [Last-mile delivery platforms](../../site/subject.html?id=last-mile) `last-mile`: the product's own steps: quotes, dispatch, courier events, webhooks and proof of delivery, and which step a ticket belongs to.
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: the detective work the posting asks for.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: P1 coordination is a named duty.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: calm writing and clean escalations.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Datadog dashboards and alerts are named.
@@ -110,14 +111,13 @@ In order of importance:
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: frustrated customers are named.
 - More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Datadog is named, and Datadog and ticketing tools are not in your record; it covers how to answer, and Zendesk-style ticketing tools.
-- Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem` (nice to have), [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`, [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`; no reports either way.
+- Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem` (nice to have), [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`, [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Nash is in its row for sales, commerce and workplace software, as delivery logistics (the vertical software row until the 2026-12-23 review); for "why Nash".
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no job titled technical support; say why support, and why now.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site:
-- Last-mile delivery basics: quotes from many providers, dispatch and autodispatch, courier status events, proof of delivery. The site's logistics material is about data center supply.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

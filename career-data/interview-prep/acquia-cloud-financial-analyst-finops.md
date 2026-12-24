@@ -142,9 +142,9 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; Acquia names a coding assessment as one example of its role step ([17]), but only engineering reports describe one, and the posting names no coding test.
 
 Missing from the site:
-- Gross margin by customer and by subscription: Cloud cost: allocation, commitments and egress now works out the cloud cost to serve per customer in one example, as a share of the plan's price, and ind-saas and bizcase explain and work out a gross margin, but nothing computes gross margin by customer or by subscription.
-- Month-end accruals for GCP and Snowflake usage, and GAAP itself: Cloud cost: allocation, commitments and egress now works the accrual and true-up for an AWS bill from its daily cost data, but no subject says where the same data comes from for GCP or Snowflake, and the site never explains GAAP.
-- A 3-year cloud cost plan: Cloud cost: allocation, commitments and egress now builds a driver-based forecast for the next year from unit cost, growth and the roadmap, but nothing builds a plan for several years.
+- Gross margin by customer and by subscription. The site works out the cloud cost to serve each customer, and a gross margin for a whole company, but not the two together.
+- Month-end accruals for GCP and Snowflake usage, and GAAP itself. The site works an accrual and its true-up for an AWS bill only.
+- A 3-year cloud cost plan. The site builds a forecast for the next year from unit cost, growth and the roadmap.
 
 ## Gaps and how to answer them (Less important)
 

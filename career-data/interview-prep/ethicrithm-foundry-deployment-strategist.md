@@ -116,7 +116,8 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for their range first.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: Palantir Foundry and AIP basics (how data, logic and apps fit together in Foundry). The site names them only in passing, in [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde); its other "Foundry" pages are about Microsoft Foundry, a different product. Now on the site: the learning round (learn an unfamiliar query language during the interview) in [Explain it in plain words](../../site/subject.html?id=explain), with the exercise "A query language you have never seen".
+Missing from the site:
+- Palantir Foundry and AIP basics: how data, logic and apps fit together in Foundry. The site names them only in passing; its other "Foundry" pages are about Microsoft Foundry, a different product.
 
 ## Gaps and how to answer them (Less important)
 

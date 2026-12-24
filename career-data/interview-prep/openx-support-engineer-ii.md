@@ -97,6 +97,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 In order of importance:
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the auction, OpenRTB fields, Prebid, the discrepancy case. The site now tags its ads.txt, sellers.json and VAST part Less important (as of 2026-12-23); read it anyway, because this posting names VAST and CTV and OpenX's docs list ads.txt ([1], [14]).
+- More important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: the posting names VAST and CTV integrations: the response and its events, ad pods, server-side insertion, and testing on TV devices.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [SQL](../../site/subject.html?id=sql) `sql`: discrepancies and custom reports.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: reproducing issues, response codes, timeouts.
 - More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: Charles and editing JavaScript and the DOM are named in the posting; SSL proxying, DOM change breakpoints and the Console's frame context.
@@ -105,17 +106,15 @@ In order of importance:
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: engineering titles for a seat that asks for 3 to 5 years of support work ([1]).
 - More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the guide's OpenX line, the 2026 Google remedies, the CEO change and OpenX's lawsuit (stay neutral), plus fee, ad quality and CTV numbers, for "What do you know about our industry?" (added to the site 2026-12-23).
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (JavaScript's event loop and promises).
-- Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce, Jira, Charles).
+- Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce, Jira, Charles).
 - Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: TCP/IP is a nice-to-have, and networking came up in 11 of 15 support accounts elsewhere ([26]). Also `incident`, `angry`, `dash`, `recruiter`, `why`, `stories`, `questions`, `offer` and `hire-pay` (the pay question).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting asks for scripts, not algorithms.
 - Can skip: none with evidence; no source shows an OpenX round that leaves a topic out. Subjects the posting does not name are left off.
 
 Missing from the site:
-- Why a deal does not deliver: `adtech` names `pmp.deals` and floors only. A deal has an ID, a floor in CPM and a list of allowed buyer seats; `bcat` and `badv` block categories and advertiser domains (as of 2026-12-23; [17]).
-- Ad quality and invalid traffic controls: required ([1]). The `ind-ad` guide now defines viewability and the quality share ("How adtech makes money: fees, quality and CTV"), names TAG's fraud certification ("Adtech rules: consent, state privacy laws and audits") and has a practice question on an ad that sends phones to a fake virus warning; how an exchange filters invalid traffic and screens creatives is still missing.
-- Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 added a file for server-side ad insertion, and SIMID replaces the deprecated VPAID (as of 2026-12-17; [19]); OpenRTB 2.6 added ad pods ([17]). "How adtech makes money: fees, quality and CTV" now gives CTV prices and the share of CTV spend that could not be measured, not these formats.
-- ads.txt, app-ads.txt and `schain` in depth: who may sell a publisher's inventory, and every seller on the path (as of 2026-09-14; [18]).
-- Looker Studio (two lines) and GCP Logs Explorer (named once, in the `ind-ad` guide).
+- Why a deal does not deliver. A deal has an ID, a floor in CPM and a list of allowed buyer seats; bcat and badv block categories and advertiser domains (as of 2026-12-23; [17]). The site names only a deal's place in the bid request and floors.
+- Ad quality and invalid traffic controls, which the posting requires ([1]): how an exchange filters invalid traffic and screens creatives.
+- Looker Studio (two lines on the site) and GCP Logs Explorer (named once).
 
 ## Gaps and how to answer them (Less important)
 

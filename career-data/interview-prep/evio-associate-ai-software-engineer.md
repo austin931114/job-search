@@ -111,18 +111,18 @@ In order of importance:
 - More important: [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: the practice endpoint as a build: FastAPI with an ORM, a 404 for an unknown id, and fakes for a provider or a model call in tests.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: joins and filters, parameterized and read-only, checked against expected results.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: Python REST APIs, and approved APIs connected to AI tools.
-- More important: [Lambda](../../site/subject.html?id=lambda) `lambda` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: the serverless stack the posting names.
+- More important: [Lambda](../../site/subject.html?id=lambda) `lambda`, [Ship a Lambda function: packages, versions and limits](../../site/subject.html?id=lambda-ship) `lambda-ship` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: the serverless stack the posting names.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: known-answer tests for AI workflows.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: PHI, minimum necessary, HL7 and FHIR.
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: the posting's drug reference and pricing tools: NDC and HCPCS codes, medical against pharmacy benefit, rebates, and the price in effect on a date.
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` and [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: role-based access, tested allowed and denied.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` and [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: role-based access, tested allowed and denied.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: HTTP, REST and JSON are named; 401 against 403.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: Codex output checked before review.
 - More important: [CloudWatch, X-Ray and CloudTrail](../../site/subject.html?id=watch) `watch`: logs and monitoring to find failures.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Git](../../site/subject.html?id=git) `git`: GitHub, automated checks and reviewed Terraform.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the posting asks you to explain technical choices.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: API Gateway and Redshift.
-- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` and [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: Redshift and S3 are named, but the work is read-only queries and files.
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` and [Hosting a web app on AWS](../../site/subject.html?id=hosting) `hosting`: Redshift and S3 are named; the work is read-only queries and files, so the basics are enough.
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript is a plus, not required.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an early-career title.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: how such loops run elsewhere; no Evio reports either way.
@@ -134,7 +134,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database in a test. Narrowed on 2026-12-23: Online tests (`tests`) now has a part on tests and edge cases as the follow-up (name the cases first, write one parametrized pytest test, pass fakes for the clock), Build a small program in stages (`code-build`) tests a provider and a model call through fakes, and pytest basics appear inside the AI engineer guide, but no subject covers tests for an API or a fake database.
+- Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database in a test. The site covers naming the cases first, a parametrized pytest test, and fakes for a provider or a model call.
 
 ## Gaps and how to answer them (Less important)
 

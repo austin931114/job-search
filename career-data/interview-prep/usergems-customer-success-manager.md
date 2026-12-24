@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: three CSM reports from 2024 to 2026 agree on the shape (screens, a work sample, a final with CS leaders), but together they report two questions and no follow-ups.
 **Process in one line:** recruiter or agency screen (possibly a recorded video), hiring manager, one or two team conversations, a presentation or mock account review, then the head of Customer Success with a team lead; about 4 to 5 rounds over 4 to 8 weeks.
-**Study first:** [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics), [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build)
+**Study first:** [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics), [Building lead tools: enrich, score, send](../../site/subject.html?id=gtm-build)
 **Biggest risk:** a commercial CSM job (renewals, finding upsell and a net retention target from day 60, while an expansion account manager closes the upsells) that requires customer success years and Salesforce, which you do not have.
 
 ## The 15-minute version (More important)
@@ -87,11 +87,11 @@ UserGems' careers and role pages describe no interview process (as of 2026-12-23
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the closest practice for the mock account review: a renewal at risk, finding upsell, a mock business review.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: the closest practice for the mock account review: a renewal at risk, finding upsell, a mock business review.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: health scores, success plans, EBRs, churn. The site's CSM card puts renewal strategy "in support of the AE or Renewals Manager, not as a salesperson"; at UserGems the CSM owns renewals and a net retention target and finds upsell, which an expansion account manager closes, so practice the commercial version.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: NRR, GRR, churn and expansion, for the day-60 target.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the presentation and the mock account review.
-- More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build` and [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: the product is signals, scoring and pipeline, so its ROI is pipeline math.
+- More important: [Building lead tools: enrich, score, send](../../site/subject.html?id=gtm-build) `gtm-build` and [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: the product is signals, scoring and pipeline, so its ROI is pipeline math.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: renewal and upsell pushback.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce is required and Catalyst is used; the page covers HubSpot and Gainsight.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: a recorded video screen is on record for a 2025 sales candidate, and a recorded recruiter call for a 2024 CSM candidate.

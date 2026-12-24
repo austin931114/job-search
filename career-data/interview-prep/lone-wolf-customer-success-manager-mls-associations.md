@@ -5,7 +5,7 @@
 **Report:** [176](../reports/176-lone-wolf-2026-12-23.md)
 **Tracker:** #176, score 3.2/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 13 employer pages, 7 news and other (3 candidate reports in all, 1 of them from 2025 or 2026)
+**Sources:** 3 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 14 employer pages, 7 news and other (3 candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Lone Wolf publishes no interview steps; 3 Glassdoor reports read as search summaries (2017, 2024 and 2025), none for customer success. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** Lone Wolf publishes no steps; reports for other roles describe an HR screen, then the hiring manager (with a second manager in 2025), then a final round, and 3 to 4 rounds in a 2024 report [candidate reports only, 2025, 2024 and 2017]; a presentation or success plan is possible, since the posting names both [inferred from JD].
@@ -103,13 +103,13 @@ In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: success plans, QBRs, health scores and renewals.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: goals, governance and member needs.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: churn, retention and renewal numbers.
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what a customer success loop asks.
+- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: what a customer success loop asks.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: board and executive updates.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: constructive challenge and recovery plans.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: owning communication across Support, implementation, Product and Sales.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: usage data and health.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio, renewal risk with recovery plans, and presenting to boards.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio, renewal risk with recovery plans, and presenting to boards.
 - More important: [Employer market: Lone Wolf](../../site/subject.html?id=market-lone-wolf) `market-lone-wolf`: what an MLS and a REALTOR association do, dues and member benefits, who decides and approves, and home sale software (forms, e-signature, transaction management, comparative market analyses) in plain words.
 - More important: [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals) `renewals`: renewing customers run by boards, on their budget calendar, with formal reviews and requests for proposals; the posting names renewal risk, governance and budget cycles.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a possible final round; no reports either way.

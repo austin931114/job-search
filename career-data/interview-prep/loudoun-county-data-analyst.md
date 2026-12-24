@@ -9,7 +9,7 @@
 **Audiences covered:** HR qualifications screen, hiring-manager (phone screen for some jobs), panel-mixed (department, HR and stakeholders)
 **Evidence strength:** Medium: the county publishes its 11 hiring steps and its handbook rules; only 2 candidate reports (2024 and undated), none for this title or department.
 **Process in one line:** the posting is Continuous and still open (2026-12-23): HR reviews new applications weekly, everyone who meets the minimum qualifications goes on the eligible list for the hiring manager, who may take up to two weeks to pick whom to interview; some jobs add a phone screen; then one or more panels with the department, HR and other stakeholders, virtual or in person; then background checks on the final candidate, 3 professional references and a formal offer (from the county's process guide; no candidate report covers this title or department).
-**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Statistics and experiments](../../site/subject.html?id=stats), [Power BI](../../site/subject.html?id=powerbi)
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats), [Power BI](../../site/subject.html?id=powerbi)
 **Biggest risk:** the hiring manager chooses whom to call from everyone who meets the minimum, and program evaluation and Power BI, both named in the posting, are gaps in report 041.
 
 ## The 15-minute version (More important)
@@ -101,11 +101,12 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 
 In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: county panels are behavioral.
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the posting asks for statistics and outcome evaluation.
+- More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats` and [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: the posting asks for statistics and outcome evaluation.
+- More important: [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants) `ind-grants`: program evaluation, outcomes development and quality improvement are named duties: logic models, process or outcome measures, and PDSA cycles.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named twice in the posting.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting and the supplemental questions.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: cleaning and transforming data is named.
-- More important: [Public sector data](../../site/subject.html?id=gov) `gov`: privacy rules and denominators for client data.
+- More important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: privacy rules and denominators for client data.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: reports and dashboards are a main duty.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: present findings to staff and stakeholders.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: named in the posting.
@@ -116,11 +117,12 @@ In order of importance:
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: for a possible writing sample.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, the July fiscal year, and outcome measures.
+- Less important: [County human services: casework, records and sign-off](../../site/subject.html?id=ind-human) `ind-human`: background on the department behind the job: how the county delivers behavioral health services and what its community services board does.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: fingerprinting, credit, NCIC and DMV checks and three references come before the formal offer.
 - Less important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: its health record parts: what an export from an electronic health record holds, duplicate patients and placeholder values, told for a migration.
 - Can skip: none.
 
-Missing from the site: program evaluation methods (logic models, plan-do-study-act cycles), because the job does program evaluation and quality improvement. Now on the site: outcome measures in [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov); the updated federal Part 2 rule for substance use records, in one row of [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health); Loudoun-specific hiring material (the application screen and a likely exercise for this job) in [County and state applications and tests](../../site/subject.html?id=oa-gov).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

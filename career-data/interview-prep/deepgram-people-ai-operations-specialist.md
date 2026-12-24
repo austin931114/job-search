@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: every posting says to expect a walk-through of a workflow you built ([1] [2]).
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's AI-first block asks you to verify and stand behind what an agent produces, and to say where AI stopped and your judgment began ([1]).
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents that answer, gather, start processes and complete defined actions, with human-in-the-loop controls and escalation paths ([1]).
+- More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: MCP is named among the AI tooling the posting asks for.
 - More important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: the walk-through will ask why each choice, what broke and what you would change [inferred from JD].
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the walk-through may be live; Deepgram's one published process ends with a live demo of a past win, and an engineering loop had a 90-minute demo adding features ([2] [13]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the four principles are what you are judged on ([1]), and difficult stakeholders is a reported question ([11] [13]).
@@ -141,7 +142,7 @@ In order of importance:
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the role turns messy People processes into workflows and asks for comfort with ambiguity ([1]).
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explaining technical trade-offs to non-technical partners is required ([1]).
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: documenting what you build so others can maintain it is named; its help-article and runbook parts fit ([1]).
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: Okta and Google Workspace are in the stack the posting lists as a plus, and onboarding and access controls are named duties ([1]); its SCIM part covers creating and removing accounts for joiners and leavers. Moved down on 2026-12-23 (review), because the posting lists the identity stack only as a plus.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: Okta and Google Workspace are in the stack the posting lists as a plus, and onboarding and access controls are named duties ([1]); its SCIM part covers creating and removing accounts for joiners and leavers. Moved down on 2026-12-23 (review), because the posting lists the identity stack only as a plus.
 - More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: onboarding is a named duty ([1]): accounts from the HR record on day one, and the leaver's last day, with the laptop and data handover.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Ashby, BambooHR, Lattice, Pave, Carta and the identity stack are named and not in your CV ([22]); its Google Workspace part covers Apps Script, a plus in the posting.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: People is a new domain for you, and the role asks 1 to 3 years ([1] [22]).
@@ -153,17 +154,18 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named in the posting; one engineering task had six conflicting test cases ([13]); no reports either way for this role.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: sales loops met the COO and customer success loops senior leadership ([13]); no reports either way for this role.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: questions on the People tools will pass what you know; no reports either way.
-- Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: not named, but it backs the prompt caching number in your walk-through; no reports either way.
+- Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: not named, but it backs the prompt caching number in your walk-through; no reports either way.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: people analytics that an AI tool reads; not named; no reports either way.
-- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: written for public data, but its personal data rules and its hiding of small counts apply to people dashboards, which must protect employee data ([1]); no reports either way.
+- Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: written for public data, but its personal data rules and its hiding of small counts apply to people dashboards, which must protect employee data ([1]); no reports either way.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Deepgram sells API services and the posting's example metric is ARR per employee ([1]); no reports either way.
-- Less important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`: written for sales operations; its part on a small live change during a walkthrough fits [inferred]; no reports either way.
+- Less important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: what Deepgram's customers build: turning speech into text, and deciding when a caller has finished; for "why Deepgram".
+- Less important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`: written for sales operations; its part on a small live change during a walkthrough fits [inferred]; no reports either way.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: five 2026 reports describe slow or no follow-up ([12] [26]).
 
-Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, the subject id list and the texts in site/data):
-- Interview notes (Metaview): what the tool holds and how it fits beside the applicant tracking system; no match for Metaview. Narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now covers the other people systems (Ashby, BambooHR as the HRIS, Lattice, Pave and Carta): what each holds and how a hire's record moves between them through APIs and webhooks.
-- First-week tasks and a new hire's policy questions as steps of the onboarding workflow. Narrowed on 2026-12-23: `ipaas` now treats onboarding and offboarding as one workflow (one trigger per event, one ID through every system, the BambooHR termination as the leaver's trigger), and Access lifecycle: joiners, movers and leavers (`access-life`) covers accounts from the HR record, the laptop and the reverse on the last day.
-- A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events): no match for Slack app, Slack bot or slash command anywhere in site/data.
+Missing from the site:
+- Interview notes (Metaview): what the tool holds, and how it fits beside the applicant tracking system.
+- First-week tasks and a new hire's policy questions as steps of the onboarding workflow. The site covers the records, the accounts, the laptop and the last day.
+- A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events).
 
 ## Gaps and how to answer them (Less important)
 

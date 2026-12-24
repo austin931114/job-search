@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the OVHcloud group publishes five generic hiring steps; no report exists for OVHcloud US or for this title; the round content comes from 12 sources on similar enablement jobs at other employers. OVHcloud's careers site also has a short interview advice article. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** the group's five steps: a chat with Talent Acquisition, the team manager, a practical assessment if relevant, a meeting with a peer or manager, then a debrief, with an answer within 4 weeks of applying (about 2027-01-15 for you; group FAQ, not confirmed for OVHcloud US); the practical step is likely a short teaching session or a demo [inferred from similar jobs].
-**Study first:** [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar), [Explain it in plain words](../../site/subject.html?id=explain), [The mock demo](../../site/subject.html?id=demo)
+**Study first:** [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar), [Explain it in plain words](../../site/subject.html?id=explain), [The mock demo](../../site/subject.html?id=demo)
 **Biggest risk:** you have not run a formal training or enablement program, which is the core of this job (report 028).
 
 ## The 15-minute version (More important)
@@ -93,7 +93,7 @@ Typical: 5 steps; an answer within 4 weeks of applying (as of 2026-12-23; [2]). 
 Study sheet for the job family: [Forward deployed engineer](../../site/prepare.html?job=fde) (its round "Teaching session or low-code build, for enablement titles")
 
 In order of importance:
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with the topic "Product enablement engineer".
+- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with the topic "Product enablement engineer".
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training sales teams is the core of the job.
 - More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the posting names training sessions, battle cards, short videos, quizzes and tracking completion and win rates.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: pre-sales demos, named in the posting.
@@ -111,7 +111,8 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the group promises an answer within 4 weeks, about 2027-01-15 for you; if nothing comes by then, send one short follow-up.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: OVHcloud's own products (bare metal, hosted private cloud on VMware, public cloud). Now on the site, in part: how to answer "how would you know that the training worked?" and how to write quiz questions for salespeople, in the topic "Product enablement engineer" of [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar).
+Missing from the site:
+- OVHcloud's own products: bare metal, hosted private cloud on VMware, and public cloud.
 
 ## Gaps and how to answer them (Less important)
 

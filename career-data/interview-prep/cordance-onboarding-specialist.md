@@ -131,9 +131,9 @@ In order of importance:
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: integration concepts and APIs are required.
 - More important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: NetSuite is named; read only the Ramp and NetSuite part and the Schneider Electric order-to-cash part, the site's closest match to ERP records, ship-tos, prices and backorders.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: reporting implementation metrics, customer satisfaction and launch readiness is named.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: being the voice of the customer and handling change requests are named.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: being the voice of the customer and handling change requests are named.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: turning technical detail into clear guidance for non-technical people is named.
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements gathering is named; it shows a requirement that can be tested, and its Jira part covers one of the preferred tools.
+- More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: requirements gathering is named; it shows a requirement that can be tested, and its Jira part covers one of the preferred tools.
 - More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: Asana, Jira and Monday.com are the project tools the posting names; how the same work is set up in each.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce, HubSpot, NetSuite, Asana, Jira and Monday.com are named, and they are gaps ([18]).
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI literacy is a listed competency: check AI-generated steps before advising a customer.
@@ -144,12 +144,12 @@ In order of importance:
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: a General Manager call was the second step in the President-level loop ([17]), and a hiring manager round is likely here [inferred].
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the change-management question is behavioral, and Aldrich's values stress owning mistakes ([6] [17]).
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the posting requires a background check for the final candidate ([1]).
-- Less important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: its mock onboarding presentation overlaps `pm-implement`, and the rest is about renewals, which the posting does not name; no reports either way.
+- Less important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: its mock onboarding presentation overlaps the implementation subject above, and the rest is about renewals, which the posting does not name; no reports either way.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a site price that does not match the ERP is a likely launch bug [inferred]; no reports either way.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no onboarding title on your CV ([18]); no reports either way.
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: Aldrich's plans list three AI features ([8]); no reports either way.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Cordance buys B2B SaaS companies and the posting prefers a SaaS background ([1]), but this subject covers SaaS prices and metrics, which the posting does not name; no reports either way.
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops run elsewhere; no Cordance report for this kind of role.
+- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops run elsewhere; no Cordance report for this kind of role.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: an executive (the COO) closed only the President-level loop ([17]); not reported for any other Cordance role, and the posting does not name it.
 - Less important: [Your questions to them](../../site/subject.html?id=questions) `questions`: no reports either way; start with which product the team serves.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the April 2026 report says "no follow-up", which may mean no word after the HR call ([17]) [candidate reports only], so a short note and one polite check-in fit.
@@ -158,8 +158,8 @@ In order of importance:
 
 Changed on 2026-12-23 (review): `leader` moved to Less important, because the posting does not name it and the only executive call reported was in a President-level loop; `hire-follow` was added; the reasons for `pm-implement`, `onboarding`, `why` and `hire-manager` were corrected to match the reports and the posting.
 
-Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js and the subject id list, and of the guide texts behind the subjects):
-- Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens.
+Missing from the site:
+- Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with, on their own screens. The site says what the web store syncs with them (prices, stock, ship-tos, orders and payments).
 
 ## Gaps and how to answer them (Less important)
 

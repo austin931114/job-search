@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Roo publishes no process and none of its 20 reports (11 from 2025 or 2026) is for revenue operations; the three closest loops (Business Operations 2025, Senior Manager 2026, Senior Data Analyst 2026) all had a case study, but no report was re-read through a search summary.
 **Process in one line:** not published; business and analytics reports (2025, 2026) describe a recruiter or HR screen, the hiring manager, a case study, a call or presentation to review it, then a "super day" or several cross-functional interviews; one 2025 loop had 8 steps, ending with a one-hour HR resume deep dive [candidate reports only; not re-read].
-**Study first:** [The sales operations case](../../site/subject.html?id=ops-case), [Statistics and experiments](../../site/subject.html?id=stats), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data), [Pipeline and forecast numbers](../../site/subject.html?id=salesops)
+**Study first:** [The sales operations case](../../site/subject.html?id=ops-case), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data), [Pipeline and forecast numbers](../../site/subject.html?id=salesops)
 **Biggest risk:** hands-on HubSpot or Salesforce administration, cohort analysis and holdout tests are all required, and your CV shows no CRM administration and no cohort or test work at a job, so the case and the hiring manager will probe exactly there (as of 2026-12-23; [1] [2]).
 
 ## The 15-minute version (More important)
@@ -94,29 +94,29 @@ A Client Support candidate (2024-06-17) had a written exercise about a vet who c
 
 Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops)
 
-- More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`: the loop for this job family.
+- More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`: the loop for this job family.
 - More important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: every recent Roo business or analytics loop had a case, reviewed in a call or a presentation (2025, 2026; [13], not re-read).
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one deal per hospital-provider pair, data standards, retiring spreadsheets.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: stages, conversion and the forecast ([15]).
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: fee tests planned before launch, holdouts, randomizing by hospital (cluster tests), and cohorts compared at the same age.
+- More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: fee tests planned before launch, holdouts, randomizing by hospital (cluster tests), and cohorts compared at the same age.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the posting asks you to check a surprising number against a second source.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`: strong SQL and spreadsheet skills are required.
-- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the weekly scorecard, and what fixing each stalled step is worth.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` and [Is it worth it? Payback, expected value and a product case](../../site/subject.html?id=case-worth) `case-worth`: the weekly scorecard, and what fixing each stalled step is worth.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: its HubSpot card gives the CRM words ([15]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`: a values-heavy panel.
 - More important: [Time to event: return within a window, and cohorts still in progress](../../site/subject.html?id=time-to-event) `time-to-event`: the likely case is a new cohort with a lower placement rate; mark young cohorts as in progress and draw a time-to-placement curve.
 - More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: hands-on CRM administration is required; a HubSpot pipeline with required properties per stage, and one deal linked to the clinic and the vet.
 - More important: [Attribution: who gets credit for pipeline and revenue](../../site/subject.html?id=attribution) `attribution`: placement revenue must be credited correctly across the business units that share it, without double counting.
 - More important: [Employer market: Roo](../../site/subject.html?id=market-roo) `market-roo`: how Roo earns from shifts and placement fees, the match from interest on both sides to a hire, who works in a clinic, and the rivals.
-- Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: invoicing requirements and clear, concise writing.
+- Less important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: invoicing requirements and clear, concise writing.
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Data quality](../../site/subject.html?id=quality) `quality`, [Data modeling](../../site/subject.html?id=model) `model` and [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: invoicing automation with Platform and Finance, and clean records.
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` or [Power BI](../../site/subject.html?id=powerbi) `powerbi`: experience with a BI tool.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: fluency with AI as a way of working, and a move from engineering into operations.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` and [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: pay is posted by tier, and the form has an optional desired salary; how Roo earns money, with one dated number.
 - Can skip: none. No report shows that a Roo round leaves any of these out.
 
-Missing from the site (site search, 2026-12-23; [16]):
-- Veterinary industry: supply and demand of technicians city by city; Employer market: Roo gives national numbers only.
+Missing from the site:
+- Supply and demand of veterinary technicians, city by city. The site gives national numbers only.
 
 ## Gaps and how to answer them (Less important)
 

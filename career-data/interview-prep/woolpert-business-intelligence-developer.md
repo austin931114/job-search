@@ -95,7 +95,7 @@ Study sheet for the job family: [Analytics engineer or BI engineer](../../site/p
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: DAX, Power Query, semantic models, row-level security, the service; required and missing.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to talk about Power BI honestly.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: star schemas, hierarchies and grain; project profitability.
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: queries and stored procedures.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: queries and stored procedures.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: reports against the ledger; validation duties.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake) and [Improve a dashboard](../../site/subject.html?id=dash) `dash`.
 - More important: [Data fixes and database releases: SQL Server, Liquibase, Power BI](../../site/subject.html?id=db-release) `db-release`: how Power BI content moves from development to production, with a rule per stage for the data source, and from Azure DevOps through the REST APIs or the Power BI automation tools extension ([18]).

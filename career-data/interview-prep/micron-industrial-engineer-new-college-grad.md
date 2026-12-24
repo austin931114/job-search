@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Micron publishes interview tips for students and new graduates; 14 reports (read as search summaries or the visible part of a page) cover Micron IE, planning, manufacturing and process roles, 4 of them at Manassas, plus 2 from other fabs; none for this exact title.
 **Process in one line:** a recruiter screen, an online assessment (reported in 2 Micron IE reports; platform not confirmed), a manager round, then a team panel or a director round; about 4 weeks to an offer in one Manassas report (candidate reports only; none for this title).
-**Study first:** [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit), [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie), [Online tests](../../site/subject.html?id=tests)
+**Study first:** [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit), [Industrial engineering: bottlenecks, scheduling, lean, quality charts](../../site/subject.html?id=ie), [Online tests](../../site/subject.html?id=tests)
 **Biggest risk:** Micron publishes no graduation window for new college grad roles, so the recruiter may decide that your graduation date and work years put you outside the program.
 
 ## The 15-minute version (More important)
@@ -102,12 +102,12 @@ Study sheet for the job family: [Industrial engineering](../../site/prepare.html
 
 In order of importance:
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the eligibility gate; a new college grad job with work years behind you can bring "overqualified", and the recruiter's answer can end the application.
-- More important: [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie) `ie`: the core of every technical round; the posting names cycle time, throughput, utilization and dispatching.
+- More important: [Industrial engineering: bottlenecks, scheduling, lean, quality charts](../../site/subject.html?id=ie) `ie`: the core of every technical round; the posting names cycle time, throughput, utilization and dispatching.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: two Micron IE reports start with an online assessment.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the online assessment is a gate and its platform is not confirmed, so ask which test it is before you study for it.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: a minimum qualification.
 - More important: [Semiconductor fab basics](../../site/subject.html?id=fab) `fab`: shifts, cleanroom pace and how a fab runs come up at Manassas.
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: statistics is named for capacity planning.
+- More important: [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: statistics is named for capacity planning.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: one programming language is required.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Power BI](../../site/subject.html?id=powerbi) `powerbi`: dashboards and Power BI or Tableau are named.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ETL pipelines are named.
@@ -121,8 +121,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, and says to test a dispatching change in a simulation, but does not teach building one.
-- Now on the site: queue-time limits and how a fab manages them, a More important part of [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie).
+- Discrete-event simulation of a tool group, because the posting names simulation. The site covers tool counts, critical ratio and control charts, but not building a simulation.
 
 ## Gaps and how to answer them (Less important)
 

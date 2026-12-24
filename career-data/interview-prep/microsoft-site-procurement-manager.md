@@ -114,8 +114,7 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives two levels with wide ranges, so ask which level before you talk numbers.
 - Can skip: none. No source shows a round that leaves one of these out.
 
-Missing from the site: none found now.
-- Now on the site: owner-furnished against contractor-furnished equipment (OFCI and CFCI: who buys what, why the owner buys long-lead gear, and how a buyer tracks the confirmed ship date) in [Vendors, contracts and buying](../../site/subject.html?id=vendors).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

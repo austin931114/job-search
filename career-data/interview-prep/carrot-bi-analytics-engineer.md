@@ -103,11 +103,11 @@ Typical: 4 steps after the application, about 3 hours in all if the panel is one
 Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng)
 
 In order of importance:
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: joins, CTEs and window functions, the first must-have.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: joins, CTEs and window functions, the first must-have.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: models built for correctness, clarity and reuse.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards that leaders trust and use.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: one definition, the same number for every team.
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the basic statistics must-have.
+- More important: [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: the basic statistics must-have.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality and documentation are part of the job.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the 60-minute performance task.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the posting names a 45-minute hiring manager interview; walk through one data model or dashboard in depth.
@@ -129,10 +129,11 @@ In order of importance:
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: two of three Glassdoor reports for other Carrot jobs end in silence or a sour ending ([22]).
-- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
+- Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
+- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Domo is one of the four example tools in the posting; the others have their own subjects.
 
 Missing from the site:
-- Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans ([1]). Narrowed on 2026-12-23: HR and benefits data: recruiting funnels, headcount plans and enrollment (`hr-data`) now covers eligibility files and enrollment and engagement rates for one employer, and Health plans, networks and the numbers behind them (`hc-plans`) covers one report per employer built from aggregate counts, with small groups hidden; `health` covers claims, claims that arrive late and de-identification, and `ind-health` covers member months and PMPM with a worked example.
+- Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans ([1]). The site covers eligibility files, enrollment rates and member months, but not coverage that starts and stops.
 
 ## Gaps and how to answer them (Less important)
 

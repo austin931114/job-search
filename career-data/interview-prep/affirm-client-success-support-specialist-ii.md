@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: about 9 search summaries for Affirm customer success roles, dated 2019, November 2024 and 2025 where shown, agree on behavioral and scenario questions and one prepared exercise, but none is for this title, and Affirm publishes no steps.
 **Process in one line:** a recruiter or hiring manager call; a hiring manager round on priorities and difficult clients; a prepared exercise, such as a mock QBR (November 2024) or a 2 to 3 day data take-home presented to a panel (January 2025); then a final round with partners; about 1 to 4 weeks to an answer [candidate reports only].
-**Study first:** [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account), [Angry customers, and saying no](../../site/subject.html?id=angry), [Take-home work and trial days](../../site/subject.html?id=takehome)
+**Study first:** [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [Angry customers, and saying no](../../site/subject.html?id=angry), [Take-home work and trial days](../../site/subject.html?id=takehome)
 **Biggest risk:** No account management title and no Salesforce on the CV: give a true reason for wanting merchant work, and bring one merchant business review you built from numbers, so the exercise round shows what the CV does not.
 
 The other Affirm application has its own card: [Affirm, Analyst (Risk & Analytics)](affirm-analyst-risk-analytics.md); the company facts are the same.
@@ -110,7 +110,7 @@ Before any call, AI tools help review applications and humans make every hiring 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation) (the site files client success titles here)
 
 In order of importance:
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the reported mock QBR (Toronto, November 2024) is its business review role play, and it also covers an account at risk, like the reported client who wants to leave (2019), and a book of many accounts handled in tiers ([11]) [candidate reports only]; the posting itself asks for merchant business reviews and retention ([1]).
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: the reported mock QBR (Toronto, November 2024) is its business review role play, and it also covers an account at risk, like the reported client who wants to leave (2019), and a book of many accounts handled in tiers ([11]) [candidate reports only]; the posting itself asks for merchant business reviews and retention ([1]).
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: a difficult client and a client unhappy with an outcome are both reported ([11]) [candidate reports only].
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a take-home exercise (2019), a mock QBR (November 2024) and a 2 to 3 day data take-home presented to a panel (January 2025, for a QA Manager in Customer Success) are reported ([11]) [candidate reports only].
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: account health, expansion, and seeing early when a merchant may leave.
@@ -137,8 +137,8 @@ In order of importance:
 Changed on 2026-12-23 (review): "Technical account manager rounds: accounts, reviews and presentations", "Angry customers, and saying no" and "Take-home work and trial days" moved to the top, because the prepared exercise (reported in 2019, 2024 and 2025) and the difficult client questions have the most evidence, and the posting asks for merchant business reviews; "Business cases: why did this number move?" moved up for the same review ([1] [11]).
 
 Missing from the site:
-- A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales: tam-account teaches how to build and present a business review, payments (its deeper reading, Ecommerce basics) covers checkout conversion and average order value, and bizcase covers approval rates, but nothing applies them to a lender's merchant or measures a provider's share of sales.
-- Merchant categories for paying over time, for the reported question on which market vertical Affirm fits best: ind-how gives a frame for questions about an employer's market, products explains Affirm's checkout and money flow, and ind-fin how a pay-over-time lender earns, but nothing compares merchant categories; the site has no match for a merchant vertical.
+- A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales. The site teaches the business review, checkout conversion and approval rates separately.
+- Merchant categories for paying over time, for the reported question on which market vertical Affirm fits best. The site gives only a general way to answer questions about an employer's market.
 
 ## Gaps and how to answer them (Less important)
 

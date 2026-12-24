@@ -107,6 +107,8 @@ Study sheet for the job family: [Logistics and supply planning](../../site/prepa
 In order of importance:
 - More important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: the core of the job; the site's guide was built from this posting.
 - More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: lead times per lane and mode, Incoterms, FOB and customs codes.
+- More important: [Shipment data: TMS records, tracking and returns](../../site/subject.html?id=ship-data) `ship-data`: the posting names a TMS, Project44, slot booking and pre-arrival information: where tracking data comes from, how far to trust an ETA, and how an RMA return works.
+- More important: [Supplier risk, sanctions and export controls](../../site/subject.html?id=trade-risk) `trade-risk`: when a GPU server shipment needs an export license, and what the importer must declare; customs and trade compliance are a bonus in the posting.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: advanced Excel is required.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: the specialist owns data quality.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: demand against PO data in ERP, forecast against actual.
@@ -130,7 +132,7 @@ In order of importance:
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: logistics planning is new to you, and the pay is hourly.
 - Can skip: none; no source shows which topics the rounds leave out.
 
-Missing from the site: Project44 shipment tracking and its ETA updates, named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting (this posting's bonus list names customs and trade compliance; the site covers export rules only for ITAR in buyer postings); the logistics side of the RMA flow (returns of failed hardware), a demand source in the posting; slot booking and security pre-arrival information at sites. Now on the site: what a 3PL is and what to check before renewing one, and how a TMS records the carrier's status updates (the EDI 214 message), in [Freight cost analysis](../../site/subject.html?id=freight); dock to stock time, defined and used as a first-month measure, in [Supply chain cases out loud](../../site/subject.html?id=sc-case).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

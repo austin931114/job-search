@@ -383,7 +383,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Anthropic's guide to building agents says to find the simplest solution that works, and to add complexity only when it is needed. One call is enough when one input gives one output. A workflow, where your code fixes the order of the steps and a model fills in some of them, fits a task whose steps are known. An agent, where the model chooses the next step and the tools, fits open problems whose steps you can't predict. Agents cost more time and money, and their mistakes can add up over many steps, so give them limits.",
+  "e": "Anthropic's guide says to find the simplest solution that works. One call is enough when one input gives one output. A workflow, where your code fixes the order of the steps and a model fills in some of them, fits known steps. An agent, where the model chooses the next step and the tools, fits open problems. Agents cost more time and money, and their mistakes can add up, so give them limits.",
   "w": [
    "",
    "An agent adds cost, delay and new ways to fail, and the steps for a summary or an invoice never change.",
@@ -419,7 +419,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "The three are: access to private data, exposure to untrusted content, which is text that an attacker can write, such as an incoming email, and a way to send data out. With all three, an instruction hidden in an email can tell the agent to look up private orders and mail them to the attacker. Willison writes that the only safe course is to avoid the combination, because filters that stop most attacks still let some through. So take one part away. For example, the agent writes drafts, and a person reads and sends them.",
+  "e": "The three are access to private data, exposure to untrusted content (text that an attacker can write, such as an incoming email), and a way to send data out. With all three, an instruction hidden in an email can make the agent mail private orders to the attacker. Filters still let some attacks through, so Willison's advice is to avoid the combination: for example, the agent writes drafts, and a person reads and sends them.",
   "w": [
    "",
    "It has no network, so it has no way to send data out.",
@@ -455,7 +455,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "OWASP's Top 10 for LLM applications calls this risk excessive agency: damage from an agent with too many tools, tools that can do too much, too many rights, or too much freedom to act alone. Its advice: give the agent only the tools that the task needs, avoid open tools such as a shell or free SQL, run each tool with the rights of the user who asks, and let a person approve actions with a high impact. Questions about your own expense reports need one narrow read tool, and nothing else.",
+  "e": "OWASP calls this risk excessive agency: damage from an agent with too many tools, tools that can do too much, too many rights, or too much freedom to act alone. Its advice: give the agent only the tools that the task needs, avoid open tools such as a shell or free SQL, run each tool with the rights of the user who asks, and let a person approve actions with a high impact.",
   "w": [
    "",
    "A line in the prompt can be talked around, for example by text inside a report. A tool that the agent doesn't have can't be misused.",
@@ -523,7 +523,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "The specification (version 2026-07-28, the current one as of December 2026) has two kinds of errors. Tool execution errors, such as input that fails validation (a date in the wrong format, a value out of range), a failed API call or a broken business rule, come back inside the tool result with `isError: true`. Their message is meant for the model, so that it can correct itself and try again. Protocol errors, such as an unknown tool or a malformed request, are JSON-RPC errors. JSON-RPC is the message format that MCP uses.",
+  "e": "The specification has two kinds of errors. Tool execution errors, such as input that fails validation, a failed API call or a broken business rule, come back inside the tool result with `isError: true`. Their message is meant for the model, so that it can correct itself and try again. Protocol errors, such as an unknown tool or a malformed request, are errors of JSON-RPC, the message format that MCP uses.",
   "w": [
    "",
    "An unknown tool is a protocol error. A bad value for a tool that exists is a tool execution error, so the model sees the message and can try again.",

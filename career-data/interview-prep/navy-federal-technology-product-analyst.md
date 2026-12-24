@@ -117,7 +117,7 @@ In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: data structures and modeling tools are named.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: discovery talks with business units are named.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: "clear business language" is named.
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements are a main duty.
+- More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: requirements are a main duty.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Git](../../site/subject.html?id=git) `git` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: APIs, Git and CI/CD are named.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: debugging and code reviews are named.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: cloud data lakes and warehouses are named.
@@ -127,11 +127,11 @@ In order of importance:
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; `ind-fin` has the facts.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: its master data section explains data stewards, golden records and lineage, the words of this job.
-- Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: it has a Navy Federal row (steps, the assessment rule, the AI rule); the start page files this title under the Data analyst sheet.
+- Less important: [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: it has a Navy Federal row (steps, the assessment rule, the AI rule); the start page files this title under the Data analyst sheet.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
 - Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure is preferred, not required.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`, [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`, [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`.
-- Less important: [dbt](../../site/subject.html?id=dbt) `dbt` and [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: not named in the posting.
+- Less important: [dbt](../../site/subject.html?id=dbt) `dbt` and [Spark and Kafka](../../site/subject.html?id=stream) `stream`: not named in the posting.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the product analyst title is new to you; show the requirements half from your product owner work.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came after you applied; the FAQ says it must be done before the application counts.
@@ -140,7 +140,9 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: data governance practice and tools: catalogs such as Collibra and Alation, Ataccama quality rules, and how lineage is captured in practice (none of the three tools is mentioned); Erwin and Hackolade modeling tools (no mention). Now on the site: SAFe (the Agile Release Train and PI Planning), which similar Navy Federal postings asked for, in [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile); data stewards, golden records, master data and lineage in [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics); OpenLineage in the deeper reading of [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes); Unity Catalog in the deeper reading of [Warehouses: speed and cost](../../site/subject.html?id=warehouse).
+Missing from the site:
+- Data governance practice and tools named in the posting: catalogs such as Collibra and Alation, Ataccama quality rules, and how lineage is captured in practice.
+- Erwin and Hackolade, the modeling tools named in the posting.
 
 ## Gaps and how to answer them (Less important)
 

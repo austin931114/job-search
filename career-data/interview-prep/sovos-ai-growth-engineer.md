@@ -86,9 +86,10 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the personality part; its topic notes that Criteria sells a personality test.
 - More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`, [Online tests](../../site/subject.html?id=tests) `tests`: the one-way video and the rules of a test taken alone.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: diagnostic and internal agents with human review are the job.
-- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`, [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: evaluation and guardrails, measured rollouts and the reviews a risky use needs; its "Governance and data risk: who may use what, and what must be reviewed" maps data classes to approved tools and gives each launch named owners.
+- More important: [Indirect tax, VAT and e-invoicing](../../site/subject.html?id=ind-tax) `ind-tax`: what Sovos sells: nexus, VAT and e-invoices. The posting names UBL, CII and Factur-X files, and an agent that finds where an invoice stopped.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`, [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`, [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: evaluation and guardrails, measured rollouts and the reviews a risky use needs; its "Governance and data risk: who may use what, and what must be reviewed" maps data classes to approved tools and gives each launch named owners.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: daily Claude Code with tests and human review.
-- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: REST, webhooks, files and error handling; code that reads logs and payload files; its small bank class is the OOP refresher.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: REST, webhooks, files and error handling; code that reads logs and payload files; the small bank class in `code-build` is the OOP refresher.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [SQL](../../site/subject.html?id=sql) `sql`: shipped LLM apps; retrieval and RFP drafts "from approved sources"; "a working command of SQL".
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Sovos as vertical software, where AI features must be accurate and easy to audit, and among the employers where AI laws matter more; it also explains seat, usage and outcome pricing and net revenue retention (added to the site 2026-12-23).
 - More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: a named duty: internal agents and MCP servers on top of Sovos APIs.
@@ -98,9 +99,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
-Missing from the site:
-- E-invoicing and tax compliance basics: UBL, CII, Factur-X and Peppol, clearance and e-reporting, France 2026 and ViDA dates. The site has no text on e-invoicing. This research did not verify definitions of the formats, so read the official pages before the live rounds.
-- Site disagreement that changes what you study: the AI rounds guide's "Probably an aptitude test, not code" guess for Sovos is likely right for step 1, but older loops had a coding test, so keep `code-puzzle` on the list.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

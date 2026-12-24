@@ -112,7 +112,7 @@ In order of importance:
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange.
 - More important: [Snowflake beyond SQL: Cortex, Streamlit and data shares](../../site/subject.html?id=snowflake-more) `snowflake-more`: the posting's GenAI duties name Cortex Search, Cortex AI functions, retrieval quality checks and Streamlit in Snowflake apps; it covers a Cortex Search service and how to test its retrieval, AI functions called from SQL, and who can see what in a Streamlit app.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: required here and missing from cv.md.
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: write, debug and optimize complex queries.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: write, debug and optimize complex queries.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: Kimball is named; say what one row means.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: chunking, embeddings and retrieval, the required GenAI build.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: retrieval quality evaluation is a named duty.
@@ -121,25 +121,26 @@ In order of importance:
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: the posting asks you to integrate Salesforce, Adobe and HubSpot, APIs, files and streams.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality is required, with test strategy, data validation and UAT support.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: DevOps and CI/CD practices are required.
-- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: streaming sources are a named duty and Kafka and Spark a plus; your Spark work fits.
+- More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: streaming sources are a named duty and Kafka and Spark a plus; your Spark work fits.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: you are the client's day-to-day technical contact, and you answer without AI help.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Snowflake (1+ year required), dbt, Streamlit and the MarTech platforms are not in cv.md; say plainly what you have used and tie each tool to one you know.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: presentations and demos to clients are a named duty.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting asks you to turn client requirements into designs and support pre-sales POCs.
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates, task breakdowns and Agile or Kanban work are named.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
+- More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates, task breakdowns and Agile or Kanban work are named.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting asks you to turn client business requirements into GenAI applications and to support pre-sales POCs, and the practice's accelerator sets use case priorities ([6]); it covers when an LLM is the wrong tool and how to rank use cases by value and risk.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting names Salesforce and HubSpot as sources, where duplicate customer records are the usual problem.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: Java or Scala is a plus; it covers Java, not Scala.
 - Less important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: the practice sells Customer 360; it builds one golden record per customer from several systems with match rules and source ranking, and covers managed ELT into Snowflake.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: one January 2025 report (role not named) says the last of up to 5 rounds was with the CEO [candidate reports only] ([15]); the posting names no such round (added 2026-12-23 in the review).
 - Less important: [Git](../../site/subject.html?id=git) `git`: the posting names code review and CI/CD, but not Git itself.
+- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma and ThoughtSpot are two of the example tools in the posting; any one BI tool is enough.
 
 Missing from the site:
-- Reading a secret from code in a Streamlit in Snowflake app: the posting asks you to build and deploy these apps; Snowflake beyond SQL: Cortex, Streamlit and data shares now covers what an app is, whose rights it runs with, its two runtimes and a minimal app that reads a table, and says a secret is attached to the app with an external access integration, but not the code that reads it.
-- Identity resolution and Customer 360 for marketing data (one profile per person from email, device and loyalty IDs across Salesforce, Adobe, HubSpot and Braze, kept current for campaigns): the practice sells both; `crm-data` covers duplicates inside one CRM, `design-connect` (its topic "Prove that two systems agree: matching and reconciliation") covers matching records across systems, and Integration platforms: iPaaS, managed ELT and system flows now builds one golden record per customer from several systems with match rules and source ranking, but no subject covers a marketing Customer 360 profile that ties device and loyalty IDs to one person and stays current for campaigns. (Narrowed on 2026-12-23.)
-- Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball): the posting asks for Kimball or Data Vault, and the site covers only Kimball.
-- SnowPro Core exam scope (the topic areas, how the exam is taken, and a study plan): it is required within 90 days of hire, and no subject mentions it.
+- Reading a secret from code in a Streamlit in Snowflake app. The posting asks you to build and deploy these apps; the site covers the app, its rights and runtimes, and how a secret is attached to it.
+- A marketing Customer 360 profile: one profile per person from email, device and loyalty IDs, kept current for campaigns. The practice sells this. The site covers duplicates in one CRM and one golden record per customer across systems.
+- Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball). The posting asks for Kimball or Data Vault, and the site covers only Kimball.
+- SnowPro Core exam scope: the topic areas, how the exam is taken, and a study plan. It is required within 90 days of hire.
 
 ## Gaps and how to answer them (Less important)
 

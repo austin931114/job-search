@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the posting names the kinds of interviews and a skills assessment but not their order or content; no report covers revenue operations; the AI agent work is well described by Kin's posting and a vendor case study. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** the posting names a recruiter call, a hiring manager interview, a skills assessment "if applicable" and team interviews, 3 to 4 steps in an order inferred from the posting; time to offer not reported for this role (other Kin roles took 5 days to about 4 weeks [candidate reports only, 2022 and 2024]).
-**Study first:** [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Agents that act, and their limits](../../site/subject.html?id=agents), [Statistics and experiments](../../site/subject.html?id=stats)
+**Study first:** [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Agents that act, and their limits](../../site/subject.html?id=agents), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats)
 **Biggest risk:** the skills assessment is promised but not described, and the posting asks for 0 to 2 years with no insurance, Looker or contact-center tools in your record, so ask the recruiter what the assessment is and have a clear answer to "why this level?"
 
 **Closes:** 2027-01-11 (as of 2026-12-23; [1]).
@@ -101,17 +101,18 @@ Typical: not stated for this role. The posting says the process varies by role (
 Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops)
 
 In order of importance:
-- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: agent QA is the first duty.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` and [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`: agent QA is the first duty.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: building and deploying agents.
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: A/B tests with clean test and control.
+- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: QA of AI phone agents at scale: a scoring rubric, which calls to listen to, and what to check when transfers drop.
+- More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats`: A/B tests with clean test and control.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: basic SQL is on Kin's list of what you'll bring; joins and aggregation are a bonus.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: agent health dashboards and the numbers in them.
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: drivers of operational metrics.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: structured written summaries are required.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` and [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Looker and the CRM are named.
-- More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`: how these loops run elsewhere.
+- More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`: how these loops run elsewhere.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the posting promises a skills assessment; ask which kind.
-- Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`, [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`; no reports either way.
+- Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`, [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: it has a sentence for Kin, the combined ratio and the NAIC bulletin on AI.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 0 to 2 years, so expect "why this level?"
@@ -119,8 +120,7 @@ In order of importance:
 - Less important: [Employer market: Kin Insurance](../../site/subject.html?id=market-kin) `market-kin`: the quote, bind, renewal and cross-sell funnel that the sales and cross-sell agents work in, with Kin's figures.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site:
-- QA of voice AI agents in a contact center: call scoring, transfer and handle-time metrics, listening to recordings at scale. No subject covers voice agents or contact-center numbers.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

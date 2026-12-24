@@ -296,7 +296,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`spark.sql.shuffle.partitions` defaults to 200, whatever the size of the data. 1 TB over 200 partitions is about 5 GB per task. Several thousand partitions would bring each task down to a few hundred MB. The clue is that all tasks are equally heavy. If only one were heavy, it would be skew, and more partitions might not help. As of December 2026, Spark 3.5 still gets fixes (3.5.10, November 2026) and is the engine of Glue 5.x.",
+    "e": "`spark.sql.shuffle.partitions` defaults to 200, whatever the size of the data. 1 TB over 200 partitions is about 5 GB per task. Several thousand partitions would bring each task down to a few hundred MB. The clue is that all tasks are equally heavy. If only one were heavy, it would be skew, and more partitions might not help.",
     "w": [
       "",
       "That setting controls how input files are split. It does not change the partitions after a shuffle.",
@@ -739,7 +739,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Without the external shuffle service, tasks fetch shuffle data from the executors that wrote it. If one of them is gone, the fetch fails, and Spark must run the earlier stage again for the missing data. So a fetch failure is often a symptom. Look back in the log for why the executor or node was lost: memory, a full disk, or a reclaimed Spot instance. With the external shuffle service, which EMR sets up by default, the files outlive the executor, so suspect the whole node.",
+    "e": "Without the external shuffle service, tasks fetch shuffle data from the executors that wrote it. If one is gone, the fetch fails, and Spark must run the earlier stage again for the missing data. So a fetch failure is often a symptom: look back in the log for why it was lost (memory, a full disk, a reclaimed Spot instance). With the external shuffle service, which EMR sets up by default, suspect the whole node.",
     "w": [
       "",
       "The log shows that the executor on that host was killed one minute earlier, which explains the failed connection.",
@@ -1011,7 +1011,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`repartition(200)` spreads rows at random, so each task holds rows for all 30 days. Each task then writes one file per day: 200 x 30 = 6,000. With `df.repartition(\"day\")`, the rows of one day are together before the write, which gives far fewer files. The catch is that a very large day then becomes one large task. The two names are easy to mix up: `partitionBy` makes folders on disk, and `repartition` changes partitions in memory.",
+    "e": "`repartition(200)` spreads rows at random, so each task holds rows for all 30 days and writes one file per day: 200 x 30 = 6,000. With `df.repartition(\"day\")`, the rows of one day are together before the write, which gives far fewer files. The catch: a very large day then becomes one large task. The two names are easy to mix up: `partitionBy` makes folders on disk, and `repartition` changes partitions in memory.",
     "w": [
       "",
       "Parquet has no such limit.",

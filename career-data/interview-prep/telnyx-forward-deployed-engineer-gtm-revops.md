@@ -92,25 +92,25 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 
 - More important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: the likely shape of the loop.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents trusted to act, not only suggest.
+- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the posting's agents run on Telnyx's own voice and messaging APIs: the speech loop, SIP trunks, signed caller ID and the rules for business texts.
+- More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: MCP servers are named among the posting's nice-to-haves.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: rate limits, retries, and sends that are safe to repeat.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its CRM topic covers integration users, writes by external ID, Salesforce's API limits and Bulk API 2.0.
-- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluation, A/B tests and model comparisons.
-- More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the workflows the agents run.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` and [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`: evaluation, A/B tests and model comparisons.
+- More important: [Building lead tools: enrich, score, send](../../site/subject.html?id=gtm-build) `gtm-build`: the workflows the agents run.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Walk me through your project](../../site/subject.html?id=project) `project`: take-homes, live coding, and your past work.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for the band before you name a number.
 - Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing` and [SQL](../../site/subject.html?id=sql) `sql`: the agents write to Salesforce and route meetings, and "strong SQL" is required.
 - Less important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Docker](../../site/subject.html?id=docker) `docker`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`, [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: you run your own services.
-- Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` and [Queues, events and workflows](../../site/subject.html?id=messages) `messages`: token budgets, API auth and async work.
-- Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`, [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: pipeline words, A/B tests, and the CRM tools you have not used.
+- Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`, [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` and [Queues, events and workflows](../../site/subject.html?id=messages) `messages`: token budgets, API auth and async work.
+- Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`, [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats` and [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: pipeline words, A/B tests, and the CRM tools you have not used.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: no report says whether AI tools are allowed in the technical step; ask for the rule in writing.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`, [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role, and no Telnyx report seen mentions a timed puzzle test, so give it an hour or two.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: usage pricing (Twilio's price per text) and the EU AI Act duty to tell callers they are talking to an AI.
 - Can skip: none. No report shows that a Telnyx round leaves any of these out.
 
-Missing from the site (site search, 2026-12-23; [25]):
-- Telecom basics: SIP (the protocol that sets up internet phone calls), numbers, 10DLC (the US registration for business texts) and caller ID attestation; a bonus point, and SIP questions came up in support interviews, including May 2026 ([11] [12]); the site has only the case "A third of the texts never arrive (Twilio)" (`mobile`).
-- Voice AI basics: the speech-to-text, model and text-to-speech loop, its latency, turn-taking and warm transfer to a person; the site has one streaming speech-to-text question in the Applied AI engineering guide.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

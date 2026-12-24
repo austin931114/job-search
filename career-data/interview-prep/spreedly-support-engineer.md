@@ -104,21 +104,21 @@ In order of importance:
 - More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: the Checkout SDK and iFrame in the browser, seeing what a phone app sends, and reading a gateway transcript to tell a decline from a setup error.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: authorization, capture, void, refund and expiry.
 - Less important: [Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP](../../site/subject.html?id=sec-frameworks) `sec-frameworks`: what PCI DSS keeps in scope when a product stores card tokens, the vault included.
-- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` (works in test, fails in production), `postmortem` (retrospectives), `monitoring` (Datadog).
-- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (Ruby), [Mobile apps](../../site/subject.html?id=mobile) `mobile` (Android and iOS SDKs), `websec`, `tls`, `signin`, `ai-tools`, `scripts`.
+- Less important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns` (works in test, fails in production), `postmortem` (retrospectives), `monitoring` (Datadog).
+- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (Ruby), [When a mobile app fails](../../site/subject.html?id=mobile) `mobile` (Android and iOS SDKs), `websec`, `tls`, `signin`, `ai-tools`, `scripts`.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (the background and reference check), `hire-auth` (the sponsorship line in the Jobicy copy), `hire-fit` (support after engineering titles).
 - Less important: `roleplay`, `angry`, `credit` (fraud rules), `reconcile`, `sql`, `net-short`, `tcp`, `dns`, `pm-people`, `stories`, `why`, `recruiter`, `questions`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for support; one light session.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Orchestration and routing: `ind-fin` says only that an orchestrator routes each payment to the best gateway; how routing rules and a retry on a second gateway work is missing ([1]).
-- The vault: the `payments` quiz compares network tokens with vault tokens and says tokens shrink PCI scope, and "Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP" (`sec-frameworks`) adds that the vault itself stays in scope; how the vault keeps the card and passes it to a gateway is missing ([9]).
-- 3DS2: `ind-fin` defines 3-D Secure only as the card's bank checking the online buyer; the frictionless and challenge flows and strong customer authentication are missing.
-- Declines and error mapping: `ind-fin` covers a falling approval rate and soft and hard declines, and "Proxy and SDK debugging on web and mobile" (`proxy-debug`) tells a decline from a setup error or a timeout in a gateway transcript and shows Spreedly's normalized failure reasons. Missing: blocked payments need a response of their own, and decline codes and API errors are separate lists (as of 2026-12-23; [18]).
-- Account updater, which refreshes stored cards when a bank reissues them; the `payments` quiz has network tokens only ([14]).
-- Payment SDK debugging inside the mobile Checkout SDKs (iOS, Android, React Native). "Proxy and SDK debugging on web and mobile" (`proxy-debug`) covers the browser side, what a phone app sends, and reading a gateway transcript.
-- Ruby on Rails and Sidekiq stack traces, and Sentry errors (Datadog is on the site).
+- Orchestration and routing: how routing rules work, and a retry on a second gateway ([1]). The site says only that an orchestrator routes each payment to the best gateway.
+- The vault: how it keeps the card and passes it to a gateway ([9]). The site compares network tokens with vault tokens and says the vault stays in PCI scope.
+- 3DS2: the frictionless and challenge flows, and strong customer authentication. The site defines 3-D Secure in one line.
+- Declines and error mapping: blocked payments need a response of their own, and decline codes and API errors are separate lists (as of 2026-12-23; [18]). The site covers soft and hard declines, and how to tell a decline from a setup error.
+- Account updater, which refreshes stored cards when a bank reissues them ([14]).
+- Payment SDK debugging inside the mobile Checkout SDKs (iOS, Android, React Native). The site covers the browser side, what a phone app sends, and a gateway transcript.
+- Ruby on Rails and Sidekiq stack traces, and Sentry errors.
 
 ## Gaps and how to answer them (Less important)
 

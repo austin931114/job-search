@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Chainguard publishes no interview steps, the only reports for this job are 2 Glassdoor reviews posted in 2025 (one describes a January 2024 interview), seen as search summaries, that stop before the in-depth technical round, and pooled summaries for other roles add only the general shape of the loop.
 **Process in one line:** a recruiter call, a hiring manager interview (behavioral with light technical questions), a technical assessment of unreported format, then an in-depth technical interview, perhaps a senior leader at the end [candidate reports only, 2 for this job, the fuller one from a January 2024 interview]; two to six weeks across other roles; Chainguard publishes no steps.
-**Study first:** [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad), [Docker](../../site/subject.html?id=docker), [Kubernetes: how it works](../../site/subject.html?id=k8s)
+**Study first:** [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Docker](../../site/subject.html?id=docker), [Kubernetes: how it works](../../site/subject.html?id=k8s)
 **Biggest risk:** a screen-out on "how many years in support?" (no support title against 3+ years asked), followed by a hands-on assessment on minimal images, so lead with an honest count and the Volvo Cars support results, and practice breaking and fixing public Chainguard images first.
 
 ## The 15-minute version (More important)
@@ -114,7 +114,7 @@ Typical: not published. Together the two reports show at least 4 steps after the
 Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support)
 
 In order of importance:
-- More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: CrashLoopBackOff and ImagePullBackOff are the likely core cases.
+- More important: [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad) `k8s-bad`: CrashLoopBackOff and ImagePullBackOff are the likely core cases.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: what a container is, exit codes, multi-stage builds, and image scanning, SBOMs and signing.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Pods, Services and Helm, the posting's daily tools.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: one change at a time, said aloud.
@@ -130,7 +130,7 @@ In order of importance:
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: supply chain security and vulnerability scanning are the posting's bonus points: fix flaws in CISA's KEV list first rather than by CVSS score alone, what an SBOM answers, what SOC 2 proves, and how security vendors earn renewals.
 - More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: the likely ticket where two scanners report different CVE counts for one image, and how to tell whether an image is affected by a CVE; vulnerability scanning is a bonus point in the posting.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux is a requirement; read its logs when a container will not start.
 - More important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks for 3+ years of Linux; why `docker stop` waits 10 seconds when the app runs as PID 1, and strace and /proc to see which file a process looks for and cannot open.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub is named in the posting.
@@ -138,12 +138,12 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: frontier models are among the tools the posting names.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the technical assessment's format is not reported, so ask which test it is and what its rules are; no reports either way.
-- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: an image that runs on a laptop but not in the customer's cluster is the works-only-here shape; no reports either way, and the posting does not name it.
+- Less important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: an image that runs on a laptop but not in the customer's cluster is the works-only-here shape; no reports either way, and the posting does not name it.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: both reports for this job end without a clear answer or with a generic rejection ([15], [16]).
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Chainguard sells subscriptions, and an active subscription is checked on every pull of premium images ([9]); how subscription software earns renewals and expansion; no reports either way, and the posting does not name it.
 
 Missing from the site:
-- Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]); `linux-inside` shows strace finding a file that a program cannot open, but no subject covers shared libraries, glibc versus musl, or the -dev variants.
+- Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]).
 
 ## Gaps and how to answer them (Less important)
 

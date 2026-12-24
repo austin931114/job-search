@@ -117,7 +117,7 @@ In order of importance:
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: forecast risk and pipeline inspection.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Salesforce data that people trust.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: GTM metrics across Sales, Marketing and CS.
-- More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`.
+- More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`, [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: executive KPI reporting and anomaly detection.
@@ -126,12 +126,15 @@ In order of importance:
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names choosing use cases by business impact and defining success measures.
 - More important: [Staffing agency calls, contracts and rates](../../site/subject.html?id=hire-agency) `hire-agency`: a six-month contract at $68 to $75 an hour that may convert: the hourly rate and the conversion.
 - More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: Salesforce objects, reports, Flow and APIs, Gong call data, and automating the forecast call and the executive business review; hands-on Salesforce is required.
-- Less important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the sheet's core topic, but the posting names none of it; no reports either way.
-- Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: territory and rep performance insights are named.
-- Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Queues, events and workflows](../../site/subject.html?id=messages) `messages` (orchestration).
-- Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` (preferred), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: territory and rep performance insights are named.
+- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: the first two of the example BI tools in the posting.
+- Less important: [Building lead tools: enrich, score, send](../../site/subject.html?id=gtm-build) `gtm-build`: the sheet's core topic, but the posting names none of it; no reports either way.
+- Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: the common case in this job family; the posting names none.
+- Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Queues, events and workflows](../../site/subject.html?id=messages) `messages` (orchestration).
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a 2025 recruiter screen asked about SaaS experience; NRR and seat prices.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your years are in AI and data engineering, not revenue operations.
+- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Hex and Sigma are two of the four example tools in the posting; Looker and Tableau come first.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

@@ -5,7 +5,7 @@
 **Report:** [059](../reports/059-dune-2026-12-21.md)
 **Tracker:** #59, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the "Top 10 tonight" batch the owner approved in chat
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews read in full and 3 read as search summaries (2 from the first search, and 1 French-language review with steps from a second search on 2026-12-23); 0 Blind posts and 0 Reddit threads (one combined search on 2026-12-23 found none) and 0 LeetCode Discuss posts (not searched); 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and 1point3acres refuses direct reads); 0 other candidate reports; 9 employer pages and docs, the posting included (no hiring or interview prep page found), plus 3 old posting copies; 2 news, 1 Databricks press release, plus 1 prep site not counted as a candidate report; 3 local research files (3 candidate reports in all: 1 dated 2026, 1 from 2024, and 1 undated that is probably from 2026, judging only by its review number)
+**Sources:** 0 Glassdoor reviews read in full and 3 read as search summaries (2 from the first search, and 1 French-language review with steps from a second search on 2026-12-23); 0 Blind posts and 0 Reddit threads (one combined search on 2026-12-23 found none) and 0 LeetCode Discuss posts (not searched); 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and 1point3acres refuses direct reads); 0 other candidate reports; 10 employer pages and docs, the posting included (no hiring or interview prep page found), plus 3 old posting copies; 2 news, 1 Databricks press release, plus 1 prep site not counted as a candidate report; 3 local research files (3 candidate reports in all: 1 dated 2026, 1 from 2024, and 1 undated that is probably from 2026, judging only by its review number)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed (of the two Dune reports with steps, one starts with a screening call and one describes no recruiters)
 **Evidence strength:** Weak: no candidate report exists for any Dune go-to-market role; the two reports with steps are both apparently for engineering (a software engineer, Oct 2024, and a French-language review, role and date not shown) and were seen only as search summaries, so this card rests mostly on the posting.
 **Process in one line:** two engineering reports show a screening call or none, the engineering lead or manager, technical rounds (pair programming, system design), then a last call with the founders or the CEO or CTO, about three weeks in 2024 [candidate reports only]; for this job, expect the Solutions Engineering Lead and a practical exercise before that last call (inferred).
@@ -104,7 +104,8 @@ Typical: not reported for this role. Of the two Dune reports with steps, the 202
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
 In order of importance:
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: joins, groupings and window functions you can trust; DuneSQL is Trino SQL.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: joins, groupings and window functions you can trust; DuneSQL is Trino SQL.
+- More important: [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto) `ind-crypto`: working knowledge of blockchain data is a must-have: transactions, event logs and token transfers as table rows, and a DuneSQL query that stays fast.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters.
 - More important: [Snowflake beyond SQL: Cortex, Streamlit and data shares](../../site/subject.html?id=snowflake-more) `snowflake-more`: how a customer receives Dune's tables by share in Snowflake, BigQuery or Databricks, or as files, and what to check when a share is stale or missing rows ([1]).
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the API is one of the three delivery channels.
@@ -118,7 +119,7 @@ In order of importance:
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: trials and POCs with senior SEs and Account Executives.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: fluent AI tool use is a must-have, and the GTM team is AI first.
 - More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: the posting asks you to build AI tools the GTM team uses, and Dune Agent writes DuneSQL that you will check.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers.
 - More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery is a datashare target the posting names; this covers Google Cloud access (projects, IAM, service accounts).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Snowflake, Databricks and dbt, named in the posting and not in your CV.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: a nice-to-have, and Dune has a dbt connector.
@@ -130,9 +131,7 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for the range first.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role; the posting names SQL, Python and APIs, and the two Dune reports with steps, both apparently for engineers, describe pair programming, system design and technical rounds.
 
-Missing from the site:
-- Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. Narrowed on 2026-12-23: `ind-fin` has a one-line entry for Dune (onchain data from 130-plus chains as SQL tables, sold by subscription, API, datashares and feeds) and a payment stablecoin term, but nothing shows what onchain records look like as rows, and Ethereum is not mentioned.
-- DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

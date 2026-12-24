@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: 10 Shift5 reports (3 from 2025 or 2026; 4 re-checked through search summaries), none for sales or revenue operations, and Shift5 publishes no process.
 **Process in one line:** not published; search summaries of reports for other roles (2021 to 2025) describe a recruiter screen, the hiring manager, a technical assessment or take-home, team interviews, and a final with a senior engineering leader or, once, the CEO, over about 2 weeks to 2 months [candidate reports only].
-**Study first:** [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops), [Growth operations at a government contractor](../../site/subject.html?id=growth-ops), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data), [Tableau and Looker](../../site/subject.html?id=looker)
+**Study first:** [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops), [Pipeline and award numbers at a government contractor](../../site/subject.html?id=growth-ops), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data), [Tableau and Looker](../../site/subject.html?id=looker)
 **Biggest risk:** the posting requires 3+ years of revenue operations, deep Salesforce administration, federal sales and sales enablement, and your CV shows none of them, so expect the hiring manager to test exactly those (as of 2026-12-23; [1] [2]).
 
 ## The 15-minute version (More important)
@@ -90,8 +90,9 @@ Typical: 3 to 5 rounds over about 2 weeks to 2 months; Interview Query's summary
 
 Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops). Its "Panel at a government contractor" round rests on Leidos reports, not Shift5, but its federal sales topics apply ([21]).
 
-- More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`: the loop for this job family.
-- More important: [Growth operations at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops`: federal pipeline, capture, gates, GovWin, SAM.gov, IDIQs and task orders.
+- More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`: the loop for this job family.
+- More important: [Pipeline and award numbers at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops`: federal pipeline, capture, gates, GovWin, SAM.gov, IDIQs and task orders.
+- More important: [Federal buying: contract vehicles, options and ARR](../../site/subject.html?id=ind-fedbuy) `ind-fedbuy`: the posting asks for federal sales knowledge: contract vehicles, the September rush, how orders and options become ARR and renewals, and what TechnoMile and Usul are.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the federal fiscal year, continuing resolutions, backlog and book-to-bill.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the Monday.com audit and the Salesforce move.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau dashboards and data models are required. The site's topic "What to keep short, and what you can leave out" tags Tableau and Salesforce limits Less important, but this posting names both ([1] [21]).
@@ -109,10 +110,10 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: engineers got a coding test first (2021 reports; the platform not re-read); no reports either way for this role ([15]) [candidate reports only].
 - Can skip: none; no Shift5 report shows a round that leaves a topic out.
 
-Missing from the site (site search, 2026-12-23; [22]):
-- Sales enablement: playbooks, and internal SLAs such as the marketing-to-sales handoff.
-- The Salesforce Administrator certification.
-- Federal sales tools Usul and Belisar, and federal year-end buying.
+Missing from the site:
+- Sales enablement: playbooks, and internal SLAs such as the handoff from marketing to sales.
+- The Salesforce Administrator certification: its topics and how the exam is taken.
+- Belisar, a federal sales tool named in the posting. The site covers Usul, TechnoMile, GovWin and the September buying rush.
 - Operational technology basics: what a vehicle data bus such as MIL-STD-1553 or CAN is, and why passive capture matters.
 
 ## Gaps and how to answer them (Less important)

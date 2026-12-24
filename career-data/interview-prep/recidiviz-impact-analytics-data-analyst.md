@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Recidiviz publishes its stages, this job's form names live SQL and pandas coding, and a June 2026 report confirms two live technical rounds; no report covers this exact job or records follow-ups.
 **Process in one line:** a 30-minute people operations call, then a 45-minute technical interview or a take-home with a follow-up (for this job, live SQL and pandas coding), then 3 to 4 video experience interviews; one June 2026 analyst counted seven one-on-one interviews; data analyst hiring averages about 42 days.
-**Study first:** [SQL](../../site/subject.html?id=sql), [Practical code on messy data](../../site/subject.html?id=code-data), [Statistics and experiments](../../site/subject.html?id=stats)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Practical code on messy data](../../site/subject.html?id=code-data), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats)
 **Biggest risk:** live coding in SQL and pandas is stated on the form, pandas is not named on your CV, and live coding is your weaker format.
 
 ## The 15-minute version (More important)
@@ -96,25 +96,25 @@ The posting adds kindness, humility, listening, working side by side with govern
 
 Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-analyst); [Data scientist](../../site/prepare.html?job=data-sci) is the second choice, for the impact models.
 
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: live coding, stated on the form; joins, windows and date logic on people and events.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: live coding, stated on the form; joins, windows and date logic on people and events.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: live pandas, stated on the form; groupby, merge, reshape and a quick chart.
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: experimental rollouts, difference in differences and parallel trends.
+- More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats` and [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: experimental rollouts, difference in differences and parallel trends.
 - More important: [Time to event: return within a window, and cohorts still in progress](../../site/subject.html?id=time-to-event) `time-to-event`: the share of a release year that returned within 12 months, people still being followed, and rollouts that reached states at different times.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: usage and impact metrics, denominators and cohorts.
-- More important: [Public sector data](../../site/subject.html?id=gov) `gov`: government data and its limits.
+- More important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: government data and its limits.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: its Recidiviz facts (agency revenue plus philanthropy, the Bureau of Prisons and New York City's jails added in 2026, no AI that classifies people, First Step Act time credits) for "What do you know about our industry?" (added to the site 2026-12-23).
 - More important: [Employer market: Recidiviz](../../site/subject.html?id=market-recidiviz) `market-recidiviz`: how Recidiviz earns from agencies and gifts, and criminal justice data basics: admissions, releases, revocations, early discharge and sentence dates.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality` and [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: inspecting source data closely; automated tracking workflows; the ETL case.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: funders and government staff.
-- More important: [Walk me through your project](../../site/subject.html?id=project) `project` (the reported prompt), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` (3 to 4 structured interviews), [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project` (the reported prompt), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` (3 to 4 structured interviews), [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` (the alternative to live coding); [Tableau and Looker](../../site/subject.html?id=looker) `looker`; [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery); [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`; [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`; [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Data modeling](../../site/subject.html?id=model) `model`; [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit` (causal questions past what you know); [Your questions to them](../../site/subject.html?id=questions) `questions`; [Pay, references and the offer](../../site/subject.html?id=offer) `offer` (fixed pay).
-- Less important, with evidence that it is unlikely: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. The form names SQL and pandas, and the careers page rules out trick questions ([2] [3]); no source rules out a small Python function, so it is not Can skip.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: unlikely, but not ruled out. The form names SQL and pandas, and the careers page rules out trick questions ([2] [3]); no source rules out a small Python function.
 - Can skip: none.
 
 Missing from the site:
-- Causal inference for staggered rollouts: event-study regressions and synthetic control. Difference in differences and parallel trends are already on the Statistics page, and comparing groups by time since their own launch is in Time to event: return within a window, and cohorts still in progress.
+- Causal inference for staggered rollouts: event-study regressions and synthetic control. The site covers difference in differences, parallel trends, and comparing groups by time since their own launch.
 - Counterfactual impact estimates with ranges (people home sooner, life years, costs avoided).
-- Bias in risk tools (checking a score for unequal error rates across groups).
+- Bias in risk tools: checking a score for unequal error rates across groups.
 
 ## Gaps and how to answer them (Less important)
 

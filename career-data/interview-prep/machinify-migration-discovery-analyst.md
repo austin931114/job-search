@@ -110,11 +110,11 @@ In order of importance:
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: discovery is in the job title.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: structured requirements and templates.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: sources that contradict each other; old and new outputs compared.
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements that can be tested, and Jira tickets.
+- More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: requirements that can be tested, and Jira tickets.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: open items, workarounds and changes.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data readiness and letter checks.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: training and go-live.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feature requests to Product with evidence.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feature requests to Product with evidence.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: plain-language explanations are named.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude and Copilot daily, and the rule against AI in interviews unless allowed.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira; Notion, Smartsheet and Miro.
@@ -127,7 +127,7 @@ In order of importance:
 - Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migration plans with a way back.
 - Less important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: go-live dates and updates.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting; this site's implementation sheet counts SQL tests in 6 of 8 and Excel tests in 4 of 8 implementation analyst loops at other employers (as of 2026-12-23; [21]).
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar` and [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: how such loops run elsewhere.
+- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar` and [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: how such loops run elsewhere.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: background, drug, credit and exclusion list checks after an offer.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your titles were in engineering, not analyst roles.
@@ -135,7 +135,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Letters and the mail room: print and mail readiness, and how to check letters for accuracy after go-live. Moving data off a legacy system lists letters and templates in the migration inventory but does not teach these checks.
+- Letters and the mail room: print and mail readiness, and how to check letters for accuracy after go-live. The site lists letters and templates in the migration inventory, without these checks.
 
 ## Gaps and how to answer them (Less important)
 

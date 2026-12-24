@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Oddball says its loop has four steps but does not name them; no candidate has reported this title; federal contract records show what the team builds. Glassdoor summaries for other roles now give dated steps (2022, 2023 and 2025-06). Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** four interview steps that Oddball does not name, "measured in weeks, not months", with about 21 days to fill a seat on average (employer); for other Oddball roles, an HR screen, a technical or pair programming round with engineers, and a manager or VP round, over 2 weeks to 2 months [candidate reports only, other roles, 2022 to 2025-06].
-**Study first:** [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [Practical code on messy data](../../site/subject.html?id=code-data)
+**Study first:** [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [Practical code on messy data](../../site/subject.html?id=code-data)
 **Biggest risk:** health care claims data, Java and COBOL are pluses in the posting that your record does not show (report 130), and no candidate has reported an interview for this title.
 
 **The contract behind this job (More important):**
@@ -99,7 +99,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation) (its round for integration engineers)
 
 In order of importance:
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with the topic "Integration engineer".
+- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with the topic "Integration engineer".
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST API design, named in the posting.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading and mapping data files.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations that keep the new system and the old one in step.
@@ -108,7 +108,7 @@ In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: proving the new claims flow agrees with the legacy one.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: interoperability problems, named in the posting.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Copilot and Claude Code, named in the posting.
-- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: AWS and Agile ceremonies, named in the posting.
+- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: AWS and Agile ceremonies, named in the posting.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: the job maps and loads CMS claims files, and health care data is a plus in the posting; HIPAA, the 837 and 835 claim files, HL7 and FHIR.
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: the work is most likely on the CWF; how Part A and B claims flow and what the CWF checks before payment.
 - More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: COBOL or mainframe work is a plus in the posting; reading copybook files and proving the new flow lost nothing.
@@ -122,7 +122,8 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the background check and Form I-9 after an offer, and the authorization questions every form asks.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: the background check process for federal contractor staff. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in [Healthcare data and privacy rules](../../site/subject.html?id=health).
+Missing from the site:
+- The background check process for federal contractor staff.
 
 ## Gaps and how to answer them (Less important)
 

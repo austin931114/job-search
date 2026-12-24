@@ -101,7 +101,7 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 In order of importance:
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the Vervoe step comes first and is due within 3 days.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: a known test with a deadline, about 2026-12-25; read its rules and set up a computer and a quiet room before you open it.
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names Copilot, Claude Code and Cursor; know how you check their output.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Coding rounds that allow an AI assistant](../../site/subject.html?id=code-ai) `code-ai`: the posting names Copilot, Claude Code and Cursor; know how you check their output.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: data structures and algorithms are named.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: a short coding task is likely in Vervoe and the technical round.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the prototype demo story.

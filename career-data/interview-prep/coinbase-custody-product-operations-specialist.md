@@ -117,6 +117,7 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 
 In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the work trial most likely decides this loop [inferred from JD], and reports describe a take-home case, a case with about two hours of set work time, and a data set to turn into recommendations ([20] [21] [22]).
+- More important: [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto) `ind-crypto`: the core of the job: who holds the keys, how a withdrawal is approved, Prime Vault against Prime Custody, and how a migration or a delisting is run.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: migrations and delistings with decision records and checkpoints.
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: launch readiness with testing, approvals and go-live.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: seven partner teams and documented handoffs.
@@ -144,10 +145,7 @@ In order of importance:
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer says so. Coinbase's guide gives CodeSignal only to Product, Engineering and Design roles and live coding only to Engineering roles, and most other panels end in a work trial ([4]); this job sits in the Finance and Accounting department on Coinbase's job board (as of 2026-12-23; [3]); report 138 also expects no coding test ([2]). Checked again on 2026-12-23 (review) in the newest copy of the guide.
 - Can skip: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: for the same reason. CodeSignal is the coding test the guide names, and only for Product, Engineering and Design roles ([4]); this job is in Finance and Accounting ([3]). Added on 2026-12-23 (review).
 
-Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
-- Institutional crypto custody basics, narrowed on 2026-12-23: `ind-fin` now explains how stablecoins and staking earn money (with one line on Coinbase's custody), `ind-sec` explains what a SOC 2 audit proves, and SOX controls, SOC reports and audit data (`audit-controls`) explains what a SOC 1 Type II report on a custodian's controls means. Still missing: qualified custodian, hot and cold wallets, multi-party approval (quorum), and how staking works: `audit-controls` uses "qualified custodian" only as a label, there is no match for cold wallet, and "quorum" appears only for Kafka.
-- Coinbase Prime's products: Vault versus Prime Custody, sweeps before trading, omnibus versus segregated wallets: no match in this sense ("omnibus" appears only in GitLab docs links and in texts on the EU's Digital Omnibus, "sweep" only in unrelated texts).
-- Asset lifecycle operations: token migrations, disablements and delistings with cut-off times and client notices: no match for token migration, and `audit-controls` mentions delistings only to say that each changed procedure keeps its evidence (`pm-risk` covers change control in general).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

@@ -130,8 +130,8 @@ Changed on 2026-12-23, from new reports [candidate reports only]:
 Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng)
 
 In order of importance:
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: 4 SQL questions in the reported screen, plus a SQL final round.
-- More important: [Data modeling](../../site/subject.html?id=model) `model`: star schemas are named; a modeling round is reported.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: 4 SQL questions in the reported screen, plus a SQL final round.
+- More important: [Data modeling](../../site/subject.html?id=model) `model` and [Worked data models: rides, bookings, subscriptions, supply](../../site/subject.html?id=model-worked) `model-worked`: star schemas are named; a modeling round is reported.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the two Python questions, the duplicates round and the live Python round on a dataset ([18]). Moved up on 2026-12-23 (review), so that the first three match what decides this loop.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting names business metrics, and a 2025 data scientist's first SQL follow-up was how to define retention ([17]).
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: named in the posting, and your biggest gap.
@@ -143,11 +143,12 @@ In order of importance:
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the design presentation round.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: a 2025 data scientist loop had a hiring manager round on data that changed a decision, poor data quality and unclear requests ([17]), and a late-2026 engineering onsite had one too ([23]). Added on 2026-12-23 (review).
 - More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: a Manager modeling round asked for tables that LLMs can query ([13]).
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: responsible generative AI with human oversight is required; the AI questions and the AI-assisted round.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Coding rounds that allow an AI assistant](../../site/subject.html?id=code-ai) `code-ai`: responsible generative AI with human oversight is required; the AI questions and the AI-assisted round.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub pull requests and CI/CD are required.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Looker and Tableau are named; you prepare the datasets behind them.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: Coinbase's guide says the recruiter asks about your crypto experience or interest ([4]); have a one-minute answer on how Coinbase earns money.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the content for that answer. It explains how Coinbase earns money from trading, USDC and staking, sums up the GENIUS Act's stablecoin rules, and has a practice answer on how much crypto this job needs; it does not explain how crypto itself works.
+- More important: [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto) `ind-crypto`: for the recruiter's question about crypto ([4]): what a wallet holds, how a transfer becomes final, and how staking works.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment that every candidate takes; one timed practice set is the preparation.
 - More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: a 2026 report gave 50 reasoning questions in 15 minutes ([14]), the pace of a CCAT, though no source names the vendor.
 - More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: Coinbase's 30-minute assessment also measures culture alignment ([4]), and a May 2026 software engineer had an automated profiling interview on personality before the timed test ([14]). Added on 2026-12-23 (review).
@@ -158,13 +159,12 @@ In order of importance:
 - Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: CodeSignal comes only if this IT role is treated as Product, Engineering or Design ([4]); a May 2026 software engineer had one CodeSignal problem ([14]). Added on 2026-12-23 (review).
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the work trial, if this role gets one.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: how these loops usually run.
-- Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: A/B tests came up in both 2025 data scientist reports ([17] [18]), but the posting names no experiments and no analytics engineering report has one.
+- Less important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats`: A/B tests came up in both 2025 data scientist reports ([17] [18]), but the posting names no experiments and no analytics engineering report has one.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the BTC volatility case and the revenue drop theme are data scientist cases ([17] [21]); the posting names none.
 - Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority.
 - Less important: [Employer market: Databento](../../site/subject.html?id=market-databento) `market-databento`: read only its order book part, for the recruiter's crypto question: what an order book is and how an exchange's matching engine pairs buy and sell orders, written for stock and futures exchanges; no round is known to test it.
 
-Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
-- Crypto basics for the recruiter's crypto question, narrowed on 2026-12-23: `ind-fin` now explains how Coinbase earns money from trading, USDC and staking, the GENIUS Act, and how much crypto this job needs, and Employer market: Databento (`market-databento`) explains the order book and how an exchange's matching engine pairs buy and sell orders, for stock and futures exchanges. Still missing: what a wallet and an onchain transfer are, and how staking works: no subject explains them (`payments` covers card networks only).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

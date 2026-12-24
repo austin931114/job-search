@@ -105,7 +105,7 @@ In order of importance:
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; `ind-fin` has the facts.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
 - Less important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: for the late-project question.
-- Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: not named in the summary of the posting; no reports either way.
+- Less important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: not named in the summary of the posting; no reports either way.
 - Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`, [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`, [Excel](../../site/subject.html?id=excel) `excel`.
 - Less important: [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you have not held a project manager title; give the pull toward the work and proof you have done some of it.
@@ -115,7 +115,8 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: PMP and PMBOK terms (only passing mentions on the site), because the PMP is preferred. Now on the site: MS Project steps for the critical path, a baseline and the status date in [Primavera P6 schedules](../../site/subject.html?id=p6).
+Missing from the site:
+- PMP and PMBOK terms, because the PMP is preferred. The site mentions them only in passing.
 
 ## Gaps and how to answer them (Less important)
 

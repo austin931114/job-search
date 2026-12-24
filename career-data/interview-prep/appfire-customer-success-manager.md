@@ -5,11 +5,11 @@
 **Report:** [202](../reports/202-appfire-2026-12-23.md)
 **Tracker:** #202, score 3.3/5, status Applied (as of 2026-12-23); applied 2026-12-23 in the owner-approved batch 5 of that day; rated Consider ([14] [15])
 **Researched:** 2026-12-23
-**Sources:** 6 Glassdoor reviews (5 with some detail and 1 note of an accepted offer with none; 2 for the CSM title and 1 for Senior CSM; all read as search summaries, none in full), Blind posts not searched, Reddit threads not searched, LeetCode Discuss posts not searched, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports (Indeed not searched), 10 employer pages (5 of them seen only as search summaries), 7 news and other, 1 of them a third-party guide not counted as a candidate report (6 candidate reports in all, 5 of them from 2025 or 2026). Also 4 local sources: the evaluation report, the tracker, the application draft and the research notes.
+**Sources:** 6 Glassdoor reviews (5 with some detail and 1 note of an accepted offer with none; 2 for the CSM title and 1 for Senior CSM; all read as search summaries, none in full), Blind posts not searched, Reddit threads not searched, LeetCode Discuss posts not searched, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports (Indeed not searched), 10 employer pages (5 of them seen only as search summaries), 8 news and other, 1 of them a third-party guide not counted as a candidate report (6 candidate reports in all, 5 of them from 2025 or 2026). Also 4 local sources: the evaluation report, the tracker, the application draft and the research notes.
 **Audiences covered:** recruiter-screen, hiring-manager, craft exercise (a case study, a technical assessment or an interview deep-dive), peer (meet the team), senior leader (the CRO in one 2026 loop)
 **Evidence strength:** Medium: Appfire publishes six hiring steps and the three forms its craft step takes (seen only as search summaries), and 5 Glassdoor search summaries from 2025 and 2026, 2 of them for this title, describe the loop; but only one 2025 report gives questions, and which craft form a CSM gets is not known.
 **Process in one line:** Appfire's careers page: a talent acquisition call, the hiring manager, "show us your craft" (a case study, technical assessment or interview deep-dive), meet the team, the background check and offer; a senior leader came last in one 2026 loop [candidate reports only]; about two weeks to offer in one 2025 CSM report, 27 days on average for all roles [candidate reports only].
-**Study first:** [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
+**Study first:** [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
 **Biggest risk:** the posting is built on renewals, forecasts and Salesforce, none of which you have done, so a weak craft case would show it; prepare the case as a renewal plan at 90, 60 and 30 days with GRR and NRR worked out, and say plainly what is new to you.
 
 ## The 15-minute version (More important)
@@ -113,7 +113,7 @@ Typical: six steps on Appfire's join and careers pages (as of 2026-12-23; [2] [3
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study ([3]), most likely about an account [inferred from JD].
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study ([3]), most likely about an account [inferred from JD].
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: health, adoption, renewals and GRR against NRR are named; its risk part fits the reported question on a struggling customer ([12]).
 - More important: [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals) `renewals`: renewal plans, the renewal talks and a retention forecast; the CSM forecasts renewals each week ([1]).
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: GRR, NRR and ARR are named.
@@ -125,7 +125,7 @@ In order of importance:
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: cross-sell and upsell with Sales is named.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: learning each customer's business objectives is named.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: escalations and customer concerns are named, and a struggling customer is a reported question ([12]).
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: sharing customer feedback and product needs is named.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: sharing customer feedback and product needs is named.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: educating customers on the products is named.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: monitoring account health in Sigma and other analytics tools is named.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: Data Center to Cloud migrations are named; read its go or no-go, rollback and hypercare parts.
@@ -138,17 +138,18 @@ In order of importance:
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the CRO closed one 2026 loop ([12]).
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the form asked for desired pay in fixed bands, and part of the pay is commission ([1]).
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: Appfire lists a background check before the offer ([2]).
+- More important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma is the analytics tool the posting names for watching account health; the subject gives it a few lines.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why NRR moved in a quarter [inferred]; no reports either way.
 - Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: two options with cost and risk for a customer's leader [inferred]; no reports either way.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a commercial CSM job is new to you ([14]); no reports either way.
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how account manager loops run elsewhere; no reports either way.
+- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how account manager loops run elsewhere; no reports either way.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: Atlassian detail you have not used; no reports either way.
 - Can skip: none; no source shows a round that leaves a topic out.
 
 Missing from the site:
-- Forecasting renewals each week: calling each renewal likely, at risk or lost. `renewals` teaches plans worked back from the renewal date and a retention forecast, and `salesops` covers forecast categories for new deals.
-- Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. The Appfire market primer explains what solution partners do, not how a CSM shares an account with one.
-- Appfire's flagship apps (JXL, Comala Document Management, 7Pace Time Tracker, Jira Misc Workflow Extensions, BigPicture): no subject, and the research notes do not describe them, so read their product pages before the craft step.
+- Forecasting renewals each week: calling each renewal likely, at risk or lost. The site teaches plans worked back from the renewal date, a retention forecast, and forecast categories for new deals.
+- Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. The site explains what solution partners do, not how a CSM shares an account with one.
+- Appfire's flagship apps (JXL, Comala Document Management, 7Pace Time Tracker, Jira Misc Workflow Extensions, BigPicture): read their product pages before the craft step.
 
 ## Gaps and how to answer them (Less important)
 

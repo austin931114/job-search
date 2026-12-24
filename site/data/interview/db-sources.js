@@ -28,8 +28,6 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
       u: "https://handbook.gitlab.com/job-description-library/engineering/infrastructure/database-reliability-engineer/" },
     h_little: { g: "How employers interview", t: "Kendra Little: three mistakes before a DBA interview",
       u: "https://www.red-gate.com/blog/database-devops/overcome-the-top-3-mistakes-in-preparing-for-a-dba-interview/" },
-    h_george: { g: "How employers interview", t: "An interviewer's list for database administrators, 2019",
-      u: "https://george24601.github.io/2019/09/21/dba-interview.html" },
     h_dantoni: { g: "How employers interview", t: "Joey D'Antoni: questions for senior SQL Server administrators, 2021",
       u: "https://joeydantoni.com/2021/05/19/senior-sql-server-dba-job-interview-questions-2021/" },
     h_ozar: { g: "How employers interview", t: "Brent Ozar: favorite interview questions, with comments by readers, 2020",

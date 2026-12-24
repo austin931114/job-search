@@ -9,7 +9,7 @@
 **Audiences covered:** online-test, peer-tech, founder-or-CEO, recruiter-screen (in some reports only, before or after the test)
 **Evidence strength:** Medium: the posting prints the three steps; about 9 to 12 candidate reports exist, all for other titles and mostly other regions, read as Glassdoor search summaries except one page of 3 product designer reports read in full on 2026-12-23; none covers an AI Finance Agent role or a US Applied AI Engineer.
 **Process in one line:** posting: an online assessment or practical task, a technical interview, then a CEO or final round, with an offer within 1 week for strong candidates; reports for other roles add a timed TestGorilla test, live coding and system design, and an HR call before or after the test, over 2 to 4 weeks [candidate reports only].
-**Study first:** [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Machine learning basics](../../site/subject.html?id=ml), [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other)
+**Study first:** [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [How language models work](../../site/subject.html?id=ml), [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other)
 **Biggest risk:** the timed online test comes first and decides most outcomes, and HR may undersell it, so practice timed Python problems on heaps and graphs plus ML and PyTorch basics with no AI help, and take the test in a long, quiet slot the day the link arrives.
 
 ## The 15-minute version (More important)
@@ -112,21 +112,21 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance (reordered on 2026-12-23 in the review, so that what the test asks comes before how tests work):
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic "When the coding round is a puzzle" walks through Dijkstra's method with a heap.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
+- More important: [How language models work](../../site/subject.html?id=ml) `ml` and [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. The longer text of `ml`, "PyTorch basics for an LLM application engineer", covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - More important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: candidate reports name TestGorilla; its topic "TestGorilla: short tests where a skip counts as wrong" covers no going back, webcam snapshots and one display.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: HR once quoted far too short a length, and a product designer's clock started when the email was sent [candidate reports only]; it covers what to ask, the setup the day before, and the time per item.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the first step may be a practical task instead of a test.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the posting asks for Python and backend work, and comfort with messy real-world data.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: the posting asks for Python and backend work, and comfort with messy real-world data.
 - More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: candidates describe a proctored test (screen share, a phone camera, in one report AI proctoring), and the AI rule for this test is not reported; ask for it in writing.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for claims, renewals and payments, with dangerous steps behind code and a person; its topic "Design an agent for a claims, support or finance task" walks through a claims agent.
-- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluation and monitoring are named, and they are your main gap.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` and [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`: evaluation and monitoring are named, and they are your main gap.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: documents and knowledge bases are named in the posting.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the agent connects to internal APIs and business systems.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the posting asks you to design evaluation, monitoring and fallback flows, and candidates describe a system design talk.
 - More important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`: the posting asks you to prototype, test with users or operators, then productionize what works, and rules out treating AI as demos.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
-- More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
+- More important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: this posting prefers Python, but the shared form asked about Node.js and one AI and ML candidate's technical interview turned to it [candidate reports only]; answer at your true level.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - More important: [Payment networks](../../site/subject.html?id=payments) `payments`: payments are one of the named workflows.
@@ -142,7 +142,7 @@ In order of importance (reordered on 2026-12-23 in the review, so that what the 
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review).
 
 Missing from the site:
-- Insurance renewals and premiums an agent touches (how a renewal works, what moves a premium, and what an agent may tell a customer about either): the posting names renewals; `agents` (its topic "Design an agent for a claims, support or finance task") covers a claims agent with policy checks and a person approving every payment, and `ind-fin` covers how an insurer earns and the US rules on insurers' AI, but no subject covers how a policy renewal works or what moves one customer's premium. (Narrowed on 2026-12-23, twice.)
+- How an insurance policy renews, what moves one customer's premium, and what an agent may tell a customer about either. The posting names renewals. The site covers a claims agent with policy checks, and how an insurer earns.
 
 ## Gaps and how to answer them (Less important)
 

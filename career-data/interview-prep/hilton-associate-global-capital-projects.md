@@ -106,7 +106,7 @@ In order of importance:
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risks and changes on renovations.
 - More important: [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`: forecasting a budget; earned value itself is not in the posting.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: behavioral answers with numbers.
-- More important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: closeout is named in the posting; who signs what, and work in an occupied building.
+- More important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: closeout, occupancy analysis and move readiness are named in the posting; who signs what, desk ratios, and work in an occupied building.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: why Hilton and a question about hospitality are reported at the recruiter prescreen.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager interview is where the missing facilities background will be tested [inferred from JD and report 092].
 - Less important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: contractor change orders on renovations; the posting does not name them.
@@ -121,7 +121,7 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way: no report describes a technical round for this team or any Hilton real estate job, and the posting asks for no coding, so a puzzle is unlikely but not ruled out.
 - Can skip: none.
 
-Missing from the site: office occupancy and utilization analysis (seats, peak and average use, desk ratios), a named duty; move management (move readiness, handoff to Workplace Services), named in the posting; how corporate real estate, workplace services and capital projects teams split the work. Now on the site: closeout and the punch list in [The owner's side of capital projects](../../site/subject.html?id=pm-capital).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

@@ -112,6 +112,7 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews; GitHub Copilot is named for the job.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: SQL, NoSQL and REST APIs are named.
 - More important: [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: React or Angular with Node.js is named in the posting.
+- More important: [Python web backends with Django: requests, migrations, DRF and Celery](../../site/subject.html?id=django) `django`: Django or Flask is named in the posting.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: for "how would you build" questions.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every panel has behavioral questions.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is named.
@@ -120,8 +121,8 @@ In order of importance:
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI governance and Responsible AI (report 013); fairness tests and when to delay a launch.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the guide's top tip is to know what sets Navy Federal apart from other financial firms; this gives the one-minute shape, `ind-fin` the facts.
-- Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`.
-- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: one 2025 data scientist report asked about classic models.
+- Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`, [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`.
+- Less important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: one 2025 data scientist report asked about classic models.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Azure operations](../../site/subject.html?id=azure) `azure`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came; the FAQ says it must be done before the application counts.
@@ -131,7 +132,8 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: graph databases, because the posting names vector and graph databases. Now on the site: what React is (components, props and state) in [Languages in the posting that you do not use yet](../../site/subject.html?id=langs); how a regulated lender reviews AI for fairness and model risk, in [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) (SR 26-2 and decline reasons for credit models) and [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) (fairness tests and the four-fifths rule). Site wording to fix: the AI engineer sheet says Navy Federal "bans" AI in live rounds; its own page asks candidates to "avoid" AI tools or outside help (as of 2026-12-23; [1]).
+Missing from the site:
+- Graph databases, because the posting names vector and graph databases.
 
 ## Gaps and how to answer them (Less important)
 

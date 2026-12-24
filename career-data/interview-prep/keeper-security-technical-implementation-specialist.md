@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Keeper's careers page gives only a general order of steps; 6 Glassdoor reports read as search summaries, 4 from 2025 or 2026, all for engineering or design, none for implementation, support or customer success.
 **Process in one line:** Keeper's careers page gives a recruiter call, then the team or hiring manager (engineering candidates also meet the CTO); engineering reports add a personality list and a timed cognitive test of about 50 questions right after the HR screen (one report, March 2025) and take 1 to 2 weeks in all [candidate reports only]; no report covers this title, so expect about 4 to 5 steps (inferred), with references before the final offer and a background check after it.
-**Study first:** [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed), [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start), [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin)
+**Study first:** [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed), [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start), [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin)
 **Biggest risk:** the timed cognitive test that a March 2025 report places right after the HR screen, and says removes a failing candidate from every Keeper opening [candidate reports only, 1 of 6], coming after a required form question on having personally led an enterprise SaaS implementation (answered on the form; see report 162).
 
 ## The 15-minute version (More important)
@@ -117,12 +117,14 @@ Study sheet for the job family: [Implementation, technical account and customer 
 In order of importance:
 - More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: the timed cognitive test of about 50 questions reported in 2025, which may be PI's; that report says a fail ends every Keeper application.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask the recruiter which test comes, its rules and its time limit, and set up before you open the link.
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SAML SSO, SCIM and the SAML versus OIDC question.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: SAML SSO, SCIM and the SAML versus OIDC question.
+- More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: provisioning is a named duty: how a hire, a job change and a departure reach every app.
 - More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the personality list of adjectives reported in 2025.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the other kinds of test, in case the recruiter names a different one.
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what changes in an implementation loop.
+- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: what changes in an implementation loop.
 - More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Active Directory, Entra ID, Group Policy and device management.
 - More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows and PowerShell for a Linux person; macOS differences.
+- More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell and Windows troubleshooting are named in the posting, and Active Directory is a required concept.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: technical discovery is the first named duty.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: from contract to daily use, and the handoff.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: run and troubleshoot containers and their logs.
@@ -144,9 +146,9 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access and session recording. No subject covers them (the site uses "privileged access" only as an audit term, and "password manager" only in a note on passkeys). Now on the site: scheduled secret rotation and why it can break apps, for AWS Secrets Manager, in [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam).
-- Directory sync: how a sync tool reads organizational units and groups. Now on the site: LDAP binds and searches, a term in [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin).
-- Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management. Now on the site: going live in small steps, a pilot team first and then everyone, with a number to watch and a way back, in [From a demo to real use](../../site/subject.html?id=design-live), and what Group Policy is, in [Operating system basics](../../site/subject.html?id=os). Still missing: pushing an extension or a desktop app to every PC.
+- Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access and session recording.
+- Directory sync: how a sync tool reads organizational units and groups.
+- Rolling out an endpoint app at scale: pushing a browser extension or a desktop app to every PC by Group Policy or device management.
 
 ## Gaps and how to answer them (Less important)
 

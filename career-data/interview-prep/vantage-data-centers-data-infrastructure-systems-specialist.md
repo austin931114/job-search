@@ -90,7 +90,7 @@ Spare: "How much of the automation is in Go or Java today, and what would you wa
 
 Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng), plus the data center subjects below.
 
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: interval data, totals and gaps.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: interval data, totals and gaps.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: a bill against the readings; complete, unique, in-range data.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: loads that can run twice, late rows.
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` and [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: changes with a way back; a year of interval data.
@@ -106,7 +106,7 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 - Can skip: none; no source shows a round that leaves out a posting topic.
 
 Missing from the site:
-- The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill and the mock bill check before release (`dc-data`), flat-rate against metered pricing (Capacity planning), and what Dominion bills a large site ("The rules: Virginia power and land first, standards second").
+- The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill, the mock bill check before release, flat-rate against metered pricing, and what Dominion bills a large site.
 
 ## Gaps and how to answer them (Less important)
 

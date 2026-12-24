@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: search summaries of Socure data scientist loops from 2024 to 2026 agree on one pattern, but none names Client Analysis.
 **Process in one line:** recruiter call, a live SQL and Python screen with a medium Python problem (PySpark in two 2025 reports), hiring manager, a take-home that compares classification models (length not reported for data scientists), a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks.
-**Study first:** [SQL](../../site/subject.html?id=sql), [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Machine learning basics](../../site/subject.html?id=ml)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics)
 **Biggest risk:** the live screen had an easy-to-medium or medium Python problem in 3 reports from 2024 to 2025, and once tested PySpark without warning (January 2025), which makes it a timed algorithm test in practice.
 
 ## The 15-minute version (More important)
@@ -109,24 +109,24 @@ Stories from your story bank ([22]):
 
 Study sheet for the job family: [Data scientist](../../site/prepare.html?job=data-sci)
 
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: window-function questions in two 2024 screens ([7]).
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: window-function questions in two 2024 screens ([7]).
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a LeetCode-medium problem in February 2025 and medium Python in 2024 ([7]); your weak spot.
-- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark in January and February 2025 ([7]); Spark and Databricks in the posting ([1]).
+- More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: PySpark in January and February 2025 ([7]); Spark and Databricks in the posting ([1]).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: pandas-style tasks the PracHub guide suggests ([11]).
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: AUC and regression questions; precision, recall and splits.
-- More important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: reading SHAP output, which the posting names, to explain one applicant's score.
+- More important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: AUC and regression questions, precision, recall and splits, and reading SHAP output, which the posting names, to explain one applicant's score.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: cutoffs and review bands, the posting's threshold tuning.
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: p-value questions.
-- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the take-home and panel; "explain AUC to a non-technical person" was asked ([7]).
+- More important: [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: p-value questions.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [A data take-home: layout, loading and the review call](../../site/subject.html?id=takehome-data) `takehome-data` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the take-home and panel; "explain AUC to a non-technical person" was asked ([7]).
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: "What do you know about our industry?", KYC and CIP, synthetic identity fraud, and fraud capture at a review rate (added 2026-12-23).
 - More important: [Identity fraud and verification checks](../../site/subject.html?id=id-fraud) `id-fraud`: identity verification and fraud prevention, strongly preferred in the posting: how document checks work, and first-party fraud.
 - More important: [Fraud score evaluation and retro studies](../../site/subject.html?id=fraud-score) `fraud-score`: score band tables, KS and Gini, and retro study design, the client work behind the posting's backtesting.
-- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`; [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`; [Tableau and Looker](../../site/subject.html?id=looker) `looker` and [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake, Redshift); [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` (Airflow, SFTP files); [Data quality](../../site/subject.html?id=quality) `quality`; [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (named in the posting); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (asked by the recruiter, [11]); [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way of a mock client); [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (the VP final); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the range differs by hub, [1]); [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (the form asks consent to an identity check, [18]); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake, Redshift), [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` (Airflow, SFTP files), [Improve a dashboard](../../site/subject.html?id=dash) `dash` (dashboarding) and [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (LLM and agent workflows): all named in the posting.
+- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`; [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`; [Tableau and Looker](../../site/subject.html?id=looker) `looker`; [Data quality](../../site/subject.html?id=quality) `quality`; [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (asked by the recruiter, [11]); [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way of a mock client); [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (the VP final); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the range differs by hub, [1]); [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (the form asks consent to an identity check, [18]); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - Less important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: only its patient matching part: matching rules and scores, blocking and the two errors, the method behind entity resolution.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site (beyond what `ind-fin` covers; [21]):
-- Graph analytics, named in the posting ([1]). "Identity fraud and verification checks" (`id-fraud`) covers only link analysis: grouping applications that share a phone, email, address, device or SSN.
+Missing from the site:
+- Graph analytics, named in the posting ([1]). The site covers only link analysis: grouping applications that share a phone, email, address, device or SSN.
 
 ## Gaps and how to answer them (Less important)
 

@@ -139,8 +139,8 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: 2 of the 3 reports read in full describe no reply after the last round.
 
 Missing from the site:
-- AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. Tools in the posting that you have not used gives the method for an honest answer, and The owner's side of capital projects explains the MEP systems behind the schematics and what as-built drawings are, but neither teaches reading or updating a drawing; the site's capacity role page says the track does not teach drawing software.
-- Colocation order tracking: how an order for space, power or a cross connect moves from signature to installation, and which counts and intervals to trend. The posting asks for order management tracking; the capacity guide forecasts from contracts and the sales pipeline, and its DCIM text covers maintenance work orders, not customer orders. Narrowed on 2026-12-23: `ind-dc` explains what a colocation customer pays for (monthly fees for reserved power and space, plus cross connects), but not how an order moves to installation.
+- AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. The site explains the systems behind the schematics and what as-built drawings are, not how to read or update a drawing.
+- Colocation order tracking, which the posting asks for: how an order for space, power or a cross connect moves from signature to installation, and which counts and intervals to trend.
 
 ## Gaps and how to answer them (Less important)
 

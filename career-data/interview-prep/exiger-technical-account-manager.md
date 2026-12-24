@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Exiger publishes no interview steps; 7 Glassdoor reports read as search summaries, 4 from 2025 or 2026, none for a technical account manager. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** a phone screen on background, salary and industry knowledge, then a round with one technical and one behavioral interviewer, then a mostly behavioral panel or one-on-ones, 2 to 3 rounds [candidate reports only, intern 2025 and research associate 2026; none for a TAM]; time to offer from about 3 weeks to 12 months in other roles' reports.
-**Study first:** [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault)
+**Study first:** [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault)
 **Biggest risk:** the posting asks for 3 to 6 years in a client-facing technical role, and SFTP, SAML and webhooks are not yet in your record, so the technical round is where the gap shows.
 
 **Customers:**
@@ -103,20 +103,21 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: names the TAM loop directly.
+- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: names the TAM loop directly.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST and webhooks are named.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: integrations that break after a change.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the technical round's likely shape.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping two systems in step, including files and SFTP.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and SQL are required.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: Airflow, Spark and dbt are named.
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO/SAML and credential rotation.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: SSO/SAML and credential rotation.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: release readiness is a named duty.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: escalation owner under SLAs.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: reading logs is required.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: non-technical audiences are named.
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the job title; technical account health at QBRs, and a first-90-days plan.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: the job title; technical account health at QBRs, and a first-90-days plan.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the phone screen tests industry knowledge; it has a sentence for Exiger and explains third-party risk.
+- More important: [Supplier risk, sanctions and export controls](../../site/subject.html?id=trade-risk) `trade-risk`: what Exiger's clients screen for: suppliers below the first tier, the forced labor import rules, and how a sanctions match is worked.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the phone screen asks for salary expectations.
 - More important: [Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP](../../site/subject.html?id=sec-frameworks) `sec-frameworks`: its FedRAMP section says what FedRAMP means for a government client's data; the phone screen tests industry knowledge.
 - More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders.
@@ -126,8 +127,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Suppliers below the first tier and forced labor screening. Clients' data and questions use these words. Now on the site: third-party risk basics and software supply chain lists (SBOM) in [Security and identity](../../site/subject.html?id=ind-sec).
-- Credential rotations as a client process.
+- Credential rotations as a client process: the notice, the days when the old and the new one both work, and the check before the old one is turned off. The site covers rotating a secret on AWS.
 
 ## Gaps and how to answer them (Less important)
 

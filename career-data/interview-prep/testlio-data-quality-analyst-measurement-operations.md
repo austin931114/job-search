@@ -89,7 +89,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser` and [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: the network panel, and reading requests and payloads.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: Postman and reading calls and responses.
 - More important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: a proxy needs a trusted root certificate to read HTTPS; the "Certificate pinning" term explains why a pinned app hides its traffic ([15]).
-- More important: [Mobile apps](../../site/subject.html?id=mobile) `mobile`: iPhone and Android testing.
+- More important: [When a mobile app fails](../../site/subject.html?id=mobile) `mobile`: iPhone and Android testing.
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: media measurement and counts that disagree.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducible bug reports, and the root cause, not the symptom.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: raw logs and session data, and AI in testing.
@@ -97,20 +97,20 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`, [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: two 2025 reports for other Testlio roles had tests before the interviews, including likely TestGorilla logic, reading and personality tests ([13], [14]).
 - More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: Charles Proxy setup on iPhone and Android, which the posting requires.
 - More important: [Analytics event tracking: the tracking plan and proving each event fires](../../site/subject.html?id=events) `events`: tracking specs and proving each event fires as specified, the core duty.
+- More important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: connected TV is named in the posting: getting a test build onto Roku, Fire TV, Apple TV and Chromecast, and checking the ad calls in order.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: finding duplicates in session data at scale.
-- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: events that fire only sometimes.
-- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Statistics and experiments](../../site/subject.html?id=stats) `stats`: what a dashboard drop means.
+- Less important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: events that fire only sometimes.
+- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: what a dashboard drop means.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: an hourly rate is asked.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: no reports either way for this role; the 2025 logic and reading tests were likely TestGorilla's ([13]).
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
 - Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: CTV ad prices, unmeasured CTV spend and video viewability, for "What do you know about our industry?" at a media client (added to the site 2026-12-23).
 - Can skip: none. No report shows that a Testlio round leaves any of these out.
 
-Missing from the site (site search, 2026-12-23; [16]):
-- Video event order: the full expected sequence of a video session's events; `events` checks only that a start comes before its complete.
-- Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. "Connected TV" appears in ad tech text (`adtech`, `ind-ad`) and in passing in `events`, not in anything on testing.
+Missing from the site:
+- The full order of events in a video session around the ads: session start, content start, progress, pause, buffering and complete. The site covers the order of ad events, and checks only that a start comes before its complete.
 - Media analytics platforms: Adobe's media analytics and Nielsen. An outside reference: Adobe's "Test 1: standard playback" validation page ([12]).
-- Contractor pay through payment platforms such as PayPal and Payoneer: `hire-agency` covers W2, 1099 and self-employment tax, but not payment platforms.
+- Contractor pay through payment platforms such as PayPal and Payoneer. The site covers W2, 1099 and self-employment tax.
 
 ## Gaps and how to answer them (Less important)
 

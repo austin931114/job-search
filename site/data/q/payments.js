@@ -262,7 +262,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a district court judgment vacating the 21-cent cap. The court's opinion says the vacatur takes effect when its mandate issues, so it did not change the fees charged that day. Say \"the rule text sets\" rather than \"the current cap is\", and check the status before an interview (checked 2026-12-23: no report of the mandate found). The cap applies to issuers with $10 billion or more in assets.",
+    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a judgment vacating the 21-cent cap. That takes effect only when the court's mandate issues, so fees did not change that day. Say \"the rule text sets\" rather than \"the current cap is\", and check the status before an interview (on 2026-12-23 we found no report of the mandate). The cap applies to issuers with $10 billion or more in assets.",
     "w": [
       "No raise was announced. The cap was challenged in court.",
       "",
@@ -288,7 +288,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A 3-D Secure challenge with a one-time code on every online card purchase"
     ],
     "a": [1],
-    "e": "Requirement 6.4.3 asks for an inventory of the scripts on payment pages and an authorization for each one, and 11.6.1 asks for a way to detect changes or tampering on those pages. Both took effect on March 31, 2025, with 12.3.1 (targeted risk analysis). The SAQ A self-assessment, for merchants that fully outsource their payment page, dropped these two but added a check that the merchant's site is not open to script attacks. In support, a script change on a checkout page is now a compliance event, not just a bug.",
+    "e": "Requirement 6.4.3 asks for an inventory of the scripts on payment pages, each one authorized, and 11.6.1 for a way to detect changes or tampering on those pages. The SAQ A self-assessment, for merchants that fully outsource their payment page, dropped these two but added a check that the site is not open to script attacks. In support, a script change on a checkout page is a compliance event, not just a bug.",
     "w": [
       "PCI DSS has testing rules, but these two requirements are about the scripts on payment pages, not a yearly test of the whole site.",
       "",
@@ -360,7 +360,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It splits the oversight of all crypto trading between the SEC and the CFTC from 2026"
     ],
     "a": [1],
-    "e": "The law lets only permitted issuers offer payment stablecoins in the US. It requires reserves of at least 1 to 1 in safe assets with a published monthly reserve report, the technical ability to block, freeze and reject illegal transactions, and a ban on paying holders interest or yield just for holding the coin. It takes effect on the earlier of 18 months after enactment (January 18, 2027) or 120 days after the regulators' final rules. From July 18, 2028, exchanges may not offer a non-permitted stablecoin to people in the US.",
+    "e": "Only permitted issuers may offer payment stablecoins in the US. The law requires reserves of at least 1 to 1 in safe assets, with a published monthly report, and bans paying holders interest just for holding the coin. It takes effect on the earlier of 18 months after enactment (January 18, 2027) or 120 days after the regulators' final rules. From July 18, 2028, exchanges may not offer others to people in the US.",
     "w": [
       "The law bans issuers from paying holders interest or yield just for holding the coin.",
       "",

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: there are no candidate reports at all, in English or Mandarin, and no posting on the board lists interview steps, so every step and question below is inferred from the posting.
 **Process in one line:** Not reported; a likely loop is an intro call, a deep dive on what you built, a practical GTM build or design, then team and values talks, perhaps with a founder and an SF visit (inferred); time to offer unknown.
-**Study first:** [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build), [Tools in the posting that you have not used](../../site/subject.html?id=worktools), [Walk me through your project](../../site/subject.html?id=project)
+**Study first:** [Building lead tools: enrich, score, send](../../site/subject.html?id=gtm-build), [Tools in the posting that you have not used](../../site/subject.html?id=worktools), [Walk me through your project](../../site/subject.html?id=project)
 **Biggest risk:** the job is judged on meetings booked and pipeline created and you have no GTM, Clay or CRM work, so build a small enrichment and scoring demo on public data before the first call and be ready to walk through it.
 
 ## The 15-minute version (More important)
@@ -115,7 +115,7 @@ A model from another company, not Adaption: a GTM engineering posting at Ashby, 
 Study sheet for the job family: [GTM engineer](../../site/prepare.html?job=gtm)
 
 In order of importance:
-- More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the core of the job: enrich, score, route and measure; it also explains how a build in Clay is shaped, with tables, waterfalls, credits and Claygent, the tool the posting names.
+- More important: [Building lead tools: enrich, score, send](../../site/subject.html?id=gtm-build) `gtm-build`: the core of the job: enrich, score, route and measure; it also explains how a build in Clay is shaped, with tables, waterfalls, credits and Claygent, the tool the posting names.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting asks for deep Clay fluency, and Clay is not on your CV; it shows how to answer for a tool you have not used.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Adaption cares most about what you built and its impact.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one clean source of truth for every account.
@@ -129,7 +129,7 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python or TypeScript on real account data.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: meetings booked and pipeline created are the scorecard.
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the posting asks for experiments on every play; test each one against a holdout group.
+- More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats`: the posting asks for experiments on every play; test each one against a holdout group.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting measures the work in hours saved and asks you to know when automation should step aside for a human; this covers when an LLM is the wrong tool, ranking use cases by value and risk, and measuring a rollout.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one thing about Adaption you looked up, such as the AutoScientist launch.
@@ -143,7 +143,7 @@ In order of importance:
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: no reports either way, and the posting names no pricing or retention topic; it explains why AI agents now do research and outreach that once needed more sales seats, and how software prices moved to usage and outcomes, which can help with why Adaption.
 
 Missing from the site:
-- A Claude Code skill that gives sellers account research: Building an MCP server now shows how to build the server, and the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, but nothing shows how to write a skill; the site has no match for Claude Code skills.
+- A Claude Code skill that gives sellers account research. The site shows how to build an MCP server and how coding agents work, but not how to write a skill.
 
 ## Gaps and how to answer them (Less important)
 

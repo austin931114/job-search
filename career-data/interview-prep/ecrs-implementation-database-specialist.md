@@ -104,6 +104,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 In order of importance:
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: advanced Excel is required, and an Excel task is the likeliest test.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: evaluating supplier data, and checking that an import is complete and its totals right.
+- More important: [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail) `ind-retail`: the data this job loads: barcodes, store and supplier item codes, packs, prices and price batches, and supplier EDI.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: manipulating and importing customer data, which the posting names: duplicates, bad data at entry, bulk changes with a backup and a dry run.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when the supplier's item count and the customer's do not match.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: bringing a new store and its suppliers to go-live.
@@ -120,14 +121,12 @@ In order of importance:
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it lists ECRS among software vendors for one industry, whose edge is deep knowledge of that industry's rules, which helps for why ECRS; its pricing and contract parts are far from the posting's data work, and there are no reports either way.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading a messy product file, joining it to another and counting it, if Python is allowed; the posting names Excel and APIs, not code.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: in case the role writes SQL; ask.
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what implementation interviews ask at other employers.
+- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: what implementation interviews ask at other employers.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: if the recruiter names an Excel or data test.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and may be low, so ask for the range first.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the short recap after each round, with 190 applicants in the first day and 255 by the second.
 
-Missing from the site:
-- Retail point-of-sale item and price data: UPC and PLU codes, SKU and vendor item codes, case pack and unit of measure, and price batches. The only UPC on the site is a fiber connector, and PLU and case pack appear nowhere. Checked on 2026-12-23: none of the new industry subjects covers retail; `ind-saas` names ECRS in one line only.
-- Supplier EDI for item data: how suppliers send item, cost and price updates to a retailer by EDI instead of spreadsheets, as with ECRS's Gateway EDI and EDI Fast Track. The site mentions EDI only in passing: in the text behind Connect two systems (file links to old systems), in Freight cost analysis (`freight`: carrier status messages, EDI 214), in Lead times, stock and freight (`dc-supply`: a warehouse provider's EDI links), and as healthcare X12 files (claims and coverage checks) in Healthcare: who pays whom, health data and the 2027 deadlines (`ind-health`); nothing covers retail supplier item EDI. Corrected on 2026-12-23 (review): the freight and stock mentions were missing from this list.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

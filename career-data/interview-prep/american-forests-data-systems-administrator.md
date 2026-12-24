@@ -110,6 +110,7 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 
 In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: what one row means, and a bridge table for allocations across agreements and projects.
+- More important: [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants) `ind-grants`: the core of the job: one tracker for agreements, deliverables and tree allocations that counts nothing twice and stays in step with Unanet and Raiser's Edge.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the reported questions ask about your interest in the role and what excites you about working with trees ([12]) [candidate reports only]; give a reason from your past and one thing about American Forests you looked up.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the screens asked about your past experience ([12]) [candidate reports only]; have a 60-second version for a data systems job.
 - More important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: a December 2025 screen asked why the candidate was leaving their job ([12]) [candidate reports only].
@@ -130,18 +131,20 @@ In order of importance:
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: the posting asks you to lead data mapping, migration and testing.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the posting asks for reports, views and dashboards that staff use on their own.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting asks that impact data stay consistently defined; give each impact number one definition.
-- More important: [Public sector data](../../site/subject.html?id=gov) `gov`: the posting names grant reporting; check a grant report's numbers before it goes out, when each funder defines its own measures.
+- More important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: the posting names grant reporting; check a grant report's numbers before it goes out, when each funder defines its own measures.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: the posting names a warehouse or lakehouse such as Databricks; its deeper reading, Cloud data platforms, covers Delta Lake on Databricks and the lakehouse building blocks.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: the posting asks for automation and AI with a clear sense of their limits; keep AI actions behind a person.
-- More important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: the posting names user access, permissions and testing a change; this covers access reviews and tests before release.
+- More important: [County application analyst jobs](../../site/subject.html?id=it-analyst) `it-analyst`: the posting names user access, permissions and testing a change; this covers access reviews and tests before release.
+- More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: managing user access and permissions is a named duty: what happens at a hire, a job change and a departure, and the record an auditor checks.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python for data transformation is a nice-to-have in the posting.
-- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: no reports either way; the posting names Databricks, which runs on Spark, but no streaming work [inferred from JD].
+- Less important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: no reports either way; the posting names Databricks, which runs on Spark, but no streaming work [inferred from JD].
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; no test or coding round is reported, and the posting names none.
+- Less important: [Prioritization and intake: RICE, one front door and a capacity budget](../../site/subject.html?id=pm-intake) `pm-intake`: staff will ask for new fields, views and reports; one front door and a simple score keep that queue fair; no reports either way.
 
 Missing from the site:
-- Airtable permissions: who may create, edit, comment on or only read a base: Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project now covers base design with linked records, lookups and rollups, views, automations, interfaces and synced tables, but shows access only as interface pages built for each audience, not Airtable's permission levels.
-- Nonprofit systems of record: Raiser's Edge for fundraising and Unanet for finance, and the keys that tie them to program data: ind-gov explains how nonprofits mix agency contracts, grants and donations, and fundraising appears only in a business case about a fundraising letter, but nothing covers a fundraising or nonprofit finance system; no match for Raiser's Edge or Unanet.
-- Answering a values question on diversity, equity and inclusion, such as the reported "what does DEI mean to you": stories links practice prompts that include a group overlooked in an analysis, but nothing covers how to answer a DEI question; the site has no match for DEI or DEIA.
+- Airtable permissions: who may create, edit, comment on or only read a base. The site covers base design, automations, interfaces and synced tables.
+- Raiser's Edge and Unanet on their own screens: how to export records or read them by API. The site covers what each system holds, the IDs that tie it to a grant tracker, and a scheduled check of the differences.
+- Answering a values question on diversity, equity and inclusion, which a candidate reported.
 
 ## Gaps and how to answer them (Less important)
 

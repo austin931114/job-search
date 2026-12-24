@@ -120,8 +120,9 @@ In order of importance:
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the demo or presentation is the most reported round.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting leads with discovery and requirements.
 - More important: [Recordkeeping rules for messages at financial firms](../../site/subject.html?id=fin-records) `fin-records`: capture, archiving, retention, supervision, eDiscovery and legal holds, SEC and FINRA rules, CFTC rules and off-channel messages, all named in the posting ([1]).
+- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: how calls are captured: SIPREC, session border controllers, trader turrets and Teams compliance recording.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: POC success criteria and sign-off, RFI and RFP answers.
-- More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere.
+- More important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: team selling with account executives; rivals in the Gartner report.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: security talks with IT and architecture.
 - More important: [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`: cloud, hybrid and on-premises deployment and sizing.
@@ -140,8 +141,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Communications surveillance: alerts on risky words or behavior in captured messages and calls, and how a reviewer closes them. `fin-records` covers supervisor reviews, not surveillance.
-- Voice and Teams capture: SIPREC, session border controllers and Teams compliance recording. `fin-records` lists phones, turrets and Teams as channels to capture, not how they are recorded.
+- Communications surveillance: alerts on risky words or behavior in captured messages and calls, and how a reviewer closes them. The site covers supervisor reviews and how calls and Teams meetings are recorded.
 
 ## Gaps and how to answer them (Less important)
 

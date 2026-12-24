@@ -104,9 +104,10 @@ In order of importance:
 - More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the posting requires ad tech experience and staying current with malvertising and industry trends; this subject gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: DevTools and HAR analysis are required, and both are gaps.
 - More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: reading ad tags and iframes in DevTools, and in-app SDK ad debugging with Charles, a nice to have in the posting.
+- More important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: the posting asks for VAST and video ad debugging: read a VAST response, its wrappers and its events in order.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: redirects are status codes and headers.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducing a report step by step.
-- More important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: cloaked ads show up only for some users and places.
+- More important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: cloaked ads show up only for some users and places.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: live malvertising incidents and timely updates.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: a high-volume queue and clear updates during live incidents are required.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: root causes for non-technical publishers.
@@ -123,11 +124,11 @@ In order of importance:
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Confiant sells security, and this subject explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run, since Confiant publishes none.
 
-Missing from the site (`adtech` covers the auction, header bidding with Prebid.js, Google Ad Manager line items, VAST, ads.txt, sellers.json and impression counts, and `ind-ad` the industry; checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
-- Malvertising and ad security, narrowed on 2026-12-23: `ind-ad` now gives Confiant's malvertising rate for 2025, the sessions that forced redirects hijacked that year, and one practice answer on handling a forced redirect. Still missing: how forced redirects, scareware, scam and prohibited creatives and cloaking work, and reproducing a report across device, browser, location and network: no subject teaches it; no match for cloaking or scareware (`websec` covers attacks on web apps).
-- Tracing a redirect chain through ad tags and creative JavaScript to the creative, narrowed on 2026-12-23: Proxy and SDK debugging on web and mobile (`proxy-debug`) now covers iframes and their frame context in DevTools, reading an ad tag in Elements, DOM change breakpoints and the Network Initiator column, and `ind-ad`'s practice answer names the step, but no subject shows how to follow the chain from the ad markup to the creative.
-- Creative review as trust and safety work: blocking rules, false-positive and false-negative disputes with platforms, consistent decisions: no match (`ml` covers precision and recall only as model metrics).
-- Buy-side transparency: buyers.json and the DemandChain object that Confiant asks DSPs to adopt: no match for either (`adtech` covers sellers.json only).
+Missing from the site:
+- Malvertising and ad security: how forced redirects, scareware, scam and prohibited creatives and cloaking work, and how to reproduce a report across device, browser, location and network.
+- Following a redirect chain from the ad markup through creative JavaScript to the creative itself. The site covers the tools for it (iframes, ad tags, DOM breakpoints, the Initiator column), but works no chain to its end.
+- Creative review as trust and safety work: blocking rules, disputes with platforms over false positives and false negatives, and consistent decisions.
+- Buy-side transparency: buyers.json and the DemandChain object, which Confiant asks DSPs to adopt.
 
 ## Gaps and how to answer them (Less important)
 

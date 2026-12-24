@@ -131,9 +131,9 @@ In order of importance:
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk assessments on every medium and large initiative; it also covers the RAID log.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive communications, and sound decisions without the full picture, are named duties.
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: scope and accurate project plans with business and technical experts.
-- More important: [Program sense: plan from a vague brief](../../site/subject.html?id=program-sense) `program-sense`: the posting asks you to plan initiatives, work with ambiguity and adjust when priorities shift; its hardware build stages are for device teams, not Corporate IT.
+- More important: [Plan a program from a vague idea](../../site/subject.html?id=program-sense) `program-sense`: the posting asks you to plan initiatives, work with ambiguity and adjust when priorities shift; its hardware build stages are for device teams, not Corporate IT.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: implementing and completing Azure, Atlassian, UiPath and Salesforce projects is the first duty; test plans, go or no-go, rollback, and hypercare for the service desk.
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: Agile, Scrum and Kanban are required; Kanban is covered here.
+- More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: Agile, Scrum and Kanban are required; Kanban is covered here.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you must build the KPIs, not only read them.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: executive and operational reports that you build yourself are a named duty.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira and Confluence are required and UiPath is named, and none is in your CV; it explains Jira issues, workflows, JQL, filters and boards, and how to answer about a tool you have not used.
@@ -154,13 +154,14 @@ In order of importance:
 - Less important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: deeper detail on the access part of SOX controls: a hire, a job change and a departure from the HR record to every app, and the record an auditor checks.
 - Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: Corporate IT runs many SaaS tools, but the posting does not name buying or contracts.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: SaaS projects are named ([1]); read its deal rules from the buyer's side (the vendor's SOC 2 report, data processing agreement and where data is stored) and its seat pricing for license costs. The posting names no pricing or revenue measure.
+- Less important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: only its numbers: first contact resolution and handle time, standard measures for a service desk; the posting asks for KPIs but names none.
 - Less important: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: a construction scheduling tool that the posting does not name (it names Jira and Confluence); no reports either way.
 
 Missing from the site:
-- OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting; `program-sense` turns a brief into goals and metrics, but no page on the site mentions OKRs.
-- UiPath RPA itself: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; `ai-biz` ranks AI use cases by value and risk, and `worktools` gives the way to answer about a tool you have not used, but no page mentions RPA.
-- A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, RTO and RPO. `survive` explains RTO and RPO for AWS, and `pm-implement` covers go or no-go criteria, a rehearsed cutover and a tested rollback, but no page walks through a BIA.
-- Corporate IT KPIs: service desk SLA attainment, first contact resolution, ticket backlog age, and SaaS license use as a cost measure. `metrics` teaches metric definitions with sales and SaaS revenue examples, `ind-saas` explains seat pricing and seat cuts at renewal from the vendor's side, and license use appears only as a customer health signal in the customer success pages.
+- OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting.
+- UiPath RPA: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting.
+- A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, and recovery targets. The site explains RTO and RPO, and a rehearsed cutover with a rollback.
+- Corporate IT KPIs: service desk SLA attainment, ticket backlog age, and SaaS license use as a cost measure. The site covers first contact resolution and handle time for contact centers.
 
 ## Gaps and how to answer them (Less important)
 

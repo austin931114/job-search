@@ -96,7 +96,7 @@ Typical: 2 steps after the application (a short recruiter or HR phone screen, th
 Study sheet for the job family: [Project controls and scheduling](../../site/prepare.html?job=controls)
 
 In order of importance:
-- More important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: the first duty; also covers pay applications, schedule of values and retainage.
+- More important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: the first duty; it covers pay applications, the schedule of values and retainage, how Holder's SCOs and PCCOs map to Procore, and billing for MEP equipment before it is installed (the MEP manifest).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the cash flow discrepancy question and billing against work done.
 - More important: [Cost forecasting, billing and month-end](../../site/subject.html?id=pm-forecast) `pm-forecast`: cost projections and owner billing are named; it works a cash flow check and over and under billing, the closest site text to the one reported technical question.
 - More important: [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`: cost projections and forecasts to complete.
@@ -117,7 +117,7 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the drug test and background screening after the offer.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the one project controls report describes its technical questions, finding discrepancies in cash flow projections and reasoning to a solution (2024; [8]), the other reports describe fit and experience questions ([9]), and the posting asks only for "computer skills" ([1]); none of this is an algorithm puzzle.
 
-Missing from the site: Holder's change document names SCO and PCCO and how they map to Procore, named in the sister posting (Change orders and cost reports has the Procore change event and the change order request, but not these two names); MEP manifest billing (what the manifest lists, how billing is checked), named in this posting. Now on the site: a worked cash flow discrepancy exercise, the one reported technical question, in [Cost forecasting, billing and month-end](../../site/subject.html?id=pm-forecast) (the worked example "one late delivery").
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

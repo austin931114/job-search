@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Navy Federal publishes its hiring steps and an interview guide, but no report covers a platform, DevOps or SRE interview there; the round content comes from the posting and from 5 general technical reports read as search summaries.
 **Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. 2025 reports for other Vienna technical jobs describe a recruiter call, sometimes a video call with one team member, then a panel of three or four mixing technical and behavioral questions, up to about 3 months in all (candidate reports only; none for a platform job). The posting has closed; your application is in.
-**Study first:** [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad), [Kubernetes: how it works](../../site/subject.html?id=k8s), [Azure operations](../../site/subject.html?id=azure)
+**Study first:** [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Kubernetes: how it works](../../site/subject.html?id=k8s), [Azure operations](../../site/subject.html?id=azure)
 **Biggest risk:** the core duty is running and repairing AKS clusters, and report 040 finds cluster administration depth and scale numbers the weakest part of the match, so the question whether your past clusters were AKS, and how big they were, needs a true and exact answer.
 
 ## The 15-minute version (More important)
@@ -105,7 +105,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/prepare.html?job=devops)
 
 In order of importance:
-- More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: troubleshooting pods and nodes is the core duty.
+- More important: [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad) `k8s-bad`: troubleshooting pods and nodes is the core duty.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: architecture, scheduling, storage and networking are named.
 - More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: upgrades, patching and node pools are named; its AKS column says who runs upgrades and that node images come weekly and must be applied within 90 days.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: AKS, Azure networking and Azure Monitor are named.
@@ -126,7 +126,7 @@ In order of importance:
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitOps is named; know branches and pull requests.
 - Less important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`, [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`, [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way at Navy Federal.
-- Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: rolling a change across a fleet in waves, as for an AKS upgrade across many clusters.
+- Less important: [Infrastructure design with numbers](../../site/subject.html?id=design-infra) `design-infra`: rolling a change across a fleet in waves, as for an AKS upgrade across many clusters.
 - Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: how a member-owned credit union earns money, with a sentence for Navy Federal; the facts for "why us" and for `ind-how`.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came after you applied; the FAQ says it must be done before the application counts.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives the range; give the same number as on the form.
@@ -134,7 +134,8 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: the steps of an AKS node image upgrade and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic "Azure for a DevOps or platform job: AKS, Pipelines and Bicep" in [Azure operations](../../site/subject.html?id=azure); drains, version skew and PodDisruptionBudgets in the topic "Drains, upgrades and disruption budgets" in [Kubernetes: how it works](../../site/subject.html?id=k8s).
+Missing from the site:
+- The steps of an AKS node image upgrade and node surge settings, because the posting names upgrades, patching and node pools.
 
 ## Gaps and how to answer them (Less important)
 

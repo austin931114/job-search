@@ -115,9 +115,9 @@ In order of importance:
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: email and ticket replies, knowledge base articles and FAQs are named; it covers help articles.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: prompt, courteous and empathetic handling is named.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: phone support is named, and a mock call is a possible step [inferred from JD].
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: training delivery is required; its presentation part plans a short session and covers "teach us something in ten minutes", and it says how account work differs from support.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: training delivery is required; its presentation part plans a short session and covers "teach us something in ten minutes", and it says how account work differs from support.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: finding root causes under pressure is a named competency.
-- More important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: testing new features and releases is named; read only its part on testing a change before release.
+- More important: [County application analyst jobs](../../site/subject.html?id=it-analyst) `it-analyst`: testing new features and releases is named; read only its part on testing a change before release.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: your approach to customer success was asked in a 2026 Cordance HR interview ([17]) [candidate reports only], and this team works with Customer Success ([1]).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Kayako, Zendesk, Freshdesk, Salesforce, HubSpot, Teams and Zoom are named; its ticketing and HubSpot parts fit, and these tools are gaps ([18]).
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Foundational AI Literacy is a listed competency ([1]).
@@ -146,9 +146,8 @@ In order of importance:
 
 Changed on 2026-12-23 (review): `demo` and `explain` moved up, because training delivery is required and is a gap; `pm-implement` and `leader` moved to Less important, because the posting does not name them and the reports behind them come from a President-level loop; `ind-saas` and `hire-follow` were added; the reasons for `onboarding`, `why` and `hire-manager` were corrected to match the reports.
 
-Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js and the subject id list, and of the guide texts behind the subjects):
-- Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens.
-- Not missing: Kayako has no match, but `worktools` covers Zendesk and Freshdesk, which work the same way.
+Missing from the site:
+- Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets, on their own screens. The site says what the web store syncs with them (prices, stock, ship-tos, orders and payments).
 
 ## Gaps and how to answer them (Less important)
 

@@ -96,6 +96,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: the job is to design, build, test and refine AI agents.
+- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the core of the posting: designing voice and chat conversations (intents, slots, confirmations, handover), and the contact center terms it prefers (CCaaS, ACD, IVR).
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: testing and refining agents is named.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: design workshops and turning business goals into solutions are named.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: a design exercise or presentation is likely.
@@ -107,8 +108,8 @@ In order of importance:
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: dialog scripts and prompts are written work.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a workshop run with the panel as the customer.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: delivery projects often start small.
-- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: precision and recall help when you tune intents.
-- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: back-end calls and model choice.
+- Less important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: precision and recall help when you tune intents.
+- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: back-end calls and model choice.
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: when an LLM is the wrong tool, for the "when would you use an LLM instead" follow-up, and how to rank a customer's use cases.
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: older NiCE engineering reports had an aptitude or numeracy test.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its row for this job says no process is printed, and no NiCE rule on AI tools was found, so ask the recruiter.
@@ -116,9 +117,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Conversation design for voice and chat (intents, slots, reprompts, confirmations, personas, handover to a person): the core of the posting; no subject covers it.
-- Contact center basics (CCaaS, ACD, IVR, routing, containment): preferred in the posting; no subject explains them (keyword check, 2026-12-23: contact center software appears only as one customer experience row in [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas)).
-- Cognigy and CXone basics: the platform this team builds on.
+- Building in Cognigy and CXone: flows, intents, knowledge stores and voice settings on their own screens. The site describes both products in a few lines.
 
 ## Gaps and how to answer them (Less important)
 

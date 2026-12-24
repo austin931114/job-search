@@ -123,17 +123,17 @@ In order of importance:
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: ranking 10 to 20 open issues by urgency, and updates on urgent clinical tickets.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clinicians need answers without jargon.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: developer questions on the FHIR API and the SDK, and GraphQL errors that come back inside a 200 answer.
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO setup, account unlocks and permission changes, all duties in the posting.
+- More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: SSO setup, account unlocks and permission changes, all duties in the posting.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a clinician who cannot work; the posting asks for empathy with people who cannot afford downtime.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: healthcare questions past what you know; the posting asks you to say you do not know yet, then find out.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: setting how bad a problem is, as Canvas's help center does on its Patient Safety Scale ([16]); no reports either way, and the posting names triage by urgency and impact, which `reply` covers. Added on 2026-12-23 (review).
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds, since Canvas publishes none.
-- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: three common shapes of a support question, each with its first check; a lab order that stops between the EMR and the lab is the first shape; no reports either way, and the posting does not name it.
+- Less important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: three common shapes of a support question, each with its first check; a lab order that stops between the EMR and the lab is the first shape; no reports either way, and the posting does not name it.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: how a software company charges and keeps its customers; the site's healthcare subject notes that Canvas prices by monthly active patients, a usage price; no reports either way, and the posting does not name it.
 
 Missing from the site:
-- ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system; named in the posting's how-to and onboarding work. `health` mentions lab results only as an HL7 v2 event, and `ind-health` names LOINC codes for lab tests and dates the DEA's telemedicine rule for controlled drugs, but no subject covers how an e-prescription or a lab order travels.
-- Sentry issues and Elastic ES|QL log queries: named in the posting. `worktools` covers how to answer about a tool you have not used, and `scripts` and the other log subjects use shell, journald and CloudWatch, but no subject explains these two tools.
+- ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system. Named in the posting. The site mentions lab results only as a message type and in code lists.
+- Sentry issues and Elastic ES|QL log queries, named in the posting. The site reads logs with the shell, journald and CloudWatch.
 
 ## Gaps and how to answer them (Less important)
 

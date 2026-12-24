@@ -112,21 +112,21 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 
 In order of importance:
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily claims loads that can run twice without harm; MWAA is Airflow.
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: advanced SQL with window functions, and totals you can check.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: advanced SQL with window functions, and totals you can check.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Redshift speed and cost; its deeper texts cover Glue and Redshift on AWS.
-- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: Glue runs Spark; Kinesis is named.
-- More important: [Queues, events and workflows](../../site/subject.html?id=messages) `messages` and [Lambda](../../site/subject.html?id=lambda) `lambda`: Step Functions and serverless functions.
+- More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: Glue runs Spark; Kinesis is named.
+- More important: [Queues, events and workflows](../../site/subject.html?id=messages) `messages`, [Lambda](../../site/subject.html?id=lambda) `lambda` and [Ship a Lambda function: packages, versions and limits](../../site/subject.html?id=lambda-ship) `lambda-ship`: Step Functions and serverless functions.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7, and a short note on 837 and NCPDP claims.
 - More important: [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: access control and data protection.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality` and [Data modeling](../../site/subject.html?id=model) `model`: checks on each load; members, claims and slowly changing provider data.
-- More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how` and [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`: an AWS data design round is likely [inferred from JD].
+- More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` and [Why this, and what happens when it breaks?](../../site/subject.html?id=design-ask) `design-ask`: an AWS data design round is likely [inferred from JD].
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure` and [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: say your Azure work in AWS terms, honestly.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: infrastructure as code and CI/CD are named.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: claims data is required; how a claim moves from provider to payer, and what one claim line holds.
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: claims data is required: NDC codes, paid against reversed pharmacy claims, real-time adjudication, PBMs and rebates.
-- Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: tuning, caching and batching are named.
-- Less important: [CloudWatch, X-Ray and CloudTrail](../../site/subject.html?id=watch) `watch` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: monitoring, and the API layer the posting names.
+- More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: tuning, caching and batching are named.
+- More important: [CloudWatch, X-Ray and CloudTrail](../../site/subject.html?id=watch) `watch` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: monitoring, and the API layer the posting names.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Online tests](../../site/subject.html?id=tests) `tests`: no reports either way, and the posting names no test.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the recruiter call may cover pay; name a figure inside the posted range.
@@ -134,8 +134,8 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Views and triggers in practice: the database review defines them in one line each; there is no exercise. Now on the site: a worked stored procedure, with when to use one, in [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics).
-- MWAA: Airflow is covered, the AWS-managed version is not (minor).
+- Views and triggers in practice. The database review defines them in one line each, with no exercise.
+- MWAA, the AWS-managed version of Airflow (minor). The site covers Airflow itself.
 
 ## Gaps and how to answer them (Less important)
 

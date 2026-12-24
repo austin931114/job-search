@@ -53,10 +53,11 @@
         { q: "Is a full table scan always bad?", a: "No. If the query needs most of the table, reading it in order is cheaper than jumping through an index." },
         { q: "The plan is fast, but the page is slow. Why?", a: "The plan's time doesn't include sending the rows to the client. [[pg_explain]] So I look at the number of rows, the network, and how many queries the page runs." },
         { q: "How would you speed up a query that joins several tables?", a: "Read the plan and find the step where the rows grow or the time goes. Check that the join keys and the filters have indexes, and compare estimated with actual rows, because a big gap points to old statistics. Filter or sum each table before the join, so less is joined. And check that no join multiplies rows by accident. [[pg_explain pg_joinplan]]" },
-        { q: "What are nested loop, hash and merge joins?", a: "A nested loop reads the inner table once for each outer row, which is fine when the outer side is small and the inner has an index. A hash join loads one side into a hash table, then looks up each row of the other. A merge join walks both sides sorted on the join key. Up to a set number of tables, PostgreSQL tries nearly every join order; above it, it uses a faster, rougher search. [[pg_joinplan]]" }
+        { q: "What are nested loop, hash and merge joins?", a: "A nested loop reads the inner table once for each outer row, which is fine when the outer side is small and the inner has an index. A hash join loads one side into a hash table, then looks up each row of the other. A merge join walks both sides sorted on the join key. [[pg_joinplan]]" }
       ],
       deep: [
         "Cost is the planner's own unit. Actual time is in milliseconds. Don't mix them up. [[pg_explain]]",
+        "**Join order.** Up to a set number of tables, PostgreSQL tries nearly every join order. Above it, it uses a faster, rougher search. [[pg_joinplan]]",
         "`work_mem` is 4 MB by default, for each sort or hash step. A hash may use twice as much. [[pg_mem]]",
         "In MySQL 8.4, a full scan shows as `type: ALL`, and extra work as `Using filesort` or `Using temporary`. From 9.5 on, plain `EXPLAIN` prints a tree instead, and a full scan reads `Table scan on orders`. `EXPLAIN FORMAT=TRADITIONAL` brings the table back. [[my_expout my_95]]"
       ] },
@@ -200,16 +201,17 @@
       ] },
     backup: {
       next: [
-        { q: "How long will the restore take?", a: "I don't give a number before I know the size and how much log has to be replayed. I'd time a test restore. One interviewer calls a quick estimate a red flag. [[h_george]]" },
+        { q: "How long will the restore take?", a: "I don't give a number before I know the size and how much log has to be replayed. I'd time a test restore. One interviewer's published question list calls a quick estimate a red flag." },
         { q: "Have you ever tested a restore?", a: "Say the truth. If you haven't, say how you'd run a drill: the two targets first, a restore into a new database, a check of the data, and the time on paper. [[wa_restore]]" },
         { q: "We have three replicas. Why backups?", a: "Replicas protect you from a broken server. They copy a wrong command within a second." },
-        { q: "What is a synthetic full backup, and how is it different from an active full?", a: "Both end as a full copy of the data. An active full reads all the data from the source again. A synthetic full doesn't read the data from the source: the backup software builds it on the backup storage, from the last full backup and the chain of incremental backups after it. Later incrementals then build on the new full, so it starts a new chain. In Veeam Backup & Replication, if both kinds are scheduled on the same day, the synthetic full is not created. [[veeam_synth]]" },
+        { q: "What is a synthetic full backup, and how is it different from an active full?", a: "Both end as a full copy of the data. An active full reads all the data from the source again. A synthetic full doesn't read the source: the backup software builds it on the backup storage, from the last full backup and the chain of incremental backups after it. Later incrementals then build on the new full, so it starts a new chain. [[veeam_synth]]" },
         { q: "Incremental or differential?", a: "An incremental copies only what changed since the last backup, full or incremental, so a restore needs the full and every incremental after it. A differential holds everything that changed since the last full backup, its base. So the older the base, the bigger each new differential, and a restore needs only two files: the base first, then the newest differential. [[veeam_inc ms_diff]]" }
       ],
       deep: [
         "On your own PostgreSQL server you need a base backup and an unbroken archive of the log. You restore the whole server, not one table. [[pg_pitr]]",
         "SQL Server and Oracle use the same idea: full backup, then differential or incremental ones, then the log up to the chosen moment. Oracle's tool is called RMAN. [[ms_rec ora_rman]]",
-        "`pg_dump` makes a consistent copy while people work, but it can't take you to a chosen second. [[pg_dump]]"
+        "`pg_dump` makes a consistent copy while people work, but it can't take you to a chosen second. [[pg_dump]]",
+        "In Veeam Backup & Replication, if an active full and a synthetic full are scheduled on the same day, the synthetic one is not created. [[veeam_synth]]"
       ] },
     corrupt: {
       next: [
@@ -296,13 +298,13 @@
       next: [
         { q: "How does high availability work in Redis?", a: "Replicas copy the primary asynchronously. Sentinels watch it, and when enough of them agree that it's down, a majority must authorize one Sentinel to promote a replica and point the others and the clients to it. Run at least three Sentinels on separate machines. Because the copies are asynchronous, writes the old primary had confirmed can still be lost, and `min-replicas-to-write` shrinks that window. [[rd_sent rd_rep]]" },
         { q: "How does Redis Cluster split the data?", a: "Every key belongs to one of 16,384 hash slots, and each primary owns a range of them, with replicas that take over if it fails. A command on several keys works only if they share a slot, so you put the shared part in braces, like `user:{123}:profile` and `user:{123}:account`. Slots can be moved between nodes while the cluster keeps running. [[rd_clus]]" },
-        { q: "Why choose one data type over another?", a: "Choose by the operation you need. A hash holds a small object whose fields you read and change one at a time. A sorted set keeps members ordered by a score, so a leaderboard or a range by time is one command. A list is a queue with fast work at both ends. A stream is an append-only log that consumer groups read at least once. When they keep asking why, name the operation and its cost in memory. [[rd_types]]" }
+        { q: "Why choose one data type over another?", a: "Choose by the operation you need. A hash holds a small object whose fields you read and change one at a time. A sorted set keeps members ordered by a score, so a leaderboard or a range by time is one command. A list is a queue with fast work at both ends. A stream is an append-only log that consumer groups read at least once. [[rd_types]]" }
       ],
       deep: [
         "An AOF that was cut off at the end in a crash loads anyway, with `aof-load-truncated yes`, the default. Damage in the middle stops the start: keep a copy of the file, then run `redis-check-aof`, first without `--fix`. [[rd_pers]]",
         "Since Redis 7.0 the AOF is several files: a base file, incremental files, and a manifest that lists them. [[rd_pers]]",
         "The license depends on the version. Redis 7.2 and earlier use the BSD license. Redis 7.4 through 7.8 offer a choice of the Redis Source Available License (RSALv2) or the Server Side Public License (SSPLv1), and neither is an open source license. Redis 8 and later, called Redis Open Source, add the GNU AGPLv3, an open source license, as a third choice, and include the JSON, search, time series and probabilistic features that used to be separate modules. [[rd_lic]]",
-        "Memory is the usual next question. For one object, JSON costs the most memory, then a hash, then a plain string; JSON pays for reading and changing nested fields by path. Among the collections, a sorted set costs the most, then a set; it is the only one that keeps its members in order. [[rd_types]]",
+        "Memory is the usual next question, so name the operation and its cost in memory. For one object, JSON costs the most memory, then a hash, then a plain string; JSON pays for reading and changing nested fields by path. Among the collections, a sorted set costs the most, then a set. Of those two, only the sorted set keeps its members in order. [[rd_types]]",
         "For a lab task, one primary, one replica and three Sentinels can run on one computer. Write keys, stop the primary, and record which replica took over, how long it took, and whether the last writes survived. [[rd_sent]]"
       ] },
     mongo: {

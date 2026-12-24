@@ -5,7 +5,7 @@
 **Report:** [137](../reports/137-evolv-2026-12-22.md)
 **Tracker:** #137, score 3.5/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as a search summary), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 18 employer pages, 7 news and other (1 candidate report in all, 0 of them from 2025 or 2026: it was posted in August 2025 about an April 2023 interview)
+**Sources:** 1 Glassdoor review (read as a search summary), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 19 employer pages, 7 news and other (1 candidate report in all, 0 of them from 2025 or 2026: it was posted in August 2025 about an April 2023 interview)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Evolv publishes no interview steps, and the only candidate report is a 2023 sales interview; the posting and Evolv's SEC filings are detailed on the job and the company. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** not known for this title; the posting confirms a recruiter screen that covers the pay range for your location, and the one report (Senior Account Executive) had recruiter contact, then 3 interviews, with an offer about 1 week after the first interview [candidate reports only, April 2023].
@@ -119,11 +119,11 @@ In order of importance:
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: at-risk accounts and get-well plans are named duties.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the one reported question is about how others see you.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting asks for clean CRM records; the record-keeping parts matter most.
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: QBRs, at-risk accounts and renewals are named duties; it has a mock business review.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: QBRs, at-risk accounts and renewals are named duties; it has a mock business review.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting says the recruiter shares the pay range for your location.
 - More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the job runs onsite and virtual training and certifications for frontline staff who change often.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: success plans start from the customer's goals; no reports either way.
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how these loops usually run; no reports either way for Evolv.
+- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how these loops usually run; no reports either way for Evolv.
 - Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "Why customer success now?" is a likely question.
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: it has a sentence for Evolv, its four-year subscriptions and the FTC order.

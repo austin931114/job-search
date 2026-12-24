@@ -107,6 +107,7 @@ Study sheet for the job family: [Logistics and supply planning](../../site/prepa
 
 In order of importance:
 - More important: [Freight cost analysis](../../site/subject.html?id=freight) `freight`: the core of the job; the site's guide was built from this posting.
+- More important: [Shipment data: TMS records, tracking and returns](../../site/subject.html?id=ship-data) `ship-data`: the posting names TMS, ERP, and freight audit and payment data: how one shipment's records join from tender to payment, how audit exceptions are worked, and the accrual.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: advanced Excel is the only skill the posting marks as required.
 - More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: LTL, freight class, accessorials, Incoterms and FOB.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: invoices against shipments, and savings validation.

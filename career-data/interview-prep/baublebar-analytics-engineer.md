@@ -110,8 +110,9 @@ Study sheet for the job family: [Analytics engineer or BI engineer](../../site/p
 No report covers this role, so the tags follow the job description: a subject the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting's most important skill, with grain and duplication named.
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: the posting's most important skill, with grain and duplication named.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: staging to reporting layers; its topics include a retail sales star and a daily inventory snapshot.
+- More important: [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail) `ind-retail`: the posting lists NetSuite, Shopify and Klaviyo data as helpful: what one row means in each, sell-through, and joining them without double counting.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: discrepancies between reports and source systems.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: tests and documentation are a listed duty.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names failed transformations and scheduled jobs.
@@ -134,9 +135,9 @@ In order of importance:
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only if the recruiter names a take-home.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: if the recruiter names a timed SQL test, ask which one it is, how long, and whether AI help is allowed (no reports either way; added 2026-12-23, review).
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report reads the seat as a little junior for you; have a true reason this seat fits.
+- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma is one of the example tools in the posting; Power BI is the one in the stack.
 
-Missing from the site:
-- Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, `products` covers NetSuite only as the ledger a spend tool syncs to, and `worktools` covers only how to answer about a platform you have not used.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

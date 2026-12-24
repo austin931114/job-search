@@ -963,7 +963,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Linux checks the normal permissions first and SELinux second, so opening up the mode cannot fix an SELinux denial. `getenforce` shows whether it is enforcing, `ls -Z` shows the label, and `restorecon -R <folder>` sets the default label for that path. If the policy does not know the folder, such as `/web`, first run `semanage fcontext -a -t httpd_sys_content_t \"/web(/.*)?\"`. Fix the label. Do not turn SELinux off. For normal permissions, remember that every folder on the path needs execute permission too.",
+    "e": "Linux checks the normal permissions first and SELinux second, so opening up the mode cannot fix an SELinux denial. `getenforce` shows whether it is enforcing, `ls -Z` shows the label, and `restorecon -R <folder>` sets the default label for that path. If the policy does not know the folder, such as `/web`, first run `semanage fcontext -a -t httpd_sys_content_t \"/web(/.*)?\"`. Fix the label. Do not turn SELinux off.",
     "w": [
       "",
       "A disk fault gives input/output errors, not \"Permission denied\".",
@@ -1833,7 +1833,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "TCP waits 1 second for the answer to its first packet, then it sends the packet again. From version 6.5 on, the client's kernel repeats it every second for the first four tries (`tcp_syn_linear_timeouts`). Older ones, such as 6.1, wait 2 more seconds, so there you see 1 and 3 seconds. Look for lost packets on the way, or for a limit that drops them. A program that accepts new connections too slowly can cause this, too.",
+    "e": "TCP waits 1 second for the answer to its first packet, then sends the packet again. From version 6.5 on, the client's kernel repeats it every second for the first four tries (`tcp_syn_linear_timeouts`). Older ones, such as 6.1, wait 2 more seconds, so there you see 1 and 3 seconds. Look for lost packets on the way, for a limit that drops them, or for a program that accepts new connections too slowly.",
     "w": [
       "",
       "It is checked only after the connection is open. And an old one gives an error, not a wait.",

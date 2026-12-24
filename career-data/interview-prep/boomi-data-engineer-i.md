@@ -119,7 +119,7 @@ Typical: Boomi's 2023 blog lists a recruiter call, a hiring manager round and 1 
 Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng)
 
 In order of importance:
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: very strong SQL is required ([1]), and all 3 data and BI reports describe a SQL test ([9]).
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: very strong SQL is required ([1]), and all 3 data and BI reports describe a SQL test ([9]).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: Boomi says technical roles may have a technical interview on HackerRank ([21]), and the BI test was HackerRank-style ([9]); it covers matching SQL output exactly.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: named in the stack and the essential requirements ([1]), and a gap ([16]).
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is named, with tuning for performance and cost ([1]), and a gap ([16]).
@@ -150,7 +150,7 @@ In order of importance:
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Boomi says you may be asked to prepare a presentation on an assignment ([21]) [2023 source]; no data-role report has one, and the posting names none, so it stays Less important.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a common data engineer task; not named; no reports either way.
 - Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: Snowflake tuning is in `warehouse`; this one covers plans and indexes; no reports either way.
-- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: Spark is in your CV, not in the posting; no reports either way.
+- Less important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: Spark is in your CV, not in the posting; no reports either way.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: analytics for all departments needs shared definitions; not named; no reports either way.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tests and AI rules in data loops; the one BI report fits ([9]); no reports either way for this title.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the SDE loop in Bengaluru (late 2025) began with a multiple-choice test ([10]); ask which kind this role gets.

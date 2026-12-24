@@ -120,7 +120,7 @@ Added 2026-12-23 (review): a review search showed the October 2024 report ([12])
 Study sheet for the job family: [Forward deployed engineer](../../site/prepare.html?job=fde)
 
 In order of importance:
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the likely build exercise on scanner findings.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: the likely build exercise on scanner findings.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST APIs, JSON and webhooks are required.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required with the APIs.
 - More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: the posting names SAST, DAST, SCA, CSPM, ASPM and remediation SLAs; it covers what an ASPM platform does with findings from many scanners, what CSPM checks, and ranking with KEV, EPSS and CVSS.
@@ -131,15 +131,15 @@ In order of importance:
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD pipelines and DevSecOps are named; its DevSecOps topic covers SAST, DAST and dependency scanning.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping findings and Jira or ServiceNow tickets in step.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a task came in the last technical round in 2024, and the posting asks for tested, documented code.
-- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: choosing between custom code, configuration and a product change, and turning field builds into product features, are named duties.
+- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: choosing between custom code, configuration and a product change, and turning field builds into product features, are named duties.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: an informal hiring manager call came first in the March 2026 director of customer success loop ([8]); walk through one integration or agent build in depth and say why this team.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a CEO round is reported in 2024 and 2026.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive readouts and presenting to CISOs.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: scoping in ambiguous settings with little oversight is required.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: protecting customer data in every build is a named duty.
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting expects AI coding tools, with every line reviewed.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Coding rounds that allow an AI assistant](../../site/subject.html?id=code-ai) `code-ai`: the posting expects AI coding tools, with every line reviewed.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: time to first value, CSAT or NPS and net revenue retention are the success measures.
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: supporting renewals, executive readouts and customer health are named; its account at risk, business review and presentation topics fit; no reports either way.
+- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: supporting renewals, executive readouts and customer health are named; its account at risk, business review and presentation topics fit; no reports either way.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: renewals, remediation SLAs, net revenue retention and presenting to a CISO are named ([1]); it gives ArmorCode's pitch in one sentence, the NRR and remediation SLA formulas, and how to rank flaws (KEV first, then exposed or critical systems, then CVSS), which it marks More important for ArmorCode; no reports either way.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: net revenue retention is named ([1]); it adds gross margin and why prices moved from seats to usage and outcomes in 2026. ArmorCode's own line is in `ind-sec`.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the posting names the 5H values; tell stories that show them.
@@ -150,7 +150,7 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: data structures and algorithms in the engineering coding test ([14], [15]); the FDE build is closer to `code-data`.
 - Less important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks`: engineering loops report a database round with the CTO ([14]), and a prep site lists transactions under high concurrency ([15]); the posting names only SQL.
 - Less important: [Operating system basics](../../site/subject.html?id=os) `os`: a January 2025 engineering round asked about deadlocks and circular wait ([14]), and a 2024 support loop asked operating system questions ([9]); its guide gives the four conditions for a deadlock.
-- Less important: [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`: an engineering loop asked why microservices matter ([14]); it has the question on one application against microservices.
+- Less important: [Why this, and what happens when it breaks?](../../site/subject.html?id=design-ask) `design-ask`: an engineering loop asked why microservices matter ([14]); it has the question on one application against microservices.
 - Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: inspecting an API call in Chrome's developer tools was asked in a 2024 support loop.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and the form did not ask; ask for the range first.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: candidates report slow or missing replies from HR, and one 2026 process ended with no formal response ([8]).

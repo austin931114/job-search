@@ -117,7 +117,7 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI, tool calling and workflow agents are named in the posting.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the posting asks you to test and validate agents.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: user research, personas and requirements are named.
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, acceptance criteria and sprint planning are named.
+- More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, acceptance criteria and sprint planning are named.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: a minimum qualification.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and data manipulation are named, and a short test is possible.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: context engineering and vector databases are named.
@@ -128,7 +128,7 @@ In order of importance:
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: for adoption and outcome measures.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: you partner with data engineering on both.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API design is named; this subject is more about using APIs.
-- Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: Micron measures AI payback, so cost can come up.
+- Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: Micron measures AI payback, so cost can come up.
 - Less important: [Semiconductor fab basics](../../site/subject.html?id=fab) `fab`: the posting asks for semiconductor or related experience, but this team serves business functions.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its row for this job says no process is printed; Micron's only AI rule found covers application materials.
 - Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` and [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says the online test is on HackerRank, 60 to 90 minutes, with no AI assistants allowed; Micron has not confirmed it.

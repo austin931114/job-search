@@ -688,7 +688,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Snowflake calls a MERGE nondeterministic when several source rows match one target row for an update or a delete. The `ERROR_ON_NONDETERMINISTIC_MERGE` parameter is TRUE by default, so the statement returns an error. Set to FALSE, Snowflake uses one of the source rows, and its documentation says which one is not defined. Fix the source instead: keep one row per key first, for example with `QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded_at DESC) = 1`, or with `GROUP BY`.",
+    "e": "Snowflake calls a MERGE nondeterministic when several source rows match one target row for an update or a delete. `ERROR_ON_NONDETERMINISTIC_MERGE` is TRUE by default, so the statement returns an error. Set to FALSE, Snowflake uses one of the source rows, and which one is not defined. Fix the source instead: keep one row per key first, for example with `QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded_at DESC) = 1`.",
     "w": [
       "",
       "MERGE follows no order of the staging rows, and with the default setting the statement does not finish at all.",
@@ -724,7 +724,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "COPY INTO keeps load metadata for each table: which files it loaded, with a checksum of each. By default it skips a file that it already loaded, so a rerun is safe. `FORCE = TRUE` loads every file again, and Snowflake's page warns that this can duplicate data. The metadata expires after 64 days. After that, a file's load status is unknown, and COPY skips it unless you set `LOAD_UNCERTAIN_FILES = TRUE`. A file that was changed and staged again has a new checksum, so COPY loads it again.",
+    "e": "COPY INTO keeps load metadata for each table: which files it loaded, with a checksum of each. By default it skips a file that it already loaded, so a rerun is safe. `FORCE = TRUE` loads every file again, which can duplicate data. The metadata expires after 64 days; then COPY skips the file unless you set `LOAD_UNCERTAIN_FILES = TRUE`. A changed file, staged again, has a new checksum, so COPY loads it again.",
     "w": [
       "",
       "COPY does track files: it keeps load metadata for each table. FORCE turns that check off, which is what duplicates the rows.",
@@ -761,7 +761,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "FLATTEN turns each element of an array into a row. With the default `OUTER => FALSE`, an input that cannot be expanded, such as an empty array or a missing path, gives no row, so the order drops out of the result. With `OUTER => TRUE`, FLATTEN returns exactly one row for it, with NULL in KEY, INDEX and VALUE, much like a left join. VARIANT is Snowflake's data type for semi-structured data such as JSON.",
+    "e": "FLATTEN turns each element of an array into a row. With the default `OUTER => FALSE`, an input that cannot be expanded, such as an empty array or a missing path, gives no row, so the order drops out of the result. With `OUTER => TRUE`, FLATTEN returns exactly one row for it, with NULL in KEY, INDEX and VALUE, much like a left join.",
     "w": [
       "",
       "RECURSIVE also expands the elements nested inside each element. It does nothing for an array with no elements.",
@@ -797,7 +797,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A stream returns the changed rows with extra metadata columns. `METADATA$ACTION` is INSERT or DELETE, and an update appears as a pair: a DELETE row with the old values and an INSERT row with the new values, both with `METADATA$ISUPDATE` = TRUE. To count changed customers, count distinct keys. A standard stream also nets out changes between two offsets: a row that was inserted and then deleted before the stream was read does not appear at all.",
+    "e": "An update appears in a stream as a pair: a DELETE row with the old values and an INSERT row with the new values, both with `METADATA$ISUPDATE` = TRUE. To count changed customers, count distinct keys. A standard stream also nets out changes between two offsets: a row that was inserted and then deleted before the stream was read does not appear at all.",
     "w": [
       "",
       "A stream records changed rows, not changed columns. One updated row gives one pair of rows, however many columns changed.",
@@ -833,7 +833,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A stream stores only an offset, a point in the table's change history. If nothing consumes the stream within the table's data retention period, the offset falls outside that history and the stream becomes stale. To prevent this, Snowflake extends the retention for an unconsumed stream, up to `MAX_DATA_EXTENSION_TIME_IN_DAYS`, which is 14 days by default. The `STALE_AFTER` column of `SHOW STREAMS` says when a stream will go stale. A stale stream cannot be repaired: create it again with CREATE STREAM, and find the missed changes another way, for example by comparing the table with the target.",
+    "e": "A stream stores only an offset, a point in the table's change history. If nothing consumes the stream in time, the offset falls outside that history and the stream becomes stale. Snowflake extends the retention for an unconsumed stream, up to `MAX_DATA_EXTENSION_TIME_IN_DAYS`, 14 days by default. `STALE_AFTER` in `SHOW STREAMS` says when it will happen. A stale stream cannot be repaired: create it again, and find the missed changes another way.",
     "w": [
       "",
       "Staleness depends on the retention period and its extension, not on a fixed expiry, and a stale stream cannot be brought back.",
@@ -869,7 +869,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Snowflake bills a warehouse per second, with a 60-second minimum each time it starts or resumes. 30 resumes of 60 billed seconds are 30 minutes, which is 0.5 credits on an X-Small. Per-second billing alone would give 300 seconds, about 0.08 credits. Snowflake's cost page also warns that suspending and resuming within the first minute leads to several charges, because the 1-minute minimum starts over at each resume. Run the queries in fewer batches, or keep the warehouse up for a short auto-suspend time.",
+    "e": "Snowflake bills a warehouse per second, with a 60-second minimum each time it starts or resumes. 30 resumes of 60 billed seconds are 30 minutes, which is 0.5 credits on an X-Small. Suspending and resuming within the first minute leads to several charges, because the minimum starts over at each resume. Run the queries in fewer batches, or keep the warehouse up for a short auto-suspend time.",
     "w": [
       "",
       "Per-second billing starts only after the first 60 seconds of each resume.",
@@ -906,7 +906,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "To query a table, a role needs SELECT on the table and USAGE on its database and schema. That is why the old tables fail too. `ON ALL TABLES` affects only the tables that exist when you run it, so `fct_returns` was never granted. `ON FUTURE TABLES` gives the privilege on tables created later. If both the database and the schema have future grants, the schema's grants win. In dbt, the `grants` config can give the same access each time a model is built.",
+    "e": "To query a table, a role needs SELECT on the table and USAGE on its database and schema. That is why the old tables fail too. `ON ALL TABLES` affects only the tables that exist when you run it, so `fct_returns` was never granted. `ON FUTURE TABLES` gives the privilege on tables created later. If both the database and the schema have future grants, the schema's grants win.",
     "w": [
       "",
       "Ownership is far more than read access, and it takes control of the tables away from the team that builds them.",
@@ -942,7 +942,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Snowpipe keeps a load history for each pipe and ignores any staged file whose path and name match a file in it, even if the file was changed. Upload the fix under a new name. Snowpipe's history lasts 14 days, while the load metadata of bulk COPY INTO lasts 64 days on the table. Snowpipe runs on compute that Snowflake manages, while COPY INTO runs on your warehouse. Auto-ingest starts a load from a cloud storage event, and the other way is a call to the Snowpipe REST API. Snowpipe does not promise to load files in the order they arrived.",
+    "e": "Snowpipe keeps a load history for each pipe and ignores any staged file whose path and name match a file in it, even if the file was changed. Upload the fix under a new name. Snowpipe's history lasts 14 days, while the load metadata of bulk COPY INTO lasts 64 days on the table. Snowpipe runs on compute that Snowflake manages, and it does not promise to load files in the order they arrived.",
     "w": [
       "",
       "Snowpipe loads files soon after they arrive, not on a daily schedule.",
@@ -979,7 +979,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Snowflake creates every task suspended, so it runs only after `ALTER TASK ... RESUME`. The WHEN condition skips a run while the stream is empty. Snowflake's CREATE TASK page says that checking it needs no compute resources, so the warehouse stays off. If a run is still going when the next one is due, Snowflake skips that next run, because only one run of a scheduled task goes at a time. A task can use a warehouse that you name, as here, or serverless compute that Snowflake manages.",
+    "e": "Snowflake creates every task suspended, so it runs only after `ALTER TASK ... RESUME`. The WHEN condition skips a run while the stream is empty, and checking it needs no compute resources, so the warehouse stays off. If a run is still going when the next one is due, Snowflake skips that next run, because only one run of a scheduled task goes at a time.",
     "w": [
       "",
       "The INSERT commits on its own. The task never started.",
