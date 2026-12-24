@@ -9,6 +9,7 @@
       title: "Gateway endpoints for S3 and DynamoDB",
       terms: ["vpc-endpoint", "route-table", "s3", "bucket-policy", "iam-policy", "nat-gateway"],
       what: "A gateway endpoint is a private way from a VPC to S3 (file storage) or DynamoDB (a database), without a NAT gateway and without the internet. It works as a route in the route tables that you select, and it costs nothing.",
+      why: "Private subnets that read and write S3 are everywhere, so \"S3 times out\" and \"S3 gives 403\" are common cases. Telling a path problem from a permission problem is the first step in both.",
       breaks: [
         "The subnet's route table was not selected.",
         "The security group allows only some traffic out, and the S3 addresses are not on the list.",
@@ -20,9 +21,29 @@
         "Route table: destination `pl-...` (a **prefix list**, the list of S3 addresses), target `vpce-...`.",
         "Read the text of the 403. Inside your own account, it names the type of policy that said no. For a bucket in another account, it may only say \"Access Denied\"."
       ],
+      next: [
+        { q: "The office wants to reach S3 over the VPN through the gateway endpoint. Does that work?", a: "No, a gateway endpoint can't be used from the other side of a VPN, Direct Connect, a peering connection or a transit gateway. For those, AWS points to an S3 interface endpoint, which costs extra. [[pl-vpc-endpoints-s3]]" },
+        { q: "How do you make sure a bucket is reached only through the endpoint?", a: "Add a bucket policy that denies access unless the request comes through that endpoint, with the condition key `aws:SourceVpce`. Be careful: the same policy also blocks those actions from the console. [[pl-vpc-endpoints-s3]]" },
+        { q: "The route table also has a 0.0.0.0/0 route. Which route does S3 traffic take?", a: "The endpoint route, because the most specific matching route wins, and the S3 prefix list is more specific than 0.0.0.0/0. Traffic to S3 in another Region still takes the default route, because a prefix list covers only its own Region. [[pl-gateway-endpoints]]" }
+      ],
+      deep: [
+        "**1. Create.** You pick the VPC and the route tables. AWS adds one route to each: the destination is the S3 prefix list (`pl-...`), the target is the endpoint (`vpce-...`). You can't edit that route by hand. [[pl-gateway-endpoints]]",
+        "**2. Resolve.** The instance still calls the normal S3 name, and with the Amazon DNS server it gets the public S3 addresses. Nothing changes in DNS. [[pl-vpc-endpoints-s3]]",
+        "**3. Route.** The packet matches the prefix list route, which is more specific than 0.0.0.0/0, so it goes to the endpoint and not to a NAT gateway or an internet gateway. [[pl-gateway-endpoints]]",
+        "**4. Filter.** The security group and the network ACL must allow port 443 to S3. A security group rule can name the prefix list. A network ACL can't, so it needs the address ranges from that list. [[pl-gateway-endpoints]]",
+        "**5. Authorize.** S3 checks the endpoint policy, the caller's IAM policy and the bucket policy. S3 now sees the instance's private address, so policies must use `aws:VpcSourceIp` instead of `aws:SourceIp`. [[pl-vpc-endpoints-s3]]"
+      ],
       q: "How do private instances reach S3 without the internet, and what can go wrong?",
       a: "With a gateway endpoint. It adds a route to the subnet's route table, so traffic to S3 stays in the AWS network. It is free, and it takes load off the NAT gateway. Three things go wrong. First, the path: the endpoint is linked to some route tables, and my subnet uses another one. Then the call goes out through NAT, or it times out. Second, the security group: if it limits outgoing traffic, it must allow port 443 to the S3 address list. Third, the permission. The endpoint policy must allow the call. My role or the bucket policy must allow it too, and nothing may deny it. If the bucket is in another account, both my role and the bucket policy must say yes. So a timeout leads me to the route and the security group. A 403 leads me to the policies. I have used S3 with access limited by group, so the policy side is familiar. I have not set up an endpoint yet. It adds one more door with its own rules.",
       basis: "bridge",
+      short: "With a gateway endpoint. It adds a route to the subnet's route table, so S3 traffic stays inside AWS without a NAT gateway, and it's free. When it fails, a timeout points to the path: the wrong route table, or a security group that blocks port 443 to the S3 prefix list. A 403 points to permissions: the endpoint policy, the role or the bucket policy.",
+      points: [
+        "A gateway endpoint is a route to S3 or DynamoDB, and it's free.",
+        "Only subnets whose route table is selected use it.",
+        "Timeout: check the route table and the security group's port 443.",
+        "403: check the endpoint policy, the role and the bucket policy.",
+        "It works only from inside the VPC, in the same Region."
+      ],
       s: "pl-gateway-endpoints pl-vpc-endpoints-s3 pl-vpc-endpoints-access s3-troubleshoot-403-errors"
     },
     {
@@ -32,6 +53,7 @@
       title: "Interface endpoints and PrivateLink",
       terms: ["vpc-endpoint", "privatelink", "eni", "endpoint-private-dns", "security-group"],
       what: "An interface endpoint puts a network interface with a private address into your subnet, and that address leads to one service. **AWS PrivateLink** is the technology behind it, and you can also use it to offer your own service to other VPCs without joining the networks.",
+      why: "Customers in locked-down VPCs call AWS APIs through interface endpoints, and when a call times out or goes to the public address, the cause is usually DNS or the endpoint's security group. The same technology, PrivateLink, comes up whenever one VPC offers a service to another.",
       breaks: [
         "The endpoint's security group does not allow port 443 from the clients: a timeout.",
         "Private DNS is off, so the normal name still leads to the public address.",
@@ -43,9 +65,29 @@
         "`nc -vz sqs.us-east-1.amazonaws.com 443`. Do not use ping, because endpoints do not answer it.",
         "`aws ec2 describe-vpc-endpoints`"
       ],
+      next: [
+        { q: "Private DNS is on, but `dig` still returns public addresses. Why?", a: "Most often the VPC's DNS settings: private DNS needs both DNS hostnames and DNS resolution turned on. Or the instance uses its own DNS server, which must forward to the Amazon DNS server at the VPC range plus two to see the hidden private zone. [[pl-privatelink-access-aws-services r53-hosted-zone-private-considerations]]" },
+        { q: "How does the office use an interface endpoint, when private DNS works only inside the VPC?", a: "It can call the endpoint's own DNS name, such as `vpce-0abc...sqs.us-east-1.vpce.amazonaws.com`, which anyone can resolve and which returns the private addresses. Or the office DNS forwards the service name to an inbound Resolver endpoint, so it gets the same answer as the VPC. [[pl-privatelink-access-aws-services r53-resolver]]" },
+        { q: "The endpoint has a network interface in one zone only. What happens?", a: "Every zone in the VPC uses that one interface, so it works until that zone has trouble. Then the other zones lose the service too, which is why AWS recommends at least two zones. [[pl-privatelink-access-aws-services]]" }
+      ],
+      deep: [
+        "**1. Create.** You pick one subnet in each zone. AWS puts a network interface in each, with a private address that stays the same as long as the endpoint exists. [[pl-privatelink-access-aws-services]]",
+        "**2. Name.** With private DNS on, AWS makes a hidden private hosted zone. The service's normal name, such as `sqs.us-east-1.amazonaws.com`, then resolves to those private addresses inside the VPC. This needs DNS hostnames and DNS resolution turned on in the VPC. [[pl-privatelink-access-aws-services]]",
+        "**3. Connect.** The client opens a connection to the private address, usually on port 443. The endpoint's security group must allow it from the client.",
+        "**4. Carry.** PrivateLink takes the traffic to the service, and the endpoint policy decides which calls are allowed. The service can't start a connection back to you through the endpoint. [[pl-privatelink-access-aws-services]]",
+        "**5. Your own service.** A provider puts a Network Load Balancer in front of its service and offers it as an endpoint service. A consumer creates an interface endpoint to it. The two VPCs are never joined. [[wp-building-scalable-secure-multi-vpc-network-infrastructure-aws-privatelink]]"
+      ],
       q: "What is the difference between a gateway endpoint and an interface endpoint?",
       a: "A gateway endpoint is a route. It exists only for S3 and DynamoDB, it is free, and it works only from inside the VPC. An interface endpoint is a network interface with a private address and a security group. It works for many AWS services. It costs money for each hour and for the data. Because it has a normal private address, the office can reach it over a VPN, and other VPCs can reach it too. That also changes how I troubleshoot. For a gateway endpoint, I look at route tables. For an interface endpoint, I look at DNS and at the endpoint's security group. S3 has both kinds. Inside the VPC I would take the free one. For access from the office, I would take the interface endpoint. I have not set these up in production. I have used S3 with access limited by group, so I know the permission part of it.",
       basis: "bridge",
+      short: "A gateway endpoint is a free route, only for S3 and DynamoDB, used only from inside the VPC. An interface endpoint is a network interface with a private address and a security group, for many services, billed by the hour and by the data. The office and other VPCs can reach it. So for a gateway endpoint I check route tables, and for an interface endpoint I check DNS and its security group.",
+      points: [
+        "Gateway endpoint: a route, free, only S3 and DynamoDB.",
+        "Interface endpoint: a private address and a security group, many services.",
+        "Interface endpoints cost money per hour and per GB.",
+        "The office and other VPCs can reach an interface endpoint.",
+        "Troubleshoot gateway endpoints by routes, interface endpoints by DNS and security group."
+      ],
       s: "pl-create-interface-endpoint pl-privatelink-access-aws-services s3-privatelink-interface-endpoints wp-building-scalable-secure-multi-vpc-network-infrastructure-aws-privatelink"
     },
     {
@@ -55,6 +97,7 @@
       title: "VPC peering",
       terms: ["vpc-peering", "transit-gateway", "route-table", "cidr"],
       what: "VPC peering is a direct private link between two VPCs, also between accounts and Regions. Both sides must agree and add a route, and the link does not pass traffic on to a third network.",
+      why: "\"Peering is active, but nothing works\" is a classic VPC case. The cause is usually a missing route on one side, or a design that expects traffic to pass through the middle VPC.",
       breaks: [
         "The route is missing on one side.",
         "The address ranges overlap, so the peering cannot be made.",
@@ -69,9 +112,24 @@
       next: [
         { q: "Two instances sit in two VPCs. Why peering or a transit gateway, and not an internet gateway or a NAT gateway?", a: "Because peering carries the traffic between their private IP addresses, as if the two VPCs were one network. Through an internet gateway, both instances would need public addresses, and the traffic would leave the VPCs. With peering, each side adds a route to the other VPC's range through the peering connection, and the security groups must allow the traffic. In the same Region, a rule can name the other VPC's security group. A peering connection doesn't share gateways either: an instance in VPC B can't use VPC A's internet gateway or NAT device. [[peer-what-is-vpc-peering peer-vpc-peering-basics]]" }
       ],
+      deep: [
+        "**1. Request and accept.** One VPC owner sends a request, and the other accepts it. A request nobody accepts ends after 7 days. The address ranges must not overlap. [[peer-vpc-peering-basics]]",
+        "**2. Route.** Each side adds a route to the other VPC's range, with the peering connection (`pcx-...`) as the target. A route added before the peering is active has no effect until it is. [[peer-vpc-peering-routing]]",
+        "**3. Allow.** Security groups and network ACLs on both sides must allow the traffic. In the same Region, a rule can name a security group from the other VPC. [[peer-vpc-peering-security-groups]]",
+        "**4. Names.** For the other VPC's public DNS names to resolve to private addresses, turn on DNS resolution for the peering connection. [[vpc-amazondns-concepts]]",
+        "**5. Limits.** Traffic goes only between the two VPCs. It never continues through the peer to a third VPC, the internet or the office. [[peer-vpc-peering-basics]]"
+      ],
       q: "VPC A is peered with B, and B is peered with C. Can A talk to C?",
       a: "No. Peering is not transitive. That means it does not pass traffic on. A and C need their own peering connection, with routes on both sides. The same rule explains more. A cannot use B's internet gateway, its NAT gateway, its VPN or its gateway endpoint for S3. Everything behind B stays behind B. With three VPCs, one more connection is fine. With thirty, it gets out of hand, because each pair needs its own link. Then I would suggest a transit gateway, a central router that all VPCs join once. So when a customer says \"peering is active, but it does not work\", I first ask where the traffic should end. If it should go one step further than the other VPC, the design is the problem, not a rule. I have not run peered VPCs. I would draw the picture with the customer and follow one packet.",
       basis: "bridge",
+      short: "No. Peering isn't transitive, which means it doesn't pass traffic on. A and C need their own peering connection, with routes on both sides. The same rule means A can't use B's internet gateway, NAT gateway, VPN or gateway endpoint. With a few VPCs, one more peering is fine. With many, a transit gateway is easier, because each VPC joins it once.",
+      points: [
+        "Peering isn't transitive: A and C need their own link.",
+        "A can't use B's gateways, VPN or endpoints.",
+        "Each side needs a route to the other's range.",
+        "With many VPCs, a transit gateway scales better.",
+        "First ask where the traffic should end."
+      ],
       s: "peer-vpc-peering-basics peer-vpc-peering-routing peer-vpc-peering-security-groups peer-troubleshoot-vpc-peering-connections wp-building-scalable-secure-multi-vpc-network-infrastructure-vpc-peering"
     },
     {
@@ -80,6 +138,7 @@
       imp: "less",
       title: "Transit Gateway, compared with peering",
       what: "A transit gateway is a central router in one Region that connects many VPCs, VPNs and Direct Connect links. Each network joins once, through an **attachment**, instead of one link for every pair.",
+      why: "Bigger customers connect many VPCs and offices through a transit gateway, so a missing route or attachment there shows up as \"one VPC can't reach another\". Following one packet through the three route tables is the core skill.",
       table: {
         head: ["", "Peering", "Transit gateway"],
         rows: [
@@ -100,9 +159,22 @@
         "`aws ec2 search-transit-gateway-routes --transit-gateway-route-table-id tgw-rtb-0abc --filters \"Name=state,Values=active\"`",
         "Then the VPC route table on each side."
       ],
+      next: [
+        { q: "How do you keep the test VPCs away from production on one transit gateway?", a: "Use separate transit gateway route tables. Each attachment is associated with one route table, which decides where its traffic can go, and it propagates its routes only into the tables that should reach it. [[tgw-how-transit-gateways-work]]" },
+        { q: "Instances in one zone can't reach the transit gateway, but the others can. Why?", a: "The VPC attachment probably has no subnet in that zone. Resources in a zone without an attachment subnet can't reach the transit gateway at all. [[tgw-tgw-vpc-attachments]]" },
+        { q: "What is appliance mode for?", a: "It keeps both directions of a flow in the same zone of the VPC that holds a stateful firewall. Without it, the reply can pass the firewall in another zone, and each firewall sees only one direction. You turn it on for that VPC's attachment. [[tgw-tgw-vpc-attachments]]" }
+      ],
       q: "When do you recommend a transit gateway instead of peering?",
       a: "For two or three VPCs I recommend peering. It is simple, it costs less, and there is no extra router in between. AWS suggests it for fewer than ten VPCs. I recommend a transit gateway when there are many VPCs, or when all of them must share one way to the office. Each VPC joins once. The transit gateway then decides with its own route tables who may talk to whom. So I can also keep the test network away from production. The price is one more place to check. With peering I look at two route tables. With a transit gateway I look at three: my VPC, the transit gateway, and the other VPC. And each zone that I use must be part of the attachment. I have not run a transit gateway in production. If a case came in, I would follow one packet through those three tables, there and back.",
       basis: "bridge",
+      short: "For two or three VPCs I'd use peering: simpler, cheaper, no router in between. I'd use a transit gateway when there are many VPCs, or when they must share one link to the office. Each network joins once, and the transit gateway's route tables decide who can talk to whom. The price is one more place to check: three route tables, and a subnet in each zone.",
+      points: [
+        "Peering for a few VPCs, a transit gateway for many.",
+        "Each network joins once, through an attachment.",
+        "Its own route tables decide who talks to whom.",
+        "Check three route tables: VPC A, transit gateway, VPC B.",
+        "The attachment needs a subnet in every zone you use."
+      ],
       s: "tgw-how-transit-gateways-work tgw-tgw-vpc-attachments tgw-transit-gateway-quotas wp-building-scalable-secure-multi-vpc-network-infrastructure-vpc-peering wp-building-scalable-secure-multi-vpc-network-infrastructure-transit-gateway"
     },
     {
@@ -112,6 +184,7 @@
       title: "Site-to-Site VPN",
       terms: ["ipsec-vpn", "virtual-private-gateway", "customer-gateway", "transit-gateway", "bgp"],
       what: "AWS Site-to-Site VPN connects an office or a data center to AWS through two encrypted tunnels over the internet. On the AWS side it ends at a **virtual private gateway** (for one VPC) or at a transit gateway (for many).",
+      why: "Connections between an office and AWS are a large share of network cases, and they start with the same questions: which device, which tunnel is up, and which side has the fault. VPN and IPsec came up in 3 of the 20 interview reports collected for this guide.",
       breaks: [
         "The tunnel is down: wrong key, different settings, a closed firewall or no traffic for a while.",
         "The tunnel is up, but a route is missing on one side.",
@@ -122,9 +195,29 @@
         "Console: VPC, Site-to-Site VPN connections, tab \"Tunnel details\".",
         "CloudWatch: `TunnelState`, `TunnelDataIn`, `TunnelDataOut`. Also the tunnel's own log."
       ],
+      next: [
+        { q: "Why does AWS give two tunnels?", a: "For redundancy. AWS updates its tunnel endpoints one tunnel at a time, and a tunnel can be down during that work, so the connection stays up only if the customer set up both tunnels. [[vpn-endpoint-replacements vpn-your-cgw]]" },
+        { q: "The customer needs more than 1.25 Gbps. What are the options?", a: "On a transit gateway, several tunnels with BGP can share the traffic (this is called ECMP, equal cost multipath), or a large tunnel carries up to 5 Gbps. On a virtual private gateway, AWS uses one tunnel at a time, so more tunnels don't add speed. [[vpn-vpn-route-priority vpn-tunnel-configure]]" },
+        { q: "How does the VPC learn the office routes?", a: "Add a route to the office range with the virtual private gateway as the target, or turn on route propagation so the routes appear on their own. The VPN connection itself must also know the range, from a static route or from BGP. [[vpn-vpn-route-priority]]" }
+      ],
+      deep: [
+        "**1. Describe the device.** You create a customer gateway entry with the public address of the office device. It tells AWS about the device but configures nothing on it. [[vpn-your-cgw]]",
+        "**2. Pick the AWS end.** A virtual private gateway for one VPC, or a transit gateway for many.",
+        "**3. Create the connection.** AWS creates two tunnels, each with its own outside address, ending in two different zones. [[vpn-vpntunnels]]",
+        "**4. Bring the tunnels up.** The office device starts the IKE talk, because by default AWS waits for it. The topic How a VPN tunnel comes up (IKE and IPsec) explains the phases. [[vpn-tunnel-configure]]",
+        "**5. Route.** Both sides need routes, static or from BGP. The VPC route table gets the office range by hand or through route propagation. [[vpn-vpn-route-priority]]"
+      ],
       q: "What does AWS provide in a Site-to-Site VPN, and what must the customer do?",
       a: "AWS provides its end of the connection: two tunnels that end in two different zones, and the gateway on the AWS side. The customer provides the device in the office and sets it up. In AWS there is also an entry called \"customer gateway\". It only describes the device. It does not configure it. That is a common misunderstanding. So the customer must do four things. Set up both tunnels on the device. Open the firewall for the VPN protocols. Add routes, by hand or with BGP, a protocol that shares routes automatically. And allow the office range in the security groups. In a case I would first ask for the device type and for the state of both tunnels. I have not built this on AWS. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems, so I know the user's side of a broken VPN.",
       basis: "bridge",
+      short: "AWS provides its end: two tunnels that end in two different zones, and the gateway on the AWS side. The customer sets up the office device. The \"customer gateway\" entry in AWS only describes that device. So the customer configures both tunnels, opens the firewall for the VPN protocols, adds routes by hand or with BGP, and allows the office range in the security groups.",
+      points: [
+        "AWS gives two tunnels that end in two zones.",
+        "The customer gateway entry only describes the office device.",
+        "The customer configures both tunnels on their device.",
+        "Routes are needed: static, or learned with BGP.",
+        "Security groups must allow the office range."
+      ],
       s: "vpn-how-it-works vpn-vpntunnels vpn-your-cgw vpn-firewallrules vpn-monitoring-cloudwatch-vpn vpn-vpn-route-priority vpn-generic-troubleshooting"
     },
     {
@@ -133,6 +226,7 @@
       imp: "less",
       title: "Direct Connect",
       what: "AWS Direct Connect is a private fiber line from your data center to AWS, without the public internet. You divide it into **virtual interfaces**: private for VPCs, public for AWS public services, and transit for transit gateways.",
+      why: "Large customers run production traffic over Direct Connect, so a line or BGP session that is down is urgent. The case turns on which layer failed: the physical line, BGP, or the routes.",
       more: ["Each virtual interface has its own **VLAN** number. A VLAN is a label that keeps several networks apart on one cable."],
       breaks: [
         "The line itself is down: a cable or a port.",
@@ -146,9 +240,22 @@
         "`aws directconnect describe-virtual-interfaces`",
         "The routes in both directions: `aws directconnect list-virtual-interface-routes --virtual-interface-id dxvif-0abc`"
       ],
+      next: [
+        { q: "Which virtual interface do you need to reach a transit gateway?", a: "A transit virtual interface. It connects to a Direct Connect gateway, and that gateway is associated with the transit gateway. [[dx-workingwithvirtualinterfaces]]" },
+        { q: "BGP is up, but traffic doesn't reach the VPC. What do you check?", a: "First, that the office announces its range over BGP. Then that the VPC route table sends that range to the virtual private gateway, or has route propagation on, and that security groups and network ACLs allow the office range. [[dx-ts-routing]]" },
+        { q: "How do you tell a line problem from a BGP problem?", a: "Look at the virtual interface's state and its BGP status. If the line is down, it's the cable or the port; if the line is up and BGP is down, compare the BGP settings and the number of ranges the office announces." }
+      ],
       q: "A customer has Direct Connect. Do they still need a VPN?",
       a: "Often yes, for two reasons. The first is encryption. Direct Connect is private, but it is not encrypted by default. If the customer's rules demand encryption, they can run a VPN over the line, or use MACsec, which encrypts the line itself where it is supported. The second is backup. One line can fail. A Site-to-Site VPN over the internet is a cheap second way. It is slower, but the business can go on. AWS prefers the Direct Connect route when both announce the same range, so the switch can be automatic. I would ask what happens to the customer when the line is down for four hours. The answer tells us if they need a backup, and which kind. I have never worked with Direct Connect. I see it as the same routing questions as with a VPN, on a private cable. I would check the details in the documentation before I advise a customer.",
       basis: "bridge",
+      short: "Often yes, for two reasons. Encryption: Direct Connect is private, but not encrypted by default, so a customer who must encrypt can run a VPN over it, or use MACsec where it's supported. Backup: one line can fail, and a Site-to-Site VPN over the internet is a cheap second path. AWS prefers the Direct Connect route when both announce the same range, so the switch can be automatic.",
+      points: [
+        "Direct Connect is private, but not encrypted by default.",
+        "Encrypt with a VPN over the line, or with MACsec.",
+        "A VPN over the internet is a cheap backup.",
+        "AWS prefers the Direct Connect route for the same range.",
+        "Ask what four hours without the line would cost."
+      ],
       s: "dx-welcome dx-workingwithvirtualinterfaces dx-limits dx-prefix-controls dx-encryption-in-transit dx-ts-routing vpn-vpn-route-priority"
     },
     {
@@ -157,6 +264,7 @@
       imp: "less",
       title: "Client VPN",
       what: "AWS Client VPN lets single users connect from their laptops to a VPC and to the networks behind it. You link it to one or more subnets, and then you add routes and **authorization rules**, which say who may go where.",
+      why: "Remote access problems are common in support work, and Client VPN cases follow the same order as any path: name, route, permission, firewall. Authorization rules are the step people forget, because everything is denied by default.",
       more: [
         "Instead of subnets, you can link it to a transit gateway. It also changes what the server sees. With subnets, an IPv4 request comes from an address of the Client VPN. With a transit gateway, it comes from the user's own VPN address."
       ],
@@ -171,9 +279,22 @@
         "`aws ec2 describe-client-vpn-authorization-rules --client-vpn-endpoint-id cvpn-endpoint-0abc`",
         "`aws ec2 describe-client-vpn-routes --client-vpn-endpoint-id cvpn-endpoint-0abc`"
       ],
+      next: [
+        { q: "What changes with split tunnel?", a: "With split tunnel, only traffic for the routes of the Client VPN endpoint goes through the VPN, and the rest uses the user's own internet. By default, all traffic goes through the VPN. [[cvpn-split-tunnel-vpn]]" },
+        { q: "Users connect, but have no internet. What's missing?", a: "Usually an authorization rule for `0.0.0.0/0`, or a route for it on the Client VPN endpoint. The linked subnet also needs a default route to an internet gateway or a NAT gateway, and network ACLs that allow the traffic. [[cvpn-no-internet-access cvpn-cvpn-working-routes]]" },
+        { q: "Big downloads fail, but small pages work. What do you try?", a: "Send a ping with more than 1,400 bytes that may not be split. If it fails, AWS suggests adding `mssfix 1328` to the client's `.ovpn` file, which makes the TCP packets smaller. [[cvpn-no-internet-access]]" }
+      ],
       q: "A VPN user connects without a problem but cannot open an internal site. What do you check?",
       a: "Connected only means that the tunnel to the VPN works. The way behind it is separate. I test in the order of the path. First the name: does it resolve to a private address? If not, the user asks the wrong DNS server. Then the port: does the laptop reach the site on port 443? If it times out, I check three things on the VPN side. Is there a route to that network? May this user go there? And does the site's security group accept traffic from the VPN? Then I compare. Does it work for a colleague? Does it work in the office? If only this user fails, it is their group or their laptop. This is close to what I did at Volvo Cars. I supported more than 1,000 platform users with VPN, sign-in and network problems. I have not run AWS Client VPN itself.",
       basis: "bridge",
+      short: "Connected only means the tunnel works. The path behind it is separate, so I test in path order. Name: does it resolve to a private address? If not, the user asks the wrong DNS server. Port: does 443 answer? If it times out, I check the Client VPN route, the authorization rule for that network, and the site's security group. Then I compare with a colleague.",
+      points: [
+        "Connected means the tunnel works, not the path behind it.",
+        "Check DNS first: does the name resolve to a private address?",
+        "Then a route and an authorization rule for that network.",
+        "The app's security group must allow the Client VPN.",
+        "Compare with a colleague to find problems of one user."
+      ],
       s: "cvpn-cvpn-working-rules cvpn-cvpn-working-routes cvpn-no-internet-access cvpn-intermittent-access cvpn-client-cannot-connect cvpn-what-is cvpn-cvpn-tgw"
     },
     {
@@ -182,6 +303,7 @@
       imp: "less",
       title: "How a VPN tunnel comes up (IKE and IPsec)",
       what: "IPsec is the standard that encrypts packets between two networks, and IKE is the talk before it, in which both devices agree on keys and settings. It has two phases: phase 1 builds a safe channel between the devices, and phase 2 agrees on what to encrypt and how.",
+      why: "\"The tunnel won't come up\" is one of the most common VPN cases, and the tunnel log names the phase that failed. Knowing the phases turns a vague complaint into a short list of settings to compare.",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -204,9 +326,22 @@
         "Turn on the tunnel log. It goes to CloudWatch Logs and shows the state of phase 1 and phase 2.",
         "Look at the log of the customer's device as well. One side often says more than the other."
       ],
+      next: [
+        { q: "Can AWS start the tunnel instead of waiting for the customer?", a: "Yes, set the tunnel's startup action to Start; the default, Add, waits for the customer's device. Start works only if the customer gateway has an IP address. [[vpn-tunnel-configure]]" },
+        { q: "What happens when the other side stops answering?", a: "Dead peer detection notices it. By default, AWS considers the peer dead 40 seconds after the first missed keep-alive, then clears the tunnel and its routes; the action can be changed to Restart or None. [[vpn-tunnel-configure]]" },
+        { q: "Why does the talk move from UDP 500 to UDP 4500?", a: "Because a router with NAT stands between the two devices. From then on the encrypted packets also travel on UDP 4500, so the firewall must allow it." }
+      ],
       q: "Explain how an IPsec tunnel comes up, and how you use that to find a fault.",
       a: "It is like two people who meet. First they check who the other one is and agree on a secret. That is phase 1. Then they agree on what they will talk about and how to encrypt it. That is phase 2. After that, the real traffic flows. For troubleshooting, I ask how far it got. If there is no contact at all, I check that the customer's device starts the talk, because AWS waits by default. Then I check the firewall for UDP 500 and 4500, and the address of the other side. If phase 1 fails, I compare the key and the settings. If phase 1 is up and phase 2 fails, I compare the encryption settings and the address ranges on both sides. If both are up and no traffic flows, I check that the firewall lets the encrypted packets through. That is IP protocol 50, or UDP 4500 with NAT. Then I go on to the routes. So the phase tells me which settings to compare. I have not built an IPsec tunnel myself. I supported more than 1,000 platform users at Volvo Cars with VPN, sign-in and network problems. That was the user's side of the VPN. This is the network side.",
       basis: "bridge",
+      short: "Phase 1: the two devices prove who they are, usually with a shared key, and build a safe channel. Phase 2: they agree on encryption and address ranges. Then encrypted packets flow. To find a fault I ask how far it got. No contact: UDP 500 and 4500, and who starts. Phase 1 fails: key or settings. Phase 2 fails: encryption or ranges. Both up, no traffic: protocol 50, then routes.",
+      points: [
+        "Phase 1 builds a safe channel; phase 2 agrees what to encrypt.",
+        "The customer's device starts the talk; AWS waits by default.",
+        "Firewalls must allow UDP 500, UDP 4500 and IP protocol 50.",
+        "The phase that fails tells you which settings to compare.",
+        "Up but no traffic: check the encrypted packets, then routes."
+      ],
       s: "rfc-7296 vpn-firewallrules vpn-tunnel-configure vpn-initiate-vpn-tunnels vpn-monitoring-logs vpn-generic-troubleshooting"
     },
     {
@@ -215,6 +350,7 @@
       imp: "less",
       title: "BGP",
       what: "BGP (Border Gateway Protocol) is how routers tell each other which address ranges they can reach. With a VPN or Direct Connect, it keeps the routes on both sides up to date without manual work.",
+      why: "Every Direct Connect line and most production VPNs run BGP, so its state comes up in many cases between offices and AWS. BGP is named in 2 of the 24 AWS support postings counted for this guide.",
       more: [
         "**Static or dynamic?** A static route is written by hand and stays until somebody changes it. A dynamic route is learned from another router. Between networks, BGP does this. Inside one company, many routers use a protocol called OSPF."
       ],
@@ -228,9 +364,22 @@
         "Console: tunnel details show the number of routes that AWS learned.",
         "`aws ec2 describe-vpn-connections --query \"VpnConnections[].VgwTelemetry[].[OutsideIpAddress,Status,AcceptedRouteCount]\"`"
       ],
+      next: [
+        { q: "Both tunnels announce the same range. Which one does AWS use?", a: "AWS picks one tunnel as its main way out. With BGP, the shorter AS path wins (the list of networks a route passed through), then the lower MED (a number that ranks entry points). AWS recommends a device that accepts replies on either tunnel instead of forcing one. [[vpn-vpn-route-priority]]" },
+        { q: "Can a more specific route take traffic away from a BGP route?", a: "Yes, routers use the most specific matching route, called longest prefix match, so a /24 beats a /16 for its addresses. One exception: in a VPC, the local route always wins, even over a more specific propagated route. [[vpn-vpn-route-priority]]" },
+        { q: "The session drops right after the office adds networks. Why?", a: "The office probably announces more than 100 ranges to the virtual private gateway, and the session drops above that. The fix is to announce fewer, bigger ranges. [[vpn-vpn-limits]]" }
+      ],
       q: "What does BGP do for a VPN, and when would you use fixed routes instead?",
       a: "BGP shares routes automatically. If the office adds a new network, its router announces it, and AWS learns it. If one tunnel fails, BGP notices and moves the traffic to the other tunnel. So I recommend it when the device supports it. Fixed routes, also called static routes, are written by hand. They are fine for a small office with one or two networks and a simple device. The price is that somebody must remember to change them. For a fault I ask two questions. Is the session established? And which ranges are announced? An established session with no ranges is like an open phone line where nobody speaks. One limit to know: a virtual private gateway takes at most 100 ranges from the customer. Above that, the session drops. The fix is to announce fewer, bigger ranges. I have not configured BGP myself. I can explain what it does and read its state.",
       basis: "bridge",
+      short: "BGP shares routes automatically. When the office adds a network, its router announces it and AWS learns it. When one tunnel fails, BGP moves the traffic to the other. So I recommend it when the device supports it. Static routes are fine for a small office with one or two networks, but someone must change them by hand. For a fault: is the session established, and which ranges are announced?",
+      points: [
+        "BGP learns and removes routes automatically.",
+        "It moves traffic to the other tunnel when one fails.",
+        "Static routes suit small, simple offices.",
+        "Check two things: session state and announced ranges.",
+        "A virtual private gateway takes at most 100 ranges."
+      ],
       s: "rfc-4271 rfc-1812 vpn-vpn-limits vpn-monitoring-logs vpn-generic-troubleshooting vpn-vpn-route-priority cli-reference-ec2-describe-vpn-connections"
     },
     {
@@ -240,6 +389,7 @@
       title: "The tunnel is up, but no traffic flows",
       terms: ["ipsec-vpn", "route-table", "bgp", "vpn-traffic-selector", "asymmetric-routing", "vpc-flow-logs"],
       what: "With fixed routes, \"up\" only means that the two devices agreed on keys, and with BGP it also means that BGP works. Traffic still needs a route on each side, open firewalls and matching address ranges.",
+      why: "This is the most common VPN complaint after a tunnel that won't come up. Splitting the problem by direction with two metrics shows the customer, in minutes, which side has the fault.",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -268,9 +418,22 @@
         "CloudWatch: `TunnelDataIn` and `TunnelDataOut`. Send test traffic and watch both tunnels. Small values are normal, because BGP and status checks count too.",
         "Flow logs on the target: do packets from the office arrive with ACCEPT? Is there a line for the reply? REJECT on the reply means that the network ACL blocks the way back."
       ],
+      next: [
+        { q: "AWS answers through the other tunnel, and the office drops it. Why?", a: "That's asymmetric routing: AWS picks one tunnel as its main way out, which can differ from the tunnel the office used. AWS recommends a device that accepts this; if it can't, the office can prefer one tunnel with BGP settings such as AS path prepending, but traffic may drop when the path changes. [[vpn-vpn-route-priority]]" },
+        { q: "Only big transfers fail. What's the likely cause?", a: "The packet size: the tunnel carries packets of at most 1,446 bytes, and less with some encryption settings. Lower the MTU and the MSS (the TCP data size per packet) on the device, or let it split packets before it encrypts them. [[vpn-cgw-best-practice]]" },
+        { q: "The flow log shows ACCEPT for the incoming packets and REJECT for the reply. What does that mean?", a: "The network ACL blocks the way back. Check its outbound rules for the office range and the reply ports." }
+      ],
       q: "The VPN shows \"up\", but nobody can reach the server. Where do you start?",
       a: "I start with the direction. AWS counts the bytes that come in and go out for each tunnel. I send test traffic and watch both tunnels, because AWS may answer through the other one. If only the incoming bytes rise, the office reaches AWS, and the answer is missing. Then I check the VPC's route back to the office, the security group and the network ACL. If both rise, AWS does answer, and I look at the firewall and the device in the office. If nothing comes in, the problem is on the office side: the route or the firewall there. Then I look at the flow log of the server. ACCEPT on the incoming packets means that the security group and the network ACL let them in. If there is no reply at all, I check the server itself. I also ask one simple question: did it ever work? If yes, what changed? At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. That was the user's side. One thought helps on both sides: connected is the start of the path, not the end.",
       basis: "work",
+      short: "I start with the direction. I send test traffic and watch `TunnelDataIn` and `TunnelDataOut` on both tunnels. Only incoming bytes rise: the office reaches AWS and the answer is missing, so I check the VPC route back, the security group and the network ACL. Both rise: AWS answers, so I check the office firewall and device. Nothing: the office route. Then the server's flow log.",
+      points: [
+        "\"Up\" means the keys are agreed, not that traffic flows.",
+        "Watch bytes in and out on both tunnels.",
+        "Only bytes in: look at the AWS side.",
+        "Both rising: look at the office side.",
+        "Flow logs show if packets arrive and replies leave."
+      ],
       s: "vpn-generic-troubleshooting-nobgp vpn-monitoring-cloudwatch-vpn vpn-vpn-route-priority vpn-firewallrules vpn-tunnel-configure vpc-flow-logs-records-examples vpn-vpn-limits"
     },
     {
@@ -279,6 +442,7 @@
       imp: "less",
       title: "Overlapping address ranges",
       what: "Two networks overlap when they use the same addresses, for example 10.0.0.0/16 on both sides. A router then cannot tell which network you mean, so the traffic goes to the wrong place or nowhere.",
+      why: "Mergers and popular default ranges such as 10.0.0.0/16 make overlaps common. Customers want the cheapest fix that works now, so knowing the options from small to big matters.",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -297,9 +461,22 @@
       checks: [
         "`aws ec2 describe-vpcs --query \"Vpcs[].[VpcId,CidrBlockAssociationSet[].CidrBlock]\"`. It shows all ranges of each VPC. Compare it with the list from the office."
       ],
+      next: [
+        { q: "Why does PrivateLink work when the ranges overlap?", a: "Because the consumer only talks to an address in its own range, the endpoint's network interface. The two VPCs are never routed to each other. [[wp-building-scalable-secure-multi-vpc-network-infrastructure-aws-privatelink]]" },
+        { q: "The office range overlaps the VPC range. What happens to traffic for those addresses?", a: "It stays in the VPC: the VPC's local route always wins, even over a more specific route propagated from the VPN. So office machines in that range can't be reached. [[vpn-vpn-route-priority]]" },
+        { q: "Can a transit gateway route between two VPCs with the same range?", a: "Not on its own: the routes of a newly attached VPC that overlaps aren't propagated. Its 1:1 NAT gives each network a second range so they can talk. [[tgw-tgw-vpc-attachments tgw-tgw-nat]]" }
+      ],
       q: "Two companies merge. Both VPCs use 10.0.0.0/16. One app must call one service on the other side. What do you suggest?",
       a: "Peering is not possible, because the ranges are the same. And new addresses for a whole network take months. But the customer needs only one service, so I suggest PrivateLink. The owner of the service puts a Network Load Balancer in front of it and offers it as an endpoint service. The other side creates an interface endpoint. That gives them a private address from their own range. The app calls that address. The two networks never see each other, so the overlap does not matter. It works in one direction, from the app to the service. If many servers must talk in both directions, I would look at the transit gateway's own 1:1 NAT. A private NAT gateway translates addresses too, but only one side can start a connection. For the future I suggest one plan for all address ranges. I have not done a merger like this. I would draw both options for the customer, with the price and the effort of each.",
       basis: "bridge",
+      short: "Peering won't work with the same ranges, and new addresses for a whole network take months. For one service I'd use PrivateLink: the owner puts a Network Load Balancer in front and offers an endpoint service, and the other side creates an interface endpoint with an address from its own range. The networks never see each other. For many servers in both directions, I'd look at the transit gateway's 1:1 NAT.",
+      points: [
+        "Overlapping ranges block peering and confuse routing.",
+        "For one service, PrivateLink makes the overlap irrelevant.",
+        "A private NAT gateway works in one direction only.",
+        "Transit gateway 1:1 NAT handles both directions.",
+        "For good: one address plan, or new addresses on one side."
+      ],
       s: "peer-vpc-peering-basics vpn-vpn-route-priority wp-building-scalable-secure-multi-vpc-network-infrastructure-aws-privatelink wp-building-scalable-secure-multi-vpc-network-infrastructure-private-nat-gateway tgw-tgw-nat tgw-how-transit-gateways-work"
     },
     {
@@ -308,6 +485,7 @@
       imp: "less",
       title: "Route 53 routing policies",
       what: "Route 53 is the DNS service of AWS. A routing policy decides which answer it gives when one name has several records.",
+      why: "Customers use DNS policies for rollouts, failover and apps in several Regions, and many \"DNS is wrong\" cases are really caching or a missing default record. Knowing what each policy decides by explains why two users got different answers.",
       table: {
         head: ["Policy", "It decides by", "Good for"],
         rows: [
@@ -328,9 +506,22 @@
         "A long TTL: users stay on the old answer after a switch."
       ],
       checks: ["`aws route53 test-dns-answer --hosted-zone-id Z123 --record-name www.example.com --record-type A`"],
+      next: [
+        { q: "Latency or geolocation: what's the difference?", a: "Latency sends users to the Region that answers them fastest. Geolocation sends them by where they are, which suits language or legal rules, and it needs a default record for places you didn't list. [[r53-routing-policy r53-routing-policy-geo]]" },
+        { q: "How does failover routing know the main site is down?", a: "A health check is attached to the main record. When the check fails, Route 53 answers with the backup record; the topic Route 53 health checks and failover covers how the check decides." },
+        { q: "A simple record has two addresses, and one server died. Why do only some users fail?", a: "Simple routing gives all the values and checks no health, so some clients pick the dead address. Multivalue answer routing with health checks returns only healthy addresses, up to 8. [[r53-routing-policy-multivalue]]" }
+      ],
       q: "You want to send 10 percent of the users to a new version. How do you do it with DNS, and what is the catch?",
       a: "I use the weighted policy. I make two records with the same name, one for the old version with weight 90 and one for the new version with weight 10. Route 53 then gives the new address in about one of ten answers. The catch is caching. One answer can serve a whole company for the length of the TTL. So 10 percent of the answers is not exactly 10 percent of the users. And if the new version is bad, I set its weight to 0, but some users stay there until the TTL has run out. So I use a short TTL, such as 60 seconds. If I need exact control, I do it at the load balancer, with weights on two target groups. There it works for each request and at once. At Proptimal I use Cloudflare for DNS and Render for the app. I have not done a weighted rollout there, but the caching rule is the same everywhere.",
       basis: "bridge",
+      short: "I'd use weighted routing: two records with the same name, weight 90 for the old version and 10 for the new one. The catch is caching. One answer can serve a whole office for the TTL, so 10 percent of the answers isn't 10 percent of the users, and going back to weight 0 isn't instant. So I keep the TTL short, or split traffic at the load balancer.",
+      points: [
+        "Weighted records: 90 for the old version, 10 for the new.",
+        "Resolvers cache an answer for its TTL.",
+        "A share of answers is not a share of users.",
+        "Keep the TTL short, such as 60 seconds.",
+        "For exact control, weight target groups at the load balancer."
+      ],
       s: "r53-routing-policy r53-routing-policy-weighted r53-routing-policy-geo r53-routing-policy-multivalue r53-routing-policy-simple r53-best-practices-dns"
     },
     {
@@ -339,6 +530,7 @@
       imp: "less",
       title: "Route 53 health checks and failover",
       what: "A Route 53 health check tests an address from several places in the world, every 10 or 30 seconds. If it fails, Route 53 stops giving out that address and can answer with a backup.",
+      why: "Failover works only if the health check tells the truth, so \"red, but the site works\" and \"green, but users fail\" are typical cases. Both come from the check seeing something different from the users.",
       more: [
         "That is the kind for **public** addresses. Since November 2026 there is a second kind for **private** ones. It runs from inside your VPC, so the server stays closed to the internet. It can also test a server in the office, over a VPN or Direct Connect."
       ],
@@ -350,9 +542,22 @@
         "An alias record has \"Evaluate target health\" turned off."
       ],
       checks: ["`aws route53 get-health-check-status --health-check-id <id>` shows what each checker saw."],
+      next: [
+        { q: "How many checkers must agree?", a: "Route 53 calls the endpoint healthy if more than 18 percent of its checkers report it healthy. That keeps one cut-off location from marking a working site as down. [[r53-dns-failover-determining-health-of-endpoints]]" },
+        { q: "What does \"Evaluate target health\" do on an alias record?", a: "With it set to Yes, Route 53 uses the health of the AWS target, such as a load balancer, and routes only to healthy targets, without a separate health check. With it off, Route 53 doesn't look at that target's health. [[r53-dns-failover-simple-configs]]" },
+        { q: "How do you check a server that has no public address?", a: "Use the private kind of health check, which runs from inside your VPC. Or base the health check on a CloudWatch alarm: it is healthy while the alarm's data says OK. [[r53-health-checks-private-endpoints r53-dns-failover-determining-health-of-endpoints]]" }
+      ],
       q: "The health check is red, but the site opens in your browser. Why?",
       a: "The health check and my browser are two different clients. So I compare them. First, the source address. The checkers come from public AWS addresses. If the security group allows only the office, my browser works and the checkers are blocked. AWS has a ready list of their addresses, a prefix list, that I can allow. Second, the request. The check may ask for another path or another port. It accepts only a code from 200 to 399, and it wants the answer within two seconds after it connects. A slow page looks fine to me and red to the checker. Third, the name. If the server needs the right host name, the check must send it. The status command shows the reason that each checker reports, so I read that first. I have not used Route 53 health checks. The comparison is the one I would use for any \"works here, fails there\" case.",
       basis: "bridge",
+      short: "The health check and my browser are two different clients, so I compare them. Source: the checkers come from public AWS addresses, and the security group may allow only the office. Request: the check may use another path or port, needs a code from 200 to 399, and wants it within two seconds after connecting. Name: the server may need the right host name. The status command shows each checker's reason.",
+      points: [
+        "The checkers are other clients than my browser.",
+        "Allow the health checkers' addresses through the firewall.",
+        "Compare path, port, code and response time.",
+        "Send the host name if the server needs it.",
+        "Read each checker's reason with the status command."
+      ],
       s: "r53-dns-failover-determining-health-of-endpoints r53-health-checks-private-endpoints r53-health-checks-creating-values r53-dns-failover-router-firewall-rules r53-dns-failover-problems r53-dns-failover-simple-configs"
     },
     {
@@ -361,6 +566,7 @@
       imp: "less",
       title: "Private hosted zones",
       what: "A private hosted zone holds DNS records that only the VPCs you link to it can see. It lets you use names such as db.internal.example.com for private addresses.",
+      why: "The same name inside and outside is a common setup, and it causes the confusing case where a name works on laptops but not on servers. A zone that isn't linked to the VPC, or a VPC with its DNS settings off, causes most of the rest.",
       breaks: [
         "The zone is not linked to this VPC.",
         "DNS support or DNS hostnames is off in the VPC.",
@@ -371,9 +577,22 @@
       deep: [
         "**Public DNS fallback, and where it does not help.** With it on, a name missing from the private zone gets the public answer instead of NXDOMAIN. It is off by default and only for zones on the ADVANCED tier. It never applies to the zone apex (example.com itself) or to names that match a wildcard record, and a Resolver forwarding rule for the same name still wins. With the default SOA record, an NXDOMAIN that a resolver saved just before you turned it on can stay for up to 15 minutes. [[r53-hosted-zone-private-public-dns-fallback]]"
       ],
+      next: [
+        { q: "What must be true for a VPC to use a private zone?", a: "The zone must be associated with the VPC, and the VPC must have both `enableDnsHostnames` and `enableDnsSupport` set to true. If the instances use their own DNS server, it must forward to the Amazon DNS server at the VPC range plus two. [[r53-hosted-zone-private-considerations]]" },
+        { q: "Can the office use the private zone over the VPN?", a: "Not directly, because a private zone doesn't reach past the VPC. The office DNS must forward those names to an inbound Resolver endpoint, as the topic Route 53 VPC Resolver endpoints explains. [[vpc-amazondns-concepts]]" },
+        { q: "A Resolver rule and a private zone have the same name. Which one wins?", a: "The Resolver rule. The questions go to the office DNS servers, and the records in the private zone are not used. [[r53-hosted-zone-private-considerations]]" }
+      ],
       q: "A private zone and a public zone have the same name. What happens inside the VPC?",
       a: "Inside the VPC the private zone wins. Route 53 looks there first. If the name is in it, the VPC gets the private answer. If the name is not in it, the VPC gets NXDOMAIN, \"no such name\", even if the public zone has the record. By default there is no second try with public DNS. So the typical complaint is: \"www works everywhere, only not from our servers.\" The fix is to copy the missing record into the private zone. There is a newer setting that asks public DNS next. It is off by default, and it needs an advanced hosted zone, which costs extra. To avoid this, I would use a separate name for internal things, such as internal.example.com. I have not run private zones on AWS. The DNS for the Proptimal site is at Cloudflare. If two answers differed there, I would ask the same question: who answered?",
       basis: "bridge",
+      short: "Inside the VPC the private zone wins. If the name is in it, the VPC gets the private answer. If not, the VPC gets NXDOMAIN, \"no such name\", even if the public zone has the record, because by default there's no second try with public DNS. So \"www works everywhere but on our servers\" means copying the record into the private zone, or using a separate internal name.",
+      points: [
+        "In the VPC, the private zone answers first.",
+        "A missing name gives NXDOMAIN, with no public retry.",
+        "Copy missing records into the private zone.",
+        "Public DNS fallback exists, but it's off by default.",
+        "A separate internal name avoids the clash."
+      ],
       s: "r53-hosted-zone-private-considerations r53-hosted-zone-private-public-dns-fallback r53-hosted-zone-tiers vpc-amazondns-concepts"
     },
     {
@@ -382,6 +601,7 @@
       imp: "less",
       title: "Route 53 VPC Resolver endpoints",
       what: "Resolver endpoints let DNS questions cross between your VPC and your own network. An **inbound** endpoint takes questions from the office into AWS, and an **outbound** endpoint with rules sends questions from the VPC to the office's DNS servers.",
+      why: "DNS between an office and AWS is behind many \"it resolves here but not there\" cases. The usual faults are the wrong direction, a rule that isn't linked to the VPC, or port 53 closed.",
       breaks: [
         "The wrong direction was chosen.",
         "Port 53 is closed for UDP or TCP.",
@@ -392,9 +612,27 @@
         "`aws route53resolver list-resolver-endpoints`",
         "`aws route53resolver list-resolver-rules` and `aws route53resolver list-resolver-rule-associations`"
       ],
+      next: [
+        { q: "Why can't the office send its questions straight to the VPC's DNS address?", a: "Because the VPC's built-in resolver can't be used from outside the VPC. An inbound endpoint gives it addresses in your subnets that the office can reach. [[pl-privatelink-access-aws-services r53-resolver]]" },
+        { q: "The rule exists, but the instance still can't resolve corp names. What do you check?", a: "That the rule is linked to this VPC, and that the endpoint's security group allows port 53 out over UDP and TCP. Then ask the office DNS servers directly, from inside the office, to see if they answer for that name. [[r53-resolver-overview-forward-vpc-to-network]]" }
+      ],
+      deep: [
+        "**1. The built-in resolver.** Every VPC has one, at the VPC range plus two and at `169.254.169.253`. It answers for VPC names, linked private zones and public names. [[vpc-amazondns-concepts r53-resolver]]",
+        "**2. Outbound.** An instance asks the built-in resolver. A forwarding rule matches the domain, so the question leaves through the outbound endpoint's network interfaces to the office DNS servers, over the VPN or Direct Connect. The answer comes back the same way. [[r53-resolver]]",
+        "**3. Inbound.** The office DNS server has its own forwarding rule that sends AWS names to the inbound endpoint's addresses. The endpoint passes the question to the built-in resolver, which answers, for example from a private zone. [[r53-resolver]]",
+        "**4. What each piece needs.** An endpoint's security group must allow port 53 over UDP and TCP, and a rule works only in the VPCs it is linked to. [[r53-resolver-overview-forward-vpc-to-network]]"
+      ],
       q: "An EC2 instance must resolve server.corp.example.com. Only the office DNS server knows this name. What do you set up?",
       a: "The question goes from AWS to the office, so I need an outbound endpoint. It is a set of network interfaces in my VPC. DNS questions leave through them. Then I add a rule: for corp.example.com, ask these two DNS servers in the office. I link the rule to the VPC. The VPN or the Direct Connect line must be up, because the question travels over it. And the office firewall must accept port 53, with UDP and TCP, from the addresses of the endpoint. If the office also wants to resolve names from my private zone, I need the other direction as well, an inbound endpoint. I remember it like this: the direction is seen from AWS. In means into AWS. Out means out of AWS. I have not set this up myself. I supported VPN users at Volvo Cars, and the same question fits there: which DNS server does this machine ask?",
       basis: "bridge",
+      short: "The question goes from AWS to the office, so I need an outbound endpoint: network interfaces in my VPC that DNS questions leave through. Then a forwarding rule: for corp.example.com, ask these office DNS servers. I link the rule to the VPC. The VPN or Direct Connect must be up, and the office firewall must allow port 53, UDP and TCP, from the endpoint's addresses.",
+      points: [
+        "AWS to the office is outbound; the office to AWS is inbound.",
+        "Outbound needs an endpoint and a forwarding rule.",
+        "Link the rule to the VPC.",
+        "Allow port 53, UDP and TCP, on both sides.",
+        "The questions travel over the VPN or Direct Connect."
+      ],
       s: "r53-resolver r53-resolver-overview-forward-vpc-to-network r53-resolver-overview-dsn-queries-to-vpc r53-hosted-zone-private-considerations"
     },
     {
@@ -404,6 +642,7 @@
       title: "ALB, NLB and GWLB",
       terms: ["load-balancer", "alb", "network-load-balancer", "gateway-load-balancer", "cross-zone", "privatelink"],
       what: "Elastic Load Balancing has three main types. The Application Load Balancer (ALB) reads web requests at layer 7, the Network Load Balancer (NLB) forwards connections at layer 4, and the Gateway Load Balancer (GWLB) sends traffic through firewall machines at layer 3.",
+      why: "Almost every web app case passes through a load balancer, so the first question is which type it is. The type decides which errors, logs and settings matter.",
       table: {
         head: ["", "ALB", "NLB", "GWLB"],
         rows: [
@@ -419,9 +658,22 @@
         "An NLB was made without a security group. You cannot add one later."
       ],
       checks: ["`aws elbv2 describe-load-balancers` and `aws elbv2 describe-listeners --load-balancer-arn <arn>`"],
+      next: [
+        { q: "A partner needs a fixed IP address, but the app needs ALB features. What do you do?", a: "Put a Network Load Balancer in front, with the ALB registered as its target. The NLB has one fixed address in each zone and can take an Elastic IP. Global Accelerator, with two fixed addresses, is another way. [[nlb-introduction global-accelerator-dg-introduction-how-it-works]]" },
+        { q: "Why point a domain at the ALB with an alias record, and not at its IP address?", a: "Because the ALB's addresses change, and an alias record follows the change on its own. It also works at the zone apex, where a CNAME can't, and alias queries to AWS resources are free. [[r53-resource-record-sets-choosing-alias-non-alias]]" },
+        { q: "One zone has two NLB targets and the other has eight. What happens?", a: "With cross-zone load balancing off, which is the NLB default, each zone's node shares its traffic only among its own targets, so each of the two gets far more. Turn cross-zone on, or balance the targets across zones. [[nlb-introduction]]" }
+      ],
       q: "ALB or NLB: how do you choose?",
       a: "I ask two questions. Is it web traffic? And does anyone need a fixed address? For a website or an API, I take the ALB. It reads the request, so it can send different paths to different services. It handles the certificate, and its errors and logs tell me a lot. For other protocols, I take the NLB. It just forwards connections. It also has one fixed address in each zone, which helps when a partner must allow our address in a firewall. AWS PrivateLink also uses it to offer a service to other VPCs. The Gateway Load Balancer is a special case. It sends traffic through firewall machines from another vendor. One trap: with an NLB, traffic stays in its own zone by default. If one zone has two targets and the other has eight, the two are much busier. On my EC2 instance I served a web app, so the ALB is the type that I would have put in front.",
       basis: "know",
+      short: "I ask two questions: is it web traffic, and does anyone need a fixed address? For a website or an API I take the ALB. It reads the request, routes by host or path, handles the certificate, and its errors and logs say a lot. For other protocols, or a fixed address a partner can allow, I take the NLB. The Gateway Load Balancer sends traffic through firewall machines.",
+      points: [
+        "ALB: HTTP and HTTPS, routes by host, path or header.",
+        "NLB: TCP, UDP and TLS, one fixed address per zone.",
+        "GWLB: sends traffic through firewall machines.",
+        "An NLB keeps traffic in its own zone by default.",
+        "Use the ALB's DNS name, because its addresses change."
+      ],
       s: "elb-how-elastic-load-balancing-works alb-introduction nlb-introduction gwlb-introduction alb-application-load-balancers nlb-load-balancer-security-groups"
     },
     {
@@ -431,6 +683,7 @@
       title: "Target groups and health checks",
       terms: ["target-group", "health-check", "health-check-reason-code", "loopback-address", "security-group", "published-port"],
       what: "A target group is the list of servers, containers or functions that a load balancer sends requests to. The load balancer tests each one with a **health check**, and it sends traffic only to the healthy ones.",
+      why: "\"Targets are unhealthy\" is one of the most frequent load balancer cases, often right after a deployment. The reason code splits it into a network problem or an app problem in one step.",
       breaks: [
         "`Target.Timeout`: no answer in time. Security group, port or a slow app.",
         "`Target.ResponseCodeMismatch`: an answer with another code than expected. Wrong path, a login page or an error.",
@@ -442,9 +695,28 @@
         "From inside the VPC: `curl -v http://10.0.2.15:8080/health`",
         "For checks in the past: the health check logs of the ALB. They are off by default, and they show the reason of each failure."
       ],
+      next: [
+        { q: "What happens to requests when you remove a target?", a: "The target goes to draining: the load balancer sends it no new requests and waits for the open ones, 300 seconds by default. If the app quits before they finish, those clients get 5xx errors. [[alb-edit-target-group-attributes alb-target-group-register-targets]]" },
+        { q: "The health check passes, but users still get errors. How?", a: "The check tests one path only, `/` by default, so it can pass while other pages fail. A health page that tests what the app really needs catches more. [[alb-target-group-health-checks]]" },
+        { q: "The port is open, but the app fails the health check. What could it be?", a: "The health check sends the target's private IP address as the Host header. An app that answers only for its domain name returns an error, so it needs a default site that answers any name. [[alb-load-balancer-troubleshooting]]" }
+      ],
+      deep: [
+        "**1. Register.** Targets join by instance ID, IP address or Lambda function. A new target stays `initial` until it passes its first health check. [[alb-target-group-register-targets alb-target-group-health-checks]]",
+        "**2. Check.** For instances and IP targets, every 30 seconds by default, each load balancer node sends a GET to the health path on the traffic port. No answer within 5 seconds counts as a failure. [[alb-target-group-health-checks]]",
+        "**3. Decide.** By default, 2 failures in a row make a target unhealthy, and 5 successes in a row make it healthy again. Only codes on the success list count, 200 by default. [[alb-target-group-health-checks]]",
+        "**4. Route.** Each node sends requests only to healthy targets in the enabled zones. If every target is unhealthy, it fails open and uses all of them. [[alb-target-group-health-checks]]"
+      ],
       q: "After a deployment, all targets are unhealthy. How do you find the cause?",
       a: "I read the reason code first. It tells me if the target was silent or if it answered with the wrong code. If it is a timeout, I check if the app is running and on which port. A new version may listen on another port, or only on 127.0.0.1, which nobody outside can reach. Then I check the security group: it must allow the health check port from the load balancer. If it is a code mismatch, the app answers. Perhaps the health path moved, or it now sends a login page. By default the ALB wants a 200. Because all targets fail at the same moment, right after a deployment, the new version is my first suspect. So I would roll back first and look at the details afterwards. I have run a web service in containers on EC2. There, the port of the machine is mapped to the port of the container. The two can be different, so I would check the mapping early.",
       basis: "work",
+      short: "I read the reason code first. A timeout means the target was silent: is the app running, on which port, only on 127.0.0.1, and does the security group allow the health check port from the load balancer? A code mismatch means it answered wrongly: the path moved or returns a login page, and the ALB wants 200. Since all failed right after a deployment, I'd roll back first.",
+      points: [
+        "Read the reason code before anything else.",
+        "Timeout: app, port, listen address, security group.",
+        "Code mismatch: health path, login page, expected 200.",
+        "All fail after a deployment: suspect the new version.",
+        "Roll back first, find the details afterwards."
+      ],
       s: "alb-target-group-health-checks alb-load-balancer-troubleshooting alb-target-group-register-targets alb-check-target-health alb-load-balancer-health-check-logs"
     },
     {
@@ -454,6 +726,7 @@
       title: "502, 503 and 504 from an ALB",
       terms: ["http-502", "http-503", "http-504", "alb-idle-timeout", "target-group", "upstream"],
       what: "These three codes usually mean that the load balancer itself wrote the error page, because something behind it went wrong. The app can send them too, so first check who wrote it, and then read the number.",
+      why: "5xx errors from a load balancer are among the most common web cases, and customers often blame the load balancer. The two metrics, one for the ALB's errors and one for the app's, settle that at once.",
       breaks: [
         "**502**: the target refused the connection, closed it too early, sent a broken answer, or the TLS handshake failed.",
         "**503**: the target group has no registered targets, or none in use. Targets that are registered but all unhealthy do not give a 503: the ALB fails open and sends requests to all of them anyway. [[alb-target-group-health-checks]]",
@@ -464,9 +737,28 @@
         "Access log: it is off by default. You can send it to S3 or to CloudWatch Logs. If `target_processing_time` is -1, the target gave no answer.",
         "`TargetResponseTime` shows if the app gets slower."
       ],
+      next: [
+        { q: "Random 502s, mostly on connections that sat idle. What do you suspect?", a: "The app's keep-alive timeout is shorter than the ALB's idle timeout, so the app closes a connection that the ALB is about to reuse. AWS recommends an app timeout longer than the ALB's. [[alb-edit-load-balancer-attributes alb-load-balancer-troubleshooting]]" },
+        { q: "How do you prove whether the ALB or the app wrote the error?", a: "Compare `HTTPCode_ELB_5XX_Count` with `HTTPCode_Target_5XX_Count`. In the access log, a `target_processing_time` of -1 means the target never answered. [[alb-load-balancer-cloudwatch-metrics alb-load-balancer-access-logs]]" },
+        { q: "502s appear during every deployment. Why?", a: "Targets are removed while they still handle requests. If the deregistration delay runs out, or the app stops first, those requests fail; take the target out, let it drain, then stop the app. [[alb-load-balancer-troubleshooting alb-target-group-register-targets]]" }
+      ],
+      deep: [
+        "**1. Accept.** The ALB takes the client's connection and picks a healthy target. If the target group has no registered targets, or none in use, it answers 503. [[alb-load-balancer-troubleshooting]]",
+        "**2. Connect.** It opens a connection to the target. A reset, or a message that the target can't be reached, gives 502. No connection within 10 seconds gives 504. [[alb-load-balancer-troubleshooting]]",
+        "**3. Wait.** It sends the request and waits up to the idle timeout, 60 seconds by default. No answer by then gives 504. [[alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes]]",
+        "**4. Read.** A broken answer, bad headers, or the target closing the connection during a request gives 502. A valid answer is passed on, even an error page that the app made. [[alb-load-balancer-troubleshooting]]"
+      ],
       q: "Users get a 504 from the load balancer. What do you do?",
       a: "A 504 means that the load balancer waited and got nothing. There are two cases. It could not connect to the target, or it connected and the app was too slow. I tell them apart by time. If the error comes after about 10 seconds, it is the connection. If it comes after about 60 seconds, the app is slow. The access log shows the same. For the connection, I check the target's security group, the network ACL and the port. For a slow app, I look at the response time and then at what the app waits for. Often that is the database or another service. I do not start by raising the timeout. That only makes users wait longer. It helps only if the work is really long, and then a background job is better. I learned the path from load balancer to database step by step. A 504 tells me to start at the load balancer and walk inwards.",
       basis: "know",
+      short: "A 504 means the load balancer waited and got nothing. Either it couldn't connect to the target, or the app was too slow. Time tells them apart: about 10 seconds means the connection, about 60 seconds means the idle timeout. For the connection I check the security group, network ACL and port. For a slow app, the response time and what it waits for. Raising the timeout comes last.",
+      points: [
+        "First check who wrote the error: the ALB or the app.",
+        "About 10 seconds: no connection to the target.",
+        "About 60 seconds: the app didn't answer in time.",
+        "Check the network ACL for the replies too.",
+        "A longer timeout is the last fix, not the first."
+      ],
       s: "alb-load-balancer-cloudwatch-logs alb-load-balancer-troubleshooting alb-load-balancer-cloudwatch-metrics alb-load-balancer-access-logs alb-application-load-balancers alb-target-group-health-checks"
     },
     {
@@ -476,6 +768,7 @@
       title: "CloudFront",
       terms: ["cloudfront", "cdn", "cloudfront-origin", "cloudfront-invalidation", "cache-control"],
       what: "CloudFront is the CDN of AWS, a content delivery network that keeps copies of your files in many places near your users. If it has no fresh copy, it asks your **origin**, the server or S3 bucket behind it.",
+      why: "AWS's Support Engineer II postings list CDN as an area of its own, and \"I deployed, but users see the old site\" is the classic CDN case. Origin errors behind CloudFront, 502 and 504, are the other common one.",
       breaks: [
         "Old content after a deployment. A copy is kept for 24 hours by default.",
         "**502**: CloudFront could not connect to the origin. Often it is TLS: the origin's certificate has expired or has another name. It can also be a closed port or a DNS error.",
@@ -487,9 +780,29 @@
         "Ask the origin directly: `curl -v https://origin.example.com/`. If that fails too, CloudFront is not the cause.",
         "`openssl s_client -connect origin.example.com:443 -servername www.example.com`"
       ],
+      next: [
+        { q: "What decides whether two requests share one saved copy?", a: "The cache key: by default, the distribution's domain name and the URL path. You can add query strings, headers or cookies, but each value you add means more copies and fewer cache hits. [[cf-understanding-the-cache-key]]" },
+        { q: "Why prefer versioned file names over invalidations?", a: "An invalidation can't reach copies in the user's browser or an office proxy, but a new file name can. Versioning is also cheaper, and rolling back is simple. [[cf-invalidation]]" },
+        { q: "Users get a 502 from CloudFront. Where do you look first?", a: "At the connection from CloudFront to the origin, often TLS: an expired certificate, or one for another name. Test with `openssl s_client` against the origin, with the right server name." }
+      ],
+      deep: [
+        "**1. Find the edge.** DNS sends the user to the edge location that can serve them best, usually the nearest one by latency. [[cf-howcloudfrontworks]]",
+        "**2. Check the cache.** The edge builds the cache key and looks for a fresh copy. If it has one, it answers at once. [[cf-howcloudfrontworks cf-understanding-the-cache-key]]",
+        "**3. Ask further.** On a miss, the edge usually asks a regional edge cache, a bigger cache between the edges and the origin. If that misses too, CloudFront asks the origin. [[cf-howcloudfrontworks]]",
+        "**4. Store and serve.** CloudFront starts sending the object to the user as soon as the first byte arrives, and keeps a copy for the next request, 24 hours by default. [[cf-howcloudfrontworks cf-expiration]]",
+        "**5. Remove early.** An invalidation removes a copy from the edges and the regional caches before it expires, so the next request goes to the origin. [[cf-howcloudfrontworks]]"
+      ],
       q: "You deployed a new version, but users still see the old one. What do you do?",
       a: "First I check if the origin has the new version. I ask it directly, without the CDN. If the origin is old, the deployment is the problem. If it is new, the CDN still has a saved copy. For now, I create an invalidation, which tells CloudFront to drop its copy of those paths. Then I ask the user to reload without the browser's own cache. For the long term, I put a version in the file name, such as app.4f3a.js. A new version then has a new name, so no old copy can get in the way. Only the start page needs a short lifetime. AWS recommends file names with versions for things that change often. I have not used CloudFront in production. The site I work on at Proptimal is behind Cloudflare's CDN and is deployed on Render. So \"is it the CDN or the app?\" would be my first question there too.",
       basis: "bridge",
+      short: "First I ask the origin directly, without the CDN. If the origin is old, the deployment is the problem. If it's new, CloudFront still has a saved copy, so I create an invalidation for those paths and ask the user to reload without the browser cache. For the long term, I put a version in file names, like app.4f3a.js, so a new version never meets an old copy.",
+      points: [
+        "Ask the origin directly to split the CDN from the app.",
+        "An invalidation drops the saved copies of given paths.",
+        "A copy is kept 24 hours by default.",
+        "Versioned file names avoid old copies.",
+        "Only the start page needs a short lifetime."
+      ],
       s: "cf-howcloudfrontworks cf-expiration cf-invalidation cf-http-502-bad-gateway cf-http-504-gateway-timeout cf-http-403-permission-denied cf-cnames-and-https-requirements"
     },
     {
@@ -498,11 +811,30 @@
       imp: "skip",
       title: "Global Accelerator",
       what: "AWS Global Accelerator gives you two fixed IP addresses that work worldwide, and it takes users into the AWS network at the nearest point. From there the traffic runs to your load balancer or instance over the AWS network instead of the public internet.",
+      why: "Customers with users around the world ask which edge service fits, and the wrong choice shows up as old content or slow failover. It is rarely the center of a case, which is why it's tagged Can skip.",
       breaks: ["The endpoint behind it is unhealthy.", "Somebody expects saved copies. It does not cache anything, because it is not a CDN."],
       checks: ["`aws globalaccelerator describe-endpoint-group --endpoint-group-arn <arn> --region us-west-2`. This service always needs that Region."],
+      next: [
+        { q: "Why is failover faster than with DNS?", a: "Because the addresses never change, so no client waits for a saved DNS answer to expire. Global Accelerator sends new connections to a healthy endpoint as soon as it finds one unhealthy. [[global-accelerator-dg-introduction-how-it-works]]" },
+        { q: "A ping to the accelerator works, so the backend is fine. True?", a: "No. Global Accelerator answers pings at the edge and never passes them on. Test the backend with a real connection, such as `curl` or `nc` on the app's port. [[global-accelerator-dg-introduction-how-it-works]]" }
+      ],
+      deep: [
+        "**1. Fixed addresses.** You get two static IPv4 addresses, announced from many AWS edge locations at once. This is called anycast. [[global-accelerator-dg-introduction-how-it-works]]",
+        "**2. Enter at the edge.** The user's traffic enters the AWS network at the nearest edge location. For TCP, the edge ends the user's connection and opens a new one to the endpoint. [[global-accelerator-dg-introduction-how-it-works]]",
+        "**3. Pick a Region.** Traffic goes to an endpoint group in a Region, based on the user's location and on health. A traffic dial can send a group less traffic, and weights split it among the endpoints. [[global-accelerator-dg-introduction-how-it-works]]",
+        "**4. Fail over.** Health checks run all the time. New connections go to a healthy endpoint, while existing ones stay until they are idle too long. [[global-accelerator-dg-introduction-how-it-works]]"
+      ],
       q: "When do you choose Global Accelerator instead of CloudFront?",
       a: "CloudFront is for web content. It can answer from a copy near the user, and it speaks HTTP. Global Accelerator does not keep copies. It gives a faster and steadier way to my servers, for any TCP or UDP traffic, with two fixed addresses. So for a website with images and scripts, I choose CloudFront. For a game server, for voice, or for a customer who needs fixed addresses for a firewall, I choose Global Accelerator. It can also move users to another Region quickly, because the addresses stay the same and DNS caching does not matter. I have not used Global Accelerator or CloudFront. The site I work on at Proptimal uses Cloudflare's CDN, so I know what a CDN does for a website.",
       basis: "bridge",
+      short: "CloudFront is for web content: it speaks HTTP and can answer from a copy near the user. Global Accelerator keeps no copies. It gives two fixed addresses and a faster, steadier path to my servers, for any TCP or UDP traffic. So a website goes behind CloudFront. A game server, voice, or a customer who needs fixed addresses for a firewall goes behind Global Accelerator.",
+      points: [
+        "CloudFront keeps copies of web content at the edge.",
+        "Global Accelerator keeps no copies; it carries TCP and UDP.",
+        "It gives two fixed addresses.",
+        "Fixed addresses make a switch between Regions fast.",
+        "Choose by protocol, and by the need for fixed addresses."
+      ],
       s: "global-accelerator-dg-what-is-global-accelerator global-accelerator-dg-introduction-how-it-works man-gafaq"
     },
     {
@@ -512,6 +844,7 @@
       title: "API Gateway and its network",
       terms: ["api-gateway", "vpc-endpoint", "endpoint-private-dns", "alias-record", "cname", "hosted-zone"],
       what: "API Gateway is the front door for APIs in AWS: it takes the HTTP request, checks it, and passes it on to Lambda or to another server. An API can be public, or it can be **private**, and then only a VPC with an interface endpoint can reach it.",
+      why: "API calls that fail from inside a VPC are a common web and mobile case, and the cause is often a network change, not the API. The answer codes in the table point to the layer quickly.",
       table: {
         head: ["Answer", "What it often means"],
         rows: [
@@ -533,9 +866,22 @@
         "`curl -v` with the exact path and method. The text of the answer names the reason.",
         "CloudWatch: `Latency` is the whole time. `IntegrationLatency` is only the time of the server behind the API."
       ],
+      next: [
+        { q: "How do you tell if API Gateway or the backend is slow?", a: "Compare `Latency`, the whole time, with `IntegrationLatency`, the backend's time. If they're close, the backend is slow; a big gap is time spent in API Gateway itself. [[apigw-api-gateway-metrics-and-dimensions]]" },
+        { q: "The backend needs 40 seconds. What are the options?", a: "For Regional and private REST APIs, the 29 second limit can be raised, but that may lower the account's request limit in that Region. Often a better design is to accept the job, answer at once, and let the client check back. [[apigw-api-gateway-execution-service-limits-table]]" },
+        { q: "How does an API reach a service that has only private addresses in a VPC?", a: "Through a VPC link: API Gateway puts network interfaces in your subnets and connects through them, for example to a private load balancer in front of the service. [[apigw-apigateway-vpc-links-v2]]" }
+      ],
       q: "From one VPC, a public API stopped working yesterday. From your laptop it still works. What do you suspect?",
       a: "The API itself is fine, because my laptop reaches it. So the difference is inside the VPC, and something changed there yesterday. First I check the name. I run dig for the API's address on my laptop and in the VPC. If the VPC gets a private address, the name now leads to an endpoint in the VPC. That happens when somebody creates an interface endpoint for API Gateway and turns on private DNS. It is made for private APIs. But then the VPC cannot reach public APIs under their normal names any more. The person who made it probably only wanted one private API. The way out: give the public API its own domain name and call it by that name. For a Regional API I use an alias record, because a CNAME does not work from this VPC. Or turn off private DNS and use a private hosted zone for the private API. If the name gives a public address in both places, I check the usual way out: the route to the NAT gateway, the security group and the network ACL. The method is the same as always: same call, two places, and I start with the name.",
       basis: "know",
+      short: "The API is fine, because my laptop reaches it, so something changed inside the VPC. I compare `dig` on the laptop and in the VPC. A private address in the VPC means someone created an API Gateway interface endpoint with private DNS, and now the VPC can't reach public APIs by their normal names. The fix: a custom domain name for the public API, or private DNS off.",
+      points: [
+        "Same call, two places: start with the name.",
+        "Private DNS on an API Gateway endpoint takes over the normal API names.",
+        "Then public APIs need their own domain name.",
+        "If both places get a public address, check NAT and firewalls.",
+        "Find out what changed yesterday."
+      ],
       s: "apigw-apigateway-private-apis apigw-supported-gateway-response-types apigw-api-gateway-execution-service-limits-table apigw-api-gateway-metrics-and-dimensions apigw-apigateway-vpc-links-v2 apigw-set-up-lambda-proxy-integrations apigw-apigateway-regional-api-custom-domain-create lam-services-apigateway-errors"
     }
   ]);

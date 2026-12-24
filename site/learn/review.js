@@ -181,17 +181,66 @@
     return t > n && t - n <= SETTINGS.short.windowHours * HOUR;
   }
 
-  // calibration(log, ids): how often answers were right by how sure the learner said they were. Answers sent through
-  // serve.js keep only the "I'm guessing" tick until it keeps a conf field too, so most answers are "unmarked".
+  // How sure an answer was: sure, unsure or guess. unmarked: no mark, as in answers from before the quiz asked (2026-12-23).
+  function confOf(e) { return e.guess || e.conf === 'guess' ? 'guess' : e.conf === 'sure' ? 'sure' : e.conf === 'unsure' ? 'unsure' : 'unmarked'; }
+  function byConf() { return { sure: { n: 0, right: 0 }, unsure: { n: 0, right: 0 }, guess: { n: 0, right: 0 }, unmarked: { n: 0, right: 0 } }; }
+  // calibration(log, ids): how often answers were right by how sure the learner said they were.
   function calibration(log, ids) {
-    var known = toSet(ids), c = { sure: { n: 0, right: 0 }, unsure: { n: 0, right: 0 }, guess: { n: 0, right: 0 }, unmarked: { n: 0, right: 0 } };
+    var known = toSet(ids), c = byConf();
     (log || []).forEach(function (e) {
       if (!e || e.kind !== 'quiz' || e.repeat || (known && !known[e.id])) return;
-      var k = e.conf === 'sure' ? 'sure' : e.conf === 'unsure' ? 'unsure' : (e.guess || e.conf === 'guess') ? 'guess' : 'unmarked';
-      c[k].n++; if (e.ok) c[k].right++;
+      var k = confOf(e); c[k].n++; if (e.ok) c[k].right++;
     });
     return c;
   }
+
+  // tally(list): the score of one quiz. list: [{ ok, guess, conf }], without the questions that came back in it.
+  //   right  every right answer; lucky  the right ones that were guesses; known  right without lucky, as Study next counts
+  //   sureWrong  wrong although marked as sure; by  right answers by how sure they were
+  function tally(list) {
+    var t = { n: 0, right: 0, lucky: 0, known: 0, sureWrong: 0, by: byConf() };
+    (list || []).forEach(function (x) {
+      var k = confOf(x);
+      t.n++; t.by[k].n++;
+      if (x.ok) { t.right++; t.by[k].right++; if (k === 'guess') t.lucky++; }
+      else if (k === 'sure') t.sureWrong++;
+    });
+    t.known = t.right - t.lucky;
+    return t;
+  }
+
+  // againAt(i, n, r): the place where a question missed at place i of a quiz of n places comes back: after 3 to 5 other
+  // questions, or at the end when fewer are left. A gap makes it recall, not an echo of the answer just read. r: 0 to 1
+  // instead of a random number, for the tests.
+  function againAt(i, n, r) {
+    var gap = 3 + Math.min(2, Math.floor((r == null ? Math.random() : r) * 3));
+    return Math.min(i + 1 + gap, n);
+  }
+
+  // missedOn(st, ids, now): the missed questions of today, and the older ones, sure-wrong first in each.
+  function missedOn(st, ids, now) {
+    var today = dayKey(now || Date.now()), out = { today: [], older: [] };
+    lists(st, ids).missed.forEach(function (id) { (st[id].lastAt && dayKey(st[id].lastAt) === today ? out.today : out.older).push(id); });
+    return out;
+  }
+
+  // said(log, local): the answers said out loud, by key ("network#t-dns", "sec:dns"), oldest first: the say entries of the
+  // answer log, and the ones a browser kept only in its own storage (state.said, before 2026-12-23).
+  // Each: { r: 'got', 'partly' or 'missed', at, secs, of, pts }.
+  function said(log, local) {
+    var by = {};
+    function add(k, x) { if (x && x.r && x.at) (by[k] = by[k] || []).push(x); }
+    Object.keys(local || {}).forEach(function (k) { (local[k] || []).forEach(function (x) { add(k, x); }); });
+    (log || []).forEach(function (e) { if (e && e.kind === 'say' && e.id && e.rate) add(e.id, { r: e.rate, at: e.at, secs: e.secs, of: e.of, pts: e.pts }); });
+    Object.keys(by).forEach(function (k) {
+      by[k].sort(function (a, b) { return time(a.at) - time(b.at); });
+      // One rating kept in both places is one rating.
+      by[k] = by[k].filter(function (x, i, l) { return !i || x.r !== l[i - 1].r || time(x.at) - time(l[i - 1].at) > 2000; });
+    });
+    return by;
+  }
+  // The keys among these whose last rating was Partly or Missed.
+  function saidAgain(by, keys) { return (keys || Object.keys(by)).filter(function (k) { var l = by[k]; return l && l.length && l[l.length - 1].r !== 'got'; }); }
 
   // interleave(items, keyOf): the same items in an order that changes key (subject, topic or job) as often as it can,
   // keeping the order inside each key. Mixed practice teaches which method fits which problem (Rohrer and Taylor 2007).
@@ -207,5 +256,6 @@
   }
 
   return { SETTINGS: SETTINGS, LABELS: LABELS, isMiss: isMiss, group: group, state: state, states: states, lists: lists,
-    redo: redo, isShortNotice: isShortNotice, calibration: calibration, interleave: interleave, dayKey: dayKey };
+    redo: redo, isShortNotice: isShortNotice, calibration: calibration, tally: tally, againAt: againAt, missedOn: missedOn,
+    said: said, saidAgain: saidAgain, interleave: interleave, dayKey: dayKey };
 });
