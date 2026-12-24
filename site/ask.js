@@ -357,7 +357,8 @@
   // ------------------------------------------------------------ the questions of one interview
   function key(o) { return SP().key(o); }
   // A list needs 220 questions for a full plan of 2 days. When the round has fewer, the questions of the family's other rounds
-  // follow, and then the rest of its topics. They have later: true.
+  // follow, then the rest of its topics, then the questions of the job families next to it. They have later: true.
+  var NEAR = { 'it-gov': 'support aws-support', 'dc-tech': 'dc-capacity support', gtm: 'bizops fde', controls: 'pm dc-capacity implementation', pm: 'controls implementation', procure: 'logistics ie dc-capacity pm bizops', logistics: 'procure ie dc-capacity pm bizops', ie: 'logistics procure dc-capacity pm bizops', 'dc-capacity': 'pm procure ie bizops', calls: 'support implementation' };
   var FULL = 220, LATER = { recruiter: ['final', 'tech', 'test'], test: ['tech', 'final', 'recruiter'], tech: ['final', 'test', 'recruiter'], final: ['tech', 'recruiter', 'test'] };
   // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one.
   function famList(fam, kind, text) {
@@ -371,11 +372,13 @@
     if (text) out = sorted(out, function (a, b) { return b.freq - a.freq || (r.from[topicOf(b.ref)] === 'card') - (r.from[topicOf(a.ref)] === 'card'); });
     if (out.length >= FULL) return out;
     later = true;
-    LATER[kind].forEach(function (k) {
-      (jobs[k] || []).forEach(function (x) { if (x[1]) add(x[0], x[1], 1); });
-      var more = SP().ranked(fam, k, text); more = more.more.concat(more.less); more.forEach(core); ids = ids.concat(more);
-    });
+    function round(f, k) {
+      ((((window.ASKED || {}).jobs || {})[f] || {})[k] || []).forEach(function (x) { if (x[1]) add(x[0], x[1], 1); });
+      var t = SP().ranked(f, k, f === fam ? text : null); t = t.more.concat(t.less); t.forEach(core); return t;
+    }
+    LATER[kind].forEach(function (k) { ids = ids.concat(round(fam, k)); });
     uniq(ids).forEach(function (id) { topic(id).extra.forEach(function (ref) { add(ref, 0, 0); }); });
+    split(NEAR[fam]).forEach(function (f) { if (out.length < FULL) [kind, 'tech'].forEach(function (k) { round(f, k); }); });
     return out.slice(0, FULL);
   }
   function textOf(id) { return id ? SP().cardText(id) : null; }
