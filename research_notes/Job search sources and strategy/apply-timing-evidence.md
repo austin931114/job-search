@@ -8,12 +8,22 @@ Adds to research/21, sections 3 to 3.11, and does not repeat it. STUDY = experim
 - **Send a cover letter where it is cheap and can be specific.** Weak evidence.
 - **Tailor the summary and add a real number.** Weak evidence.
 - **Do not count on follow-ups.** No usable data.
+- **Do not pause over the holidays.** December applications did as well as the average month, with fewer people applying. One dataset, not proof of cause.
+- **Send on weekdays,** but never hold a new posting back for a Tuesday: the evidence for speed is better.
 - **Submit by hand, from a normal home connection, with one real email and phone** (inference from the screening features below).
 
 ## Speed and how lists are read
 - Interview rates for later applicants were over 65% lower than for the first, within the same job; base rate 1.3% (STUDY, working paper dated 2021, [link](https://www.aeaweb.org/conference/2022/preliminary/paper/2ZSDRQbB); authors had a Facebook employee and consulting tie). Older postings also drew fewer responses at the same applicant order.
 - 41% of applications arrive within 48 hours and 56% within 96 hours; single-position postings stay up 9.8 days on average (LARGE DATASET, about 80 million applications, 10 million DHI/Dice postings, mostly tech and professional; [St. Louis Fed](https://www.stlouisfed.org/on-the-economy/2017/november/how-quickly-people-apply-jobs), 2017, old; does not sell). A later version by the same authors reports 45% and 60% (†[NBER w32320](https://www.nber.org/papers/w32320), revised 2025).
 - Greenhouse's optional Talent Matching puts candidates in score tiers, ordered by application date inside each tier; it does not auto-reject (OPINION, †[help page](https://support.greenhouse.io/hc/en-us/articles/41396009937307-Talent-Matching), 2026, sells). Candidates who opt out of AI scoring go to "Needs manual review". No data says which outcome is better for them.
+
+## Month and weekday
+All from one LARGE DATASET: [Huntr, best time of year](https://huntr.co/research/best-time-of-year-to-look-for-a-job), 1,994,555 applications of 40,991 users, October 2024 to June 2026, read 2026-12-24. Huntr sells job-search software. The dates are when a user saved a job, half of the applications name no country, and people chose when to apply, so none of this shows cause.
+- **December 2025:** 3.6% of applications reached an interview, against 3.5% for the whole year, while 12% fewer people applied than the trend.
+- **January 2025:** 2.7%, the lowest month, partly because people sent the most applications each (24 in the month, about 15 in the fall).
+- **Best months:** October (5.1%) and November (4.2%).
+- **Weekdays:** Tuesday 3.9%, Saturday 2.5%, Sunday 2.6%.
+- Not checked: the government's monthly hiring numbers. Both public sources refused the request that night.
 
 ## Closed, stale and ghost postings
 - 18 to 22% of Greenhouse postings in a quarter were classed as ghost jobs (LARGE DATASET, platform data, †[Greenhouse](https://www.greenhouse.com/blog/greenhouse-2024-state-of-job-hunting-report), 2024, sells).
@@ -53,6 +63,7 @@ Speed effects for US professional jobs on 2025 or 2026 data; any first-N thresho
 |---|---|---|---|---|---|
 | Does applying early help? | Yes, likely | STUDY | over 65% lower interview rate for later applicants; 5% sample of Facebook job board vacancies | [paper](https://www.aeaweb.org/conference/2022/preliminary/paper/2ZSDRQbB) | 2019 data |
 | How fast do postings fill? | Fast | LARGE DATASET | 56% in 96 hours; 80M applications | [Fed](https://www.stlouisfed.org/on-the-economy/2017/november/how-quickly-people-apply-jobs) | 2017 |
+| Pause in December? | No | LARGE DATASET | 3.6% in December, 3.5% in the year, 2.7% in January; 2.0M applications | [Huntr](https://huntr.co/research/best-time-of-year-to-look-for-a-job) | 2025 |
 | How many are ghosts? | Perhaps 1 in 5 | LARGE DATASET | 18-22%, Greenhouse platform† | [Greenhouse](https://www.greenhouse.com/blog/greenhouse-2024-state-of-job-hunting-report) | 2024 |
 | Cover letter? | Small to moderate help | STUDY (vendor) | 16.4% vs 10.7%; 7,287† | [summary](https://mirrai.careers/insights/how-to-write-a-cover-letter) | 2019-20 |
 | Tailoring? | Associated with more interviews | LARGE DATASET | 4.23% vs 2.07%; size not stated | [Huntr](https://huntr.co/research/job-search-trends-q1-2026) | Q1 2026 |

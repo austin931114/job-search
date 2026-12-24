@@ -8,8 +8,8 @@
 // file, and its output is for the owner: don't copy it into a tracked file.
 //
 // Most answers need about two weeks, so the rates count only applications that are at least 14 days
-// old. A group with fewer than 50 of those is marked "too few": at 3 interviews in 100, such a group
-// can show 0 or 4 by chance alone.
+// old, and only in groups of 50 or more. Each rate comes with its likely range. Two groups differ only
+// if their ranges don't overlap: 2 of 60 and 5 of 60 can be the same thing.
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -42,6 +42,12 @@ export const ageGroup = (age) => (age == null ? 'date not known' : age <= 3 ? '0
 const scoreGroup = (score) => (score == null ? 'no score' : score >= 4 ? '4.0 and up' : score >= 3.5 ? '3.5 to 3.9' : 'under 3.5');
 const GOOD = /^(?:assessment|interview|offer)/i, NO = /^(?:rejected|no response)/i;
 
+// The range in which the true rate lies in 95 of 100 cases (Wilson), in percent.
+export function likely(good, n) {
+  const z = 1.96, p = good / n, d = 1 + z * z / n, mid = p + z * z / (2 * n), half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
+  return [(mid - half) / d, (mid + half) / d].map((x) => Math.max(0, Math.round(100 * x)));
+}
+
 // rows: { sent, title, score, status, posted, portal }. One table for each question.
 export function tables(rows, today) {
   const by = { 'Age of the posting on the day of the application': (r) => ageGroup(r.posted ? Math.max(0, days(r.posted, r.sent)) : null), Source: (r) => sourceOf(r.portal), Role: (r) => familyOf(r.title), Score: (r) => scoreGroup(r.score) };
@@ -53,7 +59,7 @@ export function tables(rows, today) {
       g.sent++; g.good += good; g.no += NO.test(r.status); g.ripe += ripe; g.ripeGood += ripe && good;
       groups.set(group(r), g);
     }
-    return { name, groups: [...groups].map(([group, g]) => ({ group, ...g, rate: g.ripe >= ENOUGH ? Math.round((100 * g.ripeGood) / g.ripe) : null })).sort((a, b) => b.sent - a.sent) };
+    return { name, groups: [...groups].map(([group, g]) => ({ group, ...g, rate: g.ripe >= ENOUGH ? Math.round((100 * g.ripeGood) / g.ripe) : null, range: g.ripe >= ENOUGH ? likely(g.ripeGood, g.ripe) : null })).sort((a, b) => b.sent - a.sent) };
   });
 }
 
@@ -95,7 +101,7 @@ async function main() {
   if (week.length) console.log(`Last 7 days: ${week.length} sent. ${dated.filter((r) => days(r.posted, r.sent) <= 7).length} of the ${dated.length} with a known date went to a posting of the same week.`);
   for (const t of tables(rows, today)) {
     console.log(`\n${t.name}`);
-    for (const g of t.groups) console.log(`  ${g.group.padEnd(42)} sent ${String(g.sent).padStart(3)} | old enough ${String(g.ripe).padStart(3)} | assessment or interview ${String(g.good).padStart(2)} | ${g.rate == null ? 'too few to compare' : `${g.rate}%`}`);
+    for (const g of t.groups) console.log(`  ${g.group.padEnd(42)} sent ${String(g.sent).padStart(3)} | old enough ${String(g.ripe).padStart(3)} | assessment or interview ${String(g.good).padStart(2)} | ${g.rate == null ? 'too few to compare' : `${g.rate}%, likely ${g.range.join(' to ')}%`}`);
   }
   if (ripe.length < 2 * ENOUGH) console.log(`\nToo early to change anything: wait for ${2 * ENOUGH} applications that are ${RIPE_DAYS} days old. Now it is ${ripe.length}.`);
 }

@@ -214,7 +214,7 @@ const stop = await sweep(SYSTEMS.greenhouse, Array.from({ length: 100 }, (_, i) 
 check('a sweep stops when a system refuses', calls <= 11 && stop.count.read === 0, `${calls} requests`);
 
 // ---------------------------------------------------------------- the weekly count
-const { ageGroup, familyOf, postedIn, sentRows, sourceOf, tables } = await import('../tools/results.mjs');
+const { ageGroup, familyOf, likely, postedIn, sentRows, sourceOf, tables } = await import('../tools/results.mjs');
 same('the posting date comes from the top of a report, the earliest one', postedIn('# x\n**Closing date:** not stated. First published 2026-12-10, updated 2026-12-20; posted 2026-12-12.\n## A) Role\nposted 2026-01-01', '2026-12-23'), '2026-12-10');
 same('a date after the application is not the posting date', postedIn('**Closing date:** published 2026-12-25', '2026-12-23'), '');
 same('no date', postedIn('**Closing date:** not stated', '2026-12-23'), '');
@@ -224,7 +224,18 @@ same('roles', ['Supply Chain Analyst', 'Technical Support Engineer', 'Applied AI
 const book = '| 7 | 2026-12-01 | Acme | Data Analyst | 4.1/5 | Applied | x | y | Applied 2026-12-02 (batch 1) | [a](https://jobs.lever.co/acme/1) |';
 same('a sent row gets its day, score, date and source', sentRows(book, [{ n: 7, date: '2026-12-01', company: 'Acme', title: 'Data Analyst', status: 'Applied', sent: true, links: ['https://jobs.lever.co/acme/1'] }], new Map([[postingKey('https://jobs.lever.co/acme/1'), { portal: 'board-sweep', posted: '2026-11-30' }]])).map((r) => [r.sent, r.score, r.posted, r.portal]), [['2026-12-02', 4.1, '2026-11-30', 'board-sweep']]);
 const many = [...Array.from({ length: 60 }, (_, i) => ({ sent: '2026-12-01', title: 'Data Analyst', score: 4, status: i < 3 ? 'Interview' : 'Applied', posted: '2026-11-30', portal: '' })), { sent: '2026-12-22', title: 'Data Analyst', score: 3, status: 'Interview', posted: '2026-10-01', portal: '' }];
+same('the likely range of a rate', [likely(3, 60), likely(0, 50), likely(50, 100)], [[2, 14], [0, 7], [40, 60]]);
 same('a rate counts only applications that are 14 days old, in groups of 50 or more', tables(many, '2026-12-23')[0].groups.map((g) => [g.group, g.sent, g.ripe, g.good, g.rate]), [['0 to 3 days old', 60, 60, 3, 5], ['over 30 days old', 1, 0, 1, null]]);
+
+// ---------------------------------------------------------------- the packet for a cheap reader
+const { joined, packet, shorten, toRead } = await import('../tools/pre-read.mjs');
+same('the packet leaves benefits out and keeps years, pay and place', shorten('Data Analyst\n\n3+ years of SQL\nDental and vision insurance\nEqual opportunity employer\n401(k), and a salary of $90,000\nRemote'), 'Data Analyst\n3+ years of SQL\n401(k), and a salary of $90,000\nRemote');
+const long = shorten(`${'About us, a company. '.repeat(120)}\nRequirements\n${'- SQL and Python\n'.repeat(120)}Travel 10%`);
+check('a long posting keeps its start, its requirements and the lines that decide', long.length < 3300 && long.startsWith('About us') && /Requirements\n- SQL/.test(long) && long.endsWith('Travel 10%'), long.slice(-60));
+const pend = (note, url, posted, more = {}) => ({ section: 'pending', line: '- [ ] x', url, note, posted, ...more });
+same('the reader gets `read` first, then the higher score, then the newer job', toRead([pend('rules maybe 3.4: a', 'm', '2026-12-23'), pend('rules read 3.6: a', 'r1', '2026-12-10'), pend('rules read 3.6: a', 'r2', '2026-12-20'), pend('rules read 4.2: a', 'r3', ''), pend('triage APPLY', 't', ''), pend('rules read 4.9: a', 'done', '', { section: 'processed' })]).map((j) => j.url), ['r3', 'r2', 'r1', 'm']);
+same('a packet numbers the postings', packet([{ job: { company: 'Acme', title: 'Data Analyst', place: 'Remote', posted: '2026-12-20' }, posting: { text: 'SQL', location: 'US · Remote', pay: '' } }]), '## 1. Data Analyst\nEmployer: Acme\nPlace: US · Remote\nPay field: none\nPosted: 2026-12-20\n\nSQL\n');
+same('labels: the best first, and a missing or wrong label is named', (({ missing, list }) => [missing, list.map((j) => j.url)])(joined([{ n: 1, url: 'a' }, { n: 2, url: 'b' }, { n: 3, url: 'c' }, { n: 4, url: 'd' }], [{ n: 1, label: 'skip', score: 2 }, { n: 2, label: 'apply', score: 3.6 }, { n: 4, label: 'great', score: 5 }])), [[3, 4], ['b', 'a']]);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;
