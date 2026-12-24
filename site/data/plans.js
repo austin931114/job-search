@@ -92,6 +92,7 @@ window.PLANS = {
     'data-analyst': { recruiter: 'recruiter', test: 'test', tech: 'tech case takehome panel', final: 'final case panel tech' },
     'data-eng': { recruiter: 'recruiter', test: 'test', tech: 'sqlpy tech design takehome', final: 'final design tech sqlpy' },
     'data-sci': { recruiter: 'recruiter', test: 'code', tech: 'stats code case takehome', final: 'final case stats code' },
+    'ml-eng': { recruiter: 'recruiter', test: 'test', tech: 'ml code project design takehome', final: 'final design project ml code' },
     'ai-eng': { recruiter: 'recruiter', test: 'test', tech: 'tech code project design takehome', final: 'final design project tech code' },
     'swe': { recruiter: 'recruiter', test: 'test', tech: 'code existing design web takehome', final: 'final design code existing web' },
     'bizops': { recruiter: 'recruiter', test: '', tech: 'tech case walkthrough takehome', final: 'final manager panel case walkthrough' },
@@ -118,6 +119,7 @@ window.PLANS = {
     'data-analyst': { test: 'sql excel stats stats-basics sql-more code-data', tech: 'sql bizcase metrics stats stats-basics excel powerbi dash reconcile pm-people code-data', final: 'bizcase metrics stats stats-basics sql reconcile pm-people rounds-analyst gov dash' },
     'data-eng': { test: 'sql sql-more code-data model', tech: 'sql model model-worked sql-more pipes warehouse stream quality dbt code-data takehome takehome-data', final: 'pipes model model-worked sql warehouse stream quality code-data' },
     'data-sci': { test: 'sql sql-more code-data', tech: 'stats stats-basics sql sql-more code-data bizcase metrics takehome ml-basics ml', final: 'bizcase stats stats-basics metrics sql code-data' },
+    'ml-eng': { test: 'code-puzzle oa-code tests', tech: 'project ml-basics ml-rank code-puzzle ml-live ml-train ml', final: 'stories project ml-rank ml-live why questions' },
     'ai-eng': { test: 'code-data code-build code-puzzle sql ai-tools code-ai', tech: 'agents rag aicost aieval ai-live ai-tools code-data code-build code-ai api ml ai-biz takehome', final: 'agents rag aicost aieval ai-live ai-tools code-data ml' },
     'swe': { test: 'code-puzzle code-data code-ai ai-tools sql', tech: 'ai-tools code-ai code-data code-build code-puzzle code-read tests api sql takehome', final: 'ai-tools code-ai code-data code-read code-puzzle tests' },
     'bizops': { recruiter: 'recruiter why hire-auth hire-pay hire-leaving', test: 'excel sql tests', tech: 'excel sql crm-data salesops ops-case bizcase takehome reconcile metrics explain dash', final: 'why stories project questions bizcase ops-case takehome crm-data salesops' },
@@ -135,6 +137,7 @@ window.PLANS = {
     'data-analyst': { test: 'sql:sql sql:sql script', other: 'sql:sql sql:sql sql:sql fault:bizcase case script' },
     'data-eng': { test: 'sql:sql sql:sql script:code-data script:code-puzzle', other: 'sql:sql sql:sql sql:sql design design design script:code-data script:code-data script:code-puzzle' },
     'data-sci': { test: 'sql:sql script', other: 'calc calc calc calc case case script script sql:sql' },
+    'ml-eng': { test: 'script:code-puzzle script:code-puzzle script', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script design design design' },
     'ai-eng': { test: 'script:code-puzzle script:code-puzzle script:code-build script', other: 'script script script design design design script:code-puzzle script:code-puzzle' },
     'swe': { test: 'script:code-puzzle script:code-puzzle script:code-build', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script:code-build design:design-blocks design:design-blocks script' }
   }

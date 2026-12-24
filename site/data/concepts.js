@@ -55,7 +55,7 @@ window.CONCEPTS = {
     'final': 'talk hire customer biz industry market'
   },
   own: 'talk hire screens hr-data support#p-plain',
-  candidates: 'aieng#b-embed aieng#r-index aieng#r-rerank aieng#d-recsys aieng#b-sampling coding#reconcile gdb-legacy analytics#pr-notest gdb-crm gdb-ipaas-flows pm-sysdesign ginf-access ghr-employee-privacy ' +
+  candidates: 'aieng#b-embed aieng#r-index aieng#r-rerank aieng#d-recsys aieng#d-towers aieng#d-rank aieng#d-serve two-tower-model ndcg am-recsys aieng#b-sampling coding#reconcile gdb-legacy analytics#pr-notest gdb-crm gdb-ipaas-flows pm-sysdesign ginf-access ghr-employee-privacy ' +
     'temperature time-to-fill time-to-hire raft-consensus pay-transparency vendor-management-system duplicate-submission similarity-check',
   capital: 'measure filter-context absolute-reference power sample-ratio-mismatch unit-economics user-story win-rate pipeline-coverage forecast-category ' +
     'stage-conversion weighted-pipeline sales-velocity survivorship-rule validation-rule sandbox required-field record-owner upsert account-hierarchy ' +
@@ -74,7 +74,7 @@ window.CONCEPTS = {
     rounds: 'recruiter final', areas: 'industry market', all: 'ind-how',
     jobs: {
       'aws-support': 'ind-dc', 'it-gov': 'ind-gov', support: 'ind-saas', devops: 'ind-saas', 'dc-tech': 'ind-dc', solutions: 'ind-saas', fde: 'ind-saas', implementation: 'ind-saas', gtm: 'ind-saas',
-      'analytics-eng': 'ind-saas', 'data-analyst': 'ind-gov ind-fin', 'data-eng': 'ind-saas', 'data-sci': 'ind-fin', 'ai-eng': 'ind-saas', swe: 'ind-saas', bizops: 'ind-saas', controls: 'ind-build',
+      'analytics-eng': 'ind-saas', 'data-analyst': 'ind-gov ind-fin', 'data-eng': 'ind-saas', 'data-sci': 'ind-fin', 'ml-eng': 'ind-saas', 'ai-eng': 'ind-saas', swe: 'ind-saas', bizops: 'ind-saas', controls: 'ind-build',
       procure: 'ind-dc', logistics: 'ind-dc', ie: 'ind-dc', 'dc-capacity': 'ind-dc', 'dc-ops': 'ind-dc'
     }
   },

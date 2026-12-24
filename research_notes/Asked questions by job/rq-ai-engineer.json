@@ -1,6 +1,6 @@
 {
  "bank": "rq-ai-engineer",
- "note": "A report is a page address and its year. Rows with an empty ref belong to a question in \"missing\". After the merge of the new parts, set their refs from new/rq-ai-engineer/refs-after-merge.json.",
+ "note": "A report is a page address and its year. Rows with an empty ref belong to a question in \"missing\". After the merge of the new parts, set their refs from new/rq-ai-engineer/refs-after-merge.json. Since 2026-12-24 the rows of machine learning engineer reports have the job ml-eng, and those of a page for both jobs have ai-eng and ml-eng.",
  "rows": [
   {
    "id": "rq-ai-engineer-0001",
@@ -637,7 +637,7 @@
    "ref": "hire#expect",
    "jobs": [
     "devops",
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "What is your expected compensation range?",
@@ -652,7 +652,7 @@
    "ref": "aieng#b-embed",
    "jobs": [
     "devops",
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Turn a string into a specific token sequence and validate it in a mock vector-store workflow, without ...",
@@ -667,7 +667,7 @@
    "ref": "se#present",
    "jobs": [
     "devops",
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Walk a three-person panel through a past AI solution architecture you owned.",
@@ -682,7 +682,7 @@
    "ref": "aieng#d-stream",
    "jobs": [
     "devops",
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "This is too slow: how would you make it 10x faster?",
@@ -696,7 +696,7 @@
    "id": "rq-ai-engineer-0050",
    "ref": "hire#manager",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Why Anthropic, and why this ML / prompt engineer role?",
@@ -710,7 +710,7 @@
    "id": "rq-ai-engineer-0051",
    "ref": "aieng#a-loop",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "The model must make a plan and execute a tool. How would you solve this tooling scenario? ...",
@@ -724,7 +724,7 @@
    "id": "rq-ai-engineer-0052",
    "ref": "aieng#a-context",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "A simple PDF workflow with long context: how would you improve reliability and performance?",
@@ -738,7 +738,7 @@
    "id": "rq-ai-engineer-0053",
    "ref": "aieng#ps-nollm",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Why did you use AI or ML on this problem, and how did you know it was ...",
@@ -752,7 +752,7 @@
    "id": "rq-ai-engineer-0054",
    "ref": "design#guardrails",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "How do you think about AI safety, ethics, guardrails and governance?",
@@ -766,7 +766,7 @@
    "id": "rq-ai-engineer-0055",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Tell me about an ethical or policy concern you raised under pressure.",
@@ -780,7 +780,7 @@
    "id": "rq-ai-engineer-0056",
    "ref": "design#security",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "A customer in a regulated industry wants to use Claude APIs. How would you design the implementation?",
@@ -794,7 +794,7 @@
    "id": "rq-ai-engineer-0057",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Tell me about a past project and the hardest part of tuning or fine-tuning the model.",
@@ -836,7 +836,8 @@
    "id": "rq-ai-engineer-0060",
    "ref": "hire#manager",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Why OpenAI, and what kind of work or team are you looking for?",
@@ -850,7 +851,8 @@
    "id": "rq-ai-engineer-0061",
    "ref": "hire#intro",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "How soon could you join?",
@@ -864,7 +866,8 @@
    "id": "rq-ai-engineer-0062",
    "ref": "coding#cue",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Given a Python package, find the latest Python version that supports it.",
@@ -876,9 +879,10 @@
   },
   {
    "id": "rq-ai-engineer-0063",
-   "ref": "aieng#b-transformer",
+   "ref": "aieng#b-debug",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Find the bug in each of four marked regions of a transformer implementation.",
@@ -892,7 +896,8 @@
    "id": "rq-ai-engineer-0064",
    "ref": "coding#stages",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Implement a key-value store serializer and deserializer.",
@@ -906,7 +911,7 @@
    "id": "rq-ai-engineer-0065",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Walk through your education, courses, certifications and ML experience.",
@@ -920,7 +925,7 @@
    "id": "rq-ai-engineer-0066",
    "ref": "se#assessment",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -934,7 +939,7 @@
    "id": "rq-ai-engineer-0067",
    "ref": "aieng#c-clean",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Using only Python (no third-party NLP packages), clean the extracted file and analyze it further (pandas, numpy).",
@@ -948,7 +953,7 @@
    "id": "rq-ai-engineer-0068",
    "ref": "aieng#r-parse",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Panel of three: walk back through your extraction and cleaning work from the earlier rounds.",
@@ -962,7 +967,7 @@
    "id": "rq-ai-engineer-0069",
    "ref": "aieng#e-halluc",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "A conversational AI gives overconfident wrong answers in high-risk sensitive topics in testing. How would you investigate ...",
@@ -976,7 +981,7 @@
    "id": "rq-ai-engineer-0070",
    "ref": "coding#debugrepo",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Find and fix bugs in a ~198-line Python model-training data pipeline.",
@@ -990,7 +995,7 @@
    "id": "rq-ai-engineer-0071",
    "ref": "hire#intro",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "What is your background and experience?",
@@ -1004,7 +1009,7 @@
    "id": "rq-ai-engineer-0072",
    "ref": "aieng#b-scratch",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -1018,7 +1023,7 @@
    "id": "rq-ai-engineer-0073",
    "ref": "coding#intervals",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Coding (phone): a variant of the overlapping intervals problem.",
@@ -1032,7 +1037,7 @@
    "id": "rq-ai-engineer-0074",
    "ref": "aieng#d-recsys",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a system that recommends nearby attractions to users who open the Lyft app.",
@@ -1046,7 +1051,7 @@
    "id": "rq-ai-engineer-0075",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Tell me about a time you made a mistake (HR final round).",
@@ -1060,7 +1065,7 @@
    "id": "rq-ai-engineer-0076",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Walk me through one of your past projects (HR final round).",
@@ -1074,7 +1079,7 @@
    "id": "rq-ai-engineer-0077",
    "ref": "aieng#b-kv",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: LLM inference engine questions.",
@@ -1088,7 +1093,7 @@
    "id": "rq-ai-engineer-0078",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Explain your past and current research in detail, part by part.",
@@ -1102,7 +1107,8 @@
    "id": "rq-ai-engineer-0079",
    "ref": "coding#aitasks",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Write a system that assigns work to both humans and AI, satisfying a list of requirements, some underspecified.",
@@ -1116,7 +1122,7 @@
    "id": "rq-ai-engineer-0080",
    "ref": "oa#codesignal",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -1130,7 +1136,7 @@
    "id": "rq-ai-engineer-0081",
    "ref": "se#takehome",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Take-home: paper-related research problems (no detail).",
@@ -1144,7 +1150,7 @@
    "id": "rq-ai-engineer-0082",
    "ref": "hire#manager",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Why are you looking for this role?",
@@ -1158,7 +1164,7 @@
    "id": "rq-ai-engineer-0083",
    "ref": "aieng#a-design",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design an agent for ingesting people data.",
@@ -1172,7 +1178,7 @@
    "id": "rq-ai-engineer-0084",
    "ref": "hire#conflict",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Asked about: conflict resolution and working with the product manager.",
@@ -1186,7 +1192,7 @@
    "id": "rq-ai-engineer-0085",
    "ref": "aieng#b-sampling",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Decode tokens from an LLM using top-k sampling without PyTorch.",
@@ -1200,7 +1206,7 @@
    "id": "rq-ai-engineer-0086",
    "ref": "se#takehome",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Take-home: present a paper chosen from a provided list.",
@@ -1214,7 +1220,7 @@
    "id": "rq-ai-engineer-0087",
    "ref": "design#searchbox",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a search system that supports multiple search queries.",
@@ -1228,7 +1234,7 @@
    "id": "rq-ai-engineer-0088",
    "ref": "hire#intro",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Asked about: logistics questions.",
@@ -1242,7 +1248,7 @@
    "id": "rq-ai-engineer-0089",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -1256,7 +1262,7 @@
    "id": "rq-ai-engineer-0090",
    "ref": "sup-api",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "What is an API and how does it work?",
@@ -1270,7 +1276,7 @@
    "id": "rq-ai-engineer-0091",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -1284,7 +1290,7 @@
    "id": "rq-ai-engineer-0092",
    "ref": "coding#hashmap",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -1298,7 +1304,7 @@
    "id": "rq-ai-engineer-0093",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "How do you manage a team? (phone round)",
@@ -1312,7 +1318,7 @@
    "id": "rq-ai-engineer-0094",
    "ref": "coding#tree",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Coding: a tree node problem (no detail given).",
@@ -1326,7 +1332,7 @@
    "id": "rq-ai-engineer-0095",
    "ref": "design#filestore",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design Dropbox.",
@@ -1340,7 +1346,7 @@
    "id": "rq-ai-engineer-0096",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Tell me about your past work and how it aligns with this role.",
@@ -1354,7 +1360,7 @@
    "id": "rq-ai-engineer-0097",
    "ref": "design#mlsystem",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a customer lifetime value prediction system.",
@@ -1368,7 +1374,7 @@
    "id": "rq-ai-engineer-0098",
    "ref": "aieng#d-recsys",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a product recommendation system.",
@@ -1382,7 +1388,7 @@
    "id": "rq-ai-engineer-0099",
    "ref": "design#searchbox",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design autocomplete.",
@@ -1396,7 +1402,7 @@
    "id": "rq-ai-engineer-0100",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Tell me about a time you made a mistake.",
@@ -1410,7 +1416,7 @@
    "id": "rq-ai-engineer-0101",
    "ref": "aieng#b-kv",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Implement variants of speculative decoding.",
@@ -1422,9 +1428,9 @@
   },
   {
    "id": "rq-ai-engineer-0102",
-   "ref": "aieng#d-own",
+   "ref": "aieng#b-gpus",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Onsite: implement variants of pipeline parallelism in PyTorch inside a codebase.",
@@ -1438,7 +1444,7 @@
    "id": "rq-ai-engineer-0103",
    "ref": "hire#manager",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Why are you interested in Walmart, and why are you changing jobs now?",
@@ -1452,7 +1458,7 @@
    "id": "rq-ai-engineer-0104",
    "ref": "coding#twoptr",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "LeetCode medium two-pointers problem.",
@@ -1466,7 +1472,7 @@
    "id": "rq-ai-engineer-0105",
    "ref": "design#rag",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a RAG question-answering system over internal documents.",
@@ -1480,7 +1486,7 @@
    "id": "rq-ai-engineer-0106",
    "ref": "hire#conflict",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Tell me about a conflict with someone: how did you resolve it and what did you learn?",
@@ -1494,7 +1500,7 @@
    "id": "rq-ai-engineer-0107",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Tell me about your experience (phone round, no detail).",
@@ -1508,7 +1514,7 @@
    "id": "rq-ai-engineer-0108",
    "ref": "aieng#r-types",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design RAG over complex stock data that requires numerical precision.",
@@ -1522,7 +1528,7 @@
    "id": "rq-ai-engineer-0109",
    "ref": "aieng#b-measure",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Explain precision.",
@@ -1536,7 +1542,7 @@
    "id": "rq-ai-engineer-0110",
    "ref": "aieng#b-sampling",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Explain temperature in LLMs.",
@@ -1550,7 +1556,7 @@
    "id": "rq-ai-engineer-0111",
    "ref": "aieng#b-fit",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How do bias and variance differ between logistic regression and an MLP?",
@@ -1564,7 +1570,7 @@
    "id": "rq-ai-engineer-0112",
    "ref": "coding#window",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -1578,7 +1584,7 @@
    "id": "rq-ai-engineer-0113",
    "ref": "hire#intro",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Asked about: regular logistics.",
@@ -1592,7 +1598,7 @@
    "id": "rq-ai-engineer-0114",
    "ref": "coding#cue",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "ML coding: sparse matrix-vector multiplication (phone).",
@@ -1604,9 +1610,9 @@
   },
   {
    "id": "rq-ai-engineer-0115",
-   "ref": "aieng#b-nn",
+   "ref": "aieng#b-loss",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: ML optimizers and gradient descent (phone).",
@@ -1620,7 +1626,7 @@
    "id": "rq-ai-engineer-0116",
    "ref": "aieng#d-recsys",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design an ad recommendation system for LinkedIn users.",
@@ -1634,7 +1640,7 @@
    "id": "rq-ai-engineer-0117",
    "ref": "design#mlsystem",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design an AI document classification system.",
@@ -2652,7 +2658,8 @@
    "id": "rq-ai-engineer-0188",
    "ref": "aieng#b-scratch",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design and implement clustering plus generative labeling of a dataset, AI tool allowed",
@@ -2666,7 +2673,8 @@
    "id": "rq-ai-engineer-0189",
    "ref": "aieng#b-embed",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: evaluation and agents came up in every loop; statistics in each; also embeddings, model selection ...",
@@ -3877,7 +3885,8 @@
    "id": "rq-ai-engineer-0275",
    "ref": "coding#stages",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Phone screen: key-value store with transactions",
@@ -3891,7 +3900,8 @@
    "id": "rq-ai-engineer-0276",
    "ref": "coding#ratelimit",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "AI-enabled coding: design and implement a rate limiter",
@@ -3905,7 +3915,8 @@
    "id": "rq-ai-engineer-0277",
    "ref": "aieng#d-many",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "AI coding: queue and worker with exponential-backoff retries and a dead-letter queue",
@@ -3919,7 +3930,8 @@
    "id": "rq-ai-engineer-0278",
    "ref": "psk-aicode",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "final",
    "words": "How do you use AI at work and how do you check its output?",
@@ -3933,7 +3945,8 @@
    "id": "rq-ai-engineer-0279",
    "ref": "design#scheduler",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a task scheduler",
@@ -3947,7 +3960,8 @@
    "id": "rq-ai-engineer-0280",
    "ref": "aieng#a-design",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a pipeline that extracts and distills reusable agent skills for enterprise users",
@@ -5015,7 +5029,8 @@
    "id": "rq-ai-engineer-0356",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Walk through a recent project: problem statement, implementation, then impact.",
@@ -7931,7 +7946,7 @@
   },
   {
    "id": "rq-ai-engineer-0564",
-   "ref": "aieng#d-own",
+   "ref": "aieng#b-gpus",
    "jobs": [
     "ai-eng"
    ],
@@ -10173,7 +10188,8 @@
    "id": "rq-ai-engineer-0724",
    "ref": "coding#plain",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Basic Python coding",
@@ -10187,7 +10203,8 @@
    "id": "rq-ai-engineer-0725",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Walk through past projects and experience",
@@ -10201,7 +10218,8 @@
    "id": "rq-ai-engineer-0726",
    "ref": "aieng#r-explain",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How does RAG work, and why are vector databases necessary?",
@@ -10215,7 +10233,8 @@
    "id": "rq-ai-engineer-0727",
    "ref": "aieng#r-index",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How does RAG work, and why are vector databases necessary?",
@@ -10229,7 +10248,8 @@
    "id": "rq-ai-engineer-0728",
    "ref": "aieng#r-chunk",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What chunk size did you use in past projects?",
@@ -10243,7 +10263,8 @@
    "id": "rq-ai-engineer-0729",
    "ref": "aieng#b-enc",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "BERT and its limitations",
@@ -10495,7 +10516,8 @@
    "id": "rq-ai-engineer-0747",
    "ref": "se#assessment",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -10509,7 +10531,8 @@
    "id": "rq-ai-engineer-0748",
    "ref": "coding#gen",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Python: what yield does",
@@ -10523,7 +10546,8 @@
    "id": "rq-ai-engineer-0749",
    "ref": "coding#hashmap",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Two-sum problem",
@@ -10537,7 +10561,8 @@
    "id": "rq-ai-engineer-0750",
    "ref": "dataeng#spark",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: PySpark",
@@ -10551,7 +10576,8 @@
    "id": "rq-ai-engineer-0751",
    "ref": "bi#sql",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: SQL",
@@ -10565,7 +10591,8 @@
    "id": "rq-ai-engineer-0752",
    "ref": "coding#cue",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: ML and data engineering concepts, theory mixed with practical coding",
@@ -13803,7 +13830,7 @@
   },
   {
    "id": "rq-ai-engineer-0982",
-   "ref": "aieng#b-embed",
+   "ref": "aieng#b-enc",
    "jobs": [
     "ai-eng"
    ],
@@ -14127,7 +14154,8 @@
    "id": "rq-ai-engineer-1005",
    "ref": "coding#pyquick",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Online round: Topic: Python.",
@@ -14141,7 +14169,8 @@
    "id": "rq-ai-engineer-1006",
    "ref": "bi#sql",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Online round: Topic: SQL.",
@@ -14155,7 +14184,8 @@
    "id": "rq-ai-engineer-1007",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Your project experience, with deep dives.",
@@ -14169,7 +14199,8 @@
    "id": "rq-ai-engineer-1008",
    "ref": "aieng#d-stream",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How would you reduce latency in a chatbot?",
@@ -14183,7 +14214,8 @@
    "id": "rq-ai-engineer-1009",
    "ref": "aieng#r-metrics",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How do you implement and assess RAG techniques?",
@@ -14197,7 +14229,8 @@
    "id": "rq-ai-engineer-1010",
    "ref": "design#guardrails",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Which guardrails and metrics matter at scale?",
@@ -14211,7 +14244,8 @@
    "id": "rq-ai-engineer-1011",
    "ref": "aieng#r-types",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How would you build advanced RAG solutions?",
@@ -14225,7 +14259,8 @@
    "id": "rq-ai-engineer-1012",
    "ref": "design#llmwork",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "LLM architecture questions.",
@@ -14239,7 +14274,8 @@
    "id": "rq-ai-engineer-1013",
    "ref": "hire#expect",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Salary expectations.",
@@ -14281,7 +14317,8 @@
    "id": "rq-ai-engineer-1016",
    "ref": "se#assessment",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -14295,7 +14332,8 @@
    "id": "rq-ai-engineer-1017",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Technical background and past ML projects, in depth on your own role.",
@@ -14309,7 +14347,8 @@
    "id": "rq-ai-engineer-1018",
    "ref": "hire#intro",
    "jobs": [
-    "ai-eng"
+    "ai-eng",
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Role and team fit, and what you want to work on next.",
@@ -15229,7 +15268,7 @@
    "id": "rq-ai-engineer-1083",
    "ref": "coding#cue",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "One multi-part ML coding problem with several stages (content not given).",
@@ -15729,7 +15768,7 @@
    "id": "rq-ai-engineer-1118",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "In-depth resume grilling.",
@@ -15743,7 +15782,7 @@
    "id": "rq-ai-engineer-1119",
    "ref": "aieng#a-design",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design an agentic AI system that processes a data stream.",
@@ -15757,7 +15796,7 @@
    "id": "rq-ai-engineer-1120",
    "ref": "coding#lru",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Implement an LRU cache.",
@@ -15771,7 +15810,7 @@
    "id": "rq-ai-engineer-1121",
    "ref": "aieng#a-multi",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "When would you use a multi-agent design?",
@@ -15785,7 +15824,7 @@
    "id": "rq-ai-engineer-1122",
    "ref": "aieng#r-types",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "RAG versus regex.",
@@ -15799,7 +15838,7 @@
    "id": "rq-ai-engineer-1123",
    "ref": "aieng#a-context",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How do you handle long context?",
@@ -15813,7 +15852,7 @@
    "id": "rq-ai-engineer-1124",
    "ref": "aieng#d-chat",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design ChatGPT.",
@@ -15827,7 +15866,7 @@
    "id": "rq-ai-engineer-1125",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Behavioral questions, answered with resume projects.",
@@ -20642,7 +20681,7 @@
    "id": "rq-ai-engineer-1451",
    "ref": "se#assessment",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: technical assessment (content not described)",
@@ -21630,7 +21669,7 @@
    "id": "rq-ai-engineer-1518",
    "ref": "se#takehome",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Take-home: local agentic RAG over company filings plus a SQLite database, served as an HTTP API, with ...",
@@ -21644,7 +21683,7 @@
    "id": "rq-ai-engineer-1519",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Walk through the algorithm of the RAG system you built",
@@ -21658,7 +21697,7 @@
    "id": "rq-ai-engineer-1520",
    "ref": "aieng#r-fresh",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What must you watch in maintenance, and what do you do if the database or files go stale?",
@@ -21672,7 +21711,7 @@
    "id": "rq-ai-engineer-1521",
    "ref": "aieng#r-metrics",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How would you evaluate the system?",
@@ -21686,7 +21725,7 @@
    "id": "rq-ai-engineer-1522",
    "ref": "design#rag",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Internal chatbot over an existing wiki retriever plus a news search API: 1,000 employees, 15,000 questions weekly ...",
@@ -21700,7 +21739,7 @@
    "id": "rq-ai-engineer-1523",
    "ref": "hire#intro",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Asked about: past experience and overview of the role",
@@ -21714,7 +21753,7 @@
    "id": "rq-ai-engineer-1524",
    "ref": "coding#classes",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a deck of cards class with shuffle, deal, sort and view, under time pressure",
@@ -21728,7 +21767,7 @@
    "id": "rq-ai-engineer-1525",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Walk through past experience and resume projects",
@@ -21742,7 +21781,7 @@
    "id": "rq-ai-engineer-1526",
    "ref": "aieng#r-code",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "OOP/low-level design round built around a simple RAG pipeline",
@@ -21756,7 +21795,7 @@
    "id": "rq-ai-engineer-1527",
    "ref": "hire#conflict",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Tell me how you handled a disagreement",
@@ -21770,7 +21809,7 @@
    "id": "rq-ai-engineer-1528",
    "ref": "sup-ml",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: ML fundamentals theory",
@@ -21784,7 +21823,7 @@
    "id": "rq-ai-engineer-1529",
    "ref": "coding#cue",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "LeetCode 2449, minimum operations to make two arrays similar (hard)",
@@ -21798,7 +21837,7 @@
    "id": "rq-ai-engineer-1530",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Deep dive on your search and retrieval pipeline: LoRA versus full fine-tuning, data input and output format ...",
@@ -21812,7 +21851,7 @@
    "id": "rq-ai-engineer-1531",
    "ref": "aieng#b-transformer",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Explain attention math, scaled dot product with softmax, and multi-head attention",
@@ -21826,7 +21865,7 @@
    "id": "rq-ai-engineer-1532",
    "ref": "aieng#b-enc",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Masked language modeling versus causal language modeling",
@@ -21840,7 +21879,7 @@
    "id": "rq-ai-engineer-1533",
    "ref": "aieng#r-explain",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How does the retrieval module in RAG work?",
@@ -21854,7 +21893,7 @@
    "id": "rq-ai-engineer-1534",
    "ref": "aieng#r-rerank",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Bi-encoder versus cross-encoder",
@@ -21868,7 +21907,7 @@
    "id": "rq-ai-engineer-1535",
    "ref": "aieng#b-embed",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Embedding similarity measures: cosine, dot product and L2",
@@ -21882,7 +21921,7 @@
    "id": "rq-ai-engineer-1536",
    "ref": "aieng#r-index",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What does brute-force vector search cost and how do you speed it up with ANN methods such ...",
@@ -21939,7 +21978,7 @@
    "id": "rq-ai-engineer-1540",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Go through each project on your resume in detail",
@@ -21953,7 +21992,7 @@
    "id": "rq-ai-engineer-1541",
    "ref": "aieng#r-access",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Review as a pull request an async RAG answer function: top-8 retrieval, permission filter, internal model with ...",
@@ -21967,7 +22006,7 @@
    "id": "rq-ai-engineer-1542",
    "ref": "coding#tests",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Write test cases for the problems you found in that code",
@@ -21981,7 +22020,7 @@
    "id": "rq-ai-engineer-1543",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Briefly introduce yourself and one of your most interesting projects",
@@ -21995,7 +22034,7 @@
    "id": "rq-ai-engineer-1544",
    "ref": "aieng#b-enc",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Implement TF-IDF over a corpus of strings",
@@ -22009,7 +22048,7 @@
    "id": "rq-ai-engineer-1545",
    "ref": "coding#threads",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What is the GIL, and does Python have parallelism?",
@@ -22023,7 +22062,7 @@
    "id": "rq-ai-engineer-1546",
    "ref": "coding#api",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Write a retry decorator that reruns a function until it succeeds",
@@ -22037,7 +22076,7 @@
    "id": "rq-ai-engineer-1547",
    "ref": "aieng#b-embed",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How can homonyms be handled in static embeddings, before attention and BERT?",
@@ -22051,7 +22090,7 @@
    "id": "rq-ai-engineer-1548",
    "ref": "aieng#b-transformer",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How does self-attention work and what are its time and memory complexities?",
@@ -22065,7 +22104,7 @@
    "id": "rq-ai-engineer-1549",
    "ref": "aieng#b-kv",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What is FlashAttention, how does it beat standard attention, and does it save time, memory or both?",
@@ -22079,7 +22118,7 @@
    "id": "rq-ai-engineer-1550",
    "ref": "aieng#r-rerank",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Bi-encoder versus cross-encoder: when to use each?",
@@ -22093,7 +22132,7 @@
    "id": "rq-ai-engineer-1551",
    "ref": "aieng#b-tune",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What is LoRA and why is it needed?",
@@ -22107,7 +22146,7 @@
    "id": "rq-ai-engineer-1552",
    "ref": "aieng#r-index",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What types of search are used in RAG, with pros and cons of each?",
@@ -22403,7 +22442,7 @@
    "id": "rq-ai-engineer-1572",
    "ref": "aieng#r-code",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "NumPy: rank N item embeddings by dot product with a user embedding and return indices",
@@ -22417,7 +22456,7 @@
    "id": "rq-ai-engineer-1573",
    "ref": "aieng#b-fit",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Overfitting, underfitting and the bias-variance trade-off",
@@ -22431,7 +22470,7 @@
    "id": "rq-ai-engineer-1574",
    "ref": "aieng#c-clean",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How do you handle class imbalance and missing data?",
@@ -22445,7 +22484,7 @@
    "id": "rq-ai-engineer-1575",
    "ref": "aieng#b-measure",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How do you handle class imbalance and missing data?",
@@ -22489,7 +22528,7 @@
    "id": "rq-ai-engineer-1578",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Asked about: project experience and some ML domain knowledge",
@@ -22503,7 +22542,7 @@
    "id": "rq-ai-engineer-1579",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: questions about your resume for the whole hour",
@@ -22517,7 +22556,7 @@
    "id": "rq-ai-engineer-1580",
    "ref": "hire#conflict",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Asked about: resolving conflicts and aligning with other teams",
@@ -22531,7 +22570,7 @@
    "id": "rq-ai-engineer-1581",
    "ref": "aieng#a-design",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design an agentic search experience",
@@ -22560,7 +22599,7 @@
    "id": "rq-ai-engineer-1583",
    "ref": "hire#intro",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "recruiter",
    "words": "Asked about: background, job search status, direction and timeline",
@@ -22574,7 +22613,7 @@
    "id": "rq-ai-engineer-1584",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Asked about: past projects and technical background",
@@ -22588,7 +22627,7 @@
    "id": "rq-ai-engineer-1585",
    "ref": "aieng#b-transformer",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How does the Transformer work, in detail?",
@@ -22602,7 +22641,7 @@
    "id": "rq-ai-engineer-1586",
    "ref": "aieng#b-sampling",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What is beam search?",
@@ -22616,7 +22655,7 @@
    "id": "rq-ai-engineer-1587",
    "ref": "aieng#b-tune",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What is LoRA?",
@@ -22630,7 +22669,7 @@
    "id": "rq-ai-engineer-1588",
    "ref": "design#llmwork",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How does an LLM call tools?",
@@ -22644,7 +22683,7 @@
    "id": "rq-ai-engineer-1589",
    "ref": "aieng#d-json",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How do you control the format of tool calls?",
@@ -22658,7 +22697,7 @@
    "id": "rq-ai-engineer-1590",
    "ref": "aieng#a-pick",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "How do you make tool calling stable?",
@@ -22672,7 +22711,7 @@
    "id": "rq-ai-engineer-1591",
    "ref": "aieng#a-fail",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What do you do when a model cannot call tools correctly?",
@@ -22686,7 +22725,7 @@
    "id": "rq-ai-engineer-1592",
    "ref": "coding#cue",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "A variant of LeetCode 837",
@@ -24289,7 +24328,7 @@
    "id": "rq-ai-engineer-1701",
    "ref": "coding#intervals",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Merge intervals (LeetCode 56)",
@@ -24303,7 +24342,7 @@
    "id": "rq-ai-engineer-1702",
    "ref": "coding#tree",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Lowest common ancestor in a binary search tree (LeetCode 235)",
@@ -24317,7 +24356,7 @@
    "id": "rq-ai-engineer-1703",
    "ref": "aieng#d-recsys",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Design a local sports news recommendation system using RAG",
@@ -24451,7 +24490,7 @@
    "id": "rq-ai-engineer-1712",
    "ref": "aieng#b-lab",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Asked about: pretraining a mixture-of-experts (MoE) model, job-relevant questions",
@@ -24465,7 +24504,7 @@
    "id": "rq-ai-engineer-1713",
    "ref": "coding#cue",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "A standard, widely seen Meta coding question",
@@ -24479,7 +24518,7 @@
    "id": "rq-ai-engineer-1714",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Three casual leadership and culture rounds with Directors, standard questions",
@@ -24729,7 +24768,7 @@
    "id": "rq-ai-engineer-1731",
    "ref": "se#assessment",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "test",
    "words": "Online test: only the format and the topic were noted.",
@@ -24743,7 +24782,7 @@
    "id": "rq-ai-engineer-1732",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "A challenge you faced building an ML model",
@@ -24757,7 +24796,7 @@
    "id": "rq-ai-engineer-1733",
    "ref": "aieng#b-fit",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Bias-variance trade-off",
@@ -24771,7 +24810,7 @@
    "id": "rq-ai-engineer-1734",
    "ref": "sup-ml",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Which ML models have you used?",
@@ -24785,7 +24824,7 @@
    "id": "rq-ai-engineer-1735",
    "ref": "se#stories",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Solving a problem with a new approach that differed from the company's established one",
@@ -24799,7 +24838,7 @@
    "id": "rq-ai-engineer-1736",
    "ref": "aieng#ps-project",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "final",
    "words": "Delivering a project on time",
@@ -24813,7 +24852,7 @@
    "id": "rq-ai-engineer-1737",
    "ref": "coding#airound",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Agentic coding with Claude Code: debug a React/FastAPI payments app where users see payments they should not ...",
@@ -24827,7 +24866,7 @@
    "id": "rq-ai-engineer-1738",
    "ref": "coding#apibuild",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Add a refund feature: payers request, admins approve or deny, with tests",
@@ -24841,7 +24880,7 @@
    "id": "rq-ai-engineer-1739",
    "ref": "aieng#d-recsys",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "AI-assisted, in a friend-recommendation repo: fix a failing test in recommend(user) (it can recommend the user themself)",
@@ -25214,7 +25253,7 @@
    "id": "rq-ai-engineer-1764",
    "ref": "aieng#d-recsys",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "AI-assisted: recommend users from a friend graph by mutual friends, excluding current friends",
@@ -28069,7 +28108,7 @@
   },
   {
    "id": "rq-ai-engineer-1966",
-   "ref": "aieng#d-own",
+   "ref": "aieng#b-gpus",
    "jobs": [
     "ai-eng"
    ],

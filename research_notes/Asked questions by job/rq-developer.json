@@ -10443,7 +10443,7 @@
    "id": "rq-developer-0745",
    "ref": "se#manager",
    "jobs": [
-    "ai-eng",
+    "ml-eng",
     "swe"
    ],
    "kind": "tech",
@@ -10458,7 +10458,7 @@
    "id": "rq-developer-0746",
    "ref": "coding#matrix",
    "jobs": [
-    "ai-eng",
+    "ml-eng",
     "swe"
    ],
    "kind": "tech",
@@ -10613,7 +10613,7 @@
    "id": "rq-developer-0757",
    "ref": "coding#hashmap",
    "jobs": [
-    "ai-eng",
+    "ml-eng",
     "swe"
    ],
    "kind": "tech",
@@ -14549,7 +14549,7 @@
    "id": "rq-developer-1038",
    "ref": "coding#tree",
    "jobs": [
-    "ai-eng",
+    "ml-eng",
     "swe"
    ],
    "kind": "tech",
@@ -14564,7 +14564,7 @@
    "id": "rq-developer-1039",
    "ref": "aieng#d-monitor",
    "jobs": [
-    "ai-eng",
+    "ml-eng",
     "swe"
    ],
    "kind": "tech",
@@ -14789,7 +14789,7 @@
    "id": "rq-developer-1055",
    "ref": "coding#airound",
    "jobs": [
-    "ai-eng",
+    "ml-eng",
     "swe"
    ],
    "kind": "tech",
@@ -29902,7 +29902,7 @@
   },
   {
    "id": "rq-developer-2133",
-   "ref": "design#mlsystem",
+   "ref": "aieng#d-recsys",
    "jobs": [
     "swe"
    ],
@@ -30686,7 +30686,7 @@
   },
   {
    "id": "rq-developer-2189",
-   "ref": "design#mlsystem",
+   "ref": "aieng#d-recsys",
    "jobs": [
     "swe"
    ],

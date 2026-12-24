@@ -1,0 +1,4845 @@
+{
+ "bank": "ml-engineer",
+ "note": "Interview reports by candidates for machine learning engineer jobs, entered on 2026-12-24: 61 reports from 2025 and 2026, found while research/65-check-ai-design-business.md was written. The method and the counts are in research/78-machine-learning-engineer-2026-12-24.md. All pages were read, those of PracHub through a tool that answers questions about a page. The words are ours, not those of the candidates. The year is the year of the interview. A coding question in a first call counts as technical. Older reports on this job are in rq-ai-engineer.json, data-python-ai.json and rq-developer.json. Left out: one page for an Applied Scientist, one page that names no question because of a contract, two pages whose questions are in rq-ai-engineer.json already, and parts that name no topic, such as \"ML trivia\".",
+ "rows": [
+  {
+   "id": "MLE-001",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain a recommendation project of yours. Why this model, and not a more complex one?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-002",
+   "ref": "aieng#e-nolift",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The offline metric and the online metric disagree. What do you do?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-003",
+   "ref": "aieng#b-measure",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you choose the threshold with ROC and precision-recall curves?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-004",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A factorization machine, or embeddings with a deep network: which one, and what does it cost to serve?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-005",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a classifier for family-friendly homes: labels, calibration, and homes that are new.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-006",
+   "ref": "aieng#d-towers",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a search by meaning in two stages: embeddings of users and homes first, then a ranking model.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-007",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you deal with position bias in the clicks?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-008",
+   "ref": "coding#dp",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Coin change, with amounts that have decimals.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-senior-machine-learning-engineer-interview-experience-four-ml-system-design-rounds-rejected-on-calibration"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-009",
+   "ref": "coding#warmups",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Print a list of book titles as a table.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-seniorplus-machine-learning-engineer-interview-experience-search-ranking-and-team-matching"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-010",
+   "ref": "coding#wordrules",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Replace several phrases in a document, all at the same time.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-seniorplus-machine-learning-engineer-interview-experience-search-ranking-and-team-matching"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-011",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Rank homes for a guest who hasn't typed anything.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-seniorplus-machine-learning-engineer-interview-experience-search-ranking-and-team-matching"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-012",
+   "ref": "design#rag",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that helps support staff with answers from the company's rules.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-seniorplus-machine-learning-engineer-interview-experience-search-ranking-and-team-matching"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-013",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Explain the milestones, the scope and the decisions of one ML project.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-seniorplus-machine-learning-engineer-interview-experience-search-ranking-and-team-matching"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-014",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a conflict in that project.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-seniorplus-machine-learning-engineer-interview-experience-search-ranking-and-team-matching"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-015",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Walk me through your past projects.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-90-minutes-covering-system-design-rl-and-a-graph-cycle-coding-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-016",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an ML system: the model, its goal, the training, and how people use it.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-90-minutes-covering-system-design-rl-and-a-graph-cycle-coding-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-017",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which parts does reinforcement learning have?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-90-minutes-covering-system-design-rl-and-a-graph-cycle-coding-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-018",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Do these links between items form a valid nesting? Find a cycle in a directed graph.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-90-minutes-covering-system-design-rl-and-a-graph-cycle-coding-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-019",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Tell me the details of your last LLM project.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-onsite-loop-for-the-grand-challenge-health-ai-incubator"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-020",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the transformer, and what a mixture of experts changes.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-onsite-loop-for-the-grand-challenge-health-ai-incubator"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-021",
+   "ref": "aieng#b-gpus",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do many GPUs train one model together, and how do they exchange their results?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-onsite-loop-for-the-grand-challenge-health-ai-incubator"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-022",
+   "ref": "coding#heap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A problem that a max-heap solves.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-onsite-loop-for-the-grand-challenge-health-ai-incubator"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-023",
+   "ref": "design#aieval",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that checks the quality of an LLM's output, with a judge model and with people.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-onsite-loop-for-the-grand-challenge-health-ai-incubator"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-024",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Questions on the Leadership Principles.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-onsite-loop-for-the-grand-challenge-health-ai-incubator"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-025",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Why this model, how did you train it, and could the evaluation be better?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-026",
+   "ref": "design#aieval",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you judge if two answers mean the same, without labels?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-027",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A transformer or an RNN for very long inputs?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-028",
+   "ref": "analytics#st-tests",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Do users in two regions differ, across several measures at once?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-029",
+   "ref": "aieng#b-scratch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write k-means by hand, and say the shape of each matrix.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-030",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which cleaning and which features did you choose for your model, and why?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-031",
+   "ref": "aieng#b-measure",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which metric did you choose, and what does it mean?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-032",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How did you split off the validation data, and did each part keep the same share of each class?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-033",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Why this optimizer? What changes with Adam or RMSProp, and why not AdamW?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-034",
+   "ref": "coding#intervals",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Merge overlapping intervals.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-035",
+   "ref": "coding#heap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Return the k most frequent elements.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-036",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Behavioral questions in the last round.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-machine-learning-engineer-interview-experience-phone-screen-ml-deep-dive-then-a-five-round-onsite"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-037",
+   "ref": "coding#lld",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design tic-tac-toe.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/amazon-staff-machine-learning-engineer-interview-07bb5d"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-038",
+   "ref": "analytics#st-pvalue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is a p-value?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/amazon-staff-machine-learning-engineer-interview-07bb5d"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-039",
+   "ref": "web#web-rest",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is a REST API?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/amazon-staff-machine-learning-engineer-interview-07bb5d"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-040",
+   "ref": "design#llmwork",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is an LLM?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/amazon-staff-machine-learning-engineer-interview-07bb5d"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-041",
+   "ref": "aieng#d-gpu",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that puts requests to an LLM together in batches.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/amazon-staff-machine-learning-engineer-interview-07bb5d"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-042",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a platform that tracks and compares ML experiments.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/amazon-machine-learning-engineer-interview-4925e3"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-043",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain transformers in depth.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/amazon-machine-learning-engineer-interview-4925e3"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-044",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a function for the overlap of two boxes (intersection over union).",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/apple-senior-machine-learning-engineer-interview-649eca"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-045",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Compute the mean average precision for boxes in pictures.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/apple-senior-machine-learning-engineer-interview-649eca"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-046",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a model that makes a video sharper, on the device itself.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/apple-machine-learning-engineer-interview-9ffe29"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-047",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A question on probability, and then the code for it.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/apple-machine-learning-engineer-interview-9ffe29"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-048",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Walk me through your past projects.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-xgboost-dp-and-a-fraud-detection-system-design-that-didnt-land"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-049",
+   "ref": "gdb-trees",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Why does XGBoost overfit less than a single decision tree?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-xgboost-dp-and-a-fraud-detection-system-design-that-didnt-land"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-050",
+   "ref": "coding#dp",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A dynamic programming problem of medium difficulty.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-xgboost-dp-and-a-fraud-detection-system-design-that-didnt-land"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-051",
+   "ref": "design#risk",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find sellers who buy from themselves.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-xgboost-dp-and-a-fraud-detection-system-design-that-didnt-land"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-052",
+   "ref": "coding#hashmap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Count the subarrays with sum k. Why does a sliding window fail with negative numbers?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-053",
+   "ref": "design#risk",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you tell that somebody took over an account?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-054",
+   "ref": "aieng#e-halluc",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Why do LLMs make things up?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-055",
+   "ref": "aieng#b-tune",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How does LoRA work?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-056",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which loss do you use for distillation?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-057",
+   "ref": "aieng#b-gpus",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you train on several GPUs, and what does FSDP do?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-058",
+   "ref": "psk-torch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How does PyTorch work inside?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-059",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Details of earlier projects: trade-offs, metrics, and what you made faster.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/bytedance-machine-learning-engineer-interview-experience-lc-560-fraud-style-ml-design-and-llm-basics-no-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-060",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the distillation of a model, and the training steps that come after pretraining.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/cohere-staff-machine-learning-engineer-interview-b49af6"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-061",
+   "ref": "hire#intro",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Tell me about your experience.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/doordash-machine-learning-engineer-interview-52c7a4"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-062",
+   "ref": "hire#gap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Why are you changing jobs?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/doordash-machine-learning-engineer-interview-52c7a4"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-063",
+   "ref": "hire#manager",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Which teams interest you?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/doordash-machine-learning-engineer-interview-52c7a4"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-064",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One project in depth: the training data, the training, the evaluation, and how it went live.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/doordash-machine-learning-engineer-interview-52c7a4"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-065",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One past project in depth.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/doordash-machine-learning-engineer-interview-d3b9ac"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-066",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a chatbot for merchants.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/doordash-machine-learning-engineer-interview-d3b9ac"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-067",
+   "ref": "aieng#d-serve",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Build a service that predicts late deliveries in real time: feature store, model registry and inference.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/doordash-machine-learning-engineer-interview-experience-onsite-with-an-ai-assisted-real-time-prediction-system-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-068",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Build such a service with an AI assistant, in separate parts.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/doordash-machine-learning-engineer-interview-experience-onsite-with-an-ai-assisted-real-time-prediction-system-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-069",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a chatbot that takes orders and respects diets.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/doordash-machine-learning-engineer-interview-experience-onsite-with-an-ai-assisted-real-time-prediction-system-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-070",
+   "ref": "aieng#b-tune",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Fine-tune an open model on a small budget.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/doordash-machine-learning-engineer-interview-experience-onsite-with-an-ai-assisted-real-time-prediction-system-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-071",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Rank restaurants in a search: features, labels, and the A/B test.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/doordash-machine-learning-engineer-interview-experience-onsite-with-an-ai-assisted-real-time-prediction-system-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-072",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about situations in your past work.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/doordash-machine-learning-engineer-interview-experience-onsite-with-an-ai-assisted-real-time-prediction-system-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-073",
+   "ref": "bi#quality",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you make sure that data is fresh, complete and traceable?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/faire-machine-learning-engineer-interview-experience-ml-infra-onsite-day-1-data-governance-and-inference-platform-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-074",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a feature store. How do you see that something is wrong with it?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/faire-machine-learning-engineer-interview-experience-ml-infra-onsite-day-1-data-governance-and-inference-platform-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-075",
+   "ref": "dataeng#daily",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you fill in old feature data safely?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/faire-machine-learning-engineer-interview-experience-ml-infra-onsite-day-1-data-governance-and-inference-platform-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-076",
+   "ref": "aieng#d-serve",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a platform that serves predictions in real time: deployment, scaling and monitoring.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/faire-machine-learning-engineer-interview-experience-ml-infra-onsite-day-1-data-governance-and-inference-platform-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-077",
+   "ref": "coding#binsearch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A problem with arrays and binary search.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/google-machine-learning-engineer-interview-experience-rejected-at-the-ml-system-design-round"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-078",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A graph problem with breadth-first search.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/google-machine-learning-engineer-interview-experience-rejected-at-the-ml-system-design-round"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-079",
+   "ref": "coding#lru",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A data structure like an LRU cache.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/google-machine-learning-engineer-interview-experience-rejected-at-the-ml-system-design-round"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-080",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a recommendation system that works in real time.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/google-machine-learning-engineer-interview-experience-rejected-at-the-ml-system-design-round"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-081",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a conflict.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/google-machine-learning-engineer-interview-experience-rejected-at-the-ml-system-design-round"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-082",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a failure.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/google-machine-learning-engineer-interview-experience-rejected-at-the-ml-system-design-round"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-083",
+   "ref": "devops#sre-logpipe",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that collects the logs of many machines.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/google-machine-learning-engineer-interview-4b4717"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-084",
+   "ref": "coding#tree",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Decode a string with a tree.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/google-machine-learning-engineer-interview-4b4717"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-085",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Go through your resume and your recent projects, with some ML design.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/google-machine-learning-engineer-interview-4b4717"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-086",
+   "ref": "analytics#ba-push",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How would you handle several deadlines at once?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/google-machine-learning-engineer-interview-4b4717"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-087",
+   "ref": "coding#twoptr",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Is this a valid palindrome?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/google-staff-machine-learning-engineer-interview-03c9c6"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-088",
+   "ref": "design#rag",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that answers questions with an LLM. How do you test it, and what if the model is down?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/google-staff-machine-learning-engineer-interview-03c9c6"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-089",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Details of a past project.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-onsite-undone-by-a-key-value-store-system-design-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-090",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One problem in 30 minutes, then go through it with an example.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-onsite-undone-by-a-key-value-store-system-design-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-091",
+   "ref": "coding#intervals",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Merge overlapping intervals and return the length that they cover.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-onsite-undone-by-a-key-value-store-system-design-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-092",
+   "ref": "devops#sre-metricsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that collects metrics. Do the servers push, or do you pull?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-onsite-undone-by-a-key-value-store-system-design-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-093",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The shortest way from one word to another, one letter at a time.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-onsite-undone-by-a-key-value-store-system-design-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-094",
+   "ref": "coding#lru",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Keep the neighbors of a word in an LRU cache.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-onsite-undone-by-a-key-value-store-system-design-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-095",
+   "ref": "devops#sre-kv",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a key-value store over several servers.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-onsite-undone-by-a-key-value-store-system-design-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-096",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Make a fair random number out of an unfair coin.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-097",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Recommend courses to a member, from the job that they applied to.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-098",
+   "ref": "coding#binsearch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Roll an unfair die, with a binary search that you write yourself.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-099",
+   "ref": "coding#stack",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A problem with a monotonic stack.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-100",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you choose the inputs of a neural network?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-101",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you calibrate the probabilities of a model?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-102",
+   "ref": "aieng#b-tokens",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How does a tokenizer work?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-103",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How does the Adam optimizer work?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-104",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that finds the skills in profiles and job posts.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-105",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "The usual behavioral questions.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-106",
+   "ref": "se#manager",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How do you plan and lead a large recommendation project?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-phone-screen-plus-a-five-round-onsite-full-of-probability-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-107",
+   "ref": "coding#linked",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Merge two sorted linked lists.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-108",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Overfitting, underfitting, dropout and regularization.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-109",
+   "ref": "coding#dp",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Place k centers so that the squared distances are smallest.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-110",
+   "ref": "aieng#b-scratch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Is there a simpler way for the same problem? K-means.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-111",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A problem that the interviewer made up.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-112",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a recommendation system: retrieval, ranking, features, training samples and metrics.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-113",
+   "ref": "gdb-trees",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How does a decision tree work?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-114",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Questions on neural networks, one after the other.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-115",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Behavioral questions with the manager.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-116",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Questions on the projects in your resume.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-five-onsite-rounds-and-an-offer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-117",
+   "ref": "psk-torch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write the data loader and the training of a yes-or-no model.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-an-ambiguous-recommender-training-task"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-118",
+   "ref": "aieng#d-towers",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Train a recommender on text embeddings of members and items. The labels are clicked and skipped.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-an-ambiguous-recommender-training-task"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-119",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a small neural network by hand.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-machine-learning-engineer-interview-experience-an-ambiguous-recommender-training-task"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-120",
+   "ref": "coding#backtrack",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Add up an array with k dimensions that you can only read with get(indices).",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-phone-screen-with-bq-k-dimensional-array-sum-and-search-ranker-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-121",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the ranking of a search: features, model, training, hosting and evaluation.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-phone-screen-with-bq-k-dimensional-array-sum-and-search-ranker-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-122",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about work that was failing, and that you rescued.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-phone-screen-with-bq-k-dimensional-array-sum-and-search-ranker-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-123",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you held others up.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-phone-screen-with-bq-k-dimensional-array-sum-and-search-ranker-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-124",
+   "ref": "aieng#b-debug",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "This logistic regression has bugs. Repair the derivative and the gradients.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-debugging-logistic-regression-then-job-click-prediction-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-125",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Predict if a member clicks on a job: the data, the loss, and no answers in the inputs.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-debugging-logistic-regression-then-job-click-prediction-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-126",
+   "ref": "coding#classes",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a class that stores alerts, and answer questions about the last 15 minutes.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-127",
+   "ref": "coding#stack",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "For each minute, find the next one with more alerts.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-128",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Logistic regression: maximum likelihood, the gradient, cross-entropy or squared error, and classes that a line separates.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-129",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Your model has many rare combinations of inputs and overfits. How do you see it, and what do you do?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-130",
+   "ref": "aieng#e-nolift",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The offline metrics got better, but the A/B test is flat. What do you check first?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-131",
+   "ref": "aieng#b-measure",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "You have few labels for the rare class, and the model overfits it.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-132",
+   "ref": "aieng#b-kv",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Make a small language model faster, with exactly the same output.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-133",
+   "ref": "aieng#d-own",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Store the embedding with 8 bits, and measure what that costs in quality.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-134",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design ads that bring good leads: several goals, late feedback, and an auction.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-135",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Past projects in depth, and the technical decisions in them.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-136",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How do you solve a conflict with another team?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-137",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Share a fixed number of candidates between the sources of a feed.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-staff-machine-learning-engineer-interview-experience-five-onsite-rounds-rejected-after-a-chaotic-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-138",
+   "ref": "coding#intervals",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Work out the years of experience from start and end months. Jobs can overlap.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-two-phone-screens-extra-ml-system-design-round-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-139",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain a project with agents and reinforcement learning.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-two-phone-screens-extra-ml-system-design-round-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-140",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Predict which users will stop coming: features, metrics, and scoring at scale.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-two-phone-screens-extra-ml-system-design-round-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-141",
+   "ref": "hire#lead",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How do you mentor other people?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-seniorplus-machine-learning-engineer-interview-experience-two-phone-screens-extra-ml-system-design-round-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-142",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that recommends ads.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-143",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Build a first ranking model from features and click logs, then train and test it.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-144",
+   "ref": "coding#airound",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Work with an AI assistant in a small repository.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-145",
+   "ref": "coding#dp",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Stack blocks as high as possible. Each block can only carry so much.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-146",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the formula and the loss of logistic regression.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-147",
+   "ref": "aieng#d-towers",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A search for resumes in two stages gives poor results. How do you improve it?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-148",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Walk me through your past projects.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-149",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How would you use an LLM in a ranking system with several stages?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-ads-system-design-coding-with-ai-and-an-ml-fundamentals-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-150",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Here are five pairs of training and test errors. What can have caused each one?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/lyft-machine-learning-engineer-interview-experience-75-minute-phone-screen-with-train-test-error-analysis-and-k-means-from-scratch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-151",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What do you do against overfitting in a linear model, in trees and in a neural network?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/lyft-machine-learning-engineer-interview-experience-75-minute-phone-screen-with-train-test-error-analysis-and-k-means-from-scratch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-152",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you split the data, and how does k-fold cross-validation work?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/lyft-machine-learning-engineer-interview-experience-75-minute-phone-screen-with-train-test-error-analysis-and-k-means-from-scratch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-153",
+   "ref": "aieng#b-scratch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write k-means from scratch, and pass the interviewer's tests.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/lyft-machine-learning-engineer-interview-experience-75-minute-phone-screen-with-train-test-error-analysis-and-k-means-from-scratch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-154",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Recommend places nearby to people who are on the move.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-155",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Rank notifications that come from friends, products and advertisers.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-156",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the second largest number that you can make from these numbers.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-157",
+   "ref": "coding#heap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Return the k smallest numbers of m sorted lists.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-158",
+   "ref": "coding#airound",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "With an AI assistant: choose words that share no letter and have the most letters together.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-159",
+   "ref": "se#manager",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Which project are you most proud of?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-160",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How did you work with somebody difficult?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-161",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a failure, and about feedback that helped you.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-162",
+   "ref": "hire#strengths",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "What do you want to get better at?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-machine-learning-engineer-interview-experience-onsite-loop-with-ml-system-design-bq-and-an-ai-enabled-coding-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-163",
+   "ref": "hire#intro",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Walk me through your experience, your projects and your studies.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-164",
+   "ref": "coding#stages",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "test",
+   "words": "Write functions that move through folders. Then the task grows in steps.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-165",
+   "ref": "coding#hashmap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which letters of one string are also in the other one?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-166",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The shortest way through a grid.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-167",
+   "ref": "coding#stack",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How many brackets in this string have no partner?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-168",
+   "ref": "coding#tree",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the first shared parent of two nodes.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-169",
+   "ref": "coding#heap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Keep the k largest elements of a list that grows.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-170",
+   "ref": "coding#tree",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Return the nodes of a tree column by column.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-171",
+   "ref": "coding#warmups",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Return the place of the largest number. If there are several, pick one at random.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-172",
+   "ref": "coding#stack",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Follow a path with dots and say which folder you are in.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-173",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Recommend places in a feed to somebody who arrives in a new city. Which features do you build?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-174",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a challenge that you solved, and about work that you did alone.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-175",
+   "ref": "se#p-story",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time the plan changed and you could not control it.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-176",
+   "ref": "hire#nopower",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How do you push a change without the support of the team?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-16fb62"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-177",
+   "ref": "hire#intro",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Describe your role, your team, your projects and your tools.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-178",
+   "ref": "coding#stack",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Simplify the path of a folder.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-179",
+   "ref": "coding#intervals",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Merge two sorted lists of intervals.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-180",
+   "ref": "coding#tree",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the common ancestor of two nodes that know their parent.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-181",
+   "ref": "coding#binsearch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the first element that is greater than k in a sorted list.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-182",
+   "ref": "coding#airound",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Run the tests, repair the code and write the missing function, with an LLM if you like.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-183",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the recommendations of an app for short videos. How do you test it offline and online?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-184",
+   "ref": "se#manager",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Which project are you most proud of, and how did you measure its effect?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-185",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you disagreed with somebody, and you were wrong.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-186",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a conflict in a team.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-187",
+   "ref": "hire#disagree",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you disagreed with your manager.",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-8719a7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-188",
+   "ref": "hire#intro",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Why does your background fit this job in computer vision?",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-189",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What did you do in each project, and what was the effect?",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-190",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Multiply a sparse matrix by a vector, fast.",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-191",
+   "ref": "aieng#b-embed",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a search for the k nearest neighbors.",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-192",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you get the depth from a single picture?",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-193",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system like Google Street View.",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-194",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you had to deliver under pressure.",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-195",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a conflict with somebody in your team.",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-196",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a review that was not good. What did you learn?",
+   "src": [
+    "aced.io, Computer Vision Engineer, 2026",
+    "https://www.aced.io/experiences/meta-facebook-senior-machine-learning-engineer-interview-9efbbd"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-197",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One past project in depth, twice.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/moloco-machine-learning-engineer-interview-experience-ranking-design-two-pointers-and-ml-fundamentals"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-198",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A design question on ranking.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/moloco-machine-learning-engineer-interview-experience-ranking-design-two-pointers-and-ml-fundamentals"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-199",
+   "ref": "coding#window",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the longest run of ones. What if the input lies on several machines?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/moloco-machine-learning-engineer-interview-experience-ranking-design-two-pointers-and-ml-fundamentals"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-200",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between stochastic gradient descent and full batches?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/moloco-machine-learning-engineer-interview-experience-ranking-design-two-pointers-and-ml-fundamentals"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-201",
+   "ref": "analytics#st-regression",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Questions on linear regression.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/moloco-machine-learning-engineer-interview-experience-ranking-design-two-pointers-and-ml-fundamentals"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-202",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you turn features into numbers?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/moloco-machine-learning-engineer-interview-experience-ranking-design-two-pointers-and-ml-fundamentals"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-203",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Behavioral questions with the manager.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/moloco-machine-learning-engineer-interview-experience-ranking-design-two-pointers-and-ml-fundamentals"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-204",
+   "ref": "aieng#b-kv",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is a KV cache, and why does it make decoding faster?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/netflix-machine-learning-engineer-interview-experience-ml-fundamentals-plus-a-production-pr-review-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-205",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain attention. Where do the queries, keys and values come from?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/netflix-machine-learning-engineer-interview-experience-ml-fundamentals-plus-a-production-pr-review-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-206",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between L1 and L2?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/netflix-machine-learning-engineer-interview-experience-ml-fundamentals-plus-a-production-pr-review-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-207",
+   "ref": "coding#review",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Review a change to a feature pipeline. The tests pass, so what can still go wrong?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/netflix-machine-learning-engineer-interview-experience-ml-fundamentals-plus-a-production-pr-review-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-208",
+   "ref": "aieng#d-serve",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Some features must be fresh, others can be a day old. How do you serve them?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/netflix-machine-learning-engineer-interview-experience-ml-fundamentals-plus-a-production-pr-review-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-209",
+   "ref": "se#present",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Present a recent paper, and defend the design of its experiments.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-machine-learning-engineer-interview-experience-seven-part-research-onsite-offer-a-week-later"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-210",
+   "ref": "aieng#ps-news",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the state of the art in your field, and what are its weak points?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-machine-learning-engineer-interview-experience-seven-part-research-onsite-offer-a-week-later"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-211",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a real-time system with sensors, from the choice of the sensor to its power.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-machine-learning-engineer-interview-experience-seven-part-research-onsite-offer-a-week-later"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-212",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How do you work with other teams, and how did you get through something difficult?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-machine-learning-engineer-interview-experience-seven-part-research-onsite-offer-a-week-later"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-213",
+   "ref": "hire#manager",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "What would you like to work on here?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-machine-learning-engineer-interview-experience-seven-part-research-onsite-offer-a-week-later"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-214",
+   "ref": "hire#gap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Why are you looking for a new job, and what can your team not offer you?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/outersignal-machine-learning-engineer-interview-experience-round-1-questions-on-post-training-and-recommender-systems"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-215",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Have you worked with GRPO? Did the model find ways to cheat its reward?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/outersignal-machine-learning-engineer-interview-experience-round-1-questions-on-post-training-and-recommender-systems"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-216",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which retrieval or ranking project was the most interesting, and what did it teach you?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/outersignal-machine-learning-engineer-interview-experience-round-1-questions-on-post-training-and-recommender-systems"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-217",
+   "ref": "aieng#d-towers",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which kind of recommender do you prefer, for example a two-tower model?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/outersignal-machine-learning-engineer-interview-experience-round-1-questions-on-post-training-and-recommender-systems"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-218",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which pipelines for training and evaluation have you built, and on which infrastructure?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/outersignal-machine-learning-engineer-interview-experience-round-1-questions-on-post-training-and-recommender-systems"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-219",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Tell me about your past projects.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-machine-learning-engineer-interview-ml-theory-and-quick-rejection-6c789045d0"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-220",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Why do gradients vanish?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-machine-learning-engineer-interview-ml-theory-and-quick-rejection-6c789045d0"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-221",
+   "ref": "gdb-trees",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Bagging and boosting.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-machine-learning-engineer-interview-ml-theory-and-quick-rejection-6c789045d0"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-222",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A coding problem of about 30 minutes.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-machine-learning-engineer-interview-ml-theory-and-quick-rejection-6c789045d0"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-223",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "You have groups and their members. Are two members connected?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-machine-learning-engineer-interview-experience-graph-connectivity-coding-plus-vanishing-gradient-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-224",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Vanishing gradients: the cause, the effect, and what helps.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-machine-learning-engineer-interview-experience-graph-connectivity-coding-plus-vanishing-gradient-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-225",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Add and multiply two sparse matrices.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-new-grad-machine-learning-engineer-interview-experience-four-rounds-over-two-days-coding-plus-ml-each-day-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-226",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find harmful posts, from pictures, text and what users report.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-new-grad-machine-learning-engineer-interview-experience-four-rounds-over-two-days-coding-plus-ml-each-day-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-227",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A problem with records of saved posts.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-new-grad-machine-learning-engineer-interview-experience-four-rounds-over-two-days-coding-plus-ml-each-day-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-228",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain a paper that you wrote.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-new-grad-machine-learning-engineer-interview-experience-four-rounds-over-two-days-coding-plus-ml-each-day-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-229",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "On which of their boards will a user save this post?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/pinterest-new-grad-machine-learning-engineer-interview-experience-four-rounds-over-two-days-coding-plus-ml-each-day-rejected"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-230",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Analyze a data set about the time that people spend, and predict clicks.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/reddit-machine-learning-engineer-interview-experience-general-pooling-and-a-ranking-interview"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-231",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Position bias in a ranking, in depth.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/reddit-machine-learning-engineer-interview-experience-general-pooling-and-a-ranking-interview"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-232",
+   "ref": "coding#tree",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Hide comments in a tree, with all the replies below them.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/reddit-machine-learning-engineer-interview-experience-onsite-with-a-cat-dog-comment-tree-filter-and-a-comment-likelihood-ml-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-233",
+   "ref": "aieng#d-serve",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Predict how likely a comment is. How do you serve the features and the model?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/reddit-machine-learning-engineer-interview-experience-onsite-with-a-cat-dog-comment-tree-filter-and-a-comment-likelihood-ml-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-234",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Prepare a table with gaps, where 20% are positive. Then train a logistic regression and a random forest.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/reddit-machine-learning-engineer-interview-experience-ml-coding-phone-screen-on-imbalanced-data"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-235",
+   "ref": "aieng#b-measure",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which metrics fit when one class is rare?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/reddit-machine-learning-engineer-interview-experience-ml-coding-phone-screen-on-imbalanced-data"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-236",
+   "ref": "gdb-trees",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which features would you build for a decision tree, and which model for billions of rows?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/reddit-machine-learning-engineer-interview-experience-ml-coding-phone-screen-on-imbalanced-data"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-237",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Predict the price of flights with pandas and scikit-learn.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-238",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is overfitting, and what do you do about it?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-239",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How does a CNN work, and how does it avoid overfitting?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-240",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an ML system that keeps chats and posts safe.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-241",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Present a recent project, and answer questions while you do.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-242",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a setback in a project.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-243",
+   "ref": "support#g-how",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Which new tool did you learn, and how did you use it?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-244",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a project where you disagreed with somebody.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-245",
+   "ref": "psk-aicode",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How do you use AI in your own projects?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-ml-coding-safety-moderation-design-and-team-match"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-246",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a full pipeline that predicts the price of houses.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-247",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Present a past project, and answer questions about it.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-248",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain overfitting.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-249",
+   "ref": "sup-ml",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between classification and regression?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-250",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What happens if you use a loss for classes in a regression?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-251",
+   "ref": "aieng#b-enc",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Encoder and decoder, or only a decoder: what speaks for each?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-252",
+   "ref": "aieng#b-gpus",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which kinds of distributed training are there, and how does backpropagation work in each?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-253",
+   "ref": "aieng#r-explain",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How can RAG make a search better?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/roblox-machine-learning-engineer-interview-experience-pandas-pipeline-project-talk-and-ml-modeling-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-254",
+   "ref": "coding#classes",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a class for an n-gram model that learns from a file and writes text.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/runway-machine-learning-engineer-interview-experience-two-phone-screens-rejected-in-ml-system-design"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-255",
+   "ref": "aieng#d-towers",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a search for videos: the model and the infrastructure.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/runway-machine-learning-engineer-interview-experience-two-phone-screens-rejected-in-ml-system-design"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-256",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a link shortener. AI tools are allowed.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/shopify-machine-learning-engineer-interview-experience-four-round-onsite-rejected-for-lacking-depth-in-ml-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-257",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Rank products: data, features, model, training and evaluation.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/shopify-machine-learning-engineer-interview-experience-four-round-onsite-rejected-for-lacking-depth-in-ml-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-258",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a personal feed of products.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/shopify-machine-learning-engineer-interview-experience-four-round-onsite-rejected-for-lacking-depth-in-ml-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-259",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One project of your choice in depth.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/shopify-machine-learning-engineer-interview-experience-four-round-onsite-rejected-for-lacking-depth-in-ml-system-design"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-260",
+   "ref": "aieng#d-towers",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find short videos for a search, when only 20% of them have a text. How does CLIP work, and with which loss?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-two-rounds-on-video-retrieval-and-clip-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-261",
+   "ref": "aieng#d-towers",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What are the weak points of a search with embeddings, and what else is there?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-two-rounds-on-video-retrieval-and-clip-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-262",
+   "ref": "aieng#d-rank",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Popular items win again and again. What do you do?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-two-rounds-on-video-retrieval-and-clip-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-263",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One project from your resume.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-two-rounds-on-video-retrieval-and-clip-then-silence"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-264",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Overfitting in a linear model and in a deep network. How do you see it in the two losses?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-ml-fundamentals-transformers-and-a-botched-course-schedule"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-265",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain self-attention with Q, K and V, and why the scores are scaled.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-ml-fundamentals-transformers-and-a-botched-course-schedule"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-266",
+   "ref": "aieng#b-enc",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Why does attention need the position of a word, and how do you give it?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-ml-fundamentals-transformers-and-a-botched-course-schedule"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-267",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Can all courses be finished, if some need others first?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-ml-fundamentals-transformers-and-a-botched-course-schedule"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-268",
+   "ref": "hire#intro",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Introduce yourself.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-a-60-minute-split-between-ml-and-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-269",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What do you do about overfitting?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-a-60-minute-split-between-ml-and-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-270",
+   "ref": "aieng#b-measure",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What do you do about rare classes, and what does each metric mean?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-a-60-minute-split-between-ml-and-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-271",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The basics of optimizers.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-a-60-minute-split-between-ml-and-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-272",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Introduce the transformer in a few sentences.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-a-60-minute-split-between-ml-and-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-273",
+   "ref": "coding#heap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the smallest range that holds a number from each of k sorted lists.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-a-60-minute-split-between-ml-and-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-274",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Decisions in your project, and problems in its training.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-model-deep-dives-and-organization-chart-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-275",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Users click, share and hide. Which labels and which losses do you choose?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-model-deep-dives-and-organization-chart-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-276",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What does dropout do? Batch or layer normalization?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-model-deep-dives-and-organization-chart-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-277",
+   "ref": "coding#tree",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Show who reports to whom, and find the pairs that are two levels apart.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-model-deep-dives-and-organization-chart-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-278",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a model for ads from start to end: data, features, sampling, model and metrics.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-model-deep-dives-and-organization-chart-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-279",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Questions on values: what comes first for you, and how you see it from the other side.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-model-deep-dives-and-organization-chart-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-280",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Which accounts belong to the same person, also over several steps?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/stripe-machine-learning-engineer-interview-experience-two-phone-screens-account-matching-and-a-kaggle-style-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-281",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A data set from scratch: gaps, outliers, double rows, categories, and a random forest.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/stripe-machine-learning-engineer-interview-experience-two-phone-screens-account-matching-and-a-kaggle-style-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-282",
+   "ref": "aieng#b-measure",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Judge the model with recall, precision and AUC.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/stripe-machine-learning-engineer-interview-experience-two-phone-screens-account-matching-and-a-kaggle-style-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-283",
+   "ref": "aieng#c-model",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you calibrate a model in practice?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/stripe-machine-learning-engineer-interview-experience-two-phone-screens-account-matching-and-a-kaggle-style-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-284",
+   "ref": "hire#intro",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "What did you work on in the past year?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/toyota-machine-learning-engineer-intern-interview-6bea91"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-285",
+   "ref": "hire#manager",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Why us, and why this internship?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/toyota-machine-learning-engineer-intern-interview-6bea91"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-286",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "What is hard about seeing for a self-driving car?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/toyota-machine-learning-engineer-intern-interview-6bea91"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-287",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you split a data set for training, evaluation and testing?",
+   "src": [
+    "aced.io, Machine Learning Engineer, 2026",
+    "https://www.aced.io/experiences/toyota-machine-learning-engineer-intern-interview-6bea91"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-288",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Predict the arrival of each driver, and update it all the time. Some GPS points are wrong.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-mlsd-on-driver-etas-then-a-coding-problem-id-never-seen-before"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-289",
+   "ref": "gdb-trees",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How deep may a tree in XGBoost be?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-mlsd-on-driver-etas-then-a-coding-problem-id-never-seen-before"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-290",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Regularization in a neural network. What is different between training and use?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-mlsd-on-driver-etas-then-a-coding-problem-id-never-seen-before"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-291",
+   "ref": "coding#heap",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Players move from room to room. Return the top k.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-mlsd-on-driver-etas-then-a-coding-problem-id-never-seen-before"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-292",
+   "ref": "coding#bfs",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How many zones on this map are connected?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-mlsd-on-driver-etas-then-a-coding-problem-id-never-seen-before"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-293",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Deep questions on a project with function calling.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-mlsd-on-driver-etas-then-a-coding-problem-id-never-seen-before"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-294",
+   "ref": "hire#conflict",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How did you get through a conflict at work?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2025",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-mlsd-on-driver-etas-then-a-coding-problem-id-never-seen-before"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-295",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the robots in a grid whose distances to the obstacles match a question.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-45-min-coding-plus-15-min-free-form-ml-design-onsite-invite-next-day"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-296",
+   "ref": "design#mlsystem",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Where can ML help, from the customer's request to the driver's proof?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/uber-machine-learning-engineer-interview-experience-45-min-coding-plus-15-min-free-form-ml-design-onsite-invite-next-day"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-297",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One project: the size of the network and of the data.",
+   "src": [
+    "PracHub, Machine Learning Engineer Intern, 2025",
+    "https://prachub.com/interview-experiences/waymo-machine-learning-engineer-intern-interview-experience-k-meansplusplus-miss-and-a-trajectory-prediction-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-298",
+   "ref": "aieng#b-scratch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write k-means. How do you choose better starting points?",
+   "src": [
+    "PracHub, Machine Learning Engineer Intern, 2025",
+    "https://prachub.com/interview-experiences/waymo-machine-learning-engineer-intern-interview-experience-k-meansplusplus-miss-and-a-trajectory-prediction-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-299",
+   "ref": "",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Predict where the other cars will be in two steps.",
+   "src": [
+    "PracHub, Machine Learning Engineer Intern, 2025",
+    "https://prachub.com/interview-experiences/waymo-machine-learning-engineer-intern-interview-experience-k-meansplusplus-miss-and-a-trajectory-prediction-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-300",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How does multi-head attention work?",
+   "src": [
+    "PracHub, Machine Learning Engineer Intern, 2025",
+    "https://prachub.com/interview-experiences/waymo-machine-learning-engineer-intern-interview-experience-k-meansplusplus-miss-and-a-trajectory-prediction-question"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "MLE-301",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Your background and your past projects, in detail.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/xometry-seniorplus-machine-learning-engineer-interview-experience-a-deploy-under-200ms-deep-dive"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-302",
+   "ref": "aieng#d-serve",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "A data science team gives you a model. Put it live, so that one call takes less than 200 ms.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/xometry-seniorplus-machine-learning-engineer-interview-experience-a-deploy-under-200ms-deep-dive"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-303",
+   "ref": "aieng#b-scratch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Write logistic regression in NumPy.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-304",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Draw the transformer and explain it.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-305",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "One project in depth, with its numbers.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-306",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How did you distill a large model into a small classifier, in two steps?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-307",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the recommendations of a video platform.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-308",
+   "ref": "coding#airound",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Repair a project with several files, with an AI assistant.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-309",
+   "ref": "hire#manager",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "What do you do now, and why us?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-310",
+   "ref": "se#p-story",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a project with a vague request. How did you set its limits?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-311",
+   "ref": "analytics#pr-success",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How did you decide what counts as a success, and with whom?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-312",
+   "ref": "incident#adv-trade",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you gave up quality for speed or cost. Who decided?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-313",
+   "ref": "aieng#e-nolift",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Your model wins offline, but gets worse online, shortly before the launch. What now?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-314",
+   "ref": "psk-aicode",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "How do you use AI tools every day?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-315",
+   "ref": "hire#intro",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Walk me through your resume. Research or engineering?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/yahoo-senior-machine-learning-engineer-interview-experience-phone-screen-five-round-panel-and-a-20-minute-hiring-manager-round"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-316",
+   "ref": "aieng#b-debug",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The loss becomes NaN. Why, and how do you find the cause?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/zoox-machine-learning-engineer-interview-experience-phone-screen-with-ml-fundamentals-and-vectorized-pytorch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-317",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Can you use accuracy as the loss?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/zoox-machine-learning-engineer-interview-experience-phone-screen-with-ml-fundamentals-and-vectorized-pytorch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-318",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you see overfitting, and what do you do?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/zoox-machine-learning-engineer-interview-experience-phone-screen-with-ml-fundamentals-and-vectorized-pytorch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-319",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Go through one transformer block. Why do you divide the scores before the softmax?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/zoox-machine-learning-engineer-interview-experience-phone-screen-with-ml-fundamentals-and-vectorized-pytorch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-320",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Batch or layer normalization, and which one do transformers use?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/zoox-machine-learning-engineer-interview-experience-phone-screen-with-ml-fundamentals-and-vectorized-pytorch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-321",
+   "ref": "aieng#b-loss",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you choose the batch size?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/zoox-machine-learning-engineer-interview-experience-phone-screen-with-ml-fundamentals-and-vectorized-pytorch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-322",
+   "ref": "psk-torch",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Work with tensors without a loop: move paths to a common start, and find the nearest points.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/zoox-machine-learning-engineer-interview-experience-phone-screen-with-ml-fundamentals-and-vectorized-pytorch"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-323",
+   "ref": "sup-ml",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Supervised and unsupervised learning.",
+   "src": [
+    "aced.io, Machine Learning Engineer Intern, 2026",
+    "https://www.aced.io/experiences/dubizzle-machine-learning-engineer-intern-interview-140dc7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-324",
+   "ref": "aieng#b-measure",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "Which metrics does a model have?",
+   "src": [
+    "aced.io, Machine Learning Engineer Intern, 2026",
+    "https://www.aced.io/experiences/dubizzle-machine-learning-engineer-intern-interview-140dc7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-325",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "recruiter",
+   "words": "The trade-off between bias and variance.",
+   "src": [
+    "aced.io, Machine Learning Engineer Intern, 2026",
+    "https://www.aced.io/experiences/dubizzle-machine-learning-engineer-intern-interview-140dc7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-326",
+   "ref": "oa#pace",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "test",
+   "words": "A test with numbers and shapes.",
+   "src": [
+    "aced.io, Machine Learning Engineer Intern, 2026",
+    "https://www.aced.io/experiences/dubizzle-machine-learning-engineer-intern-interview-140dc7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-327",
+   "ref": "design#rag",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: design a chatbot that answers from the company's data.",
+   "src": [
+    "aced.io, Machine Learning Engineer Intern, 2026",
+    "https://www.aced.io/experiences/dubizzle-machine-learning-engineer-intern-interview-140dc7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-328",
+   "ref": "aieng#b-fit",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The trade-off between bias and variance.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-329",
+   "ref": "aieng#b-nn",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Normalization.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-330",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The architecture of a transformer, and attention.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-331",
+   "ref": "aieng#b-kv",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "The KV cache.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-332",
+   "ref": "coding#cue",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "Multiply two matrices.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-333",
+   "ref": "coding#dp",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "tech",
+   "words": "How many staircases can you build from n blocks?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-334",
+   "ref": "aieng#ps-project",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "What is the most difficult project that you worked on?",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-335",
+   "ref": "se#stories",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Behavioral questions with a director.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "MLE-336",
+   "ref": "support#y-resume",
+   "jobs": [
+    "ml-eng"
+   ],
+   "kind": "final",
+   "words": "Your resume in detail.",
+   "src": [
+    "PracHub, Machine Learning Engineer, 2026",
+    "https://prachub.com/interview-experiences/ebay-machine-learning-engineer-interview-experience-ml-breadth-two-coding-problems-hiring-manager-and-director-rounds"
+   ],
+   "year": 2026
+  }
+ ],
+ "refs": {
+  "aieng#d-recsys": {
+   "ask": "Design a recommendation system: how do you find items, rank them, and test it?",
+   "also": [
+    "Design a personal feed of products.",
+    "Design a system that recommends ads: data, features, sampling, model and metrics.",
+    "Design the recommendations of an app for short videos. How do you test it offline and online?"
+   ]
+  },
+  "aieng#d-rank": {
+   "ask": "How do you build a ranking model from a log of clicks?",
+   "also": [
+    "How do you deal with position bias in the clicks?",
+    "Rank restaurants in a search: features, labels and the A/B test.",
+    "Popular items win again and again. What do you do?"
+   ]
+  },
+  "aieng#d-towers": {
+   "ask": "How do you find a few hundred candidates among millions of items?",
+   "also": [
+    "Design a search by meaning in two stages: embeddings first, then a ranking model.",
+    "How does CLIP work, and which loss does it use?",
+    "What are the weak points of a search with embeddings, and what else is there?"
+   ]
+  },
+  "aieng#b-loss": {
+   "ask": "Explain the loss of logistic regression and its gradient.",
+   "also": [
+    "How does the Adam optimizer work, and what changes with RMSProp or AdamW?",
+    "What is the difference between stochastic gradient descent and full batches?",
+    "Can you use accuracy as the loss?"
+   ]
+  },
+  "aieng#d-serve": {
+   "ask": "How do you put a model live, so that one call takes less than 200 ms?",
+   "also": [
+    "Design a platform that serves predictions in real time: deployment, scaling and monitoring.",
+    "Some features must be fresh, others can be a day old. How do you serve them?",
+    "Build a service that predicts late deliveries in real time."
+   ]
+  },
+  "aieng#b-gpus": {
+   "ask": "How do you train one model on several GPUs?",
+   "also": [
+    "How do many GPUs train one model together, and how do they exchange their results?",
+    "What does FSDP do?",
+    "Which kinds of distributed training are there?"
+   ]
+  },
+  "aieng#e-nolift": {
+   "ask": "Your model wins offline, but gets worse online. What do you do?",
+   "also": [
+    "The offline metric and the online metric disagree. What do you do?",
+    "The offline metrics got better, but the A/B test is flat. What do you check first?"
+   ]
+  },
+  "aieng#b-debug": {
+   "ask": "The loss becomes NaN. Why, and how do you find the cause?",
+   "also": [
+    "This logistic regression has bugs. Repair the gradients.",
+    "Find the bug in each of four marked parts of a transformer."
+   ]
+  },
+  "aieng#c-model": {
+   "ask": "Build a first model from a raw table with gaps, double rows and text columns.",
+   "also": [
+    "Prepare a table with gaps, where 20% of the rows are positive. Then train a logistic regression and a random forest.",
+    "Write a full pipeline that predicts the price of a house.",
+    "How do you turn text columns into numbers?"
+   ]
+  },
+  "design#mlsystem": {
+   "ask": "Design a machine learning system: data, training, serving and monitoring.",
+   "also": [
+    "Find harmful posts, from pictures, text and what users report.",
+    "Predict which users will stop coming: features, metrics, and scoring at scale.",
+    "Design a feature store. How do you see that something is wrong with it?"
+   ]
+  },
+  "aieng#b-lab": {
+   "ask": "How do you train a small model from a large one, and which loss do you use?",
+   "also": [
+    "Which loss do you use for distillation?",
+    "Have you worked with GRPO, and did the model find ways to cheat its reward?"
+   ]
+  }
+ },
+ "missing": [
+  {
+   "ask": "Pictures and video: the overlap of two boxes, mean average precision, depth from one picture, sharper video, what is hard about seeing for a car",
+   "rows": [
+    "MLE-044",
+    "MLE-045",
+    "MLE-046",
+    "MLE-192",
+    "MLE-193",
+    "MLE-286"
+   ],
+   "jobs": [
+    "ml-eng"
+   ],
+   "why": "Only teams for computer vision ask it: Apple twice, Meta and Toyota once each. Learn it for such a job only."
+  },
+  {
+   "ask": "Predict where the other cars will be in two steps",
+   "rows": [
+    "MLE-299"
+   ],
+   "jobs": [
+    "ml-eng"
+   ],
+   "why": "One report, from a company that builds self-driving cars."
+  },
+  {
+   "ask": "Design a real-time system with sensors",
+   "rows": [
+    "MLE-211"
+   ],
+   "jobs": [
+    "ml-eng"
+   ],
+   "why": "One report, for a research team that builds a device."
+  },
+  {
+   "ask": "Which parts does reinforcement learning have?",
+   "rows": [
+    "MLE-017"
+   ],
+   "jobs": [
+    "ml-eng"
+   ],
+   "why": "One report. The site explains reinforcement learning only for the training of LLMs (aieng#b-lab)."
+  }
+ ],
+ "dupes": []
+}

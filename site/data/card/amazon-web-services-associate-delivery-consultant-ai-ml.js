@@ -119,7 +119,8 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "tier": "more",
    "ids": [
     "ml",
-    "ml-basics"
+    "ml-basics",
+    "ml-live"
    ]
   },
   {

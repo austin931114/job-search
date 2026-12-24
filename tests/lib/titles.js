@@ -11,5 +11,8 @@ module.exports = {
   ie: ['Supplier Quality Engineer', 'Supplier Quality Manager'],
   pm: ['Service Delivery Manager', 'NW Deployment Planner, Network Implementation'],
   devops: ['Site Reliability Engineer'],
+  'ml-eng': ['Machine Learning Engineer', 'Senior ML Engineer, Ads', 'MLOps Engineer', 'Machine Learning Operations Engineer', 'Software Engineer, Machine Learning', 'Research Engineer, Machine Learning'],
+  'ai-eng': ['AI Engineer', 'AI/ML Engineer', 'Generative AI Engineer'],
+  'data-sci': ['Data Scientist, Machine Learning'],
   support: ['Production Support Engineer']
 };

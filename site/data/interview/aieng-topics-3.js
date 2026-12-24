@@ -270,9 +270,9 @@
       s: "a_evals sierra_ml epam"
     },
     {
-      id: "d-recsys", group: "design", imp: "less",
+      id: "d-recsys", group: "design", imp: "more",
       title: "A recommendation system that uses AI: candidates, ranking, and how to test it",
-      why: "One question in our count, a design round at Point72. The candidate wrote afterwards that they should have covered how to evaluate it and the trade-offs at scale [[point72]]. So cover those two parts.",
+      why: "The most common design task for machine learning engineers: 19 of 110 interview reports [[bank3]], for example a feed of posts, short videos, products, places or ads. Point72 asked an AI engineer for it. That candidate wrote afterwards that they should have covered how to evaluate it and the trade-offs at scale [[point72]]. So cover those two parts.",
       what: "Large recommenders work in stages. Candidate generation cuts a huge catalog to a few hundred items, a scoring model ranks those, and re-ranking applies rules such as variety and freshness [[g_recs]]. AI comes in through embeddings of users and items, the ranking model, and sometimes an LLM that cleans up item text or explains a pick.",
       terms: ["embedding", "hnsw", "recall-at-k", "ab-test", "data-leakage"],
       see: "design#t-mlsystem",
@@ -483,13 +483,14 @@
     {
       id: "b-kv", group: "basics", imp: "less",
       title: "The KV cache, and why generation is slow",
-      why: "It comes from model teams and inference roles, not from product AI engineer reports: debug a small transformer and add a KV cache [[ph_llm]], or inference questions at Capital One's LLM core team [[capone]].",
+      why: "7 of 110 interview reports for machine learning engineers [[bank3]]. Netflix asked what it is and why it makes decoding faster [[m_netflix]]. Other tasks were to debug a small transformer and add a KV cache [[ph_llm]], and inference questions at Capital One's LLM core team [[capone]].",
       what: "A model writes one token at a time, and each new token needs attention over all earlier tokens. The KV cache keeps the keys and values of the earlier tokens, so each step computes them only for the new token instead of for the whole sequence again.",
       terms: ["latency-and-throughput", "prompt-caching"],
       table: { head: ["Idea", "What it does"], rows: [
         ["KV cache", "Stores the keys and values of past tokens. Each step gets cheaper, but the cache uses a lot of memory per request [[vllm]]."],
         ["Paged attention (vLLM)", "Stores the cache in blocks, like an operating system's memory pages, so less memory is wasted and more requests fit in a batch: 2 to 4 times the throughput in its paper [[vllm]]."],
         ["Grouped-query attention", "Several query heads share one set of keys and values, which shrinks the cache [[gqa]]."],
+        ["FlashAttention", "Gives the same result as normal attention, but works in blocks that fit into the small, fast memory of the GPU. The large table of all pairs is never written out, so it saves time and memory. The work still grows with the square of the length [[p_flash]]."],
         ["Speculative decoding", "A small model drafts several tokens and the big model checks them in parallel, without changing the output distribution [[specdec]]."],
         ["Prompt caching in an API", "The provider reuses the work on a repeated prompt prefix across requests [[c_cache]]."]
       ] },
@@ -558,14 +559,15 @@
     },
     {
       id: "b-lab", group: "basics", imp: "less",
-      title: "Model-lab topics: RLHF, DPO, GRPO, LoRA math, RoPE, quantization and speculative decoding",
-      why: "3 of the 26 reports in our count, all for model teams or broad ML rounds, at Capital One, Amazon and Microsoft [[capone amazon msft]]. A chosen ML profile can go deep: know one plain sentence for each, and the math only for a model team.",
+      title: "Model-lab topics: RLHF, DPO, GRPO, distillation, LoRA math, RoPE, quantization and speculative decoding",
+      why: "3 of the 26 reports in our count for AI engineers, all for model teams or broad ML rounds, at Capital One, Amazon and Microsoft [[capone amazon msft]]. For machine learning engineers, it's 5 of 110 [[bank3]], and three of these ask about distillation, for example ByteDance and Yahoo [[m_byte m_yahoo]]. A chosen ML profile can go deep: know one plain sentence for each, and the math only for a model team.",
       what: "These are ways models are trained, adapted and served. Product AI engineer interviews rarely ask the math, but one sentence on each shows that you know where it fits.",
       terms: ["fine-tuning"],
       table: { head: ["Term", "One sentence", "Where it fits"], rows: [
         ["RLHF", "Train a reward model on people's rankings of answers, then tune the model with reinforcement learning to score well on it, as InstructGPT did [[instructgpt]]", "Training"],
         ["DPO", "Skip the separate reward model and the reinforcement learning, and tune directly on pairs of a preferred and a rejected answer [[dpo]]", "Training"],
         ["GRPO", "A reinforcement learning method from DeepSeekMath that drops the separate value model and uses a group of answers to the same question as the baseline [[grpo]]", "Training"],
+        ["Distillation", "A small model learns to give the same chances as a large one, not only the same winner [[p_distill]]", "Training a small model"],
         ["LoRA", "Freeze the weights and train a small low-rank change for each layer [[lora]]", "Adapting"],
         ["RoPE", "Encode each token's position by rotating its query and key vectors, so attention sees the relative distance [[rope]]", "The architecture"],
         ["Quantization", "Store weights in fewer bits, such as 8 or 4 instead of 16, so the model needs less memory, at some cost in accuracy [[hf_quant]]", "Serving"],
@@ -573,7 +575,8 @@
       ] },
       more: [
         "Quantization in numbers, from the Hugging Face docs: an 8-billion-parameter model needs about 16 GB for its weights at 16 bits, about 8 GB at 8 bits, and about 4 to 5 GB at 4 bits, and fewer bits cost some accuracy [[hf_quant]].",
-        "LoRA's formula: a frozen weight matrix W0 of size d by k gets a change B times A, with B of size d by r and A of size r by k, and r much smaller than d and k. Only A and B are trained [[lora]]."
+        "LoRA's formula: a frozen weight matrix W0 of size d by k gets a change B times A, with B of size d by r and A of size r by k, and r much smaller than d and k. Only A and B are trained [[lora]].",
+        "**The loss for distillation.** The large model gives a chance for every class. An animal may be 90% dog, 9% wolf and almost 0% car, and that says more than the label dog. A temperature T makes the chances softer, so that the small ones count too. The small model learns from two parts. The first is the cross-entropy with these soft chances, at the same T and times T squared, because the gradients get smaller by that factor. The second is the normal cross-entropy with the true labels, at temperature 1 and with a much lower weight [[p_distill]]."
       ],
       breaks: [
         "Spending study time on this math before the agent, RAG and eval topics.",

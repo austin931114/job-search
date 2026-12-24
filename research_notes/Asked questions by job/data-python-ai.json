@@ -2401,7 +2401,7 @@
    "id": "AI-072",
    "ref": "aieng#r-defend",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Why does chunking matter in RAG, and why use a vector database?",
@@ -2429,7 +2429,7 @@
    "id": "AI-075",
    "ref": "aieng#b-transformer",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "What makes a transformer different from an RNN or an LSTM?",
@@ -2556,7 +2556,7 @@
    "id": "AI-086",
    "ref": "aieng#b-transformer",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Write self-attention in code, say what it costs, and name cheaper variants.",
@@ -2584,7 +2584,7 @@
    "id": "AI-088",
    "ref": "aieng#b-kv",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "Fix four bugs in a small transformer, then add a KV cache.",
@@ -2655,7 +2655,7 @@
    "id": "AI-093",
    "ref": "aieng#r-debug",
    "jobs": [
-    "ai-eng"
+    "ml-eng"
    ],
    "kind": "tech",
    "words": "A model sounds sure but is wrong, and mistakes are dangerous. Find the cause and fix it.",

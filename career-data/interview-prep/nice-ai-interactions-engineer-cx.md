@@ -107,7 +107,7 @@ In order of importance:
 - Less important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: dialog scripts and prompts are written work.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a workshop run with the panel as the customer.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: delivery projects often start small.
-- Less important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: precision and recall help when you tune intents.
+- Less important: [Machine learning basics: trees, overfitting and metrics](../../site/subject.html?id=ml-basics) `ml-basics`: precision and recall help when you tune intents.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: back-end calls and model choice.
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: when an LLM is the wrong tool, for the "when would you use an LLM instead" follow-up, and how to rank a customer's use cases.
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: older NiCE engineering reports had an aptitude or numeracy test.

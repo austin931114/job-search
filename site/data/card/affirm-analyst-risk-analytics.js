@@ -149,7 +149,8 @@ window.CARD["affirm-analyst-risk-analytics"] = {
   {
    "tier": "more",
    "ids": [
-    "ml-basics"
+    "ml-basics",
+    "ml-live"
    ]
   },
   {

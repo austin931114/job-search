@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: search summaries of Socure data scientist loops from 2024 to 2026 agree on one pattern, but none names Client Analysis.
 **Process in one line:** recruiter call, a live SQL and Python screen with a medium Python problem (PySpark in two 2025 reports), hiring manager, a take-home that compares classification models (length not reported for data scientists), a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks.
-**Study first:** [SQL](../../site/subject.html?id=sql), [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics), [Fraud score evaluation and retro studies](../../site/subject.html?id=fraud-score)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Machine learning basics: trees, overfitting and metrics](../../site/subject.html?id=ml-basics), [Fraud score evaluation and retro studies](../../site/subject.html?id=fraud-score)
 **Biggest risk:** the live screen had an easy-to-medium or medium Python problem in 3 reports from 2024 to 2025, and once tested PySpark without warning (January 2025), which makes it a timed algorithm test in practice.
 
 ## The 15-minute version (More important)
@@ -113,7 +113,7 @@ Study sheet for the job family: [Data scientist](../../site/prepare.html?job=dat
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a LeetCode-medium problem in February 2025 and medium Python in 2024 ([7]); your weak spot.
 - More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: PySpark in January and February 2025 ([7]); Spark and Databricks in the posting ([1]).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: pandas-style tasks the PracHub guide suggests ([11]).
-- More important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: AUC and regression questions, precision, recall and splits, and reading SHAP output, which the posting names, to explain one applicant's score.
+- More important: [Machine learning basics: trees, overfitting and metrics](../../site/subject.html?id=ml-basics) `ml-basics`: AUC and regression questions, precision, recall and splits, and reading SHAP output, which the posting names, to explain one applicant's score.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: cutoffs and review bands, the posting's threshold tuning.
 - More important: [Statistics questions: p-values, spread, regression and time to event](../../site/subject.html?id=stats-basics) `stats-basics`: p-value questions.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [A data take-home: layout, loading and the review call](../../site/subject.html?id=takehome-data) `takehome-data` and [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: the take-home and panel; "explain AUC to a non-technical person" was asked ([7]).

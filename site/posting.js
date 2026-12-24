@@ -36,13 +36,14 @@
   // or the employer.
   function head(title) { var l = title.split(/,|\s[-\u2013\u2014|\/@]\s|\s?\(| at (?=[A-Z])/); return l.filter(function (x) { return ROLE.test(x); })[0] || l[0]; }
   function capitals(l) { var w = l.match(/\b[A-Za-z][a-z]{3,}/g) || []; return w.length < 6 || w.filter(function (x) { return /^[A-Z]/.test(x); }).length * 2 >= w.length; }
-  // fits(title): the jobs that a title fits, best first, in three groups: those with this very name, those that fit its main part, and those
-  // that fit it as a whole. In a group they keep the order of data/paths.js, where each job is tried from the top down.
+  // fits(title): the jobs that a title fits, best first, in three groups: those with this very name (the whole title or its main part), those
+  // that fit its main part, and those that fit it as a whole. In a group they keep the order of data/paths.js, where each job is tried from the
+  // top down.
   function fits(title) {
-    var seen = {}, main = head(title), name = plain(main);
+    var seen = {}, main = head(title), names = [plain(main), plain(title)];
     function group(is) { return M().jobs().filter(function (j) { return !seen[j.id] && is(j) && (seen[j.id] = true); }).map(function (j) { return j.id; }); }
     function like(text) { return function (j) { return new RegExp(j.match, 'i').test(text); }; }
-    return [group(function (j) { return [j.name].concat(j.also).map(plain).indexOf(name) >= 0; }), group(like(main)), group(like(title))];
+    return [group(function (j) { return [j.name].concat(j.also).map(plain).some(function (x) { return names.indexOf(x) >= 0; }); }), group(like(main)), group(like(title))];
   }
   function jobsOf(title) { return [].concat.apply([], fits(title)); }
   function titleOf(rows) {

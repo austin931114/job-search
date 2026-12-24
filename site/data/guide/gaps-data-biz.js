@@ -9790,7 +9790,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: how it works: rare fraud or default: weights, scale_pos_weight and the threshold",
      "ol": [
-      "Judge the model on the rare class: precision, recall and PR AUC, not accuracy. \"Machine learning basics: trees, metrics and an ML system\" explains the measures, and Practical code on messy data has the code, with class_weight='balanced' for logistic regression and a tuned threshold.",
+      "Judge the model on the rare class: precision, recall and PR AUC, not accuracy. \"Machine learning basics: trees, overfitting and metrics\" explains the measures, and Practical code on messy data has the code, with class_weight='balanced' for logistic regression and a tuned threshold.",
       "Weights: scikit-learn's forests take class_weight='balanced', or 'balanced_subsample', which computes the weights again in each tree's bootstrap sample. XGBoost takes scale_pos_weight, and its docs suggest negatives divided by positives: 990,000 good payments and 10,000 fraud give 99.",
       "The catch: weights help the ranking (AUC) but distort the probabilities. XGBoost's tuning notes say that if you need the right probability, do not rebalance, and set max_delta_step (to 1, say) instead. Elkan's paper on cost-sensitive learning gives the same advice for decision trees: train on the data as it is, then decide from the probabilities.",
       "The threshold: scikit-learn says the default of 0.5 is most likely not optimal. With calibrated probabilities, flag a row when p x (cost of a miss) is more than (1 - p) x (cost of a false alarm). Without them, choose the threshold on validation rows by total cost. scikit-learn's TunedThresholdClassifierCV does this with a cost scorer. In its German credit example, approving a bad loan costs 5 times as much as refusing a good one.",
@@ -9943,7 +9943,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Machine learning basics: trees, metrics and an ML system:** data splits, leakage, and the table of feature steps in \"Data science platform (Dataiku)\"",
+      "**Machine learning basics: trees, overfitting and metrics:** data splits, leakage, and the table of feature steps in \"Data science platform (Dataiku)\"",
       "**Statistics questions: p-values, spread, regression and time to event:** logistic regression, odds and multicollinearity",
       "**Credit and fraud risk:** score cutoffs, and the profit at each cutoff",
       "**Fintech: payments, lending, identity and insurance:** Regulation B decline reasons and the SR 26-2 model risk guidance",

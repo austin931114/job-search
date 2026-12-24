@@ -116,7 +116,7 @@ In order of importance:
 - More important: [VPC: subnets, route tables and gateways](../../site/subject.html?id=vpc) `vpc`: named in the posting, not in your CV.
 - More important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: named in the posting; your Terraform work is the bridge.
 - More important: [Lambda](../../site/subject.html?id=lambda) `lambda` and [Ship a Lambda function: packages, versions and limits](../../site/subject.html?id=lambda-ship) `lambda-ship`: named in the posting.
-- More important: [How language models work](../../site/subject.html?id=ml) `ml` and [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: the AI/ML title and the posting's ML pipelines.
+- More important: [How language models work](../../site/subject.html?id=ml) `ml` and [Machine learning basics: trees, overfitting and metrics](../../site/subject.html?id=ml-basics) `ml-basics` for the AI/ML title, and [A model in production: the whole system, speed and live tests](../../site/subject.html?id=ml-live) `ml-live` for the posting's ML pipelines.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: A2C Delivery says its consultants use generative AI on customer work.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI in the A2C pages, and the Delivery Agent.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names data or ML pipelines and data platforms.

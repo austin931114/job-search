@@ -123,7 +123,7 @@ In order of importance:
 - More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the guide's top tip is to know what sets Navy Federal apart from other financial firms; this gives the one-minute shape, and "Fintech: payments, lending, identity and insurance" the facts.
 - Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Defend a design: why this, what if it breaks, what if it changes](../../site/subject.html?id=design-defend) `design-defend` and [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`.
-- Less important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: one 2025 data scientist report asked about classic models.
+- Less important: [Machine learning basics: trees, overfitting and metrics](../../site/subject.html?id=ml-basics) `ml-basics`: one 2025 data scientist report asked about classic models.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came; the FAQ says it must be done before the application counts.

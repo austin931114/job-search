@@ -150,6 +150,7 @@ window.CARD["twilio-software-engineer-l2"] = {
    "tier": "more",
    "ids": [
     "ml-basics",
+    "ml-live",
     "docker",
     "k8s",
     "pipeline",

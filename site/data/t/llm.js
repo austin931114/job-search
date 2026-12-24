@@ -838,8 +838,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "llm",
     "match": [
       "Retrieval evaluator",
-      "Document Retrieval",
-      "NDCG"
+      "Document Retrieval"
     ],
     "short": "Foundry evaluators for the search step of RAG.",
     "more": "Retrieval uses an LLM judge on `query` and `context` with no ground truth. Document Retrieval compares retrieved documents with labeled relevance (qrels) and returns Fidelity, NDCG, XDCG, Max Relevance, and Holes. Use it in a parameter sweep over chunk size, top_k, and search type.",

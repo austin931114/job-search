@@ -22,6 +22,7 @@ const SEARCHES = [
   ['disconnected during the test', 'oa#station'], ['which submission counts', 'oa#pace'], ['hidden text', 'oa#airules'], ['project presentation', 'se#present'], ['data center tour', 'dct-hire'],
   ['breaker settings', 'dco-breaker'], ['gfci', 'dco-breaker'], ['selective coordination', 'dco-breaker'], ['alarm flood', 'dco-alarm'], ['an alarm comes in', 'dco-alarm'],
   ['onsite interview', 'hire#inperson'], ['what to wear', 'hire#inperson'], ['id check', 'hire#idcheck'], ['session log', 'coding#aisession'],
+  ['recommender', 'aieng#d-recsys'], ['two tower', 'aieng#d-towers'], ['distributed training', 'aieng#b-gpus'], ['nan loss', 'aieng#b-debug'], ['ml system design', 'design#mlsystem'], ['offline online', 'aieng#e-nolift'], ['machine learning engineer', 'job:ml-eng'],
   ['dns', 'dns'], ['what happens when you type a url', 'open'], ['kuberntes', 'k8s'], ['slow query', 'db-slow'], ['angry customer', 'angry'],
   ['tell me about yourself', 'recruiter'], ['stakeholder', 'pm-people'], ['window functions', 'db#window dai-sql'], ['why do you want to work here', 'why'],
   ['aws-support', 'job:aws-support'], ['databento', 'card:databento'], ['rag', 'rag'], ['p95', 'word:p99'], ['salary', 'hire-pay'],

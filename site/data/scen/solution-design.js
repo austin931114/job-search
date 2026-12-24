@@ -164,8 +164,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sol-des-06",
     "type": "design",
+    "asks": "design#mlsystem",
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "topics": [
       "design"
@@ -191,7 +193,8 @@ window.SCEN = (window.SCEN || []).concat([
       "solutions-design:des-06"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {

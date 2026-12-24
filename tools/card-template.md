@@ -108,4 +108,4 @@ Missing from the site: each topic this job needs that no subject covers, with a 
 ## Reference lists
 
 - Subject ids: `site/data/subjects.js`. Use only ids listed there. Group headings are not valid ids. Read a subject's `can` line before you choose it.
-- Job family sheets for `prepare.html?job=`: aws-support, it-gov, support, devops, dc-tech, dc-ops, solutions, fde, implementation, gtm, analytics-eng, data-analyst, data-eng, data-sci, ai-eng, swe, bizops, controls, pm, procure, logistics, ie, dc-capacity (from site/data/paths.js).
+- Job family sheets for `prepare.html?job=`: aws-support, it-gov, support, devops, dc-tech, dc-ops, solutions, fde, implementation, gtm, analytics-eng, data-analyst, data-eng, data-sci, ml-eng, ai-eng, swe, bizops, controls, pm, procure, logistics, ie, dc-capacity (from site/data/paths.js).

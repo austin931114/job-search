@@ -103,7 +103,8 @@ window.CARD["dataiku-sales-engineer-east"] = {
    "tier": "more",
    "ids": [
     "ml-basics",
-    "ml"
+    "ml-live",
+    "ml-train"
    ]
   },
   {

@@ -108,7 +108,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [A data take-home: layout, loading and the review call](../../site/subject.html?id=takehome-data) `takehome-data`: it took one FIT candidate 3 days ([7]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: long behavioral rounds and a values question ([6] [7]).
 - More important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: size a pattern and the loss it avoids ([1]).
-- More important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: reading a model result is the reported chain ([9]).
+- More important: [Machine learning basics: trees, overfitting and metrics](../../site/subject.html?id=ml-basics) `ml-basics`: reading a model result is the reported chain ([9]).
 - More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: narratives for partners, and advice to the client ([1] [9]).
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: fraud is new, and the values reward saying where your knowledge ends ([3]).
 - More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: why fraud, and why an early-career role.

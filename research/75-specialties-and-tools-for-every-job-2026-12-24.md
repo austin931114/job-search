@@ -1,6 +1,6 @@
 # 75. Specialties and tools for every job on the site (2026-12-24)
 
-What the start page of the practice site offers under Focus for 22 jobs, how it was counted, and what is still thin. The entries are in `site/data/focus.js`. Cloud support engineers at AWS have a note of their own, `research/63-cloud-support-specialties-2026-12-24.md`.
+What the start page of the practice site offers under Focus for 23 jobs, how it was counted, and what is still thin. The entries are in `site/data/focus.js`. Cloud support engineers at AWS have a note of their own, `research/63-cloud-support-specialties-2026-12-24.md`.
 
 ## The short answer
 
@@ -8,6 +8,7 @@ What the start page of the practice site offers under Focus for 22 jobs, how it 
 - There was no new deep research for this. The specialties come from our earlier notes and from the interview reports. The numbers of the tools come from surveys in those notes, from our saved postings, and from a sample of public postings read on December 24, 2026.
 - "First calls and final steps" (`calls`) is not a job, so it has no specialties and no tools.
 - 3 jobs have tools but no specialties: GTM engineer, Industrial engineer, DC capacity. Our notes and reports name no real ones.
+- Machine learning engineer became a job of its own later the same day (`research/78-machine-learning-engineer-2026-12-24.md`). It has tools, and no specialties yet. 40 reports that name machine learning moved there from the AI engineer.
 - Many specialties have few interview reports or none. The page then says "Few reports for this". The order of their topics is a judgment from postings and study material, not from interviews.
 
 ## Words in this note
@@ -43,7 +44,8 @@ The number behind a specialty says how many of the reports on that job name it.
 | Data analyst | 85 | Business analyst 11, Product and experiments 6 | Credit and fraud 0, Marketing and ads 0, HR data 0, Public sector 3, Healthcare 0 |
 | Data engineer | 94 | Warehouse and dbt 2, Big Data 7 | Containers and pipelines 1, Databases 0, AI apps and agents 0, Healthcare 0 |
 | Data scientist | 58 | Product and experiments 0, Credit and fraud 0, Machine learning 0, AI apps and agents 0 |  |
-| AI engineer | 544 | Machine learning 47, Agents 29, LLM apps and RAG 25 | Voice agents 0 |
+| Machine learning engineer | 110 | none yet |  |
+| AI engineer | 504 | Machine learning 8, Agents 29, LLM apps and RAG 25 | Voice agents 0 |
 | Software engineer | 774 | Backend 108, Frontend and full stack 44 | Containers and pipelines 1, AI apps and agents 2 |
 | Business operations | 39 | Business analyst 14, Sales and revenue operations 9, Public sector 0 | Marketing and ads 0 |
 | Project controls | 69 | Scheduler 24, Cost control 7, Procore administrator 0 | Data centers 4 |
@@ -80,6 +82,7 @@ The number says how many of 100 postings name the tool. "Postings" is the size o
 | Data analyst | 30 | SQL 73, Python 43, Excel 30, Power BI 17, Tableau 17, AI coding tools 17, SAP and other ERP 17, Snowflake 13, BigQuery 13, dbt 10, and 6 more |
 | Data engineer | 24 | Python 71, SQL 63, AWS 54, dbt 54, Snowflake 46, Spark 46, Kafka 46, Java 42, Databricks 42, Google Cloud 38, and 29 more |
 | Data scientist | 30 | Python 93, SQL 60, Snowflake 30, dbt 27, PyTorch 27, Spark 17, AWS 13, Databricks 13, Airflow 13, Looker 13, and 11 more |
+| Machine learning engineer | 45 | Python 80, PyTorch 56, SQL 29, AWS 22, C++ 20, Java 13, Spark 13, Go 11, Docker 11, Kubernetes 9, and 13 more |
 | AI engineer | 47 | Python 72, JavaScript 40, AWS 28, Java 26, Kubernetes 26, AI coding tools 26, MCP 21, SQL 17, OpenAI and Claude 17, Go 15, and 21 more |
 | Software engineer | 45 | Python 58, AWS 38, Go 36, JavaScript 33, Kubernetes 33, Java 24, React 24, Azure 22, Linux 22, SQL 20, and 26 more |
 | Business operations | 37 | Salesforce 54, Excel 35, SQL 30, Python 14, Snowflake 14, OpenAI and Claude 14, AI coding tools 14, HubSpot 11, Power BI 8, SAP and other ERP 8, and 7 more |

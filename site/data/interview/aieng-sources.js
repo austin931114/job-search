@@ -27,7 +27,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     id: "aieng", roles: ["data-ai", "analyst"], topic: "llm", name: "Applied AI engineering",
     title: "Applied AI engineer interviews: LLMs, RAG, agents and evals",
     checked: "2026-12-23", answerFirst: true,
-    sourceGroups: [OURS, CAND, EMP, DOC, GUIDE, PAPER, LAW],
+    sourceGroups: [OURS, CAND, EMP, DOC, "Provider and framework documentation (read 2026-12-24)", GUIDE, PAPER, LAW],
     labels: {
       more: "How it works",
       breaks: "How it fails, and common wrong answers",
@@ -167,6 +167,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       grpo: { g: PAPER, t: "Shao and others: DeepSeekMath, which introduced GRPO (2024)", u: AX + "2402.03300" },
       vllm: { g: PAPER, t: "Kwon and others: PagedAttention and vLLM, KV cache memory for serving (2023)", u: AX + "2309.06180" },
       gqa: { g: PAPER, t: "Ainslie and others: GQA, grouped-query attention (2023)", u: AX + "2305.13245" },
+      p_distill: { g: PAPER, t: "Hinton and others: distilling the knowledge in a neural network (2015)", u: AX + "1503.02531" },
+      p_flash: { g: PAPER, t: "Dao and others: FlashAttention, exact attention with less memory traffic (2022)", u: AX + "2205.14135" },
       mteb: { g: PAPER, t: "Muennighoff and others: MTEB, the massive text embedding benchmark (2022)", u: AX + "2210.07316" },
       hnsw: { g: PAPER, t: "Malkov and Yashunin: approximate nearest neighbor search with Hierarchical Navigable Small World graphs (HNSW, 2016)", u: AX + "1603.09320" },
       yt_recs: { g: PAPER, t: "Covington and others: Deep Neural Networks for YouTube Recommendations (2016)", u: "https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/" },

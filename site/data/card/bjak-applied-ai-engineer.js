@@ -63,7 +63,8 @@ window.CARD["bjak-applied-ai-engineer"] = {
    "tier": "more",
    "ids": [
     "ml",
-    "ml-basics"
+    "ml-basics",
+    "ml-train"
    ]
   },
   {

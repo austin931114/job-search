@@ -11,11 +11,12 @@ This report covers four areas of the study site: `ai`, `design`, `pm` and `biz`.
   - Point 8: a practice answer about Clay in `interview/revops-practice.js:104`.
   - Point 11: a trap in `guide/analyst.js:158` and three sentences in the words `interchange` and `reg-ii`.
   - Point 15: four sentences that rested on the wording of the list of 2025 (`interview/aieng-topics-2.js:99` and `:143`, `interview/aieng-topics-4.js:248`, `interview/aieng-review.js:19`).
-- **Still open:** the three points under Optional, and everything in Part 2.
+- **Status of Part 2, the same day:** the machine learning engineer is a job of its own, with a plan and an answer for gaps 1, 2, 3, 5, 6, 7 and 8. `research/78-machine-learning-engineer-2026-12-24.md` says what was done. From the list "Useful", numbers 12, 13, 14 and 15 are done, and 11 in short.
+- **Still open:** the three points under Optional, gap 4 for business analysts, and the rest of the list "Useful".
 - **The facts hold up well.** 1,385 checks were made, against official pages, papers, laws or by calculation. 24 points need a change: 9 medium, 15 low, none high. Ten of them were right once and are outdated now.
 - **No quiz question has a wrong answer key.** All 589 were read. One can't be answered on its own.
 - **The arithmetic in the design answers is right.** I recomputed all estimates myself. The only two calculation errors are in two writing tasks, one for project managers and one for analysts.
-- **The biggest gap is a whole job.** The machine learning engineer has no plan, only a line in the plan of the AI engineer. Seven of the eight must-have topics belong to this job.
+- **The biggest gap was a whole job.** The machine learning engineer had no plan, only a line in the plan of the AI engineer. Seven of the eight must-have topics belong to this job.
 - **The eighth is for business analysts:** what a requirement is, functional against non-functional.
 - **No must-have topic is missing** for AI engineers, solutions engineers, and project or program managers. Only an AI engineer at a company that trains models also needs gap 6.
 
@@ -242,6 +243,8 @@ Nothing suggests that these are wrong. No official page could be read.
 
 ## Part 2: missing topics
 
+This part shows the state from before. What is done since then stands under Result.
+
 Evidence comes from three places: reports by candidates from 2026, open job postings of December 2026, and the question bank in `research_notes/Asked questions by job/` ("row"). `research/48` was the start: it counts 212 of 223 skills as covered. Before a topic was called missing, `site/data/` was searched for its other names too.
 
 ### First: a plan for the machine learning engineer
@@ -376,7 +379,7 @@ Class imbalance, k-means, boosted trees, dropout, batch and layer normalization,
 
 ### Links in the question bank to repair
 
-These rows lead to an answer that doesn't treat their topic:
+These rows led to an answer that doesn't treat their topic. The first four lines of the table are repaired:
 
 | Rows | Topic | Leads to | Better |
 |---|---|---|---|

@@ -210,6 +210,14 @@ sql join, sql joins, join, joins, join types, inner join, left join, outer join 
 window function, window functions, row number, running total = db#window dai-sql
 big o, big o notation, time complexity, space complexity = web#code-cs coding#slowcode
 agent, ai agent, agentic, tool calling = agents
+recommendation system, recommendation systems, recommender, recommenders, recommender system, recommender systems, recsys, personalization, feed ranking = aieng#d-recsys ml-rank
+ranking, ranking model, learning to rank = aieng#d-rank ml-rank
+two tower, two towers, two tower model, candidate generation = aieng#d-towers ml-rank
+ml system design, machine learning system design, machine learning system, content moderation, harmful posts = design#mlsystem ml-live
+serve a model, model serving, model inference, inference latency = aieng#d-serve ml-live
+offline online, offline vs online, offline and online metrics, offline metrics, online metrics = aieng#e-nolift ml-live
+distributed training, multi gpu, multi gpu training, ddp, fsdp = aieng#b-gpus ml-train
+feature engineering, missing values, one hot encoding, impute = aieng#c-model ml-basics
 amazon, amazon interview, amazon loop, bar raiser = lp
 linux = boot disk load
 ssl, tls, https, certificate, ssl certificate = tls

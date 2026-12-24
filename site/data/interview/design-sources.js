@@ -235,6 +235,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Added 2026-12-23 from the question bank for solutions, forward deployed and similar roles (research note 45). Each page was opened that day,
       // except the Glassdoor pages marked "seen only in a search summary", which blocked the browser.
       qb3_bank: { g: CNT, t: "Research note 45: 417 interview questions for solutions, forward deployed and similar roles, scored against this site (December 2026)", u: REPO + "research/45-question-bank-solutions-gtm-2026-12-23.md" },
+      ml_bank: { g: CNT, t: "Research note 78: 110 interview reports for machine learning engineers (December 2026)", u: REPO + "research/78-machine-learning-engineer-2026-12-24.md" },
       qb3_mistral_kv: { g: PPL, t: "Candidate report: Mistral AI, applied AI engineer, intro call (February 2025)", u: "https://www.jointaro.com/interviews/companies/mistral-ai/experiences/applied-ai-engineer-france-february-14-2025-no-offer-negative-589f1b95/" },
       qb3_mistral_rps: { g: PPL, t: "Candidate report: Mistral AI, applied AI (June 2025)", u: "https://www.jointaro.com/interviews/companies/mistral-ai/experiences/applied-ai-morocco-june-17-2025-no-offer-negative-cc3ba361/" },
       qb3_mistral_arch: { g: PPL, t: "Candidate report: Mistral AI, applied AI engineer (January 2026)", u: "https://www.jointaro.com/interviews/companies/mistral-ai/experiences/applied-ai-engineer-january-22-2026-no-offer-positive-2327d686/" },

@@ -505,7 +505,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             <li>Real-time calls have limits: a 25 MB body and 60 seconds to answer. For more, use Asynchronous Inference.</li>
           </ul>
         </div>
-        <p class="small"><b>Read first:</b> the topic <a href="subject.html?id=ml-basics">Machine learning basics: trees, metrics and an ML system</a>, and in it <a href="guide.html#sup-ml">AI and machine learning</a>, which explains the one-level answer: the /ping health check and where the endpoint's logs are. This text adds the deeper levels.</p>
+        <p class="small"><b>Read first:</b> the topic <a href="subject.html?id=ml-basics">Machine learning basics: trees, overfitting and metrics</a>, and in it <a href="guide.html#sup-ml">AI and machine learning</a>, which explains the one-level answer: the /ping health check and where the endpoint's logs are. This text adds the deeper levels.</p>
       </div>
 
       <div class="card" data-imp="more">

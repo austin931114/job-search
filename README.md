@@ -51,7 +51,7 @@ Open `site/index.html` in a browser (or `index.html` at the top, which opens it)
 
 Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The search at the top of every page finds a question, a topic, an employer or a word.
 
-**The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,580 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
+**The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,774 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
 
 **The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card. A second interview, or topics that you add, can join the same plan.
 
@@ -110,8 +110,8 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | Path | Content |
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
-| `site/data/subjects.js` | The subject map: 277 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
-| `site/data/paths.js` | The study sheets: 24 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
+| `site/data/subjects.js` | The subject map: 280 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
+| `site/data/paths.js` | The study sheets: 25 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
 | `site/ask.js`, `site/data/asked.js`, `site/data/asked-src.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
 | `site/concepts.js`, `site/data/concepts.js`, `site/data/concepts/` | The cheat sheet. The files in `data/concepts/`, one for each area, say which concepts a topic has, their short lines, and which checked sentences of the words and texts each one shows. `concepts.js` makes the sheet of a plan from them. `node tests/concepts-test.js --show tcp` prints an entry with the place of every sentence |
@@ -321,6 +321,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/73-plan-review-study-method.md` | The best way to study for 1 hour, 4 hours, 1 day and 2 days: what studies say about reading, recalling, repeating, breaks and sleep, how far the site did that, four time tables, rules for code, and ten changes with what was built |
 | `research/74-data-center-operations-plan.md` | The plan for data center operations and the new order of the technician plan: what 69 interview reports ask, where the new answers come from, and what is open |
 | `research/75-specialties-and-tools-for-every-job-2026-12-24.md` | The specialties and tools that the start page offers for each job: how they were counted, what is thin, and how well "Paste the job posting" reads saved postings |
+| `research/78-machine-learning-engineer-2026-12-24.md` | The plan for machine learning engineers: what 110 interview reports ask, the eight new answers and their sources, and what is open |
 
 ## How reliable the content is
 
