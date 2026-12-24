@@ -177,7 +177,7 @@ details.fold > .fold { margin-bottom: 0; }
   }
   // The inside of an open set: its questions, and the way to practice them.
   function inside(p, s) {
-    return '<p class="parts">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps"><a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Practice this set</a>' +
+    return '<p class="parts">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps"><a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">Practice this set</a>' +
       '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>';
   }
   // How many questions of a set are rated Not yet. A set that was gone through has the green tick when there are none.

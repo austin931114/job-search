@@ -154,10 +154,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
   // ------------------------------------------------------------ the address
-  // end: the last screen. more: one of its closed parts, open. find, src: "Read again" of a quiz answer (with more: one item).
+  // go: a set or a list opens at its first open question, without the first screen. end: the last screen. more: one of its closed parts, open. find, src: "Read again" of a quiz answer (with more: one item).
   function read(search) {
     var p = new URLSearchParams(search), x = {};
-    ['topic', 'list', 'flow', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
+    ['topic', 'list', 'flow', 'go', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
     if (x.depth !== 'deep' && x.depth !== 'quick') x.depth = '';
     return x;
   }
@@ -191,6 +191,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     }
     r.how = r.kind === 'topic' && x.more === 'how';
     r.at = r.how ? -1 : x.end || x.more ? r.refs.length : ref ? r.refs.indexOf(ref) : -1;
+    if (x.go && r.at < 0 && r.kind !== 'topic') r.at = Math.max(open(r), 0);
     r.gone = !!ref && !home;
     r.depth = depth; r.visit = x.depth; r.more = x.more; r.by = r.o || last || undefined;
     if (r.by) A.list(r.by); // Ask.q counts in this list, and needs it to be there

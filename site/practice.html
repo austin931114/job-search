@@ -168,9 +168,9 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     function target(how, kind) {
       var n = P.many(key(how), first(how)), role = plan && plan.role, both = st.hows.indexOf('read') >= 0 && how === 'mock', ctx = st.from === 'plan' ? SP.ctx(plan) : '';
       if (how === 'tasks') return kind.href;
-      if (st.from === 'set') return how === 'quiz' ? X.quizHref({ set: set.num, plan: plan, n: n }) : A.href[how === 'read' ? 'learn' : 'mock']({ set: set.num, plan: plan });
+      if (st.from === 'set') return how === 'quiz' ? X.quizHref({ set: set.num, plan: plan, n: n }) : A.href[how === 'read' ? 'learn' : 'mock']({ set: set.num, plan: plan }) + (how === 'read' ? '&go=1' : '');
       if (how === 'quiz') return X.quizHref(st.from === 'topics' ? { topics: st.topics } : st.from === 'missed' ? { mode: 'missed' } : st.from === 'plan' ? { plan: plan } : {});
-      if (how === 'read' || both) return P.href(how === 'read' ? 'learn.html' : 'mock.html', 'list=' + P.putList(X.best(pool(), n)) + ctx, ctx ? role : undefined);
+      if (how === 'read' || both) return P.href(how === 'read' ? 'learn.html' : 'mock.html', 'list=' + P.putList(X.best(pool(), n)) + ctx + (how === 'read' ? '&go=1' : ''), ctx ? role : undefined);
       if (st.from === 'topics') return A.href.mock({ topic: st.topics, n: n });
       if (st.from === 'missed') return P.href('mock.html', 'list=' + P.putList(X.best(pool(), n)));
       return st.from === 'plan' ? X.mockHref(plan, n) : plan || !X.asked().length ? P.href('mock.html', 'list=' + P.putList(X.best(pool(), n))) : X.mockHref(null, n);
