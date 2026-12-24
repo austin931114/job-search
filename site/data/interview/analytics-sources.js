@@ -41,6 +41,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       fairfax: { g: OWN, t: "Fairfax County: hiring process overview (panels of three or more, exercises, 6 to 8 weeks)", u: "https://www.fairfaxcounty.gov/hr/hiring-process-overview" },
       opm: { g: OWN, t: "US Office of Personnel Management: structured interviews", u: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/" },
       "opm-merit": { g: OWN, t: "US Office of Personnel Management: Merit Hiring Plan, May 29, 2025 (federal hiring managers should conduct structured interviews)", u: "https://www.opm.gov/chcoc/latest-memos/merit-hiring-plan.pdf" },
+      "opm-def": { g: OWN, t: "US Office of Personnel Management: what a structured interview is (the same questions in the same order, one rating scale)", u: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/" },
 
       // Statistics courses and handbooks
       "psu-corr": { g: STAT, t: "Penn State STAT 501, Lesson 1: correlation, causation and R-squared", u: PSU + "stat501/Lesson01" },

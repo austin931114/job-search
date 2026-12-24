@@ -282,7 +282,10 @@
       basis: "know" },
 
     { id: "t-proof", group: "tools", imp: "less", title: "Proof that someone else can read",
+      why: "Less important: you practice it inside \"The customer role play\" and \"The written ticket exercise\", where you have to ask for the right thing in one message. One question in the question bank comes close: what you collect for a problem that comes and goes, from a prep vendor's list for Microsoft support interviews. [[r_qtsec]]",
       what: "Support runs on evidence that travels: from the customer to you, and from you to an engineer. Three kinds cover most cases. A `curl` command shows what the server answers. A HAR file is the browser's recording of every request on a page. A request ID points to one line in a log.",
+      short: "As little as I can, and exactly what I'll use: one failed request with its address, time and zone, full error text and request ID, because the ID takes me straight to one line in the logs. If it only fails in the browser, I ask for a HAR file, a recording of every request the page made, and warn them that it can hold login tokens. I tell them why I need each thing.",
+      points: ["I ask for as little as I can, and only what I'll use.", "I ask for one failed request: address, time with its zone, full error text, request ID.", "I ask for the output of one command if I'm not sure it's on our side.", "If it fails only in the browser, I ask for a HAR file, warn about login tokens, and say how to take them out.", "I tell them the question behind each thing I ask for."],
       table: { head: ["Ask for", "When", "Careful"],
         rows: [
           ["One failed request: address, time with zone, ID", "Always", "Ask for the whole error text, not a summary"],
@@ -321,6 +324,8 @@
     { id: "g-labs", group: "ready", imp: "less", title: "Free places to practice",
       why: "Less important, because no interview asks about these sites. They are tools for practicing the More important rounds: the broken system and the customer on the line. Use one or two of them, and don't study the list.",
       what: "The live rounds test what your hands and your voice do under time pressure. Reading doesn't train that. These sites do, and all of them have a free part.",
+      short: "I looked at what the day would be made of, and practiced that. I repaired broken servers on a practice site, [number] so far, with a timer and talking out loud, and after each one I wrote the reply that a customer would get. The one that taught me most was [which fault]: I looked at [wrong place], and it was [the real cause]. What I haven't practiced yet is [honest gap].",
+      points: ["I say what the day is made of, and that I practiced exactly that.", "I repaired broken servers on a practice site, with a timer, talking out loud.", "After each one, I wrote the reply that a customer would get.", "I tell one fault that taught me something: where I looked first, and what it really was.", "I name one honest gap: what I haven't practiced yet."],
       table: { head: ["Site", "What you practice", "Good to know"],
         rows: [
           ["SadServers", "Repairing a broken Linux server", "Real machines in the browser. The free plan has a daily limit. Clues are there if you're stuck. [[p_sad]]"],
@@ -359,6 +364,8 @@
     { id: "g-how", group: "ready", imp: "more", title: "How people who were hired prepared",
       why: "More important since 2026-12-23, for its question: how you learn and keep up is asked in 2024 to 2026 candidate reports and prep vendor guides for Atlassian, Elastic and IT employers, and 9 of 32 saved postings ask for it. The table of how people prepared is background. [[r_qtsea r_qtam r_qit r_depth]]",
       what: "Seven people who got the job wrote down what they did. Four of them practiced their answers, and three of those did it with other people. A fifth tells you to practice out loud, in front of a mirror.",
+      short: "I start with what I have to be able to do at the end, and build or break the smallest real thing on the first day. Every place where I get stuck goes on a list, and that list is my plan. In the evening I explain what I learned to someone, or record it, because I hear the gaps. In [role] I had [number] days for [tool], and by [when] I could [result].",
+      points: ["I start from what I have to be able to do at the end, not from page one.", "I build or break the smallest real thing on the first day.", "I keep a list of the places where I got stuck, and use it as my plan.", "I explain it to someone, or record myself, to hear the gaps.", "I give one example: how many days I had, what I could do at the end, and what I still couldn't."],
       table: { head: ["Who", "What they did"],
         rows: [
           ["AWS technical account manager, 2025", "Wrote 22 stories and used 13. Recorded themselves more than 75 times. Practiced with family, friends and a group. [[c_tamloop]]"],
