@@ -472,6 +472,9 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       return 'Ready to tell.';
     }
 
+    // Can it be told? Not while one of the four parts is empty.
+    function ready(v, talk) { return secs(v) > 0 && !/^Next/.test(coach(v, talk)); }
+
     // ---------------------------------------------------------- practice
     function last(b, pid) {
       var k = kindOf(pid), best = null;
@@ -588,7 +591,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       would: WOULD, kinds: KINDS, groups: GROUPS, first: first, also: also, offer: offer, think: THINK, talks: TALKS.map(function (id) { return KIND[id]; }), fields: FIELDS, emp: EMP, value: VALUE, prompt: PROMPT,
       kindOf: kindOf, lead: lead, own: own, values: valuesOf, ofRole: ofRole, question: question, name: name, freq: freq, clean: clean, words: words,
       hasText: hasText, told: told, read: read, list: list, forQ: forQ, fits: fits, count: count, fresh: fresh, write: write, use: use, remove: remove,
-      secs: secs, coach: coach, last: last, drill: drill, nextTell: nextTell, nextWrite: nextWrite, brief: brief, expect: expect, convert: convert
+      secs: secs, coach: coach, ready: ready, last: last, drill: drill, nextTell: nextTell, nextWrite: nextWrite, brief: brief, expect: expect, convert: convert
     };
   }
   window.Stories = { make: make };
@@ -758,7 +761,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   function tip() {
     var v = values(), secs = S.secs(v), c = S.coach(v, form.q.talk);
     $('tip').innerHTML = !secs ? 'It saves by itself, only in this browser.' : (c ? '<b>' + esc(c) + '</b> ' : '') + (secs < 25 ? '' : 'Takes about ' + P.fmtDur(Math.round(secs / 10) * 10) + ' to tell.');
-    var t = $('tell'); if (t) t.classList.toggle('primary', secs > 0);
+    var t = $('tell'); if (t) t.classList.toggle('primary', S.ready(v, form.q.talk));
   }
   function keep() {
     if (!form) return;

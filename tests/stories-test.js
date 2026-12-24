@@ -131,6 +131,8 @@ check('the first screen lists the questions, and marks the ones with a story', (
   w.get('drop').onclick(); const kept = !!w.load().beh.stories['pm-s09']; w.get('drop').onclick();
   check('and it asks first', kept && asked.length === 2 && /^Delete this story\?/.test(asked[0]) && !w.load().beh.stories['pm-s09'], asked);
 });
+// The blue button waits until all four parts are there. A short answer without parts, and an old text in one piece, can be told at once.
+check('"Tell it out loud" is the main button of a whole story only', same([{}, { s: 'We were late.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.', r: 'They stayed.' }, { text: 'S: a label was wrong. A: I read each label.' }].map((v) => S.ready(v)).concat(S.ready({ s: 'I run a desk.' }, true)), [false, false, false, true, true, true]));
 check('a copy for feedback says what to do with it', ['?q=pm-s09', '?story=s:pm-s09', '?q=all-b02'].every((q) => /Copy my (story|answer), and paste it into a chat with Claude\./.test(plain(seen(q).html())) && !/Copy for (Claude )?feedback/.test(seen(q).html())));
 check('a question opens with the saved text in its 4 fields', ['s', 't', 'a', 'r'].every((k) => plain(ask).indexOf(before[k]) >= 0) && (ask.match(/<textarea/g) || []).length === 4, plain(ask).slice(0, 300));
 check('the notes of the old page are still there', plain(seen('?q=nf-01').html()).indexOf('Say the number 1 in 200 first.') >= 0);

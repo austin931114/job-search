@@ -162,10 +162,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (!y.open) return prompt(w.ask, w.how) + tools;
     var tell = t.tell ? '<div class="words"><b>' + esc(t.tellName) + '</b>' + t.tell + '</div>' : '';
     if (done && y.took) h += '<p class="old">You took ' + time(y.took) + '.</p>';
-    if (!rule(t)) h += mark(/\?/.test(t.first) ? 'Ask first' : 'First', t.first, y.from ? 'old' : '');
+    // The steps before the last tap are grey. At the end everything counts again.
+    if (!rule(t)) h += mark(/\?/.test(t.first) ? 'Ask first' : 'First', t.first, y.from && !done ? 'old' : '');
     if (said) h += tell;
     if (t.kind === 'design') h += example(t);
-    h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i < y.from ? ' class="old"' : i === y.from ? ' id="new" tabindex="-1"' : '') + '>' + step(s, flat(t)) + '</li>'; }).join('') + '</ol>';
+    h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i === y.from ? ' id="new" tabindex="-1"' : i < y.from && !done ? ' class="old"' : '') + '>' + step(s, flat(t)) + '</li>'; }).join('') + '</ol>';
     if (!done) return '<div class="answer" tabindex="-1">' + h + '</div>' + prompt(ASKS[plain(t.steps[y.open]['do'])] || THEN) + tools;
     return '<div class="answer" tabindex="-1">' + h + ending(t) + (said ? '' : tell) + '<details class="fold"><summary>More detail</summary>' +
       link(A.href.learn({ topic: t.topic }), 'Questions on this topic: ' + esc(t.topicName), 'to') + (t.kind !== 'design' && !early(t) ? example(t) : '') + (t.sources ? '<h3>Sources</h3>' + t.sources : '') + '</details></div>';

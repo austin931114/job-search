@@ -313,6 +313,7 @@ KINDS.forEach((k) => {
   same('the ones before it get quiet, and no rating before the end', [t.shown, old(), t.log.length], [2, 1, 0]);
   t.click('[data-do=all]');
   same('Show everything opens the rest', [t.shown, t.dock, !!t.main.querySelector('.words')], [n, 'Not yet|Got it', !!t.w.Ask['case']('devops#round-1').tell]);
+  same('and at the end no step is grey', old(), 0);
   t.click('[data-do=again]');
   same('the last screen of one task', [t.at('h1'), primary(t.main).length], ['Not yet', 1]);
 }
