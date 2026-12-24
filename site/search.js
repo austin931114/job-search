@@ -282,7 +282,7 @@
     '.ss-g+.ss-g{border-top:1px solid var(--hair);margin-top:.35rem;padding-top:.35rem}.ss-h{margin:.35rem .75rem .15rem;font-size:.82rem;font-weight:600;color:var(--muted)}' +
     '.ss-r{display:block;width:100%;min-height:44px;padding:.45rem .75rem;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;line-height:1.35;text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.ss-r b{display:block;font-weight:600;overflow-wrap:anywhere}.ss-r small{display:block;color:var(--muted);font-size:.875rem}.ss-r mark{background:none;color:var(--accent)}.ss-r i{font-style:normal;font-weight:400;color:var(--muted)}' +
-    '.ss-r.on{background:var(--accent-soft)}@media (hover:hover){.ss-r:hover{background:var(--hover)}.ss-r.on:hover{background:var(--accent-soft)}}' +
+    '.ss-r[aria-expanded="true"] small{display:none}.ss-r.on{background:var(--accent-soft)}@media (hover:hover){.ss-r:hover{background:var(--hover)}.ss-r.on:hover{background:var(--accent-soft)}}' +
     '.ss-all{display:flex;align-items:center;color:var(--accent);font-weight:600;font-size:.9375rem}.ss-note{margin:.5rem .75rem;color:var(--muted)}' +
     '.ss-more{margin:0 .75rem .6rem;padding:.2rem 0 .2rem .85rem;border-left:3px solid var(--accent-soft);line-height:1.5}.ss-more p{margin:.35rem 0}.ss-more .pick{margin:.4rem 0 .2rem}' +
     '.ss-more .pick a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--hair-strong);border-radius:99px;background:var(--card);color:var(--text);text-decoration:none}.ss-more .pick a.last{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}.ss-more a.to{display:inline-flex;align-items:center;min-height:44px;margin-right:1.25rem}' +
@@ -382,8 +382,9 @@
       if (full && o.inline && !e.metaKey && !e.ctrlKey) { e.preventDefault(); o.full = full; draw(); return; }
       if (!r || e.metaKey || e.ctrlKey || e.shiftKey) return;
       if (o.pick) { e.preventDefault(); input.value = ''; draw(); o.pick(r); return; }
-      if (r.kind === 'words' || r.kind === 'jobs') { e.preventDefault(); unfold(a, r); }
+      if (r.kind === 'words' || r.kind === 'jobs') { e.preventDefault(); if (full()) input.blur(); unfold(a, r); }
     });
+    out.addEventListener('touchmove', function () { if (full()) input.blur(); }, { passive: true }); // the keyboard makes room for the results
     input.addEventListener('focus', function () { load(function () {}); if (input.value.trim().length > 1) { if (found) show(true); else draw(); } });
     input.addEventListener('input', draw);
     input.addEventListener('keydown', function (e) {

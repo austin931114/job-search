@@ -1649,7 +1649,7 @@ agency cU
 agent @ja
 agil lW
 agre l2
-ai c:!!j.%!4
+ai c:!j/%!4
 alb eJ
 alert lL
 allow E
@@ -1762,14 +1762,11 @@ ci hJ
 cidr e*
 citation jt
 city d(
-class k[
 clean m<
 clearanc cS
 clearinghous md
 clickstream iy
 client ed9
-clock hq
-clon j3
 cloud ej<cp%"!!!c5!cwdFcv
 cloudformat hZ!
 cloudfront ej
@@ -1777,7 +1774,7 @@ cloudtrail gY'
 cloudwatch gY%#!!
 cluster etfW
 cod Gk(3%
-code <cR#cj"cjQc=eT=:cp
+code <cR#cj"cjQc=eT";:cp
 codebuild hB
 codedeploy hK
 codepipelin hB
@@ -1840,10 +1837,9 @@ custom e=j4
 customer d-h~
 cwf me
 damag i6
-dashboard j=
-data Pc+gv!Y%&)4cK"%"cC@E/,,-!"#)+F
+data Pc+gv!B8%&)4cK"%".c6@E/,,-!"#)+F
 databas i<(!
-date ccfFcH
+date ccfFcB'
 day bd1#
 db e[d6
 dbt ij
@@ -1858,7 +1854,7 @@ delivery c5kh3
 deni fK
 deploy 6[)dOcgcr
 depth d~g*e"cf
-design -ad%i?0D""N
+design -ad%f}d]0D""N
 desk lt
 desktop fT
 detect d'e|
@@ -1899,7 +1895,7 @@ duplicat cYiV
 dynamo e[d6
 dynamodb e[d6
 e ce
-early dkg'
+early dk
 earn jld)
 easy gz
 ec2 f'"
@@ -1943,7 +1939,6 @@ experi jV*
 explain 8d*!
 export m4
 facility l{
-fact iS
 fail d_f0FdBc<
 failover e:f8
 family c^
@@ -1951,7 +1946,7 @@ farm g1
 fast k7
 fault drirV
 fda m)
-featur k-%!
+featur j3c7%!
 fed my
 federal mU
 fedramp my
@@ -2027,7 +2022,7 @@ high i%
 hir *U!@+#
 hire c>a
 hirevu c~
-history iT#
+history iS!#
 hive j.
 hold iMeJ
 holder lg
@@ -2052,7 +2047,6 @@ imdsv2 fM
 import hS
 improv jF!
 incident d4R!%
-incremental iv
 industrial m-
 infrastructur m"
 ingestion j!
@@ -2093,7 +2087,8 @@ junior c-
 jwt f|
 k k:
 kafka j-
-keep cGc_0fwf%2
+keep cGc_0fv!f%2
+kept k[
 key gS!cZL%
 killer f:
 kind cDh7
@@ -2108,7 +2103,7 @@ languag ky
 laptop fT
 larg ju
 last m2
-late iSA
+late iu
 lately gk
 latency k3
 latest hs
@@ -2178,9 +2173,9 @@ mix jP
 ml jD
 mobil g.!!"!
 mock dG
-model iR'!!!#)c_,(%
+model iX!!!#)c_,(%
 moment i2
-money iM,fg#%####
+money iMfr#%####
 mongo i@
 mongodb i@
 monitor gdej
@@ -2247,7 +2242,6 @@ p k:
 p6 ld
 page cae>AdX
 paid N
-pair hq
 panda kR
 part c(d1k)
 partition j1
@@ -2260,7 +2254,7 @@ pay cP-!
 payback ji
 payer md
 payment mV
-peopl 2M!*4c9QeId}ci
+peopl 2M!*cLQeId}ci
 per cngB
 permission f+Ac1>cm
 person fQc[
@@ -2379,17 +2373,17 @@ result i1c]
 retry g>g9
 revenu nB
 review Rd>ijcO
-right cYh2
+right cY
 risk dQ<)j'
 role ciCF
-roll hqex
+roll lM
 rollback gu
 rollout gu
 rollup m9
 round )=5+"&!%+!)#c<0hZc,%<cf
 rout e9!";c)Rhs
-row hk))#gb
-rule c:!BEgYf]*9%%&##
+row hk))#Sg.
+rule c:!BEgYdWdB*9%%&##
 rum gc
 run gBcwcs
 runbook ds
@@ -2445,7 +2439,7 @@ session f[
 set didK;f2
 several d2c%gvca
 severity di
-shar cZNhD
+shar cZN
 sheet l_
 shell fQgh
 shl cz
@@ -2464,7 +2458,6 @@ skill ?
 slow fn"cse3
 small c'h=dh68
 snowflak i@c/*
-snowpip j3
 sns gN
 socket fi."
 softwar cB
@@ -2478,7 +2471,7 @@ spark j''
 speed hycV
 split e7gW
 spreadsheet jJ
-sql c'c*gA!!'@4c&/6c'!
+sql c'c*g=%!!'@4c&/6c'!
 sqs gK#
 sre kr[
 ss ez
@@ -2522,13 +2515,13 @@ sync gP
 system c&eM9egdT
 systemd f&
 t gL
-tabl eNf)=b
+tabl eNf)9%b
 tableau j=#
 tak dy
 take c:")c]h=
 talk 7&dQ
 target h_c?
-task LjMa4
+task LjMc3
 tcp e((%
 tcpdump fE
 teach d?
@@ -2618,7 +2611,7 @@ win mR
 window fRdV(#
 wonderlic cy
 word cb
-work *"9)c}5fMc(!!!!cdc0c*c'
+work *"9)c}5g8!!!!cdc0c*c'
 workflow gR
 worth eDeX
 writ j{c:
@@ -3089,7 +3082,7 @@ agre #c.(%c%9"(!#"'7,"BJe8!^@"#.1c4-%T/!<Cc3Q>
 agreed c3""Cc!+%*cG(c1dxcdMcV1&)C&,+c[
 agreement Hc=e1eVcRcs%@Z:12:"
 ahead )dDe4ep#6Jcl&2>.I6
-ai %I'""!,&"#0"%"@&*!!&#!>+/<e99^c5c"Q-!.%%0#G"*#&"0"E"&-K+%E"#%"#!!!#%!#%":"%"'!!"#
+ai %I'""!,&"#/!"%"@&*!!&#!>+/<e99^c5c"Q-!.%%0#G"*#&"0"E"&-K+%E"#%"#!!!#%!#%":"%"'!!"#
 aim cjfy
 air lx#
 airborn nc
@@ -3735,7 +3728,7 @@ clamp eh
 clarify jc%!#dC
 clarity kw
 clash e;e^f7;
-class %2g[Xd'cI-c*c{
+class %2g[Xd'cI-.]c{
 classic gQ
 classificat k:d7
 classify j;
@@ -3763,7 +3756,7 @@ clinical mc&?
 clinically mh
 clinician mf
 clock E2cYe,*d^I"'c!cJTcfN2&
-clon g}
+clon g}dP
 clos 7";%#!#/C=&&,D")I"3H_(E0/2OA(c>?!8'!+<:)UHc#47%'*(!+!!!;LF*&'!(#!
 closeout ls
 closer c0c?lv
@@ -3794,7 +3787,7 @@ coach c7
 coachabl cQ
 coalesc hz[L
 cod CE(/P(Hi,c+d'&
-code """7#&!%+!!8"*,E"!(".!#!5A!!&6%)/0"/7,%+!/"#A#(%.%&)%!%"#'4(#)##!""%&#1#!"+!%##2#?&K(/&*"""(+,L"#"#!#!!!!!!###5#&1!3""&"!!"5))#'(#153N!!&!":B%"*(,
+code """7#&!%+!!8"*,E"!(".!#!5A!!&6%)/0"/7,%+!/"#A#(%.%&)%!%"#'4(#)##!""%&#1#!"+!%##2#?&K(/&*"""(+,L"#"#!#!!!!!!###5#&23""&"!!"5))#'(#153N!!&!":B%"*(,
 codebas kw
 codec n=
 codedeploy db'cFcqL#J
@@ -4080,7 +4073,7 @@ dalla n[0
 damag d-&&&!KBfBd,d@+c-
 danger I-kAT
 dap nL
-dashboard c:"cX0e9cTQ")((,)9+!!!"c&*ck".^F3
+dashboard c:"cX0e9cTQ")((,)9(#!!!"c&*ck".^F3
 dast hJ
 dat dFe7g}c3!!"
 data /("%%""#""""D"%!&!!#:,=A!"'&!((&%##&('%W(/(,"&39'7%&&9(,%!!#/"!S*)##!"14%!!)!&!%'9"!!%(+#%!"#"!!!##""!!"!"""&#""!"&!&!#,*"%++##)!"'!"))2("'"#'!)#!!!&""/'!'"(*!",!"%'#&!&"&()#3%&"#!"!!#!!!"%"%".%)#!!!"%#"
@@ -4096,7 +4089,7 @@ datanod j.
 dataset j%Ac>dO)c'
 datastor fO
 datavers I
-date *&#H""6"*1"&#!!%""(7%)+%(%&!""!!!#2"0&;L1UA13c&c*%%#!#:)-#!!"%"#!!!8*!!,!#!!&)&"%2-%""'L%I35#-!!!"!!*!!&'%###*""%!(!*"!"#))!!#"!"(%"!'#*(%"""&&"%&%
+date *&#H""6"*1"&#!!%""(7%)+%(%&!""!!!#2"0&;L1UA13c&c*)#!#:)-#!!"%"#!!!8*!!,!#!!&)&"%2-%""'L%I35#-!!!"!!*!!&'%###*""%!(!*"!"#))!!#"!"(%"!'#*(%"""&&"%&%
 datedif hw
 datetim j%cr
 dawood nc
@@ -4631,7 +4624,7 @@ fabric j?d~
 face X
 facilitator nK
 facility lxc0
-fact A#c%-E!%)@2!.8fZ*'!#!%!"![%W"",3c#(c:.2.XM
+fact A#c%-E!%)@2!.8fZ*'!"!!%!"![%W"",3c#(c:.2.XM
 factor iKYW*cXYCc0+#%
 factory ik5e4'
 fad k;
@@ -5403,7 +5396,7 @@ kanban lW
 kaplan jb
 kappa k+
 kb g,
-keep -,'"(2((&##!#&#(%*/&,"!!-)+!"+"!!)/(!!#!!"%#,!%(%%,%#"&"--%0)-!)4""#(!43)"#"'".!!)*,%!,##"%!"!'!!!%&'""!"!!#'-'!!)5%!#!&!%(!""!"!"#!"'((!!))"!!!!!!!""&'5!##1!!*#&#%*"%)#'!#!"--'%"6""%!-%!!!!&#!!*&%&!"8%*%&("%"")##!!!"*(!&!!0"'%%%"'4%&
+keep -,'"(2((&##!#&#(%*/&,"!!-)+!"+"!!)/(!!#!!"%#,!%(%%,%#"&"--%0)-!)4""#(!43)"#"'".!!)*,%!,##"%!"!'!!!%&'""!"!!#'-'!!)5%!#!&!%(!""#!"#!"'((!!))"!!!!!!!""&'5!##1!!*#&#%*"%)#'!#!"--'%"6""%!-%!!!!&#!!*&%&!"8%*%&("%"")##!!!"*(!&!!0"'%%%"'4%&
 keeper j+"
 kentucky nK
 kept #N4c?JN3Zcw%c(c6#Q2JJO1d^#!),"'!"
@@ -6252,7 +6245,7 @@ peek jO
 peer cdc8!!c1#0eJ
 penalty cn&ikdp(I'7
 pend f>6co'.fZ-)c!c/A
-peopl %#!&M"%(*"5#*)S&.',%#'Nca"D*&LG-=#1)&%)/(('6/!!)171(#!%"H&!!%&+03B"""1%%%,#(."%#"E(%+00+*&%."A,
+peopl %#!&M"%(*"*,#*)S&.',%#'Nca"D*&LG-=#1)&%)/(('6/!!)171(#!%"H&!!%&+03B"""1%%%,#(."%#"E(%+00+*&%."A,
 per ?(&(53"_Lc=*%(AR;'F)**5'15T!!!#)!!%4%%&"%!!!!!!!""%!!!!%%.*!!&!!"&(#&!."#!"""&"!#&("!!%!!*(!!!!#!&#%&"""-'+"##0)'(-.(()(!/%!"%0!,""!)%+!!"!!&,+!**#(!"#'&!#)!
 percent d{cWcKC.!:d*)8cy6:+;!:##B'!?!"%#!#'"(7%
 percentag cbg4ebd+
@@ -6890,7 +6883,7 @@ robotic ni
 roc mv
 roce m"
 role ""T!"D!*"*"((c(cIIC#A1!%9:!#0!%<,##")&%(&c9[#0c7c6</S#^>
-roll 6<d-#'adY!!+!"#!8'"!"8#!.1)!.+*Y#U#'Vcf"CM;T
+roll 6<d-#'adY!!+!"#!8'"!"8#!.)))!.+*Y#U#'Vcf"CM;T
 rollback d^#&!&)&cuc0@1!!A&8!<Den&
 rollout h-((ddHc_
 room c+bYa"chc/c!#'#eh
@@ -6904,7 +6897,7 @@ round ;=%4/&c7#[6f:8c&d)ScXc8!
 rout da>-"(!2&"!""&"!!!"!!!"!*%%%F!0+%+""D0!cZC8cs7#Gck#G-c8
 routeon n^
 router e!'#GF[/(
-row <."!#!!!&<'!!*L/%dk4&"cD4N4!!"!"!!"!!##!"!"!"#%("'!"!&#!!!!!!!!"!!!!!!#'!!!!!"!!!"!!"!%"#!&'!""#!!!!"%!#"!.C!%?'!&%'+"50)")U-7E(*&@*1
+row <."!#!!!&<'!!*L/%dk4&"cD4N4!!"!"!!"!!##!"!"!"#%("'!"!&#!!!!"!!"!!!!!!#'!!!!!"!!!"!!"!%"#!&'!""#!!!!"%!#"!.C!%?'!&%'+"50)")U-7E(*&@*1
 rowcount i<
 rpc k'
 rpo d4c#jY
@@ -6920,7 +6913,7 @@ rubric k+
 ruby ky
 ruf P
 rul d6#Qc_j-
-rule >!!)"!"#"#18&#5;".4'9!!#",5%5!4&!!!,%4"%@##**7,(!#.0)%1%#"!!!I&G?%%!B+"#)67A%&+#.!%/!%)%%!!",!-#""D%#!"&#)#0#!(A("!!!!'!&%,%'!!#.!#!!"*%#/#)%!!)"!%%
+rule >!!)"!"#"#18&#5;".4'9!!#",5%5!4&!!!,%4"%@##**7,(!#.0)%1%#"!!!I&G?%%!B+"#)67A%&+#.!%/!%)%%!!"--#""D%#!"&#)#0#!(A("!!!!'!&%,%'!!#.!#!!"*%#/#)%!!)"!%%
 runbook d8dPdQ
 runnabl cv
 runner hJ"
@@ -7098,7 +7091,7 @@ sha hH
 sha256 nP
 shallow kB7
 shap FFf!#d|aGc%*UCcG>
-shar c#4>,!114-#,c#,.7F)%3%)&&.)!)5"'"'+%<%*%#"%9!"8("!X#(#("">##C#!%.-"5"%",)!%!C%"&#."!-&(G%''='!)!*%!!"#"#!2,3#")!,%%%!
+shar c#4>,!114-#,c#,.7F)%3%)&&.)!)5"'"'+%<%*%#"%9!"8("!X#(#("">##(<#!%.-"5"%",)!%!C%"&#."!-&(G%''='!)!*%!!"#"#!2,3#")!,%%%!
 shard gDdC!c+
 sharply lq
 sheet -c*iOe8
@@ -7221,6 +7214,7 @@ snapshot f2!"dAc:#1/""",
 sni ;
 snom mc
 snowflak ht!"'T70%1
+snowpip j3
 sns g/
 soc mt7&4
 social cVlA!?A
@@ -7293,7 +7287,7 @@ spread c.d4dm"4cr,cLcTNFc#2&9I
 spreadsheet m@cK<
 spring n/
 sprint ite!%
-sql H!,Iel;!ZcI".-%&%!(!!71D,#"d<d>
+sql H!,Iel;!ZcK.-%&%!(!!71D,#"d<d>
 sqlalchemy i'
 sqlit hq-
 sqlite3 Q
