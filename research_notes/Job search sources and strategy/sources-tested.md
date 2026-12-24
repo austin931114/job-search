@@ -1,6 +1,6 @@
 # Job sources: what was tested, and what each one brings (night of 2026-12-23)
 
-Every number comes from a real request made that night, or from the scan log since 2026-12-17.
+Every number comes from a real request made that night (30 job systems, boards and feeds in tables A and B, and 121 local employers in section D), or from the scan log since 2026-12-17 (12 more sources in table C).
 
 **How to read the counts**
 
@@ -15,7 +15,7 @@ Ranked by real fits for each hour of run time.
 | Source | How to read it | Rules for programs | Missed: read, maybe | Posted in the last 7 days | Real fits a week | Run time a day |
 |---|---|---|---|---|---|---|
 | Workable, every employer | One file with full texts, renewed every hour: `https://www.workable.com/boards/workable.xml` | Made for job boards; robots.txt allows it | 117, 144 | 17, 37 | 13 to 23 | 35 seconds |
-| Venture funds' boards on Consider (11 of 12 answered) and small remote boards | career-ops reads Consider boards: `job_boards` in `portals.yml` | No bar found | 16, 10 | 7, 6 | 3 to 7 | 13 seconds |
+| Venture funds' boards on Consider (11 of 12 answered), and three small boards: NoDesk, Jobspresso, a16z speedrun | career-ops reads Consider boards: `job_boards` in `portals.yml` | No bar found, but Jobspresso closes addresses with a question mark | 16, 10 | 7, 6 | 3 to 7 | 13 seconds |
 | Jobs the daily scan itself drops on title or place | `node tools/prescreen.mjs --dropped` | Same sites as the scan | 48, 99 (one day's scan) | 5, 30 | 9 to 13 for one day | 2 minutes |
 | Ashby, every employer on the public list | `https://api.ashbyhq.com/posting-api/job-board/<name>` | Documented public API; it has no robots.txt | 157, 208 | 29, 51 | 20 to 36 | 1 to 3 minutes |
 | Greenhouse, every employer on the public list | `https://boards-api.greenhouse.io/v1/boards/<name>/jobs` | Documented public API; robots.txt closes only `/embed/` | 206, 310 | 38, 72 | 27 to 49 | 3 to 5 minutes |
