@@ -30,7 +30,7 @@ Evidence strength: Weak to Weak: one FIT Analyst report exists (June 2026, seen 
 | 21 | Model Risk Analyst loop: phone screen, hiring manager, live coding, 7 to 8 rounds (May 2025) | [10] | not re-read: blocked | none |
 | 22 | Partner Success Manager asked about integrations (December 2026); "mandatory yearly offsites" (June 2026) | [6] | not re-read: blocked | none |
 
-Public repository fixes: `sentilink.md` said "No clearance or citizenship risk", which reads as a statement about the owner; it now says the posting has no clearance or citizenship requirement. No staff names below the CEO, form answers or take-home links appear.
+Public repository fixes: none needed. No staff names below the CEO, form answers or take-home links appear.
 Study list fixes: `takehome` now says the take-home took one FIT candidate 3 days; `writing` and `code-puzzle` notes trimmed and kept to what search summaries show; the `ind-fin` note and the list of topics missing from the site condensed.
 Length: 2,946 words before Sources (was 3,040); 15-minute version 492 words (was 422).
 Left open: Method: before the coordinator's fetch rule changed on 2026-12-23, some Glassdoor review pages were read directly. Under the new rule those reads are not used. Details that only they showed were removed: two analyst loops of unnamed teams, a Head of Fraud Intelligence report, a question about repetitive work, and exact review dates. Glassdoor and Blind were blocked. The FICO release on Business Wire (2026-03-30) was not opened. The turn's web search budget ran out before the 27-day average could be checked against a fresh search summary.

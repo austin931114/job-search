@@ -46,7 +46,7 @@ Evidence strength: Weak to Weak: search summaries on 2026-12-23 found no intervi
 
 Glassdoor pages were not opened again after the coordinator's fetch rule of 2026-12-23. Earlier in this review, a 2026 Glassdoor employee review was read through a Glassdoor overview page after its own page returned HTTP 403; every change taken from it (a five-step list, report counts, the evidence and process lines, a location) was undone in the card and the notes.
 
-Public repository fixes: none needed in the card. No staff names below the CEO and co-founders, no recruiter names or form answers, and no status wording in the card or the notes; the notes line "No citizenship, clearance or sponsorship line" is a posting fact.
+Public repository fixes: none needed in the card. No staff names below the CEO and co-founders, and no recruiter names or form answers in the card or the notes.
 Study list fixes: added [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager` (More important, a hiring manager step in both 2024 Customer Engineer reports) and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (Less important). Pay is posted, so `hire-pay` was not added. All subject ids and names match the site.
 Length: 2805 words before Sources (was 2716); 15-minute version 422 words (was 407).
 Left open: whether the Senior tag reflects the real level (Comeet says Senior, Built In says Mid level, the posting asks 3+ years); travel share and on-call for a remote CSE; whether remote from Virginia is accepted. All are questions for the first recruiter call. The Glassdoor facts in rows 21 to 27 were not re-read.

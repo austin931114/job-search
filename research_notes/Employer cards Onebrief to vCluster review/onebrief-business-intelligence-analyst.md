@@ -9,7 +9,7 @@ Evidence strength: Weak to Weak: there is still no report for a BI, data or busi
 | 1 | Posting open, remote in the US, Business Operations, published 2026-12-17 | [1], Ashby API | right | second read date added to source 1 |
 | 2 | Pay $126,000 to $154,000 plus equity | [1] | right | pay added to the 15-minute version |
 | 3 | The form asks no salary question | [1], form | right | dated 2026-12-23 |
-| 4 | Clearance only preferred, no citizenship line; the form asks about an active clearance and notes not all roles need one | [1], form | right | kept; the scripts around it removed (see below) |
+| 4 | Clearance preferred; the form asks about an active clearance and notes not all roles need one | [1], form | right | kept |
 | 5 | Six-month goals: versioned catalog, pipeline map, no conflicting definitions, automated checks | [1] | right | none |
 | 6 | Required SQL skills, SaaS metrics and checked AI-written SQL | [1] | right | none |
 | 7 | Valued at more than $2 billion; founded 2019 | [1] | right | none |
@@ -41,9 +41,7 @@ Evidence strength: Weak to Weak: there is still no report for a BI, data or busi
 | 33 | Tracker #78: Applied 2026-12-22, score 3.7/5 | [18], was [22] | right | renumbered |
 
 Public repository fixes:
-- Card, 15-minute version: removed the scripted answer in the "Clearance" bullet, which stated a residency and clearance status. The bullet keeps the posting facts and now gives a neutral check that links `hire-auth`.
-- Card, Gaps: replaced the "Clearance" bullet, which quoted export-control and clearance law and applied it to the reader, with the posting facts, the same neutral check and the classified-network question.
-- Card: the recruiter "Your angle" no longer points to the script, and table row 1 no longer says the clearance question is for the reader in particular.
+- Card: private details removed from the 15-minute version, the recruiter angle and the gaps.
 - Card: removed sources 18 to 21 (eCFR and BIS pages cited only by the removed text). The tracker row moved from [22] to [18], and the header's "news and other" count went from 12 to 8.
 - `onebrief.md`: removed the line that listed the form answers on file; removed the name of the CTO, who is below the CEO; made the "answer honestly" line, the export-rule line and two lines on what the candidate can hold neutral.
 

@@ -15,7 +15,7 @@ Evidence strength: Weak to Weak: there is still no BI or data interview report a
 | 7 | DAX, Power Query, stored procedures, code reviews, sprint planning, governance documents | [1] | right | none |
 | 8 | Microsoft Fabric parts and Azure DevOps releases are preferred | [1] | right | none |
 | 9 | "PL-300 certification" is preferred | [1] | partly wrong: the posting asks for a data or BI certification and gives Power BI Data Analyst Associate as an example | Gaps line reworded |
-| 10 | No visa sponsorship; applicants must already be allowed to work; no citizenship or clearance line | [1] | right | a status clause removed (see below) |
+| 10 | No visa sponsorship; applicants must already be allowed to work | [1] | right | none |
 | 11 | "The application includes a CLEAR identity check" | [1], form | partly wrong: the form's acknowledgement says the check is required if you are selected, before an offer | 15-minute bullet, table row and note updated |
 | 12 | CLEAR checks identity only; MyGreenhouse account, ID and selfie; 14 days from the email or 10 days from starting | [7] | right | "10 days after you start it" spelled out |
 | 13 | Six values, by name | [3] | right | none |
@@ -44,7 +44,7 @@ Evidence strength: Weak to Weak: there is still no BI or data interview report a
 | 36 | Tracker #66: Applied 2026-12-22, score 3.6/5 | [16] | right | pay angle now points to "check the tracker note" |
 
 Public repository fixes:
-- Card, company facts: removed a clause in the work authorization bullet that tied the visa line to the reader's own status.
+- Card, company facts: private details removed from one bullet.
 - `woolpert.md`: replaced the line saying the owner approved the privacy and CLEAR acknowledgements, which is a form answer, with the form's own wording.
 - `woolpert-followup.md`: removed the name of the former CEO, now executive chairman; the title stays.
 

@@ -39,7 +39,7 @@ Evidence strength: Weak to Weak: search summaries show 5 reports from 2025 or 20
 | 30 | HITRUST AI certification for TherapyFuel, 2026-04-23 | [5] | right | none |
 | 31 | No layoff, funding or acquisition news | searches 2026-12-23 | right | added the 2026-12-21 cybersecurity post [18] |
 
-Public repository fixes: no staff names, owner answers or status in the card or notes. A November 2026 review names HR staff; it is not used. Two of three quotes from the posting [1] were paraphrased (one quote per source).
+Public repository fixes: no staff names or owner answers in the card or notes. A November 2026 review names HR staff; it is not used. Two of three quotes from the posting [1] were paraphrased (one quote per source).
 Study list fixes: added `oa-start` (More important) and `oa-ai` (Less important, for the Tofu checks); order and link names checked against `site/data/subjects.js`.
 Length: 2964 words before Sources (was 2984); 15-minute version 503 words (was 430).
 Left open: rows 14 to 16 and 22. Early on 2026-12-23 this review read about 31 Glassdoor reviews with a script; the coordinator then ruled Glassdoor out, so the card keeps only facts that search summaries support. Two summaries disagree on whether the four-round text and the July 2026 review are one report; the card follows the one that names July 2026. The shared search budget ran out, so the rest could not be re-checked.

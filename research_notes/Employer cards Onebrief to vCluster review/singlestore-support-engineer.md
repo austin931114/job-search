@@ -29,7 +29,7 @@ Evidence strength: Medium to Medium: support reports from 2017 to 2023 in search
 | 20 | 2024 to 2026 engineering loops: a remote EC2 machine with an unknown C code base, a constant-space follow-up, Kubernetes and Go with the hiring manager | [10] LeetCode, read earlier through its data interface | right | post dates added; the source is marked not re-read, because the pages refuse automated fetches |
 | 21 | Study list ids and names | site/data/subjects.js, read 2026-12-23 | right | see study list fixes |
 
-Public repository fixes: in `singlestore.md`, five executive names below the CEO replaced with titles, and a blog address that carried one of those names removed; "No clearance, citizenship or on-site risk" reworded as a posting fact. The card had none.
+Public repository fixes: in `singlestore.md`, five executive names below the CEO replaced with titles, and a blog address that carried one of those names removed. The card had none.
 Study list fixes: added `takehome` and `scripts` (More important, take-homes and script tasks in support reports), `hire-fit` (More important), `hire-manager` (Less important); trimmed the `ind-saas`, `db-products`, `code-read`, `net-tools` and `db-server` notes.
 Length: 2933 words before Sources (was 2781); 15-minute version 397 words (was 355).
 Left open: whether this requisition has on-call; no support report newer than 2023; the Glassdoor dates marked not re-read could not be checked against search summaries, because the shared search budget ran out on 2026-12-23.

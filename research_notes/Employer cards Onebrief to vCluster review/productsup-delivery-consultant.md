@@ -14,7 +14,7 @@ Evidence strength: Weak to Weak: the 3 reports from 2025 and 2026 are for sales 
 | 5 | Duties: tickets, mappings, XSLT, channel setup, internal tools, escalation; CSMs own accounts and net revenue retention | [1] read 2026-12-23 | right | none |
 | 6 | Path to independent delivery or technical implementation roles | [1] | right | none |
 | 7 | AI-assisted resume matching, with human recruiters making all decisions | [1] | right | none |
-| 8 | No citizenship or clearance wording; eligible to work remotely in the US | [1], [18] | right | none |
+| 8 | Eligible to work remotely in the US | [1], [18] | right | none |
 | 9 | Values: Achieve, Build, Care | [2] read 2026-12-23 | right | none |
 | 10 | About 200 employees from 40+ nationalities | [2] read 2026-12-23 | right | none |
 | 11 | "Profitable company"; diversity; one paid Impact Day a year | [1] | right | none |
@@ -43,7 +43,7 @@ Evidence strength: Weak to Weak: the 3 reports from 2025 and 2026 are for sales 
 
 Glassdoor pages were not opened again after the coordinator's fetch rule of 2026-12-23. Earlier in this review some of them were read through a non-US Glassdoor copy; nothing from those reads was put in the card or the notes.
 
-Public repository fixes: in `productsup.md`, the names of the COO and Managing Director, the CRO and the CTO are removed (the titles stay). No status wording, recruiter names, form answers or test items in the card or the notes; the card sends the pay question to the first interview and does not repeat the tracker's pay note.
+Public repository fixes: in `productsup.md`, the names of the COO and Managing Director, the CRO and the CTO are removed (the titles stay). No recruiter names, form answers or test items in the card or the notes; the card sends the pay question to the first interview and does not repeat the tracker's pay note.
 Study list fixes: none needed. All subject ids and names match the site, and the claims about `ind-ad`, `rounds-similar` and `worktools` hold.
 Length: 2871 words before Sources (was 2780); 15-minute version 460 words in 8 bullets (was 453).
 Left open: the IC1 pay range (given at the first interview); whether a practical task comes, and in which tool; the Glassdoor facts in rows 24 to 30, not re-read.

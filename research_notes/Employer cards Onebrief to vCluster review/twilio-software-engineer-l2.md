@@ -32,7 +32,7 @@ Evidence strength: Medium to Medium: Twilio's own pages confirm the steps, the A
 | 23 | A 2026 PracHub prep guide counted as 3 candidate reports | [22] | wrong | no longer counted; it stays only as a source on values |
 | 24 | About 40 candidate reports, about 21 from 2025 or 2026 | Sources line | wrong | about 43 (some repeats), about 19 from 2025 or 2026, after removing PracHub, moving the Toronto report to 2024 and adding the LeetCode and search-summary reports |
 
-Public repository fixes: none needed. No staff names, recruiter details, candidate take-home links, owner form answers or status were found in the card or the notes.
+Public repository fixes: none needed. No staff names, recruiter details, candidate take-home links or owner form answers were found in the card or the notes.
 Study list fixes: none. A Karat entry added during the review was removed again when its report could not be re-read; order and ids pass `check_cards.py`.
 Length: 2950 words before Sources (was 2959); 15-minute version 514 words (was 413), now with an owner flags bullet for the deadline, pay, location, travel and level.
 Left open: Glassdoor pages are not opened under the coordinator's fetch rule. Several late-2026 Glassdoor items seen before that rule (a Karat round in React and Node.js with an AI assistant provided, 2026-10-20; a Dublin hiring manager round, 2026-10-30; a Phoenix SWE II loop, September 2026; an April 2026 take-home) have no search summary behind them, so the card leaves them out; the notes list them as not re-read: blocked. The web search budget ran out before the 2021 and 2022 L2 reviews (RVW52701859, RVW61959286) could be searched by ID, so their dates stay unconfirmed.

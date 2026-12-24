@@ -40,7 +40,7 @@ Evidence strength: Medium to Medium: Recidiviz's own stages and the form's live 
 | 32 | Note: the study site's analyst guide calls live SQL and pandas Recidiviz's "first gate" | `site/data/guide/analyst.js` after commit 14ebed9 (2026-12-23) | wrong (out of date) | the guide was corrected the same day and now puts the coding after a 30-minute intro call; the note in the card and the disagreement line in `recidiviz.md` were rewritten |
 
 Public repository fixes:
-- `recidiviz.md`: removed two clauses that tied the visa line and a possible background check to the reader's own status; the background check line is now a neutral question for the recruiter.
+- `recidiviz.md`: the background check line is now a question for the recruiter.
 - Card: no status text, form answers or staff names below the CEO found.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `data-analyst` is allowed, and "Can skip: none" stands.

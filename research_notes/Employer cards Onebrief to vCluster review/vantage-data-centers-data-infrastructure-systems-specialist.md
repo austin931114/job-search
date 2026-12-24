@@ -13,7 +13,7 @@ Evidence strength: Medium to Medium: about 12 Glassdoor reports in search summar
 | 4 | $110,000 to $115,000 base plus bonus on Colorado data, may vary by location | [1] [17] | right | none |
 | 5 | Mid-level; open at least a week, then until filled | [1] | right | none |
 | 6 | Liquibase, Ignition and Historian duties; No Ego and No Arrogance | [1] | right | none |
-| 7 | No citizenship, sponsorship or clearance wording | [1] [2] | right | none |
+| 7 | Conditions in the posting | [1] [2] | right | none |
 | 8 | Values: Trust, Accountability, Respect, Agility | [3] | right | none |
 | 9 | Sureel Choksi, President and CEO | [4] | right | none |
 | 10 | 40 campuses in 26 markets | [5] | right | none |
@@ -32,9 +32,9 @@ Evidence strength: Medium to Medium: about 12 Glassdoor reports in search summar
 | 23 | Critical Facility Engineer process took 1 day, year not visible | [10] | not re-read: blocked | kept |
 | 24 | Atlanta, role not named, three interviews | [9] | not re-read: blocked | kept |
 | 25 | Most roles: 3 to 4 conversations | [9] [10] | not re-read: blocked | kept |
-| 26 | Note: "Work authorization is not an issue" | vantage-data-centers.md | wrong for a public repo | now a posting fact only |
+| 26 | One note line with private details | vantage-data-centers.md | wrong for a public repo | now a posting fact only |
 
-Public repository fixes: in `vantage-data-centers.md`, "Work authorization is not an issue" reworded as a posting fact. The card had none.
+Public repository fixes: one line in `vantage-data-centers.md` reworded as a posting fact. The card had none.
 Study list fixes: none; links and order checked.
 Length: 2885 words before Sources (was 2875); 15-minute version 430 words (was 422).
 Left open: whether the job can sit at Ashburn (VA11) and the Virginia range; the case study's content.

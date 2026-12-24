@@ -308,6 +308,7 @@
       group: "hard",
       imp: "less",
       title: "Personal questions they shouldn't ask",
+      why: "These questions are not common, but they are useful to recognize. Employers may not base decisions on the answers, and the questions themselves can be evidence of discrimination [[eeoc_prohib eeoc_marital]], so the skill is a calm answer to the job concern behind them.",
       what: "Most personal questions, such as age, birthplace, marriage and children, are not banned outright by federal law, but employers may not base decisions on the answers, and the questions themselves can be evidence of discrimination. Disability questions before an offer are banned. [[eeoc_prohib eeoc_marital]] Since July 1, 2026, the Virginia Human Rights Act covers employers with 5 or more employees, down from 15, and gives two years to file a complaint. [[crowell]] It protects marital status, age (40 and over), national origin, pregnancy and more, but not citizenship. [[va_2905]]",
       table: {
         head: ["They ask", "The concern behind it", "A calm answer"],
@@ -335,6 +336,8 @@
       ],
       q: "\"So where are you originally from? Is your family here with you?\"",
       a: "I grew up in [place, only if you are comfortable saying], and I've lived and worked in the US for [N] years. I'm authorized to work here[, and I won't need sponsorship: only if true]. As for family, nothing in my personal life gets in the way of the hours or the travel this role needs. Is there a particular schedule, on-call rotation or travel pattern I should know about? I'd like to make sure I understand what the job asks for day to day, so I can tell you honestly whether it fits.",
+      short: "I grew up in [place, only if you're comfortable saying], and I've lived and worked in the US for [N] years. I'm authorized to work here. As for family, nothing in my personal life gets in the way of the hours or travel this role needs. Is there a schedule, on-call rotation or travel pattern I should know about?",
+      points: ["**Answer the job concern.** Address what's behind it, such as your schedule, briefly and truthfully.", "**Your choice.** Share personal facts only if you want to, but never give a false answer.", "**No lecture.** Don't argue the law; turn calmly back to the job.", "**Ask back.** The schedule, on-call or travel the role really needs."],
       basis: "frame",
       s: "eeoc_prohib eeoc_marital crowell va_2905"
     },
@@ -344,6 +347,7 @@
       group: "offer",
       imp: "more",
       title: "Negotiating the offer, and the sign-on bonus",
+      why: "It comes with every offer, and most people who ask get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit. Yet only 30.4% negotiated. [[zip_q4]]",
       terms: ["sign-on-clawback"],
       see: "se#t-pay",
       what: "Most people who negotiate get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit, and 69% got better base pay. Yet only 30.4% negotiated. [[zip_q4]] In a 2026 Resume Genius survey of 1,000 hiring managers (its dates were not stated), the median raise they would accept over a first offer was about 22%, and only 10% would accept 40% or more. [[rg_insights]] Ask once, for one number, with a reason.",
@@ -380,6 +384,8 @@
       ],
       q: "The recruiter calls: \"We'd like to offer you the role at $99,000.\" The posted range was $92,000 to $116,000 (made-up numbers).",
       a: "Thank you, that's great news, and I'm excited about the role and the team. Before I accept, I'd like to talk about the base. Based on the posted range of $92,000 to $116,000, and the scope we discussed, especially owning the pipeline work and the reporting for the finance team, I was hoping for $109,000. Is there room to get there? If the base is fixed, I'd also be glad to look at a sign-on bonus or a review at six months. Could you send the offer in writing, with the start date, the level and any bonus terms, so I can read it carefully? I can get back to you by Thursday.",
+      short: "Thank you, I'm excited about the role. Based on the posted range of $92,000 to $116,000 and the scope we discussed, I was hoping for $109,000: is there room to get there? If the base is fixed, I'd be glad to look at a sign-on bonus or a review at six months. Could you send the offer in writing, so I can read it and answer by Thursday?",
+      points: ["**Thanks first.** Say you're glad and excited before any numbers.", "**One number, one reason.** One figure, tied to the posted range and the scope.", "**If base is fixed.** A fallback: a sign-on bonus or a review at six months.", "**Get it in writing.** Ask for the written offer and give a date; don't accept on the call."],
       basis: "sample",
       s: "zip_q4 rg_insights comptia jolts indeed_senior indeed_signon p15 ny_taw ca_ab1697"
     },

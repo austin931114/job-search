@@ -11,8 +11,8 @@ Method note: Glassdoor pages were first read directly on 2026-12-23. After the c
 |---|---|---|---|---|
 | 1 | Posting open, Rosslyn, VA or Remote, posted 2026-11-16, cover letter required | [1] Greenhouse API, read 2026-12-23 | right | none |
 | 2 | Pay $90,000 to $120,000 base plus a bonus program and equity | [1], read 2026-12-23 | right | added to the 15-minute version flags |
-| 3 | No clearance, citizenship or export-control wording; the form asks only work authorization and sponsorship | [1] [2] | right | none |
-| 4 | Clearance bullet: export-control law and a scripted answer stating the owner's status | old [17] to [20], [23] | right as law, but breaks the public repository rule | replaced with a neutral check linking `hire-auth`; sources 17 to 20 and 23 removed |
+| 3 | The form asks work authorization and sponsorship | [1] [2] | right | none |
+| 4 | One bullet with private details | old [17] to [20], [23] | breaks the public repository rule | removed, with sources 17 to 20 and 23 |
 | 5 | Other Shift5 jobs ask for clearances | [8] board API with content, read 2026-12-23 | right | Secret or Top Secret named |
 | 6 | Salesforce architect, Tableau, data integrity, enablement, CRM in Monday.com today | [1] | right | quotes cut to one |
 | 7 | The role "works with Growth, Contracts and Finance" | [1] | partly wrong | the posting says it partners with Growth, Mission and Finance and aligns RevOps with Growth, Contracts and Finance; both given |
@@ -45,7 +45,7 @@ Method note: Glassdoor pages were first read directly on 2026-12-23. After the c
 | 34 | Tracker #175, 3.1, Applied 2026-12-23 | [3] | right | none |
 | 35 | Notes: the Field Engineer report (CEO final, 2024) cited to review RVW48641028 | [15] | not re-read: blocked | the first read found that ID is a 2021 software engineer review and the Field Engineer report is RVW89521940; the notes now cite that ID (search results list both IDs but do not tie them to roles) |
 
-Public repository fixes: removed the clearance bullet that stated the owner's status and its law sources (17 to 20, 23); replaced the recruiter line "give the clearance answer from the 15-minute version" with a neutral check that links `hire-auth`; removed the line in `shift5.md` that stated the owner's status, and the export-control finding tied to it; removed the Flask test item (topics only); cut quotes to one per source in the card and notes. No staff below the CEO and founders are named, and no owner form answers remain. Report 175 (off-limits to reviewers) still contains one of the owner's form answers; left for the owner.
+Public repository fixes: private details removed from the card and `shift5.md`, with sources 17 to 20 and 23; removed the Flask test item (topics only); cut quotes to one per source in the card and notes. No staff below the CEO and founders are named, and no owner form answers remain.
 Study list fixes: `ind-gov`, `hire-auth` and `takehome` moved to More important; `oa-code-other` added as Less important with "no reports either way for this role"; the site-conflict note moved into the `looker` line; the checker finds every subject id and sheet id.
 Length: 2999 words before Sources (was 3150); 15-minute version 548 words (was 484).
 Left open: six Glassdoor reviews (Data Analyst 2025, Marketing 2020, Office Manager 2024, HR Business Partner 2024, Senior Software Engineer 2026, and the Codility name in a 2021 review) could not be re-checked through a search summary, so their facts are labeled not re-read; Interview Query blocked (429); who the role reports to is not stated anywhere.

@@ -98,19 +98,20 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the structured panel and the executive interview.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: the one report asked how the kubelet and the API server work.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names vCluster Labs among developer software companies and among the employers where AI laws matter more; its rules topic covers GDPR and data processing agreements, the EU AI Act's rules for AI in hiring, and Colorado's 2027 law on automated employment decisions, which all bear on an HR agent (added to the site 2026-12-23).
+- More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: the employee lifecycle from offer to offboarding, with Rippling and Ashby feeding accounts.
+- More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: one hire moving from Ashby to the HR system and Carta, and the webhooks behind it.
+- More important: [HR and benefits data: recruiting funnels, headcount plans and enrollment](../../site/subject.html?id=hr-data) `hr-data`: recruiting funnel and headcount numbers for the weekly dashboards.
+- More important: [Privacy laws beyond HIPAA](../../site/subject.html?id=privacy-laws) `privacy-laws`: employee data across 20+ countries, works councils, and what an employer of record is.
+- More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: the MCP connections to Ashby, Rippling, Carta and Notion that the posting names.
 - Less important: [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks` (a webhook that fires twice), [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`, [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (its JavaScript and TypeScript part), [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: named in the posting; no reports either way.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; The Challenge may be a technical assessment of unknown kind.
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
 Missing from the site:
-- HR systems and people data: an applicant tracking system such as Ashby, an HR system such as Rippling, equity records in Carta, recruiting funnel numbers.
-- Privacy for employee data across countries (pay, performance): `ind-saas` now covers GDPR, data processing agreements and the AI laws on hiring from a vendor's side; how a company handles its own employees' data across countries is still missing.
 - Building on Cloudflare Workers.
 - A Slack bot with ticket hand-off (Jira Service Management or Zendesk).
-- Building an MCP server: the site covers connecting to and vetting one, and `ind-saas` notes the July 2026 MCP version, but nothing covers building one.
 - Attrition and time-to-fill forecasting with small data.
-- Employer of record (EOR) basics.
 
 ## Gaps and how to answer them (Less important)
 

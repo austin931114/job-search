@@ -41,7 +41,7 @@ Evidence strength: Weak to Weak: there is still no report for client success or 
 | 32 | Pay: only "not posted" | [1] | right | added, in the 15-minute version only, Glassdoor's estimate from 3 salaries ($73,000 to $105,000 base, as of 2026-10-08; new source [31]; seen by script before the fetch rule, so not re-read: blocked and kept out of Biggest risk) and an unchecked job-board figure of $45,000 to $55,000 ([20], search summary) |
 | 33 | A 2025 product loop ran 4 interviews over about 6 weeks | [22]; first-round search summary | not re-read: blocked | none (the search summary supports it) |
 
-Public repository fixes: none needed; the card and notes hold no owner answers or status, and the notes' "no clearance or citizenship wording" is a posting fact.
+Public repository fixes: none needed; the card and notes hold no private details.
 Study list fixes: the `oa-video` note was reworded. The second sheet, `calls` ("First calls and final steps, for any job"), is not in the review brief's list of sheet ids, but it exists in `site/data/paths.js` and the checker accepts it, so it was kept. All subject links match the site's names.
 Length: 2,709 words before Sources (was 2,543); 15-minute version 494 words (was 427).
 Left open: [19] and [20] could not be opened; the $45,000 to $55,000 figure is unverified and may be an aggregator estimate. No tool may read Glassdoor, so [21], [22] and [31] could not be re-read; whether the search summaries count one review twice stays open.

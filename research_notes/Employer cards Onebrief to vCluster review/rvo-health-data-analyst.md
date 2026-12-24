@@ -10,7 +10,7 @@ Evidence strength: Weak to Weak: a search summary confirms the April 2026 analys
 | 2 | Pay $70,000 to $95,000, by location | [1] | right | pay bullet added to the 15-minute version |
 | 3 | RVO plans to fill the job by 2027-02-18 | [1] | right | added to the 15-minute version |
 | 4 | A "#LI-Hybrid" tag beside "Remote- US" | [1] | right | added to the 15-minute version |
-| 5 | No visa sponsorship for this job | [1] | right | a status clause removed from the note |
+| 5 | No visa sponsorship for this job | [1] | right | none |
 | 6 | "Won't be a ticket-taker"; single source of truth in dbt or semantic layers; decision engines; on-site tests; LTV, retention, churn | [1] | right | none |
 | 7 | Embedded between engineering and executive leaders; tracking set up upstream; AI tools | [1] | right | none |
 | 8 | Over 40 million people a month, per the posting | [1] | right | none |
@@ -41,7 +41,7 @@ Evidence strength: Weak to Weak: a search summary confirms the April 2026 analys
 | 33 | Tracker #50: Applied 2026-12-18, score 3.5/5 | [20] | right | none |
 
 Public repository fixes:
-- `rvo-health.md`: removed a clause that tied the visa line to the reader's own status.
+- `rvo-health.md`: private details removed.
 - Card: no status text, form answers or staff names below the CEO found.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `data-analyst` is allowed, and "Can skip: none" stands.

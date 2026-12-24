@@ -11,7 +11,7 @@ Evidence strength: Weak to Weak: search summaries show only software, machine le
 | 2 | Legitimacy High Confidence | report 083, section G | right | none |
 | 3 | Open, Remote US, $89,600 to $107,500, published 2026-11-02, updated 2026-11-30 | [1] [2] Greenhouse API, read 2026-12-23 | right | none |
 | 4 | Torc is closed December 24 to January 3 | [1] says only "Company-wide holiday office closures"; dates from [24] [25] | partly wrong: given as a Torc fact | now credited to the application records |
-| 5 | Export question lists Cuba, Iran, North Korea, Syria, Crimea, Donetsk, Luhansk; no clearance asked | [2] with `?questions=true` | right | none |
+| 5 | Export question lists Cuba, Iran, North Korea, Syria, Crimea, Donetsk, Luhansk | [2] with `?questions=true` | right | none |
 | 6 | Torc's process page: phone screen, a technical stage by role, on-site or Zoom with team leads | [4], 2019-06-21 | right | now says "an older source" |
 | 7 | Process length "3 to 6 weeks [inferred]" | [10] search summaries | partly wrong: most reports took 2 to 5 weeks; average 27 days | fixed in card and notes |
 | 8 | IT Specialist loop, 2025: recruiter video call, one-hour hiring manager, two one-hour IT team interviews, 4 weeks | [10] page 3 | not re-read: blocked | kept, labeled |
@@ -33,7 +33,7 @@ Evidence strength: Weak to Weak: search summaries show only software, machine le
 | 24 | CEO Peter Vaughan Schmidt, who replaced Michael Fleming in 2022 | [6] | right | none |
 | 25 | Hiring: 28 roles, "mostly AI and autonomy ... safety" | Greenhouse board, read 2026-12-23 | partly wrong | now autonomy, data and simulation, fleet operations and validation |
 
-Public repository fixes: the export bullet and the scripted Gaps answer, which stated a work-authorization status, now give the posting facts and the neutral `hire-auth` check; the four regulation sources behind them (old 19 to 22) are removed. In `torc-robotics.md`: the same sentence in the takeaway, the new CFO's name and a Trucking Dive link whose address carries a staff member's name are removed.
+Public repository fixes: private details removed from the card, with four sources (old 19 to 22). In `torc-robotics.md`: one sentence in the takeaway, the new CFO's name and a Trucking Dive link whose address carries a staff member's name are removed.
 Study list fixes: `oa-start` and `oa-code` added (Less important); a duplicate `rounds-similar` line removed; order and link names checked.
 Length: 2997 words before Sources (was 3043); 15-minute version 545 words (was 549).
 Left open: rows 8 and 15. Early on 2026-12-23 this review read about 73 Glassdoor reviews with a script; the coordinator then ruled Glassdoor out, so the card keeps only facts that search summaries support and labels the rest. The holiday closure dates come only from the application records and the 2026-12-22 `REPORT.md`; nothing from Torc confirms them.

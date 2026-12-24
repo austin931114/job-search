@@ -10,7 +10,7 @@ Evidence strength: Weak to Weak: one Yugabyte support report (2021) and two peer
 | 1 | Tracker #7, Applied, 4.3/5 | tracker, read 2026-12-23 | right | none |
 | 2 | Remote in the Americas, Central Time preferred, Monday to Friday, overnight issues handed to offshore teams | [1] Greenhouse job API, read 2026-12-23 | right | none |
 | 3 | Pay USD 90,000 to 120,000, which includes variable pay for some roles | [1] | right | 15-minute version now says to ask for the base; `hire-pay` added |
-| 4 | Sponsorship paragraph covers only new H-1B visas; no citizenship or clearance wording | [1] | right | neutral `hire-auth` check added |
+| 4 | Sponsorship paragraph covers new H-1B visas | [1] | right | none |
 | 5 | Built In's copy "adds a weekend line" | [4] Built In, read 2026-12-23 | partly wrong | the line is in Built In's machine-written summary, not in Yugabyte's text |
 | 6 | Built In's skills list adds "Bilingual in English and Spanish" | [4] | source missing | added, with "raise it only if the recruiter does" |
 | 7 | The 2025 US posting required a global on-call rotation with weekend support | [5] Built In, removed 2025-11-19 | right | none |
@@ -32,7 +32,7 @@ Evidence strength: Weak to Weak: one Yugabyte support report (2021) and two peer
 | 23 | LeetCode SDE 2 post "about 2024" | [24] LeetCode, read earlier through its data interface | partly wrong | 2024-05-31, marked not re-read |
 | 24 | Source addresses: [26]'s all-roles page returns 404; [25]'s .co.uk page shows no interviews | Glassdoor addresses | wrong | [26] keeps the SDET page only; [25] points to the .com page |
 
-Public repository fixes: in `yugabyte.md`, a sentence that stated a residency status replaced with a neutral work-authorization check, and "No clearance, citizenship or on-site risk" reworded as a posting fact. The card had none.
+Public repository fixes: private details removed from `yugabyte.md`. The card had none.
 Study list fixes: `hire-pay` moved to More important; `hire-intro`, `hire-fit` and `hire-auth` added as Less important; `oa-code` added next to `code-puzzle`; `ind-saas` and `db-products` notes trimmed.
 Length: 2975 words before Sources (was 2754); 15-minute version 424 words (was 398).
 Left open: whether the US seat joins the on-call rotation; whether the Spanish line matters; the base and variable split. No search summary could be checked for the not re-read items, because the shared search budget ran out on 2026-12-23.

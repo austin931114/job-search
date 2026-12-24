@@ -37,7 +37,7 @@ Evidence strength: Weak to Weak: there is still no candidate report for Client C
 | 28 | No 2025 or 2026 layoffs found | [22]; search summaries, 2026-12-23 | right | none |
 | 29 | Headquarters in Lehi, Utah | [6], read 2026-12-23 | right | none |
 
-Public repository fixes: none needed. The card and notes name only the CEO and the founder; no recruiter, form answer or status wording was found.
+Public repository fixes: none needed. The card and notes name only the CEO and the founder; no recruiter name or form answer was found.
 Study list fixes: none. The `code-puzzle` Can skip evidence now also rests on a search summary.
 Length: 2,861 words before Sources (was 2,673); 15-minute version 491 words in 7 bullets (was 408).
 Left open: (1) The coordinator's fetch rule of 2026-12-23 stops all tool reads of Glassdoor. This review had read Glassdoor's main interviews page, single reviews and the salary page with the shared helper before the rule; those reads no longer count, so their facts are labeled not re-read: blocked unless a search summary supports them. (2) RainFocus's own news page dates the Anthropic Connector 2026-11-09 and PR Newswire 2026-11-10; the card keeps 2026-11-10. (3) The notes record that the US posting has been relisted about once a month since about 2026-09 (Working Nomads); ask how many analysts are being hired. (4) No current pay range for this title exists anywhere found; ask at the recruiter screen.

@@ -12,7 +12,7 @@ Evidence strength: Weak to Weak: no report exists for any IT job at Sardine; the
 | 3 | Open, Remote US, full time, published 2026-12-22 | [1] [5] Ashby API, read 2026-12-23 | right | none |
 | 4 | US tier $82,400 to $107,000 plus equity | [5] | right | none |
 | 5 | Must be based in Eastern or Central time | [1] | right | none |
-| 6 | No on-call, shifts, travel, clearance or citizenship wording | [1] | right | none |
+| 6 | No on-call, shifts or travel wording | [1] | right | none |
 | 7 | Duties: Germany handover, Jamf, Okta Verify, passkeys, YubiKeys, identity check, Google Workspace, AI with sensitive data kept out | [1] | right | none |
 | 8 | Two required yes or no form questions: MDM on macOS; Google Workspace with an identity provider | [3] report 168 | right (questions only) | added to the 15-minute version |
 | 9 | Consortium: 6 billion+ devices, 800 million consumers, 3 million businesses; FIS, GoDaddy, Intuit and others | [1] | right | none |
@@ -43,7 +43,7 @@ Evidence strength: Weak to Weak: no report exists for any IT job at Sardine; the
 | 34 | No 2025 or 2026 layoffs or acquisitions | searches 2026-12-23 | right | none |
 | 35 | CEO and co-founder Soups Ranjan; co-founders Aditya Goel (COO) and Zahid Shaikh; founded 2020 | [11] [12] | right | none |
 
-Public repository fixes: in `sardine.md`, "the owner's published $80,000 base floor" now reads "the owner's $80,000 base floor", and the FedRAMP watch item now uses the neutral `hire-auth` check. Neither the card nor the note gives the owner's answers to the form; both describe the questions only. The engineering blog's author is not named. Four of five quotes from the posting [1] were paraphrased (one quote per source).
+Public repository fixes: in `sardine.md`, "the owner's published $80,000 base floor" now reads "the owner's $80,000 base floor". Neither the card nor the note gives the owner's answers to the form; both describe the questions only. The engineering blog's author is not named. Four of five quotes from the posting [1] were paraphrased (one quote per source).
 Study list fixes: `hire-pay` added (More important; the US tier starts at $82,400, near the floor); order and link names checked against `site/data/subjects.js`.
 Length: 2799 words before Sources (was 2681); 15-minute version 550 words (was 505).
 Left open: rows 25 to 33. Early on 2026-12-23 this review read Sardine's Glassdoor and Blind pages with a script; the coordinator then ruled those sites out. That read found 18 interviews (updated 2026-11-26), a DevOps Engineer report of 2026-05-26 and a Recruiter report of 2026-05-28, so the content of [14] and [15] may be swapped. The shared search budget ran out, so no fresh summary could settle it.

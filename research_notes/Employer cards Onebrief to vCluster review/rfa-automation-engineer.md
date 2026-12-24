@@ -26,7 +26,7 @@ Evidence strength: Weak to Weak: no interview report exists for this RFA or its 
 | 17 | Careers page: four reasons to join | [3], read 2026-12-23 | right | none |
 | 18 | Leadership page lists no CEO; the CTO leads engineering, including Titan's agentic core | [5], read 2026-12-23 | right | none |
 | 19 | Pay reference: New York Client Services Engineer, $80,000 to $100,000 | [2] Lever API, [9] | right | now cites the Lever API |
-| 20 | No clearance, citizenship or sponsorship line | [13] | right | none |
+| 20 | Conditions in the posting | [13] | right | none |
 
 Public repository fixes: in `rfa.md`, the names of the new President, COO, CTO and CRO are removed (titles kept).
 Study list fixes: descriptions shortened; order and link names checked against `site/data/subjects.js`; `hire-pay` is linked because no pay is posted.

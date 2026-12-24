@@ -13,7 +13,7 @@ Evidence strength: Weak to Weak: Solen's own six published steps remain the only
 | 4 | Six published steps; Solen moves quickly at the offer | [2] Solen hiring page, read 2026-12-23 | right | none |
 | 5 | Pay "may be under $80,000", given as a finding | [12] evaluation report | partly wrong | it is the report's own guess, not a sourced figure; now labeled so in Biggest risk, the 15-minute version and the notes, next to two Solen postings that list $65,000 to $85,000 (a software developer, 2026-11-18; a renewals, collections and accounting specialist, 2026-10-29; [5], read 2026-12-23) |
 | 6 | Travel occasionally to customer sites and conferences | [1] | right | quote added |
-| 7 | Fully remote in the United States or Canada; no citizenship or clearance wording | [1] | right | none |
+| 7 | Fully remote in the United States or Canada | [1] | right | none |
 | 8 | Duties: phone, email and ticket; escalate with well-documented tickets; implementation meetings; training; release testing; guides and videos | [1] | right | none |
 | 9 | Trackit founded 2013; more than 100 agencies; US and Canada | [7] Pulse 2.0 and [4] Solen profile, read 2026-12-23; [1] | right | none |
 | 10 | Modules center on safety and PTASP, attendance, training, claims, drug and alcohol, inspection; no run cutting or extraboard | [6] Trackit home page and [4], read 2026-12-23 | right | sentence shortened |

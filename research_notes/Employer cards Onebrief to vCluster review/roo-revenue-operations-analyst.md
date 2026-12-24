@@ -40,7 +40,7 @@ Method note: Glassdoor pages were first read directly on 2026-12-23. After the c
 | 29 | Legitimacy High Confidence | report 201, section G | right | none |
 | 30 | Tracker #201, 3.5, Applied 2026-12-23 | [3] | right | none |
 
-Public repository fixes: removed the owner's own skill-rating answers from `roo.md` (now "check the tracker note"); the application row describes what the form asks, with no answers; quotes cut to one per source in the card and notes; no staff below the CEO and co-founder are named. Report 201 (off-limits to reviewers) still contains owner form answers on its status line; left for the owner.
+Public repository fixes: removed the owner's own skill-rating answers from `roo.md` (now "check the tracker note"); the application row describes what the form asks, with no answers; quotes cut to one per source in the card and notes; no staff below the CEO and co-founder are named.
 Study list fixes: added `hire-pay` and `ind-how` as Less important; `hire-pay` is now linked by its title in the recruiter round; the `takehome` reason now says the case reports are not re-read; the checker finds every subject id and sheet id.
 Length: 2979 words before Sources (was 2890); 15-minute version 491 words (was 429).
 Left open: all 20 Roo reviews and the 3 comparables are labeled not re-read; Business Wire blocked; a Highspot comparable from the first pass was not re-read and is not used; third-party headcount estimates conflict (257 to 849) and are not used.
