@@ -2899,17 +2899,18 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "Which tool would you use to run evals on an AI app today?",
-        "p": "I'd use a tool that exists now, such as Promptfoo or a cloud's managed graders. OpenAI shut down its own Evals API and dashboard on November 30, 2026, and it names Promptfoo as the replacement. On AWS there is AgentCore Evaluations, and on Azure there are the Microsoft Foundry evaluators. Whichever I use, I'd check the pass mark before I trust a pass.",
+        "p": "I'd use Promptfoo, or the graders of the cloud that we're on: AgentCore Evaluations on AWS, or the Microsoft Foundry evaluators on Azure. I wouldn't start on OpenAI's own Evals API. It shut down on November 30, 2026, and OpenAI names Promptfoo as the replacement. The test cases matter more than the tool: real questions, with the answers that we want. And I'd check the pass mark before I trust a pass.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
+          "Tools that exist now: Promptfoo, AgentCore Evaluations, Foundry evaluators.",
           "OpenAI shut down its Evals API and dashboard on November 30, 2026.",
-          "OpenAI names Promptfoo, which it agreed to buy in March 2026, as the replacement.",
-          "AWS sells managed graders as AgentCore Evaluations, generally available since March 2026.",
-          "Foundry's AI-judged quality evaluators score 1 to 5 and pass at 3 by default."
+          "The test cases are yours. They move with you to the next tool.",
+          "Foundry's AI graders score 1 to 5 and pass at 3 by default. Check that mark.",
+          "Read a sample by hand. A grader that nobody checks proves little."
         ],
         "tier": "more",
         "part": "points"
@@ -2917,7 +2918,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Which coding benchmark would you quote?** Not SWE-bench Verified as the headline. OpenAI stopped reporting it in February 2026 and reports SWE-bench Pro instead.",
+          "**Which coding benchmark would you quote?** None as the headline. OpenAI stopped reporting SWE-bench Verified in February 2026 and recommended SWE-bench Pro. In July it took that advice back, because about 30% of the tasks are broken. I'd show the pass rate on our own test cases.",
           "**Why did SWE-bench Verified lose its place?** Models have seen its tasks in training, and many of its tests are flawed.",
           "**What happened to Langfuse?** ClickHouse bought it in January 2026. Langfuse is an open-source tool for tracing and evaluating LLM apps."
         ],
@@ -2932,7 +2933,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "\"This model is best because it leads SWE-bench Verified.\" Models have seen those tasks in training, and many of the tests are flawed, so the score is weak evidence.",
+        "trap": "\"This model is best because it leads SWE-bench Verified.\" Models have seen those tasks in training, and many of the tests are flawed, so the score is weak evidence. OpenAI no longer recommends SWE-bench Pro either.",
         "tier": "more",
         "part": "trap"
       },
@@ -2950,7 +2951,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "ClickHouse bought Langfuse, the open-source tool for tracing and evaluating LLM apps, in January 2026.",
-          "OpenAI stopped reporting SWE-bench Verified in February 2026 because models have seen its tasks in training and many of its tests are flawed; it reports SWE-bench Pro instead. So don't quote Verified as the headline coding score."
+          "OpenAI stopped reporting SWE-bench Verified in February 2026 because models have seen its tasks in training and many of its tests are flawed. It recommended SWE-bench Pro instead, and took that back in July 2026, because about 30% of its tasks are broken. So don't quote either one as the headline coding score."
         ],
         "tier": "less"
       }
@@ -2976,7 +2977,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Amazon Bedrock AgentCore release notes", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html", "why": "AgentCore Evaluations generally available, March 2026." },
       { "title": "Microsoft Foundry RAG evaluators", "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators", "why": "The 1 to 5 scale and the pass mark." },
       { "title": "ClickHouse acquires Langfuse", "url": "https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability", "why": "January 2026." },
-      { "title": "OpenAI: why we no longer evaluate SWE-bench Verified", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", "why": "February 2026." }
+      { "title": "OpenAI: why we no longer evaluate SWE-bench Verified", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", "why": "February 2026." },
+      { "title": "OpenAI: separating signal from noise in coding evaluations", "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations", "why": "July 2026: takes back the advice to use SWE-bench Pro. Read 2026-12-24." }
     ]
   },
   {

@@ -423,6 +423,7 @@
         "**MetricFlow:** dbt's engine that turns metric definitions into SQL. [[dbt-metricflow]]"
       ],
       next: [
+        { q: "How do you make sure that every team uses the same definition of a KPI?", a: "I get one owner and one written definition: what counts, which date, and which rows stay out. I put it in one place in code, and every dashboard reads it from there. The old versions get an end date, or people keep using them." },
         { q: "Two teams disagree on active users. What do you do?",
           a: "Get both definitions in writing, show the gap on the same data, and let the owner choose. If both are needed, give them different names." },
         { q: "Who should own a metric?", a: "The team that makes decisions with it. The data team owns the code." },
@@ -432,8 +433,8 @@
       ],
       q: "What is a semantic layer, and why would a company want one?",
       a: "A semantic layer is one place where each business number is defined in code. Without it, finance, product and a dashboard can each write their own version of revenue and end up with three answers. With it, you define revenue once, say what it can be grouped by, and every tool uses that definition. The tool writes the SQL. LookML does this for Looker. Power BI has semantic models, Tableau has Tableau Semantics, and dbt, Snowflake and Databricks each have their own version. It also helps AI tools, because they can use a defined metric instead of guessing at joins. But the tool is the easy part. The hard part is agreeing on the rules: what counts, which date, whether refunds are in, and who owns it. I write that down first, get the owner to agree, and then put it in code.",
-      short: "I get one owner and one written definition: what counts, which date, and which rows stay out. Then I put it in one place in code, such as a semantic layer, so every dashboard reads the same number. When two teams disagree, I show them both results for one month and the rows that differ, and the owner decides. If both numbers are useful, I give them two different names, so nobody mixes them up.",
-      points: ["One owner, and one written definition.", "What counts, which date, and which rows stay out.", "One place in code, a semantic layer or a shared model.", "Show the rows that differ, not only the totals.", "Two useful numbers get two names."],
+      short: "A semantic layer is one place, in code, where each business number is defined once: what counts, which date, and which rows stay out. Dashboards and AI tools ask it for revenue by month, and it writes the SQL. Without it, finance, product and a dashboard each write their own revenue, and the numbers don't agree. The tool is the easy part. The hard part is that people agree on one definition, so each number needs an owner.",
+      points: ["One place in code for each number: the formula, the date, the rows left out.", "Dashboards and AI tools ask for the number. The layer writes the SQL.", "Without it, finance, product and a dashboard give three answers.", "It doesn't end a disagreement. People do, so each number has an owner.", "Looker, Power BI, dbt, Snowflake and Databricks each have their own version."],
       basis: "know",
       s: "lk-what pbi-star dbt-metricflow sf-sem dbx-metric tab-next",
       deep: [

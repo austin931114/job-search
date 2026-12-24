@@ -207,8 +207,8 @@
         "Write the bar heights into a small table like this one before any math. The overall renewal rate is the weighted average: 0.4 x 90 + 0.5 x 60 + 0.1 x 20 = 68%. Of the customers who did not renew (0.04 + 0.20 + 0.08 = 32% of all), the share on monthly plans is 0.20 / 0.32, about 62.5%. That second question is Bayes read from a chart (worked out)."
       ],
       breaks: [
-        "**Comparing one option's best case with the other's average.** Use the expected value of both.",
         "**Leaving out the cost.** Compare expected profit, not expected value.",
+        "**Comparing one option's best case with the other's average.** Use the expected value of both.",
         "**Stopping at the average.** Say what happens in the bad case, and whether the owner can live with it.",
         "**Inventing a probability.** If you are not given one, work out the break-even probability and ask whether it is likely."
       ],
@@ -219,10 +219,12 @@
       ],
       q: "A streaming service can renew a series for $8 million, which brings $10 million of value, or start a new series for $6 million: a 40% chance of a hit worth $20 million, otherwise $3 million. Which would you pick?",
       a: "Let me put both on the same footing, expected profit. Renewing costs 8 and brings 10 for sure, so it makes $2 million. The new series costs 6. It brings 20 with a 40% chance and 3 with a 60% chance, which is an expected 8 plus 1.8, so 9.8. Minus the cost, that is $3.8 million. So on expected value the new series wins by $1.8 million. But it is much riskier: 60% of the time it brings only 3 against a cost of 6, a $3 million loss. So I would ask two things. First, where the 40% comes from, because the new series ties with the renewal at about a 29% hit chance, so the estimate matters. Second, whether the company can take a loss on one show. A service with many shows can, and should take the better bet. If this is its only big show this year, I would renew.",
-      short: "I'd first ask what a flop still brings in. Say $3 million. Then the new series is worth 0.4 times 20 plus 0.6 times 3, which is 9.8, minus the 6 it costs: $3.8 million, against $2 million for renewing. But 60 percent of the time it loses 3 million. So a service with many shows should take it. If a flop brings in nothing, the two are equal, and I'd renew.",
-      points: ["**Ask for the missing number.** What does a flop bring in?", "**Expected profit.** 0.4 times 20 plus 0.6 times 3, minus 6, is $3.8 million.", "**Compare.** $2 million for sure if they renew.", "**Risk.** 60 percent of the time the new series loses $3 million.", "**Break-even.** With $3 million from a flop, the two tie at a hit chance of about 29 percent."],
+      short: "On expected profit I'd pick the new series. It's worth 0.4 times 20 plus 0.6 times 3, which is 9.8, minus the 6 it costs. That's $3.8 million, against $2 million for renewing. But six times in ten it loses $3 million. A service with many shows should take it. If this is the only big show this year, I'd renew.",
+      points: ["**New series.** 0.4 x 20 + 0.6 x 3 - 6 = $3.8 million expected profit.", "**Renewal.** 10 - 8 = $2 million, for sure.", "**Risk.** Six times in ten, the new series loses $3 million.", "**Break-even.** They tie at a hit chance of about 29%. How sure is the 40%?", "**Who can take a loss?** With many shows, take the better bet. With one, renew."],
       basis: "know",
       next: [
+        { q: "What if the question doesn't say what a flop brings in?", a: "Then I ask, because it decides the case. If a flop brings in nothing, the new series makes 0.4 x 20 - 6 = $2 million, the same as the renewal (worked out). Then I'd take the sure one." },
+        { q: "How many donors must come to a gala before it beats an online appeal?", a: "The gala has to earn back its fixed cost, and also the profit that the appeal would bring. I divide that sum by what one guest brings after food and seat. With $20,000 of fixed cost, an appeal that makes $10,000, and $150 from each guest, it takes 200 guests (worked out)." },
         { q: "How sure must we be of a hit for the new series to tie?", a: "p x 20 + (1 - p) x 3 - 6 = 2 gives 17p = 5, so p is about 29% (worked out)." },
         { q: "The board cannot afford a loss this year. Now?", a: "Renew. Say that you are paying about $1.8 million of expected profit for the certainty." },
         { q: "Overall renewal fell from 68% to 60%, but no customer group changed. How?", a: "The mix changed: fewer customers are in the group that renews at 80%. Split by group before you blame the product." },

@@ -427,38 +427,38 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "part": "short",
         "h": "Short answer",
-        "ask": "A transformer takes 80 weeks. How do you make sure it arrives in time?",
-        "p": "I back-schedule from the date the equipment must be working: need date, minus commissioning, minus installation, minus lead time gives the latest order date. I add a buffer for approvals and shipping. I confirm the lead time with the factory, because published ranges move with the market. After the order goes out, I check the confirmed ship date every week and raise a slip early, while there is still time to change the plan.",
         "tier": "more",
-        "part": "short"
+        "ask": "When do you order a part, and how much safety stock do you keep?",
+        "p": "It depends on the part. For one big item, such as a transformer, I work back from the day it must run: minus commissioning, installation, lead time and a buffer. For parts that I buy again and again, I use a reorder point: what we use during the lead time, plus safety stock. At 6 a day, 10 days and 20 spare, I reorder at 80. I keep more safety stock when demand or delivery varies a lot, or when running out is expensive."
       },
       {
+        "part": "points",
         "h": "Key points",
-        "ul": [
-          "The schedule works backward from the date the equipment must be working.",
-          "The latest order date is the need date minus commissioning, installation and lead time.",
-          "The plan has a buffer for approvals and shipping.",
-          "The lead time is confirmed with the factory, not taken from a published range.",
-          "The confirmed ship date is checked every week, and a slip is raised early."
-        ],
         "tier": "more",
-        "part": "points"
+        "ul": [
+          "Big item: need date minus commissioning, installation, lead time and a buffer.",
+          "Regular part: reorder at the demand during the lead time plus safety stock.",
+          "Safety stock = service factor × spread of daily demand × √ lead time in days.",
+          "The factor is 1.65 for 95% and 2.33 for 99%. The last percent cost the most.",
+          "Confirm the lead time with the factory, and check the ship date every week."
+        ]
       },
       {
+        "part": "followups",
         "h": "Follow-up questions",
-        "ul": [
-          "**The hall must be energized in week 116. When do you order the transformer?** With 6 weeks of commissioning and 10 of installation, 116 minus 6 minus 10 minus 80 is week 20.",
-          "**How do you decide when to reorder a spare part?** I use a reorder point: demand during the lead time plus safety stock. At 6 a day, a 10-day lead time and 20 of safety stock, I reorder at 80.",
-          "**What if the supplier's lead time varies too?** I add the lead-time spread to the safety stock calculation. It often matters more than demand, so making the supplier reliable can be cheaper than holding stock.",
-          "**How do FOB shipping point and FOB destination differ?** These are US domestic terms. With shipping point, the buyer has the risk once the carrier gets the goods. With destination, the seller has it until delivery."
-        ],
         "tier": "more",
-        "part": "followups"
+        "ul": [
+          "**How do you calculate safety stock?** A factor for the service level, times the standard deviation of daily demand, times the square root of the lead time in days. For 40 a day with a spread of 12, 9 days and 95%, that is 1.65 × 12 × 3, about 60. So I reorder at 40 × 9 + 60 = 420.",
+          "**A transformer takes 80 weeks. How do you make sure it arrives in time?** I work back from the date. If the hall must be energized in week 116, with 6 weeks of commissioning and 10 of installation, the order goes out by week 20, or earlier for a buffer. I confirm the lead time with the factory, because published ranges move with the market. Then I check the confirmed ship date every week and raise a slip early, while there is still time to change the plan.",
+          "**What does FOB mean, and which Incoterms do you know?** In a US contract, FOB says who carries the risk on the way. With FOB shipping point, it is the buyer, once the carrier has the goods. With FOB destination, it is the seller, until delivery. Incoterms are the international rules: EXW asks the least of the seller, and DDP the most. For a container or a truck I'd use FCA, because FOB under Incoterms is only for ships.",
+          "**What if the supplier's lead time varies too?** I add the lead-time spread to the safety stock calculation. It often matters more than demand, so making the supplier reliable can be cheaper than holding stock."
+        ]
       },
       {
         "h": "Trap",
-        "trap": "Mixing the two FOB rules. FOB in a US contract comes from the Uniform Commercial Code. FOB under Incoterms is a sea-only rule, so for a container or a truck, FCA (free carrier) is usually right.",
+        "trap": "Using the standard safety stock formula for spare parts with lumpy demand. It assumes steady demand. For a critical spare, decide from the cost of being without it, often a minimum of one or two on hand.",
         "tier": "more",
         "part": "trap"
       },
@@ -470,7 +470,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Using the standard safety stock formula for spare parts with lumpy demand. It assumes steady demand. For a critical spare, decide from the cost of being without it, often a minimum of one or two on hand.",
+        "trap": "Mixing the two FOB rules. FOB in a US contract comes from the Uniform Commercial Code. FOB under Incoterms is a sea-only rule, so for a container or a truck, FCA (free carrier) is usually right.",
         "tier": "more",
         "part": "trap"
       }

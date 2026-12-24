@@ -59,12 +59,13 @@
             "              celsius REAL, UNIQUE (sensor, at))''')",
             "",
             "class ReadingIn(BaseModel):",
-            "    at: datetime",
+            "    at: AwareDatetime                             # the time must name its zone",
             "    celsius: float = Field(ge=-90, le=60)",
             "",
             "@app.post('/sensors/{sensor}/readings', status_code=201, dependencies=[Depends(writer)])",
             "def add(sensor: str, body: ReadingIn, response: Response):",
-            "    row = (sensor, body.at.isoformat(), body.celsius)",
+            "    at = body.at.astimezone(timezone.utc).isoformat()   # all in UTC, so the text sorts by time",
+            "    row = (sensor, at, body.celsius)",
             "    try:",
             "        with db:                                  # saves, or undoes everything on an error",
             "            new = db.execute('''INSERT INTO readings (sensor, at, celsius)",
@@ -84,7 +85,7 @@
             "                         ORDER BY at DESC LIMIT 1''', (sensor,)).fetchone()",
             "    return {'latest': last['celsius'], 'low': row['low'], 'high': row['high']}"
           ].join("\n"),
-          note: "The framework checks the data and answers 422 by itself when a value is wrong or missing (tested) [[fa-errors]]. `with db` saves, or takes everything back on an error [[py-sqlite3]]. The unique rule decides whether a reading was sent before, not a `SELECT` before the `INSERT`." },
+          note: "The framework checks the data and answers 422 by itself when a value is wrong or missing, or when the time has no zone (tested) [[fa-errors]]. `AwareDatetime` comes from `pydantic`, `timezone` from `datetime`. `with db` saves, or takes everything back on an error [[py-sqlite3]]. The unique rule decides whether a reading was sent before, not a `SELECT` before the `INSERT`." },
         { title: "Who may call it, and pages (tested)",
           code: [
             "def role(x_api_key: Annotated[str | None, Header()] = None):",
@@ -104,7 +105,7 @@
             "    return {'items': page, 'next': page[-1]['id'] if len(rows) > limit else None}"
           ].join("\n"),
           note: "A page starts after the last id that the caller has seen, and it reads one row more than asked, only to know whether there is a next page. A 401 needs a `WWW-Authenticate` header [[rfc9110]]. A dependency in the decorator runs before the endpoint, and its return value isn't used [[fa-decorator-deps]]." },
-        { title: "The three tests worth writing first (tested with pytest 9.2.0)",
+        { title: "The four tests worth writing first (tested with pytest 9.2.0)",
           code: [
             "def test_latest_goes_by_time_not_by_arrival():",
             "    assert [send(h, c).status_code for h, c in ((9, 4.5), (12, 8), (10, -1))] == [201] * 3",
@@ -114,12 +115,17 @@
             "def test_the_same_reading_twice():",
             "    assert [send(9, 4.5).status_code, send(9, 4.5).status_code] == [201, 409]",
             "",
+            "def test_two_time_zones():",
+            "    times = (12, 'Z'), (7, '-05:00'), (8, '-05:00')      # 12:00, 12:00 and 13:00 in UTC",
+            "    assert [send(h, h, zone=z).status_code for h, z in times] == [201, 409, 201]",
+            "    assert api.get('/sensors/roof/summary', headers=READ).json()['latest'] == 8",
+            "",
             "@pytest.mark.parametrize('celsius, headers, code', [",
             "    (4, {}, 401), (4, READ, 403), (400, WRITE, 422)])",
             "def test_refused(celsius, headers, code):",
             "    assert send(9, celsius, headers).status_code == code"
           ].join("\n"),
-          note: "`send` is a small helper that posts one reading. `TestClient` calls the app without starting a server [[fa-testing]]." },
+          note: "`send` is a small helper that posts one reading at a full hour, in UTC unless the test names a zone. `TestClient` calls the app without starting a server [[fa-testing]]." },
         [
           "**The order to work in.** 5 minutes: addresses, answers and errors. 10 minutes: the table, one endpoint, one test. Then the summary, then pages, then keys. Run the tests after each step.",
           "**Ask three things.** Who calls it? How many rows will there be? May the same thing arrive twice?",
@@ -127,8 +133,9 @@
         ]
       ],
       breaks: [
-        "**Looking for a double with a SELECT first.** Two calls at the same moment both find nothing. Let a unique rule in the table decide, and turn its error into a 409.",
+        "**Looking for a double with a SELECT first.** Two calls at the same moment both find nothing. Let a unique rule decide, and turn its error into a 409.",
         "**SQL put together from text.** A quote in a name then becomes part of the command. Values go in through `?` [[py-sqlite3]].",
+        "**Times from two zones, sorted as text.** 11:30 in New York is 16:30 in UTC, but as text it comes before 12:00. Store every time in UTC.",
         "**The latest by id.** Readings can arrive late. The latest one is the one with the latest time.",
         "**No test until the end.** With five minutes left you have nothing that surely works. Write one test right after the first endpoint."
       ],
@@ -139,6 +146,7 @@
         "**Safe to repeat (idempotent):** sending it twice has the same effect as once. GET, PUT and DELETE are defined that way, POST isn't [[rfc9110]]."
       ],
       next: [
+        { q: "The sensors are in two time zones. What changes?", a: "I accept only a time that names its zone, and turn it into UTC before I store it. Then the text sorts by time, and the same moment sent from two zones is still one reading. A time without a zone gets a 422." },
         { q: "Which status code do you use when?",
           a: "201 when something was created, with its address in the `Location` header. 204 when there is nothing to send back, for example after a delete. 401 means: I don't know who you are. 403: I know you, but you may not do this. 404: not there. 409: it clashes with what is stored. 422: I can read it, but a value is wrong [[rfc9110]]. 500 is only for our own mistakes." },
         { q: "There will be a million readings for each sensor. What changes?",
@@ -149,9 +157,9 @@
           a: "The second call finds the same sensor and time, and the unique rule stops it, so there is no second row. I answer 409, or I return the stored reading with 200, whatever we agreed on. When the data has no natural key, the sender adds a key of its own to each request, and I store that with the row." }
       ],
       q: "Build a small API that stores sensor readings and returns the latest, the lowest and the highest one.",
-      a: "First I agree on the addresses: one to add a reading, one to list them in pages, one for the summary. I ask who may call it, how many readings there will be, and what happens when the same reading is sent twice. Then I build one path from end to end: the table, the endpoint that adds a reading, and a test that adds one and reads it back. The framework checks the data, so the time must be a real time and the temperature must be possible. The table has a unique rule on sensor and time, so a repeated reading gives a conflict and not a second row. For the summary I ask the database for the lowest and the highest value, and I take the latest by its time, not by its arrival, because readings can come late. With no readings I return not found. Then I add keys, pages, and tests for the bad cases: no key, a wrong value, the same reading twice. At the end I say what I left out, such as logs and limits.",
-      short: "I agree on the addresses and answers first, then I build one path end to end: table, endpoint, test. The framework checks the values, and a unique rule on sensor and time stops doubles. The summary takes the latest by its time, not by its arrival. Then come pages, a key for each caller, and tests for the bad cases. At the end I say what is missing for real use.",
-      points: ["**Addresses first.** Method, address, good answer, errors: write them down before you type code.", "**One path end to end.** Table, endpoint, test. Then the next one.", "**The database guards doubles.** A unique rule, and its error becomes a 409.", "**Late data.** \"Latest\" goes by the time of the reading, not by the order of arrival.", "**Bad cases.** No key, wrong value, same thing twice, nothing there: one small test for each."],
+      a: "First I agree on the addresses: one to add a reading, one to list them in pages, one for the summary. I ask who may call it, how many readings there will be, and what happens when the same reading is sent twice. Then I build one path from end to end: the table, the endpoint that adds a reading, and a test that adds one and reads it back. The framework checks the data, so the time must be a real time with its zone, and the temperature must be possible. I store every time in UTC. The table has a unique rule on sensor and time, so a repeated reading gives a conflict and not a second row. For the summary I ask the database for the lowest and the highest value, and I take the latest by its time, not by its arrival, because readings can come late. With no readings I return not found. Then I add keys, pages, and tests for the bad cases: no key, a wrong value, the same reading twice. At the end I say what I left out, such as logs and limits.",
+      short: "I agree on the addresses and answers first, then I build one path end to end: table, endpoint, test. The framework checks the values, and a unique rule on sensor and time stops doubles. I store every time in UTC, and the summary takes the latest by its time, not by its arrival. Then come pages, a key for each caller, and tests for the bad cases. At the end I say what is missing for real use.",
+      points: ["**Addresses first.** Method, address, good answer and errors, before any code.", "**One path end to end.** Table, endpoint, test. Then the next one.", "**The database guards doubles.** A unique rule, and its error becomes a 409.", "**Late data.** The latest goes by the time of the reading, in UTC, not by arrival.", "**Bad cases.** No key, wrong value, sent twice, nothing there: one test for each."],
       basis: "know",
       s: "rfc9110 py-sqlite3 fa-errors fa-testing",
       terms: ["idempotent", "unit-test"] },

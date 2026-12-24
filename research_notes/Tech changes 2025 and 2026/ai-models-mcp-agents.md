@@ -54,7 +54,7 @@ Line numbers are as of 2026-12-23, about 12:30. Another session is editing the A
 | Embedding models unchanged, price per million tokens:<br>- text-embedding-3-small: $0.02.<br>- text-embedding-3-large: $0.13.<br>- ada-002: $0.10.<br>No newer OpenAI embedding model is listed. | As of 2026-12-23 | Pricing (fetched) | Less important |
 | Open-weight models: gpt-oss-120b and gpt-oss-20b, then gpt-oss-safeguard. Bedrock serves them without an AWS Marketplace subscription. The OpenAI models and pricing pages do not list them. | August 2025 (memory); safeguard 2025-10-29 | Changelog (fetched); https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html (fetched) | Less important |
 | OpenAI agreed to buy Promptfoo, the open-source eval and red-teaming tool. | Announced 2026-03-09 | https://openai.com/index/openai-to-acquire-promptfoo/ (fetched) | Less important |
-| OpenAI stopped reporting SWE-bench Verified because many of its tasks are flawed, and pointed to SWE-bench Pro instead. A later OpenAI post reportedly found broken tasks in Pro as well (snippet only). | 2026-02-23 | https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/ (fetched) | Less important |
+| OpenAI stopped reporting SWE-bench Verified because many of its tasks are flawed, and pointed to SWE-bench Pro instead. In July 2026 OpenAI found about 30% of the tasks in Pro broken and took that advice back (https://openai.com/index/separating-signal-from-noise-coding-evaluations, read 2026-12-24). | 2026-02-23 | https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/ (fetched) | Less important |
 | OpenAI models on Bedrock: GPT-6 Sol, GPT-6 Luna, GPT-6 Astra, GPT-6.2 Cyber and GPT-5.6 Terra. Remote MCP does not work there. | No date on the page | https://developers.openai.com/api/docs/guides/amazon-bedrock (fetched) | Less important |
 
 ### Google
@@ -355,7 +355,6 @@ Results:
   - The AgentCore Policy and Evaluations GA dates.
   - Nova 2 prices.
   - agentgateway joining the Agentic AI Foundation.
-  - OpenAI's reported doubts about SWE-bench Pro.
   - Meta's Muse Spark and Muse Glimmer.
   - Qwen3.5 and Qwen 4 dates (Wikipedia).
   - The Mistral 5 date (TechCrunch).

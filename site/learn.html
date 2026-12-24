@@ -495,7 +495,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
 
   // What a question such as "Here is a query plan" is about: the first code of its text, without the remarks and without the repair.
-  var ABOUT = /\b(?:this|here is|you get)\b[^.,?!]{0,40}\b(code|40-line function|small repo|query plan|query|pull request|iostat|error|project)\b/i;
+  var ABOUT = /\b(?:this|here is|you get)\b[^.,?!]{0,40}\b(code|40-line function|small repo|query plan|query|pull request|iostat|error|project|regression output)\b/i;
   function look(q) {
     var first = ABOUT.test(q.ask) ? deepParts(q).parts.slice(0, 2).map(function (p) { return p.html; }).join('') : '', m = /<pre\b[^>]*>([\s\S]*?)<\/pre>/.exec(first), end = false;
     if (!m) return '';
@@ -507,7 +507,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   // It stands under the question. Once the answer is open it waits in a closed part, and the answer comes first.
   function exhibit(q, shown) {
-    var code = look(q), name = code && ({ 'query plan': 'The query plan', iostat: 'The output', error: 'The error' }[ABOUT.exec(q.ask)[1].toLowerCase()] || 'The code');
+    var code = look(q), name = code && ({ 'query plan': 'The query plan', iostat: 'The output', 'regression output': 'The output', error: 'The error' }[ABOUT.exec(q.ask)[1].toLowerCase()] || 'The code');
     if (!code) return '';
     code = '<pre data-nogloss><code>' + hang(code) + '</code></pre>';
     return shown ? '<details class="ways"><summary>' + name + '</summary>' + code + '</details>' : code;

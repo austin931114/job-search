@@ -168,16 +168,21 @@
       why: "Eight reports, six at Capital One: explain a regression table, its p-value and its R-squared to a business partner, or critique and fix a model. Google asks how to rank features, and OpenAI what to do with highly correlated inputs. [[pc-cap-stat pc-cap-ab aced-cap-ds aced-st]]",
       what: "Read each line in the business's units. A coefficient is the average difference in the outcome for one more unit of an input, with the other inputs held fixed. Its p-value says how often an estimate at least this far from zero would appear by chance if the true coefficient were zero. R-squared is the share of the variation in the outcome that the model explains. [[psu-corr]]",
       more: [
-        { title: "A regression of 30-day spend in a test (made up, n = 2,000, R-squared 0.04)", head: ["Term", "Coefficient", "Standard error", "p-value"], rows: [
-          ["Intercept", "41.20", "0.70", "below 0.001"],
-          ["Treatment (1 = new page)", "2.40", "0.95", "0.012"],
-          ["Tenure, in years", "1.10", "0.13", "below 0.001"]
-        ] },
+        { title: "The regression output (made up)",
+          code: [
+            "Outcome: spend per user over 30 days, in dollars",
+            "Users: 2,000     R-squared: 0.04",
+            "",
+            "Term                      Coefficient   Standard error   p-value",
+            "Intercept                       41.20             0.70    <0.001",
+            "Treatment (1 = new page)         2.40             0.95     0.012",
+            "Tenure, in years                 1.10             0.13    <0.001"
+          ].join("\n") },
         "**Read aloud:** users who saw the new page spent $2.40 more over 30 days, comparing users with the same tenure. The 95% range is 2.40 plus or minus 1.96 x 0.95, so $0.54 to $4.26 (tested). Each extra year of tenure goes with $1.10 more.",
         "**R-squared of 0.04** means the model explains 4% of the differences in spend between users. That is normal, because people spend differently for many reasons. It does not weaken the treatment estimate, which rests on the random split. In large data a result can also be significant and still small. [[psu-corr]]",
         "**Categories.** A variable with c groups goes in as c - 1 indicator (0 or 1) columns, and the group left out is the reference. With regions North, South and West and North as the reference, the South coefficient is the difference from North. [[psu-dummy]]",
         "**A number that should not be a straight line.** Hour of day entered as 0 to 23 forces the effect to change by the same amount every hour, from midnight to 11 pm. Delays peak in the evening, so that line fits badly. Put the hour in as bands (morning, midday, evening, night), each an indicator column, or as connected straight pieces that change slope at chosen points, called a piecewise linear model or a simple spline. [[psu-dummy]] A plot of the residuals against the hour shows the problem: a curve instead of random scatter.",
-        "**Correlated inputs (multicollinearity).** The variance inflation factor is VIF = 1 / (1 - R squared of that input on the others). Above 4 deserves a look, above 10 is serious. It inflates the standard errors, but does not stop good predictions. Remedies: drop or combine inputs, or collect more data. [[psu-vif]]",
+        "**Correlated inputs (multicollinearity).** The variance inflation factor is VIF = 1 / (1 - R squared of that input on the others). Above 4 deserves a look, above 10 is serious. It makes each coefficient less certain, but does not stop good predictions. Remedies: drop or combine inputs, or collect more data. [[psu-vif]]",
         "**A line can mislead.** One line through all charging fees says $4.53 plus $0.24 per kWh. A line through the energy fees alone says $0.40, the real price. Outliers bend the line too, and a prediction beyond the data is risky. [[itl-pmd141]]"
       ],
       breaks: [
@@ -187,19 +192,19 @@
         "**Ranking features by raw coefficient.** It depends on the units of each input."
       ],
       checks: [
-        "Read the table above aloud in under a minute.",
+        "Read the output above aloud in under a minute.",
         "Know what R-squared is and what it is not.",
         "Know VIF and the two cut-offs."
       ],
       q: "Here is the regression output from our checkout test. Explain it to a business partner who has no statistics background.",
       a: "The main line is the treatment row. People who saw the new page spent $2.40 more on average over 30 days than people who did not, comparing people with the same time as customers. The p-value of 0.012 says that a gap this large or larger would be unlikely if the page made no difference. A better way to put it is the range: the data fit an increase of somewhere between about 50 cents and $4.25 per user. The tenure line says that customers who have been with us longer spend more, about $1.10 per year, which we expected. You may notice the R-squared of 0.04. That means our two inputs explain only 4% of why some people spend more than others, which is normal, because spending depends on many things we do not model. It does not change the answer to our question. Because users were split at random, the $2.40 estimates the effect of the page itself, not just a link.",
-      short: "People who saw the new page spent $2.40 more on average over 30 days than those who did not, comparing customers of the same tenure, and the data fit a rise of about 50 cents to $4.25 per user. The R-squared of 0.04 means our inputs explain 4% of the differences in spending, which is normal. Because users were split at random, the $2.40 estimates the page's own effect.",
-      points: ["**Treatment row.** People who saw the new page spent $2.40 more on average over 30 days, at the same tenure.", "**Range, not just p.** The p-value is 0.012; the data fit about 50 cents to $4.25 per user.", "**Tenure.** Each year as a customer goes with about $1.10 more spend.", "**Low R-squared is normal.** The inputs explain 4% of differences in spending; that does not change the answer.", "**Random split.** Because users were split at random, the $2.40 estimates the effect of the page itself."],
+      short: "The new page seems to help. People who saw it spent $2.40 more over 30 days, on average, than those who didn't, comparing customers of the same tenure. The data fit a gain of anywhere from about 50 cents to $4.25 per user. Because people were split at random, $2.40 is our best estimate of what the page itself does. The R-squared of 0.04 only says that spending depends on many other things too, which is normal.",
+      points: ["**Treatment row.** The new page goes with $2.40 more per user over 30 days.", "**Range, not just p.** The p-value is 0.012, and the data fit $0.54 to $4.26.", "**Tenure.** Each year as a customer goes with about $1.10 more.", "**Low R-squared is normal.** Spending has many causes. The answer stays the same.", "**Random split.** So the $2.40 estimates the effect of the page itself."],
       basis: "know",
       next: [
         { q: "R-squared is only 0.04. Is the model useless?", a: "Not for this question. R-squared is about predicting each user's spend. The test asks whether the page changed spend, and the random split answers that. [[psu-corr]]" },
         { q: "Region has three values. How did you put it in?", a: "As two 0 or 1 columns, South and West, with North as the reference. Each coefficient is that region's difference from North. [[psu-dummy]]" },
-        { q: "Income and credit limit are highly correlated. What happens?", a: "Their standard errors grow and their coefficients can jump between samples, so I would not read them one by one. Check the VIF; drop or combine one if it is above 10. Predictions can still be good. [[psu-vif]]" },
+        { q: "Income and credit limit are highly correlated. What happens?", a: "Each coefficient gets less certain and can jump between samples, so I would not read them one by one. Check the VIF; drop or combine one if it is above 10. Predictions can still be good. [[psu-vif]]" },
         { q: "To rank features, the smallest p-value or the largest coefficient?", a: "Neither alone. A coefficient depends on the units, and a p-value on the sample size. Put the inputs on the same scale first, or see how much the fit gets worse when each one is removed." },
         { q: "Plan an analysis of flight delays, and say how you would cut them.", a: "Define the outcome first: minutes late on arrival, or the share of flights more than 15 minutes late. Compare delay rates by airline with chi-square and mean delay by hour band with ANOVA. Then fit a regression with hour bands, airline, airport and weather, reading each with the others held fixed, and plot the residuals. If delays build through the day, recommend more slack between afternoon flights, tested first on a few routes. [[psu-dummy psu-chisq psu-anova]]" }
       ],

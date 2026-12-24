@@ -21,6 +21,41 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "part": "short",
+        "h": "Short answer",
+        "tier": "more",
+        "ask": "How do people prepare for a data interview?",
+        "p": "Six people wrote down how they prepared. Three put SQL practice first, two of them against the clock. The same three gave experiments, metrics or business cases their own practice time. Two others found that their weak spot was how they answered, not how much they knew. One rebuilt the weak answers after three final rounds, and one practiced explaining out loud. Five of the six report an offer, but six people are examples, not proof."
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "tier": "more",
+        "ul": [
+          "SQL first, with a clock: five easy or medium questions in 40 minutes.",
+          "Experiments, metrics and business cases get practice time of their own.",
+          "Easy Python without pandas: dictionaries, loops, grouping, messy rows.",
+          "Say it out loud. Knowing an answer and saying it are two skills.",
+          "Ask the recruiter: SQL or Python, which tool, and what the rule on AI is."
+        ]
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "tier": "more",
+        "ul": [
+          "**What do you ask the recruiter before a technical round?** Is there a live coding round, and is it SQL, Python or both? How long is it? Which tool will I use, and can I run the query? May I look things up, and what is your rule on AI? Which database is it, because a few functions differ?",
+          "**Do I need hard algorithm problems?** Mostly not. Monzo, GitLab and Amazon describe no algorithm round for data jobs. Leave them alone, unless a recruiter tells you to expect them.",
+          "**I freeze when somebody watches. What helps?** Practice with a clock, out loud, and write answers from scratch. One data engineer passed the take-homes but froze in live rounds, and trained exactly that."
+        ]
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "tier": "more",
+        "trap": "Only reading solutions. Two of the six knew enough and still answered badly, so say your answers out loud."
+      },
+      {
         "h": "What six people did",
         "tier": "less",
         "table": {

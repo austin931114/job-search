@@ -799,19 +799,19 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "ask": "You need a small web page in front of your AI feature. How do you build it, and how does the answer get from the model to the screen?",
-     "p": "I keep the model key on a small backend and give the page one endpoint, such as `POST /api/ask`. The page sends the question with `fetch`, reads the reply body as a stream, and adds each piece of text as it arrives. It shows loading and error states and a Stop button that aborts the request. In Angular I keep state in signals and the API call in a service; in React I use `useState`."
+     "ask": "What is the difference between local storage and session storage?",
+     "p": "Both keep small pieces of text in the browser, for one origin: the same scheme, host and port. Local storage stays after the browser is closed, and every tab of that site shares it. Session storage belongs to one tab: a reload keeps it, and closing the tab deletes it. Unlike a cookie, neither goes to the server by itself. Any script on the page can read both, so I don't keep a sign-in token there."
     },
     {
      "part": "points",
      "h": "Key points",
      "tier": "more",
      "ul": [
-      "A single-page app (SPA) is one HTML page whose JavaScript draws each screen and calls a JSON API with `fetch`. Serve the page and the API from one origin (the same scheme, host and port), or proxy `/api` in development, and CORS, the browser's check on calls to another origin, never comes up.",
-      "Use `fetch` and read `res.body` as a stream when you must POST a JSON body or send an auth header. `EventSource` opens only a GET to a URL, and its only option is `withCredentials`, but it parses events and reconnects by itself.",
-      "A network chunk is not a message. A server-sent event is a few lines such as `data: ...` that end with a blank line, so keep a text buffer and cut out each event at that blank line, or an event split across two chunks breaks `JSON.parse`.",
-      "Angular 22 is a full framework: standalone components, signals for state, services with dependency injection, a router, HttpClient and the `ng` CLI. React 19.3 is a UI library; routing and data loading come from a framework such as Next.js or React Router.",
-      "Node.js: `npm run dev` runs a script from `package.json`, `\"type\": \"module\"` makes `.js` files ES modules, and `node --env-file=.env` loads settings into `process.env` on the server, where the model key belongs."
+      "Local storage: no end date. All tabs and windows of one origin share it.",
+      "Session storage: one tab only. It survives a reload and ends with the tab.",
+      "Both hold text, up to 5 MiB each for one origin. Objects go in as JSON.",
+      "A cookie goes to the server with every request. These two stay in the browser.",
+      "Any script on the page can read both, so no sign-in tokens and no secrets."
      ]
     },
     {
@@ -823,25 +823,33 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
+      "**What do you use each one for?** Local storage for what should still be there next week, such as a theme or a draft. Session storage for one visit in one tab, such as the steps of a form. A sign-in goes into a cookie marked `HttpOnly`, because scripts can't read that one.",
+      "**Does another tab notice a change?** With local storage, yes: the other tabs of the same origin get a `storage` event. The tab that made the change doesn't get one. With session storage, no other tab can see it.",
+      "**Build a small web page for an AI feature. How does the answer reach the screen?** I keep the model key on a small backend and give the page one endpoint, such as `POST /api/ask`. The page sends the question with `fetch`, reads the reply body as a stream, and adds each piece of text as it arrives. It shows when it is loading or when something failed, and a Stop button aborts the request.",
+      "**How do you show a streamed answer in the browser without flicker?** I add only the new text to one element, and don't draw the whole answer again for each piece. I collect many small pieces and show them once per frame, with `requestAnimationFrame`. I scroll down only when the reader is already at the end.",
+      "**Compare Angular with React.** Angular is a full framework: it brings the parts for pages, forms and HTTP calls, and a command line tool, so its projects look alike. React is a library for the screen, and you choose the rest, often Next.js. In Angular I keep state in signals and the API call in a service. In React I use `useState`.",
       "**Why not call the model API straight from the browser?** Anything the browser downloads can be read, so the key would leak. The backend keeps the key, limits the input size, and stops the model when the user leaves.",
       "**When is `EventSource` the better choice?** For a GET feed with no body or custom headers, such as live job status. It parses events and reconnects by itself; a `retry:` line sets the delay.",
-      "**How does the Stop button work?** Pass `controller.signal` from an `AbortController` to `fetch`. `controller.abort()` makes the pending read reject with a `DOMException` named `AbortError`, and the server sees the connection close.",
-      "**What makes a zoneless Angular view update?** Zoneless, the default since v21, means no ZoneJS library. The view updates after a template event or a change to a signal the template reads, so keep state in signals.",
-      "**`ng serve` on port 4200 gets CORS errors from the API on port 3000. Fix?** Add `src/proxy.conf.json` that sends `/api/**` to `http://localhost:3000`, set it as `proxyConfig` on the serve target, and restart `ng serve`. The browser then sees one origin.",
-      "**Does TypeScript check the JSON your API returns?** No. Types are removed at compile time, and a type assertion checks nothing at run time. Validate data at the boundary, or generate types and still handle errors."
+      "**How does the Stop button work?** Pass `controller.signal` from an `AbortController` to `fetch`. `controller.abort()` makes the pending read reject with a `DOMException` named `AbortError`, and the server sees the connection close."
      ]
     },
     {
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**I'll parse each value from `reader.read()` as JSON.** Chunks follow the network, not your messages. Buffer the text, split on the blank line that ends an event, and parse only complete events."
+     "trap": "**I'll keep the sign-in token in local storage, so people stay signed in.** An attacker's script can steal it there. Use a cookie marked `HttpOnly`."
     },
     {
      "part": "trap",
      "h": "Trap",
      "tier": "more",
      "trap": "**I'll show the answer with `innerHTML` so its formatting comes through.** Model output is untrusted text, and MDN calls `innerHTML` probably the most common path for cross-site scripting. Use `textContent`, or a sanitizer if you must render markup."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**I'll parse each value from `reader.read()` as JSON.** Chunks follow the network, not your messages. Buffer the text, split on the blank line that ends an event, and parse only complete events."
     },
     {
      "part": "trap",
@@ -854,6 +862,61 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Trap",
      "tier": "more",
      "trap": "**Calling `http.get(...)` in Angular sends the request.** HttpClient returns a cold Observable: no request goes out until something subscribes."
+    },
+    {
+     "part": "deep",
+     "tier": "more",
+     "h": "Deep dive: local storage, session storage and cookies",
+     "table": {
+      "head": [
+       "Question",
+       "Local storage",
+       "Session storage",
+       "Cookie"
+      ],
+      "rows": [
+       [
+        "How long does it live?",
+        "Until your code or the user deletes it",
+        "Until the tab is closed",
+        "Until its end date. Without one, until the browser ends the session"
+       ],
+       [
+        "Who sees it?",
+        "All tabs and windows of one origin",
+        "One tab. A page opened with `window.open` starts with a copy",
+        "The server too, with every request"
+       ],
+       [
+        "Can a script read it?",
+        "Yes",
+        "Yes",
+        "Not when it is marked `HttpOnly`"
+       ],
+       [
+        "How much fits?",
+        "5 MiB for one origin",
+        "5 MiB for one origin",
+        "Usually 4 KB for each cookie"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "tier": "more",
+     "h": "Local and session storage in code (tested in Chrome 159)",
+     "code": "localStorage.setItem('draft', JSON.stringify({ text: 'Hello' }));  // only text fits\nconst draft = JSON.parse(localStorage.getItem('draft'));           // null when it isn't there\nsessionStorage.setItem('step', '2');                               // this tab only\nlocalStorage.removeItem('draft');\n\n// Runs in the other tabs of the same origin, not in the tab that made the change.\nwindow.addEventListener('storage', (e) => console.log(e.key, e.newValue));\n\ntry { localStorage.setItem('big', 'x'.repeat(6e6)); }              // 6 million letters\ncatch (e) { console.log(e.name); }                                 // QuotaExceededError"
+    },
+    {
+     "part": "deep",
+     "tier": "more",
+     "h": "Three more questions for Angular and TypeScript jobs",
+     "ul": [
+      "**What makes a zoneless Angular view update?** Zoneless, the default since v21, means no ZoneJS library. The view updates after a template event or a change to a signal the template reads, so keep state in signals.",
+      "**`ng serve` on port 4200 gets CORS errors from the API on port 3000. Fix?** Add `src/proxy.conf.json` that sends `/api/**` to `http://localhost:3000`, set it as `proxyConfig` on the serve target, and restart `ng serve`. The browser then sees one origin.",
+      "**Does TypeScript check the JSON your API returns?** No. Types are removed at compile time, and a type assertion checks nothing at run time. Validate data at the boundary, or generate types and still handle errors."
+     ]
     },
     {
      "part": "deep",
@@ -1027,6 +1090,26 @@ window.GUIDE = (window.GUIDE || []).concat([
     }
    ],
    "sources": [
+    {
+     "title": "MDN: Window.sessionStorage",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+     "why": "One tab, survives a reload, ends when the tab is closed; a page with an opener starts with a copy. Read 2026-12-24."
+    },
+    {
+     "title": "MDN: Window.localStorage",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+     "why": "No end date, one store for each origin. Read 2026-12-24."
+    },
+    {
+     "title": "MDN: Storage quotas and eviction criteria",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+     "why": "5 MiB of local storage and 5 MiB of session storage per origin; QuotaExceededError. Read 2026-12-24."
+    },
+    {
+     "title": "MDN: Using HTTP cookies",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+     "why": "HttpOnly, about 4 KB per cookie, session cookies. Read 2026-12-24."
+    },
     {
      "title": "Angular versioning and releases",
      "url": "https://angular.dev/reference/releases",
