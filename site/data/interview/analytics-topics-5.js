@@ -8,7 +8,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "ba-story", group: "ba", imp: "more", title: "A user story with acceptance criteria you can test",
-      why: "User stories are the most asked business analyst topic in the bank: 9 rows covering about 16 reported interviews by our count (BI-114 to BI-117, BI-153, BI-155 to BI-157 and BI-160). Almost all of it comes from one prep vendor, MeetAssist, which counts the interviews that reported each question; we found few other reports, so treat the numbers as one source's. Business analyst postings at banks, such as Navy Federal's, ask for requirements and acceptance criteria for agile delivery teams. [[meet-ba meet-agile]]",
+      why: "User stories are the most asked business analyst topic in our count: 9 questions from about 16 interviews, almost all from one prep vendor. Business analyst postings at banks, such as Navy Federal's, ask for requirements and acceptance criteria. [[meet-ba meet-agile]]",
       what: "A user story says who wants what and why, in one sentence. Acceptance criteria turn it into checks a tester can mark pass or fail. Write them as Given, When, Then, and include the case the rule blocks and the boundary. [[aa-story]]",
       more: [
         "**Card, Conversation, Confirmation.** The story is a short card, the details come from a conversation, and the acceptance tests confirm it. [[aa-3c]]",
@@ -48,7 +48,7 @@
       s: "aa-story aa-3c aa-dor scrum meet-ba meet-agile" },
 
     { id: "ba-epic", group: "ba", imp: "less", title: "Splitting an epic, and a user story against a use case",
-      why: "Rows BI-117 (split a place-an-order epic into stories that each deliver value), BI-160 (user story against use case, 2 interviews) and BI-114 (turn a stakeholder request into a story developers can build, 3 interviews). Our count: 3 rows, all from MeetAssist, so tagged Less important. [[meet-ba meet-agile]]",
+      why: "Three reported questions, all from one prep vendor: split an order epic into stories that each bring value, a user story against a use case, and turn a request into a story that developers can build. [[meet-ba meet-agile]]",
       what: "Split an epic into thin slices that each work end to end for a user, not into layers such as database, service and screen. A use case describes a whole interaction with its main and other paths; a user story is a short promise of a conversation, and the two do not map one to one. [[aa-story]]",
       more: [
         { title: "\"Customers can place an order\", in slices that each work alone", items: [
@@ -91,7 +91,7 @@
       s: "aa-story meet-ba meet-agile" },
 
     { id: "ba-jira", group: "ba", imp: "less", title: "Jira's levels, and what a BRD holds",
-      why: "Rows BI-158 (organize requirements in Jira as epics, stories and other work types), BI-159 (set up Jira for a team: boards, work types, workflows, priorities) and BI-119 (how you gather a business requirements document, common mistakes, and the handover). Our count: 3 rows, all from MeetAssist, so tagged Less important. BI-119 also asks how you gather the requirements, and BI-159 how you choose sprint work from capacity and velocity. [[meet-agile meet-ba]]",
+      why: "Three reported questions, all from one prep vendor: organize requirements in Jira, set up Jira for a team, and gather a business requirements document and hand it over. [[meet-agile meet-ba]]",
       what: "Jira's default levels are epic, then story, task and bug, then subtask. Premium and Enterprise plans can add levels above epic. A business requirements document (BRD) records what the business needs and why, before the stories are written. [[jira-levels]]",
       more: [
         { title: "The default levels [[jira-levels jira-types]]", head: ["Level", "Work types", "Holds"], rows: [
@@ -148,7 +148,7 @@
       s: "jira-levels jira-types jira-wf wiki-elicit meet-agile meet-ba" },
 
     { id: "ba-scrum", group: "ba", imp: "less", title: "The business analyst in Scrum and SAFe",
-      why: "Rows BI-121 (what a business analyst does in SAFe, 2 interviews), BI-123 (the Scrum events and the analyst's part in each) and BI-154 (a change request in the middle of a sprint, 4 interviews). Our count: 3 rows, all from MeetAssist. Agile against waterfall (BI-151) is in Agile basics and writing a user story on this site. [[meet-ba meet-agile]]",
+      why: "Three reported questions, all from one prep vendor: what a business analyst does in SAFe, their part in each Scrum event, and a change request in the middle of a sprint. The topic Agile basics and writing a user story has agile against waterfall. [[meet-ba meet-agile]]",
       what: "Scrum names three accountabilities, the Product Owner, the Scrum Master and the Developers, and no business analyst. An analyst usually works with the Product Owner on the backlog. SAFe runs many teams as one Agile Release Train that plans together at PI Planning. A PI, a Planning Interval, is the 8 to 12 weeks being planned; older material calls it a Program Increment. [[scrum safe-pi safe-int]]",
       more: [
         { title: "The events, refinement, and the analyst's part [[scrum]]", head: ["Event or activity", "What it is for", "The analyst's part"], rows: [
@@ -186,7 +186,7 @@
       s: "scrum safe-pi safe-int meet-ba meet-agile" },
 
     { id: "ba-uat", group: "ba", imp: "less", title: "Running user acceptance testing",
-      why: "Rows BI-132 (how you run UAT with business users) and BI-118 (how you handle requirements that are not clear). Our count: 2 rows, both from MeetAssist, so tagged Less important. [[meet-ba]]",
+      why: "Two reported questions, both from one prep vendor: how you run UAT with business users, and how you handle requirements that are not clear. [[meet-ba]]",
       what: "User acceptance testing (UAT) is when business users check that the system does what they need before it goes live. Plan when it can start, test scripts built from the acceptance criteria, a way to log and sort defects, and the criteria for sign-off.",
       more: [
         { title: "Exit criteria, as one university IT office writes them [[uark-uat]]", items: [
@@ -226,7 +226,7 @@
       s: "uark-uat meet-ba" },
 
     { id: "ba-push", group: "ba", imp: "more", title: "Pushing back: urgent requests, conflicting dashboards, and Excel habits",
-      why: "Rows BI-120 (every stakeholder says their item is urgent, 2 interviews), BI-144 (two stakeholders want conflicting things from one dashboard) and BI-091 (persuade a business to move a report from Excel to Power BI). Our count: 3 rows and 4 recorded interviews, all from MeetAssist. Tagged More important since the review of 2026-12-23, because the postings name it: 3 of the 13 analyst postings the owner saved ask to manage multiple priorities, one of them Affirm's, where row BI-033 reports \"how do you juggle priorities and keep stakeholders informed\", and Navy Federal's business analyst posting asks to prioritize with stakeholders (our count). A KPI the data cannot support and a late sign-off are in When the data or the sign-off is not ready. [[meet-ba meet-da meet-pbi]]",
+      why: "3 of the 13 saved analyst postings ask you to manage several priorities. Three reported questions, from one prep vendor: everyone says their item is urgent, two people want opposite things from one dashboard, and a report has to move from Excel to Power BI. [[meet-ba meet-da meet-pbi]]",
       what: "Pushing back well means asking what decision or deadline sits behind a request, putting every request on one list, and letting the person who owns the priorities choose, with the trade-off written down. Cost of delay is the value lost for each week a piece of work waits. [[wiki-cod]]",
       more: [
         { title: "Three urgent requests, ranked by cost of delay (made up, tested in python3)", head: ["Request", "Cost of delay a week", "Weeks of work", "Cost of delay / weeks"], rows: [
@@ -273,7 +273,7 @@
       s: "wiki-cod ms-refresh meet-ba meet-da meet-pbi" },
 
     { id: "ba-notready", group: "ba", imp: "less", title: "When the data or the sign-off is not ready",
-      why: "Rows BI-130 (the source data cannot support the revenue KPI a stakeholder asked for), BI-122 (client sign-off is late but the deadline has not moved) and BI-137 (a time business knowledge caught an error that validation rules missed, 4 interviews). Our count: 3 rows and 6 recorded interviews, all from MeetAssist, so tagged Less important. [[meet-ba meet-da]]",
+      why: "Three reported questions, all from one prep vendor: the data can't support the KPI that was asked for, the client's sign-off is late, and a time when knowing the business caught an error that the rules missed. [[meet-ba meet-da]]",
       what: "When the data cannot give the number someone asked for, or the client has not approved the plan, say so early, with evidence and dated options, and let the person who owns the decision choose. A KPI (key performance indicator) is one of the few numbers chosen to steer decisions.",
       more: [
         { title: "Late sign-off, and the date has not moved (BI-122)", head: ["Level", "They ask", "A short answer"], rows: [
@@ -314,7 +314,7 @@
       s: "meet-ba meet-da" },
 
     { id: "ba-leaders", group: "ba", imp: "more", title: "Explaining to leaders: one slide, a dashboard, a CEO's decision",
-      why: "Rows BI-124 (put your recommendation on one slide for a board, 2 interviews), BI-125 (help a CEO, not only a CIO, make the decision, 2 interviews), BI-090 (present a dashboard to senior leaders) and BI-149 (turn messy data into a story for leadership). Our count: 4 rows, all from MeetAssist. Tagged More important since the review of 2026-12-23, because the postings name it: 8 of the 13 analyst postings the owner saved ask for presenting or explaining findings to leaders, stakeholders, business partners or non-technical people, and Navy Federal's business analyst posting asks for executive summaries for senior stakeholders (our count). [[meet-ba meet-pbi]]",
+      why: "8 of the 13 saved analyst postings ask you to present or explain findings to leaders or non-technical people. Four reported questions, from one prep vendor: one slide for a board, helping a CEO decide, a dashboard for senior leaders, and a story from messy data. [[meet-ba meet-pbi]]",
       what: "Leaders want the decision first, then the one number behind it, the main risk and the cost. Bottom line first means the answer comes in the first sentence, and the detail waits for their questions.",
       more: [
         { title: "One slide for a board (our layout)", head: ["Part of the slide", "Example (made up)"], rows: [
@@ -362,7 +362,7 @@
       s: "meet-ba meet-pbi" },
 
     { id: "ba-process", group: "ba", imp: "less", title: "Finding where a process loses time",
-      why: "Row BI-128 (how do you find inefficiencies in a process; the follow-up is to test a change and compare the results). Our count: 1 row, from MeetAssist, so tagged Less important. [[meet-ba]]",
+      why: "One reported question, from a prep vendor: how do you find what slows a process down? The follow-up is to test a change and compare the results. [[meet-ba]]",
       what: "Map the steps as they happen today, time the work in each step and the wait between steps, and count the handoffs and rework. Most of the time is usually waiting. Change one thing at the biggest wait, and measure before and after. Value stream mapping is a Lean method that draws the current state of a process and designs a future one. [[wiki-vsm]]",
       more: [
         { title: "Paying a supplier invoice (made up, tested in python3)", head: ["Step", "Work", "Wait before the next step"], rows: [

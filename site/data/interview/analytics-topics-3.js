@@ -5,7 +5,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "st-pvalue", group: "stats", imp: "more", title: "p-values and confidence intervals, and how people misread them",
-      why: "Rows ST-001 (explain a p-value, on a vendor's list tagged with Amazon and Meta), ST-002 (a p-value and power in an email test, at Kikoff), ST-003 (p = 0.10 at a 0.05 level) and ST-006 (95% intervals for two conversion rates, at Capital One). Our count: 4 rows, and the same idea sits inside the 6 readout rows. The basic definition is in Experiments and basic statistics in the BI guide; the computed interval and the misreadings are here. [[aced-st pc-kikoff pc-nda pc-cap-da]]",
+      why: "Four reports: explain a p-value, a p-value and power in an email test (Kikoff), p = 0.10 at a 0.05 level, and 95% intervals for two conversion rates (Capital One). Six more, on reading a result, need the same idea. The topic Experiments and basic statistics in the BI guide has the first definition. [[aced-st pc-kikoff pc-nda pc-cap-da]]",
       what: "A p-value is the chance of data at least this extreme if there were no effect. A 95% confidence interval is the range of effects the data fit, so it gives the size of the effect, which the p-value does not.",
       more: [
         { title: "What the American Statistical Association says, in short [[asa-p]]", items: [
@@ -49,7 +49,7 @@
       s: "asa-p psu-twoprop psu-ci psu-se aced-st pc-kikoff pc-nda pc-cap-da" },
 
     { id: "st-errors", group: "stats", imp: "less", title: "Type I and Type II errors, and power",
-      why: "Rows ST-007 (in a product case, which mistake costs more, at Meta) and ST-002 (power, in an email test, at Kikoff). Our count: 2 rows. Less important by count, but it is the usual second question after a p-value. [[gd-meta pc-kikoff]]",
+      why: "It is the usual second question after a p-value. Two reports: which mistake costs more in a product case (Meta), and power in an email test (Kikoff). [[gd-meta pc-kikoff]]",
       what: "A Type I error is a false alarm: rejecting the null hypothesis when it is true. Its chance is alpha, the significance level. A Type II error is a miss: not rejecting it when it is false. Its chance is beta, and power is 1 - beta. [[psu-test]]",
       more: [
         { head: ["", "No real effect", "A real effect"], rows: [
@@ -83,7 +83,7 @@
       s: "psu-test psu-bonf gd-meta pc-kikoff" },
 
     { id: "st-tests", group: "stats", imp: "less", title: "Choosing a test",
-      why: "Rows ST-004 (when a z-test, t-test or ANOVA fits, tagged with Microsoft), ST-005 (is average spend really above a target, tagged with Amazon), ST-030 (compare outcome rates between groups, at Capital One) and ST-022 (statistical tests on delay data, at Capital One). Our count: 4 rows. Less important because the bank asks it inside cases more than alone. [[aced-st2 pc-cap-da pc-cap-stat]]",
+      why: "Four reports: when a z-test, t-test or ANOVA fits, whether average spend is really above a target, and two at Capital One, on outcome rates and on delays. Less important, because it is asked inside cases more than alone. [[aced-st2 pc-cap-da pc-cap-stat]]",
       what: "Pick the test from the outcome and the groups. A rate in two groups: a two-proportion z-test or chi-square. A mean against a target: a one-sample t-test. A mean in two groups: a two-sample t-test. Means in three or more groups: ANOVA. Counts in a table: chi-square.",
       more: [
         { head: ["Question", "Test", "Check first"], rows: [
@@ -120,7 +120,7 @@
       s: "psu-test psu-twoprop psu-anova psu-chisq psu-clt aced-st2 pc-cap-da pc-cap-stat" },
 
     { id: "st-sd", group: "stats", imp: "more", title: "Standard deviation, distributions and the central limit theorem, for a non-statistician",
-      why: "Rows ST-008 and ST-009 (explain standard deviation to someone new to statistics, two separate reports from US Census Bureau mathematical statistician interviews), ST-011 (the shape of daily searches per user, Google), ST-012 (the distribution of daily minutes per user, Meta) and ST-013 (median or mean). Our count: 5 rows. More important for government statistics jobs. [[gd-census aced-st aced-st2]]",
+      why: "Five reports. Two US Census Bureau interviews asked to explain standard deviation to someone new to statistics. The others ask about the shape of data, such as daily searches per user (Google), and median or mean. [[gd-census aced-st aced-st2]]",
       what: "The standard deviation is the typical distance of values from their average, in the data's own units. The central limit theorem says the average of a large sample is close to normally distributed even when single values are not, which is why tests on averages work.",
       more: [
         { title: "Two stores, both averaging 10 orders a day (tested in python3)", head: ["Store", "Orders on 8 days", "Standard deviation (population)"], rows: [
@@ -162,7 +162,7 @@
       s: "nist-sd psu-emp psu-se psu-clt gd-census aced-st aced-st2" },
 
     { id: "st-regression", group: "stats", imp: "more", title: "Regression output, read aloud to a business partner",
-      why: "Regression is 8 rows by our count (ST-020 to ST-027), 6 of them at Capital One: explain an A/B test regression table, its p-value and its R-squared to a business partner (ST-020), critique and fix delay models (ST-021, ST-024), plan delay analyses (ST-022, ST-023) and a default model (ST-025). Google asks how to rank features (ST-026), and OpenAI what to do with highly correlated inputs (ST-027). [[pc-cap-stat pc-cap-ab aced-cap-ds aced-st]]",
+      why: "Eight reports, six at Capital One: explain a regression table, its p-value and its R-squared to a business partner, or critique and fix a model. Google asks how to rank features, and OpenAI what to do with highly correlated inputs. [[pc-cap-stat pc-cap-ab aced-cap-ds aced-st]]",
       what: "Read each line in the business's units. A coefficient is the average difference in the outcome for one more unit of an input, with the other inputs held fixed. Its p-value says how often an estimate at least this far from zero would appear by chance if the true coefficient were zero. R-squared is the share of the variation in the outcome that the model explains. [[psu-corr]]",
       more: [
         { title: "A regression of 30-day spend in a test (made up, n = 2,000, R-squared 0.04)", head: ["Term", "Coefficient", "Standard error", "p-value"], rows: [
@@ -203,7 +203,7 @@
       s: "psu-corr psu-dummy psu-vif psu-chisq psu-anova pc-cap-stat pc-cap-ab aced-cap-ds aced-st" },
 
     { id: "st-logistic", group: "stats", imp: "more", title: "Logistic regression and odds",
-      why: "Rows ST-025 (estimate the chance of default for a new card segment with logistic regression, at Capital One), ST-021 and ST-024 (models with a yes or no target), ST-033 (who will donate, to maximize expected net revenue) and ST-031 (explain precision and recall to a non-technical person, at Google). Our count: 5 rows, 4 at Capital One. [[pc-cap-stat pc-cap-ab pc-cap-ba aced-st]]",
+      why: "Five reports, four at Capital One: the chance of default for a new card segment, models with a yes or no target, and who will donate. Google asks to explain precision and recall to a non-technical person. [[pc-cap-stat pc-cap-ab pc-cap-ba aced-st]]",
       what: "Logistic regression models the log of the odds of a yes as a straight line in the inputs, where odds = p / (1 - p). exp(coefficient) is the odds ratio: how many times the odds multiply for one more unit of that input. [[psu-logit]]",
       more: [
         { title: "Facts to have ready [[psu-logit]]", items: [
@@ -244,7 +244,7 @@
       s: "psu-logit google-auc pc-cap-stat pc-cap-ab pc-cap-ba aced-st" },
 
     { id: "st-bayes", group: "stats", imp: "more", title: "Bayes: a rare event and a positive test",
-      why: "Probability is 6 rows by our count: Bayes' theorem (ST-014, tagged with Accenture, Deloitte, Goldman Sachs and two more), the expected cost of a coupon (ST-015, Lyft), clicks in a small email group (ST-016, Kikoff), the expected return and NPV of uncertain projects (ST-017), when to re-roll a die (ST-018) and a probability case with charts (ST-019), the last three at Capital One. [[aced-st pc-kikoff pc-cap-stat gd-cap-sda]]",
+      why: "Six reports on probability: Bayes' theorem, the expected cost of a coupon (Lyft), clicks in a small email group (Kikoff), and three at Capital One, on uncertain projects, when to re-roll a die, and a case with charts. [[aced-st pc-kikoff pc-cap-stat gd-cap-sda]]",
       what: "Bayes' theorem turns the chance of a signal given a cause into the chance of the cause given the signal: P(A given B) = P(B given A) x P(A) / P(B), which updates the prior P(A) into the posterior P(A given B). When the cause is rare, most signals are false alarms. For a count of n independent yes or no events, each with the same chance p, the mean is np and the variance np(1 - p). [[psu-binom]]",
       more: [
         { title: "Count 1,000 transactions (tested in python3)", head: ["", "Fraud", "Not fraud", "Total"], rows: [
@@ -284,7 +284,7 @@
       s: "psu-bayes psu-binom aced-st pc-kikoff pc-cap-stat gd-cap-sda" },
 
     { id: "st-causal", group: "stats", imp: "less", title: "Correlation and causation, and a correlation in SQL",
-      why: "Rows ST-028 (calculate a correlation from scratch in SQL, at Meta) and ST-062 (decide from imperfect past data, at OpenAI). Our count: 2 rows, but \"is that cause or only correlation?\" follows many case answers. [[gd-meta aced-st]]",
+      why: "Only two reports: a correlation from scratch in SQL (Meta) and a decision from imperfect past data (OpenAI). But \"is that cause or only correlation?\" follows many case answers. [[gd-meta aced-st]]",
       what: "Correlation measures how closely two numbers move together along a straight line, from -1 to 1. It does not show cause: the cause can run the other way, a third factor can drive both, or it can be chance. A randomized experiment is what lets you conclude cause. [[psu-corr]]",
       more: [
         { title: "Why two things move together [[psu-corr]]", items: [

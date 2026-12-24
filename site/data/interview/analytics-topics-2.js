@@ -6,7 +6,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "ab-design", group: "ab", imp: "more", title: "Designing an A/B test: effect size, sample and length",
-      why: "Test design is the second biggest tag in the bank: 17 rows by our count (ST-034 to ST-050), 7 of them at Meta, with Chime, Capital One, Google, Intuit, DoorDash, Uber, Anthropic and Home Depot. Statistics or experiments appear in 6 of the 13 analyst postings the owner saved (our count: 020, 035, 041, 042, 050 and 087). Google asks how to evaluate ads ranking (ST-042), at awareness level for an analyst, and a Meta onsite asked for power and the minimum detectable effect by name (ST-037). The first answer is in Experiments and basic statistics in the BI guide; the follow-ups here are the ones it leaves out. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
+      why: "Test design is the second biggest group in our count: 17 of 128 reported questions, 7 of them at Meta. 6 of the 13 saved analyst postings name statistics or experiments. The topic Experiments and basic statistics in the BI guide has the first answer, and this one the follow-ups. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
       what: "A test design is a chain: the goal, the hypothesis, one primary metric, guardrails, the unit of randomization, the minimum detectable effect (the smallest effect the test is built to find), the sample size and the length. Each follow-up questions one link of it.",
       more: [
         { title: "The chain, for a progress bar in onboarding", head: ["Link", "Say", "Why"], rows: [
@@ -64,7 +64,7 @@
       s: "miller em-mde psu-size google-auc gd-meta aced-meta pc-chime pc-cap-ab" },
 
     { id: "ab-pitfalls", group: "ab", imp: "more", title: "What goes wrong in A/B tests: peeking, many metrics, novelty and a bad split",
-      why: "Rows ST-051 (a search change: size it, then peeking, mixed metrics and novelty, at Google), ST-053 (defend your own test, at Kikoff), ST-054 (a soft launch muddied by marketing, at Chime) and ST-055 (design a test that avoids the usual mistakes, at OpenAI). Our count: 5 rows tagged, and these mistakes come up as follow-ups in many of the 17 design rows. [[pc-search pc-kikoff4 pc-chime aced-st2]]",
+      why: "Five reports, among them a search change at Google, a launch muddied by marketing at Chime, and a test that avoids the usual mistakes at OpenAI. The same mistakes come up as follow-ups to many of the 17 design questions. [[pc-search pc-kikoff4 pc-chime aced-st2]]",
       what: "Four mistakes cause most false results: checking every day and stopping when it looks good (peeking), testing many metrics (multiple testing), reading the first days of something new (novelty), and a split that is not the one planned (sample ratio mismatch, SRM).",
       more: [
         { head: ["Mistake", "What it does", "What to do"], rows: [
@@ -106,7 +106,7 @@
       s: "miller psu-bonf novelty ms-srm pc-search pc-kikoff4 pc-chime aced-st2" },
 
     { id: "ab-strat", group: "ab", imp: "less", title: "Stratified randomization, uneven splits, ramps and several versions",
-      why: "These come as follow-ups to a design question: ST-035 (is X better than Y), ST-039 (is a new ad model better), ST-040 (the best limit on group call size, several versions), ST-047 (a card offer with a new disclosure and a sign-up bonus, two changes at once) and ST-056 (results by region). Our count: 5 rows, at Meta, Capital One and Kikoff. Less important because they are the second or third question, not the first. [[aced-meta pc-meta-l5 blind-meta pc-cap-ab pc-kikoff]]",
+      why: "These are follow-ups to a design question, in five reports at Meta, Capital One and Kikoff: several versions, two changes at once, or results by region. Less important, because they are the second or third question, not the first. [[aced-meta pc-meta-l5 blind-meta pc-cap-ab pc-kikoff]]",
       what: "Stratified randomization splits users into groups (strata) such as region or new against returning users, then randomizes inside each, so the arms are balanced on what matters most. An uneven split, a ramp and extra versions each change how many users you need.",
       more: [
         "**Stratified randomization.** Make a separate block for each combination of the variables you balance on, and randomize simply inside each block. It helps most in smaller tests, and gets hard with many variables. [[strat]]",
@@ -146,7 +146,7 @@
       s: "strat psu-size psu-bonf aced-meta pc-meta-l5 blind-meta pc-cap-ab pc-kikoff" },
 
     { id: "ab-network", group: "ab", imp: "less", title: "When users affect each other: cluster and switchback tests",
-      why: "Rows ST-041 (show content from people who are not friends, at Meta), ST-044 (better use of delivery drivers' time, at DoorDash), ST-052 (a test under network interference: clusters and the design effect), ST-078 (a delivery marketplace) and ST-106 (a skip-the-line pass). Our count: 5 rows. Less important for bank and government jobs, more for marketplaces and social apps. [[aced-st pc-network pc-meta-pa pc-cap-ab]]",
+      why: "Five reports, such as content from people who are not friends (Meta), delivery drivers' time (DoorDash) and a delivery marketplace. It matters more for marketplaces and social apps than for banks and government. [[aced-st pc-network pc-meta-pa pc-cap-ab]]",
       what: "When one user's treatment changes another user's outcome (interference), a test that randomizes users is biased. Randomize clusters, such as cities or groups of friends, or time slots (a switchback test), and plan for fewer effective units.",
       more: [
         "**Why a user-level test fails.** If treated customers get faster drivers, those drivers are taken from control customers. The gap between the groups is then bigger than the effect a full launch would have.",
@@ -189,7 +189,7 @@
       s: "de-icc switchback aced-st pc-network pc-meta-pa pc-cap-ab" },
 
     { id: "ab-readout", group: "ab", imp: "more", title: "Reading a flat, mixed or conflicting result",
-      why: "Rows ST-003 (p = 0.10 at a 0.05 level: do you launch), ST-051 (decide on launch), ST-056 (an email test up overall but down in one region, at Kikoff), ST-057 and ST-058 (which metrics decide, and launch to all, one segment or no one, at Chime) and ST-073 (compute the launch metrics in SQL from messy data, at Chime). Our count: 6 rows. [[pc-nda pc-search pc-kikoff pc-chime]]",
+      why: "Six reports, such as p = 0.10 at a 0.05 level, an email test that is up overall but down in one region (Kikoff), and launching to all, one segment or no one (Chime). One asks for the launch metrics in SQL from messy data. [[pc-nda pc-search pc-kikoff pc-chime]]",
       what: "Read a result in order: the split and the data first, then the primary metric with its confidence interval, then the guardrails, then the segments you planned, and end with a decision.",
       more: [
         { title: "Up overall, down in one region (tested in python3)", head: ["Region", "Users", "Change", "95% interval"], rows: [
@@ -227,7 +227,7 @@
       s: "asa-p pc-nda pc-search pc-kikoff pc-chime" },
 
     { id: "ab-did", group: "ab", imp: "less", title: "Difference in differences, when you cannot run a test",
-      why: "Rows ST-059 (recommend content with no experiment, at Meta), ST-060 (review a difference in differences notebook for a pay incentive, at Headway), ST-061 (a billboard campaign, at Pinterest), ST-062 (decide from past data, at OpenAI) and ST-054 (a soft launch muddied by marketing, at Chime). Our count: 5 rows. Less important for most analyst jobs, more for data scientists. [[pc-headway pc-meta-l5 aced-st pc-chime]]",
+      why: "Five reports, at Meta, Headway, Pinterest, OpenAI and Chime, such as a pay incentive, a billboard campaign, or a decision from past data. Less important for most analyst jobs, more for data scientists. [[pc-headway pc-meta-l5 aced-st pc-chime]]",
       what: "Difference in differences estimates an effect without a random test: the change in the treated group minus the change in a comparison group over the same time. It holds only if the two groups would have moved in parallel without the change.",
       more: [
         { title: "A driver bonus in one city (worked out)", head: ["Group", "Weekly hours before", "After", "Change"], rows: [
@@ -265,7 +265,7 @@
       s: "did-cu pc-headway pc-meta-l5 aced-st pc-chime" },
 
     { id: "ab-defend", group: "ab", imp: "less", title: "Defend a test you ran",
-      why: "Rows ST-034 (tell us about an A/B test you designed, at Home Depot) and ST-053 (defend one of your own experiments: which test, and why, at Kikoff). Our count: 2 rows, but any data scientist loop can ask it after the design question. Less important by count; prepare it if your work had any test or before-and-after comparison. [[aced-hd pc-kikoff4]]",
+      why: "Only two reports, at Home Depot and Kikoff, but any data scientist loop can ask it after the design question. Prepare it if your work had a test or a before-and-after comparison. [[aced-hd pc-kikoff4]]",
       what: "Tell one test you ran as a short story with the statistics inside: the goal, the metric, the unit, the size, the test you used and why, the result with its range, and what was decided.",
       more: [
         { title: "Which test to name", head: ["Your outcome per user", "Test", "Why it fits"], rows: [

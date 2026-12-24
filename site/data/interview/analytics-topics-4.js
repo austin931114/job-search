@@ -4,7 +4,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "pr-success", group: "product", imp: "more", title: "Defining success for a feature, with a target",
-      why: "Defining metrics is 10 rows by our count (ST-063 to ST-072): Meta (email engagement, metrics for a product problem, the success of Groups, data for group video calls), Affirm (five metrics for a new in-app feature, and one metric for the company), Google (retention), OpenAI (metrics after a feature changes behavior), Kikoff (a credit dispute feature, whose credit score and revenue only move months later, ST-071) and Chime (an early engagement metric). [[aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime]]",
+      why: "Ten reports ask you to define metrics. Meta asks about email engagement and the success of Groups, Affirm for five metrics for a new in-app feature, and Kikoff about a feature whose results only move months later. [[aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime]]",
       what: "Success is a change in what a named user does, tied to a business goal. Give one primary metric with a target and a time frame, a few supporting metrics, and one or two guardrails (harm you will not accept).",
       more: [
         { title: "A feature that helps users dispute errors on their credit report (made-up numbers)", head: ["Part", "Example"], rows: [
@@ -54,7 +54,7 @@
       s: "cfpb-dispute aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime" },
 
     { id: "pr-drop", group: "product", imp: "more", title: "Diagnosing a metric drop: the follow-ups",
-      why: "Diagnosing a drop is 5 rows by our count (ST-074 to ST-078): calls per user fell and you must argue it may be fine (Meta), successful orders fell in one city and browse-to-order conversion fell week over week (DoorDash), a funnel scorecard with more than 15 entry points and very uneven traffic (Intuit), and a delivery marketplace (Meta). The first answer is in Business cases: why did this number move? in the BI guide; the follow-ups here are the ones it does not cover. [[blind-meta pc-pa aced-st pc-meta-pa]]",
+      why: "Five reports, such as calls per user fell and you must argue it may be fine (Meta), and orders fell in one city (DoorDash). The topic Business cases: why did this number move? in the BI guide has the first answer, and this one the follow-ups. [[blind-meta pc-pa aced-st pc-meta-pa]]",
       what: "First check that the drop is real, then split the metric into parts (funnel steps, platform, region, new and returning users) until one part explains most of it, then test the cause that part points to.",
       more: [
         { title: "Browse-to-order conversion, split by step (worked out)", head: ["Step", "Last week", "This week"], rows: [
@@ -94,7 +94,7 @@
       s: "blind-meta pc-pa aced-st pc-meta-pa" },
 
     { id: "pr-north", group: "product", imp: "less", title: "North star metrics and guardrails",
-      why: "Rows ST-036 (propose North Star, guardrail and secondary metrics, then design a test, at Meta), ST-069 (the one metric that best shows the company is succeeding, at Affirm) and ST-067 and ST-074 (Meta product cases that need it). Our count: 4 rows. Less important as a topic of its own; it is the start of many product cases. [[gd-meta2 gd-affirm blind-meta]]",
+      why: "Four reports, such as propose a north star, guardrails and secondary metrics (Meta), and the one metric that best shows the company is succeeding (Affirm). Less important as a topic of its own, but it starts many product cases. [[gd-meta2 gd-affirm blind-meta]]",
       what: "A north star metric is the one number that best shows users getting the product's core value, in a way that leads to revenue. Guardrails are metrics that must not get worse while you push it up.",
       more: [
         { title: "What makes a good north star", items: [
@@ -135,7 +135,7 @@
       s: "gd-meta2 gd-affirm blind-meta" },
 
     { id: "pr-case", group: "product", imp: "more", title: "A product case: scope, size, target and a recommendation",
-      why: "Product cases are 10 rows by our count (ST-080 to ST-089): Meta product analyst cases (Instagram, group video calls, reactions, growth), Robinhood (fractional shares), Kikoff (a banner that invites a dispute), a feature only subscribers can use, and TikTok (choosing between leaders' strategies). The follow-ups ask you to say first whether you judge a feature, a screen or the whole app (ST-080), and to pick the goal yourself (ST-088). [[aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st]]",
+      why: "Ten reports, such as Instagram or group video calls at Meta, fractional shares at Robinhood, and a choice between leaders' strategies at TikTok. The follow-ups ask what you judge (a feature, a screen or the whole app) and make you pick the goal yourself. [[aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st]]",
       what: "A product case asks whether to build, launch or grow something. Clarify the goal and the user, size the opportunity, pick a metric with a target, say how you will learn whether it works, and recommend.",
       more: [
         { head: ["Step", "Say something like", "Minutes in a 30-minute case"], rows: [
@@ -181,7 +181,7 @@
       s: "aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st" },
 
     { id: "pr-notest", group: "product", imp: "less", title: "Recommending without a test",
-      why: "Rows ST-059 (recommend content when no experiment can be run, at Meta), ST-062 (decide with imperfect or past data when you cannot run many experiments, at OpenAI) and ST-089 (choose between strategies). Our count: 3 rows. Less important by count; it is the natural follow-up when you answer \"I would run a test\". In ST-059 the task is to build the recommendations themselves, not to measure a launch. [[pc-meta-l5 aced-st pc-da]]",
+      why: "Three reports: recommend content when no experiment can be run (Meta), decide from imperfect or past data (OpenAI), and choose between strategies. It is also the natural follow-up when you answer \"I would run a test\". [[pc-meta-l5 aced-st pc-da]]",
       what: "When you cannot test, use the best comparison you have, say how strong the evidence is, and make the decision easy to undo: a staged rollout, a holdout, or a natural experiment.",
       more: [
         { title: "From the strongest evidence to the weakest", head: ["Method", "What it rules out", "What can still fool you"], rows: [
@@ -223,7 +223,7 @@
       s: "pc-meta-l5 aced-st pc-da" },
 
     { id: "rd-capone", group: "rounds", imp: "more", title: "Capital One's case and statistics rounds",
-      why: "Capital One is 48 of the 128 rows by our count, the biggest employer in the bank, and some of its reports are for jobs in McLean, Virginia (ST-019, ST-094). Its own pages describe the case rounds. Candidates describe a statistics round built on reading and critiquing a model (ST-020 to ST-025) and a Power Day with four separate cases (ST-113). [[cap-ba cap-expect pc-cap-stat pc-cap-ab gd-cap-sda]]",
+      why: "Capital One has 48 of the 128 reported questions in our count, more than any other employer, and some are for jobs in McLean, Virginia. Its own pages describe the case rounds. Candidates describe a statistics round on reading a model, and a Power Day with four separate cases. [[cap-ba cap-expect pc-cap-stat pc-cap-ab gd-cap-sda]]",
       what: "Capital One's analyst process uses cases with a good deal of math and an answer in the form of a recommendation; a candidate reports the numbers read aloud. Its data science process adds a take-home before the Power Day. Candidates also report a statistics round on explaining and critiquing a model; Capital One's pages do not describe that one.",
       more: [
         { title: "What Capital One's own pages say", head: ["Part", "What the page says"], rows: [
@@ -260,7 +260,7 @@
       s: "cap-ba cap-expect cap-tips pc-cap-stat pc-cap-ab aced-cap-ds aced-cap-ba gd-cap-sda" },
 
     { id: "rd-gov", group: "rounds", imp: "less", title: "Government statistics panels: Census and county jobs",
-      why: "Rows ST-008, ST-009 and ST-010 (US Census Bureau mathematical statistician: explain standard deviation to a beginner, and which SAS procedure counts frequencies) and ST-127 (a data task sent before a Fairfax County panel, which the panel never discussed). Our count: 4 rows. Less important unless you apply to a county or federal statistics job. [[gd-census gd-fairfax]]",
+      why: "Four reports: three questions from US Census Bureau interviews for mathematical statisticians, and a data task sent before a Fairfax County panel, which the panel never discussed. Less important unless you apply to a county or federal statistics job. [[gd-census gd-fairfax]]",
       what: "For federal jobs, the Merit Hiring Plan of May 2025, posted by the US Office of Personnel Management (OPM), says hiring managers should conduct structured interviews. [[opm-merit]] That means every applicant gets the same questions, scored against the same benchmarks, usually by a panel; in the most structured kind, the follow-ups are the same too. [[opm-def opm]] Fairfax County usually interviews with a panel of three or more, and some of its processes add a job-related exercise or a written test. [[fairfax]]",
       more: [
         { title: "Fairfax County's process, from its own page [[fairfax]]", items: [
@@ -294,7 +294,7 @@
       s: "opm-merit opm-def opm fairfax sas-freq gd-census gd-fairfax" },
 
     { id: "rd-takehome", group: "rounds", imp: "less", title: "Presenting a take-home analysis",
-      why: "Rows ST-030 (a data task comparing outcome rates between groups, at Capital One), ST-127 (a data task before a Fairfax County panel) and ST-128 (a case tied to the job, given by a Prosper hiring manager). Capital One's own page describes the Data Science Challenge. Our count: 3 rows. Formats and grading are in Take-homes: formats and grading in the BI guide; this topic is the five-minute talk. [[cap-expect pc-cap-da gd-fairfax aced-prosper]]",
+      why: "Three reports: outcome rates between groups (Capital One), a data task before a Fairfax County panel, and a case tied to the job (Prosper). Capital One's own page describes its Data Science Challenge. The topic Take-homes: formats and grading in the BI guide has the rest. This one is the five-minute talk. [[cap-expect pc-cap-da gd-fairfax aced-prosper]]",
       what: "Present a take-home the way you would present to the business: the answer first, then the data and the checks, the method, the result with its range, and what you would do with more time.",
       more: [
         { title: "Five minutes (the times are a suggestion)", head: ["Part", "Say", "Time"], rows: [

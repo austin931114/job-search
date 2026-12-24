@@ -14,7 +14,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "c-breakeven", group: "cases", imp: "more", title: "Break-even and profit, with the numbers read aloud",
-      why: "Profit cases are the biggest tag in the bank: 29 of 128 rows by our count, almost all at Capital One, in data scientist, business analyst and data analyst rounds. Capital One's own business analyst page uses break-even as its example and warns of \"a good deal of math\". Rows ST-090, ST-091 and ST-100 ask break-even, a profit target or the best price directly. [[cap-ba pc-cap-stat aced-cap-ba]]",
+      why: "Profit cases are the biggest group in our count: 29 of 128 reported questions, almost all at Capital One, for data scientists and analysts. Its own business analyst page uses break-even as the example and warns of \"a good deal of math\". [[cap-ba pc-cap-stat aced-cap-ba]]",
       what: "Break-even volume is fixed cost divided by the margin per unit, where margin is price minus variable cost. Every follow-up changes one input: a profit target, a new fixed cost, or the price.",
       more: [
         { title: "One worked example, with the follow-ups (worked out)", head: ["Question", "Math", "Answer"], rows: [
@@ -59,7 +59,7 @@
       s: "cap-ba pc-cap-stat aced-cap-ba" },
 
     { id: "c-cannibal", group: "cases", imp: "more", title: "New products that take old sales, and discounts on thin margins",
-      why: "Rows ST-098 and ST-099 (a plant-based burger, go or no-go; ST-099 also asks whether to sell both burgers or one, and what price keeps a target margin) and ST-101 (how many new customers a 30% discount needs) are Capital One data scientist cases, and the same discount math sits inside the voucher cases. Our count: 3 rows directly, and 3 more that need it. [[pc-cap-ab pc-cap-stat]]",
+      why: "Three reports from Capital One data scientist rounds: a plant-based burger, go or no-go (twice), and how many new customers a 30% discount needs. Three more cases need the same discount math. [[pc-cap-ab pc-cap-stat]]",
       what: "A new product's profit is its own margin minus the margin lost on the sales it takes from your other products (cannibalization). A discount needs the old margin divided by the new margin times the volume, just to stay even.",
       more: [
         { title: "The burger case (worked out)", head: ["Line", "Math", "Per month"], rows: [
@@ -108,7 +108,7 @@
       s: "pc-cap-ab pc-cap-stat" },
 
     { id: "c-return", group: "cases", imp: "more", title: "A required return, payback and NPV",
-      why: "Rows ST-102, ST-103 and ST-104 ask the output a power plant needs to earn a 10% return, at Capital One in data scientist and business analyst rounds, and ST-017 asks the expected return and NPV of two projects. ST-104 also asks how to decide when a government is the buyer. Our count: 4 rows, all Capital One. [[pc-cap-ab pc-cap-stat pc-cap-ba]]",
+      why: "Four reports, all at Capital One. Three ask what output a power plant needs to earn a 10% return, and one of them how to decide when a government is the buyer. The fourth asks the expected return and NPV of two projects. [[pc-cap-ab pc-cap-stat pc-cap-ba]]",
       what: "A required return is a yearly amount the investment must earn: the return on the money and the money itself, spread over its life. The capital recovery factor turns the cost into that yearly amount. NPV, net present value, compares options whose cash comes in different years.",
       more: [
         { title: "The plant (tested in python3)", head: ["Way to count", "Yearly amount needed", "Output at $40 a MWh"], rows: [
@@ -147,7 +147,7 @@
       s: "psu-crf psu-npv pc-cap-ab pc-cap-stat pc-cap-ba" },
 
     { id: "c-deals", group: "cases", imp: "more", title: "Voucher deals, partnerships and loss leaders",
-      why: "Rows ST-095, ST-096 and ST-097 (a restaurant's daily deal), ST-109 (a co-marketing partnership), ST-116 (a store loyalty card), ST-118 (a warehouse store's food court) and ST-119 (a promotion sold below cost). Our count: 7 rows, six at Capital One across data scientist, business analyst and product analyst rounds, and one at Home Depot. [[pc-cap-ab pc-cap-stat pc-cap-ba pc-pa]]",
+      why: "Seven reports, six at Capital One and one at Home Depot: a restaurant's daily deal (three times), a marketing partnership, a store loyalty card, a warehouse store's food court, and a promotion sold below cost. [[pc-cap-ab pc-cap-stat pc-cap-ba pc-pa]]",
       what: "A deal pays only if the profit from new customers, and from what they buy later, beats its cost: the discount, the platform's share, and the margin given away to customers who would have come anyway.",
       more: [
         { title: "A $50 voucher sold for $25; the site keeps half; food costs 35% of the menu price", head: ["Who uses it", "Math", "Profit per voucher"], rows: [
@@ -187,7 +187,7 @@
       s: "pc-cap-ab pc-cap-stat pc-cap-ba pc-pa" },
 
     { id: "c-ev", group: "cases", imp: "more", title: "Expected value across two options",
-      why: "Rows ST-110 (renew a series or start a new one), ST-111 (the lowest price to sell a show), ST-115 (a gala against an online appeal), ST-033 (who to send a fundraising letter), ST-019 and ST-094 (probability and weighted average cases with charts) and ST-120 (the expected return of a launch). Our count: 7 rows, six at Capital One and one at Anthropic. [[pc-cap-ab pc-cap-da pc-cap-ba gd-cap-sda aced-st]]",
+      why: "Seven reports, six at Capital One and one at Anthropic: renew a series or start a new one, the lowest price to sell a show, a gala against an online appeal, who gets a fundraising letter, and the expected return of a launch. [[pc-cap-ab pc-cap-da pc-cap-ba gd-cap-sda aced-st]]",
       what: "Expected value is each outcome times its probability, added up. Compare the options on expected profit, then say how spread out each one is, because two options with the same average can carry very different risk.",
       more: [
         { title: "Renew or start a new series ($ millions, worked out)", head: ["Option", "Cost", "Value", "Expected profit"], rows: [
@@ -231,7 +231,7 @@
       s: "pc-cap-ab pc-cap-da pc-cap-ba gd-cap-sda aced-st" },
 
     { id: "c-capacity", group: "cases", imp: "less", title: "Capacity limits, and what one trip or one order earns",
-      why: "Rows ST-106 (theme park prices and capacity, and a paid skip-the-line pass), ST-108 (is a ride service workable), ST-112 (two fixed-price contracts against team capacity and a deadline) and ST-114 (growth for a grocery delivery startup). Our count: 4 rows, all Capital One data scientist cases. Less important because each is a variant of the profit case with one more constraint. [[pc-cap-ab pc-cap-stat]]",
+      why: "Four Capital One data scientist cases: theme park prices, a ride service, two fixed-price contracts with a deadline, and a grocery delivery startup. Less important, because each is the profit case with one more limit. [[pc-cap-ab pc-cap-stat]]",
       what: "When demand is above capacity, more customers add no revenue, so the question becomes the best use of the scarce thing: team weeks, seats, rides or drivers. Compare the options per unit of that constraint. For a ride or delivery business, start from what one trip or one order earns.",
       more: [
         { title: "Two contracts, 12 weeks, the team paid either way (worked out)", head: ["Contract", "Pays", "Weeks", "Per week of team time"], rows: [
@@ -280,7 +280,7 @@
       s: "pc-cap-ab pc-cap-stat" },
 
     { id: "c-income", group: "cases", imp: "less", title: "Reading an income statement",
-      why: "Rows ST-107 (how does a theme park make money, asked of a data science manager, with season pass holders against single visitors) and ST-105 (estimate revenue, costs and profit for a new park). Our count: 2 rows, both at Capital One. Less important on its own, but every profit case uses its lines. [[aced-cap-ds pc-cap-ab]]",
+      why: "Two reports at Capital One: how a theme park makes money, and the revenue, costs and profit of a new park. Less important on its own, but every profit case uses these lines. [[aced-cap-ds pc-cap-ab]]",
       what: "An income statement runs from the top line to the bottom line: revenue, minus cost of sales, gives gross profit; minus operating expenses, gives operating profit; minus interest and income tax, gives net income. [[sec-fs]]",
       more: [
         { title: "A made-up theme park, one year (worked out)", head: ["Line", "How it is built", "$ millions"], rows: [
@@ -322,7 +322,7 @@
       s: "sec-fs aced-cap-ds pc-cap-ab" },
 
     { id: "c-card", group: "cases", imp: "more", title: "A credit card portfolio case",
-      why: "Rows ST-121 to ST-124 ask the profit of a card portfolio, its break-even across two segments, a 1% rewards card, and which segment gets a cashback launch. ST-025 asks the default chance of a new segment. Our count: 5 rows, all Capital One data scientist rounds. More important for Capital One, which is in Northern Virginia. [[pc-cap-stat pc-cap-ab]]",
+      why: "Five reports, all from Capital One data scientist rounds: the profit of a card portfolio, its break-even, a 1% rewards card, which segment gets a cashback launch, and a new segment's chance of default. Capital One is in Northern Virginia. [[pc-cap-stat pc-cap-ab]]",
       what: "A card earns interest from customers who carry a balance (revolvers), interchange on every purchase, and fees. It pays rewards, charge-offs (losses), funding and running costs. Customers who pay in full by the due date (transactors) earn mostly interchange minus rewards. [[cfpb]]",
       more: [
         "**What the CFPB found across the US market, in its 2023 report.** Interest is the main source of revenue. Interchange was about 1.8% of purchase volume, and rewards about 1.6 cents per dollar in 2021 and 2022. Revolvers pay almost all the interest and three-fourths of the fees, but earn less than 30% of the rewards. [[cfpb]]",
@@ -371,7 +371,7 @@
       s: "cfpb pc-cap-stat pc-cap-ab" },
 
     { id: "c-churn", group: "cases", imp: "less", title: "A churn and lifetime value case",
-      why: "Rows ST-068 (how do you measure retention, at Google), ST-079 (why retention differs by segment), and ST-125 and ST-126 (early signs that new users will stay, and which sign-up channels bring the most value, at Chime). Our count: 4 rows. Less important as a separate case; the metric definitions are in SaaS and finance metrics in the BI guide. [[aced-google pc-da pc-chime]]",
+      why: "Four reports: how to measure retention (Google), why it differs by segment, and at Chime the early signs that new users will stay and which sign-up channels bring the most value. Less important as a case of its own. The topic SaaS and finance metrics in the BI guide has the definitions. [[aced-google pc-da pc-chime]]",
       what: "With a steady monthly churn rate, a customer stays 1 / churn months on average, so lifetime value is about the margin per month divided by the churn rate. Compare it with the cost to acquire a customer (CAC).",
       more: [
         { title: "Three channels, $10 a month of margin per customer (worked out)", head: ["Channel", "Monthly churn", "Lifetime value", "LTV / CAC"], rows: [
