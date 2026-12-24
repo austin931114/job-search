@@ -487,6 +487,9 @@ window.DATA_FILES = {
   "search": [
     "data/search.js"
   ],
+  "concepts": [
+    "data/concepts.js"
+  ],
   "charts": [
     "data/charts/index.js",
     "data/charts/aieng.js",

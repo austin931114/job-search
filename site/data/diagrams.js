@@ -1208,7 +1208,7 @@
     f.className = 'diagram' + (d.narrow ? ' narrow' : '');
     f.innerHTML = '<div class="canvas" tabindex="0" role="group" aria-label="' + esc(d.title) + '">' + svg(id) + '</div>' +
       '<p class="swipe" aria-hidden="true">Scroll sideways to see the whole drawing →</p>' +
-      '<figcaption><b>' + esc(d.title) + '.</b> ' + esc(d.caption) + '</figcaption>';
+      '<figcaption><b>' + esc(d.title) + (/[?!]$/.test(d.title) ? '' : '.') + '</b> ' + esc(d.caption) + '</figcaption>';
     var c = f.firstChild;
     if (sizer) sizer.observe(c);
     c.addEventListener('scroll', function () { if (c.scrollLeft > 12) f.classList.add('seen'); }, { passive: true });

@@ -101,7 +101,7 @@
         "**Expecting the fix to show at once.** CloudFront caches a 403 from the origin only if it came with a `Cache-Control` `max-age` or `s-maxage`. Then it keeps the 403 for that long, or for the error caching minimum (10 seconds by default) if that's longer. An invalidation clears it early. [[f_status f_errcache]]"
       ],
       checks: [
-        "Call the origin directly. If it also says 403, CloudFront is only passing it on.",
+        "Call your own server directly. If it also says 403, CloudFront is only passing it on. A private S3 bucket refuses any plain direct call, so there this test proves nothing. [[f_403 f_oac]]",
         "Compare one working path and one failing path through CloudFront."
       ],
       q: "CloudFront returns 403 for some users only. What do you compare?",

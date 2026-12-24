@@ -985,7 +985,7 @@
       steps: [
         "Do the lines after it answer? Then the path is fine.",
         "Does the last line reach the target?",
-        "Try TCP on the real port: `traceroute -T -p 443 host`.",
+        "Try TCP on the real port: `sudo traceroute -T -p 443 host`.",
         "Go back to the real symptom: what does the user see?"
       ],
       cause: "Nothing is broken: this router just doesn't answer test messages.",

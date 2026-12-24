@@ -426,7 +426,7 @@
       checks: [
         "Read the **last** line first. Does it reach the target?",
         "Then look for the line where the loss or the delay starts and stays until the end.",
-        "If the firewall blocks the normal test, use TCP: `traceroute -T -p 443 host`."
+        "If the firewall blocks the normal test, use TCP: `sudo traceroute -T -p 443 host`."
       ],
       next: [
         { q: "What does traceroute send, and what comes back?", a: "On Linux it sends UDP packets to high, unlikely ports, starting at 33434, with a TTL of 1, then 2, and so on. Each router that drops a packet because its TTL reached zero sends back ICMP Time Exceeded, and that is one line. The target itself answers Port Unreachable, which ends the trace. `-I` uses ICMP echo instead, and `-T` a TCP SYN. [[man-traceroute rfc-792]]" },
@@ -566,11 +566,11 @@
       table: {
         head: ["Number", "What it points to"],
         rows: [
-          ["350 seconds", "A NAT gateway or a Network Load Balancer drops a quiet connection. The newest EC2 types (Nitro v6) forget it after the same time"],
+          ["350 seconds", "A NAT gateway, or by default a Network Load Balancer, drops a quiet connection. By default, the newest EC2 types (Nitro v6) forget it after the same time"],
           ["60 seconds", "The default time that an Application Load Balancer waits for the app: 504"],
-          ["29 seconds", "API Gateway stops waiting: 504"],
+          ["29 seconds", "By default, a REST API in API Gateway stops waiting: 504"],
           ["10 seconds", "An Application Load Balancer could not connect to the target: 504"],
-          ["5 seconds", "A Linux machine waits this long before it asks the next DNS server"],
+          ["5 seconds", "By default, a Linux machine waits this long before it asks the next DNS server"],
           ["3 seconds", "The default time limit of a Lambda function"],
           ["1 second more to connect, or 2, or 3", "The first packet got lost, and Linux sent it again"],
           ["55,000", "Connections at one time from one NAT gateway address to one destination"],

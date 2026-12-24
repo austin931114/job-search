@@ -581,6 +581,25 @@
   // The last plan opened: the start page offers it again.
   function last() { return stored().planPick || null; }
   function remember(o) { P().update(function (s) { s.planPick = o.mix ? { mix: o.mix, time: o.time } : { card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, time: o.time }; }); }
+  // The same in the shape of here(), or null when it names a card, a job or a mix that is gone.
+  function recent() {
+    var x = last(), o = null, k, c, m;
+    if (!x) return null;
+    if (x.mix) {
+      m = mixOf(x.mix);
+      if (!m) return null;
+      o = { mix: x.mix, kind: m.kind || '', time: x.time, card: m.card && card(m.card) ? m.card : '', job: m.job || '' };
+      if (o.card) o.job = card(o.card).job;
+    } else {
+      c = x.card && card(x.card);
+      if (!kind(x.kind) || (x.card ? !c : !SM().job(x.job))) return null;
+      o = { kind: x.kind, time: x.time, job: c ? c.job : x.job };
+      if (c) o.card = x.card;
+    }
+    k = SM().job(o.job);
+    o.role = k ? k.role : P().role;
+    return o;
+  }
   function name(o) {
     var c = o.card && card(o.card), j = SM().job(o.job), k = kind(o.kind), t = time(o.time);
     if (o.mix) return o.mix + ': ' + (t ? t.name : '');
@@ -589,7 +608,7 @@
   window.StudyPlan = {
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, cardFiles: cardFiles, jobOptions: jobOptions, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
-    kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, split: split,
+    kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, recent: recent, remember: remember, name: name, split: split,
     modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidIn: saidIn, saidMissed: saidMissed,
     clockOf: clockOf, over: over, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, back: back, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
     mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, alsoOf: alsoOf, turns: turns, mixRanked: mixRanked

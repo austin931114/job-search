@@ -13,7 +13,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The system that turns a name such as www.example.com into the IP address a computer connects to.",
     "more": "Your computer asks a recursive resolver. Without a cached answer, the resolver asks a root server, then a TLD server (.com), then the domain's authoritative name server, and caches the reply.",
     "ex": "`dig app.example.com +short` prints `203.0.113.10`, so DNS works. `curl: (6) Could not resolve host: app.example.com` means DNS failed, so no connection was even tried.",
-    "vs": "DNS only finds the address. If the name resolves but the site fails, the fault is later: TCP, TLS, or HTTP.",
+    "vs": "DNS only finds the address. If the name resolves to the right address but the site fails, the fault is later: TCP, TLS, or HTTP.",
     "test": "DNS uses UDP 53, plus TCP 53 for large answers. Old answers after a change come from resolver caches, which keep a record until its TTL expires.",
     "see": [
       "recursive-resolver",
@@ -44,7 +44,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It gives the two programs a reliable, ordered stream of bytes: a connection opens with the three-way handshake, the receiver acknowledges what arrives, and the sender resends whatever is lost.",
     "ex": "`curl -v https://app.example.com` prints `Trying 203.0.113.10:443...` while TCP connects. If it hangs there and times out, TCP never connected, so TLS and HTTP never started.",
     "vs": "UDP has no connection and no resending. TLS does not replace TCP: it runs inside a TCP connection and encrypts it.",
-    "test": "`Connection timed out`: the SYN got no answer, so a filter dropped it (security group, network ACL, route, firewall). `Connection refused`: the host replied with a reset, so it is up but nothing listens there.",
+    "test": "`Connection timed out`: the SYN got no answer, usually because a filter dropped it (security group, network ACL, firewall) or a route is wrong. `Connection refused`: the host replied with a reset, so it is up, and usually nothing listens there.",
     "see": [
       "handshake",
       "udp",
@@ -132,7 +132,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "HTTPS"
     ],
-    "short": "HTTP sent inside a TLS-encrypted connection, normally on TCP port 443; the browser padlock means HTTPS.",
+    "short": "HTTP sent inside a TLS-encrypted connection, normally on TCP port 443.",
     "more": "The client opens TCP to port 443, runs the TLS handshake, then sends normal HTTP through the encrypted channel. A load balancer or CloudFront often ends TLS and forwards the request to the targets.",
     "ex": "An ALB listener on 443 uses an AWS Certificate Manager (ACM) certificate for app.example.com. Browsing to the ALB's own `elb.amazonaws.com` name gives a certificate warning: that name is not in the certificate.",
     "vs": "HTTP on port 80 is plain text. HTTPS adds encryption and server identity; methods, headers, and status codes stay the same.",
@@ -165,8 +165,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The request and response protocol of the web: the client sends a method, path, and headers; the server answers with a status code, headers, and a body.",
     "more": "HTTP runs over TCP on port 80, or inside TLS as HTTPS on 443. HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses UDP. In 2025, 50% of requests to Cloudflare used HTTP/2, 29% HTTP/1.x and 21% HTTP/3.",
     "ex": "`curl -v http://app.example.com/health` shows the request `GET /health HTTP/1.1` and the reply `HTTP/1.1 200 OK`. Any status line proves that DNS and TCP already worked.",
-    "vs": "HTTPS is the same protocol inside TLS. A connection error means HTTP never started, so there is no status code to read.",
-    "test": "HTTP is layer 7. A status code means the network path works: look at the application, load balancer, or permissions. 4xx points at the request, 5xx at the server side.",
+    "vs": "HTTPS is the same protocol inside TLS. After a connection error (timeout, refused, reset), no HTTP answer came, so there is no status code to read.",
+    "test": "HTTP is layer 7. A status code means that the path to the server that answered works: look at the application, load balancer, or permissions. 4xx points at the request, 5xx at the server side.",
     "see": [
       "https",
       "http-status-code",
@@ -201,7 +201,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "TCP's three-way handshake: the client sends SYN, the server answers SYN-ACK, and the client replies ACK; SYN and ACK are flags in the TCP header. If nothing listens on the port, the server answers the SYN with RST (reset); if a filter drops the SYN, the client hears nothing and times out.",
     "ex": "`tcpdump -nn port 443` shows `Flags [S]` from the client, `[S.]` (SYN-ACK) from the server, then `[.]` (ACK). Repeated `[S]` lines with no answer mean the packets are dropped.",
     "vs": "The TLS handshake is a separate exchange that runs after this one to set up encryption. UDP has no handshake.",
-    "test": "Order: SYN, SYN-ACK, ACK. SYN with no reply: dropped, so the client times out. SYN answered by RST: `Connection refused`, the host is up but nothing listens.",
+    "test": "Order: SYN, SYN-ACK, ACK. SYN with no reply: usually dropped on the way, so the client times out. SYN answered by RST: `Connection refused`, the host is up, and usually nothing listens there.",
     "see": [
       "tcp",
       "tcp-reset",
@@ -231,10 +231,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reset"
     ],
     "short": "A TCP packet with the RST flag set, which ends a connection at once or turns down a new one.",
-    "more": "A reset is an answer, so the packet reached a live host or a device in front of it. A new connection gets one when nothing listens on the port; in the middle of a connection, it means one side quit abruptly.",
-    "ex": "`curl` fails at once with `Connection refused`: the server's operating system answered the SYN with RST because the web server is stopped. `tcpdump` shows it as `Flags [R.]`.",
+    "more": "A reset is an answer, so the packet reached a live host or a device in front of it. A new connection gets one when nothing listens on the port; in the middle of a connection, it means that one side ended it at once, or that a device on the way had already forgotten it.",
+    "ex": "`curl -v` shows `Connection refused` at once: the server's operating system answered the SYN with RST because the web server is stopped. `tcpdump` shows it as `Flags [R.]`.",
     "vs": "A normal close uses FIN, an orderly goodbye. A timeout is the opposite of a reset: no answer at all.",
-    "test": "Fast failure (RST, refused): the host is reachable, so check that the service runs and listens on the right port. Slow failure (timeout): a filter or route. An ALB returns 502 when a target answers with RST.",
+    "test": "Fast failure (RST, refused): the host is reachable, so check that the service runs and listens on the right port. Slow failure (timeout): usually a filter or a wrong route. An ALB returns 502 when a target answers with RST.",
     "see": [
       "connection-refused",
       "handshake",
@@ -265,7 +265,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Every DNS record has a TTL, such as 300 seconds. Until it expires, resolvers answer from their cache, so a change reaches users only as old copies expire.",
     "ex": "`dig app.example.com` prints `app.example.com. 287 IN A 203.0.113.10`: this resolver will serve its cached copy for 287 more seconds. Run it again and the number counts down.",
     "vs": "Not TLS, which is encryption. In an IP packet, TTL is a hop counter: each router lowers it by 1 and drops the packet at 0, which traceroute uses.",
-    "test": "Changed a record and some users still get the old address: resolvers cache it until the TTL expires (TTL 3600 means up to an hour). Lower the TTL before a planned change.",
+    "test": "Changed a record and some users still get the old address: resolvers cache it until the TTL expires (TTL 3600 means up to an hour). Lower the TTL at least one old TTL before a planned change.",
     "see": [
       "dns",
       "recursive-resolver",
@@ -328,7 +328,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "The Linux kernel's default is 32768-60999 (AWS's page still gives 32768-61000, the default of older kernels). AWS lists Windows Server 2008 and later at 49152-65535, and Elastic Load Balancing, NAT gateways, and Lambda at 1024-65535.",
     "ex": "A Windows client connects from port 50712 to port 443. The reply returns to 50712, so the server subnet's network ACL must allow outbound 49152-65535 or wider.",
     "vs": "A listening port such as 443 is fixed and known. An ephemeral port changes with every connection, so return rules must allow a range.",
-    "test": "Network ACLs are stateless, so return traffic needs a rule for the ephemeral range, usually 1024-65535. Security groups are stateful and need none. Requests arrive but replies never do: check this.",
+    "test": "Network ACLs are stateless, so return traffic needs a rule for the ephemeral range, usually 1024-65535. Requests arrive but replies never do: check that rule. Security groups are stateful and need none.",
     "see": [
       "network-acl",
       "port",
@@ -644,7 +644,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "A name can have several A records, and clients pick among them. AAAA has four letters because an IPv6 address is four times as long.",
     "ex": "`dig app.example.com A +short` prints `203.0.113.10`; `dig app.example.com AAAA +short` prints `2001:db8::10`. An empty AAAA answer just means no IPv6 address.",
     "vs": "A CNAME points a name to another name, not to an address. A PTR record goes the other way, from address to name.",
-    "test": "IPv4 = A, IPv6 = AAAA. To point a name at an AWS load balancer or CloudFront, use a Route 53 alias record, never a fixed IP address: those addresses change.",
+    "test": "IPv4 = A, IPv6 = AAAA. To point a name at an Application Load Balancer or CloudFront, use a Route 53 alias record, never a fixed IP address: those addresses change.",
     "see": [
       "dns-record",
       "ipv6",
@@ -806,7 +806,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "A public hosted zone answers for the internet; Route 53 gives it four name servers, listed in its NS record. A private hosted zone answers only inside the VPCs you associate with it.",
     "ex": "A customer creates a hosted zone for example.com with an A record for www. Until the domain's registrar lists the zone's four name servers, no resolver on the internet asks this zone.",
     "vs": "The registrar holds the domain registration and the list of name servers; the hosted zone holds the records. They can be at different companies.",
-    "test": "Records in a hosted zone take effect only once the registrar lists that zone's name servers. Compare the hosted zone's NS record with the name servers the registrar shows.",
+    "test": "Records in a public hosted zone take effect only once the registrar lists that zone's name servers. Compare the hosted zone's NS record with the name servers the registrar shows.",
     "see": [
       "route-53",
       "ns-record",
@@ -1050,7 +1050,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "SERVFAIL",
       "could not resolve host"
     ],
-    "short": "A failure to turn a name into an IP address, so no connection is even attempted: the fault is in DNS, not the network path.",
+    "short": "A failure to turn a name into an IP address, so no connection to the site is even attempted.",
     "more": "`NXDOMAIN` means the name does not exist. `SERVFAIL` means the resolver could not get a usable answer. No reply at all means the client cannot reach its resolver.",
     "ex": "`curl: (6) Could not resolve host: app.example.com`, or `ping: app.example.com: Name or service not known`. `dig app.example.com` then shows `status: NXDOMAIN`: a missing record or a typo.",
     "vs": "A timeout or refusal happens after DNS worked, when the client connects. A certificate warning comes later still, during TLS.",
@@ -1110,7 +1110,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "connection refused",
       "refusal"
     ],
-    "short": "The error a client such as curl or ssh prints when its attempt to open a connection to a host and port is rejected.",
+    "short": "The error a client such as ssh or nc prints when its attempt to open a connection to a host and port is rejected.",
     "more": "The host answered the connection request with a reset (RST), so it is reachable, but nothing accepts connections on that port. It comes back almost at once. Usual causes: the service is stopped or crashed, listens on another port, or listens only on 127.0.0.1 (localhost).",
     "ex": "`ssh: connect to host 203.0.113.10 port 22: Connection refused` right after a reboot: `sshd` has not started yet. On the instance, `ss -tlnp` lists the ports with a listening process.",
     "vs": "A timeout is silence: packets dropped on the path. Security groups never send refusals; they only drop.",
@@ -1202,7 +1202,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "An organization that issues certificates after checking that the requester controls the domain, and signs them so clients can verify them.",
     "more": "Browsers and operating systems ship a trust store, a list of root authorities they trust. Amazon Trust Services, which issues ACM certificates, Let's Encrypt, and DigiCert are public examples.",
-    "ex": "An internal site uses a certificate from the company's private CA. Clients without that root fail, and `openssl s_client` shows `Verify return code: 19 (self-signed certificate in certificate chain)`.",
+    "ex": "An internal site uses a certificate from the company's private CA. Clients without that root fail, and `openssl s_client` shows `Verify return code: 20 (unable to get local issuer certificate)`, 19 if the server sends that root too, or 21 if it sends only its own certificate.",
     "vs": "AWS Private Certificate Authority issues certificates that only clients you configure trust. Public ACM certificates are trusted by browsers by default.",
     "test": "Not trusted means the chain does not lead to a root in the client's trust store: a private CA, a self-signed certificate, or a missing intermediate.",
     "see": [
@@ -1362,7 +1362,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "2xx success, 3xx redirect or use the cached copy, 4xx a problem with the request (input, credentials, permission, rate), 5xx a problem on the server side or behind a proxy.",
     "ex": "`curl -sI https://app.example.com` prints `HTTP/2 403`. The site is reachable, so the next step is permissions: an AWS WAF (web application firewall) rule, a bucket policy, or the application.",
     "vs": "A connection error (timeout, refused, name not resolved) means there is no status code at all.",
-    "test": "4xx: fix the request or permissions; retrying unchanged rarely helps, except 429. 5xx: the server side, often worth a retry. ALB metrics split them: `HTTPCode_ELB_5XX_Count` (load balancer) and `HTTPCode_Target_5XX_Count` (targets).",
+    "test": "4xx: fix the request or permissions; retrying unchanged rarely helps, except after a 429, or after a 400 with which DynamoDB reports throttling. 5xx: the server side, often worth a retry. ALB metrics split them: `HTTPCode_ELB_5XX_Count` (load balancer) and `HTTPCode_Target_5XX_Count` (targets).",
     "see": [
       "http",
       "http-403",
@@ -1561,7 +1561,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "404"
     ],
-    "short": "The status code for a path where the server has nothing: the request reached the right server, but that resource does not exist.",
+    "short": "The status code for a path where the server that answered has nothing, or does not want to say that it has.",
     "more": "Usual causes: a typo in the path, a wrong API stage or route, a deleted object, or a listener rule that sends the path to the wrong target group.",
     "ex": "`aws s3api head-object` on a missing key returns 404 only if the caller has `s3:ListBucket` on the bucket. Without it, S3 returns 403 for the same key.",
     "test": "404 = wrong path or missing resource, not a network problem. In S3, a missing object gives 404 with list permission and 403 without it.",
@@ -1800,7 +1800,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "HTTP 504"
     ],
     "short": "The HTTP status code named Gateway Timeout, returned by a proxy or load balancer about the server behind it.",
-    "more": "The server behind it did not answer in time. For an ALB: no connection to the target within 10 seconds, or no response before the idle timeout (default 60 seconds). Network ACLs that block the replies cause it too. API Gateway returns 504 when its backend times out.",
+    "more": "The server behind it did not answer in time. For an ALB: no connection to the target within 10 seconds, or no response before the idle timeout (default 60 seconds). Network ACLs that block the replies cause it too. API Gateway returns it when it stops waiting for the backend, by default after 29 seconds on a REST API.",
     "ex": "A report endpoint behind an ALB needs 90 seconds and always fails with 504 after 60. Raise the idle timeout above 90 seconds, or make the work asynchronous.",
     "vs": "502: the server behind sent a bad reply or closed the connection. 504: it did not answer in time. 503: there was nothing to send the request to.",
     "test": "Failing at exactly 60 seconds points to the ALB's default idle timeout. Otherwise check target latency, then security groups and network ACLs between load balancer and targets.",
@@ -1911,7 +1911,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Elastic Load Balancing offers the Application Load Balancer for HTTP and HTTPS (layer 7, routes by path and host) and the Network Load Balancer for TCP and UDP (layer 4). Health checks decide which targets get traffic.",
     "ex": "After a release, every target is unhealthy: the health check requests `/health`, which the new version removed, so it returns 404. Restoring the path fixes it.",
     "vs": "A reverse proxy such as nginx does the same job on a server you manage.",
-    "test": "ALB errors: 502 = bad response from a target, 503 = no registered targets, 504 = target too slow or unreachable. Target security groups must allow traffic from the load balancer.",
+    "test": "ALB errors: 502 = bad response from a target, 503 = no registered targets, 504 = target too slow or unreachable. Behind an ALB, the targets' security groups must allow traffic from the load balancer.",
     "see": [
       "alb",
       "network-load-balancer",
@@ -2080,7 +2080,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "IPv6",
       "IPv6 address"
     ],
-    "short": "The newer version of IP, with 128-bit addresses written in hexadecimal groups such as 2001:db8::10, created because IPv4 addresses ran out.",
+    "short": "The newer version of IP, with 128-bit addresses written in hexadecimal groups such as 2001:db8::10, created because IPv4 addresses were running out.",
     "more": "`::` stands for a run of zero groups. In AWS, IPv6 addresses are globally unique and public by default; an egress-only internet gateway allows outbound IPv6 while blocking inbound connections.",
     "ex": "A dual-stack instance answers over IPv4 but not IPv6. Its security group allows 0.0.0.0/0 on 443 but has no `::/0` rule, and IPv4 rules do not cover IPv6.",
     "vs": "IPv4 uses 32-bit dotted addresses and relies on NAT for private networks. IPv6 needs no NAT; rules provide the protection.",
@@ -2266,7 +2266,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The protocol that gives a device its network settings automatically when it joins a network: an IP address, the subnet mask, the default gateway, and DNS servers.",
     "more": "It takes four messages, often remembered as DORA: the client broadcasts Discover, a server answers with Offer, the client sends Request, and the server confirms with Acknowledge. The address is a lease, tied to the client's MAC address, which the client renews before it expires.",
-    "ex": "A laptop joins the office network and gets 192.168.1.57, gateway 192.168.1.1, and a DNS server from the router's DHCP server. In a VPC, the settings come from the VPC's DHCP option set.",
+    "ex": "A laptop joins the office network and gets 192.168.1.57, gateway 192.168.1.1, and a DNS server from the router's DHCP server. In a VPC, AWS does this for you: the VPC's DHCP option set says which DNS servers the instances use.",
     "vs": "DNS turns names into addresses for any host; DHCP gives a host its own address. A static address is typed in by hand and needs no DHCP server.",
     "test": "Know the four steps in order: Discover, Offer, Request, Acknowledge. A host showing a 169.254.x.x address asked for one and got no answer from any DHCP server.",
     "see": [
@@ -2299,8 +2299,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "Rewriting the addresses in packets as they pass a device, most often so that many hosts with private addresses can share one public address.",
     "more": "The device swaps each private source address and port for its own, remembers the mapping, and translates replies back. Outside hosts cannot start a connection inward, because no mapping exists.",
     "ex": "An instance in a private subnet downloads updates through a NAT gateway. The update server sees the NAT gateway's Elastic IP address, not the instance's private address.",
-    "vs": "An internet gateway gives an instance with a public IP two-way internet access; NAT allows only connections started from inside.",
-    "test": "No internet from a private subnet: check its route to the NAT gateway, and that a zonal NAT gateway sits in a public subnet. A regional NAT gateway needs no public subnet. NAT never accepts connections started from outside; to serve users, use a load balancer.",
+    "vs": "An internet gateway gives an instance with a public IP two-way internet access; a NAT gateway allows only connections started from inside.",
+    "test": "No internet from a private subnet: check its route to the NAT gateway, and that a zonal NAT gateway sits in a public subnet. A regional NAT gateway needs no public subnet. A NAT gateway never accepts connections started from outside; to serve users, use a load balancer.",
     "see": [
       "nat-gateway",
       "internet-gateway",
@@ -2389,10 +2389,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "firewalld"
     ],
     "short": "Software or a device that allows or blocks traffic by rules on addresses, protocols, and ports; a host firewall runs on the server itself.",
-    "more": "Linux uses iptables or nftables, often managed with `firewalld` or `ufw`; Windows has Windows Defender Firewall. In AWS, traffic passes the network ACL, then the security group, then the host firewall.",
+    "more": "Linux uses iptables or nftables, often managed with `firewalld` or `ufw`; Windows has Windows Defender Firewall. In AWS, inbound traffic passes the network ACL, then the security group, then the host firewall.",
     "ex": "The security group and network ACL allow port 8080, yet connections time out. `sudo iptables -L -n` on the instance shows a DROP rule for 8080.",
     "vs": "A security group is a firewall AWS runs outside the instance. The host firewall is inside the operating system, invisible to AWS.",
-    "test": "A firewall that drops causes a timeout; one that rejects causes a refusal. When every AWS rule looks right, check the host firewall.",
+    "test": "A firewall that drops causes a timeout; one that rejects causes an error at once, such as a refusal. When every AWS rule looks right, check the host firewall.",
     "see": [
       "security-group",
       "network-acl",
@@ -2611,7 +2611,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A tool that lists each router hop on the path to a host, with response times, to show where packets stop or slow down.",
     "more": "It sends probes with TTL 1, 2, 3, and so on; each router that discards one replies with ICMP time exceeded. Linux uses UDP probes by default, `-I` for ICMP, `-T` for TCP; Windows `tracert` uses ICMP.",
-    "ex": "`traceroute -T -p 443 203.0.113.10` shows replies up to hop 9, then `* * *` to the end: traffic dies after hop 9, often at a firewall or missing route.",
+    "ex": "`sudo traceroute -T -p 443 203.0.113.10` shows replies up to hop 9, then `* * *` to the end: traffic dies after hop 9, often at a firewall or missing route.",
     "vs": "`mtr` repeats traceroute continuously and adds loss per hop.",
     "test": "Use it to find where on the path traffic stops. `* * *` at one middle hop that recovers later is normal: many routers ignore probes.",
     "see": [
@@ -2732,7 +2732,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "With `-v` it prints what happens in order: the address it is `Trying`, the TLS handshake and certificate checks for HTTPS, then the request headers it sends (`>`) and the response headers it receives (`<`). Where the output stops shows which step failed.",
     "ex": "`curl -v https://app.example.com` stops at `Trying 203.0.113.10:443...` and times out: TCP never connected. A certificate error points to TLS instead; a status line such as `HTTP/1.1 502` points to the server side.",
     "vs": "`nc -zv` tests only the TCP port, and `dig` only DNS. curl runs the whole request, so it shows which step fails.",
-    "test": "Where `curl -v` stops names the failing layer: no resolve = DNS, stuck at `Trying` = TCP filtered, certificate error = TLS, status code = HTTP.",
+    "test": "Where `curl -v` stops names the failing layer: no resolve = DNS, stuck at `Trying` = TCP (usually a filter or a wrong route), certificate error = TLS, status code = HTTP.",
     "see": [
       "http",
       "tls",
@@ -2878,7 +2878,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "An OpenSSL command that opens a TLS connection and prints the server's certificate chain, the negotiated version and cipher, and the verification result.",
     "more": "Pass `-servername` with the hostname: servers that host several sites pick the certificate by that name (SNI, Server Name Indication). It does not check the hostname unless you add `-verify_hostname`.",
-    "ex": "`openssl s_client -connect app.example.com:443 -servername app.example.com` ends with `Verify return code: 0 (ok)`. Code 10 means expired, 19 an untrusted root, 21 a missing intermediate.",
+    "ex": "`openssl s_client -connect app.example.com:443 -servername app.example.com` ends with `Verify return code: 0 (ok)`. Code 10 means expired, 19 a root that is not trusted, 20 an unknown issuer, and 21 usually a missing intermediate.",
     "vs": "`curl -v` shows TLS as part of a full HTTP request. openssl s_client stops at TLS, so it isolates certificate problems.",
     "test": "Use it for expiry dates, the chain, and the names covered. `0 (ok)` means the chain is trusted, not that the hostname matches.",
     "see": [

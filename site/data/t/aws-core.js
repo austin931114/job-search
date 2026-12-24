@@ -13,7 +13,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "Your own private, isolated network in one AWS Region, with an IP address range you choose and subnets in its Availability Zones.",
     "more": "You control routing with route tables, traffic with security groups and network ACLs, and internet access with gateways. Each Region has a default VPC with a public subnet in every Availability Zone, so instances launched there get public IP addresses by default.",
     "ex": "A customer launches an instance in a new custom VPC and cannot reach it from the internet, though the same launch worked in the default VPC. The custom VPC has no internet gateway route, and the instance has no public IP address.",
-    "test": "A VPC belongs to one Region and spans its Availability Zones; each subnet sits in exactly one zone. Separate VPCs cannot talk until you connect them, for example with VPC peering or a transit gateway.",
+    "test": "A VPC belongs to one Region and spans its Availability Zones; each subnet sits in exactly one zone. Separate VPCs cannot talk over private addresses until you connect them, for example with VPC peering or a transit gateway.",
     "see": [
       "subnet",
       "route-table",
@@ -104,7 +104,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Both sides must add routes to the peering connection in their route tables, and the two address ranges must not overlap. Traffic cannot pass through a peered VPC to a third VPC, a VPN, or the peer's internet or NAT gateway.",
     "ex": "VPC A peers with B, and B peers with C. An instance in A cannot reach C. Fix: peer A with C directly, or attach all three to a transit gateway.",
     "vs": "A transit gateway is a hub that many VPCs and on-premises networks attach to, and it routes between them. Peering joins exactly two VPCs and never forwards traffic onward.",
-    "test": "VPC peering is not transitive. If peering exists but traffic fails, check routes on both sides, overlapping CIDR ranges, security groups that allow the peer's range, and network ACLs.",
+    "test": "VPC peering is not transitive. If peering exists but traffic fails, check routes on both sides, security groups that allow the peer's range, and network ACLs.",
     "see": [
       "vpc",
       "transit-gateway",
@@ -1419,9 +1419,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Elastic IP"
     ],
     "short": "A static public IPv4 address that stays with your account until you release it, and that you can move between instances or network interfaces.",
-    "more": "An ordinary public IPv4 address changes when an instance stops and starts; an Elastic IP address does not. As of December 2026, AWS charges $0.005 per hour, about $3.65 a month, for every public IPv4 address, attached or idle, and the default quota is 5 per Region.",
+    "more": "An ordinary public IPv4 address changes when an instance stops and starts; an Elastic IP address does not. As of December 2026, AWS charges $0.005 per hour, about $3.65 a month, for every public IPv4 address, attached or idle, and the default quota is 5 Elastic IP addresses per Region.",
     "ex": "A customer's partners allow-list one IP address, and it changes after every stop and start. Associating an Elastic IP address keeps it fixed.",
-    "vs": "A public NAT gateway also uses an Elastic IP address, which becomes the single source address for outbound traffic from the private subnets behind it.",
+    "vs": "A public NAT gateway also uses an Elastic IP address, which becomes the source address for outbound traffic from the private subnets behind it.",
     "test": "An Elastic IP address does not make a subnet public; the route to an internet gateway does. It gives a fixed public address that can be remapped to another instance after a failure.",
     "see": [
       "public-subnet",
@@ -1453,7 +1453,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A private connection from a VPC to an AWS service, so resources reach the service without an internet gateway, NAT gateway or public IP address.",
     "more": "Gateway endpoints, for S3 and DynamoDB only, are targets in route tables and cost nothing extra. Interface endpoints use AWS PrivateLink to place network interfaces with private IP addresses in your subnets. An endpoint policy can restrict what passes; the default allows everything.",
     "ex": "S3 calls from private subnets start returning 403 after a security change. The VPC endpoint policy now allows only one bucket, and the application reads from another.",
-    "vs": "A NAT gateway sends traffic to the service's public endpoint and charges per GB processed. A VPC endpoint keeps traffic on the AWS network.",
+    "vs": "A NAT gateway uses the service's public endpoint. It costs money per hour and per GB, and so does an interface endpoint. A gateway endpoint is free.",
     "test": "Private access to S3 or DynamoDB without NAT: gateway endpoint. Most other services: interface endpoint. A custom endpoint policy is one of the causes of S3 403 errors.",
     "see": [
       "private-subnet",
@@ -1545,7 +1545,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The part of a load balancer that accepts client connections on one protocol and port, such as HTTPS on 443, and sends requests to target groups.",
     "more": "Each listener has a default action and optional rules, for example by host name or URL path.",
     "ex": "An ALB listens on HTTPS 443 and forwards to targets on port 8080. Clients never use 8080, but the instances' security group must allow it from the load balancer.",
-    "vs": "The listener port is where clients connect. The target group port is where the load balancer sends requests and health checks on the targets.",
+    "vs": "The listener port is where clients connect. By default, the target group port is where the load balancer sends requests and health checks on the targets.",
     "test": "Clients cannot connect: check the listener and the load balancer's security group. Targets unhealthy: check the target group port, the health check and the instances' security group.",
     "see": [
       "alb",
@@ -1575,7 +1575,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The list of destinations, called registered targets, that a load balancer sends requests to, such as instances, IP addresses or Lambda functions, sharing one health check.",
     "more": "A target gets traffic only after it is registered and passes a health check. Target states include `initial`, `healthy`, `unhealthy`, `unused`, `draining` and `unavailable`.",
     "ex": "A deployment deregistered all old instances before the new ones registered. For two minutes the ALB returned 503 to every request, because the target group had no registered targets.",
-    "vs": "Unhealthy targets alone do not cause 503: when every target is unhealthy, the ALB sends traffic to all of them anyway, called failing open, so users see the application's own errors.",
+    "vs": "Unhealthy targets alone do not cause 503: when every target is unhealthy, the ALB sends traffic to all of them anyway, called failing open, so users get what the targets answer, or a 502 or 504.",
     "test": "503 from an ALB: first check that the target group has registered targets in a usable state. Unhealthy targets: check that security groups allow the health check port and that the path answers.",
     "see": [
       "alb",
@@ -1600,7 +1600,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "health check"
     ],
     "short": "A test request that a load balancer or another service sends regularly to each target, such as `GET /` over HTTP; targets that fail stop getting traffic.",
-    "more": "On an ALB the defaults are every 30 seconds, a 5-second timeout, HTTP 200 expected, 5 passes to become healthy and 2 failures to become unhealthy. DNS failover and SageMaker endpoints use health checks too.",
+    "more": "On an ALB the defaults are every 30 seconds, a 5-second timeout, HTTP 200 expected, 5 passes in a row for an unhealthy target to become healthy again (a new target needs only one), and 2 failures in a row to become unhealthy. DNS failover and SageMaker endpoints use health checks too.",
     "ex": "All targets show `Target.Timeout`. Health checks go to port 8080, but the instances' security group allows only port 80 from the ALB, so the checks never get an answer.",
     "vs": "An EC2 status check tests the instance and its host. A health check tests whether the application answers on its port and path.",
     "test": "Unhealthy targets: check that security groups and network ACLs allow the health check port, that the path exists and returns the expected code, and that the app answers within the timeout. Reason codes such as `Target.ResponseCodeMismatch` say which.",
@@ -2010,7 +2010,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The server CloudFront fetches content from; a custom origin is any HTTP or HTTPS web server with a public DNS name, such as an EC2 instance or a load balancer.",
     "more": "The origin domain name is the host name CloudFront connects to. Over HTTPS, the origin's certificate must match that name or the forwarded Host header and come from a trusted authority, or CloudFront returns 502.",
-    "ex": "CloudFront points at an ALB by its AWS DNS name, but the ALB's certificate covers only `www.example.com`. The TLS check fails and viewers get 502. Using a name the certificate covers as the origin domain name fixes it.",
+    "ex": "CloudFront points at an ALB by its AWS DNS name, but the ALB's certificate covers only `www.example.com`. The TLS check fails and viewers get 502. Two ways to fix it: give the origin its own name, such as `origin.example.com`, with a certificate that covers it, or pass the `Host` header on.",
     "vs": "An S3 bucket origin uses S3's own access controls. A custom origin is any web server, including an S3 website endpoint.",
     "test": "CloudFront 502 with a custom origin: check that the origin's certificate matches the origin domain name, is not expired or self-signed, and that the origin supports CloudFront's protocols and ciphers.",
     "see": [

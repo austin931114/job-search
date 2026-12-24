@@ -194,15 +194,31 @@
     var h = pen.question({ id: 'x', imp: 'more', q: '', a: x.a || '', basis: x.basis || 'know', c: x.c, own: x.own, detail: x.detail }, 0);
     return h.slice(h.indexOf('</summary>') + 10, h.lastIndexOf('</details>'));
   }
+  function deepOf(pen, t, other) {
+    var rest = {}, k, h; for (k in t) if (own(t, k)) rest[k] = t[k];
+    rest.why = ''; rest.next = []; rest.points = []; rest.short = ''; for (k in other) if (own(other, k)) rest[k] = other[k];
+    h = pen.topic(rest);
+    return h.slice(h.indexOf('<p class="what">'), h.indexOf('<div class="test-after">'));
+  }
+  // read(ref, t): a checked text to read, for the cheat sheet (read.js): { title, html, sources }. Its question, its spoken answers, its
+  // key points for an answer, its follow-up questions and its key terms stay out. t: the text itself, when a part of it stands elsewhere on the page
+  // already. A text that is no topic of a guide, such as a "what changed", gives its key points. sources: a list of { u, t }.
+  function read(ref, t) {
+    var x, page = { mixed: true, order: [], number: {}, place: spot, mode: 'deep' }, pen, h;
+    ref = moved(ref); x = t || part(ref);
+    if (!x) return null;
+    if (ref.indexOf('#') < 0 || ref.indexOf('#p-') > 0) return { title: q(ref).title, html: '<ul>' + q(ref).points.map(function (y) { return '<li>' + noCites(y) + '</li>'; }).join('') + '</ul>', sources: (Array.isArray(x.sources) ? x.sources : []).map(function (s) { return { u: s.url, t: s.title }; }) };
+    pen = window.InterviewGuide.pen(window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page);
+    h = deepOf(pen, x, { terms: null }).replace(/<p class="what">\s*<\/p>/, '');
+    if (x.s) pen.cite(x.s);
+    return { title: P().fmt(x.title), html: figures(links(clean(noCites(h)))), sources: page.order };
+  }
   function drawTopic(ref, t) {
     var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot, mode: 'deep' }, pen = window.InterviewGuide.pen(G, page);
     function txt(s) { return noCites(pen.txt(s)); }
     var o = { basis: t.basis, short: txt(t.short || first(t.a || t.what, 75)), points: (t.points || []).map(txt), trap: (t.breaks || []).slice(0, 2).map(txt), trapName: /wrong|mistake|trap/i.test((G.labels || {}).breaks || '') ? MISTAKE : 'What goes wrong', next: (t.next || []).map(function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; }) };
     // The pen's deep dive, from the first line to its test, with the mistakes that are not shown above.
-    var rest = {}, k; for (k in t) if (own(t, k)) rest[k] = t[k];
-    rest.breaks = (t.breaks || []).slice(2); rest.why = ''; rest.next = []; rest.points = []; rest.short = '';
-    var h = pen.topic(rest);
-    h = h.slice(h.indexOf('<p class="what">'), h.indexOf('<div class="test-after">'));
+    var h = deepOf(pen, t, { breaks: (t.breaks || []).slice(2) });
     if (o.points.length < 3) o.points = o.points.concat((t.breaks || []).concat(t.checks || [], t.deep || []).map(txt)).slice(0, 5);
     o.deep = (t.short ? '<h3>The full answer</h3>' + answerOf(pen, t) : '') + h + (t.why ? '<p class="small muted">' + pen.txt(t.why) + '</p>' : '');
     if (t.s) pen.cite(t.s);
@@ -635,7 +651,7 @@
     'oa-start': 'test setup', 'oa-code': 'HackerRank', 'oa-code-other': 'other code tests', 'oa-speed': 'speed tests', 'oa-self': 'work style tests', 'oa-video': 'recorded video', 'oa-ai': 'AI rules', 'oa-gov': 'county jobs',
     roleplay: 'role play', reply: 'customer updates', angry: 'angry customers', explain: 'simple explanations', discovery: 'customer needs', objections: 'objections', pilot: 'customer trials', 'tam-account': 'keeping customers', vague: 'vague problems', products: 'employer products',
     patterns: 'tricky faults', method: 'troubleshooting', incident: 'incidents', postmortem: 'incident reviews', risk: 'hard decisions', ready: 'risk checks', survive: 'disaster recovery',
-    open: 'opening websites', ip: 'IP addresses', tcp: 'TCP', dns: 'DNS', 'dns-aws': 'Route 53', tls: 'TLS', http: 'HTTP', lb: 'load balancers', vpc: 'VPC', firewalls: 'security groups', endpoints: 'VPC endpoints', hybrid: 'VPNs', cdn: 'CloudFront', 'net-tools': 'network commands',
+    open: 'opening websites', ip: 'IP addresses', tcp: 'TCP', dns: 'DNS', 'dns-aws': 'Route 53', tls: 'TLS', http: 'HTTP', lb: 'load balancers', vpc: 'VPC', firewalls: 'security groups', endpoints: 'VPC endpoints', hybrid: 'VPNs and peering', cdn: 'CloudFront', 'net-tools': 'network commands',
     boot: 'Linux boot', process: 'processes', disk: 'full disks', load: 'memory', 'linux-inside': 'inside Linux', 'linux-net': 'Linux networking', 'linux-logs': 'logs', 'linux-in': 'instance access', os: 'slow servers', windows: 'Windows servers', patch: 'patches', 'it-desk': 'PC problems', 'it-analyst': 'county applications',
     browser: 'browsers', frontend: 'frontend', api: 'APIs', django: 'Django', 'api-fault': 'API faults', apigw: 'API Gateway', signin: 'sign-in', cognito: 'Cognito', 'access-life': 'user access', websec: 'web security', vuln: 'vulnerabilities', mobile: 'mobile apps', 'proxy-debug': 'proxy debugging', hosting: 'web hosting',
     'aws-core': 'AWS services', lambda: 'Lambda', 'lambda-ship': 'Lambda releases', messages: 'queues', dynamo: 'DynamoDB', iam: 'IAM', watch: 'CloudWatch', compute: 'Auto Scaling', 'cloud-cost': 'cloud cost', azure: 'Azure', gcp: 'Google Cloud', objstore: 'object storage',
@@ -871,6 +887,6 @@
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, missed: missed, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
-    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how
+    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList
   };
 })();

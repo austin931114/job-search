@@ -92,11 +92,11 @@ const again = B.picks(o).again;
 check('rated Not yet: at most 5, not the ones shown above', again.length === 5 && !again.some((r) => top.includes(r)), again);
 check('a top question rated Not yet has the mark', B.body(o, {}).includes('class="flag">Not yet'));
 
-check('no plan opened: null', B.lastPlan() === null);
+check('no plan opened: null', SP.recent() === null);
 SP.remember({ job: 'support', kind: 'tech', time: '1d' });
-check('the last plan comes back', B.lastPlan() && B.lastPlan().job === 'support' && B.lastPlan().kind === 'tech');
+check('the last plan comes back', SP.recent() && SP.recent().job === 'support' && SP.recent().kind === 'tech');
 SP.remember({ card: CARDS[1], job: SP.card(CARDS[1]).job, kind: 'final', time: '2d' });
-check('the last plan of an employer card comes back', B.lastPlan() && B.lastPlan().card === CARDS[1]);
+check('the last plan of an employer card comes back', SP.recent() && SP.recent().card === CARDS[1]);
 
 if (process.argv.includes('--cues')) cues.forEach((c, r) => console.log(r + '\t' + c));
 console.log(pass + ' passed, ' + fail + ' failed');

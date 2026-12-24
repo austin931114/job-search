@@ -49,7 +49,7 @@ function device(port, start) {
     check('a text that lost against the server is in the history', p.beh.stories.one.s === 'Mac one' && /Pad one/.test(fs.readFileSync(path.join(dir, 'state-history.jsonl'), 'utf8')));
     await pad.visit(); let m = await mac.visit();
     check('the first device gets what the second one had', m.beh.stories.three.s === 'Pad three' && m.quizHistory.length === 2, JSON.stringify(m.quizHistory));
-    const parts = Object.keys((await mac.page()).Sync.flat({ role: 'pm', log: [1], read: { v: 2, y: { a: 5 }, open: [1], plan: 'x', mine: { p: 'z' } }, beh: { stories: { log: 'text' } } }));
+    const parts = Object.keys((await mac.page()).Sync.flat({ role: 'pm', log: [1], read: { v: '60', y: { p: { 60: 5 } }, open: { net: true }, mine: { p: 'z' } }, beh: { stories: { log: 'text' } } }));
     same('the place on a sheet stays on its device', parts, ['["read","v"]', '["read","mine","p"]', '["beh","stories","log"]']);
     // Both offline, different parts.
     mac.on = pad.on = false;

@@ -12,7 +12,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "An encrypted tunnel between two networks over the internet, set up in two phases.",
     "more": "Phase 1 (the IKE SA) proves who the other side is. Phase 2 (the Child SA) agrees how to encrypt the data. Then routes decide what uses the tunnel.",
-    "ex": "Phase 1 is up but phase 2 fails: the key is right, so compare the encryption settings.",
+    "ex": "Phase 1 is up but phase 2 fails: the key is right, so compare the encryption settings and the address ranges.",
     "vs": "AWS Client VPN connects single users and uses TLS, not IPsec.",
     "test": "Check in order: phase 1, phase 2, tunnel address, routes, filters. \"Tunnel up, no traffic\" is usually a route or a filter.",
     "see": [
@@ -405,7 +405,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The DNS answer that says the server failed to work out a result.",
     "more": "Common causes: the domain's name servers do not respond, the delegation is broken, or a DNSSEC check fails.",
-    "ex": "A domain fails for everyone after its DNSSEC keys were changed in the wrong order.",
+    "ex": "After its DNSSEC keys were changed in the wrong order, a domain fails for everyone whose resolver checks the signatures.",
     "vs": "`NXDOMAIN` is a clear \"this name does not exist\".",
     "test": "Ask each of the domain's name servers directly with `dig @<server>`.",
     "see": [
@@ -530,7 +530,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It lets one IP address serve many HTTPS sites.",
     "ex": "An old device sends no SNI and gets the default certificate, which is for another site.",
     "vs": "The `Host` header names the site too, but only after TLS is set up.",
-    "test": "Wrong certificate for some clients only: test with `openssl s_client -servername`.",
+    "test": "Wrong certificate for some clients only: compare `openssl s_client` with `-servername NAME` and with `-noservername`. The openssl of macOS does not know the second option: there, leave out `-servername`.",
     "see": [
       "certificate",
       "tls"
@@ -826,7 +826,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "Client VPN"
     ],
-    "short": "A VPN for single users: a laptop connects to a VPC with an app.",
+    "short": "A VPN for single users: an app on a laptop connects it to a VPC.",
     "more": "For each target range it needs a route and an authorization rule, which says who may go there.",
     "ex": "A user is connected and reaches one VPC, but not the peered one. The route or the rule for it is missing.",
     "vs": "Site-to-Site VPN connects a whole office. It uses IPsec, and Client VPN uses TLS.",
@@ -1030,7 +1030,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "What a client sends to a web server: a request line, headers, an empty line and often a body.",
     "more": "The request line holds the method, the path and the version. The headers say which site you want, who you are, and what kind of data you send.",
-    "ex": "`POST /orders HTTP/1.1`, then `Host: api.example.com`, then an empty line, then the JSON.",
+    "ex": "`POST /orders HTTP/1.1`, then headers such as `Host: api.example.com`, `Content-Type: application/json` and `Content-Length: 11`, then an empty line, then the JSON `{\"item\": 5}`.",
     "vs": "The answer has the same form, but it starts with a status line such as `HTTP/1.1 200 OK`.",
     "test": "An API call fails: compare the method, the path, `Authorization` and `Content-Type` with a call that works.",
     "see": [
@@ -1089,7 +1089,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A tool that measures how much data a path can carry between two machines.",
     "more": "One machine runs `iperf3 -s`, the other one `iperf3 -c HOST`. With `-P 10` it uses ten connections at once.",
-    "ex": "One connection reaches 5 Gbps and ten reach more. So the path has room, and this is the normal limit of one connection.",
+    "ex": "One connection reaches 5 Gbps and ten reach more. So the path has room, and in AWS this is the normal limit of one connection.",
     "vs": "`ping` shows the delay, not the bandwidth.",
     "test": "\"The network is slow\": measure the delay with `ping` and the bandwidth with `iperf3`.",
     "see": [
@@ -1417,7 +1417,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The time from the start of a request until the first byte of the answer arrives.",
     "more": "It holds the name lookup, the connection, the TLS handshake, and the time that the server needs to work out the answer. curl calls it `time_starttransfer`.",
-    "ex": "`curl -s -o /dev/null -w '%{time_connect} %{time_appconnect} %{time_starttransfer}' https://www.example.com` prints `0.071 0.140 0.912`. TLS was done after 140 ms, and the first byte came about 770 ms later: the server is slow.",
+    "ex": "`curl -s -o /dev/null -w '%{time_connect} %{time_appconnect} %{time_starttransfer}' https://www.example.com` prints `0.071000 0.140000 0.912000`. TLS was done after 140 ms, and the first byte came about 770 ms later: the server is slow.",
     "vs": "The total time also counts the download of the whole answer. A fast first byte with a slow total means a big answer or a slow line.",
     "test": "The first byte is late, but the connection was quick: look at the app and what it waits for, such as a database, not at the network.",
     "see": [

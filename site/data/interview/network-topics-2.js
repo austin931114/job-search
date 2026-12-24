@@ -534,7 +534,7 @@
       group: "r53",
       imp: "less",
       title: "Route 53 health checks and failover",
-      what: "A Route 53 health check tests an address from several places in the world, every 10 or 30 seconds. If it fails, Route 53 stops giving out that address and can answer with a backup.",
+      what: "A Route 53 health check tests an address from several places in the world, every 10 or 30 seconds. If a record uses the check and it fails, Route 53 stops giving out that address and can answer with a backup.",
       why: "Failover works only if the health check tells the truth, so \"red, but the site works\" and \"green, but users fail\" are typical cases. Both come from the check seeing something different from the users.",
       more: [
         "That is the kind for **public** addresses. Since November 2026 there is a second kind for **private** ones. It runs from inside your VPC, so the server stays closed to the internet. It can also test a server in the office, over a VPN or Direct Connect."
@@ -684,7 +684,7 @@
         { q: "What are sticky sessions, and what goes wrong with them?", a: "They keep one client on one server, so a session stored in that server's memory is found again. If that server dies, those users lose their session. The load can also become uneven: a whole office behind one address lands on one server, and nginx's `ip_hash` even uses only the first three parts of an IPv4 address. A shared store for sessions avoids both. [[man-nginxup]]" }
       ],
       deep: [
-        "How an NLB picks a target: for TCP it calculates a hash from the protocol, the addresses, the ports and the sequence number, and the whole connection stays on that target. An ALB checks its listener rules in priority order and then takes the targets of that group in turn (round robin) by default. An ALB also works with a web firewall (AWS WAF). [[nlb-introduction alb-introduction]]",
+        "How an NLB picks a target: for TCP it calculates a hash from the protocol, the addresses, the ports and the sequence number, and the whole connection stays on that target. An ALB checks its listener rules in priority order, takes the target group of the rule that matches, and by default uses the targets of that group in turn (round robin). An ALB also works with a web firewall (AWS WAF). [[nlb-introduction alb-introduction]]",
         "The idle timeout of an NLB for TCP is 350 seconds by default and can be set from 60 to 6,000. For instance targets, the target sees the client's own address. So if the NLB has no security group, the target's security group must allow the clients. [[nlb-update-idle-timeout aws-target-group-register-targets]]"
       ],
       q: "ALB or NLB: how do you choose?",

@@ -223,7 +223,7 @@
       ],
       deep: [
         "**TCP sets up first.** The client sends SYN, the server answers SYN-ACK, and the client sends ACK. Only then does data flow. [[rfc-9293]]",
-        "**TCP numbers every byte.** The receiver confirms what arrived. If no confirmation comes in time, the sender sends that data again. [[rfc-9293]]",
+        "**TCP numbers every byte.** The receiver confirms what arrived. If no confirmation comes in time, the sender sends the data again. [[rfc-9293]]",
         "**UDP just sends.** Its header has only four fields: source port, destination port, length and checksum. RFC 768 says plainly that delivery and duplicate protection are not guaranteed. [[rfc-768]]",
         "**On UDP, the app does the repairs.** A DNS client asks again after a timeout. QUIC, under HTTP/3, builds its own repairs on top of UDP. [[rfc-1035 rfc-9114]]"
       ],
@@ -279,8 +279,8 @@
       short: "Refused is an answer: the SYN reached the machine, and it sent back a reset, usually because nothing listens on that port. So the route is fine, and I check the app and its port. A timeout is silence: the packet or the reply was dropped on the way. So I check routes, the security group and the network ACL. A security group never answers, so a missing rule looks like a timeout.",
       points: [
         "SYN, SYN-ACK, ACK opens every TCP connection.",
-        "Refused means a reset: the machine answered, but nothing listens.",
-        "A timeout means silence: a route or a firewall dropped it.",
+        "Refused means a reset: the machine answered, but usually nothing listens.",
+        "A timeout means silence: usually a route or a firewall dropped it.",
         "A security group drops silently, so it causes timeouts.",
         "If two clients see different errors, compare their paths."
       ],
@@ -398,7 +398,7 @@
       ],
       next: [
         { q: "Two routers are plugged into one switch. How do they talk to each other?", a: "Like any two machines in one network. The two ports that face the switch need addresses in the same subnet. Router A uses ARP to learn the MAC address of router B, and the switch passes the frames on by that address. To send traffic for the networks behind B, A also needs a route that names B as the next step, typed in by hand or learned with a routing protocol such as BGP. [[rfc-826 man-kbridge rfc-1812 rfc-4271]]" },
-        { q: "How does the switch know which port leads to which machine?", a: "It learns. For each frame that comes in, it notes the source MAC address and the port, and keeps that pair in a table for a while. A frame for a known address goes out on that one port. A frame for an unknown address, and a broadcast, goes out on every port. [[man-kbridge]]" },
+        { q: "How does the switch know which port leads to which machine?", a: "It learns. For each frame that comes in, it notes the source MAC address and the port, and keeps that pair in a table for a while. A frame for a known address goes out on that one port. A frame for an unknown address, and a broadcast, goes out on every other port. [[man-kbridge]]" },
         { q: "The line quality is poor and frames arrive damaged. How would you see it?", a: "Error checking belongs to the data link layer: each frame carries a checksum, the CRC, and a frame that fails it is counted as a bad packet, not passed on as a good one. On Linux, `ip -s -s link`, with the option twice, shows these counters, with CRC errors among them. On a switch, look at the error counters of the port. TCP then sends the lost data again, so users see slowness, not an error. Rising CRC errors on one port point to the cable, the plug or the port. [[man-osiwin k-stats rfc-9293]]" }
       ],
       q: "What is the difference between a switch and a router?",
@@ -408,7 +408,7 @@
       points: [
         "A switch works inside one network, by MAC address.",
         "A router joins networks, by IP address and route table.",
-        "The MAC address changes at every router; the IP address stays.",
+        "On its way, a packet's MAC address changes at every router; its IP address changes only with NAT.",
         "ARP finds the MAC address for a local IP address.",
         "In a VPC you control only the router, with route tables."
       ],
@@ -814,7 +814,7 @@
         "Console: Certificate Manager (ACM), status and renewal. As of December 2026, a public certificate from ACM is valid for 198 days. The public limit falls to 100 days on March 15, 2027, and ACM had announced no change for that by December 23, 2026. [[man-acm198 man-acmhistory man-cabsc081]] `aws acm describe-certificate --certificate-arn <arn>`"
       ],
       next: [
-        { q: "Walk me through the TLS 1.3 handshake.", a: "The client sends a Client Hello: its TLS versions and cipher suites, its half of the key exchange, and the site name (SNI). The server answers with its choice and its half of the key (Server Hello). Everything after that is encrypted: its certificate, a signature that proves it holds the private key, and a Finished message. The client checks all three and sends its own Finished: one round trip before the request. [[rfc-8446 rfc-6066]]" },
+        { q: "Walk me through the TLS 1.3 handshake.", a: "In TLS 1.3, the client sends a Client Hello: its TLS versions and cipher suites, its half of the key exchange, and the site name (SNI). The server answers with its choice and its half of the key (Server Hello). Everything after that is encrypted: its certificate, a signature that proves it holds the private key, and a Finished message. The client checks all three and sends its own Finished: one round trip before the request. [[rfc-8446 rfc-6066]]" },
         { q: "A browser accepts the certificate, but a script on a server says \"unable to get local issuer certificate\". Why?", a: "The script cannot build the chain to an authority it trusts. Most often the server does not send the certificate in the middle, and the script does not go and find it. Or the server's list of trusted authorities is old. `openssl s_client -showcerts` shows what the server really sends. Fix the chain on the server, not the check in the script. [[man-openssl man-opensslerr]]" },
         { q: "What is mutual TLS?", a: "Normally only the server shows a certificate. With mutual TLS, the server also asks the client for one and checks it, so both sides prove who they are. It is used between services and for partner APIs. A failure then often means that the client sent no certificate, or one that the server does not trust. [[rfc-8446]]" },
         { q: "What does HTTPS give you that plain HTTP does not?", a: "Three things. Proof of who answers: the server always proves its identity, and the client only if the server asks for it. Secrecy: people on the path, such as others in a public Wi-Fi, cannot read the data. Integrity: nobody can change the data on the way without being noticed. Plain HTTP has none of these." },
@@ -871,7 +871,7 @@
         "CloudWatch: `HTTPCode_ELB_5XX_Count` is made by the load balancer, `HTTPCode_Target_5XX_Count` by the app."
       ],
       next: [
-        { q: "HTTP is called stateless. What does that mean?", a: "Each request stands on its own, and the server does not have to remember the one before. So anything that must last, such as a sign-in or a cart, travels with every request: in a cookie or in a token in the `Authorization` header. [[rfc-9110 rfc-6265]]" },
+        { q: "HTTP is called stateless. What does that mean?", a: "Each request stands on its own, and the server does not have to remember the one before. So for a sign-in or a cart to last, every request must show whose it is: with a session ID in a cookie, or with a token in the `Authorization` header. [[rfc-9110 rfc-6265]]" },
         { q: "What changed with HTTP/2 and HTTP/3?", a: "HTTP/1.1 sends one answer after another on a connection, so browsers open several connections at once. HTTP/2 sends many requests side by side over one TCP connection, as binary frames. But one lost packet then stalls all of them, because TCP repairs the stream in order. HTTP/3 runs over QUIC on UDP, which repairs each stream on its own, and its setup needs fewer round trips. [[rfc-9112 rfc-9113 rfc-9114]]" },
         { q: "What do 301, 302 and 304 mean?", a: "A 301 says that the page has moved for good, and browsers and caches may remember that. A 302 says that it is somewhere else for now, so the client should keep using the old address. A 304 is not a move: the client asked \"has it changed?\", and the server says no, use your saved copy. [[rfc-9110]]" },
         { q: "You get a 502 from three possible places. How do you tell who made it?", a: "Read the reply's headers: `server`, `via`, `x-cache`, `x-amzn-requestid`. Then call each layer directly, starting next to the app." },
@@ -984,7 +984,7 @@
       q: "At the office, a site opens in the browser. A script on the same laptop times out. What could a proxy have to do with it?",
       a: "The browser probably uses the company's proxy, and the script does not. The company blocks direct connections to the internet. So the browser gets out through the proxy, and the script runs into the firewall. I check it in two steps. I look at the proxy settings of the script, usually the variables http_proxy and https_proxy. I write them in small letters, because curl ignores HTTP_PROXY in capitals. Then I run curl once without and once with the proxy. If only the second one works, I have the cause. If I then get a certificate error, the proxy probably opens the encrypted traffic. The script must trust the company's own authority. At home, without the VPN, the same script may work. That is this pattern again: works here, fails there. At Volvo Cars I supported platform users with VPN and network problems. So my first question would be: where are you sitting right now?",
       basis: "work",
-      short: "The browser probably uses the company's proxy, and the script doesn't. Direct connections to the internet are blocked, so the browser gets out through the proxy and the script runs into the firewall. I check the script's proxy settings, usually http_proxy and https_proxy in small letters, because curl ignores HTTP_PROXY in capitals. Then I run curl with and without the proxy. If only the second works, that's the cause.",
+      short: "The browser probably uses the company's proxy, and the script doesn't. Direct connections to the internet are blocked, so the browser gets out through the proxy and the script runs into the firewall. I check the script's proxy settings, usually http_proxy and https_proxy in small letters, because curl ignores HTTP_PROXY in capitals. Then I run curl without and with the proxy. If only the second works, that's the cause.",
       points: [
         "A forward proxy stands in front of users, a reverse proxy in front of servers.",
         "Browsers may use a proxy that scripts don't know about.",

@@ -183,25 +183,6 @@
   function none() {
     return '<h1>Last 10 minutes</h1><p>Make a plan first. Then this page knows your interview.</p><a class="btn primary big" href="' + esc(P().href('index.html', '')) + '">Pick your interview</a>';
   }
-  // The plan opened last, in the shape of StudyPlan.here(), or null.
-  function lastPlan() {
-    var x = SP().last(), o = null, k, c, m;
-    if (!x) return null;
-    if (x.mix) {
-      m = SP().mixOf(x.mix);
-      if (!m) return null;
-      o = { mix: x.mix, kind: m.kind || '', time: x.time, card: m.card && SP().card(m.card) ? m.card : '', job: m.job || '' };
-      if (o.card) o.job = SP().card(o.card).job;
-    } else {
-      c = x.card && SP().card(x.card);
-      if (!SP().kind(x.kind) || (x.card ? !c : !window.StudyMap.job(x.job))) return null;
-      o = { kind: x.kind, time: x.time, job: c ? c.job : x.job };
-      if (c) o.card = x.card;
-    }
-    k = window.StudyMap.job(o.job);
-    o.role = k ? k.role : P().role;
-    return o;
-  }
   function wire(box) {
     box.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('button') : null, m;
@@ -216,7 +197,7 @@
   }
   function start() {
     A().ready(function () {
-      var box = document.getElementById('main'), o = SP().here() || lastPlan();
+      var box = document.getElementById('main'), o = SP().here() || SP().recent();
       P().nav('plan.html');
       if (!o) { box.innerHTML = none(); return; }
       // Ask.ready loads the card of the plan in the address only. The last plan may need its card too.
@@ -231,5 +212,5 @@
     }, { need: ['terms'] });
   }
 
-  window.BriefPage = { start: start, body: body, picks: picks, cue: cue, stories: stories, ask: ask, lastPlan: lastPlan };
+  window.BriefPage = { start: start, body: body, picks: picks, cue: cue, stories: stories, ask: ask };
 })();
