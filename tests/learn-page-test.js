@@ -1,0 +1,371 @@
+// Tests the page that goes through the questions one at a time (site/learn.html), as far as that works without a browser. Its
+// scripts run here with the site's own data in a small stand-in for a browser tab: a tree of elements, clicks, keys and the
+// history of the tab. Every question of the data is drawn in both modes, every topic has its first and its last screen drawn, and
+// the ways through the page are gone through once.
+// Run from the repository root: node tests/learn-page-test.js
+// It touches no file, starts no server and sends nothing.
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const SITE = path.join(__dirname, '..', 'site'), PAGE = fs.readFileSync(path.join(SITE, 'learn.html'), 'utf8');
+let pass = 0, fail = 0;
+function check(name, ok, detail) {
+  if (ok) pass++; else fail++;
+  console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + String(detail).slice(0, 900) + ')'));
+}
+const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.stringify(want), 'got ' + JSON.stringify(got) + ', want ' + JSON.stringify(want));
+const none = (name, list) => check(name, !list.length, list.length + ': ' + list.slice(0, 6).join('; '));
+const flat = (a) => [].concat(...a), uniq = (a) => [...new Set(a)];
+
+// ---------------------------------------------------------------- the tree of a page
+// Strict: a tag that stays open or closes in the wrong place is an error.
+const VOID = /^(br|hr|img|input|wbr|source|col|path|rect|line|circle|polyline|polygon|ellipse|use)$/;
+const letters = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+const coded = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+class El {
+  constructor(tag, attrs, up) { this.tag = tag; this.attrs = attrs || {}; this.parentNode = up || null; this.kids = []; this.on = {}; this.style = {}; }
+  get className() { return this.attrs['class'] || ''; }
+  set className(v) { this.attrs['class'] = v; }
+  get classList() { const e = this, all = () => e.className.split(/\s+/).filter(Boolean); return { add: (c) => { if (!all().includes(c)) e.className = all().concat(c).join(' '); }, remove: (c) => { e.className = all().filter((x) => x !== c).join(' '); }, contains: (c) => all().includes(c) }; }
+  get textContent() { return this.kids.map((k) => (typeof k === 'string' ? k : k.textContent)).join(''); }
+  set textContent(v) { this.kids = [String(v)]; }
+  get firstChild() { return this.kids[0] || null; }
+  get innerHTML() { return this.kids.map((k) => (typeof k === 'string' ? coded(k) : '<' + k.tag + Object.keys(k.attrs).map((a) => ' ' + a + '="' + coded(k.attrs[a]) + '"').join('') + '>' + (VOID.test(k.tag) ? '' : k.innerHTML + '</' + k.tag + '>'))).join(''); }
+  set innerHTML(html) { this.kids = parse(html).kids; this.kids.forEach((k) => { if (typeof k !== 'string') k.parentNode = this; }); }
+  get open() { return 'open' in this.attrs; }
+  set open(v) { if (v === this.open) return; if (v) this.attrs.open = ''; else delete this.attrs.open; this.fire('toggle'); }
+  getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  hasAttribute(k) { return k in this.attrs; }
+  setAttribute(k, v) { this.attrs[k] = String(v); }
+  one(sel) {
+    return (sel.match(/^[\w-]+|#[\w-]+|\.[\w-]+|\[[^\]]+\]/g) || []).every((p) => {
+      const [k, v] = p.replace(/[[\]"]/g, '').split('=');
+      return p[0] === '#' ? this.attrs.id === p.slice(1) : p[0] === '.' ? this.classList.contains(p.slice(1)) : p[0] === '[' ? k in this.attrs && (v == null || this.attrs[k] === v) : this.tag === p;
+    });
+  }
+  // A list of selectors, each one of parts with spaces between them.
+  is(sel) {
+    return sel.split(',').some((s) => {
+      const parts = s.trim().split(/\s+/);
+      if (!this.one(parts.pop())) return false;
+      for (let up = this.parentNode; up && parts.length; up = up.parentNode) if (up.one(parts[parts.length - 1])) parts.pop();
+      return !parts.length;
+    });
+  }
+  querySelectorAll(sel) { const out = []; (function go(e) { e.kids.forEach((k) => { if (typeof k === 'string') return; if (k.is(sel)) out.push(k); go(k); }); })(this); return out; }
+  querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+  closest(sel) { return this.is(sel) ? this : this.parentNode && this.parentNode.closest(sel); }
+  contains(e) { for (; e; e = e.parentNode) if (e === this) return true; return false; }
+  appendChild(k) { k.parentNode = this; this.kids.push(k); }
+  insertBefore(k, at) { k.parentNode = this; this.kids.splice(this.kids.indexOf(at), 0, k); }
+  addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
+  focus() { El.active = this; }
+  scrollIntoView() { El.scrolled = this; }
+  fire(type, more) {
+    const e = Object.assign({ type, target: this, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }, more);
+    for (let x = this; x; x = x.parentNode) (x.on[type] || []).forEach((fn) => fn(e));
+    return e;
+  }
+}
+function parse(html) {
+  const top = new El(''), re = /<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/g;
+  let at = top, from = 0, m;
+  const text = (s) => { if (s) at.kids.push(letters(s)); };
+  while ((m = re.exec(html))) {
+    text(html.slice(from, m.index)); from = re.lastIndex;
+    const tag = m[2].toLowerCase(), attrs = {};
+    if (m[1]) { if (at.tag !== tag) throw new Error('</' + tag + '> closes <' + at.tag + '>'); at = at.parentNode; continue; }
+    m[3].replace(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g, (all, k, v, w) => { attrs[k] = letters(v || w || ''); });
+    const e = new El(tag, attrs, at);
+    at.kids.push(e);
+    if (!VOID.test(tag) && !/\/$/.test(m[3])) at = e;
+  }
+  text(html.slice(from));
+  if (at !== top) throw new Error('<' + at.tag + '> stays open');
+  return top;
+}
+// What a reader sees: without the inside of a closed <details>, whose summary stays.
+function seen(e) { return typeof e === 'string' ? e : (e.tag === 'details' && !e.open ? e.kids.filter((k) => k.tag === 'summary') : e.kids).map(seen).join(' '); }
+const text = (e) => (e ? seen(e).replace(/\s+/g, ' ').trim() : '');
+// The links and buttons that a reader sees, without the words that have an explanation.
+const controls = (e) => e.querySelectorAll('a, button, summary').filter((x) => { for (let d = x.parentNode; d; d = d.parentNode) if (d.tag === 'details' && !d.open && x.parentNode !== d) return false; return !x.is('button.term'); });
+const primary = (e) => e.querySelectorAll('.primary').map(text);
+
+// ---------------------------------------------------------------- a tab of a browser
+const SCRIPTS = {}, code = (f) => (SCRIPTS[f] = SCRIPTS[f] || new vm.Script(fs.readFileSync(path.join(SITE, f), 'utf8'), { filename: f }));
+const TAGS = (PAGE.match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1));
+const [PARTS, OWN] = [/<script id="parts">([\s\S]*?)<\/script>/, /<script>([\s\S]*?)<\/script>/].map((re) => new vm.Script(re.exec(PAGE)[1], { filename: 'learn.html' }));
+// The history: each step has its address and its state. local outlives a page, as in a browser. late: ms that have passed.
+class Tab {
+  constructor(local) { this.local = local || {}; this.steps = []; this.now = -1; this.late = 0; }
+  open(address) { this.steps = this.steps.slice(0, this.now + 1).concat({ address, state: null }); this.now++; return this.load(); }
+  load() {
+    const tab = this, copy = (s) => JSON.parse(JSON.stringify(s)), listen = (on) => (t, fn) => { (on[t] = on[t] || []).push(fn); }, body = new El('body'), box = new El('main', { id: 'learn' }, body);
+    const at = (k) => new URL('file:///site/' + tab.steps[tab.now].address)[k], put = (s, address) => ({ address: address || tab.steps[tab.now].address, state: copy(s) });
+    this.box = box; this.left = null; this.menu = null; this.files = []; this.onWindow = {}; this.onDocument = {}; El.active = body; El.scrolled = null; body.kids = [box];
+    const w = this.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, navigator: {}, scrollTo() {}, addEventListener: listen(this.onWindow),
+      location: { get protocol() { return at('protocol'); }, get search() { return at('search'); }, get pathname() { return at('pathname'); }, get hash() { return at('hash'); }, get href() { return at('href'); }, replace(h) { tab.left = h; } },
+      localStorage: { getItem: (k) => (k in tab.local ? tab.local[k] : null), setItem: (k, v) => { tab.local[k] = String(v); }, removeItem: (k) => { delete tab.local[k]; } },
+      history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; } },
+      document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => new El(t), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
+        head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
+    w.window = w;
+    vm.createContext(w);
+    w.late = () => tab.late;
+    vm.runInContext('(function () { var now = Date.now; Date.now = function () { return now() + late(); }; })();', w);
+    w.run = (f) => code(f).runInContext(w);
+    TAGS.forEach(w.run);
+    w.Prep.nav = (page) => { this.menu = page; };
+    PARTS.runInContext(w); OWN.runInContext(w);
+    return this;
+  }
+  go(n) { this.now += n; (this.onWindow.popstate || []).forEach((fn) => fn({ state: this.steps[this.now].state })); return this.wait(400); }
+  wait(ms) { this.late += ms; return this; }
+  click(sel) { const b = typeof sel === 'string' ? this.box.querySelector(sel) : sel; if (!b) throw new Error('no ' + sel + ' on the screen: ' + text(this.box).slice(0, 120)); b.fire('click', { detail: 1 }); return this.wait(400); }
+  key(k) { const e = Object.assign({ type: 'keydown', key: k, target: El.active, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }); this.onDocument.keydown.forEach((fn) => fn(e)); return this.wait(400); }
+  at(sel) { return text(this.box.querySelector(sel)); }
+  has(sel) { return !!this.box.querySelector(sel); }
+  rate(r) { return this.click('[data-act]').click('[data-rate="' + r + '"]'); }
+  get address() { return this.steps[this.now].address; }
+  get q() { return new URL('file:///' + this.address).searchParams.get('q'); }
+  get segs() { return this.box.querySelectorAll('.segs i').map((i) => i.className || '-').join(' '); }
+  get log() { return (JSON.parse(this.local['prepSite.v1'] || '{}').log || []).map((e) => e.id + ' ' + e.rate + (e.repeat ? ' repeat' : '')); }
+}
+const goto = (address, local) => new Tab(local).open(address);
+
+// ---------------------------------------------------------------- the words and links that a screen may have
+// The names of the old site. They may stand in a question or in a text, but not on a button, a link or a closed part of this page.
+const OLD = /\b(subjects?|(study |interview )?guides?|study sheets?|lessons?|exercises?|scenarios?)\b|more important|less important|can skip/i;
+const HERE = ['learn.html', 'mock.html', 'case.html', 'plan.html', 'home.html', 'topics.html', 'practice.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html', 'terms.html'];
+function wrong(tree, W) {
+  W.OldLinks.fix(tree);
+  return tree.querySelectorAll('a[href]').map((a) => a.getAttribute('href')).filter((h) => {
+    if (/^https?:\/\/[^/]+/.test(h)) return false;
+    const u = /^([\w-]+\.html)(\?[^#]*)?(#.*)?$/.exec(h);
+    return !u || HERE.indexOf(u[1]) < 0 || !/[?&]role=/.test(u[2] || '') || (u[1] === 'learn.html' && W.LearnPage.run(W.LearnPage.read(u[2])).kind === 'lost');
+  });
+}
+const gap = (s) => /undefined|NaN|\[object |\[\[/.test(s);
+
+// ---------------------------------------------------------------- every question of the data
+const start = goto('learn.html?topic=dns&role=support'), W = start.w, A = W.Ask, L = W.LearnPage;
+const topics = flat(W.SUBJECTS.map((g) => g.list.map((s) => s.id))).filter((id) => A.topic(id).id === id), refs = uniq(flat(topics.map((id) => A.topic(id).core.concat(A.topic(id).extra))));
+A.load(refs);
+const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+{
+  const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [] };
+  refs.forEach((ref) => {
+    const q = A.q(ref), alone = {};
+    ['quick', 'deep'].forEach((depth) => {
+      const r = L.run(L.read('?q=' + encodeURIComponent(ref) + '&depth=' + depth)), say = (k, x) => { if (bad[k].length < 40) bad[k].push(ref + ' ' + depth + (x ? ': ' + x : '')); };
+      if (r.kind !== 'topic' || r.refs[r.at] !== ref) { say('draw', 'opens ' + r.kind + ' ' + r.refs[r.at]); return; }
+      let ask, a, fill = {}, x;
+      try { ask = parse(L.question(r, q, false)); x = L.answer(q, depth); a = parse(x.html); Object.keys(x.fill).forEach((k) => { fill[k] = parse(x.fill[k]); }); } catch (e) { say('draw', e.message); return; }
+      alone[depth] = text(ask.querySelector('article'));
+      // The question stands alone: no answer, no rating, one large button.
+      if (ask.querySelector('.answer, .dock, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
+      if (primary(ask).join() !== 'Show the answer') say('one', primary(ask).join());
+      const all = parse(L.question(r, q, true) + x.html), tools = controls(all);
+      if (primary(all).join() !== 'Got it') say('one', primary(all).join());
+      if (controls(ask).length > 6 || (depth === 'quick' && tools.filter((c) => !c.is('.answer .lead a')).length > 12)) say('few', controls(ask).length + ' and ' + tools.length);
+      if (text(a.querySelector('.lead')).length < 30) say('lead');
+      if ((text(a.querySelector('.kind')) || 'answer') !== (L.KIND[q.shortKind] || 'answer')) say('kind');
+      // The key points: at most 5, at least 2 when there are so many. The others are under More detail.
+      const pts = a.querySelectorAll('.pts li').length, more = fill.detail.querySelectorAll('.pts li').length;
+      if (pts > 5 || pts < Math.min(2, q.points.length) || pts + more !== q.points.length) say('points', pts + ' and ' + more + ' of ' + q.points.length);
+      // The closed parts have what their names say, and every one of them opens to something.
+      const shut = a.querySelectorAll('details[data-fill]').map((d) => d.getAttribute('data-fill'));
+      if (shut.indexOf('next') >= 0 !== q.next.length > 0 || shut.some((k) => !text(fill[k])) || (text(fill.detail) && shut.indexOf('detail') < 0)) say('tail', shut.join());
+      const trees = [ask, a].concat(Object.keys(fill).map((k) => fill[k])), links = flat(trees.map((t) => wrong(t, W)));
+      if (links.length) say('links', links[0]);
+      const names = flat(trees.map((t) => t.querySelectorAll('a, button, summary').filter((c) => !c.is('a[target], .asks summary, button.term')).map((c) => c.textContent)));
+      names.forEach((n) => { if (OLD.test(n) || /[\u2013\u2014]/.test(n)) say('words', n.slice(0, 60)); });
+      if (trees.some((t) => gap(t.textContent))) say('gap');
+      // The deep text is cut into parts, and none of them gets lost.
+      const d = L.deepParts(q), room = depth === 'deep' ? 57 : 24, l = L.layout(d.parts, room), size = (h) => plain(h).replace(/\s/g, '').length;
+      if (size(l.open) + l.rest.reduce((n, p) => n + size(p.html) + (p.name === 'Read on' ? 0 : size(p.name)), 0) !== d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0)) say('cut');
+      if (depth === 'deep' && L.lines(l.open) > room + 12) say('deep', L.lines(l.open) + ' lines');
+    });
+    if (alone.quick !== alone.deep) bad.alone.push(ref + ' differs');
+    // What a text says is on the page, but for buttons, the tag of the old pages and a summary that repeats the answer.
+    const d = L.deepParts(q), there = plain([q.short].concat(q.points, q.trap, d.traps, d.parts.map((p) => p.name + ' ' + p.html)).join(' ')).replace(/\W+/g, ' ').toLowerCase();
+    const said = (q.deep.replace(/<sup class="cite">[\s\S]*?<\/sup>|<span class="tier[^>]*>[^<]*<\/span>/g, '').match(/<(p|li|td)\b[^>]*>[\s\S]*?<\/\1>/g) || []).filter((h) => !/<a\b|<button|<(p|li|ul|ol|div)\b[\s\S]*<(p|li|ul|ol|div)\b/.test(h));
+    const missing = said.map((h) => plain(h).replace(/\W+/g, ' ').toLowerCase().trim().split(' ').slice(-8).join(' ')).filter((s) => s.split(' ').length > 5 && there.indexOf(s) < 0);
+    if (missing.length) bad.lost.push(ref + ': ' + missing.length + ' of ' + said.length + ', such as "' + missing[0] + '"');
+  });
+  check('there are more than 1,000 questions in more than 150 topics', refs.length > 1000 && topics.length > 150, refs.length + ' in ' + topics.length);
+  none('each question opens in its topic, and its HTML is whole', bad.draw);
+  none('the question stands alone at first, in both modes: no answer and no rating', bad.alone);
+  none('each screen has one large button', bad.one);
+  none('few links and buttons: at most 6 before the answer and 12 in a quick review', bad.few);
+  none('each answer starts with a short answer', bad.lead);
+  none('a line above it says when it is only a sample or a frame, and only then', bad.kind);
+  none('at most 5 key points, and the others are under More detail', bad.points);
+  none('each closed part has something in it', bad.tail);
+  none('no link leads to an old page or nowhere, and each one keeps the role', bad.links);
+  none('no button, link or closed part has a name of the old site or a long dash', bad.words);
+  none('no gap in a text', bad.gap);
+  none('the parts of a deep text are all there', bad.cut);
+  none('nothing of a deep text gets lost', bad.lost);
+  none('a deep dive opens only about 60 lines of it', bad.deep);
+}
+
+// ---------------------------------------------------------------- the first and the last screen of every topic
+{
+  const bad = { first: [], last: [], links: [], words: [], gap: [] };
+  topics.forEach((id) => {
+    const t = A.topic(id), r = L.run(L.read('?topic=' + id)), n = t.core.length, one = parse(L.first(r)), end = parse(L.last(L.run(L.read('?topic=' + id + '&end=1')), null)), body = text(one);
+    if (r.at !== -1 || primary(one).join() !== 'Start' || one.querySelectorAll('.rows2 li').length !== n || body.indexOf(n === 1 ? 'This is the question that interviews ask' : 'These ' + n + ' questions are what interviews ask') < 0) bad.first.push(id);
+    // Nothing is answered yet, so the last screen leads back to the start. The questions asked less often stand only here, closed.
+    const more = end.querySelector('[data-part="refs"]');
+    if (primary(end).join() !== 'Start' || (more ? more.querySelectorAll('li').length : 0) !== t.extra.length || (more && more.open) || body.indexOf('More questions') >= 0) bad.last.push(id + ' ' + primary(end).join());
+    [one, end].forEach((tree) => {
+      wrong(tree, W).forEach((h) => bad.links.push(id + ' ' + h));
+      controls(tree).filter((c) => !c.is('.rows2 a')).map(text).concat(tree.querySelectorAll('.lead, .all').map(text)).forEach((s) => { if (OLD.test(s.replace(t.name, '')) || /[\u2013\u2014]/.test(s)) bad.words.push(id + ' ' + s); });
+      if (gap(tree.textContent)) bad.gap.push(id);
+    });
+  });
+  none('the first screen of a topic names it, says that its list is everything, and has one button', bad.first);
+  none('the questions that are asked less often are closed on the last screen, and on no other', bad.last);
+  none('the links of these screens work', bad.links);
+  none('and they use the words of the new site', bad.words);
+  none('without a gap in the text', bad.gap);
+  check('a topic with a short name is called by it', /These \d+ questions are what interviews ask about DNS\./.test(start.at('.all')), start.at('.all'));
+}
+
+// ---------------------------------------------------------------- once through a topic
+const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).extra.length)[0], F = A.topic(four);
+{
+  const t = goto('learn.html?topic=' + four + '&role=support'), key = (i) => A.keyOf(F.core[i]);
+  same('the page starts on the first screen, with the menu on Questions', [t.at('h1'), t.menu, t.has('.dock')], [F.name, 'learn.html', false]);
+  check('it says how many questions there are, and how long they take', /^5 questions, about 10 minutes$/.test(t.at('.lead')), t.at('.lead'));
+  t.click('.btn.primary');
+  same('Start opens the first question, alone', [t.q, t.at('.where'), t.segs, t.has('.answer'), t.has('.dock'), t.at('.hint')], [F.core[0], 'Question 1 of 5', 'now - - - -', false, false, 'Say your answer out loud first.']);
+  check('the focus is on the question', El.active.tag === 'h1', El.active.tag);
+  t.key('1');
+  same('a rating before the answer does nothing', [t.q, t.log], [F.core[0], []]);
+  t.click('[data-act]');
+  same('a tap opens the answer and the two buttons', [t.has('.answer .lead'), t.box.querySelectorAll('.dock button').map(text), t.has('[data-act]')], [true, ['Not yet', 'Got it'], false]);
+  t.click('[data-rate="again"]');
+  same('Not yet is saved, and the next question comes', [t.log, t.q, t.segs, t.has('.answer')], [[key(0) + ' missed'], F.core[1], 'again now - - -', false]);
+  t.click('[data-act]'); t.late -= 400; t.click('[data-rate="got"]');
+  same('a second tap on the same spot does not rate the answer that just opened', [t.q, t.log.length], [F.core[1], 1]);
+  t.go(-1);
+  same('the way back shows the question before, with its answer still open', [t.q, t.has('.answer .lead'), t.has('.dock')], [F.core[0], true, true]);
+  t.go(1).load(); t.wait(400);
+  same('a reload keeps the place and the open answer', [t.q, t.has('.answer .lead')], [F.core[1], true]);
+  t.click('[data-rate="got"]');
+  for (let i = 2; i < 5 && t.at('.where') === 'Question ' + (i + 1) + ' of 5'; i++) t.rate('got');
+  if (t.q !== F.core[0]) t.rate('got');
+  same('a question rated Not yet comes back after 3 to 5 others', [t.q, t.at('.where'), t.at('.hint'), t.has('.answer')], [F.core[0], 'Question 1 again', 'You said Not yet. Try it once more, from memory.', false]);
+  t.rate('got');
+  while (!t.has('.last')) t.rate('got');
+  same('that second try is saved as practice', t.log.filter((x) => x.indexOf(key(0)) === 0), [key(0) + ' missed', key(0) + ' got repeat']);
+  same('the last screen says how it went', [t.at('h1'), t.at('.last h2.not'), t.box.querySelectorAll('.last > .rows2 li').length, t.at('.last .rows2 .ok'), t.segs], ['4 of 5: Got it', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
+  same('and leads to a mock interview on this topic', [t.at('.nextup h2'), primary(t.box), /^mock\.html\?topic=/.test(t.box.querySelector('.nextup a').getAttribute('href'))], ['Mock interview on this topic', ['Start'], true]);
+  t.click('[data-part="refs"] a');
+  same('an extra question is a run of its own', [t.q, t.at('.where')], [F.extra[0], 'More questions: 1 of ' + F.extra.length]);
+  t.go(-1);
+  t.click('.last > .rows2 a').rate('got');
+  same('Again leads back to the last screen', [t.has('.last'), t.log.slice(-1)], [true, [key(0) + ' got repeat']]);
+  t.click('.last > .rows2 a').wait(2 * 3600000).rate('got');
+  same('after more than an hour it counts', [t.log.slice(-1), t.at('h1')], [[key(0) + ' got'], '5 of 5: Got it']);
+  t.click('.stepline .back');
+  check('the way back is a link to the topics', /^topics\.html\?role=support#/.test(t.box.querySelector('.stepline .back').getAttribute('href')), t.box.querySelector('.stepline .back').getAttribute('href'));
+}
+
+// ---------------------------------------------------------------- the order of one sitting
+{
+  const run = (n, missed, random) => { let o = { seq: [...Array(n).keys()], pos: 0 }, out = []; while (o.pos < o.seq.length && out.length < 50) { const i = o.seq[o.pos], again = L.came(o); out.push(again ? '(' + i + ')' : i); o = L.after(o, !again && missed.indexOf(i) >= 0, random); } return out.join(' '); };
+  same('a missed question comes back once, after 3 to 5 others', [run(9, [1], 0), run(9, [1], 0.5), run(9, [1], 0.99)], ['0 1 2 3 4 (1) 5 6 7 8', '0 1 2 3 4 5 (1) 6 7 8', '0 1 2 3 4 5 6 (1) 7 8']);
+  same('or at the end, when fewer are left', [run(5, [2, 3], 0), run(2, [0], 0)], ['0 1 2 3 4 (2) (3)', '0 1 (0)']);
+  same('but never right after itself', [run(5, [4], 0), run(1, [0], 0)], ['0 1 2 3 4', '0']);
+  same('a rating that is corrected to Got it takes the second try away', L.after({ seq: [0, 1, 2, 3, 0, 4], pos: 0 }, false, 0), { seq: [0, 1, 2, 3, 4], pos: 1 });
+}
+
+// ---------------------------------------------------------------- keys, and the two modes
+{
+  const t = goto('learn.html?topic=' + four + '&role=support');
+  t.key('ArrowRight').key('ArrowRight').key('ArrowLeft');
+  same('the arrow keys go forward and back', t.q, F.core[0]);
+  t.key(' ');
+  same('the space bar opens the answer', [t.has('.answer .lead'), t.q], [true, F.core[0]]);
+  t.key('2').key('Enter').key('1');
+  same('2 is Got it, Enter opens the answer, 1 is Not yet', [t.q, t.log], [F.core[2], [A.keyOf(F.core[0]) + ' got', A.keyOf(F.core[1]) + ' missed']]);
+  t.click('[data-depth="deep"]');
+  same('the deep dive also starts with the question alone', [t.has('.answer'), t.at('[data-depth][aria-pressed="true"]'), JSON.parse(t.local['prepSite.v1']).studyMode], [false, 'Deep dive', 'deep']);
+  t.click('[data-act]');
+  same('then it teaches, and asks to say the answer', [t.has('.answer .deep'), t.at('.again-say h2'), t.box.querySelectorAll('.dock button').length], [true, 'Now say it', 2]);
+  t.click('[data-depth="quick"]');
+  same('back in the quick review the answer stays open', [t.has('.answer .lead'), t.has('.answer .deep')], [true, false]);
+  t.click('[data-depth="deep"]');
+  same('the mode is kept for the next visit', goto('learn.html?topic=dns&role=support', t.local).key('ArrowRight').at('[data-depth][aria-pressed="true"]'), 'Deep dive');
+  same('an address can ask for a mode without changing it', [goto('learn.html?topic=dns&depth=quick&role=support', t.local).key('ArrowRight').at('[data-depth][aria-pressed="true"]'), JSON.parse(t.local['prepSite.v1']).studyMode], ['Quick review', 'deep']);
+  const d = t.box.querySelector('details[data-fill]');
+  same('a closed part is drawn when it opens', [d.querySelector('.in').kids.length, (d.open = true, d.querySelector('.in').kids.length > 0)], [0, true]);
+}
+
+// ---------------------------------------------------------------- a set of a plan
+{
+  const plan = 'job=aws-support&kind=tech&time=1d', t = goto('learn.html?set=1&' + plan + '&role=support'), P = t.w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }), s = P.sets[0], n = s.refs.length;
+  same('a set starts like a topic', [t.at('h1'), t.box.querySelectorAll('.rows2 li').length, primary(t.box), t.at('.stepline .back')], ['Set 1: ' + s.title, n, ['Start'], 'My plan']);
+  check('and says that it is the whole set, and what comes then', t.at('.all').indexOf('These ' + n + ' questions are the whole set.') === 0 && /mock interview/.test(t.at('.all')), t.at('.all'));
+  t.click('.btn.primary');
+  s.refs.forEach(() => t.rate('got'));
+  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.nextup h2'), t.box.querySelector('.nextup a').getAttribute('href')], [n + ' of ' + n + ': Got it', 'Mock interview: these ' + n + ' questions, mixed', 'mock.html?set=1&' + plan + '&role=support']);
+  check('the set is ticked as learned', t.w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).sets[0].learned);
+  t.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 1, 'mocked'); t.load();
+  same('after the mock interview the next set is next', [t.at('.nextup h2'), t.box.querySelector('.nextup a').getAttribute('href')], ['Set 2: ' + P.sets[1].title, 'learn.html?set=2&' + plan + '&role=support']);
+  const test = goto('learn.html?set=1&job=data&kind=test&time=1d&role=support');
+  check('a set for an online test ends with a quick quiz', /Then comes a quick quiz\./.test(test.at('.all')), test.at('h1') + ' ' + test.at('.all'));
+  same('a set keeps the question of its address', [goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(s.refs[2]) + '&role=support').at('.where')], ['Question 3 of ' + n]);
+  same('a question that has moved to another set opens there', goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(P.sets[1].refs[0]) + '&role=support').q, P.sets[1].refs[0]);
+  // Every set of some other plans.
+  const bad = [];
+  W.StudyMap.jobs().slice(0, 40).forEach((j) => ['recruiter', 'test', 'tech', 'final'].forEach((kind) => {
+    const c = '&job=' + j.id + '&kind=' + kind + '&time=4h';
+    t.steps[t.now] = { address: 'learn.html?set=1' + c + '&role=support', state: null };
+    [t.w.LearnPage.run(t.w.LearnPage.read('?set=1' + c)), t.w.LearnPage.run(t.w.LearnPage.read('?set=1&end=1' + c))].forEach((r, i) => {
+      if (r.kind !== 'set') { bad.push(j.id + ' ' + kind + ' ' + r.kind); return; }
+      const tree = parse(i ? t.w.LearnPage.last(r, null) : t.w.LearnPage.first(r));
+      if (primary(tree).length !== 1 || gap(tree.textContent) || wrong(tree, t.w).length) bad.push(j.id + ' ' + kind + ' ' + primary(tree).join() + ' ' + wrong(tree, t.w)[0]);
+    });
+  }));
+  none('the first set of every plan has a first and a last screen', bad);
+}
+
+// ---------------------------------------------------------------- addresses: old, short, wrong, and Read again
+{
+  const task = topics.map((id) => A.topic(id).cases[0]).filter(Boolean)[0], open = (a) => goto('learn.html?' + a + '&role=support');
+  same('a question alone opens in its topic', [open('q=network%23dns').at('.stepline .back'), open('q=network%23dns').q], [A.topic(A.topicOf('network#dns')).name, 'network#dns']);
+  const extra = open('q=' + encodeURIComponent(F.extra[0]));
+  same('also one that is asked less often', [extra.q, extra.at('.where')], [F.extra[0], 'More questions: 1 of ' + F.extra.length]);
+  check('a task goes to its own page', /^case\.html\?id=/.test(open('q=' + encodeURIComponent(task)).left || ''), task);
+  [['topic=nothing', 'topic'], ['q=network%23nothing', 'question'], ['set=3', 'set']].forEach((x) => {
+    const t = open(x[0]);
+    check('an unknown ' + x[1] + ' gives a friendly line and a way on, not an empty page', t.at('h1') === 'This ' + x[1] + ' is not here' && (x[1] === 'set' ? primary(t.box).join() === 'My plan' : t.has('#search') && t.at('a') === 'All topics'), text(t.box));
+  });
+  const gone = open('topic=dns&q=network%23nothing');
+  check('a question that is gone opens its topic, and the page says so', gone.at('h1') === 'DNS' && /not here any more/.test(text(gone.box)), text(gone.box).slice(0, 120));
+  const moved = Object.keys((W.MOVED || {}).parts || {}).filter((r) => A.topicOf(r) && !A['case'](A.moved(r)))[0];
+  if (moved) same('a question that was merged opens the one that took its place', open('q=' + encodeURIComponent(moved)).q, A.moved(moved));
+  const words = 'ttl lower record change old server keep', t = open('topic=dns&find=' + words.replace(/ /g, '+') + '&t=dns');
+  same('Read again opens the question that fits best, with its answer', [t.q, t.has('.answer .lead'), t.box.querySelectorAll('.fits').length], ['network#ttl', true, 1]);
+  const more = open('topic=' + four + '&more=refs');
+  same('an address can open a closed part of the last screen', [more.has('.last'), more.has('[data-part="refs"][open]')], [true, true]);
+}
+
+// ---------------------------------------------------------------- the closed parts of the last screen
+{
+  const row = (k) => ({ short: { q: 'Q', a: 'A' }, see: { see: 'S', check: 'C', do: '' }, cmds: { c: 'ls', m: 'M', q: '' }, say: { q: 'Q', c: 'ls', m: 'M' }, ideas: { t: 'T', d: 'D' } })[k], m = { sayName: 'Say the command', sources: '' };
+  ['short', 'see', 'cmds', 'say', 'ideas'].forEach((k) => { m[k] = ['one', 'two port 53', 'three'].map((x) => Object.assign({ text: x }, row(k))); });
+  const id = topics.filter((x) => A.topic(x).extra.length && A.topic(x).cases.length && A.topic(x).quiz)[0], r = L.run(L.read('?topic=' + id + '&end=1')), tree = parse(L.rest(r, m)), none_ = parse(L.rest(r, null));
+  same('they come in a fixed order, and the quick quiz is one line at the end', tree.kids.map((k) => (k.getAttribute('data-part') || k.tag)), ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas', 'a']);
+  same('each only when it has something', none_.kids.map((k) => (k.getAttribute('data-part') || k.tag)), ['refs', 'cases', 'a']);
+  check('all of them are closed', !tree.querySelectorAll('details').some((d) => d.open));
+  check('each task says what kind it is', tree.querySelectorAll('[data-part="cases"] small').every((s) => Object.keys(A.KINDS).map((k) => A.KINDS[k]).concat('Choose, calculate or write').indexOf(text(s)) >= 0));
+  same('an address finds an item by its first words, or by the ones that fit', [L.item(m, 'short', 'two port'), L.item(m, 'see', 'three'), L.item(m, 'short', '')], [1, 2, -1]);
+  same('and nothing when the part is empty', L.item({ short: [] }, 'short', 'two'), -1);
+}
+
+console.log('\n' + pass + ' passed' + (fail ? ', ' + fail + ' FAILED' : ''));
+process.exit(fail ? 1 : 0);

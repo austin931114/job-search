@@ -46,7 +46,7 @@
       breaks: [
         "**\"Put the share in `WHERE`.\"** `WHERE` runs before grouping, so it cannot see an aggregate. [[pg-select]]",
         "**\"Average the department rates for the company number.\"** That weights a 2-person department like a 40-person one.",
-        "**\"`COUNT(*) = 3` means all three payment types.\"** A customer who paid by card once and by gift card twice also has 3 rows, and passed that test (tested).",
+        "**\"Three rows mean all three payment types.\"** A customer who paid by card once and by gift card twice also has 3 rows, and passed the test `COUNT(*) = 3` (tested).",
         "**Joining targets to raw sales before totaling.** The grain is wrong, so the share is wrong."
       ],
       checks: [

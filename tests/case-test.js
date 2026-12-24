@@ -156,7 +156,8 @@ check('and the page knows no other ones', all.length === stated.length && new Se
       if (primary(e).length !== 1) bad.one.push(ref + ' ' + open);
       if (!open && controls(e).length > 9) bad.one.push(ref + ' ' + controls(e).length + ' links and buttons');
       if (!open && (e.querySelector('.steps') || t.steps.some((s) => s.tells && inside.includes(bare(s.tells))) || (t.fix && inside.includes(bare(t.fix))))) bad.early.push(ref);
-      if (!open && t.example && inside.includes(bare(t.example)) !== C.early(t)) bad.early.push(ref + ' example');
+      // The drawing of a design and the output that a Linux command showed are parts of the answer. All others are the problem.
+      if (!open && t.example && inside.includes(bare(t.example)) === (!t.sim && /^(design|linux)#/.test(ref))) bad.early.push(ref + ' example');
       if (open && e.querySelectorAll('h2').some((h) => !text(h))) bad.heads.push(ref);
       if (open === n && parts.some((x) => !inside.includes(x))) bad.whole.push(ref);
     });
@@ -207,6 +208,9 @@ KINDS.forEach((k) => {
   }));
   none('a set of a plan opens at most 3 tasks, all on its topics', bad);
   check('most sets have tasks', full > sets / 2, full + ' of ' + sets);
+  const w = goto('case.html').w, list = () => w.CasePage.pick(w.CasePage.read(new URL('http://x/?kind=write&n=10').searchParams), null), [a, b] = list();
+  w.Ask.rate(a, 'got'); w.Ask.rate(b, 'again');
+  same('new tasks come first, then the ones rated Not yet, then Got it', list().slice(-2), [b, a]);
   same('odd numbers are put right', [q('?kind=fault&n=0').n, q('?kind=fault&n=999').n, q('?kind=fault&n=x').n, q('?set=-2').set, q('?set=x').set], [5, 10, 5, 0, 0]);
 }
 

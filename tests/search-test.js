@@ -106,7 +106,9 @@ SAME.forEach(([x, y]) => {
 
 // ---------------------------------------------------------------- where the results lead
 {
-  const bad = [], seen = {};
+  const bad = [], seen = {}, twice = [];
+  SEARCHES.forEach(([text]) => S.find(text, {}).groups.forEach((g) => { const l = g.list.map((r) => tidy(r.title) + (g.kind === 'questions' ? '' : r.line)); if (g.kind !== 'jobs' && new Set(l).size < l.length) twice.push(text + ' (' + g.name + ')'); }));
+  check('no two rows of a group look the same', !twice.length, twice.join(', '));
   SEARCHES.forEach(([text]) => rows(S.find(text, {})).forEach((r) => {
     const page = r.href.split(/[?#]/)[0], q = new URLSearchParams((r.href.split('?')[1] || '').split('#')[0]);
     seen[r.kind] = true;

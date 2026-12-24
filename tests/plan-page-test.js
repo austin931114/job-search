@@ -166,6 +166,21 @@ P.update((s) => { delete s.planDone['job:devops:tech']['l:' + A.topic('dns').cor
 X.carry(old);
 check('this happens once, so a tick that was taken away stays away', !P.load().planDone['job:devops:tech']['l:' + A.topic('dns').core[0]]);
 
+// What was saved under the name that a question or a topic had before it was merged into another one (data/moved.js).
+const G = page('plan.html', {}), GX = G.PlanPage, key = 'job:aws-support:tech', refs = G.Ask.plan(tech).sets[0].refs, last = refs[refs.length - 1];
+G.MOVED = { parts: { 'network#an-old-one': last }, topics: { 'an-old-topic': 'dns' } };
+G.Prep.update((s) => { s.planDone = { [key]: { before: '2026-12-20 09:00' } }; refs.slice(0, -1).concat('network#an-old-one').forEach((r) => { s.planDone[key]['l:' + r] = s.planDone[key]['m:' + r] = '2026-12-20 10:00'; }); });
+check('a tick under an old name counts, and can be taken away', G.Ask.plan(tech).sets[0].done && (GX.mark(G.Ask.plan(tech), 1, false), !G.Ask.plan(tech).sets[0].learned && !G.Ask.plan(tech).sets[0].mocked));
+same('nothing else is taken away', G.Prep.load().planDone[key], { before: '2026-12-20 09:00' });
+G.Prep.update((s) => { s.mixes = { Old: { name: 'Old', card: '', job: 'data', kind: 'tech', also: [], add: ['an-old-topic'], drop: [] } }; });
+const mixed = { mix: 'Old', time: '1d' }, dns = G.Ask.topic('dns').name;
+check('an added topic shows the name it has now', (GX.change(G.Ask.plan(mixed), NOW).split('You added')[1] || '').indexOf(dns) > 0);
+GX.withTopics(mixed, [], ['dns']);
+check('and can be dropped', GX.inPlan(G.Ask.plan(mixed)).indexOf('dns') < 0 && !G.StudyPlan.mixOf('Old').add.length);
+G.Prep.update((s) => { s.mixes.Old.drop = ['an-old-topic']; });
+GX.withTopics(mixed, ['dns'], []);
+check('a dropped one can be added again', GX.inPlan(G.Ask.plan(mixed)).indexOf('dns') >= 0 && !G.StudyPlan.mixOf('Old').drop.length);
+
 // ---------------------------------------------------------------- the start page
 const E = page(P.START, {}), HE = E.HomePage;
 h = HE.body(null, 0, HE.first(), null);

@@ -251,9 +251,11 @@ details.fold > .fold { margin-bottom: 0; }
   }
   // The topics: add one by name or a whole group, drop one, put one back.
   function inPlan(p) { return uniq(refsOf(p).map(A.topicOf)); }
+  // The topics saved with a plan. One that was merged into another topic since then counts as that one.
+  function today(ids) { return uniq((ids || []).map(function (id) { return (A.topic(id) || { id: id }).id; })); }
   function chip(attr, value, name, sign, say) { return '<button type="button"' + data(attr, value) + ' aria-label="' + esc(say + ': ' + name) + '">' + esc(name) + ' <span class="x" aria-hidden="true">' + sign + '</span></button>'; }
   function topics(p) {
-    var m = mixOf(p) || {}, have = inPlan(p), added = (m.add || []).filter(M.subject), gone = (m.drop || []).filter(M.subject);
+    var m = mixOf(p) || {}, have = inPlan(p), added = today(m.add).filter(M.subject), gone = today(m.drop).filter(M.subject);
     function chips(ids, attr, sign, say) { return '<div class="pick">' + ids.map(function (id) { return chip(attr, id, M.subject(id).name, sign, say); }).join('') + '</div>'; }
     return fold('topics', 'Add or drop topics', have.length ? plural(have.length, 'topic') : '', '<label class="lab" for="topicFind">Add a topic</label><input type="search" class="field" id="topicFind" placeholder="A topic, such as DNS" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="found" id="topicFound" aria-live="polite"></ul>' +
       (added.length ? '<span class="lab">You added</span>' + chips(added, 'drop', '×', 'Drop') : '') + (gone.length ? '<span class="lab">You dropped</span>' + chips(gone, 'add', '+', 'Put back') : '') +
@@ -364,11 +366,11 @@ details.fold > .fold { margin-bottom: 0; }
   // ------------------------------------------------------------ the morning of the interview
   // The ticks are kept with those of the plan. "before" is the key that the old plan used for the introduction.
   function morning(p) {
-    var again = notYet(p), T = SP.time(p.o.time), hours = T && T.study;
+    var again = notYet(p), T = SP.time(p.o.time), hours = T && T.study, intro = A.topic('hire-intro');
     function item(k, text, href, link, attr) { return '<li><label><input type="checkbox"' + data('tick', k) + (SP.done(p.o, k) ? ' checked' : '') + '>' + esc(text) + '</label>' + (href ? '<a href="' + esc(href) + '"' + (attr || '') + '>' + esc(link) + '</a>' : '') + '</li>'; }
     return !p.sets.length ? '' : fold('morning', hours ? 'Right before the interview' : 'The morning of the interview', again.length ? again.length + ' to repeat' : '', '<ul class="morning">' +
       (again.length ? item('am:again', 'Repeat what you rated Not yet', mockHref(p, again.slice(0, 10)), plural(again.length, 'question')) : '') +
-      item('before', 'Say who you are, out loud, in one minute', M.subject('hire-intro') ? A.href.topic('hire-intro') : '', 'Open') +
+      item('before', 'Say who you are, out loud, in one minute', intro ? A.href.topic(intro.id) : '', 'Open') +
       item('am:stories', 'Read your stories once', P.href('behavioral.html', '', p.o.role), 'My stories') +
       (interviews(p).length ? item('am:ask', 'Pick two questions to ask them', '#about', 'See them', data('open', 'about')) : '') + '</ul>');
   }
@@ -399,15 +401,20 @@ details.fold > .fold { margin-bottom: 0; }
   // Adds and drops topics (lists of ids). Gives the plan to show: the same one, or the new mix.
   function withTopics(o, add, drop) {
     var x = o.mix ? o : mixFrom(o, []), m = SP.mixOf(x.mix);
-    m.add = uniq((m.add || []).filter(function (id) { return drop.indexOf(id) < 0; }).concat(add));
-    m.drop = uniq((m.drop || []).filter(function (id) { return add.indexOf(id) < 0; }).concat(drop));
+    m.add = uniq(today(m.add).filter(function (id) { return drop.indexOf(id) < 0; }).concat(add));
+    m.drop = uniq(today(m.drop).filter(function (id) { return add.indexOf(id) < 0; }).concat(drop));
     SP.saveMix(m);
     return x;
   }
-  // Marks a set as done by hand, or takes its ticks away (Ask.mark in ask.js sets the same ones).
+  // Marks a set as done by hand, or takes its ticks away (Ask.mark in ask.js sets the same ones), also the ones that a question
+  // of the set got under the name it had before a merge.
   function mark(p, num, on) {
     if (on) { A.mark(p.o, num, 'mocked'); return; }
-    P.update(function (s) { var m = (s.planDone || {})[SP.key(p.o)] || {}; p.sets[num - 1].refs.forEach(function (r) { delete m['l:' + r]; delete m['m:' + r]; }); });
+    var refs = p.sets[num - 1].refs;
+    P.update(function (s) {
+      var m = (s.planDone || {})[SP.key(p.o)] || {};
+      Object.keys(m).forEach(function (k) { if (/^[lm]:/.test(k) && refs.indexOf(A.moved(k.slice(2))) >= 0) delete m[k]; });
+    });
   }
   // The old plan had blocks of topics (b:dns+tls.2). The questions of a block that was ticked there count as learned. Once per plan.
   function carry(o) {

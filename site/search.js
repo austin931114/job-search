@@ -244,7 +244,11 @@
       // Equal fits, to the nearest tenth, go by how often the question is asked.
       l.forEach(function (r) { r.level = Math.round(r.f * 10); });
       l.sort(function (a, b) { return b.level - a.level || (b.x.freq || 0) - (a.x.freq || 0) || b.x.n - a.x.n || b.f - a.f; });
-      var first = l[0], keep = l.filter(function (r) { return r.cover > first.cover - 0.15 && r.f > first.f * 0.3; });
+      // Rows that look the same stand only once. For a question its words are enough, whatever the topic.
+      var first = l[0], same = {}, keep = l.filter(function (r) {
+        var x = r.x, look = norm(x) + (x.kind === 'questions' ? '' : x.kind === 'tasks' ? x.type + (x.t ? x.t.id : '') : x.kind === 'words' ? x.full + x.mean : x.id);
+        return r.cover > first.cover - 0.15 && r.f > first.f * 0.3 && !same[look] && (same[look] = true);
+      });
       // The best group first: a topic, an employer or a task by its name, then topics that hold all the words in their names (at
       // most 4 of them, so that the questions stay in sight), then questions that hold the words themselves.
       var q = k[0] === 'questions', topic = k[0] === 'topics' && first.named;
@@ -320,7 +324,7 @@
       } else { r.ref = x.ref; r.n = x.n; r.also = seen ? wording(x, seen) : ''; r.line = join(t.name, FREQ[x.freq]); r.href = H('learn.html', 'topic=' + t.id + '&q=' + encodeURIComponent(x.ref)); }
     } else if (x.kind === 'topics') { r.topic = x.id; r.line = t.n + (t.n === 1 ? ' question' : ' questions'); r.href = H('learn.html', 'topic=' + x.id); }
     else if (x.kind === 'jobs') { if (x.card) r.card = x.card; r.job = x.job; r.role = x.role; r.line = x.line; r.href = plan(r, ''); }
-    else if (x.kind === 'words') { r.word = x.id; r.full = x.full; r.file = x.file; r.topic = t ? t.id : ''; r.topicName = t ? t.name : ''; r.line = x.text(x.mean); r.href = H('terms.html#g-' + x.id, 'scope=all'); }
+    else if (x.kind === 'words') { r.word = x.id; r.full = x.full; r.file = x.file; r.topic = t ? t.id : ''; r.topicName = t ? t.name : ''; r.line = x.text(x.mean); r.href = H('terms.html#g-' + x.id, ''); }
     else { r.task = x.id; r.topic = t ? t.id : ''; r.line = join(TASK[x.type], t ? t.name : ''); r.href = /#/.test(x.id) ? H('case.html', 'id=' + encodeURIComponent(x.id)) : H('scenarios.html', 'ids=' + x.id + '&subjects=' + r.topic + '&start=1'); }
     return r;
   }

@@ -11,25 +11,26 @@
 /* Words only: the field, a word that opens in its row, and the letters. */
 main.one { padding-bottom: 2.5rem; }
 main h1:focus, main h2:focus { outline: none; }
+.find[hidden] { display: none; }
 .find { display: block; margin: 0.6rem 0 1.5rem; }
 .find input { display: block; width: 100%; min-height: 52px; padding: 0.5rem 1rem; border: 1px solid var(--hair-strong); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font: inherit; font-size: 1.06rem; -webkit-appearance: none; appearance: none; }
 .find input::placeholder { color: var(--muted); opacity: 1; }
 .find input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
-.bar h2, .sub { margin: 0; font-size: 1.15rem; }
+.headrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.headrow h2, .sub { margin: 0; font-size: 1.15rem; }
 .under { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.92rem; }
-.quiet { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; cursor: pointer; }
+.quiet { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; font-size: 0.95rem; cursor: pointer; }
 .words { margin: 0 0 0.75rem; }
 .words li { margin: 0; max-width: none; }
 .words details { margin: 0; }
 .words summary { display: flex; align-items: flex-start; gap: 0.8rem; min-height: 60px; margin: 0; padding: 0.65rem 1.1rem; text-indent: 0; font-weight: 400; cursor: pointer; }
 .words summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; margin: 0.45em 0 0; border: 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
 .words details[open] > summary::before { transform: rotate(45deg); }
-.words .t small { display: inline; margin: 0 0 0 0.35rem; }
+.words .t .full { display: inline; margin: 0 0 0 0.35rem; }
 .words .t b { display: inline; }
-.words .def { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.1rem; line-height: 1.4; }
-.words details[open] .def { display: block; }
-.asked .words details:not([open]) .def { display: none; }
+.words .t .def { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.1rem; line-height: 1.4; }
+.words details[open] .t .def { display: block; }
+.asked .words details:not([open]) .t .def { display: none; }
 .asked .words summary { align-items: center; }
 .asked .words summary::before { margin-top: 0; }
 .asked .words details[open] summary { align-items: flex-start; }
@@ -41,6 +42,8 @@ main h1:focus, main h2:focus { outline: none; }
 .words .body { padding: 0 1.1rem 1.1rem 2.4rem; }
 .body p { margin: 0 0 0.7rem; max-width: none; }
 .body h3 { margin: 0 0 0.05rem; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+#all { scroll-margin-top: 6.5rem; padding-top: 1rem; }
+#word article { scroll-margin-top: 14rem; }
 .near { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.9rem; }
 .near a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 1rem; border-radius: 99px; background: var(--accent-soft); color: var(--accent); text-decoration: none; }
 .tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.25rem 0 0; }
@@ -92,9 +95,10 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function clean(t) { return str(t).replace(/\s*\[\[[^\]]*\]\]/g, '').replace(/\b(this|This) (?:study |interview )?guide\b/g, '$1 site'); }
 
   // list: window.GLOSSARY. picks: window.PICKS, the words of each topic. moved: window.MOVED.topics, where a merged topic went.
-  function make(list, picks, moved) {
-    var BY = {}, AT = {}, OF = {}, TOPIC = {}, SAME = {}, FIND = [];
-    list.forEach(function (g, i) { BY[g.id] = g; AT[g.id] = i; (SAME[nameKey(g)] = SAME[nameKey(g)] || []).push(g.id); });
+  // imp(g): 'more' or 'less' for the reader's job family.
+  function make(list, picks, moved, imp) {
+    var BY = {}, AT = {}, OF = {}, TOPIC = {}, SAME = {}, SEEN = {}, FIND = [];
+    list.forEach(function (g, i) { BY[g.id] = g; AT[g.id] = i; (SAME[nameKey(g)] = SAME[nameKey(g)] || []).push(g.id); (g.see || []).forEach(function (x) { SEEN[x] = (SEEN[x] || 0) + 1; }); });
     function to(t) { for (var i = 0; i < 10 && own(moved, t) && moved[t] !== t; i++) t = moved[t]; return t; }
     Object.keys(picks || {}).forEach(function (t) {
       split(picks[t].term).forEach(function (id) {
@@ -110,12 +114,24 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     // One row for each name: the first word of a list stands for the others.
     function merge(ids) { var had = {}; return ids.filter(function (id) { var k = nameKey(BY[id]); if (own(had, k)) return false; had[k] = 1; return true; }); }
     function byName(a, b) { var x = plain(BY[a].term), y = plain(BY[b].term); return x < y ? -1 : x > y ? 1 : AT[a] - AT[b]; }
-    function first(ids) { return uniq(ids).sort(function (a, b) { return (BY[b].imp === 'more') - (BY[a].imp === 'more') || AT[a] - AT[b]; }); }
+    // The words to know first: the ones that many other words name, and that are about the same thing as the rest of the list.
+    function first(ids) {
+      var of = {}, val = {};
+      ids = uniq(ids);
+      ids.forEach(function (id) { of[BY[id].topic] = (of[BY[id].topic] || 0) + 1; });
+      ids.forEach(function (id) { var i = imp ? imp(BY[id]) : ''; val[id] = (1 + (SEEN[id] || 0)) * of[BY[id].topic] / ids.length * (i === 'more' ? 1.5 : i === 'less' ? 0.5 : i ? 0.2 : 1); });
+      return ids.sort(function (a, b) { return val[b] - val[a] || AT[a] - AT[b]; });
+    }
 
-    // The words of topics, in the order of the topics, the important ones of each topic first.
-    function ofTopics(l) { return uniq([].concat.apply([], l.map(function (t) { return first(TOPIC[to(t)] || []); }))); }
+    // The words of topics, the ones to know first at the start. Of each topic at most max.
+    function ofTopics(l, max) { return uniq([].concat.apply([], l.map(function (t) { return first(TOPIC[to(t)] || []).slice(0, max || 1e4); }))); }
     // The words of a topic of the quiz. Links of the older pages name these.
     function ofQuiz(t) { return first(list.filter(function (g) { return g.topic === t || (g.topics || []).indexOf(t) >= 0; }).map(function (g) { return g.id; })); }
+    // The topics of a word, the closest one first: DNS (19 words) before "Networking in short" (108 words).
+    function topics(id) {
+      function far(t) { return TOPIC[t].filter(function (x) { return BY[x].topic === BY[id].topic; }).length / TOPIC[t].length < 0.3 ? 1 : 0; }
+      return uniq(OF[id] || []).sort(function (a, b) { return far(a) - far(b) || TOPIC[a].length - TOPIC[b].length; });
+    }
     function letterOf(g) { var m = /[a-z0-9]/i.exec(g.term), c = m ? m[0].toUpperCase() : ''; return c >= 'A' && c <= 'Z' ? c : '0-9'; }
     function letters() {
       var by = {};
@@ -127,7 +143,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     function index() {
       if (!FIND.length) FIND = list.map(function (g) {
         var names = uniq([g.term, str(g.term).replace(/\s*\([^)]*\)$/, ''), g.full].concat(g.match || []).map(plain).filter(Boolean));
-        return { id: g.id, names: names, hay: ' ' + names.join(' | ') + ' ', text: ' ' + plain(g.short) + ' ', zh: [g.zh, g.zhTw, plain(g.py)].filter(Boolean), more: g.imp === 'more' };
+        return { id: g.id, names: names, hay: ' ' + names.join(' | ') + ' ', text: ' ' + plain(g.short) + ' ', zh: [g.zh, g.zhTw, plain(g.py)].filter(Boolean), more: !!imp && imp(g) === 'more' };
       });
       return FIND;
     }
@@ -149,7 +165,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       if (best < 50 && /[^s]s$/.test(q)) out = uniq((/(x|ch|sh|ss)es$/.test(q) ? find(q.slice(0, -2), near) : find(q.slice(0, -1), near)).concat(out));
       return merge(out);
     }
-    return { by: BY, has: function (id) { return own(BY, id); }, topics: function (id) { return uniq(OF[id] || []); }, ofTopics: ofTopics, ofQuiz: ofQuiz, letters: letters, letterOf: letterOf, twins: twins, merge: merge, find: find, clean: clean, count: list.length };
+    return { by: BY, has: function (id) { return own(BY, id); }, topics: topics, ofTopics: ofTopics, ofQuiz: ofQuiz, letters: letters, letterOf: letterOf, twins: twins, merge: merge, find: find, clean: clean, count: list.length };
   }
   window.Words = { make: make, plain: plain };
 })();
@@ -172,10 +188,10 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function start(log) {
     P.nav('terms.html');
     if (!window.GLOSSARY) return;
-    W = window.Words.make(window.GLOSSARY, window.PICKS, (window.MOVED || {}).topics);
+    W = window.Words.make(window.GLOSSARY, window.PICKS, (window.MOVED || {}).topics, P.impOf);
     var o = window.Practice && window.Practice.plan();
     plan = o && A.plan(o);
-    if (plan) mine = W.ofTopics(planTopics());
+    if (plan) mine = W.ofTopics(planTopics(), 5);
     mine.forEach(function (id) { near[id] = true; });
     marks = window.TermMarks.wire($('main'), { log: log, changed: count });
     field.value = P.params.get('find') || '';
@@ -192,10 +208,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       if (li && li.getAttribute('data-term') && !d.querySelector('.body')) { d.insertAdjacentHTML('beforeend', body(li.getAttribute('data-term'))); marks.paint(); }
     }, true);
     lists.addEventListener('click', tap);
-    one.addEventListener('click', function (e) {
-      var a = e.target.closest('a.back');
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route();
+    // A word, or the way back, opens here: the browser's own jump to the anchor would hide the top of the page.
+    $('main').addEventListener('click', function (e) {
+      var a = e.target.closest('a.back, a[href^="#g-"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); history.pushState(null, '', location.pathname + location.search + (a.className === 'back' ? '' : a.getAttribute('href'))); route();
     });
     addEventListener('hashchange', route);
     addEventListener('popstate', route);
@@ -212,6 +229,8 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function $(id) { return document.getElementById(id); }
   function many(n) { return n.toLocaleString('en-US') + (n === 1 ? ' word' : ' words'); }
   function fmt(t) { return P.fmt(W.clean(t)).replace(/\n/g, '<br>'); }
+  // "TTL, Time to live": the meaning does not start with the long name again.
+  function short(g) { var t = W.clean(g.short), f = (g.full || '') + ': '; return f.length > 2 && t.toLowerCase().indexOf(f.toLowerCase()) === 0 ? t.charAt(f.length).toUpperCase() + t.slice(f.length + 1) : t; }
   function part(name, text) { return text ? '<h3>' + name + '</h3><p>' + fmt(text) + '</p>' : ''; }
   function parts(x) { return (x.more ? '<p>' + fmt(x.more) + '</p>' : '') + part('Example', x.ex) + part('Not the same as', x.vs) + part('Remember', x.test); }
   function fold(name, n, html) { return '<details class="fold"><summary>' + name + ' <span>' + n + '</span></summary>' + html + '</details>'; }
@@ -226,12 +245,12 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return '<div class="body">' + parts(g) + mandarin(g) +
       (see.length ? '<h3>See also</h3><p class="near">' + see.map(function (x) { return '<a href="#g-' + esc(x) + '">' + esc(W.by[x].term) + '</a>'; }).join('') + '</p>' : '') +
       '<p class="tools"><button type="button" class="btn" data-unsure aria-pressed="false">Not sure</button>' + (t ? '<a class="btn" href="' + esc(A.href.learn({ topic: t.id })) + '">Topic: ' + esc(t.name.split(': ')[0]) + '</a>' : '') + '</p>' +
-      (twins.length ? fold('Other meanings', twins.length, twins.map(function (x) { var y = W.by[x]; return '<div class="tale"><p><a href="#g-' + esc(x) + '"><b>' + esc(y.term) + '</b></a>' + (y.full ? ', ' + esc(y.full) : '') + '. ' + fmt(y.short) + '</p>' + part('Example', y.ex) + '</div>'; }).join('')) : '') +
+      (twins.length ? fold('Other meanings', twins.length, twins.map(function (x) { var y = W.by[x]; return '<div class="tale"><p><a href="#g-' + esc(x) + '"><b>' + esc(y.term) + '</b></a>' + (y.full ? ', ' + esc(y.full) : '') + '. ' + fmt(short(y)) + '</p>' + part('Example', y.ex) + '</div>'; }).join('')) : '') +
       (also.length ? fold('Another explanation', also.length, also.map(function (x) { return '<div class="tale"><p>' + fmt(x.short) + '</p>' + parts(x) + '</div>'; }).join('')) : '') + '</div>';
   }
   function row(id, merged) {
     var g = W.by[id], s = side(g, merged ? W.twins(id).length : 0);
-    return '<li data-term="' + esc(id) + '"><details><summary><span class="t"><b>' + esc(g.term) + '</b>' + (s ? ' <small>' + esc(s) + '</small>' : '') + '<small class="def">' + fmt(g.short) + '</small></span><span class="m">Not sure</span></summary></details></li>';
+    return '<li data-term="' + esc(id) + '"><details><summary><span class="t"><b>' + esc(g.term) + '</b>' + (s ? ' <small class="full">' + esc(s) + '</small>' : '') + '<small class="def">' + fmt(short(g)) + '</small></span><span class="m">Not sure</span></summary></details></li>';
   }
   // A list shows its first words. The button adds the next ones.
   function list(ids, o) {
@@ -239,7 +258,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var n = LIST.push({ ids: ids, at: o.first || STEP, merged: !o.each }) - 1, l = LIST[n];
     return '<ol class="rows2 words" id="list' + n + '">' + ids.slice(0, l.at).map(function (id) { return row(id, l.merged); }).join('') + '</ol>' + (ids.length > l.at ? '<button type="button" class="btn more" data-list="' + n + '">' + rest(l) + '</button>' : '');
   }
-  function rest(l) { var n = l.ids.length - l.at; return n > STEP ? 'Show ' + STEP + ' more of ' + many(l.ids.length) : 'Show the other ' + many(n); }
+  function rest(l) { var n = l.ids.length - l.at; return n > STEP ? 'Show ' + STEP + ' more words' : n === 1 ? 'Show the last word' : 'Show the last ' + n + ' words'; }
   function add(b) {
     var l = LIST[b.getAttribute('data-list')], ol = $('list' + b.getAttribute('data-list')), was = l.at;
     l.at += STEP;
@@ -251,7 +270,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // A list to test yourself on: the button hides the meanings, a tap on a word shows it.
   function test(ids, o) {
     var on = o.hide == null ? !!P.load().termHide : o.hide;
-    return '<div class="' + (on ? 'asked' : '') + '"><div class="bar">' + (o.name ? '<h2>' + esc(o.name) + '</h2>' : '<p class="under">' + o.line + '</p>') + '<button type="button" class="quiet" data-hide>' + (on ? 'Show' : 'Hide') + ' the meanings</button></div>' + (o.name ? '<p class="under">' + o.line + '</p>' : '') + list(ids, o) + '</div>';
+    return '<div class="' + (on ? 'asked' : '') + '"><div class="headrow">' + (o.name ? '<h2>' + esc(o.name) + '</h2>' : '<p class="under">' + o.line + '</p>') + '<button type="button" class="quiet" data-hide>' + (on ? 'Show' : 'Hide') + ' the meanings</button></div>' + (o.name ? '<p class="under">' + o.line + '</p>' : '') + list(ids, o) + '</div>';
   }
 
   // ------------------------------------------------------------ the lists
@@ -272,7 +291,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function all() { return '<p class="tools"><a class="btn" href="' + esc(P.href('terms.html')) + '">All words</a></p>'; }
   function home() {
     var u = unsure(), marked = mine.filter(function (id) { return marks.again[id]; }), l = W.merge(marked.concat(mine));
-    return (l.length ? test(l, { name: 'Words of my last plan', line: esc(plan.name) + ', ' + many(l.length), first: FEW })
+    return (l.length ? test(l, { name: 'Words of my last plan', line: esc(plan.name) + '. The next set comes first.', first: FEW })
       : '<p class="under">Choose your interview, and its words come first here.</p><p class="tools"><a class="btn" href="' + esc(P.href(P.START)) + '">Choose my interview</a></p>') +
       (u.length ? '<div class="asked" id="unsure">' + fold('Words I was not sure about', u.length, '<p class="under">Say what each one means, then tap it to check.</p>' + list(u, { each: true })) + '</div>' : '') +
       '<section id="all"><h2 class="sub">All words</h2><div class="az" role="group" aria-label="Letters">' + W.letters().map(function (x) { return '<button type="button" data-letter="' + x.id + '" aria-expanded="false" aria-label="' + x.id + ', ' + many(x.list.length) + '">' + x.id + '</button>'; }).join('') + '</div><div id="letter"></div></section>';
@@ -290,7 +309,6 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   }
   function typed() {
     var text = field.value.trim();
-    if (!one.hidden) { history.replaceState(null, '', location.pathname + location.search); show(false); }
     draw();
     clearTimeout(timer);
     timer = setTimeout(function () {
@@ -304,7 +322,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (!b) return;
     if (b.hasAttribute('data-list')) add(b);
     else if (b.hasAttribute('data-hide')) {
-      w = b.closest('.bar').parentNode; w.classList.toggle('asked'); was = w.classList.contains('asked');
+      w = b.closest('.headrow').parentNode; w.classList.toggle('asked'); was = w.classList.contains('asked');
       b.textContent = (was ? 'Show' : 'Hide') + ' the meanings';
       Array.prototype.forEach.call(w.querySelectorAll('.words details[open]'), function (d) { d.open = false; });
       P.update(function (s) { s.termHide = was; });
@@ -323,7 +341,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // ------------------------------------------------------------ one word
   function show(word) {
     if (word && one.hidden) listY = window.scrollY;
-    one.hidden = !word; title.hidden = lists.hidden = !!word;
+    one.hidden = !word; title.hidden = lists.hidden = field.parentNode.hidden = !!word;
     if (!word) one.innerHTML = '';
   }
   function route(first) {
@@ -341,7 +359,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (one.querySelector('[id="g-' + id + '"]')) return;
     var g = W.by[id];
     show(true);
-    one.innerHTML = '<div class="stepline"><a class="back" href="' + esc(P.href('terms.html')) + '">Words</a></div><article class="q" id="g-' + esc(id) + '" data-term="' + esc(id) + '"><h1 tabindex="-1">' + esc(g.term) + '</h1>' + (g.full ? '<p class="full">' + esc(g.full) + '</p>' : '') + '<p class="lead">' + fmt(g.short) + '</p>' + body(id) + '</article>';
+    one.innerHTML = '<div class="stepline"><a class="back" href="' + esc(P.href('terms.html')) + '">Words</a></div><article class="q" id="g-' + esc(id) + '" data-term="' + esc(id) + '"><h1 tabindex="-1">' + esc(g.term) + '</h1>' + (g.full ? '<p class="full">' + esc(g.full) + '</p>' : '') + '<p class="lead">' + fmt(short(g)) + '</p>' + body(id) + '</article>';
     document.title = g.term + ' | Words';
     marks.paint();
     window.scrollTo(0, 0);
