@@ -105,15 +105,16 @@ const [PARTS, OWN] = [/<script id="parts">([\s\S]*?)<\/script>/, /<script>([\s\S
 // The history: each step has its address and its state. local outlives a page, as in a browser. late: ms that have passed.
 // A <div> that a script makes has no querySelector: so the engine leaves a drawing as a placeholder (drawn in ask.js).
 class Tab {
-  constructor(local) { this.local = local || {}; this.steps = []; this.now = -1; this.late = 0; }
+  constructor(local) { this.local = local || {}; this.session = {}; this.steps = []; this.now = -1; this.late = 0; }
   open(address) { this.steps = this.steps.slice(0, this.now + 1).concat({ address, state: null }); this.now++; return this.load(); }
   load() {
     const tab = this, copy = (s) => JSON.parse(JSON.stringify(s)), listen = (on) => (t, fn) => { (on[t] = on[t] || []).push(fn); }, body = new El('body'), box = new El('main', { id: 'learn' }, body);
     const at = (k) => new URL('file:///site/' + tab.steps[tab.now].address)[k], put = (s, address) => ({ address: address || tab.steps[tab.now].address, state: copy(s) });
     this.box = box; this.left = null; this.menu = null; this.files = []; this.onWindow = {}; this.onDocument = {}; El.active = body; El.scrolled = null; body.kids = [box];
-    const w = this.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, navigator: {}, innerWidth: 375, innerHeight: 812, scrollTo() {}, addEventListener: listen(this.onWindow),
+    const w = this.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, navigator: {}, innerWidth: 375, innerHeight: 812, pageYOffset: 0, scrollTo(x, y) { w.pageYOffset = y; }, addEventListener: listen(this.onWindow),
       location: { get protocol() { return at('protocol'); }, get search() { return at('search'); }, get pathname() { return at('pathname'); }, get hash() { return at('hash'); }, get href() { return at('href'); }, replace(h) { tab.left = h; } },
       localStorage: { getItem: (k) => (k in tab.local ? tab.local[k] : null), setItem: (k, v) => { tab.local[k] = String(v); }, removeItem: (k) => { delete tab.local[k]; } },
+      sessionStorage: { getItem: (k) => (k in tab.session ? tab.session[k] : null), setItem: (k, v) => { tab.session[k] = String(v); } },
       history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; }, back() { if (tab.now) tab.go(-1); } },
       document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => (t === 'div' ? Object.assign(new El(t), { querySelector: null }) : new El(t)), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
         head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (!fs.existsSync(path.join(SITE, s.src))) { if (s.onerror) s.onerror(); return; } if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
@@ -127,6 +128,8 @@ class Tab {
     PARTS.runInContext(w); OWN.runInContext(w);
     return this;
   }
+  // To another page and back. The browser loads the page again, or it has kept it (kept).
+  away(kept) { const page = this.onWindow; page.pagehide.forEach((fn) => fn({})); if (!kept) return this.load(); page.pageshow.forEach((fn) => fn({ persisted: true })); return this; }
   go(n) { this.now += n; const e = { state: this.steps[this.now].state, stopImmediatePropagation() { this.over = true; } }; (this.onWindow.popstate || []).forEach((fn) => { if (!e.over) fn(e); }); return this.wait(400); }
   // After a tap or a key the listeners of the window have their turn.
   after(type) { (this.onWindow[type] || []).forEach((fn) => fn({ type })); return this.wait(400); }
@@ -327,6 +330,15 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('the way back shows the question before, with its answer still open', [t.q, t.has('.answer .lead'), t.has('.dock')], [F.core[0], true, true]);
   t.go(1).load(); t.wait(400);
   same('a reload keeps the place and the open answer', [t.q, t.has('.answer .lead')], [F.core[1], true]);
+  // The parts "They may ask next" and "More detail" are open, and in the second one its first part.
+  const back = (kept) => {
+    const x = goto('learn.html?q=sup-dep-basics&role=support').click('[data-act]'), open = () => x.box.querySelectorAll('.answer details').filter((d) => d.open).map((d) => text(d.querySelector('summary'))).join(' > ');
+    ['next', 'detail'].forEach((k) => { x.box.querySelector('details[data-fill="' + k + '"]').open = true; });
+    x.box.querySelector('details[data-fill="detail"]').querySelector('details').open = true;
+    const was = open(); x.w.pageYOffset = 640; x.away(kept);
+    return [was.split(' > ').length, open() === was, x.w.pageYOffset, x.click('[data-rate="got"]').w.pageYOffset, open()];
+  };
+  same('back from another page the same parts are open, at the same place, and the next question starts at the top', [back(false), back(true)], [[3, true, 640, 0, ''], [3, true, 640, 0, '']]);
   t.click('[data-rate="got"]');
   for (let i = 2; i < 5 && t.at('.where') === 'Question ' + (i + 1) + ' of 5'; i++) t.rate('got');
   if (t.q !== F.core[0]) t.rate('got');

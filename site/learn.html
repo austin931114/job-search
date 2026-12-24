@@ -645,7 +645,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 (function () {
   'use strict';
   var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, L = window.LearnPage, box = document.getElementById('learn');
-  var X, R, Q = null, FILL = {}, shown = false, turn = 0, wait = 0, seen = {}, glossed = 0, lastPlan = null;
+  var X, R, Q = null, FILL = {}, shown = false, turn = 0, wait = 0, seen = {}, glossed = 0, lastPlan = null, place = null;
 
   function state() { return history.state || {}; }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -681,6 +681,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     // The address names the question by its ref of today.
     if (X.q !== ref) history.replaceState(state(), '', L.to(R, R.at));
     Q = A.q(ref, R.by); shown = !!state().open;
+    if (!shown) place = null;
     paint(L.question(R, Q, shown, returned(), from()), (from() ? 'Read again' : 'Question ' + (R.at + 1) + ' of ' + R.refs.length) + ': ' + R.name);
     if (shown) answer(mine);
   }
@@ -697,6 +698,17 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     a.innerHTML = x.html;
     dress(a);
     if (state().find) mark(a);
+    if (place && place[0] === location.href) { reopen(a, place[2]); window.scrollTo(0, place[1]); }
+    place = null;
+  }
+  // Another page, such as the list of words, leads back to an open answer: its parts are open again, at the same place.
+  // place: the address, how far down, and the open parts, each with the open parts in it.
+  function inner(e) { return Array.prototype.filter.call(e.querySelectorAll('details'), function (d) { var up = d.parentNode.closest('details'); return !up || up === e; }); }
+  function opened(e) { return inner(e).map(function (d, i) { return d.open ? [i, opened(d)] : 0; }).filter(Boolean); }
+  function reopen(e, list) { var all = inner(e); each(list, function (x) { var d = all[x[0]]; if (d) { d.open = true; fill(d); reopen(d, x[1]); } }); }
+  function leave() {
+    var a = shown && box.querySelector('.answer');
+    try { sessionStorage.setItem('place', JSON.stringify(a ? [location.href, window.pageYOffset, opened(a)] : null)); } catch (e) { /* storage may be blocked */ }
   }
   function reveal() {
     if (!Q || shown) return;
@@ -934,7 +946,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     document.addEventListener('pointermove', function (e) { if (e.movementX || e.movementY) box.classList.remove('still'); });
     document.addEventListener('keydown', key);
     window.addEventListener('popstate', show);
-    window.addEventListener('pageshow', function (e) { if (e.persisted) P.answers(function (log) { A.useLog(log); show(); }); });
+    // A page that comes back as it was keeps its open answer. Its other screens count again: a mock interview may have changed them.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) P.answers(function (log) { A.useLog(log); if (!shown) show(); }); });
+    window.addEventListener('pagehide', leave);
+    try { place = JSON.parse(sessionStorage.getItem('place')); } catch (e) { /* storage may be blocked */ }
     show();
   }
   // The plan opened last, in the shape of StudyPlan.here(). null when there is none, or its job is gone.
