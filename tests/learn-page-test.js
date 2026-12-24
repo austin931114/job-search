@@ -129,7 +129,7 @@ class Tab {
     return this;
   }
   // To another page and back. The browser loads the page again, or it has kept it (kept).
-  away(kept) { const page = this.onWindow; page.pagehide.forEach((fn) => fn({})); if (!kept) return this.load(); page.pageshow.forEach((fn) => fn({ persisted: true })); return this; }
+  away(kept) { const page = this.onWindow; page.pagehide.forEach((fn) => fn({})); if (!kept) return this.load().wait(400); page.pageshow.forEach((fn) => fn({ persisted: true })); return this; }
   go(n) { this.now += n; const e = { state: this.steps[this.now].state, stopImmediatePropagation() { this.over = true; } }; (this.onWindow.popstate || []).forEach((fn) => { if (!e.over) fn(e); }); return this.wait(400); }
   // After a tap or a key the listeners of the window have their turn.
   after(type) { (this.onWindow[type] || []).forEach((fn) => fn({ type })); return this.wait(400); }

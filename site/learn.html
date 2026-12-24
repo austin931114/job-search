@@ -706,7 +706,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function inner(e) { return Array.prototype.filter.call(e.querySelectorAll('details'), function (d) { var up = d.parentNode.closest('details'); return !up || up === e; }); }
   function opened(e) { return inner(e).map(function (d, i) { return d.open ? [i, opened(d)] : 0; }).filter(Boolean); }
   function reopen(e, list) { var all = inner(e); each(list, function (x) { var d = all[x[0]]; if (d) { d.open = true; fill(d); reopen(d, x[1]); } }); }
-  function leave() {
+  function keepPlace() {
     var a = shown && box.querySelector('.answer');
     try { sessionStorage.setItem('place', JSON.stringify(a ? [location.href, window.pageYOffset, opened(a)] : null)); } catch (e) { /* storage may be blocked */ }
   }
@@ -948,7 +948,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     window.addEventListener('popstate', show);
     // A page that comes back as it was keeps its open answer. Its other screens count again: a mock interview may have changed them.
     window.addEventListener('pageshow', function (e) { if (e.persisted) P.answers(function (log) { A.useLog(log); if (!shown) show(); }); });
-    window.addEventListener('pagehide', leave);
+    window.addEventListener('pagehide', keepPlace);
     try { place = JSON.parse(sessionStorage.getItem('place')); } catch (e) { /* storage may be blocked */ }
     show();
   }
