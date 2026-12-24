@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Checkout is down: the first 15 minutes
+  accDescr: Take the lead, then ask what customers can't do, since when and what changed. If something changed, ask for a rollback now and keep looking. Give each check to one person and update the customer at a fixed time.
+  a([Checkout is down]) --> l[Take the lead]
+  l --> q[What, since when,<br/>what changed?]
+  q --> c{{Did something<br/>change?}}
+  c -->|yes| r[Ask for rollback]:::key
+  c -->|no| k[One check each]
+  r -->|keep looking| k
+  k --> u[Update at fixed time]

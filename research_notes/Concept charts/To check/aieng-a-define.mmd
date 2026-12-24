@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Agent or workflow?
+  accDescr: If you can write the steps down ahead, build a workflow where code fixes the path. If not, an agent lets the model pick each next step, with limits.
+  q{{Steps known<br/>ahead?}}:::key
+  q -->|yes| w[Workflow:<br/>code fixes steps]
+  q -->|no| a[Agent: model<br/>picks next step]
+  a --> l[Cap steps,<br/>limit tools]

@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: A web app that survives a failure
+  accDescr: Static files come from a CDN. Other requests go to a load balancer and app copies in two zones. They share one database, whose standby in the second zone takes over if it fails.
+  u([Users]) -->|static| c[CDN]
+  u -->|the rest| l[Load balancer]:::key
+  l --> a[App, zone A]
+  l --> b[App, zone B]
+  a --> d[(Database, zone A)]
+  b --> d
+  d -->|fails over| s[(Standby, zone B)]

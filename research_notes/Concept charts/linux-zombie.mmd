@@ -1,0 +1,8 @@
+stateDiagram-v2
+  accTitle: How a process becomes a zombie
+  accDescr: A process that ends stays a zombie until its parent collects the exit status. If the parent ends instead, the first process cleans up. Kill does nothing to a zombie.
+  [*] --> Running
+  Running --> Zombie: process ends
+  Zombie --> Gone: parent collects exit status
+  Zombie --> Gone: parent ends instead
+  class Zombie key

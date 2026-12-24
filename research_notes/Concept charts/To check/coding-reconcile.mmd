@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: Reconcile two tables that hold copies
+  accDescr: Keep one copy per id on each side, then full outer join on the id. A row is on one side only, or on both, where currency and amount either match or differ.
+  x([Ours: one copy<br/>per id])
+  y([Theirs: one copy<br/>per id])
+  x --> j[Full outer join]:::key
+  y --> j
+  j --> q{{On both sides?}}
+  q -->|no| o[Only ours, or<br/>only theirs]
+  q -->|yes| s{{Same amount,<br/>currency?}}
+  s -->|yes| m[Match]:::good
+  s -->|no| d[Differs]

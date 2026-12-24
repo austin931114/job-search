@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: A transfer: check everything, then change
+  accDescr: A transfer is checked first for a missing account, an amount of zero or less, and too small a balance. A failed check changes nothing. Otherwise balances and history are updated.
+  a([Transfer]) --> c[Check accounts,<br/>amount, balance]:::key
+  c --> q{{All fine?}}
+  q -->|no| x[Change nothing]:::bad
+  q -->|yes| b[(Update balances)]
+  b --> h[(Add to history)]:::good

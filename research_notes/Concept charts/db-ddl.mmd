@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: A fast ALTER TABLE that freezes production
+  accDescr: A long query uses the table, so ALTER TABLE waits for its lock, and every new query on the table waits behind it. With a short lock timeout the migration fails instead of blocking everyone.
+  a[Long query uses table] --> b[ALTER waits for lock]
+  b --> q{{Short lock timeout?}}
+  q -->|no| c[New queries<br/>pile up behind]:::key
+  q -->|yes| f[ALTER fails,<br/>retry later]:::good

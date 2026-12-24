@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Replacing a system: compare, then switch
+  accDescr: Load a sample early, move data in steps, then run both systems and compare. One person decides go or no-go. After the switch, new orders are copied back for two weeks as a way back.
+  a([Sample in week one]) --> m[Move in steps]
+  m --> c[Run both, compare]:::key
+  c --> q{{One person:<br/>go?}}
+  q -->|no-go| f[Fix differences]
+  f --> c
+  q -->|go| s[Switch to new]
+  s -->|way back| w[Copy new orders<br/>back]

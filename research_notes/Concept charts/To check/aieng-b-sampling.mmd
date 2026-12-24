@@ -1,0 +1,6 @@
+flowchart TD
+  accTitle: From next-token odds to one token
+  accDescr: The model gives odds for every next token. Temperature sharpens or flattens them, and top-k or top-p cuts the unlikely tail; which comes first differs by library. One token is then picked by the odds.
+  o([Odds for every token]) --> t[Temperature<br/>low sharpens, high flattens]:::key
+  t -->|order differs by library| c[Top-k, top-p:<br/>cut tail]
+  c --> p[Pick one by odds]

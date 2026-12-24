@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: LEFT JOIN: put the filter in ON or in WHERE?
+  accDescr: Customers left join orders. With status paid in ON, customers without orders stay and count zero. With it in WHERE, they are removed, because their status is NULL, which is not paid.
+  a([customers LEFT JOIN orders]) --> q{{Where is the<br/>paid filter?}}
+  q -->|ON| k[All customers stay]:::key
+  q -->|WHERE| n[No orders:<br/>status is NULL]
+  k --> z[No orders: shows 0]:::good
+  n --> x[Customer removed]:::bad

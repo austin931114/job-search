@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: What happens when an app runs a query
+  accDescr: After connecting, the database checks the SQL and the tables, the planner picks how to run it, and the executor works. It reads from memory, else disk. A change goes to the log before the data files.
+  a([App connects]) --> p[Check SQL and tables]
+  p --> l[Planner picks the way]
+  l --> e[Executor does work]
+  e -->|read| m[Memory, else disk]
+  e -->|change| w[(Log before<br/>data files)]:::key

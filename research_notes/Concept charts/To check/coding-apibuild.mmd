@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: A refund request with an idempotency key
+  accDescr: The key is inserted first under a unique constraint. A new key lets the refund run and its answer is saved. A repeated key returns the saved answer, or is rejected if the parameters differ.
+  a([Refund request, key]) --> i[Insert the key,<br/>unique]:::key
+  i --> q{{Key already there?}}
+  q -->|yes| p{{Same parameters?}}
+  q -->|no| r[Check rules, refund]
+  p -->|yes| s[Saved answer]:::good
+  p -->|no| x[Reject]:::bad
+  r --> v[Save the answer]

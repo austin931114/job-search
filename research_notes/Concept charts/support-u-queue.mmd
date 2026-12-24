@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Three tickets at once: where to start
+  accDescr: If the three are the same problem, it is one incident. If not, rank them by damage, with a closer deadline breaking a tie, and tell the other two a time before going deep.
+  a([Three tickets]) --> s{{Same problem?}}
+  s -->|yes| i[One incident]
+  s -->|no| d[Rank by damage]:::key
+  d --> m[Tell others a time]
+  m --> w[Go deep on first]

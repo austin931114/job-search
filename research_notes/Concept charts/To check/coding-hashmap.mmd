@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Two numbers that add up to the target
+  accDescr: Walk the list once. For each number, look up the target minus it in the dict. If it is there, return both positions. If not, store the number and go on. With no number left, return None.
+  a{{Another number?}} -->|no| n[Return None]
+  a -->|yes| q{{Target minus it: seen?}}
+  q -->|yes| r[Return both positions]:::good
+  q -->|no| s[Only now store it]:::key
+  s --> a

@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Giving an LVM file system more space
+  accDescr: If the volume group has free space, run lvextend -r. If not, grow the EBS volume, then the partition if there is one, and run pvresize first. lvextend -r grows the volume and its file system.
+  a([Need more space]) --> q{{Free space in<br/>the group?}}
+  q -->|no| e[Grow the EBS volume]
+  e --> p[growpart, if partition]
+  p --> r[pvresize]
+  r --> x[lvextend -r]:::key
+  q -->|yes| x
+  x --> d[File system grew too]:::good

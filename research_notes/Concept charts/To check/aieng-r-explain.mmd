@@ -1,0 +1,13 @@
+flowchart TD
+  accTitle: RAG has two halves
+  accDescr: Ahead of time, documents are split into chunks and indexed by meaning and by keyword. For each question, both indexes are searched, the best chunks the user may see go into the prompt, and the model answers with sources.
+  subgraph s1 [Ahead of time]
+    d[Documents] --> c[Split into chunks]
+    c --> i[(Index: meaning, keywords)]
+  end
+  subgraph s2 [For each question]
+    q[Question] --> s[Search what they may see]
+    s --> b[Best chunks join the prompt]:::key
+    b --> m[Model answers, with sources]
+  end
+  i --> s

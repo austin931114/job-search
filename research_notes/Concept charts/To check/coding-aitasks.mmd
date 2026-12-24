@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: When can a task start?
+  accDescr: A task with no unmet dependency goes on the ready heap. Others wait with a count. Completing a task lowers the counts of its waiters, and a task whose count reaches zero joins the heap.
+  a([add_task]) --> q{{Unmet dependencies?}}
+  q -->|some| w[Wait, with a count]
+  q -->|none| h[(Ready heap)]
+  h -->|next_task| c[complete]
+  c -->|lower counts| w
+  w -->|count is 0| h
+  class w key

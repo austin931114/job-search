@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: The way of a large upload
+  accDescr: The browser uploads in parts straight to object storage. A queue feeds workers that parse and index the pages, and questions can start on the pages already indexed.
+  b([Browser]) -->|"signed URL, in parts"| s[(Object storage)]:::key
+  s -->|"once uploaded, a job"| q[Queue]
+  q --> w[Workers: parse, OCR]
+  w --> i[(Index by page)]
+  i --> a[Ask about<br/>ready pages]:::good

@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: A pipeline for the daily sales report
+  accDescr: Payments are loaded raw, cleaned to one row per payment ID, then built into ready tables. Tests run between the layers.
+  p([Payments]) --> r[(Raw: as it came)]
+  r -->|tests| c[(Clean: one row<br/>per payment)]:::key
+  c -->|tests| y[(Ready: sales by<br/>store, day)]
+  y --> m([Managers at 7])

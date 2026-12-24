@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: A wrong fstab line can stop the boot
+  accDescr: At boot, systemd mounts every disk in fstab. If a disk is missing or its line is wrong, a disk with nofail lets the boot go on. Without nofail the boot stops in emergency mode and SSH never starts.
+  a([Boot mounts fstab]) --> b{{Disk missing<br/>or line wrong?}}
+  b -->|no| ok[Boot goes on]:::good
+  b -->|yes| n{{Has nofail?}}:::key
+  n -->|yes| ok
+  n -->|no| x[Emergency mode,<br/>no SSH]:::bad

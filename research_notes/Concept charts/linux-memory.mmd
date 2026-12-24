@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Only 200 MB free: is that a problem?
+  accDescr: Low free memory is normal. Read available. If it is near zero, a server with swap moves memory to disk and gets very slow. Without swap, or when swap is full, the OOM killer ends a process.
+  a([Little free memory]) --> q{{available<br/>near zero?}}:::key
+  q -->|no| ok[Normal: file cache]:::good
+  q -->|yes| s{{Has swap?}}
+  s -->|yes| w[Swaps, very slow]
+  s -->|no| k[OOM killer ends<br/>a process]:::bad
+  w -->|swap full| k

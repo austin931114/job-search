@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: How many meeting rooms do you need?
+  accDescr: Sort the meetings by start. For each one, look at the earliest end in the heap. If that room is free by then, reuse it, otherwise open a new one, and save the new end. The size of the heap is the answer.
+  a([Meetings, sorted by start]) --> b{{Another meeting?}}
+  b -->|no| e["Rooms: size of heap"]:::good
+  b -->|yes| k[Heap: the earliest end]:::key
+  k --> q{{Room free by then?}}
+  q -->|yes| r[Reuse it]
+  q -->|no| n[Open a new one]
+  r --> h[Save the new end]
+  n --> h
+  h --> b

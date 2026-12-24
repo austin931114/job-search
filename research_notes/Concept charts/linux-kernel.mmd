@@ -1,0 +1,11 @@
+sequenceDiagram
+  accTitle: A program asks the kernel with a system call
+  accDescr: A user process cannot touch a device itself. It makes a system call, the kernel reaches the hardware if the call needs it, and the process gets back a result or an error number.
+  participant P as User process
+  participant K as Kernel
+  participant H as Hardware
+  P->>K: System call
+  Note over P,K: The process can't touch devices directly
+  K->>H: Reach the device, if needed
+  H-->>K: Answer
+  K-->>P: Result or error number

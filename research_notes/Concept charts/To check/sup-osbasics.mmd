@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: The server is slow: full, or waiting?
+  accDescr: Ask what is slow, since when and for whom. Then check CPU, memory, disk and network. If one is full, find the process that uses it. If none is, the server waits for something else.
+  a([Server is slow]) --> b[What, since when, who?]
+  b --> c{{CPU, memory,<br/>disk, network:<br/>full?}}:::key
+  c -->|yes| p[Find the process]
+  c -->|no| w[Waiting for<br/>something else]

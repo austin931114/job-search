@@ -1,0 +1,6 @@
+flowchart TD
+  accTitle: The machines lose contact: refuse or answer?
+  accDescr: During a network split a system cannot both answer every request and give every reader the latest write. A bank balance should refuse, and a shopping cart can accept and merge later.
+  a([Network splits]) --> q{{Latest data, or<br/>always answer?}}:::key
+  q -->|latest data| r[Refuse:<br/>bank balance]
+  q -->|always answer| c[Accept, merge later:<br/>shopping cart]

@@ -1,0 +1,14 @@
+flowchart TD
+  accTitle: Type 1 and type 2 hypervisor
+  accDescr: A type 1 hypervisor runs directly on the hardware. A type 2 hypervisor runs as an app on a normal operating system, which runs on the hardware. Each runs several virtual machines.
+  subgraph s2 [Type 2]
+    direction TB
+    d[Virtual machines] --> e[Hypervisor app]
+    e --> f[Operating system]
+    f --> g[Hardware]
+  end
+  subgraph s1 [Type 1]
+    direction TB
+    a[Virtual machines] --> b[Hypervisor]:::key
+    b --> c[Hardware]
+  end

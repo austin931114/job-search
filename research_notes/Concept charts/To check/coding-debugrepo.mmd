@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Several failing tests: how do you work?
+  accDescr: Run the whole suite and read every error. Fix the shared cause first, one change at a time, and rerun everything. Repeat while tests fail, then check that green is real.
+  a([Run the whole suite]) --> r[Read every error]
+  r --> c[Pick the shared<br/>cause first]:::key
+  c --> f[One change]
+  f --> t[Rerun everything]
+  t --> q{{Still failing?}}
+  q -->|yes| r
+  q -->|no| g[Green for the<br/>right reason?]

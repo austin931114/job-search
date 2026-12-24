@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Which path fails most?
+  accDescr: awk picks the error lines and prints one field. sort puts equal lines next to each other, uniq -c counts them, and sort -rn puts the biggest count first.
+  a([Web log]) -->|awk: errors, one field| b["/pay<br/>/cart<br/>/pay"]
+  b -->|sort| c["/cart<br/>/pay<br/>/pay"]:::key
+  c -->|uniq -c| d["1 /cart<br/>2 /pay"]
+  d -->|sort -rn| e["2 /pay<br/>1 /cart"]:::good

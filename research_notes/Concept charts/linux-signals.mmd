@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: What happens to a signal
+  accDescr: The kernel marks the signal as pending. SIGKILL and SIGSTOP cannot be caught, blocked or ignored. For other signals the process keeps the default action, ignores it, or runs its handler.
+  a([Signal sent]) --> p[Marked as pending]
+  p --> q{{SIGKILL or SIGSTOP?}}
+  q -->|yes| k[No catch, block<br/>or ignore]:::key
+  q -->|no| h{{Process set what?}}
+  h -->|nothing| d[Default action]
+  h -->|ignore| i[Nothing happens]
+  h -->|handler| f[Its function runs]

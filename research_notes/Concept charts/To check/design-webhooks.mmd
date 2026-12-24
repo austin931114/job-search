@@ -1,0 +1,14 @@
+sequenceDiagram
+  accTitle: Webhooks: answer fast, work later
+  accDescr: The receiver checks the signature, saves the raw event, queues it and answers success. A worker does the real work afterwards, so a slow step never makes the sender time out.
+  participant S as Sender
+  participant R as Receiver
+  participant Q as Queue
+  participant W as Worker
+  S->>R: Event
+  R->>R: Check signature, save
+  R->>Q: Queue it
+  R-->>S: Success
+  Note over S,R: Answered before the work
+  Q->>W: Event
+  W->>W: Real work

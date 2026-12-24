@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: BFS for the fewest steps
+  accDescr: Take a cell from the left of the queue. If it is the goal, return its distance. If not, mark each open unseen neighbor as seen and add it. An empty queue means no path.
+  s([Start: queued, seen]) --> e{{Queue empty?}}
+  e -->|yes| x[Return -1]:::bad
+  e -->|no| p[Pop from the left]
+  p --> g{{Is it the goal?}}
+  g -->|yes| d[Return distance]:::good
+  g -->|no| n[Open, unseen neighbors:<br/>mark, add]:::key
+  n --> e

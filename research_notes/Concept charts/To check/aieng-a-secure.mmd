@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: What stops a tricked agent?
+  accDescr: Outside text comes in as a labeled tool result, to a step without tools that send, pay or delete. Actions go through code with limits, and a person approves what cannot be undone.
+  a([Outside text]) --> b[Labeled tool result]
+  b --> c[Step without send,<br/>pay, delete]:::key
+  c -->|asks for an action| d[Code with limits]
+  d --> e{{Can it be undone?}}
+  e -->|yes| g[Do it]:::good
+  e -->|no| f[Person approves]
+  f --> g

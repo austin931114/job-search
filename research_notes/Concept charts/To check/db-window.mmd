@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: The latest order of each customer
+  accDescr: The inner query makes one group per customer, sorts each group by date, newest first, and numbers the rows. Only an outer query can keep number one, because WHERE runs before the numbering.
+  a[(Orders)] --> b[Partition: one per customer]
+  b --> c[Sort: newest first]
+  c --> d["row_number(): 1, 2, 3"]
+  d -->|in an outer query| e[WHERE number = 1]:::key

@@ -1,0 +1,6 @@
+flowchart TD
+  accTitle: Hard link or symbolic link
+  accDescr: A file name leads to an inode with the data. A hard link is a second name for the same inode. A symbolic link holds only the path of the name, so deleting that name breaks it.
+  s[Symbolic link] -->|holds the path| n[File name]
+  n --> i[(Inode and data)]
+  h[Hard link:<br/>second name]:::key --> i

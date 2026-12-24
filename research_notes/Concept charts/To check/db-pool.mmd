@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Too many connections: what are they doing?
+  accDescr: Group the sessions by state before raising the limit. Mostly idle points to a pooler in front. Idle in a transaction is a fix in the code. Active means a slow query or a lock.
+  a([Raise the limit?]) --> q{{What are<br/>they doing?}}:::key
+  q -->|idle| p[Add a pooler]
+  q -->|"idle in transaction"| c[Fix the code]
+  q -->|active| s[Slow query or lock]

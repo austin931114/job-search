@@ -1,0 +1,6 @@
+flowchart TD
+  accTitle: Relational or NoSQL: ask about the lookups
+  accDescr: Connected data with new questions later points to a relational database, and so does not knowing the questions yet. One item by its key at very high volume points to a key-value store.
+  a([Which database?]) --> q{{What are the<br/>lookups?}}:::key
+  q -->|"connected,<br/>or unknown"| r[Relational]
+  q -->|"one item by key,<br/>very high volume"| k[Key-value store]

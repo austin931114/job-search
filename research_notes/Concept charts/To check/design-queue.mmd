@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Why a queue: the sender does not wait
+  accDescr: The sender drops a message on the queue and is done. A worker takes it. A failed message is tried again, and after about five tries it moves to a dead-letter queue with an alert.
+  s([Sender drops it,<br/>is done]):::key --> q[(Queue)]
+  q --> w[Worker]
+  w --> r{{It works?}}
+  r -->|yes| ok[Done]:::good
+  r -->|no| t{{About 5 tries?}}
+  t -->|no, retry| q
+  t -->|yes| d[(Dead-letter queue,<br/>alert)]:::bad

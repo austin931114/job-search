@@ -1,0 +1,14 @@
+sequenceDiagram
+  accTitle: Rate limit before the first token: use the fallback
+  accDescr: The gateway gets a 429 before any token. If the wait is not short, it sends the request to the fallback model and streams that answer to the browser.
+  participant B as Browser
+  participant G as Gateway
+  participant M as Main
+  participant F as Fallback
+  B->>G: Question
+  G->>M: Request
+  M-->>G: 429 before first token
+  Note over G,M: Wait if short, else switch
+  G->>F: Request
+  F-->>G: Answer pieces
+  G-->>B: Stream (SSE)

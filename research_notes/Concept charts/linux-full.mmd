@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Disk full, but where did the space go?
+  accDescr: If df shows free space, check the inodes. If df is full and du finds much less, a program usually still holds a deleted file open. Find it with lsof +L1 and restart that service.
+  a([No space left]) --> q{{df -h shows full?}}
+  q -->|no| i[Check inodes:<br/>df -i]
+  q -->|yes| d{{sudo du finds<br/>as much?}}
+  d -->|yes| g[Visible files grew]
+  d -->|no| o[Usually:<br/>deleted file,<br/>still open]:::key
+  o --> l[lsof +L1, restart<br/>that service]

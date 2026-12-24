@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: Limits around the loop, and a tool that times out
+  accDescr: A hit limit ends the run cleanly. A tool call that times out is retried only if safe. A final failure goes back to the model as an error result.
+  a([Model wants a tool]) --> l{{Any limit hit?}}
+  l -->|yes| x[Stop with<br/>clear status]:::bad
+  l -->|no| r[Run with a deadline]
+  r --> t{{Timed out?}}
+  t -->|no| ok[Result to model]:::good
+  t -->|yes| s{{Safe to repeat?}}
+  s -->|yes| b[Retry with backoff]
+  s -->|no| e[Error result<br/>to model]:::key
+  b -->|still fails| e

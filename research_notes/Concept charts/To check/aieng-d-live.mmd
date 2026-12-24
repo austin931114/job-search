@@ -1,0 +1,13 @@
+sequenceDiagram
+  accTitle: The user closes the tab: cancel the model call
+  accDescr: The server streams each piece to the browser. When the client hangs up and the work should stop, the server cancels the task running the model call.
+  participant B as Browser
+  participant S as Server
+  participant M as Model
+  B->>S: Request
+  S->>M: Model call
+  M-->>S: Piece
+  S-->>B: data: piece
+  B->>S: Tab closed, connection ends
+  S->>M: Cancel the call
+  Note over S,M: No more unread tokens to pay

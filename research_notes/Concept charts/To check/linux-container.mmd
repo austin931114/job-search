@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: Virtual machine or container
+  accDescr: A virtual machine has its own operating system and kernel. A container is a normal process with namespaces and cgroups, and it shares the host's kernel.
+  subgraph s2 [Container]
+    direction TB
+    p[Normal process,<br/>with limits] --> h[Host's kernel]:::key
+  end
+  subgraph s1 [Virtual machine]
+    direction TB
+    a[App] --> k[Own kernel]
+  end

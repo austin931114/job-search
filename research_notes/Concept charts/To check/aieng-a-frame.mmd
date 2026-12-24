@@ -1,0 +1,6 @@
+flowchart TD
+  accTitle: Where does MCP fit?
+  accDescr: The model still calls tools. Your app runs the loop and reaches the tools and data through an MCP server, in one standard format.
+  m[Model] -->|tool call| a[Your app<br/>runs the loop]
+  a -->|"MCP: one format"| s[MCP server]:::key
+  s --> d[(Tools and data)]

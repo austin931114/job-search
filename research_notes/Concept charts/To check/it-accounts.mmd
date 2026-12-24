@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: A user cannot sign in
+  accDescr: Confirm who is calling first. Then check Active Directory: unlock a locked account, find out why an account is disabled or expired before you turn it back on, and set a new password if the old one expired.
+  a([Cannot sign in]) --> c[Confirm the caller]:::key
+  c --> q{{What does<br/>AD show?}}
+  q -->|locked| u[Unlock]
+  q -->|"disabled,<br/>expired"| d[Find out<br/>why first]
+  q -->|password expired| r[New password<br/>at sign-in]

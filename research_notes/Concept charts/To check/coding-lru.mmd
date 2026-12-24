@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: LRU cache: a dict plus a list in use order
+  accDescr: The dict finds the node for a key. A get that finds nothing returns -1. Every other get or put brings the node to the front of the list. Over capacity, the last node is removed and its key deleted.
+  a([get or put]) --> d[(Dict: key to node)]
+  d -->|"get, not found"| r[Return -1]
+  d -->|"found, or put"| m[Node to<br/>the front]:::key
+  m --> q{{Over capacity?}}
+  q -->|no| ok[Done]:::good
+  q -->|yes| x[Evict last node<br/>and key]

@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Each user: at most 2 requests in any 10 seconds
+  accDescr: On each request, drop this user's times that are 10 or more seconds old. If fewer than 2 remain, allow the request and record its time. Otherwise refuse it.
+  a([Request arrives]) --> d[Drop times 10s<br/>or older]:::key
+  d --> q{{Fewer than 2<br/>left?}}
+  q -->|no| x[Refuse]:::bad
+  q -->|yes| ok[Allow and record]:::good

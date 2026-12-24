@@ -1,0 +1,6 @@
+flowchart TD
+  accTitle: Rows deleted at 14:32: how to get them back
+  accDescr: A second copy is built from the full backup and the change log up to 14:31. It is checked, and only the missing rows are copied back into the live database.
+  b[(Full backup)] -->|replay the log| c[Second copy<br/>at 14:31]:::key
+  c --> d[Check the copy]
+  d -->|only missing rows| l[(Live database)]:::good

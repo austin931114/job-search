@@ -1,0 +1,12 @@
+erDiagram
+  accTitle: The tables of a tool library
+  accDescr: A tool and a member can each have many loans, and one loan row is one loan of one tool to one member. A unique rule allows only one open loan per tool.
+  Tool ||--o{ Loan : "one open at most"
+  Member ||--o{ Loan : takes
+  Loan:::key {
+    int loan_id PK
+    int tool_id FK
+    int member_id FK
+    date taken
+    date returned
+  }

@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: The system around the model
+  accDescr: The same feature code feeds the training and the Monday score. The registry names the live version. A monitor watches this Monday's inputs for drift, and the owner of the alert has the model trained again.
+  d[(Data known that Monday)] --> f[Same feature code]:::key
+  f -->|this Monday| s[Monday score table]
+  f -->|earlier months| t[Train, split by time]
+  f --> m[Watch inputs for drift]
+  m -->|owner retrains| t
+  t --> r[Registry: live version]
+  r --> s

@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: A lost SSH key: the way back in
+  accDescr: First try Session Manager, then EC2 Instance Connect, and add a new public key to authorized_keys. If neither works, use a runbook or a helper instance. Both need a stop.
+  a([Private key lost]) --> s{{Session Manager<br/>works?}}:::key
+  s -->|no| c{{Instance Connect<br/>works?}}
+  s -->|yes| k[Add new public key]:::good
+  c -->|yes| k
+  c -->|no| h[Runbook or helper,<br/>with stop]

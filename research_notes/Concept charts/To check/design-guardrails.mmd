@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: The model proposes, code and a person decide
+  accDescr: Rules in code check what the model proposes. Anything expensive or final, or above a limit, waits for a person to say yes before it is done.
+  m([Model proposes]) --> c[Rules in code]:::key
+  c --> q{{Expensive or<br/>final?}}
+  q -->|yes| p[Person says yes]
+  q -->|no| d[Do it]:::good
+  p --> d

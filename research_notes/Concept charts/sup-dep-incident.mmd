@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: A release caused an incident: restore first
+  accDescr: Stop the rollout. If the old version can still read today's data, go back to it. If the release changed data that a rollback cannot undo, roll forward with a fix. Then find the cause.
+  a([Release is the suspect]) --> s[Stop the rollout]
+  s --> q{{Old version reads<br/>today's data?}}:::key
+  q -->|yes| b[Roll back]
+  q -->|no| f[Roll forward,<br/>with fix]
+  b --> c[Find the root cause]
+  f --> c

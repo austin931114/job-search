@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: "My computer is not working"
+  accDescr: Ask what happens and what changed, check the simple things, then test one likely cause at a time. When it works the user confirms, and the cause and fix go in the ticket.
+  a([Computer not working]) --> b[Ask what changed]
+  b --> c[Check simple things]
+  c --> q{{Works now?}}
+  q -->|no| t[Test one<br/>likely cause]:::key
+  t --> q
+  q -->|yes| w[User confirms,<br/>write ticket]:::good

@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: The column has an index. Why is it not used?
+  accDescr: Read the plan. A function around the column needs an index on the expression. Old statistics need ANALYZE. If most rows really match, reading the table is cheaper and nothing needs a fix.
+  a([Index is not used]) --> p[Read the plan]:::key
+  p --> q{{What is the reason?}}
+  q -->|"function<br/>on column"| e[Index the<br/>expression]
+  q -->|old stats| s[Run ANALYZE]
+  q -->|"most rows<br/>match"| ok[Nothing to fix]:::good

@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Is the AI good enough to launch?
+  accDescr: Run real cases several times and grade the final state. With no wrong moves and nine of ten normal cases solved, launch with a person who approves, and every real failure joins the set. If not, fix it and run all again.
+  c[(Real cases)] --> r[Run each<br/>several times]
+  r --> g[Grade the final state]:::key
+  g --> q{{No wrong moves,<br/>9/10 solved?}}
+  q -->|no| f[Fix]
+  f -->|run all again| r
+  q -->|yes| l[Live, a person<br/>approves]:::good
+  l --> j[Real failures<br/>join the set]

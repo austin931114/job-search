@@ -1,0 +1,11 @@
+sequenceDiagram
+  accTitle: The answer is lost, so the caller sends again
+  accDescr: The first charge works but its answer is lost. The caller sends it again with the same key, and the receiver returns the first result without charging twice.
+  participant C as Caller
+  participant R as Receiver
+  C->>R: Charge, key: order number
+  R->>R: Charge once
+  R--xC: Answer lost
+  C->>R: Same charge, same key
+  Note over R: Key seen: no second charge
+  R-->>C: First result

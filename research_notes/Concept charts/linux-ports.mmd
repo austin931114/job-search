@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Works on localhost, refused from outside
+  accDescr: A timeout would point to a closed security group. Refused is an answer, so check with ss. An app on 127.0.0.1 takes only local connections. If it shows 0.0.0.0, check the local firewall.
+  a([Others cannot connect]) --> b{{What do they get?}}
+  b -->|timeout| s[Check security group]
+  b -->|refused| c{{Address in<br/>ss -tlnp?}}
+  c -->|127.0.0.1| l[App takes only<br/>local connections]:::key
+  c -->|0.0.0.0| f[Check local firewall]
