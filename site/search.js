@@ -460,8 +460,8 @@
     }
     out.addEventListener('mousedown', function (e) { if (!o.inline) e.preventDefault(); }); // the field keeps the focus
     out.addEventListener('click', function (e) {
-      var a = e.target.closest('.ss-r'), r = a && list[a.getAttribute('data-i')], full = a && a.getAttribute('data-full');
-      if (full && o.inline && !e.metaKey && !e.ctrlKey) { e.preventDefault(); o.full = full; draw(); return; }
+      var a = e.target.closest('.ss-r'), r = a && list[a.getAttribute('data-i')], group = a && a.getAttribute('data-full');
+      if (group && o.inline && !e.metaKey && !e.ctrlKey) { e.preventDefault(); o.full = group; draw(); return; }
       if (!r || e.metaKey || e.ctrlKey || e.shiftKey) return;
       if (o.pick) { e.preventDefault(); input.value = ''; draw(); o.pick(r); return; }
       if (r.kind === 'words' || r.kind === 'jobs') { e.preventDefault(); if (full()) input.blur(); unfold(a, r); }

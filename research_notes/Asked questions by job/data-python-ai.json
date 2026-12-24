@@ -227,7 +227,7 @@
 "se#algo": {"ask":"You get a problem that you have never seen. Talk me through your first minutes.","also":[]},
 "oa#codesignal": {"ask":"Your CodeSignal test has four tasks and time is running out. What do you do?","also":[]},
 "coding#airound": {"ask":"Fix a bug and add a feature in an unfamiliar repo, with an AI assistant allowed.","also":["Solve this task with an AI assistant. We grade how you prompt and check.","Add a feature with an AI tool, then defend each change.","Find the mistakes in code that an AI tool wrote."]},
-"coding#review": {"ask":"Here is a 40-line function a teammate wrote. Review it.","also":["Review this solution, then refactor it.","Read this codebase and explain how its parts work together."]},
+"coding#review": {"ask":"A teammate asks you to review a function. What do you check first, and how do you say it?","also":["Here is a 40-line function a teammate wrote. Review it.","Review this solution, then refactor it.","Read this codebase and explain how its parts work together."]},
 "aieng#b-embed": {"ask":"What is an embedding, and how would you use embeddings to match receipts to card transactions?","also":["Write a nearest neighbor search with matrix operations."]},
 "coding#service": {"ask":"Build a small service that takes a slow job, returns an id, and reports its status.","also":["Build a service that turns text into video in the background.","Build two endpoints: one creates a workflow, the other runs it.","Tasks keep coming in. Build a service that gives them to workers."]},
 "psk-aicode": {"ask":"How do you use AI coding tools in your work?","also":["Tell me about something you built with an AI tool. How did you check its work?"]},
