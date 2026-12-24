@@ -13,7 +13,7 @@ Draft only. Nothing has been submitted. The owner reviews, edits and submits.
 - **Location:** hybrid, "a minimum of three days per week in the office" at a defined work location set by the manager. Listed sites: Basking Ridge, NJ; Ashburn, VA; Irving, TX; Temple Terrace, FL; Walnut Creek, CA. The posting adds: "This position can be located in other valid Verizon locations."
 - **Commute from Aldie, VA:** Ashburn, VA, roughly 10 to 15 miles by road (estimate; the posting gives no street address). Ashburn is on your OK list. Only an Ashburn seat works: confirm it with the recruiter.
 - **Pay as posted:** "The annual salary range for the location(s) listed on this job requisition based on a full-time schedule is: $78,000.00 - $150,000.00." Also "This is an incentive based position with the potential to earn more."
-- **Other posting facts:** "Four or more years of relevant experience required"; "Willingness to travel on occasion"; 40 scheduled weekly hours. No sponsorship line.
+- **Other posting facts:** "Four or more years of relevant experience required"; "Willingness to travel on occasion"; 40 scheduled weekly hours.
 - **Related postings:** two sibling AI Connect program manager roles (Control Tower R-1104797, report 031; Contract Administration, Quality and Compliance R-1104795, report 033). Decide whether to apply to one, two or all three.
 - **Report:** career-data/reports/032-verizon-budget-reporting-2026-12-18.md (score 3.3/5, Consider)
 - **CV:** career-data/output/032-verizon-budget-reporting-cv-yong-nan-chang-2026-12-18.pdf (HTML beside it)

@@ -322,7 +322,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Data pipelines: load, schedule, repair:** Schedules, Airflow retries, change data capture and repairs",
       "**dbt:** The transforms that run after the load",
       "**Warehouses: speed and cost:** Snowflake load options and cost",
-      "**Architect, partner, account manager, implementation, integration, delivery and enablement interviews:** Integration engineer and Salesforce platform rounds",
+      "**Related jobs: architect, implementation, integration, delivery:** Integration engineer and Salesforce platform rounds",
       "**Tools in the posting that you have not used:** Power Automate, and how to answer for a tool you have not used",
       "**CRM data: duplicates, clean records and safe bulk changes:** Matching and merging duplicates inside a CRM",
       "**Technical basics for TPM interviews:** Master data, golden records and data stewards in general"
@@ -739,7 +739,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**Onboarding and offboarding as one workflow.** Treat each event as one run with one ID. On `candidateHire`, look up the Ashby application ID in BambooHR and create the employee only if it is not there; HR completes the record; Lattice, Pave and Carta pick it up on their next sync. For a leaver, the termination in BambooHR is the one trigger; Carta's pending termination needs an admin, and removing accounts and access follows Sign-in: OAuth, OpenID Connect, SAML and tokens and Windows accounts, PCs and the IT service desk.",
+     "p": "**Onboarding and offboarding as one workflow.** Treat each event as one run with one ID. On `candidateHire`, look up the Ashby application ID in BambooHR and create the employee only if it is not there; HR completes the record; Lattice, Pave and Carta pick it up on their next sync. For a leaver, the termination in BambooHR is the one trigger; Carta's pending termination needs an admin, and removing accounts and access follows \"How sign-in works: Google login, company login and tokens\" and Windows accounts, PCs and the IT service desk.",
      "tier": "less",
      "part": "deep"
     },
@@ -868,7 +868,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Connect two systems:** Field owners, change detection, webhooks and reconciliation",
       "**APIs: pages, limits, retries and webhooks:** Webhook signatures, retries and pagination",
       "**CRM data: duplicates, clean records and safe bulk changes:** Duplicates, matching and merges in Salesforce and HubSpot",
-      "**Sign-in: OAuth, OpenID Connect, SAML and tokens:** Accounts and access when people join and leave",
+      "**How sign-in works: Google login, company login and tokens:** Accounts and access when people join and leave",
       "**Windows accounts, PCs and the IT service desk:** New hire accounts and groups in Microsoft 365",
       "**Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric:** Order to cash in SAP: sold-to, ship-to, pricing and credit blocks",
       "**Onboarding and customer success:** Launching a customer: plans and success measures"
@@ -1502,7 +1502,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Tools in the posting that you have not used:** how to answer about a tool you have not used, and Jira work items, workflows and JQL",
       "**Primavera P6 schedules:** MS Project's critical path view, slack, baselines and status date",
       "**Scope, schedule and critical path:** link types, lags and leads, and finding the critical path by hand",
-      "**Agile, Scrum and requirements:** Jira's levels, epics and Kanban",
+      "**Agile basics and writing a user story:** Jira's levels, epics and Kanban",
       "**Connect two systems:** no-code automation with Zapier, Make and n8n, and what to do when a step fails",
       "**Prioritization and intake: RICE, one front door and a capacity budget:** the intake and scoring process that these tools hold"
      ],
@@ -1860,7 +1860,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent are in Stakeholders and status reports. MoSCoW and Kanban are in Agile, Scrum and requirements, and scoring AI ideas is in AI at work: use cases, value and rules. This subject adds RICE and the mechanics of one front door for a shared team; building that front door in Asana or Jira is in Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project.",
+     "p": "Cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent are in Stakeholders and status reports. MoSCoW and Kanban are in \"Agile basics and writing a user story\", and scoring AI ideas is in AI at work: use cases, value and rules. This subject adds RICE and the mechanics of one front door for a shared team; building that front door in Asana or Jira is in Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project.",
      "tier": "less",
      "part": "deep"
     },
@@ -2103,7 +2103,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other subjects add",
      "ul": [
       "**Stakeholders and status reports:** cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent",
-      "**Agile, Scrum and requirements:** MoSCoW, Kanban and the backlog",
+      "**Agile basics and writing a user story:** MoSCoW, Kanban and the backlog",
       "**AI at work: use cases, value and rules:** an intake form and scoring for AI use cases",
       "**Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project:** building the front door in Asana, Jira or Airtable",
       "**Scope, schedule and critical path:** resource leveling when one specialist is booked twice",
@@ -2270,7 +2270,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "CRM data: duplicates, clean records and safe bulk changes explains the records themselves (leads, accounts, contacts, opportunities and lead conversion) and safe bulk changes. Architect, partner, account manager, implementation, integration, delivery and enablement interviews goes deeper on Apex, governor limits, permission sets and the sharing model for platform engineer rounds. This section is the admin's view: how the pieces fit when you build or fix an org.",
+     "p": "CRM data: duplicates, clean records and safe bulk changes explains the records themselves (leads, accounts, contacts, opportunities and lead conversion) and safe bulk changes. \"Related jobs: architect, implementation, integration, delivery\" goes deeper on Apex, governor limits, permission sets and the sharing model for platform engineer rounds. This section is the admin's view: how the pieces fit when you build or fix an org.",
      "tier": "less",
      "part": "deep"
     },
@@ -2297,7 +2297,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: report formats and dashboards",
-     "p": "Salesforce has three main report formats. **Tabular** is a plain list, good for exports and call lists. **Summary** groups rows, with subtotals and charts. **Matrix** groups by rows and by columns, such as stage down the side and close quarter across the top. Summary and matrix reports can feed report charts and dashboards; a tabular report can feed a dashboard only with a row limit. A dashboard that shows each viewer their own numbers is a dynamic dashboard, which Growth operations at a government contractor covers.",
+     "p": "Salesforce has three main report formats. **Tabular** is a plain list, good for exports and call lists. **Summary** groups rows, with subtotals and charts. **Matrix** groups by rows and by columns, such as stage down the side and close quarter across the top. Summary and matrix reports can feed report charts and dashboards; a tabular report can feed a dashboard only with a row limit. A dashboard that shows each viewer their own numbers is a dynamic dashboard, which \"Pipeline and award numbers at a government contractor\" covers.",
      "tier": "less",
      "part": "deep"
     },
@@ -2425,9 +2425,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other subjects add",
      "ul": [
       "**CRM data: duplicates, clean records and safe bulk changes:** the records, duplicates, clean data and safe bulk changes",
-      "**Architect, partner, account manager, implementation, integration, delivery and enablement interviews:** Apex, governor limits, permission sets and sharing for platform engineer rounds",
+      "**Related jobs: architect, implementation, integration, delivery:** Apex, governor limits, permission sets and sharing for platform engineer rounds",
       "**Connect two systems:** the users that integrations run as, field maps and API limits",
-      "**Growth operations at a government contractor:** dynamic dashboards and the weekly leadership update",
+      "**Pipeline and award numbers at a government contractor:** dynamic dashboards and the weekly leadership update",
       "**Pipeline and forecast numbers:** forecast categories and pipeline numbers"
      ],
      "tier": "less",
@@ -2970,8 +2970,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other subjects add",
      "ul": [
-      "**GTM engineering: enrichment, scoring and outbound:** spam rate, SPF, DKIM and DMARC, and comparison groups for outbound email",
-      "**Statistics and experiments:** holdouts, and whether a difference is real",
+      "**Building lead tools: enrich, score, send:** spam rate, SPF, DKIM and DMARC, and comparison groups for outbound email",
+      "**A/B tests: design, pitfalls and the readout:** holdouts, and whether a difference is real",
       "**Tools in the posting that you have not used:** HubSpot objects, properties and workflows",
       "**Metric definitions and SaaS numbers:** writing a metric definition that people agree on"
      ],
@@ -3190,7 +3190,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**A book of accounts: renewals, contacts and upsell:** the renewal talks, a book of accounts and the retention target",
       "**Pipeline and forecast numbers:** forecast categories and forecast error",
       "**B2B SaaS: seats, usage and outcome prices:** net and gross revenue retention",
-      "**Technical account manager rounds: accounts, reviews and presentations:** account reviews before a renewal"
+      "**Keeping a customer: account interviews:** account reviews before a renewal"
      ],
      "tier": "less",
      "part": "deep"
@@ -3540,7 +3540,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: automate the executive business review",
-     "p": "An executive business review (EBR) is a regular meeting where the vendor and the customer's leaders review results against goals and agree next steps; Technical account manager rounds: accounts, reviews and presentations covers running one. To automate the preparation, pull product usage against the goals set at signing, support tickets and their response times, open opportunities and the renewal date from the CRM, and themes from recent calls. Generate a draft deck with the numbers filled in and a short summary, and leave the story and the requests to the account owner.",
+     "p": "An executive business review (EBR) is a regular meeting where the vendor and the customer's leaders review results against goals and agree next steps; \"Keeping a customer: account interviews\" covers running one. To automate the preparation, pull product usage against the goals set at signing, support tickets and their response times, open opportunities and the renewal date from the CRM, and themes from recent calls. Generate a draft deck with the numbers filled in and a short summary, and leave the story and the requests to the account owner.",
      "tier": "less",
      "part": "deep"
     },
@@ -3596,10 +3596,10 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other subjects add",
      "ul": [
       "**Pipeline and forecast numbers:** forecast categories and forecast error",
-      "**Technical account manager rounds: accounts, reviews and presentations:** running a business review with a customer",
+      "**Keeping a customer: account interviews:** running a business review with a customer",
       "**APIs: pages, limits, retries and webhooks:** rate limits, paging and retries",
       "**Agents that act, and their limits:** where an AI step helps, and where it must not decide",
-      "**GTM engineering: enrichment, scoring and outbound:** GTM engineer rounds and builds"
+      "**Building lead tools: enrich, score, send:** GTM engineer rounds and builds"
      ],
      "tier": "less",
      "part": "deep"
@@ -3722,7 +3722,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Growth operations at a government contractor covers the capture process itself: gates, PWin, win plans and the weekly leadership update.",
+     "p": "\"Pipeline and award numbers at a government contractor\" covers the capture process itself: gates, PWin, win plans and the weekly leadership update.",
      "tier": "less",
      "part": "deep"
     },
@@ -3806,7 +3806,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other subjects add",
      "ul": [
-      "**Growth operations at a government contractor:** capture gates, PWin, win plans and federal award data",
+      "**Pipeline and award numbers at a government contractor:** capture gates, PWin, win plans and federal award data",
       "**Public sector: budgets, contracts and deadlines:** how agencies fund, buy and set deadlines",
       "**Data quality:** measuring data quality",
       "**When two numbers disagree:** when the CRM and finance disagree"
@@ -3938,7 +3938,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Training is the means and **adoption** is the goal: people use the product in their daily work, so the result the customer paid for happens. So you plan from that result, and you measure use afterward, not only how people liked the class. Explain it in plain words covers teaching rounds of 3 to 15 minutes, and Architect, partner, account manager, implementation, integration, delivery and enablement interviews the enablement interview round; this subject covers a full session and a program.",
+     "p": "Training is the means and **adoption** is the goal: people use the product in their daily work, so the result the customer paid for happens. So you plan from that result, and you measure use afterward, not only how people liked the class. Explain it in plain words covers teaching rounds of 3 to 15 minutes, and \"Related jobs: architect, implementation, integration, delivery\" the enablement interview round; this subject covers a full session and a program.",
      "tier": "less",
      "part": "deep"
     },
@@ -4074,7 +4074,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "For a short how-to video, write a script first (the task, each click, what you say), keep it to one task and a few minutes, record with sample data at a readable size, and add captions.",
       "Check the captions before you publish. WCAG 2.2 (the W3C's web accessibility standard) makes captions for recorded video a Level A requirement; captions should show who is speaking and the sounds needed to follow, and captions that leave out dialogue count as a failure.",
       "End with a practical check, doing the task on a fresh case, not only a multiple-choice quiz. That is what OVHcloud's posting means by practical exercises to validate readiness, and what certifications such as Evolv Academy's record.",
-      "Give each module an owner and a review date, and change it when the product changes; Architect, partner, account manager, implementation, integration, delivery and enablement interviews covers keeping training current in its enablement topic."
+      "Give each module an owner and a review date, and change it when the product changes; \"Related jobs: architect, implementation, integration, delivery\" covers keeping training current in its enablement topic."
      ],
      "tier": "less",
      "part": "deep"
@@ -4254,7 +4254,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other subjects add",
      "ul": [
       "**Explain it in plain words:** teaching rounds of 3 to 15 minutes",
-      "**Architect, partner, account manager, implementation, integration, delivery and enablement interviews:** the enablement round: a teaching session, quizzes for sellers, keeping training current",
+      "**Related jobs: architect, implementation, integration, delivery:** the enablement round: a teaching session, quizzes for sellers, keeping training current",
       "**Implementation delivery: test, go live, hand over:** train the trainers and users who resist, inside a rollout plan",
       "**AI at work: use cases, value and rules:** rollout in waves and enabled versus active users for an AI tool",
       "**Objections, competitors and salespeople:** answering a competitor's claim in the call",
@@ -4456,7 +4456,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Net and gross revenue retention (NRR and GRR) measure how the book did; B2B SaaS: seats, usage and outcome prices and Metric definitions and SaaS numbers define them and give benchmarks. Technical account manager rounds: accounts, reviews and presentations covers one account at risk, a lost champion and splitting your week across many accounts, and Onboarding and customer success gives GitLab's renewal timeline. This subject adds the first 90 days with a new book, contact maps, the renewal talks themselves, whitespace, passing a lead to sales, and customers run by boards.",
+     "p": "Net and gross revenue retention (NRR and GRR) measure how the book did; B2B SaaS: seats, usage and outcome prices and Metric definitions and SaaS numbers define them and give benchmarks. \"Keeping a customer: account interviews\" covers one account at risk, a lost champion and splitting your week across many accounts, and Onboarding and customer success gives GitLab's renewal timeline. This subject adds the first 90 days with a new book, contact maps, the renewal talks themselves, whitespace, passing a lead to sales, and customers run by boards.",
      "tier": "less",
      "part": "deep"
     },
@@ -4550,7 +4550,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "When a champion leaves, act that week; Technical account manager rounds: accounts, reviews and presentations gives the steps. UserGems, one of the employers, sells a tool that alerts the account owner when a champion leaves a customer or a new executive arrives, and that finds missing stakeholders to add to the CRM (customer relationship management system, where accounts and contacts live). Two lessons for the interview: build the map before anyone leaves, and follow the former champion to the new company, where they may buy again.",
+     "p": "When a champion leaves, act that week; \"Keeping a customer: account interviews\" gives the steps. UserGems, one of the employers, sells a tool that alerts the account owner when a champion leaves a customer or a new executive arrives, and that finds missing stakeholders to add to the CRM (customer relationship management system, where accounts and contacts live). Two lessons for the interview: build the map before anyone leaves, and follow the former champion to the new company, where they may buy again.",
      "tier": "less",
      "part": "deep"
     },
@@ -4749,7 +4749,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other subjects add",
      "ul": [
-      "**Technical account manager rounds: accounts, reviews and presentations:** one account at risk, a lost champion, many accounts at once, business reviews",
+      "**Keeping a customer: account interviews:** one account at risk, a lost champion, many accounts at once, business reviews",
       "**Onboarding and customer success:** GitLab's renewal timeline and its expansion signals",
       "**B2B SaaS: seats, usage and outcome prices:** NRR and GRR definitions, medians and seat compression",
       "**Metric definitions and SaaS numbers:** retention formulas and the kinds of churn",
@@ -5852,7 +5852,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Data quality:** volume, freshness and validity checks with alert thresholds, and data contracts",
       "**Attribution: who gets credit for pipeline and revenue:** how tracked touches become credit for pipeline",
       "**The browser: cookies, CORS and developer tools:** the Network tab and cookies, where you watch web events",
-      "**Mobile apps:** app releases that stay in use for months",
+      "**When a mobile app fails:** app releases that stay in use for months",
       "**TLS and certificates:** certificates, which a proxy needs to read app traffic",
       "**Ad tech: fees, privacy signals and the Google case:** consent strings and browser privacy signals"
      ],
@@ -6294,7 +6294,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "An **incrementality test** (lift test) measures what a channel adds: hold the ads back from a random part of the audience and compare. Google Ads offers Conversion Lift based on users (a holdback of 1% to 50% of users) and based on geography (areas that do and do not see the ads). Both report incremental conversions and **iROAS**, the incremental conversion value divided by the cost. The geography report gives a confidence interval with it. Designing and sizing the holdout is in Statistics and experiments.",
+     "p": "An **incrementality test** (lift test) measures what a channel adds: hold the ads back from a random part of the audience and compare. Google Ads offers Conversion Lift based on users (a holdback of 1% to 50% of users) and based on geography (areas that do and do not see the ads). Both report incremental conversions and **iROAS**, the incremental conversion value divided by the cost. The geography report gives a confidence interval with it. Designing and sizing the holdout is in \"A/B tests: design, pitfalls and the readout\".",
      "tier": "less",
      "part": "deep"
     },
@@ -6476,10 +6476,10 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "**Analytics event tracking: the tracking plan and proving each event fires:** the tracking that records each touch",
       "**Ad tech: fees, privacy signals and the Google case:** ad platforms that each claim the same sale, cookies and consent",
-      "**Statistics and experiments:** designing and sizing the holdout",
-      "**GTM engineering: enrichment, scoring and outbound:** proving your own GTM project moved pipeline",
+      "**A/B tests: design, pitfalls and the readout:** designing and sizing the holdout",
+      "**Building lead tools: enrich, score, send:** proving your own GTM project moved pipeline",
       "**Pipeline and forecast numbers:** the pipeline and stage numbers that attribution splits",
-      "**Technical account manager rounds: accounts, reviews and presentations:** the account review where you show a customer its pipeline"
+      "**Keeping a customer: account interviews:** the account review where you show a customer its pipeline"
      ],
      "tier": "less",
      "part": "deep"
@@ -7636,8 +7636,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Discovery: what does the customer need?:** the roles in a buying group",
       "**A book of accounts: renewals, contacts and upsell:** what to do when a champion leaves a customer",
       "**Territories, lead routing and sales capacity:** sending each signal to the right owner",
-      "**Statistics and experiments:** comparison groups, and differences that come from the mix",
-      "**Technical account manager rounds: accounts, reviews and presentations:** account reviews that show a customer what the product produced"
+      "**A/B tests: design, pitfalls and the readout:** comparison groups, and differences that come from the mix",
+      "**Keeping a customer: account interviews:** account reviews that show a customer what the product produced"
      ],
      "tier": "less",
      "part": "deep"
@@ -7867,7 +7867,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other subjects add",
      "ul": [
       "**Territories, lead routing and sales capacity:** who gets each lead, and how fast",
-      "**Statistics and experiments:** holdouts, and whether a difference is real",
+      "**A/B tests: design, pitfalls and the readout:** holdouts, and whether a difference is real",
       "**Agents that act, and their limits:** agents that act, with a person approving",
       "**APIs: pages, limits, retries and webhooks:** reading usage data through APIs with limits and retries",
       "**A book of accounts: renewals, contacts and upsell:** a drop in use as a churn risk"
@@ -8601,7 +8601,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Hiding one cell is not enough when totals are shown, because a reader can subtract the visible cells from the total. Hide one more cell or merge groups; Public sector data explains this, complementary suppression, for public data, and it works the same way for HR.",
+     "p": "Hiding one cell is not enough when totals are shown, because a reader can subtract the visible cells from the total. Hide one more cell or merge groups; \"Public sector data: rates, privacy and small counts\" explains this, complementary suppression, for public data, and it works the same way for HR.",
      "tier": "less",
      "part": "deep"
     },
@@ -8740,7 +8740,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Metric definitions and SaaS numbers:** turnover with a named denominator, and how to define any metric",
       "**Excel:** pivot tables and exact-match lookups for a timed HR case",
       "**Power BI:** an HR model with employee and event tables, and DAX measures",
-      "**Public sector data:** small cell and complementary suppression in public data",
+      "**Public sector data: rates, privacy and small counts:** small cell and complementary suppression in public data",
       "**Time to event: return within a window, and cohorts still in progress:** why an average over finished cases looks too fast",
       "**Integration platforms: iPaaS, managed ELT and system flows:** how a hire moves from the recruiting system to the HR system"
      ],
@@ -9263,7 +9263,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: staggered rollouts, compared at the same time since launch",
-     "p": "A staggered rollout reaches different places at different times, such as a tool going live in one state in 2023, a second in 2024 and a third in 2025. The plain 2-group difference in differences in Statistics and experiments assumes one launch date for everyone treated.",
+     "p": "A staggered rollout reaches different places at different times, such as a tool going live in one state in 2023, a second in 2024 and a third in 2025. The plain 2-group difference in differences in \"A/B tests: design, pitfalls and the readout\" assumes one launch date for everyone treated.",
      "tier": "less",
      "part": "deep"
     },
@@ -9402,7 +9402,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other subjects add",
      "ul": [
       "**Metric definitions and SaaS numbers:** cohorts compared at the same age, and how to define a metric",
-      "**Statistics and experiments:** difference in differences, parallel trends and staged rollouts",
+      "**A/B tests: design, pitfalls and the readout:** difference in differences, parallel trends and staged rollouts",
       "**Pipeline and forecast numbers:** win rate with open deals left out, and pipeline stages",
       "**SQL:** date math and window functions for these queries",
       "**Practical code on messy data:** the same steps in pandas, with row counts checked after each merge",
@@ -9550,7 +9550,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "The model families table in the Data science platform (Dataiku) section of Machine learning basics gives one line each on a single tree and on gradient boosting in scikit-learn, plus the feature steps. This section adds what an interviewer asks next: why forests and boosting work, XGBoost's settings and missing values, importance, and rare classes.",
+     "p": "The model families table in the Data science platform (Dataiku) section of \"Machine learning basics: trees, metrics and an ML system\" gives one line each on a single tree and on gradient boosting in scikit-learn, plus the feature steps. This section adds what an interviewer asks next: why forests and boosting work, XGBoost's settings and missing values, importance, and rare classes.",
      "tier": "less",
      "part": "deep"
     },
@@ -9713,7 +9713,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "With logistic regression or a score sheet that is direct, because each input adds a fixed amount (Statistics and experiments reads a coefficient as odds). A boosted model needs a method such as SHAP values to split a score among inputs. The CFPB's 2022 circular on complex algorithms said such after-the-fact explanations approximate the model and must be checked for accuracy. The CFPB withdrew that circular on 2025-05-12, with 66 other guidance documents, but the duty to give specific reasons is in Regulation B itself.",
+     "p": "With logistic regression or a score sheet that is direct, because each input adds a fixed amount (\"Statistics questions: p-values, spread and regression\" reads a coefficient as odds). A boosted model needs a method such as SHAP values to split a score among inputs. The CFPB's 2022 circular on complex algorithms said such after-the-fact explanations approximate the model and must be checked for accuracy. The CFPB withdrew that circular on 2025-05-12, with 66 other guidance documents, but the duty to give specific reasons is in Regulation B itself.",
      "tier": "less",
      "part": "deep"
     },
@@ -9735,11 +9735,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: how it works: rare fraud or default: weights, scale_pos_weight and the threshold",
      "ol": [
-      "Judge the model on the rare class: precision, recall and PR AUC, not accuracy. Machine learning basics explains the measures, and Practical code on messy data has the code, with class_weight='balanced' for logistic regression and a tuned threshold.",
+      "Judge the model on the rare class: precision, recall and PR AUC, not accuracy. \"Machine learning basics: trees, metrics and an ML system\" explains the measures, and Practical code on messy data has the code, with class_weight='balanced' for logistic regression and a tuned threshold.",
       "Weights: scikit-learn's forests take class_weight='balanced', or 'balanced_subsample', which computes the weights again in each tree's bootstrap sample. XGBoost takes scale_pos_weight, and its docs suggest negatives divided by positives: 990,000 good payments and 10,000 fraud give 99.",
       "The catch: weights help the ranking (AUC) but distort the probabilities. XGBoost's tuning notes say that if you need the right probability, do not rebalance, and set max_delta_step (to 1, say) instead. Elkan's paper on cost-sensitive learning gives the same advice for decision trees: train on the data as it is, then decide from the probabilities.",
       "The threshold: scikit-learn says the default of 0.5 is most likely not optimal. With calibrated probabilities, flag a row when p x (cost of a miss) is more than (1 - p) x (cost of a false alarm). Without them, choose the threshold on validation rows by total cost. scikit-learn's TunedThresholdClassifierCV does this with a cost scorer. In its German credit example, approving a bad loan costs 5 times as much as refusing a good one.",
-      "**Fit against transform, in 2 lines.** fit learns numbers from the training rows (an imputer's median, an encoder's categories, each tree's splits), and transform or predict applies them to new rows. Fit every step on the training rows only, inside a pipeline: the feature steps table in the Data science platform (Dataiku) section of Machine learning basics has the details, and trees can skip the scaling step."
+      "**Fit against transform, in 2 lines.** fit learns numbers from the training rows (an imputer's median, an encoder's categories, each tree's splits), and transform or predict applies them to new rows. Fit every step on the training rows only, inside a pipeline: the feature steps table in the Data science platform (Dataiku) section of \"Machine learning basics: trees, metrics and an ML system\" has the details, and trees can skip the scaling step."
      ],
      "tier": "less",
      "part": "deep"
@@ -9888,8 +9888,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other subjects add",
      "ul": [
-      "**Machine learning basics:** data splits, leakage, and the table of feature steps in its Data science platform (Dataiku) section",
-      "**Statistics and experiments:** logistic regression, odds and multicollinearity",
+      "**Machine learning basics: trees, metrics and an ML system:** data splits, leakage, and the table of feature steps in its Data science platform (Dataiku) section",
+      "**Statistics questions: p-values, spread and regression:** logistic regression, odds and multicollinearity",
       "**Credit and fraud risk:** score cutoffs, and the profit at each cutoff",
       "**Fintech: payments, lending, identity and insurance:** Regulation B decline reasons and the SR 26-2 model risk guidance",
       "**Practical code on messy data:** the code for a model with a split, a baseline, class weights and a tuned threshold",

@@ -605,7 +605,10 @@
       basis: "frame" },
 
     { id: "a-plan", group: "account", imp: "less", title: "A joint account plan with sales, and saying no", terms: ["account-executive", "success-plan", "executive-sponsor", "nrr"],
+      why: "Less important: it's the sales side of an account job. A MongoDB candidate was asked about a joint account plan, and a prep vendor's list for Google adds objections, upsells and growing revenue. Read it if a sales partner is in your loop. [[r_qtam]]",
       what: "A TAM plans each large account with the account executive (AE), who owns the deal. Interviews ask how you'd build that plan, how you'd find growth, and how you'd say no to a customer. In the bank this came from MongoDB and Google in 2024 to 2026: a joint account plan, objections, an upsell, and growing revenue over years. [[r_qtam]] At GitLab, the success plan is the roadmap to the customer's business goals, and the CSM is measured on both keeping and growing the account. [[e_glsp e_glcsm]]",
+      short: "I'd start with what we each know: the account executive knows the contract, the budget and who signs, and I know how they use the product and what's still open. Together we'd write one plan with the customer's goals, the people, the risks and where it could grow, each with an owner and a date. Then we'd check it with the customer, update it every two weeks, and speak with one voice.",
+      points: ["The account executive brings the contract, the budget and the people who sign.", "I bring how they use the product, the open problems and what their teams say.", "One plan holds their goals, who decides, health, risks and growth, each with an owner and a date.", "We check it with the customer, because a plan they haven't agreed to is only a guess.", "We update it every two weeks, speak with one voice, and put a risk before any talk of growth."],
       breaks: [
         "You treat growth as selling more licenses, not as solving another team's problem.",
         "You and the account executive tell the customer different things.",

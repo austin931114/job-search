@@ -667,44 +667,6 @@ max_posting_age_days: 45
 #   min_match: 2
 #   rescue_title_misses: true
 
-# -- Visa / work-authorization filter (optional) --
-# Surfaces roles that sponsor a work visa — US (H-1B / H-1B1 / O-1), Singapore
-# (Employment Pass / S Pass / ONE Pass / Work Pass), EU (Blue Card), UK (Skilled
-# Worker), plus the generic "visa sponsorship" wording — and drops roles that
-# explicitly refuse it. Like content_filter it reads the job DESCRIPTION text, so
-# it only has signal for providers that populate job.description (see the
-# content_filter provider-support note above).
-# Semantics (case-insensitive substring):
-#   - Any `negative` keyword present → reject (an explicit "no sponsorship")
-#   - require_mention: false (default) → after clearing negatives, pass — jobs
-#     with no description included. Use this to only weed out explicit rejections.
-#   - require_mention: true → keep only jobs whose description advertises
-#     sponsorship (contains a `positive` keyword); missing description → reject.
-#   - `positive`/`negative` default to a curated sponsorship vocabulary (US,
-#     Singapore, EU, UK work-visa wording) when
-#     omitted, so `visa_filter: { enabled: true }` works out of the box.
-#   - If this entire block is absent, jobs are not filtered on sponsorship.
-#
-# Minimal: drop only the postings that say they won't sponsor
-# visa_filter:
-#   enabled: true
-#
-# Strict: only surface postings that explicitly advertise sponsorship
-# visa_filter:
-#   enabled: true
-#   require_mention: true
-#   positive:
-#     - "visa sponsorship"
-#     - "h-1b"
-#     - "h1b1"
-#     - "employment pass"
-#     - "eu blue card"
-#     - "skilled worker visa"
-#     - "will sponsor"
-#   negative:
-#     - "no sponsorship"
-#     - "unable to sponsor"
-
 # -- Experience filter (optional, off unless set) --
 # Reads the years of experience each NEW posting's JD asks for, after every
 # other cut, and marks a posting `above band` when the JD clearly states an
@@ -1326,23 +1288,6 @@ search_queries:
 
   - name: Project & Program Management
     query: 'site:boards.greenhouse.io OR site:jobs.lever.co "Project Manager" OR "Program Manager" OR "PMO" remote'
-    enabled: false
-
-  # -- Visa sponsorship (US) --
-  # Explicitly hunt for roles that sponsor a US work visa. Pair these with the
-  # `visa_filter` block above (require_mention: true) so the scan-side filter
-  # double-checks the description for sponsorship wording. Disabled by default —
-  # flip enabled: true if you need sponsorship.
-  - name: Greenhouse — AI + visa sponsorship
-    query: 'site:boards.greenhouse.io ("AI Engineer" OR "ML Engineer") ("visa sponsorship" OR "H-1B" OR "H1B1")'
-    enabled: false
-
-  - name: Ashby — AI + visa sponsorship
-    query: 'site:jobs.ashbyhq.com ("AI Engineer" OR "LLM Engineer") ("visa sponsorship" OR "will sponsor")'
-    enabled: false
-
-  - name: Lever — AI + visa sponsorship
-    query: 'site:jobs.lever.co ("AI Engineer" OR "Machine Learning") ("visa sponsorship" OR "H-1B")'
     enabled: false
 
   # --- Healthcare example (uncomment your profession, remove the rest) ---

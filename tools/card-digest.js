@@ -18,8 +18,8 @@
 // as [candidate reports only] and [inferred from JD] stay: they say how far to trust a line.
 //
 // The repository is public, and so is every card, but the site must not show some things even so: recruiter names,
-// staff below the founders, the owner's citizenship, residency or clearance. The cards' own rules keep these out. This
-// script also prints every line that names citizenship, clearance, visas or sponsorship, so that a person can check it.
+// staff below the founders, the owner's form answers. The cards' own rules keep these out. This script also prints
+// every line that names citizenship, clearance, visas or sponsorship, so that a person can check it.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
