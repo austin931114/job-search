@@ -218,9 +218,9 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     const missing = said.filter((h) => !/Answer out loud first, then open|^<p\b[^>]*>\s*<b>[^<]*<\/b>\s*<\/p>$/.test(h) && !twice(h)).map((h) => h.replace(/ Tags weigh how many [^.]*\./, '').replace(/>(<b>)?Evidence:/, '>').replace(/\s*\(less important\)/g, '')).map((h) => plain(h).replace(/\W+/g, ' ').toLowerCase().trim().split(' ').slice(-8).join(' ')).filter((s) => s.split(' ').length > 5 && there.indexOf(s) < 0);
     // Each question once, with its answer: those they may ask next, those to check yourself, and the parts.
     const asked = [].concat(d.next.map((y) => y.q), flat(d.parts.map((p) => [p.name].concat(p.name === 'Check yourself' ? parse(p.html).querySelectorAll('summary').map(text) : [])))).map((x) => plain(x).toLowerCase()).filter((x) => /\?/.test(x)), again2 = asked.filter((x, i) => asked.indexOf(x) !== i);
-    const same2 = d.parts.filter((p) => plain(p.html).indexOf(plain(q.short)) === 0);
-    if (again2.length || same2.length) bad.twice.push(ref + ': ' + (again2[0] || same2[0].name + ' begins like the answer'));
-    const tag = /\((more|less) important\)|(<p\b[^>]*>|<summary>)\s*(<b>)?(Matters (more|less|most)\.|Evidence:|Why this is here:|Level \d+: )|Tags weigh|has three levels|Everything on this topic:/.exec(d.parts.map((p) => p.name + p.html).join('<hr>'));
+    const same2 = d.parts.filter((p) => plain(p.html).indexOf(plain(q.short)) === 0 || (p.html.match(/<div class="callout[^"]*">\s*<span class="label">Say it in[\s\S]*?<\/b>/g) || []).some((b) => plain(b).replace(/^Say it in[^A-Z"]*/, '') === q.ask));
+    if (again2.length || same2.length) bad.twice.push(ref + ': ' + (again2[0] || same2[0].name + ' has the question and its answer again'));
+    const tag = /\((more|less) important\)|(<p\b[^>]*>|<summary>)\s*(<b>)?(Matters (more|less|most)\.|Evidence:|Why this is here:|Level \d+: )|<span class="label">(In one minute|(Common )?Trap)<|Tags weigh|has three levels|Everything on this topic:/.exec(d.parts.map((p) => p.name + p.html).join('<hr>'));
     if (tag) bad.tags.push(ref + ': ' + tag[0]);
     if (missing.length) bad.lost.push(ref + ': ' + missing.length + ' of ' + said.length + ', such as "' + missing[0] + '"');
   });
@@ -239,7 +239,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   none('the parts of a deep text are all there', bad.cut);
   none('nothing of a deep text gets lost', bad.lost);
   none('but no question stands there twice, and no text begins with the answer above it', bad.twice);
-  none('and none has a tag or a level of the old pages', bad.tags);
+  none('and none has a tag, a level or a box name of the old pages', bad.tags);
   none('a deep dive opens only about 60 lines of it', bad.deep);
 }
 

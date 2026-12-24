@@ -43,6 +43,7 @@ header.top { position: sticky; }
 .answer .deep { margin: 0 0 1.5rem; }
 .answer .deep > h2 { font-size: 1.12rem; margin: 1.5rem 0 0.4rem; }
 .answer .deep > h2:first-child { margin-top: 0; }
+.answer .callout > .label { font-size: 0.94rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .answer li, .answer p { max-width: none; }
 .answer pre, .answer .tw { overflow-x: auto; }
 .answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -300,7 +301,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function plainWords(html) { return bare(html).toLowerCase().replace(/&#?\w+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
   // Without the tags and the levels of the old pages, and with a new name for each link that has the name of an old page.
   function calm(html) {
-    return named(html.replace(/\s*\((?:more|less) important\)/gi, '').replace(/(<summary\b[^>]*>\s*)Level \d+: (\w)/g, function (all, open, c) { return open + c.toUpperCase(); }));
+    return named(html.replace(/\s*\((?:more|less) important\)/gi, '').replace(/(<span class="label">)(?:Common )?trap(?=<)/gi, '$1Common mistake').replace(/(<summary\b[^>]*>\s*)Level \d+: (\w)/g, function (all, open, c) { return open + c.toUpperCase(); }));
   }
   // The small lines that say why a text is here: they stand under "Who asks this", with the name of their part.
   var WHY = /^(Matters (more|less|most)|Evidence|Why this is here|Who needs this|Each topic has three levels)\b/;
@@ -356,7 +357,30 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // answer, and a question that is there already. next: the questions they may ask next, with the whole answer if the text has it.
   // points: more key points.
   function deepParts(q) {
-    var out = [], cur = { name: '', html: '' }, traps = [], check = [], also = '', who = '', stories = false, points = [], brief = '', tail = null, x;
+    var out = [], cur = { name: '', html: '' }, traps = [], check = [], also = '', who = '', stories = false, points = [], brief = '', tail, x;
+    var next = q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }), own = plainWords(q.ask);
+    // A question to check yourself. When it is there already, its first answer gets only what this one adds.
+    function ask(d) {
+      var m = /<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*)<\/details>/.exec(d.html), t = plainWords(m[1]), said = t === own ? { a: [q.short].concat(q.points).join(' ') } : next.concat(check).filter(function (x) { return plainWords(x.q) === t; })[0];
+      var more = said && nodes(m[2]).filter(function (n) { return !repeats(n.html, [said.a], 0.8); }).map(function (n) { return n.html; }).join('');
+      if (!said || (t === own && more)) check.push({ q: m[1], a: calm(m[2]) }); else if (more) said.a += calm(more);
+    }
+    function part(name) { if (cur.html.trim()) out.push(cur); cur = { name: name, html: '' }; }
+    // A summary of the text: without the lines that the key points say already. One or two that are left become key points. More
+    // of them wait in a closed part, because nobody needs two lists of key points.
+    function summary(n) {
+      var above = [q.short].concat(q.points), l = (n.html.match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []), left = l.filter(function (x) { return !repeats(x, above, 0.8); }).map(function (x) { return inside(x).trim(); });
+      if (left.length < 3 && left.length < l.length) points = points.concat(left);
+      else brief += '<ul>' + left.map(function (x) { return '<li>' + calm(x) + '</li>'; }).join('') + '</ul>';
+    }
+    // The spoken answer to this question inside the older texts. The page shows its beginning, or a short one of its own.
+    function spoken(n) {
+      var html = inside(n.html), m = /<b>([\s\S]*?)<\/b>/.exec(html), l = nodes(html.replace(/<p\b[^>]*>\s*<b>[\s\S]*?<\/b>\s*/, '<p>').replace('<p></p>', '')).filter(function (x) { return x.tag === 'p'; }).map(function (x) { return tight(inside(x.html)); });
+      if (l.length && /^"[^"]*"$/.test(bare(l.join(' ')))) { l[0] = l[0].slice(1); l.push(l.pop().replace(/"$/, '')); }
+      html = l.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+      var more = beyond(html, q.short);
+      return more !== null ? { name: 'The rest of the answer', html: more } : m && plainWords(m[1]) === own ? { name: 'The full answer', html: html } : null;
+    }
     var next = q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }), own = plainWords(q.ask);
     // A question to check yourself. When it is there already, its first answer gets only what this one adds.
     function ask(d) {
@@ -389,7 +413,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
         else if (has(n, 'row') && /class="btn/.test(n.html)) { stories = stories || /href="behavioral\.html/.test(n.html); }
         else if (has(n, 'callout') && /The full version of this/.test(n.html)) { /* only a link to an old page */ }
         else if (has(n, 'callout') && /<span class="label">In one minute<\/span>/i.test(n.html)) summary(n);
-        else if (has(n, 'callout') && tail === null && /<span class="label">Say it in/.test(n.html) && (x = goesOn(n)) !== null) tail = calm(x);
+        else if (has(n, 'callout') && !tail && /<span class="label">Say it in/.test(n.html) && (x = spoken(n))) tail = { name: x.name, html: calm(x.html) };
         else if (has(n, 'callout') && has(n, 'trap') && repeats(n.html.replace(/<span class="label">[^<]*<\/span>/, ''), q.trap, 0.7)) { /* the mistake shown above */ }
         else if (has(n, 'callout') && has(n, 'trap') && !cur.name && !cur.html.trim()) traps.push(inside(n.html).replace(/<span class="label">[^<]*<\/span>/, '').replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1').trim());
         else if (n.tag === 'p' && (has(n, 'small') && has(n, 'muted') ? WHY : /^Evidence:/).test(bare(n.html))) who += why(cur.name, n.html);
@@ -406,11 +430,11 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       var name = plainWords(p.name), at = name ? next.map(function (x) { return plainWords(x.q); }).indexOf(name) : -1, more;
       if (at >= 0) { next[at].a = p.html; return false; }
       more = beyond(p.html, q.short);
-      if (more !== null && tail === null) { tail = more; return false; }
+      if (more !== null && !tail) { tail = { name: 'The rest of the answer', html: more }; return false; }
       if (name && name === own) p.name = 'The full answer';
       return !!p.html.trim();
     });
-    if (tail) out.unshift({ name: 'The rest of the answer', html: tail });
+    if (tail && tail.html.trim()) out.unshift(tail);
     // Small texts without a name belong to the part before them.
     out = out.reduce(function (a, p) { if (!p.name && a.length && lines(p.html) < 12) a[a.length - 1].html += p.html; else a.push(p); return a; }, []);
     if (brief) out.push({ name: 'In one minute', html: brief, shut: true });
