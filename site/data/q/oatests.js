@@ -489,11 +489,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Wonderlic advises a best guess and moving on, not skipping an item to come back to it. Its scoring weighs each item's difficulty and the effect of guessing, but it publishes no rule on random guessing. Difficulty rises as the test goes on, so bank the early items fast: at about 14 seconds an item, rule out what you can, pick the likeliest answer, and go.",
+  "e": "Wonderlic advises a best guess and moving on, not skipping an item to come back to it. Its official sample says that guessing isn't likely to improve your score, but to mark your best choice when you think you know the answer. Difficulty rises as the test goes on, so bank the early items fast: at about 14 seconds an item, rule out what you can, pick the likeliest answer, and go.",
   "w": [
    "Wonderlic advises against skipping an item to come back to it.",
    "Two minutes is a sixth of the test. Early items are the easiest, so bank them fast.",
-   "Wonderlic advises a best guess on each item as you go. Avoiding blind clicks at the end is this guide's inference from its scoring, which weighs guessing.",
+   "Wonderlic advises a best guess on each item as you go. Its official sample says that guessing isn't likely to improve your score, so blind clicks at the end won't help.",
    ""
   ],
   "s": "https://wonderlic.com/?p=37164",
