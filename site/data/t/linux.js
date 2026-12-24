@@ -40,6 +40,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "ssh-key",
     "term": "SSH key pair",
     "topic": "linux",
+    "local": true,
     "match": [
       "private key",
       "key pair"
@@ -55,7 +56,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "rescue-instance"
     ],
     "topics": [
-      "linux"
+      "linux",
+      "networking",
+      "aws-core",
+      "deployops",
+      "deploytrouble",
+      "itsupport"
     ],
     "roles": [
       "support",
@@ -1142,6 +1148,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "du",
     "full": "Disk usage, Linux command",
     "topic": "linux",
+    "local": true,
     "match": [
       "du"
     ],
@@ -1157,7 +1164,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "file-system"
     ],
     "topics": [
-      "linux"
+      "linux",
+      "osbasics",
+      "scripts",
+      "customers",
+      "deploytrouble",
+      "databases"
     ],
     "roles": [
       "support",
@@ -3786,6 +3798,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "interrupt",
     "term": "Interrupt",
     "topic": "linux",
+    "local": true,
     "match": ["interrupt", "interrupts", "hardware interrupt", "IRQ"],
     "short": "A signal from hardware, such as a network card, a disk or the timer, that makes the CPU stop and run kernel code for that device.",
     "more": "`/proc/interrupts` counts them per CPU and per device. The `in` column of `vmstat` is the number per second, the clock included.",
@@ -3793,7 +3806,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "vs": "A Linux signal, such as SIGTERM, goes from the kernel to a process. An interrupt goes from hardware to the kernel.",
     "test": "One CPU is busy in the kernel and the others are idle: compare the rows of `/proc/interrupts` across the CPUs. `mpstat -P ALL 1` shows `%irq` and `%soft` for each CPU.",
     "see": ["signal", "vmstat", "kernel"],
-    "topics": ["linux"],
+    "topics": ["linux", "osbasics", "netdeep"],
     "roles": ["support", "devops"],
     "imp": { "support": "less", "devops": "less" },
     "from": ["linux-bank-2026-12-23:interrupt"]

@@ -661,8 +661,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "capacity",
       "datacenter",
-      "planning",
-      "industry"
+      "planning"
     ],
     "roles": [
       "dc-capacity"

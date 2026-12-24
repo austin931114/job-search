@@ -300,6 +300,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "lead-time",
     "term": "Lead time",
     "topic": "delivery",
+    "local": true,
     "match": [
       "lead time",
       "lead times"

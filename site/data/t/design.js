@@ -132,8 +132,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "match": [
-      "at least once",
-      "at-least-once"
+      "at-least-once",
+      "at least once delivery"
     ],
     "short": "A promise that a message arrives, but maybe more than once.",
     "more": "Many queues work this way. Most webhook senders also repeat, but they give up after some tries, so a message can still get lost. A lost confirmation makes them send again. So the receiver has to handle a repeat without harm.",
@@ -301,8 +301,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "tenant",
     "term": "Tenant",
     "topic": "design",
+    "local": true,
     "topics": [
-      "design"
+      "design",
+      "llm",
+      "devsecops",
+      "k8s"
     ],
     "roles": [
       "solutions"

@@ -1227,6 +1227,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Checkpoint restart",
     "full": "",
     "topic": "products",
+    "local": true,
     "match": [
       "checkpoints",
       "checkpointing"

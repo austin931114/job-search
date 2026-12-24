@@ -13,7 +13,7 @@
       why: "Almost every recruiter screen asks it, often in the first ten minutes. A number far above the budget can end the process: in Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above it. [[rgtrends]]",
       terms: ["pay-transparency"],
       see: "se#t-pay",
-      what: "Almost every recruiter screen asks it, often in the first ten minutes. In Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above the budget. [[rgtrends]] Indeed's 2026 guide gives the usual advice: research the market first, ask for the employer's range, and if you must give a number, give a narrow range whose bottom is a number you would accept. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
+      what: "The recruiter is asking what pay you want. Indeed's 2026 guide gives the usual advice: research the market first, ask for the employer's range, and if you must give a number, give a narrow range whose bottom is a number you would accept. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
       table: {
         head: ["Situation", "What to say"],
         rows: [
@@ -50,7 +50,7 @@
       q: "\"Before we go further, what are your salary expectations?\"",
       a: "Thanks for asking early, it saves us both time. I saw the posted range of [the posted range], and from what I know about the role so far, I'd expect to land in the [middle or upper part] of it, given my experience with [the skill the posting names first]. Could you tell me how the level is set for this role, and where people at that level usually start? Base pay matters most to me, but I'm also interested in the bonus, the 401(k) match and the benefits, so I'm open to talking about the full package once we both know the fit is right. Is that range still current for this opening?",
       short: "Thanks for asking early: it saves us both time. I saw the posted range of [the posted range], and given my experience with [the skill the posting names first], I'd expect to land in the [middle or upper part] of it. How is the level set for this role, and where do people at that level usually start? I'm also interested in the bonus, the 401(k) match and the benefits.",
-      points: ["**Anchor on their range.** The posted range, and where in it you expect to land.", "**A reason.** Tie your place in the range to a skill the posting names.", "**Pin down the level.** How the level is set, and where people at that level start.", "**The whole package.** Base first, then the bonus, the 401(k) match and the benefits.", "**No range posted?** Ask for the budgeted range before you give a number."],
+      points: ["**Anchor on their range.** The posted range, and where in it you expect to land.", "**A reason.** Tie your place in the range to a skill the posting names.", "**Pin down the level.** How the level is set, and where people at that level start.", "**The whole package.** Base first, then the bonus, the 401(k) match and the benefits.", "**Still current?** Ask whether the posted range still holds for this opening."],
       basis: "frame",
       own: "If no range is posted, ask for it first. Your own numbers are kept outside this public site.",
       s: "rgtrends indeed_salary va_payrange kalzumeus agan fairfax_faq"
@@ -60,7 +60,7 @@
       group: "pay",
       imp: "more",
       title: "Virginia's pay rules: posted ranges and no salary history",
-      why: "Since July 1, 2026, Virginia Code section 40.1-28.7:12 requires employers to put the pay, or a good-faith pay range, in every public and internal posting, and bars them from asking about or relying on your pay history. [[va_payrange]] So the pay talk for a Virginia job can start from the posted range, and asking for it is protected.",
+      why: "The pay talk for a Virginia job can now start from the posted range, not from your old salary. If a posting shows no range, you may ask for it, and asking is protected.",
       terms: ["pay-transparency", "salary-history-ban"],
       what: "Since July 1, 2026, Virginia Code section 40.1-28.7:12 requires employers to put the pay, or a good-faith pay range, in every public and internal posting, including promotions and transfers. It bars them from asking about or relying on your pay history, and from retaliating if you decline to share it or ask for the range. [[va_payrange]] The law came from SB 215 and HB 636, signed by Governor Spanberger on April 22, 2026. [[va_law ebg]]",
       table: {
@@ -104,7 +104,7 @@
       group: "pay",
       imp: "less",
       title: "Market pay for your job families",
-      why: "It matters mainly when no range is posted, or when a recruiter asks how you got your number. In the Washington metro area, median pay for these jobs runs about 10% to 43% above the US median [[bls_oews]], so a national figure undersells a Northern Virginia job.",
+      why: "It matters mainly when no range is posted, or when a recruiter asks how you got your number. A national figure undersells a Northern Virginia job.",
       what: "The newest federal pay data are BLS figures for May 2025, released May 15, 2026. In the Washington metro area, median pay for these computer and business jobs runs about 10% to 43% above the US median. [[bls_oews]] For a mid-level candidate the realistic zone is the metro 25th percentile to the median; the 75th percentile is a stretch. The data count base pay and commissions, but not stock or most bonuses, so total pay at big tech firms runs higher. [[bls_oews]] Many newer titles have no BLS code, so use the closest code as the floor and a printed range from a similar posting as the ceiling.",
       table: {
         head: ["Job family", "Closest BLS occupation", "DC metro, 25th percentile to median", "A printed range, December 2026"],
@@ -150,7 +150,7 @@
       group: "mandarin",
       imp: "less",
       title: "Interviews at Taiwanese and Chinese firms in the US",
-      why: "It matters only for Taiwanese and Chinese employers, where an interviewer may switch to Mandarin without warning and the job may bring late-evening calls with headquarters. No company publishes its full US process, so your own questions fill the gaps.",
+      why: "It matters only for Taiwanese and Chinese employers, where an interviewer may switch to Mandarin without warning and the job may bring late-evening calls with headquarters. Your own questions have to fill the gaps in what they publish.",
       what: "In the postings checked, large Taiwanese tech employers list Mandarin as \"a plus\" or \"preferred\", not as a requirement. [[tsmc_post foxconn_post]] Near Northern Virginia, the clearest \"Mandarin required\" listings seen were technician and project roles at small data center service firms in Ashburn that serve Chinese clients. Taiwanese server makers (Foxconn, Quanta, Wistron, Wiwynn) recruited at a fair in Los Angeles in October 2025, and the organizers planned more fairs in Texas, the Washington, DC area and New York. [[cna_fair]] No company publishes its full US process. In candidates' own reports, seen only in search summaries, there is a recruiter screen, a hiring manager round, then technical or panel rounds, taking about two weeks at TSMC and Lenovo (sometimes two or three months) and 4 to 12 weeks at TikTok.",
       table: {
         head: ["What differs", "What to expect", "What to ask"],
@@ -192,7 +192,7 @@
       group: "mandarin",
       imp: "less",
       title: "The Mandarin check, and bilingual roles",
-      why: "It matters only for bilingual roles, or teams that work with headquarters in Taiwan or China. Most checks are informal: the interviewer switches to Mandarin for a few minutes, so the risk is claiming a level you can't show.",
+      why: "It matters only for bilingual roles, or teams that work with headquarters in Taiwan or China. The risk is claiming a level that you can't show in a few minutes of talk.",
       what: "Most language checks are informal: the recruiter or the hiring manager switches to Mandarin, or asks you to talk in Chinese for a few minutes. Some employers buy short tests: test vendors sell AI-scored speaking tests (described here only from the vendors' own material), and official ACTFL ratings come only from ACTFL's own tests, given by Language Testing International. [[actfl]] LinkedIn's level words echo the US government's ILR scale. Limited working matches ILR 2. Professional working, full professional, and native or bilingual are usually read as ILR 3, 4 and 5, which the ILR itself calls General Professional, Advanced Professional and Functionally Native. [[ilr li_levels]] EEOC guidance allows a requirement to speak another language only when the job needs it. [[eeoc_no]]",
       table: {
         head: ["The posting says", "Roughly means", "What they will check"],
@@ -233,7 +233,7 @@
       group: "mandarin",
       imp: "less",
       title: "Mandarin terms for your field",
-      why: "It matters only for interviews in Mandarin. Most core software, data and AI words differ between Taiwan and the mainland [[cg_it]], and a few, such as the word for a document, can make a mainland team hear the wrong thing.",
+      why: "It matters only for interviews in Mandarin. A few words, such as the word for a document, can make a mainland team hear the wrong thing.",
       what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. AI words are still settling: in March 2026 the mainland's terminology committee released 词元 (cíyuán) for trial use as the name for an LLM token [[gmw]], and its published term for an agent is 智能体 (zhìnéngtǐ). [[termonline]] In Taiwan a token is often just \"token\"; Taiwan's term database lists 符記 (fújì) among several forms. [[naer]] The Note column marks the mainland words that Taiwan does not use. With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
       table: {
         head: ["English", "Taiwan (Traditional)", "Mainland (Simplified)", "Note"],

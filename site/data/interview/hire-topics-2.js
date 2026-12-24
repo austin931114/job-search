@@ -263,7 +263,7 @@
       title: "\"Are you a US citizen?\" Clearances and Northern Virginia",
       why: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Asking early whether it is a real requirement saves both sides weeks.",
       terms: ["us-person"],
-      what: "Some jobs can lawfully require US citizenship: a security clearance does, with only rare exceptions tied to one contract, and so do federal competitive service jobs. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR cover US persons, a wider group than US citizens, and they contain no hiring rules. [[itar ear ier_export]]",
+      what: "Some jobs can lawfully require US citizenship: those that need a security clearance, with only rare exceptions tied to one contract, and federal competitive service jobs. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR cover US persons, a wider group than US citizens, and they contain no hiring rules. [[itar ear ier_export]]",
       table: {
         head: ["The job needs", "Who is eligible", "What to say"],
         rows: [
@@ -394,7 +394,7 @@
       group: "offer",
       imp: "more",
       title: "From the verbal offer to your start date",
-      why: "Every offer goes through these steps, and most offers are contingent on a background check, references and Form I-9. A verbal number can change, and a contingent offer can be withdrawn until its conditions are met, so resigning too early is the costly mistake.",
+      why: "Every offer goes through these steps. A contingent offer can be withdrawn until its conditions are met, so resigning too early is the costly mistake.",
       terms: ["contingent-offer", "exploding-offer"],
       see: "se#t-close",
       what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies. No reliable 2025 or 2026 data shows how many days experienced hires get to decide. A few business days to a week seems common, though that is an estimate, and a 24 to 48 hour deadline is a pressure tactic more than a rule.",
@@ -437,7 +437,7 @@
       group: "offer",
       imp: "more",
       title: "Background checks and references",
-      why: "Most offers are contingent on a background check and references, so a date that doesn't match or a reference who doesn't expect the call can stall an offer. When an employer uses a background check company, the federal Fair Credit Reporting Act requires your written permission and gives you rights before a rejection. [[ftc_bg fcra_b fcra_m]]",
+      why: "Most offers are contingent on a background check and references, so a date that doesn't match or a reference who doesn't expect the call can stall an offer.",
       terms: ["adverse-action"],
       what: "When an employer uses a background check company, the federal Fair Credit Reporting Act applies. The employer must tell you in a separate written notice and get your written permission. Before rejecting you because of the report, it must give you a copy and a summary of your rights, then a final notice. That notice must name the screening company and say that you may get a free copy of the report from it within 60 days and dispute anything wrong. You may refuse consent, but the employer may then stop the process. [[ftc_bg fcra_b fcra_m]] A typical check covers identity, employment dates and titles, education and criminal records, and sometimes credit or a drug test. References usually come at the end, often called before or alongside the written offer. Two or three is a common request, though no survey we found counts it.",
       table: {
@@ -528,7 +528,7 @@
       group: "offer",
       imp: "less",
       title: "Startup stock options, in plain words",
-      why: "It matters only for offers from private companies. Their options can look large on paper, but they can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so you need to know how to value them.",
+      why: "It matters only for offers from private companies. Their options can look large on paper, so you need to know how to value them.",
       terms: ["vesting-cliff", "strike-price"],
       what: "A stock option is the right to buy common shares at a fixed strike price. For an incentive stock option (ISO) the law requires a strike of at least the fair market value on the grant date, which a private company sets with a 409A valuation. [[usc422 cfr409a]] Grants commonly vest over four years with a one-year cliff, and many must be exercised within about 90 days of leaving (common terms reported by Carta, an equity software company, seen here only in summaries). Three months after leaving is also the legal deadline to keep ISO tax treatment. [[usc422]] Private options can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so value them at zero in the base case.",
       table: {
@@ -571,9 +571,9 @@
       group: "offer",
       imp: "less",
       title: "Form I-9 and E-Verify",
-      why: "Every new hire fills in Form I-9, though it rarely needs preparation. It comes only after you accept an offer, and you choose the documents [[eeoc_cit m274]], so you can answer an early request for ID copies calmly.",
+      why: "Every new hire fills it in, though it rarely needs preparation. Knowing the steps lets you answer an early request for ID copies calmly.",
       terms: ["form-i-9", "e-verify"],
-      what: "Every new hire fills in Form I-9. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). You choose which documents to show, so an employer may not insist on one of them if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
+      what: "Form I-9 is how an employer checks who you are and that you may work in the US. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). You choose which documents to show, so an employer may not insist on one of them if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -609,7 +609,7 @@
       group: "offer",
       imp: "less",
       title: "What you sign: non-compete and invention clauses",
-      why: "Restrictive clauses come in some offer letters, and they can limit your next job or claim your side projects. Virginia's ban on non-competes covers low-wage employees, anyone entitled to overtime and licensed health care professionals [[va_nc doli_aww]], so a salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable.",
+      why: "Restrictive clauses come in some offer letters, and they can limit your next job or claim your side projects. Virginia's ban on non-competes does not protect everyone.",
       what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. People paid mainly by commission or bonus don't count as low-wage, and since July 1, 2026 the ban also covers licensed health care professionals at any pay. [[va_nc doli_aww]] A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable. This is general information, not legal advice.",
       table: {
         head: ["Clause", "What to check"],

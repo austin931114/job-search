@@ -1,5 +1,6 @@
 // Tests site/plan.js beyond what check-data.js checks: the two study modes in a plan (quick review and deep dive), the state
-// of a subject from the answer log, mixes (a plan whose subjects the owner chose), and the time choice "No limit".
+// of a subject from the answer log, mixes (a plan whose subjects the owner chose), two interviews in one plan, and the time
+// choice "No limit".
 // Run from the repository root: node tests/plan-test.js
 // It loads the site's data the way a page does, with a stand-in for the browser's saved progress, so it touches no file and
 // starts no server.
@@ -140,6 +141,31 @@ check('a mix that is not saved makes no plan', SP.build({ mix: 'Nothing here', t
   const copy = SP.build({ mix: 'Two families', time: '2d' }), plan = SP.build({ job: 'aws-support', kind: 'tech', time: '2d' });
   check('a mix that only copies a plan keeps its subjects', copy.more.join() === plan.more.join() && copy.less.join() === plan.less.join());
   SP.dropMix('Two families');
+}
+
+// ---------------------------------------------------------------- two interviews close together, and subjects added by hand
+{
+  const one = { name: 'Two', job: 'aws-support', kind: 'tech', also: [{ job: 'analytics-eng', kind: 'tech' }], add: [], drop: [] }, o = { mix: 'Two', time: '1d' };
+  check('one from each list in turn, and a name in two lists once', SP.turns([['a', 'b', 'c'], ['b', 'x'], ['y']]).join('') === 'abycx', SP.turns([['a', 'b', 'c'], ['b', 'x'], ['y']]).join(''));
+  SP.saveMix(one);
+  const p = SP.build(o), A = SP.build({ job: 'aws-support', kind: 'tech', time: '1d' }), B = SP.build({ job: 'analytics-eng', kind: 'tech', time: '1d' });
+  const nA = p.used.filter((id) => A.more.indexOf(id) >= 0).length, nB = p.used.filter((id) => B.more.indexOf(id) >= 0).length;
+  check('a plan for two interviews gives each a fair share of one day', Math.min(nA, nB) >= p.used.length / 3, nA + ' and ' + nB + ' of ' + p.used.length);
+  check('it starts with what each asks most', p.used.slice(0, 4).indexOf(A.used[0]) >= 0 && p.used.slice(0, 4).indexOf(B.used[0]) >= 0, p.used.slice(0, 4).join(' '));
+  const heads = p.blocks.filter((b) => b.type === 'intro' || b.type === 'card');
+  check('it says how each of the two rounds goes, each with its own tick', heads.length === 2 && heads[0].key !== heads[1].key && heads[1].also.job.id === 'analytics-eng', heads.map((b) => b.key).join(' '));
+  check('a day stays a day', p.days[0].blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0) <= W.PLANS.set.day);
+  ['1h', '4h'].forEach((t) => { const x = SP.build({ mix: 'Two', time: t }); check('it fits ' + t + ', with subjects of both', x.study + x.breaks <= x.time.study && x.used.some((id) => A.more.indexOf(id) >= 0) && x.used.some((id) => B.more.indexOf(id) >= 0), (x.study + x.breaks) + ' min: ' + x.used.join(' ')); });
+  check('its quizzes count what either role tags More important', SP.mixRoles('Two').indexOf('support') >= 0 && SP.mixRoles('Two').indexOf(M.job('analytics-eng').role) >= 0);
+  // With an employer card: its text is loaded with that of the plan's own card.
+  SP.saveMix(Object.assign({}, one, { card: 'yipitdata-solutions-engineering-analyst', job: '', also: [{ card: 'baublebar-analytics-engineer', kind: 'final' }] }), 'Two');
+  check('the pages load the card of each interview', SP.cardFiles({ mix: 'Two' }).join() === 'data/card/yipitdata-solutions-engineering-analyst.js,data/card/baublebar-analytics-engineer.js' && SP.cardFiles({ card: 'baublebar-analytics-engineer' }).length === 1 && !SP.cardFiles({ job: 'devops' }).length && !SP.cardFiles(null).length, SP.cardFiles({ mix: 'Two' }).join());
+  // What the owner adds by hand to a full plan is in it, and not at the end of the list, where a short plan never gets.
+  const far = A.left[A.left.length - 1] && B.more.filter((id) => A.more.indexOf(id) < 0 && SP.pieces(id, 'support').length)[0];
+  SP.saveMix({ name: 'Two', job: 'aws-support', kind: 'tech', add: [far], drop: [] });
+  check('a subject added by hand gets into a plan of one day that was full', A.left.length > 0 && SP.build(o).used.indexOf(far) >= 0, far);
+  check('and into one hour', SP.build({ mix: 'Two', time: '1h' }).used.indexOf(far) >= 0, SP.build({ mix: 'Two', time: '1h' }).used.join(' '));
+  SP.dropMix('Two');
 }
 
 // ---------------------------------------------------------------- the employer's market, through the card

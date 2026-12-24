@@ -8,8 +8,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "diag",
     "match": [
       "SEL",
-      "system event log",
-      "event log"
+      "system event log"
     ],
     "short": "The BMC's log of hardware events: memory errors, power loss, temperature alarms, boots.",
     "more": "Each entry has a time, a sensor and an event. Read it with `ipmitool sel elist`. Save it before anyone clears it.",

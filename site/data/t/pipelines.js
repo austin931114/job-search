@@ -595,6 +595,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "CDC",
     "full": "Change data capture",
     "topic": "pipelines",
+    "local": true,
     "match": [
       "CDC",
       "change data capture",
@@ -618,7 +619,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "pipelines",
       "databases",
-      "design"
+      "design",
+      "ipaas",
+      "cloud"
     ],
     "roles": [
       "data-ai",

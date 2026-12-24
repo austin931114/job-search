@@ -379,8 +379,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Health check grace period",
     "topic": "deployops",
     "match": [
-      "health check grace period",
-      "grace period"
+      "health check grace period"
     ],
     "short": "How long after a new instance enters service, or a new task starts, before failed health checks count.",
     "more": "Too short, and healthy but slow-starting instances or tasks are replaced in a loop. Auto Scaling groups and ECS services both have one.",
