@@ -110,6 +110,8 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: usage data and health.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio, renewal risk with recovery plans, and presenting to boards.
+- More important: [Employer market: Lone Wolf](../../site/subject.html?id=market-lone-wolf) `market-lone-wolf`: what an MLS and a REALTOR association do, dues and member benefits, who decides and approves, and home sale software (forms, e-signature, transaction management, comparative market analyses) in plain words.
+- More important: [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals) `renewals`: renewing customers run by boards, on their budget calendar, with formal reviews and requests for proposals; the posting names renewal risk, governance and budget cycles.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a possible final round; no reports either way.
 - Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` (renewal pushback), [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you have not held a customer success title, and the posting asks for 3+ years in one.
@@ -117,10 +119,7 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: a 2025 candidate heard nothing after the second interview; follow up politely if a step goes quiet.
 - Can skip: none. No source shows a round that leaves one of these out.
 
-Missing from the site:
-- MLS and REALTOR association basics: what an MLS does, how associations govern it (boards, committees, member dues), and why products are bought as member benefits. A word search of the site finds no "MLS".
-- Renewals in governance-driven customers: board approval, budget cycles, formal reviews and requests for proposals.
-- Residential real estate transaction software: forms, eSignature, transaction management and comparative market analyses, in plain words.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

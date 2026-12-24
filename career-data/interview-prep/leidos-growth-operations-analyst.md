@@ -117,6 +117,7 @@ In order of importance:
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: WinIT is a named duty you have not used; Power Automate, a preferred skill, is in its SharePoint and Power Platform part.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: a 2025 Leidos UK interview asked what you know of the industry; Leidos is in its table.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same 2025 interview question, answered in about a minute.
+- More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: WinIT and Deltek Vantagepoint, what a capture CRM holds, and a focal point's measures for data quality, adoption, reporting and integration; the posting names them.
 - Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: 4 Reston financial analyst reports had a group case; none for this kind of job.
 - Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: preferred, not required.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Data quality](../../site/subject.html?id=quality) `quality`, [SQL](../../site/subject.html?id=sql) `sql`.
@@ -124,7 +125,7 @@ In order of importance:
 - Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the application asks export-control questions on birthplace, residence and citizenships, and the first call may ask about work authorization.
 - Can skip: none.
 
-Missing from the site: WinIT and Deltek Vantagepoint CRM basics, because the posting names them. Now on the site: Power Automate flows in [Tools in the posting that you have not used](../../site/subject.html?id=worktools); the weekly "5-15" leadership update and federal award data (SAM.gov, FPDS, USAspending and GovWin) in [Growth operations at a government contractor](../../site/subject.html?id=growth-ops).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

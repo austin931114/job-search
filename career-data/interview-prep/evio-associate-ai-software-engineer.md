@@ -113,6 +113,7 @@ In order of importance:
 - More important: [Lambda](../../site/subject.html?id=lambda) `lambda` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: the serverless stack the posting names.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: known-answer tests for AI workflows.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: PHI, minimum necessary, HL7 and FHIR.
+- More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: the posting's drug reference and pricing tools: NDC and HCPCS codes, medical against pharmacy benefit, rebates, and the price in effect on a date.
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` and [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: role-based access, tested allowed and denied.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: HTTP, REST and JSON are named; 401 against 403.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: Codex output checked before review.
@@ -132,8 +133,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Test design for an API: which unit and integration tests to write (missing data, error responses, allowed and denied access) and how to fake a database or an AI tool in a test. pytest basics appear inside the AI engineer guide, but no subject is about test design.
-- Pharmacy drug data: NDC and HCPCS codes, medical against pharmacy benefit, rebates, and prices with effective dates. No site text covers them.
+- Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database or an AI tool in a test. Narrowed on 2026-12-23: Online tests (`tests`) now has a part on tests and edge cases as the follow-up (name the cases first, write one parametrized pytest test, pass fakes for the clock), and pytest basics appear inside the AI engineer guide, but no subject covers tests for an API or fakes for a database or an AI tool.
 
 ## Gaps and how to answer them (Less important)
 
