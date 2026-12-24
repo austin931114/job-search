@@ -335,10 +335,11 @@ function mock(t, how, ticks) {
 // ---------------------------------------------------------------- quiz.html
 const screen = (t, ids) => ids.filter((id) => visible(t.body.querySelector('#' + id))).join();
 const quizAt = (t) => screen(t, ['wait', 'setup', 'quiz', 'results']);
-// Answers the questions on the screen: r right, w wrong. Returns their ids.
-function play(t, how) {
+// Answers the questions on the screen: r right, w wrong. Returns their ids. see: called on each question.
+function play(t, how, see) {
   const ids = [], F = t.w.Prep.fmt, plain = (h) => parse(h).textContent;
   for (let i = 0; quizAt(t) === 'quiz' && i < 60; i++) {
+    if (see) see();
     if (visible(t.body.querySelector('#reveal'))) t.click('#reveal');
     const opts = t.all('#qOpts .opt'), of = (b) => b.lastElementChild.textContent, q = t.w.QUESTIONS.find((x) => x.o.length === opts.length && x.o.every((y) => opts.some((b) => of(b) === plain(F(y)))));
     const good = q.a.map((k) => plain(F(q.o[k]))), right = how[Math.min(i, how.length - 1)] === 'r';
@@ -371,6 +372,20 @@ function play(t, how) {
   same('the session is in my results', t.state.quizHistory.map((x) => [x.right, x.total]), [[4, 5]]);
   t.click('#retryMissed'); play(t, 'r');
   same('asking the missed one again is no new result', open('practice.html?role=support', box).w.Practice.sessions().length, 1);
+}
+// How long a quiz gets when everything is missed: each question comes once more at most, never with its answer still on the mind, and the
+// page says so before it happens.
+{
+  const says = [], notes = [], bars = [], t = open('quiz.html?subjects=dns,tls&count=10&start=1&role=support'), ids = play(t, 'w', () => { says.push(t.at('#qProgress')); notes.push(t.at('#qNote')); bars.push(parseInt(t.body.querySelector('#qBar').style.width, 10)); });
+  const times = {}, near = []; ids.forEach((id, i) => { if (id in times && i - times[id][0] < 3) near.push(id); (times[id] = times[id] || []).push(i); });
+  check('a missed question comes back once, after 2 others or more', Object.keys(times).length === 10 && Object.values(times).every((x) => x.length <= 2) && !near.length, ids.length + ' ' + near.join());
+  same('the counter says at the start what happens to missed ones, and then how many come back', [says[0], notes[0], says[1], notes[1]], ['Question 1 of 10', 'The ones you miss come once more.', 'Question 2 of 10', '1 missed question comes once more.']);
+  check('and how many are left', says.some((x) => /^Once more, then \d+ left$/.test(x)) && /^(Once more, the last one|Question 10 of 10)$/.test(says[says.length - 1]) && says.every((x) => /^(Question \d+ of 10$|Once more)/.test(x)), says.join(' | '));
+  same('the last screen shows 5 of them, and the others closed', [t.all('#rMissed li').length, t.at('#rOthersN'), t.body.querySelector('#rOthersL').querySelectorAll('li').length], [5, '5 more', 5]);
+  check('the bar never goes back', bars.every((x, i) => !i || x >= bars[i - 1]) && bars[bars.length - 1] > 80, bars.join());
+  t.click('#retryMissed'); const again = play(t, 'w');
+  same('a round with the missed ones asks each of them once', [again.length, new Set(again).size], [10, 10]);
+  check('the start screen says it too', /come once more/.test(open('quiz.html?role=support').at('#setup .lead')));
 }
 {
   const ids = full.w.PICKS.dns.q.split(/\s+/).slice(0, 3), t = open('quiz.html?ids=' + ids.join() + '&start=1&role=support');

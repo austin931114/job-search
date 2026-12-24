@@ -29,6 +29,8 @@
   /* The session */
   #qHead .from-role { margin-left: 0.35rem; }
   .again { margin: 0 0 0.4rem; font-weight: 600; color: var(--warn); }
+  #qNote { margin: 0 0 10px; }
+  #qNote:empty { display: none; }
   /* One row of actions that stays at the bottom of the screen, where a thumb reaches it: show the options, then how sure
      you are (which checks the answer), then the next question. */
   .q-bar { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 0.6rem; margin: 1rem -1.5rem -1.35rem; padding: 0.7rem 1.5rem calc(0.7rem + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
@@ -49,7 +51,7 @@
   <div id="setup" class="hidden">
     <div class="stepline"><a class="back" id="toPractice">Practice</a></div>
     <h1>Quick quiz</h1>
-    <p class="lead">Multiple choice. 10 questions take about 5 minutes.</p>
+    <p class="lead">Multiple choice. 10 questions take about 5 minutes. The ones you miss come once more.</p>
     <p class="msg" id="msg" role="status"></p>
     <div id="first"></div>
     <ol class="rows2" id="choices"></ol>
@@ -83,6 +85,7 @@
       <button id="quit" class="small">End now</button>
     </div>
     <div class="bar" style="margin:10px 0"><span id="qBar" style="width:0"></span></div>
+    <p class="small muted" id="qNote"></p>
     <div class="card">
       <p class="small again hidden" id="qAgain"></p>
       <div class="q-text" id="qText"></div>
@@ -112,6 +115,7 @@
     <div class="score"><h1 id="rScore" tabindex="-1"></h1><p id="rLine"></p></div>
     <p class="hidden" id="rCheck"></p>
     <ol class="rows2" id="rMissed"></ol>
+    <details class="fold hidden" id="rOthers"><summary id="rOthersN"></summary><ol class="rows2" id="rOthersL"></ol></details>
     <div id="rNext"></div>
     <p class="row also"><button type="button" class="btn" id="retryMissed"></button><button type="button" class="btn" id="again"></button></p>
     <details class="fold" id="rAll"><summary>All answers <span id="rCount"></span></summary><div id="rReview"></div></details>
@@ -138,7 +142,7 @@
 // comes next. In the session: recall first, a reason for every wrong answer, term cards that hold back the term a question asks
 // about, and diagrams and videos in the feedback.
 // The answer is checked by a tap on how sure you are: Sure, Not sure or Guess (conf in the answer log). A guess, or a look
-// at a term that gives the answer away, counts as missed even when it is right. A missed question comes back after 3 to 5
+// at a term that gives the answer away, counts as missed even when it is right. A missed question comes back once, after 3 to 5
 // others. Missed, due and new come from the answer log by the rules in learn/review.js, so every device agrees.
 Prep.ready(function (R) {
   var P = window.Prep, A = window.Ask, X = window.Practice, M = window.StudyMap, SP = window.StudyPlan;
@@ -251,7 +255,7 @@ Prep.ready(function (R) {
     if (c.what === 'missed') { ids = missedAll(); start(n === 'all' ? ids : ids.slice(0, n), 'missed'); return; }
     if (c.what === 'job') { start(spread(POOL.filter(function (q) { return inSelected(q, offered()); }), offered(), n, true).map(function (q) { return q.id; }), 'practice'); return; }
     if (c.what === 'ids') { choice.topics = X.uniq(flat(c.ids.map(function (id) { return subjectsOf(id).slice(0, 1); }))); start(c.ids, 'list'); return; }
-    start(c.ids || back(c).concat(M.quizIds(ts, n, ST)).slice(0, n === 'all' ? undefined : n), 'list');
+    start(c.ids || X.uniq(back(c).concat(M.quizIds(ts, n, ST))).slice(0, n === 'all' ? undefined : n), 'list');
   }
   // The quiz of a set starts with up to 3 questions that were missed in the sets before it.
   function back(c) {
@@ -447,11 +451,14 @@ Prep.ready(function (R) {
     $('qAgain').classList.toggle('hidden', !item.repeat && !session.retry);
     $('qTopic').textContent = shownTopic(item);
     $('qTopic').setAttribute('data-topic', t);
-    // A question that comes back does not raise the count: it says how many are left instead.
-    var newOnes = s.items.filter(function (it) { return !it.repeat; }), left = s.items.length - s.i - 1;
+    // A question that comes back does not raise the count: it says how many are left instead. The line under the bar says that missed
+    // ones come back, and how many.
+    var newOnes = s.items.filter(function (it) { return !it.repeat; }), left = s.items.length - s.i - 1, more = s.items.slice(s.i + 1).filter(function (it) { return it.repeat; }).length;
     $('qProgress').textContent = item.repeat ? 'Once more, ' + (left ? 'then ' + left + ' left' : 'the last one') : 'Question ' + (newOnes.indexOf(item) + 1) + ' of ' + newOnes.length;
+    $('qNote').textContent = item.repeat ? '' : more ? (more === 1 ? '1 missed question comes' : more + ' missed questions come') + ' once more.' : !s.i && left > 2 && s.mode === 'practice' && !s.retry ? 'The ones you miss come once more.' : '';
     $('qFrom').innerHTML = s.topics ? fromRole(q) : '';
-    $('qBar').style.width = Math.round(100 * s.i / s.items.length) + '%';
+    s.bar = Math.max(s.bar || 0, Math.round(100 * s.i / s.items.length)); // one more question never moves it back
+    $('qBar').style.width = s.bar + '%';
     Gloss.close();
     $('qText').innerHTML = P.fmt(q.q);
     $('qEx').innerHTML = q.x ? P.exhibit(q.x) : '';
@@ -607,10 +614,12 @@ Prep.ready(function (R) {
     tick();
     item.checked = true;
     record(item);
-    // A miss or a guess comes back once in this session, after 3 to 5 other questions (Learn.againAt).
-    if ((!isRight(item) || item.guess) && !item.repeat && !item.requeued) {
+    // A miss or a guess comes back once in this session, after 3 to 5 other questions (Learn.againAt). Not one of the last two: it
+    // would come with its answer still on your mind. And not in a round of "Ask me these again".
+    var at = window.Learn.againAt(session.i, session.items.length);
+    if ((!isRight(item) || item.guess) && !item.repeat && !item.requeued && !session.retry && at - session.i > 2) {
       item.requeued = true;
-      session.items.splice(window.Learn.againAt(session.i, session.items.length), 0,
+      session.items.splice(at, 0,
         { q: item.q, order: P.shuffle(item.order), picked: [], checked: false, spent: 0, repeat: isRight(item) ? 'guess' : 'miss' });
     }
     renderQ();
@@ -690,9 +699,12 @@ Prep.ready(function (R) {
     }
 
     session.answered = answered;
-    var not = byNeed(answered.filter(missed)), shown = not.length > 12 ? 10 : not.length;
-    $('rMissed').innerHTML = not.slice(0, shown).map(missedRow).join('') + (not.length > shown ? '<li><div class="muted">' + (not.length - shown) + ' more are under All answers.</div></li>' : '');
+    // The 5 that need it most, and the others closed.
+    var not = byNeed(answered.filter(missed)), shown = not.length > 6 ? 5 : not.length, others = $('rOthers');
+    $('rMissed').innerHTML = not.slice(0, shown).map(missedRow).join('');
     $('rMissed').classList.toggle('hidden', !not.length);
+    others.classList.toggle('hidden', not.length === shown); others.open = false;
+    $('rOthersN').textContent = not.length - shown + ' more'; $('rOthersL').innerHTML = not.slice(shown).map(missedRow).join('');
     drawNext(not.length);
     $('rCount').textContent = many(total);
     $('rAll').open = false; $('rReview').innerHTML = '';
