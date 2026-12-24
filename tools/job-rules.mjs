@@ -83,7 +83,7 @@ const OTHER_FIELD = any([
   'nurs(?:e|ing)', 'clinical', 'clinician', 'therap(?:y|ist)', 'pharmac(?:y|ist)', 'physician', 'medical (?:assistant|coder|director)', 'patient', 'dental', 'veterinar(?:y|ian)', 'behaviou?r(?:al)?', 'bcba', 'fitness', 'nutrition', 'caregiver', 'social work',
   'urban', 'land use', 'transportation planner', 'planner i(?:/ii)?', 'events?', 'wedding', 'audit', 'tax', 'accountant', 'accounting', 'payroll', 'attorney', 'counsel', 'legal', 'paralegal', 'recruit(?:er|ing|ment)', 'talent acquisition', 'human resources',
   'content', 'creative', 'copywriter', 'editor', 'video', 'graphic', 'designer', 'brand', 'social media', 'seo', 'ppc', 'affiliate', 'influencer', 'demand gen(?:eration)?', 'media (?:planner|specialist)', 'merchandis(?:er|ing)', '(?:lifecycle|content|email|growth|field|digital|brand|product|partner|performance)? ?marketing (?:specialist|coordinator|manager|associate|lead)', 'janitor(?:ial)?', 'workplace (?:specialist|coordinator|associate|experience)', 'teacher', 'instructor', 'tutor', 'faculty', 'professor', 'curriculum',
-  'driver', 'warehouse', 'forklift', 'mechanic', 'welder', 'hvac', 'plumb(?:er|ing)', 'construction', 'electrical', 'electrician', 'mechanical', 'civil', 'structural', 'roadway', 'landscape', 'superintendent', 'foreman', 'estimator', 'surveyor', 'geotechnical', 'environmental', 'wastewater', 'chemist', 'chemical', 'laborator(?:y|ies)', 'biolog(?:y|ist)', 'scientist, (?:bio|chem)[a-z]*', 'manufacturing', 'machinist',
+  'interpret(?:er|ers|ing|ation)', 'translator', 'voice recording', 'driver', 'warehouse', 'forklift', 'mechanic', 'welder', 'hvac', 'plumb(?:er|ing)', 'construction', 'electrical', 'electrician', 'mechanical', 'civil', 'structural', 'roadway', 'landscape', 'superintendent', 'foreman', 'estimator', 'surveyor', 'geotechnical', 'environmental', 'wastewater', 'chemist', 'chemical', 'laborator(?:y|ies)', 'biolog(?:y|ist)', 'scientist, (?:bio|chem)[a-z]*', 'manufacturing', 'machinist',
   'account executive', 'account manager,? sales', '(?<!pre-)(?<!pre )sales (?:representative|development|manager|executive|associate|consultant)', 'business development', 'sdr', 'bdr', 'field sales', 'territory', 'channel sales', 'insurance agent', 'claims', 'underwrit(?:er|ing)', 'loan', 'mortgage', 'teller', 'branch', 'real estate', 'property', 'leasing',
   'retail', 'store', 'restaurant', 'chef', 'cook', 'hospitality', 'housekeep(?:er|ing)', 'security (?:guard|officer)', 'police', 'firefighter', 'dispatcher', 'embedded', 'firmware', 'hardware engineer', 'rf engineer', 'asic', 'fpga', 'ios', 'android', 'mobile', 'game', 'unity', 'frontend', 'front-end', 'full[- ]?stack', 'product manager', 'paid (?:ads|media|social|search)', 'media buyer', 'ads', 'php', 'ruby', '\\.net', 'salesforce (?:developer|administrator|admin)', 'sap', 'workday', 'servicenow', 'expert', 'evaluator', 'annotator', 'trainer - ai', 'freelance', 'penetration', 'soc analyst',
 ]);
@@ -108,6 +108,9 @@ const LANGUAGE_NEEDED = new RegExp(`\\b(?:fluen(?:t|cy)|native|bilingual|profici
 // Boards that post for employers they do not name.
 const UNNAMED_EMPLOYER = /^(?:jobgether|weekday(?: ai)?|lensa|talentify|crossing hurdles|mercor|micro1|dataannotation|outlier(?: ai)?|turing|braintrust|jobot|cybercoders|get\.it recruit|remote ?hunter|jobs for humanity|hirehawk|pragmatike|opendatajobs)\b/i;
 
+// Life insurance agencies that post sales jobs under customer service titles.
+const INSURANCE_SALES = /\b(?:globe life|american income(?: life)?|AIL|AO (?:platinum|globe|garcia)|spade recruiting)\b/i;
+
 // ── Places ──────────────────────────────────────────────────────────
 
 const HOME = /\b(?:aldie|chantilly|centreville|south riding|ashburn|sterling|dulles|herndon|reston|leesburg|manassas(?: park)?|gainesville|haymarket|bristow|fairfax|tysons(?: corner)?|mclean|vienna|loudoun|northern virginia|arlington|alexandria|falls church|springfield|annandale|burke|lorton|fort belvoir|merrifield|oakton|great falls|woodbridge|dumfries|prince william|rosslyn|ballston|crystal city|national landing|pentagon city|purcellville|lansdowne|brambleton|northern va|nova)\b/i;
@@ -125,7 +128,7 @@ const ABROAD = /\b(?:canada|ontario|toronto|vancouver|montreal|quebec|united kin
 const US = /\b(?:united states|usa|u\.s\.a?\.?|us|north america|americas|nationwide|anywhere)\b/i;
 const REMOTE = /\b(?:remote|work from home|wfh|home[- ]based|telework|virtual|anywhere|distributed)\b/i;
 
-const ABROAD_TITLE = /\b(?:philippines|mexico|latam|latin america|emea|apac|europe|canada|india|brazil|colombia|argentina|poland|portugal|spain|germany|france|ireland|israel|singapore|japan|australia)\b|\((?:EU|UK)\)|[-–,|] (?:EU|UK)$/i;
+const ABROAD_TITLE = /\b(?:nigeria|eu remote|philippines|mexico|latam|latin america|emea|apac|europe|canada|india|brazil|colombia|argentina|poland|portugal|spain|germany|france|ireland|israel|singapore|japan|australia)\b|\((?:EU|UK)\)|[-–,|] (?:EU|UK)$/i;
 const TITLE_REGION = /(?:[-–,|(]|\b)\s*(west coast|north ?west|south ?west|mid ?west|north central|south central|mountain west|central|west)\b(?=\s*(?:$|[),|-]|region|us\b|territory))/i;
 // "Remote" on the board, but the text wants someone in the office of a town the location names.
 function officeElsewhere(segs, parts, text) {
@@ -173,6 +176,10 @@ const OTHER_VIRGINIA = /\b(?:richmond|norfolk|virginia beach|chesapeake|newport 
 const ZONES = /\b(?:must|need to|required to|have to|only)\b[^.\n]{0,40}\b(?:reside|live|located|based|residing|living)\b[^.\n]{0,40}\b(?:PST|PDT|PT|Pacific|MST|MDT|MT|Mountain|CST|CDT|CT|Central)\b[^.\n]{0,60}/g;
 const westOnly = (text) => { for (const m of text.matchAll(ZONES)) if (!/\b(?:EST|EDT|ET|Eastern|East)\b/i.test(m[0])) return true; return false; };
 
+// A bare "Remote" may mean another country. Words that settle it, in the posting itself.
+const SAYS_US = /\b(?:united states|u\.s\.|usa|us[- ](?:based|citizens?|residents?|only|remote|time)|(?:in|within|across|throughout) the us|401\s?\(?k\)?|w-?2\b|e-verify|equal opportunity|eastern time|pacific time|central time|\b(?:EST|CST|PST|EDT|PDT)\b|medical, dental|dental,? (?:and )?vision|fmla|all 50 states)/i;
+const SAYS_ABROAD = /\b(?:latam|latin america|rrsp|cad\b|canadian|eu[- ]based|within the eu|european union|cet\b|cest\b|gmt|ltda|nigeria|philippines|colombia|argentina|brazil|portugal|spain|poland|india|ontario|british columbia|quebec|alberta)\b/i;
+
 // Where the job may be done: { ok: true | false | null, why }. null = not clear.
 export function checkPlace({ title = '', location = '', text = '' }) {
   const loc = String(location).trim();
@@ -218,6 +225,10 @@ export function checkPlace({ title = '', location = '', text = '' }) {
     if (titleElsewhere) return { ok: null, why: `remote label, but the title says ${titleElsewhere}`, office: true };
     const side = TITLE_REGION.exec(title);
     if (side && !/\beast/i.test(title)) return { ok: null, why: `the title says ${side[1]}` };
+    if (!wide || !parts.includes('us')) {
+      const us = SAYS_US.test(text), abroad = SAYS_ABROAD.exec(text);
+      if (!us && !stateParts.length && text) return abroad ? { ok: null, why: `remote, but the text points to ${abroad[0]}`, office: true } : { ok: null, why: 'remote, country not stated' };
+    }
     return { ok: true, why: 'remote US' };
   }
   if (!loc) return { ok: null, why: 'place not stated' };
@@ -304,6 +315,7 @@ const CONTRACT = /\b(?:contract(?:or)? (?:role|position|opportunity|to hire)|(?:
 const FACILITIES = ['generators?', 'ups(?= |,|\\))', 'chillers?', 'hvac', 'switchgear', 'crah|crac', 'breakers?', 'arc flash', 'preventive maintenance', 'mechanical', 'electrical', 'plumbing', 'boilers?'].map((w) => new RegExp(`\\b(?:${w})\\b`, 'i'));
 const BUILDER = /\b(?:construction|builders?|contracting|homes)\b/i;
 const QUOTA = /\b(?:carry(?:ing)? (?:a )?(?:sales )?quota|quota[- ]carrying|quota attainment|(?:meet|exceed)[^.\n]{0,20}(?:sales )?quota)\b/i;
+const COMMISSION = /\b(?:commission[- ]only|100% commission|(?:obtain|get|hold|earn|secure)[^.\n]{0,60}\b(?:life|health)\b[^.\n]{0,30}\binsurance licen[cs]e|(?:life|health)(?: and (?:life|health))? insurance licen[cs]e)\b/i;
 export const CLOSED = /\b(?:no longer accepting applications|this (?:job|position|role|posting) (?:is|has been) (?:closed|filled|no longer)|position (?:has been )?filled|job (?:is )?closed|not currently hiring for this)\b/i;
 
 // ── Tools named in the posting and in the CV ────────────────────────
@@ -323,7 +335,7 @@ const usd = (n) => `$${Math.round(n / 1000)}K`;
  * @param {{ years?: { min: number|null, display: string, confident?: boolean } | null, cvTools?: Set<string> | null }} [extra]
  */
 export function checkJob(job, extra = {}) {
-  const title = String(job.title ?? '').replace(/\s+/g, ' ').trim();
+  const title = String(job.title ?? '').replace(/[_✓★●•]+/g, ' ').replace(/\s+/g, ' ').trim();
   const text = String(job.text ?? '');
   const stops = [];
   const notes = [];
@@ -340,6 +352,7 @@ export function checkJob(job, extra = {}) {
   else if (MANAGER_FIRST.test(title)) stops.push('level: manager of people');
   // Employer, field, language
   if (UNNAMED_EMPLOYER.test(job.company ?? '')) stops.push('employer not named');
+  if (INSURANCE_SALES.test(job.company ?? '')) stops.push('insurance sales');
   if (LANGUAGE_TITLE.test(title)) stops.push(`language: ${LANGUAGE_TITLE.exec(title)[0]}`);
   else if (LANGUAGE_NEEDED.test(text)) stops.push('another language required');
   // Title group
@@ -397,6 +410,8 @@ export function checkJob(job, extra = {}) {
   if (/technician|operat|facilit|critical/i.test(title) && FACILITIES.filter((r) => r.test(text)).length >= 4) step('facilities', 'building equipment work');
   if (facts.group === 'project' && BUILDER.test(job.company ?? '')) step('facilities', 'employer is a builder');
   if (/\bpart[- ]?time\b(?!\s*(?:\/|or)\s*full)/i.test(`${title} ${job.location ?? ''}`)) stops.push('part-time');
+  if (/\bvolunteer\b/i.test(title)) stops.push('unpaid');
+  if (COMMISSION.test(text)) stops.push('commission only');
   if (CLOSED.test(text)) stops.push('closed');
   if (extra.cvTools && text) {
     const asked = toolsIn(text);

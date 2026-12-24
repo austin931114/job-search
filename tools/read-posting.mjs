@@ -116,14 +116,17 @@ export function fromLever(j) {
 
 const flat = (x) => (Array.isArray(x) ? x.flatMap(flat) : x && typeof x === 'object' && x['@graph'] ? flat(x['@graph']) : x ? [x] : []);
 const isPosting = (x) => [x['@type']].flat().includes('JobPosting');
-// The JobPosting block of a page, or null.
+// "AR" is Argentina here, and Arkansas to anyone who reads "Remote, AR".
+const COUNTRIES = new Intl.DisplayNames(['en'], { type: 'region' });
+const country = (c) => { const v = typeof c === 'string' ? c : c?.name; try { return /^[A-Z]{2}$/.test(v) ? COUNTRIES.of(v) : v; } catch { return v; } };
+// The posting a page describes in its JobPosting block, or null.
 export function fromPage(html) {
   for (const m of String(html ?? '').matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
     let j;
     try { j = flat(JSON.parse(m[1].replace(/[\u0000-\u001f]+/g, ' '))).find(isPosting); } catch { continue; }
     if (!j?.description) continue;
-    const places = flat(j.jobLocation).map((l) => { const a = l.address ?? {}; return typeof a === 'string' ? a : [a.addressLocality, a.addressRegion, a.addressCountry?.name ?? a.addressCountry].filter((x) => typeof x === 'string' && x).join(', '); });
-    const wide = /telecommute/i.test(String(j.jobLocationType ?? '')) ? ['Remote', ...flat(j.applicantLocationRequirements).map((l) => l.name)] : [];
+    const places = flat(j.jobLocation).map((l) => { const a = l.address ?? {}; return typeof a === 'string' ? a : [a.addressLocality, a.addressRegion, country(a.addressCountry)].filter((x) => typeof x === 'string' && x).join(', '); });
+    const wide = /telecommute/i.test(String(j.jobLocationType ?? '')) ? ['Remote', ...flat(j.applicantLocationRequirements).map((l) => country(l.name))] : [];
     const v = j.baseSalary?.value ?? {};
     const [lo, hi] = [Number(v.minValue ?? v.value), Number(v.maxValue ?? v.value)];
     const hourly = /hour/i.test(v.unitText ?? j.baseSalary?.unitText ?? '');
@@ -136,7 +139,11 @@ export function fromPage(html) {
       posted: day(j.datePosted),
     };
   }
-  return null;
+  // JazzHR pages without that block mark the description and the place.
+  const marked = /id=["'](?:resumator-)?job-description["'][^>]*>([\s\S]*?)(?:<[^>]+id=["'](?:resumator-)?(?:job-)?application|<form\b|$)/i.exec(html ?? '');
+  if (!marked) return null;
+  const place = /fa-map-marker[^>]*>\s*<\/i>\s*([^<]+)/i.exec(html) ?? /id=["']resumator-job-location["'][^>]*>([^<]+)</i.exec(html);
+  return { title: '', location: decode(place?.[1] ?? '').trim(), text: textOf(marked[1]), pay: '', posted: '' };
 }
 // ── The reader ──────────────────────────────────────────────────────
 

@@ -30,7 +30,7 @@ for (const [location, text, ok] of [
   ['Ashburn, VA', '', true], ['Reston, Virginia', '', true], ['Irvine, CA · Fairfax, VA', '', true], ['Remote - US', '', true], ['Remote', '', true], ['Chicago, IL or Remote, USA', '', true],
   ['Richmond, VA', '', false], ['Springfield, OH', '', false], ['Austin, TX', '', false], ['Vienna, Austria', '', false], ['Remote - Canada', '', false], ['London, United Kingdom · Remote', '', false], ['Tel Aviv, Israel · Remote', '', false],
   ['Remote', 'We can hire in all states except Alaska, Virginia and Hawaii.', false], ['Remote - US', 'You must live in California or Oregon.', false], ['United States', 'Candidates must be located in PST, MST or CST.', false],
-  ['Remote - US', 'Candidates must be located in the EST or CST time zone.', true], ['United States', '', null], ['', '', null],
+  ['Remote - US', 'Candidates must be located in the EST or CST time zone.', true], ['Remote', 'Our US team offers 401(k) and dental.', true], ['Remote', 'We work across Europe, CET hours.', null], ['Remote', 'Join us.', null], ['United States', '', null], ['', '', null],
 ]) same(`place: ${location || '(none)'}${text ? ` + "${text.slice(0, 40)}..."` : ''}`, checkPlace({ title: 'Data Analyst', location, text }).ok, ok);
 same('a remote label with office days elsewhere is unclear', checkPlace({ title: 'Data Analyst', location: 'New York · Remote', text: 'This is a hybrid role in our New York office three days a week.' }).ok, null);
 
@@ -70,6 +70,9 @@ same('Lever: pay by the hour', fromLever({ text: 'Analyst', categories: { locati
 const page = fromPage('<script type="application/ld+json">{"@type":"JobPosting","title":"Analyst","description":"&lt;p&gt;Hi&lt;/p&gt;","datePosted":"2026-12-01","jobLocationType":"TELECOMMUTE","applicantLocationRequirements":{"name":"USA"},"baseSalary":{"currency":"USD","value":{"minValue":90000,"maxValue":99000,"unitText":"YEAR"}}}</script>');
 same('a page with a JobPosting block', [page.location, page.pay, page.text], ['Remote · USA', '$90,000 - $99,000', 'Hi']);
 same('a page without one', fromPage('<p>Jobs</p>'), null);
+const abroad = fromPage('<script type="application/ld+json">{"@type":"JobPosting","title":"Analyst","description":"Hi","jobLocationType":"TELECOMMUTE","jobLocation":{"address":{"addressCountry":"AR"}}}</script>');
+same('a country code on a page becomes the name of the country, not a state', [abroad.location, checkPlace({ title: 'Analyst', location: abroad.location, text: 'Hi' }).ok], ['Argentina · Remote', false]);
+same('a JazzHR page without the block', fromPage("<i class='fa fa-map-marker'></i>Remote </div><div id=\"job-description\"><p>Hi</p></div><div id=\"job-application\"><form>").location, 'Remote');
 
 let asked = 0;
 const refusing = openReader({ delayMs: 0, cacheMs: 0, get: async () => { asked++; throw Object.assign(new Error('HTTP 429'), { status: 429 }); } });

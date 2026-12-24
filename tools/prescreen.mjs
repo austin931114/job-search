@@ -94,6 +94,8 @@ export function openRecords({ files = FILES, today = isoDay() } = {}) {
 export async function screen(list, { records, today = isoDay(), log = () => {}, reader = openReader(), workers = 6 } = {}) {
   const { parseYearsRequirement } = await load('jd-years.mjs');
   const addon = existsSync(ADDON) ? await import(pathToFileURL(ADDON).href) : null;
+  const { loadYaml } = await load('lib/yaml-document.mjs');
+  const maxAge = loadYaml(readText(join(DATA, 'portals.yml')))?.max_posting_age_days ?? Infinity;
   const cv = readText(join(DATA, 'cv.md'));
   const cvTools = cv ? toolsIn(cv) : null;
   const out = [];
@@ -108,7 +110,7 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
     const result = checkJob({ title, company: job.company, location: posting.location || job.place, text: posting.text, pay: posting.pay }, { years: parseYearsRequirement(posting.text), cvTools });
     const posted = posting.posted || job.posted;
     const age = /^\d{4}-/.test(posted ?? '') ? Math.max(0, daysSince(posted, today)) : null;
-    const flag = records?.flag({ ...job, title }) ?? null;
+    const flag = records?.flag({ ...job, title }) ?? (age > maxAge ? `posted ${age} days ago` : null);
     if (flag && result.verdict !== 'skip') { result.verdict = 'skip'; result.stops.push(flag); result.line = `skip: ${flag}`; }
     const own = result.verdict !== 'skip' ? addon?.check?.([title, ...posting.text.split(/\n|(?<=[a-z0-9)]{2}[.!?;])\s+(?=[A-Z])/)], posting.questions ?? []) : null;
     out.push({ ...job, title, place, posted, age, ...result, addon: own?.drop?.length ? own.drop : null, addonNotes: own?.notes ?? [] });
@@ -143,7 +145,7 @@ export function report(results, { all = false, print = console.log } = {}) {
     for (const j of own) print(`  ${clip(j.company, 28)} | ${clip(j.title, 60)} | "${clip(j.addon.join('", "'), 60)}" | ${j.url}`);
   }
   const why = {};
-  for (const j of shown.filter((x) => x.verdict === 'skip')) for (const s of new Set((j.stops.length ? j.stops : ['points']).map((x) => x.replace(/:.*| \d+%.*| as #.*| of http.*/, '')))) why[s] = (why[s] ?? 0) + 1;
+  for (const j of shown.filter((x) => x.verdict === 'skip')) for (const s of new Set((j.stops.length ? j.stops : ['points']).map((x) => x.replace(/:.*| \d+%.*| as #.*| of http.*| \d+ days ago/, '')))) why[s] = (why[s] ?? 0) + 1;
   const n = (v) => shown.filter((j) => j.verdict === v).length;
   print(`\n${results.length} postings: ${n('read')} read first, ${n('maybe')} maybe, ${n('skip')} skipped, ${n('unread')} not read${own.length ? `, ${own.length} ruled out by the add-on` : ''}.`);
   if (n('skip')) print(`Skipped for: ${Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}.${all ? '' : ' List them with --all.'}`);
