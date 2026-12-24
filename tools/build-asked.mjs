@@ -1,5 +1,5 @@
 // Makes site/data/asked.js: how often each question of the site was asked in reported interviews, by job family and round.
-//   node tools/build-asked.mjs ["folder with the question banks"]
+//   node tools/build-asked.mjs ["folder with the question banks"] ["file to write", for a trial]
 // Without a folder it reads research_notes/Asked questions by job. The same input gives the same file. Run it again after a
 // change to the banks, to data/subjects.js or data/moved.js, or to the fields "at" and "same" of the short items in data/interview/.
 // A bank is one JSON file: rows [{ id, ref, jobs, kind, words, src: [label, url], year }], one row for each time a report names a
@@ -11,7 +11,7 @@
 //   of     by family and round, the number of interviews reported, so that ask.js can say how often a question comes
 //   more   by topic, the files of data/interview/ with its short items (Ask.loadMore)
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = path.join(ROOT, 'site'), OUT = path.join(SITE, 'data', 'asked.js');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = path.join(ROOT, 'site'), OUT = process.argv[3] || path.join(SITE, 'data', 'asked.js');
 const DIR = process.argv[2] || path.join(ROOT, 'research_notes', 'Asked questions by job'), KINDS = ['recruiter', 'test', 'tech', 'final'];
 
 // Questions for the texts that have none of their own.

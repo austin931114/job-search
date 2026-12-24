@@ -68,8 +68,21 @@
   }
 
   // ------------------------------------------------------------ how often
+  // n: the reports that name a question. of: all interviews reported for that job family and round. Very often: 1 in 12 of them,
+  // and at least 4 reports. Often: 1 in 30, and at least 2. Sometimes: any report. Likely: none, but postings or guides name it.
   var FREQ = ['Likely', 'Asked sometimes', 'Asked often', 'Asked very often'];
-  function freqOf(n) { return n >= 10 ? 3 : n >= 4 ? 2 : n >= 1 ? 1 : 0; }
+  function freqOf(n, of) { return n >= 4 && n * 12 >= of ? 3 : n >= 2 && n * 30 >= of ? 2 : n ? 1 : 0; }
+  // The rows of a job family and round in asked.js, as [ref, reports for this round, freq, reports for its other rounds].
+  function reported(fam, kind) {
+    var A = window.ASKED || {}, of = ((A.of || {})[fam] || {})[kind] || 0;
+    return (((A.jobs || {})[fam] || {})[kind] || []).map(function (x) { return [x[0], x[1], x[1] ? freqOf(x[1], of) : 1, x[2] || 0]; });
+  }
+  // Without a plan, a question is asked as often as in the job family and round where it comes most.
+  function best(ref) {
+    var I = index();
+    if (!I.best) { I.best = {}; Object.keys((window.ASKED || {}).jobs || {}).forEach(function (f) { Object.keys(window.ASKED.jobs[f]).forEach(function (k) { reported(f, k).forEach(function (x) { var r = moved(x[0]); I.best[r] = Math.max(I.best[r] || 0, x[2]); }); }); }); }
+    return I.best[ref] || (asked(ref).n ? 1 : 0);
+  }
 
   // ------------------------------------------------------------ loading
   // The files that these questions need: those of their topics (data/picks.js), in the order of data/files.js, then the terms,
@@ -365,18 +378,17 @@
   var FULL = 220, LATER = { recruiter: ['final', 'tech', 'test'], test: ['tech', 'final', 'recruiter'], tech: ['final', 'test', 'recruiter'], final: ['tech', 'recruiter', 'test'] };
   // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one.
   function famList(fam, kind, text) {
-    var seen = {}, out = [], jobs = ((window.ASKED || {}).jobs || {})[fam] || {}, r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
+    var seen = {}, out = [], r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
     function add(ref, n, freq) { ref = moved(ref); if (own(seen, ref) || !topicOf(ref)) return; var x = { ref: ref, n: n, freq: freq }; if (later) x.later = true; seen[ref] = true; out.push(x); }
     function core(id) { topic(id).core.forEach(function (ref) { add(ref, 0, 0); }); }
-    // A row of asked.js: the ref, its reports for this round, and without any, those for the family's other rounds.
-    (jobs[kind] || []).forEach(function (x) { add(x[0], x[1] || x[2], x[1] ? freqOf(x[1]) : 1); });
+    reported(fam, kind).forEach(function (x) { add(x[0], x[1] || x[3], x[2]); });
     ids.forEach(core);
     // An employer card: the questions of its topics come first among the questions asked as often.
     if (text) out = sorted(out, function (a, b) { return b.freq - a.freq || (r.from[topicOf(b.ref)] === 'card') - (r.from[topicOf(a.ref)] === 'card'); });
     if (out.length >= FULL) return out;
     later = true;
     function round(f, k) {
-      ((((window.ASKED || {}).jobs || {})[f] || {})[k] || []).forEach(function (x) { if (x[1]) add(x[0], x[1], 1); });
+      reported(f, k).forEach(function (x) { if (x[1]) add(x[0], x[1], 1); });
       var t = SP().ranked(f, k, f === fam ? text : null); t = t.more.concat(t.less); t.forEach(core); return t;
     }
     LATER[kind].forEach(function (k) { ids = ids.concat(round(fam, k)); });
@@ -399,8 +411,8 @@
     c = m.card && SP().card(m.card); fam = c ? c.job : m.job;
     // The lists of a mix take turns, so that each interview and each topic added by hand gets its share of a short plan.
     lists = [fam ? famList(fam, m.kind || 'tech', textOf(m.card)) : []].concat(SP().alsoOf(m).map(function (a) { return famList(a.job.id, a.kind.id, a.text); }),
-      [flat(uniq((m.add || []).map(movedTopic)).map(topic).filter(Boolean).map(function (t) { return t.core.map(function (r) { var n = asked(r).n; return { ref: r, n: n, freq: freqOf(n) }; }); }))]);
-    lists = lists.map(function (l) { return l.filter(function (x) { if (drop[topicOf(x.ref)]) return false; if (!own(by, x.ref) || by[x.ref].n < x.n) by[x.ref] = x; return true; }).map(function (x) { return x.ref; }); });
+      [flat(uniq((m.add || []).map(movedTopic)).map(topic).filter(Boolean).map(function (t) { return t.core.map(function (r) { return { ref: r, n: asked(r).n, freq: best(r) }; }); }))]);
+    lists = lists.map(function (l) { return l.filter(function (x) { if (drop[topicOf(x.ref)]) return false; var y = own(by, x.ref) ? by[x.ref] : null; if (!y || (y.later && !x.later) || (!y.later === !x.later && (y.freq < x.freq || (y.freq === x.freq && y.n < x.n)))) by[x.ref] = x; return true; }).map(function (x) { return x.ref; }); });
     return SP().turns(lists).map(function (r) { return by[r]; });
   }
   // How often a question was reported: for the plan o, or for the one in the address, or in all reports.
@@ -409,8 +421,7 @@
   function count(ref, o) {
     if (o === undefined && window.PLANS) o = HERE = HERE || SP().here();
     if (o && (LAST.o !== o || !LAST.by)) { LAST = { o: o, by: {} }; list(o).forEach(function (x) { LAST.by[x.ref] = x; }); }
-    var n = asked(ref).n;
-    return (o && LAST.by[ref]) || { ref: ref, n: n, freq: freqOf(n) };
+    return (o && LAST.by[ref]) || { ref: ref, n: asked(ref).n, freq: best(ref) };
   }
 
   // ------------------------------------------------------------ the plan

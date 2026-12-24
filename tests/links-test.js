@@ -76,6 +76,8 @@ function faults(href) {
 // ---------------------------------------------------------------- collect
 const PAGES = [...new Set(fs.readdirSync(SITE).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)).concat(NEW.map((f) => f.slice(0, -5))))];
 const LINK = new RegExp('[^\\s"\'`<>()|\\[\\]\\\\{},;]*\\b(?:' + PAGES.join('|') + ')\\.html(?:[?#][^\\s"\'`<>()|\\[\\]\\\\{}]*)?', 'g');
+// A page of the site that nobody knows: href="glosary.html", ](../../site/quizz.html), href('termz.html').
+const UNKNOWN = /(?:href=\\?["']|href\(["']|\]\((?:\.\.\/)*site\/|`site\/)([a-z0-9-]+\.html)/g;
 // A page and its parameters as two texts: href('quiz.html', 'topics=sql&start=1').
 const CALL = /href\('([a-z]+\.html)', '([\w=&,-]+)'\)/g;
 const walk = (dir, test) => !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name), test) : test.test(d.name) ? [path.join(dir, d.name)] : []));
@@ -103,6 +105,7 @@ function collect() {
     };
     let m; LINK.lastIndex = 0;
     while ((m = LINK.exec(text))) add(m[0], m.index);
+    if (set !== 'small pages in the old folders') for (UNKNOWN.lastIndex = 0; (m = UNKNOWN.exec(text));) if (PAGES.indexOf(m[1].slice(0, -5)) < 0) links.push({ href: m[1], file: rel, line: text.slice(0, m.index).split('\n').length, set });
     if (code) for (at = 0, line = 1, CALL.lastIndex = 0; (m = CALL.exec(text));) links.push({ href: m[1] + '?' + m[2], file: rel, line: text.slice(0, m.index).split('\n').length, set });
   }));
   return links;
@@ -234,6 +237,8 @@ if (require.main === module) {
   // A link to a text must open that text, or the topic that says it better (field also).
   const lost = Object.keys(told).concat(Object.keys(deeper)).filter((r) => { const p = O.place(r); return !p || p.q !== r || !(told[r] || deeper[r]).includes(p.topic); });
   say(!lost.length, 'each question opens in a topic that lists it' + (lost.length ? ': not ' + lost.slice(0, 10).join(', ') : ''));
+  const none = Object.keys(told).concat(Object.keys(deeper)).filter((r) => !exists(r)).concat(Object.keys(cases).filter((r) => !caseExists(r)));
+  say(!none.length, 'each question and task that a topic lists exists' + (none.length ? ': not ' + none.slice(0, 10).join(', ') : ''));
   const nowhere = Object.keys(W.PLACES || {}).filter((k) => !O.place(k));
   say(!nowhere.length, 'every text of the guides has a topic' + (nowhere.length ? ': not ' + nowhere.slice(0, 20).join(', ') : ''));
   if (Object.keys(early).length) console.log('\nNot built yet: ' + Object.keys(early).join(', '));

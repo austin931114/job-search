@@ -25,13 +25,16 @@
   // ------------------------------------------------------------ words
   // Words that say nothing about the topic. They count only when a search has no other word, and in whole phrases.
   var STOP = {};
-  split('a an the and or but if then than that this these those there here is are was were be been being am to of in on at by for from with without into onto as it its their his her your you they them we our us not no nor so such can cant could should would may might must will wont shall do dont does doesnt did didnt done has have had having which who whom whose what when where why how i im me my he she one just very also about up out off some any all each more most other only own same too yes get got between').forEach(function (w) { STOP[w] = true; });
+  split('a an the and or but if then than that this these those there here is are was were be been being am to of in on at by for from with without into onto as it its their his her your you they them we our us not no nor so such can cant could should would may might must will wont shall cannot do dont does doesnt did didnt done has have had which who whom whose what when where why how i im me my he she one just very also about up out off some any all each more most other only own same too yes get got between').forEach(function (w) { STOP[w] = true; });
+  // Words of any interview question. They count, but much less than the others.
+  var SOFT = {};
+  split('interview question answer explain describe difference example handle multiple several many different big biggest good best new way thing tell give use using make need want know time work working job team company approach').forEach(function (w) { SOFT[w] = SOFT[stem(w)] = true; });
   function words(text) {
     return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/'(s|re|ve|ll|d|m)\b/g, '').replace(/'/g, '').split(/[^a-z0-9+#]+/).filter(Boolean);
   }
   // The base of a word, so that plural and singular, and "cache" and "caching", are the same.
   function stem(w) {
-    if (w.length < 4 || /\d/.test(w)) return w;
+    if (w.length < 4 || /\d/.test(w) || w === 'cors') return w;
     function sound(s) { return s.length > 2 && /[aeiouy]/.test(s); }
     if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y'; else if (/(ss|x|ch|sh|zz)es$/.test(w)) w = w.slice(0, -2); else if (/[^sui]s$/.test(w)) w = w.slice(0, -1);
     if (/ing$/.test(w) && sound(w.slice(0, -3))) w = w.slice(0, -3); else if (/[^e]ed$/.test(w) && sound(w.slice(0, -2))) w = w.slice(0, -2);
@@ -39,7 +42,8 @@
     if (w.length > 9 && /ment$/.test(w)) w = w.slice(0, -4);
     return w.length > 4 && /e$/.test(w) ? w.slice(0, -1) : w;
   }
-  function stems(text) { return words(text).filter(function (w) { return !STOP[w]; }).map(stem); }
+  // The words of a text of the index. A name such as AccessDenied counts as one word, and as its parts.
+  function stems(text) { return words(String(text || '').replace(/[A-Za-z]*[a-z][A-Z][A-Za-z]*/g, function (x) { return x + ' ' + x.replace(/([a-z])([A-Z])/g, '$1 $2'); })).filter(function (w) { return !STOP[w]; }).map(stem); }
 
   // ------------------------------------------------------------ the index
   // How much a word counts, by where it stands.
@@ -104,9 +108,9 @@
     function hit(x, q) { if (!(out[x] >= q)) out[x] = q; any = true; }
     if (I.post[s]) hit(s, 1);
     var exact = any;
-    if (last || !exact) I.list.forEach(function (x) { if (x !== s && x.length > w.length - 1 && (x.indexOf(w) === 0 || x.indexOf(s) === 0 && s.length > 2)) hit(x, 0.55 + 0.35 * s.length / x.length); });
+    if (last || !exact) I.list.forEach(function (x) { if (x !== s && x.length > w.length - 1 && (x.indexOf(w) === 0 || x.indexOf(s) === 0 && s.length > 4)) hit(x, 0.55 + 0.35 * s.length / x.length); });
     // Not in any text: one typing mistake, or a longer form of a word that is there.
-    if (!any && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && (near(s, x, false) || near(w, x, false))) hit(x, 0.75); else if (x.length > 3 && s.indexOf(x) === 0 && s.length - x.length < 4) hit(x, 0.5); });
+    if (!exact && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && (near(s, x, false) || near(w, x, false))) hit(x, 0.75); else if (x.length > 3 && s.indexOf(x) === 0 && s.length - x.length < 4) hit(x, 0.5); });
     if (!any && w.length > 4 && last) I.list.forEach(function (x) { if (x.length > 4 && near(s, x, true)) hit(x, 0.6); });
     if (!any && w.length > 2) I.list.forEach(function (x) { if (x.indexOf(s) > 0) hit(x, 0.45); });
     return out;
@@ -125,10 +129,10 @@
         if (g !== best && g.way.join(' ') !== best.way.join(' ')) return;
         g.all.forEach(function (w) {
           var l = w.filter(function (x) { return !STOP[x]; });
-          if (w !== g.way && l.length) ways.push(l.map(function (x) { var o = {}; o[x] = 0.92; return o; }));
+          if (w !== g.way && l.length) ways.push(l.map(function (x) { var o = {}; o[x] = 0.85; return o; }));
         });
       });
-      slots.push({ ways: ways });
+      slots.push({ ways: ways, soft: len === 1 && !!SOFT[raw[i]] });
       i += len;
     }
     return slots;
@@ -155,7 +159,8 @@
         for (var k = 0; k < n; k++) if (low && low[k] > best[k]) best[k] = low[k];
       });
       for (d = 0; d < n; d++) if (best[d]) df++;
-      s.weight = 0.4 + 0.6 * Math.log((n + 1) / (df + 1)) / Math.log(n + 1);
+      if (!df) return; // a word that stands nowhere says nothing
+      s.weight = (0.4 + 0.6 * Math.log((n + 1) / (df + 1)) / Math.log(n + 1)) * (s.soft ? 0.25 : 1);
       total += s.weight;
       for (d = 0; d < n; d++) if (best[d]) { sum[d] += best[d] * s.weight; cover[d] += s.weight; }
     });
@@ -165,7 +170,7 @@
     o = o || {};
     var I = index(), out = { text: text, groups: [], near: [], seen: {} }, raw = words(text), max = o.max || 6;
     if (raw.join('').length < 2) return out;
-    var S = scores(parse(text)), phrase = ' ' + raw.join(' ') + ' ', by = {}, top = 0;
+    var S = scores(parse(text)), phrase = ' ' + raw.join(' ') + ' ', by = {};
     out.seen = S.seen;
     I.docs.forEach(function (x, d) {
       if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
@@ -177,11 +182,11 @@
         // The same words in the same order, the whole name, or a name with few other words fit better.
         if (raw.length > 1 && norm.indexOf(phrase) >= 0) f += norm.indexOf(phrase) === 0 ? 0.5 : 0.4;
         if (f > 0.7) f += 0.3 * raw.length / Math.max(raw.length, split(norm).length);
-        if (exact(x, phrase, raw)) { f += 0.5; x.is = phrase; }
       }
+      var is = exact(x, phrase, raw);
+      if (is) { f = Math.max(f, 1) + 0.5; cover = 1; }
       f *= cover * cover;
-      top = Math.max(top, f);
-      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover });
+      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is });
     });
     KINDS.forEach(function (k, order) {
       var l = by[k[0]];
@@ -190,8 +195,10 @@
       l.forEach(function (r) { r.level = Math.round(r.f * 10); });
       l.sort(function (a, b) { return b.level - a.level || b.x.n - a.x.n || b.f - a.f; });
       var first = l[0], keep = l.filter(function (r) { return r.cover > first.cover - 0.15 && r.f > first.f * 0.3; });
-      // The best group first. An employer or a job by its name, then questions that hold the words themselves.
-      var is = first.x.is === phrase, q = k[0] === 'questions', rank = is && !q && k[0] !== 'words' ? 4 : q && first.f > 0.75 ? 3 : is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
+      // The best group first: a topic, an employer or a task by its name, then up to 3 topics that hold all the words in their
+      // names, then questions that hold the words themselves.
+      var q = k[0] === 'questions', few = k[0] === 'topics' && first.cover > 0.99 && first.f > 0.8 && l.filter(function (r) { return r.cover > 0.99 && r.f > 0.8; }).length < 4;
+      var rank = first.is && !q && k[0] !== 'words' ? 4 : few ? 3.5 : q && first.f > 0.75 ? 3 : first.is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
       out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, list: keep.slice(0, o.full === k[0] ? 200 : max).map(function (r) { return result(r.x); }) });
     });
     // A group that fits much worse than the best one says nothing.
@@ -200,13 +207,18 @@
     if (!out.groups.length) out.near = nearest(raw);
     return out;
   }
-  // Is the search text the whole name of this result? An employer also counts by the first words of its name.
+  // Is the search text the whole name of this result? An employer also counts by the first words of its name, and a topic by
+  // what people type for it (MEANT in tools/build-search.js), in any order.
   function exact(x, phrase, raw) {
-    if (x.norm === phrase || (x.employer && (' ' + words(x.employer).join(' ') + ' ').indexOf(phrase) === 0)) return true;
-    if (raw.join('-') === x.id) return true;
-    var also = x.kind === 'jobs' && !x.employer ? x.also : x.kind === 'words' ? x.full : '';
-    return !!also && also.split(', ').some(function (a) { return ' ' + words(a).join(' ') + ' ' === phrase; });
+    if (x.kind === 'questions') return false;
+    if (!x.names) {
+      x.names = [x.own].concat(x.kind === 'jobs' && !x.employer ? x.also.split(', ') : x.kind === 'words' && x.full ? [x.full] : []).map(function (a) { return ' ' + words(a).join(' ') + ' '; });
+      x.typed = x.kind === 'topics' && x.t.also ? x.t.also.split(', ').map(sorted) : [];
+      if (x.employer) x.first = ' ' + words(x.employer).join(' ') + ' ';
+    }
+    return x.names.indexOf(phrase) >= 0 || (!!x.first && x.first.indexOf(phrase) === 0) || raw.join('-') === x.id || (!!x.typed.length && x.typed.indexOf(sorted(phrase)) >= 0);
   }
+  function sorted(text) { var l = stems(text); return (l.length ? l : words(text)).sort().join(' '); }
   // Nothing fits: the 3 topics whose names share the most letter triples with the text.
   function nearest(raw) {
     function parts(s) { var o = {}; s = ' ' + s + ' '; for (var i = 0; i < s.length - 2; i++) o[s.substr(i, 3)] = true; return o; }

@@ -1367,7 +1367,7 @@
       group: "end",
       imp: "less",
       title: "References, timing and the offer",
-      why: "67% of managers in the survey published in 2023 asked people they knew about a candidate, and 60% took formal references. [[survey]] You cannot practice this part, but you can prepare it in an hour.",
+      why: "About 67% of managers in the survey published in 2023 asked people they knew about a candidate, and about 60% took formal references. [[survey]] You cannot practice this part, but you can prepare it in an hour.",
       terms: ["back-channel-reference"],
       what: "After the last round they check your story, compare people and decide. Some employers ask for references earlier than you may expect. Many also ask people you did not name.",
       table: {

@@ -143,6 +143,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       jpmc: { g: OWN, t: "JPMorgan Chase: contingent worker onboarding form guide (December 2023)", u: "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/documents/candidate-form-submission-user-guide.pdf" },
       workday_dup: { g: OWN, t: "Workday documentation: how duplicate agency candidates are found", u: "https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/recruiting-agencies/urs1517229547442.html" },
       beeline_dup: { g: OWN, t: "Beeline documentation: candidate and worker duplicate check", u: "https://docs.bpe.beeline.com/beeline-professional/sourcing/candidate-duplicate-check.html" },
+      beeline_sub: { g: OWN, t: "Beeline help for suppliers: how to submit a candidate", u: "https://hub.beeline.com/suppliers-313/how-to-submit-a-candidate-1752" },
       hireright_self: { g: OWN, t: "HireRight: how self-employment is verified", u: "https://support.hireright.com/en-US/articles/self-employment" },
       polisen: { g: OWN, t: "Swedish Police Authority: criminal record extracts for use abroad (reviewed April 8, 2026)", u: "https://polisen.se/en/services-and-permits/police-record-extracts/extracts-to-be-used-abroad/" },
       // Law firm summaries

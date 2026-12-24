@@ -128,10 +128,14 @@ deploy = release = rollout
 rollback = roll back
 bug = defect
 customer = client
+coworker = colleague = teammate = team member
+drop = fell = decrease = decline = went down
 angry = upset = mad = difficult = frustrated = rude
 priority = prioritize = prioritization
 conflict = disagreement = disagree
 mistake = failure = fail
+achievement = accomplishment = proud
+reply = response
 resume = cv
 boss = manager
 salary = pay = compensation = comp
@@ -150,19 +154,24 @@ mock call = role play = roleplay
 // What people type, and the topics that it means, for words that the topics and questions do not use themselves.
 const MEANT = `
 tell me about yourself, introduce yourself, elevator pitch, walk me through your resume = hire-intro
-why this company, why us, why do you want to work here, why this role, motivation = why
-salary, salary expectations, how much do you want to earn, pay range = hire-pay
-do you have any questions for us, questions to ask = questions
-gap in resume, employment gap, laid off, why did you leave = hire-leaving
+why this company, why us, why do you want to work here, why this role, why this job, motivation = why
+salary, salary expectations, expected salary, how much do you want to earn, pay range = hire-pay
+do you have any questions for us, questions to ask, questions to ask the interviewer, questions for the interviewer = questions
+gap in resume, employment gap, laid off, layoff, why did you leave, why are you leaving, why are you leaving your job, leaving your last job = hire-leaving
 overqualified, career change, change of career = hire-fit
-greatest strength, greatest weakness, strengths and weaknesses = stories
-star method, behavioral, behavioural, time when = stories
-type a url, enter a url, type google.com = open
-website is slow, slow website, slow page, page load = api-fault
-website is down, site down = method
-cannot connect, connection refused, connection timed out = db-connect
+strength, weakness, greatest strength, greatest weakness, strengths and weaknesses, star method, behavioral, behavioral questions, behavioural = stories
+conflict with a coworker, conflict with your manager, conflict, failure, tell me about a time, tell me about a time you failed = stories
+type a url, enter a url, type google.com, what happens when you type a url = open
+slow website, website is slow, slow page, page load time = browser
+website is down, site is down, app is down = method
 stakeholder management, difficult stakeholder = pm-people
-irate customer, customer yelling, unhappy customer = angry
+irate customer, difficult customer, unhappy customer = angry
+too expensive, price objection, competitor is cheaper = objections
+metric drop, metric dropped, revenue dropped, sales dropped, conversion dropped, why did the metric change = bizcase
+outage, production is down, major incident = incident
+prioritize, prioritization, multiple priorities, competing priorities = pm-intake
+system design, system design interview, system design round, architecture question = design-how
+biggest achievement, greatest accomplishment, project you are proud of = project
 `;
 
 const lines = (s) => s.trim().split('\n').map((l) => l.trim()).filter(Boolean);

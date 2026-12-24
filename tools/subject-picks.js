@@ -137,7 +137,7 @@ function compute(data) {
   const S = list.map((s) => {
     out[s.id] = { q: [], ex: [], term: [] };
     const o = { id: s.id, re: s.find ? new RegExp(s.find, 'i') : null };
-    ['topics', 'all', 'rest', 'q', 'ex', 'term'].forEach((k) => { o[k] = split(s[k]); });
+    ['topics', 'all', 'rest', 'not', 'q', 'ex', 'term'].forEach((k) => { o[k] = split(s[k]); });
     return o;
   });
   [['q', W.QUESTIONS], ['ex', W.SCEN], ['term', W.GLOSSARY]].forEach(([kind, items]) => items.forEach((x) => {
@@ -145,6 +145,7 @@ function compute(data) {
     S.forEach((s) => { if (s[kind].indexOf(x.id) >= 0 || (s.re && s.topics.some((t) => ts.indexOf(t) >= 0) && s.re.test(tx)) || s.all.indexOf(first(x)) >= 0) got.add(s.id); });
     if (!got.size) { const r = S.filter((s) => s.rest.indexOf(first(x)) >= 0)[0]; if (r) got.add(r.id); }
     S.forEach((s) => { if (s.all.some((t) => ts.indexOf(t) >= 0)) got.add(s.id); });
+    S.forEach((s) => { if (got.size > 1 && s.not.indexOf(x.id) >= 0) got.delete(s.id); });
     got.forEach((id) => { out[id][kind].push(x.id); });
   }));
   list.forEach((s) => {

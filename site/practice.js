@@ -91,14 +91,21 @@
   }
 
   // ------------------------------------------------------------ feedback in a few words
-  function bare(html) { return String(html || '').replace(/<sup\b[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:?!])(?=\s|$)/g, '$1').trim(); }
+  // The words of a piece of HTML, as plain text.
+  function bare(html) {
+    var t = String(html || '').replace(/<sup\b[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, ' ');
+    [['&lt;', '<'], ['&gt;', '>'], ['&quot;', '"'], ['&#39;', "'"], ['&nbsp;', ' '], ['&amp;', '&']].forEach(function (x) { t = t.split(x[0]).join(x[1]); });
+    return t.replace(/\s+/g, ' ').replace(/ ([.,;:?!])(?=\s|$)/g, '$1').trim();
+  }
   // A key point (HTML) as a reminder of at most 14 words: its bold name ("The number:"), else its first sentence, cut at a comma.
   // The result is safe HTML.
   function brief(html) {
     var b = /^\s*<(b|strong)>([\s\S]*?)<\/\1>\s*([.:;]?)/.exec(html || ''), t = bare(b && (b[3] || /[.:;]\s*$/.test(b[2])) ? b[2] : html).split(/[.;:?!]["']?(?=\s|$)/)[0].replace(/[\s,.:;]+$/, ''), w = t.split(' '), i;
-    if (w.length <= 14) return t;
-    for (i = 13; i > 2; i--) if (/,$/.test(w[i])) return w.slice(0, i + 1).join(' ').replace(/,$/, '');
-    return w.slice(0, 12).join(' ') + ' ...';
+    if (w.length > 14) {
+      for (i = 13; i > 2 && !/,$/.test(w[i]); i--);
+      t = i > 2 ? w.slice(0, i + 1).join(' ').replace(/,$/, '') : w.slice(0, 12).join(' ') + ' ...';
+    }
+    return P.esc(t);
   }
   // The first sentence of an explanation (text with the marks of Prep.fmt), at most about 30 words.
   function sentence(text) {
@@ -172,30 +179,24 @@
     else { job = M.jobs().filter(function (j) { return j.role === P.role; })[0]; refs = job ? A().list({ job: job.id, kind: 'tech' }).map(function (x) { return x.ref; }) : []; }
     return uniq(refs.map(A().topicOf)).filter(Boolean).slice(0, n || 4);
   }
-  // topicField(box, { offer: [ids], only: function (id), on: function (id), id: 'the id of the field' }): a field, and up to 6
-  // topics as buttons. only: which topics count, such as those with quiz questions.
+  // topicField(box, { offer: [ids], only: function (id), on: function (id) }): the search of search.js for topics alone, with a few
+  // topics to tap under it. only: which topics count, such as those with quiz questions. Returns the field.
   function topicField(box, opts) {
-    function ok(id) { return !opts.only || opts.only(id); }
-    box.innerHTML = '<label class="lab" for="' + opts.id + '">' + 'Which topic?' + '</label><input class="find" type="search" id="' + opts.id + '" placeholder="DNS, SQL, Docker ..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
-      '<div class="pick hits" role="group" aria-label="Topics"></div><p class="hint none" role="status"></p>';
-    var input = box.querySelector('input'), hits = box.querySelector('.hits'), none = box.querySelector('.none');
-    function draw() {
-      var t = input.value.trim(), ids = t ? uniq(M.findSubjects(t).map(function (x) { return x.s.id; })).filter(ok).slice(0, 6) : (opts.offer || []).filter(ok);
-      hits.innerHTML = ids.map(function (id) { return '<button type="button" data-topic="' + P.esc(id) + '">' + P.esc(M.subject(id).name) + '</button>'; }).join('');
-      none.textContent = t.length > 1 && !ids.length ? 'No topic has this name. Try a shorter word.' : '';
+    box.innerHTML = '<p class="lab">Which topic?</p><div class="find"></div><p class="hint none" role="status"></p><div class="pick hits" role="group" aria-label="Topics to choose">' +
+      (opts.offer || []).filter(function (id) { return !opts.only || opts.only(id); }).map(function (id) { return '<button type="button" data-topic="' + P.esc(id) + '">' + P.esc(M.subject(id).name) + '</button>'; }).join('') + '</div>';
+    var hits = box.querySelector('.hits'), none = box.querySelector('.none');
+    function choose(id) {
+      if (!A().topic(id) || (opts.only && !opts.only(id))) { none.textContent = 'This topic has no quiz questions yet. Choose another one.'; return; }
+      opts.on(A().topic(id).id);
     }
-    input.addEventListener('input', draw);
-    input.addEventListener('keydown', function (e) { var b = e.key === 'Enter' && hits.querySelector('button'); if (b) { e.preventDefault(); b.click(); } });
-    hits.addEventListener('click', function (e) { var b = e.target.closest('[data-topic]'); if (b) opts.on(b.getAttribute('data-topic')); });
-    draw();
-    return input;
+    hits.addEventListener('click', function (e) { var b = e.target.closest('[data-topic]'); if (b) choose(b.getAttribute('data-topic')); });
+    return window.SiteSearch ? window.SiteSearch.mount(box.querySelector('.find'), { kinds: ['topics'], inline: true, label: 'Which topic?', placeholder: 'Type a topic, such as DNS',
+      pick: function (r) { choose(r.topic || r.id); }, shown: function (text) { none.textContent = ''; hits.hidden = !!text; } }) : null;
   }
 
   // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
-    'input.find{display:block;width:100%;min-height:48px;margin:0;padding:.6rem 1rem;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm)}' +
-    'input.find:focus{outline:2px solid var(--accent);outline-offset:1px}' +
-    '.pick.hits{margin:.6rem 0 1.1rem}.pick.hits:empty,.none:empty{display:none}' +
+    '.pick.hits{margin:.6rem 0 0}.pick.hits:empty,.pick.hits[hidden],.none:empty{display:none}' +
     '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}' +
     '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +
     '.rows2 li>button:hover{background:var(--hover)}' +

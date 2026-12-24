@@ -236,11 +236,12 @@ details.fold > .fold { margin-bottom: 0; }
   function inPlan(p) { return uniq(refsOf(p).map(A.topicOf)); }
   function chip(attr, value, name, sign, say) { return '<button type="button"' + data(attr, value) + ' aria-label="' + esc(say + ': ' + name) + '">' + esc(name) + ' <span class="x" aria-hidden="true">' + sign + '</span></button>'; }
   function topics(p) {
-    var m = mixOf(p), have = inPlan(p), gone = ((m && m.drop) || []).filter(function (id) { return M.subject(id); });
+    var m = mixOf(p) || {}, have = inPlan(p), added = (m.add || []).filter(M.subject), gone = (m.drop || []).filter(M.subject);
     function chips(ids, attr, sign, say) { return '<div class="pick">' + ids.map(function (id) { return chip(attr, id, M.subject(id).name, sign, say); }).join('') + '</div>'; }
     return fold('topics', 'Add or drop topics', have.length ? plural(have.length, 'topic') : '', '<label class="lab" for="topicFind">Add a topic</label><input type="search" class="field" id="topicFind" placeholder="A topic, such as DNS" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="found" id="topicFound" aria-live="polite"></ul>' +
+      (added.length ? '<span class="lab">You added</span>' + chips(added, 'drop', '×', 'Drop') : '') + (gone.length ? '<span class="lab">You dropped</span>' + chips(gone, 'add', '+', 'Put back') : '') +
       fold('groups', 'Add a whole group', '', '<div class="pick">' + window.SUBJECTS.map(function (g) { var n = g.list.filter(function (x) { return have.indexOf(x.id) < 0; }).length; return n ? chip('add-group', g.id, g.name, '+' + n, 'Add ' + plural(n, 'topic')) : ''; }).join('') + '</div>') +
-      (have.length ? fold('drops', 'Drop a topic', '', chips(have, 'drop', '×', 'Drop')) : '') + (gone.length ? fold('gone', 'Put back a topic', plural(gone.length, 'topic') + ' dropped', chips(gone, 'add', '+', 'Put back')) : ''));
+      (have.length ? fold('drops', 'Drop a topic', '', chips(have, 'drop', '×', 'Drop')) : ''));
   }
   // The topics that match what is typed.
   function found(p, text) {
@@ -449,7 +450,7 @@ Ask.ready(function () {
   }
   function topics(add, drop) {
     var x = X.withTopics(o, add, drop);
-    if (x === o) redraw(0, '#topicFind'); else location.href = Ask.href.plan(x) + '#topics';
+    if (x === o) redraw(0, '#topics > summary'); else location.href = Ask.href.plan(x) + '#topics';
   }
 
   if (!o) {

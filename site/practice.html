@@ -43,6 +43,7 @@ main.one > h1 { margin-bottom: 0.9rem; }
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
 <script src="ask.js"></script>
+<script src="search.js"></script>
 <script src="practice.js"></script>
 <script>
 // Practice: a mock interview (the main one), a quick quiz, or a task. Each choice becomes the address of mock.html, quiz.html,
@@ -70,14 +71,14 @@ main.one > h1 { margin-bottom: 0.9rem; }
 
     // One card: the choice that is pressed, what it holds, and the address behind Start. A topic is searched first.
     function wire(box, st, what, href, only) {
-      var line = box.querySelector('.what'), go = box.querySelector('.go'), id = box.id + 'Topic';
+      var line = box.querySelector('.what'), go = box.querySelector('.go'), field = null;
       function draw(focus) {
         [].forEach.call(box.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
         [].forEach.call(box.querySelectorAll('[data-n]'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-n')) === st.n)); });
         if (st.from === 'topic' && !st.topic) {
-          if (!line.querySelector('input')) X.topicField(line, { id: id, offer: offer, only: only, on: function (t) { st.topic = t; draw(); go.focus(); } });
-          if (focus) line.querySelector('input').focus();
-        } else line.innerHTML = st.from === 'topic' ? '<p class="chosen">' + esc(A.topic(st.topic).name) + ' <button type="button" class="other">Change</button></p>' : what() ? '<p class="hint">' + esc(what()) + '</p>' : '';
+          if (!field) field = X.topicField(line, { offer: offer, only: only, on: function (t) { st.topic = t; draw(); go.focus(); } }) || {};
+          if (focus && field.focus) field.focus();
+        } else field = null, line.innerHTML = st.from === 'topic' ? '<p class="chosen">' + esc(A.topic(st.topic).name) + ' <button type="button" class="other">Change</button></p>' : what() ? '<p class="hint">' + esc(what()) + '</p>' : '';
         if (st.from === 'topic' && !st.topic) go.removeAttribute('href'); else go.href = href();
         go.setAttribute('role', 'button');
       }

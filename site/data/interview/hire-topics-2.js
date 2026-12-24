@@ -618,7 +618,7 @@
       imp: "less",
       title: "What you sign: non-compete and invention clauses",
       why: "Restrictive clauses come in some offer letters, and they can limit your next job or claim your side projects. Virginia's ban on non-competes does not protect everyone.",
-      what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable. This is general information, not legal advice.",
+      what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. A hire who earns more and has no right to overtime can still be bound, if a court finds the terms reasonable. This is general information, not legal advice.",
       table: {
         head: ["Clause", "What to check"],
         rows: [

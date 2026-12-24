@@ -19,8 +19,8 @@ function check(name, ok, detail) {
 const SEARCHES = [
   ['dns', 'dns'], ['what happens when you type a url', 'open net-short'], ['kuberntes', 'k8s'], ['slow query', 'db-slow'], ['angry customer', 'angry'],
   ['tell me about yourself', 'hire-intro'], ['stakeholder', 'pm-people'], ['window functions', 'db#window dai-sql'], ['why do you want to work here', 'why'],
-  ['aws-support', 'job:aws-support'], ['databento', 'card:databento'], ['rag', 'rag'], ['p95', 'word:p95-p99 word:p95 word:percentile'], ['salary', 'hire-pay offer'],
-  ['sql joins', 'db#joins coding#fanout'], ['502', 'network#5xx sup-dep-elb'], ['load balancer', 'lb'], ['terraform state', 'devops#state sup-dep-terraform'],
+  ['aws-support', 'job:aws-support'], ['databento', 'card:databento'], ['rag', 'rag'], ['p95', 'word:p99'], ['salary', 'hire-pay offer'],
+  ['sql joins', 'db#joins coding#fanout ana-sql word:sql-join'], ['502', 'network#5xx sup-dep-elb'], ['load balancer', 'lb'], ['terraform state', 'devops#state sup-dep-terraform'],
   ['conflict with a coworker', 'stories'], ['revenue dropped', 'bizcase'], ['a/b test', 'stats'], ['p value', 'stats-basics word:p-value'], ['earned value', 'pm-budget'],
   ['critical path', 'plan'], ['docker image too big', 'docker'], ['crashloopbackoff', 'devops#crash'], ['disk full', 'disk'], ['cannot ssh', 'linux-in'], ['subnet mask', 'network#cidr word:subnet-mask'],
   ['tcp vs udp', 'network#tcpudp'], ['certificate expired', 'tls'], ['cors', 'web#web-cors browser'], ['idempotent', 'design#idempotency dataeng#daily'], ['s3 access denied', 'iam'],
@@ -28,7 +28,7 @@ const SEARCHES = [
   ['dbt incremental', 'dbt'], ['dax', 'powerbi'], ['vlookup', 'excel'], ['prompt injection', 'aieng#a-secure'], ['why are you leaving your job', 'hire-leaving'], ['overqualified', 'hire-fit'],
   ['questions to ask the interviewer', 'questions'], ['capacity planning', 'dc-capacity'], ['pue', 'dcc-cooling word:pue'], ['raid', 'dct-stor word:raid'], ['outage', 'incident'], ['postmortem', 'postmortem'],
   ['demo', 'demo'], ['discovery call', 'discovery'], ['too expensive', 'objections'], ['data engineer', 'job:data-eng'], ['technical account manager', 'job:implementation'], ['negotiate offer', 'hire-offer'],
-  ['take home', 'takehome takehome-data'], ['url shortener', 'devops#sre-shortener'], ['leadership principles', 'lp'], ['load average', 'load'], ['connection refused', 'db-connect network#handshake'],
+  ['take home', 'takehome takehome-data'], ['url shortener', 'devops#sre-shortener'], ['leadership principles', 'lp'], ['load average', 'load'], ['connection refused', 'task:network#nsc-5 network#handshake db-connect'],
   ['undo git commit', 'git'], ['snowflake', 'warehouse snowflake-more'], ['churn', 'metrics word:churn'], ['mandarin', 'hire-mandarin']
 ];
 // Two ways to say the same thing find the same thing first.

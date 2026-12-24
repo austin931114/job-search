@@ -251,7 +251,7 @@
         ]
       },
       more: [
-        "**Some client systems want more.** For their duplicate checks they ask for identifiers, such as a date of birth or part of a national ID number, in a format each client sets. [[beeline_dup]]",
+        "**Some client systems want more.** Beeline's duplicate check, for example, also compares the date of birth and a national ID number. [[beeline_dup]] Its ID fields can want another format at each client. [[beeline_sub]] So ask which part the client's system needs, and enter only that.",
         "**An example.** JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]]",
         "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. The FTC adds high pay for little work, an offer you never applied for, and any job reshipping packages. [[ftc_scam ftc_text ftc_jobs kforce_fraud]]",
         "**Why clients check faces now.** The FBI has warned that North Korean IT workers use stolen identities, face-swapping in video interviews and paid stand-ins to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk ic3_nk26]]",
@@ -275,7 +275,7 @@
       short: "I'd stop and send nothing. A real agency interviews you before an offer, never asks you to buy equipment or send money, and collects bank details only after you accept a written offer, through its secure portal. I'd find the agency's official site myself and ask its fraud address whether the recruiter is real. If it's a scam, I'd report it to the FBI's internet crime center and the FTC, and block the number.",
       points: ["**Send nothing.** Stop there, and share no bank details or ID.", "**The warning signs.** No interview, an equipment purchase and a move to WhatsApp all point to a scam.", "**Check it yourself.** Find the agency's official site yourself, not through the message, and ask its fraud address.", "**Report and block.** The FBI's internet crime center and the FTC, then block the number.", "**If you shared anything.** Freeze your credit."],
       basis: "sample",
-      s: "jpmc ic3_2025 beeline_dup kforce_fraud ftc_scam ftc_text ftc_jobs ic3_nk ic3_nk26 eeoc_cit"
+      s: "jpmc ic3_2025 beeline_dup beeline_sub kforce_fraud ftc_scam ftc_text ftc_jobs ic3_nk ic3_nk26 eeoc_cit"
     }
   ]);
 })();

@@ -13,11 +13,13 @@
 header.top { position: sticky; }
 /* style.css hangs the arrow of a closed part in an indent. In a row of ui.css the indent would cut the text. */
 #learn details.fold { margin: 0; }
-#learn details.fold > summary, .asks summary { padding-left: 0; text-indent: 0; }
+#learn details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
+#learn .asks summary { margin: 0; padding: 0.6rem 0; text-indent: 0; }
 #learn h1:focus, #learn .answer:focus { outline: none; }
 #learn .all { margin: 0 0 1.25rem; }
 #learn > .btn.big { margin-bottom: 1.5rem; }
 .stepline .back { min-width: 0; max-width: 62%; text-decoration: none; }
+.stepline .back::before { flex: none; }
 .stepline .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The question: how often, and the switch */
@@ -43,12 +45,12 @@ header.top { position: sticky; }
 .answer pre, .answer .tw { overflow-x: auto; }
 .answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .answer.text td code, .answer.text pre code { white-space: pre-wrap; }
-.answer details:not(.fold) > summary { min-height: 44px; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.answer details:not(.fold) > summary { min-height: 44px; }
 .answer details.fold details.fold > summary { font-weight: 500; }
 .answer details.fold > .in > :last-child { margin-bottom: 0; }
 .asks details { margin: 0; }
 .asks details + details { border-top: 1px solid var(--hair); }
-.asks details:not(.fold) > summary { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; line-height: 1.4; }
+.asks details > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 500; line-height: 1.4; }
 .asks summary::before { flex: none; margin: 0; transform: rotate(-45deg); }
 .asks details[open] > summary::before { transform: rotate(45deg); }
 .asks .a { margin: 0 0 0.9rem 1.05rem; }
@@ -58,11 +60,14 @@ header.top { position: sticky; }
 /* A word with an explanation: a quiet line, and room for a finger. */
 .answer button.term, .rest button.term { padding: 0.75em 0.05em; margin: -0.75em 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
 .fits { background: var(--accent-soft); border-radius: 6px; box-shadow: 0 0 0 0.35rem var(--accent-soft); }
+/* The answer opens under the mouse. Its words wait for the first move, or one of them would open at once. */
+@media (hover: hover) { #learn.still button.term { pointer-events: none; } }
 .again-say { border-top: 1px solid var(--hair); padding-top: 1.25rem; }
 .again-say p { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
 
 /* The lists of the first and the last screen */
 #learn .rows2 b { font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+#learn .rows2 small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #learn .rows2 .tick { display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
 #learn .rows2 .done .tick { font-size: 0; }
 #learn .rows2 .done .tick::after { margin: -2px auto 0; }
@@ -180,7 +185,7 @@ header.top { position: sticky; }
   // ------------------------------------------------------------ the first screen
   function first(r) {
     var n = r.refs.length, i = open(r), fresh = r.refs.every(function (ref) { return A.state(ref) === 'new'; });
-    var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + ' After it comes ' + (r.plan.test ? 'a quick quiz.' : 'a mock interview with the same ' + (n === 1 ? 'one.' : n + '.'))
+    var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + (r.plan.test ? ' Then comes a quick quiz.' : n === 1 ? ' Then it comes in a mock interview.' : ' Then the same ' + n + ' come in a mock interview.')
       : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
     return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1>' + (r.gone ? '<p>The question of this link is not here any more.</p>' : '') +
       '<p class="lead">' + plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute') + '</p><p class="all">' + all + '</p>' +
@@ -205,6 +210,18 @@ header.top { position: sticky; }
   function inside(html) { return html.slice(html.indexOf('>') + 1, html.lastIndexOf('</')); }
   function bare(html) { return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
   function plainWords(html) { return bare(html).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // Without the tag of the old pages at the start of a paragraph, and with a new name for each link that has the name of an old page.
+  function calm(html) {
+    return named(html.replace(/(<(?:p|li|td|dd)\b[^>]*>\s*)(?:<b>)?(?:More|Less) important(?:\.?<\/b>)?[,.:]?\s*(?:because )?([a-z]?)/g, function (all, open, c) { return open + c.toUpperCase(); }));
+  }
+  var OLD = /\b(subjects?|(study |interview )?guides?|study sheets?|sections?|lessons?|exercises?|scenarios?|blocks?|pieces?|patterns?)\b/i;
+  function named(html) {
+    return html.replace(/(<a\b[^>]*\shref="(\w+)\.html([^"]*)"[^>]*>)([\s\S]*?)<\/a>/g, function (all, open, page, rest, text) {
+      if (!OLD.test(text)) return all;
+      var x = read(rest.split('#')[0].replace(/&amp;/g, '&')), q = x.q && A.q(x.q), t = x.topic && A.topic(x.topic);
+      return open + esc(q ? q.title : t ? t.name : page === 'practice' || page === 'case' ? 'Tasks' : 'All topics') + '</a>';
+    });
+  }
   // About how many lines a text takes on an iPad. A closed part counts as one line, a drawing as 15.
   function lines(html) {
     var t = html.replace(/<details[\s\S]*?<\/details>/g, '<p>.</p>'), code = (t.match(/<pre[\s\S]*?<\/pre>/g) || []).join('\n').split('\n').length - 1, drawn = (t.match(/<figure|data-diagram/g) || []).length;
@@ -220,17 +237,17 @@ header.top { position: sticky; }
     var list = nodes(q.deep.replace(/\s*<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, '')), i = list.length;
     // The last small lines say who asks this, and why.
     while (i && list[i - 1].tag === 'p' && has(list[i - 1], 'small') && has(list[i - 1], 'muted')) i--;
-    who = list.slice(i).map(function (n) { return n.html.replace(/<b>(More|Less) important\.?<\/b>[,.:]?\s*(because )?([a-z]?)/i, function (all, a, b, c) { return c.toUpperCase(); }); }).join('');
+    who = calm(list.slice(i).map(function (n) { return n.html; }).join(''));
     (function go(l) {
       l.forEach(function (n) {
         if (/^h[2-4]$/.test(n.tag)) { var t = bare(n.html).replace(/^(Deep dive|Level \d+): /, ''); part(t.charAt(0).toUpperCase() + t.slice(1)); }
         else if (has(n, 'recall')) check += nodes(inside(n.html)).filter(function (d) { return d.tag === 'details'; }).map(function (d) { return d.html; }).join('');
         else if (has(n, 'card')) { part(''); go(nodes(inside(n.html))); part(''); }
         else if (has(n, 'row') && /class="btn/.test(n.html)) { stories = stories || /href="behavioral\.html/.test(n.html); }
-        else if (has(n, 'callout') && (summary(n) || (/href="(interview|guide|learn)\.html/.test(n.html) && /The full version of this/.test(n.html)))) { /* shown above, or a link to an old page */ }
+        else if (has(n, 'callout') && (summary(n) || /The full version of this/.test(n.html))) { /* shown above, or only a link to an old page */ }
         else if (has(n, 'callout') && has(n, 'trap') && !cur.name && !cur.html.trim()) traps.push(inside(n.html).replace(/<span class="label">[^<]*<\/span>/, '').replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1').trim());
         else if (has(n, 'also')) also += n.html.replace(/<b>[^<]*<\/b>\s*/, '');
-        else cur.html += n.html;
+        else cur.html += calm(n.html);
       });
     })(list.slice(0, i));
     part('');
@@ -269,16 +286,22 @@ header.top { position: sticky; }
     return (q.n ? '<p>' + plural(q.n, 'report') + ' from 2024 to 2026.' + (q.src.length ? ' For example:' : '') + '</p>' : '') + '<ul class="links">' + q.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>';
   }
   function ways(q) { return '<ul>' + q.also.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  // Key points that are long: only the first ones, at least 3, up to about 11 lines on an iPad.
+  function few(points) {
+    var n = 0, all = 0;
+    points.some(function (x, i) { all += Math.ceil(bare(x).length / 88); if (i > 2 && all > 11) return true; n = i + 1; return false; });
+    return n;
+  }
   // answer(q, depth): the answer, and what its closed parts hold when they are opened.
   function answer(q, depth) {
-    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), l = layout(d.parts, deep ? 56 : 24), name = q.trapName || 'Common mistake', fill = {};
+    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), l = layout(d.parts, deep ? 56 : 24), name = q.trapName || 'Common mistake', fill = {}, some = deep ? q.points.length : few(q.points);
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
-    fill.next = asks(q.next);
-    fill.detail = (deep ? '' : trapHtml(name, t.slice(1)) + (l.open ? '<div class="deep">' + l.open + '</div>' : '')) + (deep ? trapHtml(name, t.slice(2)) : '') + l.rest.map(function (p) { return fold(p.name || 'Read on', '', p.html); }).join('');
+    fill.next = asks(q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }));
+    function list(name, l) { return l.length ? '<h2>' + name + '</h2><ul class="pts">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }
+    fill.detail = list('More key points', q.points.slice(some)) + trapHtml(name, t.slice(deep ? 2 : 1)) + (!deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + l.rest.map(function (p) { return fold(p.name || 'Read on', '', p.html); }).join('');
     fill.asked = reported(q);
     fill.sources = (q.media || '') + (q.sources ? (q.media ? '<h3>Sources</h3>' : '') + q.sources : '');
-    var points = q.points.length ? '<h2>Key points</h2><ul class="pts">' + q.points.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '';
-    var html = '<p class="lead">' + q.short + '</p>' + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + points + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
+    var html = '<p class="lead">' + q.short + '</p>' + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', q.points.slice(0, some)) + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
       (q.next.length ? later('They may ask next', plural(q.next.length, 'question'), 'next') : '') + (fill.detail ? later('More detail', '', 'detail') : '') +
       (q.src.length ? later('Where this was asked', q.n ? plural(q.n, 'report') : '', 'asked') : '') + (fill.sources ? later(q.media ? (q.sources ? 'Sources and videos' : 'Videos and reading') : 'Sources', '', 'sources') : '') +
       (story ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '') +
@@ -311,12 +334,14 @@ header.top { position: sticky; }
   // last(r, o): o is the plan opened last, for the way on after a topic.
   function last(r, o) {
     var states = r.refs.map(function (ref) { return A.state(ref); }), n = r.refs.length, got = states.filter(function (s) { return s === 'got'; }).length, left = states.indexOf('new'), h, on;
-    h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (states.every(function (s) { return s === 'new'; }) ? esc(r.name) : got + ' of ' + n + ': Got it') + '</h1>';
+    h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (states.every(function (s) { return s === 'new'; }) ? esc(r.name) : n === 1 ? (got ? 'Got it' : 'Not yet') : got + ' of ' + n + ': Got it') + '</h1>';
     if (left >= 0) {
       h += '<p class="lead">' + (got || states.indexOf('again') >= 0 ? plural(states.filter(function (s) { return s === 'new'; }).length, 'question') + ' without an answer yet' : plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute')) + '</p>' +
         '<p><a class="btn primary big" href="' + esc(to(r, left)) + '" data-go="' + left + '">' + (left ? 'Go on with question ' + (left + 1) : 'Start') + '</a></p>';
     } else {
-      h += '<p class="lead">' + esc(r.name) + '</p>' + (r.kind === 'set' ? afterSet(r) : next('Mock interview on this topic', 'Out loud, about ' + plural(Math.min(n, 10), 'minute'), A.href.mock({ topic: r.topic.id })));
+      // A mock interview needs more than one or two questions.
+      h += '<p class="lead">' + esc(r.name) + '</p>' + (r.kind === 'set' ? afterSet(r) : n + r.topic.extra.length < 3 && r.topic.quiz ? next('Quick quiz on this topic', plural(Math.min(r.topic.quiz, 10), 'question'), M.quizHref([r.topic.id], Math.min(r.topic.quiz, 10)))
+        : next('Mock interview on this topic', 'Out loud, about ' + plural(Math.min(n, 10), 'minute'), A.href.mock({ topic: r.topic.id })));
     }
     if (states.indexOf('again') >= 0) h += '<h2 class="not">Not yet</h2>' + rows(r.refs.map(function (ref, i) { return states[i] === 'again' ? row(r, ref, i, 'Again', true) : ''; }));
     if (r.kind === 'set') { n = A.cases ? A.cases({ set: r.set.num, plan: r.o }).length : 0; return h + (n ? '<div class="rest">' + link(A.href['case']({ set: r.set.num, plan: r.o }), 'Tasks on these topics <span>' + n + '</span>', 'line') + '</div>' : '') + '</div>'; }
@@ -435,6 +460,7 @@ header.top { position: sticky; }
   function reveal() {
     if (!Q || shown) return;
     shown = true; wait = Date.now() + 350;
+    box.classList.add('still');
     history.replaceState(Object.assign({}, state(), { open: true }), '');
     box.innerHTML = L.question(R, Q, true);
     A.fix(box);
@@ -566,6 +592,7 @@ header.top { position: sticky; }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     box.addEventListener('click', tap);
     box.addEventListener('toggle', function (e) { if (e.target.open) fill(e.target); }, true);
+    document.addEventListener('pointermove', function (e) { if (e.movementX || e.movementY) box.classList.remove('still'); });
     document.addEventListener('keydown', key);
     window.addEventListener('popstate', show);
     window.addEventListener('pageshow', function (e) { if (e.persisted) P.answers(function (log) { A.useLog(log); show(); }); });
