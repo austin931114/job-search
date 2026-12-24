@@ -160,10 +160,10 @@ In order of importance:
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: how these loops usually run.
 - Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: A/B tests came up in both 2025 data scientist reports ([17] [18]), but the posting names no experiments and no analytics engineering report has one.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the BTC volatility case and the revenue drop theme are data scientist cases ([17] [21]); the posting names none.
+- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority.
 
 Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
 - Crypto basics for the recruiter's crypto question, narrowed on 2026-12-23: `ind-fin` now explains how Coinbase earns money from trading, USDC and staking, the GENIUS Act, and how much crypto this job needs. Still missing: how an exchange matches trades, what a wallet and an onchain transfer are, and how staking works: no subject explains them (`payments` covers card networks only).
-- Hex, one of the three BI tools the posting names: no subject (`looker` covers Tableau and Looker only; "hex" elsewhere means hex encoding). Low priority.
 
 ## Gaps and how to answer them (Less important)
 

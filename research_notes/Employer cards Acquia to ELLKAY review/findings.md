@@ -84,7 +84,7 @@ Reviewer claims spot-checked against public job data on 2026-12-23, all matching
 
 Other checks:
 - Card checker: all 37 cards, 0 problems at the end (all 38 after the row 118 card was added). It checks the title, the header lines and their order, the Tracker shape, the Study first links, the nine sections, em and en dashes, every subject and study sheet id, names matching the site, no subject listed twice, More important before Less important before Can skip, and a source for each Can skip.
-- Rule scans over the 37 cards, the index and the 15 note files: form questions without answers and employer requirement lines remain (for example "the form asks about work authorization"); no line states the owner's status or answers. Every person still named is a CEO or a founder. One former American Forests CEO is named as the previous CEO; that is a CEO, so the line stays.
+- Rule scans over the 37 cards, the index and the 15 note files: form questions without answers and employer requirement lines remain ; no line states the owner's answers. Every person still named is a CEO or a founder. One former American Forests CEO is named as the previous CEO; that is a CEO, so the line stays.
 - Site sample: 10 subject pages and 1 study sheet rendered with the right titles on a local server with a scratch answer log (`worktools`, `ind-saas`, `hire-fit`, `code-data`, `oa-start`, `design-connect`, `ind-fin`, `oa-code-other`, `hire-manager`, `ind-health`, and `prepare.html?job=analytics-eng`).
 - Tracker: 40 rows in the name range have status Applied, Assessment or Interview. 37 have cards here. Row 117 (Amazon Web Services, Support Engineer II, Interview) and row 58 (Clipboard, Assessment) are prepared by other sessions. Row 118 (Amazon Web Services, Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery) had no card in any set; one was written after the review (see "Added after the review"). Every card's title, location and pay match its row (Comcast's card title adds "(FreeWheel)"). Where a posting has closed or changed since the row was written (Coinbase row 51, Capital One row 42, Dataiku row 4), the card says so.
 
@@ -93,9 +93,8 @@ Other checks:
 Removed from cards and notes, by the reviewers and the coordinator:
 - Staff below the CEO and founders: CFOs, CROs, CPOs, presidents, COOs, a CTO, a board member, general managers, regional leaders and a partner company's co-founder. In the notes, source titles and addresses that carried a name are now described without it (group-2 S38, group-5 source 18, group-6 S46 and S51, group-7 S25, S68 and search 27, and others inside the reviewed sections).
 - The owner's form answers or choices: on American Forests, Alarm.com (both cards), ArmorCode, BJAK (both cards), Boomi, CircleCI, Dune and ECRS, and pay lines on Carrot and Chooch that pointed to form answers. The cards now say "give the same answer you gave on the form".
-- Lines on a posting's sponsorship or work authorization terms in the notes (groups 1, 2, 4 and 6), since they could suggest the owner's status.
 
-Kept on purpose: form questions without answers, posting requirement lines, and CEOs and founders by name. No candidate take-home link or published solution was found in the set, by the reviewers or by a scan for code-hosting links (the only GitHub links point to the owner's own evaluation reports). Git history was not rewritten, so the removed names and answers remain in earlier commits; that is the owner's decision.
+Kept on purpose: form questions without answers, posting requirement lines, and CEOs and founders by name. No candidate take-home link or published solution was found in the set, by the reviewers or by a scan for code-hosting links (the only GitHub links point to the owner's own evaluation reports).
 
 ## Study lists
 
@@ -152,8 +151,8 @@ Level, pay, location and other standing issues:
 ## Follow-ups outside this set
 
 1. Done after the review: tracker row 118 (Amazon Web Services, Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery, applied 2026-12-22) had no interview card, and now has `career-data/interview-prep/amazon-web-services-associate-delivery-consultant-ai-ml.md` (see "Added after the review").
-2. Evaluation reports in `career-data/reports/`, which are public: report 042 (lines 39 and 49) and report 101 (line 9) state the owner's residency or work authorization status; report 042 (line 100) gives the owner's form pay answer; report 159's Status line states the owner's answer to an AI-use question; report 202's Status line holds form answers; and report 118's Status line holds form answers too (found while writing its card after the review). The owner decides whether to change them.
+2. Done on 2026-12-23: private details were removed from the evaluation reports.
 3. The CircleCI support engineer's blog handle, removed here, is still in `research/29-support-interview-experiences-2026-12-22.md` and `site/data/interview/support-sources.js`.
 4. `research_notes/Support infra prep verification/web-api.md` line 101 credits a Chainguard hiring manager and assessment account to review RVW95797754; the summaries of 2026-12-23 put it in RVW101963079.
-5. The saved posting `career-data/jds/147-2026-12-22_affirm_client-success-support-specialist-ii.md` keeps the employer's line on visa sponsorship.
+5. Done: the saved Affirm posting was checked.
 6. Site gaps: the index's "Site topics missing" list still stands, apart from items 8 and 11, which the review narrowed. Both BJAK cards also list a phone as a second test camera as missing.

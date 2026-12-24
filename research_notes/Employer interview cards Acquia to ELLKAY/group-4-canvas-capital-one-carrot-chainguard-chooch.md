@@ -426,7 +426,6 @@ Tie the questions to the move to the Discover network, the team's stack, Power D
 - None beyond those above.
 
 ### Review 2026-12-23
-- Removed from the opening paragraph: one sentence on the job's sponsorship terms, under the repository's rule on wording that could imply the owner's status. The saved posting keeps the employer's own text.
 - The posting: live on 2026-12-23 (https://www.capitalonecareers.com/job/mclean/associate-data-scientist-us-card/1732/103214378112, now shown as posted 2026-12-21), with the same McLean pay and Not Remote tag. Workday's public job data for R1005289-1 (https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate--Data-Scientist---US-Card_R1005289-1) gives a start date of 2026-12-21 and "End Date: December 26, 2026".
 - Evidence: the card moved from Strong to Medium. Of 10 candidate reports read in full, the three 2026 data science Power Days (an intern in May 2026, a data scientist with no level in March 2026, and the aced.io report, headed Data Science Manager) had a case, a technical round, a statistics role play and job fit; the loops with a data challenge are analyst ones; none is US Card or associate level.
 - The aced.io report [S40] (https://www.aced.io/experiences/capital-one-data-scientist-interview-0056f8): on 2026-12-23 it showed the interview as 8 months ago and the post as 4 months ago, so about April 2026, not "probably 2025"; header Data Science Manager, position Data Scientist, level Mid Level / L4; offer.

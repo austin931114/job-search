@@ -1257,6 +1257,7 @@
       group: "end",
       imp: "less",
       title: "Pay",
+      why: "Pay comes up in the first call and at the end. It is rarely a test, but a number that you say too early can cost you, and many solutions engineer jobs pay the full amount only if a target is met.",
       terms: ["on-target-earnings", "sales-quota", "sales-pipeline"],
       what: "Many solutions engineer jobs pay a base and a variable part. The two together are called **on-target earnings** (OTE). You get the full amount only if the target is met, so ask how often that happens. Forward deployed jobs are often paid like engineering jobs, with a base and company stock.",
       table: {
@@ -1286,6 +1287,8 @@
       ],
       q: "What are your pay expectations?",
       a: "\"I'd like to understand the job a bit better before I name a number. What range have you set for it, and how is it split between base and variable?\" Most recruiters answer that, and often it's in the posting already. If it fits, I say so. \"That range works for me. Where I'd land in it depends on the split, and on what the variable part is tied to.\" If they need a number first, I give a base, not a total. \"For the base, I'm looking at this range.\" I choose a range where I'd be happy at the lower end, because that's often where the offer starts. Then I ask one more question. \"How many people on the team reached their target last year?\" If it was most of them, the total is real. If it was a few, I count only the base. I stay friendly about it. It's a normal question in this kind of job, and people in sales respect it.",
+      short: "First I ask for their range and how it's split between base and variable. If it fits, I say so, and that where I land depends on the split. If they need a number first, I give a base range, not a total, where I'd be happy at the lower end. Then I ask how many people reached their target last year.",
+      points: ["**Their range first.** Ask for the range and the split between base and variable.", "**If it fits.** Say so; where you land depends on the split and what the variable part is tied to.", "**Base, not total.** If pushed, give a base range you'd accept at its low end.", "**Is the target real?** Ask how many reached their target last year.", "**Stay friendly.** It is a normal question in this kind of job, and people in sales respect it."],
       basis: "sample",
       s: "psc_pay kore1 quota"
     },
@@ -1294,6 +1297,7 @@
       group: "end",
       imp: "less",
       title: "References, timing and the offer",
+      why: "After the last round they check your story, compare people and decide. 67% of managers in the survey published in 2023 asked people they knew about a candidate, and 60% took formal references. [[survey]] You cannot practice this part, but you can prepare it in an hour.",
       terms: ["back-channel-reference"],
       what: "After the last round they check your story, compare people and decide. Some employers ask for references earlier than you may expect. Many also ask people you did not name.",
       table: {

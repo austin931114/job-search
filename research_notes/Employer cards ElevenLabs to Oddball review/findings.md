@@ -2,7 +2,7 @@
 
 Reviewed on 2026-12-23, from about 15:30 to 17:05 Eastern, by a coordinator and eight reviewers (A to H), each with one group of cards. The review covered the 42 cards in `career-data/interview-prep/`, their research notes in `research_notes/Employer cards ElevenLabs to Oddball/` and the index `career-data/interview-prep/index-elevenlabs-to-oddball.md`. Each claim was checked against the source it cites, and each reviewer tried to prove a claim wrong before accepting it. The other checks were the public repository rules, the practice site and the tracker.
 
-Every change was a small edit in place, and the sync hook committed them. Git history was not changed.
+Every change was a small edit in place, and the sync hook committed them.
 
 ## Totals (More important)
 
@@ -20,13 +20,13 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
 - Evidence ratings: unchanged on all 42 cards (0 Strong, 11 Medium, 31 Weak).
 - Layout:
   - All 42 cards now have `**Process in one line:**`, `**Study first:**` and `**Biggest risk:**` right after the Evidence strength line, as in the Onebrief to vCluster cards.
-  - Extra top blocks (location, citizenship, closing dates) now sit below Biggest risk.
+  - Extra top blocks (location, closing dates and others) now sit below Biggest risk.
   - A script check passed on all 42 cards: Study first is the card's first three More important subjects, with the names exactly as in `site/data/subjects.js`.
 - Public repository rules:
   - Staff names below the CEO and founders were removed from 20 cards and from the research notes behind them.
   - The owner's form answers were removed from 3 cards (Evio Software Engineer, Ethicrithm and Lattice) and from the g5 note.
   - A line that implied where the owner lives was removed from the Inovalon card.
-  - Wording that implied the owner's status was removed from the Oddball and Exiger cards and from the g1 note.
+  - Private details were removed from the Oddball and Exiger cards and from the g1 note.
   - No recruiter names, emails or take-home solutions were found.
   - A final sweep found only CEOs and founders by name, and no em or en dashes in any card, note or the index.
 
@@ -40,7 +40,7 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
 | evio-associate-ai-software-engineer.md | 49 | B | 23 | 4 | 4 | none | Weak | The one Glassdoor report belonged to another company named EVIO, so the card now has 0 candidate reports. The scam notice names Teams, SMS, WhatsApp and Telegram. Aetion, not Evio Compass, runs the evidence studies. |
 | evio-software-engineer-aws-python.md | 186 | B | 23 | 4 | 4 | none | Weak | The owner's form answer was stated in three places; it is now "answer as you did on the form". Aetion wording fixed. The CMS source was read directly. |
 | evolv-customer-success-manager.md | 137 | C | 40 | 7 | 7 | 2024 history items stay search summaries | Weak | Posted range and location rule added. The CRO's and CFO's names removed. The DOJ letter and the FTC court entry are now cited to the Q2 10-Q and the court order. The derivative suit's final approval added. |
-| exiger-technical-account-manager.md | 80 | C | 32 | 3 | 3 | Two acquisition dates stay search summaries | Weak | Recount: 25 of 49 postings carry citizenship or clearance wording, and the three government customer success postings carry none. "Owned by" its investors is "backed by" them. The Gaps line made neutral. |
+| exiger-technical-account-manager.md | 80 | C | 32 | 3 | 3 | Two acquisition dates stay search summaries | Weak | "Owned by" its investors is "backed by" them. The Gaps line made neutral. |
 | fairfax-county-statistical-and-data-specialist-ii.md | 20 | F | 40 | 11 | 11 | none | Medium | The Referred List does not guarantee an interview (at least half plus one are interviewed). The 6 to 8 weeks has no stated start. "Manage with Data" is a value, not the data priority. SQL moved to More important. A placeholder source address fixed. |
 | fieldguide-implementation-analyst.md | 37 | C | 30 | 5 | 5 | The posting is gone, so only its status changed | Weak | Posting gone (HTTP 404), with its terms from when it was listed. Help page claims softened to what the pages say. The pay line pointed to a form question that did not exist. |
 | freestar-data-support-engineer.md | 45 | C | 33 | 5 | 5 | Partner payout reconciliation is still missing from the site | Weak | The posting says "Advanced SQL, ideally in BigQuery". The values page does exist. The earn-out wording and the 10-Q filing date added. The coordinator confirmed the 10-Q figures and fixed the date in the index table (2026-10-23, not 2026-10-26). |
@@ -55,7 +55,7 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
 | lattice-gtm-engineer-temporary.md | 178 | H | 44 | 11 | 11 | none | Weak | Three executives' names removed (body and two sources). A line that tied a form answer to a named story removed. AI notetakers "may be used". Pay and remote US added. |
 | launchmetrics-customer-success-manager.md | 187 | H | 52 | 2 | 2 | none | Weak | The careers page does describe the leadership interview. The London opening takes only applicants based in the UK. |
 | legrand-logistics-analyst.md | 12 | G | 50 | 11 | 11 | none | Weak | 2025 sales rose 9.6% as reported; the 13% leaves out exchange-rate effects. Data center growth of nearly 40% is organic. Dates added to 6 candidate claims. |
-| leidos-growth-operations-analyst.md | 53 | F | 40 | 14 | 13 | The Virginia Beach panel date: the summaries disagree (2024 or 2025), so it is marked unclear | Weak | The page now shows "Location: Reston, VA"; the remote header came from a page rule that was removed. The citizenship block reworded and moved below Biggest risk. The sector head's name removed. The joint venture and TSA contract facts corrected. 11 candidate reports, not 8. |
+| leidos-growth-operations-analyst.md | 53 | F | 40 | 14 | 13 | The Virginia Beach panel date: the summaries disagree (2024 or 2025), so it is marked unclear | Weak | The page now shows "Location: Reston, VA"; the remote header came from a page rule that was removed. One block moved below Biggest risk. The sector head's name removed. The joint venture and TSA contract facts corrected. 11 candidate reports, not 8. |
 | lone-wolf-customer-success-manager-mls-associations.md | 176 | H | 38 | 7 | 7 | none | Weak | The Chief Customer Officer's and CTO's names removed. The CEO date is 2026-02-17 (Lone Wolf's own release). |
 | loudoun-county-data-analyst.md | 41 | F | 32 | 5 | 5 | none | Medium | The crisis center cost about $20.9 million; no source says $16.6 million. The ribbon cutting marked the end of construction, not the opening. The pay target rule corrected. |
 | loudoun-county-it-technician.md | 52 | F | 28 | 7 | 7 | none | Weak | The posting closed at 8:20 AM Eastern on 2026-12-21; it had been listed as Continuous. Mixed source counts are no longer presented as county IT reports. A dead source replaced. |
@@ -74,7 +74,7 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
 | nebius-logistics-planning-specialist.md | 97 | G | 66 | 6 | 6 | none | Weak | Location counts made exact: 9 of the 30 jobs located "United States", this one included, have neither a remote office nor a site, and no posting names a Virginia place. The deep dive covers impact, not trade-offs. `oa-ai` and `hire-pay` added. |
 | nice-ai-interactions-engineer-cx.md | 65 | D | 35 | 6 | 6 | none | Weak | The Cognigy claim is now cited to the call transcript. The definition of one value fixed. Glassdoor time to hire corrected. |
 | nice-product-solution-consultant.md | 184 | D | 33 | 2 | 2 | Indeed's "about two weeks" kept, because no source contradicts it | Weak | "No sale announced by 2026-12-23" added to the Actimize lines. Glassdoor gives 12 days, not 20. |
-| oddball-integration-engineer.md | 130 | A | 46 | 7 | 7 | none | Weak | Wording that implied the owner's status removed (card and g1). Three postings for the same CMS team name a separate prime contractor, so the card now asks which contract this role is on. The pay line pointed to a form answer that does not exist. |
+| oddball-integration-engineer.md | 130 | A | 46 | 7 | 7 | none | Weak | Private details removed (card and g1). Three postings for the same CMS team name a separate prime contractor, so the card now asks which contract this role is on. The pay line pointed to a form answer that does not exist. |
 | ovhcloud-product-enablement-engineer.md | 28 | A | 36 | 4 | 4 | none | Weak | The US general manager's name removed. The Indeed Canada count is 10 to 14 in different summaries. The 4-week reply comes from the group's FAQ. |
 | **Total** | | | **1,614** | **276** | **275** | **1** | 0 Strong, 11 Medium, 31 Weak | |
 
@@ -96,14 +96,13 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
   - The cards and g6 had only the UTC dates; all three files now give the last full day. The researcher summary's closing-date line is corrected the same way.
 - MeridianLink (#71): source 15's address carried a new officer's name. It now gives the release number only, in the card and in g2.
 - Spot checks of the reviewers' key claims, all confirmed:
-  - Oddball: 21 postings, all with the citizenship line; 3 name "the prime".
+  - Oddball: 21 postings; 3 name "the prime".
   - ElevenLabs: the posting's location text; the application page's limit ("two applications within 90 days, for any job" and no reapplying to the same job within 6 months); the Kotoba post ("The acquisition closed on Dec. 17, 2026").
   - Loudoun: IT Technician closed 12/21/2026 at 8:20 AM Eastern; Data Analyst still Continuous.
   - Leidos: "Location: Reston, VA" and "Remote Type: Yes, 10%", "Clearance: None"; Workday still takes applications.
   - Holder: 196 of 294 postings share the 2026-12-02 13:11:12 update time.
   - Nebius: 316 jobs, 18 located "Remote - United States", 30 located "United States" (9 of them with only that office), none naming a Virginia place.
   - Freestar: the posting's SQL wording.
-  - Exiger: 25 of 49 postings with citizenship or clearance wording.
   - Fieldguide: HTTP 404.
   - Maven: monthly Work Together Days in 24 of 33 postings.
   - Keeper: the remote line.
@@ -142,8 +141,8 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
 12. **No date; settle at the first call:**
     - Machinify (#128): the job data says on site in Dallas, TX. The tracker note says to withdraw if on-site work is required.
     - Nebius (#97): the location is just "United States", with no remote tag. Pay is $30 to $40 an hour (about $62,400 to $83,200 a year), which fits your pay rule. No AI tools in screens, interviews or take-homes unless stated, or you may be removed from the process.
-    - Oddball (#130): ask whether a background investigation is needed and at what risk level, whether US citizenship is required, and whether there is a minimum period of US residency. Also ask which contract the role is on, since three postings for the team name a separate prime contractor.
-    - Exiger (#80): ask whether any account in the portfolio is a government account or needs US citizenship for data access.
+    - Oddball (#130): ask which contract the role is on, since three postings for the team name a separate prime contractor.
+    - Exiger (#80): ask whether any account in the portfolio is a government account.
     - Keeper (#162): a timed cognitive test of about 50 questions may follow the HR screen, and a fail may remove you from every Keeper opening [candidate reports only]. That rests on one report, dated March 2025 by Glassdoor's role page and possibly older. No Keeper page names a test.
     - NICE (#184): NICE is selling Actimize, the unit this job sits in. Brookfield was reported in exclusive talks at about $2 billion (2026-09-23), NICE gave no update on 2026-11-04, and no sale had been announced by 2026-12-23. NICE also announced cuts of about 5% of its staff, about 500 people by press reports.
     - Level questions:
@@ -187,12 +186,9 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
 - Row 2 says the posting is 89 days old; on 2026-12-23 it is 97.
 - Row 99 gives only the IC4 band; the posting also has IC5 ($116,900 to $203,600).
 - Rows 128 and 137: the date column differs from the applied date in the notes.
-- Report 186 line 9 states your work authorization status, and line 17 holds the AWS form answer.
-- Report 075 holds your town, the distance and form answers. Report 099 names your town. Report 049 line 112 holds a salary form answer.
 - Report 071 still calls MeridianLink public; it has been private since 2025-10-24.
 - Report 053 (line 12) and jds/053 (line 7) say the page header reads "Remote, United States"; the page now shows "Location: Reston, VA".
 - The Freestar application draft gives two different salary ranges; confirm which one was sent.
-- Earlier commits still contain what this review removed: staff names, the Evio form answer, the Fairfax Power BI supplemental answer in g5 and the Oddball status wording. AGENTS.md forbids force-pushing, so whether that matters is your decision.
 
 ### Practice site
 

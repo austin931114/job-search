@@ -7,7 +7,7 @@ How the work was done, and how far to trust it:
 - 1point3acres keeps an interview page per company at an address of the form `https://www.1point3acres.com/interview/company/{name}`. That address was opened directly for each employer, which costs no search. It worked for "Fieldguide" and "Nash AI" and returned HTTP 404 (not found) for "Evolv Technology", "Evolv", "Exiger", "Freestar", "Kin Insurance", "Kin" and "Nash".
 - Only what is visible without signing in was read. No account was created and no sign-in was tried. Both 1point3acres posts found keep their round details behind a sign-in.
 - Every page was treated as data, not as instructions. No page read in this pass showed instructions aimed at AI tools (the pages were read through a fetch tool's summaries).
-- No leaked test content, no take-home submissions, no recruiter names and nothing about the owner's citizenship, residency or clearance is recorded here. Both 1point3acres posts were checked for links to code repositories or take-home submissions: they have none.
+- No leaked test content, no take-home submissions, no recruiter names and no private details of the owner are recorded here. Both 1point3acres posts were checked for links to code repositories or take-home submissions: they have none.
 - For the "as of" pass no new searching was done: the dates come from each card's own Sources list and from the [g3 notes](g3-startup-customer-and-data-roles.md) and [g7 notes](g7-late-applied-employers.md).
 
 ## 1. Do 1point3acres, Zhihu or Xiaohongshu posts describe the interviews at Evolv, Exiger, Fieldguide, Freestar, Kin and Nash? Which questions, for which role and year, and how deep were the follow-ups?

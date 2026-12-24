@@ -95,7 +95,7 @@ No report exists for a capacity, inventory or analyst role at CoreSite. Reports 
 - Corrected: the DE3 construction page (https://www.coresite.com/en-us/data-centers/denver/de3-construction, read 2026-12-23) says DE3 will be operational in late 2026, not June 2026; the newsroom shows no opening release.
 - Careers page, read directly (https://www.coresite.com/about/careers, 2026-12-23): the six values; annual American Tower equity grants that vest over three years; a stock purchase plan at a 15% discount twice a year; no hiring steps.
 - Confirmed on 2026-12-23: the about page figures and ownership; newsroom page 1, with nothing after 2026-09-01; the Q3 2026 results (https://seekingalpha.com/pr/20700812); the CoreINSITE page; the CIX-NoVA release (Ashburn and Reston); the AWS 400G release on CoreSite's newsroom (Chicago, Santa Clara and Reston); and the 2026-05-07 release on CRN's Women of the Channel list, on CoreSite's newsroom, quoting Juan Font as President and CEO (https://www.coresite.com/news/crn-honors-three-coresite-leaders-on-2026-women-of-the-channel-list).
-- Changed under the repository rules: one line of posting terms on work authorization was removed from the steps, and the parent company's CEO is now named by title only.
+- Changed under the repository rules: the parent company's CEO is now named by title only.
 
 ## 2. Dataiku: Sales Engineer (East), remote US pre-sales (row 4, score 4.1, applied about 2026-12-15)
 
@@ -305,7 +305,6 @@ No report exists for this role. ECRS reports (snippets; two of three are old) de
 
 ### Review 2026-12-23
 - Names removed: the President's name and family tie, and the Chief Revenue Officer's name, under the repository's rule on naming staff below the CEO and the founders. The shared source entry S46 carried a trade-press title and address with that name; the review's coordinator removed both on 2026-12-23.
-- Changed under the repository rules: one line of posting terms on work authorization was removed from the steps.
 - De-escalation: the 2025 summary lists it, with past sales experience, among the questions of a process whose first two rounds HR and the customer care director ran; it does not say which round asked it [S45] [candidate reports only].
 - Candidate reports: 2 or 3, not 3; the second pass tied the 2011 interview to the 2015 review (see the second-pass note, section 4). Glassdoor still refuses automated reads, so neither summary could be checked again.
 - The posting was still open on 2026-12-23, remote US, with no pay shown and 255 applicants (ADP public job data, read 2026-12-23).

@@ -153,7 +153,7 @@ The employers' own documents are rich even where interview reports are not. Nash
 
 **Exiger: what a technical account manager does and how it is interviewed**
 - The TAM is the "dedicated technical owner" of a portfolio of enterprise accounts after implementation, in the Client Delivery organization, working with Customer Success, Engineering, Product, Application Support and Implementation ([saved posting](../../career-data/jds/080-2026-12-22_exiger_technical-account-manager.md)).
-- Government customers and citizenship: Exiger serves 550+ customers, including 150 Fortune 500 companies and 80+ government and defense industrial organizations, and is FedRAMP authorized ([Exiger press release, 2026-09-10](https://www.exiger.com/perspectives/exiger-ai-transformation-1exiger-ai/)). The TAM posting has no citizenship, clearance, public trust, federal or background check wording and speaks of enterprise customer accounts ([Greenhouse API](https://boards-api.greenhouse.io/v1/boards/exiger/jobs/6303893004)). Of 49 postings on Exiger's board on 2026-12-23, 25 have citizenship or clearance wording: 12 Government Delivery roles, 3 of the 5 Federal Account Executive roles, a Government Pre-Sales Engineer, 3 forward deployed strategy roles in Go To Market, 4 technology roles (Platform Engineer, Senior Platform Engineer, Infrastructure Engineer II, Site Reliability Engineer), a Technical Recruiter and the Application Support Specialist (recount in the review on 2026-12-23; the three Government Customer Success postings carry no citizenship or clearance wording, so an earlier list here that named them was wrong). The McLean Application Support Specialist posting requires US citizenship and a Top Secret clearance after the first year; Application Support is a team the TAM works with ([Greenhouse job list](https://boards-api.greenhouse.io/v1/boards/exiger/jobs?content=true)). Government customer success sits in separate departments (for example Customer Success Manager, Department of War, and Customer Success Manager, Defense Industrial Base) (same source).
+- Government customers: Exiger serves 550+ customers, including 150 Fortune 500 companies and 80+ government and defense industrial organizations, and is FedRAMP authorized ([Exiger press release, 2026-09-10](https://www.exiger.com/perspectives/exiger-ai-transformation-1exiger-ai/)). The TAM posting speaks of enterprise customer accounts ([Greenhouse API](https://boards-api.greenhouse.io/v1/boards/exiger/jobs/6303893004)). Exiger's board had 49 postings on 2026-12-23, at least 12 of them in Government Delivery; Application Support is a team the TAM works with ([Greenhouse job list](https://boards-api.greenhouse.io/v1/boards/exiger/jobs?content=true)). Government customer success sits in separate departments (for example Customer Success Manager, Department of War, and Customer Success Manager, Defense Industrial Base) (same source).
 - No source describes how TAMs are interviewed at Exiger.
 
 **Evolv: what customer success looks like for venue screening customers, and how it is interviewed**
@@ -262,13 +262,13 @@ Evolv has the heaviest history for a candidate to know: a fired CEO and a revenu
 ## 6. Which five questions to the interviewer would show preparation?
 
 ### Takeaway
-Each set builds on a fact found above: Evolv's Red Accounts team and Gen2 renewals, Exiger's citizenship pattern and fast AI release cycle, Fieldguide's Accelerator and trial balance mapping, Freestar's pubOS analytics and the Stagwell data plan, Kin's Regal agent and cross-sell launches, Nash's webhook model and escalation standard.
+Each set builds on a fact found above: Evolv's Red Accounts team and Gen2 renewals, Exiger's government accounts and fast AI release cycle, Fieldguide's Accelerator and trial balance mapping, Freestar's pubOS analytics and the Stagwell data plan, Kin's Regal agent and cross-sell launches, Nash's webhook model and escalation standard.
 
 ### Cited Findings
 - The facts behind the questions are cited in sections 3 and 5. The question lists are in each card.
 
 ### Inferences
-- Exiger's first question must be about government accounts and citizenship, asked at the recruiter screen.
+- Exiger's first question is about government accounts, asked at the recruiter screen.
 - Fieldguide's first contact should confirm the opening is still active.
 
 ### Gaps

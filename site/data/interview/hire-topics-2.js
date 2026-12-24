@@ -483,6 +483,7 @@
       group: "offer",
       imp: "less",
       title: "Comparing offers on one page",
+      why: "It matters only when you hold two offers at once. Then base pay alone misleads: in the made-up example, the offer with the lower base leads by $15,250 in year 1.",
       what: "Put each offer on the same one-year cash basis: base, the bonus you expect to be paid, the first-year sign-on, the retirement match you will really get, and any employer HSA deposit. Subtract the costs that differ: your share of health premiums, your likely out-of-pocket costs, and the commute. Keep private-company stock in its own column, at zero in the base case. A job that starts in January 2027 runs under the 2027 limits: you can put up to $25,500 in a 401(k), and Social Security tax stops after $192,300 of pay. [[irs_2027 p15]]",
       table: {
         head: ["Line", "Offer A, hybrid (made up)", "Offer B, remote startup (made up)"],
