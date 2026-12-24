@@ -21,6 +21,14 @@ const flat = (a) => [].concat(...a), uniq = (a) => [...new Set(a)];
 const VOID = /^(br|hr|img|input|wbr|source|col)$/;
 const letters = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const coded = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const READ = {};
+function readPart(sel) {
+  const tests = (sel.match(/^[\w-]+|#[\w-]+|\.[\w-]+|\[[^\]]+\]/g) || []).map((p) => {
+    const [k, v] = p.replace(/[[\]"]/g, '').split('='), name = p.slice(1);
+    return p[0] === '#' ? (e) => e.attrs.id === name : p[0] === '.' ? (e) => (' ' + e.className + ' ').indexOf(' ' + name + ' ') >= 0 : p[0] === '[' ? (e) => k in e.attrs && (v == null || e.attrs[k] === v) : (e) => e.tag === p;
+  });
+  return tests.length === 1 ? tests[0] : (e) => tests.every((t) => t(e));
+}
 class El {
   constructor(tag, attrs, up) { this.tag = tag; this.attrs = attrs || {}; this.parentNode = up || null; this.kids = []; this.on = {}; this.style = {}; }
   get className() { return this.attrs['class'] || ''; }
@@ -41,19 +49,13 @@ class El {
   showModal() { this.attrs.open = ''; }
   close() { delete this.attrs.open; this.fire('close'); }
   setAttribute(k, v) { this.attrs[k] = String(v); }
-  one(sel) {
-    return (sel.match(/^[\w-]+|#[\w-]+|\.[\w-]+|\[[^\]]+\]/g) || []).every((p) => {
-      const [k, v] = p.replace(/[[\]"]/g, '').split('=');
-      return p[0] === '#' ? this.attrs.id === p.slice(1) : p[0] === '.' ? this.classList.contains(p.slice(1)) : p[0] === '[' ? k in this.attrs && (v == null || this.attrs[k] === v) : this.tag === p;
-    });
-  }
-  // A list of selectors, each one of parts with spaces between them.
+  // A list of selectors, each one of parts with spaces between them. Each selector is read once.
   is(sel) {
-    return sel.split(',').some((s) => {
-      const parts = s.trim().split(/\s+/);
-      if (!this.one(parts.pop())) return false;
-      for (let up = this.parentNode; up && parts.length; up = up.parentNode) if (up.one(parts[parts.length - 1])) parts.pop();
-      return !parts.length;
+    return (READ[sel] = READ[sel] || sel.split(',').map((s) => s.trim().split(/\s+/).map(readPart))).some((parts) => {
+      let i = parts.length - 1;
+      if (!parts[i--](this)) return false;
+      for (let up = this.parentNode; up && i >= 0; up = up.parentNode) if (parts[i](up)) i--;
+      return i < 0;
     });
   }
   querySelectorAll(sel) { const out = []; (function go(e) { e.kids.forEach((k) => { if (typeof k === 'string') return; if (k.is(sel)) out.push(k); go(k); }); })(this); return out; }
@@ -170,15 +172,18 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     ['quick', 'deep'].forEach((depth) => {
       const r = L.run(L.read('?q=' + encodeURIComponent(ref) + '&depth=' + depth)), say = (k, x) => { if (bad[k].length < 40) bad[k].push(ref + ' ' + depth + (x ? ': ' + x : '')); };
       if (r.kind !== 'topic' || r.refs[r.at] !== ref) { say('draw', 'opens ' + r.kind + ' ' + r.refs[r.at]); return; }
+      const quick = depth === 'quick', first = L.question(r, q, false);
+      alone[depth] = first.replace(/ aria-pressed="\w+"|&amp;depth=\w+/g, '');
       let ask, a, x;
-      try { ask = parse(L.question(r, q, false)); x = L.answer(q, depth); a = parse(x.html); Object.keys(x.fill).forEach((k) => { if (depth === 'quick' || k === 'detail') fill[k] = parse(x.fill[k]); }); } catch (e) { say('draw', e.message); return; }
-      alone[depth] = text(ask.querySelector('article'));
-      // The question stands alone: no answer, no rating, one large button.
-      if (ask.querySelector('.answer, .dock, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
-      if (primary(ask).join() !== 'Show the answer') say('one', primary(ask).join());
-      const quick = depth === 'quick', open = quick ? parse(L.question(r, q, true)) : null, tools = quick ? controls(open).length + controls(a).length : 0;
-      if (primary(a).length || (quick && primary(open).join() !== 'Got it')) say('one', primary(open || a).join());
-      if (controls(ask).length > 6 || tools > 12) say('few', controls(ask).length + ' and ' + tools);
+      try { ask = quick ? parse(first) : null; x = L.answer(q, depth); a = parse(x.html); Object.keys(x.fill).forEach((k) => { if (depth === 'quick' || k === 'detail') fill[k] = parse(x.fill[k]); }); } catch (e) { say('draw', e.message); return; }
+      // The question stands alone: no answer, no rating, one large button. In a deep dive too: below, both are compared.
+      if (quick) {
+        const open = parse(L.question(r, q, true)), tools = controls(open).length + controls(a).length;
+        if (ask.querySelector('.answer, .dock, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
+        if (primary(ask).join() !== 'Show the answer' || primary(open).join() !== 'Got it') say('one', primary(ask).concat(primary(open)).join());
+        if (controls(ask).length > 6 || tools > 12) say('few', controls(ask).length + ' and ' + tools);
+      }
+      if (primary(a).length) say('one', primary(a).join());
       if (text(a.querySelector('.lead')).length < 30) say('lead');
       if ((text(a.querySelector('.kind')) || 'answer') !== (L.KIND[q.shortKind] || 'answer')) say('kind');
       // The key points: at most 5, at least 2 when there are so many. The others are under More detail.

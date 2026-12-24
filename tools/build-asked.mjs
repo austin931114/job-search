@@ -7,7 +7,9 @@
 // folder that has rows is read, so a new bank needs no change here. A report is a page and its year: a question that one report names
 // twice, or that two banks took from the same report, counts once.
 // What it writes:
-//   q      every question: ask (the question as an interviewer says it), also (other wordings), n (reports) and src (at most 3)
+//   src    the pages that questions were reported on: [label, url]
+//   q      every question: ask (the question as an interviewer says it), also (other wordings), n (reports) and src (at most 3, by
+//          their place in the list src)
 //   jobs   by family and round, most asked first: [ref, reports for this round], then [ref, 0, reports for the family's other
 //          rounds] when the study sheets of this round cover its topic, then for a first call [ref, 0, 0], what recruiters ask in
 //          other families. ask.js puts what no report names behind them
@@ -161,10 +163,13 @@ Object.keys(more).forEach((id) => {
 });
 
 // ---------------------------------------------------------------- the file
+// Many questions name the same page: each page is written once.
+const src = [], placed = {};
+Object.keys(q).sort().forEach((r) => { if (q[r].src) q[r].src = q[r].src.map((x) => { const k = x.join(' '); if (!(k in placed)) { placed[k] = src.length; src.push(x); } return placed[k]; }); });
 const lines = (o) => Object.keys(o).sort().map((k) => JSON.stringify(k) + ': ' + JSON.stringify(o[k])).join(',\n');
 const made = banks.map((b) => b.made || b.date || '').concat('2026-12-23').sort().pop();
 fs.writeFileSync(OUT, '// Written by tools/build-asked.mjs from ' + distinct(every) + ' reports in ' + banks.length + ' question banks. Do not edit it by hand.\n' +
-  'window.ASKED = { made: ' + JSON.stringify(made) + ', q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ' };\n');
+  'window.ASKED = { made: ' + JSON.stringify(made) + ', src: [\n' + src.map((x) => JSON.stringify(x)).join(',\n') + '\n], q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ' };\n');
 console.log(refs.length + ' questions, ' + Object.keys(byRef).length + ' of them reported, ' + distinct(every) + ' reports with ' + every.length + ' rows in ' + banks.length + ' banks, ' + Math.round(fs.statSync(OUT).size / 1024) + ' KB');
 if (banks.length < before) console.log('Look out: the file before this run came from ' + before + ' banks. Is a bank missing in ' + DIR + '?');
 if (problems.length) console.log(problems.length + ' problems:\n' + problems.slice(0, 40).join('\n'));

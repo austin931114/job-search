@@ -427,7 +427,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
 // ---------------------------------------------------------------- the reports (data/asked.js)
 {
   const X = W.ASKED, bad = [];
-  Object.keys(X.q).forEach((r) => { const x = X.q[r]; if (!A.topicOf(r) || A.case(r)) bad.push(r); (x.src || []).forEach((s) => { if (!s[0] || !/^https?:\/\//.test(s[1])) bad.push(r + ' source'); }); if ((x.src || []).length > 3) bad.push(r + ' has too many sources'); });
+  Object.keys(X.q).forEach((r) => { const x = X.q[r]; if (!A.topicOf(r) || A.case(r)) bad.push(r); (x.src || []).forEach((i) => { const s = X.src[i]; if (!s || !s[0] || !/^https?:\/\//.test(s[1])) bad.push(r + ' source'); }); if ((x.src || []).length > 3) bad.push(r + ' has too many sources'); });
   Object.keys(X.jobs).forEach((f) => { if (jobs.indexOf(f) < 0) bad.push(f); KINDS.forEach((k) => (X.jobs[f][k] || []).forEach((x) => { if (!A.topicOf(x[0])) bad.push(f + ' ' + x[0]); })); });
   check('the reports name questions that exist', !bad.length, some(bad));
   check('asked.js stays small', fs.statSync(path.join(SITE, 'data', 'asked.js')).size < 400 * 1024);

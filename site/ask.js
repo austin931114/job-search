@@ -58,9 +58,9 @@
     });
     var q = (window.ASKED || {}).q || {};
     Object.keys(q).forEach(function (r) {
-      var to = moved(r), x = q[r], o = IX.asked[to];
-      IX.asked[to] = !o ? { ask: x.ask || '', also: x.also || [], n: x.n || 0, src: x.src || [] }
-        : { ask: (o.n >= (x.n || 0) ? o.ask : x.ask) || o.ask || x.ask || '', also: uniq(o.also.concat(x.also || [])), n: o.n + (x.n || 0), src: o.src.concat(x.src || []).slice(0, 3) };
+      var to = moved(r), x = q[r], o = IX.asked[to], src = (x.src || []).map(function (i) { return window.ASKED.src[i]; });
+      IX.asked[to] = !o ? { ask: x.ask || '', also: x.also || [], n: x.n || 0, src: src }
+        : { ask: (o.n >= (x.n || 0) ? o.ask : x.ask) || o.ask || x.ask || '', also: uniq(o.also.concat(x.also || [])), n: o.n + (x.n || 0), src: o.src.concat(src).slice(0, 3) };
     });
     return IX;
   }

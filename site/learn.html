@@ -268,7 +268,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     function li(l) { return l.map(function (x) { return '<li>' + (x.t ? '<b>' + x.t + '</b>' + x.d : x) + '</li>'; }).join(''); }
     return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead">' + h.intro + '</p>' : '') +
       '<article class="q how"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
-      (t ? fold(t.title, '', '<table><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') + (h.sources ? fold('Sources', '', h.sources) : '') +
+      // On a phone each row stands under its column's name (stack, in style.css).
+      (t ? fold(t.title, '', '<div class="tw"><table class="stack"><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x, j) { return '<td data-l="' + esc(bare(t.head[j])) + '">' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') + (h.sources ? fold('Sources', '', h.sources) : '') +
       '</article><div class="dock"><a class="btn primary" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start the questions') + '</a></div>';
   }
 
@@ -645,8 +646,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     A.loadMore(R.topic.id, function () {
       var h = mine === turn && A.how && A.how(R.topic.id);
       if (mine !== turn) return;
-      if (!h) { history.replaceState(state(), '', L.to(R, -1)); show(); return; }
-      if (!h.loaded) { paint('<h1 tabindex="-1">How to answer</h1><p>The text did not load. Load the page again.</p>', 'How to answer'); return; }
+      if (!h || !h.loaded) { history.replaceState(state(), '', L.to(R, -1)); show(); return; }
       paint(L.how(R, h), 'How to answer: ' + R.name);
       dress(box.querySelector('.how'));
     });
