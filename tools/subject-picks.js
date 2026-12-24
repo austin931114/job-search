@@ -108,11 +108,20 @@ function chainWords(html, imp) {
   }
   return n;
 }
+// The tag of a whole study guide section, by the page's own rule (impOf in site/sections.js): less or skip when none of its parts
+// is more than that, else none. "Only More important" hides such a section, so a plan doesn't teach it either.
+const sectionTag = (() => {
+  const ctx = vm.createContext({ window: { Prep: {} } });
+  vm.runInContext(fs.readFileSync(path.join(SITE, 'sections.js'), 'utf8'), ctx, { filename: 'sections.js' });
+  return ctx.window.Sections.impOf;
+})();
+// What a plan teaches of a subject: its More important topics, its question patterns, and its sections without such a tag.
+const taught = (f) => f.kind === 'pattern' || f.imp === 'more' || (f.kind === 'section' && !f.imp);
 // One thing to read by its address in subjects.js: "guide#topic", "guide#p-pattern" or a study guide section.
 // at is its place on a page: "guide#t-topic", "guide#p-pattern" or the section's id.
 function find(W, ref) {
   const i = ref.indexOf('#');
-  if (i < 0) { const s = W.GUIDE.filter((g) => g.id === ref)[0]; return s ? { kind: 'section', x: s, imp: '', at: ref } : null; }
+  if (i < 0) { const s = W.GUIDE.filter((g) => g.id === ref)[0]; return s ? { kind: 'section', x: s, imp: sectionTag(s), at: ref } : null; }
   const g = ref.slice(0, i), G = W.INTERVIEW[g], id = ref.slice(i + 1);
   if (!G) return null;
   if (id.indexOf('p-') === 0) { const p = (G.patterns || []).filter((y) => y.id === id.slice(2))[0]; return p ? { kind: 'pattern', x: p, imp: 'more', g, at: ref } : null; }
@@ -177,9 +186,9 @@ function compute(data) {
     out[s.id] = { more: Math.ceil(more / WORDS_A_MINUTE), less: Math.ceil(less / WORDS_A_MINUTE), cases: split(s.cases).length, q: o.q.join(' '), ex: o.ex.join(' '), term: o.term.join(' '), files: Array.from(need).filter(Boolean).sort((a, b) => place[a] - place[b]).map(short).join(' ') };
     // What a short plan (plan.js) teaches of the subject: its More important read items in order, as t (a topic) with the number
     // of its follow-up questions, p (a question pattern) with the number of its More important questions, or s (a section).
-    // A subject with only Less important topics gets into a plan when an employer's card names it. The page then shows them all, so
+    // A subject with only Less important parts gets into a plan when an employer's card names it. The page then shows them all, so
     // each counts as a topic, without follow-ups (t0).
-    const items = split(s.read).map((r) => find(W, r)).filter(Boolean), most = items.filter((f) => f.kind !== 'topic' || f.imp === 'more');
+    const items = split(s.read).map((r) => find(W, r)).filter(Boolean), most = items.filter(taught);
     const plan = most.length ? most.map((f) => f.kind === 'section' ? 's' : f.kind === 'pattern' ? 'p' + f.x.qs.filter((q) => q.imp === 'more').length : 't' + (f.x.next || []).length) : items.map(() => 't0');
     if (plan.length) out[s.id].plan = plan.join(' ');
     Object.keys(drill).forEach((role) => { (out[s.id].drill = out[s.id].drill || {})[role] = drill[role].map((w) => Math.ceil(w / WORDS_A_MINUTE)); });
@@ -201,13 +210,13 @@ function draw(res) {
     '// its questions (q), exercises (ex) and terms (term), and the data files that its page loads. drill, for a role whose follow-up\n' +
     '// chains the page shows as required practice: [minutes of the More important chains, minutes of those sections in all].\n' +
     '// plan, for the short plans: the More important read items in order, t3 a topic with 3 follow-ups, p2 a question pattern with\n' +
-    '// 2 More important questions, s a study guide section.\n' +
+    '// 2 More important questions, s a study guide section that is not all Less important.\n' +
     '// PLACES, for each topic, pattern, case and section: its title, the subject that shows it (empty: only its own guide), and its tag.\n' +
     '// GUIDE_NAMES: the short name of each interview guide.\n' +
     'window.PICKS = {\n' + lines(res.picks) + '\n};\nwindow.PLACES = {\n' + lines(res.places) + '\n};\nwindow.GUIDE_NAMES = ' + JSON.stringify(res.names) + ';\n';
 }
 
-module.exports = { load, compute, draw, find, findCase, cited, split, OUT, SITE };
+module.exports = { load, compute, draw, find, findCase, cited, split, taught, OUT, SITE };
 
 if (require.main === module) {
   const data = load(), W = data.W, res = compute(data), text = draw(res), args = process.argv.slice(2);

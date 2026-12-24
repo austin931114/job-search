@@ -100,7 +100,7 @@ const SCRIPTS = {}, code = (f) => (SCRIPTS[f] = SCRIPTS[f] || new vm.Script(fs.r
 const TAGS = (PAGE.match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1));
 const [PARTS, OWN] = [/<script id="parts">([\s\S]*?)<\/script>/, /<script>([\s\S]*?)<\/script>/].map((re) => new vm.Script(re.exec(PAGE)[1], { filename: 'learn.html' }));
 // The history: each step has its address and its state. local outlives a page, as in a browser. late: ms that have passed.
-// An element that a script makes has no querySelector: so the engine leaves a drawing as a placeholder (drawn in ask.js).
+// A <div> that a script makes has no querySelector: so the engine leaves a drawing as a placeholder (drawn in ask.js).
 class Tab {
   constructor(local) { this.local = local || {}; this.steps = []; this.now = -1; this.late = 0; }
   open(address) { this.steps = this.steps.slice(0, this.now + 1).concat({ address, state: null }); this.now++; return this.load(); }
@@ -112,7 +112,7 @@ class Tab {
       location: { get protocol() { return at('protocol'); }, get search() { return at('search'); }, get pathname() { return at('pathname'); }, get hash() { return at('hash'); }, get href() { return at('href'); }, replace(h) { tab.left = h; } },
       localStorage: { getItem: (k) => (k in tab.local ? tab.local[k] : null), setItem: (k, v) => { tab.local[k] = String(v); }, removeItem: (k) => { delete tab.local[k]; } },
       history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; } },
-      document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => Object.assign(new El(t), { querySelector: null }), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
+      document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => (t === 'div' ? Object.assign(new El(t), { querySelector: null }) : new El(t)), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
         head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
     w.window = w;
     vm.createContext(w);
@@ -385,7 +385,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('Read again opens the question that fits best, with its answer', [t.q, t.has('.answer .lead'), t.box.querySelectorAll('.fits').length], ['network#ttl', true, 1]);
   const more = open('topic=' + four + '&more=refs');
   same('an address can open a closed part of the last screen', [more.has('.last'), more.has('[data-part="refs"][open]')], [true, true]);
-  const id = topics.filter((x) => A.topic(x).cases.length && A.more(x).short.length > 2)[0], end = open('topic=' + id + '&end=1');
+  const id = topics.find((x) => A.topic(x).cases.length && A.more(x).short.length > 2), end = open('topic=' + id + '&end=1');
   same('no part opens by itself', end.box.querySelectorAll('.rest details').filter((d) => d.open).length, 0);
   end.box.querySelector('[data-part="cases"]').open = true;
   same('a part that was opened is open again on the way back from a task', end.load().box.querySelectorAll('.rest [data-part][open]').map((d) => d.getAttribute('data-part')), ['cases']);
@@ -415,13 +415,13 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
 // ---------------------------------------------------------------- the picture of a question
 {
   const chart = '<figure class="chart"><svg viewBox="0 0 800 400" role="img"><title>From the name to the address</title><g><rect x="0" y="0" width="10" height="10"></rect><text x="1" y="2">resolver</text></g></svg><figcaption>From the name to the address</figcaption></figure>';
-  const ref = refs.filter((x) => A.q(x).trap.length && A.q(x).points.length > 2 && A.q(x).next.length)[0], q = Object.assign({}, A.q(ref), { chart }), order = (depth, x) => parse(L.answer(x, depth).html).kids.filter((k) => k.tag).map((k) => k.getAttribute('data-fill') || k.className.split(' ')[0] || k.tag);
+  const pic = (q, chart) => Object.create(q, { chart: { value: chart } }), ref = refs.find((x) => A.q(x).trap.length && A.q(x).points.length > 2 && A.q(x).next.length), q = pic(A.q(ref), chart), order = (depth, x) => parse(L.answer(x, depth).html).kids.filter((k) => k.tag).map((k) => k.getAttribute('data-fill') || k.className.split(' ')[0] || k.tag);
   const quick = order('quick', q), deep = order('deep', q), at = quick.indexOf('chart');
   same('in a quick review it is closed, right under the key points and before the common mistake', [quick.slice(at - 1, at + 2), text(parse(L.answer(q, 'quick').html).querySelector('[data-fill="chart"] summary')), L.answer(q, 'quick').html.indexOf('<svg')], [['pts', 'chart', 'trap'], 'See it as a picture', -1]);
   same('in a deep dive it is open, right after the short answer', deep.slice(deep.indexOf('lead'), deep.indexOf('lead') + 2), ['lead', 'chart']);
-  check('without a picture there is no part for it', ['quick', 'deep'].every((d) => ['', undefined].every((c) => !/data-fill="chart"|class="chart"/.test(L.answer(Object.assign({}, q, { chart: c }), d).html))));
+  check('without a picture there is no part for it', ['quick', 'deep'].every((d) => ['', undefined].every((c) => !/data-fill="chart"|class="chart"/.test(L.answer(pic(q, c), d).html))));
   const t = goto('learn.html?q=' + encodeURIComponent(ref) + '&role=support'), real = t.w.Ask.q;
-  t.w.Ask.q = (x, o) => Object.assign(real(x, o), { chart });
+  t.w.Ask.q = (x, o) => pic(real(x, o), chart);
   t.load; t.key('ArrowLeft').key('ArrowRight').click('[data-act]');
   const part = t.box.querySelector('[data-fill="chart"]');
   part.open = true;

@@ -458,7 +458,7 @@ window.BEHAVIORAL = {
      "role": "support",
      "kind": "note",
      "label": "Online assessment",
-     "text": "The Work Styles Survey is built on the Leadership Principles. You pick which of two statements describes you, or say how well a statement fits you. Amazon's assessments page says these take 10 to 20 minutes; your invitation said about 10. The Work Simulation asks for decisions based on the same principles. Amazon's page says 20 minutes to one hour; your invitation said about 20. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
+     "text": "The Work Styles Survey is built on the Leadership Principles. You pick which of two statements describes you, or say how well a statement fits you. Amazon's assessments page says these take 10 to 20 minutes; one invitation said about 10. The Work Simulation asks for decisions based on the same principles. Amazon's page says 20 minutes to one hour; one invitation said about 20. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
      "src": [
       "https://atoz.amazon/en-us/jobs/hiring-process/assessments",
       "https://www.aboutamazon.com/about-us/leadership-principles",
@@ -3008,7 +3008,7 @@ window.BEHAVIORAL = {
     "behavioral-coverage:6.1"
    ],
    "cluster": "career-change",
-   "q": "You were laid off, and now you are applying for a different kind of job. Tell me about that.",
+   "q": "Why did you leave your last job, and why do you want a different kind of job now?",
    "theme": "A layoff and a new kind of job",
    "emp": [],
    "values": [],
@@ -3162,7 +3162,7 @@ window.BEHAVIORAL = {
    "follow": [
     {
      "q": "Why change, if you are happy where you are?",
-     "a": "One true sentence on why you are looking, such as the layoff, then straight back to this job. Do not criticize the old employer."
+     "a": "One true sentence on why you are looking, such as a layoff, then straight back to this job. Do not criticize the old employer."
     },
     {
      "q": "Have you read our culture memo? How does this connect to our mission and values?",
@@ -3187,7 +3187,7 @@ window.BEHAVIORAL = {
     "coverage-behavioral:G1"
    ],
    "cluster": "why",
-   "q": "Your background is in data and AI engineering. Why do you want this kind of job?",
+   "q": "Your background is in another field. Why do you want this kind of job?",
    "theme": "Why this kind of job",
    "emp": [],
    "values": [],
@@ -3219,7 +3219,7 @@ window.BEHAVIORAL = {
     },
     {
      "q": "Why change now?",
-     "a": "One true sentence on why you are looking (see the prompt on the layoff and the move to a new kind of job), then back to this job and what you did to check that you want it."
+     "a": "One true sentence on why you are looking (see the question on why you left and want a new kind of job), then back to this job and what you did to check that you want it."
     },
     {
      "q": "And why here, not another company?",
@@ -5482,7 +5482,7 @@ window.BEHAVIORAL = {
     "solutions:p12"
    ],
    "cluster": "why",
-   "q": "Why do you want to move from data and AI engineering into a customer-facing technical role?",
+   "q": "Why do you want to move from engineering into a customer-facing technical role?",
    "theme": "Why this role",
    "emp": [
     "gitlab",
@@ -7262,7 +7262,7 @@ window.BEHAVIORAL = {
     "dc-tech:b07"
    ],
    "cluster": "learn-fast",
-   "q": "You have not worked on server hardware. Tell me about a time you had to learn a new technical area quickly.",
+   "q": "Server hardware is new to many technicians at the start. Tell me about a time you had to learn a new technical area quickly.",
    "theme": "Learning fast",
    "emp": [],
    "values": [],
@@ -7278,7 +7278,7 @@ window.BEHAVIORAL = {
     "Situation: a new tool, language, or cloud platform at work.",
     "Action: where you learned from (vendor docs, a senior engineer, hands-on practice) and how you checked you had it right.",
     "Result: what you delivered and how long it took.",
-    "Link it: for this job you have started on server parts, RAID, BMC logs, cabling and safety, and you can name one fact you learned."
+    "Link it: say what you have started to learn for this job, such as server parts, RAID, BMC logs, cabling or safety, and name one fact."
    ]
   },
   {
@@ -9735,7 +9735,7 @@ window.BEHAVIORAL = {
     "<b>Pick an employer</b> to read its stated values and see the prompts mapped to it, or keep \"All employers\".",
     "<b>Open a prompt</b> and write a STAR story from your own work. The checks used are those of the role the prompt came from.",
     "<b>Run a drill</b>: two ways to act, which value a behavior shows, or the stronger of two answers.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. Each role page adds its own kinds. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. Each role page adds its own kinds. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
    ],
    "star": [
     [
@@ -9778,7 +9778,7 @@ window.BEHAVIORAL = {
     "<b>Link each principle to something you did.</b> The prompts below are mapped to all 16 principles.",
     "<span class=\"tier tier-more\">More important</span> <b>Answer the way Amazon asks.</b> Amazon's interview loop page lists four parts of a full answer: the context, the task, your actions and the outcome. It says STAR is one way to tell it, not the only way. After an answer, you can pause and ask if the interviewer wants more detail. Use recent examples, and leave out confidential information. Each interviewer is assigned some of the principles and takes notes for the rest of the team, so tell a different story to each interviewer where you can. Sources: Amazon's <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/interview-loop\" target=\"_blank\" rel=\"noopener\">interview loop</a>, <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/phone-screening\" target=\"_blank\" rel=\"noopener\">phone screening</a> and <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager\" target=\"_blank\" rel=\"noopener\">program manager</a> pages.",
     "<b>Do the \"two ways to act\" drill</b> for the Amazon items to see how the principles read in practice.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a trade-off you explained to someone senior. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a trade-off you explained to someone senior. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
    ],
    "star": [
     [
@@ -9864,7 +9864,7 @@ window.BEHAVIORAL = {
     "<b>Start with five stories</b> from your own work: something broke, you changed something risky, you disagreed, you made a mistake, you took away work that people did by hand.",
     "<b>Say what you did yourself,</b> what you checked, and what changed afterwards. Be ready to say what you would do differently today.",
     "<b>Have the numbers ready:</b> how long it lasted, how many people it hit, how long it takes now.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Beyond the five stories above, have one for a project you led, influencing a team you do not manage, and an unhappy customer or user. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Beyond the five stories above, have one for a project you led, influencing a team you do not manage, and an unhappy customer or user. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
    ],
    "star": [
     [
@@ -9949,7 +9949,7 @@ window.BEHAVIORAL = {
     "<b>Say each story out loud</b> in about 2 minutes. Situation and task short, action long, result with a number.",
     "<b>Map each story to the values</b> of the employer you are meeting next. One story often fits several values.",
     "<b>Do the \"two ways to act\" drill</b> to learn how each employer's values read in practice.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a missed date and when you told people, and a vendor who was not delivering. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a missed date and when you told people, and a vendor who was not delivering. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
    ],
    "star": [
     [
@@ -10026,7 +10026,7 @@ window.BEHAVIORAL = {
     "Pick a prompt. Write a short note in each of the four boxes: notes, not a script.",
     "Start the timer and say the story out loud. Aim for 2 minutes; stop at 3.",
     "Fill the story map at the bottom so each value has at least one story behind it.",
-    "<span class=\"tier tier-more\">More important</span> Check your story coverage. Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add an analysis that changed a decision, something technical explained to a non-technical person, and an error you found after you shared your work. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> Check your story coverage. Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add an analysis that changed a decision, something technical explained to a non-technical person, and an error you found after you shared your work. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
    ],
    "star": [
     [
@@ -10090,7 +10090,7 @@ window.BEHAVIORAL = {
     "<b>It cannot</b> tell you how an employer scores answers. Only GitLab publishes how its interviewers score: a four-point scorecard (Strong Yes, Yes, No, Strong No) against the role's competencies and values alignment, with STAR-structured answers expected.",
     "<b>Use real stories.</b> Write each story from your own work. Do not borrow one, and do not inflate a number you cannot defend in a follow-up question.",
     "<b>One story, several prompts.</b> Five or six strong stories usually cover every prompt here. The story builder saves your drafts in this browser only.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a time you told a customer no, and why you want a customer-facing role. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a time you told a customer no, and why you want a customer-facing role. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
    ],
    "star": [
     [
@@ -10191,7 +10191,7 @@ window.BEHAVIORAL = {
     "<b>Pick an employer.</b> Read its values in its own words. The link opens the employer's page.",
     "<b>Answer each prompt out loud.</b> Choose a story from your bank, say it in about 2 minutes, then tick what your answer showed.",
     "<b>Copy for Claude.</b> The button copies the prompt, the value, and your notes for a review of the answer.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, make the disagreement one about a design, such as a model or a pipeline. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each, and they need no story from the bank. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, make the disagreement one about a design, such as a model or a pipeline. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each, and they need no story from the bank. A kind with no story yet is the next one to write."
    ],
    "scoring": "No employer here publishes a scoring rubric for behavioral answers. Coinbase says its recruiter screen asks about its cultural tenets, and its 2021 engineering post says interviews are assessed \"almost exclusively through the lens of these tenets\". The tick lists below are a study aid, not an employer's rubric.",
    "timer": {
@@ -10214,7 +10214,7 @@ window.BEHAVIORAL = {
     "<b>It cannot</b> tell you what a given interviewer will ask or how an answer is scored. Where an employer publishes how it evaluates answers, the employer's section says so and links the page.",
     "<b>Use real events only.</b> Write each answer from something you did. A story you can be asked five follow-up questions about is worth more than a polished one you cannot defend.",
     "<b>Format.</b> Situation, Task, Action, Result (STAR). Spend most of the time on what you did, say \"I\" for your own actions, and end with a number.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a vendor or contractor problem, a negotiation, an improper request you refused, a safety stop, and several urgent requests at once. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a vendor or contractor problem, a negotiation, an improper request you refused, a safety stop, and several urgent requests at once. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each. A kind with no story yet is the next one to write."
    ],
    "diagram": "star",
    "themes": true,
@@ -10308,11 +10308,11 @@ window.BEHAVIORAL = {
    "defaultEmp": "",
    "lead": "Short practice for the \"tell me about a time\" part of a technician interview. Each prompt says what an interviewer for a hands-on, shift-based role is likely listening for, gives you a box to draft your answer, and shows an outline of a strong answer. These are original prompts, not any employer's questions.",
    "how": [
-    "<b>Answer from your own work.</b> You have no hardware job, so use data engineering work: an outage you handled, a runbook you followed, a mistake you owned, a handover between teams. Interviewers for entry-level technician roles ask about behavior because they do not expect hardware experience.",
+    "<b>Answer from your own work.</b> If you have had no hardware job, use other technical work: an outage you handled, a runbook you followed, a mistake you owned, a handover between teams. Interviewers for entry-level technician roles ask about behavior because they do not expect hardware experience.",
     "<b>Use the STAR order:</b> Situation, Task, Action, Result. Spend most of the time on what you did.",
     "<b>Say it out loud</b> in 60 to 90 seconds. Write only a few notes in the box. Then open the outline and compare.",
     "<b>The themes</b> come from what operators and contractors write in their technician postings and careers pages: safety, following procedure, attention to detail, reliability on shifts, documentation, teamwork, and learning fast. The research note lists the sources.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a safety stop, a procedure you followed exactly, a handover, and several urgent requests at once. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give an outline for each. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Have one real story for each of these: a disagreement, a mistake of your own, a deadline or incident under pressure, a project you led, influencing a team you do not manage, and an unhappy customer. For this role, add a safety stop, a procedure you followed exactly, a handover, and several urgent requests at once. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give an outline for each. A kind with no story yet is the next one to write."
    ],
    "bhStar": true,
    "lookLabel": "What the interviewer is listening for",
@@ -10331,7 +10331,7 @@ window.BEHAVIORAL = {
     "<b>Pick an employer.</b> Read its values in its own words. The link opens the employer's page.",
     "<b>Answer each prompt out loud.</b> Choose a story from your bank, say it in about 2 minutes, then tick what your answer showed.",
     "<b>Copy for Claude.</b> The button copies the prompt, the points and your notes for a review of the answer.",
-    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Beyond the stories above, have one for a mistake of your own, a deadline or incident under pressure, influencing a team you do not manage, an unhappy customer, two teams with different numbers, and a report nobody used. Also prepare three short answers: tell me about yourself, the layoff and the move to a new kind of job, and a weakness. The first prompts below give a frame for each, and they need no story from the bank. A kind with no story yet is the next one to write."
+    "<span class=\"tier tier-more\">More important</span> <b>Check your story coverage.</b> Beyond the stories above, have one for a mistake of your own, a deadline or incident under pressure, influencing a team you do not manage, an unhappy customer, two teams with different numbers, and a report nobody used. Also prepare three short answers: tell me about yourself, why you left and want a new kind of job, and a weakness. The first prompts below give a frame for each, and they need no story from the bank. A kind with no story yet is the next one to write."
    ],
    "scoring": "Monzo says it wants examples of working with stakeholders, \"including pushback\", and that it interviews you and not your team. Amazon's BI engineer page says the loop has five 55-minute interviews, and each interviewer typically asks two or three behavioral questions. The tick lists below are a study aid, not an employer's rubric.",
    "timer": {

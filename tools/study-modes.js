@@ -20,7 +20,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { load } = require('./plan-gaps.js');
-const { find } = require('./subject-picks.js');
+const { find, taught } = require('./subject-picks.js');
 
 const WPM = 200, SAY = 1, FOLLOW = 0.5;
 // Every word in a value: a string, or the strings inside an array or object (tags and [[term]] marks left out).
@@ -142,7 +142,7 @@ function jobs(W, list) {
     if (!p) return { name: j.name, missing: true };
     p.used.forEach((id) => M.split(M.subject(id).read).forEach((ref) => {
       const it = byRef[ref];
-      if (it && !got.has(ref) && (it.kind !== 'topic' || it.imp === 'more')) { got.add(ref); mine.push(it); }
+      if (it && !got.has(ref) && taught(it)) { got.add(ref); mine.push(it); }
     }));
     const keys = ['plan', 'whole', 'quick', 'quickPlan', 'deep'], med = {}, sum = {};
     keys.forEach((k) => { med[k] = median(mine.map((it) => it.time[k])); sum[k] = Math.round(mine.reduce((a, it) => a + it.time[k], 0)); });

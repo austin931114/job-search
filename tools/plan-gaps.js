@@ -15,7 +15,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), SITE = path.join(ROOT, 'site');
-const { find } = require('./subject-picks.js');
+const { find, taught: isTaught } = require('./subject-picks.js');
 
 // ---------------------------------------------------------------- load the site the way a page does
 function load() {
@@ -65,7 +65,7 @@ function gaps(W) {
   const seen = new Set();
   Array.from(taught).sort().forEach((id) => {
     const s = M.subject(id), k = M.picks(id), refs = M.split(s.read).map((r) => find(W, r)).filter(Boolean);
-    const most = refs.filter((f) => f.kind !== 'topic' || f.imp === 'more'), mine = most.length ? most : refs;
+    const most = refs.filter(isTaught), mine = most.length ? most : refs;
     if (!mine.length) out.empty.push({ subject: id });
     mine.forEach((f) => {
       if (seen.has(f.at)) return; seen.add(f.at);
