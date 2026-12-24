@@ -254,8 +254,26 @@
     if (!MORE) { MORE = {}; SM().jobs().forEach(function (j) { var seen = {}; (j.rounds || []).forEach(function (r) { var sh = SM().sheet(j.id, r.id); (sh ? sh.items : []).forEach(function (x) { if (x.tier === 'more' && !seen[x.id]) { seen[x.id] = true; MORE[x.id] = (MORE[x.id] || 0) + 1; } }); }); }); }
     return MORE[id] || 0;
   }
+  // The job families of a mix: the family of its start (a family, or a card's), then the home family of each added subject.
+  function mixFams(m) {
+    var c = m.card ? card(m.card) : null, f0 = m.job || (c && c.job) || '', out = f0 ? [f0] : [];
+    (m.add || []).forEach(function (id) { var j = homeJob(id); if (j && out.indexOf(j.id) < 0) out.push(j.id); });
+    return out;
+  }
+  // The roles of those families. The quiz page counts a question as More important when any of them tags it so (Prep.setAlsoRoles).
+  function mixRoles(name) {
+    var m = mixOf(name), out = [];
+    if (m) mixFams(m).forEach(function (f) { var J = SM().job(f); if (J && out.indexOf(J.role) < 0) out.push(J.role); });
+    return out;
+  }
+  // Does family f tag a subject More important, on its sheets for kind k (any of its sheets when there is no kind)?
+  function taggedMore(f, k, id) {
+    var J = SM().job(f), items = k ? pool(f, k) : [].concat.apply([], ((J && J.rounds) || []).map(function (r) { var sh = SM().sheet(f, r.id); return sh ? sh.items : []; }));
+    return items.some(function (x) { return x.id === id && x.tier === 'more'; });
+  }
   // The subjects of a mix: what its start gives (without the dropped ones), then the added ones, those in the start's ranking
-  // first (in its order), then those that more families tag More important, then in the order added.
+  // first (in its order), then those that more families tag More important, then in the order added. Last, the subjects the
+  // start tags Less important that another family of the mix tags More important: any family's More counts.
   function mixRanked(m, fam, k, text) {
     var base = fam && k ? ranked(fam, k, text) : { more: [], from: {}, less: [] }, drop = {}, have = {};
     (m.drop || []).forEach(function (id) { drop[id] = true; });
@@ -268,6 +286,10 @@
     }).map(function (x) { from[x.id] = 'mix'; return x.id; });
     more = more.concat(add);
     var inMore = {}; more.forEach(function (id) { inMore[id] = true; });
+    var others = mixFams(m).filter(function (f) { return f !== fam; });
+    var up = base.less.filter(function (id) { return !drop[id] && !inMore[id] && others.some(function (f) { return taggedMore(f, k, id); }); });
+    up.forEach(function (id) { from[id] = 'mix'; inMore[id] = true; });
+    more = more.concat(up);
     return { more: more, from: from, less: base.less.filter(function (id) { return !inMore[id] && !drop[id]; }) };
   }
 
@@ -472,6 +494,6 @@
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
     kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, missed: missed, split: split,
     modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidMissed: saidMissed,
-    mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, homeJob: homeJob, moreCount: moreCount, mixRanked: mixRanked
+    mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, mixRanked: mixRanked
   };
 })();

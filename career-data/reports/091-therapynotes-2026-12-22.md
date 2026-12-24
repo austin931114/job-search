@@ -6,14 +6,14 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (asks for US work authorization without sponsorship, which you have; no citizenship or clearance line)
+**Work Auth:** Passes (asks for US work authorization without sponsorship; no citizenship or clearance line)
 **URL:** https://apply.workable.com/j/E280D07E6D
 **Job number:** E280D07E6D (Workable)
 **Location:** Remote (#LI-Remote), listed under Philadelphia, PA. The form lists the places it cannot hire from (AK, CA, HI, MN, MT, ND, OK, PR, DC, WA, WY). Virginia is allowed. Must live in the US.
 **Closing date:** not stated. Published 2026-12-21.
 **PDF:** output/091-therapynotes-cloud-systems-eng-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 091
-**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). Workable form; Tofu AI-screening consent (owner); salary $115,000
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). Workable form.
 
 **Apply.** A remote Azure infrastructure job: Terraform, AKS, Python and Bash, much like your Volvo platform work. The gaps are Windows Server, PowerShell, Packer and Ansible, Azure networking (VWAN, Azure Firewall), Datadog, and on-call.
 

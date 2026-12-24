@@ -80,7 +80,7 @@
     var P = window.Prep, st = P.load().qstats || {}, seen = {}, all = [], by = {};
     (window.QUESTIONS || []).forEach(function (q) { by[q.id] = q; });
     ids.forEach(function (id) { split(picks(id).q).forEach(function (q) { if (!seen[q] && by[q]) { seen[q] = true; all.push(q); } }); });
-    function tagRank(q) { var m = by[q].imp || {}, r = m[P.role] || m[Object.keys(m)[0]] || ''; return ['more', '', 'less', 'skip'].indexOf(r); }
+    function tagRank(q) { var m = by[q].imp || {}, r = P.impOf(by[q]) || m[Object.keys(m)[0]] || ''; return ['more', '', 'less', 'skip'].indexOf(r); }
     function rank(q) { return !st[q] ? 0 : !st[q].last ? 1 : 2; }
     all = P.shuffle(all).sort(function (a, b) { return rank(a) - rank(b) || (rank(a) === 2 ? (st[a].t || 0) - (st[b].t || 0) : tagRank(a) - tagRank(b)); });
     return P.shuffle(count === 'all' ? all : all.slice(0, Number(count) || 10));

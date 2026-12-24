@@ -4,7 +4,7 @@
 - **Employer:** Leidos (Homeland sector, Market and Growth Intelligence)
 - **URL:** https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824
 - **Apply:** https://leidos.wd5.myworkdayjobs.com/External/job/Reston-VA/Growth-Operations-Analyst_R-00199234
-- **Location:** the URL says Reston, VA; the page header says "Remote, United States"; Remote Type "Yes, 10%"
+- **Location:** Reston, VA (the URL, and the careers page's "Location: Reston, VA" when checked on 2026-12-23); Remote Type "Yes, 10%". When this copy was fetched on 2026-12-18, the page header said "Remote, United States"; on 2026-12-23 it no longer did.
 - **Pay:** $89,700.00 - $162,150.00
 - **Job ID:** R-00199234
 - **Posted:** December 16, 2026 (open at least 3 days)

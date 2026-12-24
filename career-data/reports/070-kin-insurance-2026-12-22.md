@@ -6,14 +6,14 @@
 **Score:** 4.1/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (employer's Ashby board, posted pay, closing date stated)
-**Work Auth:** ➖ Not needed (no citizenship or clearance line; form asks work authorization and sponsorship: Yes / No)
+**Work Auth:** Passes (no citizenship or clearance line; form asks about work authorization and sponsorship)
 **URL:** https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc
 **Job number:** f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc (Ashby)
 **Location:** Remote. Non-sales roles may sit in 41 listed states, and VA is on the list (checked 2026-12-22).
 **Closing date:** January 11, 2027. Published 2026-12-18.
 **PDF:** output/070-kin-revops-ai-agents-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 070
-**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch). Answers: texts No (both SMS questions), mailing address, authorized Yes, sponsorship No, heard via Company Website, never worked at Kin, applicant privacy policy agreed (owner approved). Demographics blank.
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch).
 
 **Apply.** A junior analyst seat that runs QA on Kin's sales and cross-sell AI agents, builds health dashboards and runs experiments on prompts and models. Your LLM agent, dashboard and data quality work fits closely. The pay tops out at your $80,000 floor, and the role asks for only 0 to 2 years, so you may look over-qualified.
 

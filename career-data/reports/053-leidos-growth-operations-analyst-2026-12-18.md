@@ -6,14 +6,14 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship or clearance line; Clearance: None)
+**Work Auth:** Passes (no citizenship or clearance line; Clearance: None)
 **URL:** https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824
 **Job number:** R-00199234
 **Location:** Reston, VA in the URL, "Remote, United States" in the page header, Remote Type "Yes, 10%". Passes the location rule either way; expect mostly office time in Reston.
 **Closing date:** not stated. Posted December 16, 2026, open at least 3 days, so it could close from December 19.
 **PDF:** output/053-leidos-growth-ops-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 053
-**Status:** Applied 2026-12-18 (owner approved the terms and submission in chat). Leidos shows "Submitted" in Candidate Home. No salary question on the form. Answers: never a US government employee, eligible to work with no sponsorship, master's not in the last 24 months, no clearance, no relocation, email contact yes, texts no, demographics declined.
+**Status:** Applied 2026-12-18 (owner approved the terms and submission in chat). Leidos shows "Submitted" in Candidate Home. No salary question on the form.
 
 **Apply.** An analytics and AI automation job for a sales-operations team. The AI half is a strong match. The pipeline, CRM and federal contracting half is new to you.
 

@@ -6,7 +6,7 @@
 **Score:** 4.1/5 (triage score from the 2026-12-21 search; no separate full evaluation, because the job closed the same night)
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ No sponsorship needed ("Applicants must be authorized to work in the United States without the need for current or future sponsorship")
+**Work Auth:** Passes (the posting says "Applicants must be authorized to work in the United States without the need for current or future sponsorship")
 **URL:** https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/35513
 **Job number:** 35513
 **Location:** hybrid, 820 Follin Lane, Vienna, VA (or Pensacola, FL); at least 3 days a week on site; Monday to Friday 8:00 AM to 4:30 PM
@@ -14,7 +14,7 @@
 **Closing date:** posted 12/18/2026 12:33 PM; apply before 12/21/2026 11:59 PM
 **PDF:** output/054-navy-federal-pm-cv-yong-nan-chang-2026-12-21.pdf
 **Batch ID:** 054
-**Status:** Applied 2026-12-21 at about 9:00 PM Eastern (owner said "apply those in chrome" and chose "Top 10 tonight"; this job went first because it closed that night). The owner solved the picture test and entered the email code. Answers: 18 or older Yes; authorized Yes; sponsorship No; never worked for Navy Federal; heard from the Navy Federal Career Site; bond No; military "None of the above apply"; reasons for leaving per the standing answers; can be on site in Vienna 3 days a week Yes. Demographics left blank (optional). Typed e-signature. Navy Federal shows "Application Being Reviewed".
+**Status:** Applied 2026-12-21 at about 9:00 PM Eastern (owner said "apply those in chrome" and chose "Top 10 tonight"; this job went first because it closed that night). The owner solved the picture test and entered the email code. Navy Federal shows "Application Being Reviewed".
 
 ## Fit
 

@@ -6,14 +6,14 @@
 **Score:** 4.0/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no ITAR or citizenship wording; a U.S. export control question about sanctioned countries only)
+**Work Auth:** Passes (no ITAR or citizenship wording; a U.S. export control question about sanctioned countries only)
 **URL:** https://job-boards.greenhouse.io/torcrobotics/jobs/8924000002
 **Job number:** 103063 (Greenhouse 8924000002)
 **Location:** Remote - US
 **Closing date:** not stated. Published 2026-11-02, updated 2026-11-30, still open on 2026-12-22.
 **PDF:** output/083-torc-integration-engineer-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 083
-**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). Greenhouse form; standing answers; export-control None
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). Greenhouse form.
 
 **Apply.** An entry-to-mid Enterprise IT role (0 to 4+ years) building and supporting API integrations and data flows between HR, ERP, CRM and identity systems, plus Ansible and GitHub automation. Pay $89,600 to $107,500 fits your target.
 
@@ -21,7 +21,7 @@
 
 Designs, builds and supports secure data flows between enterprise systems (HCM, ERP, CRM, IAM), handles integration tickets and incidents, works with vendors, writes API security standards and runbooks, and supports IT automation tooling (Ansible, GitHub). Joins the weekly change board.
 
-**Gates passed:** remote US; no citizenship, clearance or ITAR; level 1; pay $89,600 to $107,500 (reaches $80,000, not above $150,000). Export control question is about Cuba, Iran, North Korea, Syria and occupied Ukraine regions only: answer None.
+**Gates passed:** remote US; no citizenship, clearance or ITAR; level 1; pay $89,600 to $107,500 (reaches $80,000, not above $150,000). Export control question is about Cuba, Iran, North Korea, Syria and occupied Ukraine regions only.
 
 ## B) CV Match
 

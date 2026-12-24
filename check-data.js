@@ -174,6 +174,8 @@ G.forEach((g) => {
   if (!/^[a-z0-9-]+$/.test(g.id)) bad(w, 'id must use lowercase letters, digits and hyphens');
   ['term', 'topic', 'short'].forEach((k) => { if (!isStr(g[k])) bad(w, 'no ' + k); });
   if (!Array.isArray(g.match) || !g.match.every(isStr)) bad(w, 'match must be a list of text');
+  // cased: true keeps the capital letter of the spellings as written (gloss.js): "Glue" does not match "glue code".
+  if (g.cased != null && g.cased !== true) bad(w, 'cased must be true or left out');
   (g.see || []).forEach((r) => { if (!gIds.has(r)) bad(w, 'see links to missing term ' + r); });
   (g.also || []).forEach((a) => { if (!isStr(a.from)) bad(w, 'other wording without its source track'); });
   // Terms carry no source link of their own; their source is the guide section of their topic.

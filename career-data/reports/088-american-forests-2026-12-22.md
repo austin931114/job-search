@@ -6,14 +6,14 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship, clearance or sponsorship line)
+**Work Auth:** Passes (no citizenship, clearance or sponsorship line)
 **URL:** https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f4cdd59b-bdcf-4e58-9e68-112518aa9a0a&ccId=19000101_000003&lang=en_US&jobId=9205323087549_45
 **Job number:** 9205323087549_45 (ADP), external job ID 586773, requisition 1199
 **Location:** Fully remote, US. Up to 5% travel in the US or to headquarters in Washington, DC.
 **Closing date:** not stated. Posted 2026-12-21; ADP showed 191 applicants on 2026-12-22.
 **PDF:** output/088-american-forests-data-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 088
-**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). ADP form; owner consented to ADP privacy notice and entered email code; owner first skipped, then approved applying; AI resume review left on (as ECRS); databases list from CV; self-ID blank; e-signature
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). ADP form; owner entered email code; owner first skipped, then approved applying.
 
 **Apply.** A nonprofit data systems job: design and run the Airtable bases for program data (agreements, tree allocations, goals, grant reporting), keep them in sync with finance (Unanet) and fundraising (Raiser's Edge), build automations and AI-assisted workflows with human review, and help move data into a warehouse or lakehouse such as Databricks. SQL, data quality, pipelines, Python and AI tools match well. Airtable, the main tool, is not in cv.md.
 

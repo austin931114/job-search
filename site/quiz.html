@@ -733,8 +733,10 @@ Prep.ready(function (R) {
   var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start');
   var ids = (params.get('ids') || '').split(',').filter(function (id) { return byId[id]; });
   var M = window.StudyMap, subj = (params.get('subjects') || '').split(',').filter(function (id) { return M.subject(id); }), at = M.here();
-  if (subj.length) ids = M.quizIds(subj, c || 10);
   var SP = window.StudyPlan, pl = window.PLANS && SP ? SP.here() : null;
+  // A quiz of a mix: a question counts as More important when any role of the mix tags it so.
+  if (pl && pl.mix) P.setAlsoRoles(SP.mixRoles(pl.mix));
+  if (subj.length) ids = M.quizIds(subj, c || 10);
   if (pl) P.fetchFiles(pl.card ? [SP.cardFile(pl.card)] : [], function () { SP.prepare(pl, function () { fromPlan(pl); }); });
   else if (subj.length || at) from(subj, at);
   var list = want && want !== 'all' ? want.split(',').filter(Boolean) : null;

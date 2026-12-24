@@ -15,7 +15,7 @@
 **Application access:** your governmentjobs.com profile is already complete from the Data Analyst application (041), so only the three supplemental questions and the certification are new.
 **PDF:** output/052-loudoun-it-technician-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 052
-**Status:** Applied 2026-12-18 at 2:16 PM Eastern (owner said "Yes, apply"). Supplemental answers: Master's degree; "1 year but less than 2 years" of internal IT support (owner choice); recreation database "None". Agency questions as in 041.
+**Status:** Applied 2026-12-18 at 2:16 PM Eastern (owner said "Yes, apply").
 
 **Consider, not Apply.** It is a stable county job close to home with a range that reaches $101,011.68, but it is help desk and desktop support work (password resets, printers, cash drawers, laptops) in the Parks department, a step down from your engineering work. You meet the minimum on paper through technical experience, yet you have no formal internal IT support years, RecTrac, ServiceNow or Microsoft certifications, so a start near the $59,418.63 bottom (under your $80,000 floor) is likely.
 
@@ -33,7 +33,7 @@
 | Selection | Three supplemental questions (education, years of internal IT support, recreation database). No coding test. |
 | TL;DR | Hands-on desktop and point-of-sale device support for the county Parks department in Leesburg. |
 
-**Work-authorization check:** ➖ Not needed. No citizenship or sponsorship sentence.
+**Work-authorization check:** Passes. No citizenship or sponsorship sentence.
 
 **Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is in Northern Virginia. Hard Limit 2, "fingerprinting, criminal, credit, and DMV background checks" is a local government background check, not a clearance or public trust position. Hard Limit 3, not senior; top $101,011.68. Hard Limit 4, not Amazon. Hard Limit 5, office desktop support, not remote-hands, cabling-only, field service or electrical trade work. Pay floor: the range reaches $80,000, so it passes the 2026-12-18 rule; the likely start is scored in Block D.
 
@@ -44,7 +44,7 @@
 | HS diploma and 4 years of related technical experience, or an equivalent mix | critical (stated) | ✅ Strong on paper | M.Eng. IEOR (UC Berkeley), B.S. Statistics with a Minor in IT (BYU); technical roles at Volvo Cars, Stampin' Up!, Yatta Ops, CrowdStrike and freelance since Aug 2023 ("4+ years"). |
 | Internal IT support and customer service to employees (supplemental question 2) | critical (structural) | ❌ Missing as a job | No help desk or desktop support role in cv.md. Adjacent: customer support automation at Volvo Cars (90% less processing time); debugging production systems; a multi-agent chatbot that answers support requests. **Your honest answer to question 2 is an owner decision.** |
 | Troubleshoot laptops, desktops, tablets, phones, peripherals; LAN service | high (structural) | ⚠️ Partial | Linux, Docker, Kubernetes and cloud platform work show deep troubleshooting, but not end-user hardware or point-of-sale devices. |
-| Recreation management database (RecTrac or similar) | preferred | ❌ Missing | None. Question 3 answer: "None". |
+| Recreation management database (RecTrac or similar) | preferred | ❌ Missing | None. |
 | SharePoint, Teams, ServiceNow | preferred | ❌ Missing | Not in cv.md. |
 | Microsoft Office Specialist or Desktop Administrator certification | preferred | ❌ Missing | No certifications in cv.md. |
 | User training, tip sheets and FAQs | meaningful | ⚠️ Partial | Presents to executives and stakeholders; wrote specs as product owner (Proptimal); reviews pull requests on an 11,000+ star open-source project. |

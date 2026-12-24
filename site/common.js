@@ -175,8 +175,16 @@
   // Labels of the tiers for the current role.
   function tiers() { return (R && R.tiers) || { more: 'More important', less: 'Less important', skip: 'Can skip' }; }
   function tierTag(t) { var T = tiers(); return T[t] ? '<span class="tier tier-' + t + '">' + T[t] + '</span>' : ''; }
-  // How important one item is for the current role (its imp field): 'more', 'less', 'skip', or '' when untagged.
-  function impOf(it) { return (it && it.imp && it.imp[role]) || ''; }
+  // How important one item is for the current role (its imp field): 'more', 'less', 'skip', or '' when untagged. A mix of
+  // subjects from several job families (plan.js mixRoles) adds their roles with setAlsoRoles: then the highest tag of any of
+  // them counts, so an item is More important when any role of the mix tags it so.
+  var also = [], RANK = ['more', '', 'less', 'skip'];
+  function setAlsoRoles(list) { also = (list || []).filter(function (r) { return r && r !== role; }); }
+  function impOf(it) {
+    var m = it && it.imp, best = (m && m[role]) || '';
+    if (m) also.forEach(function (r) { if (m[r] && RANK.indexOf(m[r]) < RANK.indexOf(best)) best = m[r]; });
+    return best;
+  }
   function impRank(it) { return ['more', '', 'less', 'skip'].indexOf(impOf(it)); }
   // "test" for an online assessment, "interview" otherwise.
   function testWord() { return (R && R.testWord) || 'interview'; }
@@ -514,7 +522,7 @@
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
     get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
     get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
-    inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, testWord: testWord,
+    inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles, testWord: testWord,
     href: href, roleLinks: roleLinks, nav: nav, setHome: setHome, scopeBar: scopeBar,
     sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
     ready: ready, fetchFiles: fetchFiles, kinds: kinds, migrate: migrate, record: record, flush: flush, answers: answers

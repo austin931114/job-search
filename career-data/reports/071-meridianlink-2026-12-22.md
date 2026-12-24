@@ -6,14 +6,14 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (employer's Ashby board, posted pay, public company)
-**Work Auth:** ➖ Not needed (no citizenship or clearance line; form asks about sponsorship: No)
+**Work Auth:** Passes (no citizenship or clearance line; form asks about sponsorship)
 **URL:** https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73
 **Job number:** dc3d547f-dfb9-4822-ac48-1c90dfafca73 (Ashby)
 **Location:** US Remote
 **Closing date:** not stated. Published 2026-12-19.
 **PDF:** output/071-meridianlink-implementation-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 071
-**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch). Answers: 18+ Yes, may contact current and past employers Yes, never fired No, essential functions Yes, sponsorship No, heard via Other (Built In); applicant certification 'I agree' (credit check, drug screen, at-will, overtime; owner approved). Diversity survey blank.
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch).
 
 **Apply.** A remote implementation role that onboards banks and credit unions onto MeridianLink's DecisionLender loan software: configuration, integrations, project schedules and client communication. Your requirements-to-specs, API and integration work fits. Banking, lending software and formal project management are new to you.
 

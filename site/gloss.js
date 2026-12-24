@@ -14,7 +14,9 @@
   function word() { return P && P.testWord ? P.testWord() : 'test'; }
   // PATS are the spellings found in prose. CODE_PATS are the terms marked code: true, such as the commands `top`
   // and `free`, which are only terms inside code; in prose they are ordinary words. rxFor() builds the patterns.
-  var BY = {}, LOOK = {}, PATS = [], CODE_PATS = [], RXT = {}, SHARED = null;
+  // CASED holds the spellings of terms marked cased: true, which match only with the capital letter as written: "Glue" the
+  // AWS service, not "glue code". The other spellings also match with their first letter in the other case.
+  var BY = {}, LOOK = {}, PATS = [], CODE_PATS = [], CASED = {}, RXT = {}, SHARED = null;
   // Text inside these is never marked: links and buttons cannot hold a second control, and headings stay plain.
   var SKIP = 'a,button,label,summary,h1,h2,h3,h4,script,style,textarea,select,option,svg,.term,.tier,.tag,[data-nogloss]';
 
@@ -39,6 +41,7 @@
         var k = norm(m);
         add(k, g.id); add(k + 's', g.id); add(k + 'es', g.id);
         if (!have[k]) { have[k] = true; (g.code ? CODE_PATS : PATS).push(m); }
+        if (g.cased) CASED[m] = true;
       });
     });
   }
@@ -64,9 +67,9 @@
     pats = pats.slice().sort(function (a, b) { return b.length - a.length; });
     var alts = pats.map(function (m) {
       var p = m.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&').replace(/\s+/g, '\\s+');
-      // A lowercase term may start a sentence: match "security group" and "Security group".
+      // A lowercase term may start a sentence: match "security group" and "Security group". A term marked cased does not.
       var c = m.charAt(0);
-      if (c.toLowerCase() !== c.toUpperCase() && m !== m.toUpperCase()) p = '[' + c.toLowerCase() + c.toUpperCase() + ']' + p.slice(1);
+      if (!CASED[m] && c.toLowerCase() !== c.toUpperCase() && m !== m.toUpperCase()) p = '[' + c.toLowerCase() + c.toUpperCase() + ']' + p.slice(1);
       return p;
     });
     var parts = [], cur = [], size = 0;

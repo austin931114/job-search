@@ -6,14 +6,14 @@
 **Score:** 4.1/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (employer's Ashby board, posted pay, named investors)
-**Work Auth:** ➖ Not needed (no citizenship or clearance line; form has no work authorization question)
+**Work Auth:** Passes (no citizenship or clearance line; form has no work authorization question)
 **URL:** https://jobs.ashbyhq.com/vClusterLabs/3e372ebf-b7d7-4bec-bf9c-3e77f049bbb0
 **Job number:** 3e372ebf-b7d7-4bec-bf9c-3e77f049bbb0 (Ashby)
 **Location:** Remote, United States (remote-first; headquarters San Francisco)
 **Closing date:** not stated. Published 2026-12-17.
 **PDF:** output/064-vcluster-people-engineer-cv-yong-nan-chang-2026-12-21.pdf
 **Batch ID:** 064
-**Status:** Applied 2026-12-22 (owner said "apply those in chrome", Top 10 batch). Answers: name, email, LinkedIn, location Aldie, VA, CV. Optional Additional Information left blank.
+**Status:** Applied 2026-12-22 (owner said "apply those in chrome", Top 10 batch). The form asked only for contact details, location and a CV.
 
 **Apply.** A new role building LLM agents, automations, MCP connections and dashboards for the People team at the Kubernetes company behind vCluster. Your agent, MCP, pipeline and dashboard work fits; HR systems and TypeScript are the gaps.
 

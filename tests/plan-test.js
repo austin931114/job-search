@@ -114,6 +114,34 @@ SP.dropMix('Own');
 check('deleting a mix removes it', !SP.mixOf('Own'));
 check('a mix that is not saved makes no plan', SP.build({ mix: 'Nothing here', time: '1h' }) === null);
 
+// ---------------------------------------------------------------- any family of a mix can make a subject More important
+{
+  const base = { name: 'Two families', job: 'aws-support', kind: 'tech', add: [], drop: [] };
+  SP.saveMix(base);
+  const less = SP.build({ mix: 'Two families', time: '2d' }).less;
+  // Find a subject x from another family f, and a subject y that aws-support tags Less here but f tags More.
+  let pair = null;
+  W.PATHS.jobs.filter((j) => j.id !== 'aws-support').some((j) => {
+    const sheetIds = [].concat(...(W.PLANS.rounds[j.id] || {}).tech ? SP.split(W.PLANS.rounds[j.id].tech).map((r) => (M.sheet(j.id, r) || { items: [] }).items) : []);
+    const y = less.find((id) => sheetIds.some((x) => x.id === id && x.tier === 'more'));
+    const x = Object.keys(W.PICKS || {}).find((id) => (SP.homeJob(id) || {}).id === j.id && less.indexOf(id) < 0);
+    if (y && x) { pair = { f: j.id, x, y }; return true; }
+    return false;
+  });
+  check('found a subject that another family tags More important', !!pair, JSON.stringify(pair));
+  if (pair) {
+    SP.saveMix(Object.assign({}, base, { add: [pair.x] }), 'Two families');
+    const p = SP.build({ mix: 'Two families', time: 'all' });
+    check('adding that family\'s subject makes it More important in the mix', p.more.indexOf(pair.y) >= 0 && p.from[pair.y] === 'mix' && p.less.indexOf(pair.y) < 0, pair.y);
+    const roles = SP.mixRoles('Two families');
+    check('the mix has the roles of both families, for its quizzes', roles.indexOf('support') >= 0 && roles.indexOf(M.job(pair.f).role) >= 0, pair.f + ': ' + roles.join(' '));
+  }
+  SP.saveMix(base, 'Two families');
+  const copy = SP.build({ mix: 'Two families', time: '2d' }), plan = SP.build({ job: 'aws-support', kind: 'tech', time: '2d' });
+  check('a mix that only copies a plan keeps its subjects', copy.more.join() === plan.more.join() && copy.less.join() === plan.less.join());
+  SP.dropMix('Two families');
+}
+
 // ---------------------------------------------------------------- the employer's market, through the card
 const cardId = 'yipitdata-solutions-engineering-analyst';
 run('data/card/' + cardId + '.js');
