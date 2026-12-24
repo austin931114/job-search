@@ -43,7 +43,11 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 .q .hint b, .saveline b { color: var(--text); }
 .q .hint + .hint { margin-top: -0.5rem; }
 .shared { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
-.saveline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
+.q > .fold + .story { margin-top: 1rem; }
+.saveline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin: -0.4rem 0 0.6rem; color: var(--muted); font-size: 0.92rem; }
+.saveline .end { display: flex; align-items: center; gap: 1rem; min-height: 44px; margin-left: auto; }
+.saveline .linkish { color: var(--bad); }
+.saveline .linkish[hidden] { display: none; }
 .saveline .bad { color: var(--bad); font-weight: 600; }
 .trap { margin: 0 0 1rem; padding: 0.7rem 1rem; border-radius: var(--radius-sm); background: var(--warn-soft); line-height: 1.45; }
 .trap b { margin-right: 0.35rem; color: var(--warn); }
@@ -108,38 +112,39 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   'use strict';
   var FIELDS = ['s', 't', 'a', 'r'];
 
-  // Each kind: id, group, reports of it from 2024 to 2026 (research/47, section 1.3 and 4), the question, what they want to
-  // hear, and the prompts of data/behavioral.js that ask the same thing, the best one first.
+  // Each kind: id, group, how many reports ask it (the 15 lists in research_notes/Asked questions by job, sorted by their words on
+  // 2026-12-24), the question, what they want to hear, and the prompts of data/behavioral.js that ask the same thing, the best one
+  // first. The most asked kinds come first in every list.
   var KINDS = [
-    ['intro', 'you', 3, 'Tell me about yourself.', 'What you do now, two results that led here, and why this job. 60 to 90 seconds.', 'all-b02'],
-    ['why', 'you', 12, 'Why do you want to work here, in this job?', 'One true reason that fits this employer, and one part of the posting that matches your work.', 'all-b04 dct-b11 all-b05 p12 cb-09 nf-04 dcc-b25'],
-    ['proudest', 'work', 11, 'Walk me through the most complex project you led.', 'The goal, your own part, one hard choice, and a result with a number.', 'all-b06 pm-s01 ae-p01 sef-p06 ana-b12'],
-    ['conflict', 'people', 8, 'Tell me about a conflict with a coworker or another team.', 'Both sides told fairly, what you said, and what was agreed.', 'all-b07 sup-b19 ana-b13 pm-s13'],
-    ['mistake', 'wrong', 6, 'Tell me about a mistake you made at work.', 'A real mistake, how fast you told people, and what you changed after it.', 'pm-s09 dcc-b04 cc-02 p03 dct-b02 sup-b18 sef-p05 ana-b02'],
-    ['hard', 'wrong', 6, 'Tell me about a hard problem, and how you solved it.', 'What broke, how you found the real cause, and what you changed afterwards.', 'sup-b02 dcc-b16 ae-p05 sup-b22'],
-    ['simplify', 'work', 5, 'Tell me about something you made simpler or faster.', 'What the old way cost, how you got people to use the new one, and what it saved.', 'pm-s08 p10 cb-06 dcc-b21 dcc-b26 sup-b14 ana-b06'],
-    ['lead-team', 'people', 5, 'Tell me about a time you led other people.', 'Your real role, the help you gave, and what changed for the person.', 'all-b08 pm-s16 pm-s15 sef-p11 pm-s20'],
-    ['team', 'you', 5, 'How do you work with other people?', 'Two or three habits, each with a short real example.', 'all-b09'],
-    ['difficult-customer', 'people', 5, 'Tell me about a customer who was upset with you.', 'What upset them, how you listened first, and how things are between you now.', 'p05 sup-b17'],
-    ['urgent', 'wrong', 4, 'Tell me about a time when everything was urgent.', 'What each one would cost if it was late, the rule you used, and who you told.', 'all-b10 dcc-b15 sup-b03'],
+    ['intro', 'you', 89, 'Tell me about yourself.', 'What you do now, two results that led here, and why this job. 60 to 90 seconds.', 'all-b02'],
+    ['why', 'you', 113, 'Why do you want to work here, in this job?', 'One true reason that fits this employer, and one part of the posting that matches your work.', 'all-b04 dct-b11 all-b05 p12 cb-09 nf-04 dcc-b25'],
+    ['proudest', 'work', 108, 'Walk me through the most complex project you led.', 'The goal, your own part, one hard choice, and a result with a number.', 'all-b06 pm-s01 ae-p01 sef-p06 ana-b12'],
+    ['conflict', 'people', 67, 'Tell me about a conflict with a coworker or another team.', 'Both sides told fairly, what you said, and what was agreed.', 'all-b07 sup-b19 ana-b13 pm-s13'],
+    ['mistake', 'wrong', 56, 'Tell me about a mistake you made at work.', 'A real mistake, how fast you told people, and what you changed after it.', 'pm-s09 dcc-b04 cc-02 p03 dct-b02 sup-b18 sef-p05 ana-b02'],
+    ['hard', 'wrong', 45, 'Tell me about a hard problem, and how you solved it.', 'What broke, how you found the real cause, and what you changed afterwards.', 'sup-b02 dcc-b16 ae-p05 sup-b22'],
+    ['simplify', 'work', 18, 'Tell me about something you made simpler or faster.', 'What the old way cost, how you got people to use the new one, and what it saved.', 'pm-s08 p10 cb-06 dcc-b21 dcc-b26 sup-b14 ana-b06'],
+    ['lead-team', 'people', 22, 'Tell me about a time you led other people.', 'Your real role, the help you gave, and what changed for the person.', 'all-b08 pm-s16 pm-s15 sef-p11 pm-s20'],
+    ['team', 'you', 17, 'How do you work with other people?', 'Two or three habits, each with a short real example.', 'all-b09'],
+    ['difficult-customer', 'people', 24, 'Tell me about a customer who was upset with you.', 'What upset them, how you listened first, and how things are between you now.', 'p05 sup-b17'],
+    ['urgent', 'wrong', 44, 'Tell me about a time when everything was urgent.', 'What each one would cost if it was late, the rule you used, and who you told.', 'all-b10 dcc-b15 sup-b03'],
 
-    ['leaving', 'you', 4, 'Why are you leaving your job, or why did you leave the last one?', 'One calm, true sentence. Then what you want next.', 'all-b01'],
-    ['strengths', 'you', 4, 'What are your strengths, and why should we hire you?', 'Two strengths that the posting asks for, each with one real result.', 'all-b11 pm-s18 pm-s19'],
-    ['weakness', 'you', 4, 'What is a weakness you are working on?', 'A real weakness that is not the main skill of the job, and what you do about it every week.', 'all-b03 sef-p13'],
-    ['ai-use', 'you', 4, 'How do you use AI in your work, and how do you know it helped?', 'One real task, how you checked the output, and a number before and after.', 'all-b13 sup-b07 sef-p09'],
+    ['leaving', 'you', 25, 'Why are you leaving your job, or why did you leave the last one?', 'One calm, true sentence. Then what you want next.', 'all-b01'],
+    ['strengths', 'you', 9, 'What are your strengths, and why should we hire you?', 'Two strengths that the posting asks for, each with one real result.', 'all-b11 pm-s18 pm-s19'],
+    ['weakness', 'you', 9, 'What is a weakness you are working on?', 'A real weakness that is not the main skill of the job, and what you do about it every week.', 'all-b03 sef-p13'],
+    ['ai-use', 'you', 36, 'How do you use AI in your work, and how do you know it helped?', 'One real task, how you checked the output, and a number before and after.', 'all-b13 sup-b07 sef-p09'],
     ['ethics', 'you', 4, 'What do you do when the right thing could cost you or the company?', 'One question to make it clear, a clear decision, and the rule behind it.', 'all-b12'],
-    ['gov', 'you', 0, 'What experience do you have with government contracts?', 'An honest first sentence, then the work that comes closest to it.', 'pm-s21'],
-    ['shifts', 'you', 0, 'Tell me about a time you worked nights, weekends or on call.', 'What the schedule was, how people could count on you, and how you handled it.', 'dcc-b24 dct-b05'],
+    ['gov', 'you', 1, 'What experience do you have with government contracts?', 'An honest first sentence, then the work that comes closest to it.', 'pm-s21'],
+    ['shifts', 'you', 1, 'Tell me about a time you worked nights, weekends or on call.', 'What the schedule was, how people could count on you, and how you handled it.', 'dcc-b24 dct-b05'],
 
-    ['ambiguity', 'work', 5, 'Tell me about a project where the goal was unclear, or changed halfway.', 'What you did first, who you checked it with, and what came out of it.', 'pm-s10 sef-p04 ana-b09'],
-    ['not-my-job', 'work', 3, 'Tell me about a problem that was not your job, and you took it on anyway.', 'Why nobody else did it, what you did, and who looks after it now.', 'pm-s12 p02 cb-03 dcc-b01'],
-    ['facts', 'work', 3, 'Tell me about a decision you made before you had all the facts.', 'What you did not know, why it could not wait, and how you checked it soon after.', 'sup-b10'],
+    ['ambiguity', 'work', 28, 'Tell me about a project where the goal was unclear, or changed halfway.', 'What you did first, who you checked it with, and what came out of it.', 'pm-s10 sef-p04 ana-b09'],
+    ['not-my-job', 'work', 9, 'Tell me about a problem that was not your job, and you took it on anyway.', 'Why nobody else did it, what you did, and who looks after it now.', 'pm-s12 p02 cb-03 dcc-b01'],
+    ['facts', 'work', 11, 'Tell me about a decision you made before you had all the facts.', 'What you did not know, why it could not wait, and how you checked it soon after.', 'sup-b10'],
     ['safety', 'work', 3, 'Tell me about a risk you saw early, and what you did about it.', 'How you noticed it, what you chose to do, and what happened then.', 'pm-s07 nf-02 dcc-b19 dct-b03 sup-b13'],
-    ['learn-fast', 'work', 2, 'Tell me about something you had to learn quickly.', 'How little you knew at the start, how you learned it, and what you delivered with it.', 'p08 dcc-b08 cc-05 nf-05 dct-b07 ana-b08'],
-    ['idea', 'work', 2, 'Tell me about an idea of yours that went further than your task.', 'Where the idea came from, how you tried it small, and what changed.', 'sef-p08 ana-b07'],
-    ['fast-quality', 'work', 1, 'Tell me about a time you had to deliver fast and still do it well.', 'What you left out on purpose, what you did not cut, and the result.', 'p07 cb-02 cc-01'],
-    ['decision', 'work', 0, 'Tell me about a time data changed a decision.', 'The question, how you checked the data, and the decision that changed.', 'pm-s05 dcc-b11 sef-p02 ana-b01'],
-    ['raise-bar', 'work', 0, 'Tell me about a time you raised the quality of some work.', 'What was good enough before, what you changed, and what it prevented.', 'dcc-b10 cb-08'],
+    ['learn-fast', 'work', 6, 'Tell me about something you had to learn quickly.', 'How little you knew at the start, how you learned it, and what you delivered with it.', 'p08 dcc-b08 cc-05 nf-05 dct-b07 ana-b08'],
+    ['idea', 'work', 4, 'Tell me about an idea of yours that went further than your task.', 'Where the idea came from, how you tried it small, and what changed.', 'sef-p08 ana-b07'],
+    ['fast-quality', 'work', 16, 'Tell me about a time you had to deliver fast and still do it well.', 'What you left out on purpose, what you did not cut, and the result.', 'p07 cb-02 cc-01'],
+    ['decision', 'work', 11, 'Tell me about a time data changed a decision.', 'The question, how you checked the data, and the decision that changed.', 'pm-s05 dcc-b11 sef-p02 ana-b01'],
+    ['raise-bar', 'work', 3, 'Tell me about a time you raised the quality of some work.', 'What was good enough before, what you changed, and what it prevented.', 'dcc-b10 cb-08'],
     ['built-used', 'work', 0, 'Tell me about something you built that other people used.', 'Who used it, what they did with it, and what changed for them.', 'dcc-b12 ae-p03 sef-p12'],
     ['cost', 'work', 0, 'Tell me about a time you saved money or time.', 'How you found it, how you measured it, and how it stayed that way.', 'dcc-b17 sup-b12'],
     ['reliability', 'work', 0, 'Tell me about something you made more reliable.', 'How it failed before, what you changed, and how you know that it holds.', 'cc-04'],
@@ -147,34 +152,43 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     ['sensitive', 'work', 0, 'Tell me about a time you handled sensitive or personal data.', 'The rule you followed, and one protection you added.', 'ana-b14'],
     ['equity', 'work', 0, 'Tell me about a time you made sure a group was not overlooked.', 'Which group, how you noticed, and what changed in the result.', 'ana-b11'],
 
-    ['influence', 'people', 2, 'Tell me about a time you needed help from a team that you do not manage.', 'What they cared about, how you made it easy to say yes, and what came of it.', 'pm-s03 dcc-b14 sef-p14 pm-s17 p09 dcc-b06 sup-b04 sup-b09 sef-p01 ae-p02 ana-b03'],
-    ['explain', 'people', 2, 'Tell me about a time you explained something technical to people who are not technical.', 'What they needed to decide, what you changed for them, and how you knew that they understood.', 'all-b14 p04 dcc-b22 cb-01 sup-b06 ana-b05'],
-    ['persuade', 'people', 1, 'Tell me about a time you disagreed with your manager or someone senior.', 'You said it early and with facts, heard the other side, and helped the final decision to work.', 'pm-s04 dcc-b13 p11 sef-p10 sup-b15 sup-b16 ana-b04'],
-    ['feedback', 'people', 1, 'Tell me about hard feedback that you gave or received.', 'What was said, close to the real words, and what changed after it.', 'all-b15 sup-b21 cb-04 sef-p07'],
-    ['real-need', 'people', 0, 'Tell me about a customer who needed something different from what they asked for.', 'How you found the real need, what you did, and what changed for them.', 'dcc-b05 pm-s11 p01 nf-01'],
-    ['say-no', 'people', 0, 'Tell me about a time you had to say no to a request.', 'The reason in their words, what you offered instead, and how they took it.', 'p06 ae-p04 sef-p03'],
-    ['vendor', 'people', 0, 'Tell me about a supplier or a contractor who did not deliver.', 'What you asked them first, what you agreed, and the result with a number.', 'pm-s06 dcc-b23 dcc-b07'],
-    ['negotiation', 'people', 0, 'Tell me about a negotiation you took part in.', 'Your part in it, what each side wanted, and what was agreed.', 'dcc-b18'],
-    ['diff-style', 'people', 0, 'Tell me about working with someone whose style is very different from yours.', 'The difference without blame, what you changed, and how it worked after that.', 'cc-03 dct-b09 sef-p15'],
+    ['influence', 'people', 12, 'Tell me about a time you needed help from a team that you do not manage.', 'What they cared about, how you made it easy to say yes, and what came of it.', 'pm-s03 dcc-b14 sef-p14 pm-s17 p09 dcc-b06 sup-b04 sup-b09 sef-p01 ae-p02 ana-b03'],
+    ['explain', 'people', 12, 'Tell me about a time you explained something technical to people who are not technical.', 'What they needed to decide, what you changed for them, and how you knew that they understood.', 'all-b14 p04 dcc-b22 cb-01 sup-b06 ana-b05'],
+    ['persuade', 'people', 21, 'Tell me about a time you disagreed with your manager or someone senior.', 'You said it early and with facts, heard the other side, and helped the final decision to work.', 'pm-s04 dcc-b13 p11 sef-p10 sup-b15 sup-b16 ana-b04'],
+    ['feedback', 'people', 12, 'Tell me about hard feedback that you gave or received.', 'What was said, close to the real words, and what changed after it.', 'all-b15 sup-b21 cb-04 sef-p07'],
+    ['real-need', 'people', 1, 'Tell me about a customer who needed something different from what they asked for.', 'How you found the real need, what you did, and what changed for them.', 'dcc-b05 pm-s11 p01 nf-01'],
+    ['say-no', 'people', 2, 'Tell me about a time you had to say no to a request.', 'The reason in their words, what you offered instead, and how they took it.', 'p06 ae-p04 sef-p03'],
+    ['vendor', 'people', 5, 'Tell me about a supplier or a contractor who did not deliver.', 'What you asked them first, what you agreed, and the result with a number.', 'pm-s06 dcc-b23 dcc-b07'],
+    ['negotiation', 'people', 6, 'Tell me about a negotiation you took part in.', 'Your part in it, what each side wanted, and what was agreed.', 'dcc-b18'],
+    ['diff-style', 'people', 3, 'Tell me about working with someone whose style is very different from yours.', 'The difference without blame, what you changed, and how it worked after that.', 'cc-03 dct-b09 sef-p15'],
     ['team-first', 'people', 0, 'Tell me about a time you put the work of the team before your own.', 'What you put aside, who you told, and what the team got done.', 'cc-06'],
-    ['teaching', 'people', 0, 'Tell me about a person who got better at their work because of you.', 'Where they were, what you did with them, and what they could do afterwards.', 'sup-b11 cc-07 ep-06'],
-    ['handover', 'people', 0, 'Tell me about handing your work over to someone else.', 'What you wrote down, how you checked that it was clear, and how it went.', 'ep-03 dct-b06'],
+    ['teaching', 'people', 4, 'Tell me about a person who got better at their work because of you.', 'Where they were, what you did with them, and what they could do afterwards.', 'sup-b11 cc-07 ep-06'],
+    ['handover', 'people', 3, 'Tell me about handing your work over to someone else.', 'What you wrote down, how you checked that it was clear, and how it went.', 'ep-03 dct-b06'],
 
-    ['bad-news', 'wrong', 5, 'Tell me about a date you were going to miss. What did you do?', 'You said it early, with options and a new date, before anyone asked.', 'pm-s02 dcc-b02 ep-02 sup-b20 pm-s14 dcc-b03 sup-b01'],
-    ['outage', 'wrong', 0, 'Tell me about an outage while a customer was waiting for you.', 'How big it was, what you told them and when, and how it came back.', 'ep-01'],
-    ['fix-returned', 'wrong', 0, 'Tell me about a problem that came back after you had fixed it.', 'Why the first fix did not hold, the real cause, and how you proved that it was gone.', 'sup-b05 dct-b12'],
-    ['forecast-wrong', 'wrong', 0, 'Tell me about a plan or a forecast that turned out wrong.', 'What you had assumed, when you noticed, and what you do differently now.', 'dcc-b09 ae-p06'],
-    ['detail', 'wrong', 0, 'Tell me about a small detail that made a big difference.', 'How you noticed it, what it would have cost, and the check you added.', 'cb-05 dct-b04'],
+    ['bad-news', 'wrong', 21, 'Tell me about a date you were going to miss. What did you do?', 'You said it early, with options and a new date, before anyone asked.', 'pm-s02 dcc-b02 ep-02 sup-b20 pm-s14 dcc-b03 sup-b01'],
+    ['outage', 'wrong', 3, 'Tell me about an outage while a customer was waiting for you.', 'How big it was, what you told them and when, and how it came back.', 'ep-01'],
+    ['fix-returned', 'wrong', 1, 'Tell me about a problem that came back after you had fixed it.', 'Why the first fix did not hold, the real cause, and how you proved that it was gone.', 'sup-b05 dct-b12'],
+    ['forecast-wrong', 'wrong', 1, 'Tell me about a plan or a forecast that turned out wrong.', 'What you had assumed, when you noticed, and what you do differently now.', 'dcc-b09 ae-p06'],
+    ['detail', 'wrong', 1, 'Tell me about a small detail that made a big difference.', 'How you noticed it, what it would have cost, and the check you added.', 'cb-05 dct-b04'],
     ['messy-deadline', 'wrong', 0, 'Tell me about a deadline you met with messy data.', 'What you cleaned, what you said openly about its limits, and whether the date held.', 'ana-b10'],
     ['risky-change', 'wrong', 0, 'Tell me about a risky change that you made or had to approve.', 'The risk, how you could go back, and how it went.', 'dcc-b20 sup-b08 ep-04'],
     ['blame', 'wrong', 0, 'Tell me about a time people were looking for someone to blame.', 'How you moved the talk from the person to the cause, and what was fixed.', 'cb-07'],
     ['on-call', 'wrong', 0, 'Tell me about something you did to make on-call work calmer.', 'What woke people up, what you changed, and the number before and after.', 'ep-05'],
     ['part-mismatch', 'wrong', 0, 'The part in your hand does not match the ticket, and they want it done now. What do you do?', 'You stop, say what you see, and get a written yes before you go on.', 'dct-b10']
-  ].map(function (k) { return { id: k[0], group: k[1], n: k[2], ask: k[3], want: k[4], ids: k[5].split(' ') }; });
+  ].map(function (k) { return { id: k[0], group: k[1], n: k[2], ask: k[3], want: k[4], ids: k[5].split(' ') }; }).sort(function (a, b) { return b.n - a.n; });
   var GROUPS = [['work', 'Projects and results'], ['people', 'Working with people'], ['wrong', 'When things go wrong'], ['you', 'About you']];
-  // The first list of the page: "Tell me about yourself" opens most first calls (research_notes/Recruiter screens and offers),
-  // then the ten types with the most reports.
-  var TOP = 11, OPENS = { intro: 1 };
+  // The stories to write first: the five that people were asked for most, and what else each of them can answer. Together they
+  // answer about 8 in 10 of the reported questions that need a story (tests/stories-test.js counts it). In support, people were
+  // asked about an upset customer more than about a full day.
+  var FIRST = ['proudest', 'conflict', 'mistake', 'hard', 'urgent'], FIRST_AT = { support: ['difficult-customer', 'conflict', 'hard', 'mistake', 'proudest'] };
+  var ALSO = { proudest: 'ambiguity lead-team influence decision', conflict: 'persuade diff-style', mistake: 'bad-news feedback', hard: 'facts learn-fast outage', urgent: 'fast-quality say-no', 'difficult-customer': 'explain real-need' };
+  // What helps to remember one.
+  var THINK = {
+    proudest: 'work that took weeks and that people still use.', conflict: 'a plan, a date or a rule that you and somebody else saw differently.', mistake: 'something you had to put right, and who you told first.',
+    hard: 'something that broke, and nobody knew why at first.', urgent: 'a day with three requests and time for one.', 'difficult-customer': 'somebody who called or wrote again and again.'
+  };
+  // Two short answers that nearly every first call asks for.
+  var TALKS = ['intro', 'why'];
 
   // The fields of a question that is answered with a short talk, not with a story. The order is that of the older pages.
   var LABELS = {
@@ -197,7 +211,12 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     p12: 'Why do you want a technical job that works with customers?', 'dct-b07': 'Tell me about a time you had to learn a new technical area quickly.',
     'ana-b08': 'Tell me about a time you had to learn a new tool or a new field quickly.'
   };
-  var NAMES = { hard: 'A hard problem', facts: 'A decision without all the facts', 'say-no': 'Saying no', team: 'How you work with others', gov: 'Government contracts', leaving: 'Why you are leaving', ambiguity: 'An unclear goal', 'lead-team': 'Leading people', why: 'Why this job' };
+  var NAMES = {
+    proudest: 'A project you led', conflict: 'A conflict at work', mistake: 'A mistake you made', hard: 'A hard problem', urgent: 'Too much at once', 'difficult-customer': 'An upset customer', simplify: 'Something you made simpler',
+    ambiguity: 'An unclear goal', 'lead-team': 'Leading people', influence: 'Help from another team', decision: 'A decision with data', persuade: 'A disagreement with your manager', 'diff-style': 'A coworker with another style', 'bad-news': 'A date you missed',
+    feedback: 'Hard feedback', facts: 'A decision without all the facts', 'learn-fast': 'Something you learned quickly', outage: 'An outage', 'fast-quality': 'A tight deadline', 'say-no': 'Saying no', explain: 'Explaining something technical', 'real-need': 'What a customer really needed',
+    team: 'How you work with others', gov: 'Government contracts', leaving: 'Why you are leaving', why: 'Why this job'
+  };
   // What the data leaves out for some kinds: the points to say, and the common mistake.
   var LOOK_ANY = ['The situation in one or two sentences.', 'What you did yourself, step by step.', 'A result with a number.', 'What you do differently since then.'];
   var TRAP = { leaving: 'Saying something bad about the old employer, or telling a long story.', 'messy-deadline': 'Hiding what was wrong with the data.', equity: 'A general wish to be fair, with no real example.' };
@@ -317,7 +336,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       for (i = 0; i < ids.length; i++) { v = PROMPT[ids[i]][name]; if (v && v.length && !(ASK[ids[i]] && name !== 'follow')) return v; }
       return [];
     }
-    function freq(k) { return OPENS[k.id] || k.n >= 8 ? 3 : k.n >= 5 ? 2 : k.n ? 1 : 0; }
+    function freq(k) { return k.n >= 40 ? 3 : k.n >= 15 ? 2 : k.n ? 1 : 0; }
     function example(k) {
       if (EXAMPLES[k.id]) return { parts: EXAMPLES[k.id] };
       var c = PICK[EX_PICK[k.id]];
@@ -395,6 +414,14 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     // The kinds of questions that a story is used for.
     function fits(b, sid, role) { return KINDS.filter(function (k) { var x = forQ(b, lead(k.id, role)); return !!x && x.id === sid; }); }
     function name(k) { return NAMES[k.id] || CLUSTER[k.id] || k.ask; }
+    // The stories to write first in this job, and the other questions that such a story can answer.
+    function first(role) { return (FIRST_AT[role] || FIRST).map(function (id) { return KIND[id]; }); }
+    function also(k) { return (ALSO[k.id] || '').split(' ').filter(Boolean).map(function (id) { return KIND[id]; }); }
+    // For a question without a story: the one that is written for another question and can answer this one too.
+    function offer(b, pid) {
+      var k = kindOf(pid);
+      return !k || forQ(b, pid) ? null : KINDS.filter(function (x) { return also(x).indexOf(k) >= 0; }).map(function (x) { return forQ(b, x.ids[0]); }).filter(Boolean)[0] || null;
+    }
     // How many true stories there are: an answer about yourself is not a story.
     function count(b) { return list(b).filter(function (x) { var k = x.pid && kindOf(x.pid); return !(k && LABELS[k.id]); }).length; }
     // A free key for one more story of this prompt.
@@ -458,9 +485,9 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       l.sort(function (m, n) { return m.rank - n.rank || m.t - n.t || m.i - n.i; });
       return l.length ? l[0].pid : skip && forQ(b, skip) ? skip : '';
     }
-    // The most asked question that needs a story and has none.
+    // The first question that needs a story and has none: one of the first five, then the most asked of the others.
     function nextWrite(b, role, skip) {
-      var l = KINDS.filter(function (k) { return !LABELS[k.id] && ofRole(k.id, role); }).map(function (k) { return lead(k.id, role); }).filter(function (p) { return p !== skip && !forQ(b, p); });
+      var five = first(role), l = five.concat(KINDS.filter(function (k) { return five.indexOf(k) < 0 && !LABELS[k.id] && ofRole(k.id, role); })).map(function (k) { return lead(k.id, role); }).filter(function (p) { return p !== skip && !forQ(b, p); });
       return l[0] || '';
     }
 
@@ -558,7 +585,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     }
 
     return {
-      would: WOULD, kinds: KINDS, groups: GROUPS, top: KINDS.slice(0, TOP), fields: FIELDS, emp: EMP, value: VALUE, prompt: PROMPT,
+      would: WOULD, kinds: KINDS, groups: GROUPS, first: first, also: also, offer: offer, think: THINK, talks: TALKS.map(function (id) { return KIND[id]; }), fields: FIELDS, emp: EMP, value: VALUE, prompt: PROMPT,
       kindOf: kindOf, lead: lead, own: own, values: valuesOf, ofRole: ofRole, question: question, name: name, freq: freq, clean: clean, words: words,
       hasText: hasText, told: told, read: read, list: list, forQ: forQ, fits: fits, count: count, fresh: fresh, write: write, use: use, remove: remove,
       secs: secs, coach: coach, last: last, drill: drill, nextTell: nextTell, nextWrite: nextWrite, brief: brief, expect: expect, convert: convert
@@ -580,7 +607,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 (function () {
   'use strict';
   var P = window.Prep, esc = P.esc, fmt = P.fmt, main = document.getElementById('main');
-  var PAGE = 'behavioral.html', GOAL = 8, S = null, B = null, ROLE = 'all', form = null, clock = 0;
+  var PAGE = 'behavioral.html', S = null, B = null, ROLE = 'all', form = null, clock = 0;
 
   P.ready(function () {
     B = window.BEHAVIORAL; ROLE = P.role;
@@ -643,32 +670,37 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   function ul(l) { return '<ul class="pts">' + l.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>'; }
   function freq(n) { return ['Likely', 'Asked sometimes', 'Asked often', 'Asked very often'][n]; }
   function rated(pid) { var t = S.last(beh(), pid); return !t ? '' : t.rate === 'got' ? 'Got it' : 'Not yet'; }
-  // One question of a list: the tick says that something is written for it.
+  // The names of questions in one line. They follow a colon.
+  function names(l) { return l.map(function (k) { var t = S.name(k); return /^AI\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }).join(', '); }
+  // One question of a list: the tick says that something is written for it. o.also: the names of the questions it can answer too.
   function row(pid, o) {
     o = o || {};
-    var b = beh(), x = S.forQ(b, pid), q = S.question(pid, ROLE, o.own), r = x && rated(pid);
-    return '<li' + (x ? ' class="done"' : '') + '><a ' + to('q=' + pid + (o.more || '')) + '><span class="tick"></span><span class="t"><b>' + esc(o.name || q.ask) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + (x ? '<small' + (o.sub ? ' class="my"' : '') + '>' + esc(x.name) + '</small>' : '') + '</span>' +
-      (x ? r ? '<span class="m' + (r === 'Got it' ? ' got' : '') + '">' + r + '</span>' : '<span class="sr">Written</span>' : '<span class="m none">' + (q.talk ? 'No answer yet' : 'No story yet') + '</span>') + '</a></li>';
+    var b = beh(), x = S.forQ(b, pid), q = S.question(pid, ROLE, o.own), r = x && rated(pid), may = x || o.own ? null : S.offer(b, pid);
+    return '<li' + (x ? ' class="done"' : '') + '><a ' + to('q=' + pid + (o.more || '')) + '><span class="tick"></span><span class="t"><b>' + esc(o.name || q.ask) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + (x ? '<small' + (o.sub || o.also ? ' class="my"' : '') + '>' + esc(x.name) + '</small>' : '') + (o.also ? '<small>Also answers: ' + esc(o.also) + '</small>' : '') + (may ? '<small>Your story fits: ' + esc(may.name) + '</small>' : '') + '</span>' +
+      (x ? r ? '<span class="m' + (r === 'Got it' ? ' got' : '') + '">' + r + '</span>' : '<span class="sr">Written</span>' : '<span class="' + (o.also || may ? 'sr' : 'm none') + '">' + (q.talk ? 'No answer yet' : 'No story yet') + '</span>') + '</a></li>';
   }
   function rows(l, o) { return '<ol class="rows2">' + l.map(function (pid) { return row(pid, o); }).join('') + '</ol>'; }
   function next(eyebrow, title, qs, button) { return '<section class="nextup"><p class="eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(title) + '</h2><p></p><a class="btn primary big" ' + to(qs) + '>' + esc(button) + '</a></section>'; }
 
   // ------------------------------------------------------------ the first screen
   function homeView() {
-    var b = beh(), n = S.count(b), w = S.nextWrite(b, ROLE), segs = '', i;
-    for (i = 0; i < GOAL; i++) segs += '<i' + (i < n ? ' class="on"' : '') + '></i>';
-    var more = S.kinds.length - S.top.length;
-    put('<h1>My stories</h1><p class="lead">6 to 8 true stories are enough. One story can answer several questions.</p>' +
-      '<div class="stepline count"><b>' + (n > GOAL ? many(n, 'story', 'stories') + ' written' : n + ' of ' + GOAL + ' stories written') + '</b><span class="segs" aria-hidden="true">' + segs + '</span></div>' +
-      '<div class="go">' + (n ? '<a class="btn primary big" ' + to('practice=1') + '>Practice: tell a story</a>' + (w && n < GOAL ? '<a class="btn big" ' + to('q=' + w) + '>Write the next story</a>' : '') : '<a class="btn primary big" ' + to('q=' + w) + '>Write my first story</a>') + '</div>' +
-      '<h2 class="sub">The questions they ask most</h2>' + rows(S.top.map(function (k) { return S.lead(k.id, ROLE); })) +
-      '<ul class="four">' + [['view=bank', 'My story bank', n ? many(n, 'story', 'stories') : ''], ['view=all', 'More questions', more], ['view=employer', 'For one employer', ''], ['view=pick', 'Pick the best answer', '']].map(function (x) {
+    var b = beh(), n = S.count(b), w = S.nextWrite(b, ROLE), five = S.first(ROLE), have = five.filter(has), ready = have.length;
+    function has(k) { return !!S.forQ(b, S.lead(k.id, ROLE)); }
+    function button(first, qs, text) { return '<a class="btn' + (first ? ' primary' : '') + ' big" ' + to(qs) + '>' + text + '</a>'; }
+    // Three stories first, then telling them is worth more than writing the next one.
+    var write = w && ready < five.length ? button(ready < 3, 'q=' + w, n ? 'Write the next story' : 'Write my first story') : '', tell = n ? button(ready > 2, 'practice=1', 'Practice: tell a story') : '';
+    put('<h1>My stories</h1><p class="lead">' + (ready < five.length ? 'Five true stories answer about 8 in 10 questions about your past work. Little time? Write the first 3.' : 'All five are written. Now tell each one out loud, in about 2 minutes.') + '</p>' +
+      '<div class="stepline count"><b>' + ready + ' of ' + five.length + ' stories written</b><span class="segs" aria-hidden="true">' + five.map(function (k) { return '<i' + (has(k) ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div>' +
+      '<div class="go">' + (ready > 2 ? tell + write : write + tell) + '</div>' +
+      '<h2 class="sub">Write these first</h2><ol class="rows2">' + five.map(function (k) { return row(S.lead(k.id, ROLE), { also: names(S.also(k).slice(0, 3)) }); }).join('') + '</ol>' +
+      '<h2 class="sub">And two short answers</h2>' + rows(S.talks.map(function (k) { return S.lead(k.id, ROLE); })) +
+      '<ul class="four">' + [['view=bank', 'My story bank', n ? many(n, 'story', 'stories') : ''], ['view=all', 'More questions', S.kinds.length - five.length - S.talks.length], ['view=employer', 'For one employer', ''], ['view=pick', 'Pick the best answer', '']].map(function (x) {
         return '<li><a ' + to(x[0]) + '><b>' + x[1] + '</b><span>' + x[2] + '</span></a></li>';
       }).join('') + '</ul>');
   }
   function allView() {
     var had = {}, h = '', rest = [];
-    S.top.forEach(function (k) { had[k.id] = 1; });
+    S.first(ROLE).concat(S.talks).forEach(function (k) { had[k.id] = 1; });
     S.groups.forEach(function (g) {
       var l = S.kinds.filter(function (k) { return k.group === g[0] && !had[k.id]; }), mine = l.filter(function (k) { return S.ofRole(k.id, ROLE); });
       rest = rest.concat(l.filter(function (k) { return mine.indexOf(k) < 0; }));
@@ -678,20 +710,23 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     put(top('', 'My stories') + '<h1>More questions</h1><p class="lead">Your stories fit many of these too. A green tick means that you have one.</p>' + h);
   }
 
-  // ------------------------------------------------------------ where a question stands: "Question 3 of 11"
+  // ------------------------------------------------------------ where a question stands: "Story 1 of 5"
   function place(pid, o) {
-    var k = S.kindOf(pid), l, i, name = '', back = '', where = 'Question ';
+    var k = S.kindOf(pid), l, i, name = '', back = '', where = 'Question ', five = S.first(ROLE), after = '';
     if (o.emp) {
       l = S.expect(o.emp, ROLE).map(function (x) { return { pid: x.pid, more: '&employer=' + o.emp.id + '&value=' + x.v.id, id: x.v.id }; });
       i = l.map(function (x) { return x.id; }).indexOf((o.value || {}).id);
       name = o.emp.name; back = 'employer=' + o.emp.id; where = 'Value ';
     } else {
-      var had = S.top.indexOf(k) >= 0, list = had ? S.top : S.kinds.filter(function (x) { return x.group === k.group && S.top.indexOf(x) < 0 && S.ofRole(x.id, ROLE) === S.ofRole(k.id, ROLE); });
+      // The five stories, then the two short answers, are the lists of the first screen.
+      var had = five.indexOf(k) >= 0 ? five : S.talks.indexOf(k) >= 0 ? S.talks : null, list = had || S.kinds.filter(function (x) { return x.group === k.group && five.concat(S.talks).indexOf(x) < 0 && S.ofRole(x.id, ROLE) === S.ofRole(k.id, ROLE); });
+      if (had) where = had === five ? 'Story ' : 'Short answer ';
+      if (had === five) after = S.lead(S.talks[0].id, ROLE);
       l = list.map(function (x) { return { pid: S.lead(x.id, ROLE), more: '' }; });
       i = list.indexOf(k); name = had ? 'My stories' : 'More questions'; back = had ? '' : 'view=all';
     }
-    var n = l[i + 1];
-    return { name: name, back: back, where: i < 0 ? '' : where + (i + 1) + ' of ' + l.length, next: n ? 'q=' + n.pid + n.more : '' };
+    var n = l[i + 1] || (after && { pid: after, more: '' });
+    return { name: name, back: back, where: i < 0 ? '' : where + (i + 1) + ' of ' + l.length, next: n ? 'q=' + n.pid + n.more : '', say: n && n.pid !== after && where === 'Story ' ? 'Next story' : 'Next question' };
   }
   function came(o) { return o.emp ? '&employer=' + o.emp.id + (o.value ? '&value=' + o.value.id : '') : ''; }
 
@@ -702,7 +737,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     function field(k, label, hint, n) { return '<label class="field"><b>' + esc(label) + '</b><textarea data-f="' + k + '" rows="' + n + '" placeholder="' + esc(hint) + '" autocapitalize="sentences" spellcheck="true">' + esc(x ? x[k] : '') + '</textarea></label>'; }
     return '<form class="story" id="story">' + (x && x.text ? field('text', 'My draft from before', '', 3) : '') +
       S.fields.map(function (k, i) { return field(k, q.fields[i][0], q.fields[i][1], q.talk ? 1 : rowsOf[i]); }).join('') +
-      '</form><p class="saveline"><span id="tip"></span> <span id="saved" role="status"></span></p>';
+      '</form><div class="saveline"><span id="tip"></span><span class="end"><span id="saved" role="status"></span><button type="button" class="linkish" id="drop"' + (x ? '' : ' hidden') + '>Delete this ' + (q.talk ? 'answer' : 'story') + '</button></span></div>';
   }
   function edit(sid, q, bind) {
     form = { sid: sid, q: q, bind: bind || '', timer: 0, last: '', seen: false };
@@ -738,7 +773,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     // A full or blocked storage gives no error, so the text is read back.
     var x = S.read(beh(), f.sid), ok = Object.keys(v).every(function (k) { return !v[k].trim() || k === 'notes' || (x && x[k] === v[k]); }), box = $('saved');
     if (ok) f.last = now;
-    if (x && $('tools')) { $('tools').hidden = false; if ($('open')) $('open').outerHTML = openLink(f.sid); }
+    if (x) { $('drop').hidden = false; if ($('tools')) { $('tools').hidden = false; if ($('open')) $('open').outerHTML = openLink(f.sid); } }
     if (!box) return;
     box.className = ok ? '' : 'bad';
     box.innerHTML = ok ? 'Saved.' : 'Not saved: this browser has no room left. <button type="button" class="btn" id="rescue">Copy it now</button>';
@@ -748,10 +783,11 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     return 'I am preparing for a behavioral interview' + (o.emp ? ' at ' + o.emp.name : '') + '. Please review my ' + (q.talk ? 'answer' : 'story') + '. Be direct. Say where the action is vague, where "we" hides my own part, and where the result has no number. Then ask me the three questions an interviewer would ask next. Invent nothing.' +
       '\n\nQUESTION\n' + q.ask + (o.value ? '\n\nIT TESTS\n' + o.emp.name + ': ' + o.value.name : '') + '\n\n' + plain(x, q) + '\n\nWHAT A GOOD ANSWER HAS\n' + q.look.map(function (l) { return '- ' + l; }).join('\n');
   }
+  function feedback(my) { return '<h2>Get feedback</h2><p>Copy ' + my + ', and paste it into a chat with Claude.</p><p class="tools"><button type="button" class="btn" id="copy">Copy ' + my + '</button></p>'; }
   function openLink(sid) { return '<a class="btn" id="open" ' + to('story=' + encodeURIComponent(sid)) + '>Use it for more questions</a>'; }
   function plain(x, q) { return (x.text ? x.text + '\n\n' : '') + S.fields.map(function (k, i) { return x[k] ? q.fields[i][0].toUpperCase() + '\n' + x[k] : ''; }).filter(Boolean).join('\n\n'); }
   function drop(x, back) {
-    if (!confirm('Delete this ' + (x.pid && S.question(x.pid, ROLE).talk ? 'answer' : 'story') + '? It is only in this browser, so you cannot get it back.')) return;
+    if (!confirm('Delete this ' + (x.pid && S.question(x.pid, ROLE).talk ? 'answer' : 'story') + '? You can\'t get it back.')) return;
     form = null;
     P.update(function (s) { S.remove(s.beh = s.beh || {}, x.id); });
     go(back);
@@ -759,25 +795,29 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 
   // ------------------------------------------------------------ one question
   function questionView(pid, o) {
-    var b = beh(), q = S.question(pid, ROLE, !!o.emp), x = S.forQ(b, pid), at = place(pid, o), old = (b.stories || {})[pid] || {};
+    var b = beh(), q = S.question(pid, ROLE, !!o.emp), x = S.forQ(b, pid), at = place(pid, o), old = (b.stories || {})[pid] || {}, kind = S.kindOf(pid), may = S.offer(b, pid), my = 'my ' + (q.talk ? 'answer' : 'story');
     var other = q.talk ? [] : S.list(b).filter(function (y) { return (!x || y.id !== x.id) && !(y.pid && S.question(y.pid, ROLE).talk); });
-    var used = x ? S.fits(b, x.id, ROLE).filter(function (k) { return k.id !== q.kind; }) : [];
-    var ex = q.example, more = '';
-    if (ex) more += '<h2>An example, invented</h2>' + (ex.parts ? '<dl class="ex">' + ex.parts.map(function (t, i) { return '<dt>' + esc(q.fields[i][0]) + '</dt><dd>' + fmt(t) + '</dd>'; }).join('') + '</dl>' : '<p>' + fmt(ex.text) + '</p>');
+    // The other questions of this story: those that it is used for, and those that it can answer and that have no story yet.
+    var used = x ? S.fits(b, x.id, ROLE).filter(function (k) { return k.id !== q.kind; }) : [], can = used.concat(!x || o.emp ? [] : S.also(kind).filter(function (k) { return used.indexOf(k) < 0 && !S.forQ(b, S.lead(k.id, ROLE)); }));
+    var ex = q.example, more = '', sample = !ex ? '' : ex.parts ? '<dl class="ex">' + ex.parts.map(function (t, i) { return '<dt>' + esc(q.fields[i][0]) + '</dt><dd>' + fmt(t) + '</dd>'; }).join('') + '</dl>' : '<p>' + fmt(ex.text) + '</p>';
+    // With nothing written yet, an example helps most, so it stands in front of the form.
+    if (sample && x) more += '<h2>An example, invented</h2>' + sample;
     more += '<h2>What a good answer has</h2>' + ul(q.look);
     if (q.frames.length) more += '<h2>Sentences to start with</h2>' + ul(q.frames);
     if (q.also.length) more += '<h2>Other ways they ask it</h2>' + ul(q.also);
     if (old.notes) more += '<label class="field"><b>My notes</b><textarea data-f="notes" rows="2">' + esc(old.notes) + '</textarea></label>';
-    more += '<p class="tools" id="tools"' + (x ? '' : ' hidden') + '><button type="button" class="btn" id="copy">Copy for feedback</button>' + (q.talk ? '' : openLink(x ? x.id : 's:' + pid)) + '<button type="button" class="btn" id="drop">Delete</button></p>';
+    more += '<div id="tools"' + (x ? '' : ' hidden') + '>' + (q.talk ? '' : '<p class="tools">' + openLink(x ? x.id : 's:' + pid) + '</p>') + feedback(my) + '</div>';
     put(top(at.back, at.name, at.where) + '<article class="q"><p class="freq f' + q.freq + '">' + freq(q.freq) + '</p><h1>' + esc(q.ask) + '</h1>' +
       (o.value ? '<p class="hint"><b>' + esc(o.value.name) + '.</b> ' + fmt(o.value.text || o.value.quote || '') + '</p>' : '') +
       '<p class="hint"><b>They want to hear:</b> ' + esc(q.want) + '</p>' +
-      (used.length ? '<p class="shared">This story also answers: ' + esc(used.map(S.name).join(', ')) + '.</p>' : '') +
-      formHtml(x, q) + (q.trap ? '<p class="trap"><b>Common mistake</b> ' + fmt(q.trap) + '</p>' : '') +
+      (!x && !may && S.think[kind.id] ? '<p class="hint"><b>Think of</b> ' + esc(S.think[kind.id]) + '</p>' : '') +
+      (can.length ? '<p class="shared">This story can also answer: ' + esc(names(can)) + '.</p>' : '') +
+      (may ? '<p class="shared">Your story "' + esc(may.name) + '" can answer this too. <button type="button" class="linkish" data-use="' + esc(may.id) + '">Use it</button></p>' : '') +
+      (sample && !x ? fold('See an example', 'invented', sample) : '') + formHtml(x, q) + (q.trap ? '<p class="trap"><b>Common mistake</b> ' + fmt(q.trap) + '</p>' : '') +
       (other.length || (x && !q.talk && (!x.pid || S.kindOf(x.pid).id !== q.kind)) ? fold(x ? 'Use another story' : 'Use a story I have', other.length || '', '<ul class="have">' + other.map(function (y) { return '<li><button type="button" class="btn" data-use="' + esc(y.id) + '">' + esc(y.name) + '</button></li>'; }).join('') + (x ? '<li><button type="button" class="btn" data-use="">Write a new one for this question</button></li>' : '') + '</ul>') : '') +
       fold('They may ask next', String(q.next.length), '<dl class="ex">' + q.next.map(function (n) { return '<dt>' + fmt(n.q) + '</dt><dd>' + fmt(n.a) + '</dd>'; }).join('') + '</dl>') +
-      fold('More detail', ex ? 'with an example' : '', more) + '</article>' +
-      '<div class="dock"><a class="btn" ' + to(at.next || '') + '>' + (at.next ? 'Next question' : 'My stories') + '</a><a class="btn" id="tell" ' + to('q=' + pid + '&tell=1' + came(o)) + '>Tell it out loud</a></div>', true);
+      fold('More detail', sample && x ? 'with an example' : '', more) + '</article>' +
+      '<div class="dock"><a class="btn" ' + to(at.next || '') + '>' + (at.next ? at.say : 'My stories') + '</a><a class="btn" id="tell" ' + to('q=' + pid + '&tell=1' + came(o)) + '>Tell it out loud</a></div>', true);
     edit(x ? x.id : 's:' + pid, q, x || !S.kindOf(pid) ? '' : pid);
     if (old.notes) form.last = JSON.stringify(values());
     var notes = main.querySelector('[data-f="notes"]');
@@ -792,7 +832,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
         var key = S.fresh(beh(), pid);
         each('#story textarea', function (t) { t.value = ''; });
         edit(key, q, pid);
-        z.closest('details').open = false; each('.shared', function (e) { e.remove(); }); $('tools').hidden = true;
+        z.closest('details').open = false; each('.shared', function (e) { e.remove(); }); $('tools').hidden = $('drop').hidden = true;
         main.querySelector('#story textarea').focus();
       };
     });
@@ -847,11 +887,14 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 
   // ------------------------------------------------------------ the story bank
   function stories(b) { return S.list(b).filter(function (x) { return !(x.pid && S.question(x.pid, ROLE).talk); }).sort(function (x, y) { return x.at < y.at ? 1 : x.at > y.at ? -1 : 0; }); }
-  function fitsLine(b, x) { var l = S.fits(b, x.id, ROLE).map(S.name); return l.length ? 'Fits: ' + l.join(', ') : x.pid ? 'One more for: ' + S.name(S.kindOf(x.pid)) : 'Fits no question yet'; }
+  function fitsLine(b, x) {
+    var l = S.fits(b, x.id, ROLE), k = x.pid && S.kindOf(x.pid), can = k && l.indexOf(k) >= 0 ? S.also(k).filter(function (y) { return !S.forQ(b, S.lead(y.id, ROLE)); }) : [];
+    return l.length ? 'Answers: ' + names(l.concat(can)) : k ? 'One more for: ' + names([k]) : 'Answers no question yet';
+  }
   function bankView() {
     var b = beh(), l = stories(b), about = S.list(b).filter(function (x) { return l.map(function (y) { return y.id; }).indexOf(x.id) < 0; }), w = S.nextWrite(b, ROLE);
     function card(x) { return '<li><a ' + to('story=' + encodeURIComponent(x.id)) + '><span class="t"><b>' + esc(x.name) + '</b>' + (x.r ? '<small class="res">' + esc(x.r) + '</small>' : '') + '<small>' + esc(fitsLine(b, x)) + '</small></span></a></li>'; }
-    put(top('', 'My stories') + '<h1>My story bank</h1><p class="lead">' + (l.length ? 'Tap a story to change it, or to use it for more questions.' : 'No stories yet. Your first one can answer two or three questions.') + '</p>' +
+    put(top('', 'My stories') + '<h1>My story bank</h1><p class="lead">' + (l.length ? 'Tap a story to change it, to use it for more questions, or to delete it.' : 'No stories yet. Your first one can answer two or three questions.') + '</p>' +
       (l.length ? '<ol class="rows2">' + l.map(card).join('') + '</ol>' : '') +
       '<div class="go">' + (w ? '<a class="btn' + (l.length ? '' : ' primary') + ' big" ' + to('q=' + w) + '>' + (l.length ? 'Write the next story' : 'Write my first story') + '</a>' : '') + (l.length || about.length ? '<button type="button" class="btn big" id="all">Copy all my stories</button>' : '') + '</div>' +
       (about.length ? fold('My answers about me', String(about.length), '<ol class="rows2">' + about.map(function (x) { return '<li><a ' + to('q=' + x.pid) + '><span class="t"><b>' + esc(S.name(S.kindOf(x.pid) || { id: '', ask: x.name })) + '</b><small class="res">' + esc(x.s || x.text || x.a || x.t || x.r) + '</small></span></a></li>'; }).join('') + '</ol>') : '') +
@@ -865,10 +908,11 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   }
   function storyView(sid) {
     var b = beh(), x = S.read(b, sid), k = x.pid && S.kindOf(x.pid), q = S.question(k ? x.pid : S.lead('proudest', ROLE), ROLE), fit = S.fits(b, sid, ROLE);
-    var l = S.top.concat(S.kinds.filter(function (y) { return S.top.indexOf(y) < 0 && (fit.indexOf(y) >= 0 || (y.n && S.ofRole(y.id, ROLE))); })).filter(function (y) { return !S.question(y.ids[0], ROLE).talk; });
-    put(top('view=bank', 'My story bank') + '<article class="q"><h1>' + esc(x.name) + '</h1><label class="field"><b>Name</b><input type="text" data-f="title" value="' + esc(x.title) + '" placeholder="Such as: the slow booking page" autocomplete="off"></label>' + formHtml(x, q) +
+    // First what it is used for, then what it can answer too, then the other questions that are asked often.
+    var may = k ? S.also(k) : [], l = fit.concat(may, S.kinds.filter(function (y) { return y.n > 8 && S.ofRole(y.id, ROLE); })).filter(function (y, i, all) { return all.indexOf(y) === i && !S.question(y.ids[0], ROLE).talk; });
+    put(top('view=bank', 'My story bank') + '<article class="q"><h1>' + esc(x.name) + '</h1><label class="field"><b>Name</b><input type="text" data-f="title" value="' + esc(x.title) + '" placeholder="' + esc(x.name) + '" autocomplete="off"></label>' + formHtml(x, q) +
       fold('Which questions can it answer?', String(fit.length), '<div class="pick" id="fit" role="group" aria-label="Questions">' + l.map(function (y) { return '<button type="button" data-k="' + y.id + '" aria-pressed="' + (fit.indexOf(y) >= 0) + '">' + esc(S.name(y)) + '</button>'; }).join('') + '</div><p class="muted small" id="fitNote" role="status"></p>') +
-      fold('More detail', '', '<p class="tools"><button type="button" class="btn" id="copy">Copy for feedback</button><button type="button" class="btn" id="drop">Delete</button></p>') + '</article>' +
+      fold('More detail', '', feedback('my story')) + '</article>' +
       (fit.length ? '<div class="dock"><a class="btn" id="tell" ' + to('q=' + S.lead(fit[0].id, ROLE) + '&tell=1') + '>Tell it out loud</a></div>' : ''), fit.length);
     edit(sid, q);
     $('fit').onclick = function (e) {

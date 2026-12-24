@@ -109,7 +109,29 @@ check('deleting one bank story leaves the other one', b2.bank.length === 1 && /g
 const seen = (q) => open('behavioral.html', q, box(OLD));
 const home = W.html(), ask = seen('?q=pm-s09').html(), bank = seen('?view=bank').html();
 check('the first screen lists the questions, and marks the ones with a story', (home.match(/<li/g) || []).length >= 11 && /class="done"/.test(home) && /Practice: tell a story/.test(home));
-check('a new reader gets one button to start', /Write my first story/.test(open('behavioral.html', '', {}).html()));
+// A reader without a story: five stories to write first, the most asked one first, and the button opens the first of them.
+{
+  const html = open('behavioral.html', '', {}).html(), rows = [...html.matchAll(/<li[^>]*><a href="[^"]*[?&;]q=([\w-]+)[^"]*"/g)].map((m) => m[1]), start = (/class="btn primary big" href="[^"]*[?&;]q=([\w-]+)[^>]*>Write my first story/.exec(html) || [])[1];
+  const form = start ? open('behavioral.html', '?q=' + start, {}).html() : '';
+  check('a new reader gets one button to start, and it opens the first story of the list', start && start === rows[0] && (html.match(/class="btn[^"]*primary/g) || []).length === 1, [start, rows]);
+  check('that one is Story 1 of 5', /Story 1 of 5/.test(plain(form)), plain(form).slice(0, 200));
+  check('five stories, then two short answers', same(rows, S.first('all').concat(S.talks).map((k) => S.lead(k.id, 'all'))), rows);
+  check('each story says which questions it answers too', (html.match(/Also answers: /g) || []).length === 5, plain(html).slice(0, 600));
+  check('an empty form helps to remember a story, and shows an example before the fields', /Think of/.test(form) && form.indexOf('See an example') > 0 && form.indexOf('See an example') < form.indexOf('<textarea'));
+  check('and has nothing to delete', /id="drop" hidden/.test(form));
+  const one = box({ beh: { stories: { 'all-b06': { s: 'We moved 14 clinics to one system.', a: 'I led it.', r: 'It took 5 months.' } } } }), next = open('behavioral.html', '', one).html(), other = open('behavioral.html', '?q=all-b08', one).html();
+  check('after the first story, the second one comes next', new RegExp('primary big" href="[^"]*q=' + rows[1] + '[^>]*>Write the next story').test(next) && /1 of 5 stories written/.test(plain(next)), plain(next).slice(0, 300));
+  check('a story is offered for the other questions that it can answer', /Your story "We moved 14 clinics to one system" can answer this too/.test(plain(other)) && /data-use="s:all-b06"/.test(other) && /This story can also answer: an unclear goal, leading people/.test(plain(open('behavioral.html', '?q=all-b06', one).html())) && /Your story fits: We moved/.test(plain(open('behavioral.html', '?view=all', one).html())), plain(other).slice(0, 400));
+}
+// Delete stands under the form, not in a closed part, and it asks before it deletes.
+['?q=pm-s09', '?story=s:pm-s09'].forEach((q) => {
+  const w = seen(q), html = w.html(), before = html.slice(0, html.indexOf('id="drop"')), asked = [];
+  check('Delete is in sight: ' + q, html.indexOf('id="drop"') > 0 && !/id="drop" hidden/.test(html) && before.split('<details').length === before.split('</details>').length);
+  w.confirm = (t) => { asked.push(t); return asked.length > 1; };
+  w.get('drop').onclick(); const kept = !!w.load().beh.stories['pm-s09']; w.get('drop').onclick();
+  check('and it asks first', kept && asked.length === 2 && /^Delete this story\?/.test(asked[0]) && !w.load().beh.stories['pm-s09'], asked);
+});
+check('a copy for feedback says what to do with it', ['?q=pm-s09', '?story=s:pm-s09', '?q=all-b02'].every((q) => /Copy my (story|answer), and paste it into a chat with Claude\./.test(plain(seen(q).html())) && !/Copy for (Claude )?feedback/.test(seen(q).html())));
 check('a question opens with the saved text in its 4 fields', ['s', 't', 'a', 'r'].every((k) => plain(ask).indexOf(before[k]) >= 0) && (ask.match(/<textarea/g) || []).length === 4, plain(ask).slice(0, 300));
 check('the notes of the old page are still there', plain(seen('?q=nf-01').html()).indexOf('Say the number 1 in 200 first.') >= 0);
 check('the story bank shows every story', S.list(now.beh).filter((x) => x.pid !== 'all-b02').every((x) => plain(bank).indexOf(x.name) >= 0) && /booking desk/.test(bank));
@@ -130,7 +152,12 @@ check('the page sends no request of its own', !/\bfetch\s*\(|XMLHttpRequest|send
 const B = W.BEHAVIORAL, at = {}, kinds = S.kinds;
 kinds.forEach((k) => k.ids.forEach((id) => { at[id] = (at[id] || 0) + 1; }));
 check('every question of the data belongs to exactly one kind', B.prompts.every((p) => at[p.id] === 1) && Object.keys(at).length === B.prompts.length, B.prompts.filter((p) => at[p.id] !== 1).map((p) => p.id));
-check('the first list has about 10 questions, the most asked first', S.top.length >= 10 && S.top.length <= 12 && S.freq(S.top[0]) === 3 && S.top.every((k) => S.freq(k) > 0), S.top.map((k) => k.id));
+check('the most asked questions come first in every list', kinds.every((k, i) => !i || kinds[i - 1].n >= k.n) && kinds.slice(0, 7).every((k) => S.freq(k) === 3), kinds.slice(0, 8).map((k) => [k.id, k.n]));
+// The page says that five stories answer about 8 in 10 questions: counted with the reports of each kind.
+['all', 'support', 'solutions', 'devops', 'pm', 'data-ai', 'analyst'].forEach((role) => {
+  const five = S.first(role), covers = new Set([].concat(...five.map((k) => [k].concat(S.also(k))))), story = kinds.filter((k) => !S.question(k.ids[0], 'all').talk), sum = (l) => l.reduce((n, k) => n + k.n, 0), part = sum(story.filter((k) => covers.has(k))) / sum(story);
+  check('five stories answer about 8 in 10 questions, for ' + role, five.length === 5 && new Set(five).size === 5 && part > 0.75 && part < 0.86 && five.every((k) => S.also(k).length && S.think[k.id]), [five.map((k) => k.id), part]);
+});
 const all = [].concat(...kinds.map((k) => k.ids.map((id) => S.question(id, 'all', true))));
 check('each question says what they want to hear, a mistake, and what comes next', all.every((q) => q.ask && q.want && q.trap && q.look.length > 1 && q.next.length && q.fields.length === 4), all.filter((q) => !(q.trap && q.look.length > 1 && q.next.length)).map((q) => q.id));
 check('each value of an employer has a question', B.employers.every((e) => S.expect(e, 'all').every((x) => S.prompt[x.pid])));
