@@ -114,7 +114,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 Missing from the site:
 - Event technology: how meetings, the mobile app and hybrid streaming work.
-- Running a 24/7 support desk: Salesforce Service Cloud cases and shift handover. The site covers replies, severity, handle time and knowledge-centered service.
+- Running a 24/7 support desk: Salesforce Service Cloud cases, and when an SLA clock starts, pauses and stops. The site covers replies, handover, severity, SLA targets, handle time and knowledge-centered service.
 - Marketing automation and CRM integrations: how event registrations reach Salesforce campaigns. The site covers the Marketo and Eloqua syncs with Salesforce.
 
 ## Gaps and how to answer them (Less important)

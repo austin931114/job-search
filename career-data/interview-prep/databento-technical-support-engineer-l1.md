@@ -159,7 +159,7 @@ Missing from the site:
 - Reading binary data: Databento's DBN format, hex dumps with xxd, and byte order.
 - gdb, perf and eBPF, named in the tools list. The site covers strace and /proc.
 - Developer community and DevRel work: answering in Slack and Reddit communities, and writing tutorials and blog posts for developers. The site covers help articles, runbooks and READMEs.
-- Sentry and Loki, named as a plus. The site teaches Prometheus and Grafana, and names these two only in passing.
+- Sentry, and searching logs in Loki, named as a plus. The site teaches Prometheus and Grafana, names Sentry once, and says only how logs reach Loki.
 
 ## Gaps and how to answer them (Less important)
 

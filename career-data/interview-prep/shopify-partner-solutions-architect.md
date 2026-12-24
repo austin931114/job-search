@@ -117,7 +117,8 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 
 Where the site and the record differ: the site's AI-rounds table says Shopify's coding rounds allow your own editor and AI tools ([28]); that rests on secondary sources about engineering roles ([22] [23] [24]). Report 024 credits BetaKit with The Logic's 53 cuts ([17] [25]).
 
-Missing from the site: none.
+Missing from the site:
+- How partners and apps get listed on Shopify: the app review and the partner directory. The site covers how partners are paid.
 
 ## Gaps and how to answer them (Less important)
 

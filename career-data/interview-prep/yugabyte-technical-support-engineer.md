@@ -16,7 +16,7 @@
 
 - What decides this job: methodical troubleshooting you can write down. The posting asks you to read logs, run queries, trace replication issues, find the root cause and not just the fix, and write notes every time: what you found, what you tried, what you plan next (as of 2026-12-23; [1]).
 - The one exercise to practice [inferred from JD]: "Replication lag is climbing on one node." Ask which tablets and where their leaders are; when disk and CPU look fine, check the network between nodes, clock skew and compaction; when the customer will not allow a restart, decide what you can still do; then write the escalation for database engineering. Say each step out loud, then write the note.
-- Know the product's shape, not its code: a PostgreSQL 15 based query layer (YSQL, plus Cassandra-style YCQL) on DocDB, which splits tables into tablets, replicates each tablet with Raft (one leader, a majority to commit) and orders transactions with hybrid logical clocks (as of 2026-12-23; [15] to [18]). The study site has none of this.
+- Know the product's shape, not its code: a PostgreSQL 15 based query layer (YSQL, plus Cassandra-style YCQL) on DocDB, which splits tables into tablets, replicates each tablet with Raft (one leader, a majority to commit) and orders transactions with hybrid logical clocks (as of 2026-12-23; [15] to [18]). The study site covers these ideas for distributed SQL in general, not YugabyteDB by name.
 - Biggest gap and the answer: no support title and no distributed database work. The posting accepts a technical background in any discipline and treats support experience as a plus ([1]). "My titles were engineering. I have worked in PostgreSQL and SQL Server and run Kubernetes services with logging and metrics, and I write down what I found, what I tried and what comes next."
 - Hours, place and pay: remote in the Americas, Central Time preferred, Monday to Friday, with overnight issues handed to offshore teams; USD 90,000 to 120,000, which includes variable pay for some roles, so ask for the base (as of 2026-12-23; [1]). On-call is possible, not probable: the 2025 US posting required a global rotation with after-hours and weekend support (as of 2025-11-19; [5]), and the live India posting names one (as of 2026-09-03; [6]). Built In's machine-written summary of the current posting mentions weekends, but Yugabyte's own text does not (as of 2026-12-23; [4]). Ask the recruiter in the first call.
 - Timed coding: Yugabyte's engineering and testing loops in India use HackerRank and LeetCode-hard problems (2025; [26]) [candidate reports only]; for US support there are no reports either way. Ask; if the recruiter names a test, practice easy and medium problems.
@@ -110,9 +110,14 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: no reports either way for US support; one light session, more if the recruiter names HackerRank.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
+Read these in Yugabyte's own documents, because the site covers them only in general:
+- Before a rolling upgrade or another change to the cluster, automatic pre-checks look for leaderless and under-replicated tablets ([21]). Its three isolation levels match PostgreSQL's ([18]). Change data capture has its own page ([17]).
+- A support bundle is an archive for one universe with master and tablet server logs, .out and .err files, flags and metrics, kept ten days by default ([21]).
+- In the 2021 support agreement (older source, the only one found), Severity One means production is down: a 1-hour response and round-the-clock effort ([8]).
+
 Missing from the site:
-- YugabyteDB details beyond the site's distributed SQL text: leaderless and under-replicated tablets, which the pre-checks look for ([21]); its three isolation levels, which match PostgreSQL's ([18]); and change data capture from YugabyteDB ([17]), where the site covers CDC only in general.
-- Vendor support mechanics: severity levels (2021 agreement, older source, the only one found: Severity One is production down, a 1-hour response and round-the-clock effort; [8]); support bundles, an archive per universe with master and tablet server logs, .out and .err files, flags and metrics, kept ten days by default ([21]).
+- YugabyteDB by name: leaderless and under-replicated tablets, its three isolation levels, and change data capture. The site covers distributed SQL in general.
+- Support bundles and severity levels at a database vendor. The site covers severity and log reading in general.
 
 ## Gaps and how to answer them (Less important)
 
