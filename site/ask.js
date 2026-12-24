@@ -925,24 +925,32 @@
   // The questions to say again now, by the two schedules of learn/review.js: the ones rated Not yet first, then the longest wait first.
   // With an interview in the next 48 hours: 10 minutes after Not yet, then 1 hour and 4 hours after each Got it, until it went well 3
   // times in a row, and once 4 hours after a first Got it. Else 10 minutes after Not yet, and 1, 3 and 7 days after Got it.
-  function due(now) {
+  // o: only what belongs to this plan (within). Without it, all questions.
+  function due(now, o) {
     now = now || Date.now();
     if (!SAID) useLog();
     var L = window.Learn, at = nextInterview(now), st = L.states(HEARD, { now: now, interviewAt: at }), when = table(), wait = L.SETTINGS.short.missSteps[0] * 60000;
     HEARD.forEach(function (e) { when[e.id] = Math.max(when[e.id] || 0, e.at); });
     return L.redo(st, Object.keys(when).filter(function (r) { return topicOf(r) && !isTask(r) && (st[r].status !== 'missed' || now - when[r] >= wait); })
-      .sort(function (a, b) { return when[a] - when[b]; }), { interviewAt: at, now: now });
+      .sort(function (a, b) { return when[a] - when[b]; }), { interviewAt: at, now: now }).filter(o ? within(o).has : Boolean);
   }
 
   // The link that repeats the n questions that are due, for the card "Next" of the start page and of a plan. '' when there are none.
-  function repeat(n) {
+  function repeat(n, o) {
     var most = P().many('mock', 5);
-    return !n ? '' : '<a class="quiet" href="' + P().esc(window.Ask.href.mock({ again: true })) + '">' + (n > most ? 'Repeat ' + most + ' of your ' + n + ' open questions' : 'Repeat ' + M().plural(n, 'question')) + '</a>';
+    return !n ? '' : '<a class="quiet" href="' + P().esc(window.Ask.href.mock({ again: true, plan: o })) + '">' + (n > most ? 'Repeat ' + most + ' of your ' + n + ' open questions' : 'Repeat ' + M().plural(n, 'question')) + '</a>';
   }
   // The questions whose last rating was Not yet, the latest first.
-  function missed() {
+  // What belongs to a plan: the topics that its sets ask about. The same question can belong to two plans.
+  // within(o): { has(ref), topic(id) }.
+  function within(o) {
+    var on = table(), p = plan(o);
+    (p ? p.sets : []).forEach(function (s) { s.refs.forEach(function (r) { on[topicOf(r)] = true; }); });
+    return { topic: function (id) { return !!on[id]; }, has: function (ref) { return !!on[topicOf(ref)]; } };
+  }
+  function missed(o) {
     if (!SAID) useLog();
-    return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && topicOf(r) && !isTask(r); }).sort(function (a, b) { return SAID[b].at - SAID[a].at; });
+    return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && topicOf(r) && !isTask(r); }).filter(o ? within(o).has : Boolean).sort(function (a, b) { return SAID[b].at - SAID[a].at; });
   }
   // When a question comes back, in words: "tomorrow", "in 4 hours". '' when it does not. Of a list: when the first one does.
   function comes(refs, now) {
@@ -990,7 +998,7 @@
   function fix(root) { var O = window.OldLinks; if (O && O.fix) O.fix(root); }
 
   window.Ask = {
-    q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, missed: missed, comes: comes, last: last, useLog: useLog,
+    q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList
   };

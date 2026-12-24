@@ -599,9 +599,11 @@ function work(t, how) {
   start('quiz'); same('a practice without an answer is not in the list', list().body.querySelectorAll('.going li').length, 1);
   const q = start('quiz'); q.click('#reveal'); q.click('.opt'); q.click('[data-conf="sure"]'); q.click('#next');
   let l = list(), rows = l.body.querySelectorAll('.going li');
-  check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz ?Everything for my job, 1 of 10 done/.test(text(rows[0])) && /^Mock interview ?Everything for my job, 1 of 5 done/.test(text(rows[1])), rows.map(text).join(' | '));
+  check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz: .+ Everything for .+ · 1 of 10 done · started today, /.test(text(rows[0]).replace(/(\S)Everything/, '$1 Everything')) && /^Mock interview: .+ · 1 of 5 done · started today, /.test(text(rows[1])), rows.map(text).join(' | '));
   box.session = {}; // another tab, or another device
-  const m2 = open(rows[1].querySelector('a').getAttribute('href'), box); same('the mock interview goes on at the same question', [m2.at('h1'), m2.at('.where')], [q1, 'Question 2 of 5']);
+  fire('click', rows[1].querySelector('summary')); const inside = rows[1].querySelector('.in');
+  check('a tap says what it is about: when, the topics, each question and how it went', /^Started today, .*About .+ Got it .+ Next /.test(text(inside)) && text(inside).includes(q1.replace(/^Tell me about this: /, '').slice(0, 30)) && inside.querySelectorAll('.what li').length === 5, text(inside));
+  const m2 = open(inside.querySelector('.go a').getAttribute('href'), box); same('the mock interview goes on at the same question', [m2.at('h1'), m2.at('.where')], [q1, 'Question 2 of 5']);
   check('one part alone has no list of parts', !m2.body.querySelector('.track'));
   mock(m2, 'g', 0); l = list(); same('what is finished leaves the list', l.body.querySelectorAll('.going li').length, 1);
   l.click('.going .off'); l.click('.gone button'); same('a tap takes one off, with a way back', list().body.querySelectorAll('.going li').length, 1);
@@ -609,6 +611,22 @@ function work(t, how) {
   // Two plans: plan.html keeps them in planRecent.
   l.w.Prep.update((x) => { x.planPick = { job: 'aws-support', card: '', kind: 'tech', time: '1d' }; x.planRecent = [x.planPick, { job: 'data-analyst', kind: 'tech', time: '1d' }]; });
   const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^Also going on Data analyst, technical round 0 of \d+ sets done/.test(s.at('#going')), s.at('#going'));
+  s.click('.going summary'); check('and a tap shows its sets, with the way to it and to its Review', /\d+ questions: 0 Got it.*Set 1.*Next.*Open this plan Review this plan/.test(text(s.body.querySelector('.going .in'))) && /^plan\.html\?job=data-analyst/.test(s.body.querySelector('.going .go a').getAttribute('href')), text(s.body.querySelector('.going .in')));
+}
+
+// ---------------------------------------------------------------- Review shows one plan at a time
+{
+  const box = { local: {}, session: {} }, w = open('practice.html?role=support', box).w, Q = w.Ask, other = { job: 'data-analyst', kind: 'tech', time: '1d', role: 'analyst' };
+  w.Prep.update((x) => { x.planPick = { job: 'aws-support', card: '', kind: 'tech', time: '1d' }; x.planRecent = [x.planPick, { job: 'data-analyst', kind: 'tech', time: '1d' }]; });
+  const A1 = Q.within(o), B1 = Q.within(other), refs = (p) => [].concat(...Q.plan(p).sets.map((s) => s.refs)), a = refs(o).filter((r) => !B1.has(r)).slice(0, 2), b = refs(other).filter((r) => !A1.has(r)).slice(0, 3);
+  a.concat(b).forEach((r) => Q.rate(r, 'again'));
+  const n = (t) => t.all('#list .rows2 li').length, rev = open('review.html?tab=missed&role=support', box);
+  check('it opens with the plan opened last, and says that there is more', n(rev) === 2 && /3 more outside this plan/.test(rev.at('main')), rev.at('main').slice(0, 300));
+  const B2 = open('review.html?tab=missed&of=' + encodeURIComponent('job:data-analyst:tech') + '&role=support', box); same('the other plan has its own', n(B2), 3);
+  check('its button asks only these', /mine=1&job=data-analyst/.test(B2.one('.nextup .btn').getAttribute('href')), B2.one('.nextup .btn').getAttribute('href'));
+  const ask = open(B2.one('.nextup .btn').getAttribute('href'), box); check('and so does the mock interview', /of 3$/.test(ask.at('.where')), ask.at('.where'));
+  B2.click('#all'); same('everything is one tap away', n(B2), 5);
+  same('Repeat asks of one plan', [Q.missed(o).length, Q.missed(other).length, Q.missed().length], [2, 3, 5]);
 }
 
 // ---------------------------------------------------------------- the history (history.js, review.html)

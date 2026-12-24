@@ -168,7 +168,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var head = s ? n.title : p.sets.length ? p.doneName : 'Your plan is empty';
     var line = !p.sets.length ? 'Add a topic or an interview.' : s ? n.line : 'Now a full ' + (p.test ? 'quick quiz' : 'mock interview') + '.';
     return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (quiz ? P.manyMark(esc(line), 'quiz', 10) : esc(line)) + '</p>' + (quiz ? P.manyField('quiz', 10, { small: true }) : '') + '<div class="go"><a class="btn primary big"' + (quiz ? P.manyLink('quiz') : '') + ' href="' + esc(step(p)) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
-      (due ? '<p class="again">' + A.repeat(due) + '</p>' : '') + '</section>';
+      (due ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';
   }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
   function body(plan, due, p, also) {
@@ -189,7 +189,7 @@ Ask.ready(function () {
   var P = Prep, SP = StudyPlan, X = HomePage, S = window.SiteSearch, main = document.getElementById('main'), also = P.params.get('also') ? SP.here() : null;
   var o = also ? null : X.lastPlan(), plan = o && Ask.plan(o), p = plan || also ? { job: '', kind: 'tech', time: '1d' } : X.first(), field;
   P.nav(P.START);
-  main.innerHTML = X.body(plan, Ask.due().length, p, also);
+  main.innerHTML = X.body(plan, Ask.due(0, plan && plan.o).length, p, also);
   if (plan) going();
   jobs();
   if (location.hash === '#other' && plan) document.getElementById('other').open = true;

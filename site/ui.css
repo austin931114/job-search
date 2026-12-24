@@ -220,3 +220,21 @@ dialog.steps .all .m { flex: none; color: var(--muted); font-size: 0.86rem; }
 .going .off:active { transform: scale(0.96); }
 .going .gone { flex: 1; margin: 0; padding: 0.9rem 1.1rem; color: var(--muted); font-size: 0.95rem; }
 @media (hover: hover) and (pointer: fine) { .going .off:hover { background: var(--hover); color: var(--text); } }
+.going li { align-items: flex-start; }
+.going details[data-inside] { flex: 1; min-width: 0; }
+.going details[data-inside] > summary { display: flex; align-items: center; min-height: 60px; margin: 0; padding: 0.65rem 0 0.65rem 1.1rem; text-indent: 0; font-weight: 400; list-style: none; cursor: pointer; }
+.going details[data-inside] > summary::-webkit-details-marker { display: none; }
+.going details[data-inside] > summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; margin-right: 0.9rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.going details[data-inside][open] > summary::before { transform: rotate(45deg); }
+.going .off { margin-top: 0.75rem; }
+.going .in { padding: 0 0 1rem 2.5rem; }
+.going .in p { margin: 0.25rem 0 0.6rem; font-size: 0.95rem; }
+.going .in h3 { margin: 0.9rem 0 0.2rem; font-size: 0.95rem; }
+.what { list-style: none; margin: 0; padding: 0; }
+.rows2 .what li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.5rem 0; font-size: 0.95rem; }
+.rows2 .what .m { flex: none; }
+.going .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding-top: 0.5rem; }
+.which { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0 0 1.25rem; }
+.which span { color: var(--muted); font-size: 0.95rem; }
+.which select { max-width: 100%; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--hair-strong); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; }
+.which select { -webkit-appearance: none; appearance: none; padding-right: 2.4rem; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }

@@ -71,7 +71,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     var plan = X.plan(), test = !!plan && !!(A.plan(plan) || {}).test, st = P.load().practice || {}, items = null, missedQuiz = [], picker = null;
     // A set of the plan (?set=3): its ways are kept apart (setHows), and its questions are the ones of the set.
     var num = Number(P.params.get('set')), set = plan && num ? ((A.plan(plan) || {}).sets || [])[num - 1] : null;
-    var FROM = [set ? ['set', 'Set ' + set.num + ' of my plan'] : null, plan ? ['plan', 'My plan'] : null, ['job', R ? 'Everything for my job' : 'Every job'], ['topics', 'Choose topics'], ['missed', 'What I missed']].filter(Boolean);
+    var FROM = [set ? ['set', 'Set ' + set.num + ' of my plan'] : null, plan ? ['plan', 'My plan'] : null, ['job', R ? 'Everything for my job' : 'Every job'], ['topics', 'Choose topics'], ['missed', plan ? 'What I missed in my plan' : 'What I missed']].filter(Boolean);
     st = { from: st.from, hows: (st.hows || [st.how]).filter(function (h) { return KEY[h]; }), kinds: st.kinds || (st.kind ? [st.kind] : []), topics: (st.topics || X.lastTopics()).filter(function (t) { return A.topic(t); }) };
     if (!FROM.some(function (f) { return f[0] === st.from; })) st.from = FROM[0][0];
     var free = st.hows; // the ways of a practice that is not a set
@@ -92,7 +92,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     function split(t, k) { return M.split(M.picks(t)[k]); }
     // The questions with an answer: refs.
     function pool() {
-      return st.from === 'set' ? set.refs : st.from === 'plan' ? planRefs() : st.from === 'missed' ? A.missed() : st.from === 'topics' ? X.uniq(SP.turns(st.topics.map(function (t) { t = A.topic(t); return t.core.concat(t.extra); })))
+      return st.from === 'set' ? set.refs : st.from === 'plan' ? planRefs() : st.from === 'missed' ? A.missed(plan) : st.from === 'topics' ? X.uniq(SP.turns(st.topics.map(function (t) { t = A.topic(t); return t.core.concat(t.extra); })))
         : (X.asked().length ? X.asked() : X.uniq(flat(window.SUBJECTS.map(function (g) { return flat(g.list.map(function (s) { return A.topic(s.id).core; })); }))));
     }
     // The numbers of a set are its own ones, and start with what the plan mixed (Ask.plan: parts).
@@ -169,7 +169,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       var n = P.many(key(how), first(how)), role = plan && plan.role, both = st.hows.indexOf('read') >= 0 && how === 'mock', ctx = st.from === 'plan' ? SP.ctx(plan) : '';
       if (how === 'tasks') return kind.href;
       if (st.from === 'set') return how === 'quiz' ? X.quizHref({ set: set.num, plan: plan, n: n }) : A.href[how === 'read' ? 'learn' : 'mock']({ set: set.num, plan: plan }) + (how === 'read' ? '&go=1' : '');
-      if (how === 'quiz') return X.quizHref(st.from === 'topics' ? { topics: st.topics } : st.from === 'missed' ? { mode: 'missed' } : st.from === 'plan' ? { plan: plan } : {});
+      if (how === 'quiz') return X.quizHref(st.from === 'topics' ? { topics: st.topics } : st.from === 'missed' ? { mode: 'missed', plan: plan } : st.from === 'plan' ? { plan: plan } : {});
       if (how === 'read' || both) return P.href(how === 'read' ? 'learn.html' : 'mock.html', 'list=' + P.putList(X.best(pool(), n)) + ctx + (how === 'read' ? '&go=1' : ''), ctx ? role : undefined);
       if (st.from === 'topics') return A.href.mock({ topic: st.topics, n: n });
       if (st.from === 'missed') return P.href('mock.html', 'list=' + P.putList(X.best(pool(), n)));
@@ -188,7 +188,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       });
       // Each practice is kept (startFlow), so that several can go on at the same time, and one can be left and taken up again.
       if (st.from === 'set' && steps.length) return X.startFlow(steps, { o: { mix: plan.mix, card: plan.card, job: plan.job, kind: plan.kind, time: plan.time, role: plan.role }, plan: SP.key(plan), num: set.num, key: set.key }, 'Set ' + set.num + ': ' + set.title);
-      return !steps.length ? '' : X.startFlow(steps, null, st.from === 'topics' ? X.names(st.topics, 2) : st.from === 'missed' ? 'What I missed' : st.from === 'plan' ? X.planName(plan) : 'Everything for my job');
+      return !steps.length ? '' : X.startFlow(steps, null, st.from === 'topics' ? X.names(st.topics, 2) : st.from === 'missed' ? 'What I missed' + (plan ? ', ' + X.planName(plan) : '') : st.from === 'plan' ? X.planName(plan) : R ? 'Everything for ' + (R.title || P.roleName(P.role)) : 'Every job');
     }
     main.addEventListener('click', function (e) {
       var b = e.target.closest('button');
@@ -226,8 +226,8 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     // The tasks of data/scen/ and the missed quiz questions of all devices are counted after the page is there.
     P.fetchFiles(P.kinds(['scenarios']), function () { items = P.forRole(window.SCEN || []); if (go) leave(); else if (st.hows.indexOf('tasks') >= 0) amount(); });
     P.answers(function (log) {
-      var known = {};
-      Object.keys(window.PICKS || {}).forEach(function (t) { split(t, 'q').forEach(function (id) { known[id] = true; }); });
+      var known = {}, w = plan && A.within(plan);
+      Object.keys(window.PICKS || {}).filter(function (t) { return !w || w.topic(t); }).forEach(function (t) { split(t, 'q').forEach(function (id) { known[id] = true; }); });
       missedQuiz = window.Learn.lists(window.Learn.states(log, { qstats: P.load().qstats })).missed.filter(function (id) { return known[id]; });
       if (st.hows.indexOf('quiz') >= 0 && st.from === 'missed') amount();
     });

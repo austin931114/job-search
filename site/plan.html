@@ -169,7 +169,7 @@ details.fold > .fold { margin-bottom: 0; }
     }
     // The next set, with the ways that the reader chose for sets: one tap starts it, or goes on where it was left.
     var n = window.Practice.next(p.o);
-    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + A.repeat(A.due(now).length), '', n.count);
+    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + A.repeat(A.due(now, p.o).length, p.o), '', n.count);
   }
 
   // ------------------------------------------------------------ the sets
@@ -445,6 +445,7 @@ Ask.ready(function () {
     setTimeout(function () { redraw(0, '[data-many^="' + kind + '"] [aria-pressed="true"]'); }, 200);
   });
   if (!o) {
+    if (P.broken) return; // the plan may be fine: only its data is missing, and common.js says so
     var last = SP.last(), c = last && last.card && SP.card(last.card), job = last && StudyMap.job(c ? c.job : last.job);
     if (last && last.mix && !SP.mixOf(last.mix)) last = null;
     if (P.params.get('mix')) say('This plan is not on this device', 'A plan with your own topics stays in the browser that made it.', P.START, 'Make a plan');

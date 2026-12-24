@@ -32,7 +32,7 @@
   function arg(n) { return n >= P.ALL ? 'all' : n; }
   // The addresses that ask.js does not make. x: { set, plan }, { plan }, { topics: [ids] } or { mode: 'missed' }.
   function quizHref(x) {
-    var q = [x.set ? 'set=' + x.set : '', x.topics ? 'subjects=' + x.topics.join(',') : '', x.mode ? 'mode=' + x.mode : '', 'count=' + arg(x.n || P.many('quiz', 10)), 'start=1'].filter(Boolean).join('&') + (x.plan ? SP.ctx(x.plan) : '');
+    var q = [x.set ? 'set=' + x.set : '', x.topics ? 'subjects=' + x.topics.join(',') : '', x.mode ? 'mode=' + x.mode : '', x.of ? 'of=' + x.of : '', 'count=' + arg(x.n || P.many('quiz', 10)), 'start=1'].filter(Boolean).join('&') + (x.plan ? SP.ctx(x.plan) : '');
     return P.href('quiz.html', q, roleOf(x.plan));
   }
   // Without a plan: the most asked questions of this job.
@@ -150,18 +150,80 @@
       return !!s && !s.done;
     }).map(function (id) { return { id: id, f: l[id] }; });
   }
-  function rowOf(what, id, href, title, line, share) {
-    return '<li><a href="' + P.esc(href) + '"><span class="t"><b>' + P.esc(title) + '</b><small>' + P.esc(line) + '</small><span class="howfar" aria-hidden="true"><i style="width:' + Math.round(100 * share) + '%"></i></span></span></a><button type="button" class="off" data-off="' + what + '" data-id="' + P.esc(id) + '" aria-label="Take off this list: ' + P.esc(title) + '"></button></li>';
+  // A tap opens the line and says what it is about (inside). It leads on only from there.
+  function rowOf(what, id, title, line, share) {
+    return '<li><details data-inside="' + what + '" data-id="' + P.esc(id) + '"><summary><span class="t"><b>' + P.esc(title) + '</b><small>' + P.esc(line) + '</small><span class="howfar" aria-hidden="true"><i style="width:' + Math.round(100 * share) + '%"></i></span></span></summary><div class="in"><p class="muted">Loading.</p></div></details><button type="button" class="off" data-off="' + what + '" data-id="' + P.esc(id) + '" aria-label="Take off this list: ' + P.esc(title) + '"></button></li>';
   }
   function planRow(o) {
     var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length;
-    return p ? rowOf('plan', SP.key(o), A().href.plan(o), planName(o), !l.length ? 'Empty' : n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done', l.length ? n / l.length : 0) : '';
+    return p ? rowOf('plan', SP.key(o), planName(o), !l.length ? 'Empty' : n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done', l.length ? n / l.length : 0) : '';
   }
   function flowRow(x) {
     var f = x.f, i = partNow(f), g = f.got || {}, step = f.steps[i], now = g[i], several = f.steps.length > 1;
     var share = f.steps.reduce(function (n, s, k) { return n + (partDone(f, k) ? 1 : g[k] && g[k][1] ? g[k][0] / g[k][1] : 0); }, 0) / f.steps.length;
-    var line = (f.set ? planName(f.set.o) + '. ' : '') + (several ? 'Part ' + (i + 1) + ' of ' + f.steps.length + ': ' + step.name : f.set ? step.name : f.name) + (now ? ', ' + now[0] + ' of ' + now[1] + ' done' : '');
-    return rowOf('flow', x.id, step.href, !several && !f.set ? step.name : f.name || (f.set ? 'Set ' + f.set.num : 'Practice'), line, share);
+    var t = f.set ? [] : topicsIn(itemsOf(f, i)), about = t.length ? names(t, 2) : f.name, from = f.set ? planName(f.set.o) : t.length && f.name && f.name !== about ? f.name : '';
+    var line = [from, several ? 'Part ' + (i + 1) + ' of ' + f.steps.length + ': ' + step.name : f.set ? step.name : '', now ? now[0] + ' of ' + now[1] + ' done' : '', 'started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y')].filter(Boolean).join(' \u00b7 ');
+    return rowOf('flow', x.id, f.set ? f.name || 'Set ' + f.set.num : (several ? '' : step.name + ': ') + (about || 'Practice'), line, share);
+  }
+  function ago(t) { var d = new Date(t); return day(d.toISOString()) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  var STATE = { got: ['ok', 'Got it'], again: ['ny', 'Not yet'], next: ['act', 'Next'], '': ['', ''] };
+  function line(text, state) { var s = STATE[state] || ['', state]; return '<li><span class="t">' + text + '</span><span class="m ' + s[0] + '">' + P.esc(s[1]) + '</span></li>'; }
+  function few(l, one) { return '<ol class="what">' + l.slice(0, 6).join('') + '</ol>' + (l.length > 6 ? '<details class="fold"><summary>' + many(l.length - 6, 'more ' + one) + '</summary><ol class="what">' + l.slice(6).join('') + '</ol></details>' : ''); }
+  // The inside of a plan: how its questions went, its sets, and the way to it.
+  function planInside(o, cb) {
+    var p = A().plan(o), sets = p ? p.sets.slice(0, p.enough) : [], refs = flat(sets.map(function (s) { return s.refs; })), now = p && p.next ? p.next.set : 0, n = { got: 0, again: 0, 'new': 0 }, left = sets.reduce(function (a, s) { return a + s.left; }, 0);
+    refs.forEach(function (r) { n[A().state(r)]++; });
+    var from = Math.max(0, Math.min(now ? now - 1 : 0, sets.length - 6)), l = sets.map(function (s) {
+      var k = s.refs.filter(function (r) { return A().state(r) !== 'new'; }).length;
+      return line('<b>Set ' + s.num + '</b> ' + P.esc(s.title), s.done ? 'Done' : k ? k + ' of ' + s.refs.length + ' answered' : s.num === now ? 'next' : '');
+    });
+    cb('<p>' + many(refs.length, 'question') + ': ' + n.got + ' Got it, ' + n.again + ' Not yet, ' + n['new'] + ' new.' + (left ? ' About ' + P.mins(left) + ' left.' : '') + '</p>' + few(l.slice(from).concat(l.slice(0, from)), 'set') +
+      '<p class="go"><a class="btn" href="' + P.esc(A().href.plan(o)) + '">Open this plan</a><a class="quiet" href="' + P.esc(P.href('review.html', 'of=' + encodeURIComponent(SP.key(o)))) + '">Review this plan</a></p>');
+  }
+  // The topic that a quiz question belongs to (PICKS, from data/subject-picks.js).
+  function quizTopic(id) { var M = window.StudyMap; return Object.keys(window.PICKS || {}).filter(function (t) { return M.split(window.PICKS[t].q).indexOf(id) >= 0; })[0] || ''; }
+  // The questions or tasks of a part, with how each one went: [{ ref | task | quiz, r }].
+  function itemsOf(f, i) {
+    var step = f.steps[i], k = (f.keep || {})[i], u = new URLSearchParams(step.href.split('?')[1] || '');
+    if (/^learn/.test(step.href)) return (P.getList(u.get('list')) || (f.set && (setOf(f.set.o, f.set.num) || {}).refs) || []).map(function (r) { var y = A().last(r); return { ref: r, r: y && y.at >= f.t ? (y.r === 'got' ? 'got' : 'again') : '' }; });
+    if (k && k.list) return k.list.filter(function (y) { return !y.again; }).map(function (y) { return { ref: y.ref, r: y.r ? (y.r === 'got' ? 'got' : 'again') : '' }; });
+    if (k && k.ids) return k.ids.map(function (id, j) { var y = k.session[j]; return { task: id, r: y ? (y.got >= y.max ? 'got' : 'again') : '' }; });
+    if (k && k.items) return k.items.filter(function (y) { return !y.repeat; }).map(function (y) { return { quiz: y.q, y: y }; });
+    return [];
+  }
+  function topicsIn(l) { return uniq(l.map(function (y) { return y.quiz ? quizTopic(y.quiz) : y.ref ? A().topicOf(y.ref) : ''; }).filter(Boolean)); }
+  // The inside of a practice: when it began, its parts, and the questions of the part that is open, with how each one went.
+  function flowInside(x, cb) {
+    var f = x.f, i = partNow(f), step = f.steps[i], g = f.got || {}, l = itemsOf(f, i), topics = topicsIn(l), need = [];
+    if (l.some(function (y) { return y.task; })) need.push('scenarios');
+    if (l.some(function (y) { return y.quiz; })) need.push('questions');
+    P.fetchFiles(P.kinds(need), function () {
+      A().load(l.map(function (y) { return y.ref; }).filter(Boolean), function () {
+        function by(list, id) { return (list || []).filter(function (y) { return y.id === id; })[0]; }
+        var next = false, lines = l.map(function (y) {
+          var q, text, s = y.r, right;
+          if (y.quiz) {
+            q = by(window.QUESTIONS, y.quiz); if (!q) return ''; text = P.fmt(q.q);
+            right = q.a.length === y.y.picked.length && q.a.every(function (z) { return y.y.picked.indexOf(z) >= 0; });
+            s = !y.y.checked ? '' : right && !y.y.guess ? 'got' : 'again';
+          } else if (y.task) { q = by(window.SCEN, y.task); if (!q) return ''; text = P.esc(q.title); }
+          else { q = A()['case'](y.ref); if (q) text = q.title; else { q = A().q(y.ref); if (!q) return ''; text = P.esc(q.ask); } }
+          if (!s && !next) { next = true; s = 'next'; }
+          return line(text, s);
+        }).filter(Boolean);
+        cb('<p>Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.' + (topics.length ? ' About ' + P.esc(names(topics, 8)) + '.' : '') + '</p>' +
+          (f.steps.length > 1 ? '<h3>Parts</h3><ol class="what">' + f.steps.map(function (s, j) { return line('<b>' + P.esc(s.name) + '</b>', partDone(f, j) ? 'Done' : g[j] && g[j][0] ? g[j][0] + ' of ' + g[j][1] + ' done' : j === i ? 'next' : s.line.replace(/\.$/, '')); }).join('') + '</ol>' : '') +
+          (lines.length ? (f.steps.length > 1 ? '<h3>' + P.esc(step.name) + '</h3>' : '') + few(lines, l[0].task || (l[0].ref && A()['case'](l[0].ref)) ? 'task' : 'question') : '') +
+          '<p class="go"><a class="btn" href="' + P.esc(step.href) + '">Go on</a></p>');
+      }, { src: false });
+    });
+  }
+  function inside(d) {
+    var id = d.getAttribute('data-id'), box = d.querySelector('.in'), put = function (h) { box.innerHTML = h; }, f;
+    if (d.filled) return;
+    d.filled = true;
+    if (d.getAttribute('data-inside') === 'plan') planInside(plans('').filter(function (o) { return SP.key(o) === id; })[0], put);
+    else { f = (P.load().flows || {})[id]; if (f) flowInside({ id: id, f: f }, put); }
   }
   // Draws the list into box. c: { title, plans: true, skip (the key of a plan that the page shows already), flows: true, not (the id of
   // a practice that the page shows already), max (more are closed), closed (all are closed under the title) }.
@@ -179,6 +241,8 @@
     box.wired = true;
     // Off the list: the answers and the sets that are done stay. The line stays until the page is left, with a way to undo it.
     box.addEventListener('click', function (e) {
+      var sum = e.target.closest('summary'), d = sum && sum.parentNode;
+      if (d && d.hasAttribute('data-inside')) { inside(d); return; }
       var b = e.target.closest('button[data-off]'), li = b && b.closest('li'), id = b && b.getAttribute('data-id'), flow = b && b.getAttribute('data-off') === 'flow', was, old;
       if (!b) return;
       P.update(function (s) {
@@ -223,7 +287,7 @@
   // ------------------------------------------------------------ what a mock interview asks
   var MINUTE = 60000, OLDER = 3;
   // All questions rated Not yet, also those of the last 10 minutes: Ask.due leaves these out.
-  function notYet(now) { return A().due((now || Date.now()) + 11 * MINUTE); }
+  function notYet(now, o) { return A().due((now || Date.now()) + 11 * MINUTE, o); }
   // The best n of a list: first the ones rated Not yet that are due, then new ones in the order of the list, then the ones rated
   // Got it, the oldest first, and last the ones rated Not yet a moment ago.
   function best(refs, n, now) {
@@ -248,8 +312,8 @@
   function pick(x, o, now) {
     var n = x.n || 5, p, s, older, all, known;
     if (x.refs) return { refs: uniq(x.refs.map(A().moved)).filter(A().topicOf) };
-    if (x.again) return { refs: uniq(A().due(now).concat(notYet(now))).slice(0, n) };
-    if (x.mine) return { refs: best(window.Marks.mine(), n, now) };
+    if (x.again) return { refs: uniq(A().due(now, x.of).concat(notYet(now, x.of))).slice(0, n) };
+    if (x.mine) return { refs: best(window.Marks.mine(x.of), n, now) };
     if (x.topics) return { refs: best(SP.turns(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })), n, now) };
     p = o && A().plan(o);
     if (!p) { all = x.set ? [] : asked(); return all.length ? { refs: best(all, n, now) } : null; }
@@ -270,7 +334,7 @@
   function copy(o, more) { var x = {}, k; for (k in o) x[k] = o[k]; for (k in more) x[k] = more[k]; return x; }
   // How many questions the same choice still has that were not in this session.
   function rest(x, o, used) {
-    var all = x.topics ? flat(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })) : x.again ? notYet() : x.mine ? window.Marks.mine() : o ? flat(A().plan(o).sets.map(function (s) { return s.refs; })) : asked();
+    var all = x.topics ? flat(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })) : x.again ? notYet(0, x.of) : x.mine ? window.Marks.mine(x.of) : o ? flat(A().plan(o).sets.map(function (s) { return s.refs; })) : asked();
     return uniq(all).filter(function (r) { return used.indexOf(r) < 0; }).length;
   }
 
@@ -469,7 +533,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

@@ -330,7 +330,7 @@ Prep.ready(function (R) {
     return true;
   }
   function begin(list) {
-    P.startRun();
+    P.startRun('', here);
     queue = list; idx = 0; session = [];
     if (opening) kept();
     opening = false;

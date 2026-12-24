@@ -36,6 +36,11 @@
     var end = ms(x.when) + 61000, l = free[m === 'quiz' ? 'quiz' : m === 'tasks' ? 'scen' : 'say'].filter(function (e) { var t = ms(e.at); return t <= end && t > end - 3 * 3600000; }).slice(-x.total);
     return l.length === x.total && l.filter(right).length === x.right ? l : [];
   }
+  // Whether a session belongs to a plan: it was started from it, or most of its topics are in it. w: Ask.within(o).
+  function inPlan(x, o, w) {
+    var k = (P().load().runPlan || {})[x.id], t = x.topics || [];
+    return k ? k === window.StudyPlan.key(o) : t.length > 0 && t.filter(w.topic).length * 2 >= t.length;
+  }
   function refOf(e) { return e.kind === 'say' ? A().refOf(e.id) : e.id; }
   function topicsOf(l) {
     var out = [];
@@ -100,5 +105,5 @@
   function againHref(x, which) { var l = firsts(x); return again(x, which === 'not' ? l.filter(function (e) { return !right(e) || e.guess; }) : l); }
   function refs(x) { return firsts(x).filter(function (e) { return e.kind !== 'quiz'; }).map(refOf); }
 
-  window.History2 = { sessions: sessions, rows: rows, page: page, againHref: againHref, refs: refs, firsts: firsts, right: right };
+  window.History2 = { sessions: sessions, inPlan: inPlan, rows: rows, page: page, againHref: againHref, refs: refs, firsts: firsts, right: right };
 })();

@@ -291,13 +291,14 @@
   }
 
   // Every question to review: missed or due, then important ones and those of important topics, then the ones with a highlight.
-  function mine() {
+  // o: only what belongs to this plan.
+  function mine(o) {
     var seen = {}, out = [], Q = A();
     function take(l) { l.forEach(function (r) { r = Q.moved(r); if (!own(seen, r) && Q.topicOf(r) && !Q['case'](r)) { seen[r] = true; out.push(r); } }); }
     take(Q.missed()); take(Q.due()); take(stars('q'));
     stars('topic').forEach(function (id) { var t = Q.topic(id); if (t) take(t.core); });
     take(refs());
-    return out;
+    return o ? out.filter(Q.within(o).has) : out;
   }
 
   window.Marks = { use: use, starred: starred, star: star, stars: stars, texts: texts, refs: refs, write: write, pieces: pieces, find: find, sentences: sentences,

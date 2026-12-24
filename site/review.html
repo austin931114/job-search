@@ -52,11 +52,12 @@ main.one > h1 { margin-bottom: 1rem; }
 <script src="practice.js"></script>
 <script src="history.js"></script>
 <script>
-// Review: everything to look at again, in one place. One button asks these questions (mock.html?mine=1). Under it are the three lists:
+// Review: what to look at again, of one plan at a time, so that plans do not mix (owner, 2026-12-24). The plan opened last comes first,
+// and the field on top changes to another plan or to everything (?of=<key of the plan> or ?of=all). One button asks these questions (mock.html?mine=1). Under it are the three lists:
 // missed (rated Not yet), important (questions and topics with a star) and the highlights. #important or #highlights opens a list.
 (function () {
   'use strict';
-  var P = window.Prep, A = window.Ask, K = window.Marks, X = window.Practice, esc = P.esc, main = document.getElementById('main'), quiz = 0, tab = P.params.get('tab') || location.hash.slice(1);
+  var P = window.Prep, A = window.Ask, K = window.Marks, X = window.Practice, SP = window.StudyPlan, esc = P.esc, main = document.getElementById('main'), quiz = 0, tab = P.params.get('tab') || location.hash.slice(1);
   var TABS = [['missed', 'Missed'], ['important', 'Important'], ['highlights', 'Highlights'], ['history', 'History']], H = window.History2, PAST = [], kind = '', shownN = 30;
   var EMPTY = {
     missed: 'Nothing missed. A question that you rate Not yet comes here by itself.',
@@ -64,12 +65,28 @@ main.one > h1 { margin-bottom: 1rem; }
     history: 'No sessions yet. Every mock interview, quick quiz and task that you start comes here by itself.',
     highlights: 'Nothing here yet. Tap Highlight at an answer, then tap a sentence. Or select any words.'
   };
+  // Which plan: OF, or null for everything. The choice stays in this tab until another plan is opened.
+  var PLANS = [], OF = null, W = null, MINE = '';
+  function choose(k, keep) {
+    OF = k === 'all' ? null : PLANS.filter(function (o) { return SP.key(o) === k; })[0] || PLANS[0] || null;
+    W = OF && A.within(OF);
+    if (keep) try { sessionStorage.setItem('reviewOf', JSON.stringify([MINE, k])); } catch (e) { /* no storage */ }
+  }
+  function plansNow() {
+    var o = X.plan(), k, was = null;
+    PLANS = (o ? [o] : []).concat(X.plans(o ? SP.key(o) : '')); MINE = o ? SP.key(o) : '';
+    try { was = JSON.parse(sessionStorage.getItem('reviewOf')); } catch (e) { /* no storage */ }
+    k = P.params.get('of');
+    choose(k || (was && was[0] === MINE ? was[1] : MINE), !!k);
+  }
+  function past() { return PAST.filter(function (x) { return !OF || H.inPlan(x, OF, W); }); }
   // The way back from a question shows what changed there.
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
   function known(l) { return l.filter(function (r) { return A.q(r); }); }
-  function lists() { return { missed: known(A.missed()), important: known(K.stars('q')), topics: K.stars('topic').filter(function (id) { return A.topic(id); }), highlights: known(K.refs()) }; }
-  function count(l, k) { return k === 'history' ? PAST.length : k === 'important' ? l.important.length + l.topics.length : k === 'missed' ? l.missed.length + quiz : l[k].length ? l[k].reduce(function (n, r) { return n + K.texts(r).length; }, 0) : 0; }
+  function lists() { return { missed: known(A.missed()).filter(mine), important: known(K.stars('q')).filter(mine), topics: K.stars('topic').filter(function (id) { return A.topic(id) && (!W || W.topic(id)); }), highlights: known(K.refs()).filter(mine) }; }
+  function mine(ref) { return !W || W.has(ref); }
+  function count(l, k) { return k === 'history' ? past().length : k === 'important' ? l.important.length + l.topics.length : k === 'missed' ? l.missed.length + quiz : l[k].length ? l[k].reduce(function (n, r) { return n + K.texts(r).length; }, 0) : 0; }
   function link(ref) { return esc(A.href.topic(A.topicOf(ref), ref)); }
   function when(at) { var d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; }
   function row(ref, small, end) { var q = A.q(ref); return '<li><a href="' + link(ref) + '"><span class="t"><b>' + esc(q.ask) + '</b><small>' + esc(q.topicName + small) + '</small></span></a>' + (end || '') + '</li>'; }
@@ -77,13 +94,14 @@ main.one > h1 { margin-bottom: 1rem; }
   var DRAW = {
     // All sessions, the newest first, with a choice of the kind when there is more than one.
     history: function () {
-      var kinds = [['mock', 'Mock interview'], ['quiz', 'Quick quiz'], ['tasks', 'Tasks'], ['listen', 'Listen']].map(function (k) { return k.concat(PAST.filter(function (x) { return x.mode === k[0]; }).length); }).filter(function (k) { return k[2]; });
-      var l = PAST.filter(function (x) { return !kind || x.mode === kind; });
-      return !PAST.length ? '' : (kinds.length > 1 ? '<div class="pick kinds" role="group" aria-label="Which sessions">' + [['', 'All', PAST.length]].concat(kinds).map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === kind) + '">' + k[1] + ' (' + k[2] + ')</button>'; }).join('') + '</div>' : '') +
+      var ALL = past();
+      var kinds = [['mock', 'Mock interview'], ['quiz', 'Quick quiz'], ['tasks', 'Tasks'], ['listen', 'Listen']].map(function (k) { return k.concat(ALL.filter(function (x) { return x.mode === k[0]; }).length); }).filter(function (k) { return k[2]; });
+      var l = ALL.filter(function (x) { return !kind || x.mode === kind; });
+      return !ALL.length ? '' : (kinds.length > 1 ? '<div class="pick kinds" role="group" aria-label="Which sessions">' + [['', 'All', ALL.length]].concat(kinds).map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === kind) + '">' + k[1] + ' (' + k[2] + ')</button>'; }).join('') + '</div>' : '') +
         H.rows(l.slice(0, shownN)) + (l.length > shownN ? '<p><button type="button" class="btn" data-older>Show ' + Math.min(30, l.length - shownN) + ' older ones</button></p>' : '');
     },
     missed: function (l) {
-      return rows(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })) + (quiz ? '<p><a class="quiet" href="' + esc(X.quizHref({ mode: 'missed' })) + '"' + P.manyLink('quiz') + '>Quick quiz: ' + X.many(quiz, 'question') + ' that you missed</a></p>' : '');
+      return rows(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })) + (quiz ? '<p><a class="quiet" href="' + esc(X.quizHref(OF ? { mode: 'missed', plan: OF } : { mode: 'missed', of: 'all' })) + '"' + P.manyLink('quiz') + '>Quick quiz: ' + X.many(quiz, 'question') + ' that you missed</a></p>' : '');
     },
     important: function (l) {
       return rows(l.topics.map(function (id) { var t = A.topic(id); return '<li><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(t.name) + '</b><small>Topic, ' + X.many(t.core.length, 'question') + '</small></span></a>' + K.starButton('topic', id, true) + '</li>'; })
@@ -96,13 +114,22 @@ main.one > h1 { margin-bottom: 1rem; }
     }
   };
   function draw() {
-    var l = lists(), n = K.mine().length, o = { max: n }, min = { max: n, one: 'minute' };
+    var l = lists(), n = K.mine(OF).length, o = { max: n }, min = { max: n, one: 'minute' };
     if (!DRAW[tab]) tab = (TABS.filter(function (t) { return count(l, t[0]); })[0] || TABS[0])[0];
-    main.innerHTML = '<h1>Review</h1>' + (n ? '<section class="nextup"><h2>' + X.many(n, 'question') + ' to review</h2><p>What you missed comes first. Say each answer out loud, then check it. About ' + P.manyMark(P.manyWords('mock', 10, min), 'mock', 10, min) + '.</p>' + P.manyField('mock', 10, o) + '<a class="btn primary big"' + P.manyLink('mock') + ' href="' + esc(A.href.mock({ mine: true, n: P.many('mock', 10) })) + '">' + P.manyMark('Start with ' + P.manyWords('mock', 10, o), 'mock', 10, o) + '</a></section>' : '') +
+    // What the other plans have on this list, so that nothing seems lost.
+    var at = OF, w = W, more = 0;
+    if (at) { more = -count(l, tab); OF = W = null; quizNow(); more += count(lists(), tab); OF = at; W = w; quizNow(); }
+    main.innerHTML = '<h1>Review</h1>' + (PLANS.length ? '<label class="which"><span>What to review</span><select id="of">' + PLANS.map(function (p) { return '<option value="' + esc(SP.key(p)) + '"' + (p === OF ? ' selected' : '') + '>' + esc(X.planName(p)) + '</option>'; }).join('') + '<option value="all"' + (OF ? '' : ' selected') + '>Everything</option></select></label>' : '') + (n ? '<section class="nextup"><h2>' + X.many(n, 'question') + ' to review</h2><p>What you missed comes first. Say each answer out loud, then check it. About ' + P.manyMark(P.manyWords('mock', 10, min), 'mock', 10, min) + '.</p>' + P.manyField('mock', 10, o) + '<a class="btn primary big"' + P.manyLink('mock') + ' href="' + esc(A.href.mock({ mine: true, plan: OF, n: P.many('mock', 10) })) + '">' + P.manyMark('Start with ' + P.manyWords('mock', 10, o), 'mock', 10, o) + '</a></section>' : '') +
       '<div class="pick" role="group" aria-label="What to show">' + TABS.map(function (t) { var c = count(l, t[0]); return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + (c ? ' (' + c + ')' : '') + '</button>'; }).join('') + '</div>' +
-      '<div id="list">' + (DRAW[tab](l) || '<p class="none">' + EMPTY[tab] + '</p>') + '</div>';
+      '<div id="list">' + (DRAW[tab](l) || '<p class="none">' + EMPTY[tab] + '</p>') + '</div>' + (more ? '<p class="none">' + (tab === 'history' ? X.many(more, 'session') : more) + ' more outside this plan. <button type="button" class="linkish" id="all">Show everything</button></p>' : '');
   }
+  main.addEventListener('change', function (e) { if (e.target.id === 'of') { choose(e.target.value, true); again(); document.getElementById('of').focus({ preventScroll: true }); } });
+  function again() { shownN = 30; kind = ''; quizNow(); draw(); }
+  // The missed quiz questions, of the plan or of all.
+  var MISSED = {};
+  function quizNow() { quiz = Object.keys(MISSED).filter(function (id) { return !W || MISSED[id].some(W.topic); }).length; }
   main.addEventListener('click', function (e) {
+    if (e.target.id === 'all') { choose('all', true); again(); window.scrollTo(0, 0); return; }
     var g = e.target.closest('[data-again]'), k = e.target.closest('[data-kind]');
     if (g) { location.href = H.againHref(PAGE, g.getAttribute('data-again')); return; }
     if (k) { kind = k.getAttribute('data-kind'); shownN = 30; draw(); main.querySelector('[data-kind="' + kind + '"]').focus({ preventScroll: true }); return; }
@@ -132,6 +159,7 @@ main.one > h1 { margin-bottom: 1rem; }
   window.addEventListener('hashchange', function () { if (!PAGE) { tab = location.hash.slice(1); draw(); } });
   A.ready(function () {
     P.nav('review.html');
+    plansNow();
     if (P.params.get('run')) { P.answers(function (log) { PAST = H.sessions(log); session(P.params.get('run')); }); return; }
     // The words of some questions are in the file of their answer.
     A.load(K.mine(), function () {
@@ -139,12 +167,13 @@ main.one > h1 { margin-bottom: 1rem; }
       P.answers(function (log) {
         PAST = H.sessions(log);
         var ids = {}, st = window.Learn.states(log, { qstats: P.load().qstats });
-        Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { ids[id] = true; }); });
-        quiz = window.Learn.lists(st).missed.filter(function (id) { return ids[id]; }).length;
+        Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { (ids[id] = ids[id] || []).push(t); }); });
+        window.Learn.lists(st).missed.forEach(function (id) { if (ids[id]) MISSED[id] = ids[id]; });
+        quizNow();
         if (quiz || PAST.length) { if (!location.hash && !P.params.get('tab')) tab = ''; draw(); }
       });
     }, { src: false });
-  });
+  }, { more: function () { return [].concat.apply([], [X.plan()].concat(X.plans('')).map(function (o) { return o ? SP.cardFiles(o) : []; })); } });
 })();
 </script>
 </body>

@@ -166,7 +166,7 @@ Prep.ready(function (R) {
   ALL.forEach(function (q) { byId[q.id] = q; });
   // plan: the block of an old plan address (b=) that this quiz belongs to, { o, plan, b, redo }. choice: what this session is
   // about, see run(). here: the plan in the address. mine: that one, else the plan opened last.
-  var session = null, plan = null, choice = null, here = SP.here(), mine = here || X.plan(), HOW = 0;
+  var session = null, plan = null, choice = null, here = SP.here(), mine = here || X.plan(), HOW = 0, EVERY = P.params.get('of') === 'all';
   // How many questions: the number in the address, until the reader chooses one. 'all' for all.
   function ten() { var n = HOW || P.many('quiz', 10); return n >= P.ALL ? 'all' : n; }
   P.onMany(function (k) { if (k === 'quiz') { HOW = 0; if ($('again').textContent) labels(); } });
@@ -213,7 +213,8 @@ Prep.ready(function (R) {
   // The first card is what the address names, else the plan, else the job. The other choices are rows that start at once.
   function flat(a) { return [].concat.apply([], a); }
   function many(n) { return n === 1 ? '1 question' : n.toLocaleString('en-US') + ' questions'; }
-  function missedAll() { return window.Learn.lists(ST).missed.filter(function (id) { return byId[id]; }); } // of every role, the ones marked sure first
+  // The ones marked sure first. Of the plan, unless the address says of=all (Everything in review.html).
+  function missedAll() { var w = mine && !EVERY && A.within(mine); return window.Learn.lists(ST).missed.filter(function (id) { return byId[id] && (!w || subjectsOf(id).some(w.topic)); }); }
   function quizTopics(refs) { return X.uniq(refs.map(A.topicOf)).filter(function (id) { return id && A.topic(id).quiz; }); }
   // The topics of a plan so far: those of its learned sets and of the next one. num: only those of that set.
   function planTopics(o, num) {
@@ -373,7 +374,7 @@ Prep.ready(function (R) {
       none = ts.length ? 'These topics have no questions for this job.' : 'Choose at least one topic.';
     }
     if (!pool.length) { say(none); return false; }
-    P.startRun();
+    P.startRun('', here);
     session = {
       mode: mode === 'test' ? 'test' : 'practice',
       label: mode,
@@ -943,7 +944,7 @@ Prep.ready(function (R) {
   // What the address names, as a choice for run(), with a title for the first card. null: it names nothing.
   function named() {
     if (gone) return null;
-    var ts = subj.length ? subj : here && !ids.length ? planTopics(here, set) : [];
+    var ts = subj.length ? subj : here && !ids.length && m !== 'missed' ? planTopics(here, set) : [];
     if (ts.length) return { what: 'topics', topics: ts, set: set, ids: plan && ids.length ? ids : null, title: X.names(ts, 3) };
     if (ids.length) return { what: 'ids', ids: ids, title: ids.length === 1 ? 'This question' : 'These questions' };
     if (m === 'missed' && !want) return { what: 'missed', title: 'The ones I missed' };

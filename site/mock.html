@@ -77,6 +77,7 @@
     // The second step of a set for an online test is a quick quiz.
     if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
     if (!plan && !x.set && !x.topics && !x.refs && !x.again && !x.mine && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }
+    x.of = x.again || x.mine ? SP.here() : null; // only what belongs to this plan
     if (resume()) { S.run = P.startRun(S.run); A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }, { src: false }); return; }
     var c = X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }

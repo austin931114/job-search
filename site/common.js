@@ -120,7 +120,17 @@
   function getList(key) { var l = load().lists || {}; return key && Object.prototype.hasOwnProperty.call(l, key) ? l[key].ids : null; }
   // Each answer of a session gets the name of the session (run), so that history.js can show it again.
   var run = '';
-  function startRun(id) { run = id || uid(); return run; }
+  // of: the plan it belongs to (o of plan.js), else the one in the address. Review shows the sessions of one plan (state.runPlan).
+  function startRun(id, of) {
+    var S = window.StudyPlan, o = of || (S && S.here && S.here());
+    run = id || uid();
+    if (o && !id) update(function (s) {
+      var l = s.runPlan = s.runPlan || {};
+      l[run] = S.key(o);
+      Object.keys(l).slice(0, -400).forEach(function (k) { delete l[k]; });
+    });
+    return run;
+  }
   // What was written in a task, under its session: the answer log has no texts.
   function wrote(id, text) { if (run && text && text.trim()) update(function (s) { (s.wrote = s.wrote || {})[run + ':' + id] = text.trim().slice(0, 6000); }); }
 
@@ -699,8 +709,10 @@
       });
     })(0);
   }
+  var broken = false; // a data file did not arrive, such as when the reader leaves the page while it loads
   function report(failed) {
     if (!failed.length) return;
+    broken = true;
     var note = el('div', { 'class': 'feedback bad' }, 'These data files did not load: ' + failed.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') + '. Keep the whole <code>site</code> folder together.');
     var m = document.querySelector('main'); if (m) m.insertBefore(note, m.firstChild);
   }
@@ -737,7 +749,7 @@
   var indexed = false;
 
   window.Prep = {
-    putList: putList, getList: getList, startRun: startRun, wrote: wrote, get run() { return run; },
+    putList: putList, getList: getList, startRun: startRun, wrote: wrote, get run() { return run; }, get broken() { return broken; },
     ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
     KEY: KEY, load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
