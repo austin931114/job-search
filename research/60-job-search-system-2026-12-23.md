@@ -28,7 +28,7 @@ All are free, need no login and don't bar programs. "Good jobs" were read in ful
 
 - **In all, 97 good jobs in 7 days, 32 of them worth applying to.** About 1,440 missed jobs pass the rules, and by the tests in section 3 about 1 in 4 of them is good.
 - **Not worth building:** a sweep of all Workday employers (18 of 28 new jobs sit behind a robot check), iCIMS (no working addresses), the Getro fund boards (0 of 30 fit).
-- **121 local employers:** 36 answer a program, and only 5 of their jobs pass. Look at NOVEC, Northern Virginia Community College and George Washington University by hand once a week.
+- **121 local employers:** 36 answer a program, and only 6 of their jobs pass. Look at NOVEC, Northern Virginia Community College and George Washington University by hand once a week.
 - **LinkedIn, Indeed, GovernmentJobs and Dice** forbid programs. `hand-sources.md` has the searches to save and a routine of 10 minutes a day.
 
 ## 3. The filter, measured

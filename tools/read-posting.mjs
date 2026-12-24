@@ -43,6 +43,8 @@ export function parseLink(url) {
   }
   return null;
 }
+// Parameters that name the job itself. The others say where the reader came from, or name the employer or the language.
+const JOB_PARAM = /^(?:pid|id|jid|jk|job|req|(?:job|job_?req|req|requisition|career_job_req|opportunity|position|posting|vacancy)_?id|showjob)$/i;
 // One name for one posting, however its link is written.
 export function postingKey(url) {
   const u = String(url ?? '').trim();
@@ -50,10 +52,15 @@ export function postingKey(url) {
   if (link) return `${link.system}:${link.system === 'bh' ? `${link.board.toLowerCase()}:` : ''}${link.id}`;
   let m;
   if ((m = /[?&]gh_jid=(\d+)/.exec(u))) return `gh:${m[1]}`;
-  if ((m = /myworkdayjobs\.com\/.*_([A-Z0-9-]+?)(?:-\d)?(?:\/apply.*)?(?:\?.*)?$/i.exec(u))) return `wd:${m[1].toUpperCase()}`;
+  // Two employers on Workday can have the same number.
+  if ((m = /\/\/([^./]+)\.[^/]*myworkdayjobs\.com\/.*_([A-Z0-9-]+?)(?:-\d)?(?:\/apply.*)?(?:\?.*)?$/i.exec(u))) return `wd:${m[1].toLowerCase()}:${m[2].toUpperCase()}`;
   if ((m = /workable\.com\/(?:[^/]+\/)?j\/([A-Z0-9]+)/i.exec(u))) return `wk:${m[1].toUpperCase()}`;
   if ((m = /applytojob\.com\/apply\/([a-z0-9]+)/i.exec(u))) return `jz:${m[1].toLowerCase()}`;
-  return u.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
+  // Many boards keep the number of the job behind "?", and some a whole address behind "#/".
+  const [page, hash = ''] = u.split('#'), [path, query = ''] = page.split('?');
+  const params = query.split('&').filter((x) => JOB_PARAM.test(x.split('=')[0]) && x.includes('=')).sort();
+  const key = `${path.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/\/$/, '')}${params.length ? `?${params.join('&')}` : ''}${hash.startsWith('/') ? `#${hash.split('?')[0]}` : ''}`;
+  return key.toLowerCase().replace(/\/careers\?pid=(\d+)$/, '/careers/job/$1');
 }
 
 // ── Text ────────────────────────────────────────────────────────────

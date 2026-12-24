@@ -4,7 +4,7 @@
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
 import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
-import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason, readLine } from '../tools/prescreen.mjs';
+import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason, readLine, report } from '../tools/prescreen.mjs';
 import { dueBoards, looksRight, mayAsk, sweep, SYSTEMS, waitUntil } from '../tools/board-sweep.mjs';
 
 let pass = 0, fail = 0;
@@ -120,6 +120,23 @@ same('one hourly amount after "Hiring Range"', pay('Hiring Range: $19/hr'), [395
 
 // ---------------------------------------------------------------- reading a posting
 same('one key for two links of one job', postingKey('https://boards.greenhouse.io/acme/jobs/123?gh_src=x'), postingKey('https://acme.com/careers?gh_jid=123'));
+// Many boards keep the number of the job behind "?" or "#".
+for (const [name, one, two] of [
+  ['Eightfold', 'https://acme.eightfold.ai/careers?pid=11&domain=acme.com', 'https://acme.eightfold.ai/careers?pid=12&domain=acme.com'],
+  ['SuccessFactors', 'https://career5.successfactors.eu/career?career_ns=job_listing&company=X&career_job_req_id=11', 'https://career5.successfactors.eu/career?career_ns=job_listing&company=X&career_job_req_id=12'],
+  ['ADP', 'https://workforcenow.adp.com/recruitment.html?cid=a&ccId=1&jobId=11', 'https://workforcenow.adp.com/recruitment.html?cid=a&ccId=1&jobId=12'],
+  ['UltiPro', 'https://recruiting.ultipro.com/ACM1000/JobBoard/0a1b2c3d-0000-0000-0000-000000000000/OpportunityDetail?opportunityId=a1', 'https://recruiting.ultipro.com/ACM1000/JobBoard/0a1b2c3d-0000-0000-0000-000000000000/OpportunityDetail?opportunityId=a2'],
+  ['saashr', 'https://secure7.saashr.com/ta/6202394.careers?ShowJob=11', 'https://secure7.saashr.com/ta/6202394.careers?ShowJob=12'],
+  ['Hacker News', 'https://news.ycombinator.com/item?id=11', 'https://news.ycombinator.com/item?id=12'],
+  ['Moka', 'https://app.mokahr.com/social-recruitment/acme/140576#/job/a1', 'https://app.mokahr.com/social-recruitment/acme/140576#/job/a2'],
+  ['Workday, the same number at two employers', 'https://acme.wd1.myworkdayjobs.com/External/job/Reston/Analyst_JR100', 'https://other.wd5.myworkdayjobs.com/Careers/job/Mesa/Technician_JR100'],
+]) check(`two jobs have two keys: ${name}`, postingKey(one) !== postingKey(two), postingKey(one));
+for (const [name, one, two] of [
+  ['Eightfold', 'https://acme.eightfold.ai/careers?domain=acme.com&pid=11&utm_source=x', 'https://acme.eightfold.ai/careers/job/11?domain=acme.com'],
+  ['ADP', 'https://workforcenow.adp.com/recruitment.html?cid=a&ccId=1&jobId=11&lang=en_US', 'https://workforcenow.adp.com/recruitment.html?jobId=11&cid=a'],
+  ['Workday', 'https://acme.wd1.myworkdayjobs.com/External/job/Reston/Analyst_JR100', 'https://acme.wd1.myworkdayjobs.com/en-US/Careers/job/Reston/Analyst_JR100-1?source=x'],
+  ['any page', 'https://www.acme.com/jobs/analyst/?utm_source=x&lang=en#apply', 'http://acme.com/jobs/analyst'],
+]) same(`one job has one key: ${name}`, postingKey(one), postingKey(two));
 same('text of a page', textOf('&lt;p&gt;One&amp;nbsp;two&lt;/p&gt;&lt;ul&gt;&lt;li&gt;three&lt;/li&gt;&lt;/ul&gt;'), 'One two\n- three');
 const gh = fromGreenhouse({ title: 'Analyst', company_name: 'Acme', location: { name: 'Remote' }, content: '<p>Hi</p>', pay_input_ranges: [{ min_cents: 9000000, max_cents: 11000000, title: 'US' }], first_published: '2026-12-20T10:00:00Z', questions: [{ label: 'Why us?' }] });
 same('Greenhouse: pay, date and questions', [gh.pay, gh.posted, gh.questions], ['$90,000 - $110,000 US', '2026-12-20', ['Why us?']]);
@@ -198,6 +215,12 @@ const saved = markPipeline(PIPELINE, [job(0, 'read', 'read 3.9: $80K-$90K, remot
 check('a job that passes keeps its line and gets a note', saved.text.includes('posted: 2026-12-20 | note: rules read 3.9 (2026-12-23): $80K-$90K, remote US'));
 check('a job the rules stop moves to Processed with the reason', !saved.text.includes('- [ ] https://example.com/b') && saved.text.trimEnd().endsWith('- [x] #-- | https://example.com/b | skipped (rules 2026-12-23: Delta Nurse: field: Nurse)'), saved.text.split('\n').slice(-3).join(' // '));
 check('the other lines stay as they are', saved.text.includes('- [ ] https://example.com/c | Omega | Data Analyst | Remote | note: triage PASS 4.0'));
+// Local scripts read this block of the terminal: its first words, lines that start with two spaces, and the link at the end.
+const printed = [], shownJob = (n, more = {}) => ({ company: `Firm ${n}`, title: 'Data Analyst', verdict: 'read', score: 3.9, line: 'read 3.9: x', stops: [], age: 1, url: `https://acme.com/jobs/${n}?id=${n}`, ...more });
+report([shownJob(1), shownJob(2, { addon: ['a | b', 'c'] }), shownJob(3, { addon: ['a'], company: 'Long '.repeat(20), title: 'Name '.repeat(30) }), shownJob(4, { addon: ['a'], verdict: 'skip', line: 'skip: x', stops: ['x'] })], { print: (l) => printed.push(...l.split('\n')) });
+const from = printed.findIndex((l) => l.startsWith('Ruled out by the add-on')), block = printed.slice(from + 1, printed.findIndex((l, i) => i > from && !l.startsWith('  ')));
+same('the add-on block keeps its form', [from > 0, block.map((l) => /\S+$/.exec(l)[0])], [true, ['https://acme.com/jobs/2?id=2', 'https://acme.com/jobs/3?id=3']]);
+check('the add-on block is the only place with these links', printed.filter((l) => /jobs\/[23]\?/.test(l)).length === 2);
 const quiet = markPipeline(PIPELINE, [{ ...job(1, 'read', 'read 3.9: x'), addon: ['x'] }], '2026-12-23');
 same('a job the add-on rules out leaves no trace in the file', quiet.text, PIPELINE);
 same('the reason without its verdict', [reason({ line: 'read 3.9: a: b' }), reason({ line: 'skip: pay: $1' })], ['a: b', 'pay: $1']);

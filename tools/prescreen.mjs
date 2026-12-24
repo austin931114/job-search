@@ -159,6 +159,7 @@ export function report(results, { all = false, print = console.log } = {}) {
     print(`\n${head} (${group.length})`);
     for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.copies ? ` | posted ${j.copies} times` : ''}${j.age != null ? ` | ${j.age}d` : ''}${j.cvNotes?.length ? ` | [${j.cvNotes.join('; ')}]` : ''} | ${j.url}`);
   }
+  // Local scripts read this block. Keep its first words, the two spaces at the start of a line, and the link at the end.
   const own = results.filter((j) => j.addon && j.verdict !== 'skip');
   if (own.length) {
     print(`\nRuled out by the add-on: ${own.length} (a plain word search; open any that look wrong):`);

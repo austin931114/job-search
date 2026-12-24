@@ -22,7 +22,7 @@ Ranked by good jobs for each hour of run time.
 | Paylocity, every employer on the public list (new) | `https://recruiting.paylocity.com/Recruiting/Jobs/All/<id>` holds the list of jobs in the page | No robots.txt; kept to 1 request in 0.4 seconds | 7 (2), of the best 36 that were read | 29, 148 | 6 minutes |
 | Lever, every employer on the public list | `https://api.lever.co/v0/postings/<name>?mode=json` | Documented public API; robots.txt asks for 1 request a second | 6 (2) | 42, 88 | 4 to 7 minutes |
 | BambooHR, every employer on the public list (new) | `https://<name>.bamboohr.com/careers/list` | robots.txt allows everything | 1 (0), of the best 10 that were read | 15, 65 | 6 minutes |
-| Local employers' own boards, 121 looked up | See section D | Differs | 0 | 2, 3 | by hand, once a week |
+| Local employers' own boards, 121 looked up | See section D | Differs | 0 | 1, 5 | by hand, once a week |
 
 `tools/board-sweep.mjs` reads the six job systems in one run, side by side, so the run takes as long as the slowest one: 2 to 3 minutes on most days, and at most 10. When more boards are due, it stops there and goes on the next day. The employer names come from the public list that career-ops already uses (Feashliaa/job-board-aggregator on GitHub).
 
@@ -97,10 +97,10 @@ Of 326 good jobs so far, the scanner had added 67 by itself. It never saw 201 of
 | Virginia Community College System (Northern Virginia Community College) | 584 | 23 by title | Posting pages closed to programs |
 | State of Virginia | 794 | 28 by title, about 6 of them in Northern Virginia | No text for programs, none a clear fit by its title |
 | George Washington University | 168 | 7 | Posting pages closed to programs, mostly research administration |
-| Children's National | 40 | 6 | 1 read, 2 maybe |
-| Salas O'Brien | 362 | 5 | 1 read |
+| Children's National | 40 | 6 | 1 maybe |
+| Salas O'Brien | 362 | 5 | 3 maybe |
 | Clune | 24 | 3 | 1 maybe |
-| Washington Gas, NOVEC, Zayo | 40 | 6 | Not opened |
+| Washington Gas, NOVEC, Zayo | 40 | 6 | 1 read (Washington Gas), the others not opened |
 | Dominion Energy, JE Dunn, United Bank, Graybar, Carrier, CARFAX, University of Virginia | about 700 | 0 | |
 
 ID.me and Expel are on Greenhouse, so the sweep covers them. The posting pages of George Washington University, the community college and NOVEC are closed to programs, so look at those by hand once a week.
