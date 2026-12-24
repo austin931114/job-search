@@ -10,6 +10,8 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 .stepline { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); margin: 0 0 1rem; }
 .stepline .back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .stepline .back { max-width: 60%; }
+/* Many parts scroll in their own line, and never make the page wider. */
+.stepline > .track, .stepline > #prog { min-width: 0; max-width: 100%; }
 .stepline .back::before { content: ""; width: 0.55em; height: 0.55em; margin-right: 0.45em; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
 .stepline .where { margin-left: auto; font-weight: 600; color: var(--text); }
 .segs { display: flex; gap: 4px; flex: 1 0 100%; }
@@ -299,6 +301,7 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
 .extra > .pick.four { display: flex; margin: 0 0 1rem; }
 .extra > .pick.four button { flex: 1 1 auto; min-height: 44px; padding: 0.3rem 0.5rem; }
 .extra h2 { margin: 1.5rem 0 0.4rem; font-size: 1.12rem; }
+.extra :not(pre) > code:not(.nowrap), .then .asks code { white-space: normal; overflow-wrap: anywhere; }
 .extra > h2:first-child, .extra [data-fill] > h2:first-child, .extra .pick + h2 { margin-top: 0; }
 @media (max-width: 40rem) {
   .extra > .pick.four { flex-wrap: nowrap; }
