@@ -177,9 +177,9 @@
     clearInterval(timer); open = ''; K.hush();
     var all = firsts(), had = all.filter(function (y) { return y.r === 'got'; }), not = all.filter(function (y) { return y.r !== 'got'; }), refs = refsOf(all), topics = X.uniq(refs.map(A.topicOf));
     if (!back1) {
-      if (S.set && plan) A.mark(plan, S.set, 'mocked');
+      if (S.set && plan && !X.inSet()) A.mark(plan, S.set, 'mocked');
       // A mock over the whole plan also counts for each learned set whose questions were all in it.
-      else if (plan) A.plan(plan).sets.forEach(function (s) { if (s.learned && !s.mocked && s.refs.every(function (r) { return refs.indexOf(r) >= 0; })) A.mark(plan, s.num, 'mocked'); });
+      else if (plan && !X.inSet()) A.plan(plan).sets.forEach(function (s) { if (s.learned && !s.mocked && s.refs.every(function (r) { return refs.indexOf(r) >= 0; })) A.mark(plan, s.num, 'mocked'); });
       X.keep({ mode: 'mock', right: had.length, total: all.length, topics: topics });
       S.done = true; save();
     }

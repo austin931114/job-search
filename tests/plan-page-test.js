@@ -32,7 +32,7 @@ function page(address, box, cards) {
   ['data/files.js', 'common.js'].forEach(w.run);
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(w.run));
   (cards === 'all' ? w.CARDS.map((c) => c.id) : cards || []).forEach((id) => w.run('data/card/' + id + '.js'));
-  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].forEach(w.run);
+  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'practice.js'].forEach(w.run);
   [w.Prep.START, 'plan.html'].forEach((f) => inline(f).runInContext(w));
   return w;
 }
@@ -57,7 +57,7 @@ const part = (h, re) => (re.exec(h) || ['', ''])[1];
 
 const W = page('plan.html', {}, 'all'), A = W.Ask, SP = W.StudyPlan, M = W.StudyMap, P = W.Prep, X = W.PlanPage, H = W.HomePage;
 const NOW = new Date(2026, 11, 23, 15, 0).getTime(), HOUR = 3600000, KINDS = ['recruiter', 'test', 'tech', 'final'], TIMES = ['1h', '4h', '1d', '2d', 'all'];
-const PAGES = ['learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'behavioral.html', 'brief.html', P.START];
+const PAGES = ['practice.html', 'learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'behavioral.html', 'brief.html', P.START];
 const OLD = /\b(subject|guide|study guide|interview guide|study sheet|section|lesson|exercise|scenario|block|piece|pattern)s?\b|more important|less important|can skip|\bmix\b|[\u2013\u2014]/i;
 const plan = (o) => A.plan(o);
 const job = (id, kind, time) => ({ job: id, kind, time, role: M.job(id).role });
@@ -126,7 +126,7 @@ check('the line says how many questions, sets and hours, that these are enough, 
   S(key, 1, true); check('one question is a plan too', same2(sizes(plan(tech)), [1]));
   S(key, 0, true); check('back to what fits the time', same2(sizes(plan(tech)), sizes(p)));
   S('set', 8, true); const eight = plan(tech);
-  check('sets of 8', eight.sets.slice(0, -1).every((s) => s.refs.length === 8) && new Set(all(eight)).size === all(eight).length && plain(X.next(eight)).includes('Learn the 8 questions'), sizes(eight));
+  check('sets of 8', eight.sets.slice(0, -1).every((s) => s.refs.length === 8) && new Set(all(eight)).size === all(eight).length && plain(X.next(eight)).includes('8 questions, about'), sizes(eight));
   S('set', 1, true); check('sets of 1', plan(tech).sets.every((s) => s.refs.length === 1));
   S('set', 0, true); check('and of 5 again', same2(all(plan(tech)), first));
 }
@@ -134,14 +134,14 @@ check('the line says how many questions, sets and hours, that these are enough, 
 check('a set takes 15 minutes on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 15 min') && plain(H.next(p, 0)).includes('5 questions, about 15 min') && p.sets[0].minutes === 15 && p.sets[0].left === 15 && !/\d+ min/.test(plain(X.inside(p, p.sets[0]) + X.list(p).replace(/<summary>[\s\S]*?<\/summary>/g, ''))), plain(X.next(p)));
 check('an employer card names the employer and the job title', plain(X.top(plan(hour), NOW)).indexOf(W.CARDS[0].employer + ': technical round ' + W.CARDS[0].title + '.') === 0, plain(X.top(plan(hour), NOW)));
 check('without a time, the page offers to set one', /No interview time yet\. Set it/.test(plain(h)));
-check('first comes "learn"', p.next.what === 'learn' && /learn\.html\?set=1&/.test(hrefs(X.next(p))[0]) && /Learn the 5 questions/.test(X.next(p)), X.next(p));
+check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the answers, then a mock interview/.test(X.next(p)) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
 A.mark(tech, 1, 'learned'); p = plan(tech);
-check('then the mock interview of the same set', /mock\.html\?set=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]), hrefs(X.next(p))[0]);
-check('a learned set says so in the list, and has 5 minutes left on both pages', /^Set 1: [^:]* Learned Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 5 && /out loud, about 5 min\./.test(plain(X.next(p))) && /mock interview, about 5 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
+check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You learned it\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
+check('a learned set says so in the list, and has 5 minutes left on both pages', /^Set 1: [^:]* Learned Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 5 && /mock interview, about 5 min\./.test(plain(X.next(p))) && /mock interview, about 5 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
 A.mark(tech, 1, 'mocked'); p = plan(tech);
-check('then the next set', p.next.set === 2 && /learn\.html\?set=2&/.test(hrefs(X.next(p))[0]) && /1 of 12 sets done\. About 2 h 45 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
+check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 12 sets done\. About 2 h 45 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
 A.mark(test, 1, 'learned'); p = plan(test);
-check('an online test has a quick quiz as the second step', /quiz\.html\?subjects=[\w-]+(,[\w-]+)*&count=10&start=1&set=1&job=aws-support&kind=test/.test(hrefs(X.next(p))[0]) && !/[Mm]ock interview/.test(X.next(p) + X.inside(p, p.sets[0])), hrefs(X.next(p))[0]);
+check('an online test has a quick quiz', /^practice\.html\?set=1&go=1&job=aws-support&kind=test/.test(hrefs(X.next(p))[0]) && /Quick quiz, 10 questions/.test(plain(X.next(p))) && !/[Mm]ock interview/.test(X.next(p) + X.inside(p, p.sets[0])), hrefs(X.next(p))[0]);
 
 // ---------------------------------------------------------------- a round with fewer questions than the time allows
 p = plan(call);
@@ -152,7 +152,7 @@ check('the others are closed under "Extra"', !visible(X.list(p)).includes('id="s
 y.sets.forEach((s) => A.mark(call, s.num, 'mocked')); p = plan(call); h = X.next(p);
 const over = 'Your ' + y.sets.length + ' sets are done';
 check('when these sets are done, a full mock interview comes first', h.includes(over) && /mock\.html\?job=aws-support&kind=recruiter&time=1d&n=10/.test(hrefs(h)[0]), hrefs(h)[0]);
-check('and the next set is one tap away', hrefs(h).some((x) => x.indexOf('learn.html?set=' + y.more[0].num + '&') === 0) && visible(X.list(p)).includes('id="set-' + y.more[0].num + '"'), hrefs(h).join(' '));
+check('and the next set is one tap away', hrefs(h).some((x) => x.indexOf('practice.html?set=' + y.more[0].num + '&go=1&') === 0) && visible(X.list(p)).includes('id="set-' + y.more[0].num + '"'), hrefs(h).join(' '));
 check('the start page says the same', H.next(p, 0).includes(over) && /^plan\.html\?/.test(H.step(p)), H.step(p));
 A.mark(call, y.more[0].num, 'learned'); p = plan(call);
 check('once such a set is begun, it is the next step', p.next.set === y.more[0].num && !(X.next(p) + H.next(p, 0)).includes(over) && X.top(p, NOW).includes(over + '.'));
@@ -229,7 +229,7 @@ p = plan(H.lastPlan()); h = H.body(p, 4, { job: '', kind: 'tech', time: '1d' }, 
 check('with a plan: the next step, and the choices are closed', /Next: Cloud support engineer, technical round/.test(h) && /Prepare for another interview/.test(visible(h)) && !/data-field/.test(visible(h)) && count(visible(h), / primary/g) === 1 && controls(h) === 4, controls(h));
 check('it offers the questions to repeat', /Repeat 4 questions/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));
 check('"Go on" is the next step of the plan', H.step(p) === hrefs(X.next(p))[0].replace(/&amp;/g, '&'), H.step(p));
-check('an online test goes on with its quiz', /^quiz\.html\?subjects=.*&set=1&/.test(H.step(plan(test))), H.step(plan(test)));
+check('an online test goes on with its quiz', /^practice\.html\?set=1&go=1&.*kind=test/.test(H.step(plan(test))), H.step(plan(test)));
 check('the jobs of the last plans are one tap away, and "No job yet"', H.offers().slice(0, 2).join() === 'job:aws-support,card:' + W.CARDS[2].id && H.offers().slice(-1)[0] === 'new:', H.offers().join());
 check('a second interview is a job, not a plan of your own', H.offers(true).every((v) => /^(job|card):/.test(v)));
 // A round without a job: the questions that all jobs ask most in it.
@@ -239,7 +239,7 @@ check('a second interview is a job, not a plan of your own', H.offers(true).ever
   KINDS.forEach((k) => { const x = HN.planOf({ job: 'new:', kind: k, time: '1d' }), q = N.Ask.plan(x); got[k] = { q, x, title: plain(N.PlanPage.top(q, NOW)) }; });
   check('it makes a plan with the name of the round', got.tech.title.indexOf('Technical round 60 questions in 12 sets') === 0 && KINDS.every((k) => got[k].q.kind === k && got[k].q.test === (k === 'test') && got[k].q.sets.length > 5), got.tech.title);
   check('each round has its own questions, and all of them are reported for it', new Set(KINDS.map((k) => got[k].q.sets[0].refs.join())).size === 4 && KINDS.every((k) => N.Ask.list(got[k].x).every((r) => r.n > 0 && Object.keys(N.ASKED.jobs).some((f) => ((N.ASKED.jobs[f] || {})[k] || []).some((y) => y[1] && N.Ask.moved(y[0]) === r.ref)))));
-  check('its first set has 3 topics or more, and the start page goes on with it', KINDS.every((k) => new Set(got[k].q.sets[0].refs.map(N.Ask.topicOf)).size >= 3) && (N.StudyPlan.remember(got.final.x), HN.lastPlan().kind === 'final') && /learn\.html\?set=1&mix=/.test(HN.step(N.Ask.plan(HN.lastPlan()))), HN.step(N.Ask.plan(HN.lastPlan())));
+  check('its first set has 3 topics or more, and the start page goes on with it', KINDS.every((k) => new Set(got[k].q.sets[0].refs.map(N.Ask.topicOf)).size >= 3) && (N.StudyPlan.remember(got.final.x), HN.lastPlan().kind === 'final') && /^practice\.html\?set=1&go=1&mix=/.test(HN.step(N.Ask.plan(HN.lastPlan()))), HN.step(N.Ask.plan(HN.lastPlan())));
 }
 same('the choices make the plan', H.planOf({ job: 'card:' + W.CARDS[2].id, kind: 'final', time: '4h' }), { kind: 'final', time: '4h', card: W.CARDS[2].id, job: W.CARDS[2].job, role: M.job(W.CARDS[2].job).role });
 h = H.body(null, 0, { job: '', kind: 'tech', time: '1d' }, tech);

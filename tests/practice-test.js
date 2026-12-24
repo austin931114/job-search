@@ -230,10 +230,10 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
 {
   const box = { local: {}, session: {} }, w = open('practice.html?' + PLAN + '&role=support', box).w, S = w.Practice, Q = w.Ask, sets = Q.plan(o).sets;
   const a = S.next(o);
-  check('first learn set 1, with the time that the plan page shows for the set', a.set === 1 && a.what === 'learn' && /^learn\.html\?set=1&job=aws-support/.test(a.href) && a.line === '5 questions, about 15 min' && sets[0].minutes === 15, JSON.stringify(a));
+  check('first learn set 1, with the time that the plan page shows for the set', a.set === 1 && a.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support/.test(a.href) && a.line === '5 questions, about 15 min. Read the answers, then a mock interview.' && sets[0].minutes === 15, JSON.stringify(a));
   sets[0].refs.forEach((r) => Q.rate(r, 'got'));
   const b = S.next(o);
-  check('then its mock interview, with the time that is left of the set', b.set === 1 && b.what === 'mock' && /^mock\.html\?set=1&/.test(b.href) && b.line === 'Mock interview, 5 questions, about 5 min', JSON.stringify(b));
+  check('then its mock interview, with the time that is left of the set', b.set === 1 && b.what === 'mock' && /^practice\.html\?set=1&go=1&/.test(b.href) && b.line === 'You learned it. Now a mock interview, about 5 min.', JSON.stringify(b));
   Q.mark(o, 1, 'mocked');
   const c = S.next(o);
   check('then set 2', c.set === 2 && c.what === 'learn', JSON.stringify(c));
@@ -244,7 +244,7 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   if (Q.plan(test).test) {
     Q.plan(test).sets[0].refs.forEach((r) => Q.rate(r, 'got'));
     const e = S.next(test);
-    check('for an online test: the quick quiz of the set', e.what === 'quiz' && /^quiz\.html\?set=1&count=10&start=1&/.test(e.href), JSON.stringify(e));
+    check('for an online test: the quick quiz of the set', e.what === 'quiz' && /^practice\.html\?set=1&go=1&/.test(e.href) && e.line === 'Quick quiz, 10 questions.', JSON.stringify(e));
   }
   const call = Object.assign({}, o, { kind: 'recruiter' });
   Q.plan(call).sets.filter((s) => !s.later).forEach((s) => Q.mark(call, s.num, 'mocked'));
@@ -539,6 +539,25 @@ function work(t, how) {
 }
 
 // ---------------------------------------------------------------- every screen seen above, and the pages as they are written
+// ---------------------------------------------------------------- a set of a plan is practiced like everything else
+{
+  const box = { local: {}, session: {} }, at = PLAN + '&role=support', t = look(open('practice.html?set=1&' + at, box), 'practice.html, a set', 24), S0 = t.w.Ask.plan(o).sets[0], on = () => t.all('[data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-how'));
+  same('the set is chosen, with reading and a mock interview', [t.one('[data-from="set"]').getAttribute('aria-pressed'), on(), t.at('#start')], ['true', ['read', 'mock'], 'Start the 2 parts']);
+  t.click('[data-how="read"]'); t.click('[data-how="quiz"]'); type(t, '.parts [data-many="quiz"] input', 3);
+  same('its own ways are kept, and apart from the others', [t.state.practice.setHows, t.state.practice.hows], [['mock', 'quiz'], undefined]);
+  const go = open('practice.html?set=1&go=1&' + at, box), done = () => open('practice.html?' + at, box).w.Ask.plan(o).sets[0].done;
+  check('one tap in the plan starts it with these ways', /^mock\.html\?set=1&.*flow=\w+-0/.test(go.went), go.went);
+  const m = open(go.went, box); mock(m, 'g', 0);
+  same('after the mock interview the set is not done yet', [done(), m.at('.nextup .eyebrow')], [false, 'Next: part 2 of 2']);
+  const w = open('practice.html?' + at, box).w;
+  check('the plan goes on where it was left', /^Part 2 of 2: quick quiz\.$/.test(w.Practice.next(o).line) && w.Practice.next(o).label === 'Go on', JSON.stringify(w.Practice.next(o)));
+  const again = open('practice.html?set=1&go=1&' + at, box); check('and so does its button', /^quiz\.html\?.*flow=\w+-1/.test(again.went), again.went);
+  const q = open(again.went, box); play(q, 'r');
+  check('the last part makes the set done, and set 2 is next', done() && /^Set 1 is done\. Next in my plan$/.test(q.at('.nextup .eyebrow')) && /^practice\.html\?set=2&go=1&/.test(q.one('.nextup .primary').getAttribute('href')), q.at('.nextup'));
+  check('the questions are the ones of the set', S0.refs.every((r) => w.Ask.state(r) !== 'new'));
+  t.click('[data-from="job"]'); same('another choice has its own ways', on(), ['mock']);
+}
+
 // ---------------------------------------------------------------- the history (history.js, review.html)
 {
   const box = { local: {} }, m = open('mock.html?topic=dns&n=3&role=support', box); mock(m, 'gag', 1);

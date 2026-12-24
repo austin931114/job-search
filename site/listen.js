@@ -276,13 +276,13 @@
     var rated = Object.keys(S.rated), got = rated.filter(function (r) { return S.rated[r] === 'got'; }).length, s;
     if (rated.length) X.keep({ mode: 'listen', right: got, total: rated.length, topics: X.uniq(rated.map(A.topicOf)) });
     // A set whose questions were all answered and rated here counts as its mock interview.
-    if (S.set && plan) {
+    if (S.set && plan && !X.inSet()) {
       s = A.plan(plan).sets[S.set - 1];
       if (s && !A.plan(plan).test && s.refs.every(function (r) { return S.rated[r]; })) A.mark(plan, S.set, 'mocked');
     }
     message('Done', 'You heard ' + S.refs.length + (S.refs.length === 1 ? ' question.' : ' questions.') + (rated.length ? ' Got it: ' + got + '. Not yet: ' + (rated.length - got) + '.' : ''),
       '<p><button type="button" class="btn" id="over">Listen again</button></p>');
-    main.insertAdjacentHTML('beforeend', X.nextCard(plan || X.plan()) || X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice'));
+    main.insertAdjacentHTML('beforeend', X.flowCard(rated.length < S.refs.length) || X.nextCard(plan || X.plan()) || X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice'));
   }
 
   main.addEventListener('click', function (e) {

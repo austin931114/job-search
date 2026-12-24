@@ -688,7 +688,7 @@ Prep.ready(function (R) {
     // The quiz of a block in an old plan address, or its redo, but not a retry of what it missed or a new quiz from this page.
     if (plan && s.label === 'list') SP.saveScore(plan.o, plan.b, { right: right, lucky: tl.lucky, total: total, redo: plan.redo });
     // In a plan for an online test the quick quiz is the second step of a set.
-    if (here && choice.set && !early && !s.retry && (A.plan(here) || {}).test) A.mark(here, choice.set, 'mocked');
+    if (here && choice.set && !X.inSet() && !early && !s.retry && (A.plan(here) || {}).test) A.mark(here, choice.set, 'mocked');
 
     $('rScore').textContent = right + ' of ' + total + ' right';
     $('rLine').textContent = [
@@ -713,7 +713,7 @@ Prep.ready(function (R) {
     $('rMissed').classList.toggle('hidden', !not.length);
     others.classList.toggle('hidden', not.length === shown); others.open = false;
     $('rOthersN').textContent = not.length - shown + ' more'; $('rOthersL').innerHTML = not.slice(shown).map(missedRow).join('');
-    drawNext(not.length);
+    drawNext(not.length, early);
     $('rCount').textContent = many(total);
     $('rAll').open = false; $('rReview').innerHTML = '';
     var th = '<div class="tw"><table><tr><th>Topic</th><th>' + (tl.lucky ? 'Known' : 'Right') + '</th><th style="width:40%"></th></tr>', c = tl.by;
@@ -742,8 +742,8 @@ Prep.ready(function (R) {
     return '<li>' + (r ? '<a href="' + P.esc(r.href) + '" target="_blank" rel="noopener">' + inner + '<span class="m read">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
   }
   // The one thing to do next: the next step of the plan. Without a plan, the same choice again with other questions.
-  function drawNext(n) {
-    var next = X.flowCard() || (mine ? X.nextCard(mine) : ''), topics = choice.topics, more = moreLabel(), again = $('again'), title = topics.length ? X.names(topics, 2) : choice.what === 'missed' ? 'The ones I missed' : R ? R.title || 'My job' : 'Every job';
+  function drawNext(n, early) {
+    var next = X.flowCard(early) || (mine ? X.nextCard(mine) : ''), topics = choice.topics, more = moreLabel(), again = $('again'), title = topics.length ? X.names(topics, 2) : choice.what === 'missed' ? 'The ones I missed' : R ? R.title || 'My job' : 'Every job';
     var field = P.manyField('quiz', 10, { now: HOW, small: true });
     $('rNext').innerHTML = next || '<section class="nextup"><p class="eyebrow">Next</p><h2>' + P.esc(title) + '</h2>' + field + '<button type="button" class="btn primary big" data-again></button></section>';
     $('rMany').innerHTML = next && next.indexOf('data-many="quiz"') < 0 ? field : '';

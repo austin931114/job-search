@@ -44,10 +44,32 @@
     if (!p || !p.sets.length) return null;
     if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say ' + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
     if (p.roundDone) return { set: 0, what: 'plan', title: p.doneName, line: 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
-    s = p.sets[p.next.set - 1]; n = s.refs.length;
-    if (p.next.what === 'learn' && !p.test) return { set: s.num, what: 'learn', title: 'Set ' + s.num + ': ' + s.title, line: many(n, 'question') + ', about ' + P.mins(s.minutes), href: A().href.learn({ set: s.num, plan: o }), label: 'Start' };
-    if (p.test) return { set: s.num, what: 'quiz', title: 'Set ' + s.num + ': ' + s.title, line: 'Quick quiz, ' + P.manyWords('quiz', 10) + '.', href: quizHref({ set: s.num, plan: o }), label: 'Start the quick quiz', count: { kind: 'quiz', d: 10 } };
-    return { set: s.num, what: 'mock', title: 'Set ' + s.num + ': ' + s.title, line: 'Mock interview, ' + many(n, 'question') + ', about ' + P.mins(s.left), href: A().href.mock({ set: s.num, plan: o }), label: 'Start the mock interview' };
+    s = p.sets[p.next.set - 1]; n = goingOn(o, s);
+    var ways = waysLeft(o, s), quiz = ways.join() === 'quiz', head = { set: s.num, what: ways[0] === 'read' ? 'learn' : ways[0], title: 'Set ' + s.num + ': ' + s.title };
+    head.href = setHref(o, s.num, true); head.label = n ? 'Go on' : 'Start';
+    head.line = n ? 'Part ' + (n.at + 1) + ' of ' + n.of + ': ' + n.step.name.charAt(0).toLowerCase() + n.step.name.slice(1) + '.'
+      : quiz ? 'Quick quiz, ' + P.manyWords('quiz', 10) + '.'
+      : (s.learned && ways[0] !== 'read' ? 'You learned it. Now ' + waysText(ways) : many(s.refs.length, 'question') + (ways.join() === 'read,mock' ? ', about ' + P.mins(s.minutes) : '') + '. ' + A().capital(waysText(ways))) + (ways.join() === 'mock' && s.learned ? ', about ' + P.mins(s.left) : '') + '.';
+    if (quiz && !n) head.count = { kind: 'quiz', d: 10 };
+    return head;
+  }
+
+  // ------------------------------------------------------------ a set of a plan
+  // A plan says which questions come next and what is done. A set is practiced on practice.html like everything else:
+  // practice.html?set=3&<plan> shows its choices, and &go=1 starts it at once, or goes on where it was left. The ways that the reader
+  // chose for sets are in state.practice.setHows. The set is done when all its parts are done (flowCard).
+  function setHref(o, num, go) { return P.href('practice.html', 'set=' + num + (go ? '&go=1' : '') + SP.ctx(o), roleOf(o)); }
+  function setWays(o) {
+    var l = ((P.load().practice || {}).setHows || []).filter(function (h) { return /^(read|mock|quiz|tasks)$/.test(h); });
+    return l.length ? l : (A().plan(o) || {}).test ? ['quiz'] : ['read', 'mock'];
+  }
+  // Without reading, when the set is learned and there is another way.
+  function waysLeft(o, s) { var l = setWays(o); return s.learned && l.length > 1 ? l.filter(function (h) { return h !== 'read'; }) : l; }
+  function waysText(l) { return l.map(function (h) { return { read: 'read the answers', mock: 'a mock interview', quiz: 'a quick quiz', tasks: 'tasks' }[h]; }).join(', then '); }
+  // The practice of this set that was begun and not finished: { step, at, of }.
+  function goingOn(o, s) {
+    var l = P.load().flows || {}, k = SP.key(o), f = Object.keys(l).map(function (id) { return l[id]; }).filter(function (f) { return f.set && f.set.plan === k && f.set.key === s.key; }).sort(function (a, b) { return b.t - a.t; })[0];
+    return f && f.at > 0 && f.at < f.steps.length ? { step: f.steps[f.at], at: f.at, of: f.steps.length } : null;
   }
   function small(c) { return { max: c.max, small: true }; }
   // count: { kind, d, max, one } when the reader can choose how many. The number in the line and on the button then follows the choice.
@@ -58,23 +80,39 @@
   }
   // Several ways in one practice, one after another: state.flows[id] = { t, steps: [{ name, line, label, href }] },
   // the last 20 of them, because two devices can be in different ones. Each address says which
-  // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address.
-  function startFlow(steps) {
+  // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address. at: how many parts are
+  // done. set: { o, plan, num, key } when it is a set of a plan.
+  function startFlow(steps, set) {
     var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     steps = steps.map(function (s, i) { return { name: s.name, line: s.line, label: s.label, href: s.href + (s.href.indexOf('?') < 0 ? '?' : '&') + 'flow=' + id + '-' + i }; });
     P.update(function (s) {
       var l = s.flows = s.flows || {};
-      l[id] = { t: Date.now(), steps: steps };
+      l[id] = { t: Date.now(), at: 0, steps: steps };
+      if (set) l[id].set = set;
       Object.keys(l).sort(function (a, b) { return l[b].t - l[a].t; }).slice(20).forEach(function (k) { delete l[k]; });
     });
     return steps[0].href;
   }
-  // The card at the end of a part, or '' when this page is not part of such a practice.
-  function flowCard() {
-    var at = String(P.params.get('flow') || '').split('-'), f = (P.load().flows || {})[at[0]], i = Number(at[1]), n;
-    if (!at[1] || !f || !f.steps[i]) return '';
+  function flowNow() {
+    var at = String(P.params.get('flow') || '').split('-'), f = (P.load().flows || {})[at[0]], i = Number(at[1]);
+    return at[1] && f && f.steps[i] ? { id: at[0], f: f, i: i } : null;
+  }
+  // Whether this page is a part of the practice of a set. Then the last part makes the set done, not each page by itself.
+  function inSet() { var x = flowNow(); return !!x && !!x.f.set; }
+  // The card at the end of a part, or '' when this page is not part of such a practice. It also notes that the part is done.
+  // early: the part was ended before its last question, so it does not count.
+  function flowCard(early) {
+    var x = flowNow(), f = x && x.f, i = x && x.i, n, s, set;
+    if (!x) return '';
+    if (!early && (f.at || 0) <= i) {
+      P.update(function (st) { st.flows[x.id].at = i + 1; });
+      set = f.set; s = set && i + 1 === f.steps.length && A().plan(set.o); s = s && s.sets[set.num - 1];
+      if (s && s.key === set.key) A().mark(set.o, set.num, 'mocked');
+    }
     n = f.steps[i + 1];
-    return n ? card('Next: part ' + (i + 2) + ' of ' + f.steps.length, n.name, n.line, n.href, n.label) : card('All ' + f.steps.length + ' parts are done', 'See how it went', 'Each part is in your history, with your answers.', P.href('review.html', 'tab=history'), 'Open my history');
+    if (n) return card('Next: part ' + (i + 2) + ' of ' + f.steps.length, n.name, n.line, n.href, n.label);
+    if (f.set) { n = next(f.set.o); if (n) return card((early ? '' : 'Set ' + f.set.num + ' is done. ') + 'Next in my plan', n.title, n.line, n.href, n.label, n.count); }
+    return card('All ' + f.steps.length + ' parts are done', 'See how it went', 'Each part is in your history, with your answers.', P.href('review.html', 'tab=history'), 'Open my history');
   }
   function nextCard(o) { var n = next(o); return n ? card('Next in my plan', n.title, n.line, n.href, n.label, n.count) : ''; }
 
@@ -326,7 +364,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, setHref: setHref, setWays: setWays, waysLeft: waysLeft, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };
