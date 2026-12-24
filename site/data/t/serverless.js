@@ -237,7 +237,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "proxy response"
     ],
     "short": "An API Gateway setup that passes the whole request to Lambda and expects the answer in a set format.",
-    "more": "The response needs a statusCode, optional headers, and a body that is a string. Anything else gives 502.",
+    "more": "On a REST API, the response needs a statusCode, optional headers, and a body that is a string. Anything else gives 502. An HTTP API with format 2.0 is less strict: valid JSON without a statusCode counts as a 200.",
     "ex": "Returning a JSON object as the body, instead of a string, gives 502.",
     "vs": "A non-proxy integration maps requests and responses with templates.",
     "test": "For a 502 after a Lambda change with no errors in the logs, check the response format.",

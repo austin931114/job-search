@@ -1262,7 +1262,7 @@
         "More than 55,000 connections at one time from one address to one destination.",
         "A connection is quiet for 350 seconds.",
         "Its zone fails, and the other zones used it too.",
-        "Large pings fail behind it, for example `ping -s 10000 example.com`, because it does not pass on fragments. Normal TCP traffic is not affected. An app that must send fragments needs a NAT instance. [[vpc-nat-gateway-troubleshooting]]"
+        "Large pings fail behind it, for example `ping -s 10000 example.com`, because it drops fragments of ICMP and TCP. Fragments of UDP pass. Normal TCP traffic is not affected. An app that must send TCP in fragments needs a NAT instance. [[vpc-nat-gateway-troubleshooting vpc-vpc-nat-comparison]]"
       ],
       checks: [
         "Its state must be \"Available\". `aws ec2 describe-nat-gateways --filter Name=vpc-id,Values=vpc-0abc`",

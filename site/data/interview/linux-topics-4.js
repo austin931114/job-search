@@ -101,7 +101,8 @@
       what: "Every restart is one of two kinds. **Clean:** somebody or something gave an order, and the log shows how the services were stopped. **Not clean:** the log just ends, because of a crash, the power or the hardware. Which kind it is decides where you look. The case The server restarted at night, and nobody did it goes through one single restart step by step.",
       why: "More important: an undated Amazon cloud support report asks how you'd find out why a user's system keeps rebooting. [[x4-rgdcse]]",
       ex: { label: "Three commands that sort it",
-        code: "last -x reboot shutdown | head     # a reboot with no shutdown before it: not clean\njournalctl --list-boots            # how many boots, and how long each one lasted\njournalctl -b -1 -e                # the last lines before the latest restart" },
+        code: "last -x reboot shutdown | head     # a reboot with no shutdown before it: not clean\njournalctl --list-boots            # how many boots, and how long each one lasted\njournalctl -b -1 -e                # the last lines before the latest restart",
+        note: "Ubuntu 26.04 and Debian 13 come without `last` until you install the package `wtmpdb`. The two `journalctl` commands work without it. [[u-wtmpdb u-debian13]]" },
       table: { head: ["What you see", "What it points to", "What to check next"],
         rows: [
           ["Services stop one after another", "An order: updates, a person, a script, a tool", "The update log and cron. On AWS, CloudTrail for `RebootInstances` [[u-unattended y-cloudtrail]]"],
@@ -200,7 +201,7 @@
           ["Copy to another server", "`scp shop.log user@HOST:/tmp/` or `rsync -av conf/ user@HOST:/srv/conf/`", "`rsync` sends only what changed, so it's better for folders and for a second try [[x4-scp x-rsync]]"],
           ["See what fills the disk", "`df -h`, then `du -xh --max-depth=1 /var`", "`df` asks the file system, `du` adds up the files it finds [[m-df m-du]]"],
           ["See or stop a process", "`ps aux`, `top`, `kill PID`", "`kill -9` only if a normal `kill` did nothing [[m-ps m-kill]]"],
-          ["Give a job less priority", "`nice -n 10 ./backup.sh`", "19 is the lowest priority, -20 the highest [[n-nice]]"],
+          ["Give a job less priority", "`nice -n 10 ./backup.sh`", "19 is the lowest priority, -20 the highest. It counts within one session. For a service, set `CPUWeight=` [[n-nice m-sched]]"],
           ["Look at a service", "`systemctl status nginx`, `journalctl -u nginx -n 50`", "First the state, then the last lines of its log"],
           ["Look at the network", "`ss -tlnp`, `ip addr`, `dig`, `curl -v`", "What listens, which address, which name, which answer"]
         ] },

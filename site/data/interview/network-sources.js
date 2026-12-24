@@ -305,6 +305,7 @@ window.INTERVIEW.network = {
     "ec2-ec2-instance-network-bandwidth": { t: "EC2: Amazon EC2 instance network bandwidth", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html" },
     "ec2-ec2-serial-console": { t: "EC2: EC2 Serial Console for instances", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html" },
     "ec2-elastic-ip-addresses-eip": { t: "EC2: Elastic IP addresses", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html" },
+    "ec2-ena-express": { t: "EC2: ENA Express", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ena-express.html" },
     "ec2-instancedata-data-retrieval": {
       t: "EC2: Access instance metadata for an EC2 instance",
       u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html"
@@ -733,6 +734,7 @@ window.INTERVIEW.network = {
     "vpc-vpc-migrate-ipv6": { t: "VPC: IPv6 support for your VPC", u: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html" },
     "vpc-vpc-migrate-ipv6-add": { t: "VPC: Add IPv6 support for your VPC", u: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6-add.html" },
     "vpc-vpc-nat": { t: "VPC: Connect to the internet or other networks using NAT devices", u: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat.html" },
+    "vpc-vpc-nat-comparison": { t: "VPC: Compare NAT gateways and NAT instances", u: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html" },
     "vpc-vpc-nat-gateway": { t: "VPC: NAT gateways", u: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html" },
     "vpc-vpc-network-acls": {
       t: "VPC: Control subnet traffic with network access control lists",

@@ -11,7 +11,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sshd"
     ],
     "short": "The encrypted way to log in to a remote Linux shell: the `ssh` client talks to the `sshd` server on TCP port 22.",
-    "more": "The client checks the server's host key, then logs in, usually with a key pair. The user name depends on the image: `ec2-user` on Amazon Linux, `ubuntu` on Ubuntu, `admin` on Debian. OpenSSH 10.0 (April 2025) uses a post-quantum key exchange by default, one meant to resist future quantum computers, and dropped DSA keys. Since 10.1 (October 2025) the client warns when the server cannot do it; the fix is a newer OpenSSH on the server. Ubuntu 26.04 has OpenSSH 10.2.",
+    "more": "The client checks the server's host key, then logs in, usually with a key pair. The user name depends on the image: `ec2-user` on Amazon Linux, `ubuntu` on Ubuntu, `admin` on Debian. OpenSSH 10.0 (April 2025) dropped DSA keys. A post-quantum key exchange, one meant to resist future quantum computers, has been the default since 9.0 (April 2022). Since 10.1 (October 2025) the client warns when the server cannot do it; the fix is a newer OpenSSH on the server. Ubuntu 26.04 has OpenSSH 10.2.",
     "ex": "`ssh -v -i mykey.pem ec2-user@203.0.113.10` prints each step; where the output stops shows whether the network, the host key or the login failed.",
     "vs": "Session Manager, part of AWS Systems Manager, opens a shell with no inbound port and no SSH key.",
     "test": "`Connection timed out`: network path (security group, network ACL, route, public IP). `Connection refused`: `sshd` down or on another port. `Permission denied (publickey)`: user name, key or permissions. Host key warning: the server changed.",

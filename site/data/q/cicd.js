@@ -363,7 +363,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A retired branch gets no updates or technical support, and the console no longer offers it. Existing environments keep running. AWS gives their owners a grace period of 90 days from the retirement date, and even after it Beanstalk does not delete anything. The CLI, EB CLI and API still show the branch. Suggest moving to a supported branch, tested in a cloned environment, with a blue/green URL swap.",
+    "e": "A retired branch gets no updates or technical support, and the console no longer offers it. Existing environments keep running. AWS gives their owners a grace period of 90 days from the retirement date, and even after it Beanstalk does not delete anything. The CLI, EB CLI and API still show the branch. Suggest a new environment on a supported branch: deploy and test the app there, then swap the URLs (blue/green). A clone stays on the retired branch.",
     "w": [
       "",
       "Beanstalk does not stop or delete environments on a retired branch.",

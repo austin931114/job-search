@@ -358,7 +358,7 @@
         "Wrong private key, or its file is open to other users. Then `ssh` prints `UNPROTECTED PRIVATE KEY FILE` and refuses it, and `chmod 400 key.pem` fixes it. [[ec2-connecting]]",
         "Wrong rights on the server. The home folder, `.ssh` and `authorized_keys` must belong to the user, and nobody else may write to them. A safe repair is 700 for the two folders and 600 for the file. [[m-sshd ec2-connecting]]",
         "The private key is lost. Then you add a new public key through another way in. [[kc-key]]",
-        "An old DSA key no longer works. OpenSSH 10.0 (April 2025) dropped DSA keys and uses a post-quantum key exchange by default (a way to agree on the session key that a future quantum computer can't break). Since 10.1 (October 2025), the client warns when the server can't do that; the fix is a newer OpenSSH on the server. Ubuntu 26.04 has OpenSSH 10.2. [[u-sshrel u-rel2604]]"
+        "An old DSA key no longer works. OpenSSH 10.0 (April 2025) dropped DSA keys. A post-quantum key exchange (a way to agree on the session key that a future quantum computer can't break) has been the default since 9.0 (April 2022). Since 10.1 (October 2025), the client warns when the server can't do that; the fix is a newer OpenSSH on the server. Ubuntu 26.04 has OpenSSH 10.2. [[u-sshrel u-sshpq u-rel2604]]"
       ],
       cmds: [
         { c: "ssh -v -i key.pem USER@HOST", m: "Shows which key is offered and what the server answers. [[m-ssh ec2-connecting]]" },

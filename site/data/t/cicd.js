@@ -469,7 +469,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "When a part of it reaches its end of life, Beanstalk retires the branch: no more updates or support, and no new environments. Existing environments keep running, and the CLI and API still show the branch.",
     "ex": "The last Amazon Linux 2 branches retired on August 6, 2026.",
     "vs": "A platform version is one release within a branch. Managed platform updates move an environment to newer versions of the same branch, not to another branch.",
-    "test": "Move off a retired branch with a cloned environment and a blue/green URL swap.",
+    "test": "Move off a retired branch with a new environment on a supported branch and a blue/green URL swap. A clone stays on the old branch.",
     "see": [
       "beanstalk"
     ],

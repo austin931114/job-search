@@ -465,7 +465,7 @@
       ],
       next: [
         { q: "How do you see whether the instance hit its own network limit?", a: "Read the counters of the network driver with `ethtool -S eth0`. `bw_in_allowance_exceeded`, `bw_out_allowance_exceeded` and `pps_allowance_exceeded` count packets that were queued or dropped because the instance went over its bandwidth or its packets per second. [[ec2-monitoring-network-performance-ena]]" },
-        { q: "How can one connection go faster than 5 gigabits per second?", a: "Put both instances in the same cluster placement group, which allows up to 10 gigabits per second for one flow. ENA Express between supported instances in the same zone allows up to 25. [[ec2-ec2-instance-network-bandwidth]]" },
+        { q: "How can one connection go faster than 5 gigabits per second?", a: "Put both instances in the same cluster placement group, which allows up to 10 gigabits per second for one flow. ENA Express between supported instances in the same Region allows up to 25. A few Regions support it only inside one zone. [[ec2-ec2-instance-network-bandwidth ec2-ena-express]]" },
         { q: "The speed was fine for 20 minutes, then it dropped. Why?", a: "Smaller instances, listed as \"up to\" a bandwidth, have a baseline and can burst above it with network credits, typically for 5 to 60 minutes. When the credits run out, they fall back to the baseline. [[ec2-ec2-instance-network-bandwidth]]" }
       ],
       q: "A customer says: \"The network between our two instances is slow.\" How do you find out if this is true?",

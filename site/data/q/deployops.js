@@ -501,7 +501,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The HTTPCode_ELB metrics count only errors that the load balancer made. Errors the targets return count as HTTPCode_Target_5XX_Count. So the app, or something behind it, sent these 502s. The load balancer counts only the 502, 503 and 504 that it makes itself in HTTPCode_ELB_5XX_Count.",
+    "e": "The HTTPCode_ELB metrics count only errors that the load balancer made. Errors the targets return count as HTTPCode_Target_5XX_Count. So the app, or something behind it, sent these 502s. In HTTPCode_ELB_5XX_Count, the load balancer counts every 5XX that it makes itself, most often 502, 503 and 504.",
     "w": [
       "",
       "A failed connection to a target is a load balancer 502, and it would show in HTTPCode_ELB_502_Count.",

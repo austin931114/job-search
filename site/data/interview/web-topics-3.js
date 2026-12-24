@@ -349,7 +349,7 @@
         { q: "A rolling release failed halfway. What runs now?",
           a: "The finished batches run the new version, and the rest still run the old one. Deploy a known good version to bring them all back to one. [[e_deploy]]" },
         { q: "Which deployment policy would you suggest for production, and why?", a: "It depends on what they accept: downtime, less capacity, or paying for extra instances for a while. All at once is only for development. Rolling keeps the app up, but a failure leaves two versions. For production I'd suggest immutable: if the new instances fail their health checks, Beanstalk terminates them, and the old ones never changed. Traffic splitting does the same and first sends a share of the users to the new version, but it needs an Application Load Balancer. When the platform itself changes, I'd use blue/green: a second environment, then a swap of the addresses. [[e_deploy e_swap]]" },
-        { q: "A platform branch is retired. What does that mean for a running environment?", a: "A branch is a line of platform versions for one language version, such as Node.js 22 on Amazon Linux 2023. The environment keeps running, but it gets no more updates, no security fixes and no technical support, and over time an API action can stop working for it. New environments can't use the branch; customers with active environments get 90 days of grace. The console no longer shows it, but the CLI and the API do, and Clone environment and Rebuild environment still work. Move to a supported branch: test it in a cloned environment, then swap the addresses. [[e_swap]]" }
+        { q: "A platform branch is retired. What does that mean for a running environment?", a: "A branch is a line of platform versions for one language version, such as Node.js 22 on Amazon Linux 2023. The environment keeps running, but it gets no more updates, no security fixes and no technical support, and over time an API action can stop working for it. New environments can't use the branch; customers with active environments get 90 days of grace. The console no longer shows it, but the CLI and the API do, and Clone environment and Rebuild environment still work. Move to a supported branch: create a new environment on that branch, deploy and test the app there, then swap the addresses. A clone doesn't help, because it stays on the same branch. [[e_clone e_branch e_swap]]" }
       ],
       deep: [
         "**You upload your code,** and it becomes an application version. Earlier versions are kept, so you can deploy one again. [[e_deploy]]",
@@ -562,7 +562,7 @@
           a: "If it's written a lot, add a suffix, such as `product#1` to `product#10`, write to one at random, and read all ten. If it's read a lot, put a cache such as DAX in front. [[d_shard d_dax]]" },
         { q: "Would on-demand mode have saved them?",
           a: "Partly. It grows with traffic, but one hot key still has its own limit. [[d_ondemand d_key]]" },
-        { q: "The app gets `ConditionalCheckFailedException`. Is DynamoDB broken?", a: "No. The write had a condition, the condition was false, and DynamoDB refused it on purpose. `attribute_not_exists` on the key creates an item only if it isn't there yet, which stops a duplicate order. With optimistic locking, a version number stops two writers from overwriting each other: the update says \"only if the version is still 3\". If that fails, read the item again and retry. With `ReturnValuesOnConditionCheckFailure` set to `ALL_OLD`, the error brings the current item. This lock doesn't protect across the Regions of a global table. [[d_err]]" },
+        { q: "The app gets `ConditionalCheckFailedException`. Is DynamoDB broken?", a: "No. The write had a condition, the condition was false, and DynamoDB refused it on purpose. `attribute_not_exists` on the key creates an item only if it isn't there yet, which stops a duplicate order. With optimistic locking, a version number stops two writers from overwriting each other: the update says \"only if the version is still 3\". If that fails, read the item again and retry. With `ReturnValuesOnConditionCheckFailure` set to `ALL_OLD`, the error brings the current item. In a global table with the default setting, this lock doesn't protect across Regions. With multi-Region strong consistency it does. [[d_err d_mrec d_mrsc]]" },
         { q: "`TransactWriteItems` fails with `TransactionCanceledException`. How do you read it?", a: "Read `CancellationReasons`. It has one entry for each action, in the order of the request, and `None` means that this action had no problem. A transaction is all or nothing, so nothing was written. Limits: up to 100 actions and 4 MB, and each item costs two reads or writes." },
         { q: "The client timed out and sent the transaction again. Is it applied twice?", a: "Not if both calls have the same `ClientRequestToken`. For 10 minutes, a repeat with the same token counts as the same request." }
       ] },
@@ -707,7 +707,7 @@
         { q: "Which automated test frameworks does it run?",
           a: "Appium, Android instrumentation tests such as Espresso, and XCTest with XCUITest on iOS. It also has a built-in test that installs the app, opens it and taps around. [[v_faq]]" },
         { q: "The app calls an internal server that the test phone can't reach. What can you do?",
-          a: "If the server is in a VPC, your private network on AWS, connect Device Farm to that VPC. Otherwise allow Device Farm's published address range, or test against a copy that's reachable from the internet. [[v_farm v_faq]]" }
+          a: "If the server is in a VPC, your private network on AWS, Device Farm can join that VPC, but only with private devices, which AWS sets up on request, or with virtual devices. With the shared public phones, allow Device Farm's published address range, or test against a copy that's reachable from the internet. [[v_farm v_vpc v_faq]]" }
       ],
       deep: [
         "**Create a project** in `us-west-2` and upload the app build. [[v_farm]]",
@@ -1157,7 +1157,7 @@
       ],
       next: [
         { q: "What doesn't CloudTrail's event history show?",
-          a: "Data events, such as reading a file in S3, and anything older than 90 days. For those, set up a trail or an event data store. [[o_trail]]" },
+          a: "Data events, such as reading a file in S3, and anything older than 90 days. For those, set up a trail. An event data store (CloudTrail Lake) is only for customers who already use it: it has taken no new ones since May 31, 2026. [[o_trail o_lake]]" },
         { q: "How do you find one change in the event history?",
           a: "Filter by one attribute, such as the resource name, the event name or the user name, and set a time range around the failure. [[o_trail]]" },
         { q: "What's the difference between AWS Health and the public status page?",

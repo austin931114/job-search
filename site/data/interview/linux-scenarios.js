@@ -107,7 +107,7 @@
       steps: [
         { do: "When exactly did it restart?", cmd: "journalctl --list-boots", tells: "One line for each boot, with the time of its first and last message. Only one boot? Then this is a new server, or the old journal is gone. [[m-journalctl m-journaldconf]]" },
         { do: "Clean stop or not? Read the last lines before the restart.", cmd: "journalctl -b -1 -n 50", tells: "Clean stop: you see how the services are stopped, one after another. Not clean: the log just ends in the middle of normal work. It can be a crash, a broken host, or a forced stop. The last 5 minutes can be missing. [[m-journalctl m-journaldconf]]" },
-        { do: "Check it in a second place.", cmd: "last -x reboot shutdown | head", tells: "The newest line is at the top. Under each `reboot` there should be a `shutdown`. If it is missing, the server did not stop cleanly. [[f-rhreboot]]" },
+        { do: "Check it in a second place.", cmd: "last -x reboot shutdown | head", tells: "The newest line is at the top. Under each `reboot` there should be a `shutdown`. If it is missing, the server did not stop cleanly. Ubuntu 26.04 and Debian 13 come without `last`. The package `wtmpdb` brings it back, but it may not know older restarts, so rely on the journal there. [[f-rhreboot u-wtmpdb u-debian13]]" },
         { do: "In both cases, look at AWS first.", tells: "The AWS Health Dashboard shows planned maintenance and problems with the host. The metric `StatusCheckFailed_System` shows if the host failed at this time. AWS can move an instance from a broken host to a healthy one. For the server this looks like a sudden restart. [[f-kcreboot ec2-recover]]" },
         { do: "A clean stop: who gave the order?", tells: "Inside: a person, a script, or automatic updates. From outside: Systems Manager after a patch, or a call in CloudTrail. A forced stop is a call there, too. Search for `RebootInstances`, `StopInstances` and `CreateImage`, because making an image restarts the instance by default. [[f-kcreboot u-unattended f-patchreboot y-cloudtrail]]" },
         { do: "Not clean, and AWS was fine: was it the kernel?", tells: "Look for `Kernel panic` in the system log, and at memory and CPU in the minutes before. If kdump was set up, there is also a memory dump, often in `/var/crash`. [[ec2-trouble-inst n-ec2diag f-ubkdump]]" }
@@ -269,7 +269,7 @@
       ],
       cause: "Most often the unit file has a wrong path, user or folder, or the app doesn't like its own settings.",
       proof: "`systemctl status` shows the code: `203/EXEC` is the path or a missing x, `217/USER` is the user, and `1` is the app itself. The first error in `journalctl -u NAME` has the rest.",
-      fix: "Correct the cause and start it again. After too many failed starts, run `sudo systemctl reset-failed NAME` first. [[m-systemctl]]",
+      fix: "Correct the cause and start it again. If systemd says that it was started too often, wait 10 seconds, or run `sudo systemctl reset-failed NAME` first. [[m-systemctl m-systemdunit]]",
       tell: "The service starts and stops again at once. Its log names the reason: a wrong path in the settings. We correct that line and start it. Then I check that it also comes back after a reboot." },
 
     { id: "sc-cron", group: "service", imp: "more", title: "A cron job does not run",
@@ -575,7 +575,7 @@
           tells: "The process has closed the file, and the space is back. [[m-unlink]]" },
         { do: "Start the shop, and test it like the customer.", cmd: "sudo systemctl reset-failed shop; sudo systemctl start shop; curl -sI -H \"Host: shop.example.com\" http://127.0.0.1/",
           code: "HTTP/1.1 200 OK",
-          tells: "systemd had given up after 5 starts, so it needs `reset-failed` first. The shop is back. [[m-systemctl]]" }
+          tells: "systemd had given up after 5 starts within 10 seconds. `reset-failed` clears the counter, so you can start it again at once. The shop is back. [[m-systemctl m-systemdunit]]" }
       ],
       cause: "A forgotten debug log had filled the disk, so the shop couldn't start.",
       proof: "`lsof +L1` showed a deleted log of 6.6 GB that a worker still had open, and the settings of the worker said `DEBUG=1`.",
