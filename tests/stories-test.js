@@ -127,10 +127,15 @@ check('the first screen lists the questions, and marks the ones with a story', (
   check('after the first story, the second one comes next', new RegExp('primary big" href="[^"]*q=' + rows[1] + '[^>]*>Write the next story').test(next) && /1 of 5 stories written/.test(plain(next)), plain(next).slice(0, 300));
   check('a story is offered for the other questions that it can answer', /Your story "We moved 14 clinics to one system" can answer this too/.test(plain(other)) && /data-use="s:all-b06"/.test(other) && /This story can also answer: an unclear goal, leading people/.test(plain(open('behavioral.html', '?q=all-b06', one).html())) && /Your story fits: We moved/.test(plain(open('behavioral.html', '?view=all', one).html())), plain(other).slice(0, 400));
 }
-// Delete stands under the form, not in a closed part, and it asks before it deletes.
+// A whole story opens as text, so that reading it never changes it. "Edit" opens the form. Delete stands at the end of the form, not in a
+// closed part, and it asks before it deletes.
 ['?q=pm-s09', '?story=s:pm-s09'].forEach((q) => {
-  const w = seen(q), html = w.html(), before = html.slice(0, html.indexOf('id="drop"')), asked = [];
-  check('Delete is in sight: ' + q, html.indexOf('id="drop"') > 0 && !/id="drop" hidden/.test(html) && before.split('<details').length === before.split('</details>').length);
+  const w = seen(q), text = w.html(), asked = [];
+  check('a whole story opens as text: ' + q, ['s', 't', 'a', 'r'].every((k) => plain(text).indexOf(before[k]) >= 0) && /id="edit"/.test(text) && !/<textarea|id="drop"/.test(text), plain(text).slice(0, 300));
+  w.get('edit').onclick();
+  const html = w.html(), form = html.slice(0, html.indexOf('id="drop"'));
+  check('"Edit" opens the form, with the name, the 4 parts and the notes', same([...html.matchAll(/data-f="(\w+)"/g)].map((m) => m[1]), ['title', 's', 't', 'a', 'r', 'notes']) && html.indexOf(before.a) > 0);
+  check('and Delete is at its end', html.indexOf('id="drop"') > html.indexOf('data-f="notes"') && !/id="drop" hidden/.test(html) && form.split('<details').length === form.split('</details>').length);
   w.confirm = (t) => { asked.push(t); return asked.length > 1; };
   w.get('drop').onclick(); const kept = !!w.load().beh.stories['pm-s09']; w.get('drop').onclick();
   check('and it asks first', kept && asked.length === 2 && /^Delete this story\?/.test(asked[0]) && !w.load().beh.stories['pm-s09'], asked);
@@ -138,16 +143,83 @@ check('the first screen lists the questions, and marks the ones with a story', (
 // The blue button waits until all four parts are there. A short answer without parts, and an old text in one piece, can be told at once.
 check('"Tell it out loud" is the main button of a whole story only', same([{}, { s: 'We were late.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.', r: 'They stayed.' }, { text: 'S: a label was wrong. A: I read each label.' }].map((v) => S.ready(v)).concat(S.ready({ s: 'I run a desk.' }, true)), [false, false, false, true, true, true]));
 check('a copy for feedback says what to do with it', ['?q=pm-s09', '?story=s:pm-s09', '?q=all-b02'].every((q) => /Copy my (story|answer), and paste it into a chat with Claude\./.test(plain(seen(q).html())) && !/Copy for (Claude )?feedback/.test(seen(q).html())));
-check('a question opens with the saved text in its 4 fields', ['s', 't', 'a', 'r'].every((k) => plain(ask).indexOf(before[k]) >= 0) && (ask.match(/<textarea/g) || []).length === 4, plain(ask).slice(0, 300));
+check('a story with a missing part opens as the form, because there is something left to write', (open('behavioral.html', '?q=all-b06', box({ beh: { stories: { 'all-b06': { s: 'We moved 14 clinics.', r: 'It took 5 months.' } } } })).html().match(/<textarea/g) || []).length === 5);
 check('the notes of the old page are still there', plain(seen('?q=nf-01').html()).indexOf('Say the number 1 in 200 first.') >= 0);
 check('the story bank shows every story', S.list(now.beh).filter((x) => x.pid !== 'all-b02').every((x) => plain(bank).indexOf(x.name) >= 0) && /booking desk/.test(bank));
 check('an employer that was chosen before is open', /<option value="microsoft" selected/.test(seen('?role=dc-capacity&view=employer').html()));
 check('text of a story is never read as HTML', !/<img/.test(open('behavioral.html', '?q=pm-s09', box({ beh: { stories: { 'pm-s09': { s: '<img src=x>', a: '</textarea><img src=x>' } } } })).html()));
-['', '?q=pm-s09', '?q=pm-s09&tell=1', '?view=bank', '?view=all', '?view=pick', '?employer=amazon', '?drill=pick', '?drill=pair', '?drill=match', '?story=s:pm-s09', '?practice=1', '?q=unknown', '?employer=unknown'].forEach((q) => {
+['', '?q=pm-s09', '?q=pm-s09&edit=1', '?q=pm-s09&tell=1', '?view=bank', '?view=all', '?view=pick', '?employer=amazon', '?drill=pick', '?drill=pair', '?drill=match', '?story=s:pm-s09', '?practice=1', '?q=unknown', '?employer=unknown'].forEach((q) => {
   let err = '', x = null;
   try { x = seen(q); } catch (e) { err = e.message; }
   check('opens: behavioral.html' + q, x && /<h1/.test(x.html()) && !/undefined|\[object|NaN/.test(plain(x.html())) && !x.sent.length, err || (x && (plain(x.html()).match(/.{30}(undefined|\[object|NaN).{30}/) || x.sent)[0]));
 });
+
+// ---------------------------------------------------------------- My stories: read, change and tell them. Every story here is made up.
+{
+  const five = S.first('all').map((k) => S.lead(k.id, 'all')), seven = five.concat(S.talks.map((k) => S.lead(k.id, 'all'))), one = five[0];
+  const lift = (n) => ({ title: 'Lift number ' + n, s: 'The lift of a hotel stopped between two floors.', t: 'I had to get 3 guests out.', a: 'I called the service first.\n\nThen I talked to the guests every 5 minutes, and I told them what happens next.', r: 'They were out after 25 minutes.', at: '2026-12-24 08:0' + n });
+  const written = () => { const s = {}; seven.forEach((p, i) => { s[p] = i < 5 ? lift(i + 1) : { s: 'I look after the lifts of 3 hotels.', at: '2026-12-24 07:00' }; }); return { stories: s }; };
+  const at = (q, beh) => open('behavioral.html', q, box({ beh: beh || written() }));
+
+  // The first screen: when the five are written, it is about telling them.
+  const html = at('').html(), told = at('', Object.assign(written(), { told: { [one]: { rate: 'got', secs: 100, n: 1, t: Date.now() } } })).html(), go = (/class="btn primary big" href="[^"]*\?q=([\w-]+)&amp;tell=1[^>]*>Tell it out loud/.exec(html) || [])[1];
+  check('with five stories, the first screen says which one to tell next', seven.indexOf(go) >= 0 && (html.match(/class="btn[^"]*primary/g) || []).length === 1 && new RegExp('data-v="q=' + go + '"[^>]*>Read it first').test(html), [go, plain(html).slice(0, 300)]);
+  check('and counts the stories that were told', /0 of 7 told out loud/.test(plain(html)) && /1 of 7 told out loud/.test(plain(told)) && /Got it/.test(plain(told)));
+  check('it has no ticks and nothing to write first', !/class="tick"|Write these first|class="done"/.test(html) && /Asked most/.test(html) && five.every((p, i) => html.indexOf('Lift number ' + (i + 1)) > 0));
+
+  // Edit, change, Done, Undo. type(w, typed): what the fields of the form hold, because the stand-in for a browser has no fields.
+  const type = (w, typed) => { w.get('main').querySelectorAll = (s) => (s === '[data-f]' && /<textarea/.test(w.get('mine').innerHTML) ? ['title', 's', 't', 'a', 'r', 'notes'].map((k) => ({ value: typed[k] || '', getAttribute: () => k })) : []); };
+  const w = at('?q=' + one + '&edit=1'), typed = Object.assign(lift(1), { t: 'I had to get 4 guests out.', notes: 'Check: 3 or 4 guests?' }), was = copy(w.load().beh.stories[one]);
+  let toast = [];
+  w.Marks.toast = (text, undo) => { toast = [text, undo]; };
+  check('"&edit=1" opens the form', /<textarea/.test(w.html()) && !/id="edit"/.test(w.get('mine').innerHTML));
+  type(w, typed); w.get('done').onclick();
+  const after = w.load().beh.stories[one];
+  check('"Done" saves the story and the notes, and shows the text again', after.t === typed.t && after.notes === typed.notes && after.a === was.a && !/<textarea/.test(w.get('mine').innerHTML) && w.get('mine').innerHTML.indexOf(typed.t) > 0 && !/edit=1/.test(w.location.href), [after, w.location.href]);
+  check('and offers to undo it', toast[0] === 'Saved.' && typeof toast[1] === 'function');
+  if (toast[1]) toast[1]();
+  const undone = w.load().beh.stories[one];
+  check('"Undo" brings back every word', ['title', 's', 't', 'a', 'r', 'notes'].every((k) => undone[k] === was[k]), undone);
+
+  // A second story of a question: correcting it does not put it in the place of the first one.
+  const b = written(); b.stories[one + '.2'] = Object.assign(lift(9), { at: '2026-12-24 07:00' });
+  const b0 = copy(b); S.write(b0, 's:' + one + '.2', { r: 'All were fine.' }, '2026-12-24 09:00');
+  S.change(b, 'all', () => S.write(b, 's:' + one + '.2', { r: 'All were fine.' }, '2026-12-24 09:00'));
+  check('a correction in a second story leaves the question its story', S.forQ(b0, one).id === 's:' + one + '.2' && S.forQ(b, one).id === 's:' + one && b.stories[one + '.2'].r === 'All were fine.', [S.forQ(b, one).id, b.use]);
+  // Two stories for two questions that ask the same thing, and a third question of that kind has none of its own: it keeps the one it had.
+  const kind = S.kinds.filter((k) => k.ids.length > 2 && !S.question(k.ids[0], 'all').talk)[0], open3 = S.lead(kind.id, 'all'), pair = kind.ids.filter((id) => id !== open3).slice(0, 2);
+  const w2 = at('?story=s:' + pair[1], { stories: { [pair[0]]: lift(1), [pair[1]]: Object.assign(lift(9), { at: '2026-12-24 07:00' }) } }), had = S.forQ(w2.load().beh, open3).id;
+  w2.get('edit').onclick(); type(w2, Object.assign(lift(9), { r: 'All 3 were fine.' })); w2.get('done').onclick();
+  const b2 = w2.load().beh;
+  check('also when it is corrected on the page', had === 's:' + pair[0] && b2.stories[pair[1]].r === 'All 3 were fine.' && S.forQ(b2, open3).id === had, [had, S.forQ(b2, open3).id]);
+
+  // The story bank: each story once, in the area of its question, and one after the other.
+  const g = S.shelves(b, 'all'), ids = [].concat(...g.map((y) => y.list.map((z) => z.x.id))), bankHtml = at('?view=bank', b).html();
+  check('the story bank has each story once, in areas', ids.length === S.count(b) && new Set(ids).size === ids.length && g.every((y) => y.name && y.list.every((z) => !z.kind || z.kind.group === y.id)) && g.every((y) => bankHtml.indexOf('>' + y.name + ' <') > 0), ids);
+  check('answers about yourself stand apart', S.talks.every((k) => ids.indexOf('s:' + S.lead(k.id, 'all')) < 0) && /My answers about me/.test(bankHtml));
+  const second = at('?story=s:' + ids[1].slice(2), b).html(), last = at('?story=s:' + ids[ids.length - 1].slice(2), b).html();
+  check('a story says where it stands, and leads to the next one', new RegExp('Story 2 of ' + ids.length).test(plain(second)) && new RegExp('data-v="story=' + encodeURIComponent(ids[2]) + '"[^>]*>Next story').test(second) && !/>Next story/.test(last), plain(second).slice(0, 200));
+
+  // Another story for a question: the one that fits best first, and not a long list at once.
+  const many = copy(b); 'abcdef'.split('').forEach((c, i) => { many.stories[five[1] + '.' + (i + 2)] = Object.assign(lift(i), { title: 'Lift ' + c }); });
+  const near = S.near(many, one), other = at('?q=' + one, many).html(), row = [...other.matchAll(/<li( hidden)?><button type="button" data-use="/g)];
+  check('the story for the same question is offered first, and never the one in use', near[0].id === 's:' + one + '.2' && near.every((x) => x.id !== 's:' + one) && near.length === S.count(many) - 1, near.map((x) => x.id));
+  check('six are shown, and "Show all" has the rest', row.length === near.length && row.filter((m) => !m[1]).length === 6 && new RegExp('Show all ' + near.length).test(other), row.length);
+
+  // Help while telling: the first words of each paragraph.
+  check('the first words of each paragraph, and a short one in full', same(S.cues(lift(1)).map((c) => [c.k, c.l]), [['s', ['The lift of a hotel stopped between two floors.']], ['t', ['I had to get 3 guests out.']], ['a', ['I called the service first.', 'Then I talked to the guests every 5 ...']], ['r', ['They were out after 25 minutes.']]]), S.cues(lift(1)));
+  const tell = at('?q=' + one + '&tell=1'), quiet = tell.html();
+  tell.get('stuck').firstChild = { focus() {} };
+  tell.get('hint').onclick();
+  check('telling a story shows nothing of it, until the reader asks for the first words', !/two floors|service first/.test(quiet) && /Stuck\? Show the first words/.test(quiet) && /every 5 \.\.\./.test(tell.get('stuck').innerHTML) && !/what happens next/.test(tell.html()));
+
+  // Notes: what they will ask, with the answer in brackets, is shown as questions and answers.
+  const note = 'They will ask: How many guests? (Three (3).) Who called? And then?\nCheck: the date.\nSay it slowly: once more. They will ask next: Why? Because.', l = S.lines(note);
+  check('a note becomes questions with their answers', same(l.map((x) => [x.name, x.asks.map((y) => [y.q, y.a])]), [['They will ask', [['How many guests?', 'Three (3).'], ['Who called?', ''], ['And then?', '']]], ['Check', []], ['Say it slowly', []], ['They will ask next', [['Why?', 'Because.']]]]), l);
+  const noted = written(); noted.stories[one].notes = note;
+  const words = (x) => x.match(/[A-Za-z0-9]+/g).join(' '), shownNote = words(plain((/<div class="notes">([\s\S]*?)<\/div>/.exec(at('?q=' + one, noted).html()) || [])[1] || ''));
+  check('and no word of it is lost', shownNote === words(note), shownNote);
+}
 
 // ---------------------------------------------------------------- My stories: nothing leaves the browser
 const src = read('behavioral.html'), fields = [...src.matchAll(/P\.record\(\{([^}]*)\}\)/g)].map((m) => m[1].split(',').map((x) => x.trim().split(':')[0]));
