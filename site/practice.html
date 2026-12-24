@@ -54,7 +54,7 @@ main.one > h1 { margin-bottom: 0.9rem; }
     P.nav('practice.html');
     // Without a plan the first choice is the whole job, so that one tap always starts something.
     var plan = X.plan(), again = X.notYet().length, offer = X.offers(plan, 4), first = plan ? 'plan' : 'job', job = !plan && offer.length, test = !!plan && (A.plan(plan) || {}).test;
-    var mock = { from: plan || job ? first : 'topic', topic: '', n: 5 }, quiz = { from: first, topic: '' };
+    var mock = { from: plan || job ? first : 'topic', topic: '', n: P.many('mock', 5) }, quiz = { from: first, topic: '' };
 
     // Only choices that hold something: a third value in a choice hides it until its questions are counted. One choice alone is none.
     function from(id, list) {
@@ -68,11 +68,11 @@ main.one > h1 { margin-bottom: 0.9rem; }
     var parts = [
       part('mock', !test, 'Mock interview', test ? 'For the talks after the test: answer real questions out loud.' : 'Answer real questions out loud, one after another.',
         from('mFrom', [plan ? ['plan', 'From my plan'] : job ? ['job', 'Most asked for my job'] : null, ['topic', 'A topic'], again ? ['again', 'Rated Not yet (' + again + ')'] : null]) + '<div class="what"></div>' +
-        '<div class="pick" role="group" aria-label="How many" id="mMany"><button type="button" data-n="5">5 questions</button><button type="button" data-n="10">10 questions</button></div>',
+        P.manyField('mock', 5, { picks: [5, 10], noAll: true }),
         test ? 'Start the mock interview' : 'Start', '<a class="quiet listen">Listen and answer, without hands</a>'),
-      part('quiz', test, 'Quick quiz', test ? 'Multiple choice, as in most online tests. About 5 minutes.' : 'Multiple choice. For online tests, or to check facts in 5 minutes.',
-        from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed', true]]) + '<div class="what"></div>', 'Start 10 questions'),
-      '<section class="choice" id="tasks"><h2>Tasks</h2><p>' + (test ? 'Write SQL or a script, work out numbers, pick the best answer. As in an online test.' : 'Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.') + '</p><div id="kinds"></div></section>'];
+      part('quiz', test, 'Quick quiz', test ? 'Multiple choice, as in most online tests.' : 'Multiple choice. For online tests, or to check facts.',
+        from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed', true]]) + '<div class="what"></div>' + P.manyField('quiz', 10, { small: true }), P.manyMark('Start ' + P.manyWords('quiz', 10), 'quiz', 10)),
+      '<section class="choice" id="tasks"><h2>Tasks</h2><p>' + (test ? 'Write SQL or a script, work out numbers, pick the best answer. As in an online test.' : 'Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.') + '</p>' + P.manyField('task', 5, { small: true }) + '<div id="kinds"></div></section>'];
     main.innerHTML = '<h1>Practice</h1>' + (test ? [parts[1], parts[2], parts[0]] : parts).join('') + '<details class="fold" id="mine"><summary>My results</summary><div>' + X.results(10) + '</div></details>';
 
     // One card: the choice that is pressed, what it holds, and the address behind Start. A topic is searched first.
@@ -80,7 +80,6 @@ main.one > h1 { margin-bottom: 0.9rem; }
       var line = box.querySelector('.what'), go = box.querySelector('.go'), ear = box.querySelector('.listen'), field = null;
       function draw(focus) {
         [].forEach.call(box.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
-        [].forEach.call(box.querySelectorAll('[data-n]'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-n')) === st.n)); });
         if (st.from === 'topic' && !st.topic) {
           if (!field) field = X.topicField(line, { offer: offer, only: only, on: function (t) { st.topic = t; draw(); go.focus(); } }) || {};
           if (focus && field.focus) field.focus();
@@ -93,21 +92,22 @@ main.one > h1 { margin-bottom: 0.9rem; }
       box.addEventListener('click', function (e) {
         var b = e.target.closest('button'), l = e.target.closest('.go');
         if (l && !l.getAttribute('href')) { e.preventDefault(); draw(true); return; }
-        if (!b || b.hasAttribute('data-topic')) return;
+        if (!b || b.hasAttribute('data-topic') || b.hasAttribute('data-m')) return;
         if (b.hasAttribute('data-from')) { st.from = b.getAttribute('data-from'); draw(st.from === 'topic'); }
-        else if (b.hasAttribute('data-n')) { st.n = Number(b.getAttribute('data-n')); draw(); }
         else if (b.classList.contains('other')) { st.topic = ''; draw(true); }
       });
       draw();
       return draw;
     }
-    wire(document.getElementById('mock'), mock, function () {
+    var drawMock = wire(document.getElementById('mock'), mock, function () {
       var c = X.pick({ again: mock.from === 'again', n: mock.n }, plan);
       return !c || !c.refs.length ? '' : c.set ? 'Set ' + c.set + ': ' + A.plan(plan).sets[c.set - 1].title : X.names(c.refs.map(A.topicOf));
     }, function () { return mock.from === 'topic' ? A.href.mock({ topic: mock.topic, n: mock.n }) : mock.from === 'again' ? A.href.mock({ again: true, n: mock.n }) : X.mockHref(plan, mock.n); });
     var redraw = wire(document.getElementById('quiz'), quiz, function () { return ''; }, function () {
       return X.quizHref(quiz.from === 'topic' ? { topics: [quiz.topic] } : quiz.from === 'missed' ? { mode: 'missed' } : plan ? { plan: plan } : {});
     }, function (id) { return A.topic(id).quiz > 0; });
+
+    P.onMany(function (k, n) { if (k === 'mock') { mock.n = n; drawMock(); } if (k === 'quiz') redraw(); });
 
     // The four kinds of ask.js are known at once. The types of the other tasks are counted when their files are there. An online test
     // has those first, so its list waits for them.

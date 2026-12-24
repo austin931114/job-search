@@ -170,6 +170,8 @@ While it runs, anyone on the same network can open the pages, so use it on a net
 
 **The same on every device.** Opened through `serve.js`, the pages keep one state for all devices: ratings, missed questions, highlights and Important marks in `private/answers.jsonl`, and plans, stories, drafts and settings in `private/state.json` (`site/sync.js`, `POST /api/state`). A page takes over what other devices changed when it opens. When two devices changed the same text, the later one counts, and the other one is kept in `private/state-history.jsonl`. A device without a connection keeps its changes and sends them later. Devices of the same Tailscale network can use it from anywhere.
 
+**How many questions.** Every start has a box for any number, and the choice is kept for the next time. Under "Change this plan" the plan page has the number of questions in the plan and in a set.
+
 **Always on (macOS).** A LaunchAgent in `~/Library/LaunchAgents` can start the server at login: run `node serve.js` with the variable `RESTART=1` and the key `KeepAlive`. Then the server also starts again by itself when `serve.js` changes. Use the name of the computer as the address, such as `http://my-mac.local:8080`, because its number can change.
 
 ### The answer log

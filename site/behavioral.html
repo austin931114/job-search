@@ -972,14 +972,14 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   var DRILL = { pick: ['Which answer is stronger?', 'Two answers to one question', 'Choose the stronger answer drill'], pair: ['Two ways to act', 'Which one fits the value of the employer?', 'Two ways to act drill'], match: ['Which value does it show?', 'You read what somebody did', 'Behavioral drill, which value does this show'] }, RUN = 10;
   function pickView() {
     var c = beh().choices || {};
-    put(top('', 'My stories') + '<h1>Pick the best answer</h1><p class="lead">Learn what a strong answer looks like. ' + RUN + ' questions take 5 minutes.</p><ol class="rows2">' + ['pick', 'pair', 'match'].map(function (k) {
+    put(top('', 'My stories') + '<h1>Pick the best answer</h1><p class="lead">Learn what a strong answer looks like. ' + P.manyMark(P.manyWords('drill', RUN), 'drill', RUN) + ' in one go, about half a minute for each.</p>' + P.manyField('drill', RUN) + '<ol class="rows2">' + ['pick', 'pair', 'match'].map(function (k) {
       var r = c[k];
       return '<li' + (r ? ' class="done"' : '') + '><a ' + to('drill=' + k) + '><span class="tick"></span><span class="t"><b>' + DRILL[k][0] + '</b><small>' + DRILL[k][1] + '</small></span><span class="m">' + (r && r.n ? r.right + ' of ' + r.n : '') + '</span></a></li>';
     }).join('') + '<li><a href="' + esc(P.href('workstyles.html')) + '"><span class="tick"></span><span class="t"><b>Work Styles practice</b><small>Only for people who take Amazon\'s online assessment</small></span></a></li></ol>');
   }
   function valueName(id) { return S.value[id] ? S.value[id].name : id; }
   function drillView(kind) {
-    var l = S.drill(kind, ROLE, P.load().log, P.shuffle, RUN), i = 0, had = [];
+    var l = S.drill(kind, ROLE, P.load().log, P.shuffle, P.many('drill', RUN)), i = 0, had = [];
     show();
     function show() {
       var c = l[i], e = S.emp[c.employer], at = Date.now(), opts, right, segs = l.map(function (y, n) { return '<i class="' + (n === i ? 'now' : had[n] ? had[n].ok ? 'on' : 'again' : '') + '"></i>'; }).join('');

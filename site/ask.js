@@ -384,7 +384,7 @@
     o.sources = sourceList(page.order);
     return o;
   }
-  // tasks(x): the refs of a page of tasks, for the same x as href['case']. A set of a plan gives at most 3, the topics in turn.
+  // tasks(x): the refs of a page of tasks, for the same x as href['case']. A set of a plan gives 3 or what the reader chose, the topics in turn.
   // A kind gives n (or all), the ones not done yet first, the topics in turn.
   function tasks(x) {
     var ids = x.topic ? [].concat(x.topic) : x.set ? uniq(((setOf(x.plan.o || x.plan, x.set) || {}).refs || []).map(topicOf)) : flat((window.SUBJECTS || []).map(function (g) { return g.list.map(function (s) { return s.id; }); }));
@@ -393,7 +393,7 @@
     if (x.topic) return flat(by);
     by = SP().turns(by.filter(function (l) { return l.length; }));
     if (!x.set) by = sorted(by, function (a, b) { return (state(a) === 'got') - (state(b) === 'got'); });
-    return x.set ? by.slice(0, 3) : x.n ? by.slice(0, x.n) : by;
+    return x.set ? by.slice(0, P().many('task', 3)) : x.n ? by.slice(0, x.n) : by;
   }
 
   // ------------------------------------------------------------ the short items of a topic
@@ -558,7 +558,7 @@
   // list(o): [{ ref, n, freq, later, v, hit }], the ones worth most first. v: what it is worth in the order, 0 in a mix. hit: a report on
   // this round names it. o: { job, card or mix, kind }.
   function list(o) {
-    var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length, L = index().lists;
+    var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length + ' ' + size(), L = index().lists;
     if (!L[id]) { L[id] = makeList(o); LAST = { o: null, by: null }; }
     return L[id];
   }
@@ -587,14 +587,16 @@
 
   // ------------------------------------------------------------ the plan
   // ROOM: the minutes of study that the time left gives. The sets fill it, but half of it is enough (see setsOf).
-  var SIZE = 5, ROOM = { '1h': 50, '4h': 200, '1d': 360, '2d': 660 }, LEARN = { quick: 2, deep: 5 }, SAY = 1;
-  // The list in sets of 5, in order. A set has at most 2 questions of one topic, but one of a topic about you, and 3 stories. A question
+  // size: the questions of a set, 5 until the reader chooses another number on the page of a plan.
+  function size() { return P().many('set', 5); }
+  var ROOM = { '1h': 50, '4h': 200, '1d': 360, '2d': 660 }, LEARN = { quick: 2, deep: 5 }, SAY = 1;
+  // The list in sets, in order. A set of 5 has at most 2 questions of one topic, but one of a topic about you, and 3 stories. A question
   // comes one set earlier when it is worth nearly as much as the next one and its area is in the set already, but the next one does not
   // wait when it has more reports than every question of the set. The sets depend on nothing
   // else, so they are the same for every time left, on every day, and after every rating.
-  function most(x) { return STORIES.test(x.topic) ? 3 : ABOUT.test(x.area) ? 1 : 2; }
+  function most(x) { return Math.ceil((STORIES.test(x.topic) ? 3 : ABOUT.test(x.area) ? 1 : 2) * size() / 5); }
   function cut(l) {
-    var left = l.map(function (x, i) { var t = topicOf(x.ref); return { ref: x.ref, v: x.v, n: x.n, later: x.later, topic: t, area: areaIn(t), home: Math.floor(i / SIZE) }; }), out = [], set, free, x;
+    var SIZE = size(), left = l.map(function (x, i) { var t = topicOf(x.ref); return { ref: x.ref, v: x.v, n: x.n, later: x.later, topic: t, area: areaIn(t), home: Math.floor(i / SIZE) }; }), out = [], set, free, x;
     function few(y) { return y.home <= out.length + 1 && set.filter(function (z) { return z.topic === y.topic; }).length < most(y); }
     function fits(y) { return y.v * 2 >= left[0].v && few(y); }
     function top(z) { return z.n < x.n; }
@@ -674,25 +676,29 @@
   // plan(o): o is what StudyPlan.here() gives, or the same made by hand: { job, card or mix, kind, time }.
   // enough: how many of the sets are enough for the time left. The others are extra: later is true on these. roundDone: the sets that are
   // enough are done and none of the extra ones is begun, or every set is done. doneName: what a screen says then.
-  // minutes of a set: learn its questions, then say them in a mock interview. left: what of it is still to do.
+  // The reader can choose how many questions the plan has (state.planMany). Then the time left does not count, and nothing is extra.
+  // of: how many there are. minutes of a set: learn its questions, then say them in a mock interview. left: what of it is still to do.
   function plan(o) {
     if (!o || (o.mix && !mixOf(o.mix)) || (!o.mix && !o.card && !o.job)) return null;
     var T = SP().time(o.time) || SP().time('1d'), mix = o.mix && mixOf(o.mix), deep = o.depth === 'deep' || o.depth === 'quick' ? o.depth : depth(), K = SP().kind(mix ? mix.kind : o.kind) || SP().kind('tech'), c = !mix && o.card && SP().card(o.card), J = M().job(c ? c.job : o.job);
     if (!mix && !J) return null;
-    var room = ROOM[T.id] || 0, each = LEARN[deep] + SAY, l = list(o), all = setsOf(l, mix || K.id === 'test' ? 0 : at(at((window.ASKED || {}).of, J.id), K.id)), done = ticks(o), sets = [], used = 0, enough;
+    var total = P().many('plan:' + key(o), 0), count = 0, room = total ? 0 : ROOM[T.id] || 0, each = LEARN[deep] + SAY, l = list(o), all = setsOf(l, mix || K.id === 'test' ? 0 : at(at((window.ASKED || {}).of, J.id), K.id)), done = ticks(o), sets = [], used = 0, enough;
     all.some(function (refs, i) {
+      if (total && count >= total) return true;
       if (room && sets.length && used + refs.length * each > room) return true;
+      if (total) refs = refs.slice(0, total - count);
+      count += refs.length;
       used += refs.length * each;
       var learned = refs.every(function (r) { return done['l:' + r] || state(r) === 'got'; }), mocked = refs.every(function (r) { return done['m:' + r]; });
       sets.push({ num: sets.length + 1, key: 'set:' + refs.join('+'), title: setTitle(refs), refs: refs, minutes: refs.length * each, left: refs.length * (learned ? mocked ? 0 : SAY : each), learned: learned, mocked: mocked, done: learned && mocked });
       return false;
     });
-    enough = Math.min(sets.length, l.need || sets.length, room ? Math.max(4, Math.ceil(sets.length / 2)) : sets.length);
+    enough = total ? sets.length : Math.min(sets.length, l.need || sets.length, room ? Math.max(Math.ceil(20 / size()), Math.ceil(sets.length / 2)) : sets.length);
     sets.forEach(function (s) { s.later = s.num > enough; });
     var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
     return { o: o, name: mix ? o.mix : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test',
       count: refs.length, enough: enough, doneName: 'Your ' + (enough > 1 ? enough + ' sets are' : 'set is') + ' done', doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
-      next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, roundDone: !!sets.length && (!now || (now.later && !now.learned && !sets[now.num - 2].later)), left: flat(all.slice(sets.length)) };
+      next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, roundDone: !!sets.length && (!now || (now.later && !now.learned && !sets[now.num - 2].later)), of: l.length, left: flat(all).filter(function (r) { return refs.indexOf(r) < 0; }) };
   }
   // The two steps of a set are ticked question by question, in the storage of plan.js (state.planDone), so a tick stays with its
   // question when a later version of the data cuts the sets in another way. l: learned, m: said in a mock interview.
@@ -802,18 +808,18 @@
   var href = {
     // x: { topic }, { set, plan } or { q }, with q to open one question and depth ('quick' or 'deep') for this visit
     learn: function (x) { return address('learn.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + movedTopic(x.topic) : '', x.set ? planPart(x) : '', x.q ? 'q=' + encodeURIComponent(moved(x.q)) : '', x.depth ? 'depth=' + x.depth : ''], x); },
-    // x: { set, plan }, { plan }, { topic: id or [ids] }, { refs: [refs] }, { again: true } or { mine: true } (all of review.html), with n (5 or 10). The address keeps the
+    // x: { set, plan }, { plan }, { topic: id or [ids] }, { refs: [refs] }, { again: true } or { mine: true } (all of review.html), with n, any number or 'all'. The address keeps the
     // plan, for the way back. Without one, { refs } takes the plan of the page that it is made on.
     mock: function (x) {
       var y = { plan: x.plan || (x.refs && SP().here()) };
-      return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : x.mine ? 'mine=1' : '', planPart(y), x.n ? 'n=' + x.n : ''], y);
+      return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : x.mine ? 'mine=1' : '', planPart(y), x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], y);
     },
     // The same questions as a mock interview, read aloud, for practice without hands.
     listen: function (x) { return href.mock(x).replace('mock.html', 'listen.html'); },
     // One page for the last 10 minutes before the interview of a plan.
     brief: function (o) { return address('brief.html', [planPart({ plan: o })], { plan: o }); },
     // x: { id: ref }, { topic: id or [ids] }, { set, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
-    'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + x.n : ''], x); },
+    'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], x); },
     plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },
     topic: function (id, ref) { return href.learn({ topic: id, q: ref }); },
     how: function (id) { return address('learn.html', ['topic=' + movedTopic(id), 'more=how'], {}); }

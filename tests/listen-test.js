@@ -167,7 +167,7 @@ const log = (t) => (t.state.log || []).map((e) => [e.kind, e.id, e.rate]);
   const t = open('listen.html?topic=dns,tls&role=support'), A = t.w.Ask;
   same('nothing is said before a tap', t.texts().length, 0);
   check('the first screen has one primary button and says to keep the screen on', t.all('.primary').length === 1 && /Keep the screen on/.test(text(t.main)), text(t.main));
-  same('the usual choices are 20 seconds and normal speed', t.all('[aria-pressed="true"]').map(text), ['20 seconds', 'Normal']);
+  same('the usual choices are 20 seconds and normal speed', t.all('[aria-pressed="true"]').map(text).slice(-2), ['20 seconds', 'Normal']);
   t.click('#start');
   same('the tap itself starts the speech', t.texts(), ['Question 1 of 5.']);
   same('an English (United States) voice of the device', [t.now.voice.name, t.now.lang, t.now.rate], ['Samantha', 'en-US', 1]);

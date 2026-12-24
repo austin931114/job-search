@@ -244,7 +244,7 @@ KINDS.forEach((k) => {
   const w = goto('case.html').w, list = () => w.CasePage.pick(w.CasePage.read(new URL('http://x/?kind=write&n=10').searchParams), null), [a, b] = list();
   w.Ask.rate(a, 'got'); w.Ask.rate(b, 'again');
   same('new tasks come first, then the ones rated Not yet, then Got it', list().slice(-2), [b, a]);
-  same('odd numbers are put right', [q('?kind=fault&n=0').n, q('?kind=fault&n=999').n, q('?kind=fault&n=x').n, q('?set=-2').set, q('?set=x').set], [5, 10, 5, 0, 0]);
+  same('odd numbers are put right', [q('?kind=fault&n=0').n, q('?kind=fault&n=999').n, q('?kind=fault&n=all').n > 999, q('?kind=fault&n=x').n, q('?set=-2').set, q('?set=x').set], [5, 999, true, 5, 0, 0]);
 }
 
 // ---------------------------------------------------------------- a topic from the first task to the last screen

@@ -19,6 +19,73 @@
   // A change goes to the other devices a moment later (sync.js).
   function update(fn) { var s = load(); fn(s); save(s); if (window.Sync) window.Sync.soon(); return s; }
 
+  // ------------------------------------------------------------ how many questions
+  // One choice for the whole site, on every device: state.many = { quiz, mock, task, drill, set }, and state.planMany for the number of
+  // questions of one plan (kind 'plan:' and the key of the plan). d: the number of a place until the reader chooses one. ALL: all.
+  //   manyField   a few numbers to tap and a box for any other. o: { max, picks, auto: name of the button for 0, noAll, now, small }
+  //   manyWords   "10 questions". manyMark puts them into a text so that they follow the choice. o: { max, one: 'task', now }
+  //   manyLink    the attribute of a link whose n= or count= follows the choice
+  // Nothing is drawn again while a number is typed. onMany(fn) calls fn(kind, n, done), done: a button, or the end of typing.
+  var ALL = 9999, manyFns = [], manyWired = false;
+  function manyRead(v) { v = v === 'all' ? ALL : /^\d+$/.test(v == null ? '' : v) ? Number(v) : 0; return Math.min(v, ALL); }
+  function manyIn(s, kind) { return kind.indexOf('plan:') === 0 ? [s.planMany = s.planMany || {}, kind.slice(5)] : [s.many = s.many || {}, kind]; }
+  function many(kind, d) { var at = manyIn(load(), kind); return manyRead(at[0][at[1]]) || d; }
+  function words(n, max, one) { var k = max ? Math.min(n, max) : n; return k >= ALL ? 'all ' + one + 's' : k + ' ' + one + (k === 1 ? '' : 's'); }
+  function manyWords(kind, d, o) { o = o || {}; return words(o.now || many(kind, d), o.max, o.one || 'question'); }
+  function manyMark(html, kind, d, o) {
+    var w = manyWords(kind, d, o);
+    // One element around all of it: a button puts a gap between its parts.
+    return '<span>' + html.replace(w, function () { return '<span data-mw="' + esc(kind) + '" data-one="' + ((o || {}).one || 'question') + '" data-max="' + ((o || {}).max || 0) + '">' + w + '</span>'; }) + '</span>';
+  }
+  function manyLink(kind) { return ' data-ml="' + esc(kind) + '"'; }
+  function manyHref(href, n) {
+    var k = /^(quiz|scenarios)\.html/.test(href) ? 'count' : 'n', v = k + '=' + (n >= ALL ? 'all' : n), at = new RegExp('([?&])' + k + '=\\w*');
+    return at.test(href) ? href.replace(at, '$1' + v) : href + (href.indexOf('?') < 0 ? '?' : '&') + v;
+  }
+  function manyField(kind, d, o) {
+    o = o || {};
+    var n = o.now || many(kind, d), max = o.max || ALL, picks = (o.picks || [5, 10, 20]).filter(function (x) { return x < max; }), what = o.label || 'How many';
+    wireMany();
+    if (n > max) n = max;
+    // small: only the box, for a card or a last screen, which have few buttons.
+    if (o.small) return '<p class="many" data-many="' + esc(kind) + '" data-max="' + max + '"><label>' + esc(what) + ' <input type="number" inputmode="numeric" min="1" max="' + Math.min(max, 999) + '" step="1" placeholder="All" value="' + (n < ALL ? n : '') + '"></label></p>';
+    if (!o.noAll) picks.push(max);
+    if (o.auto) picks.unshift(0);
+    return '<div class="pick many" role="group" aria-label="' + esc(what) + '" data-many="' + esc(kind) + '" data-max="' + max + '">' + picks.map(function (x) {
+      return '<button type="button" data-m="' + x + '" aria-pressed="' + (x === n) + '">' + (!x ? esc(o.auto) : x === max && !o.noAll ? 'All' + (max < ALL ? ' (' + max + ')' : '') : x) + '</button>';
+    }).join('') + '<input type="number" inputmode="numeric" min="1" max="' + Math.min(max, 999) + '" step="1" placeholder="Other" aria-label="' + esc(what) + ': another number" value="' + (picks.indexOf(n) < 0 ? n : '') + '"></div>';
+  }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function setMany(kind, n, done) {
+    update(function (s) { var at = manyIn(s, kind); if (n) at[0][at[1]] = n; else delete at[0][at[1]]; });
+    each('[data-many]', function (box) {
+      if (box.getAttribute('data-many') !== kind) return;
+      var k = Math.min(n, Number(box.getAttribute('data-max'))), field = box.querySelector('input'), hit = false;
+      Array.prototype.forEach.call(box.querySelectorAll('[data-m]'), function (b) { var on = Number(b.getAttribute('data-m')) === k; hit = hit || on; b.setAttribute('aria-pressed', String(on)); });
+      if (field !== document.activeElement || done) field.value = hit || k >= ALL ? '' : k;
+    });
+    // Only what changes: Safari drops a tap when the text under the finger is replaced, and a tap on Start also ends the typing.
+    each('[data-mw]', function (x) { var t = words(n, Number(x.getAttribute('data-max')), x.getAttribute('data-one')); if (x.getAttribute('data-mw') === kind && x.textContent !== t) x.textContent = t; });
+    each('a[data-ml]', function (x) { if (x.getAttribute('data-ml') === kind) x.setAttribute('href', manyHref(x.getAttribute('href'), n)); });
+    manyFns.forEach(function (fn) { fn(kind, n, !!done); });
+  }
+  function onMany(fn) { manyFns.push(fn); }
+  function wireMany() {
+    if (manyWired) return;
+    manyWired = true;
+    function typed(e, done) {
+      var box = e.target.closest && e.target.closest('[data-many]'), n = box && manyRead(e.target.value);
+      if (n) setMany(box.getAttribute('data-many'), Math.min(n, 999), done);
+    }
+    document.addEventListener('input', function (e) { typed(e, false); });
+    document.addEventListener('change', function (e) { typed(e, true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.closest && e.target.closest('[data-many] input')) { e.preventDefault(); e.target.blur(); } });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-m]');
+      if (b) setMany(b.parentNode.getAttribute('data-many'), Number(b.getAttribute('data-m')) === Number(b.parentNode.getAttribute('data-max')) ? ALL : Number(b.getAttribute('data-m')), true);
+    });
+  }
+
   // ------------------------------------------------------------ text helpers
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -612,6 +679,7 @@
   var indexed = false;
 
   window.Prep = {
+    ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
     KEY: KEY, load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
     get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },

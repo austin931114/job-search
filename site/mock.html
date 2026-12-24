@@ -53,7 +53,7 @@
 // A mock interview: one question on a screen, answered out loud, with a clock. After "I have answered" come the points of a good
 // answer to tick, the common mistake and one question that they ask next, then "Not yet" or "Got it".
 // mock.html?set=3&<plan> | ?<plan>&n=5 | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (the ones rated Not yet) |
-// ?mine=1 (all of review.html), with n=5 or 10.
+// ?mine=1 (all of review.html), with n= any number, or all. Without n: what the reader chose last, 5 at first.
 // Without any of these: the plan opened last, else the most asked questions of the job.
 // pick() of practice.js chooses the questions. A question rated Not yet comes back once at the end. The first rating counts: the
 // second one goes to the answer log as a repeat, so the question still comes back in 10 minutes.
@@ -65,7 +65,7 @@
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   var AMBER = 120, HOUR = 3600000, KEEP = 'mock' + location.search;
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
-  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', n: q.get('n') === '10' ? 10 : 5 };
+  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
   var plan = null, S = null, timer = 0, open = ''; // open: the question whose answer is shown. plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
 
   A.ready(function () {
@@ -203,7 +203,7 @@
   // The one thing to do next: the next step of the plan, or the same choice again with other questions.
   function go(refs, topics) {
     var here = location.pathname.split('/').pop() + location.search, left = plan || x.refs ? 0 : X.rest(x, null, refs), names = X.names(x.topics || topics);
-    if (left) return X.card('Next', x.mine ? 'More to review' : x.again ? 'More that you rated Not yet' : x.topics ? names : 'Most asked for my job', '', here, 'Again with ' + X.many(Math.min(left, x.n), x.again || x.mine ? 'question' : 'new question'));
+    if (left) return X.card('Next', x.mine ? 'More to review' : x.again ? 'More that you rated Not yet' : x.topics ? names : 'Most asked for my job', '', here, 'Again with ' + P.manyWords('mock', x.n, { max: left, one: x.again || x.mine ? 'question' : 'new question' }), { kind: 'mock', d: x.n, max: left, one: x.again || x.mine ? 'question' : 'new question' });
     if (x.mine) return X.card('Next', 'Your review list', 'What you missed, marked and highlighted.', P.href('review.html'), 'Back to Review');
     return X.nextCard(plan || X.plan()) || (x.topics ? X.card('Next', names, '', here, 'Say them once more') : X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice'));
   }

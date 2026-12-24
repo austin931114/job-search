@@ -102,7 +102,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 // Tasks to say out loud, as in a live round: find the cause of a fault, answer a customer, design a solution, write something.
 // One task on a screen: the problem, then the answer, then "Not yet" or "Got it". A task of a live round opens step by step.
 // case.html?id=<ref> | ?topic=dns or dns,tls | ?set=3&<plan> | ?kind=fault (role, design, write) | ?again=1 (the ones rated Not
-// yet), with n=5 | without all of these: the kinds and the topics that have tasks. Ask['case'] of ask.js draws the texts.
+// yet), with n= any number, or all | without all of these: the kinds and the topics that have tasks. Ask['case'] of ask.js draws the texts.
 // The session is kept in this tab (sessionStorage), and each task is a step in the browser's history. So back, forward and a
 // reload show the same task again. window.CasePage has the parts that tests/case-test.js calls.
 (function () {
@@ -211,7 +211,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function pick(x, o) {
     if (x.id) return A.cases({ id: x.id });
     if (x.set) return o ? A.cases({ set: x.set, plan: o }) : [];
-    if (x.topics) return x.topics.length > 1 ? byState(turns(A.cases({ topic: x.topics }), x.topics)).slice(0, 3) : x.topics.length ? byState(A.cases({ topic: x.topics })) : [];
+    if (x.topics) return x.topics.length > 1 ? byState(turns(A.cases({ topic: x.topics }), x.topics)).slice(0, P.many('task', 3)) : x.topics.length ? byState(A.cases({ topic: x.topics })) : [];
     if (x.again) return rated('again').sort(function (a, b) { return A.last(a).at - A.last(b).at; }).slice(0, x.n);
     return byState(turns(A.cases({ kind: x.kind }), X.offers(X.plan(), 999))).slice(0, x.n);
   }
@@ -219,7 +219,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function read(q) {
     function get(k) { return q.get(k) || ''; }
     var topics = get('topic') ? X.uniq(get('topic').split(',').map(function (id) { return id in {} ? '' : (A.topic(id) || {}).id; }).filter(Boolean)) : null;
-    return { id: get('id'), set: Math.max(0, Math.floor(Number(get('set')))) || 0, topics: topics, again: get('again') === '1', kind: Object.keys(A.KINDS).indexOf(get('kind')) >= 0 ? get('kind') : '', n: Math.min(10, Math.max(1, Math.floor(Number(get('n'))) || 5)) };
+    return { id: get('id'), set: Math.max(0, Math.floor(Number(get('set')))) || 0, topics: topics, again: get('again') === '1', kind: Object.keys(A.KINDS).indexOf(get('kind')) >= 0 ? get('kind') : '', n: P.manyRead(get('n')) || P.many('task', 5) };
   }
 
   window.CasePage = { words: words, early: early, problem: problem, answer: answer, dock: dock, pick: pick, read: read };
@@ -341,7 +341,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     }
     if (x.kind) {
       left = A.cases({ kind: x.kind }).filter(function (r) { return A.state(r) === 'new'; }).length;
-      return X.card('Next', A.KINDS[x.kind], left ? X.many(left, 'new task') + ' left.' : 'You did them all.', A.href['case']({ kind: x.kind, n: x.n }), left ? X.many(Math.min(left, x.n), 'new task') : 'Do ' + x.n + ' of them again');
+      return X.card('Next', A.KINDS[x.kind], left ? X.many(left, 'new task') + ' left.' : 'You did them all.', A.href['case']({ kind: x.kind, n: x.n }), left ? P.manyWords('task', x.n, { max: left, one: 'new task' }) : 'Do ' + P.manyWords('task', x.n, { max: A.cases({ kind: x.kind }).length, one: 'task' }) + ' again', left ? { kind: 'task', d: x.n, max: left, one: 'new task' } : { kind: 'task', d: x.n, max: A.cases({ kind: x.kind }).length, one: 'task' });
     }
     return other();
   }

@@ -5,6 +5,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SITE = path.join(__dirname, '..', 'site');
+const same2 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
   if (ok) pass++; else fail++;
@@ -115,6 +116,19 @@ check('the line says how many questions, sets and hours, that these are enough, 
   check('the extra sets are closed at the end of the list, with their number and hours', plain(visible(l)).endsWith('Extra 12 sets, 3 h') && !visible(l).includes('id="set-13"') && l.includes('id="set-24"'), plain(visible(l)));
   check('2 days: the line has the hours for both, and the extra ones have theirs', /in 22 sets, the most asked first\. About 5 h 30 min\. That's enough\. The other 22 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra 22 sets, 5 h 30 min$/.test(plain(visible(X.list(two)))), plain(X.top(two, NOW)));
   check('1 hour: nothing is extra', !/enough|extra/i.test(plain(X.top(one, NOW)) + plain(X.list(one))), plain(X.top(one, NOW)));
+}
+{
+  // The reader chooses how many questions the plan and a set have.
+  const S = W.Prep.setMany, key = 'plan:' + SP.key(tech), all = (q) => q.sets.reduce((l, s) => l.concat(s.refs), []), first = all(p), sizes = (q) => q.sets.map((s) => s.refs.length);
+  S(key, 13, true); const some = plan(tech);
+  check('a plan of 13 questions has 13, and none is extra', same2(sizes(some), [5, 5, 3]) && some.enough === 3 && some.of > 13 && all(some).concat(some.left).length === some.of, sizes(some));
+  check('they are the most asked ones', all(some).every((r) => first.slice(0, 15).includes(r)));
+  S(key, 1, true); check('one question is a plan too', same2(sizes(plan(tech)), [1]));
+  S(key, 0, true); check('back to what fits the time', same2(sizes(plan(tech)), sizes(p)));
+  S('set', 8, true); const eight = plan(tech);
+  check('sets of 8', eight.sets.slice(0, -1).every((s) => s.refs.length === 8) && new Set(all(eight)).size === all(eight).length && plain(X.next(eight)).includes('Learn the 8 questions'), sizes(eight));
+  S('set', 1, true); check('sets of 1', plan(tech).sets.every((s) => s.refs.length === 1));
+  S('set', 0, true); check('and of 5 again', same2(all(plan(tech)), first));
 }
 // One number for the time of a set, on every page that shows it. learn.html and practice.js take it from the same place (s.minutes, s.left).
 check('a set takes 15 minutes on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 15 min') && plain(H.next(p, 0)).includes('5 questions, about 15 min') && p.sets[0].minutes === 15 && p.sets[0].left === 15 && !/\d+ min/.test(plain(X.inside(p, p.sets[0]) + X.list(p).replace(/<summary>[\s\S]*?<\/summary>/g, ''))), plain(X.next(p)));

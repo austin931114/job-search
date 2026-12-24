@@ -120,11 +120,11 @@ details.fold > .fold { margin-bottom: 0; }
   // ------------------------------------------------------------ the addresses of the steps
   function learnHref(p, s, ref) { return A.href.learn({ set: s.num, plan: p.o, q: ref }); }
   // The second step: a mock interview, or for an online test a quick quiz on the topics of the set.
-  function sayHref(p, s) { return p.test ? quizHref(p, s.refs, 10, s.num) : A.href.mock({ set: s.num, plan: p.o }); }
-  function quizHref(p, refs, n, num) { return P.href('quiz.html', 'subjects=' + uniq(refs.map(A.topicOf)).join(',') + '&count=' + n + '&start=1' + (num ? '&set=' + num : '') + SP.ctx(p.o), p.o.role); }
-  // A mock interview on some questions of the plan, or without refs on 10 of all those learned so far (pick in practice.js). The
+  function sayHref(p, s) { return p.test ? quizHref(p, s.refs, P.many('quiz', 10), s.num) : A.href.mock({ set: s.num, plan: p.o }); }
+  function quizHref(p, refs, n, num) { return P.href('quiz.html', 'subjects=' + uniq(refs.map(A.topicOf)).join(',') + '&count=' + (n >= P.ALL ? 'all' : n) + '&start=1' + (num ? '&set=' + num : '') + SP.ctx(p.o), p.o.role); }
+  // A mock interview on some questions of the plan, or without refs on some of all those learned so far (pick in practice.js). The
   // address keeps the plan, for the way back.
-  function mockHref(p, refs) { return A.href.mock(refs ? { refs: refs, plan: p.o } : { plan: p.o, n: 10 }); }
+  function mockHref(p, refs) { return A.href.mock(refs ? { refs: refs, plan: p.o } : { plan: p.o, n: P.many('mock', 10) >= P.ALL ? 'all' : P.many('mock', 10) }); }
   function notYet(p) { return refsOf(p).filter(function (r) { return A.state(r) === 'again'; }); }
 
   // ------------------------------------------------------------ the top: what, how much, when
@@ -147,23 +147,25 @@ details.fold > .fold { margin-bottom: 0; }
   }
 
   // ------------------------------------------------------------ the card "Next", with the one big button of the page
-  function card(head, line, href, text, more, attr) {
-    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
+  // count: { kind, d, max } when the reader can choose how many questions it asks.
+  function card(head, line, href, text, more, attr, count) {
+    if (count) attr = P.manyLink(count.kind);
+    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + (count ? P.manyMark(esc(line), count.kind, count.d, count) : esc(line)) + '</p>' + (count ? P.manyField(count.kind, count.d, { max: count.max, small: true }) : '') + '<div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
   }
   function next(p) {
-    var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on;
+    var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, ten = { kind: 'quiz', d: 10 }, twenty = { kind: 'quiz', d: 20 };
     if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', '#topics', 'Add a topic', '<button type="button" class="linkish"' + data('go', alsoHref(p)) + '>Add an interview</button>', data('open', 'topicFind'));
     // The sets that are enough are done, and no extra one is begun: the full mock interview comes before more sets.
     if (!s || p.roundDone) {
       again = notYet(p);
-      on = (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, 10))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(learnHref(p, s)) + '">Extra: set ' + s.num + '</a>' : '');
-      return p.test ? card(p.doneName, 'Now one quick quiz on all of it: 20 questions.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), 20), 'Start the quick quiz', on)
-        : card(p.doneName, 'Now a full mock interview: ' + Math.min(10, p.count) + ' questions from all of them, out loud.', mockHref(p), 'Start the mock interview', on);
+      on = (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, P.many('mock', 10)))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(learnHref(p, s)) + '">Extra: set ' + s.num + '</a>' : '');
+      return p.test ? card(p.doneName, 'Now one quick quiz on all of it: ' + P.manyWords('quiz', 20) + '.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), P.many('quiz', 20)), 'Start the quick quiz', on, '', twenty)
+        : card(p.doneName, 'Now a full mock interview: ' + P.manyWords('mock', 10, all) + ' from all of them, out loud.', mockHref(p), 'Start the mock interview', on, '', all);
     }
     var name = 'Set ' + s.num + ': ' + s.title, n = plural(s.refs.length, 'question');
     // An online test is multiple choice and tasks, so the quick quiz comes first and shows what to read.
     if (p.next.what === 'learn' && !p.test) return card(name, n + ', about ' + P.mins(s.minutes), learnHref(p, s), 'Learn the ' + n);
-    return p.test ? card(name, s.learned ? 'You learned it. Now a quick quiz on its topics: 10 questions.' : 'A quick quiz on its topics: 10 questions. It shows you what to read again.', sayHref(p, s), 'Start the quick quiz', s.learned ? '' : '<a class="quiet" href="' + esc(learnHref(p, s)) + '">Learn the ' + n + ' first</a>')
+    return p.test ? card(name, s.learned ? 'You learned it. Now a quick quiz on its topics: ' + P.manyWords('quiz', 10) + '.' : 'A quick quiz on its topics: ' + P.manyWords('quiz', 10) + '. It shows you what to read again.', sayHref(p, s), 'Start the quick quiz', s.learned ? '' : '<a class="quiet" href="' + esc(learnHref(p, s)) + '">Learn the ' + n + ' first</a>', '', ten)
       : card(name, 'You learned it. Now answer the same questions out loud, about ' + P.mins(s.left) + '.', sayHref(p, s), 'Start the mock interview');
   }
 
@@ -234,6 +236,8 @@ details.fold > .fold { margin-bottom: 0; }
     return fold('change', 'Change this plan', '',
       (m ? '' : choice('The round', 'kind', window.PLANS.kinds, o.kind, other('kind'))) + choice('Time left', 'time', window.PLANS.times, o.time, other('time')) +
       '<label class="lab" for="at">Exact time of the interview</label><div class="line"><input type="datetime-local" id="at" value="' + (exact ? new Date(p.at - new Date(p.at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '') + '"><button type="button" class="btn" data-at-save>Save</button>' + (exact ? '<button type="button" class="linkish" data-at-clear>Remove</button>' : '') + '</div>' +
+      '<span class="lab">Questions in this plan</span>' + P.manyField('plan:' + SP.key(o), 0, { max: p.of, picks: [10, 20, 40], auto: 'What fits the time', label: 'Questions in this plan' }) +
+      '<span class="lab">Questions in a set</span>' + P.manyField('set', 5, { picks: [3, 5, 10], noAll: true, label: 'Questions in a set' }) +
       choice('How deep', 'depth', [{ id: 'quick', name: 'Quick review' }, { id: 'deep', name: 'Deep dive' }], p.depth, function (x) { return data('depth', x.id); }) +
       topics(p) +
       fold('second', xs.length ? 'A second interview' : 'Add an interview', also.length ? plural(also.length, 'interview') + ' added' : '', (also.length ? '<div class="pick">' + also.map(function (x) { return chip('drop-also', x.at, nameOf(x), '×', 'Drop'); }).join('') + '</div>' : '') +
@@ -267,7 +271,7 @@ details.fold > .fold { margin-bottom: 0; }
   // ------------------------------------------------------------ what did not fit
   function left(p, n) {
     var all = own(p).left, l = all.slice(0, n || LEFT), more = all.length - l.length;
-    return !all.length ? '' : fold('left', 'Not in this plan', plural(all.length, 'question'), '<p class="muted">With more time left, these come next.</p><ul class="qs">' + l.map(function (r) { return question(p, r, A.href.learn({ q: r })); }).join('') + '</ul>' +
+    return !all.length ? '' : fold('left', 'Not in this plan', plural(all.length, 'question'), '<p class="muted">With more time, or more questions in this plan, these come next.</p><ul class="qs">' + l.map(function (r) { return question(p, r, A.href.learn({ q: r })); }).join('') + '</ul>' +
       (more ? '<p><button type="button" class="btn"' + data('more', l.length + MORE) + '>Show ' + Math.min(MORE, more) + ' more</button></p>' : ''));
   }
 
@@ -361,7 +365,7 @@ details.fold > .fold { margin-bottom: 0; }
     var again = notYet(p), T = SP.time(p.o.time), hours = T && T.study, intro = A.topic('hire-intro');
     function item(k, text, href, link, attr) { return '<li><label><input type="checkbox"' + data('tick', k) + (SP.done(p.o, k) ? ' checked' : '') + '>' + esc(text) + '</label>' + (href ? '<a href="' + esc(href) + '"' + (attr || '') + '>' + esc(link) + '</a>' : '') + '</li>'; }
     return !p.sets.length ? '' : fold('morning', hours ? 'Right before the interview' : 'The morning of the interview', again.length ? again.length + ' to repeat' : '', '<ul class="morning">' +
-      (again.length ? item('am:again', 'Repeat what you rated Not yet', mockHref(p, again.slice(0, 10)), plural(again.length, 'question')) : '') +
+      (again.length ? item('am:again', 'Repeat what you rated Not yet', mockHref(p, again.slice(0, P.many('mock', 10))), plural(again.length, 'question')) : '') +
       item('before', 'Say who you are, out loud, in one minute', intro ? A.href.topic(intro.id) : '', 'Open') +
       item('am:stories', 'Read your stories once', P.href('behavioral.html', '', p.o.role), 'My stories') +
       (interviews(p).length ? item('am:ask', 'Pick two questions to ask them', '#about', 'See them', data('open', 'about')) : '') +
@@ -461,6 +465,13 @@ Ask.ready(function () {
     t.scrollIntoView({ block: field ? 'center' : 'start' });
     if (field) t.focus({ preventScroll: true });
   }
+  // Another number of questions in the plan or in a set: the sets are made again. A moment later, so that a tap that ends the typing
+  // still reaches its button.
+  P.onMany(function (k, n, done) {
+    var kind = k === 'set' ? 'set' : 'plan:';
+    if (!done || (k !== 'set' && k.indexOf('plan:') !== 0)) return;
+    setTimeout(function () { redraw(0, '[data-many^="' + kind + '"] [aria-pressed="true"]'); }, 200);
+  });
   function topics(add, drop) {
     var x = X.withTopics(o, add, drop);
     if (x === o) redraw(0, '#topics > summary'); else location.href = Ask.href.plan(x) + '#topics';

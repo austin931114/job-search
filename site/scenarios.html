@@ -81,8 +81,6 @@
         <div id="scopeBox"></div>
         <h3>Which kinds</h3>
         <div id="types"></div>
-        <h3><label for="count">How many</label></h3>
-        <select id="count"><option selected>5</option><option>10</option><option value="all">All</option></select>
         <label class="check"><input type="checkbox" id="onlyNew"> <span>Only tasks that I have not done</span></label>
         <p class="row"><button type="button" class="btn" id="go">Start with these options</button></p>
         <h3>How your answer is checked</h3>
@@ -124,6 +122,7 @@
     <div class="score"><h1 id="score" tabindex="-1"></h1><p id="scoreLine"></p></div>
     <ol class="rows2" id="missed"></ol>
     <div id="nextStep"></div>
+    <div id="manyAgain"></div>
     <p class="row also"><button type="button" class="btn" id="retry"></button><button type="button" class="btn" id="again"></button></p>
     <details class="fold"><summary>All of these tasks <span id="doneCount"></span></summary><div>
       <ul class="results" id="byTask"></ul>
@@ -170,7 +169,11 @@ Prep.ready(function (R) {
   function label(t) { return X.typeName(t); }
 
   // ---------------------------------------------------------------- the tasks and what is known about them
-  var ALL = window.SCEN || [], byId = {}, INDEX = {}, ORDER = X.TYPES.map(function (k) { return k.id; }).join(',').split(','), FIVE = 5;
+  var ALL = window.SCEN || [], byId = {}, INDEX = {}, ORDER = X.TYPES.map(function (k) { return k.id; }).join(',').split(',');
+  // How many tasks: the number in the address, until the reader chooses one. 'all' for all.
+  function five() { var n = count || P.many('task', 5); return n >= P.ALL ? 'all' : n; }
+  P.onMany(function (k) { if (k === 'task') { count = 0; if (labels) labels(); } });
+  var labels = null; // the buttons of the last screen
   ALL.forEach(function (it, i) { byId[it.id] = it; INDEX[it.id] = i; });
   // here: the plan in the address. mine: that one, else the plan opened last. DONE: the last result of each task, of every device.
   var here = SP.here(), mine = here || X.plan(), choice = null, DONE = {};
@@ -217,11 +220,11 @@ Prep.ready(function (R) {
 
   // ---------------------------------------------------------------- the address
   // ids=sup-w-01,sup-w-02 (exactly these tasks), subjects=dns,tls (all tasks of these topics), types=sql,script, topic=databases (a
-  // quiz topic, data/topics.js), or a plan. start=1 begins at once, count= says how many (5 without it, or all). Without start=1
+  // quiz topic, data/topics.js), or a plan. start=1 begins at once, count= says how many (a number or all; without it what the reader chose last, 5 at first). Without start=1
   // the start screen has the choice of the address on its first card.
   var params = P.params, go = params.get('start'), topic = params.get('topic') || '', count = params.get('count') || '';
   function listed(k) { return (params.get(k) || '').split(',').filter(Boolean); }
-  count = count === 'all' ? 'all' : Number(count) > 0 ? Number(count) : 0;
+  count = P.manyRead(count);
   var ids = listed('ids').filter(function (id) { return byId[id]; }), types = listed('types').filter(function (t) { return ORDER.indexOf(t) >= 0; });
   var subj = X.uniq(listed('subjects').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean));
   // The tasks of a kind or a quiz topic for this role. When it has none, those of the related roles, then of all.
@@ -263,9 +266,8 @@ Prep.ready(function (R) {
 
   // ---------------------------------------------------------------- the start screen
   var NAMED = null;
-  function sizeOf(c) { return Math.min(c.n === 'all' ? Infinity : c.n || FIVE, listOf(c).length); }
   function cardOf(c) {
-    return '<section class="nextup"><p class="eyebrow">' + P.esc(c.eyebrow) + '</p><h2>' + P.esc(c.title) + '</h2><button type="button" class="btn primary big" data-go="' + c.key + '">Start ' + many(c.size) + '</button></section>';
+    return '<section class="nextup"><p class="eyebrow">' + P.esc(c.eyebrow) + '</p><h2>' + P.esc(c.title) + '</h2><button type="button" class="btn primary big" data-go="' + c.key + '">' + (c.fixed ? 'Start ' + many(c.max) : P.manyMark('Start ' + P.manyWords('task', 5, { max: c.max, one: 'task', now: count }), 'task', 5, { max: c.max, one: 'task', now: count })) + '</button></section>';
   }
   function row(key, title, side, off) {
     return '<li><button type="button" data-go="' + key + '"' + (off ? ' disabled' : '') + (key === 'topic' ? ' aria-expanded="false" aria-controls="topicBox"' : '') + '><span class="t"><b>' + P.esc(title) + '</b></span><span class="m">' + P.esc(side) + '</span></button>' +
@@ -273,10 +275,10 @@ Prep.ready(function (R) {
   }
   function drawStart() {
     var ts = planTopics(), all = P.forRole(ALL, 'role'), n = missedAll().length, plan = ts.length > 0, first;
-    first = NAMED ? { key: 'named', eyebrow: 'Your choice', title: NAMED.title || 'My plan', size: sizeOf(NAMED) }
-      : plan ? { key: 'plan', eyebrow: 'My plan', title: X.names(ts, 3), size: sizeOf({ what: 'plan' }) }
-      : { key: 'job', eyebrow: R ? R.title || 'My job' : 'Every job', title: R ? 'Everything for my job' : 'Tasks for every job', size: sizeOf({ what: 'job' }) };
-    $('first').innerHTML = cardOf(first);
+    first = NAMED ? { key: 'named', eyebrow: 'Your choice', title: NAMED.title || 'My plan', max: listOf(NAMED).length, fixed: NAMED.what === 'ids' }
+      : plan ? { key: 'plan', eyebrow: 'My plan', title: X.names(ts, 3), max: listOf({ what: 'plan' }).length }
+      : { key: 'job', eyebrow: R ? R.title || 'My job' : 'Every job', title: R ? 'Everything for my job' : 'Tasks for every job', max: listOf({ what: 'job' }).length };
+    $('first').innerHTML = P.manyField('task', 5, { now: count, small: true, label: 'How many tasks' }) + cardOf(first);
     $('choices').innerHTML = (plan && first.key === 'named' && NAMED.what !== 'plan' ? row('plan', 'My plan', X.names(ts, 1)) : '') + row('topic', 'One topic', 'Search') + row('missed', 'The ones I missed', n ? many(n) : 'None', !n) +
       (first.key === 'job' ? '' : row('job', R ? 'Everything for my job' : 'Tasks for every job', many(all.length), !all.length));
     $('kinds').innerHTML = X.kindList(all, DONE);
@@ -312,16 +314,16 @@ Prep.ready(function (R) {
     if (field) field.focus();
   });
   $('go').onclick = function () {
-    var kinds = [].filter.call(document.querySelectorAll('#types input'), function (c) { return c.checked; }).map(function (c) { return c.value; }), n = $('count').value;
-    run({ what: 'options', types: kinds.join(',').split(','), fresh: $('onlyNew').checked, n: n === 'all' ? 'all' : Number(n) });
+    var kinds = [].filter.call(document.querySelectorAll('#types input'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    run({ what: 'options', types: kinds.join(',').split(','), fresh: $('onlyNew').checked });
     if (!$('start').classList.contains('hidden')) window.scrollTo(0, 0);
   };
-  // Starts a session with n tasks of a choice (5 without n). False: there are none.
+  // Starts a session with some tasks of a choice, as many as the reader wants. False: there are none.
   function run(c) {
     var list = listOf(c);
     if (!list.length) { say(c.what === 'missed' ? 'You have no missed tasks.' : c.what === 'options' ? (c.fresh ? 'You have done every task of these kinds.' : 'Choose at least one kind.') : 'There are no tasks for this yet. Choose another one.'); return false; }
     choice = c;
-    begin(c.what === 'ids' ? list : choose(list, c.n || FIVE));
+    begin(c.what === 'ids' ? list : choose(list, five()));
     return true;
   }
   function begin(list) {
@@ -729,9 +731,15 @@ Prep.ready(function (R) {
     $('missed').innerHTML = not.map(missedRow).join('');
     $('missed').classList.toggle('hidden', !not.length);
     // The one thing to do next: the next step of the plan. Without a plan, other tasks of the same choice.
-    var next = mine ? X.nextCard(mine) : '', c = same(topics), n = Math.min(FIVE, listOf(c).length), more = 'Do ' + n + ' more ' + (n === 1 ? 'task' : 'tasks'), one = (choice.topics || []).length === 1 && !here;
-    $('nextStep').innerHTML = next || '<section class="nextup"><p class="eyebrow">Next</p><h2>' + P.esc(c.title) + '</h2><button type="button" class="btn primary big" data-again>' + more + '</button></section>';
-    $('again').classList.toggle('hidden', !next); $('again').textContent = more;
+    var next = mine ? X.nextCard(mine) : '', c = same(topics), field = P.manyField('task', 5, { now: count, small: true }), one = (choice.topics || []).length === 1 && !here;
+    $('nextStep').innerHTML = next || '<section class="nextup"><p class="eyebrow">Next</p><h2>' + P.esc(c.title) + '</h2>' + field + '<button type="button" class="btn primary big" data-again></button></section>';
+    $('manyAgain').innerHTML = next ? field : '';
+    labels = function () {
+      var n = Math.min(five() === 'all' ? P.ALL : five(), listOf(c).length), more = 'Do ' + n + ' more ' + (n === 1 ? 'task' : 'tasks'), b = $('nextStep').querySelector('[data-again]');
+      $('again').textContent = more; if (b) b.textContent = more;
+    };
+    labels();
+    $('again').classList.toggle('hidden', !next);
     $('retry').classList.toggle('hidden', !not.length); $('retry').textContent = not.length === 1 ? 'Try this one again' : 'Try these ' + not.length + ' again';
     $('again').onclick = function () { run(c); };
     $('nextStep').onclick = function (e) { if (e.target.closest('[data-again]')) run(c); };
@@ -771,7 +779,6 @@ Prep.ready(function (R) {
     P.fetchFiles(mine ? SP.cardFiles(mine) : [], function () {
       var x = named();
       if (x && x.gone) { x = null; say('This link leads to a task that is not here anymore. Choose another one.'); }
-      if (x) x.n = count || (x.what === 'ids' ? 'all' : FIVE);
       NAMED = x && listOf(x).length ? x : null;
       if (go && NAMED && run(NAMED)) return;
       if (x && !NAMED) say('There are no tasks for this yet. Choose another one.');

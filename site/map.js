@@ -105,7 +105,7 @@
   // ------------------------------------------------------------ addresses
   function q(at) { return at && at.job ? '&job=' + at.job + (at.round ? '&round=' + at.round : '') : ''; }
   function subjectHref(id, at, hash) { return window.Prep.href('subject.html' + (hash || ''), 'id=' + id + q(at)); }
-  function quizHref(ids, count, at) { return window.Prep.href('quiz.html', 'subjects=' + [].concat(ids).join(',') + '&count=' + (count || 10) + '&start=1' + q(at)); }
+  function quizHref(ids, count, at) { return window.Prep.href('quiz.html', 'subjects=' + [].concat(ids).join(',') + '&count=' + (count || window.Prep.many('quiz', 10)) + '&start=1' + q(at)); }
   function exHref(ids, at) { return window.Prep.href('scenarios.html', 'subjects=' + [].concat(ids).join(',') + '&start=1' + q(at)); }
   function sheetHref(jobId, roundId, hash) {
     var j = job(jobId);

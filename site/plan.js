@@ -302,7 +302,7 @@
   function stateIn(o, id) { return ((((stored().planState || {})[key(o)] || {}).st) || {})[id] || 'new'; }
 
   // What is kept per plan (by key): ticks, modes, the answers it read, the interview time and the block scores.
-  var PER_PLAN = ['planDone', 'planMode', 'planState', 'planAt', 'planQuiz'];
+  var PER_PLAN = ['planDone', 'planMode', 'planState', 'planAt', 'planQuiz', 'planMany'];
 
   // ------------------------------------------------------------ mixes
   function mixes() { return stored().mixes || {}; }

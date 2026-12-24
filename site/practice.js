@@ -29,30 +29,34 @@
     return M.job(j) && SP.kind(l.kind) ? { card: l.card || undefined, job: j, kind: l.kind, time: l.time || '1d', role: M.job(j).role } : null;
   }
   function roleOf(o) { return (o && o.role) || (o && o.job && (M.job(o.job) || {}).role) || undefined; }
+  function arg(n) { return n >= P.ALL ? 'all' : n; }
   // The addresses that ask.js does not make. x: { set, plan }, { plan }, { topics: [ids] } or { mode: 'missed' }.
   function quizHref(x) {
-    var q = [x.set ? 'set=' + x.set : '', x.topics ? 'subjects=' + x.topics.join(',') : '', x.mode ? 'mode=' + x.mode : '', 'count=' + (x.n || 10), 'start=1'].filter(Boolean).join('&') + (x.plan ? SP.ctx(x.plan) : '');
+    var q = [x.set ? 'set=' + x.set : '', x.topics ? 'subjects=' + x.topics.join(',') : '', x.mode ? 'mode=' + x.mode : '', 'count=' + arg(x.n || P.many('quiz', 10)), 'start=1'].filter(Boolean).join('&') + (x.plan ? SP.ctx(x.plan) : '');
     return P.href('quiz.html', q, roleOf(x.plan));
   }
   // Without a plan: the most asked questions of this job.
-  function mockHref(o, n) { return P.href('mock.html', (o ? SP.ctx(o).slice(1) + '&' : '') + 'n=' + (n || 5), roleOf(o)); }
+  function mockHref(o, n) { return P.href('mock.html', (o ? SP.ctx(o).slice(1) + '&' : '') + 'n=' + arg(n || P.many('mock', 5)), roleOf(o)); }
   // The next step of a plan: { set, what, title, line, href, label }. null: there is no plan. After the sets that are enough it leads to
   // the plan page, which has the full mock interview and the extra sets. A plan that is done offers its questions once more, mixed.
   function next(o) {
     var p = o && A().plan(o), s, n;
     if (!p || !p.sets.length) return null;
-    if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say 5 of its questions once more, mixed.', href: mockHref(o, 5), label: 'Start the mock interview' };
+    if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say ' + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
     if (p.roundDone) return { set: 0, what: 'plan', title: p.doneName, line: 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
     s = p.sets[p.next.set - 1]; n = s.refs.length;
     if (p.next.what === 'learn' && !p.test) return { set: s.num, what: 'learn', title: 'Set ' + s.num + ': ' + s.title, line: many(n, 'question') + ', about ' + P.mins(s.minutes), href: A().href.learn({ set: s.num, plan: o }), label: 'Start' };
-    if (p.test) return { set: s.num, what: 'quiz', title: 'Set ' + s.num + ': ' + s.title, line: 'Quick quiz, 10 questions.', href: quizHref({ set: s.num, plan: o }), label: 'Start the quick quiz' };
+    if (p.test) return { set: s.num, what: 'quiz', title: 'Set ' + s.num + ': ' + s.title, line: 'Quick quiz, ' + P.manyWords('quiz', 10) + '.', href: quizHref({ set: s.num, plan: o }), label: 'Start the quick quiz', count: { kind: 'quiz', d: 10 } };
     return { set: s.num, what: 'mock', title: 'Set ' + s.num + ': ' + s.title, line: 'Mock interview, ' + many(n, 'question') + ', about ' + P.mins(s.left), href: A().href.mock({ set: s.num, plan: o }), label: 'Start the mock interview' };
   }
-  function card(eyebrow, title, line, href, label) {
-    return '<section class="nextup"><p class="eyebrow">' + P.esc(eyebrow) + '</p><h2>' + P.esc(title) + '</h2>' + (line ? '<p>' + P.esc(line) + '</p>' : '') +
-      '<a class="btn primary big" href="' + P.esc(href) + '">' + P.esc(label) + '</a></section>';
+  function small(c) { return { max: c.max, small: true }; }
+  // count: { kind, d, max, one } when the reader can choose how many. The number in the line and on the button then follows the choice.
+  function card(eyebrow, title, line, href, label, count) {
+    function text(t) { return count ? P.manyMark(P.esc(t), count.kind, count.d, count) : P.esc(t); }
+    return '<section class="nextup"><p class="eyebrow">' + P.esc(eyebrow) + '</p><h2>' + P.esc(title) + '</h2>' + (line ? '<p>' + text(line) + '</p>' : '') + (count ? P.manyField(count.kind, count.d, small(count)) : '') +
+      '<a class="btn primary big" href="' + P.esc(href) + '"' + (count ? P.manyLink(count.kind) : '') + '>' + text(label) + '</a></section>';
   }
-  function nextCard(o) { var n = next(o); return n ? card('Next in my plan', n.title, n.line, n.href, n.label) : ''; }
+  function nextCard(o) { var n = next(o); return n ? card('Next in my plan', n.title, n.line, n.href, n.label, n.count) : ''; }
 
   // ------------------------------------------------------------ what a mock interview asks
   var MINUTE = 60000, OLDER = 3;
@@ -88,10 +92,10 @@
     p = o && A().plan(o);
     if (!p) { all = x.set ? [] : asked(); return all.length ? { refs: best(all, n, now) } : null; }
     if (x.set) s = setOf(o, x.set);
-    else if (n === 5 && p.next && p.next.what === 'mock') s = p.sets[p.next.set - 1];
+    else if (n === P.many('set', 5) && p.next && p.next.what === 'mock') s = p.sets[p.next.set - 1];
     if (s) {
       all = {}; A().list(o).forEach(function (y) { all[y.ref] = true; });
-      older = A().due(now).filter(function (r) { return all[r] && s.refs.indexOf(r) < 0; }).slice(0, OLDER);
+      older = !x.set ? [] : A().due(now).filter(function (r) { return all[r] && s.refs.indexOf(r) < 0; }).slice(0, OLDER);
       return { refs: s.refs.concat(older), set: s.num, older: older.length };
     }
     if (x.set) return null;
@@ -190,11 +194,11 @@
   ];
   function typesOf(k) { return k.id.split(','); }
   function typeName(type) { return (TYPES.filter(function (k) { return typesOf(k).indexOf(type) >= 0; })[0] || {}).name || type; }
-  function typeHref(k, n) { return P.href('scenarios.html', 'types=' + k.id + '&count=' + (n || 5) + '&start=1'); }
+  function typeHref(k, n) { return P.href('scenarios.html', 'types=' + k.id + '&count=' + arg(n || P.many('task', 5)) + '&start=1'); }
   // kinds(items): [{ id, name, n, href, live }], each kind that has tasks. items: the tasks of data/scen/ to count, none before they
   // are there. live: a kind of case.html. An id can be in both, such as design.
   function kinds(items) {
-    var K = A().KINDS || {}, out = Object.keys(K).map(function (k) { return { id: k, live: true, name: K[k], n: A().cases({ kind: k }).length, href: A().href['case']({ kind: k, n: k === 'fault' ? 5 : 3 }) }; });
+    var K = A().KINDS || {}, out = Object.keys(K).map(function (k) { return { id: k, live: true, name: K[k], n: A().cases({ kind: k }).length, href: A().href['case']({ kind: k, n: arg(P.many('task', 5)) }) }; });
     TYPES.forEach(function (k) { out.push({ id: k.id, name: k.name, n: (items || []).filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).length, href: typeHref(k) }); });
     return out.filter(function (k) { return k.n; });
   }
@@ -219,7 +223,7 @@
       var n = k.live ? A().cases({ kind: k.id }).filter(function (r) { return A().state(r) !== 'new'; }).length : items.filter(function (x) { return typesOf(k).indexOf(x.type) >= 0 && (done || {})[x.id]; }).length;
       return n ? n + ' of ' + k.n + ' done' : many(k.n, 'task');
     }
-    function rows(l) { return '<ol class="rows2 two">' + l.map(function (k) { return '<li><a href="' + P.esc(k.href) + '"><span class="t"><b>' + P.esc(k.name) + '</b></span><span class="m">' + side(k) + '</span></a></li>'; }).join('') + '</ol>'; }
+    function rows(l) { return '<ol class="rows2 two">' + l.map(function (k) { return '<li><a href="' + P.esc(k.href) + '"' + P.manyLink('task') + '><span class="t"><b>' + P.esc(k.name) + '</b></span><span class="m">' + side(k) + '</span></a></li>'; }).join('') + '</ol>'; }
     return rows(all.slice(0, 6)) + (all.length > 6 ? '<details class="fold"><summary>Other kinds of tasks <span>' + (all.length - 6) + '</span></summary>' + rows(all.slice(6)) + '</details>' : '');
   }
 

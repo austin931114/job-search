@@ -14,6 +14,8 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 .stepline .where { margin-left: auto; font-weight: 600; color: var(--text); }
 .segs { display: flex; gap: 4px; flex: 1 0 100%; }
 .segs i { flex: 1; height: 5px; border-radius: 3px; background: var(--hair-strong); }
+.segs:has(i:nth-child(31)) { gap: 0; }
+.segs:has(i:nth-child(31)) i { border-radius: 0; }
 .segs i.on { background: var(--good); }
 .segs i.again { background: var(--warn); }
 .segs i.now { background: var(--accent); }
@@ -116,6 +118,12 @@ details.fold > :not(summary) { margin-bottom: 1rem; }
 /* Choices in a row that wraps */
 .pick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.1rem; }
 .pick button { min-height: 44px; padding: 0.5rem 1rem; border-radius: 99px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+p.many { margin: 0 0 0.9rem; }
+p.many label { display: inline-flex; align-items: center; gap: 0.6rem; }
+/* How many (manyField in common.js). 16 px in the box, so that an iPad does not zoom in. */
+.many input { width: 5.6rem; min-height: 44px; margin: 0; padding: 0.5rem 0.9rem; border-radius: 99px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font: inherit; font-size: 1rem; -moz-appearance: textfield; appearance: textfield; }
+.many input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.many input:not(:placeholder-shown) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .pick button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
 @media (max-width: 40rem) {

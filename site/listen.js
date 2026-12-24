@@ -1,6 +1,6 @@
 // Listen mode, the script of listen.html: the device reads an interview question aloud, waits while the learner answers out loud,
 // then reads the 30-second answer and the key points, and goes on to the next question by itself.
-// listen.html?set=3&<plan> | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (rated Not yet), with &n=10. Without any: the next set of
+// listen.html?set=3&<plan> | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (rated Not yet), with &n= any number, or all. Without any: the next set of
 // the plan opened last, else the most asked questions of the job. The questions come from ask.js, the choice from pick() of
 // practice.js, and Got it / Not yet are saved as on the other pages (Ask.rate).
 // The voice is the device's own (speechSynthesis): nothing is sent to the internet.
@@ -89,7 +89,8 @@
   var WAITS = [10, 20, 40], SPEEDS = [['Slow', 0.8], ['Normal', 1], ['Fast', 1.2]], AFTER = 4;
   var KIND = { sample: 'This is only a sample. Use your own words and examples.', frame: 'This is only a frame. Fill it with your own facts.' };
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
-  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', n: q.get('n') === '10' ? 10 : 5 };
+  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
+  var free = !x.set && !x.refs; // no set and no list of questions: the reader can choose how many
   var plan = null, opts = { wait: 20, speed: 1 }, voices = [];
   // S: { refs, i, j (step of this question), steps, left (seconds of a wait), on, rated: { ref: 'got' | 'again' } }
   var S = null, token = 0, tick = 0, guard = 0, said = null;
@@ -144,11 +145,23 @@
     [].forEach.call(main.querySelectorAll('[data-' + key + ']'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
     keep();
   }
+  // Another number: the questions are picked again. While it is typed only the number in the text changes.
+  P.onMany(function (k, n, done) {
+    var c;
+    if (k !== 'mock' || !free || !S || !document.getElementById('start')) return;
+    x.n = n; x.set = 0;
+    c = X.pick(x, plan);
+    if (!c || !c.refs.length) return;
+    S.refs = c.refs; S.set = c.set || 0;
+    document.getElementById('heard').textContent = c.refs.length + (c.refs.length === 1 ? ' question.' : ' questions.');
+    document.getElementById('start').disabled = true;
+    A.load(c.refs, function () { var b = document.getElementById('start'); if (b && S.refs === c.refs) b.disabled = false; }, { src: false });
+  });
   function start() {
     var n = S.refs.length;
     main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Listen</span></div><article class="q"><h1>Listen and answer</h1>' +
-      '<p class="hint">' + n + (n === 1 ? ' question.' : ' questions.') + ' Answer each one out loud. Keep the screen on: the sound stops when it locks.</p>' +
-      settings() + '<button type="button" class="btn primary big" id="start">Start</button></article>';
+      '<p class="hint"><span id="heard">' + n + (n === 1 ? ' question.' : ' questions.') + '</span> Answer each one out loud. Keep the screen on: the sound stops when it locks.</p>' +
+      (free ? '<p class="choose">How many questions</p>' + P.manyField('mock', 5, { now: S.set ? n : x.n }) : '') + settings() + '<button type="button" class="btn primary big" id="start">Start</button></article>';
   }
 
   // ------------------------------------------------------------ one question

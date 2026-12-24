@@ -254,7 +254,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   function rows(list) { return '<ol class="rows2 long">' + list.join('') + '</ol>'; }
   // The one next step. at: the question of this run that it leads to.
-  function next(head, line, href, word, at) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + line + '</p><a class="btn primary big" href="' + esc(href) + '"' + (at === undefined ? '' : ' data-go="' + at + '"') + '>' + word + '</a></section>'; }
+  // count: { kind, d, max } when the reader can choose how many questions come. line is HTML and holds P.manyWords of it.
+  function next(head, line, href, word, at, count) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + (count ? P.manyMark(P.manyMark(line, count.kind, count.d, count), count.kind, count.d, { max: count.max, one: 'minute' }) + '</p>' + P.manyField(count.kind, count.d, { max: count.max, small: true }) : line + '</p>') + '<a class="btn primary big" href="' + esc(href) + '"' + (count ? P.manyLink(count.kind) : '') + (at === undefined ? '' : ' data-go="' + at + '"') + '>' + word + '</a></section>'; }
   // How these questions went: "4 Got it, 1 Not yet". For one question: "Got it".
   function score(refs) {
     var s = refs.map(function (ref) { return A.state(ref); }).filter(function (x) { return x !== 'new'; }), got = s.filter(function (x) { return x === 'got'; }).length;
@@ -583,7 +584,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var p = A.plan(r.o) || r.plan, own = !A.setDone(r.o, r.set.num), s = own ? r.set : p.next && p.sets[p.next.set - 1], name, n, old, all = {};
     if (!own && (!s || p.roundDone)) return next(p.doneName, 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', A.href.plan(r.o), 'Back to my plan');
     n = s.refs.length; name = own ? '' : 'Set ' + s.num + ': ' + esc(s.title);
-    if (p.test) return next(name || 'Quick quiz', (own ? 'On the topics of this set' : 'A quick quiz on its topics') + ', 10 questions', P.href('quiz.html', 'subjects=' + uniq(s.refs.map(A.topicOf)).join(',') + '&count=10&start=1&set=' + s.num + SP.ctx(r.o), r.o.role), 'Start the quick quiz');
+    if (p.test) return next(name || 'Quick quiz', (own ? 'On the topics of this set' : 'A quick quiz on its topics') + ', ' + P.manyWords('quiz', 10), P.href('quiz.html', 'subjects=' + uniq(s.refs.map(A.topicOf)).join(',') + '&count=' + (P.many('quiz', 10) >= P.ALL ? 'all' : P.many('quiz', 10)) + '&start=1&set=' + s.num + SP.ctx(r.o), r.o.role), 'Start the quick quiz', undefined, { kind: 'quiz', d: 10 });
     if (!own && p.next.what === 'learn') return next(name, plural(n, 'question') + ', about ' + P.mins(s.minutes), A.href.learn({ set: s.num, plan: r.o }), 'Learn the ' + plural(n, 'question'));
     // The mock interview adds up to 3 older questions of the plan that are rated Not yet (practice.js, pick).
     A.list(r.o).forEach(function (x) { all[x.ref] = true; });
@@ -601,8 +602,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (more === n) h += '<p><a class="btn primary big" href="' + esc(to(r, 0)) + '" data-go="0">Start</a></p>';
     else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + plural(more * each, 'minute'), to(r, left), 'Go on with question ' + (left + 1), left);
     else if (set) h += afterSet(r);
-    else if (quizNext(r)) { k = Math.min(r.topic.quiz, 10); h += next('Quick quiz on this topic', plural(k, 'question'), M.quizHref([r.topic.id], k), 'Start the quick quiz'); }
-    else { k = Math.min(5, n + r.topic.extra.length); h += next('Mock interview on this topic', plural(k, 'question') + ', out loud, about ' + plural(k, 'minute'), A.href.mock({ topic: r.topic.id }), 'Start the mock interview'); }
+    else if (quizNext(r)) { k = { kind: 'quiz', d: 10, max: r.topic.quiz }; h += next('Quick quiz on this topic', P.manyWords('quiz', 10, k), M.quizHref([r.topic.id], Math.min(k.max, P.many('quiz', 10))), 'Start the quick quiz', undefined, k); }
+    else { k = { kind: 'mock', d: 5, max: n + r.topic.extra.length }; h += next('Mock interview on this topic', P.manyWords('mock', 5, k) + ', out loud, about ' + P.manyWords('mock', 5, { max: k.max, one: 'minute' }), A.href.mock({ topic: r.topic.id }), 'Start the mock interview', undefined, k); }
     if (states.indexOf('again') >= 0) h += '<h2 class="not">Not yet' + (Object.keys(better).some(function (ref) { return better[ref]; }) ? ' on the first try' : '') + '</h2>' + rows(r.refs.map(function (ref, i) { return states[i] === 'again' ? row(r, ref, i, better, true) : ''; }));
     if (r.kind === 'set') { n = A.cases ? A.cases({ set: r.set.num, plan: r.o }).length : 0; return h + (n ? '<div class="rest">' + link(A.href['case']({ set: r.set.num, plan: r.o }), 'Tasks on these topics <span>' + n + '</span>', 'line') + '</div>' : '') + '</div>'; }
     on = o && nextTopic(o, r.topic.id);
@@ -617,7 +618,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. The screen has at most 10
   // links and buttons: when questions rated Not yet take the room, the parts wait together in one.
   function rest(r, o, m) {
-    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true, by: r.by }, better = second(t.extra), quiz = quizNext(r) && r.refs.every(function (ref) { return A.state(ref) !== 'new'; }) ? 0 : Math.min(t.quiz, 10), tasks = t.cases || [], h = [];
+    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true, by: r.by }, better = second(t.extra), quiz = quizNext(r) && r.refs.every(function (ref) { return A.state(ref) !== 'new'; }) ? 0 : Math.min(t.quiz, P.many('quiz', 10)), tasks = t.cases || [], h = [];
     var room = 8 - r.refs.filter(function (ref) { return A.state(ref) === 'again'; }).length - (o && nextTopic(o, t.id) ? 1 : 0) - (quiz ? 1 : 0);
     function def(l, f) { return '<dl>' + l.map(function (x, i) { return '<div data-i="' + i + '">' + f(x) + '</div>'; }).join('') + '</dl>'; }
     function closed(l, f) { return '<div class="asks">' + l.map(function (x, i) { return '<details data-i="' + i + '"><summary><span>' + x.q + '</span></summary><div class="a">' + f(x) + '</div></details>'; }).join('') + '</div>'; }

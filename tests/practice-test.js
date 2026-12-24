@@ -104,7 +104,7 @@ function parse(html) {
 // An event goes up from its target to the document. A click on a label's box or on a choice changes it first, as in a browser.
 function fire(type, target, more) {
   const e = Object.assign({ type, target, defaultPrevented: false, stopPropagation() {}, preventDefault() { this.defaultPrevented = true; } }, more, { target });
-  for (let x = target; x; x = x.parentNode) { if (x['on' + type]) x['on' + type](e); (x.on[type] || []).slice().forEach((fn) => fn.call(x, e)); }
+  for (let x = target; x; x = x.parentNode) { if (x['on' + type]) x['on' + type](e); (x.on[type] || []).slice().forEach((fn) => fn.call(x, e)); if (!x.parentNode && x.up) (x.up[type] || []).slice().forEach((fn) => fn(e)); }
   return e;
 }
 // What a reader sees: nothing that is hidden, and of a closed <details> only its summary.
@@ -127,6 +127,7 @@ function open(address, box, how) {
   box = box || {}; box.local = box.local || {}; box.session = box.session || {};
   const u = new URL('file:///site/' + address), page = u.pathname.split('/').pop(), store = (b) => ({ getItem: (k) => (k in b ? b[k] : null), setItem: (k, v) => { b[k] = String(v); }, removeItem: (k) => { delete b[k]; } });
   const body = new El('body'), onDocument = {}, t = { box, went: null, address };
+  body.up = onDocument;
   body.innerHTML = /<body>([\s\S]*?)<script/.exec(HTML[page])[1];
   El.active = body;
   const location = { protocol: u.protocol, search: u.search, pathname: u.pathname, hash: u.hash, origin: 'null', replace: (to) => { t.went = to; }, assign: (to) => { t.went = to; } };
@@ -265,8 +266,22 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   check('a topic has to be chosen first', t.one('#mock .go').getAttribute('aria-disabled') === 'true' && start(t)[0] === null);
   t.click('#mock [data-topic]');
   check('then Start opens it', /^mock\.html\?topic=[\w-]+&n=5/.test(start(t)[0]), start(t)[0]);
-  t.click('#mock [data-n="10"]');
-  check('10 questions', /[?&]n=10/.test(start(t)[0]), start(t)[0]);
+  t.click('#mock [data-m="10"]');
+  check('10 questions', /[?&]n=10&/.test(start(t)[0]), start(t)[0]);
+  const type = (x, sel, v) => { const f = x.one(sel); f.value = String(v); fire('input', f); fire('change', f); };
+  type(t, '#mock .many input', 7);
+  check('any other number: 7', /[?&]n=7&/.test(start(t)[0]) && t.state.many.mock === 7 && !t.all('#mock [data-m]').some((b) => b.getAttribute('aria-pressed') === 'true'), start(t)[0]);
+  type(t, '#quiz .many input', 33); type(t, '#tasks .many input', 4);
+  check('the quick quiz and the tasks too', /[?&]count=33&/.test(start(t)[1]) && t.at('#quiz .go') === 'Start 33 questions' && t.all('#kinds a').every((a) => /[?&](n|count)=4(&|$)/.test(a.getAttribute('href'))), [start(t)[1], t.at('#quiz .go')].concat(t.all('#kinds a').map((a) => a.getAttribute('href'))).join());
+  type(t, '#quiz .many input', 0); type(t, '#quiz .many input', '');
+  check('no number changes nothing', t.state.many.quiz === 33);
+  t.w.Prep.setMany('mock', t.w.Prep.ALL, true);
+  check('all of them', /[?&]n=all&/.test(start(t)[0]), start(t)[0]);
+  {
+    const seven = { local: { 'prepSite.v1': JSON.stringify({ many: { mock: 7, quiz: 12, task: 2 } }) } }, y = (a) => open(a, { local: Object.assign({}, seven.local) });
+    check('every start keeps the number: a mock interview, a quick quiz and tasks', /of 7$/.test(y('mock.html?topic=dns,tls,http&role=support').at('.where')) && /of 12\b/.test(y('quiz.html?topics=all&start=1&role=support').at('#qProgress')) && /of 2$/.test(y('scenarios.html?types=sql&start=1&role=support').at('#pos')),
+      [y('mock.html?topic=dns,tls,http&role=support').at('.where'), y('quiz.html?topics=all&start=1&role=support').at('#qProgress'), y('scenarios.html?types=sql&start=1&role=support').at('#pos')].join(' | '));
+  }
   const p = open('practice.html?' + PLAN + '&role=support');
   check('with a plan both start with the plan', /^mock\.html\?job=aws-support&/.test(start(p)[0]) && /^quiz\.html\?count=10&start=1&job=aws-support&/.test(start(p)[1]), start(p).join());
   check('a page without a job works too', open('practice.html?role=all').all('.go').length === 2);
@@ -349,7 +364,7 @@ function mock(t, how, ticks) {
   same('nothing rated Not yet', no.at('h1'), 'Nothing to repeat');
   const job = open('mock.html?n=5&role=support'), top = A.list({ job: 'aws-support', kind: 'tech' }).slice(0, 5).map((y) => A.q(y.ref).ask);
   check('without a plan: the most asked questions of the job', job.at('.where') === 'Question 1 of 5' && mock(job, 'g', 0).every((h) => top.some((ask) => h.includes(ask))), job.at('.where'));
-  check('then 5 new ones of these', /^Next Most asked for my job Again with 5 new questions$/.test(job.at('.nextup')), job.at('.nextup'));
+  check('then 5 new ones of these', /^Next Most asked for my job How many Again with 5 new questions$/.test(job.at('.nextup')), job.at('.nextup'));
   check('without a job it goes to Practice', /^practice\.html/.test(open('mock.html?role=all').went || ''));
   check('the set of an online test is a quick quiz', /^quiz\.html\?set=1&/.test(open('mock.html?set=1&job=aws-support&kind=test&time=1d&role=support').went || ''));
   const slow = open('mock.html?topic=dns&n=5&role=support');

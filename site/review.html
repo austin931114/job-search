@@ -63,7 +63,7 @@ main.one > h1 { margin-bottom: 1rem; }
   function rows(l) { return l.length ? '<ul class="rows2 long">' + l.join('') + '</ul>' : ''; }
   var DRAW = {
     missed: function (l) {
-      return rows(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })) + (quiz ? '<p><a class="quiet" href="' + esc(X.quizHref({ mode: 'missed' })) + '">Quick quiz: ' + X.many(quiz, 'question') + ' that you missed</a></p>' : '');
+      return rows(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })) + (quiz ? '<p><a class="quiet" href="' + esc(X.quizHref({ mode: 'missed' })) + '"' + P.manyLink('quiz') + '>Quick quiz: ' + X.many(quiz, 'question') + ' that you missed</a></p>' : '');
     },
     important: function (l) {
       return rows(l.topics.map(function (id) { var t = A.topic(id); return '<li><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(t.name) + '</b><small>Topic, ' + X.many(t.core.length, 'question') + '</small></span></a>' + K.starButton('topic', id, true) + '</li>'; })
@@ -76,9 +76,9 @@ main.one > h1 { margin-bottom: 1rem; }
     }
   };
   function draw() {
-    var l = lists(), n = K.mine().length, some = Math.min(n, 10);
+    var l = lists(), n = K.mine().length, o = { max: n }, min = { max: n, one: 'minute' };
     if (!DRAW[tab]) tab = (TABS.filter(function (t) { return count(l, t[0]); })[0] || TABS[0])[0];
-    main.innerHTML = '<h1>Review</h1>' + (n ? '<section class="nextup"><h2>' + X.many(n, 'question') + ' to review</h2><p>What you missed comes first. Say each answer out loud, then check it. About ' + X.many(some, 'minute') + '.</p><a class="btn primary big" href="' + esc(A.href.mock({ mine: true, n: 10 })) + '">' + (n > some ? 'Start with ' + some : 'Start') + '</a></section>' : '') +
+    main.innerHTML = '<h1>Review</h1>' + (n ? '<section class="nextup"><h2>' + X.many(n, 'question') + ' to review</h2><p>What you missed comes first. Say each answer out loud, then check it. About ' + P.manyMark(P.manyWords('mock', 10, min), 'mock', 10, min) + '.</p>' + P.manyField('mock', 10, o) + '<a class="btn primary big"' + P.manyLink('mock') + ' href="' + esc(A.href.mock({ mine: true, n: P.many('mock', 10) })) + '">' + P.manyMark('Start with ' + P.manyWords('mock', 10, o), 'mock', 10, o) + '</a></section>' : '') +
       '<div class="pick" role="group" aria-label="What to show">' + TABS.map(function (t) { var c = count(l, t[0]); return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + (c ? ' (' + c + ')' : '') + '</button>'; }).join('') + '</div>' +
       '<div id="list">' + (DRAW[tab](l) || '<p class="none">' + EMPTY[tab] + '</p>') + '</div>';
   }
