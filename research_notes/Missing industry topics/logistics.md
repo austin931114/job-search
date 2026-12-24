@@ -4,7 +4,7 @@ Working notes, 2026-12-23. The draft goes to the coordinator, who merges it into
 
 - Sections: `gi-sh-tms` (Freight records: tender, rating, invoice and audit exceptions), `gi-sh-track` (Shipment tracking: events, ETAs, dock slots and RMA returns), `gi-sh-lastmile` (Last-mile delivery platforms: quotes, dispatch, courier events and proof of delivery), `gi-tr-suppliers` (Supplier risk: sub-tier suppliers, forced labor, sanctions and screening), `gi-tr-export` (Export controls and customs for GPU servers).
 - Questions: `gi-sh-01` to `gi-sh-06`, `gi-tr-01` to `gi-tr-06`.
-- Terms (24, all new): `tms`, `audit-exception`, `freight-accrual`, `visibility-platform`, `tracking-milestone`, `predicted-eta`, `eld`, `dock-appointment`, `advance-replacement`, `proof-of-delivery`, `dispatch-strategy`, `sub-tier-supplier`, `uflpa`, `withhold-release-order`, `cbp-detention`, `sdn-list` (also opens on "OFAC"), `fifty-percent-rule`, `entity-list`, `consolidated-screening-list`, `ear`, `eccn`, `deemed-export`, `country-of-origin`, `section-301`.
+- Terms (24, all new): `tms`, `audit-exception`, `freight-accrual`, `visibility-platform`, `tracking-milestone`, `predicted-eta`, `eld`, `dock-appointment`, `advance-replacement`, `proof-of-delivery`, `dispatch-strategy`, `sub-tier-supplier`, `uflpa`, `withhold-release-order`, `cbp-detention`, `sdn-list` (also opens on "OFAC"; marked local, so it opens only on pages of its own topic, and it points to the site card `ofac-sdn-list`, which keeps the rest of the site), `fifty-percent-rule`, `entity-list`, `consolidated-screening-list`, `ear`, `eccn`, `deemed-export`, `country-of-origin`, `section-301`.
 - Subjects (group `buying`): `ship-data` "Shipment data: TMS records, tracking and returns", `last-mile` "Last-mile delivery platforms", `trade-risk` "Supplier risk, sanctions and export controls". Last-mile is its own subject so that the support sheet does not pull in TMS and freight audit material.
 
 ## Why the topics
@@ -85,7 +85,8 @@ Export controls and customs (eCFR title 15 current to 2026-12-22)
 - Supplement no. 3 to part 732: Know Your Customer steps and red flags; the affiliates item stayed to 2027-01-10. 734.13: deemed export definition. Part 740: NAC and ACA exclude data center 3A090.a items; NAC needs a 25-day notice.
 - 91 FR 1684 (2026-01-15): case-by-case review for chips up to the H200 class to China and Macau, with certifications. 91 FR 43034 (effective 2026-07-10): UAE to A:5.
 - Customs: 19 U.S.C. 1484 (reasonable care; value, classification, rate); 19 CFR 134.1 (origin and substantial transformation).
-- Duties: Proclamation 11002 (91 FR 2443): 25 percent on certain advanced chips from 2026-01-15, not for US data centers and other listed uses. Section 122 surcharge (91 FR 9339): 10 percent, 2026-02-24 to 2026-07-24; no extension found. "Ending Certain Tariff Actions" (91 FR 9437) after the 2026-02-20 Supreme Court ruling. Section 301 proposals of 2026-12-03 (91 FR 79022): 14 economies including Taiwan, hearing requests due 2027-01-05.
+- Duties: Proclamation 11002 (91 FR 2443): 25 percent on certain advanced chips from 2026-01-15, not for US data centers and other listed uses. Section 122 surcharge (91 FR 9339): 10 percent, 2026-02-24 to 2026-07-24; no extension found. "Ending Certain Tariff Actions" (91 FR 9437) after the 2026-02-20 Supreme Court ruling. Section 301 proposals of 2026-12-03 on structural excess capacity in manufacturing (Federal Register 2026-24542 to 2026-24559; Taiwan's is 2026-24558, 91 FR 79022): additional duties on all products, with exceptions, of Bangladesh, Cambodia, China, the EU, India, Indonesia, Japan, Malaysia, Singapore, South Korea, Switzerland, Taiwan, Thailand and Vietnam; proposals with comments open, not in force; Taiwan's hearing requests due 2027-01-05. Found with a Federal Register API search of USTR documents since 2026-03-01, run 2026-12-23 (newest USTR document then: 2026-12-16).
+- BIS rule 2026-25447 (2026-12-15, effective that day): adds four ECCNs and revises four, for large helium refrigeration systems, Cryo-ECAD software, ultra stable resonator cavities and backside power delivery. The coordinating session read it and found that it does not touch 3A090 or 4A090, so no section changes.
 
 ## Could not confirm for December 2026
 
@@ -95,9 +96,16 @@ Export controls and customs (eCFR title 15 current to 2026-12-22)
 
 ## Left out
 
-- Taiwan's own export rules, the EU forced labour regulation (EU) 2024/3015 (EUR-Lex did not load), per-chip TPP numbers, a total for the UFLPA Entity List, export filing detail (EEI in AES) and record keeping, IEEPA refunds, Nebius's own pre-arrival list (not public), and the 2026-12-15 quantum and semiconductor controls (not read in detail).
+- Taiwan's own export rules, the EU forced labour regulation (EU) 2024/3015 (EUR-Lex did not load), per-chip TPP numbers, a total for the UFLPA Entity List, export filing detail (EEI in AES) and record keeping, IEEPA refunds, and Nebius's own pre-arrival list (not public).
+
+## Study modes pass (2026-12-23, evening)
+
+- Each section now has an interview question (`ask`) on a short answer of at most 75 words, one-sentence key points, at most 5 follow-ups with answers of at most 30 words, at most 4 traps of at most 40 words, and 3 self-test questions (`check`). `when` is gone.
+- Extra follow-ups moved to a "Deep dive: more follow-up questions" block: freight spend, where an ETA comes from, testing in the sandbox, why owners matter, the AI Diffusion rule, and duties on a server from Taiwan. A new quick follow-up asks who works out the import duty.
+- Detail cut from the quick review moved into the deep dive: the Oracle tolerance rule and the balance due definition, the project44 ocean ETA rule and the Equinix inbound fields, the Svix retry codes, the 30-day UFLPA report and seizure after a finding, deemed exports and the case-by-case review under 744.24.
+- The duties table names the 2026-12-03 Section 301 proposals in full. `sdn-list` is local and points to `ofac-sdn-list`. The X12 source title now reads "EDI transaction sets ... (x12.org)", so no bare X12 shows.
 
 ## Checks run
 
-- `validate-draft.js` on the draft: OK, 0 warnings.
-- A copy of the site's term matching (topic industry, site terms plus all drafts) over every text of the draft, to find cards that would open with the wrong meaning; fixed as listed in "What the site had".
+- `validate-draft.js` on the draft: OK, 0 warnings before the study modes pass. After it (the study modes version of the validator): 0 problems and 3 warnings, all about `sdn-list` spellings that the site card `ofac-sdn-list` also uses; kept on purpose, since `sdn-list` is local.
+- A copy of the site's term matching (topic industry, site terms plus all drafts) over every text of the draft, to find cards that would open with the wrong meaning; fixed as listed in "What the site had". Rerun after the study modes pass: no new cards open.
