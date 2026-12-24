@@ -25,7 +25,7 @@ const e = (id, at, ok, extra) => Object.assign({ kind: 'quiz', id, at: new Date(
 // the repeats inside a quiz.
 const RULES = { masteryDays: 2, schedule: [1, 3, 7] };
 function reference(q, answers, qstats, today) {
-  const start = (iso) => { const d = new Date(iso); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const start = (iso) => { const d = new Date(new Date(iso).getTime() - 4 * H); d.setHours(0, 0, 0, 0); return d.getTime(); }; // a study day starts at 4 AM
   const es = answers.filter((x) => x.id === q.id), days = {};
   let last = null, lastRightDay = 0;
   es.forEach((x) => { last = x; if (x.ok && !x.guess) { days[start(x.at)] = true; lastRightDay = Math.max(lastRightDay, start(x.at)); } });
@@ -166,6 +166,11 @@ attempt('terms marked Not sure, until they are cleared', () => {
   const term = (id, at, rate) => ({ kind: 'term', id, at: new Date(at).toISOString(), rate, uid: 't' + n++ });
   const got = Learn.termsAgain([term('ttl', NOW - H, 'missed'), term('dns', NOW - H, 'missed'), term('dns', NOW, 'got'), term('mx', NOW, 'missed'), term('mx', NOW - D, 'got')]);
   check('terms marked Not sure, until they are cleared', same(got, { ttl: true, mx: true }), JSON.stringify(got));
+});
+
+attempt('an evening that goes past midnight is one study day', () => {
+  const late = new Date(2026, 11, 23, 23, 30).getTime(), log = [e('a', late, true)], due = (d, h) => !!Learn.states(log, { now: new Date(2026, 11, d, h, 15).getTime() }).a.due;
+  check('an evening that goes past midnight is one study day', same([due(24, 0), due(24, 3), due(24, 4), due(24, 9)], [false, false, true, true]), JSON.stringify([due(24, 0), due(24, 3), due(24, 4), due(24, 9)]));
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

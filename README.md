@@ -184,7 +184,7 @@ The pages read the answer log (the server's when served, plus this browser's) an
 
 - A miss comes back once at the end of the same quiz session. That repeat is logged but not counted, so the question stays missed until a later session.
 - A right answer with "I'm guessing" ticked counts as missed.
-- A question is mastered after right answers on 2 different days.
+- A question is mastered after right answers on 2 different days. A study day starts at 4 AM, so an evening that goes past midnight is one day.
 - A question answered right is due again 1, 3 and 7 days after its 1st, 2nd and 3rd right day.
 - The ones missed come first, the ones that were marked sure before the others.
 - In a plan for an interview less than 2 days away, a shorter schedule counts in minutes and hours.

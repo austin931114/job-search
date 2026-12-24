@@ -48,10 +48,12 @@
 
   function time(v) { return typeof v === 'number' ? v : new Date(v).getTime(); }
   function dayKey(ms) {
-    var d = new Date(ms);
+    var d = new Date(dayStart(ms));
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
-  function dayStart(ms) { var d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  // A study day starts at 4 in the morning, so an evening that goes past midnight is one day.
+  var DAY_STARTS = 4;
+  function dayStart(ms) { var d = new Date(ms); if (d.getHours() < DAY_STARTS) d.setDate(d.getDate() - 1); d.setHours(0, 0, 0, 0); return d.getTime(); }
   // A right answer marked as a guess counts as a miss.
   function isMiss(e) { return !e.ok || !!e.guess || e.conf === 'guess'; }
   // ids may be an array of ids, an object keyed by id (such as a page's byId), or left out for every id in the log.
