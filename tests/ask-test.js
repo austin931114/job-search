@@ -302,6 +302,10 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a merged topic leads to the other one', a.topic('ip').id === a.topic('tcp').id && a.topic('ip').core.length + a.topic('ip').extra.length > 0);
   const p = a.plan({ job: 'aws-support', kind: 'tech', time: 'all' }), all = [].concat(...p.sets.map((s) => s.refs));
   check('and the plan has it once', all.indexOf(from) < 0 && all.filter((r) => r === to).length <= 1);
+  const s = p.sets.filter((x) => x.refs.indexOf(to) >= 0)[0], m = {};
+  s.refs.forEach((r) => { const x = r === to ? from : r; m['l:' + x] = m['m:' + x] = '2026-12-22'; });
+  w.Prep.update((st) => { st.planDone = { 'job:aws-support:tech': m }; });
+  check('and its ticks stay', a.setDone({ job: 'aws-support', kind: 'tech', time: 'all' }, s.num));
 }
 
 // ---------------------------------------------------------------- the reports (data/asked.js)

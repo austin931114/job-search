@@ -493,7 +493,11 @@
   }
   // The two steps of a set are ticked question by question, in the storage of plan.js (state.planDone), so a tick stays with its
   // question when a later version of the data cuts the sets in another way. l: learned, m: said in a mock interview.
-  function ticks(o) { return (P().load().planDone || {})[key(o)] || {}; }
+  function ticks(o) {
+    var t = (P().load().planDone || {})[key(o)] || {}, m = {};
+    Object.keys(t).forEach(function (k) { m[/^[lm]:/.test(k) ? k.slice(0, 2) + moved(k.slice(2)) : k] = t[k]; });
+    return m;
+  }
   function setOf(o, num) { var x = {}, k, p; for (k in o) if (own(o, k)) x[k] = o[k]; x.time = 'all'; p = plan(x); return (p && p.sets[num - 1]) || null; }
   function mark(o, num, what) {
     var s = setOf(o, num);
