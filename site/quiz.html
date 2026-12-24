@@ -493,7 +493,7 @@ Prep.ready(function (R) {
     $('qNote').textContent = item.repeat ? '' : more ? (more === 1 ? '1 missed question comes' : more + ' missed questions come') + ' once more.' : !s.i && left > 2 && s.mode === 'practice' && !s.retry ? 'The ones you miss come once more.' : '';
     $('qFrom').innerHTML = s.topics ? fromRole(q) : '';
     $('qTrack').innerHTML = window.Steps.segs(s.items.map(function (it, i) { return i === s.i ? 'now' : stateOf(it); }));
-    window.Steps.use({ at: s.i, go: function (i) { tick(); s.i = i; renderQ(); window.scrollTo(0, 0); }, items: s.items.map(function (it) { return { text: P.fmt(it.q.q), state: stateOf(it), extra: !!it.repeat, note: it.repeat && !it.checked ? 'Once more' : it.checked && s.mode === 'practice' ? (!isRight(it) ? 'Missed' : it.guess ? 'A guess' : 'Right') : '' }; }) });
+    window.Steps.use({ at: s.i, go: function (i) { tick(); s.i = i; renderQ(); window.scrollTo(0, 0); }, items: s.items.map(function (it) { return { text: P.fmt(it.q.q), topic: shownTopic(it), state: stateOf(it), extra: !!it.repeat, note: it.repeat && !it.checked ? 'Once more' : it.checked && s.mode === 'practice' ? (!isRight(it) ? 'Missed' : it.guess ? 'A guess' : 'Right') : '' }; }) });
     keep();
     Gloss.close();
     $('qText').innerHTML = P.fmt(q.q);

@@ -3,7 +3,7 @@
 // parts too, so the reader sees the whole set. Used by learn.html, mock.html, listen.js, quiz.html, case.html and scenarios.html.
 //   Steps.html(where)      the control for the .stepline of a page: where is the text, such as "Question 2 of 5"
 //   Steps.segs(states)     the line under it. states: '', 'on' (got it), 'again' (not yet), 'done' (no result yet), 'now'
-//   Steps.use({ at, items, go, one })   after each screen. items: [{ text (HTML), state, note, had, extra }], go(i) shows an item. Steps.use(null) on
+//   Steps.use({ at, items, go, one })   after each screen. items: [{ text (HTML), state, note, had, extra, topic (its name) }], go(i) shows an item. Steps.use(null) on
 //                          a screen without questions
 (function () {
   'use strict';
@@ -57,7 +57,7 @@
     box.innerHTML = '<div class="head"><div><h2>' + (set ? 'Set ' + set.num : x ? 'This practice' : 'All ' + one + 's') + '</h2><p>' + (x ? x.f.steps.filter(function (s, i) { return window.Practice.partDone(x.f, i); }).length + ' of ' + plural(all, 'part') + ' done' : n + ' of ' + now.of + ' done') + '</p></div><button type="button" class="btn" data-close>Close</button></div>' +
       (x ? parts(x) + '<h3>' + esc(x.f.steps[x.i].name) + ': ' + n + ' of ' + now.of + ' done</h3>' : '') +
       '<ol class="all">' + now.items.map(function (y, i) {
-        return '<li><button type="button" data-jump="' + i + '"' + (i === now.at ? ' aria-current="true"' : '') + '><i class="' + (y.state || '') + '">' + (i + 1) + '</i><span class="t">' + y.text + '</span><span class="m">' + (y.note || (y.state ? NAME[y.state] : i === now.at ? 'Now' : '')) + '</span></button></li>';
+        return '<li><button type="button" data-jump="' + i + '"' + (i === now.at ? ' aria-current="true"' : '') + '><i class="' + (y.state || '') + '">' + (i + 1) + '</i><span class="t"><span>' + y.text + '</span>' + (y.topic ? '<small>' + esc(y.topic) + '</small>' : '') + '</span><span class="m">' + (y.note || (y.state ? NAME[y.state] : i === now.at ? 'Now' : '')) + '</span></button></li>';
       }).join('') + '</ol>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {

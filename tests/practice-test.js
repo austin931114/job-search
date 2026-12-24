@@ -602,7 +602,7 @@ function work(t, how) {
   check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz: .+ Everything for .+ · 1 of 10 done · started today, /.test(text(rows[0]).replace(/(\S)Everything/, '$1 Everything')) && /^Mock interview: .+ · 1 of 5 done · started today, /.test(text(rows[1])), rows.map(text).join(' | '));
   box.session = {}; // another tab, or another device
   fire('click', rows[1].querySelector('summary')); const inside = rows[1].querySelector('.in');
-  check('a tap says what it is about: when, the topics, each question and how it went', /^Started today, .*About .+ Got it .+ Next /.test(text(inside)) && text(inside).includes(q1.replace(/^Tell me about this: /, '').slice(0, 30)) && inside.querySelectorAll('.what li').length === 5, text(inside));
+  check('a tap says what it is about: when, the topics, each question and how it went', /^Started today, .*\d topics?, answered so far .+ 1 of \d.* Got it .+ Next /.test(text(inside)) && text(inside).includes(q1.replace(/^Tell me about this: /, '').slice(0, 30)) && inside.querySelectorAll('.what li').length === 5, text(inside));
   const m2 = open(inside.querySelector('.go a').getAttribute('href'), box); same('the mock interview goes on at the same question', [m2.at('h1'), m2.at('.where')], [q1, 'Question 2 of 5']);
   check('one part alone has no list of parts', !m2.body.querySelector('.track'));
   mock(m2, 'g', 0); l = list(); same('what is finished leaves the list', l.body.querySelectorAll('.going li').length, 1);
@@ -610,8 +610,8 @@ function work(t, how) {
   list().click('.going .off'); same('and off it stays', list().body.querySelectorAll('.going li').length, 0);
   // Two plans: plan.html keeps them in planRecent.
   l.w.Prep.update((x) => { x.planPick = { job: 'aws-support', card: '', kind: 'tech', time: '1d' }; x.planRecent = [x.planPick, { job: 'data-analyst', kind: 'tech', time: '1d' }]; });
-  const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^Also going on Data analyst, technical round 0 of \d+ sets done/.test(s.at('#going')), s.at('#going'));
-  s.click('.going summary'); check('and a tap shows its sets, with the way to it and to its Review', /\d+ questions: 0 Got it.*Set 1.*Next.*Open this plan Review this plan/.test(text(s.body.querySelector('.going .in'))) && /^plan\.html\?job=data-analyst/.test(s.body.querySelector('.going .go a').getAttribute('href')), text(s.body.querySelector('.going .in')));
+  const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^Also going on Data analyst, technical round 0 of \d+ sets done · .+ and \d+ more/.test(s.at('#going')), s.at('#going'));
+  s.click('.going summary'); check('and a tap shows its sets, with the way to it and to its Review', /\d+ questions: 0 Got it.*\d+ topics, questions you got .+ 0 of \d.*Set 1.*Next.*Open this plan Review this plan/.test(text(s.body.querySelector('.going .in'))) && /^plan\.html\?job=data-analyst/.test(s.body.querySelector('.going .go a').getAttribute('href')), text(s.body.querySelector('.going .in')));
 }
 
 // ---------------------------------------------------------------- Review shows one plan at a time

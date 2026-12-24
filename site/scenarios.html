@@ -347,7 +347,7 @@ Prep.ready(function (R) {
 
   function stateOf(i) { return !session[i] ? '' : full(session[i]) ? 'on' : 'again'; }
   function done() { return session.filter(Boolean); }
-  function menu() { window.Steps.use({ at: idx, one: 'task', go: function (i) { idx = i; show(); }, items: queue.map(function (it, i) { return { text: P.esc(it.title), state: stateOf(i) }; }) }); }
+  function menu() { window.Steps.use({ at: idx, one: 'task', go: function (i) { idx = i; show(); }, items: queue.map(function (it, i) { return { text: P.esc(it.title), topic: topicsOf(it.id)[0] ? X.short(topicsOf(it.id)[0]) : '', state: stateOf(i) }; }) }); }
   // The tasks of a practice (Practice.startFlow) are kept with it: the reader can leave, and go on later on any device.
   var KEEP = !!X.flowNow();
   var opening = true; // the first tasks of this page: later ones are new

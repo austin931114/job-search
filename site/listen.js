@@ -184,7 +184,7 @@
     return out;
   }
   function stateOf(r) { return S.rated[r] === 'got' ? 'on' : S.rated[r] ? 'again' : ''; }
-  function menu() { window.Steps.use({ at: S.i, go: go, items: S.refs.map(function (r) { return { text: esc(spoken(A.q(r).ask)), state: stateOf(r) }; }) }); }
+  function menu() { window.Steps.use({ at: S.i, go: go, items: S.refs.map(function (r) { return { text: esc(spoken(A.q(r).ask)), topic: A.q(r).topicName, state: stateOf(r) }; }) }); }
   function screen() {
     var ref = S.refs[S.i], a = A.q(ref);
     main.innerHTML = '<div class="stepline">' + back() + window.Steps.html('Question ' + (S.i + 1) + ' of ' + S.refs.length) + window.Steps.segs(S.refs.map(function (r, i) { return i === S.i ? 'now' : stateOf(r); })) + '</div>' +

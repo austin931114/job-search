@@ -117,7 +117,7 @@
     var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now();
     save(); open = '';
     main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Say your answer out loud.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
-    window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '', extra: z.again }; }) });
+    window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), topic: A.q(z.ref).topicName, state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '', extra: z.again }; }) });
     window.scrollTo(0, 0);
     if (S.i) main.querySelector('h1').focus({ preventScroll: true });
     clearInterval(timer);

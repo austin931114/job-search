@@ -795,7 +795,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     try { sessionStorage.setItem('place', JSON.stringify(a ? [location.href, window.pageYOffset, opened(a)] : null)); } catch (e) { /* storage may be blocked */ }
   }
   // The line "Question 2 of 5", its arrows and its menu (steps.js).
-  function menu() { if (!from()) window.Steps.use({ at: R.at, go: function (i) { go(i); }, items: R.refs.map(function (ref) { return { text: window.Prep.esc(A.q(ref, R.by).ask), state: L.stateOf(ref), had: L.had(ref) }; }) }); }
+  function menu() { if (!from()) window.Steps.use({ at: R.at, go: function (i) { go(i); }, items: R.refs.map(function (ref) { return { text: window.Prep.esc(A.q(ref, R.by).ask), topic: A.q(ref, R.by).topicName, state: L.stateOf(ref), had: L.had(ref) }; }) }); }
   function reveal() {
     if (!Q || shown) return;
     shown = true; wait = Date.now() + 350;

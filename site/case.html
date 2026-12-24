@@ -262,7 +262,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       document.title = T.kindName;
       main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 || X.inParts() ? window.Steps.segs(S.list.map(function (z, k) { return k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : ''; })) : '') +
         '<article class="q' + (Y.open ? ' open' : '') + '">' + problem(T, Y, n > 1) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
-      window.Steps.use({ at: i, one: 'task', go: go, items: S.list.map(function (z) { return { text: A['case'](z.ref).title, state: z.r === 'got' ? 'on' : z.r ? 'again' : '' }; }) });
+      window.Steps.use({ at: i, one: 'task', go: go, items: S.list.map(function (z) { return { text: A['case'](z.ref).title, topic: A['case'](z.ref).topicName, state: z.r === 'got' ? 'on' : z.r ? 'again' : '' }; }) });
       since = Date.now();
       if (Y.run) run();
       begin(i > 0 || Y.open > 0);

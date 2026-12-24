@@ -156,12 +156,12 @@
   }
   function planRow(o) {
     var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length;
-    return p ? rowOf('plan', SP.key(o), planName(o), !l.length ? 'Empty' : n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done', l.length ? n / l.length : 0) : '';
+    return p ? rowOf('plan', SP.key(o), planName(o), !l.length ? 'Empty' : n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done \u00b7 ' + names(uniq(flat(l.map(function (s) { return s.refs; })).map(A().topicOf)), 3), l.length ? n / l.length : 0) : '';
   }
   function flowRow(x) {
     var f = x.f, i = partNow(f), g = f.got || {}, step = f.steps[i], now = g[i], several = f.steps.length > 1;
     var share = f.steps.reduce(function (n, s, k) { return n + (partDone(f, k) ? 1 : g[k] && g[k][1] ? g[k][0] / g[k][1] : 0); }, 0) / f.steps.length;
-    var t = f.set ? [] : topicsIn(itemsOf(f, i)), about = t.length ? names(t, 2) : f.name, from = f.set ? planName(f.set.o) : t.length && f.name && f.name !== about ? f.name : '';
+    var t = f.set ? [] : topicsIn(f), about = t.length ? names(t, 2) : f.name, from = f.set ? planName(f.set.o) : t.length && f.name && f.name !== about ? f.name : '';
     var line = [from, several ? 'Part ' + (i + 1) + ' of ' + f.steps.length + ': ' + step.name : f.set ? step.name : '', now ? now[0] + ' of ' + now[1] + ' done' : '', 'started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y')].filter(Boolean).join(' \u00b7 ');
     return rowOf('flow', x.id, f.set ? f.name || 'Set ' + f.set.num : (several ? '' : step.name + ': ') + (about || 'Practice'), line, share);
   }
@@ -177,11 +177,12 @@
       var k = s.refs.filter(function (r) { return A().state(r) !== 'new'; }).length;
       return line('<b>Set ' + s.num + '</b> ' + P.esc(s.title), s.done ? 'Done' : k ? k + ' of ' + s.refs.length + ' answered' : s.num === now ? 'next' : '');
     });
-    cb('<p>' + many(refs.length, 'question') + ': ' + n.got + ' Got it, ' + n.again + ' Not yet, ' + n['new'] + ' new.' + (left ? ' About ' + P.mins(left) + ' left.' : '') + '</p>' + few(l.slice(from).concat(l.slice(0, from)), 'set') +
+    cb('<p>' + many(refs.length, 'question') + ': ' + n.got + ' Got it, ' + n.again + ' Not yet, ' + n['new'] + ' new.' + (left ? ' About ' + P.mins(left) + ' left.' : '') + '</p>' + topicList(refs.map(function (r) { return { t: A().topicOf(r), on: A().state(r) === 'got' }; }), 'questions you got') + '<h3>Sets</h3>' + few(l.slice(from).concat(l.slice(0, from)), 'set') +
       '<p class="go"><a class="btn" href="' + P.esc(A().href.plan(o)) + '">Open this plan</a><a class="quiet" href="' + P.esc(P.href('review.html', 'of=' + encodeURIComponent(SP.key(o)))) + '">Review this plan</a></p>');
   }
   // The topic that a quiz question belongs to (PICKS, from data/subject-picks.js).
-  function quizTopic(id) { var M = window.StudyMap; return Object.keys(window.PICKS || {}).filter(function (t) { return M.split(window.PICKS[t].q).indexOf(id) >= 0; })[0] || ''; }
+  // k: 'q' for a quiz question, 'ex' for a task of data/scen/.
+  function pickTopic(k, id) { var M = window.StudyMap; return Object.keys(window.PICKS || {}).filter(function (t) { return M.split(window.PICKS[t][k]).indexOf(id) >= 0; })[0] || ''; }
   // The questions or tasks of a part, with how each one went: [{ ref | task | quiz, r }].
   function itemsOf(f, i) {
     var step = f.steps[i], k = (f.keep || {})[i], u = new URLSearchParams(step.href.split('?')[1] || '');
@@ -191,10 +192,27 @@
     if (k && k.items) return k.items.filter(function (y) { return !y.repeat; }).map(function (y) { return { quiz: y.q, y: y }; });
     return [];
   }
-  function topicsIn(l) { return uniq(l.map(function (y) { return y.quiz ? quizTopic(y.quiz) : y.ref ? A().topicOf(y.ref) : ''; }).filter(Boolean)); }
+  function topicFor(y) { return y.quiz ? pickTopic('q', y.quiz) : y.task ? pickTopic('ex', y.task) : A().topicOf(y.ref) || ''; }
+  // What a practice is about: the topics of all its parts. A part that was not opened yet names them in its address, or in its set.
+  function topicsIn(f) {
+    var l = [];
+    f.steps.forEach(function (s, i) {
+      var u = new URLSearchParams(s.href.split('?')[1] || '');
+      l = l.concat(itemsOf(f, i).map(topicFor), String(u.get('subjects') || u.get('topic') || '').split(',').filter(A().topic), (P.getList(u.get('list')) || []).map(function (r) { return A().topicOf(r) || ''; }));
+    });
+    if (f.set) l = ((setOf(f.set.o, f.set.num) || {}).refs || []).map(A().topicOf).concat(l);
+    return uniq(l.filter(Boolean));
+  }
+  // Every topic with how far it is: l is [{ t (topic), on (counts as done) }], word: what was counted.
+  function topicList(l, word) {
+    var by = {}, ids = [];
+    l.forEach(function (x) { if (!x.t) return; if (!by[x.t]) { by[x.t] = [0, 0]; ids.push(x.t); } if (x.n !== 0) by[x.t][1]++; if (x.on) by[x.t][0]++; });
+    function chips(a) { return '<ul class="tps">' + a.map(function (t) { var n = by[t]; return '<li' + (n[1] && n[0] === n[1] ? ' class="all"' : '') + '>' + P.esc(short(t)) + (n[1] ? ' <b>' + n[0] + ' of ' + n[1] + '</b>' : '') + '</li>'; }).join('') + '</ul>'; }
+    return !ids.length ? '' : '<h3>' + many(ids.length, 'topic') + (word ? ', ' + word : '') + '</h3>' + chips(ids.slice(0, 12)) + (ids.length > 12 ? '<details class="fold"><summary>' + many(ids.length - 12, 'more topic') + '</summary>' + chips(ids.slice(12)) + '</details>' : '');
+  }
   // The inside of a practice: when it began, its parts, and the questions of the part that is open, with how each one went.
   function flowInside(x, cb) {
-    var f = x.f, i = partNow(f), step = f.steps[i], g = f.got || {}, l = itemsOf(f, i), topics = topicsIn(l), need = [];
+    var f = x.f, i = partNow(f), step = f.steps[i], g = f.got || {}, l = itemsOf(f, i), need = [];
     if (l.some(function (y) { return y.task; })) need.push('scenarios');
     if (l.some(function (y) { return y.quiz; })) need.push('questions');
     P.fetchFiles(P.kinds(need), function () {
@@ -209,11 +227,13 @@
           } else if (y.task) { q = by(window.SCEN, y.task); if (!q) return ''; text = P.esc(q.title); }
           else { q = A()['case'](y.ref); if (q) text = q.title; else { q = A().q(y.ref); if (!q) return ''; text = P.esc(q.ask); } }
           if (!s && !next) { next = true; s = 'next'; }
-          return line(text, s);
+          var t = topicFor(y);
+          return line(text + (t ? '<small>' + P.esc(short(t)) + '</small>' : ''), s);
         }).filter(Boolean);
-        cb('<p>Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.' + (topics.length ? ' About ' + P.esc(names(topics, 8)) + '.' : '') + '</p>' +
+        var about = l.map(function (y) { return { t: topicFor(y), on: y.quiz ? y.y.checked || (y.y.picked || []).length : y.r }; }).concat(topicsIn(f).map(function (t) { return { t: t, n: 0 }; }));
+        cb('<p>Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.</p>' + topicList(about, l.length ? 'answered so far' : '') +
           (f.steps.length > 1 ? '<h3>Parts</h3><ol class="what">' + f.steps.map(function (s, j) { return line('<b>' + P.esc(s.name) + '</b>', partDone(f, j) ? 'Done' : g[j] && g[j][0] ? g[j][0] + ' of ' + g[j][1] + ' done' : j === i ? 'next' : s.line.replace(/\.$/, '')); }).join('') + '</ol>' : '') +
-          (lines.length ? (f.steps.length > 1 ? '<h3>' + P.esc(step.name) + '</h3>' : '') + few(lines, l[0].task || (l[0].ref && A()['case'](l[0].ref)) ? 'task' : 'question') : '') +
+          (lines.length ? '<h3>' + P.esc(step.name) + '</h3>' + few(lines, l[0].task || (l[0].ref && A()['case'](l[0].ref)) ? 'task' : 'question') : '') +
           '<p class="go"><a class="btn" href="' + P.esc(step.href) + '">Go on</a></p>');
       }, { src: false });
     });
