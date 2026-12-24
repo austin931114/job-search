@@ -91,6 +91,10 @@ header.top { position: sticky; }
 /* A new question comes in with a short fade. */
 @media (prefers-reduced-motion: no-preference) { #learn.in > * { animation: come 0.14s ease-out; } @keyframes come { from { opacity: 0; } } }
 @media (max-width: 40rem) {
+  .q .qtop { flex-wrap: nowrap; }
+  .q .freq { font-size: 0.76rem; padding: 0.2rem 0.5rem; white-space: nowrap; }
+  .mode { margin-right: -0.4rem; }
+  .mode button { padding: 0 0.4rem; font-size: 0.84rem; white-space: nowrap; }
   #learn .nextup .btn.big, .q .btn.big, #learn > .btn.big { width: 100%; justify-content: center; }
   .stepline { margin-bottom: 0.75rem; }
 }
@@ -321,17 +325,19 @@ header.top { position: sticky; }
     return (q.n ? '<p>' + plural(q.n, 'report') + ' from 2024 to 2026.' + (q.src.length ? ' For example:' : '') + '</p>' : '') + '<ul class="links">' + q.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>';
   }
   function ways(q) { return '<ul>' + q.also.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
-  // Key points that are long: only the first ones, at least 3, up to about 11 lines on an iPad.
-  function few(points) {
-    var n = 0, all = 0;
-    points.some(function (x, i) { all += Math.ceil(bare(x).length / 88); if (i > 2 && all > 11) return true; n = i + 1; return false; });
+  // How many key points the quick review shows: as many as fit with the rest of the answer into 1.5 screens of an iPad, at least 2.
+  // The others are under More detail. Counted in lines: a closed part takes 2, a line of the question 1.35.
+  function few(q, trap, folds) {
+    function rows(html, wide) { return Math.ceil(bare(html).length / wide); }
+    var left = 29 - 2 * folds - 1.35 * rows(q.ask, 47) - rows(q.short, 82) - (trap ? 2.8 + rows(trap, 78) : 0) - (KIND[q.shortKind] ? 1.1 : 0), n = 0;
+    q.points.some(function (x) { left -= rows(x, 82) + 0.25; if (left < 0 && n > 1) return true; n++; return false; });
     return n;
   }
   // A short answer that is not the learner's own: a made-up sample, or a frame with blanks. mock.html says the same.
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   // answer(q, depth): the answer, and what its closed parts hold when they are opened.
   function answer(q, depth) {
-    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), l = layout(d.parts, deep ? 56 : 24), name = q.trapName || 'Common mistake', fill = {}, some = deep ? q.points.length : few(q.points);
+    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), l = layout(d.parts, deep ? 56 : 24), name = q.trapName || 'Common mistake', fill = {}, some = deep ? q.points.length : few(q, t[0], 1 + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
     fill.next = asks(q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }));
     function list(name, l) { return l.length ? '<h2>' + name + '</h2><ul class="pts">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }

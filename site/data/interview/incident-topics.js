@@ -290,7 +290,7 @@
       ],
       deep: [
         "AWS's own page lists seven roles on the team: the four in the table, a Senior Billing and Account Specialist, a Migrations and Events Engineer, and the AWS Customer Incident Response Team. [[uo_intro]]",
-        "A Technical Account Manager also comes with Enterprise Support, the plan below Unified Operations, together with strategic business reviews. [[sup_plans]] How a business review, a success plan and a health score work is in the guide section \"Customer success and onboarding\"."
+        "A Technical Account Manager also comes with Enterprise Support, the plan below Unified Operations, together with strategic business reviews. [[sup_plans]] How a business review, a success plan and a health score work is in the topic \"Customer success and onboarding\"."
       ] },
     { id: "adv-review", group: "design", imp: "more", title: "Review a design in ten minutes", terms: ["single-point-of-failure", "static-stability", "multi-az"],
       why: "More important: the AWS Support Engineer II posting lists reviews with the Well-Architected Framework as part of the job, and its pillars as a preferred skill. A candidate for a cloud support job in Japan in 2024 had to present a design and answer questions on what breaks and how to protect it.",
@@ -460,7 +460,7 @@
           a: "An error for some, and fast. Then most users still get served. If everyone waits, everyone leaves and tries again, and it gets worse. [[bl_shed]]" }
       ] },
     { id: "res-nines", group: "survive", imp: "less", title: "Availability in numbers",
-      why: "Less important: one question in this site's support question bank is about such targets (Cisco ThousandEyes, 2025, on SLIs and SLOs), and the DevOps guide covers it in \"Reliability targets: SLI, SLO and the error budget\". [[r_qsre]] One of 32 saved support and infrastructure postings names them. Here, learn how many minutes a promise allows.",
+      why: "Less important: one question in this site's support question bank is about such targets (Cisco ThousandEyes, 2025, on SLIs and SLOs), and the topics on DevOps cover it in \"Reliability targets: SLI, SLO and the error budget\". [[r_qsre]] One of 32 saved support and infrastructure postings names them. Here, learn how many minutes a promise allows.",
       what: "Availability is the share of time that a system works for its users. Parts that need each other make it worse, and spare parts that can replace each other make it better. [[wa_avail]] The times in the table are AWS's own figures. [[wa_avail]]",
       short: "99.99 percent allows about 52 minutes down in a year, so I'd ask how long they need today to notice a problem and undo it. One bad release that takes 40 minutes uses up three quarters of that. Then I'd list the parts the system needs and multiply their numbers, because each part that must work brings the promise down. The way up is fewer such parts, faster detection and a two-minute rollback.",
       points: ["99.99 percent allows about 52 minutes down in a whole year.", "Ask how long they need today to notice a problem and undo it.", "List the parts that must work, and multiply their numbers.", "A partner at 99.9 percent caps the promise, unless there's a plan for when it's down.", "The way up: fewer parts that must work, faster detection, a quick rollback."],
@@ -485,7 +485,7 @@
           a: "Mostly into noticing the problem and deciding what to do. That's why alarms, clear roles and a quick rollback help more than stronger machines." }
       ] },
     { id: "res-quota", group: "survive", imp: "less", title: "Quotas: the limit nobody looked at",
-      why: "Less important: this is one cause to think of when requests fail and no server is busy. In this site's question bank for AWS support, the throttling questions come from AWS help pages, exam guides and prep lists, and the web guide covers them in topics such as \"Concurrency\" and \"Throttling and usage plans\".",
+      why: "Less important: this is one cause to think of when requests fail and no server is busy. In this site's question bank for AWS support, the throttling questions come from AWS help pages, exam guides and prep lists, and the web topics cover them, in \"Concurrency\" and \"Throttling and usage plans\".",
       what: "AWS sets a limit, called a quota, on how many resources you can have and how fast you can call each service. Some can be raised if you ask, others are fixed, and a request takes time. [[wa_quota]]",
       short: "With no busy server, it sounds like a limit, so I'd read the error first: \"throttled\", \"rate exceeded\" or a 429 would confirm it. Then I'd follow one request through each service and compare the use with the quota. A metric that goes flat at a round number, like 1,000, is usually the one. For now I'd slow the callers down or move less important work to later, and ask for a higher quota.",
       points: ["Failed requests while no server is busy point to a limit.", "Read the error: \"throttled\", \"rate exceeded\" or a 429 confirms it.", "Follow one request, and compare the use with each service's quota.", "Look for a metric that goes flat at a round number, like 1,000.", "Slow the callers down now, ask for more, and set an alarm at 80 percent."],

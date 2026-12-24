@@ -354,7 +354,7 @@
       checks: [
         "Write the six lines from memory, and say which apply to each kind of customer.",
         "Practice the transactor break-even with two reward rates.",
-        "Read Credit and fraud risk in the study guide for PD, LGD and EAD."
+        "Read the topic Credit and fraud risk for PD, LGD and EAD."
       ],
       q: "A card portfolio has 300,000 accounts. 60% carry an average balance of $2,000 at 22% interest. Everyone spends $6,000 a year, with 2% interchange and 1% rewards. Losses and funding are each 4% of balances, and running an account costs $60 a year. What is the yearly profit?",
       a: "I will work it per account first, for the two kinds of customer. A revolver carries $2,000 at 22%, which is $440 of interest. Both kinds spend $6,000, so interchange is $120 and rewards cost $60. The revolver also costs 4% of the balance in losses, $80, and 4% in funding, another $80, and every account costs $60 to run. So a revolver makes 440 plus 120, minus 60, 80, 80 and 60, which is $280 a year. A transactor makes 120 minus 60 minus 60, which is zero. 60% of 300,000 is 180,000 revolvers, times $280, so the portfolio makes about $50.4 million a year, all of it from revolvers. Two things I would point out. The transactors only break even, so any rise in rewards makes them lose money. And the revolvers are both the profit and the credit risk, so I would show the profit at a higher loss rate too.",
@@ -371,7 +371,7 @@
       s: "cfpb pc-cap-stat pc-cap-ab" },
 
     { id: "c-churn", group: "cases", imp: "less", title: "A churn and lifetime value case",
-      why: "Four reports: how to measure retention (Google), why it differs by segment, and at Chime the early signs that new users will stay and which sign-up channels bring the most value. Less important as a case of its own. The topic SaaS and finance metrics in the BI guide has the definitions. [[aced-google pc-da pc-chime]]",
+      why: "Four reports: how to measure retention (Google), why it differs by segment, and at Chime the early signs that new users will stay and which sign-up channels bring the most value. Less important as a case of its own. The topic SaaS and finance metrics has the definitions. [[aced-google pc-da pc-chime]]",
       what: "With a steady monthly churn rate, a customer stays 1 / churn months on average, so lifetime value is about the margin per month divided by the churn rate. Compare it with the cost to acquire a customer (CAC).",
       more: [
         { title: "Three channels, $10 a month of margin per customer (worked out)", head: ["Channel", "Monthly churn", "Lifetime value", "LTV / CAC"], rows: [

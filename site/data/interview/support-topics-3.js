@@ -536,7 +536,7 @@
         { q: "What's the difference between a CSM and an account executive?", a: "The account executive owns the deal and the contract. The CSM or TAM owns the use of the product after the deal: adoption, health, and the case for the renewal. They plan the account together." }
       ],
       deep: [
-        "The solutions guide has a topic on the same job from the solutions side, \"Technical account manager and customer success\", with a model answer for a quiet customer. Read it with this one.",
+        "The topic \"Technical account manager and customer success\" has the same job from the solutions side, with a model answer for a quiet customer. Read it with this one.",
         "Cloud vendors also have TAM roles inside their premium support plans. The AWS material on this site covers that version."
       ],
       basis: "frame", see: "se#t-tam" },
@@ -567,7 +567,7 @@
         { q: "They had a bad outage and say that they're looking at a competitor.", a: "Don't argue. Send the written review of what happened and what changed, offer a call with the engineering owner, and agree on how they'll see that it doesn't happen again. Then go back to their goals. The guide Incidents has the topic \"Talk to leaders about risk and cost\" for that talk." }
       ],
       deep: [
-        "GitLab's handbook page on customer health scoring builds the score from weighted measures, with product use worth half of it, and asks the CSM to read the score against where the customer is in its life with the product. The study guide for solutions roles covers that in its section \"Customer success and onboarding\". [[e_glhealth]]",
+        "GitLab's handbook page on customer health scoring builds the score from weighted measures, with product use worth half of it, and asks the CSM to read the score against where the customer is in its life with the product. The topic \"Customer success and onboarding\" covers that. [[e_glhealth]]",
         "A strong answer names who does what: the TAM owns the plan, the account executive owns the commercial talk, support owns the cases."
       ],
       basis: "frame", see: "se#t-tam" },
@@ -630,7 +630,7 @@
         { q: "How would you grow revenue in an account you inherit?", a: "Listen before you sell: meet the people, learn why they bought it and what's in the way. MongoDB's interview asked candidates to treat a use case as if they'd just inherited the account and say what they'd learn from the customer. [[e_mdbcs]] Growth follows when the first goal is met." }
       ],
       deep: [
-        "Objections about price, a competitor or security belong to the solutions side. The solutions guide has the topic \"Objections and competitors\". Read it if the loop includes a sales partner."
+        "Objections about price, a competitor or security belong to the solutions side. Read the topic \"Objections and competitors\" if the loop includes a sales partner."
       ],
       basis: "frame", see: "se#t-objections" },
 
@@ -685,12 +685,12 @@
       a: "First I'd ask the recruiter who plays the customer, how long I have, and whether there's a prep call. If there is one, I'd take it and change the deck after it, because the feedback shows what they score. Then I'd build it like a real first meeting. One slide on why they bought it, in their words from the prompt. One on what success looks like at 30, 60 and 90 days, with a number for each. One on who does what, on their side and ours. Then a short demo of the first thing their team will do, because seeing it beats any slide. Then risks, such as a team that's busy with other work, and how we'd handle them. And last, the next three steps with dates. Where the prompt leaves gaps, I'd say my assumption out loud. I'd plan 20 minutes of talk for a 30-minute slot, and leave the rest for questions, because how I answer those is what they'll remember.",
       next: [
         { q: "We didn't give you enough information. What did you assume?", a: "Have the list ready, on its own slide. Say which assumption matters most, and what you'd ask the real customer to check it in the first call." },
-        { q: "\"This is too technical for me.\"", a: "Stop, ask what they'd like to see, and give the one-sentence version: what it does for their team. Then go on at that level. The pattern \"Explain it simply\" in this guide has the method." },
+        { q: "\"This is too technical for me.\"", a: "Stop, ask what they'd like to see, and give the one-sentence version: what it does for their team. Then go on at that level. The question \"Explain it simply\" has the method." },
         { q: "Teach us something in ten minutes.", a: "Pick a topic that you know well and that has one clear idea, such as how a data pipeline catches bad rows. Use one example, check that they follow halfway, and end with a question to them." }
       ],
       deep: [
         "MongoDB says that its customer success challenge looks at passion for technology, a strategic mindset, adaptability and coachability. Coachability is why the prep call matters: show that you used the feedback. [[e_mdbcs22]]",
-        "A presentation for a sales engineer or solutions role is scored differently: more discovery and the product, less on the account. The solutions guide has the topic \"Presenting your own work\"."
+        "A presentation for a sales engineer or solutions role is scored differently: more discovery and the product, less on the account. See the topic \"Presenting your own work\"."
       ],
       basis: "frame", see: "se#t-present" }
   ]);

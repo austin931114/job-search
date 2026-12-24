@@ -5,7 +5,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "st-pvalue", group: "stats", imp: "more", title: "p-values and confidence intervals, and how people misread them",
-      why: "Four reports: explain a p-value, a p-value and power in an email test (Kikoff), p = 0.10 at a 0.05 level, and 95% intervals for two conversion rates (Capital One). Six more, on reading a result, need the same idea. The topic Experiments and basic statistics in the BI guide has the first definition. [[aced-st pc-kikoff pc-nda pc-cap-da]]",
+      why: "Four reports: explain a p-value, a p-value and power in an email test (Kikoff), p = 0.10 at a 0.05 level, and 95% intervals for two conversion rates (Capital One). Six more, on reading a result, need the same idea. The topic Experiments and basic statistics has the first definition. [[aced-st pc-kikoff pc-nda pc-cap-da]]",
       what: "A p-value is the chance of data at least this extreme if there were no effect. A 95% confidence interval is the range of effects the data fit, so it gives the size of the effect, which the p-value does not.",
       more: [
         { title: "What the American Statistical Association says, in short [[asa-p]]", items: [

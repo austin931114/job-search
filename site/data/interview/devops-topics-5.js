@@ -71,7 +71,7 @@
     { id: "sre-patterns", group: "rounds-sre", imp: "more", title: "Ten puzzles for SRE screens",
       why: "More important: two pointers, text tasks and grid or graph search make up more than half of the 29 reported puzzles, and all but one of those come from Google, Meta, Apple and Bloomberg.",
       terms: ["two-pointers", "breadth-first-search", "heap", "binary-search", "lru-cache", "big-o"],
-      what: "These ten original tasks have the shapes that came up in SRE and support screens. Each has a plain answer of 10 to 15 lines. Seven of them, with tests and model answers, are in the practice file `labs/support/coding_tasks.py`, and the other three answers are below. The patterns themselves are explained in the solutions guide, in the topic When the coding round is a puzzle. This table only says which idea each task needs and what it costs.",
+      what: "These ten original tasks have the shapes that came up in SRE and support screens. Each has a plain answer of 10 to 15 lines. Seven of them, with tests and model answers, are in the practice file `labs/support/coding_tasks.py`, and the other three answers are below. The patterns themselves are explained in the topic When the coding round is a puzzle. This table only says which idea each task needs and what it costs.",
       short: "Sorting both together costs n log n, but they're sorted already, so I can do better. I keep one pointer at the start of each list, and each time I take the smaller number and move its pointer. When one list runs out, I add what's left of the other. Every number is looked at once, so the time is one length plus the other, and the memory is the result list.",
       points: ["Putting the lists together and sorting works, but it costs n log n.", "Keep one pointer per list, take the smaller number each time, and move its pointer.", "When one list runs out, add what's left of the other.", "The time is one length plus the other, O(n + m), and the memory is the result list.", "Test an empty list, equal values, and one list much longer than the other."],
       table: { head: ["Task", "Idea", "Cost"], rows: [
@@ -241,7 +241,7 @@
     { id: "sre-nalsd", group: "rounds-sre", imp: "more", title: "Design with numbers (NALSD)",
       why: "More important: Google names the method and asks for the numbers. Design rounds at Cisco ThousandEyes and Meta were about systems at scale. The scaling questions (millions of requests, scaling up or out) are the same skill.",
       terms: ["nalsd", "peak-load", "latency-and-throughput", "single-point-of-failure", "static-stability"],
-      what: "Google's SRE workbook calls it non-abstract large system design: a design is only done when you can say how many machines, disks and network links it needs. Its method asks in turn: is it possible, can we do better, is it feasible at this size, is it resilient, can we do better. [[sre-nalsd]] Reported prompts include real-time analysis of social media posts, ad bidding and a multiplayer game. [[r-pf-goog]] The general sums for a design round are in the design guide, in the topic Numbers: size, load, cost and value. This topic adds the SRE part: machines, disks and failure.",
+      what: "Google's SRE workbook calls it non-abstract large system design: a design is only done when you can say how many machines, disks and network links it needs. Its method asks in turn: is it possible, can we do better, is it feasible at this size, is it resilient, can we do better. [[sre-nalsd]] Reported prompts include real-time analysis of social media posts, ad bidding and a multiplayer game. [[r-pf-goog]] The general sums for a design round are in the topic Numbers: size, load, cost and value. This topic adds the SRE part: machines, disks and failure.",
       short: "Numbers first: say 10 million requests a day, about 115 a second on average and maybe a few hundred in the busiest hour. If a load test shows one server handles 100 a second, I need about four at the peak, and I'd run six across three zones, so losing a zone leaves four. They sit behind a load balancer and keep no user data in memory. Then comes the database, usually the real limit.",
       points: ["Turn \"millions\" into requests a second, on average and in the busiest hour.", "Measure what one server can handle with a load test, then work out how many you need.", "Run enough copies that losing a whole zone still leaves enough for the peak.", "Scale out with many small copies that keep no user data in memory, behind a load balancer.", "Look at the database next, because it's usually the real limit."],
       table: { head: ["Step", "Example: 20,000 servers send their logs to one search service"], rows: [
@@ -285,7 +285,7 @@
         ["Cost", "Drop or sample debug lines at the source, keep the errors", "Logs grow faster than budgets"]
       ] },
       breaks: [
-        "**Delivered twice.** Most pipelines deliver at least once, so a reader that crashes may see the same events again. Make the writes safe to repeat, for example with an event ID. See the design guide's topic Idempotency: twice has the same effect as once.",
+        "**Delivered twice.** Most pipelines deliver at least once, so a reader that crashes may see the same events again. Make the writes safe to repeat, for example with an event ID. See the topic Idempotency: twice has the same effect as once.",
         "**One hot key.** Partition by customer, and one big customer fills one partition. Add a second part to the key, or partition by host.",
         "**The pipeline's own failures.** If it fails, you lose the logs that would tell you why. Give it its own simple numbers: lines in, lines out, lag."
       ],
@@ -344,7 +344,7 @@
       ] },
       breaks: [
         "**A 301 that you need to change.** A 301 may be cached without any cache headers, so some browsers keep going to the old target. [[rfc9110]]",
-        "**A viral link.** One code gets most of the traffic. The cache carries it, until its entry expires and every server asks the database at the same moment. See the design guide's topic Caches: keep a copy, and decide how old it may be.",
+        "**A viral link.** One code gets most of the traffic. The cache carries it, until its entry expires and every server asks the database at the same moment. See the topic Caches: keep a copy, and decide how old it may be.",
         "**Abuse.** Short links hide phishing. Check new links against a block list, and limit how many an account may create."
       ],
       checks: ["How many new links and clicks a day?", "Must links expire? May users choose a code?", "Do we need click counts?"],

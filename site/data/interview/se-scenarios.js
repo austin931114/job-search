@@ -319,7 +319,7 @@
         "Send the update every ten minutes, also when there is nothing new.",
         "Afterwards write down what happened, what fixed it, and what you will check before the next group starts."
       ],
-      fix: "They will remember two things: how fast you answered, and whether you did what you said. The guide on incidents on this site goes deeper into leading an outage and into writing updates.",
+      fix: "They will remember two things: how fast you answered, and whether you did what you said. The topics on incidents go deeper into leading an outage and into writing updates.",
       tell: "I see it, and it's affecting everyone. Please let the first group start with the printed list from yesterday. I'll write to you again at 8:20, whatever I know by then.",
       s: "cresta terminal"
     },

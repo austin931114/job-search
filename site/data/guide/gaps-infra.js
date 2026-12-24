@@ -666,7 +666,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Since February 12, 2026, deployment pipelines no longer support semantic models that haven't been upgraded to Enhanced Metadata.",
       "Azure DevOps can run the deployment: a PowerShell step that signs in with `Connect-PowerBIServiceAccount` and calls the Deploy all or Selective deploy API with `Invoke-PowerBIRestMethod`, or the open source Power BI automation tools extension. Microsoft recommends a service principal. One deployment takes at most 300 items.",
       "A service principal that deploys new semantic models or paginated reports becomes their owner, and Microsoft notes that a refresh can't be completed in that case. It also can't configure OAuth credentials or deploy dataflows.",
-      "Git is the other path, starting from Power BI project (PBIP) files, which the subject Power BI explains. Fabric describes four ways: a Git branch per stage; one release commit or tag on the main branch, deployed with fabric-cicd or the APIs; deployment pipelines with Git only in development; and a pattern for software vendors. fabric-cicd is Microsoft's open source Python library; it deploys everything each time and reads per-environment values from `parameter.yml`. As of December 2026, Git integration works with Azure DevOps (cloud only), GitHub and GitHub Enterprise (cloud only), and semantic models in Git are still in preview."
+      "Git is the other path, starting from Power BI project (PBIP) files, which the topic Power BI explains. Fabric describes four ways: a Git branch per stage; one release commit or tag on the main branch, deployed with fabric-cicd or the APIs; deployment pipelines with Git only in development; and a pattern for software vendors. fabric-cicd is Microsoft's open source Python library; it deploys everything each time and reads per-environment values from `parameter.yml`. As of December 2026, Git integration works with Azure DevOps (cloud only), GitHub and GitHub Enterprise (cloud only), and semantic models in Git are still in preview."
      ]
     }
    ],
@@ -957,7 +957,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "React 19.3 for contrast",
      "tier": "less",
-     "p": "React 19.3 (released 2026-09-09) is the latest version as of December 2026. The subject Languages in the posting that you do not use yet covers components, props and state, so here is only what differs from Angular. React has no router, HTTP client or dependency injection of its own; react.dev recommends a framework (Next.js App Router, React Router v7 or Expo), or a build tool such as Vite. In the page above, state moves to `useState`; the `fetch` and stream loop stay. For forms, pass a function to the form's `action` prop: React calls it with a `FormData` of the named inputs and resets uncontrolled fields when it succeeds, and `useFormStatus` gives a button inside the form a `pending` flag."
+     "p": "React 19.3 (released 2026-09-09) is the latest version as of December 2026. The topic Languages in the posting that you do not use yet covers components, props and state, so here is only what differs from Angular. React has no router, HTTP client or dependency injection of its own; react.dev recommends a framework (Next.js App Router, React Router v7 or Expo), or a build tool such as Vite. In the page above, state moves to `useState`; the `fetch` and stream loop stay. For forms, pass a function to the form's `action` prop: React calls it with a `FormData` of the named inputs and resets uncontrolled fields when it succeeds, and `useFormStatus` gives a button inside the form a `pending` flag."
     },
     {
      "part": "deep",
@@ -1234,7 +1234,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "Get the evidence: with `DEBUG = True`, `django.db.connection.queries` lists every SQL statement and its time, and `reset_queries()` clears the list. In tests, `with self.assertNumQueries(1):` fails when the count changes.",
-      "One query per row is the N+1 problem, explained in the subject on slow queries. For a foreign key or one-to-one, `select_related(\"customer\")` adds a SQL join. For many-to-many or reverse relations, `prefetch_related(\"tags\")` runs one query per relation and joins in Python.",
+      "One query per row is the N+1 problem, explained in the topic on slow queries. For a foreign key or one-to-one, `select_related(\"customer\")` adds a SQL join. For many-to-many or reverse relations, `prefetch_related(\"tags\")` runs one query per relation and joins in Python.",
       "In DRF, put the fix in the viewset's `queryset` or `get_queryset()`, because the serializer is what walks the relations.",
       "Then `print(Order.objects.filter(total__gt=100).explain())` shows the database's plan, such as a sequential scan that needs an index."
      ]
@@ -1295,7 +1295,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "ViewSet: one class per resource, with actions instead of `get()` and `post()`. A `ModelViewSet` has `list`, `retrieve`, `create`, `update`, `partial_update` and `destroy`; `@action` adds your own.",
       "Router: `DefaultRouter` makes the URLs, such as `orders/` (named `order-list`) and `orders/{pk}/` (`order-detail`), plus an API root. Give `basename` when the viewset has no `queryset` attribute.",
       "Scope data to the user in `get_queryset()`, such as `return self.request.user.accounts.all()`, so one customer cannot read another's rows.",
-      "Permissions: the default is `AllowAny`, so set `DEFAULT_PERMISSION_CLASSES`, for example to `IsAuthenticated`. The subject on sign-in covers the tokens themselves."
+      "Permissions: the default is `AllowAny`, so set `DEFAULT_PERMISSION_CLASSES`, for example to `IsAuthenticated`. The topic on sign-in covers the tokens themselves."
      ]
     },
     {
@@ -1939,7 +1939,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "How a controller works",
      "tier": "more",
-     "p": "A controller is a control loop: it watches objects through the API server, compares the desired state in each object's spec with the actual state, and acts to close the gap. Kubernetes's own controllers, such as the one behind Deployments, run inside kube-controller-manager. You write one when you add your own resource type: a CRD (CustomResourceDefinition) adds the type to the API, and your controller gives it meaning; together they are the operator pattern that the Kubernetes subject introduces. The user writes the spec and the controller writes the status, best as conditions. In controller-runtime, the Go library under kubebuilder (v0.25 as of December 2026), Reconcile receives only a name and namespace, so it is level-based: read the object, read the world, act, write the status. Return an error to retry with exponential backoff, set `RequeueAfter` to look again later, or wrap the error with `TerminalError` when a retry cannot help. Keep one controller per kind, as the kubebuilder book advises."
+     "p": "A controller is a control loop: it watches objects through the API server, compares the desired state in each object's spec with the actual state, and acts to close the gap. Kubernetes's own controllers, such as the one behind Deployments, run inside kube-controller-manager. You write one when you add your own resource type: a CRD (CustomResourceDefinition) adds the type to the API, and your controller gives it meaning; together they are the operator pattern that the Kubernetes topic introduces. The user writes the spec and the controller writes the status, best as conditions. In controller-runtime, the Go library under kubebuilder (v0.25 as of December 2026), Reconcile receives only a name and namespace, so it is level-based: read the object, read the world, act, write the status. Return an error to retry with exponential backoff, set `RequeueAfter` to look again later, or wrap the error with `TerminalError` when a retry cannot help. Keep one controller per kind, as the kubebuilder book advises."
     },
     {
      "part": "deep",
@@ -3023,14 +3023,14 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Remote servers: Streamable HTTP and authorization",
      "tier": "less",
-     "p": "Over HTTP the server has one endpoint, such as `/mcp`. The client POSTs each message with `Accept: application/json, text/event-stream` and the `MCP-Protocol-Version` and `Mcp-Method` headers, plus `Mcp-Name` on `tools/call`, `resources/read` and `prompts/get`; a notification gets `202 Accepted`. Check the `Origin` header and bind a local server to 127.0.0.1, so a web page cannot reach it. For authorization the server is an OAuth 2.1 resource server, the side that accepts tokens: with no token it answers 401 with `WWW-Authenticate: Bearer resource_metadata=\"...\"`, which points to its Protected Resource Metadata (RFC 9728). It checks that each token was issued for it, never passes a client's token on to another API, and reads the token only from the `Authorization` header, never the query string. The subject on sign-in covers OAuth itself."
+     "p": "Over HTTP the server has one endpoint, such as `/mcp`. The client POSTs each message with `Accept: application/json, text/event-stream` and the `MCP-Protocol-Version` and `Mcp-Method` headers, plus `Mcp-Name` on `tools/call`, `resources/read` and `prompts/get`; a notification gets `202 Accepted`. Check the `Origin` header and bind a local server to 127.0.0.1, so a web page cannot reach it. For authorization the server is an OAuth 2.1 resource server, the side that accepts tokens: with no token it answers 401 with `WWW-Authenticate: Bearer resource_metadata=\"...\"`, which points to its Protected Resource Metadata (RFC 9728). It checks that each token was issued for it, never passes a client's token on to another API, and reads the token only from the `Authorization` header, never the query string. The topic on sign-in covers OAuth itself."
     },
     {
      "part": "deep",
      "h": "Security for a server you build",
      "tier": "more",
      "ul": [
-      "Tool descriptions, annotations and tool results all reach the model as text, and text in the data can carry instructions. The subject on agents covers this prompt injection.",
+      "Tool descriptions, annotations and tool results all reach the model as text, and text in the data can carry instructions. The topic on agents covers this prompt injection.",
       "Least privilege: give the server a credential that can do only what its tools need, such as a read-only database user for read-only tools.",
       "Split tools that read from tools that change data, and have the host ask a person before a data-changing call.",
       "The spec puts these on the server: validate every input, check access on every call, rate-limit, and clean outputs. Log each call for audit, and keep secrets out of results and logs."

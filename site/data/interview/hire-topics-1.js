@@ -188,7 +188,7 @@
         "**Tell your best story again.** Don't assume that what you told the recruiter reached the manager.",
         "**Interviewers judge on their own.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more, on a scale of 1 to 4. [[ashby]]",
         "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours.",
-        "**How you work.** Managers also ask how you set priorities, handle an unclear task, work with customers and other teams, disagree and then commit, and learn a new tool fast. Have one real example for each, and for support or cloud roles one problem you solved step by step. The study subject \"Stories: mistakes, conflict, bad news\" helps you build them."
+        "**How you work.** Managers also ask how you set priorities, handle an unclear task, work with customers and other teams, disagree and then commit, and learn a new tool fast. Have one real example for each, and for support or cloud roles one problem you solved step by step. The topic \"Stories: mistakes, conflict, bad news\" helps you build them."
       ],
       breaks: [
         "A project story that says \"we\" all the way through, so the manager can't find your part.",

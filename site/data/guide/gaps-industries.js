@@ -172,7 +172,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Letting the agent read long lists, links or long numbers aloud. Speak short sentences, offer two or three choices, and read numbers in small groups.",
           "Keeping the unsaid part of an interrupted reply in the history, so the model thinks the caller heard it.",
           "A transfer that drops the context. Pass the reason, the details collected and a short summary, so the person does not start over.",
-          "Trusting an AI grader of calls that nobody has checked. The subject \"Does the AI work? Test sets and graders\" covers how to build the test set and check the grader."
+          "Trusting an AI grader of calls that nobody has checked. The topic \"Does the AI work? Test sets and graders\" covers how to build the test set and check the grader."
         ]
       },
       {
@@ -237,7 +237,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: voice is not chat",
         "tier": "less",
-        "p": "A caller has no screen: no buttons, lists or links, and no way to scroll back. So keep each reply to one or two short sentences, offer at most three choices, and read key values back. Digits are often easier on the keypad (DTMF, the tones a phone sends) than by voice. Silence, crosstalk and interruptions do not happen in chat. Amazon Lex shows the classic design: an intent lists the slots it needs, the bot prompts for each required slot until it has a value, and every bot has a fallback intent for input it cannot match. Lex now adds an LLM option (assisted NLU) to understand more ways of saying the same thing. The duty to tell people that they are talking to an AI (EU AI Act, since 2026-08-02) is in the subject \"B2B SaaS: seats, usage and outcome prices\"."
+        "p": "A caller has no screen: no buttons, lists or links, and no way to scroll back. So keep each reply to one or two short sentences, offer at most three choices, and read key values back. Digits are often easier on the keypad (DTMF, the tones a phone sends) than by voice. Silence, crosstalk and interruptions do not happen in chat. Amazon Lex shows the classic design: an intent lists the slots it needs, the bot prompts for each required slot until it has a value, and every bot has a fallback intent for input it cannot match. Lex now adds an LLM option (assisted NLU) to understand more ways of saying the same thing. The duty to tell people that they are talking to an AI (EU AI Act, since 2026-08-02) is in the topic \"B2B SaaS: seats, usage and outcome prices\"."
       },
       {
         "part": "deep",
@@ -599,8 +599,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Score every call automatically** with a written rubric: qualified correctly, transferred to the right team, required phrases said (such as disclosures), facts correct, sentiment, handle time.",
           "**Listen to a planned sample,** not a random handful: every call with a failed transfer, a long silence, a caller asking twice for a person or negative sentiment, plus a random set per intent to check the automatic scores.",
-          "**Calibrate.** Two reviewers score the same calls; where they disagree, fix the rubric before you trust the numbers. The subject \"Does the AI work? Test sets and graders\" covers checking graders.",
-          "**Compare versions fairly.** When you test a new prompt, split callers at random, fix the measure in advance (qualified-transfer rate, repeat calls), and run long enough to cover every weekday. The subject \"A/B tests: design, pitfalls and the readout\" covers the test design.",
+          "**Calibrate.** Two reviewers score the same calls; where they disagree, fix the rubric before you trust the numbers. The topic \"Does the AI work? Test sets and graders\" covers checking graders.",
+          "**Compare versions fairly.** When you test a new prompt, split callers at random, fix the measure in advance (qualified-transfer rate, repeat calls), and run long enough to cover every weekday. The topic \"A/B tests: design, pitfalls and the readout\" covers the test design.",
           "**When transfers drop, check in order:** did the prompt or the qualifying rules change, did the target queue's hours or staffing change, did the transfer itself fail (busy, no answer, SIP errors), or did the mix of callers change? Split by day, intent and agent version."
         ]
       },
@@ -608,7 +608,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: using the numbers in a demo",
         "tier": "less",
-        "tip": "Open with the client's numbers, not the product: the billing queue answers 76% of calls within 30 seconds, and 13% of callers call back within a week. Then show the one flow that moves those numbers, and the report that will prove it. The subject \"The mock demo\" covers the demo itself, and \"Objections, competitors and salespeople\" covers the question of why not a rival."
+        "tip": "Open with the client's numbers, not the product: the billing queue answers 76% of calls within 30 seconds, and 13% of callers call back within a week. Then show the one flow that moves those numbers, and the report that will prove it. The topic \"The mock demo\" covers the demo itself, and \"Objections, competitors and salespeople\" covers the question of why not a rival."
       }
     ],
     "check": [
@@ -864,7 +864,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**A new local number cannot text US customers. Why?** It is not linked to an approved 10DLC campaign. The case \"A third of the texts never arrive (Twilio)\" in the subject \"When a mobile app fails\" walks through the error this causes."
+          "**A new local number cannot text US customers. Why?** It is not linked to an approved 10DLC campaign. The case \"A third of the texts never arrive (Twilio)\" in the topic \"When a mobile app fails\" walks through the error this causes."
         ]
       },
       {
@@ -2376,7 +2376,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "The subject \"Freight cost analysis\" says which system holds which record: the ERP (the company's main system for orders and accounting), the TMS, and the freight audit and payment provider. It also shows how to clean and match the keys that join them. This section is about the records themselves. A shipment (some systems call it a load) is the center. Around it hang a tender and its answer, a rate and the expected cost it produced, status events, the bill of lading, the carrier's invoice with its charge lines, the audit result, the payment and the general ledger coding. A freight audit and payment provider, such as Cass Information Systems, takes in the invoices (by EDI where it can), audits them, pays the carriers, and sends cost allocation and accrual files back into the company's accounting system."
+        "p": "The topic \"Freight cost analysis\" says which system holds which record: the ERP (the company's main system for orders and accounting), the TMS, and the freight audit and payment provider. It also shows how to clean and match the keys that join them. This section is about the records themselves. A shipment (some systems call it a load) is the center. Around it hang a tender and its answer, a rate and the expected cost it produced, status events, the bill of lading, the carrier's invoice with its charge lines, the audit result, the payment and the general ledger coding. A freight audit and payment provider, such as Cass Information Systems, takes in the invoices (by EDI where it can), audits them, pays the carriers, and sends cost allocation and accrual files back into the company's accounting system."
       },
       {
         "part": "deep",
@@ -2579,7 +2579,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Nebius's Logistics Planning Specialist posting asks for working knowledge of a TMS, Project44, Jira or similar tools. It asks for shipment tracking on lanes such as Taiwan to Europe and Taiwan to the US and for handing confirmed deliveries to Transport Coordination for slot booking and security pre-arrival information, and it counts RMA (failed hardware sent back) as a source of demand. Its card's likely questions (inferred from the posting) include an ETA that slips two weeks past the date a site needs the hardware. The subject \"Delivery and capacity forecasts\" covers the rolling forecast and the kinds of gaps; this section covers the data behind each shipment."
+        "p": "Nebius's Logistics Planning Specialist posting asks for working knowledge of a TMS, Project44, Jira or similar tools. It asks for shipment tracking on lanes such as Taiwan to Europe and Taiwan to the US and for handing confirmed deliveries to Transport Coordination for slot booking and security pre-arrival information, and it counts RMA (failed hardware sent back) as a source of demand. Its card's likely questions (inferred from the posting) include an ETA that slips two weeks past the date a site needs the hardware. The topic \"Delivery and capacity forecasts\" covers the rolling forecast and the kinds of gaps; this section covers the data behind each shipment."
       },
       {
         "part": "deep",
@@ -2846,7 +2846,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Nash's Technical Support Specialist handles tickets on configuration, error patterns, API and webhook problems and account-specific behavior, and its card's likely questions (inferred from the posting and Nash's documentation) include orders with no courier and webhooks marked delivered that the merchant never processed. Nash's own documentation lists the common errors: no eligible providers, no valid quotes, failed autodispatch and duplicate external IDs. If you know the lifecycle, you can place a ticket on the right step in a minute. The subject \"APIs: pages, limits, retries and webhooks\" covers retries and signatures in general."
+        "p": "Nash's Technical Support Specialist handles tickets on configuration, error patterns, API and webhook problems and account-specific behavior, and its card's likely questions (inferred from the posting and Nash's documentation) include orders with no courier and webhooks marked delivered that the merchant never processed. Nash's own documentation lists the common errors: no eligible providers, no valid quotes, failed autodispatch and duplicate external IDs. If you know the lifecycle, you can place a ticket on the right step in a minute. The topic \"APIs: pages, limits, retries and webhooks\" covers retries and signatures in general."
       },
       {
         "part": "deep",
@@ -3058,7 +3058,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Exiger sells an AI platform for supply chain, procurement, trade compliance and third-party risk, and its technical account management role works with clients whose data and questions use these words: sub-tier suppliers, forced labor screening, UFLPA. Candidate reports for other Exiger roles describe a phone screen that asks about industry knowledge, and its posting calls Exiger a two-time Leader in Gartner's Magic Quadrant for Supplier Risk Management. TTM Technologies' Procurement Buyer posting requires compliance with ITAR, EAR and OFAC, and Nebius's planning posting lists freight, customs and trade compliance as a bonus. The subject \"Security and identity\" explains third-party risk in general."
+        "p": "Exiger sells an AI platform for supply chain, procurement, trade compliance and third-party risk, and its technical account management role works with clients whose data and questions use these words: sub-tier suppliers, forced labor screening, UFLPA. Candidate reports for other Exiger roles describe a phone screen that asks about industry knowledge, and its posting calls Exiger a two-time Leader in Gartner's Magic Quadrant for Supplier Risk Management. TTM Technologies' Procurement Buyer posting requires compliance with ITAR, EAR and OFAC, and Nebius's planning posting lists freight, customs and trade compliance as a bonus. The topic \"Security and identity\" explains third-party risk in general."
       },
       {
         "part": "deep",
@@ -3334,7 +3334,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "Export controls decide who may receive certain goods, software and technology. For GPU servers the rules are the EAR (Title 15 of the Code of Federal Regulations, parts 730 to 774), run by BIS in the Department of Commerce. Each item has an ECCN, and the license need depends on the ECCN, the destination, the end user and the end use. Customs is the other side: the importing country decides whether the goods may enter and what duty they pay. Releasing controlled technology to a foreign person inside the US is a deemed export to that person's country; as of December 2026 the advanced computing license rules in section 742.6 of the EAR do not apply to deemed exports. The subject \"Lead times, stock and freight\" explains HTS codes and Incoterms, and \"Freight cost analysis\" explains customs holds and the entry fees."
+        "p": "Export controls decide who may receive certain goods, software and technology. For GPU servers the rules are the EAR (Title 15 of the Code of Federal Regulations, parts 730 to 774), run by BIS in the Department of Commerce. Each item has an ECCN, and the license need depends on the ECCN, the destination, the end user and the end use. Customs is the other side: the importing country decides whether the goods may enter and what duty they pay. Releasing controlled technology to a foreign person inside the US is a deemed export to that person's country; as of December 2026 the advanced computing license rules in section 742.6 of the EAR do not apply to deemed exports. The topic \"Lead times, stock and freight\" explains HTS codes and Incoterms, and \"Freight cost analysis\" explains customs holds and the entry fees."
       },
       {
         "part": "deep",
@@ -6205,7 +6205,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: fiscalization",
         "tier": "less",
-        "p": "Some countries make each retail sale pass through the tax office as it happens. This is **fiscalization**. In Croatia the till sends each receipt to the Tax Administration, which returns a unique code (the JIR); the receipt shows it with the seller's own security code (the ZKI) and a QR code. Since 2026-01-01 Croatia's Fiskalizacija 2.0 also makes VAT-registered businesses issue and receive business invoices as e-invoices and fiscalize them. For a platform this is a country-by-country add-on, which is why the Shopify posting lists fiscalization among what tax partners provide. The section 'E-invoicing: formats, networks, clearance and the 2026 deadlines' covers the business invoice side."
+        "p": "Some countries make each retail sale pass through the tax office as it happens. This is **fiscalization**. In Croatia the till sends each receipt to the Tax Administration, which returns a unique code (the JIR); the receipt shows it with the seller's own security code (the ZKI) and a QR code. Since 2026-01-01 Croatia's Fiskalizacija 2.0 also makes VAT-registered businesses issue and receive business invoices as e-invoices and fiscalize them. For a platform this is a country-by-country add-on, which is why the Shopify posting lists fiscalization among what tax partners provide. The topic 'E-invoicing: formats, networks, clearance and the 2026 deadlines' covers the business invoice side."
       }
     ],
     "check": [
@@ -6706,7 +6706,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What is a nonce?** A counter in each Ethereum transaction from an account. It stops the same signed transaction from being replayed, and keeps an account's transactions in order.",
           "**Why does a transfer sit pending?** It waits in the pool of pending transactions until a validator includes it, and validators pick the ones that pay enough. A fee below the going rate waits longer.",
           "**How many confirmations are enough?** It depends on the chain and the amount. On Ethereum wait for finality, about 15 minutes; a custodian sets its own rule for each asset.",
-          "**Is a stablecoin different on the chain?** No. USDC is an ordinary token contract. What makes it a payment stablecoin is its issuer and reserves, covered in the subject \"Fintech: payments, lending, identity and insurance\"."
+          "**Is a stablecoin different on the chain?** No. USDC is an ordinary token contract. What makes it a payment stablecoin is its issuer and reserves, covered in the topic \"Fintech: payments, lending, identity and insurance\"."
         ]
       },
       {
@@ -6914,7 +6914,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What should a client do before a delisting of a staked asset?** Start unstaking early. On a chain with 21 days of unbonding, a 30-day notice leaves little time for approvals and the withdrawal.",
           "**What is liquid staking?** A protocol gives a tradable receipt token for staked coins. SEC staff covered it on 2025-08-05, and the Commission's 2026-03-17 interpretation covers it too. Restaking is still left out.",
           "**Why do rewards vary?** They depend on how much is staked across the network, whether the validator is online, and, on Ethereum, the tips in the blocks it proposes.",
-          "**How does Coinbase earn from staking?** It counts in subscriptions and services, now about half of Coinbase's net revenue. The subject \"Fintech: payments, lending, identity and insurance\" has the numbers."
+          "**How does Coinbase earn from staking?** It counts in subscriptions and services, now about half of Coinbase's net revenue. The topic \"Fintech: payments, lending, identity and insurance\" has the numbers."
         ]
       },
       {
@@ -7320,7 +7320,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "**Multisig or MPC?** Multisig: several keys, and the chain checks, say, 2 of 3 signatures. MPC (multi-party computation): shares of one key sign together, and the chain sees one signature.",
-          "**What does a SOC 1 Type II report tell a client?** An outside auditor tested, over months, the custodian's controls that feed the client's financial statements, such as how balances are recorded. The subject \"Security and identity\" covers SOC 2.",
+          "**What does a SOC 1 Type II report tell a client?** An outside auditor tested, over months, the custodian's controls that feed the client's financial statements, such as how balances are recorded. The topic \"Security and identity\" covers SOC 2.",
           "**How can an omnibus wallet count as segregated?** It holds only client assets, with each client's share in the books at all times, as NYDFS's 2025 guidance requires; Coinbase calls it legally segregated, operationally commingled.",
           "**How long does a withdrawal from cold storage take?** Plan in hours. After approvals and any video call, Coinbase processes it in a batch, usually two to three hours from the batch start.",
           "**Did the rules change in 2026?** On 2026-10-01 the SEC proposed new custody rules that would cover how advisers hold crypto, and on 2026-12-08 rules for broker-dealers. As of 2026-12-23 both are still proposals."
@@ -7683,7 +7683,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "A cut-off with no time zone, or a date with no time.",
           "Not saying what happens to a client who does nothing.",
           "No decision record: who decided, on which facts, with which Legal and Compliance sign-offs.",
-          "Skipping the after-check. The subject \"When two numbers disagree\" shows how to compare balances before and after.",
+          "Skipping the after-check. The topic \"When two numbers disagree\" shows how to compare balances before and after.",
           "Giving Vault clients the same cut-off as everyone, with no time for approvals, a video call and the next processing batch."
         ]
       },
@@ -7853,7 +7853,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "An order book lists, for one instrument, the resting buy orders (bids) and sell orders (asks or offers), sorted by price; the subject \"Employer market: Databento\" names its parts. The matching engine is the exchange's program that takes each new order and either matches it against the book or adds it to the book. A limit order names a price and may wait; a market order takes what is there. An immediate-or-cancel order fills what it can at once and cancels the rest. When an order crosses the spread, it trades against the best resting orders on the other side until it is filled or nothing at its price is left."
+        "p": "An order book lists, for one instrument, the resting buy orders (bids) and sell orders (asks or offers), sorted by price; the topic \"Employer market: Databento\" names its parts. The matching engine is the exchange's program that takes each new order and either matches it against the book or adds it to the book. A limit order names a price and may wait; a market order takes what is there. An immediate-or-cancel order fills what it can at once and cancels the rest. When an order crosses the spread, it trades against the best resting orders on the other side until it is filled or nothing at its price is left."
       },
       {
         "part": "deep",
@@ -8123,7 +8123,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "A schema is the shape of the records you ask for. Databento builds all of them from the same feeds, at different levels of detail: L3, every order (MBO); L2, the top 10 price levels (MBP-10); L1, the top of the book and the trades (MBP-1, TBBO, BBO and trades); and L0, summaries such as OHLCV bars. Other L0 schemas add instrument definitions (symbol, expiration, tick size, strike), statistics (such as open interest and official settlement prices) and status messages (such as halts and auctions). Every record starts with the same header: rtype (the kind of record), publisher, instrument ID and ts_event. The subject \"Employer market: Databento\" defines the order book and the main schemas; the work here is choosing and reading them."
+        "p": "A schema is the shape of the records you ask for. Databento builds all of them from the same feeds, at different levels of detail: L3, every order (MBO); L2, the top 10 price levels (MBP-10); L1, the top of the book and the trades (MBP-1, TBBO, BBO and trades); and L0, summaries such as OHLCV bars. Other L0 schemas add instrument definitions (symbol, expiration, tick size, strike), statistics (such as open interest and official settlement prices) and status messages (such as halts and auctions). Every record starts with the same header: rtype (the kind of record), publisher, instrument ID and ts_event. The topic \"Employer market: Databento\" defines the order book and the main schemas; the work here is choosing and reading them."
       },
       {
         "part": "deep",
@@ -8408,7 +8408,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "Symbology is the mapping between the names people use and the IDs in the data; the subject \"Employer market: Databento\" defines it. In practice there are four symbol types (stype): raw_symbol, the venue's own name; instrument_id, the number in every record; parent, a whole product such as ES.FUT or ES.OPT; and continuous, a rule such as ES.c.0. A futures contract is an agreement to buy or sell at a set date, so a product has one contract per delivery month, and the front month is the nearest. CME's month codes run F, G, H, J, K, M, N, Q, U, V, X, Z for January to December. An option gives the right, not the duty, to buy (a call) or sell (a put) at a set strike price, so one product can have thousands of instruments."
+        "p": "Symbology is the mapping between the names people use and the IDs in the data; the topic \"Employer market: Databento\" defines it. In practice there are four symbol types (stype): raw_symbol, the venue's own name; instrument_id, the number in every record; parent, a whole product such as ES.FUT or ES.OPT; and continuous, a rule such as ES.c.0. A futures contract is an agreement to buy or sell at a set date, so a product has one contract per delivery month, and the front month is the nearest. CME's month codes run F, G, H, J, K, M, N, Q, U, V, X, Z for January to December. An option gives the right, not the duty, to buy (a call) or sell (a put) at a set strike price, so one product can have thousands of instruments."
       },
       {
         "part": "deep",
@@ -8651,7 +8651,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "A VAST response is one XML document. Its root, VAST, gives the version, such as 4.2. Inside sit one or more Ad elements. An Ad holds either an InLine, the ad itself, or a Wrapper, which points to another ad server through VASTAdTagURI. An InLine carries AdSystem (who served it), AdTitle, AdServingId (an ID for this one serving), one or more Impression URLs, an Error URL, and Creatives. A Linear creative (a video ad that takes over the screen) holds its Duration, TrackingEvents, VideoClicks and MediaFiles: one MediaFile per encoding (type, size, bitrate) and, since VAST 4, a Mezzanine source file for stitching servers and an InteractiveCreativeFile for SIMID. AdVerifications lists the Open Measurement scripts. The subject \"Ad tech: the auction, the impression and two counts that disagree\" explains InLine against Wrapper and the error codes; this text adds the events, the newer files and what replaced VPAID."
+        "p": "A VAST response is one XML document. Its root, VAST, gives the version, such as 4.2. Inside sit one or more Ad elements. An Ad holds either an InLine, the ad itself, or a Wrapper, which points to another ad server through VASTAdTagURI. An InLine carries AdSystem (who served it), AdTitle, AdServingId (an ID for this one serving), one or more Impression URLs, an Error URL, and Creatives. A Linear creative (a video ad that takes over the screen) holds its Duration, TrackingEvents, VideoClicks and MediaFiles: one MediaFile per encoding (type, size, bitrate) and, since VAST 4, a Mezzanine source file for stitching servers and an InteractiveCreativeFile for SIMID. AdVerifications lists the Open Measurement scripts. The topic \"Ad tech: the auction, the impression and two counts that disagree\" explains InLine against Wrapper and the error codes; this text adds the events, the newer files and what replaced VPAID."
       },
       {
         "part": "deep",
@@ -8960,7 +8960,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "A TV ad break works like a commercial break on cable: several ads in a row. OpenRTB, the IAB standard for bid requests, added pod bidding in version 2.6. A structured pod is a set of fixed slots, each sent as its own impression with the same `podid` and a position, `slotinpod`: 1 first, -1 last, 2 first or last, 0 any. A dynamic pod is one impression that says how many seconds to fill and how many ads at most. A hybrid pod mixes both. Server-side ad insertion is a way to deliver the ads: instead of the player pausing the show and fetching each ad, a stitching server cuts the ads into the stream itself, so even a simple TV player shows them smoothly. The subject \"Ad tech: the auction, the impression and two counts that disagree\" explains ads.txt itself."
+        "p": "A TV ad break works like a commercial break on cable: several ads in a row. OpenRTB, the IAB standard for bid requests, added pod bidding in version 2.6. A structured pod is a set of fixed slots, each sent as its own impression with the same `podid` and a position, `slotinpod`: 1 first, -1 last, 2 first or last, 0 any. A dynamic pod is one impression that says how many seconds to fill and how many ads at most. A hybrid pod mixes both. Server-side ad insertion is a way to deliver the ads: instead of the player pausing the show and fetching each ad, a stitching server cuts the ads into the stream itself, so even a simple TV player shows them smoothly. The topic \"Ad tech: the auction, the impression and two counts that disagree\" explains ads.txt itself."
       },
       {
         "part": "deep",
@@ -9457,7 +9457,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "A change on a construction job has two sides. Upstream, the owner pays the general contractor under the prime contract. Downstream, the general contractor pays each subcontractor under a subcontract, which Procore calls a commitment. A change event records that something changed (an owner request, a design error, a site condition) and might cost money. A potential change order (PCO) prices it for the owner; a commitment potential change order (CPCO) prices it for the subcontractor. A change order request (COR) bundles PCOs for the owner's approval. The approved documents are the prime contract change order (PCCO) upstream and the commitment change order downstream, which Holder calls the subcontractor change order (SCO). The subject \"Change orders and cost reports\" walks through the steps from event to signature; this text adds the names and the tiers."
+        "p": "A change on a construction job has two sides. Upstream, the owner pays the general contractor under the prime contract. Downstream, the general contractor pays each subcontractor under a subcontract, which Procore calls a commitment. A change event records that something changed (an owner request, a design error, a site condition) and might cost money. A potential change order (PCO) prices it for the owner; a commitment potential change order (CPCO) prices it for the subcontractor. A change order request (COR) bundles PCOs for the owner's approval. The approved documents are the prime contract change order (PCCO) upstream and the commitment change order downstream, which Holder calls the subcontractor change order (SCO). The topic \"Change orders and cost reports\" walks through the steps from event to signature; this text adds the names and the tiers."
       },
       {
         "part": "deep",
@@ -9500,7 +9500,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Mixing cost and revenue: the SCO is cost, the PCCO is revenue, and the markup is the difference between them.",
           "Submitting CORs out of order or without backup, so the owner's reviewer sends them back and the backlog ages.",
           "Letting HELIX, Procore and the cost report drift apart, so each shows a different open total.",
-          "Pricing a change without its time impact; the subject \"Change orders and cost reports\" covers time as well as cost."
+          "Pricing a change without its time impact; the topic \"Change orders and cost reports\" covers time as well as cost."
         ]
       },
       {
@@ -9693,7 +9693,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Holder's Project Controls Engineer posting for its Manassas, Virginia project and its Cost Engineer posting in Bristow both ask the engineer to review, update and ensure the accuracy of MEP manifest billing, and to gain exposure to subcontractor cash flows and owner billing. The Holder interview can ask how you would check that MEP billing matches what was delivered. The subject \"The owner's side of capital projects\" says to check retainage and stored materials on each pay application; this text shows how the columns work and how to test them against deliveries."
+        "p": "Holder's Project Controls Engineer posting for its Manassas, Virginia project and its Cost Engineer posting in Bristow both ask the engineer to review, update and ensure the accuracy of MEP manifest billing, and to gain exposure to subcontractor cash flows and owner billing. The Holder interview can ask how you would check that MEP billing matches what was delivered. The topic \"The owner's side of capital projects\" says to check retainage and stored materials on each pay application; this text shows how the columns work and how to test them against deliveries."
       },
       {
         "part": "deep",
@@ -9923,7 +9923,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Hilton's Associate, Global Capital Projects posting in McLean, Virginia lists occupancy and utilization analysis and project dashboards among its duties, and names move readiness and handing the space over to local Workplace Services as part of tracking, reporting and closeout. The role sits in Corporate Real Estate and Capital Investments and partners with Workplace Services, Corporate Real Estate and project teams. The hiring manager can ask how you would show that a floor is used enough, and what has to be true before people move into a renovated space. The subject \"The owner's side of capital projects\" covers closeout and the punch list; this text adds the occupancy numbers and the move."
+        "p": "Hilton's Associate, Global Capital Projects posting in McLean, Virginia lists occupancy and utilization analysis and project dashboards among its duties, and names move readiness and handing the space over to local Workplace Services as part of tracking, reporting and closeout. The role sits in Corporate Real Estate and Capital Investments and partners with Workplace Services, Corporate Real Estate and project teams. The hiring manager can ask how you would show that a floor is used enough, and what has to be true before people move into a renovated space. The topic \"The owner's side of capital projects\" covers closeout and the punch list; this text adds the occupancy numbers and the move."
       },
       {
         "part": "deep",

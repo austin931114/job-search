@@ -8,8 +8,9 @@
 // twice, or that two banks took from the same report, counts once.
 // What it writes:
 //   q      every question: ask (the question as an interviewer says it), also (other wordings), n (reports) and src (at most 3)
-//   jobs   by family and round, most asked first: [ref, reports for this round], or [ref, 0, reports for the family's other
-//          rounds] when the study sheets of this round cover its topic. ask.js puts what no report names behind them
+//   jobs   by family and round, most asked first: [ref, reports for this round], then [ref, 0, reports for the family's other
+//          rounds] when the study sheets of this round cover its topic, then for a first call [ref, 0, 0], what recruiters ask in
+//          other families. ask.js puts what no report names behind them
 //   of     by family and round, the number of interviews reported, so that ask.js can say how often a question comes
 //   more   by topic, the files of data/interview/ with its short items (Ask.loadMore)
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
@@ -121,6 +122,9 @@ refs.forEach((ref) => {
 const jobs = {}, of = {};
 // { ref: number of reports } of some rows.
 function count(list) { const by = {}, n = {}; list.forEach((r) => { (by[r.ref] = by[r.ref] || []).push(r); }); Object.keys(by).forEach((r) => { n[r] = distinct(by[r]); }); return n; }
+// What recruiters ask: by question, the reports, and the job families that they come from.
+const inCalls = rows.filter((r) => r.kind === 'recruiter'), calls = count(inCalls), wide = {};
+inCalls.forEach((r) => { (wide[r.ref] = wide[r.ref] || new Set()); r.fams.forEach((j) => wide[r.ref].add(j)); });
 if (rows.length) families.forEach((fam) => {
   const mine = rows.filter((r) => r.fams.indexOf(fam) >= 0), total = count(mine);
   jobs[fam] = {}; of[fam] = {};
@@ -129,12 +133,14 @@ if (rows.length) families.forEach((fam) => {
     sheet.flatMap((id) => { const t = Ask.topic(id); return t.core.concat(t.extra); }).forEach((r, i) => { if (!(r in order)) order[r] = i; });
     // Asked as often: first the topics that matter most for this round on the study sheets, then the other topics on them, then the rest.
     const near = (r) => { const t = Ask.topicOf(r); return more.indexOf(t) >= 0 ? 0 : sheet.indexOf(t) >= 0 ? 1 : 2; }, rank = (r) => (r in order ? order[r] : 1e6);
-    const tie = (a, b) => near(a) - near(b) || total[b] - total[a] || all[b] - all[a] || rank(a) - rank(b) || (a < b ? -1 : 1);
+    const tie = (a, b) => near(a) - near(b) || (total[b] || 0) - (total[a] || 0) || all[b] - all[a] || rank(a) - rank(b) || (a < b ? -1 : 1);
     // Several reports of one employer on a topic that matters less for this round, such as its own product, count once.
     Object.keys(n).forEach((r) => { if (n[r] > 1 && near(r) && new Set(here.filter((x) => x.ref === r).map(maker)).size === 1) n[r] = 1; });
     const list = Object.keys(n).sort((a, b) => n[b] - n[a] || tie(a, b)).map((r) => [r, n[r]]);
     const other = Object.keys(total).filter((r) => !n[r] && sheet.indexOf(Ask.topicOf(r)) >= 0).sort((a, b) => total[b] - total[a] || tie(a, b)).map((r) => [r, 0, total[r]]);
-    if (list.length || other.length) jobs[fam][kind] = list.concat(other);
+    // First calls are alike for all jobs: what most families are asked comes first.
+    const first = kind === 'recruiter' ? Object.keys(calls).filter((r) => !total[r] && sheet.indexOf(Ask.topicOf(r)) >= 0).sort((a, b) => wide[b].size - wide[a].size || calls[b] - calls[a] || tie(a, b)).map((r) => [r, 0, 0]) : [];
+    if (list.length || other.length || first.length) jobs[fam][kind] = list.concat(other, first);
     of[fam][kind] = distinct(every.filter((r) => r.kind === kind && r.fams.indexOf(fam) >= 0));
   });
 });

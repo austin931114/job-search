@@ -346,7 +346,7 @@
         { do: "Is it one target, or all of them?", cmd: "sudo mtr -rwc 50 HOST", tells: "It shows loss and time for each router on the way. Loss at one router alone means little, loss from there to the end is real. Compare with another target and another server. On Amazon Linux, install it first: `sudo dnf install mtr`. [[n-mtr]]" },
         { do: "Has the instance reached a network limit?", cmd: "ip -br link; ethtool -S ens5 | grep exceeded", tells: "The first command shows the name of the interface. If a number grows, the instance has reached a limit. A bigger type helps for bandwidth and packets, but not for `linklocal_allowance_exceeded`. This limit for DNS and metadata is the same for every type. [[ec2-ena vpc-dns]]" }
       ],
-      fix: "Repair the step that takes the time: the DNS server, the way, the limit, or the app on the other side. The networking guide has the AWS side: limits, routes and the monitors in CloudWatch.",
+      fix: "Repair the step that takes the time: the DNS server, the way, the limit, or the app on the other side. The topics on networking have the AWS side: limits, routes and the monitors in CloudWatch.",
       tell: "Your measurement shows each step of the call. The connection is fast, but five seconds go into the lookup of the name. So the next thing to check is the DNS servers." },
 
     { id: "sc-502", group: "net", imp: "more", title: "The website shows \"502 Bad Gateway\"",

@@ -54,7 +54,7 @@
       s: "cfpb-dispute aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime" },
 
     { id: "pr-drop", group: "product", imp: "more", title: "Diagnosing a metric drop: the follow-ups",
-      why: "Five reports, such as calls per user fell and you must argue it may be fine (Meta), and orders fell in one city (DoorDash). The topic Business cases: why did this number move? in the BI guide has the first answer, and this one the follow-ups. [[blind-meta pc-pa aced-st pc-meta-pa]]",
+      why: "Five reports, such as calls per user fell and you must argue it may be fine (Meta), and orders fell in one city (DoorDash). The topic Business cases: why did this number move? has the first answer, and this one the follow-ups. [[blind-meta pc-pa aced-st pc-meta-pa]]",
       what: "First check that the drop is real, then split the metric into parts (funnel steps, platform, region, new and returning users) until one part explains most of it, then test the cause that part points to.",
       more: [
         { title: "Browse-to-order conversion, split by step (worked out)", head: ["Step", "Last week", "This week"], rows: [
@@ -234,7 +234,7 @@
           ["What they look for", "Strategic thinking, analytical and quantitative skills; a recommendation with reasons; no single right answer [[cap-expect cap-tips]]"]
         ] },
         "**What candidates report, not on Capital One's pages:** an interviewer playing a business partner, who hands you a regression or model output and asks what it means and what is wrong with it. Prepare with Regression output, read aloud to a business partner, and Logistic regression and odds. Treat the format as a report, not a rule. [[pc-cap-stat aced-cap-ds]]",
-        "For the other analyst employers, read Hiring stages by employer in the study guide."
+        "For the other analyst employers, read the topic Hiring stages by employer."
       ],
       breaks: [
         "**Doing the math silently.** They score your process too.",
@@ -294,7 +294,7 @@
       s: "opm-merit opm-def opm fairfax sas-freq gd-census gd-fairfax" },
 
     { id: "rd-takehome", group: "rounds", imp: "less", title: "Presenting a take-home analysis",
-      why: "Three reports: outcome rates between groups (Capital One), a data task before a Fairfax County panel, and a case tied to the job (Prosper). Capital One's own page describes its Data Science Challenge. The topic Take-homes: formats and grading in the BI guide has the rest. This one is the five-minute talk. [[cap-expect pc-cap-da gd-fairfax aced-prosper]]",
+      why: "Three reports: outcome rates between groups (Capital One), a data task before a Fairfax County panel, and a case tied to the job (Prosper). Capital One's own page describes its Data Science Challenge. The topic Take-homes: formats and grading has the rest. This one is the five-minute talk. [[cap-expect pc-cap-da gd-fairfax aced-prosper]]",
       what: "Present a take-home the way you would present to the business: the answer first, then the data and the checks, the method, the result with its range, and what you would do with more time.",
       more: [
         { title: "Five minutes (the times are a suggestion)", head: ["Part", "Say", "Time"], rows: [

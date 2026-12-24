@@ -270,7 +270,7 @@
           ["Work trial", "3", "1 to 5 days with the team, paid at two of them [[hud_job weave_job folsom_job]]"],
           ["Live build", "3", "Live work while you think out loud: a systems problem at Bluejay, a 45-minute launch and video sprint at Reason, live coding in a 90-minute interview at Secfix [[bluejay_job folsom_job secfix_job]]"],
           ["Debrief of the take-home", "2 say so", "Your choices, where it breaks and how it would scale; at Bluejay this shares a 30-minute round with a live problem [[bluejay_job lemlist_job]]"],
-          ["Mock discovery call", "0, but one review reports it at Clay [[qb4_g_clay]]", "You play the seller and question a pretend buyer. The topic The discovery round in the solutions guide covers it"]
+          ["Mock discovery call", "0, but one review reports it at Clay [[qb4_g_clay]]", "You play the seller and question a pretend buyer. The topic The discovery round covers it"]
         ]
       },
       why: "7 of the 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder or the CEO. [[gtmcount]] The sample is small and comes from startups, so read it as a pattern, not a rule.",
@@ -280,7 +280,7 @@
         "**Rules on AI differ.** Lumana forbids real-time AI help in interviews without permission. [[lumana_job]] A recruiter's guide for employers says to assume candidates use AI in take-homes, to say whether that is allowed, and to ask for a short account of the tools used. [[gtmsearch_ai]] Ask every time.",
         "**Clay's own loop.** In our later question bank, 6 of 51 GTM and operations rows come from Clay's GTM engineer loop, and 4 rows, at Clay and elsewhere, ask about Clay itself. [[qb4_bank]] Reports name a hiring manager who asks how you would start designing a go-to-market motion and how you would describe Clay to a customer, [[qb4_g_clay]] then an open-ended take-home built in Clay, where creativity and humor are welcome, [[qb4_taro_clay qb4_g_clay2]] and the mock discovery call. Each of these rests on one or two reports.",
         "**Clay's take-home.** A prep vendor adds that it comes with a video walkthrough and a live presentation, and that people new to Clay report more than 40 hours on it. [[qb4_nora]] One reviewer says the hiring manager hadn't reviewed it and gave no feedback. [[qb4_g_clay2 qb4_taro_clay]] So learn the product before you start: build one small table first, with Clay University, Clay's own documentation site, open beside it. [[qb4_clay_sources]] Then set your own time limit, and say where you stopped.",
-        "**Clay asked by name elsewhere.** Improvado asked a GTM engineer candidate about their Clay experience (March 2026), and at Finout a candidate was told that having none could rule them out (January 2026). [[qb4_g_improvado qb4_g_finout]] If you haven't used it, say so, then show that you know how it works (the topic Enrichment, signals, scoring and routing describes it) and one small thing you built. The study guide section Tools in the posting that you have not used has the frame.",
+        "**Clay asked by name elsewhere.** Improvado asked a GTM engineer candidate about their Clay experience (March 2026), and at Finout a candidate was told that having none could rule them out (January 2026). [[qb4_g_improvado qb4_g_finout]] If you haven't used it, say so, then show that you know how it works (the topic Enrichment, signals, scoring and routing describes it) and one small thing you built. The topic Tools in the posting that you have not used has the frame.",
         "**Designing a GTM motion.** A **motion** is the repeatable way a company finds, reaches and wins one kind of customer. Start with the ideal customer profile (ICP): the companies most like your best customers. Then the buyer inside them, the trigger or signal that says now, the channel and the message, a small test on 100 to 200 accounts, and the one number that decides whether to scale it, such as meetings per 100 accounts reached.",
         "**The shape of a build in Clay.** A source table of companies or people, a few enrichment columns in a waterfall, one AI research column with a fixed answer format, a score or a filter, and a last step that sends the good rows on, to the CRM or an email tool. Keep it to 20 to 50 rows you can check by hand, and write down the credits it used."
       ],
@@ -629,9 +629,9 @@
       imp: "less",
       title: "What to keep short, and what you can leave out",
       terms: ["on-target-earnings"],
-      what: "Some subjects look important for these jobs but rarely come up in the interviews we read. For most of them, learn the words and the logic, and keep them short. Two can be left out.",
+      what: "Some topics look important for these jobs but rarely come up in the interviews we read. For most of them, learn the words and the logic, and keep them short. Two can be left out.",
       table: {
-        head: ["Subject", "Tag", "Why"],
+        head: ["Topic", "Tag", "Why"],
         rows: [
           ["Commission math", "Less important", "0 of 21 descriptions. It shows up only in Excel practice questions and exercises [[count]], and in 0 of 51 rows of the later question bank [[qb4_bank]]"],
           ["Clay, LeanData, Gong, Clari and Tableau, for sales operations", "Less important", "Named in none of the 3 postings and none of the 21 descriptions [[count]]. For GTM engineers, Clay is More important: see the topic Enrichment, signals, scoring and routing [[gtmcount qb4_bank]]"],

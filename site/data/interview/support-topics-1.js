@@ -80,7 +80,7 @@
         "When they jump to another topic, that's normal. They've found your limit there and want to find the next one. One hired candidate then had a second round that went deeper into what the first one had left open. [[c_nx25]]",
         "There's a second kind of follow-up. It doesn't go deeper, it takes something away: you name a check, and they say that it isn't possible here. [[c_ms2]] For each check you like, have a second way to find out the same thing. The guide Web and mobile on this site has a table for that, under \"They take your tool away\".",
         "Some companies ask you to rate yourself in several areas first. Expect the first questions where you rated yourself highest. Someone at Amazon and another commenter wrote that in 2022. [[c_tam22]] So give a high number only to what you can go deep in.",
-        "The networking guide on this site practices the same thing with network questions. It also has the very wide question: tell me everything you know about load balancers. Ask what they're after before you start. Amazon's own tips say that it's okay to ask for more information when a question doesn't give you enough. [[a_loop]]"
+        "The topics on networking practice the same thing with network questions. They also have the very wide question: tell me everything you know about load balancers. Ask what they're after before you start. Amazon's own tips say that it's okay to ask for more information when a question doesn't give you enough. [[a_loop]]"
       ],
       basis: "know" },
 
@@ -97,7 +97,7 @@
         "You give a textbook list and no example. Follow it with one real case, two minutes long."
       ],
       checks: [
-        "Learn the eight steps in the part \"How to answer\" of this guide, and say them in this order: say it back, ask, stop the damage, see it, guess, narrow down, repair and test, close.",
+        "Learn these eight steps, and say them in this order: say it back, ask, stop the damage, see it, guess, narrow down, repair and test, close.",
         "Prepare one real case where your first idea was wrong, and say how the method found the real cause.",
         "Have one sentence for each kind of evidence: what a log shows, what a metric shows, what a reproduction shows.",
         "End every answer with the handover: what an engineer would need from you if you had to escalate."

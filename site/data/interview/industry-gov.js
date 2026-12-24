@@ -165,7 +165,7 @@
             "**Leidos:** \"Clearance: None\". **Onebrief:** not required, eligibility preferred. If asked, answer plainly and briefly, then ask about the work, for example: \"[One sentence: whether you hold a clearance, could get one, or cannot.] Will this role need one later on?\" [[gov_leidos_job gov_onebrief_job]]",
             "**Oddball:** \"certain roles may\" need citizenship and a federal background investigation. [[gov_oddball_job]]",
             "**Recidiviz:** no visa sponsorship. **Ethicrithm:** Canada travel \"without the need for Visas\". [[gov_rcdz_job gov_ethic_job]]",
-            "The counties' background checks are in the subject \"County IT interviews: the application, the panel and the checks\"."
+            "The counties' background checks are in the topic \"County IT interviews: the application, the panel and the checks\"."
           ]
         }
       ],

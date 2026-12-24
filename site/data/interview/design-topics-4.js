@@ -367,7 +367,7 @@
       },
       more: [
         "**More than one fault.** Some rounds hand you a system with several problems in it. List them all first, one line each. Then sort them by damage: money, privacy and lost data come before slow and ugly. Repair the pattern and not only the one case, and add the test that would have caught it.",
-        "What you tell the customer during an outage is in the guide on incidents. It is on this site under the role Cloud support engineer."
+        "What you tell the customer during an outage is in the topics on incidents."
       ],
       ex: {
         label: "Worked scenario: one store misses orders since Tuesday",
@@ -579,7 +579,7 @@
         "**When to do it.** Many teams wait for the third case. With one you can't tell what is special, and with ten it is too late to change cheaply. This is a rule of thumb, not a law.",
         "**The cost of copies.** Ten copies and one security fix are ten changes, ten tests and ten releases.",
         "**Settings are data.** Keep versions of them, so that you can see who changed what on Tuesday, and go back.",
-        "**Tenants.** All customers in one system also means that their data must stay apart. See the topic \"Many customers, one product\" in this guide."
+        "**Tenants.** All customers in one system also means that their data must stay apart. See the topic \"Many customers, one product\"."
       ],
       s: "cassi coframe",
       own: "something you built once and then again for someone else, and what you changed.",

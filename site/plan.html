@@ -146,7 +146,7 @@ details.fold > .fold { margin-bottom: 0; }
     var where = xs.length > 1 ? 'these rounds' : x ? 'this round' : 'these topics', n = plural(y.n, 'question'), on = extra ? y.more : y.sets;
     var line = !p.sets.length ? '' : done === y.sets.length ? 'Done: all the sets for ' + where + '.' + (extra ? ' And ' + extra + ' of ' + y.more.length + ' more.' : '')
       : done ? done + ' of ' + sets + ' done. About ' + P.mins(minutes(y.sets.filter(function (s) { return !s.done; }))) + ' left.'
-      : (y.left.length ? 'The ' + n + ' asked most ' + (x ? 'in ' : 'on ') + where + ', in ' + sets + '. About ' : n + ' for ' + where + ', the most asked first, in ' + sets + '. About ') + P.mins(minutes(y.sets)) + '.';
+      : (y.left.length ? 'The ' + n + ' asked most ' + (x ? 'in ' : 'on ') + where + ', in ' + sets + '. About ' : n + ' for ' + where + (y.sets.length > 1 ? ', the most asked first' : '') + ', in ' + sets + '. About ') + P.mins(minutes(y.sets)) + '.';
     var who = xs.length > 1 ? xs.map(nameOf).join('. ') + '. ' : x && x.card ? x.card.title + '. ' : '';
     return '<h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who + line) + '</p>' +
       '<p class="when">' + (p.at ? 'Interview: ' + esc(whenText(p.at, (SP.clockOf(p.o, now) || {}).set, now)) + '.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (p.at ? 'Change' : 'Set it') + '</a></p>' +
@@ -517,6 +517,8 @@ Ask.ready(function () {
     } else if (is('delete') && confirm('Delete the plan "' + o.mix + '"? Its ticks go with it.')) {
       SP.dropMix(o.mix);
       P.update(function (s) { delete s.planPick; s.planRecent = (s.planRecent || []).filter(function (x) { return x.mix !== o.mix; }); });
+      m = P.load().planRecent[0];
+      if (m) SP.remember(m); // the start page goes on with the plan before
       location.replace(P.START);
     }
   });

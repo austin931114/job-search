@@ -182,6 +182,19 @@
     return out.filter(function (k) { return k.n; });
   }
 
+  // The list of the kinds, for practice.html and scenarios.html: the first 6, and the others closed. isDone(id): whether a task of
+  // data/scen/ is done. ask.js knows it for the others.
+  function kindList(items, isDone) {
+    var all = kinds(items);
+    function side(k) {
+      var ids = (A().KINDS || {})[k.id] ? A().cases({ kind: k.id }) : (items || []).filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).map(function (x) { return x.id; });
+      var n = ids.filter((A().KINDS || {})[k.id] ? function (r) { return A().state(r) !== 'new'; } : isDone || function () { return false; }).length;
+      return n ? n + ' of ' + k.n + ' done' : many(k.n, 'task');
+    }
+    function rows(l) { return '<ol class="rows2 two">' + l.map(function (k) { return '<li><a href="' + P.esc(k.href) + '"><span class="t"><b>' + P.esc(k.name) + '</b></span><span class="m">' + side(k) + '</span></a></li>'; }).join('') + '</ol>'; }
+    return rows(all.slice(0, 6)) + (all.length > 6 ? '<details class="fold"><summary>Other kinds of tasks <span>' + (all.length - 6) + '</span></summary>' + rows(all.slice(6)) + '</details>' : '');
+  }
+
   // ------------------------------------------------------------ the search for a topic
   // The topics to offer before anything is typed: those of the plan from its next set on, else the most asked ones of the job.
   function offers(o, n) {
@@ -190,14 +203,15 @@
     else { job = M.jobs().filter(function (j) { return j.role === P.role; })[0]; refs = job ? A().list({ job: job.id, kind: 'tech' }).map(function (x) { return x.ref; }) : []; }
     return uniq(refs.map(A().topicOf)).filter(Boolean).slice(0, n || 4);
   }
-  // topicField(box, { offer: [ids], only: function (id), on: function (id) }): the search of search.js for topics alone, with a few
-  // topics to tap under it. only: which topics count, such as those with quiz questions. Returns the field.
+  // topicField(box, { offer: [ids], only: function (id), none: text, on: function (id) }): the search of search.js for topics
+  // alone, with a few topics to tap under it. only: which topics count, such as those with quiz questions, and none: what to say
+  // for the others. Returns the field.
   function topicField(box, opts) {
     box.innerHTML = '<p class="lab">Which topic?</p><div class="find"></div><p class="hint none" role="status"></p><div class="pick hits" role="group" aria-label="Topics to choose">' +
       (opts.offer || []).filter(function (id) { return !opts.only || opts.only(id); }).map(function (id) { return '<button type="button" data-topic="' + P.esc(id) + '">' + P.esc(short(id)) + '</button>'; }).join('') + '</div>';
     var hits = box.querySelector('.hits'), none = box.querySelector('.none');
     function choose(id) {
-      if (!A().topic(id) || (opts.only && !opts.only(id))) { none.textContent = 'This topic has no quiz questions yet. Choose another one.'; return; }
+      if (!A().topic(id) || (opts.only && !opts.only(id))) { none.textContent = opts.none || 'This topic has no quiz questions yet. Choose another one.'; return; }
       opts.on(A().topic(id).id);
     }
     hits.addEventListener('click', function (e) { var b = e.target.closest('[data-topic]'); if (b) choose(b.getAttribute('data-topic')); });
@@ -208,7 +222,9 @@
   // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
     '.pick.hits{margin:.6rem 0 0}.pick.hits:empty,.pick.hits[hidden],.none:empty{display:none}' +
-    '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}' +
+    '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}' +
+    '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}.two+details.fold{border-top:0}' +
+    '@media(max-width:40rem){.two{grid-template-columns:1fr}.two li+li{border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:0}}' +
     '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +
     '.rows2 li>button:hover{background:var(--hover)}.rows2 li>button:active{transform:none}.rows2 li>div{padding:.65rem 1.1rem}' +
     '.results{list-style:none;margin:0;padding:0}.results li{display:flex;align-items:center;gap:1rem;max-width:none;margin:0;padding:.55rem 0}.results li+li{border-top:1px solid var(--hair)}' +
@@ -217,7 +233,7 @@
 
   window.Practice = {
     plan: plan, setOf: setOf, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
-    brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
-    TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, offers: offers, topicField: topicField
+    brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
+    TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, kindList: kindList, offers: offers, topicField: topicField
   };
 })();

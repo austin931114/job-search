@@ -1139,7 +1139,7 @@
         "Open the quota page of the service before you tell a customer a number.",
         "AWS lists every change by date. Filter it by service. [[nw_feed]]",
         "Ask what the customer set, not only what the service allows.",
-        "Changes to networks, such as load balancers and private endpoints, are in the networking guide, in its topic \"Older notes that are out of date\"."
+        "Changes to networks, such as load balancers and private endpoints, are in the topic \"Older notes that are out of date\"."
       ],
       q: "How do you keep up with changes in AWS?",
       a: "I don't try to remember every change. I do two things. I look at AWS's list of new features, and I read only the lines about the services I work with. [Open the list once before the interview, so that this is true.] And before I give someone a limit, I open the documentation. That habit matters, because the numbers move. Most material still says that a Lambda function can run for 15 minutes. Since November it's 30. When something new looks useful, I test it before I trust it. I run it next to the old way on the same cases, and compare speed, cost and answers. I'd do the same with a new AWS feature: one small test, on a real case, and then a recommendation.",

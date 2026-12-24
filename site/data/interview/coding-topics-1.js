@@ -11,7 +11,7 @@
   ];
   G.topics = (G.topics || []).concat([
     { id: "having", group: "sql", imp: "more", title: "Ratios and comparisons in HAVING, in one pass",
-      why: "The most common SQL skill in our count: 24 of 87 reported questions group at the right grain, often with `HAVING` or a rate. Amazon asked a BI candidate the department question below [[c-amzn-bie-c]], and Meta asks for customers who used all three payment types. [[p-iq-meta-42 p-meta-owned]] The database guide covers `WHERE` against `HAVING`.",
+      why: "The most common SQL skill in our count: 24 of 87 reported questions group at the right grain, often with `HAVING` or a rate. Amazon asked a BI candidate the department question below [[c-amzn-bie-c]], and Meta asks for customers who used all three payment types. [[p-iq-meta-42 p-meta-owned]] The topics on databases cover `WHERE` against `HAVING`.",
       what: "Most SQL questions end in a filter on groups. Fix the grain, get every number per group in one pass with CASE inside the aggregate, then compare in HAVING.",
       more: [
         { title: "The opening question, answered (tested)",
@@ -207,7 +207,7 @@
         "**The default frame.** With `ORDER BY` and no frame, a window runs from the start to the current row's last peer, so tied days are included together. [[pg-expr]]"
       ] },
     { id: "nth", group: "sql", imp: "more", title: "Nth highest: ties, too few rows and no window function",
-      why: "Ranking and top N are in 14 of 87 reported SQL questions: the second highest salary (Visa) [[c-visa]], all projects tied for the most employees [[p-prachub-de2]], and a top N where the candidate had to ask how ties count (Airbnb). [[c-airbnb]] The database guide has the first answer, and this topic the twists.",
+      why: "Ranking and top N are in 14 of 87 reported SQL questions: the second highest salary (Visa) [[c-visa]], all projects tied for the most employees [[p-prachub-de2]], and a top N where the candidate had to ask how ties count (Airbnb). [[c-airbnb]] The topics on databases have the first answer, and this topic the twists.",
       what: "Rank the distinct values with DENSE_RANK, keep rank N, and wrap the result in MAX, so the answer is NULL when there are fewer than N values.",
       more: [
         { title: "Salaries 100, 90, 90, 80 and 70 (tested)",
@@ -303,7 +303,7 @@
           note: "The batch had two rows for id 1. Run on the raw batch, PostgreSQL 16 stopped with \"MERGE command cannot affect row a second time\" (tested). Its manual says the join must give at most one source row for each target row. [[pg-merge]] Snowflake returns an error in the same case by default, and suggests grouping the source. [[sf-merge]] DuckDB 2.0.1 raised no error and kept the older of the two rows (tested), although its manual says this MERGE should fail. [[duck-merge]] SQLite has no MERGE; `INSERT ... ON CONFLICT (id) DO UPDATE ... WHERE excluded.updated_at > dim.updated_at` gave the same 3 rows (tested)." },
         [
           "**Why it is cheap.** It touches only the keys in the batch. Dedup the batch, match on the key, and update only when the incoming row is newer.",
-          "**History instead of overwrite.** For a type 2 slowly changing dimension, close the current row and insert a new one; see Keeping history when a value changes, in the BI guide."
+          "**History instead of overwrite.** For a type 2 slowly changing dimension, close the current row and insert a new one; see the topic Keeping history when a value changes."
         ]
       ],
       breaks: [
@@ -341,7 +341,7 @@
         "**Insert and delete in one statement.** A MERGE can also delete with `WHEN MATCHED AND ... THEN DELETE`, which is how a cumulative table can drop closed accounts in the same pass. [[pg-merge]]"
       ] },
     { id: "speed", group: "sql", imp: "more", title: "Speed follow-ups: one pass, CTEs and correlated subqueries",
-      why: "Making a query faster is in 7 of 87 reported SQL questions, and CTEs or subqueries in 6, among them at Meta [[p-prachub-de2]], Visa [[c-visa]] and Amazon. [[c-amzn-de]] The database guide teaches plans and indexes, and the BI guide warehouse cost.",
+      why: "Making a query faster is in 7 of 87 reported SQL questions, and CTEs or subqueries in 6, among them at Meta [[p-prachub-de2]], Visa [[c-visa]] and Amazon. [[c-amzn-de]] The topics on databases teach plans and indexes, and those on BI teach warehouse cost.",
       what: "When they ask whether it can be faster, look for the same table read several times, a subquery that runs once per row, and work the database cannot skip. Rewrite it to one pass, show the plan, and prove the result did not change.",
       more: [
         { title: "Three scans become one (tested)",

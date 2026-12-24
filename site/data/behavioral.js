@@ -3637,7 +3637,7 @@ window.BEHAVIORAL = {
    "theme": "AI in your own work",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Asked at Google, Nvidia and Salesforce; Google also asked how you use AI in your personal life, Nvidia which measures showed that AI helped, and Salesforce, in the same question, how you manage a team (see the prompt on leading people). Name one real task, the tool, and how you checked the output. Then give a measure that shows it helped, set before you started, with the values before and after and the period. For the rules on AI during an interview, see the subject AI tools, in the interview and at work. Use only real events.",
+   "tip": "**More important.** Asked at Google, Nvidia and Salesforce; Google also asked how you use AI in your personal life, Nvidia which measures showed that AI helped, and Salesforce, in the same question, how you manage a team (see the prompt on leading people). Name one real task, the tool, and how you checked the output. Then give a measure that shows it helped, set before you started, with the values before and after and the period. For the rules on AI during an interview, see the topic AI tools, in the interview and at work. Use only real events.",
    "look": [
     "One real task, the tool, and what it did.",
     "How you checked the output before anyone relied on it.",
@@ -4674,7 +4674,7 @@ window.BEHAVIORAL = {
    "theme": "Government contract experience",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** More important for federal contractor jobs; a vendor list of Peraton questions has it. If you have not worked on a government contract, say so in the first sentence. Then show the parts of your work that carry over: a written scope and deliverables, status reported on a schedule, records that someone audits, and security or compliance rules. Then say what you have learned about how federal contracts work, naming only what you can explain. The subject Vendors, contracts and buying has the basics. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**Less important.** More important for federal contractor jobs; a vendor list of Peraton questions has it. If you have not worked on a government contract, say so in the first sentence. Then show the parts of your work that carry over: a written scope and deliverables, status reported on a schedule, records that someone audits, and security or compliance rules. Then say what you have learned about how federal contracts work, naming only what you can explain. The topic Vendors, contracts and buying has the basics. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "An honest first sentence: what you have done, and what you have not.",
     "Work that carries over: a written scope and deliverables, status on a schedule, records someone audits, security or compliance rules.",
@@ -7036,7 +7036,7 @@ window.BEHAVIORAL = {
    "themeKey": "simple",
    "emp": [],
    "values": [],
-   "tip": "**More important** for industrial engineering roles. **Less important** for the others. Reported at Micron, where interviewers were checking lean and process improvement. Name the process, the output gap with a number, and the step that limited it, in two sentences. Then say how you knew it was the bottleneck, what you did, and where the limit moved next. The study guide section Industrial engineering: bottlenecks, dispatching, lean and SPC has the method and a story template. Use only real events; a process outside a factory counts too, such as a data pipeline or an approval queue.",
+   "tip": "**More important** for industrial engineering roles. **Less important** for the others. Reported at Micron, where interviewers were checking lean and process improvement. Name the process, the output gap with a number, and the step that limited it, in two sentences. Then say how you knew it was the bottleneck, what you did, and where the limit moved next. The topic Industrial engineering: bottlenecks, dispatching, lean and SPC has the method and a story template. Use only real events; a process outside a factory counts too, such as a data pipeline or an approval queue.",
    "look": [
     "The process, the output gap with a number, and the step that limited it.",
     "How you knew it was the bottleneck: work piled up in front of it, the next step waited, and it had the highest utilization.",
@@ -8524,7 +8524,7 @@ window.BEHAVIORAL = {
     "A story in which the other person was simply wrong.",
     "Winning by pressure, or by going over their head."
    ],
-   "why": "**More important.** Two rows in our question bank of 2026-12-23 (research note 45) ask for this story: a Glean hiring manager for a solutions architect, and a Meta question on a list that users report. Handling objections is More important in the guide for solutions engineers too.",
+   "why": "**More important.** Two rows in our question bank of 2026-12-23 (research note 45) ask for this story: a Glean hiring manager for a solutions architect, and a Meta question on a list that users report. Handling objections is asked often for solutions engineers too.",
    "src": "https://www.jointaro.com/interviews/companies/glean/experiences/solutions-architect-san-francisco-ca-september-1-2024-no-offer-neutral-dca30246/",
    "follow": [
     {
@@ -9774,7 +9774,7 @@ window.BEHAVIORAL = {
    "defaultEmp": "amazon",
    "lead": "Amazon asks about its Leadership Principles in the phone interview and in the interview loop, next to the technical questions. The prompts here are original practice, not Amazon's questions. Some are written for support work, and others are shared with other roles.",
    "how": [
-    "<b>Read all 16 principles</b> in the <a href=\"guide.html#sup-lp\">study guide section on the Leadership Principles</a>, then do the <a href=\"workstyles.html\">work styles drill</a>.",
+    "<b>Read all 16 principles</b> in the <a href=\"guide.html#sup-lp\">question on the Leadership Principles</a>, then do the <a href=\"workstyles.html\">work styles drill</a>.",
     "<b>Link each principle to something you did.</b> The prompts below are mapped to all 16 principles.",
     "<span class=\"tier tier-more\">More important</span> <b>Answer the way Amazon asks.</b> Amazon's interview loop page lists four parts of a full answer: the context, the task, your actions and the outcome. It says STAR is one way to tell it, not the only way. After an answer, you can pause and ask if the interviewer wants more detail. Use recent examples, and leave out confidential information. Each interviewer is assigned some of the principles and takes notes for the rest of the team, so tell a different story to each interviewer where you can. Sources: Amazon's <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/interview-loop\" target=\"_blank\" rel=\"noopener\">interview loop</a>, <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/phone-screening\" target=\"_blank\" rel=\"noopener\">phone screening</a> and <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager\" target=\"_blank\" rel=\"noopener\">program manager</a> pages.",
     "<b>Do the \"two ways to act\" drill</b> for the Amazon items to see how the principles read in practice.",
@@ -9849,7 +9849,7 @@ window.BEHAVIORAL = {
      "workstyles.html"
     ],
     [
-     "Leadership Principles in the study guide",
+     "The 16 Leadership Principles",
      "guide.html#sup-lp"
     ]
    ],

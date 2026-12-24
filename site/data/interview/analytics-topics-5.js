@@ -245,7 +245,7 @@
           ["Then", "They say Excel works fine.", "Agree that it works. Offer to run both side by side for a month, and let the numbers and the saved hours make the case."],
           ["Then", "What do they lose?", "Changing a cell by hand, some quick one-off analysis, and money for licenses and training. Keep an export to Excel, and name one owner for the new report."]
         ] },
-        "The steps in Power BI itself are in Power BI service, Power Query and Excel, in the BI guide."
+        "The steps in Power BI itself are in the topic Power BI service, Power Query and Excel."
       ],
       breaks: [
         "**Saying yes to the loudest person.** Loud is not the same as urgent.",
@@ -334,7 +334,7 @@
           ["Then", "A leader asks for a number that is not on it.", "Say whether it exists and when you can send it, and note it as a request. Do not build it live in the meeting."],
           ["Then", "Nobody opens the dashboard after the meeting.", "Ask what decision they make and when, and fit the page to that. A short weekly note with the one message and a link often works better than the page alone."]
         ] },
-        "How to critique and improve the dashboard itself is in Critiquing and improving a dashboard, in the BI guide."
+        "How to critique and improve the dashboard itself is in the topic Critiquing and improving a dashboard."
       ],
       breaks: [
         "**Starting with the method.** Leaders want the answer first.",

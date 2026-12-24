@@ -4186,7 +4186,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The full cost of getting goods to the buyer: the price plus shipping, insurance, duties, taxes and fees.",
     "ex": "Before shipping, the shopper's landed cost for the €100 jacket is €126: the price, the €3 duty, the €2 EU handling fee and €21 of VAT on all three, all paid at checkout under DDP.",
-    "vs": "The price is what the seller asks; the landed cost is what the buyer ends up paying. Buyers use the same idea to compare suppliers, as the subject 'Freight cost analysis' shows.",
+    "vs": "The price is what the seller asks; the landed cost is what the buyer ends up paying. Buyers use the same idea to compare suppliers, as the topic 'Freight cost analysis' shows.",
     "test": "Why show duties at checkout? So the shopper pays the full landed cost up front and gets no bill at the door.",
     "see": [
       "de-minimis",
@@ -4889,7 +4889,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A trust company chartered for a limited purpose, such as crypto custody; in New York, NYDFS charters and supervises them.",
     "ex": "Coinbase Custody Trust Company is a New York State-chartered limited purpose trust company.",
-    "vs": "A national trust bank is chartered by the OCC instead; the subject \"Fintech: payments, lending, identity and insurance\" covers Coinbase's federal charter.",
+    "vs": "A national trust bank is chartered by the OCC instead; the topic \"Fintech: payments, lending, identity and insurance\" covers Coinbase's federal charter.",
     "test": "Which regulator supervises a New York limited purpose trust company? NYDFS.",
     "see": [
       "qualified-custodian"

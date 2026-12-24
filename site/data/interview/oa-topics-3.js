@@ -225,7 +225,7 @@
       more: [
         "**Ask how it is run.** No county page says whether a skills test is taken at home or on site. Read the invitation, and ask HR whether it is proctored, and whether it is pass or fail or ranked.",
         "**If a vendor runs it.** eSkill, one vendor that sells such tests, recommends Chrome, a wired connection and closing other programs, and reports scores only to the employer. [[eskill]]",
-        "**The panel itself.** The section \"County IT jobs: the application, the panel and the checks\" covers the panel questions and the checks after it."
+        "**The panel itself.** The topic \"County IT jobs: the application, the panel and the checks\" covers the panel questions and the checks after it."
       ],
       breaks: [
         "Preparing only interview stories when the posting lists tools.",

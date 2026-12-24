@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-/* Practice only: three choices in a row of cards, and the kinds of tasks in two columns on a wide screen. */
+/* Practice only: three choices, one under the other. */
 main.one { padding-bottom: 2.5rem; }
 main.one > h1 { margin-bottom: 0.9rem; }
 .nextup .pick, .choice .pick { margin-bottom: 0.8rem; }
@@ -21,16 +21,7 @@ main.one > h1 { margin-bottom: 0.9rem; }
 .what:empty { display: none; }
 .what .hint { margin: 0; color: var(--muted); }
 .chosen { display: flex; align-items: center; gap: 1rem; margin: 0; font-weight: 600; }
-.two { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 0; }
-.two li + li { border-top: 0; }
-.two li:nth-child(n + 3) { border-top: 1px solid var(--hair); }
-.two li:nth-child(odd) { border-right: 1px solid var(--hair); }
-.rows2.two li > a { min-height: 54px; }
-.choice details.fold { border-top: 0; }
 @media (max-width: 40rem) {
-  .two { grid-template-columns: 1fr; }
-  .two li + li { border-top: 1px solid var(--hair); }
-  .two li:nth-child(odd) { border-right: 0; }
   .choice.card { padding: 1rem 1.15rem 1.15rem; }
 }
 </style>
@@ -103,9 +94,8 @@ main.one > h1 { margin-bottom: 0.9rem; }
 
     // The four kinds of ask.js are known at once. The types of the other tasks are counted when their files are there.
     function tasks(items) {
-      var all = X.kinds(items);
-      function rows(l) { return '<ol class="rows2 two">' + l.map(function (k) { return '<li><a href="' + esc(k.href) + '"><span class="t"><b>' + esc(k.name) + '</b></span><span class="m">' + X.many(k.n, 'task') + '</span></a></li>'; }).join('') + '</ol>'; }
-      document.getElementById('kinds').innerHTML = rows(all.slice(0, 6)) + (all.length > 6 ? '<details class="fold"><summary>Other kinds of tasks <span>' + (all.length - 6) + '</span></summary>' + rows(all.slice(6)) + '</details>' : '');
+      var done = (P.load().scen || {}).items || {};
+      document.getElementById('kinds').innerHTML = X.kindList(items, function (id) { return !!done[id]; });
     }
     tasks([]);
     P.fetchFiles(P.kinds(['scenarios']), function () { tasks(P.forRole(window.SCEN || [])); });

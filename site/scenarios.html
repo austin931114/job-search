@@ -2,40 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scenarios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasks</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
 <style>
-  .type-note { color: var(--muted); }
-  #pos .from-role, td .from-role { margin-left: 0.4rem; }
+  /* The start screen: one card, two rows, the kinds of tasks, and the options closed under them */
+  .msg { margin: 0 0 1rem; color: var(--warn); font-weight: 600; }
+  .msg:empty { display: none; }
+  main.one h2.kinds { margin: 0 0 0.6rem; font-size: 1.05rem; }
+  #topicBox { padding: 0.4rem 1.1rem 1.1rem; }
+  .opts h3 { margin: 1.1rem 0 0.3rem; font-size: 1rem; }
+  .opts label.check { min-height: 2.75rem; align-items: center; }
+  .opts label.check input { margin-top: 0; width: 1.35rem; height: 1.35rem; }
+  .opts select { min-height: 2.75rem; font-size: 1rem; }
+  .opts .scope button { min-height: 2.75rem; }
+  /* The session */
+  #pos .from-role { margin-left: 0.4rem; }
   #exhibit:empty { display: none; }
+  #run button { min-height: 2.75rem; }
+  #run .jopt .pick { margin: 0.6rem 0 0; }
+  #run .pick button.on-most { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+  #run .pick button.on-least { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  /* The last screen */
+  .score { margin: 0.5rem 0 1.25rem; }
+  .score h1 { margin: 0 0 0.3rem; }
+  .score h1:focus { outline: none; }
+  .score p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .also { margin: -0.5rem 0 1.25rem; }
+  .also button { min-height: 2.75rem; }
 </style>
 </head>
 <body>
-<main>
-  <h1 id="h1">Scenarios</h1>
-  <p class="lead" id="lead">Original practice scenarios in the forms these roles are tested with. They are not any employer's interview or assessment content.</p>
+<main class="one">
+  <p class="muted" id="wait">Loading.</p>
 
-  <div id="start">
-    <div id="scopeBox"></div>
-    <div class="card">
-      <h2 style="margin-top:0">Choose item types</h2>
-      <div id="types"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="primary" id="go">Start</button>
-        <button id="goNew">Start with items I have not done</button>
-        <button id="reset">Clear my scenario history</button>
+  <div id="start" class="hidden">
+    <div class="stepline"><a class="back" id="toPractice">Practice</a></div>
+    <h1>Tasks</h1>
+    <p class="lead">Do it as in a live round or a take-home. Then see what a good answer has.</p>
+    <p class="msg" id="msg" role="status"></p>
+    <div id="first"></div>
+    <ol class="rows2" id="choices"></ol>
+    <h2 class="kinds">By kind</h2>
+    <div id="kinds"></div>
+    <details class="fold" id="options">
+      <summary>More options</summary>
+      <div class="opts">
+        <div id="scopeBox"></div>
+        <h3>Which kinds</h3>
+        <div id="types"></div>
+        <h3><label for="count">How many</label></h3>
+        <select id="count"><option selected>5</option><option>10</option><option value="all">All</option></select>
+        <label class="check"><input type="checkbox" id="onlyNew"> <span>Only tasks that I have not done</span></label>
+        <p class="row"><button type="button" class="btn" id="go">Start with these options</button></p>
+        <h3>How your answer is checked</h3>
+        <ul>
+          <li>Choices show a reason under every option.</li>
+          <li>Numbers are checked one by one, and you see how to work them out.</li>
+          <li>For a written answer the page looks for the points that it should have, and shows a model answer.</li>
+          <li>SQL, commands and scripts are not run. The page looks for the parts that a working answer needs, and shows a tested one.</li>
+        </ul>
+        <div id="how"></div>
       </div>
-    </div>
-    <div class="card" id="howCard"></div>
-    <div class="card" id="histCard"></div>
+    </details>
+    <details class="fold" id="mine"><summary>My results</summary><div id="history"></div></details>
   </div>
 
   <div id="run" class="hidden">
     <div class="spread">
       <div><span class="tag" id="typeTag"></span><span class="muted small" id="pos"></span></div>
-      <button id="quit">End session</button>
+      <button id="quit" class="small">End now</button>
     </div>
     <div class="bar" style="margin:10px 0"><span id="prog" style="width:0"></span></div>
     <div class="card">
@@ -47,51 +85,52 @@
       <div id="fb"></div>
       <div class="row" style="margin-top:14px">
         <button class="primary" id="submit">Submit</button>
-        <button id="next" class="hidden">Next</button>
+        <button id="next" class="primary hidden">Next</button>
       </div>
     </div>
   </div>
 
   <div id="done" class="hidden">
-    <div class="card">
-      <h2 style="margin-top:0">Session result</h2>
-      <div class="score-big" id="score"></div>
-      <div id="byType"></div>
-      <div class="row" style="margin-top:14px">
-        <a class="btn primary hidden" id="backTo"></a>
-        <button class="primary" id="again">Back to start</button>
-        <button id="copyRes">Copy results for Claude</button>
-      </div>
-    </div>
+    <div class="stepline"><a class="back" id="backTo"></a><span class="where">Tasks</span></div>
+    <div class="score"><h1 id="score" tabindex="-1"></h1><p id="scoreLine"></p></div>
+    <ol class="rows2" id="missed"></ol>
+    <div id="nextStep"></div>
+    <p class="row also"><button type="button" class="btn" id="retry"></button><button type="button" class="btn" id="again"></button></p>
+    <details class="fold"><summary>All of these tasks <span id="doneCount"></span></summary><div>
+      <ul class="results" id="byTask"></ul>
+      <p class="row"><button type="button" class="btn" id="copyRes">Copy results for Claude</button></p>
+    </div></details>
   </div>
-
-  <footer class="note">Unofficial practice. It is not affiliated with any employer named here and contains no employer's interview or assessment content. Take every real assessment and interview on your own.</footer>
 </main>
+
 <script src="chart.js"></script>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
 <script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="old-links.js"></script>
+<script src="search.js"></script>
+<script src="practice.js"></script>
 <script>
-// One engine for every scenario type of the old one-role pages: judge, mc, rank, write (aws-support-prep and
-// the four pages copied from it), calc (datacenter-ops-prep), sql, design and debug (data-ai-prep), and sql,
-// case and charts (analyst-prep); script came later (support). Results are saved as scen.items[id] = { got, max, at }, drafts as scen.drafts[id].
+// The tasks of data/scen/: judge, mc, debug, rank, write, calc, case, sql, script and design. A start screen with one tap for each
+// choice, the session (one task on a screen, then its feedback), and a last screen that says what to read and what comes next.
+// Results are saved as scen.items[id] = { got, max, at }, drafts as scen.drafts[id]. The kinds that you say out loud, such as
+// "Find the cause", are on case.html.
 Prep.ready(function (R) {
-  var P = window.Prep;
-  if (R && R.scenarioTitle) document.title = R.scenarioTitle;
+  var P = window.Prep, A = window.Ask, X = window.Practice, M = window.StudyMap, SP = window.StudyPlan;
   P.nav('scenarios.html');
   var Gloss = window.Gloss || null;
   if (Gloss && Gloss.newTab) Gloss.newTab(true); // the full term list opens in a new tab, so work in progress is not lost
   var $ = function (id) { return document.getElementById(id); };
+  function screen(id) { ['wait', 'start', 'run', 'done'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); }); }
+  function say(text) { $('msg').textContent = text; }
 
-  // ---------------------------------------------------------------- labels
-  var GENERIC = {
-    judge: 'Most and least effective response', mc: 'Read and decide', rank: 'Put in order', write: 'Written reply',
-    sql: 'SQL exercise', script: 'Write a command or a small script', calc: 'Calculations', debug: 'Debug a failure', design: 'Design prompt', 'case': 'Business case'
-  };
-  var ORDER = ['judge', 'mc', 'calc', 'sql', 'script', 'case', 'debug', 'design', 'rank', 'write'];
-  // The word for a written item, by the role the item was written for.
+  // ---------------------------------------------------------------- words of the feedback
+  // The word for a written task, by the role it was written for.
   var NOUN = { support: 'reply', solutions: 'reply', 'dc-capacity': 'message', 'dc-tech': 'note', pm: 'answer', analyst: 'answer', 'data-ai': 'answer' };
-  // What to compare with the model answer, by the role the item was written for (as the old pages said it).
+  // What to compare with the model answer, by the role the task was written for.
   var MODEL_HINT = {
     support: 'Compare the structure with yours: acknowledgment, ownership, specific requests, one action now, next update time.',
     solutions: 'Compare the structure with yours, not the wording.',
@@ -100,52 +139,51 @@ Prep.ready(function (R) {
     pm: 'Compare the structure with yours.',
     analyst: 'Compare the order with yours: the answer first, the number that supports it, the limit of the data, the next step.'
   };
-  var roleTypes = R ? Object.keys(R.scenarioTypes || {}) : [];
-  var TIER = (R && R.scenarioTiers) || {};
-  var NOTE = (R && R.scenarioNotes) || {};
-  function label(t) { return (R && R.scenarioTypes && R.scenarioTypes[t]) || GENERIC[t] || t; }
+  function label(t) { return X.typeName(t); }
 
-  // ---------------------------------------------------------------- page text from the profile
-  if (R) {
-    if (R.scenarioTitle) $('h1').textContent = R.scenarioTitle;
-    if (R.scenarioLead) $('lead').textContent = R.scenarioLead;
-  }
-  $('howCard').innerHTML = R && R.scenarioHow
-    ? '<h2 style="margin-top:0">' + P.esc(R.scenarioHowTitle || 'How the feedback works') + '</h2>' + R.scenarioHow
-    : '<h2 style="margin-top:0">How the feedback works</h2><ul>' +
-      '<li><b>Choice items</b> show a reason under every option after you submit.</li>' +
-      '<li><b>Calculations and business cases</b> check each number you enter and show the working.</li>' +
-      '<li><b>Written items</b> get keyword checks, a self-check list, and a model answer.</li>' +
-      '<li><b>SQL items</b> do not run your query. Some check for the clauses a correct query needs; others ask you to tick a rubric. Both then show a model query and the expected result.</li>' +
-      '<li><b>Commands and scripts</b> are not run either. The page checks for the parts that a working answer needs, then shows a tested model and what it prints.</li>' +
-      '</ul><p class="muted small">Pick a role on the start page to see the working rules its reasons follow. No employer publishes how it scores exercises like these. Use the reasons to learn the pattern, not to memorize answers.</p>';
-  P.roleLinks($('howCard'));
-
-  // ---------------------------------------------------------------- items for this role and scope
-  var ALL = window.SCEN || [];
-  var INDEX = {}; ALL.forEach(function (it, i) { INDEX[it.id] = i; });
-  var want = (P.params.get('types') || '').split(',').filter(function (t) { return GENERIC[t]; });
-  var topic = P.params.get('topic');
-  // subjects=dns shows the exercises of these subjects (data/picks.js), of any role. With start=1 they begin at once.
-  var M = window.StudyMap, subj = (P.params.get('subjects') || '').split(',').filter(function (id) { return M.subject(id); }), at = M.here(), mine = null;
-  if (subj.length) { mine = {}; subj.forEach(function (id) { M.split(M.picks(id).ex).forEach(function (x) { mine[x] = true; }); }); }
-  var ITEMS = [], TYPES = [];
+  // ---------------------------------------------------------------- the tasks and what is known about them
+  var ALL = window.SCEN || [], byId = {}, INDEX = {}, ORDER = X.TYPES.map(function (k) { return k.id; }).join(',').split(','), FIVE = 5;
+  ALL.forEach(function (it, i) { byId[it.id] = it; INDEX[it.id] = i; });
+  // here: the plan in the address. mine: that one, else the plan opened last. DONE: the last result of each task, of every device.
+  var here = SP.here(), mine = here || X.plan(), choice = null, DONE = {};
+  function flat(a) { return [].concat.apply([], a); }
+  function many(n) { return X.many(n, 'task'); }
   function home(it) { return (it.roles || [])[0] || ''; }
   function itemTopic(it) { return it.topic || (it.topics || [])[0] || undefined; }
-  function compute() {
-    ITEMS = mine ? ALL.filter(function (i) { return mine[i.id]; }) : P.forRole(ALL);
-    if (topic) ITEMS = ITEMS.filter(function (i) { return i.topic === topic || (i.topics || []).indexOf(topic) >= 0; });
-    var present = {}; ITEMS.forEach(function (i) { present[i.type] = true; });
-    TYPES = roleTypes.concat(ORDER.filter(function (t) { return roleTypes.indexOf(t) < 0; })).filter(function (t) { return present[t]; });
-  }
-  // A small tag naming the role an item was written for, on items from other roles (and on every item when role=all).
+  // A small tag naming the role a task was written for, on tasks from other roles (and on every task when role=all).
   function fromTag(it) {
     if (P.role !== 'all' && P.inRole(it)) return '';
     var r = P.roleById(home(it));
     return r ? '<span class="from-role">' + P.esc(r.short || r.name) + '</span>' : '';
   }
+  // The topics (data/subjects.js) of a task, and the tasks of topics, by data/picks.js.
+  var OF = null;
+  function topicsOf(id) {
+    if (!OF) { OF = {}; Object.keys(window.PICKS || {}).forEach(function (t) { M.split(M.picks(t).ex).forEach(function (x) { (OF[x] = OF[x] || []).push(t); }); }); }
+    return OF[id] || [];
+  }
+  function tasksOf(topics) { return X.uniq(flat(topics.map(function (t) { return M.split(M.picks(t).ex); }))).map(function (id) { return byId[id]; }).filter(Boolean); }
+  function saved() { var s = P.load(); var v = s.scen || {}; return { items: v.items || {}, drafts: v.drafts || {} }; }
+  function store(fn) {
+    P.update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; s.scen.items = s.scen.items || {}; s.scen.drafts = s.scen.drafts || {}; fn(s.scen); });
+  }
+  function state(it) { var r = DONE[it.id]; return !r ? 0 : r.got < r.max ? 1 : 2; } // 0 not done, 1 below full points, 2 done
+  function missedAll() { return ALL.filter(function (it) { return state(it) === 1; }); }
+  // n tasks of a list: the ones not done first, then the ones below full points. Of each kind the same share, this role's first,
+  // and of these the ones that matter most. SQL, scripts and business cases run from easier to harder, the others are mixed.
+  function choose(list, n) {
+    var out = [], place = {};
+    P.shuffle(list).forEach(function (it, i) { place[it.id] = /^(sql|script|case)$/.test(it.type) ? INDEX[it.id] : i; });
+    [0, 1, 2].forEach(function (s) {
+      var by = ORDER.map(function (t) {
+        return list.filter(function (it) { return it.type === t && state(it) === s; }).sort(function (a, b) { return (P.inRole(a) ? 0 : 1) - (P.inRole(b) ? 0 : 1) || P.impRank(a) - P.impRank(b) || place[a.id] - place[b.id]; });
+      });
+      while (by.some(function (l) { return l.length; }) && (n === 'all' || out.length < n)) by.forEach(function (l) { if (l.length && (n === 'all' || out.length < n)) out.push(l.shift()); });
+    });
+    return out.map(function (it, i) { return [it, i]; }).sort(function (a, b) { return ORDER.indexOf(a[0].type) - ORDER.indexOf(b[0].type) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+  }
 
-  // Terms in the scenario, the responses and the feedback get a dotted underline that opens a short refresher.
+  // Words in the task, the options and the feedback get a dotted underline that opens a short explanation.
   // Each box is marked whenever it is redrawn; takeRecords drops the changes the marking itself makes.
   var queue = [], idx = 0, cur = null, view = null, session = [];
   if (Gloss && Gloss.mark) ['scenario', 'body', 'fb'].forEach(function (id) {
@@ -153,72 +191,122 @@ Prep.ready(function (R) {
     obs.observe(box, { childList: true });
   });
 
-  function saved() { var s = P.load(); var v = s.scen || {}; return { items: v.items || {}, drafts: v.drafts || {} }; }
-  function store(fn) {
-    P.update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; s.scen.items = s.scen.items || {}; s.scen.drafts = s.scen.drafts || {}; fn(s.scen); });
+  // ---------------------------------------------------------------- the address
+  // ids=sup-w-01,sup-w-02 (exactly these tasks), subjects=dns,tls (all tasks of these topics), types=sql,script, topic=databases (a
+  // quiz topic, data/topics.js), or a plan. start=1 begins at once, count= says how many (5 without it, or all). Without start=1
+  // the start screen has the choice of the address on its first card.
+  var params = P.params, go = params.get('start'), topic = params.get('topic') || '', count = params.get('count') || '';
+  function listed(k) { return (params.get(k) || '').split(',').filter(Boolean); }
+  count = count === 'all' ? 'all' : Number(count) > 0 ? Number(count) : 0;
+  var ids = listed('ids').filter(function (id) { return byId[id]; }), types = listed('types').filter(function (t) { return ORDER.indexOf(t) >= 0; });
+  var subj = X.uniq(listed('subjects').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean));
+  // The tasks of a kind or a quiz topic for this role. When it has none, those of the related roles, then of all.
+  function byKind(ts, t) {
+    var sc = P.scope(), out = [];
+    [sc, 'related', 'all'].some(function (s) {
+      out = P.forRole(ALL, s).filter(function (i) { return (!ts.length || ts.indexOf(i.type) >= 0) && (!t || i.topic === t || (i.topics || []).indexOf(t) >= 0); });
+      return out.length;
+    });
+    return out;
+  }
+  // What the address names, as a choice for run(). null: it names nothing.
+  function named() {
+    if (ids.length) return { what: 'ids', ids: ids, title: ids.length === 1 ? byId[ids[0]].title : 'These tasks' };
+    if (params.get('ids')) return { gone: true };
+    if (subj.length) return { what: 'topics', topics: subj, title: X.names(subj, 3) };
+    if (params.get('subjects')) return { gone: true };
+    if (topic && !byKind(types, topic).length && A.topic(topic)) return { what: 'topics', topics: [A.topic(topic).id], title: X.short(A.topic(topic).id) };
+    if (types.length || topic) return { what: 'kind', types: types, topic: topic, title: [topic && P.topicInfo(topic).name, X.uniq(types.map(label)).join(', ')].filter(Boolean).join(': ') };
+    return here ? { what: 'plan' } : null;
+  }
+  // The tasks of a choice. what: 'ids', 'topics', 'kind' (types, topic), 'plan', 'missed', 'job' or 'options'.
+  function listOf(c) {
+    if (c.what === 'ids') return c.ids.map(function (id) { return byId[id]; });
+    if (c.what === 'topics') return tasksOf(c.topics);
+    if (c.what === 'kind') return byKind(c.types, c.topic);
+    if (c.what === 'plan') return tasksOf(planTopics());
+    if (c.what === 'missed') return missedAll();
+    if (c.what === 'options') return P.forRole(ALL).filter(function (it) { return c.types.indexOf(it.type) >= 0 && (!c.fresh || !state(it)); });
+    return P.forRole(ALL, 'role');
+  }
+  // The topics with tasks of the plan so far: those of its learned sets and of the next one, else of the whole plan.
+  function planTopics() {
+    var p = mine && A.plan(mine), at = p && (p.next ? p.next.set : 0);
+    function of(sets) { return X.uniq(flat(sets.map(function (s) { return s.refs; })).map(A.topicOf)).filter(function (t) { return t && tasksOf([t]).length; }); }
+    if (!p) return [];
+    var near = of(p.sets.filter(function (s) { return s.learned || s.num === at; }));
+    return near.length ? near : of(p.sets);
   }
 
-  // ---------------------------------------------------------------- start
-  function renderStart() {
-    compute();
-    var sv = saved(), h = '';
-    if (mine) {
-      h += '<p class="small">Showing only the exercises for <b>' + subj.map(function (id) { return P.esc(M.subject(id).name); }).join(', ') + '</b>. <a href="' + P.esc(P.href('scenarios.html')) + '">Show all exercises</a></p>';
-    } else if (topic) {
-      h += '<p class="small">Showing only <b>' + P.esc(P.topicInfo(topic).name) + '</b> items. <a href="' + P.esc(P.href('scenarios.html', P.scope() !== 'role' ? 'scope=' + P.scope() : '')) + '">Show all topics</a></p>';
+  // ---------------------------------------------------------------- the start screen
+  var NAMED = null;
+  function sizeOf(c) { return Math.min(c.n === 'all' ? Infinity : c.n || FIVE, listOf(c).length); }
+  function cardOf(c) {
+    return '<section class="nextup"><p class="eyebrow">' + P.esc(c.eyebrow) + '</p><h2>' + P.esc(c.title) + '</h2><button type="button" class="btn primary big" data-go="' + c.key + '">Start ' + many(c.size) + '</button></section>';
+  }
+  function row(key, title, side, off) {
+    return '<li><button type="button" data-go="' + key + '"' + (off ? ' disabled' : '') + (key === 'topic' ? ' aria-expanded="false" aria-controls="topicBox"' : '') + '><span class="t"><b>' + P.esc(title) + '</b></span><span class="m">' + P.esc(side) + '</span></button>' +
+      (key === 'topic' ? '<div id="topicBox" class="hidden"></div>' : '') + '</li>';
+  }
+  function drawStart() {
+    var ts = planTopics(), all = P.forRole(ALL, 'role'), n = missedAll().length, plan = ts.length > 0, first;
+    first = NAMED ? { key: 'named', eyebrow: 'Your choice', title: NAMED.title || 'My plan', size: sizeOf(NAMED) }
+      : plan ? { key: 'plan', eyebrow: 'My plan', title: X.names(ts, 3), size: sizeOf({ what: 'plan' }) }
+      : { key: 'job', eyebrow: R ? R.title || 'My job' : 'Every job', title: R ? 'Everything for my job' : 'Tasks for every job', size: sizeOf({ what: 'job' }) };
+    $('first').innerHTML = cardOf(first);
+    $('choices').innerHTML = (plan && first.key === 'named' && NAMED.what !== 'plan' ? row('plan', 'My plan', X.names(ts, 1)) : '') + row('topic', 'One topic', 'Search') + row('missed', 'The ones I missed', n ? many(n) : 'None', !n) +
+      (first.key === 'job' ? '' : row('job', R ? 'Everything for my job' : 'Tasks for every job', many(all.length), !all.length));
+    $('kinds').innerHTML = X.kindList(all, function (id) { return !!DONE[id]; });
+    drawOptions();
+    drawHistory();
+  }
+  function drawOptions() {
+    var pool = P.forRole(ALL), was = [].filter.call(document.querySelectorAll('#types input'), function (c) { return !c.checked; }).map(function (c) { return c.value; });
+    $('types').innerHTML = X.TYPES.map(function (k) {
+      var of = pool.filter(function (i) { return k.id.split(',').indexOf(i.type) >= 0; }), done = of.filter(state).length;
+      return !of.length ? '' : '<label class="check"><input type="checkbox" value="' + k.id + '"' + (was.indexOf(k.id) >= 0 ? '' : ' checked') + '> <span><b>' + P.esc(k.name) + '</b> <span class="muted small">' + many(of.length) + (done ? ', ' + done + ' done' : '') + '</span></span></label>';
+    }).join('') || '<p class="muted">No tasks here.</p>';
+  }
+  function drawHistory() {
+    var rows = Object.keys(DONE).filter(function (id) { return byId[id]; }).sort(function (a, b) { return String(DONE[b].at).localeCompare(String(DONE[a].at)); });
+    $('history').innerHTML = !rows.length ? '<p class="muted">No results yet.</p>' : '<ul class="results">' + rows.slice(0, 20).map(function (id) {
+      var r = DONE[id];
+      return '<li><span class="t"><b>' + P.esc(byId[id].title) + '</b><small>' + P.esc(X.day(r.at) + ': ' + label(byId[id].type)) + '</small></span><span class="m">' + r.got + ' of ' + r.max + '</span></li>';
+    }).join('') + '</ul>' + (rows.length > 20 ? '<p class="muted small">And ' + (rows.length - 20) + ' older ones.</p>' : '') + '<p><button type="button" class="btn" id="reset">Clear my results and drafts</button></p>';
+  }
+  $('start').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), key = b && b.getAttribute('data-go'), box = $('topicBox'), open, field;
+    if (b && b.id === 'reset' && confirm('Delete your results and drafts of these tasks in this browser? This is for every job. Other progress stays.')) {
+      P.update(function (s) { delete s.scen; }); DONE = {}; drawStart();
     }
-    TYPES.forEach(function (t) {
-      var all = ITEMS.filter(function (i) { return i.type === t; });
-      var doneN = all.filter(function (i) { return sv.items[i.id]; }).length;
-      var on = !want.length || want.indexOf(t) >= 0;
-      var tier = R && !R.hideTierTags && TIER[t] ? ' ' + P.tierTag(TIER[t]) : '';
-      var note = NOTE[t] ? ' <span class="type-note">' + P.fmt(NOTE[t]) + '</span>' : '';
-      h += '<label class="check"><input type="checkbox" value="' + t + '"' + (on ? ' checked' : '') + '> <span><b>' + P.esc(label(t)) + (note ? '.' : '') + '</b>' + note + tier +
-        ' <span class="muted small">' + all.length + (all.length === 1 ? ' item, ' : ' items, ') + doneN + ' done</span></span></label>';
-    });
-    $('types').innerHTML = h + (TYPES.length ? '' : '<p class="muted">No scenario items for this choice. Try another scope or topic.</p>');
-    var rows = ITEMS.filter(function (i) { return sv.items[i.id]; }).map(function (i) {
-      var r = sv.items[i.id];
-      return '<tr><td>' + P.esc(i.title) + fromTag(i) + '</td><td>' + P.esc(label(i.type)) + (i.area ? ', ' + P.esc(i.area) : '') + '</td><td>' + r.got + ' of ' + r.max + '</td><td>' + P.esc(r.at) + '</td></tr>';
-    });
-    $('histCard').innerHTML = '<h2 style="margin-top:0">Your last result for each item</h2>' + (rows.length
-      ? '<div class="tw"><table><tr><th>Item</th><th>Type</th><th>Points</th><th>When</th></tr>' + rows.join('') + '</table></div>'
-      : '<p class="muted">No items done yet.</p>');
+    if (!key) return;
+    say('');
+    if (key !== 'topic') { run(key === 'named' ? NAMED : { what: key }); return; }
+    open = box.classList.toggle('hidden') === false;
+    b.setAttribute('aria-expanded', String(open));
+    if (open && !box.firstChild) field = X.topicField(box, { offer: X.offers(mine, 12).filter(function (t) { return tasksOf([t]).length; }).slice(0, 4), only: function (id) { return tasksOf([id]).length; }, none: 'This topic has no such tasks yet. Choose another one.', on: function (id) { run({ what: 'topics', topics: [id] }); } });
+    if (field) field.focus();
+  });
+  $('go').onclick = function () {
+    var kinds = [].filter.call(document.querySelectorAll('#types input'), function (c) { return c.checked; }).map(function (c) { return c.value; }), n = $('count').value;
+    run({ what: 'options', types: kinds.join(',').split(','), fresh: $('onlyNew').checked, n: n === 'all' ? 'all' : Number(n) });
+    if (!$('start').classList.contains('hidden')) window.scrollTo(0, 0);
+  };
+  // Starts a session with n tasks of a choice (5 without n). False: there are none.
+  function run(c) {
+    var list = listOf(c);
+    if (!list.length) { say(c.what === 'missed' ? 'You have no missed tasks.' : c.what === 'options' ? (c.fresh ? 'You have done every task of these kinds.' : 'Choose at least one kind.') : 'There are no tasks for this yet. Choose another one.'); return false; }
+    choice = c;
+    begin(c.what === 'ids' ? list : choose(list, c.n || FIVE));
+    return true;
   }
-  function scopeCounts() {
-    if (P.role === 'all') return null;
-    return { role: P.forRole(ALL, 'role').length, related: P.forRole(ALL, 'related').length, all: P.forRole(ALL, 'all').length };
-  }
-  if (!mine) P.scopeBar($('scopeBox'), function () {
-    // Keep the ticked types across a scope change.
-    var ticked = [].slice.call(document.querySelectorAll('#types input')).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
-    if (ticked.length) want = ticked;
-    renderStart();
-  }, scopeCounts());
-
-  function begin(onlyNew) {
-    compute();
-    var chosen = [].slice.call(document.querySelectorAll('#types input:checked')).map(function (c) { return c.value; });
-    var sv = saved();
-    queue = ITEMS.filter(function (i) { return chosen.indexOf(i.type) >= 0 && (!onlyNew || !sv.items[i.id]); });
-    if (!queue.length) { alert(onlyNew ? 'You have done every item of the chosen types.' : 'Choose at least one type.'); return; }
-    // Keep types grouped and this role's items first. SQL exercises, scripts and cases keep their written order, which runs
-    // from easier to harder; the other types are shuffled. In both, an item tagged More important for this role comes first.
-    var grouped = [];
-    TYPES.forEach(function (t) {
-      var part = queue.filter(function (i) { return i.type === t; });
-      var mine = part.filter(function (i) { return P.inRole(i); }), other = part.filter(function (i) { return !P.inRole(i); });
-      if (t === 'sql' || t === 'script' || t === 'case') {
-        var byIndex = function (a, b) { return P.impRank(a) - P.impRank(b) || INDEX[a.id] - INDEX[b.id]; };
-        grouped = grouped.concat(mine.sort(byIndex), other.sort(byIndex));
-      } else grouped = grouped.concat(P.shuffle(mine).sort(function (a, b) { return P.impRank(a) - P.impRank(b); }), P.shuffle(other));
-    });
-    queue = grouped; idx = 0; session = [];
-    $('start').classList.add('hidden'); $('done').classList.add('hidden'); $('run').classList.remove('hidden');
+  function begin(list) {
+    queue = list; idx = 0; session = [];
+    screen('run');
     show();
   }
 
-  // ---------------------------------------------------------------- one item
+  // ---------------------------------------------------------------- one task
   function isDaiSql(it) { return it.type === 'sql' && (it.setup != null || (it.checks || []).some(function (c) { return typeof c === 'string'; })); }
   function selfScored(it) { return it.type === 'design' || isDaiSql(it); }
   function noun(it) { return NOUN[home(it)] || 'answer'; }
@@ -226,9 +314,9 @@ Prep.ready(function (R) {
   function show() {
     cur = queue[idx]; view = { submitted: false }; shownAt = Date.now();
     $('typeTag').textContent = label(cur.type) + (cur.area ? ' · ' + cur.area : '');
-    $('pos').innerHTML = 'Item ' + (idx + 1) + ' of ' + queue.length + (cur.who ? ' · ' + P.esc(cur.who) : '') + fromTag(cur);
+    $('pos').innerHTML = 'Task ' + (idx + 1) + ' of ' + queue.length + (cur.who ? ' · ' + P.esc(cur.who) : '') + (/^(job|options|kind)$/.test(choice.what) ? fromTag(cur) : '');
     $('prog').style.width = (idx / queue.length * 100) + '%';
-    $('title').innerHTML = P.esc(cur.title) + (cur.level ? '<span class="level">' + P.esc(cur.level) + '</span>' : '') + (P.impOf(cur) ? ' ' + P.tierTag(P.impOf(cur)) : '');
+    $('title').innerHTML = P.esc(cur.title) + (cur.level ? '<span class="level">' + P.esc(cur.level) + '</span>' : '');
     $('scenario').innerHTML = P.fmt(cur.scenario);
     // Analyst exhibits are bar-separated tables; the other roles' exhibits (logs, code, aligned tables) stay as written.
     var ex = $('exhibit');
@@ -249,15 +337,18 @@ Prep.ready(function (R) {
   }
 
   var shownAt = Date.now();
-  function finish(got, max) {
+  // why: the reason in the list of the last screen, for a task below full points.
+  function finish(got, max, why) {
     view.submitted = true;
     if (P.record) P.record({ kind: 'scen', id: cur.id, type: cur.type, topic: cur.topics && cur.topics[0], got: got, max: max, secs: (Date.now() - shownAt) / 1000 });
-    session.push({ id: cur.id, title: cur.title, type: cur.type, got: got, max: max });
+    session.push({ id: cur.id, title: cur.title, type: cur.type, got: got, max: max, why: why || '', item: cur });
+    DONE[cur.id] = { got: got, max: max, at: P.today() };
     var id = cur.id;
     store(function (s) { s.items[id] = { got: got, max: max, at: P.today() }; });
     $('submit').classList.add('hidden'); $('next').classList.remove('hidden');
-    $('next').textContent = idx + 1 < queue.length ? 'Next' : 'See result';
+    $('next').textContent = idx + 1 < queue.length ? 'Next' : 'See results';
   }
+  function missing(list) { return list.length ? 'Missing: ' + list.slice(0, 2).map(function (x) { return String(x).replace(/[.:]\s*$/, ''); }).join('; ') + '.' : ''; }
   function srcLink() {
     return cur.src ? '<p class="small">Source: <a href="' + P.esc(cur.src) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(cur.src)) + ' ↗</a></p>' : '';
   }
@@ -310,8 +401,8 @@ Prep.ready(function (R) {
   }
   function submitJudge() {
     var got = (view.most === cur.best ? 1 : 0) + (view.least === cur.worst ? 1 : 0);
-    finish(got, 2); drawJudge();
-    $('fb').innerHTML = '<div class="feedback ' + (got === 2 ? 'good' : got === 1 ? 'note' : 'bad') + '"><b>' + got + ' of 2 points.</b> Read the reason under each response.</div>' + srcLink();
+    finish(got, 2, cur.options[cur.best].why); drawJudge();
+    $('fb').innerHTML = '<div class="feedback ' + (got === 2 ? 'good' : got === 1 ? 'note' : 'bad') + '"><b>' + got + ' of 2 points.</b> Read the reason under each answer.</div>' + srcLink();
   }
 
   /* mc and debug: one best option, a reason under each */
@@ -340,7 +431,7 @@ Prep.ready(function (R) {
   }
   function submitMc() {
     var ok = view.sel === cur.a;
-    finish(ok ? 1 : 0, 1); drawMc();
+    finish(ok ? 1 : 0, 1, cur.e || cur.options[cur.a].why); drawMc();
     $('fb').innerHTML = '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Correct.' : 'Not the best answer.') + '</b> ' +
       (cur.e ? P.fmt(cur.e) : 'The reasons are under each option.') + '</div>' + workBox(cur.workLabel || 'Worked answer') + srcLink();
   }
@@ -368,7 +459,7 @@ Prep.ready(function (R) {
   function submitRank() {
     var n = view.order.length, good = 0, total = 0;
     for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) { total++; if (view.order[i] < view.order[j]) good++; }
-    finish(good, total); drawRank();
+    finish(good, total, cur.e); drawRank();
     var h = '<div class="feedback ' + band(good, total, 1) + '"><b>' + good + ' of ' + total + ' pairs are in the right order.</b> ' + P.fmt(cur.e) + '</div><p><b>Recommended order</b></p><ol>';
     cur.items.forEach(function (it) { h += '<li>' + P.fmt(it.t) + '<div class="why">' + P.fmt(it.why) + '</div></li>'; });
     $('fb').innerHTML = h + '</ol>' + srcLink();
@@ -378,15 +469,15 @@ Prep.ready(function (R) {
      cs: true makes a pattern case-sensitive, because tail -F is not tail -f. */
   function runChecks(text, n) {
     text = text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"'); // an iPad types curly quotes, the checks look for straight ones
-    var got = 0, h = '<h3>Automatic checks</h3><ul class="checks">';
+    var got = 0, miss = [], h = '<h3>Automatic checks</h3><ul class="checks">';
     cur.checks.forEach(function (c) {
       var ok, fl = c.cs ? '' : 'i';
       try { ok = c.len ? (n >= c.len[0] && n <= c.len[1]) : c.not ? !(new RegExp(c.not, fl).test(text)) : new RegExp(c.re, fl).test(text); }
       catch (e) { ok = false; }
-      if (ok) got++;
+      if (ok) got++; else miss.push(c.label);
       h += '<li><span class="' + (ok ? 'ok">Found' : 'no">Missing') + '</span> ' + P.fmt(c.label) + (c.len ? ' (yours: ' + n + ')' : '') + '</li>';
     });
-    return { got: got, html: h + '</ul>' };
+    return { got: got, miss: miss, html: h + '</ul>' };
   }
   function rubricHtml() {
     if (!cur.rubric || !cur.rubric.length) return '';
@@ -420,7 +511,7 @@ Prep.ready(function (R) {
     h += '<p class="muted small">"Copy for Claude feedback" copies the task, your ' + w + ', and the criteria. Paste it into a Claude session to get detailed feedback on tone and content.</p>';
     $('fb').innerHTML = '<div class="feedback ' + band(c.got, cur.checks.length, 2) + '"><b>' + c.got + ' of ' + cur.checks.length + ' automatic checks passed.</b></div>' + h + srcLink();
     $('reply').readOnly = true;
-    finish(c.got, cur.checks.length);
+    finish(c.got, cur.checks.length, missing(c.miss));
     var kind = ((hr && hr.scenarioTypes && hr.scenarioTypes.write) || 'written ' + w).toLowerCase();
     $('copyW').addEventListener('click', function () {
       P.copyText('Please review my practice ' + kind + ' for this role: ' + roleOf(cur) + '. Be direct. Score each criterion from 1 to 5, quote the sentences that are weak, and rewrite the weakest two sentences.\n\nTASK\n' +
@@ -462,7 +553,7 @@ Prep.ready(function (R) {
     h += '<div class="row" style="margin-top:10px"><button id="copyW">Copy for Claude feedback</button><button id="redo">Edit and check again</button></div>';
     $('fb').innerHTML = '<div class="feedback ' + band(c.got, cur.checks.length, 1) + '"><b>' + c.got + ' of ' + cur.checks.length + ' automatic checks passed.</b> Now trace your query on the sample rows and compare with the expected result.</div>' + h + srcLink();
     $('reply').readOnly = true;
-    finish(c.got, cur.checks.length);
+    finish(c.got, cur.checks.length, missing(c.miss));
     $('copyW').addEventListener('click', function () {
       P.copyText('Please review my SQL for a practice exercise for this role: ' + roleOf(cur) + '. Say whether it returns the expected result on the sample rows, name any bug, and show the smallest fix.\n\nTASK\n' + cur.scenario +
         '\n\nTABLES\n' + (cur.exhibit || '') + '\n\nMY QUERY\n' + text + '\n\nEXPECTED RESULT\n' + (cur.result || '(not given)'), this);
@@ -483,7 +574,7 @@ Prep.ready(function (R) {
     h += '<div class="row" style="margin-top:10px"><button id="copyW">Copy for Claude feedback</button><button id="redo">Edit and check again</button></div>';
     $('fb').innerHTML = '<div class="feedback ' + band(c.got, cur.checks.length, 1) + '"><b>' + c.got + ' of ' + cur.checks.length + ' automatic checks passed.</b></div>' + h + srcLink();
     $('reply').readOnly = true;
-    finish(c.got, cur.checks.length);
+    finish(c.got, cur.checks.length, missing(c.miss));
     $('copyW').addEventListener('click', function () {
       P.copyText('Please review my answer to a practice exercise (' + (cur.area || 'command line') + ') for this role: ' + roleOf(cur) + '. Say whether it solves the task, name any bug or missing case, and show the smallest fix.\n\nTASK\n' + taskText() +
         '\n\nMY ANSWER\n' + text + '\n\nWHAT THE MODEL ANSWER PRINTS\n' + cur.result, this);
@@ -528,7 +619,7 @@ Prep.ready(function (R) {
       [].forEach.call($('rub').querySelectorAll('input'), function (x) { x.disabled = true; });
       this.remove();
       $('fb').insertAdjacentHTML('afterbegin', '<div class="feedback ' + band(got, cur.checks.length, 2) + '"><b>' + got + ' of ' + cur.checks.length + ' rubric points.</b></div>');
-      finish(got, cur.checks.length);
+      finish(got, cur.checks.length, missing([].filter.call($('rub').querySelectorAll('input'), function (x) { return !x.checked; }).map(function (x) { return cur.checks[+x.getAttribute('data-r')]; })));
     });
     $('copyW').addEventListener('click', function () {
       P.copyText('Please review my answer to a practice ' + (sql ? 'SQL screen' : 'design interview') + ' question for this role: ' + roleOf(cur) + '. Be direct. Say what an interviewer would mark down, what is missing, and rewrite the weakest part.\n\nTASK\n' +
@@ -549,14 +640,14 @@ Prep.ready(function (R) {
   function submitCalc() {
     var vals = cur.parts.map(function (p, i) { return num($('cp' + i).value); });
     if (vals.every(function (v) { return isNaN(v); })) { alert('Enter at least one number first.'); return; }
-    var got = 0, res = [];
+    var got = 0, res = [], wrong = null;
     cur.parts.forEach(function (p, i) {
       var tol = p.tol != null ? p.tol : Math.abs(p.answer) * 0.01, ok = !isNaN(vals[i]) && Math.abs(vals[i] - p.answer) <= tol + 1e-9;
-      if (ok) got++;
+      if (ok) got++; else wrong = wrong || p;
       $('cp' + i).readOnly = true;
       res.push('<span class="' + (ok ? 'ok">Right' : 'no">Not right') + '</span> The answer is <b>' + P.esc(p.show || String(p.answer)) + (p.unit ? ' ' + P.esc(p.unit) : '') + '</b>.' + (p.why ? ' ' + P.fmt(p.why) : ''));
     });
-    finish(got, cur.parts.length);
+    finish(got, cur.parts.length, wrong && String(wrong.label).replace(/[.:]\s*$/, '') + ': the answer is ' + (wrong.show || wrong.answer) + (wrong.unit ? ' ' + wrong.unit : '') + '.');
     // Results go in after finish so the term marking sees them as part of the body.
     res.forEach(function (r, i) { $('cr' + i).innerHTML = r; });
     $('fb').innerHTML = '<div class="feedback ' + (got === cur.parts.length ? 'good' : got ? 'note' : 'bad') + '"><b>' + got + ' of ' + cur.parts.length + ' numbers right.</b> Compare your steps with the worked answer.</div>' + workBox('Worked answer') + srcLink();
@@ -615,7 +706,7 @@ Prep.ready(function (R) {
   function submitCase() {
     if (view.vals.every(function (v) { return String(v).trim() === ''; })) { alert('Enter at least one answer first.'); return; }
     var got = cur.steps.filter(function (st, i) { return stepOk(st, view.vals[i]); }).length;
-    finish(got, cur.steps.length); drawCase();
+    finish(got, cur.steps.length, (cur.steps.filter(function (st, i) { return !stepOk(st, view.vals[i]); })[0] || {}).how); drawCase();
     var h = '<div class="feedback ' + band(got, cur.steps.length, 1) + '"><b>' + got + ' of ' + cur.steps.length + ' steps right.</b> The working is under each step.</div>';
     h += '<h3>Model answer, as you would say it</h3><pre class="work">' + P.esc(cur.model) + '</pre>';
     h += rubricHtml();
@@ -630,48 +721,90 @@ Prep.ready(function (R) {
     ({ judge: submitJudge, mc: submitMc, debug: submitMc, rank: submitRank, write: submitWrite, sql: submitSql, script: submitScript, calc: submitCalc, 'case': submitCase })[cur.type]();
   });
   $('next').addEventListener('click', function () { idx++; if (idx < queue.length) show(); else end(); });
-  $('quit').addEventListener('click', end);
-  $('go').addEventListener('click', function () { begin(false); });
-  $('goNew').addEventListener('click', function () { begin(true); });
-  $('again').addEventListener('click', function () { $('done').classList.add('hidden'); $('start').classList.remove('hidden'); renderStart(); });
-  $('reset').addEventListener('click', function () {
-    if (confirm('Clear your scenario results and drafts in this browser? This clears them for every role. Quiz and other progress stay.')) {
-      P.update(function (s) { delete s.scen; }); renderStart();
-    }
-  });
+  $('quit').addEventListener('click', function () { if (!session.length || confirm('End now and see the results of the tasks you did?')) end(); });
+  function toStart() { drawStart(); screen('start'); window.scrollTo(0, 0); }
 
+  // ---------------------------------------------------------------- the last screen
+  function full(r) { return r.got >= r.max; }
+  // The question that teaches a task: the topic of the task, opened at the part that fits best (readHref in map.js, changed to the
+  // question page by old-links.js).
+  function readAgain(it) {
+    var ts = topicsOf(it.id), near = ts.filter(function (t) { return choice && (choice.topics || []).indexOf(t) >= 0; });
+    return A.old(M.readHref({ id: it.id, q: it.scenario, o: [it.title], a: [0], e: it.e || '', t: itemTopic(it) || '', s: it.src || '' }, near.length ? near : ts));
+  }
+  function missedRow(r) {
+    var href = readAgain(r.item), inner = '<span class="t"><b>' + P.esc(r.title) + '</b><small>' + (r.max > 1 ? r.got + ' of ' + X.many(r.max, 'point') + '. ' : '') + P.fmt(X.sentence(r.why)) + '</small></span>';
+    // In a new tab: this screen would be lost.
+    return '<li>' + (href ? '<a href="' + P.esc(href) + '" target="_blank" rel="noopener">' + inner + '<span class="m">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
+  }
   function end() {
-    $('run').classList.add('hidden'); $('done').classList.remove('hidden');
-    window.scrollTo(0, 0);
-    if (!session.length) { $('score').textContent = 'No items submitted'; $('byType').innerHTML = ''; $('copyRes').onclick = null; return; }
-    var pct = Math.round(session.reduce(function (a, r) { return a + r.got / r.max; }, 0) / session.length * 100);
-    $('score').textContent = pct + '%';
-    var h = '<table><tr><th>Type</th><th>Items</th><th>Average</th></tr>';
-    TYPES.forEach(function (t) {
-      var rs = session.filter(function (r) { return r.type === t; });
-      if (rs.length) h += '<tr><td>' + P.esc(label(t)) + '</td><td>' + rs.length + '</td><td>' + Math.round(rs.reduce(function (a, r) { return a + r.got / r.max; }, 0) / rs.length * 100) + '%</td></tr>';
-    });
-    h += '</table><h3>Items below full points</h3><ul>';
-    var low = session.filter(function (r) { return r.got < r.max; });
-    h += low.length ? low.map(function (r) { return '<li>' + P.esc(r.title) + ': ' + r.got + ' of ' + r.max + '</li>'; }).join('') : '<li>None.</li>';
-    $('byType').innerHTML = h + '</ul>';
-    var who = R ? R.name : 'interview';
+    if (!session.length) { toStart(); return; }
+    var not = session.filter(function (r) { return !full(r); }), right = session.length - not.length, total = session.length;
+    var topics = X.uniq(session.map(function (r) { return topicsOf(r.id)[0]; }).filter(Boolean));
+    X.keep({ mode: 'tasks', right: right, total: total, topics: topics });
+    $('score').textContent = right + ' of ' + total + ' right';
+    $('scoreLine').textContent = !not.length ? (total === 1 ? 'Well done.' : 'All of them. Well done.') : not.length === 1 ? 'Read this one again.' : 'Read these ' + not.length + ' again.';
+    $('missed').innerHTML = not.map(missedRow).join('');
+    $('missed').classList.toggle('hidden', !not.length);
+    // The one thing to do next: the next step of the plan. Without a plan, other tasks of the same choice.
+    var next = mine ? X.nextCard(mine) : '', c = same(topics), n = Math.min(FIVE, listOf(c).length), more = 'Do ' + n + ' more ' + (n === 1 ? 'task' : 'tasks'), one = (choice.topics || []).length === 1 && !here;
+    $('nextStep').innerHTML = next || '<section class="nextup"><p class="eyebrow">Next</p><h2>' + P.esc(c.title) + '</h2><button type="button" class="btn primary big" data-again>' + more + '</button></section>';
+    $('again').classList.toggle('hidden', !next); $('again').textContent = more;
+    $('retry').classList.toggle('hidden', !not.length); $('retry').textContent = not.length === 1 ? 'Try this one again' : 'Try these ' + not.length + ' again';
+    $('again').onclick = function () { run(c); };
+    $('nextStep').onclick = function (e) { if (e.target.closest('[data-again]')) run(c); };
+    $('retry').onclick = function () { begin(not.map(function (r) { return r.item; })); };
+    $('backTo').href = here ? A.href.plan(here) : one ? A.href.topic(choice.topics[0]) : P.href('practice.html');
+    $('backTo').textContent = here ? 'My plan' : one ? X.short(choice.topics[0]) : 'Practice';
+    $('doneCount').textContent = many(total);
+    $('byTask').innerHTML = session.map(function (r) { return '<li><span class="t"><b>' + P.esc(r.title) + '</b><small>' + P.esc(label(r.type)) + '</small></span><span class="m">' + r.got + ' of ' + r.max + '</span></li>'; }).join('');
     $('copyRes').onclick = function () {
-      P.copyText('My ' + who + ' scenario practice result (' + P.today() + '): ' + pct + '% over ' + session.length + (session.length === 1 ? ' item.\n' : ' items.\n') +
+      P.copyText('My practice tasks for this role: ' + (R ? R.name : 'any') + ' (' + P.today() + '): ' + right + ' of ' + total + ' right.\n' +
         session.map(function (r) { return '- [' + label(r.type) + '] ' + r.title + ': ' + r.got + '/' + r.max; }).join('\n') +
         '\n\nPlease tell me which skills and judgment patterns I should practice next.', this);
     };
+    screen('done');
+    window.scrollTo(0, 0);
+    $('score').focus({ preventScroll: true });
+  }
+  // The same choice again. After a list of tasks: others of the same topics.
+  function same(topics) {
+    if (choice.what === 'topics') return { what: 'topics', topics: choice.topics, title: X.names(choice.topics, 2) };
+    if (choice.what === 'kind') return { what: 'kind', types: choice.types, topic: choice.topic, title: choice.title };
+    if (choice.what === 'options') return { what: 'options', types: choice.types, title: 'The same kinds' };
+    if (choice.what === 'ids' && topics.length) return { what: 'topics', topics: topics, title: X.names(topics, 2) };
+    if (choice.what === 'missed' && missedAll().length) return { what: 'missed', title: 'The ones I missed' };
+    return { what: 'job', title: R ? 'Everything for my job' : 'Tasks for every job' };
   }
 
-  // The exercises of one subject lead back to it, and those of a study sheet to the sheet.
-  if (mine && (subj.length === 1 || at)) {
-    $('backTo').href = subj.length === 1 ? M.subjectHref(subj[0], at) : M.sheetHref(at.job, at.round);
-    $('backTo').textContent = subj.length === 1 ? 'Back to: ' + M.subject(subj[0]).name : 'Back to the study sheet';
-    $('backTo').classList.remove('hidden'); $('again').classList.remove('primary');
+  // ---------------------------------------------------------------- start
+  $('toPractice').href = P.href('practice.html');
+  if (R) P.scopeBar($('scopeBox'), drawOptions, { role: P.forRole(ALL, 'role').length, related: P.forRole(ALL, 'related').length, all: ALL.length });
+  // The rules that the reasons of this role follow.
+  if (R && R.scenarioHow) {
+    $('how').innerHTML = (/<ol>[\s\S]*?<\/ol>/.exec(R.scenarioHow) || [''])[0];
+    P.roleLinks($('how')); A.fix($('how'));
   }
-  renderStart();
-  if (mine && P.params.get('start') && ITEMS.length) begin(false);
-}, { need: ['map', 'scenarios'], gloss: true });
+  // The results of every device, then the texts of the plan's card: the next step of the plan needs both.
+  P.answers(function (log) {
+    var items = saved().items;
+    Object.keys(items).forEach(function (id) { DONE[id] = items[id]; });
+    (log || []).forEach(function (e) { if (e && e.kind === 'scen' && byId[e.id] && e.max) DONE[e.id] = { got: e.got, max: e.max, at: String(e.at || '').slice(0, 10) }; });
+    A.useLog(log);
+    if (here) SP.startClock(here);
+    P.fetchFiles(mine ? SP.cardFiles(mine) : [], function () {
+      var x = named();
+      if (x && x.gone) { x = null; say('This link leads to a task that is not here anymore. Choose another one.'); }
+      if (x) x.n = count || (x.what === 'ids' ? 'all' : FIVE);
+      NAMED = x && listOf(x).length ? x : null;
+      if (go && NAMED && run(NAMED)) return;
+      if (x && !NAMED) say('There are no tasks for this yet. Choose another one.');
+      drawStart();
+      screen('start');
+      if (!ALL.length) say('No tasks are loaded. Keep the whole site folder together.');
+    });
+  });
+}, { need: ['map', 'scenarios', 'plan', 'asked'], gloss: true });
 </script>
 </body>
 </html>

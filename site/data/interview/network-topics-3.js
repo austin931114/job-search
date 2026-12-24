@@ -496,7 +496,7 @@
       checks: [
         "The page \"Document history\" of an AWS guide shows what changed, and when.",
         "`aws.amazon.com/new` lists every announcement.",
-        "The web and mobile guide on the study site has the changes for other services, in its topic \"What changed lately, and what older material still says\"."
+        "The changes for other services are in the topic \"What changed lately, and what older material still says\"."
       ],
       next: [
         { q: "Where do you check what changed in a service?", a: "The page \"Document history\" of each AWS guide lists the changes with dates. `aws.amazon.com/new` lists every announcement. [[vpc-whatsnew]]" },

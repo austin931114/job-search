@@ -6,7 +6,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "ab-design", group: "ab", imp: "more", title: "Designing an A/B test: effect size, sample and length",
-      why: "Test design is the second biggest group in our count: 17 of 128 reported questions, 7 of them at Meta. 6 of the 13 saved analyst postings name statistics or experiments. The topic Experiments and basic statistics in the BI guide has the first answer, and this one the follow-ups. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
+      why: "Test design is the second biggest group in our count: 17 of 128 reported questions, 7 of them at Meta. 6 of the 13 saved analyst postings name statistics or experiments. The topic Experiments and basic statistics has the first answer, and this one the follow-ups. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
       what: "A test design is a chain: the goal, the hypothesis, one primary metric, guardrails, the unit of randomization, the minimum detectable effect (the smallest effect the test is built to find), the sample size and the length. Each follow-up questions one link of it.",
       more: [
         { title: "The chain, for a progress bar in onboarding", head: ["Link", "Say", "Why"], rows: [

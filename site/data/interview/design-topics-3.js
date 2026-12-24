@@ -423,7 +423,7 @@
       group: "ai",
       imp: "more",
       title: "An assistant over a customer's documents (RAG)",
-      why: "An assistant over the customer's own documents is the simplest AI system, and an AI system is the most common subject in our count, in 18 of 56 reports and exercises [[accounts]]. NALITS uses one as its whole exercise [[nalits]], and prep sites list one for forward deployed engineers and for Amazon architects [[qlist_fde amazonguide]].",
+      why: "An assistant over the customer's own documents is the simplest AI system, and an AI system is the most common topic in our count, in 18 of 56 reports and exercises [[accounts]]. NALITS uses one as its whole exercise [[nalits]], and prep sites list one for forward deployed engineers and for Amazon architects [[qlist_fde amazonguide]].",
       what: "Find the passages that this person may read, let the model answer only from them, show the source, and test both steps. The name for it is retrieval-augmented generation (RAG).",
       terms: ["rag", "rag-chunking", "embedding", "hybrid-search", "permission-filter", "hallucination"],
       table: {
@@ -844,7 +844,7 @@
       deep: [
         "**On AWS.** SageMaker Feature Store keeps the offline store in S3, as Parquet files that are only added to, never changed [[qb3_fs]]. SageMaker Model Monitor checks data quality, model quality, bias drift and feature attribution drift against a baseline, but it is no longer open to new customers, so check what the account can use before you promise it [[qb3_monitor]].",
         "**With MLflow.** The registry links each version to the run that made it, and code loads the live model by alias, as in models:/churn@champion. Moving the alias to a new version does not change the code [[qb3_mlflow]].",
-        "**Data science in depth and breadth.** The forum post gives no detail on that round, so expect the basics behind this topic: leakage, splits, rare classes, overfitting, and how you explain a model's errors to the business [[qb3_aws_genai]]. For the breadth, the study guide section Data science platform (Dataiku) has a table of model families and the feature basics. For the coding round, the study guide section Practical code with someone watching has the part Train and check a model."
+        "**Data science in depth and breadth.** The forum post gives no detail on that round, so expect the basics behind this topic: leakage, splits, rare classes, overfitting, and how you explain a model's errors to the business [[qb3_aws_genai]]. For the breadth, the topic Data science platform (Dataiku) has a table of model families and the feature basics. For the coding round, the topic Practical code with someone watching has the part Train and check a model."
       ],
       s: "qb3_rules_ml qb3_sk_cv qb3_fs qb3_mlflow qb3_monitor qb3_bank",
       own: "one model or pipeline you put into use, and how you knew a month later that it still worked.",

@@ -1993,7 +1993,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "who",
     "h": "Who asks this",
-    "p": "More important for Solera Health, Client Success Manager (#170): its hiring manager round is likely to ask for a client engagement and outcomes report and how you protect member data, and the card lists self-funded employers, ASO, TPA, how plans and employers buy programs, pay-for-performance contracts and what a self-funded employer may see as missing. More important for Carrot, Business Intelligence Analytics Engineer (#55): its cross-functional panel is expected to ask how you report health data safely, hiding small counts in reports that employers see. Less important for Maven Clinic, Client Success Operations Manager (#172), whose card lists benefits brokers as missing and whose second study sheet is business operations, and for program managers through Solera's second study sheet.",
+    "p": "More important for Solera Health, Client Success Manager (#170): its hiring manager round is likely to ask for a client engagement and outcomes report and how you protect member data, and the card lists self-funded employers, ASO, TPA, how plans and employers buy programs, pay-for-performance contracts and what a self-funded employer may see as missing. More important for Carrot, Business Intelligence Analytics Engineer (#55): its cross-functional panel is expected to ask how you report health data safely, hiding small counts in reports that employers see. Less important for Maven Clinic, Client Success Operations Manager (#172), whose card lists benefits brokers as missing and whose second job family is business operations, and for program managers through Solera's second job family.",
     "tier": "more"
    },
    {
@@ -2055,7 +2055,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "How a digital health program is bought: a diabetes, weight or back pain program with an app and coaching reaches members in three common ways. The employer signs directly, often on its broker's advice; a health plan or TPA offers it to its self-funded clients; or a network such as Solera sits between the plan and 30-plus programs. Pricing runs from a fixed fee per employee per month (PEPM), paid whether or not anyone joins, to pay-for-performance. Solera says its network bills through claims and that programs are paid only when engagement and clinical outcome milestones are met (as of December 2026). Eligibility files, the employer's list of who is covered and when, are a separate subject; here it is enough that the contract says who may join and what counts as a milestone.",
+    "p": "How a digital health program is bought: a diabetes, weight or back pain program with an app and coaching reaches members in three common ways. The employer signs directly, often on its broker's advice; a health plan or TPA offers it to its self-funded clients; or a network such as Solera sits between the plan and 30-plus programs. Pricing runs from a fixed fee per employee per month (PEPM), paid whether or not anyone joins, to pay-for-performance. Solera says its network bills through claims and that programs are paid only when engagement and clinical outcome milestones are met (as of December 2026). Eligibility files, the employer's list of who is covered and when, are a separate topic; here it is enough that the contract says who may join and what counts as a milestone.",
     "tier": "less"
    },
    {
@@ -2320,7 +2320,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: what it is",
-    "p": "A **drug discount card** gives a person a lower cash price for a prescription. Optum Perks, an RVO Health company, is one; GoodRx is another. The card is free, it is not insurance, and a person uses either the card or their insurance on a fill, not both. Optum Perks says its prices come from the negotiating power of Optum Rx, a **pharmacy benefit manager (PBM)**: the company that runs drug benefits and pharmacy networks for health plans. How a PBM works for a plan is in the section What a pharmacy benefit manager (PBM) does; this section covers only the cash side.",
+    "p": "A **drug discount card** gives a person a lower cash price for a prescription. Optum Perks, an RVO Health company, is one; GoodRx is another. The card is free, it is not insurance, and a person uses either the card or their insurance on a fill, not both. Optum Perks says its prices come from the negotiating power of Optum Rx, a **pharmacy benefit manager (PBM)**: the company that runs drug benefits and pharmacy networks for health plans. How a PBM works for a plan is in the topic What a pharmacy benefit manager (PBM) does; this section covers only the cash side.",
     "tier": "less"
    },
    {
@@ -2508,7 +2508,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "who",
     "h": "Who asks this",
-    "p": "More important for Quest Analytics, Product Operations Manager (#200): its assessment, presentation or case round is likely to test network adequacy, with time and distance, minimum counts, CMS reviews and provider data accuracy as follow-up topics, and the card lists network adequacy and provider data as missing. Less important for analysts, through the same job's second study sheet, business operations.",
+    "p": "More important for Quest Analytics, Product Operations Manager (#200): its assessment, presentation or case round is likely to test network adequacy, with time and distance, minimum counts, CMS reviews and provider data accuracy as follow-up topics, and the card lists network adequacy and provider data as missing. Less important for analysts, through the same job's second job family, business operations.",
     "tier": "more"
    },
    {
@@ -4292,7 +4292,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "h": "Deep dive: how it works, step by step",
     "ol": [
-     "Score every application in the file as of its application date, so the score uses no data from later. The section \"Retro studies: testing a score on a client's past applications\" explains why.",
+     "Score every application in the file as of its application date, so the score uses no data from later. The topic \"Retro studies: testing a score on a client's past applications\" explains why.",
      "Sort from riskiest to safest and cut bands. Use fine bands at the top, where decisions are made, such as 10, 25 and 50 basis points and 1, 2, 3, 5 and 10 percent, and coarse bands for the rest.",
      "Count applications and frauds per band, and divide for the band's fraud rate. The rates should fall from band to band; a band that breaks the order is worth a look.",
      "Add the two cumulative columns: the share of all applications and the share of all frauds down to each band.",

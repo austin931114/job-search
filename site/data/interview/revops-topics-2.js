@@ -593,7 +593,7 @@
       title: "The live spreadsheet test",
       terms: ["pivot", "xlookup"],
       see: "bi#t-live",
-      what: "Some operations loops include a spreadsheet test: a file and a list of short tasks, done against a clock or while someone watches. It checks speed with Excel and care with the numbers. The functions are explained in the study guide section Excel, and a method for timed tests in the section Excel and SQL analysis. This topic is about the round: what they hand you, how to work and talk, and how to check your numbers.",
+      what: "Some operations loops include a spreadsheet test: a file and a list of short tasks, done against a clock or while someone watches. It checks speed with Excel and care with the numbers. The functions are explained in the topic Excel, and a method for timed tests in the topic Excel and SQL analysis. This topic is about the round: what they hand you, how to work and talk, and how to check your numbers.",
       table: {
         head: ["What was reported", "Where and when", "What it means for you"],
         rows: [

@@ -275,7 +275,7 @@
         { q: "\"What do you care about, and why does it lead here and not to a normal software company?\"", a: "Name one belief that already changed a choice at work, such as \"software only counts when people use it\". Tie it to one line on their own mission page. Then give the example in two sentences." },
         { q: "And \"Some of our customers are ones that people argue about. Would you work on their accounts?\"", a: "Read their own statement and one critic before the call. Say where you stand and why, in two sentences, and never give a yes that you do not mean. If one kind of work is a no for you, say so now, not after the offer." },
         { q: "And \"What do you think about AI safety?\"", a: "Name one risk that you take seriously in a product like theirs, such as a confident wrong answer. Say what you once did about it, such as a test set or a launch that you held back. Then connect it to what the employer itself has published on safety." },
-        { q: "\"Tell me what you know about us.\"", a: "In under a minute: what they sell and to whom, one customer story with its result, and one thing that you tried yourself. Homework on the product, in the support guide, has a frame for it." },
+        { q: "\"Tell me what you know about us.\"", a: "In under a minute: what they sell and to whom, one customer story with its result, and one thing that you tried yourself. The topic Homework on the product has a frame for it." },
         { q: "And \"How did we start, and what makes us different?\"", a: "Two sentences of the founding story, from their own About page or the founder's posts. Then one difference that you can explain and check, such as how they price or how they deploy. \"Better technology\" is not one." },
         { q: "What do you not like about our product?", a: "Name one real thing that you noticed, and who it would trouble. Then ask how the team thinks about it." },
         { q: "And \"What will be hardest for us over the next five years?\"", a: "Name two challenges from their annual report or from their competitors, and say what you would do about one of them in this job. For a private company, use its blog, its rivals' pages and its customers' complaints." },
@@ -285,7 +285,7 @@
         { q: "And \"If we hired you, how long would you stay?\"", a: "Say what you want to learn and do there over two or three years, and what would keep you longer. Do not promise a number of years." },
         { q: "Why not stay in engineering?", a: "Say what you will miss, and why the trade is worth it. An answer with only good sides is hard to believe." },
         { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: in a survey published in 2023, pre-sales managers rated building trust 9.4 out of 10, the top trait in the survey and above every task they rated, such as discovery at 8.4. [[survey]] Then say how you earn it: honest limits, and doing what you promised by the date." },
-        { q: "\"This team works for government agencies. Why would you want that?\"", a: "One real reason, such as work at public scale or rules that make it matter, and any work that you did with public bodies. Read the posting for clearance lines before the call. \"Are you a US citizen?\" Clearances and Northern Virginia, in the hiring guide, explains them." }
+        { q: "\"This team works for government agencies. Why would you want that?\"", a: "One real reason, such as work at public scale or rules that make it matter, and any work that you did with public bodies. Read the posting for clearance lines before the call. \"Are you a US citizen?\" The topic Clearances and Northern Virginia explains them." }
       ],
       q: "You are an engineer. Why do you want to spend your day with customers?",
       a: "Because the part I like best is finding out what the problem really is. On [a project], I [spent time with the people who used it], and I learned [something that no ticket had said]. It changed what we built, and [the result]. I want to do that every week, not twice a year. I know what I give up. I'll write less code, and some things I start will be finished by others. I'm fine with that, because [your true reason]. I've also tested it a little. I [gave a demo, answered support questions, taught a class, or ran a workshop], and I noticed that [what you learned about yourself]. What I still have to learn is [a gap, such as how a deal is run from start to end]. So in my first weeks I'd ask to sit in on as many customer calls as I can.",
@@ -453,7 +453,7 @@
         "Practice the follow-up. After each answer, ask \"How often?\", \"How much?\" or \"Who?\"",
         "Ask your first question within a minute. [[kore1]]",
         "End with a summary: \"So it costs you this, it has to be solved by then, and these two people decide. What did I get wrong?\"",
-        "Then do the role-plays under Customer situations in the guide for solutions engineers."
+        "Then do the role-plays under Practice, Answer the customer."
       ],
       next: [
         { q: "The buyer answers with one word.", a: "Go smaller. \"Tell me about yesterday morning\" works better than \"Tell me about your process\"." },

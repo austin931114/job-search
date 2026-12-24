@@ -5,7 +5,7 @@
 // names it. Original practice: every question, company, table and number in the exercises is made up, and each SQL and Python answer was run.
 // Sections are in blocks, as the study modes format note of 2026-12-23 sets: short (with ask), points, who (the evidence for the
 // tag), followups, trap, then deep (what it is, why the job needs it, how it works, worked examples, common mistakes, more
-// follow-ups, what other subjects add). The quick-review blocks carry the section's tag, the deep blocks Less important.
+// follow-ups, what other topics add). The quick-review blocks carry the section's tag, the deep blocks Less important.
 window.GUIDE = (window.GUIDE || []).concat([
   {
    "id": "gdb-ipaas",
@@ -48,7 +48,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "Eight open applications need this subject (tracker, 2026-12-23), and five of them need this section. Boomi Data Engineer I (data engineer family): the team runs Rivery (now Boomi Data Integration), Boomi, Airflow, Snowflake and dbt, and a 2023 candidate for the team reported that tools were checked closely against the posting, so its technical interview makes this More important for data-ai. Torc Application Integration Engineer I (implementation): its technical interview, More important in its card, is expected to ask how an integration retries and how you prove that two systems agree (inferred from the posting). Salesforce forward deployed engineer: Salesforce owns MuleSoft and completed its purchase of Informatica on 2025-11-18. Deepgram People AI Operations Specialist names Workato beside Zapier and n8n. RFA Automation Engineer (DevOps family) lists Rewst, Azure Logic Apps and Microsoft Graph among its missing topics, but no interview reports exist for RFA, so this is Less important for devops.",
+     "p": "Eight open applications need this topic (tracker, 2026-12-23), and five of them need this question. Boomi Data Engineer I (data engineer family): the team runs Rivery (now Boomi Data Integration), Boomi, Airflow, Snowflake and dbt, and a 2023 candidate for the team reported that tools were checked closely against the posting, so its technical interview makes this More important for data-ai. Torc Application Integration Engineer I (implementation): its technical interview, More important in its card, is expected to ask how an integration retries and how you prove that two systems agree (inferred from the posting). Salesforce forward deployed engineer: Salesforce owns MuleSoft and completed its purchase of Informatica on 2025-11-18. Deepgram People AI Operations Specialist names Workato beside Zapier and n8n. RFA Automation Engineer (DevOps family) lists Rewst, Azure Logic Apps and Microsoft Graph among its missing topics, but no interview reports exist for RFA, so this is Less important for devops.",
      "tier": "more",
      "part": "who"
     },
@@ -315,7 +315,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Connect two systems:** Sync design: field owners, change detection, webhooks and reconciliation",
       "**Queues, retries, limits and caches:** Queues, retries, idempotency and dead letter queues in general",
@@ -863,7 +863,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Connect two systems:** Field owners, change detection, webhooks and reconciliation",
       "**APIs: pages, limits, retries and webhooks:** Webhook signatures, retries and pagination",
@@ -1497,7 +1497,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Tools in the posting that you have not used:** how to answer about a tool you have not used, and Jira work items, workflows and JQL",
       "**Primavera P6 schedules:** MS Project's critical path view, slack, baselines and status date",
@@ -2100,7 +2100,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Stakeholders and status reports:** cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent",
       "**Agile basics and writing a user story:** MoSCoW, Kanban and the backlog",
@@ -2422,7 +2422,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**CRM data: duplicates, clean records and safe bulk changes:** the records, duplicates, clean data and safe bulk changes",
       "**Related jobs: architect, implementation, integration, delivery:** Apex, governor limits, permission sets and sharing for platform engineer rounds",
@@ -2700,7 +2700,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Tools in the posting that you have not used:** HubSpot objects, properties and workflows",
       "**CRM data: duplicates, clean records and safe bulk changes:** owners, required fields and clean records",
@@ -2968,7 +2968,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Building lead tools: enrich, score, send:** spam rate, SPF, DKIM and DMARC, and comparison groups for outbound email",
       "**A/B tests: design, pitfalls and the readout:** holdouts, and whether a difference is real",
@@ -3185,7 +3185,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**A book of accounts: renewals, contacts and upsell:** the renewal talks, a book of accounts and the retention target",
       "**Pipeline and forecast numbers:** forecast categories and forecast error",
@@ -3319,7 +3319,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: how it works, step by step",
      "ol": [
       "**Audit.** List the objects, fields, automations, reports and integrations in the old tool, who uses each, and the pains. Decide what to drop.",
-      "**Design the target.** Objects, record types, stages and required fields, as in 'Salesforce as an admin' and 'HubSpot as an admin' in this subject.",
+      "**Design the target.** Objects, record types, stages and required fields, as in 'Salesforce as an admin' and 'HubSpot as an admin'.",
       "**Map.** One row per field: source, target, type, change, picklist mapping, owner. Map users to owners by email address.",
       "**Clean before loading.** Merge duplicate companies, fix email addresses and agree survivorship rules; CRM data: duplicates, clean records and safe bulk changes covers them.",
       "**Rehearse in a sandbox.** Load in order (users, accounts, contacts, opportunities, then activities and files), so each child finds its parent by the old ID. Data Loader can load files and attachments too.",
@@ -3386,7 +3386,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**CRM data: duplicates, clean records and safe bulk changes:** duplicates, survivorship rules, upsert on external IDs and sandboxes",
       "**Moves, upgrades and table changes:** rehearsals, cutover and a way back for system moves",
@@ -3593,7 +3593,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Pipeline and forecast numbers:** forecast categories and forecast error",
       "**Keeping a customer: account interviews:** running a business review with a customer",
@@ -3804,7 +3804,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Pipeline and award numbers at a government contractor:** capture gates, PWin, win plans and federal award data",
       "**Public sector: budgets, contracts and deadlines:** how agencies fund, buy and set deadlines",
@@ -4251,7 +4251,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Explain it in plain words:** teaching rounds of 3 to 15 minutes",
       "**Related jobs: architect, implementation, integration, delivery:** the enablement round: a teaching session, quizzes for sellers, keeping training current",
@@ -4747,7 +4747,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Keeping a customer: account interviews:** one account at risk, a lost champion, many accounts at once, business reviews",
       "**Onboarding and customer success:** GitLab's renewal timeline and its expansion signals",
@@ -4926,7 +4926,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Other subjects cover the neighbors: Moves, upgrades and table changes moves a database between engines, A web app that stays up plans the switch of a running system with a rehearsal and a way back, and Implementation delivery: test, go live, hand over covers test plans, go-live and hand-over. This subject adds what comes before and around the data: the inventory, the field map, reconciliation, patient matching and old file formats.",
+     "p": "Other topics cover the neighbors: Moves, upgrades and table changes moves a database between engines, A web app that stays up plans the switch of a running system with a rehearsal and a way back, and Implementation delivery: test, go live, hand over covers test plans, go-live and hand-over. This subject adds what comes before and around the data: the inventory, the field map, reconciliation, patient matching and old file formats.",
      "tier": "less",
      "part": "deep"
     },
@@ -5377,7 +5377,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Moves, upgrades and table changes:** moving a database between engines, with DMS and the cutover",
       "**A web app that stays up:** switching a running system over, with a rehearsal and a way back",
@@ -5846,7 +5846,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Data pipelines: load, schedule, repair:** removing duplicate events with an event id, and a schema check with a quarantine table",
       "**Data quality:** volume, freshness and validity checks with alert thresholds, and data contracts",
@@ -6472,7 +6472,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Analytics event tracking: the tracking plan and proving each event fires:** the tracking that records each touch",
       "**Ad tech: fees, privacy signals and the Google case:** ad platforms that each claim the same sale, cookies and consent",
@@ -7155,7 +7155,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Warehouses: speed and cost:** credits, Time Travel, streams and tasks, and the sign-in change",
       "**Assistants over documents (RAG):** chunking, embeddings and hybrid search around Cortex Search",
@@ -7631,7 +7631,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Discovery: what does the customer need?:** the roles in a buying group",
       "**A book of accounts: renewals, contacts and upsell:** what to do when a champion leaves a customer",
@@ -7864,7 +7864,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Territories, lead routing and sales capacity:** who gets each lead, and how fast",
       "**A/B tests: design, pitfalls and the readout:** holdouts, and whether a difference is real",
@@ -8254,7 +8254,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Tools in the posting that you have not used:** the three layers of any BI tool, Sigma and Metabase, and how to answer for a tool you have not used",
       "**Tableau and Looker:** Tableau and Looker",
@@ -8735,7 +8735,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Metric definitions and SaaS numbers:** turnover with a named denominator, and how to define any metric",
       "**Excel:** pivot tables and exact-match lookups for a timed HR case",
@@ -9027,7 +9027,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**A book of accounts: renewals, contacts and upsell:** Maven's employer buyers, whitespace and the renewal calendar",
       "**Healthcare: who pays whom, health data and the 2027 deadlines:** who pays whom in US healthcare, and the X12 834 enrollment transaction",
@@ -9399,7 +9399,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
       "**Metric definitions and SaaS numbers:** cohorts compared at the same age, and how to define a metric",
       "**A/B tests: design, pitfalls and the readout:** difference in differences, parallel trends and staged rollouts",
@@ -9550,7 +9550,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "The model families table in the Data science platform (Dataiku) section of \"Machine learning basics: trees, metrics and an ML system\" gives one line each on a single tree and on gradient boosting in scikit-learn, plus the feature steps. This section adds what an interviewer asks next: why forests and boosting work, XGBoost's settings and missing values, importance, and rare classes.",
+     "p": "The model families table in \"Data science platform (Dataiku)\" gives one line each on a single tree and on gradient boosting in scikit-learn, plus the feature steps. This section adds what an interviewer asks next: why forests and boosting work, XGBoost's settings and missing values, importance, and rare classes.",
      "tier": "less",
      "part": "deep"
     },
@@ -9739,7 +9739,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Weights: scikit-learn's forests take class_weight='balanced', or 'balanced_subsample', which computes the weights again in each tree's bootstrap sample. XGBoost takes scale_pos_weight, and its docs suggest negatives divided by positives: 990,000 good payments and 10,000 fraud give 99.",
       "The catch: weights help the ranking (AUC) but distort the probabilities. XGBoost's tuning notes say that if you need the right probability, do not rebalance, and set max_delta_step (to 1, say) instead. Elkan's paper on cost-sensitive learning gives the same advice for decision trees: train on the data as it is, then decide from the probabilities.",
       "The threshold: scikit-learn says the default of 0.5 is most likely not optimal. With calibrated probabilities, flag a row when p x (cost of a miss) is more than (1 - p) x (cost of a false alarm). Without them, choose the threshold on validation rows by total cost. scikit-learn's TunedThresholdClassifierCV does this with a cost scorer. In its German credit example, approving a bad loan costs 5 times as much as refusing a good one.",
-      "**Fit against transform, in 2 lines.** fit learns numbers from the training rows (an imputer's median, an encoder's categories, each tree's splits), and transform or predict applies them to new rows. Fit every step on the training rows only, inside a pipeline: the feature steps table in the Data science platform (Dataiku) section of \"Machine learning basics: trees, metrics and an ML system\" has the details, and trees can skip the scaling step."
+      "**Fit against transform, in 2 lines.** fit learns numbers from the training rows (an imputer's median, an encoder's categories, each tree's splits), and transform or predict applies them to new rows. Fit every step on the training rows only, inside a pipeline: the feature steps table in \"Data science platform (Dataiku)\" has the details, and trees can skip the scaling step."
      ],
      "tier": "less",
      "part": "deep"
@@ -9886,9 +9886,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "h": "Deep dive: what other subjects add",
+     "h": "Deep dive: what other topics add",
      "ul": [
-      "**Machine learning basics: trees, metrics and an ML system:** data splits, leakage, and the table of feature steps in its Data science platform (Dataiku) section",
+      "**Machine learning basics: trees, metrics and an ML system:** data splits, leakage, and the table of feature steps in \"Data science platform (Dataiku)\"",
       "**Statistics questions: p-values, spread and regression:** logistic regression, odds and multicollinearity",
       "**Credit and fraud risk:** score cutoffs, and the profit at each cutoff",
       "**Fintech: payments, lending, identity and insurance:** Regulation B decline reasons and the SR 26-2 model risk guidance",

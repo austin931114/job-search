@@ -210,7 +210,7 @@
       },
       why: "No employer in your tracker is known to use these vendors. Excel skill still gets checked: Lumen names Excel among the skills its Vervoe test checks [[lumen_faq]], a March 2026 Leidos financial analyst report describes an Excel question [[cards]], and Fairfax data postings ask you to rate your Excel level against set descriptions [[ffx_data]].",
       more: [
-        "**One study list covers them all:** XLOOKUP and INDEX with MATCH, SUMIFS, nested IF, text and date functions, data cleaning, PivotTables and pivot charts, conditional formatting, data validation, sorting and filtering, Power Query, and basic macros. The Excel subject on this site teaches the formulas.",
+        "**One study list covers them all:** XLOOKUP and INDEX with MATCH, SUMIFS, nested IF, text and date functions, data cleaning, PivotTables and pivot charts, conditional formatting, data validation, sorting and filtering, Power Query, and basic macros. The topic Excel on this site teaches the formulas.",
         "**IKM rewards honest doubt.** A question can have up to three right options. Add an option only when you have a reason: IKM says badly wrong answers lose substantial credit, while slightly wrong ones that show some understanding lose less [[ikm]]. A prep site describes 30 to 50 questions in 30 to 60 minutes, with no skipping and no going back [[wikijob_ikm]]."
       ],
       breaks: [

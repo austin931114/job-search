@@ -75,7 +75,7 @@
   // The rows of a job family and round in asked.js, as [ref, reports for this round, freq, reports for its other rounds].
   function reported(fam, kind) {
     var A = window.ASKED || {}, of = ((A.of || {})[fam] || {})[kind] || 0;
-    return (((A.jobs || {})[fam] || {})[kind] || []).map(function (x) { return [x[0], x[1], x[1] ? freqOf(x[1], of) : 1, x[2] || 0]; });
+    return (((A.jobs || {})[fam] || {})[kind] || []).map(function (x) { return [x[0], x[1], x[1] ? freqOf(x[1], of) : x[2] ? 1 : 0, x[2] || 0]; });
   }
   // Without a plan, a question is asked as often as in the job family and round where it comes most.
   function best(ref) {
@@ -395,16 +395,21 @@
       if (later) x.later = true;
       seen[ref] = seen[says] = true; out.push(x);
     }
-    function core(id) { topic(id).core.forEach(function (ref) { add(ref, 0, 0); }); }
+    // What no report names yet: two questions of each topic in turn, in the order of the study sheets, so that a short plan has more topics.
+    function core(ids) {
+      var left = ids.map(function (id) { return topic(id).core.filter(function (ref) { return !own(seen, ref); }); });
+      function some(l) { return l.length; }
+      while (left.some(some)) left = left.map(function (l) { l.slice(0, 2).forEach(function (ref) { add(ref, 0, 0); }); return l.slice(2); });
+    }
     reported(fam, kind).forEach(function (x) { add(x[0], x[1] || x[3], x[2]); });
-    ids.forEach(core);
+    core(r.more); core(r.less);
     // An employer card: the questions of its topics come first among the questions asked as often.
     if (text) out = sorted(out, function (a, b) { return b.freq - a.freq || (r.from[topicOf(b.ref)] === 'card') - (r.from[topicOf(a.ref)] === 'card'); });
     if (out.length >= FULL) return out;
     later = true;
     function round(f, k) {
       reported(f, k).forEach(function (x) { if (x[1]) add(x[0], x[1], 1); });
-      var t = SP().ranked(f, k, f === fam ? text : null); t = t.more.concat(t.less); t.forEach(core); return t;
+      var t = SP().ranked(f, k, f === fam ? text : null); core(t.more); core(t.less); return t.more.concat(t.less);
     }
     LATER[kind].forEach(function (k) { ids = ids.concat(round(fam, k)); });
     uniq(ids).forEach(function (id) { topic(id).extra.forEach(function (ref) { add(ref, 0, 0); }); });

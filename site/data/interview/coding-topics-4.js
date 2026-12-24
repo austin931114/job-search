@@ -485,7 +485,7 @@
             "No new library, file or setting that the task did not ask for.",
             "No secret, key or personal data in the code or the prompt."
           ] },
-        "Canva's own words: \"This isn't about letting AI do all the work.\" [[canva]] Which employers allow which tools changes often; ask the recruiter before the round, and see Coding with an AI assistant in the solutions guide."
+        "Canva's own words: \"This isn't about letting AI do all the work.\" [[canva]] Which employers allow which tools changes often; ask the recruiter before the round, and see the topic Coding with an AI assistant."
       ],
       breaks: [
         "**Pasting the whole task and accepting the result.** You cannot defend code you did not read.",

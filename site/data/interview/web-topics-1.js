@@ -547,7 +547,7 @@
       ] },
     { id: "no-tool", group: "web", imp: "more", title: "They take your tool away: what you use instead",
       terms: ["request-id", "access-log", "throttling", "lambda-execution-role", "region", "lambda-alias"],
-      what: "You name a check, and the interviewer says that it isn't possible here. A candidate for a support job at another company describes this, and it's good practice for every case in this guide.",
+      what: "You name a check, and the interviewer says that it isn't possible here. A candidate for a support job at another company describes this, and it's good practice for every task.",
       why: "A candidate for a support job at another company describes interviewers taking a check away. In real cases you often can't see the customer's screen or logs either, so the skill is the same.",
       table: { head: ["They say", "Then use", "What it still tells you"],
         rows: [
@@ -898,7 +898,7 @@
     { id: "crypto", group: "web", imp: "more", title: "Encryption, hashing and signing",
       terms: ["symmetric-encryption", "hash-web", "password-hash", "digital-signature", "tls", "sse-kms"],
       what: "Encryption hides data so that only someone with the key can read it. Hashing makes a fixed-length fingerprint that you can't turn back, and a signature proves who sent something and that nobody changed it. [[mdn_hash mdn_sym mdn_sig]]",
-      why: "Cryptography is one of the subjects that reports or postings name. In cases it shows up as `SignatureDoesNotMatch`, an expired signature, or an S3 read refused because of a KMS key.",
+      why: "Cryptography is one of the topics that reports or postings name. In cases it shows up as `SignatureDoesNotMatch`, an expired signature, or an S3 read refused because of a KMS key.",
       table: { head: ["Job", "Tool", "Where you meet it"],
         rows: [
           ["Hide data on its way", "Encryption with TLS", "Every HTTPS address"],

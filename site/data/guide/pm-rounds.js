@@ -20,7 +20,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "TPM design rounds give a product prompt, then push on three things: what fails, how fast it is, and how you roll back.",
       "Nine kinds of prompt cover the reports: count events once, sell a scarce item once, a feed, alerts that lead to action, control logic with priorities, a filter with human review, an ad auction, live video, and an app store with its tables.",
       "Use the same frame each time: ask, size it, draw the main path, break it, choose, then ship it as a program.",
-      "The building blocks (queues, idempotency, caches, go-live) are explained in the design round guide; this section applies them to the reported prompts.",
+      "The building blocks (queues, idempotency, caches, go-live) are explained in the topics on design rounds; this section applies them to the reported prompts.",
       "More important for TPM jobs. Can skip for capital projects and controls jobs unless the posting asks for system design."
     ],
     "blocks": [
@@ -84,8 +84,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "The frame for every prompt",
         "tier": "more",
         "ol": [
-          "**Ask.** Who uses it, how many, what must never go wrong, and how fresh the data must be. Four or five questions, then start. The design round guide's topic Questions that change the design: ask eight, then start has the full list.",
-          "**Size it.** One line of numbers: users, events per second at peak, data per day. See Numbers: size, load, cost and value in the same guide.",
+          "**Ask.** Who uses it, how many, what must never go wrong, and how fresh the data must be. Four or five questions, then start. The topic Questions that change the design: ask eight, then start has the full list.",
+          "**Size it.** One line of numbers: users, events per second at peak, data per day. See Numbers: size, load, cost and value.",
           "**Draw the main path.** Client, API, a queue or a database, the workers, and the store that answers reads.",
           "**Break it.** Pick the two places where it fails worst and say what the user sees.",
           "**Choose.** Name the trade-off you made and the one you turned down.",
@@ -106,7 +106,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "ul": [
           "**Why a log in the middle.** A spike fills the log, not the database, and the workers catch up later. Nothing stored in the log is lost.",
-          "**Once, not twice.** Phones retry when the network drops, so the same event can arrive twice. Each event carries an id, and the job counts an id once. The design round guide explains this in Idempotency: twice has the same effect as once.",
+          "**Once, not twice.** Phones retry when the network drops, so the same event can arrive twice. Each event carries an id, and the job counts an id once. The topic Idempotency: twice has the same effect as once explains this.",
           "**Event time, not arrival time.** A phone offline on a plane sends its events hours later. Count them by when they happened. A watermark is the job's marker that event time has reached a point, so it can close a window; events that arrive later go to a correction step.",
           "**Where the rule lives.** The server decides that a listen passed 30 seconds, from the progress events. A rule inside the app can be broken by a bad app version, and old versions stay in use for months."
         ]
@@ -185,14 +185,14 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Prompt 3: a feed or recommendations",
         "tier": "more",
-        "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated). For photo upload and the home feed, see A social app: posts, follows and the home feed, in the design round guide."
+        "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated). For photo upload and the home feed, see A social app: posts, follows and the home feed."
       },
       {
         "part": "deep",
         "ul": [
           "**Write path.** A new post is stored once. Then either copy its id into each follower's feed list now (fan-out on write: fast reads, heavy writes), or build the feed when the user opens the app (fan-out on read: light writes, slower reads). Most designs mix them: copy for most accounts, and pull at read time for accounts with millions of followers.",
           "**Ranking in stages.** Gather a few thousand candidates, score them with a model, filter (blocked accounts, already seen, policy), then show the top 50. Each stage has a time budget.",
-          "**Cache** the first page of each active user's feed, and decide how old it may be. See Caches: keep a copy, and decide how old it may be in the design round guide.",
+          "**Cache** the first page of each active user's feed, and decide how old it may be. See Caches: keep a copy, and decide how old it may be.",
           "**Measure** more than clicks: hides, reports, time spent and the variety of sources. A model tuned only for clicks drifts toward bait."
         ]
       },
@@ -371,7 +371,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Rules before the model.** Where a rule is certain, such as a missing verification, use the rule. The model is for the cases a rule cannot decide.",
           "**Set the threshold by what a mistake costs.** A higher threshold blocks fewer ads, good and bad; a lower one catches more and also blocks more legitimate ads. Here a wrong block can silence a real candidate days before a vote, and a miss lets a foreign ad run. So the band that blocks on its own is narrow, and the band that goes to people is wide. The two numbers for this trade are precision, the share of blocked ads that should be blocked, and recall, the share of bad ads that get blocked.",
           "**Measure the misses.** Nobody reviews approved ads, so a model can look perfect while it misses. Each day reviewers check a random sample of approved ads, for example 1,000, to estimate what slips through.",
-          "**A person decides the hard cases.** The design round guide covers this in Safe actions: limits in code, and a person who approves, and in How do you know that the AI works: test sets and graders."
+          "**A person decides the hard cases.** The topics on design rounds cover this in Safe actions: limits in code, and a person who approves, and in How do you know that the AI works: test sets and graders."
         ]
       },
       {
@@ -440,7 +440,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**One auction, from the spec's own example.** The floor is $0.85 CPM, meaning per thousand ads shown. Bids come in at $1.00, $0.90 and $0.80. The $0.80 bid is under the floor. In a first price auction (`at` = 1), the $1.00 bid wins and pays $1.00. In the spec's second price illustration (`at` = 2, second price plus), it pays the second-best price plus $0.01: $0.91.",
           "**The wait is a setting.** `tmax` is the time the exchange allows for bids, network included. Bids that arrive later are dropped, and the auction goes ahead without them.",
-          "**A win is not yet a bill.** The spec keeps the win notice apart from the billing notice, because an ad that won may never be shown. Bill on the billing event, and count each one once by its id: see Idempotency: twice has the same effect as once in the design round guide.",
+          "**A win is not yet a bill.** The spec keeps the win notice apart from the billing notice, because an ad that won may never be shown. Bill on the billing event, and count each one once by its id: see Idempotency: twice has the same effect as once.",
           "**The logs are the money.** Write each auction to a durable log before anything else reads it, as in Queues: let the sender finish before the receiver starts. Billing, buyer reports and fraud checks all read from it."
         ]
       },
@@ -464,7 +464,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Billing does not match the buyer's numbers.",
-              "Count billable events once each by event id, then compare counts with each buyer every day, as in Prove that two systems agree: matching and reconciliation in the design round guide."
+              "Count billable events once each by event id, then compare counts with each buyer every day, as in Prove that two systems agree: matching and reconciliation."
             ],
             [
               "A whole region fails.",
@@ -505,7 +505,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "ul": [
           "**Delay behind live is a choice with a price.** Standard segments are easy to cache and leave viewers 18 seconds or more behind; Amazon's IVS guide says a traditional stream may be up to 30 seconds behind. Low-latency HLS splits segments into parts, and Apple recommends parts of one second. Amazon IVS, a managed service, says its channels can deliver under 5 seconds and its real-time stages under 300 ms. Ask what the product needs: a concert can be 20 seconds behind, a live quiz cannot.",
-          "**Segments are files, so the CDN does the heavy work.** A segment never changes once written, so it can be cached for a long time. A live playlist changes every few seconds, so cache it only briefly. The design round guide covers this in A web app that stays up: the standard cloud picture and Caches: keep a copy, and decide how old it may be.",
+          "**Segments are files, so the CDN does the heavy work.** A segment never changes once written, so it can be cached for a long time. A live playlist changes every few seconds, so cache it only briefly. The topics on design rounds cover this in A web app that stays up: the standard cloud picture and Caches: keep a copy, and decide how old it may be.",
           "**Transcoding is the biggest compute bill.** One way to save is to give the full ladder only to broadcasts with enough viewers and to pass small ones through at one quality. An audio-only broadcast, such as a live talk, needs no video encoding at all.",
           "**Ingest near the broadcaster.** SRT is built for poor networks, with lost packets and changing bandwidth; RTMPS is RTMP over TLS. Offer both."
         ]
@@ -557,7 +557,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Prompt 9: an app store, with the database choice",
         "tier": "less",
-        "p": "Reported prompt: design an app store, including the database choice, its structure and why (Snowflake, 2026). So spend half the time on the data: the tables, and why each kind of data sits in its store. The design round guide's topic The tables behind an app: keys, links and one rule has the method; this is the app store worked through."
+        "p": "Reported prompt: design an app store, including the database choice, its structure and why (Snowflake, 2026). So spend half the time on the data: the tables, and why each kind of data sits in its store. The topic The tables behind an app: keys, links and one rule has the method; this is the app store worked through."
       },
       {
         "part": "deep",
@@ -689,7 +689,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "part": "deep",
-        "p": "The design round guide goes deeper in Your own project as a design answer and in Find the fault in a design: who, since when, what changed, one record. Keep the story to work you may talk about in public."
+        "p": "The topics on design rounds go deeper in Your own project as a design answer and in Find the fault in a design: who, since when, what changed, one record. Keep the story to work you may talk about in public."
       },
       {
         "part": "deep",
@@ -1753,7 +1753,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Who gets these questions",
         "tier": "less",
-        "p": "Three dated reports in four rows: a Google device-side senior TPM was asked the impedance formula, then power, then how to debug a circuit board; a Google data team TPM was asked about master data management and to write stored procedures, plus a palindrome check; and a Meta list asks how to keep data governance rules from slipping. Undated Microsoft and Capital One items add cloud service models and threat modeling. Learn the block for your team's area. A palindrome check is worked below; more coding practice is in the subject Algorithm puzzles and small functions."
+        "p": "Three dated reports in four rows: a Google device-side senior TPM was asked the impedance formula, then power, then how to debug a circuit board; a Google data team TPM was asked about master data management and to write stored procedures, plus a palindrome check; and a Meta list asks how to keep data governance rules from slipping. Undated Microsoft and Capital One items add cloud service models and threat modeling. Learn the block for your team's area. A palindrome check is worked below; more coding practice is in the topic Algorithm puzzles and small functions."
       },
       {
         "part": "deep",
@@ -2126,7 +2126,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Say it as you go.** Read the inputs back, say the plan (saving per call, then net per month, then payback), then work the numbers. When one input changes, read that line back and redo only what depends on it.",
           "**Rank options on the same terms.** A simpler form costs $150,000, runs at $5,000 a month and moves 4,000 calls: 4,000 x 8 - 5,000 = $27,000 a month, payback in under 6 months. Over two years it nets 24 x 27,000 - 150,000 = $498,000, against 24 x 28,000 - 600,000 = $72,000 for the full form at 6,000 calls. The full form wins over two years only above about 8,200 calls a month.",
           "**Then the timeline, with a number at each step**: design (6 weeks), build (12 weeks), a pilot with 10 percent of callers (4 weeks), then everyone. Watch calls moved each month, the share of forms finished, cost per case, and complaints as the guardrail. Payback counts from the full launch, about 5 months in, so at 10,000 calls the money is back about 15 months after the work starts.",
-          "More practice: the interview guide Statistics, tests, metrics and cases has Break-even and profit, with the numbers read aloud, and A required return, payback and NPV."
+          "More practice: the topics Break-even and profit, with the numbers read aloud, and A required return, payback and NPV."
         ]
       },
       {
@@ -2356,7 +2356,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Who gets these questions",
         "tier": "more",
-        "p": "Hiring-team and vendor guides for IT project managers (2026), and candidate reports from consultants and onboarding specialists (2025), ask about test plans, UAT with open defects, go-live readiness, hypercare and onboarding plans. The solutions guide topic Implementation and onboarding covers the first week, data checks and the case rounds. This section covers testing, go-live and handover for project manager readers."
+        "p": "Hiring-team and vendor guides for IT project managers (2026), and candidate reports from consultants and onboarding specialists (2025), ask about test plans, UAT with open defects, go-live readiness, hypercare and onboarding plans. The topic Implementation and onboarding covers the first week, data checks and the case rounds. This section covers testing, go-live and handover for project manager readers."
       },
       {
         "part": "deep",
@@ -2427,7 +2427,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ul": [
           "**A parallel run** compares old and new outputs for the same period. For payroll: gross pay, deductions and net pay for each employee, and totals by pay code. Agree the tolerance and who signs before you start.",
-          "**Data checks** compare counts, the total of one amount, and a sample of records opened by hand. The steps are in Implementation and onboarding in the solutions guide.",
+          "**Data checks** compare counts, the total of one amount, and a sample of records opened by hand. The steps are in the topic Implementation and onboarding.",
           "**The client is behind**: give them a short checklist, sit with them for the first one, check first what day one needs, and show what each week of delay does to the go-live date."
         ]
       },
@@ -2441,7 +2441,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**A rollback plan** with its own steps and owners, rehearsed in the mock cutover.",
           "**The point of no return**: once users start entering real work in the new system, going back means losing or re-keying that work. Say when that point comes, and decide before it.",
           "**Each cutover task** has an owner and a backup owner, a time slot and a check that it worked.",
-          "The design round guide covers the same ground for software in Go live: small steps, a number to watch, a way back, a handover, and in Replace an old system: move, check, switch, and a way back."
+          "The topics on design rounds cover the same ground for software in Go live: small steps, a number to watch, a way back, a handover, and in Replace an old system: move, check, switch, and a way back."
         ]
       },
       {

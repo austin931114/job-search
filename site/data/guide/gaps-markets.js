@@ -146,7 +146,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The job is on the GTM (go-to-market) Data Validation team in the Corporate practice, which wins new brand and retailer accounts. When a prospect's own sales disagree with the panel, you find out why (coverage, retailer mix, calendar), show backtests, and scope what the data can support. That turns a trial into a yearly subscription. The subjects \"When two numbers disagree\" and \"Proof of concept, business case and questionnaires\" cover the method.",
+        "p": "The job is on the GTM (go-to-market) Data Validation team in the Corporate practice, which wins new brand and retailer accounts. When a prospect's own sales disagree with the panel, you find out why (coverage, retailer mix, calendar), show backtests, and scope what the data can support. That turns a trial into a yearly subscription. The topics \"When two numbers disagree\" and \"Proof of concept, business case and questionnaires\" cover the method.",
         "tier": "less",
         "part": "deep"
       }
@@ -1633,7 +1633,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Counting a ceiling or an option year as revenue. Only funded orders for active terms count; the subject \"Pipeline and award numbers at a government contractor\" explains ceilings and orders.",
+        "trap": "Counting a ceiling or an option year as revenue. Only funded orders for active terms count; the topic \"Pipeline and award numbers at a government contractor\" explains ceilings and orders.",
         "tier": "more",
         "part": "trap"
       },
@@ -1721,7 +1721,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The BI Analyst sits in Business Operations and works with Product, Engineering, Finance, Customer Relations and Sales (posting, 2026-12-17). The market makes its numbers hard: revenue arrives as yearly orders from many commands on many contracts, and deployments on classified networks raise the question of how usage is counted at all. A catalog that ties each license to a command, a network and its usage shows Finance what will renew and shows Sales where to expand. Fiscal years and continuing resolutions are in the subject \"Public sector: budgets, contracts and deadlines\".",
+        "p": "The BI Analyst sits in Business Operations and works with Product, Engineering, Finance, Customer Relations and Sales (posting, 2026-12-17). The market makes its numbers hard: revenue arrives as yearly orders from many commands on many contracts, and deployments on classified networks raise the question of how usage is counted at all. A catalog that ties each license to a command, a network and its usage shows Finance what will renew and shows Sales where to expand. Fiscal years and continuing resolutions are in the topic \"Public sector: budgets, contracts and deadlines\".",
         "tier": "less",
         "part": "deep"
       }
@@ -1951,7 +1951,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The analyst works with the research and impact tracking leads and the growth and fundraising team, and defines usage and impact measures in Recidiviz's aggregated metrics framework and Looker (posting, 2026-10-26). Each measure rests on how a state records admissions, releases and discharges. Impact methods are in the subject \"A/B tests: design, pitfalls and the readout\"; probation, parole and First Step Act credits are in the topic \"Public sector rules: checks, records, access and security\".",
+        "p": "The analyst works with the research and impact tracking leads and the growth and fundraising team, and defines usage and impact measures in Recidiviz's aggregated metrics framework and Looker (posting, 2026-10-26). Each measure rests on how a state records admissions, releases and discharges. Impact methods are in the topic \"A/B tests: design, pitfalls and the readout\"; probation, parole and First Step Act credits are in the topic \"Public sector rules: checks, records, access and security\".",
         "tier": "less",
         "part": "deep"
       }
