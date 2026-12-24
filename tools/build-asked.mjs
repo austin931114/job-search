@@ -37,10 +37,22 @@ const OWN = {
   'ae-met': 'How do you define a metric so that everybody uses the same number?',
   'ae-saas': 'What is recurring revenue, and how do you count a yearly plan?',
   'ae-look': 'What are a view and an Explore in Looker?',
-  'ae-aid': 'How do you prepare data so that an AI tool gives the right answer?'
+  'ae-aid': 'How do you prepare data so that an AI tool gives the right answer?',
+  'industry#fin-pay': 'What do you know about the payments and card industry?',
+  'industry#fin-lend': 'What do you know about lending and insurance?',
+  'industry#gov-money': 'What do you know about how the public sector gets and spends its money?',
+  'industry#gov-new': 'What changed in the public sector this year?'
 };
-// The texts on one employer's market.
-const ownAsk = (ref, title) => OWN[ref] || (ref.indexOf('mkt-') === 0 ? 'What do you know about ' + title.split(':')[0] + ', and how does it make money?' : '');
+// "What do you know about our industry?" and "What changed this year?" exist for each industry, so they name it.
+const INDUSTRY = { ad: 'advertising technology', con: 'construction', dc: 'data center', fin: 'financial technology', hc: 'healthcare', saas: 'software', sec: 'security' };
+// The wording that goes before every other one, and the one for the texts on an employer's market.
+function ownAsk(ref) {
+  const m = /^industry#(\w+)-(money|new)$/.exec(ref);
+  return OWN[ref] || (m && INDUSTRY[m[1]] ? (m[2] === 'new' ? 'What changed in the ' + INDUSTRY[m[1]] + ' industry this year?' : 'What do you know about the ' + INDUSTRY[m[1]] + ' industry?') : '');
+}
+const marketAsk = (ref, title) => ref.indexOf('mkt-') === 0 ? 'What do you know about ' + title.split(':')[0] + ', and how does it make money?' : '';
+// A question that stands in quotes as a whole, also with a note behind it.
+const bare = (s) => String(s || '').trim().replace(/^"([^"]+)"(\s*\([^)]*\))?$/, '$1').replace(/^"([^"]+)" A frame that fits any employer\.$/, '$1');
 // Sites that show a report only after a login.
 const LOGIN = /(^|\.)(glassdoor|linkedin|teamblind|1point3acres)\./;
 
@@ -97,7 +109,7 @@ function sources(list) {
 const q = {}, all = {};
 refs.forEach((ref) => {
   const words = (said[ref] || []).slice().sort((a, b) => b.n - a.n), best = words.find((x) => x.ask), mine = byRef[ref] || [];
-  const title = ((w.PLACES || {})[ref] || [''])[0], o = { ask: (best && best.ask) || ownAsk(ref, title) || Ask.q(ref, null).ask };
+  const title = ((w.PLACES || {})[ref] || [''])[0], o = { ask: bare(ownAsk(ref) || (best && best.ask) || marketAsk(ref, title) || Ask.q(ref, null).ask) };
   const also = [...new Map(words.flatMap((x) => (x === best ? [] : [x.ask]).concat(x.also)).filter((x) => x && same(x) !== same(o.ask)).map((x) => [same(x), x])).values()].slice(0, 3);
   all[ref] = distinct(mine);
   if (also.length) o.also = also;

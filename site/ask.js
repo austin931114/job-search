@@ -387,7 +387,14 @@
   // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one.
   function famList(fam, kind, text) {
     var seen = {}, out = [], r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
-    function add(ref, n, freq) { ref = moved(ref); if (own(seen, ref) || !topicOf(ref)) return; var x = { ref: ref, n: n, freq: freq }; if (later) x.later = true; seen[ref] = true; out.push(x); }
+    // A list has each question once, also when two answers go with the same words, such as "Tell me about yourself."
+    function add(ref, n, freq) {
+      ref = moved(ref);
+      var x = { ref: ref, n: n, freq: freq }, says = 'says ' + (asked(ref).ask || ref);
+      if (own(seen, ref) || own(seen, says) || !topicOf(ref)) return;
+      if (later) x.later = true;
+      seen[ref] = seen[says] = true; out.push(x);
+    }
     function core(id) { topic(id).core.forEach(function (ref) { add(ref, 0, 0); }); }
     reported(fam, kind).forEach(function (x) { add(x[0], x[1] || x[3], x[2]); });
     ids.forEach(core);

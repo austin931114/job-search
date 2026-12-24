@@ -140,6 +140,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     plans++;
     if (!p || !p.sets.length) { bad.push(id + ' is empty'); return; }
     if (new Set(all.concat(p.left)).size !== all.length + p.left.length) bad.push(id + ' has a question twice');
+    if (time === '2d' && new Set(all.map((r) => (W.ASKED.q[r] || {}).ask || r)).size !== all.length) bad.push(id + ' asks the same words twice');
     if (p.sets.some((s, i) => !s.refs.length || s.refs.length > 5 || s.num !== i + 1 || !s.title || s.minutes !== s.refs.length * 3)) bad.push(id + ' has a wrong set');
     if (p.count !== all.length || p.minutes !== p.sets.reduce((n, s) => n + s.minutes, 0)) bad.push(id + ' does not add up');
     const room = { '1h': 50, '4h': 200, '1d': 360, '2d': 660 }[time];
