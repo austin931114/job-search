@@ -12,7 +12,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"I'm flexible on pay. What matters to me is the team and the project, so please put me forward.\"",
       "\"$72 an hour. That's my number, however the contract is set up and whatever benefits come with it.\"",
       "\"Is it W2 or corp-to-corp, and which benefits come with it? Then I can give you a range.\"",
-      "\"I'd rather not talk about pay until the client has met me and knows what I can do.\""
+      "\"I'd rather not talk about pay yet. Could we do that after the client has met me?\""
     ],
     "a": [2],
     "e": "The same number means different things. On W2 the agency is your employer: it pays its half of Social Security and Medicare, and unemployment tax, and may add benefits. On corp-to-corp your own company is paid, so both halves and the benefits are on you. Ask for the setup, give a range for it, and ask for the client's range.",
@@ -31,11 +31,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "An agency offers you the same contract two ways: $65 an hour on W2, or $70 an hour corp-to-corp, paid to your own one-person LLC. What does the extra $5 pay for?",
+    "q": "An agency offers you the same contract two ways: $65 an hour on W2, or $70 an hour corp-to-corp, paid to your own one-person LLC. Before income tax, what does the extra $5 pay for?",
     "o": [
       "About the employer half of Social Security and Medicare, and nothing else.",
       "The employer taxes, plus typical health insurance and some paid time off.",
-      "Nothing that you owe: an LLC saves that much tax, so the $5 is extra money.",
+      "Nothing: an LLC saves you that much tax, so the $5 is extra money for you.",
       "The cost of the LLC and its insurance, because the tax is the same either way."
     ],
     "a": [0],
@@ -79,10 +79,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "A W2 contract pays $55 an hour, and the team often works 46 hours a week. The recruiter says: \"Above $27.63 an hour, computer jobs never get overtime pay.\" What is accurate?",
+    "q": "A W2 contract pays $55 an hour, and the team often works 46 hours a week. The recruiter says: \"Above $27.63 an hour, computer jobs never get overtime pay.\" What is accurate under federal law?",
     "o": [
-      "That's right: under federal law, the hourly rate alone decides it.",
-      "That's wrong: under federal law, every hourly worker gets time and a half.",
+      "That's right: for computer jobs, the hourly rate alone decides it.",
+      "That's wrong: everybody who is paid by the hour gets time and a half.",
       "That's half of it: the main duties must fit too, such as programming.",
       "That's right, as long as the job title has \"engineer\" or \"analyst\" in it."
     ],
@@ -103,7 +103,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "A W2 contract (you are the agency's employee) pays $50 an hour, with no benefits. A full year has 2,080 hours. Which salary, in a job with typical benefits, is worth about the same?",
+    "q": "A W2 contract (you are the agency's employee) pays $50 an hour, with no benefits. A full year has 2,080 hours. Which salary, in a job with health insurance, paid leave and a 401(k) match, is worth about the same?",
     "o": [
       "About $112,000",
       "About $104,000",
@@ -127,7 +127,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "A recruiter says: \"It's contract-to-hire, so you'll be permanent in six months. That's why the rate is $8 lower.\" What is the best answer?",
+    "q": "A recruiter says: \"It's contract-to-hire, so you'll be permanent in six months. That's why the rate is $8 below our usual one.\" What is the best answer?",
     "o": [
       "\"That works for me. A permanent job in six months is worth a lower rate until then.\"",
       "\"I'd price the contract on its own. What do the written terms say about converting?\"",
@@ -203,11 +203,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Send both, because the agency and the job are real, and the client's system needs them.",
       "Send the number by email, and the photo of the license in a separate text message.",
-      "Send neither. Ask which detail the system needs, and enter it in the agency's portal.",
+      "Send neither. Ask if the last four digits, entered in the agency's portal, will do.",
       "Refuse to give any personal detail at all until you have a signed offer from the client."
     ],
     "a": [2],
-    "e": "A client's system may ask for one detail, such as a date of birth, to find people sent twice. Your full number and an ID copy come after you accept an offer. Kforce, a large IT staffing firm, says it sends you to a site for personal data only then, or to a secure portal for a background check.",
+    "e": "To find people sent twice, a client's system usually needs only your birth day and month and the last four digits, says one recruiting firm. The full number and an ID copy come after you accept an offer. Kforce, an IT staffing firm, asks for personal data on a website only then, or in a secure portal for a background check.",
     "w": [
       "A submission doesn't need the full number or an ID photo, and email is not a safe place for them.",
       "Email and text are both the wrong place, and it is too early for either one.",
@@ -223,7 +223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "After a chat on Telegram, you are \"hired\". The company sends a check for $2,900: keep $500 for a desk, and send $2,400 to its laptop supplier. Your bank shows the money the next day. What do you do?",
+    "q": "After a chat on Telegram, a company gives you the job. It sends a check for $2,900: keep $500 for a desk, and send $2,400 to its laptop supplier. Your bank shows the money the next day. What do you do?",
     "o": [
       "Send the $2,400 now, because the bank has accepted the check and the money is there.",
       "Send nothing, tell your bank, and ask the company through its own website.",
@@ -271,15 +271,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "A posting says: \"This team works with ITAR data, so we can hire US citizens only.\" ITAR is a set of US export control rules. What do the rules really say?",
+    "q": "A posting says: \"This team works with ITAR data, so we can hire US citizens only.\" ITAR is a set of US export control rules. What do these rules say?",
     "o": [
-      "They cover \"US persons\", not only citizens, and say nothing about hiring.",
+      "They let any \"US person\" see the data, and they say nothing about hiring.",
       "They limit such jobs to US citizens, so the posting only repeats the law.",
       "They ask for a security clearance, and only citizens can hold one.",
       "They let anybody with a work permit see the data, so the line is out of date."
     ],
     "a": [0],
-    "e": "Under ITAR, US persons are citizens, nationals, green card holders, refugees and people granted asylum. The Justice Department says that the export rules contain no hiring requirements, so they don't justify \"citizens only\" (fact sheet, March 2024). A security clearance is another matter: it does require citizenship, with rare exceptions.",
+    "e": "\"US person\" is wider than \"citizen\": it also covers nationals, green card holders, refugees and people granted asylum. The Justice Department says that the export rules contain no hiring requirements, so they don't justify \"citizens only\" (fact sheet, March 2024). A security clearance is another matter: it does require citizenship, with rare exceptions.",
     "w": [
       "",
       "The rules cover a wider group than citizens, and the Justice Department warns employers against this reading.",
@@ -300,7 +300,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A client may choose this freely, as long as the posting says so openly.",
       "The agency may pass it on, because only the client is responsible for it.",
       "A preference isn't enough: a law or a government contract must require it.",
-      "Private companies may do this, and only public employers have to explain it."
+      "No employer may do this, because each job is open to all who may work here."
     ],
     "a": [2],
     "e": "Federal law bars limiting a job to citizens, unless a law, regulation, executive order or government contract requires it. The Justice Department repeats this in its fact sheet of April 2024. In 2012 it told a staffing company that the client and the agency may both be liable. On the call, just ask what is behind it.",
@@ -308,7 +308,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Saying it openly doesn't help: \"Only U.S. Citizens\" is wording that the department names as a risk.",
       "An agency that goes along with the request can be liable too.",
       "",
-      "The rule covers private companies as well, and the department's letter was written to one."
+      "Some employers must do it: a law or a government contract can require citizenship, as for a security clearance."
     ],
     "s": "https://www.justice.gov/crt/about/osc/pdf/publications/TAletters/FY2012/157.pdf",
     "from": ["quiz-2026-12-24:hro-13"]
@@ -319,7 +319,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "In a first interview, the manager asks: \"Do you have any health problems that we should know about?\" What is the best answer?",
+    "q": "You are in a first interview, and you want the job. The manager asks: \"Do you have any health problems that we should know about?\" What is the best answer?",
     "o": [
       "\"No, nothing at all. I'm in perfect health, and I haven't missed a day of work in years.\"",
       "\"I can do the work this role asks for. Is there a specific requirement you have in mind?\"",
@@ -391,7 +391,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "Offer A: $90,000 base, a $10,000 sign-on bonus, and $600 a month for family health coverage. Offer B: $94,000 base, no bonus, and $250 a month. All else is equal. Which one leaves you more, before tax?",
+    "q": "Offer A: $90,000 base and a $10,000 sign-on bonus, and you pay $600 a month for family health coverage. Offer B: $94,000 base, no bonus, and you pay $250 a month. All else is equal. Which one leaves you more, before tax?",
     "o": [
       "A in year 1, and A in year 2",
       "B in year 1, and B in year 2",
@@ -415,12 +415,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "A startup recruiter says: \"You get 10,000 options at a strike price of $2. Investors just paid $6 a share, so that's $40,000 for you.\" How do you count it when you compare offers?",
+    "q": "A private startup's recruiter says: \"You get 10,000 options at a strike price of $2. Investors just paid $6 a share, so that's $40,000 for you.\" The shares can't be sold yet. How do you count it when you compare offers?",
     "o": [
       "At $40,000, because investors have just paid that price.",
-      "At zero for now, because you can't sell them at that price.",
+      "At zero for now, because that price is for the investors' shares.",
       "At $60,000, because 10,000 shares at $6 are worth that.",
-      "At $10,000 a year, because options usually vest over four years."
+      "At $10,000 a year on top of base pay, because options vest over four years."
     ],
     "a": [1],
     "e": "The strike price is what you pay for each share. For an incentive option, the law wants it at or above the fair value on the grant date, so on day one the gain is about zero. The $6 is for investors' shares, which are paid back first in a sale. Write the $40,000 beside it as a hopeful case.",
@@ -428,7 +428,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Investors buy shares with more rights, and yours are worth less.",
       "",
       "You pay the $2 for each share first, and $6 is not the price of your shares.",
-      "The split over four years is right, but it still uses the investors' price."
+      "The split over four years is right, but it still uses the investors' price, and base pay is cash."
     ],
     "s": "https://www.law.cornell.edu/uscode/text/26/422",
     "from": ["quiz-2026-12-24:hro-18"]
@@ -439,7 +439,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "You have 4,800 options to buy shares at $2.50. They vest (become yours to buy) over four years: a quarter after one year, then evenly each month. You leave after 18 months, and have 90 days to buy. What does keeping the vested ones cost?",
+    "q": "You have 4,800 options to buy shares at $2.50. They vest (become yours to buy) over four years: 25% after one year, then evenly each month. You leave after 18 months, and have 90 days to buy. What does keeping the vested ones cost?",
     "o": [
       "Nothing: vested options are yours, and they stay yours.",
       "$3,000 within 90 days, plus any tax",
@@ -511,11 +511,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["solutions", "support"],
     "imp": { "solutions": "more", "support": "less" },
-    "q": "You interview as a solutions engineer and name three references. Your former team lead is not one of them. One of the interviewers used to work with that lead. What do you prepare for?",
+    "q": "You interview as a solutions engineer and name three references. Your former team lead, who is well known in the field, is not one of them. What do you prepare for?",
     "o": [
       "A call to you first, since the lead is not on your list",
       "A quiet call to the lead, even though you didn't name them",
-      "Calls to your three only, since other opinions don't count",
+      "Calls to your three only, since nobody else has your permission",
       "No calls at all until you have accepted the offer"
     ],
     "a": [1],
@@ -523,7 +523,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Some managers do that, but many just ask people they know, and you may never hear about it.",
       "",
-      "More managers in the survey asked people they knew than took formal references.",
+      "Nobody has to ask you first, and more managers in the survey asked people they knew than took formal references.",
       "References usually come before the offer, or together with it."
     ],
     "s": "https://www.brightdynamics.co.uk/wp-content/uploads/2023/05/Bright-Dynamics-global-PreSales-hiring-survey.pdf",
@@ -559,15 +559,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "The recruiter says: \"Good news, we've already ordered your background check from our screening company.\" You haven't signed anything for it. What is the best reply?",
+    "q": "The recruiter says: \"Good news, we've already ordered your background check from our screening company.\" You have seen no form about it. What is the best reply?",
     "o": [
       "\"Great. I applied for the job, so that covers it. When will you have the result?\"",
-      "\"Great. Could you send me the notice and the permission form, so I can sign first?\"",
+      "\"Great. Could you hold it until I've seen the notice and signed the permission form?\"",
       "\"Please cancel it. I don't agree to checks, because my past work speaks for itself.\"",
       "\"That's fine, as long as they look only at my jobs and leave out everything else.\""
     ],
     "a": [1],
-    "e": "When an employer uses a screening company, federal law asks for two things first: a separate written notice, and your written permission. An application doesn't replace them. Ask for the form in a friendly way. You may refuse the check, but then the employer may stop the process (FTC, August 2025).",
+    "e": "When an employer uses a screening company, federal law asks for two things before the check: a separate written notice, and your written permission. An application doesn't replace them. Ask for the form in a friendly way. You may refuse the check, but then the employer may stop the process (FTC, August 2025).",
     "w": [
       "Applying is not permission: the notice is a separate document, and you give your permission in writing.",
       "",
@@ -631,7 +631,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "A job in Virginia pays $48 an hour, and federal law entitles you to overtime pay after 40 hours. The offer has a one-year non-compete: you may not work for a competitor. What does Virginia law say?",
+    "q": "A job in Virginia pays $48 an hour, more than the state's average wage, and federal law entitles you to overtime pay. The offer has a one-year non-compete: you may not work for a competitor. What does Virginia law say?",
     "o": [
       "It is valid, because you earn more than the state's average wage.",
       "It is valid, because one year is a common and reasonable time.",
@@ -657,10 +657,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "Your interview ended on Thursday at 11 a.m. When should your thank-you email go out, and why?",
     "o": [
-      "The same afternoon, before most interviewers send in their scores.",
+      "The same afternoon, because most scores are in within a day.",
       "On Friday evening, when people have more time to read their email.",
       "On Monday morning, so that they think of you in the new week.",
-      "After the decision, so that it doesn't look like you want to push."
+      "Five minutes later, with a text that you wrote before the interview."
     ],
     "a": [0],
     "e": "In data from Ashby, a hiring software company, about two in three interview scorecards are in within 24 hours, so a later note can't shape most of them. Write 3 to 5 sentences, and name one point from the talk. A note rarely decides, but it can tip a close call.",
@@ -668,7 +668,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "By then most of the scores are in, so your note changes little.",
       "Four days is late, because most interviewers have sent in their scores by then.",
-      "Then it changes nothing, and a short thank-you is polite, not pushy."
+      "It is quick, but it can't name a point from the talk, and that is what makes a note useful."
     ],
     "s": "https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends?view=full",
     "from": ["quiz-2026-12-24:hro-28"]
@@ -705,7 +705,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "Your last round was two weeks ago. You sent a short follow-up a week ago, and nobody has answered. What does this mean, and what do you do?",
     "o": [
-      "Little: send one more note, and keep applying elsewhere.",
+      "Not much: send one more note, and keep applying elsewhere.",
       "It is a no: write it off, and don't contact them again.",
       "They forgot you: write every two days until someone replies.",
       "They are close to a yes: pause your other applications."

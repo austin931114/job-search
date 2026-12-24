@@ -1,0 +1,404 @@
+// The search on every page: window.SiteSearch. nav() in common.js puts the field into the top bar and loads this file. The index,
+// data/search.js, loads at the first focus. tools/build-search.js writes it, and holds the lists of short forms to extend.
+//
+//   SiteSearch.mount(element, options)  a large search field with the same results under it
+//     kinds       the groups to search, such as ['topics'] or ['jobs']: questions, topics, jobs, words, tasks. Without it, all.
+//     pick(r)     gets the choice, and nothing opens. r: { kind, id, title, line, href }, and by kind: ref and topic (questions),
+//                 topic (topics), card or job (jobs), word (words), task (tasks)
+//     inline      the results push the page down instead of covering it. shown(text, found) is called after each change.
+//     placeholder, label, value
+//     Returns { input, set(text), clear(), focus() }.
+//   SiteSearch.find(text, { kinds, max })  the results without a page: { text, groups: [{ kind, name, total, list }], near: [topics] }
+//   SiteSearch.load(cb)  loads the index, then cb(true), or cb(false) when it did not load
+(function () {
+  'use strict';
+  // The groups in their usual order: the key, the name on screen, one and many of them.
+  var KINDS = [['questions', 'Questions', 'question', 'questions'], ['topics', 'Topics', 'topic', 'topics'], ['jobs', 'Employers and jobs', 'job', 'employers and jobs'], ['words', 'Words', 'word', 'words'], ['tasks', 'Tasks', 'task', 'tasks']];
+  var TASK = { fault: 'Find the cause', role: 'Answer the customer', judge: 'Choose the best response', mc: 'Read and decide', rank: 'Put in order', write: 'Write a reply', sql: 'Write the query', script: 'Write a command or a script', calc: 'Calculate', debug: 'Find the cause', design: 'Design', 'case': 'Business case' };
+  var FREQ = ['', 'Asked sometimes', 'Asked often', 'Asked very often'];
+  function P() { return window.Prep; }
+  function split(s) { return (s || '').split(/\s+/).filter(Boolean); }
+
+  // ------------------------------------------------------------ words
+  // Words that say nothing about the topic. They count only when a search has no other word, and in whole phrases.
+  var STOP = {};
+  split('a an the and or but if then than that this these those there here is are was were be been being am to of in on at by for from with without into onto as it its their his her your you they them we our us not no nor so such can cant could should would may might must will wont shall do dont does doesnt did didnt done has have had having which who whom whose what when where why how i im me my he she one just very also about up out off some any all each more most other only own same too yes get got between').forEach(function (w) { STOP[w] = true; });
+  function words(text) {
+    return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/'(s|re|ve|ll|d|m)\b/g, '').replace(/'/g, '').split(/[^a-z0-9+#]+/).filter(Boolean);
+  }
+  // The base of a word, so that plural and singular, and "cache" and "caching", are the same.
+  function stem(w) {
+    if (w.length < 4 || /\d/.test(w)) return w;
+    function sound(s) { return s.length > 2 && /[aeiouy]/.test(s); }
+    if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y'; else if (/(ss|x|ch|sh|zz)es$/.test(w)) w = w.slice(0, -2); else if (/[^sui]s$/.test(w)) w = w.slice(0, -1);
+    if (/ing$/.test(w) && sound(w.slice(0, -3))) w = w.slice(0, -3); else if (/[^e]ed$/.test(w) && sound(w.slice(0, -2))) w = w.slice(0, -2);
+    if (w.length > 3 && /([bdfgkmnprt])\1$/.test(w)) w = w.slice(0, -1);
+    if (w.length > 9 && /ment$/.test(w)) w = w.slice(0, -4);
+    return w.length > 4 && /e$/.test(w) ? w.slice(0, -1) : w;
+  }
+  function stems(text) { return words(text).filter(function (w) { return !STOP[w]; }).map(stem); }
+
+  // ------------------------------------------------------------ the index
+  // How much a word counts, by where it stands.
+  var OWN = 10, ALSO = 8.5, TITLE = 8, TOPIC = 5, POINT = 3, SHORT = 2;
+  var IX = null, CODES = '';
+  for (var c = 33; c < 127; c++) if ('\\`$'.indexOf(String.fromCharCode(c)) < 0) CODES += String.fromCharCode(c);
+  // Numbers as letters: below 63 one letter, else two.
+  function pack(n) { return n < 63 ? CODES.charAt(n) : CODES.charAt(63 + Math.floor((n - 63) / 91)) + CODES.charAt((n - 63) % 91); }
+  function unpack(s) {
+    var out = [], i = 0, a;
+    while (i < s.length) { a = CODES.indexOf(s.charAt(i++)); out.push(a < 63 ? a : 63 + (a - 63) * 91 + CODES.indexOf(s.charAt(i++))); }
+    return out;
+  }
+  function index() {
+    if (IX && IX.from === window.SEARCH) return IX;
+    var S = window.SEARCH, dict = S.dict.split('|'), docs = [], post = Object.create(null), at = {};
+    function rows(s) { return s ? s.split('\n').map(function (l) { return l.split('\t'); }) : []; }
+    function text(s) { return s.replace(/[\u00c0-\u058f]/g, function (x) { return dict[x.charCodeAt(0) - 192]; }); }
+    function put(w, d, g) { var p = post[w] || (post[w] = { d: [], g: [] }); p.d.push(d); p.g.push(g); }
+    function doc(kind, own, x) { x.kind = kind; x.own = own; docs.push(x); add(own, OWN); return x; }
+    function add(s, g) { var d = docs.length - 1; stems(s).forEach(function (w) { put(w, d, g); }); }
+    var topics = rows(S.topics).map(function (r) { return { id: r[0], name: text(r[1]), also: r[2] || '' }; });
+    var files = split(S.files), jobs = {};
+    // Questions first: the lists of words in S.deep count from the first one.
+    rows(S.questions).forEach(function (r) { var t = topics[r[1]]; doc('questions', text(r[3]), { id: r[0], ref: r[0], t: t, n: Number(r[2]) || 0 }); add(t.name + ' ' + t.also, TOPIC); });
+    [['deepAlso', ALSO], ['deepTitle', TITLE], ['deepPoint', POINT], ['deepShort', SHORT]].forEach(function (l) {
+      split(S[l[0]]).forEach(function (x, i, all) { if (i % 2) { var d = -1; unpack(x).forEach(function (n) { d += n + 1; put(all[i - 1], d, l[1]); }); } });
+    });
+    rows(S.more).forEach(function (r) { var t = topics[r[1]]; doc('questions', text(r[2]), { id: r[0] + ':' + r[1] + ':' + r[2], more: r[0], t: t, n: -1, check: text(r[3] || '') }); add(t.name + ' ' + t.also, TOPIC - 1); });
+    topics.forEach(function (t) { doc('topics', t.name, { id: t.id, t: t, n: 0 }); add(t.also, ALSO); });
+    rows(S.jobs).forEach(function (r) { jobs[r[0]] = r; doc('jobs', r[1], { id: r[0], job: r[0], role: r[4], also: r[2] + ', ' + r[3], line: r[3], rx: new RegExp(r[5], 'i'), n: 0 }); add(r[2] + ' ' + r[3] + ' ' + r[0], ALSO); });
+    rows(S.cards).forEach(function (r) { var j = jobs[r[3]] || []; doc('jobs', r[1] + ': ' + r[2], { id: r[0], card: r[0], job: r[3], role: j[4], employer: r[1], also: r[1], line: j[1] || '', n: 0 }); add(j[1] || '', TOPIC); });
+    rows(S.words).forEach(function (r) { doc('words', r[1], { id: r[0], full: text(r[2]), t: topics[r[4]], file: files[r[5]], mean: r[6], text: text, n: 0 }); add(text(r[2]) + ' ' + r[3], ALSO); });
+    rows(S.tasks).forEach(function (r) { var t = topics[r[1]]; doc('tasks', text(r[3]), { id: r[0], t: t, type: r[2], says: text(r[4] || ''), n: 0 }); if (r[4]) add(text(r[4]), TITLE); if (t) add(t.name + ' ' + t.also, TOPIC - 1); });
+    // Words that mean the same: each way to say it finds the others. A way is a list of word stems.
+    split(S.same.replace(/ /g, '_').replace(/\n/g, ' ')).forEach(function (l) {
+      var ways = l.split('|').map(function (x) { return words(x.replace(/_/g, ' ')).map(stem); });
+      ways.forEach(function (w) { var k = w[0]; (at[k] = at[k] || []).push({ way: w, all: ways }); });
+    });
+    var list = Object.keys(post);
+    IX = { from: S, docs: docs, post: post, list: list, same: at, rounds: rows(S.rounds), n: docs.length };
+    return IX;
+  }
+
+  // ------------------------------------------------------------ what a typed word can stand for
+  // One typing mistake: a letter too many, too few, wrong, or two letters swapped. open: b may go on after a (still typing).
+  function near(a, b, open) {
+    var la = a.length, lb = b.length, i = 0;
+    if (lb < la - 1 || (!open && lb > la + 1)) return false;
+    while (i < la && i < lb && a.charAt(i) === b.charAt(i)) i++;
+    if (i >= la - 1 && (open || lb <= la + 1)) return true;
+    var ra = a.slice(i), rb = b.slice(i);
+    function fits(x, y) { return open ? y.indexOf(x) === 0 : x === y; }
+    return fits(ra.slice(1), rb.slice(1)) || fits(ra.slice(1), rb) || fits(ra, rb.slice(1)) || (ra.charAt(0) === rb.charAt(1) && ra.charAt(1) === rb.charAt(0) && fits(ra.slice(2), rb.slice(2)));
+  }
+  // The words of the index for one typed word: { stem: how well it fits, 0 to 1 }. last: the word is still being typed.
+  function match(w, last) {
+    var I = index(), s = stem(w), out = {}, any = false;
+    function hit(x, q) { if (!(out[x] >= q)) out[x] = q; any = true; }
+    if (I.post[s]) hit(s, 1);
+    var exact = any;
+    if (last || !exact) I.list.forEach(function (x) { if (x !== s && x.length > w.length - 1 && (x.indexOf(w) === 0 || x.indexOf(s) === 0 && s.length > 2)) hit(x, 0.55 + 0.35 * s.length / x.length); });
+    if (!any && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && s.indexOf(x) === 0 && s.length - x.length < 4) hit(x, 0.7); });
+    if (!any && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && (near(s, x, false) || near(w, x, false))) hit(x, 0.75); });
+    if (!any && w.length > 4 && last) I.list.forEach(function (x) { if (x.length > 4 && near(s, x, true)) hit(x, 0.6); });
+    if (!any && w.length > 2) I.list.forEach(function (x) { if (x.indexOf(s) > 0) hit(x, 0.45); });
+    return out;
+  }
+  // The search text as slots. Each slot is one idea, with the ways to say it: a way is a list of words that must all be there.
+  function parse(text) {
+    var I = index(), raw = words(text), open = /[a-z0-9+#]$/i.test(text), slots = [], i = 0, all = raw.every(function (w) { return STOP[w]; });
+    var st = raw.map(stem);
+    while (i < raw.length) {
+      var best = null;
+      (I.same[st[i]] || []).forEach(function (g) { if (g.way.length <= raw.length - i && (!best || g.way.length > best.way.length) && g.way.every(function (w, j) { return w === st[i + j]; })) best = g; });
+      if (!best && STOP[raw[i]] && !all) { i++; continue; }
+      var len = best ? best.way.length : 1, ways = [[]];
+      for (var j = 0; j < len; j++) ways[0].push(match(raw[i + j], open && i + j === raw.length - 1));
+      if (best) (I.same[st[i]] || []).concat(best).forEach(function (g) {
+        if (g !== best && g.way.join(' ') !== best.way.join(' ')) return;
+        g.all.forEach(function (w) { if (w !== g.way) ways.push(w.map(function (x) { var o = {}; o[x] = 0.92; return o; })); });
+      });
+      slots.push({ ways: ways });
+      i += len;
+    }
+    return slots;
+  }
+
+  // ------------------------------------------------------------ the search
+  // For each document: how well it fits. All words in its own name or question give about 1, a match in the key points 0.3.
+  function scores(slots) {
+    var I = index(), n = I.n, sum = new Float32Array(n), cover = new Float32Array(n), total = 0, seen = {};
+    slots.forEach(function (s) {
+      var best = new Float32Array(n), df = 0, d;
+      s.ways.forEach(function (way) {
+        var low = null;
+        way.forEach(function (ws) {
+          var one = new Float32Array(n);
+          Object.keys(ws).forEach(function (w) {
+            var p = I.post[w];
+            seen[w] = true;
+            if (p) for (var i = 0; i < p.d.length; i++) { var v = p.g[i] * ws[w]; if (v > one[p.d[i]]) one[p.d[i]] = v; }
+          });
+          if (!low) low = one; else for (var k = 0; k < n; k++) low[k] = Math.min(low[k], one[k]);
+        });
+        for (var k = 0; k < n; k++) if (low && low[k] > best[k]) best[k] = low[k];
+      });
+      for (d = 0; d < n; d++) if (best[d]) df++;
+      s.weight = 0.4 + 0.6 * Math.log((n + 1) / (df + 1)) / Math.log(n + 1);
+      total += s.weight;
+      for (d = 0; d < n; d++) if (best[d]) { sum[d] += best[d] * s.weight; cover[d] += s.weight; }
+    });
+    return { sum: sum, cover: cover, total: total || 1, seen: seen };
+  }
+  function find(text, o) {
+    o = o || {};
+    var I = index(), out = { text: text, groups: [], near: [], seen: {} }, raw = words(text), max = o.max || 6;
+    if (raw.join('').length < 2) return out;
+    var S = scores(parse(text)), phrase = ' ' + raw.join(' ') + ' ', by = {}, top = 0;
+    out.seen = S.seen;
+    I.docs.forEach(function (x, d) {
+      if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
+      var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN;
+      if (x.rx && x.rx.test(text)) { f = Math.max(f, 1); cover = 1; }
+      if (!f || cover < 0.5) return;
+      if (cover > 0.99) {
+        var norm = x.norm || (x.norm = ' ' + words(x.own).join(' ') + ' ');
+        // The same words in the same order, the whole name, or a name with few other words fit better.
+        if (raw.length > 1 && norm.indexOf(phrase) >= 0) f += norm.indexOf(phrase) === 0 ? 0.5 : 0.4;
+        if (f > 0.7) f += 0.3 * raw.length / Math.max(raw.length, split(norm).length);
+        if (exact(x, phrase, raw)) { f += 0.5; x.is = phrase; }
+      }
+      f *= cover * cover;
+      top = Math.max(top, f);
+      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover });
+    });
+    KINDS.forEach(function (k, order) {
+      var l = by[k[0]];
+      if (!l) return;
+      // Equal fits, to the nearest tenth, go by how often the question is asked.
+      l.forEach(function (r) { r.level = Math.round(r.f * 10); });
+      l.sort(function (a, b) { return b.level - a.level || b.x.n - a.x.n || b.f - a.f; });
+      var first = l[0], keep = l.filter(function (r) { return r.cover > first.cover - 0.15 && r.f > first.f * 0.3; });
+      // The best group first. An employer or a job by its name, then questions that hold the words themselves.
+      var is = first.x.is === phrase, q = k[0] === 'questions', rank = k[0] === 'jobs' && is ? 4 : q && first.f > 0.75 ? 3 : is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
+      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, list: keep.slice(0, max).map(function (r) { return result(r.x); }) });
+    });
+    // A group that fits much worse than the best one says nothing.
+    var most = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
+    out.groups = out.groups.filter(function (g) { return g.rank > most * 0.25; }).sort(function (a, b) { return b.rank - a.rank || a.order - b.order; });
+    if (!out.groups.length) out.near = nearest(raw);
+    return out;
+  }
+  // Is the search text the whole name of this result? An employer also counts by the first words of its name.
+  function exact(x, phrase, raw) {
+    if (x.norm === phrase || (x.employer && (' ' + words(x.employer).join(' ') + ' ').indexOf(phrase) === 0)) return true;
+    if (raw.join('-') === x.id) return true;
+    var also = x.kind === 'jobs' && !x.employer ? x.also : x.kind === 'words' ? x.full : '';
+    return !!also && also.split(', ').some(function (a) { return ' ' + words(a).join(' ') + ' ' === phrase; });
+  }
+  // Nothing fits: the 3 topics whose names share the most letter triples with the text.
+  function nearest(raw) {
+    function parts(s) { var o = {}; s = ' ' + s + ' '; for (var i = 0; i < s.length - 2; i++) o[s.substr(i, 3)] = true; return o; }
+    var a = parts(raw.join(' ')), n = Object.keys(a).length;
+    return index().docs.filter(function (x) { return x.kind === 'topics'; }).map(function (x, i) {
+      var b = parts(words(x.t.name + ' ' + x.t.also).join(' ')), m = 0, k;
+      for (k in a) if (b[k]) m++;
+      return { x: x, i: i, f: m / Math.sqrt(n * (Object.keys(b).length + 20)) };
+    }).sort(function (p, q) { return q.f - p.f || p.i - q.i; }).slice(0, 3).map(function (r) { return result(r.x); });
+  }
+
+  // ------------------------------------------------------------ one result
+  function result(x) {
+    var H = P() ? P().href : function (page, q) { return page + '?' + q; }, r = { kind: x.kind, id: x.id, title: x.own, line: '', href: '' }, t = x.t;
+    if (x.kind === 'questions') {
+      r.topic = t.id;
+      if (x.more) {
+        r.line = t.name + (x.more === 'see' ? '. If you see this' : '. Short question'); r.more = x.more;
+        r.href = H('learn.html', 'topic=' + t.id + '&more=' + x.more + '&find=' + encodeURIComponent(x.own.split(' ').slice(0, 8).join(' ')));
+      } else { r.ref = x.ref; r.n = x.n; r.line = t.name + (x.n > 0 ? '. ' + FREQ[x.n >= 10 ? 3 : x.n >= 4 ? 2 : 1] : ''); r.href = H('learn.html', 'topic=' + t.id + '&q=' + encodeURIComponent(x.ref)); }
+    } else if (x.kind === 'topics') { r.topic = x.id; r.href = H('learn.html', 'topic=' + x.id); }
+    else if (x.kind === 'jobs') { if (x.card) r.card = x.card; r.job = x.job; r.role = x.role; r.line = x.line; r.href = plan(r, ''); }
+    else if (x.kind === 'words') { r.word = x.id; r.full = x.full; r.file = x.file; r.topic = t ? t.id : ''; r.topicName = t ? t.name : ''; r.line = x.text(x.mean); r.href = H('terms.html#g-' + x.id, 'scope=all'); }
+    else { r.task = x.id; r.topic = t ? t.id : ''; r.line = TASK[x.type] + (t ? '. ' + t.name : ''); r.href = /#/.test(x.id) ? H('case.html', 'id=' + encodeURIComponent(x.id)) : H('scenarios.html', 'ids=' + x.id + '&subjects=' + r.topic + '&start=1'); }
+    return r;
+  }
+  // The plan for an employer or a job family in one round (kind), with the time left of the last plan.
+  function plan(r, kind) {
+    var last = (P() ? P().load().planPick : null) || {};
+    return P() ? P().href('plan.html', (r.card ? 'card=' + r.card : 'job=' + r.job) + '&kind=' + (kind || last.kind || 'tech') + '&time=' + (last.time || '1d'), r.role) : '';
+  }
+
+  // ------------------------------------------------------------ loading
+  var waiting = [], state = '';
+  function load(cb) {
+    if (window.SEARCH) { cb(true); return; }
+    waiting.push(cb);
+    if (state === 'loading') return;
+    state = 'loading';
+    var s = document.createElement('script');
+    function done(ok) { state = ''; if (!ok) s.remove(); waiting.splice(0).forEach(function (f) { f(ok && !!window.SEARCH); }); }
+    s.src = 'data/search.js'; s.onload = function () { done(true); }; s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  }
+  // The whole text of a word, from its file in data/t. The page's own list of terms stays as it was.
+  function word(r, cb) {
+    function get() { return (window.GLOSSARY_ALL || []).concat(window.GLOSSARY || []).filter(function (g) { return g.id === r.word; })[0]; }
+    if (get()) { cb(get()); return; }
+    var had = window.GLOSSARY, s = document.createElement('script');
+    s.src = 'data/t/' + r.file + '.js';
+    s.onload = function () { var g = get(); window.GLOSSARY = had; cb(g); };
+    s.onerror = function () { cb(null); };
+    document.head.appendChild(s);
+  }
+
+  // ------------------------------------------------------------ the field and its results
+  var CSS =
+    '.ss-out{position:absolute;z-index:40;left:0;right:0;top:calc(100% + .4rem);max-height:70vh;overflow:auto;overscroll-behavior:contain;padding:.35rem;background:var(--card);border:1px solid var(--hair-strong);border-radius:var(--radius);box-shadow:var(--shadow-lift)}' +
+    '.ss-out[hidden]{display:none}header.top .ss-out{left:auto;width:min(40rem,calc(100vw - 2.5rem))}' +
+    '.ss-g+.ss-g{border-top:1px solid var(--hair);margin-top:.35rem;padding-top:.35rem}.ss-h{margin:.35rem .75rem .15rem;font-size:.82rem;font-weight:600;color:var(--muted)}' +
+    '.ss-r{display:block;width:100%;min-height:44px;padding:.45rem .75rem;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;line-height:1.35;text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.ss-r b{display:block;font-weight:600;overflow-wrap:anywhere}.ss-r small{display:block;color:var(--muted);font-size:.875rem}.ss-r mark{background:none;color:var(--accent)}.ss-r i{font-style:normal;font-weight:400;color:var(--muted)}' +
+    '.ss-r.on{background:var(--accent-soft)}@media (hover:hover){.ss-r:hover{background:var(--hover)}.ss-r.on:hover{background:var(--accent-soft)}}' +
+    '.ss-all{display:flex;align-items:center;color:var(--accent);font-weight:600;font-size:.9375rem}.ss-note{margin:.5rem .75rem;color:var(--muted)}' +
+    '.ss-more{margin:0 .75rem .6rem;padding:.2rem 0 .2rem .85rem;border-left:3px solid var(--accent-soft);line-height:1.5}.ss-more p{margin:.35rem 0}.ss-more .pick{margin:.4rem 0 .2rem}' +
+    '.ss-more .pick a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--hair-strong);border-radius:99px;background:var(--card);color:var(--text);text-decoration:none}.ss-more .pick a.last{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}.ss-more a.to{display:inline-flex;align-items:center;min-height:44px;margin-right:1.25rem}' +
+    'main .site-search{margin:0 0 1.25rem}main .ss-bar input.ss-in{min-height:56px;font-size:1.0625rem;border-radius:16px;padding-left:2.9rem;box-shadow:var(--shadow)}main .ss-bar>svg{left:1rem}' +
+    '.site-search.inline .ss-out{position:static;max-height:none;overflow:visible;margin-top:1rem;padding:0;background:none;border:0;box-shadow:none}.site-search.inline .ss-g{margin:0 0 1.25rem;padding:.35rem;background:var(--card);border:0;border-radius:var(--radius);box-shadow:var(--shadow)}.site-search.inline .ss-g .ss-h{margin-top:.6rem}' +
+    // A phone: the search covers the screen, and the results scroll under the field.
+    'html.ss-lock,html.ss-lock body{overflow:hidden}header.top.searching{-webkit-backdrop-filter:none;backdrop-filter:none;z-index:100}' +
+    'header.top .site-search.full{position:fixed;z-index:100;inset:0;max-width:none;margin:0;display:flex;flex-direction:column;background:var(--bg);padding:calc(.5rem + env(safe-area-inset-top)) .75rem 0}' +
+    'header.top .site-search.full .ss-open{display:none}header.top .site-search.full .ss-bar{display:flex;gap:.25rem}.site-search.full .ss-close{display:inline-flex;min-height:44px;border:0;background:none;color:var(--accent);padding:0 .5rem}' +
+    'header.top .site-search.full .ss-out{position:static;flex:1 1 auto;width:auto;min-height:0;max-height:none;margin:.5rem -.75rem 0;padding:.25rem .5rem 45vh;border:0;border-radius:0;box-shadow:none;background:none}';
+  function style() { if (document.getElementById('ssCss')) return; var s = document.createElement('style'); s.id = 'ssCss'; s.textContent = CSS; document.head.appendChild(s); }
+
+  var count = 0, main = null;
+  // The words that were found, in color, in a text of a result.
+  function marked(text, seen) {
+    return String(text).split(/([A-Za-z0-9+#'\u2019]+)/).map(function (x, i) { var w = i % 2 ? words(x) : []; return w.length && !STOP[w[0]] && w.some(function (y) { return seen[stem(y)]; }) ? '<mark>' + P().esc(x) + '</mark>' : P().esc(x); }).join('');
+  }
+  // Makes a .site-search element work. o: the options of mount().
+  function wire(root, o) {
+    if (root.getAttribute('data-on')) return null;
+    root.setAttribute('data-on', '1');
+    style();
+    var esc = P().esc, input = root.querySelector('.ss-in'), out = document.createElement('div'), id = 'ss' + (++count), found = null, at = -1, timer = 0, opener = root.querySelector('.ss-open'), closer = root.querySelector('.ss-close');
+    out.className = 'ss-out'; out.id = id; out.hidden = true;
+    out.setAttribute('role', 'listbox'); out.setAttribute('aria-label', 'Results');
+    root.appendChild(out);
+    ['role:combobox', 'aria-expanded:false', 'aria-autocomplete:list', 'aria-controls:' + id].forEach(function (x) { var p = x.split(':'); input.setAttribute(p[0], p[1]); });
+
+    function show(on) { out.hidden = !on; input.setAttribute('aria-expanded', String(on)); if (on) fit(); }
+    // The results end above the keyboard.
+    function fit() {
+      if (o.inline || full()) return;
+      var v = window.visualViewport, h = v ? v.height + v.offsetTop : window.innerHeight;
+      out.style.maxHeight = Math.max(180, Math.min(680, h - out.getBoundingClientRect().top - 12)) + 'px';
+    }
+    function full() { return root.classList.contains('full'); }
+    function open() { root.classList.add('full'); root.parentNode.classList.add('searching'); document.documentElement.classList.add('ss-lock'); input.focus(); if (input.value) draw(); }
+    function shut(back) {
+      if (full()) { root.classList.remove('full'); root.parentNode.classList.remove('searching'); document.documentElement.classList.remove('ss-lock'); input.value = ''; out.innerHTML = ''; if (back) opener.focus(); }
+      show(false); choose(-1);
+    }
+    function row(r, i) {
+      var kind = r.kind === 'words' || r.kind === 'jobs' ? ' aria-expanded="false"' : '';
+      return '<a class="ss-r" role="option" aria-selected="false"' + kind + ' id="' + id + '-' + i + '" data-i="' + i + '" href="' + esc(r.href) + '"><b>' + marked(r.title, found.seen) + (r.full ? ' <i>' + marked(r.full, found.seen) + '</i>' : '') + '</b>' + (r.line ? '<small>' + esc(r.line) + '</small>' : '') + '</a>';
+    }
+    var list = [];
+    function draw() {
+      var text = input.value.trim();
+      clearTimeout(timer);
+      if (text.length < 2) { out.innerHTML = ''; list = []; found = null; show(false); if (o.shown) o.shown(text, null); return; }
+      if (!window.SEARCH) {
+        out.innerHTML = '<p class="ss-note" role="status">Loading.</p>'; show(true);
+        load(function (ok) { if (ok) draw(); else out.innerHTML = '<p class="ss-note" role="status">The search did not load. Check the connection, then type again.</p>'; });
+        return;
+      }
+      var h = '';
+      found = find(text, { kinds: o.kinds, max: o.max });
+      list = []; at = -1; input.removeAttribute('aria-activedescendant');
+      found.groups.forEach(function (g) {
+        h += '<div class="ss-g" role="group" aria-label="' + g.name + '"><p class="ss-h">' + g.name + '</p>' + g.list.map(function (r) { list.push(r); return row(r, list.length - 1); }).join('') +
+          (g.total > g.list.length && !o.pick ? '<a class="ss-r ss-all" role="option" aria-selected="false" href="' + esc(all(text, g.kind)) + '">Show all ' + g.total + ' ' + g.many + '</a>' : '') + '</div>';
+      });
+      if (!found.groups.length) h = '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '".' + (found.near.length ? ' The nearest topics:' : '') + '</p>' + found.near.map(function (r) { list.push(r); return row(r, list.length - 1); }).join('');
+      out.innerHTML = h; out.scrollTop = 0;
+      show(true);
+      if (o.shown) o.shown(text, found);
+    }
+    function all(text, kind) { return P().href('topics.html', 'q=' + encodeURIComponent(text) + (kind === 'questions' ? '' : '&kind=' + kind)); }
+    function options() { return Array.prototype.slice.call(out.querySelectorAll('.ss-r')); }
+    function choose(n) {
+      var l = options();
+      l.forEach(function (x, i) { x.classList.toggle('on', i === n); x.setAttribute('aria-selected', String(i === n)); });
+      at = n;
+      if (l[n]) { if (!l[n].id) l[n].id = id + '-x' + n; input.setAttribute('aria-activedescendant', l[n].id); l[n].scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+    }
+    // A word opens its meaning, and an employer its rounds, under the row.
+    function unfold(a, r) {
+      var had = a.nextSibling, on = !(had && had.className === 'ss-more');
+      a.setAttribute('aria-expanded', String(on));
+      if (!on) { had.remove(); return; }
+      var box = document.createElement('div');
+      box.className = 'ss-more';
+      a.parentNode.insertBefore(box, a.nextSibling);
+      if (r.kind === 'jobs') {
+        var last = P().load().planPick || {}, same = r.card ? last.card === r.card : !last.card && last.job === r.job;
+        box.innerHTML = '<p>Which round?</p><div class="pick">' + index().rounds.map(function (k) { return '<a href="' + esc(plan(r, k[0])) + '"' + (same && last.kind === k[0] ? ' class="last"' : '') + '>' + esc(k[1]) + '</a>'; }).join('') + '</div>';
+        return;
+      }
+      word(r, function (g) {
+        var F = P().fmt;
+        box.innerHTML = g ? '<p>' + F(g.short) + '</p>' + (g.more ? '<p>' + F(g.more) + '</p>' : '') + (g.ex ? '<p><b>Example</b> ' + F(g.ex) + '</p>' : '') + (g.vs ? '<p><b>Not the same as</b> ' + F(g.vs) + '</p>' : '') + (r.topic ? '<a class="to" href="' + esc(P().href('learn.html', 'topic=' + r.topic)) + '">Questions: ' + esc(r.topicName) + '</a>' : '') : '<p>' + esc(r.line) + '</p>';
+      });
+    }
+    out.addEventListener('mousedown', function (e) { if (!o.inline) e.preventDefault(); }); // the field keeps the focus
+    out.addEventListener('click', function (e) {
+      var a = e.target.closest('.ss-r'), r = a && list[a.getAttribute('data-i')];
+      if (!r || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (o.pick) { e.preventDefault(); input.value = ''; draw(); o.pick(r); return; }
+      if (r.kind === 'words' || r.kind === 'jobs') { e.preventDefault(); unfold(a, r); }
+    });
+    input.addEventListener('focus', function () { load(function () {}); if (input.value.trim().length > 1) { if (found) show(true); else draw(); } });
+    input.addEventListener('input', draw);
+    input.addEventListener('keydown', function (e) {
+      var l = options();
+      if (e.isComposing) return;
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && l.length && !out.hidden) { e.preventDefault(); choose(e.key === 'ArrowDown' ? (at + 1) % l.length : at < 1 ? (at < 0 ? l.length - 1 : -1) : at - 1); } else if (e.key === 'Escape') { if (out.hidden && !input.value && !full()) input.blur(); else if (o.inline) { input.value = ''; draw(); } else shut(true); e.stopPropagation(); } else if (e.key === 'Enter') {
+        if (l[at]) { e.preventDefault(); l[at].click(); } else if (o.pick && l[0]) { e.preventDefault(); l[0].click(); } else if (full() || o.inline) input.blur(); else if (input.value.trim().length > 1) location.href = all(input.value.trim(), 'questions');
+      }
+    });
+    if (opener) opener.addEventListener('click', open);
+    if (closer) closer.addEventListener('click', function () { shut(true); });
+    if (!o.inline) document.addEventListener('pointerdown', function (e) { if (!out.hidden && !full() && !root.contains(e.target)) show(false); });
+    root.addEventListener('focusout', function (e) { if (!o.inline && !full() && e.relatedTarget && !root.contains(e.relatedTarget)) show(false); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (!out.hidden) fit(); });
+    if (o.value) input.value = o.value;
+    if (input.value || document.activeElement === input) { load(function () {}); draw(); }
+    return { root: root, input: input, set: function (text) { input.value = text; draw(); }, clear: function () { input.value = ''; draw(); }, focus: function () { if (opener && opener.offsetParent) open(); else input.focus(); } };
+  }
+  // The field in the top bar (common.js nav()).
+  var bars = null;
+  function bar(header) { var root = header && header.querySelector('.site-search'), b = root && wire(root, {}); if (b) bars = b; }
+  function mount(element, o) {
+    o = o || {};
+    var name = o.label || o.placeholder || 'Search a question, topic or employer', root = document.createElement('div');
+    root.className = 'site-search' + (o.inline ? ' inline' : '');
+    root.setAttribute('role', 'search');
+    root.innerHTML = '<div class="ss-bar"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>' +
+      '<input type="search" class="ss-in" placeholder="' + P().esc(o.placeholder || name) + '" aria-label="' + P().esc(name) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>';
+    element.appendChild(root);
+    var m = wire(root, o);
+    if (!o.kinds && !o.pick) main = m;
+    return m;
+  }
+  // The key / goes to the search: the large field of the page when it searches everything, else the one in the top bar.
+  if (window.document && document.addEventListener) document.addEventListener('keydown', function (e) {
+    var t = e.target, f = main && document.body.contains(main.root) ? main : bars;
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || !f || (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable))) return;
+    e.preventDefault(); f.focus();
+  });
+
+  window.SiteSearch = { mount: mount, bar: bar, find: find, load: load, words: words, stem: stem, stems: stems, pack: pack, plan: plan, KINDS: KINDS };
+})();
