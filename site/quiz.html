@@ -455,26 +455,22 @@ Prep.ready(function (R) {
     var box = $('qOpts'); box.innerHTML = '';
     var locked = s.mode === 'practice' && item.checked;
     Gloss.brief(!locked); // before the answer, term taps show only the definition
-    Gloss.hold(locked ? [] : askedTerms(q, seen), function () {
-      if (!item.guess) { item.guess = true; $('guess').checked = true; }
-    });
+    Gloss.hold(locked ? [] : askedTerms(q, seen), function () { lookedUp(item); });
     var hidden = s.recall && !item.revealed && !item.checked;
-    if (hidden) {
-      $('qHint').textContent = 'Answer from memory first. Say or write your answer, then show the options.';
-      var rv = P.el('button', { id: 'reveal' }, 'Show the options');
-      rv.onclick = function () { item.revealed = true; renderQ(); };
-      box.appendChild(rv);
-    }
+    if (hidden) $('qHint').textContent = 'Answer from memory first: say it or write it down. Then show the options.';
+    if (locked) $('qHint').textContent = '';
     (hidden ? [] : item.order).forEach(function (idx, pos) {
-      var b = P.el('button', { 'class': 'opt' });
+      var b = P.el('button', { 'class': 'opt', type: 'button' });
       var sel = item.picked.indexOf(idx) >= 0;
+      if (!locked) b.setAttribute('aria-pressed', String(sel));
       if (sel) b.classList.add('sel');
       if (locked) {
         b.classList.add('locked');
         if (q.a.indexOf(idx) >= 0) b.classList.add('right');
         else if (sel) b.classList.add('wrong');
       }
-      b.innerHTML = '<span class="mark">' + String.fromCharCode(65 + pos) + '</span><span>' + P.fmt(q.o[idx]) + '</span>';
+      // "Option A: ..." is what VoiceOver reads and what Voice Control listens for.
+      b.innerHTML = '<span class="mark"><span class="sr-only">Option </span>' + String.fromCharCode(65 + pos) + '<span class="sr-only">: </span></span><span>' + P.fmt(q.o[idx]) + '</span>';
       b.onclick = function () {
         if (locked) return;
         if (multi) {
@@ -492,31 +488,36 @@ Prep.ready(function (R) {
       var look = P.el('details', { 'class': 'term-help' });
       look.appendChild(P.el('summary', null, 'Stuck on a word in the answers? Look it up'));
       look.appendChild(Gloss.chips(ids));
-      look.appendChild(P.el('p', { 'class': 'note' }, 'Looking one up marks this question as a guess, so it comes back for review.'));
-      look.addEventListener('click', function (e) {
-        if (e.target.closest('[data-g]') && !item.guess) { item.guess = true; $('guess').checked = true; }
-      });
+      look.appendChild(P.el('p', { 'class': 'note' }, 'Looking one up counts as a guess, so this question comes back for review.'));
+      look.addEventListener('click', function (e) { if (e.target.closest('[data-g]')) lookedUp(item); });
       look.open = !!item.lookOpen;
       look.addEventListener('toggle', function () { item.lookOpen = look.open; });
       box.appendChild(look);
     }
-    $('guessWrap').classList.toggle('hidden', hidden || locked);
-    $('guess').checked = !!item.guess;
     var fb = $('qFeedback'); fb.innerHTML = '';
     if (locked) fb.appendChild(feedbackNode(item));
     $('prev').style.visibility = s.i > 0 ? 'visible' : 'hidden';
-    var last = s.i === s.items.length - 1;
-    if (s.mode === 'practice') {
-      $('check').classList.toggle('hidden', item.checked);
-      $('check').disabled = !item.picked.length;
-      $('next').classList.toggle('hidden', !item.checked);
-      $('next').textContent = last ? 'See results' : 'Next';
-    } else {
-      $('check').classList.add('hidden');
-      $('next').classList.remove('hidden');
-      $('next').textContent = last ? 'Finish and see results' : 'Next';
-    }
+    // The bar at the bottom shows one step at a time: show the options, how sure you are, then the next question. In a test
+    // the tap on how sure you are goes on to the next question, and Next is there too, to skip or to move without a mark.
+    var last = s.i === s.items.length - 1, test = s.mode !== 'practice', ask = !hidden && !locked && (!test || item.picked.length > 0);
+    $('reveal').classList.toggle('hidden', !hidden);
+    $('confBox').classList.toggle('hidden', !ask);
+    $('next').classList.toggle('hidden', !(locked || test));
+    $('next').textContent = last ? (test ? 'Finish and see results' : 'See results') : test && !item.picked.length ? 'Skip' : 'Next';
+    paintConf(item);
   }
+  // The three buttons that check an answer. A term that was looked up leaves only Guess.
+  function paintConf(item) {
+    var test = session.mode !== 'practice', open = !$('confBox').classList.contains('hidden');
+    Array.prototype.forEach.call($('confBox').children, function (b) {
+      var v = b.getAttribute('data-conf');
+      b.disabled = !item.picked.length || (item.looked && v !== 'guess');
+      b.setAttribute('aria-pressed', String((item.looked ? 'guess' : item.conf) === v && (item.looked || !!item.conf)));
+    });
+    $('confHint').classList.toggle('hidden', !open);
+    $('confHint').textContent = item.looked ? 'You looked up a word that gives the answer away, so this counts as a guess.' : test ? 'How sure are you? A tap goes on to the next question.' : 'How sure are you? A tap checks your answer.';
+  }
+  function lookedUp(item) { if (item.checked || item.looked) return; item.looked = true; paintConf(item); }
 
   // The subjects whose quiz has a question (data/picks.js q), for the link to read it again.
   var QSUB = null;
@@ -530,8 +531,10 @@ Prep.ready(function (R) {
   function feedbackNode(item) {
     var q = item.q, ok = isRight(item), W = q.w || [];
     var d = P.el('div', { 'class': 'feedback ' + (ok ? 'good' : 'bad'), role: 'status' });
-    var html = '<p class="verdict-line">' + (ok ? (item.guess ? 'Correct, but you were guessing' : 'Correct') : 'Not quite') + '</p>';
+    var sure = item.conf === 'sure' && !item.looked;
+    var html = '<p class="verdict-line">' + (ok ? (item.looked ? 'Correct, but you looked up a word' : item.guess ? 'Correct, but you were guessing' : item.conf === 'unsure' ? 'Correct, though you were not sure' : 'Correct') : sure ? 'Wrong, and you were sure' : 'Not quite') + '</p>';
     if (ok && item.guess) html += '<p class="small">It stays on your list of questions to redo.</p>';
+    if (!ok && sure) html += '<p>You were sure, so this one matters most: it comes back first in your redo.</p>';
     if (!ok) {
       html += q.a.length > 1
         ? '<div class="answer-line"><b>Answers:</b><ul>' + q.a.map(function (i) { return '<li>' + P.fmt(q.o[i]) + '</li>'; }).join('') + '</ul></div>'
@@ -583,25 +586,35 @@ Prep.ready(function (R) {
     return d;
   }
 
-  $('check').onclick = function () {
-    var item = session.items[session.i];
-    if (!item.picked.length) return;
+  $('reveal').onclick = function () { session.items[session.i].revealed = true; renderQ(); };
+  $('confBox').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-conf]'), item = session.items[session.i];
+    if (!b || b.disabled || !item.picked.length) return;
+    item.conf = item.looked ? 'guess' : b.getAttribute('data-conf');
+    item.guess = item.conf === 'guess';
+    if (session.mode === 'practice') check(item); else next();
+  });
+  function check(item) {
     tick();
     item.checked = true;
     record(item);
-    // A miss or a guess comes back once, at the end of this session.
+    // A miss or a guess comes back once in this session, after 3 to 5 other questions (Learn.againAt).
     if ((!isRight(item) || item.guess) && !item.repeat && !item.requeued) {
       item.requeued = true;
-      session.items.push({ q: item.q, order: P.shuffle(item.order), picked: [], checked: false, spent: 0, repeat: isRight(item) ? 'guess' : 'miss' });
+      session.items.splice(window.Learn.againAt(session.i, session.items.length), 0,
+        { q: item.q, order: P.shuffle(item.order), picked: [], checked: false, spent: 0, repeat: isRight(item) ? 'guess' : 'miss' });
     }
     renderQ();
-  };
-  $('guess').onchange = function () { session.items[session.i].guess = $('guess').checked; };
-  $('next').onclick = function () {
+    // On a phone the feedback starts below the options: bring it into view, under the bar's edge.
+    var f = $('qFeedback').firstChild;
+    if (f && f.getBoundingClientRect().top > window.innerHeight * 0.75) f.scrollIntoView({ block: 'center' });
+  }
+  function next() {
     tick();
     if (session.i < session.items.length - 1) { session.i++; renderQ(); window.scrollTo(0, 0); }
     else finish();
-  };
+  }
+  $('next').onclick = next;
   $('prev').onclick = function () { if (session.i > 0) { tick(); session.i--; renderQ(); } };
   $('quit').onclick = function () { if (confirm('End the quiz now and see results for the questions you answered?')) finish(); };
 
@@ -610,8 +623,8 @@ Prep.ready(function (R) {
   // on the redo list; the study page skips repeats too.
   function record(item) {
     var ok = isRight(item) ? 1 : 0;
-    if (P.record) P.record({ kind: 'quiz', id: item.q.id, topic: item.q.t, chosen: item.picked.slice(), ok: !!ok, guess: !!item.guess,
-      mode: session.label, secs: Math.round(item.spent / 100) / 10, repeat: item.repeat || session.retry ? true : undefined });
+    if (P.record) LOG.push(P.record({ kind: 'quiz', id: item.q.id, topic: item.q.t, chosen: item.picked.slice(), ok: !!ok, guess: !!item.guess, conf: item.conf,
+      mode: session.label, secs: Math.round(item.spent / 100) / 10, repeat: item.repeat || session.retry ? true : undefined }));
     if (item.repeat || session.retry) return;
     P.update(function (s) {
       s.qstats = s.qstats || {};
@@ -630,21 +643,38 @@ Prep.ready(function (R) {
     var answered = firsts.filter(function (it) { return s.mode === 'practice' ? it.checked : it.picked.length; });
     if (s.mode === 'test') answered.forEach(record);
     if (!answered.length) { backToSetup(); return; }
-    var right = 0, byTopic = {};
+    // The score, with lucky guesses apart: a guess counts as missed on Study next and in a plan, so the topics count what
+    // you knew (right without guessing).
+    var byTopic = {}, tl = window.Learn.tally(answered.map(function (it) { return { ok: isRight(it), guess: it.guess, conf: it.conf }; }));
     answered.forEach(function (it) {
-      var ok = isRight(it); if (ok) right++;
       var t = home(it), b = byTopic[t] = byTopic[t] || [0, 0];
-      b[1]++; if (ok) b[0]++;
+      b[1]++; if (isRight(it) && !it.guess) b[0]++;
     });
-    var total = answered.length, pct = Math.round(100 * right / total);
+    var right = tl.right, total = answered.length, pct = Math.round(100 * right / total);
     P.update(function (st) {
       st.quizHistory = st.quizHistory || [];
-      st.quizHistory.push({ when: P.today(), mode: s.label, right: right, total: total, byTopic: byTopic, role: P.role });
+      st.quizHistory.push({ when: P.today(), mode: s.label, right: right, lucky: tl.lucky || undefined, total: total, byTopic: byTopic, role: P.role });
     });
+    refresh();
+    if (plan) window.StudyPlan.saveScore(plan.o, plan.b, { right: right, lucky: tl.lucky, total: total, redo: plan.redo });
     $('rScore').textContent = right + ' / ' + total + '  (' + pct + '%)';
+    var facts = [], c = tl.by, marked = c.sure.n + c.unsure.n + c.guess.n;
+    function part(k, label) { return c[k].n ? label + ' ' + c[k].right + ' of ' + c[k].n + ' right' : ''; }
+    if (tl.lucky) facts.push('<b>' + P.esc(tl.lucky + (tl.lucky === 1 ? ' right answer was a guess' : ' right answers were guesses')) + '</b>, so ' + tl.known + ' of ' + total + ' count as known. Study next counts it the same way.');
+    if (tl.sureWrong) facts.push('<b>' + tl.sureWrong + ' wrong although you were sure.</b> Read ' + (tl.sureWrong === 1 ? 'it' : 'them') + ' first: you would have said ' + (tl.sureWrong === 1 ? 'it' : 'them') + ' in the interview.');
+    if (marked) facts.push(P.esc([part('sure', 'Sure:'), part('unsure', 'Not sure:'), part('guess', 'Guess:')].filter(Boolean).join('. ')) + '.');
+    $('rFacts').innerHTML = facts.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    $('rFacts').classList.toggle('hidden', !facts.length);
+    // A quiz that came from "Check me" on a subject page ticks "I can do this" when every answer was right without a guess.
+    if (checkId) {
+      var allKnown = tl.known === total && total >= Math.min(3, window.StudyMap.split(window.StudyMap.picks(checkId).q).length);
+      if (allKnown) window.StudyMap.tick(checkId, true);
+      $('rCheck').className = 'feedback ' + (allKnown ? 'good' : 'bad');
+      $('rCheck').innerHTML = allKnown ? '<b>You can do this.</b> ' + P.esc(window.StudyMap.subject(checkId).name) + ' is ticked.' : '<b>Not yet.</b> ' + tl.known + ' of ' + total + ' without a guess. Read again what you missed, then check yourself once more.';
+    }
     var skipped = firsts.length - total;
     $('rLine').textContent = (skipped ? skipped + ' not answered. ' : '') + (PASS[P.role] || 'No employer publishes a pass mark for these questions. 80% or more in each topic is a practice target, not a known cut-off.');
-    var th = '<div class="tw"><table><tr><th>Topic</th><th>Score</th><th style="width:40%"></th></tr>';
+    var th = '<div class="tw"><table><tr><th>Topic</th><th>' + (tl.lucky ? 'Known' : 'Score') + '</th><th style="width:40%"></th></tr>';
     Object.keys(byTopic).forEach(function (t) {
       var b = byTopic[t], p = Math.round(100 * b[0] / b[1]);
       th += '<tr><td>' + P.esc(topicName(t)) + '</td><td>' + b[0] + '/' + b[1] + ' (' + p + '%)</td><td><div class="bar ' + (p >= 80 ? 'good' : p < 60 ? 'bad' : '') + '"><span style="width:' + p + '%"></span></div></td></tr>';
@@ -660,7 +690,9 @@ Prep.ready(function (R) {
 
   function renderReview() {
     var only = $('onlyWrong').checked, box = $('rReview'); box.innerHTML = '';
+    function first(it) { return !isRight(it) && it.conf === 'sure' && !it.looked ? 0 : !isRight(it) ? 1 : it.guess ? 2 : it.conf === 'unsure' ? 3 : 4; }
     var list = session.answered.filter(function (it) { return !only || !isRight(it) || it.guess; });
+    list = list.map(function (it, i) { return { it: it, i: i }; }).sort(function (a, b) { return first(a.it) - first(b.it) || a.i - b.i; }).map(function (x) { return x.it; });
     if (!list.length) { box.innerHTML = '<div class="card muted">Nothing to show. All answers were right, with no guesses.</div>'; return; }
     list.forEach(function (it) {
       var q = it.q, c = P.el('div', { 'class': 'card' });
@@ -698,7 +730,10 @@ Prep.ready(function (R) {
       lines.push((n + 1) + '. [' + topicName(home(it)) + '] ' + it.q.q + (it.q.x ? '\n' + it.q.x : ''));
       lines.push('   My answer: ' + (it.picked.map(function (i) { return it.q.o[i]; }).join(' | ') || '(none)'));
       lines.push('   Correct: ' + it.q.a.map(function (i) { return it.q.o[i]; }).join(' | '));
+      if (it.conf === 'sure') lines.push('   I was sure of my answer.');
     });
+    var luck = a.filter(function (it) { return isRight(it) && it.guess; });
+    if (luck.length) { lines.push('', 'Right, but I guessed:'); luck.forEach(function (it) { lines.push('- [' + topicName(home(it)) + '] ' + it.q.q); }); }
     lines.push('', 'Please explain the concepts behind my misses and give me a short study plan for the weak topics.');
     P.copyText(lines.join('\n'), $('copyRes'));
   };
