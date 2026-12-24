@@ -22,7 +22,7 @@
 - Expect four steps within a few weeks (as of 2026-12-23; [3]). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown; [5]) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06; [16]) [candidate reports only, 2 of 4].
 - Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].
 - Biggest gaps: no health care or claims data, and no Java, COBOL or mainframe work (report 130). Honest answer: "I have not worked with claims data. I have mapped messy files into clean tables and accounted for every row, which is the core of this job."
-- Why Oddball: it holds the CWF task orders, including a new one that started on 2026-12-01 (as of 2026-11-25; [8]). Other postings for this team mention a separate prime contractor, so ask how the work is split (as of 2026-12-23; [2]).
+- Why Oddball: it holds the CWF task orders, including a new one that started on 2026-12-01 (as of 2026-11-25; [8]). Other postings for this team mention a separate prime contractor, so ask how the work is split (as of 2026-12-23; [2]) and what follows when that task order ends in March 2027.
 
 ## Interview steps, in order (More important)
 
@@ -85,7 +85,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 ## Five questions to ask (More important)
 
 1. What are the four interview steps, and who runs each one? [Oddball gives the number of steps but not their names [3]]
-2. Which contract is this role on: Oddball's CWF task order, which runs to March 2027 with options to June 2027, or work for the prime contractor that other postings for this team mention? How is the work split, and what comes after March 2027? [award record [8]; other postings [2]]
+2. Oddball's CWF task order runs to March 2027, with options to June 2027, and other postings for this team mention a separate prime contractor. How is the work split, and what comes after March 2027? [award record [8]; other postings [2]]
 3. Which CMS data files will I map first, and in what formats? [posting: data mapping and ingestion of CMS data files [1]]
 4. How do you prove that a new integration gives the same results as the legacy claims checks? [posting: troubleshooting during testing [1]]
 5. How does the team use Claude Code or Copilot today, and what review rules apply to AI-written code? [posting [1]; Oddball blog [6]]

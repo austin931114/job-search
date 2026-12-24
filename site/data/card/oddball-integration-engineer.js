@@ -20,12 +20,11 @@ window.CARD["oddball-integration-engineer"] = {
   "code-data"
  ],
  "short": [
-  "Ask the recruiter which contract this role is on (see the block above).",
   "The work: build REST APIs and data integrations that map and load CMS data files, write tested code, build pipelines on AWS, and troubleshoot data and interoperability issues during testing, to help replace legacy Medicare claims processing (as of 2026-12-23).",
   "Expect four steps within a few weeks (as of 2026-12-23). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06) [candidate reports only, 2 of 4].",
   "Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].",
   "Biggest gaps: no health care or claims data, and no Java, COBOL or mainframe work (report 130). Honest answer: \"I have not worked with claims data. I have mapped messy files into clean tables and accounted for every row, which is the core of this job.\"",
-  "Why Oddball: it holds the CWF task orders, including a new one that started on 2026-12-01 (as of 2026-11-25). Other postings for this team mention a separate prime contractor, so ask how the work is split (as of 2026-12-23)."
+  "Why Oddball: it holds the CWF task orders, including a new one that started on 2026-12-01 (as of 2026-11-25). Other postings for this team mention a separate prime contractor, so ask how the work is split (as of 2026-12-23) and what follows when that task order ends in March 2027."
  ],
  "steps": {
   "lead": "Typical: four interview steps, \"measured in weeks, not months\" (as of 2026-12-23); Oddball fills a seat in about 21 days on average (as of 2026-12-23); Glassdoor reports usually say about 2 weeks (dates not shown) [candidate reports only], but a June 2025 DevOps process took about 2 months (as of 2025-06) [candidate reports only, 1 of 4]. Oddball does not name the four steps, and no report covers this title, so the table lists only what sources show.",
@@ -83,7 +82,7 @@ window.CARD["oddball-integration-engineer"] = {
  },
  "ask": [
   "What are the four interview steps, and who runs each one?",
-  "Which contract is this role on: Oddball's CWF task order, which runs to March 2027 with options to June 2027, or work for the prime contractor that other postings for this team mention? How is the work split, and what comes after March 2027?",
+  "Oddball's CWF task order runs to March 2027, with options to June 2027, and other postings for this team mention a separate prime contractor. How is the work split, and what comes after March 2027?",
   "Which CMS data files will I map first, and in what formats?",
   "How do you prove that a new integration gives the same results as the legacy claims checks?",
   "How does the team use Claude Code or Copilot today, and what review rules apply to AI-written code?"
