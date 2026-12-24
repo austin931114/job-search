@@ -23,8 +23,8 @@ window.PATHS = {
         'hire-auth',
         'hire-pay',
         ['hire-agency', 'If the call is from a staffing agency: your rate on W2 and on corp-to-corp, worked out before the call, and what a right to represent allows.']
-      ], less: ['project', 'ai-tools', 'questions', ['worktools', 'If the posting names a tool you have not used: 45 of the 170 saved postings name one.'], ['oa-start', 'If the next step is an online test: ask which test it is and what its rules are.']],
-      ask: ['Which rounds come next, how long is each one, and who will I talk to?', 'Is there a coding round, a case or a task to do at home? Which kind?', 'Which topics should I prepare? Is there a document for it?', 'May I use AI tools, and in which rounds?']
+      ], less: ['project', 'ai-tools', 'questions', ['interview-day', 'If the next round is at their office, or a video call that starts with an ID check.'], ['worktools', 'If the posting names a tool you have not used: 45 of the 170 saved postings name one.'], ['oa-start', 'If the next step is an online test: ask which test it is and what its rules are.']],
+      ask: ['Which rounds come next, how long is each one, and who will I talk to? Is one of them in person?', 'Is there a coding round, a case or a task to do at home? Which kind?', 'Which topics should I prepare? Is there a document for it?', 'May I use AI tools, and in which rounds?']
     },
     manager: {
       name: 'Hiring manager', time: '30 to 60 minutes',
@@ -45,7 +45,7 @@ window.PATHS = {
     final: {
       name: 'Final round: you, your stories, senior people', time: '30 to 60 minutes each',
       what: 'Questions about how you worked in the past, why you want this job, and often a talk with somebody senior.',
-      more: ['stories', 'people-lead', 'why', 'questions', ['hire-offer', 'The offer call can come within days of this round. Practice the one ask for more pay before it does.']], less: ['leader', 'project', 'limit', 'hire-checks', 'ind-how']
+      more: ['stories', 'people-lead', 'why', 'questions', ['hire-offer', 'The offer call can come within days of this round. Practice the one ask for more pay before it does.']], less: [['interview-day', 'If this round is at their office: what to ask before, what to pack, and how to practice without notes.'], 'leader', 'project', 'limit', 'hire-checks', 'ind-how']
     }
   },
 
@@ -65,7 +65,7 @@ window.PATHS = {
       about: 'You help the customers of a cloud provider when something is broken, by ticket, chat and phone.',
       sure: 'Counted in 20 interview reports, 24 postings for cloud support and 13 detailed postings from the United States. No full report of a Support Engineer II interview in the United States could be found. (Research notes 25 and 28)',
       rounds: [
-        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', ['rounds-support', 'So that you know what the recruiter is talking about.']], ask: ['How many interviews are there, and which ones are technical?', 'Does the area that I chose decide the topics?', 'Is there a document to prepare with?', 'Is there a coding task, a log file or a live exercise?', 'May I use notes or AI tools?'] },
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', ['rounds-support', 'So that you know what the recruiter is talking about.']], ask: ['How many interviews are there, which ones are technical, and is one of them in person?', 'Does the area that I chose decide the topics?', 'Is there a document to prepare with?', 'Is there a coding task, a log file or a live exercise?', 'May I use notes or AI tools?'] },
         { id: 'test', name: 'Online test', what: 'Some of these jobs start with one. A part of it can follow the areas that you chose when you applied, and those questions can go deep.',
           more: [
             'tests',
@@ -124,7 +124,7 @@ window.PATHS = {
           ], less: ['postmortem', 'ready'], review: ['incident', 'support'] },
         { id: 'values', name: 'Leadership Principles', time: 'about half of the final round',
           what: 'Expect two to four of these questions in every interview, and a follow-up question on every number. One person who was hired had been told to prepare 12 to 16 stories. The same story twice costs points.',
-          more: ['lp', ['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'people-lead', 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions', ['hire-offer', 'The offer call can come within days of the final round. Practice the one ask for more pay before it does.']], less: ['leader', 'hire-checks', 'tests'],
+          more: ['lp', ['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'people-lead', 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions', ['hire-offer', 'The offer call can come within days of the final round. Practice the one ask for more pay before it does.']], less: [['interview-day', 'Amazon holds this round by video or at an office. Find out which one it is.'], 'leader', 'hire-checks', 'tests'],
           links: [['Amazon prompts and your stories', 'behavioral.html?employer=amazon']], review: ['support'] }
       ] },
 
@@ -156,7 +156,7 @@ window.PATHS = {
             ['access-life', 'Sardine posting: offboarding to revoke access and reclaim licenses; a walk-through is likely.'],
             ['patch', 'Sardine asks you to investigate failed updates and bring Macs back into compliance in Jamf.'],
             'questions'
-          ], less: ['open', 'dns', 'tcp', 'http', 'ip', 'explain', 'os', 'sql', ['project', 'Read the topic "Your resume, line by line": 6 of the 47 IT questions in the 2026 bank are about your resume.'], ['ind-gov', 'County money, the shutdowns and the April 26, 2027 web accessibility deadline.'], 'hire-offer'] },
+          ], less: [['interview-day', 'If the panel meets at an office: what to ask before, what to pack, and how to practice without notes.'], 'open', 'dns', 'tcp', 'http', 'ip', 'explain', 'os', 'sql', ['project', 'Read the topic "Your resume, line by line": 6 of the 47 IT questions in the 2026 bank are about your resume.'], ['ind-gov', 'County money, the shutdowns and the April 26, 2027 web accessibility deadline.'], 'hire-offer'] },
         { id: 'test', name: 'Exercise, typing or skills test', short: 'Test', what: 'Possible, not certain. Fairfax may add an exercise, a written test or a performance test. Prince William gives a typing test only to people invited to interview.', more: ['it-desk', ['oa-gov', 'The county exercise and the typing test.']], less: ['tests'] }
       ] },
 

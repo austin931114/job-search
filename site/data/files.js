@@ -140,6 +140,7 @@ window.DATA_FILES = {
     "data/interview/hire-topics-4.js",
     "data/interview/hire-topics-5.js",
     "data/interview/hire-topics-6.js",
+    "data/interview/hire-topics-7.js",
     "data/interview/hire-practice.js",
     "data/interview/oa-sources.js",
     "data/interview/oa-review.js",

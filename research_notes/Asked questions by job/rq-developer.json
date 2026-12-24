@@ -7951,7 +7951,7 @@
   },
   {
    "id": "rq-developer-0568",
-   "ref": "coding#airound",
+   "ref": "coding#aisession",
    "jobs": [
     "swe"
    ],
@@ -32208,6 +32208,10 @@
    "also": [
     "What does a transaction protect you from?"
    ]
+  },
+  "coding#aisession": {
+   "ask": "Which prompts would you give an AI agent to add this feature?",
+   "also": []
   },
   "coding#airound": {
    "ask": "Solve this task with an AI assistant while we watch.",

@@ -537,5 +537,75 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "ai-eng-2026-12-23:ait-16"
   ]
+ },
+ {
+  "id": "ait-17",
+  "t": "aitools",
+  "topics": [
+   "aitools"
+  ],
+  "roles": [
+   "data-ai"
+  ],
+  "imp": {
+   "data-ai": "more"
+  },
+  "q": "In your coding round an AI tool is allowed, and the team reads your session afterward. Which prompt looks best to them?",
+  "o": [
+   "\"Build everything in the task below, make it ready for production, and write all the tests too.\"",
+   "\"In `orders.py`, skip rows without an ID. Don't change `total()`. I'll check it with `bad.csv`.\"",
+   "\"It still doesn't work. Look at the whole project again, and fix all the errors this time.\"",
+   "\"You are the best engineer in the world. Write perfect code for the problem in the task below.\""
+  ],
+  "a": [
+   1
+  ],
+  "e": "It names one file, one change, one rule that must stay true, and the check. The reader sees that you split the task, and that you know when it's done. Rootly, which asks for the AI log in take-homes, had two solutions with almost the same code. Only the logs showed who had worked in clear steps.",
+  "w": [
+   "The whole task in one prompt. You get a big change that you can't check in the time you have.",
+   "",
+   "It says neither what is wrong nor what you have tried. The tool guesses, and the log shows that you do too.",
+   "Praise doesn't make the code right. The prompt says nothing about the files, the rules or the check."
+  ],
+  "s": "https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code",
+  "from": [
+   "quiz-2026-12-24:ait-17"
+  ]
+ },
+ {
+  "id": "ait-18",
+  "t": "aitools",
+  "topics": [
+   "aitools"
+  ],
+  "roles": [
+   "data-ai",
+   "solutions"
+  ],
+  "imp": {
+   "data-ai": "more",
+   "solutions": "more"
+  },
+  "q": "A take-home task allows AI tools. The instructions don't mention your conversation with the tool. What do you do?",
+  "o": [
+   "Save the log from the first minute, and ask if they want it with the code",
+   "Delete the log at the end, so that nobody can ask how much the AI wrote",
+   "Use no AI after all, because the instructions leave this question open",
+   "Hand in the code, and mention the AI only if somebody asks you about it"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Some employers read the log as closely as the code. Rootly wants the AI transcripts in the repo, next to the code and a demo. You can't bring a log back that you didn't save, and asking costs one line. Before you hand it in, take out passwords and keys, and nothing else.",
+  "w": [
+   "",
+   "You'll be asked in the talk about it anyway, and then you have nothing to show.",
+   "They allow it, and you give away time that the others use. Ask about the open point instead.",
+   "It looks as if you hid it. Say in the readme which parts the AI wrote, and how you checked them."
+  ],
+  "s": "https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code",
+  "from": [
+   "quiz-2026-12-24:ait-18"
+  ]
  }
 ]);

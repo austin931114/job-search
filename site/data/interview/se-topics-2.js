@@ -153,7 +153,8 @@
         "Ask how long they expect it to take, who reviews it, and whether the optional parts count. Then stop near that time, and write down what you would do next.",
         "Start the readme with four lines: what it does, how to run it, what you chose, what you left out.",
         "Ask a friend to run it with nothing but the readme.",
-        "Read some exercises that employers have published, to see the form: Polar, Ethyca, Diagrid, Cassi, Matic. The last three also print what they grade. [[polar ethyca diagrid cassi matic]] If a page asks you not to do the task before your interview, respect that. WorkOS's does. [[workos]]"
+        "Read some exercises that employers have published, to see the form: Polar, Ethyca, Diagrid, Cassi, Matic. The last three also print what they grade. [[polar ethyca diagrid cassi matic]] If a page asks you not to do the task before your interview, respect that. WorkOS's does. [[workos]]",
+        "If AI is allowed, save your AI conversation from the first minute. Rootly wants it in the repo, next to the code. [[rootly]]"
       ],
       next: [
         { q: "\"Why did you build it this way?\"", a: "The user, the option you turned down, and the reason. In that order." },

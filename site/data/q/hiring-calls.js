@@ -696,5 +696,101 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience",
     "from": ["quiz-2026-12-24:hrc-29"]
+  },
+  {
+    "id": "hrc-30",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
+    "q": "The recruiter invites you to a day at their office in another city. Nobody has said a word about the cost of the trip. What do you do first?",
+    "o": [
+      "Book a cheap flight today, and ask for the money after the interview",
+      "Ask who books the trip, what they pay for, and which receipts they want",
+      "Say that you only do video calls, because the trip costs too much",
+      "Pay for all of it yourself, and don't mention it, so that you look keen"
+    ],
+    "a": [1],
+    "e": "The rules differ from one employer to the next. Microsoft pays for the flight, the hotel, local rides and meals within limits, needs the recruiter's yes for anything else, and wants the receipts within 30 days of the interview. Palantir and Datadog arrange the trip for you. One question before you book saves you the money, and nobody minds it.",
+    "w": [
+      "They may have a limit, or book it themselves. Then the money for your flight may be gone.",
+      "",
+      "You may ask for a video call, but some employers require one interview in person. First find out what they pay.",
+      "Nobody gives points for it. Many employers pay for a trip that they ask for."
+    ],
+    "s": "https://careers.microsoft.com/us/en/travel-and-expense-policy",
+    "from": ["quiz-2026-12-24:hrc-30"]
+  },
+  {
+    "id": "hrc-31",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
+    "q": "So far you have practiced for video calls, with notes beside the screen. Now you are invited to the office, and there will be a whiteboard. Which practice helps most?",
+    "o": [
+      "Make the notes shorter, and learn your ten best answers by heart",
+      "Read twenty more questions, so that nothing there is new to you",
+      "One round standing at a board, without notes, talking all the time",
+      "Practice on video again, with the camera a little farther away"
+    ],
+    "a": [2],
+    "e": "Practice the way it will be. An AWS recruiter names this difference to a video interview: you need to think on your feet, and you can't fall back on notes. The board is for showing how you think, so say each step while you draw it.",
+    "w": [
+      "Learned words are gone when the question is a little different. You need the way of thinking, and not the text.",
+      "More reading doesn't train the hard part, which is to think, talk and draw at the same time.",
+      "",
+      "The camera isn't what changes. The notes are gone, and people watch you work."
+    ],
+    "s": "https://aws.amazon.com/careers/life-at-aws-recruiters-share-10-ways-to-excel-in-your-aws-in-person-interview",
+    "from": ["quiz-2026-12-24:hrc-31"]
+  },
+  {
+    "id": "hrc-32",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
+    "q": "A video interview with an employer that you know is real starts like this: \"Please hold your ID up to the camera.\" What is best?",
+    "o": [
+      "Cover the address and the number, hold it up, and ask if that is enough",
+      "Say no, because a real employer never asks for an ID before an offer",
+      "Take a photo of both sides, and send it to them in the meeting's chat",
+      "End the call, and write to the job board that the posting is a scam"
+    ],
+    "a": [0],
+    "e": "It is a normal check now. The FBI tells employers who hire for remote work to have the ID held up to the camera, because some people apply with a false name or a false face. Equinix, for example, lets you cover everything except the name and the photo. Showing it for a moment is fine. A copy that somebody can save is not.",
+    "w": [
+      "",
+      "Some do ask. BILL, Asana and HubSpot write an identity check into their postings.",
+      "Then a copy of your ID is in their files, and nobody needed it. Show it, and don't send it.",
+      "Too much for a normal check. If you doubt that they are real, call the recruiter back through the employer's website."
+    ],
+    "s": "https://careers.equinix.com/ai-use-guidelines",
+    "from": ["quiz-2026-12-24:hrc-32"]
+  },
+  {
+    "id": "hrc-33",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
+    "q": "You hear these four requests during a hiring process. Which one is the warning sign of a scam?",
+    "o": [
+      "\"Please keep your camera on, without a blurred background.\"",
+      "\"Could you turn the camera to the window for a moment?\"",
+      "\"Please bring a photo ID for the front desk on Tuesday.\"",
+      "\"Our link is down, so send a photo of your ID on WhatsApp.\""
+    ],
+    "a": [3],
+    "e": "Scammers want a copy of your data, by a way that the employer doesn't control. Equinix describes it on its own page: people pose as its staff, write by email, WhatsApp or Telegram, and ask for personal data as if it belonged to hiring. The other three are normal checks: the FBI advises the first two, and Amazon asks for a photo ID at its offices.",
+    "w": [
+      "Normal. The FBI advises employers to ask for a clear background, and Equinix does.",
+      "Normal. The FBI advises it, to see whether people are where they say they are.",
+      "Normal. Amazon checks the ID of everybody who comes to an interview.",
+      ""
+    ],
+    "s": "https://careers.equinix.com/how-we-hire",
+    "from": ["quiz-2026-12-24:hrc-33"]
   }
 ]);

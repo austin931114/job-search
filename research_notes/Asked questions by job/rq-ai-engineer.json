@@ -4313,7 +4313,7 @@
   },
   {
    "id": "rq-ai-engineer-0306",
-   "ref": "coding#airound",
+   "ref": "coding#aisession",
    "jobs": [
     "ai-eng"
    ],
@@ -4607,7 +4607,7 @@
   },
   {
    "id": "rq-ai-engineer-0327",
-   "ref": "coding#airound",
+   "ref": "coding#aisession",
    "jobs": [
     "ai-eng"
    ],
@@ -14265,7 +14265,7 @@
   },
   {
    "id": "rq-ai-engineer-1015",
-   "ref": "coding#airound",
+   "ref": "coding#aisession",
    "jobs": [
     "ai-eng"
    ],
@@ -30151,6 +30151,12 @@
   "psk-review": {
    "ask": "How do you check code that an AI wrote?",
    "also": []
+  },
+  "coding#aisession": {
+   "ask": "Work on this task with your AI tool while we watch what you prompt, accept and catch.",
+   "also": [
+    "Do this coding task on your own computer, with your own tools and an AI agent."
+   ]
   },
   "coding#airound": {
    "ask": "Build this small app with an AI assistant while we watch.",

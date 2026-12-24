@@ -231,7 +231,18 @@ window.INTERVIEW = window.INTERVIEW || {};
       pal_solve: { t: "Palantir: solving technical problems", u: "https://www.palantir.com/careers/getting-hired/solving-technical-problems/" },
       pal_eff: { t: "Palantir: analyzing the efficiency of code", u: "https://www.palantir.com/careers/getting-hired/analyzing-the-efficiency-of-code/" },
       amz_topics: { t: "Amazon: topics for technical interviews", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-topics" },
-      "jointaro-implementaion-engineer-july-7-2026-no-o": { t: "Tennr implementation engineer: the same word puzzle with a peer, and a workflow take-home (Taro, July 2026)", u: "https://www.jointaro.com/interviews/companies/tennr/experiences/implementaion-engineer-july-7-2026-no-offer-negative-cc3a1ee8/" }
+      "jointaro-implementaion-engineer-july-7-2026-no-o": { t: "Tennr implementation engineer: the same word puzzle with a peer, and a workflow take-home (Taro, July 2026)", u: "https://www.jointaro.com/interviews/companies/tennr/experiences/implementaion-engineer-july-7-2026-no-offer-negative-cc3a1ee8/" },
+      // Rounds in which the AI session is read (added 2026-12-24)
+      elicit26: { g: EMP, t: "Elicit: Engineering interviews in the era of agents (March 30, 2026)", u: "https://elicit.com/blog/engineering-interviews-in-the-era-of-agents" },
+      rootly: { g: EMP, t: "Rootly: Take-homes in the AI era, transcripts over code (February 24, 2026)", u: "https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code" },
+      workos_start: { g: EMP, t: "WorkOS: starter and instructions for its live interview (read December 24, 2026)", u: "https://github.com/workos/se-live-interview" },
+      "c-coinbase-ai": { g: CAND, t: "PracHub: a CodeSignal test and an AI coding round (Coinbase, May 2026)", u: "https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211" },
+      "c-intuit": { g: CAND, t: "PracHub: a project review and a test with an AI assistant (Intuit, October 2026)", u: "https://prachub.com/interview-experiences/intuit-software-engineer-interview-with-an-ai-assisted-project-review-and-graph-coding-33602" },
+      "c-ramp-local": { g: CAND, t: "PracHub: a coding round on the candidate's own computer (Ramp, July 2026)", u: "https://prachub.com/interview-experiences/ramp-ai-engineer-local-coding-interview-on-an-agentic-workflow-10877" },
+      "c-modmed": { g: CAND, t: "takeUforward: a hiring manager asks for the prompts to an AI agent (ModMed, 2026)", u: "https://takeuforward.org/community/interview-experiences/modmed-software-engineer-1-java-backend-developer-2026-batch-selected" },
+      cod_cand: { g: DOC, t: "Codility: taking an assessment, with what is saved when AI is allowed (read December 24, 2026)", u: "https://www.codility.com/candidates/" },
+      hr_oct26: { g: DOC, t: "HackerRank: release notes, October 2026", u: "https://support.hackerrank.com/articles/9093711123-october-2026-release-notes" },
+      coderbyte_ai: { g: DOC, t: "Coderbyte: how AI fluency is tested (read December 24, 2026)", u: "https://help.coderbyte.com/knowledge/ai-fluency" }
     }
   };
 })();

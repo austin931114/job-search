@@ -519,7 +519,58 @@
       basis: "know",
       s: "canva c-capone-swe2 p-shopify-hello p-ramp-defend angellist elicit elicit-ai",
       terms: ["agentic-loop", "live-coding", "edge-case"],
-      see: "oa#t-airules incident#t-ai-work bi#t-live" },
+      see: "coding#t-aisession oa#t-airules incident#t-ai-work bi#t-live" },
+    { id: "aisession", group: "practical", imp: "more", title: "They read your AI session: your prompts, your screen and your own setup",
+      why: "Some employers read the conversation with the AI as closely as the code. AngelList records the chat and every keystroke, and Rootly wants the log in the repo. [[angellist rootly]] Codility saves every prompt and every answer for the hiring team, and on HackerRank an interviewer can look at your entire desktop. [[cod_cand hr_oct26]] Two candidates of 2026, at Coinbase and at Intuit, felt judged on how they worked with the tool. [[c-coinbase-ai c-intuit]]",
+      what: "Where AI is allowed, your conversation with it is often part of what they judge, and your screen may be shared the whole time. So write every prompt as if a colleague will read it, and get your own computer ready the day before.",
+      more: [
+        { title: "What they read in your session",
+          head: ["They look at", "A good sign", "A bad sign"],
+          rows: [
+            ["How you split the task", "Clear steps, each with the files and the rules it needs", "The whole task in one prompt [[rootly]]"],
+            ["How you steer", "You see the wrong turn early, and say exactly what should change", "\"Fix it\", again and again [[rootly]]"],
+            ["How you judge", "You read each change, run a check, and sometimes say no", "You take the first answer that looks right [[angellist]]"],
+            ["What you understand", "You find a gap in the task, and write down what you assume [[elicit26]]", "You can't say why a line is there"]
+          ] },
+        { title: "The day before, on your own computer",
+          items: [
+            "Open an empty project in your main language, and run one test.",
+            "Sign in to your AI tool. Have a second one open in the browser, in case the first one hangs. [[p-shopify-hello]]",
+            "Close your mail, your chats and every file with a password. Turn the notifications off, and make the font bigger.",
+            "Share your screen with a friend once, and read out loud what they can see.",
+            "Follow the instructions that they sent. WorkOS wants the setup done before the call, in at most 15 minutes. If it fails, you stop and write to them, and it doesn't count against you. [[workos_start]]"
+          ] },
+        "**Your computer or theirs?** At Elicit you work on your own computer, with the tools that you like. [[elicit26]] At Shopify too, says a prep site: you get an empty repo and share your screen, and it's a good start to show your setup first. [[p-shopify-hello]] A candidate at Ramp warns that problems with your setup are yours, and not theirs. [[c-ramp-local]] On a test platform, the editor and the AI are given. So ask which one it is.",
+        "**In a take-home, save the log from the first minute.** Rootly wants the AI transcripts in the repo, next to the code and a recorded demo. [[rootly]] If nobody mentions the log, ask if they want it. Before you hand it in, take out passwords and keys, and nothing else.",
+        "**What gets a grade.** HackerRank's AI interviewer grades how you frame the problem, how you steer the AI, and how you judge its output. [[hr_oct26]] Coderbyte looks at your prompts, at what you accepted or rejected, and at how you explain the work in the readme. [[coderbyte_ai]]",
+        "**What a strong start looks like.** One candidate at Elicit used the first ten minutes to read the task and to write a plan with the AI: what comes first, and what can wait. They also wrote down a gap in the task. They didn't finish everything, but they could explain each choice. [[elicit26]]"
+      ],
+      breaks: [
+        "**The whole task in one prompt, and then \"fix it\" until it works.** Rootly had two solutions with almost the same code. Only the logs showed who had worked in clear steps. [[rootly]]",
+        "**\"Looks good\" after two seconds.** Elicit sees it often when a big change comes back, and it stands out. [[elicit26]]",
+        "**A tool that nobody allowed.** On HackerRank, the interviewer can see if you leave the workspace. [[hr_oct26]]",
+        "**A secret in a prompt.** Keys and passwords stay out of it. WorkOS writes that into its instructions. [[workos_start]]"
+      ],
+      checks: [
+        "**Session log, or transcript:** the saved conversation with the AI tool, with your prompts and its answers.",
+        "**Plan mode:** the AI tool writes a plan first, and changes no file until you say yes.",
+        "**Agentic development environment (ADE):** an editor in which an AI agent works on a whole project while you direct it. HackerRank and Coderbyte use this name. [[hr_oct26 coderbyte_ai]]"
+      ],
+      next: [
+        { q: "\"Why do you start with a plan, and not with code?\"", a: "\"Because I can check five lines of a plan in a minute, and 300 lines of code I can't. If the plan is wrong, nothing has been built yet.\" Elicit sees this habit less often than you'd think. [[elicit26]]" },
+        { q: "The AI tool hangs in the middle of the round.", a: "Say it, and go on: \"It's stuck, so I'll write this function by hand.\" Or change to your second tool, if the rules allow it. A candidate at Shopify did that, and the interviewer was fine with it. [[p-shopify-hello]] Don't repair the setup for ten minutes." },
+        { q: "\"Which prompts would you give the AI to add this feature?\"", a: "A hiring manager at ModMed asked that in 2026. [[c-modmed]] Say three. First the plan: \"Read `orders.py` and its tests. What has to change so that we can pay money back? Change nothing yet.\" Then one piece: \"Add `refund()` beside `pay()`. It never pays back more than was paid. Leave the other functions alone.\" Then the check: \"Write tests for a full refund, a partial one, and a second one for the same order.\"" },
+        { q: "\"There's a prompt here that led nowhere. What happened?\"", a: "Tell it as it was: what you asked, how you noticed that the answer was wrong, and what you changed in the next prompt. A wrong turn that you caught is a good sign." }
+      ],
+      q: "\"We'll look at how you work with the AI. Share your screen, and show us your setup first.\"",
+      a: "\"Sure. This is [my editor], with the project on the left and a terminal at the bottom. The tests run with [one command], and right now they pass. My AI tool is [its name]. It can read the project, and it asks me before it changes a file. This is how I work. First I read the task and write a plan of four or five lines, with anything that the task leaves open. Then I ask for one piece at a time. Each time I say which file it's about, which rule must stay true, and how I'll check the result. I read each change before I accept it, and I run the tests. When I say no to something, I'll tell you why. If it goes wrong twice, I write that piece myself. The whole session is saved, so you can read it afterward. Should I start with the plan?\"",
+      short: "\"This is [my editor], and the tests run with [one command]. My AI tool is [its name], and it asks me before it changes a file. I write a short plan first. Then I ask for one piece at a time, and say how I'll check it. I read each change, run the tests, and tell you when I say no to something. The session is saved, so you can read it afterward.\"",
+      points: ["**Show the setup.** The editor, the command for the tests, the AI tool, and what it may change.", "**The plan first.** Four or five lines, with what the task leaves open.", "**One piece at a time.** The file, the rule that must stay true, and the check.", "**Judge out loud.** Read the change, run the tests, and say why you keep it or not.", "**The log counts.** Write every prompt as if a colleague will read it."],
+      basis: "frame",
+      own: "Fill in your own editor, command and tool, and say only what you really do. Practice it once with your screen shared.",
+      s: "angellist rootly cod_cand hr_oct26 elicit26 p-shopify-hello workos_start coderbyte_ai c-coinbase-ai c-intuit c-ramp-local c-modmed",
+      terms: ["agentic-loop", "live-coding", "take-home"],
+      see: "oa#t-disclose se#t-takehome oa#t-airules" },
     { id: "tests", group: "practical", imp: "more", title: "Tests and edge cases as the follow-up",
       why: "In 5 of 100 reported Python questions: a unit test for the feature you added (Apple) [[c-apple-ai]], an exercise whose second part hid a bug (Coinbase) [[c-coinbase]], and tests in a nested JSON task. [[p-meta-json]] All 6 software engineer postings in our count name tests.",
       what: "When they ask how you would test it, name the cases before the code: normal, empty, one item, ties, boundaries, bad input and very large input. Write the fixed cases as one parametrized test, and compare with a slow version on random input.",

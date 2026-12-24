@@ -364,6 +364,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       lumana: { g: "Employers' own postings and hiring pages", t: "Lumana: GTM engineer posting with its rule on AI in interviews (December 2026)", u: "https://jobs.ashbyhq.com/lumana/4a239c10-63e0-4fb7-8587-dbf13081d59c" },
       matic: { g: "Candidate reports, including our own", t: "Matic: solution architect work sample, with its grading list", u: "https://github.com/Matic-Tribe-AB/matic-take-home-assignment" },
       cassi: { g: "Candidate reports, including our own", t: "Cassi: forward deployed exercise in a broken connector, with its grading list", u: "https://github.com/cassi-home/pawtrack-integration-challenge" },
+      rootly: { g: "Employers' own postings and hiring pages", t: "Rootly: Take-homes in the AI era, transcripts over code (February 24, 2026)", u: "https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code" },
       loudoun_post: { g: "Laws and government hiring rules", t: "Loudoun County: a posting with its rules for the application", u: "https://www.governmentjobs.com/careers/loudoun/jobs/newprint/5583384" }
     }
   };

@@ -489,6 +489,28 @@ A second session checked this work the same day and tried to prove each claim wr
 
 **Fixed after the review** (2026-12-23, at the coordinator's request): the temperature term card's example now holds only for models that accept a temperature; the data engineering bank calls the prep site Aced, formerly Exponent, with its links unchanged; and the words that opened the wrong term card were fixed in the term cards. "Fixes after the review" at the end of the [findings][review] lists each change. One word, "glue", needs `site/gloss.js` and went to the fast-prep session. Afterwards `node check-data.js` found no problems and `node tests/serve-test.js` passed 51 of 51.
 
+## 12. Added 2026-12-24: your AI session is read too
+
+The question `coding#aisession` came in after report 67 (`67-check-interviews-employers.md`, gap 3). It is in `site/data/interview/coding-topics-4.js`, in the topic "Coding rounds that allow an AI assistant". `oa#disclose` and `se#takehome` have one new line each: save the AI conversation of a take-home from the first minute. Each statement was compared with its page on 2026-12-24.
+
+| What the site says | Words on the page |
+|---|---|
+| AngelList records the chat and every keystroke | [AngelList](https://blog.angellist.com/the-interview-that-ships-to-production): "We record the ai chat alongside every keystroke" |
+| Rootly wants the log in the repo. Two solutions were almost the same, and only the logs told them apart | [Rootly](https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code) (February 24, 2026): "Include your AI session transcripts in the repo", "pasted the entire spec into a single prompt", "Same output. Completely different engineer." |
+| Codility saves every prompt and every answer | [Codility](https://www.codility.com/candidates/): "every prompt and response is saved for the hiring team to review" |
+| HackerRank: three grades for work with AI, and a view of the entire desktop | [Release notes, October 2026](https://support.hackerrank.com/articles/9093711123-october-2026-release-notes): "Framing", "Judging", "Steering", "view a candidate's entire desktop on demand", "check whether they leave the interview workspace" |
+| Coderbyte grades prompts, what was accepted or rejected, and the readme | [Coderbyte](https://help.coderbyte.com/knowledge/ai-fluency): "how candidates wrote prompts, what they accepted or rejected from the agent, and how they explained their work in a README" |
+| WorkOS: setup before the call, at most 15 minutes, a failed setup doesn't count | [WorkOS](https://github.com/workos/se-live-interview): "Setup failures are not scored" |
+| Elicit: your own computer and tools. A plan first is rarer than you'd think, and "looks good" stands out | [Elicit](https://elicit.com/blog/engineering-interviews-in-the-era-of-agents) (March 30, 2026): "You're on your own machine, using whatever tools you're comfortable with", "aren't as widespread as you'd assume" |
+| Shopify: an empty repo, your own setup, and a second tool is fine (a prep site) | [Hello Interview](https://www.hellointerview.com/blog/shopify-ai-enabled-coding): "You get an empty GitHub repo and that's it", "it's completely fine to copy the problem to a different tool" |
+| Coinbase and Intuit: the candidate felt judged on the work with the tool (one report each, May and October 2026) | [Coinbase](https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211): "They paid attention to how I prompted the tool". [Intuit](https://prachub.com/interview-experiences/intuit-software-engineer-interview-with-an-ai-assisted-project-review-and-graph-coding-33602): "evaluating how you work with the tool" |
+| Ramp: your own computer, and its problems are yours (one report, July 2026) | [Ramp](https://prachub.com/interview-experiences/ramp-ai-engineer-local-coding-interview-on-an-agentic-workflow-10877): "environmental issues will be your problem, not theirs" |
+| ModMed: a hiring manager asked for the prompts to build a feature (one report, 2026) | [takeUforward](https://takeuforward.org/community/interview-experiences/modmed-software-engineer-1-java-backend-developer-2026-batch-selected): "tell the prompts I will be giving to the AI agent" |
+
+**Reports.** Six rows of the bank ask for the session and not only for the result. They lead to `coding#aisession` now, and led to `coding#airound` before: PY-017, PY-019, rq-developer-0568, rq-ai-engineer-0306, rq-ai-engineer-0327 and rq-ai-engineer-1015. In the plans it stands in set 4 for an online test as a software engineer, in set 8 for a test as a forward deployed or AI engineer, and in set 20 or 21 for their technical rounds.
+
+**Our own advice, without a source:** the model answer, the sample prompts, and the list for the day before, except for WorkOS's rule and the second tool.
+
 [review]: ../research_notes/Data%20and%20AI%20question%20bank%20review/findings.md
 [counts]: ../research_notes/Data%20AI%20interview%20question%20bank/counts-and-top-topics.md
 [changes]: ../research_notes/Data%20AI%20interview%20question%20bank/site-changes-2026-12-23.md

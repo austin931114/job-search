@@ -227,7 +227,7 @@
   },
   {
    "id": "PY-017",
-   "ref": "coding#airound",
+   "ref": "coding#aisession",
    "jobs": [
     "swe"
    ],
@@ -255,7 +255,7 @@
   },
   {
    "id": "PY-019",
-   "ref": "coding#airound",
+   "ref": "coding#aisession",
    "jobs": [
     "swe"
    ],
@@ -3085,10 +3085,15 @@
    "ask": "Your CodeSignal test has four tasks and time is running out. What do you do?",
    "also": []
   },
+  "coding#aisession": {
+   "ask": "Solve this task with an AI assistant. We grade how you prompt and check.",
+   "also": [
+    "Solve two programming questions with an AI assistant. We grade how you work with it."
+   ]
+  },
   "coding#airound": {
    "ask": "Fix a bug and add a feature in an unfamiliar repo, with an AI assistant allowed.",
    "also": [
-    "Solve this task with an AI assistant. We grade how you prompt and check.",
     "Add a feature with an AI tool, then defend each change.",
     "Find the mistakes in code that an AI tool wrote."
    ]

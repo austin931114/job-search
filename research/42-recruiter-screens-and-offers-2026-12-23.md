@@ -349,3 +349,41 @@ The site no longer cites the Proskauer piece on stay-or-pay terms (January 2026)
 - LinkedIn API reference: the five language proficiency levels (Microsoft Learn). https://learn.microsoft.com/en-us/linkedin/shared/references/fields/languages
 - National Academy for Educational Research (Taiwan): 樂詞網 term database, with cross-strait term lists. https://terms.naer.edu.tw/
 - 术语在线 (termonline): the mainland's term database, run by its national terms committee (CNCTST). https://www.termonline.cn/
+
+## Added 2026-12-24: the day of the interview
+
+Two questions came in after report 67 (`67-check-interviews-employers.md`, gaps 1 and 2): `hire#inperson` (a round in person) and `hire#idcheck` (ID and camera checks in a video interview). They are in `site/data/interview/hire-topics-7.js`, in the new topic "The interview day: in person, or on camera". Each statement was compared with its page on 2026-12-24.
+
+**The round in person**
+
+| What the site says | Words on the page |
+|---|---|
+| Amazon: 15 minutes early, a photo ID, two to seven people, 45 minutes to an hour each, a meal over lunch, casual clothes | [The interview loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop): "plan to arrive 15 minutes early. Bring a government-issued photo ID", "two to seven people", "around 45 minutes to an hour with each interviewer", "interviewing over lunch, we'll provide a meal", "Comfortable and casual is fine", "need accommodations, let us know in advance" |
+| Amazon: you may ask for a remote interview, and both count the same | [Remote interviews](https://atoz.amazon/en-us/jobs/hiring-process/remote-interview): "While the setup is different, we treat remote interviews the same as in-person", "Let your recruiting contact know if you don't have access to a webcam" |
+| AWS: a long day, some interviews without a break, water or a minute to think, jeans, three things to bring | [Seven tips for the day](https://aws.amazon.com/careers/life-at-aws-recruiters-share-7-logistical-preparation-tips-for-your-in-person-interview): "always a long day", "sometimes sessions will be back to back", "extra copies of your resume, a notepad, and a pen", "jeans and hooded sweatshirts (common)" |
+| AWS: no notes to fall back on, and a whiteboard for any technical talk | [Ten ways to excel](https://aws.amazon.com/careers/life-at-aws-recruiters-share-10-ways-to-excel-in-your-aws-in-person-interview): "think on your feet rather than falling back to notes", "whiteboards for any tech discussions they have, not just the coding sessions" |
+| AWS's general page still says that these interviews are held by video | [How we hire](https://aws.amazon.com/careers/how-we-hire/): "in-person interviews are currently conducted virtually" |
+| Datadog: one step in person, picked up at the front desk, trip arranged, one interviewer may join by video | [Candidate experience](https://careers.datadoghq.com/candidate-experience/): "one of the steps is expected to happen in person", "make any necessary travel arrangements", "part of your on-site interview could still be conducted via Zoom", "a recruiting team member can come get you" |
+| Salesforce: one interview at an office before an offer | [How we hire](https://www.salesforce.com/company/careers/culture/how-we-hire/): "an on-site interview at a Salesforce office will be required prior to receiving an offer" |
+| Snowflake: one coding interview in person | [AI in your interview](https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview): "one of our coding interviews is conducted in person" |
+| Palantir: arranges the trip, wear what you like | [Getting hired](https://www.palantir.com/careers/getting-hired/): "we'll coordinate all aspects of your trip", "wear whatever you feel most comfortable in" |
+| Microsoft: what it pays, and receipts within 30 days | [Travel and expense policy](https://careers.microsoft.com/us/en/travel-and-expense-policy): "within 30 days of your interview date", "outside of air, hotel, ground transportation and meals must be pre-approved by your recruiter" |
+| Booz Allen: a photo ID, and perhaps a screenshot of a video call | [Candidate resources](https://www.boozallen.com/careers/candidate-resources.html): "you'll need to bring a valid photo I.D.", "We may take a screenshot of you to validate your identity" |
+| Nominal: the coding test runs on the company's laptop (press) | [Allwork.Space](https://allwork.space/2026/09/employers-are-changing-job-interviews-to-catch-ai-cheating-from-camera-pans-to-hand-wave-tests/): "engineers taking coding tests on company-provided laptops" |
+| 39% of US hiring managers hold more interviews in person | [Greenhouse, 2025](https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair): "39% of hiring managers in the U.S. are conducting more in-person interviews" |
+
+**ID and camera checks**
+
+| What the site says | Words on the page |
+|---|---|
+| The FBI tells employers to have the ID held up to the camera | [October 18, 2023](https://www.ic3.gov/PSA/2023/PSA231018): "require individuals to physically hold driver's licenses, passports, or identification documents up to camera" |
+| It also names the clear background, the window and the hand | [July 23, 2025](https://www.ic3.gov/PSA/2025/PSA250723-4): "Mandate video and request that their backgrounds be unobscured", "point the camera out a window", "wave their hand in front of their face as it may prompt a malfunction in AI generated video" |
+| Equinix: no blur, and you may cover the rest of the ID | [Rules for virtual interviews](https://careers.equinix.com/ai-use-guidelines): "no virtual (including blurred) background", "may mask all information on the ID except for the name and photo" |
+| Equinix never asks for a Social Security number in an interview, and warns of people who pose as its staff | [How we hire](https://careers.equinix.com/how-we-hire): "will never request your Social Security or National ID number during the interview process" |
+| BILL, HubSpot and Asana name an identity check | Their public job boards on 2026-12-24: 41 of 41 postings at BILL, 33 of 33 at HubSpot, 112 of 118 at Asana ("finalists for remote roles") |
+| CLEAR in Greenhouse: 14 days, 10 days, and you may decline | [Questions of candidates](https://support.greenhouse.io/hc/en-us/articles/40497797083419-CLEAR-FAQ-for-candidates): "within 14 days of receiving the email, or within 10 days of starting", "can decline to complete a verification request and should contact the recruiter for next steps" |
+| 29% check at once, 49% wait until after a live interview | [Checkr, October 2026](https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026), 3,000 US managers |
+| More than 40% of employers that hire temporary workers use software for it | [Staffing Industry Analysts, July 2026](https://www.staffingindustry.com/news/global-daily-news/ai-job-scams-push-employers-into-digital-identity-checks): "responses from more than 120 companies" |
+| A staffing firm's checklist: the hand, the window, the ID beside the face, a name spelled in two ways | [KORE1, November 2026 (PDF)](https://www.kore1.com/wp-content/uploads/2026/11/contractor-identity-verification-checklist-kore1.pdf) |
+
+**Our own advice, without a source:** name two days, practice standing at a board, keep a card on the desk to cover the ID, turn the camera around once beforehand, and send the receipts that week. No question in the bank names an interview in person or an ID check as such, so the plans show both questions behind the reported ones: in most plans for a recruiter call in sets 7 to 13.

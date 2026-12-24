@@ -30,7 +30,7 @@
       why: "A mistake here can end a candidacy, so it matters for every role. Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, and Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]]. Twilio, Bold Orange and Micron disqualify people who break the rule.",
       more: [
         "**Outside your tracker, the same split.** Meta allows AI in one of its two onsite coding rounds since October 2025, Canva in an AI-assisted coding screen since June 2025, while Goldman Sachs bans any outside source, ChatGPT and Google included, in its HireVue interviews. [[meta_hi canva fortune_gs]]",
-        "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]]",
+        "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]] How such a day goes is in the question \"A round in person: what to ask first, and how the day goes\".",
         "**More in your tracker.** Sardine encouraged AI assistants in a coding interview format that it was trying in 2025 [[sardine_blog]]. Snowflake, Appian and Navy Federal state a rule but no penalty.",
         "**Red Hat and Amazon.** Red Hat forbids AI in business and panel interviews. In technical interviews, some of its teams allow it, if you ask first and say what you use. [[e-rh]] Amazon told CNBC in 2025 that candidates have to confirm they won't use unauthorized tools, and its own page says that you do its assessments alone. [[e-cnbc e-atoz]]",
         "**More employers that say no.** Anthropic: not in live interviews or take-homes, unless it says otherwise. [[anth_ai]] Google: not in interviews. [[google]] Palantir: the same, says a prep guide. [[ac_pal]] Datadog: not live, unless the interview is announced as AI coding. A take-home must be your own work, and you must be able to explain it. [[datadog]] One report from Microsoft in Taiwan, 2023, says that ChatGPT was not allowed. [[c_mstw2]]",
@@ -135,7 +135,7 @@
       why: "GitLab, Twilio, Datadog and Elastic publish that misuse may lead to disqualification, and Amazon's internal guidance, as reported in 2025, says the same. Elastic adds that misuse found after hire can lead to dismissal [[gitlab twilio_ai datadog elastic_ai itpro]]. Disclosing allowed use costs nothing, and hiding it carries the full risk.",
       more: [
         "**A disclosure also shows judgment.** The AI-allowed rounds that Meta and Canva describe judge how you read, test and fix output, so make the line about how you checked it specific. [[canva meta_hi]]",
-        "**Some published exercises ask for a record.** Matic wants at least one case where you had to correct the tool, and Cassi wants to know what you checked in each fix that it suggested. [[matic cassi]]"
+        "**Some published exercises ask for a record.** Matic wants at least one case where you had to correct the tool, and Cassi wants to know what you checked in each fix that it suggested. [[matic cassi]] Rootly wants the whole AI conversation in the repo, next to the code, so save it from the first minute. [[rootly]]"
       ],
       breaks: [
         "\"I used AI a bit\", with no detail.",

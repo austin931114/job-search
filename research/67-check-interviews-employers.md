@@ -2,6 +2,8 @@
 
 This report covers the areas talk, hire and screens, the interview rounds of all 22 jobs, and the 125 employer cards. Part 1 lists what is wrong. Part 2 lists what is missing. The texts were read at commit `1059107c`, and the line numbers were checked again at `3e676efe`. Paths start at `site/data/` unless they name another folder.
 
+**Status:** the three must-have topics of Part 2 were added to the site on the same day. The line "Done" at each gap says where. "On the site now" and "missing" show the state from before.
+
 ## Result
 
 - **The facts hold up well.** 1,602 claims were compared with a source: 1,534 are right, 29 are not, and 39 could not be confirmed.
@@ -274,6 +276,7 @@ How I looked: the plans of all 22 jobs were read against interview reports and p
 
 **Gap 1. The interview in person** (area hire, next to `hire#ask` and `support#r-path`)
 
+- **Done:** the new question `hire#inperson`, in the new topic "The interview day: in person, or on camera" (`interview-day`), with two quiz questions. The questions for the recruiter now ask if a round is in person. In most plans for a recruiter call it stands in set 7 to 12. The evidence is in note 42.
 - **On the site now:** "in person" appears as a format, and `interview/oa-topics-3.js:33` says that such rounds are back. Nothing says what to do there. Searched: in person, on site, whiteboard, what to wear, travel, arrive, lunch, photo ID.
 - **Evidence, employers:** [Amazon](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop) ("Your interview may be remote or in person"), [Salesforce](https://www.salesforce.com/company/careers/culture/how-we-hire/) (one at an office before any offer), [Datadog](https://careers.datadoghq.com/candidate-experience/) (one step), [Snowflake](https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview) (one coding interview), [Palantir](https://www.palantir.com/careers/getting-hired/) and [Booz Allen](https://www.boozallen.com/careers/candidate-resources.html) ("you'll need to bring a valid photo I.D.").
 - **Evidence, surveys:** 39% of US hiring managers hold more interviews in person ([Greenhouse, 2025](https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair)). [Checkr](https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026) (October 2026, 3,000 managers) sees "a broader shift toward in-person rounds". The question bank records questions and not places, so it says little: 8 of 7,757 rows name an on-site round, and 6 a whiteboard.
@@ -282,6 +285,7 @@ How I looked: the plans of all 22 jobs were read against interview reports and p
 
 **Gap 2. Identity and camera checks in a video interview** (area hire, next to `hire#pii` and `hire#intro`)
 
+- **Done:** the new question `hire#idcheck`, in the same topic, with two quiz questions. The FBI's two notices for employers are a new source. The evidence is in note 42. This does not correct error 1.
 - **On the site now:** ID checks are named for proctored tests, for one AI interviewer (`interview/oa-topics-2.js:510`) and for Booz Allen. For a normal video interview, the rule says the opposite (error 1). Searched: photo ID, camera on, virtual or blurred background, wave a hand, pan the camera, identity verification.
 - **Evidence:** BILL, HubSpot, Asana, Equinix, Greenhouse with CLEAR, and the 40% figure, all linked at error 1. [Entrepreneur](https://www.entrepreneur.com/business-news/hiring-managers-are-going-to-extremes-to-weed-out-fake-ai-applicants-wave-your-hand-in-front-of-your-face) (2026-09-01) on the hand and the camera. [KORE1](https://www.kore1.com/wp-content/uploads/2026/11/contractor-identity-verification-checklist-kore1.pdf), a staffing firm, prints a checklist for clients (November 2026).
 - **Text:** "Expect to keep the camera on for the whole call, without a virtual or blurred background. At the start they may ask you to hold a photo ID to the camera, to wave a hand in front of your face, or to turn the camera around the room. This is a check against fake applicants, and not a sign that they doubt you. Ask if you may cover everything on the ID except your name and photo. Equinix allows that. Some employers send a link to a checking service instead, such as CLEAR. In Greenhouse you have 14 days for it, and you may decline and ask the recruiter what happens then. First make sure that the request is real: it comes from the employer's own address, and the careers page or the recruiter confirms it. Never send a picture of your ID by email, text or chat, and never give your Social Security number at this stage."
@@ -289,6 +293,7 @@ How I looked: the plans of all 22 jobs were read against interview reports and p
 
 **Gap 3. Your AI session and your screen are part of what they grade** (area screens, `coding#airound`, with a line in `oa#disclose` and `se#takehome`)
 
+- **Done:** the new question `coding#aisession`, in the topic "Coding rounds that allow an AI assistant", with two quiz questions, and one line each in `oa#disclose` and `se#takehome`. Six reported questions lead to it. The evidence is in note 46.
 - **On the site now:** `coding#airound` says how to work with the tool. That the session is stored stands only at CoderPad (`interview/oa-topics-1.js:548`). Searched: transcript, keystroke, prompt log, entire desktop, own setup, empty repo.
 - **Evidence, test vendors:** [Codility](https://www.codility.com/candidates/) ("When AI is allowed, every prompt and response is saved for the hiring team to review"), [HackerRank](https://support.hackerrank.com/articles/9093711123-october-2026-release-notes) (October 2026: grades how you use the AI, and lets a live interviewer see the "entire desktop"), [Coderbyte](https://help.coderbyte.com/knowledge/ai-fluency).
 - **Evidence, employers:** [AngelList](https://blog.angellist.com/the-interview-that-ships-to-production) ("We record the ai chat alongside every keystroke"), [Rootly](https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code) ("Include your AI session transcripts in the repo"), [WorkOS](https://github.com/workos/se-live-interview) (60 minutes in your own editor), and Shopify, as [a prep site](https://www.hellointerview.com/blog/shopify-ai-enabled-coding) tells it. Candidate reports, one each: Coinbase and Intuit (2026) grade how you work with the AI, and Ramp (2026) has you code on your own computer.
@@ -426,12 +431,12 @@ Two sentences have no source. `interview/hire-topics-1.js:147`: "by recruiters' 
 
 ## The 10 most important fixes
 
-1. **`interview/hire-topics-4.js:249` and `:258`, `interview/hire-practice.js:75`:** allow a photo ID on camera, and keep the rule against sending copies. Add the text on identity and camera checks (gap 2).
-2. **New text in the area hire: the interview in person** (gap 1).
+1. **`interview/hire-topics-4.js:249` and `:258`, `interview/hire-practice.js:75`:** allow a photo ID on camera, and keep the rule against sending copies. Done: the text on identity and camera checks (gap 2).
+2. Done: **new text in the area hire: the interview in person** (gap 1).
 3. **`interview/oa-topics-1.js:453` and `:473`:** on HackerRank, submit again after each improvement.
 4. **`interview/oa-topics-1.js:353`, `:361`, `:368` and `:374`:** record Hilton's video within 3 days, and add three Python tasks to the practice for Boomi.
 5. **`interview/oa-topics-1.js:260`, `:287`, `:393` and `:422`:** 10, 15 and then the rest, instead of 17 minutes for each CodeSignal task.
-6. **New text at `coding#airound`: your AI session and your screen are part of what they grade** (gap 3).
+6. Done: **new text beside `coding#airound`: your AI session and your screen are part of what they grade** (gap 3).
 7. **`guide/ai-rounds.js:12`:** Meta's AI assistant is standard, and design interviews use typed diagrams.
 8. **`interview/incident-topics.js:604` and `t/aitools.js:108` and `:110`:** the corrected command and search words for secrets in a log.
 9. **`interview/dataeng-topics-4.js:342`, `:344` and `:347`:** the reader's line number, and a check for "nan" and "inf".

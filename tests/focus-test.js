@@ -240,7 +240,7 @@ const level = (choices, ids) => { const of = T.StudyPlan.levels(T.StudyPlan.choi
       if (!p.sets.length || p.sets.some((s) => !s.refs.length || !s.title)) bad.push('no sets: ' + name);
       if (new Set(l).size !== l.length || new Set(says).size !== says.length) bad.push('a question twice: ' + name);
       if (l.some((r) => c.drop.includes(A.topicOf(r)))) bad.push('a topic that is off: ' + name);
-      const of = SP.levels(SP.choices(c)).of, lv = (r) => (of[A.nameIn(r)] || of[A.topicOf(r)] || {}).level; // a question before its topic
+      const L = SP.levels(SP.choices(c)), lv = (r) => SP.levelOf(L, A.nameIn(r), A.topicOf(r)); // of the question and its topic, the later part counts
       if (p.sets.slice(0, p.enough).some((s) => s.refs.some((r) => lv(r) === 'extra'))) bad.push('an extra topic in the sets that are enough: ' + name);
       // Taking a part away again gives the plan that never had it.
       const more = Object.assign({}, c, { spec: c.spec.concat(any(specs)), tools: c.tools.concat(any(tools)) }), back = Object.assign({}, more, { spec: c.spec, tools: c.tools }), id = any(ids);
