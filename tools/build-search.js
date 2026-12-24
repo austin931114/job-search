@@ -195,6 +195,7 @@ too expensive, price objection, competitor is cheaper = objections
 metric drop, metric dropped, revenue dropped, sales dropped, conversion dropped, why did the metric change = bizcase
 outage, production is down, major incident, when do you escalate = incident
 ci/cd, cicd, build pipeline, deployment pipeline = pipeline ci
+least privilege, principle of least privilege, permissions policy = iam
 java, golang, c++, c#, rust, scala, ruby, php, programming language, new language = langs
 prioritize, prioritization, multiple priorities, competing priorities, time management, manage your time, too much to do = pm-intake
 system design, system design interview, system design round, architecture question = design-how

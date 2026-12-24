@@ -228,7 +228,7 @@
   // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
     '.pick.hits{margin:.6rem 0 0}.pick.hits:empty,.pick.hits[hidden],.none:empty{display:none}' +
-    '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}' +
+    '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}.rows2 .m.read{color:var(--link,var(--accent));font-weight:600}' +
     '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li{margin:0;max-width:none}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}.two+details.fold{border-top:0}' +
     '@media(max-width:40rem){.two{grid-template-columns:1fr}.two li+li{border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:0}}' +
     '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +

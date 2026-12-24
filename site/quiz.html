@@ -719,7 +719,7 @@ Prep.ready(function (R) {
   // A missed question, why, and the link that opens the question it belongs to. In a new tab: this screen would be lost.
   function missedRow(it) {
     var q = it.q, r = readAgain(q), inner = '<span class="t"><b>' + P.fmt(X.sentence(q.q)) + '</b><small>' + (isRight(it) ? 'You guessed this one. ' : '') + P.fmt(X.sentence(q.e)) + '</small></span>';
-    return '<li>' + (r ? '<a href="' + P.esc(r.href) + '" target="_blank" rel="noopener">' + inner + '<span class="m">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
+    return '<li>' + (r ? '<a href="' + P.esc(r.href) + '" target="_blank" rel="noopener">' + inner + '<span class="m read">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
   }
   // The one thing to do next: the next step of the plan. Without a plan, the same choice again with other questions.
   function drawNext(n) {

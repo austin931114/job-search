@@ -159,7 +159,7 @@
   }
   function row(y) {
     var a = A.q(y.ref), later = S.list.filter(function (z) { return z.again && z.ref === y.ref; })[0];
-    return '<li><a href="' + esc(A.href.topic(a.topic, a.ref)) + '"><span class="t"><b>' + esc(a.ask) + '</b>' + (later && later.r === 'got' ? '<small>Got it on the second try</small>' : '') + add(y) + '</span><span class="m">Read it</span></a></li>';
+    return '<li><a href="' + esc(A.href.topic(a.topic, a.ref)) + '"><span class="t"><b>' + esc(a.ask) + '</b>' + (later && later.r === 'got' ? '<small>Got it on the second try</small>' : '') + add(y) + '</span><span class="m read">Read it</span></a></li>';
   }
   // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
   function end(back1) {

@@ -1,4 +1,4 @@
-// Tests the start page (site/home.html) and the plan page (site/plan.html), as far as that works without a browser: the first
+// Tests the start page (Prep.START in common.js) and the plan page (site/plan.html), as far as that works without a browser: the first
 // inline script of each page draws HTML from data, and runs here with the site's own data and a stand-in for the browser.
 // Run from the repository root: node tests/plan-page-test.js
 // It touches no file, starts no server and sends nothing.
@@ -32,7 +32,7 @@ function page(address, box, cards) {
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(w.run));
   (cards === 'all' ? w.CARDS.map((c) => c.id) : cards || []).forEach((id) => w.run('data/card/' + id + '.js'));
   ['data/asked.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].forEach(w.run);
-  ['home.html', 'plan.html'].forEach((f) => inline(f).runInContext(w));
+  [w.Prep.START, 'plan.html'].forEach((f) => inline(f).runInContext(w));
   return w;
 }
 // The visible part of a piece of HTML: without what a closed <details> holds (its summary stays).
@@ -167,7 +167,7 @@ X.carry(old);
 check('this happens once, so a tick that was taken away stays away', !P.load().planDone['job:devops:tech']['l:' + A.topic('dns').core[0]]);
 
 // ---------------------------------------------------------------- the start page
-const E = page('home.html', {}), HE = E.HomePage;
+const E = page(P.START, {}), HE = E.HomePage;
 h = HE.body(null, 0, HE.first(), null);
 check('without a plan: the three choices and one main button', /Which interview is coming up\?/.test(h) && count(h, /class="btn[^"]* primary/g) === 1 && count(h, /data-field="kind"/g) === 1 && count(h, /data-field="time"/g) === 1 && controls(h) <= 12, controls(h));
 same('nothing is chosen for the job', HE.first(), { job: '', kind: 'tech', time: '1d' });

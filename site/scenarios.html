@@ -737,7 +737,7 @@ Prep.ready(function (R) {
   function missedRow(r) {
     var href = readAgain(r.item), inner = '<span class="t"><b>' + P.esc(r.title) + '</b><small>' + (r.max > 1 ? r.got + ' of ' + X.many(r.max, 'point') + '. ' : '') + P.fmt(X.sentence(r.why)) + '</small></span>';
     // In a new tab: this screen would be lost.
-    return '<li>' + (href ? '<a href="' + P.esc(href) + '" target="_blank" rel="noopener">' + inner + '<span class="m">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
+    return '<li>' + (href ? '<a href="' + P.esc(href) + '" target="_blank" rel="noopener">' + inner + '<span class="m read">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
   }
   function end() {
     if (!session.length) { toStart(); return; }
