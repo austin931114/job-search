@@ -25,6 +25,16 @@
   #exhibit:empty, #verdict:empty, #more:empty, #prog:empty { display: none; }
   /* Not the marked words in a text: they are buttons too, and would push the lines apart. */
   #run button:not(.term) { min-height: 2.75rem; }
+  /* A long line of an output wraps, with its second part a little further in, so that nothing is cut off on a phone. */
+  #run pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #run .ln { display: block; padding-left: 2ch; text-indent: -2ch; }
+  /* A table that is wider than the screen has a shadow on the right, where it goes on. At its end a cover hides the shadow. */
+  #run .tw { background: linear-gradient(270deg, var(--card) 40%, transparent) calc(100% + 1px) 0 / 3rem 100% no-repeat local, linear-gradient(270deg, var(--line), transparent) 100% 0 / 1.2rem 100% no-repeat scroll; }
+  @media (max-width: 40rem) {
+    #run .exhibit table { font-size: 0.875rem; }
+    #run .exhibit th, #run .exhibit td { padding: 0.35rem 0.45rem; }
+    #run .exhibit th:first-child, #run .exhibit td:first-child { padding-left: 0; white-space: normal; }
+  }
   #verdict, #body, #reply, #fb { scroll-margin-top: 7rem; }
   #acts { margin-top: 1rem; }
   #more { margin-top: 1.25rem; }
@@ -335,9 +345,11 @@ Prep.ready(function (R) {
     $('prog').innerHTML = queue.length === 1 || queue.length > 20 ? '' : queue.map(function (_, i) { return '<i class="' + (i === idx ? 'now' : !session[i] ? '' : full(session[i]) ? 'on' : 'again') + '"></i>'; }).join('');
     $('title').textContent = cur.title;
     $('scenario').innerHTML = P.fmt(cur.scenario);
-    // Lines with bars become a table. Logs, code and aligned columns stay as they are written.
-    var ex = $('exhibit'), bars = home(cur) === 'analyst' || cur.type === 'sql' || String(cur.exhibit || '').split(/\n\s*\n/).every(function (b) { var l = b.split('\n'), n = l.filter(function (x) { return / \| /.test(x); }).length; return n > 1 && l.length - n < 2; });
-    ex.innerHTML = !cur.exhibit ? '' : bars ? P.table(cur.exhibit) : '<pre class="exhibit">' + P.esc(cur.exhibit) + '</pre>';
+    // Lines with bars or with aligned columns become a table. Logs, code and the file for a script stay as they are written.
+    var ex = $('exhibit'), shown = String(cur.exhibit || ''), bars;
+    if (cur.type !== 'script') shown = columns(shown) || shown;
+    bars = home(cur) === 'analyst' || cur.type === 'sql' || shown.split(/\n\s*\n/).every(function (b) { var l = b.split('\n'), n = l.filter(function (x) { return / \| /.test(x); }).length; return n > 1 && l.length - n < 2; });
+    ex.innerHTML = !shown ? '' : bars ? P.table(shown) : '<pre class="exhibit">' + lines(shown) + '</pre>';
     if (cur.chart && window.Chart && window.Chart.figure) ex.appendChild(window.Chart.figure(cur.chart));
     $('srcTop').textContent = cur.minutes ? 'Take about ' + cur.minutes + ' minutes.' : '';
     hide('srcTop', !cur.minutes);
@@ -380,7 +392,16 @@ Prep.ready(function (R) {
   function verdict(kind, lead, text) { $('verdict').innerHTML = result(kind, lead, text); $('verdict').scrollIntoView({ block: 'nearest' }); }
   function fold(name, html, n, open) { return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + P.esc(name) + (n ? ' <span>' + n + '</span>' : '') + '</summary><div>' + html + '</div></details>'; }
   function points(list) { return '<ul class="has">' + list.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>'; }
-  function code(text) { return '<pre data-nogloss>' + P.esc(text) + '</pre>'; }
+  // A text in 3 or more aligned columns, after at most one line that says what it is, as lines with bars. Another text gives ''.
+  function columns(text) {
+    var parts = text.split(/\n\s*\n/).map(function (b) {
+      var l = b.split('\n').filter(function (x) { return x.trim(); }), cells = l.map(function (x) { return x.trim().split(/ {2,}/); }), top = cells.length && cells[0].length < 3 ? 1 : 0, rows = cells.slice(top);
+      return rows.length > 1 && rows[0].length > 2 && rows.every(function (r) { return r.length === rows[0].length; }) ? l.slice(0, top).concat(rows.map(function (r) { return r.join(' | '); })).join('\n') : '';
+    });
+    return parts.every(Boolean) ? parts.join('\n\n') : '';
+  }
+  function lines(text) { return '<span class="ln">' + P.esc(text).split('\n').join('\n</span><span class="ln">') + '</span>'; }
+  function code(text) { return '<pre data-nogloss>' + lines(text) + '</pre>'; }
   // A text as you would say or write it. With columns or a drawing it keeps its letters of one width.
   function prose(text) { return /\S {3,}\S|\+--|[\u2500-\u257f]/.test(text) ? '<pre class="work">' + P.esc(text) + '</pre>' : '<p class="said">' + P.esc(text) + '</p>'; }
   function srcLink() {

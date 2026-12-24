@@ -409,12 +409,15 @@ KINDS.forEach((k) => {
   check('at most 15 links and buttons on it', controls(start.main.querySelector('#start')).length <= 15, controls(start.main.querySelector('#start')).length);
 
   // All tasks in one go, twice: with an answer that is wrong or half right, and with nothing written.
-  const bad = { main: [], button: [], many: [], unit: [], after: [], order: [], copy: [], none: [], why: [] }, last = {};
+  const bad = { main: [], button: [], many: [], unit: [], after: [], order: [], copy: [], none: [], why: [], cut: [], table: [] }, last = {};
   [true, false].forEach((own) => {
     const t = goto('scenarios.html?role=all&start=1&ids=' + SCEN.map((x) => x.id).join(',')), $ = (id) => t.main.querySelector('#' + id), all = (sel) => t.main.querySelectorAll(sel);
     SCEN.forEach((x) => {
       const b = buttons(t), typed = TEXT.test(x.type) || x.type === 'calc' || x.type === 'case';
       if (main(t).length !== 1) bad.main.push(x.id + ' ' + main(t).join('|'));
+      const shown = $('exhibit').textContent, rows = String(x.exhibit || '').split('\n').map((l) => l.trim().split(/ {2,}/).length);
+      if (String(x.exhibit || '').split(/[\s|]+/).some((k) => /\w/.test(k) && !shown.includes(k)) || all('#exhibit pre').some((p) => p.is('.exhibit') && p.querySelectorAll('.ln').length !== p.textContent.split('\n').length)) bad.cut.push(x.id);
+      if (rows.length > 2 && rows[0] > 2 && rows.every((k) => k === rows[0]) && !$('exhibit').querySelector('table') === (x.type !== 'script')) bad.table.push(x.id);
       if (b.length > (x.type === 'rank' ? 2 + 2 * x.items.length : x.type === 'judge' ? 2 + 2 * x.options.length : 12)) bad.many.push(x.id + ' ' + b.length);
       if (typed && t.at('#submit') !== 'Show the answer') bad.button.push(x.id + ' ' + t.at('#submit'));
       if (x.type === 'judge') { t.event('click', all('.jopt')[0].querySelector('[data-k=most]')); t.event('click', all('.jopt')[1].querySelector('[data-k=least]')); }
@@ -444,6 +447,9 @@ KINDS.forEach((k) => {
   });
   none('every task has one main button, before and after the answer', bad.main.concat(bad.after));
   none('and few others', bad.many);
+  none('each output is complete, and each of its lines can wrap', bad.cut);
+  check('the look of the page lets it wrap', /#run pre \{ white-space: pre-wrap;/.test(fs.readFileSync(path.join(SITE, 'scenarios.html'), 'utf8')));
+  none('aligned columns are a table, but the file for a script stays a file', bad.table);
   none('with nothing written the button shows the answer, then it checks yours', bad.button);
   none('no amount has its unit twice, and none reads like 16 % or 56 week', bad.unit);
   none('the steps come once, in the right order', bad.order);
