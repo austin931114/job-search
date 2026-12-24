@@ -90,11 +90,12 @@
     x = first(G.patterns, function (p) { return first(p.qs, function (q) { return q.id === h; }); });
     return x ? place(guide + '#p-' + x.id) : null;
   }
-  // One short text of a guide: at names its topic, same a question that says it already.
+  // One short text of a guide: at names its topic, same a question that says it already. The new page finds it by its first words.
   function item(more, x, name) {
     if (!x) return null;
-    var p = x.same ? place(x.same) : null, t = topic(x.at);
-    return p || (t ? { topic: t, q: '', task: '', more: more, find: split([].concat(x[name])[0]).slice(0, 8).join(' ') } : {});
+    var p = x.same ? place(x.same) : null, t = split([].concat(x.at || []).join(' ')).map(topic).filter(Boolean)[0];
+    var text = String([].concat(x[name])[0]).replace(/<[^>]+>|\[\[[^\]]*\]\]|\*\*|`/g, '');
+    return p || (t ? { topic: t, q: '', task: '', more: more, find: split(text).slice(0, 8).join(' ') } : {});
   }
   // The group of topics that tells most of a guide.
   function groupOf(guide) {
