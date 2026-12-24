@@ -1085,14 +1085,6 @@ title_filter:
     - "Facilities Engineer unless Data Center | Critical"
     - "Remote Hands"
     - "Fiber Splicer"
-    - "Clearance"
-    - "Cleared"
-    - "TS/SCI"
-    - "Top Secret"
-    - "Polygraph"
-    - "word:Poly"
-    - "CTJ"
-    - "Public Trust"
   seniority_boost:
     # Candidate targets entry and mid level, never senior.
     - "Associate"
@@ -4641,7 +4633,7 @@ tracked_companies:
     careers_url: https://jobs.bechtel.com
     provider: phenom
     enabled: true
-    notes: "Reston office. Some roles require US citizenship or nuclear screening, so read each posting."
+    notes: "Reston office. Read each posting and its form questions."
   - name: City of Manassas
     careers_url: https://www.governmentjobs.com/careers/manassas
     enabled: true
@@ -4784,7 +4776,7 @@ tracked_companies:
     careers_url: https://job-boards.greenhouse.io/appian
     api: https://boards-api.greenhouse.io/v1/boards/appian/jobs
     enabled: true
-    notes: "McLean HQ. 161 jobs. Some need a clearance, so read each posting."
+    notes: "McLean HQ. 161 jobs."
   - name: Verisign
     careers_url: https://job-boards.greenhouse.io/verisign
     api: https://boards-api.greenhouse.io/v1/boards/verisign/jobs
@@ -4815,12 +4807,12 @@ tracked_companies:
     provider: workday
     max_pages: 160
     enabled: true
-    notes: "Global board of about 2,900 jobs, so max_pages is raised to cover it; a few are in Ashburn. Skip its Federal Systems jobs."
+    notes: "Global board of about 2,900 jobs, so max_pages is raised to cover it; a few are in Ashburn."
   - name: Metropolitan Washington Airports Authority
     careers_url: https://mwaa.wd1.myworkdayjobs.com/MWAA
     provider: workday
     enabled: true
-    notes: "Dulles and Reagan airports. 26 jobs. Background check; no citizenship wording seen."
+    notes: "Dulles and Reagan airports. 26 jobs. Background check."
   - name: Rosendin
     careers_url: https://rosendin.wd1.myworkdayjobs.com/Careers
     provider: workday
@@ -4841,7 +4833,7 @@ tracked_companies:
       location: "Virginia, United States"
     max_pages: 15
     enabled: true
-    notes: "About 119 Virginia jobs. The title filter already drops CTJ and Poly (cleared federal) titles. Microsoft rate-limits hard: after a 429 the remaining queries are skipped for that scan."
+    notes: "About 119 Virginia jobs. Microsoft rate-limits hard: after a 429 the remaining queries are skipped for that scan."
   - name: Nestle USA
     careers_url: https://jobdetails.nestle.com
     api: https://jobdetails.nestle.com
@@ -4859,7 +4851,7 @@ tracked_companies:
       fetchDetails: true
       detailLimit: 60
     enabled: true
-    notes: "Fairfax, Arlington and Manassas campuses. Its PageUp listing now redirects to this site, so this reads the sitemap (125 jobs). Titles come from the link until the job page is read. Some research jobs require citizenship; read each posting."
+    notes: "Fairfax, Arlington and Manassas campuses. Its PageUp listing now redirects to this site, so this reads the sitemap (125 jobs). Titles come from the link until the job page is read. Read each posting."
   - name: PenFed Credit Union
     careers_url: https://careers.penfed.org/jobs
     provider: sitemap

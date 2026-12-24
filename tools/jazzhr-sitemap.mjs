@@ -24,6 +24,9 @@
 //   5. Adds the rest to pipeline.md for triage, with experience_filter's years
 //      label. Every job it checked gets one row in scan-history.tsv (portal
 //      `jazzhr-sitemap`), so the next run skips it.
+// It starts with one more step, for every source: the private filter file also has a
+// list of title words. The scanner cannot read it, so a run first takes the waiting
+// jobs whose title has one of those words out of pipeline.md, and prints them.
 // Links whose title fails title_filter are not recorded, so the public scan log
 // gets only the title-matching jobs, not all 100,000 links in the sitemap.
 //
@@ -62,8 +65,10 @@ const { htmlToText } = await load('providers/_html-to-text.mjs');
 const { decodeEntities } = await load('providers/_html-entities.mjs');
 const { DEFAULT_USER_AGENT } = await load('user-agent.mjs');
 const { resolveExperienceFilter, applyExperienceFilter } = await load('jd-years.mjs');
+const { withPipelineLock } = await load('pipeline-lock.mjs');
 
 const SOURCE = 'jazzhr-sitemap';
+const FILTER_FILE = 'private/career-profile/posting-filter.json';
 const ROBOTS_URL = 'https://app.jazz.co/robots.txt';
 const CACHE_DIR = join(tmpdir(), 'job-search-jazzhr-sitemap');
 const CACHE_MS = 12 * 60 * 60 * 1000;
@@ -114,7 +119,10 @@ for (let i = 0; i < argv.length; i++) {
 const localDate = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const today = localDate(new Date());
 const cfg = loadYaml(readFileSync(scan.PORTALS_PATH, 'utf8')) ?? {};
-const titleOk = scan.buildTitleFilter(cfg.title_filter);
+const privateFilter = loadPrivateFilter();
+const titleOk = scan.buildTitleFilter({
+  ...cfg.title_filter, negative: [...(cfg.title_filter?.negative ?? []), ...(privateFilter?.titles ?? [])],
+});
 const locationOk = scan.buildLocationFilter(cfg.location_filter);
 const ageOk = scan.buildPostingAgeFilter(cfg.max_posting_age_days);
 const blacklist = scan.loadBlacklist();
@@ -235,23 +243,40 @@ function otherStateOnly(location, title = '') {
 
 // ── The private word filter ─────────────────────────────────────────
 //
-// The filter file lists rules. Each has `find`, the words to look for, and two lists
+// The filter file lists `titles`, title words written as in title_filter.negative,
+// and `rules` for the text of a posting. Each rule has `find`, the words to look for, and two lists
 // of steps: `text` for the posting's sentences and `questions` for the employer's own
 // application-form questions. For each match, the first step whose `if` is in the same
 // sentence, and whose `unless` is not, decides: `drop` rules the job out, `note` adds a
 // note for triage, `skip` ignores the match. A step without `if` always applies, and
 // `{words}` stands for the words found.
 
-const FILTER_FILE = 'private/career-profile/posting-filter.json';
-function loadWordFilter() {
+function loadPrivateFilter() {
   const path = join(ROOT, FILTER_FILE);
   if (!existsSync(path)) return null;
   const re = (source) => (source ? new RegExp(source, 'i') : null);
   const steps = (list) => (list ?? []).map((step) => ({ ...step, if: re(step.if), unless: re(step.unless) }));
-  return JSON.parse(readFileSync(path, 'utf8')).rules
-    .map((rule) => ({ find: new RegExp(rule.find, 'gi'), text: steps(rule.text), questions: steps(rule.questions) }));
+  const { titles = [], rules } = JSON.parse(readFileSync(path, 'utf8'));
+  return { titles, rules: rules.map((rule) => ({ find: new RegExp(rule.find, 'gi'), text: steps(rule.text), questions: steps(rule.questions) })) };
 }
-const wordFilter = loadWordFilter();
+const wordFilter = privateFilter?.rules;
+
+// Takes the waiting jobs whose title has a private title word out of pipeline.md.
+// Their links stay in the scan log, so the next scan does not add them again.
+async function clearPipelineTitles() {
+  if (!privateFilter?.titles.length || !existsSync(scan.PIPELINE_PATH)) return [];
+  const passes = scan.buildTitleFilter({ negative: privateFilter.titles });
+  return withPipelineLock(scan.PIPELINE_PATH, () => {
+    const removed = [];
+    const kept = readFileSync(scan.PIPELINE_PATH, 'utf8').split('\n').filter((line) => {
+      if (!/^- \[ \] https?:\/\//.test(line) || passes(line.split(' | ')[2] ?? '')) return true;
+      removed.push(line);
+      return false;
+    });
+    if (removed.length > 0 && !opts.dryRun) scan.atomicWriteFile(scan.PIPELINE_PATH, kept.join('\n'));
+    return removed;
+  });
+}
 
 // The posting's sentences: block tags end one, and so does a full stop after a
 // lowercase word ("U.S. based" stays whole). A description sent as escaped
@@ -510,6 +535,11 @@ async function flush(final = false) {
   if (batch.skipped_expired.length > 0) await scan.appendToScanHistory(batch.skipped_expired, today, 'skipped_expired');
 }
 
+const cleared = await clearPipelineTitles();
+if (cleared.length > 0) {
+  console.log(`${opts.dryRun ? 'Would take' : 'Took'} ${cleared.length} waiting jobs out of pipeline.md on the private title words:`);
+  for (const line of cleared) console.log(`  ${line.slice(6, 220)}`);
+}
 const checked = loadCheckedIds();
 const byTenant = new Map();
 let summary;

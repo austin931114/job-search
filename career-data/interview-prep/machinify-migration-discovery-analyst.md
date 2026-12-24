@@ -122,6 +122,8 @@ In order of importance:
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: a 2025 Performant interview asked about claim denials; Machinify is in its table, and it explains why payment integrity is a business.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the posting names data readiness, testing and go-live.
 - More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a gate that can end the application: Machinify may stop considering an applicant who uses AI tools in an interview or assessment without the interviewer's permission (as of 2026-12-01; [6]).
+- More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: its payment integrity section: DRG and APC audits, coordination of benefits, subrogation and reading an explanation of benefits (EOB), which a 2025 Performant interview asked about ([25]).
+- More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: discovery for a client migration after a merger, the field map and the proof that nothing was lost; the job is this work.
 - Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migration plans with a way back.
 - Less important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: go-live dates and updates.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting; this site's implementation sheet counts SQL tests in 6 of 8 and Excel tests in 4 of 8 implementation analyst loops at other employers (as of 2026-12-23; [21]).
@@ -133,9 +135,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Payment integrity basics: DRG and APC audits, coordination of benefits and subrogation, and reading an EOB (asked at Performant in 2025; [25]). No site text explains them. Now on the site: common claim denial reasons and why payment integrity is a business for a health plan, in [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health).
-- Letters and the mail room: letter templates, print and mail readiness, and checking letters after go-live. No site text covers correspondence checks.
-- Discovery for a client migration after a merger: an inventory of how each client works on the legacy platform, mapped to the new one. `discovery` is about a first sales or customer talk, not a migration.
+- Letters and the mail room: print and mail readiness, and how to check letters for accuracy after go-live. Moving data off a legacy system lists letters and templates in the migration inventory but does not teach these checks.
 
 ## Gaps and how to answer them (Less important)
 

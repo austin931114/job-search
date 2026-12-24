@@ -110,11 +110,13 @@ In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the posting wants logs, data and code checked before any guess.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: FHIR resources, calls and errors, HL7 v2, and what to do when patient data turns up in a ticket or a log; the posting asks for familiarity with FHIR, HL7 or CCDA.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the posting asks for familiarity with medical billing and names insurance eligibility and C-CDA: the claim path from the eligibility check (270 and 271) and prior authorization (278) to the 837 and 835, a worked case on denied claims, C-CDA in one line, and the CMS FHIR API deadline of January 1, 2027.
+- More important: [Health record exchange and rejected claims](../../site/subject.html?id=hc-exchange) `hc-exchange`: the posting asks for familiarity with FHIR, HL7 or CCDA and with medical billing; it covers what a C-CDA holds, where a record exchange fails, and a claim the clearinghouse rejects before the payer sees it.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: read a 401, a 403 or a 422 and its JSON body.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: compare a FHIR call that works with one that fails.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: read-only queries that confirm the data state.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: the posting names log analysis with Elastic; this subject teaches finding and counting errors in a log, with shell rather than ES|QL. Added on 2026-12-23 (review).
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: stack traces, and Django or React code read with a co-pilot.
+- More important: [Python web backends with Django: requests, migrations, DRF and Celery](../../site/subject.html?id=django) `django`: the posting asks support to read Django code with AI co-pilots; it follows a request from the URL to the view and its ORM query, and finds a slow query or a failing view.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: co-pilot assisted stack tracing, listed under technical expertise in the posting, and asking for the rules first.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: escalations and knowledge base articles.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer "have you used Sentry or Elastic?" honestly; the posting asks for familiarity with both.
@@ -130,11 +132,8 @@ In order of importance:
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: how a software company charges and keeps its customers; the site's healthcare subject notes that Canvas prices by monthly active patients, a usage price; no reports either way, and the posting does not name it.
 
 Missing from the site:
-- C-CDA documents, the clinical summaries that EHRs exchange: the posting asks for familiarity with FHIR, HL7 or CCDA; `health` covers FHIR and HL7 v2, and `ind-health` now defines C-CDA in one line with an example, but no subject covers what a C-CDA holds or how a document exchange fails.
-- Claims rejected before the payer sees them: billing work the posting asks about. `ind-health` now covers the eligibility check (270 and 271), prior authorization (278) and a worked case on denied claims read from the 835, but no subject covers a claim that a clearinghouse rejects before it reaches the payer.
 - ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system; named in the posting's how-to and onboarding work. `health` mentions lab results only as an HL7 v2 event, and `ind-health` names LOINC codes for lab tests and dates the DEA's telemedicine rule for controlled drugs, but no subject covers how an e-prescription or a lab order travels.
 - Sentry issues and Elastic ES|QL log queries: named in the posting. `worktools` covers how to answer about a tool you have not used, and `scripts` and the other log subjects use shell, journald and CloudWatch, but no subject explains these two tools.
-- A Django request path (URL, view, ORM query): named in the posting. `code-read` covers reading code in general, and `api` now covers GraphQL errors inside the response body, but no subject covers Django.
 
 ## Gaps and how to answer them (Less important)
 

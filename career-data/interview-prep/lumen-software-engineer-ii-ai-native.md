@@ -110,6 +110,7 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` and [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG and AI agents are named as preferred.
 - More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: the Vervoe step mixes video answers with written and code tasks.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: most reports ask Java basics and OOP, and the posting accepts Java, JavaScript or TypeScript.
+- More important: [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: a small page in front of an AI prototype that calls your backend; the posting names frontend work, and a likely task is a small prototype.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its Lumen row gives the Vervoe step and the rounds; no Lumen rule on AI tools was found.
 - Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: Lumen's audit of its Vervoe scores lists five personality scales beside the skills, so a work style part is possible.
 - Less important: [Git](../../site/subject.html?id=git) `git`: modern engineering tools are preferred.
@@ -120,9 +121,7 @@ In order of importance:
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: Lumen is in its table, selling fiber to businesses; for "why Lumen".
 - Can skip: none. No source shows a round that leaves one of these out.
 
-Missing from the site:
-- Now on the site: answering recorded video questions (90 seconds to 2 minutes, in STAR order, with clean sound) in [Recorded video and AI interviewers](../../site/subject.html?id=oa-video), which names HireVue and other one-way tools, not Vervoe; and Lumen's Vervoe step (within 3 days of applying, a score reused for 6 months) in the Lumen row of [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai).
-- Building a user interface for a full-stack prototype: the posting names frontend work; no subject covers it. Now on the site: what React and TypeScript are (components, props, state and types) in [Languages in the posting that you do not use yet](../../site/subject.html?id=langs).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 
