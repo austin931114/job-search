@@ -62,6 +62,8 @@ check('a recruiter call and a final round get no Networking', !odd.length, odd);
 const inShort = (s) => s.areas.flatMap((a) => shown(a, '15')), CALLS = PLANS.filter((p) => /recruiter|final/.test(p.kind));
 odd = CALLS.filter((p) => !inShort(p.s).includes('in-business')).map((p) => p.name);
 check('a recruiter call and a final round have how to find out what the business of an employer is', !odd.length, odd);
+odd = JOBS.filter((j) => ['recruiter', 'final'].some((k) => !topicsOf(C.sheet(plan(j, k)), 'industry').concat(topicsOf(C.sheet(plan(j, k)), 'market')).some((t) => t !== 'ind-how'))).sort();
+check('... and the market of the job, in every job but those that belong to no industry: project manager, and the calls in general', odd.join(' ') === 'calls pm', odd);
 got = { 'aws-support recruiter': 'in-capacity', 'support recruiter': 'in-saas', 'it-gov recruiter': 'in-publicmoney', 'controls recruiter': 'in-builder', 'data-sci final': 'in-payments' };
 odd = Object.keys(got).filter((n) => !shown(area(planOf(n), 'industry'), '15').includes(got[n]));
 check('... and the market of the job: the cloud, software, counties, builders or payments', !odd.length, odd.map((n) => n + ': ' + shown(area(planOf(n), 'industry'), '15').join(' ')));
@@ -84,6 +86,11 @@ odd = KINDS.flatMap((k) => ['aws-support', 'pm'].filter((j) => { const a = areas
 check('a saved plan has the areas of its round, like the standard plan of the job', !odd.length, odd);
 let mine = saved({ name: 'Two calls', job: 'aws-support', kind: 'recruiter', also: [{ job: 'aws-support', kind: 'tech' }] });
 check('... and those of both, when it has two interviews', ['talk', 'hire', 'net', 'linux'].every((id) => areasOf(mine).includes(id)), areasOf(mine));
+// Two interviews have more topics than 1,500 words can name. No topic is left out, and the sheet gets longer.
+odd = JOBS.flatMap((j) => [['recruiter', 'tech'], ['test', 'tech'], ['tech', 'final']].map(([a, b]) => ({ name: j + ' ' + a + ' and ' + b, s: saved({ name: 'Two calls', job: j, kind: a, also: [{ job: j, kind: b }] }) })))
+  .flatMap((p) => [['words', nw(bareText(R.list(Object.assign(ctx(AWS, '15'), { sheet: p.s }))))], ['topics', p.s.areas.flatMap((a) => a.topics).filter((t) => t.concepts.length && !t.concepts.some((c) => C.shows('15', c.from))).length]].map(([k, n]) => [p.name, k, n]));
+check('... every topic of both has its line in 15 min, within 2,500 words', odd.length === JOBS.length * 6 && odd.every(([, k, n]) => n <= (k === 'words' ? 2500 : 0)), odd.filter(([, k, n]) => n > (k === 'words' ? 2500 : 0)).map((x) => x.join(' ')));
+console.log('      the longest 15 min of two interviews: ' + odd.filter((x) => x[1] === 'words').sort((a, b) => b[2] - a[2])[0].join(' '));
 mine = saved({ name: 'With DNS', job: 'aws-support', kind: 'final', more: ['dns'] });
 check('a topic that the reader added to a plan by hand is on its sheet, whatever the round', topicsIn(mine).includes('dns') && topicsOf(mine, 'net').join() === 'dns' && areasOf(mine).includes('talk'), topicsIn(mine));
 mine = saved({ name: 'Networking', job: 'aws-support', kind: 'recruiter', spec: ['networking'] });

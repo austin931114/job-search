@@ -2,8 +2,8 @@
 // Each area has a file of its own in data/concepts/, which calls add(area, { topics, lines, cards, titles, heads, short, forms, drop, rows }). This file explains the
 // fields and says which areas a round is about.
 // These files hold choices. A fact is corrected where it stands (data/t/, data/interview/), and the sheet shows the new text. There are two
-// exceptions, which are written here: the short lines of the 15 min version (lines), and the short cells of the tables (rows). site/concepts.js puts the pieces
-// together and explains them. tests/concepts-test.js fails when a pointer names nothing, when such a cell holds a number, a command or a
+// exceptions, which are written here: the short lines of the 15 min version (lines), and the short cells of the tables (rows). Names are written
+// here too (name, full, titles, heads, forms). site/concepts.js puts the pieces together and explains them. tests/concepts-test.js fails when a pointer names nothing, when such a cell holds a number, a command or a
 // word that its source does not have, or when a name is an interview question.
 //
 // areas   The areas (ids in data/subjects.js) that a round is about. A sheet divides its words over them, by the reports on their topics.
@@ -15,7 +15,7 @@
 // basic   What everybody has to know who is asked about an area, also when no report names a topic with it: { area, ids, asked }. These concepts are
 //         in every version, each in a topic that has it. asked: only when a report names a topic of the area.
 // business  What a recruiter call and a final round (rounds) are about besides the person. all: how to find out what the business of an employer is.
-//         jobs: the market of the job, unless the plan has a topic of these areas already. From research/41, which counts the industries of the
+//         jobs: the market of the job, unless the plan has a topic of these areas already. A new job needs a line there. From research/41, which counts the industries of the
 //         saved postings: most of the employers sell software.
 // lines   The concept in one short line, for the 15 min version: { dns: 'Turns a name into an IP address' }. 12 words at most. Its source is what
 //         the concept says in the longer versions: after a correction there, read the line again. The file with the line says which area is the
@@ -31,7 +31,7 @@
 //           only                the jobs (ids in data/paths.js) or the rounds whose plans have the concept, when it is about them alone
 // capital Words of data/t/ that start with a small letter there and are no command: on the sheet, where they are names in a list, with a capital one.
 // titles  Other headings for texts whose title is a question or something that a customer says.
-// heads   Plain names for paragraphs of the texts that start with a question: { 'Why two kinds of keys?': 'Two kinds of keys' }. The question pages show
+// heads   Plain names for paragraphs of the texts that start with a question, and for the columns of their tables: { 'Why two kinds of keys?': 'Two kinds of keys' }. The question pages show
 //         the question, and the sheet the name. "-" leaves the paragraph out, because it is advice for an interview.
 // short   Words whose short form the sentences of the area use and none of its concepts explains. The first time one stands on a sheet,
 //         its long form follows in brackets: "an EC2 (Amazon Elastic Compute Cloud) instance".
@@ -40,7 +40,8 @@
 //         What an area says itself comes first.
 // drop    Sentences that never show here, because they are advice for an interview and not knowledge. What says so by its words (ADVICE in
 //         site/concepts.js) stays out by itself.
-// skip    Texts of a topic that the sheet leaves out, because they are no knowledge to read: a list of one person's applications or dates.
+// skip    Texts of a topic that the sheet leaves out, because they are no knowledge to read: a list of one person's applications or dates,
+//         or a text that is only about how a round runs.
 // rows    The lines of the tables, by table (facts, commands, pairs), and those of the facts by group: ports, codes, addresses, limits. A
 //         line is [version, concept, left, right, where it stands], or [version, concept, left, where it stands] to show that sentence or
 //         the second cell of that row, or [version, concept, row of a table]. The version is the first one that may show the line. A line
@@ -73,7 +74,7 @@ window.CONCEPTS = {
     jobs: {
       'aws-support': 'ind-dc', 'it-gov': 'ind-gov', support: 'ind-saas', devops: 'ind-saas', 'dc-tech': 'ind-dc', solutions: 'ind-saas', fde: 'ind-saas', implementation: 'ind-saas', gtm: 'ind-saas',
       'analytics-eng': 'ind-saas', 'data-analyst': 'ind-gov ind-fin', 'data-eng': 'ind-saas', 'data-sci': 'ind-fin', 'ai-eng': 'ind-saas', swe: 'ind-saas', bizops: 'ind-saas', controls: 'ind-build',
-      procure: 'ind-dc', logistics: 'ind-dc', ie: 'ind-dc', 'dc-capacity': 'ind-dc'
+      procure: 'ind-dc', logistics: 'ind-dc', ie: 'ind-dc', 'dc-capacity': 'ind-dc', 'dc-ops': 'ind-dc'
     }
   },
   topics: {}, home: {}, lines: {}, cards: {}, titles: {}, heads: {}, short: {}, drop: '', skip: '', rows: { facts: {}, commands: [], pairs: [] },

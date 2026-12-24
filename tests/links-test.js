@@ -78,7 +78,8 @@ function faults(href) {
 
 // ---------------------------------------------------------------- collect
 const PAGES = [...new Set(fs.readdirSync(SITE).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)).concat(NEW.map((f) => f.slice(0, -5))))];
-const LINK = new RegExp('[^\\s"\'`<>()|\\[\\]\\\\{},;]*\\b(?:' + PAGES.join('|') + ')\\.html(?:[?#][^\\s"\'`<>()|\\[\\]\\\\{}]*)?', 'g');
+// A pointer of the cheat sheet to one paragraph (dcc-case.html:13) is no link.
+const LINK = new RegExp('[^\\s"\'`<>()|\\[\\]\\\\{},;]*\\b(?:' + PAGES.join('|') + ')\\.html(?!:\\d)(?:[?#][^\\s"\'`<>()|\\[\\]\\\\{}]*)?', 'g');
 // A page of the site that nobody knows: href="glosary.html", ](../../site/quizz.html), href('termz.html').
 const UNKNOWN = /(?:href=\\?["']|href\(["']|\]\((?:\.\.\/)*site\/|`site\/)([a-z0-9-]+\.html)/g;
 // A page and its parameters as two texts: href('quiz.html', 'topics=sql&start=1').
