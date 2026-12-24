@@ -4,7 +4,7 @@
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
 import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
-import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason, readLine, report } from '../tools/prescreen.mjs';
+import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason, readLine, recordsOf, report, sameJob } from '../tools/prescreen.mjs';
 import { dueBoards, looksRight, mayAsk, sweep, SYSTEMS, waitUntil } from '../tools/board-sweep.mjs';
 
 let pass = 0, fail = 0;
@@ -129,11 +129,13 @@ for (const [name, one, two] of [
   ['UltiPro', 'https://recruiting.ultipro.com/ACM1000/JobBoard/0a1b2c3d-0000-0000-0000-000000000000/OpportunityDetail?opportunityId=a1', 'https://recruiting.ultipro.com/ACM1000/JobBoard/0a1b2c3d-0000-0000-0000-000000000000/OpportunityDetail?opportunityId=a2'],
   ['saashr', 'https://secure7.saashr.com/ta/6202394.careers?ShowJob=11', 'https://secure7.saashr.com/ta/6202394.careers?ShowJob=12'],
   ['Hacker News', 'https://news.ycombinator.com/item?id=11', 'https://news.ycombinator.com/item?id=12'],
+  ['a short number on two sites', 'https://acme.com/careers/job/123', 'https://other.com/careers/job/123'],
   ['Moka', 'https://app.mokahr.com/social-recruitment/acme/140576#/job/a1', 'https://app.mokahr.com/social-recruitment/acme/140576#/job/a2'],
   ['Workday, the same number at two employers', 'https://acme.wd1.myworkdayjobs.com/External/job/Reston/Analyst_JR100', 'https://other.wd5.myworkdayjobs.com/Careers/job/Mesa/Technician_JR100'],
 ]) check(`two jobs have two keys: ${name}`, postingKey(one) !== postingKey(two), postingKey(one));
 for (const [name, one, two] of [
-  ['Eightfold', 'https://acme.eightfold.ai/careers?domain=acme.com&pid=11&utm_source=x', 'https://acme.eightfold.ai/careers/job/11?domain=acme.com'],
+  ['Eightfold', 'https://acme.eightfold.ai/careers?domain=acme.com&pid=45684583&utm_source=x', 'https://acme.eightfold.ai/careers/job/45684583?domain=acme.com'],
+  ['Eightfold, on the address of the employer', 'https://acme.eightfold.ai/careers?pid=45684583&domain=acme.com', 'https://careers.acme.com/careers/job/45684583-data-analyst'],
   ['ADP', 'https://workforcenow.adp.com/recruitment.html?cid=a&ccId=1&jobId=11&lang=en_US', 'https://workforcenow.adp.com/recruitment.html?jobId=11&cid=a'],
   ['Workday', 'https://acme.wd1.myworkdayjobs.com/External/job/Reston/Analyst_JR100', 'https://acme.wd1.myworkdayjobs.com/en-US/Careers/job/Reston/Analyst_JR100-1?source=x'],
   ['any page', 'https://www.acme.com/jobs/analyst/?utm_source=x&lang=en#apply', 'http://acme.com/jobs/analyst'],
@@ -226,6 +228,53 @@ const quiet = markPipeline(PIPELINE, [{ ...job(1, 'read', 'read 3.9: x'), addon:
 same('a job the add-on rules out leaves no trace in the file', quiet.text, PIPELINE);
 same('the reason without its verdict', [reason({ line: 'read 3.9: a: b' }), reason({ line: 'skip: pay: $1' })], ['a: b', 'pay: $1']);
 
+// One job, whatever its link: an equal title, and one employer name is the start of the other.
+for (const [name, a, b, want] of [
+  ['a short and a long name', ['Orbit', 'Industrial Engineer'], ['Orbit Technology', 'Industrial Engineer'], true],
+  ['a name with a country', ['Pine USA', 'Associate, Fraud'], ['Pine', 'Associate, Fraud'], true],
+  ['a name with a web ending', ['Pine.dev', 'Support Engineer'], ['Pine', 'Support Engineer'], true],
+  ['one word or two', ['CareLine', 'Analyst'], ['Care Line Inc', 'Analyst'], true],
+  ['two names that start with the same letters', ['Circle', 'Support Engineer'], ['CircleOne', 'Support Engineer'], false],
+  ['two titles', ['Orbit', 'Industrial Engineer'], ['Orbit', 'Process Engineer'], false],
+  ['no name', ['', 'Analyst'], ['Orbit', 'Analyst'], false],
+  ['a job number in brackets', ['Orbit', 'Data Engineer (R1237)'], ['Orbit', 'Data Engineer'], true],
+  ['two job numbers', ['Orbit', 'Planner 2 (33744)'], ['Orbit', 'Planner 2 (29929)'], true],
+  ['two teams in brackets', ['Orbit', 'Engineer (Electrical)'], ['Orbit', 'Engineer (Mechanical)'], false],
+  ['a team in one of them', ['Orbit', 'Analyst (Risk)'], ['Orbit', 'Analyst'], true],
+  ['remote in one, a team in the other', ['Orbit', 'Analyst (Remote)'], ['Orbit', 'Analyst (Risk)'], true],
+]) same(`one job: ${name}`, sameJob({ company: a[0], title: a[1] }, { company: b[0], title: b[1] }), want);
+
+// What stands in the tracker or waits in pipeline.md is not offered again.
+const own = recordsOf(readTracker(`| 1 | 2026-12-15 | Orbit | Support Engineer | 4.0/5 | Applied | - | - | - | https://careers.orbit.com/careers/job/44541908 |
+| 2 | 2026-12-18 | Orbit Technology | Industrial Engineer | 4.0/5 | Applied | - | - | - | https://careers.orbit.com/careers/job/45684583 |
+| 3 | 2026-12-20 | Hill | Analyst | 4.0/5 | Applied | - | - | - | https://example.com/3 |
+| 4 | 2026-12-20 | Hill Inc | Planner | 4.0/5 | Applied | - | - | - | https://example.com/4 |
+| 5 | 2026-12-20 | Birch Insurance | Analyst | 4.0/5 | Applied | - | - | - | https://example.com/5 |
+| 6 | 2026-11-01 | Birch | Planner | 4.0/5 | Applied | - | - | - | https://example.com/6 |`), readPipeline(`## Pending
+
+- [ ] https://pine.dev/jobs/7 | Pine | Support Engineer | Remote
+- [x] https://pine.dev/jobs/8 | Pine | Data Analyst | Remote
+`), '2026-12-24');
+const flag = (company, title, url = 'https://example.com/9') => own.flag({ url, company, title });
+for (const [name, got, want] of [
+  ['one position on another address', flag('Some name', 'Some title', 'https://orbit.eightfold.ai/careers?pid=45684583&domain=orbit.com'), 'in the tracker as #2, Orbit Technology (Applied 2026-12-18)'],
+  ['a shorter name', flag('Orbit', 'Industrial Engineer'), 'in the tracker as #2, Orbit Technology (Applied 2026-12-18)'],
+  ['the same name', flag('Hill', 'Analyst'), 'in the tracker as #3 (Applied 2026-12-20)'],
+  ['a job that waits under another link', flag('Pine.dev', 'Support Engineer'), 'waits in pipeline.md under another link: https://pine.dev/jobs/7'],
+  ['another number on the same site is another opening', flag('Pine', 'Support Engineer', 'https://www.pine.dev/jobs/70'), null],
+  ['a waiting job is not a double of itself', flag('Pine', 'Support Engineer', 'https://pine.dev/jobs/7'), null],
+  ['a job that is done does not wait', flag('Pine', 'Data Analyst'), null],
+  ['two applications to one employer', flag('Hill LLC', 'Buyer'), 'employer limit: 2 applications in 30 days'],
+  ['two applications, one under a similar name', flag('Orbit', 'Buyer'), null],
+]) same(`on record: ${name}`, got, want);
+// A similar name can be another employer, so it only asks.
+for (const [name, company, want] of [
+  ['one of them under a similar name', 'Orbit', 'employer limit? 2 applications in 30 days, with #2 Orbit Technology'],
+  ['both under a similar name', 'Hill Grand Vacations', 'employer limit? 2 applications in 30 days, with #3 Hill, #4 Hill Inc'],
+  ['the second one is too old to count', 'Birch', null],
+  ['another name', 'Hilltop', null],
+]) same(`employer limit, ${name}`, own.doubt({ company }), want);
+
 const found = [
   { company: 'Acme, Inc.', title: 'Data Analyst', verdict: 'read', score: 4.1, age: 30, url: 'u1' },
   { company: 'Acme', title: 'Data Analyst (Remote)', verdict: 'read', score: 4.0, age: 2, url: 'u2' },
@@ -236,6 +285,8 @@ const found = [
 ];
 foldRepeats(found);
 same('a repeated posting counts once', [found[0].copies, found[1].verdict, found[1].line], [2, 'skip', 'skip: repeated posting of u1']);
+const twins = [['Pine', 'Support Engineer'], ['Pine.dev', 'Support Engineer'], ['Orbit', 'Engineer (Electrical)'], ['Orbit', 'Engineer (Mechanical)'], ['', 'Planner'], ['', 'Planner']].map(([company, title], i) => ({ company, title, verdict: 'read', score: 4, url: `t${i}` }));
+same('a repeat under a similar name counts once; two teams, or two jobs without a name, are no repeats', foldRepeats(twins).map((j) => j.verdict), ['read', 'skip', 'read', 'read', 'read', 'read']);
 same('what to add: `read` first, the last week first in it, and never a job the add-on rules out', [bestFirst(found).map((j) => j.url), bestFirst(found, 1).map((j) => j.url)], [['u3', 'u1', 'u4'], ['u3']]);
 same('a line of a list: only a real date counts as one', [readLine('https://x.co/1 | Acme | Data Analyst | Remote | 2026-12-20'), readLine('- [ ] https://x.co/2 | Acme | Data Analyst | Remote | soon').posted, readLine('https://x.co/3')], [{ url: 'https://x.co/1', company: 'Acme', title: 'Data Analyst', place: 'Remote', posted: '2026-12-20' }, '', { url: 'https://x.co/3', company: '', title: '', place: '', posted: '' }]);
 

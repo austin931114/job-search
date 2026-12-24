@@ -23,6 +23,9 @@
 //
 // Read the jobs marked `read` first, then `maybe`. The rules know the title, place, pay, years and
 // travel. They do not know whether the work itself fits, so a person or a model still reads those.
+// A job that is in the tracker, or that waits in pipeline.md under a link of another site, is stopped, also
+// when the employer's name is written shorter or longer there. `employer limit?` in a line means that a
+// similar name in the tracker may be the same employer: look there before you apply.
 // [Square brackets] at the end of a line compare the posting with the CV. They are for the terminal:
 // the tool never saves them, because pipeline.md is public.
 //
@@ -52,8 +55,32 @@ const DAY = 24 * 60 * 60 * 1000;
 export const isoDay = (ms = Date.now()) => new Date(ms - new Date(ms).getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 const daysSince = (day, today) => Math.round((Date.parse(today) - Date.parse(day)) / DAY);
 const readText = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '');
-const plain = (s) => String(s ?? '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/\b(?:inc|llc|ltd|corp|corporation|company|co|the|group|holdings)\b/g, ' ').replace(/[^a-z0-9]/g, '');
-const sameJob = (company, title) => `${plain(company)}|${plain(title)}`;
+
+// ── Is it the same job? ─────────────────────────────────────────────
+
+const words = (s) => String(s ?? '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/\b(?:inc|llc|ltd|corp|corporation|company|co|the|group|holdings)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const plain = (s) => words(s).replace(/ /g, '');
+// Equal names, or one is the start of the other. "Micron" and "Micron Technology" are one employer, but "Hilton"
+// and "Hilton Grand Vacations" are two. So a similar name alone never stops a job.
+function similarName(a, b) {
+  const x = words(a), y = words(b);
+  return Boolean(x && y) && (`${x} `.startsWith(`${y} `) || `${y} `.startsWith(`${x} `) || plain(a) === plain(b));
+}
+// What a title has in brackets, without a job number, "remote" and "m/f/d". "(Electrical)" and "(Mechanical)" are two jobs.
+const inBrackets = (title) => [...String(title ?? '').toLowerCase().matchAll(/\((.*?)\)/g)].map((m) => m[1].trim()).filter((x) => !/^(?:[a-z]{0,4}[- ]?\d{3,}|remote|hybrid|on-?site|us|usa|[mfwdx](?:\/[mfwdx])+)$/.test(x)).join(' ');
+// One job, whatever its link: an equal title at a similar name. On record, 15 of 16 such pairs were one employer.
+export function sameJob(a, b) {
+  const x = inBrackets(a.title), y = inBrackets(b.title);
+  return plain(a.title) !== '' && plain(a.title) === plain(b.title) && (!x || !y || x === y) && similarName(a.company, b.company);
+}
+const site = (url) => postingKey(url).split(/[:/]/)[0];
+// Finds the first job of a list that is the same as this one, and that fits.
+function jobIndex(list = []) {
+  const byTitle = new Map();
+  const add = (j) => { const k = plain(j.title); if (!byTitle.has(k)) byTitle.set(k, []); byTitle.get(k).push(j); };
+  list.forEach(add);
+  return { add, find: (job, fits = () => true) => byTitle.get(plain(job.title))?.find((j) => sameJob(j, job) && fits(j)) };
+}
 
 // ── What the system knows already ───────────────────────────────────
 
@@ -81,20 +108,29 @@ export function readPipeline(text) {
   }
   return jobs;
 }
-export function openRecords({ files = FILES, today = isoDay() } = {}) {
-  const tracker = readTracker(readText(files.tracker));
-  const pipeline = readPipeline(readText(files.pipeline));
+export const openRecords = ({ files = FILES, today = isoDay() } = {}) => ({ ...recordsOf(readTracker(readText(files.tracker)), readPipeline(readText(files.pipeline)), today), files });
+export function recordsOf(tracker, pipeline, today = isoDay()) {
   const byLink = new Map(tracker.flatMap((r) => r.links.map((u) => [postingKey(u), r])));
-  const byJob = new Map(tracker.map((r) => [sameJob(r.company, r.title), r]));
+  const inTracker = jobIndex([...tracker].reverse()); // the newest row first
+  const listed = new Set(pipeline.map((j) => postingKey(j.url)));
+  const waiting = jobIndex(pipeline.filter((j) => j.section === 'pending' && j.line.startsWith('- [ ]')));
+  const sent = tracker.filter((r) => r.sent && daysSince(r.date, today) <= LIMITS.employerDays);
   // What stands in the way of applying, or null.
   function flag(job) {
-    const own = byLink.get(postingKey(job.url)) ?? byJob.get(sameJob(job.company, job.title));
-    if (own) return `in the tracker as #${own.n} (${own.status} ${own.date})`;
-    const recent = tracker.filter((r) => r.sent && plain(r.company) === plain(job.company) && daysSince(r.date, today) <= LIMITS.employerDays);
-    if (recent.length >= LIMITS.employerMax) return `employer limit: ${recent.length} applications in ${LIMITS.employerDays} days`;
-    return null;
+    const key = postingKey(job.url), own = byLink.get(key) ?? inTracker.find(job);
+    if (own) return `in the tracker as #${own.n}${plain(own.company) === plain(job.company) ? '' : `, ${own.company}`} (${own.status} ${own.date})`;
+    // Two numbers on one site are two openings.
+    const twin = listed.has(key) ? null : waiting.find(job, (j) => site(j.url) !== site(job.url));
+    if (twin) return `waits in pipeline.md under another link: ${twin.url}`;
+    const n = sent.filter((r) => plain(r.company) === plain(job.company)).length;
+    return n >= LIMITS.employerMax ? `employer limit: ${n} applications in ${LIMITS.employerDays} days` : null;
   }
-  return { tracker, pipeline, flag, files };
+  // The limit may be reached if a similar name is the same employer. Somebody has to look, or null.
+  function doubt(job) {
+    const near = sent.filter((r) => similarName(r.company, job.company)), other = near.filter((r) => plain(r.company) !== plain(job.company));
+    return other.length && near.length >= LIMITS.employerMax ? `employer limit? ${near.length} applications in ${LIMITS.employerDays} days, with ${other.map((r) => `#${r.n} ${r.company}`).join(', ')}` : null;
+  }
+  return { tracker, pipeline, flag, doubt };
 }
 
 // ── The screening ───────────────────────────────────────────────────
@@ -122,6 +158,8 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
     const age = /^\d{4}-/.test(posted ?? '') ? Math.max(0, daysSince(posted, today)) : null;
     const flag = records?.flag({ ...job, title }) ?? (age > maxAge ? `posted ${age} days ago` : null);
     if (flag && result.verdict !== 'skip') { result.verdict = 'skip'; result.stops.push(flag); result.line = `skip: ${flag}`; }
+    const doubt = result.verdict === 'skip' ? null : records?.doubt(job);
+    if (doubt) result.line += `; ${doubt}`;
     const own = result.verdict !== 'skip' ? addon?.check?.([title, ...posting.text.split(/\n|(?<=[a-z0-9)]{2}[.!?;])\s+(?=[A-Z])/)], posting.questions ?? []) : null;
     out.push({ ...job, title, place, posted, age, ...result, addon: own?.drop?.length ? own.drop : null, addonNotes: own?.notes ?? [] });
   });
@@ -131,13 +169,13 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
 
 // One employer often posts one job several times. The first one of the list stays, the others are repeats of it.
 export function foldRepeats(out) {
-  const first = new Map();
+  const firsts = jobIndex();
   for (const j of out) {
     if (j.verdict !== 'read' && j.verdict !== 'maybe') continue;
-    const key = sameJob(j.company, j.title);
-    if (!first.has(key)) { first.set(key, j); continue; }
-    first.get(key).copies = (first.get(key).copies ?? 1) + 1;
-    Object.assign(j, { verdict: 'skip', stops: ['repeated posting'], line: `skip: repeated posting of ${first.get(key).url}` });
+    const first = firsts.find(j);
+    if (!first) { firsts.add(j); continue; }
+    first.copies = (first.copies ?? 1) + 1;
+    Object.assign(j, { verdict: 'skip', stops: ['repeated posting'], line: `skip: repeated posting of ${first.url}` });
   }
   return out;
 }

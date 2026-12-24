@@ -56,11 +56,12 @@ export function postingKey(url) {
   if ((m = /\/\/([^./]+)\.[^/]*myworkdayjobs\.com\/.*_([A-Z0-9-]+?)(?:-\d)?(?:\/apply.*)?(?:\?.*)?$/i.exec(u))) return `wd:${m[1].toLowerCase()}:${m[2].toUpperCase()}`;
   if ((m = /workable\.com\/(?:[^/]+\/)?j\/([A-Z0-9]+)/i.exec(u))) return `wk:${m[1].toUpperCase()}`;
   if ((m = /applytojob\.com\/apply\/([a-z0-9]+)/i.exec(u))) return `jz:${m[1].toLowerCase()}`;
+  // Eightfold shows one position on its own address and on the employer's, under the same long number.
+  if ((m = /\/careers(?:\/job\/|\?(?:[^#]*&)?pid=)(\d{8,})/i.exec(u))) return `ef:${m[1]}`;
   // Many boards keep the number of the job behind "?", and some a whole address behind "#/".
   const [page, hash = ''] = u.split('#'), [path, query = ''] = page.split('?');
   const params = query.split('&').filter((x) => JOB_PARAM.test(x.split('=')[0]) && x.includes('=')).sort();
-  const key = `${path.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/\/$/, '')}${params.length ? `?${params.join('&')}` : ''}${hash.startsWith('/') ? `#${hash.split('?')[0]}` : ''}`;
-  return key.toLowerCase().replace(/\/careers\?pid=(\d+)$/, '/careers/job/$1');
+  return `${path.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/\/$/, '')}${params.length ? `?${params.join('&')}` : ''}${hash.startsWith('/') ? `#${hash.split('?')[0]}` : ''}`.toLowerCase();
 }
 
 // ── Text ────────────────────────────────────────────────────────────
