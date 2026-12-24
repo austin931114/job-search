@@ -561,6 +561,8 @@
       ],
       q: "A startup offers 12,000 options at a $1.50 strike. How do you value them?",
       a: "I'd start with five questions: the total fully diluted shares, the strike price and the date of the last 409A valuation, the last preferred price and its preference terms, the exercise window after leaving, and whether these are ISOs or NSOs. Say there are 12 million shares, so my grant is 0.1%. At the 409A price the options are worth about zero today, by design. At a $6 preferred price the paper spread is $4.50 a share, or $54,000 over four years, but employees hold common stock, which sits behind the investors' preferences, so that is an upper marker, not a value. Keeping the options after leaving would cost $18,000 in cash within the window, plus tax. So in my comparison I'd count them at zero and show the upside separately.",
+      short: "I'd ask five things first: fully diluted shares, the strike and last 409A date, the preferred price and its preferences, the exercise window, and ISO or NSO. If there are 12 million shares, my grant is 0.1%. At the 409A price it's worth about zero; at a $6 preferred price the paper spread is $54,000 over four years, an upper marker, not a value. So I'd count it at zero and show the upside separately.",
+      points: ["**Five questions.** Share count, strike and 409A date, preferred price and preferences, exercise window, ISO or NSO.", "**Your percentage.** Options divided by fully diluted shares: 12,000 of 12 million is 0.1%.", "**Zero by design.** At the 409A price, the options are worth about zero today.", "**Upper marker.** The preferred price gives a paper value, but common stock sits behind investors' preferences.", "**Cost to keep.** Keeping them after leaving costs $18,000 within the window, plus tax."],
       basis: "sample",
       s: "usc422 cfr409a irs427"
     },
@@ -569,6 +571,7 @@
       group: "offer",
       imp: "less",
       title: "Form I-9 and E-Verify",
+      why: "Every new hire fills in Form I-9, though it rarely needs preparation. It comes only after you accept an offer, and you choose the documents [[eeoc_cit m274]], so you can answer an early request for ID copies calmly.",
       terms: ["form-i-9", "e-verify"],
       what: "Every new hire fills in Form I-9. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). You choose which documents to show, so an employer may not insist on one, such as the green card, if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
       table: {
@@ -597,6 +600,8 @@
       ],
       q: "Explain what Form I-9 asks of a new hire.",
       a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for your status, and a permanent resident writes the USCIS number from the card. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport or a green card, or one from List B and one from List C, such as a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and the photo on a passport, a green card or a work permit card is matched. When a green card shown at hiring later expires, the employer should not ask for a new one for that job.",
+      short: "After you accept the offer, and by your first day of paid work, you fill in Section 1: you tick the box for your status. Within three business days the employer checks your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport, or one from List B and one from List C. An E-Verify employer opens a case by the third business day.",
+      points: ["**After the offer.** Section 1 comes after you accept, by your first day of paid work.", "**Employer's part.** It checks your documents and completes Section 2 within three business days.", "**Your choice.** One List A document, or one from List B plus one from List C.", "**E-Verify.** A case by the third business day, with photo matching for some documents.", "**No reverification.** A green card shown at hiring isn't reverified for that job when it expires."],
       basis: "know",
       s: "i9_s1 i9_s2 m274 uscis_i9 everify_photo"
     },
@@ -605,6 +610,7 @@
       group: "offer",
       imp: "less",
       title: "What you sign: non-compete and invention clauses",
+      why: "Restrictive clauses come in some offer letters, and they can limit your next job or claim your side projects. Virginia's ban on non-competes covers low-wage employees, anyone entitled to overtime and licensed health care professionals [[va_nc doli_aww]], so a salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable.",
       what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. People paid mainly by commission or bonus don't count as low-wage, and since July 1, 2026 the ban also covers licensed health care professionals at any pay. [[va_nc doli_aww]] A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable. This is general information, not legal advice.",
       table: {
         head: ["Clause", "What to check"],
@@ -634,6 +640,8 @@
       ],
       q: "The offer includes a two-year non-compete. What do you ask?",
       a: "I'd ask four things, politely and in writing. First, how long it lasts and where: two years nationwide is broad for a mid-level role, so I'd ask for twelve months and a list of named competitors. Second, whether it applies if I'm let go without cause; for agreements signed after July 1, 2026, Virginia doesn't enforce it then unless severance was promised when I signed. Third, I'd check whether the role is overtime-eligible, because then Virginia bans the non-compete outright. Fourth, I'd ask to list my prior work and side projects on the invention assignment, and to carve out what I build on my own time with my own equipment. None of this is legal advice; for a big clause, a short call with an employment lawyer is worth it.",
+      short: "I'd ask for twelve months and named competitors instead of two years nationwide. I'd ask whether it applies if I'm let go without cause: for agreements signed after July 1, 2026, Virginia doesn't enforce it then unless severance was promised when I signed. I'd check whether the role is overtime-eligible, because then Virginia bans it outright. And I'd list my prior work and side projects on the invention assignment.",
+      points: ["**Narrow it.** A shorter time, named competitors and the work you actually do.", "**Let go without cause.** For agreements signed after July 1, 2026, Virginia won't enforce it then unless severance was promised.", "**Overtime-eligible.** If the role is entitled to overtime, Virginia bans the non-compete outright.", "**Invention assignment.** List prior work and side projects; carve out your own time and equipment.", "**In writing.** Ask politely and in writing; for a big clause, call an employment lawyer."],
       basis: "sample",
       s: "va_nc doli_aww ml_noncompete ftc_nc ftc_nc_page"
     }

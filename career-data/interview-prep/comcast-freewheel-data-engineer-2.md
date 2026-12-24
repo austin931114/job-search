@@ -127,10 +127,11 @@ In order of importance:
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "Why data engineering?"
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only an unread 2025 prep guide describes a take-home ([16]); no reports either way.
 - Less important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: third-party guides say Comcast's first interview is often a HireVue video (all Comcast roles; [23]); no FreeWheel report has one.
+- Less important: [Object storage outside AWS: B2, R2 and MinIO](../../site/subject.html?id=objstore) `objstore`: minIO, the on-premises object store in the posting's second duty list, and pointing S3 tools at it. Low priority.
 
 Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day; ad tech basics are covered by `adtech` and `ind-ad`):
 - Reading a Spark job in Scala, the language of the team's log application: no match for Scala beyond a few lines on Datasets (`langs` covers Java, JavaScript and Go, not Scala). Low priority, since the posting accepts Python.
-- Teradata and minIO, the on-premises warehouse and object store in the posting's second duty list: no match for either as a tool (Teradata appears only as an employer in the AI engineer guide; an earlier check counted a data center page, but that match was inside the word "Dominion"). `worktools` gives the general way to talk about an unused tool. Low priority.
+- Teradata, the on-premises warehouse in the posting's second duty list: no match as a tool (Teradata appears only as an employer in the AI engineer guide and in the note on this posting in Object storage outside AWS: B2, R2 and MinIO (`objstore`), which now covers minIO; an earlier check counted a data center page, but that match was inside the word "Dominion"). `worktools` gives the general way to talk about an unused tool. Low priority.
 
 ## Gaps and how to answer them (Less important)
 

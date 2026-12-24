@@ -1,8 +1,8 @@
 // Draws an interview guide from window.INTERVIEW[id] (data/interview/*.js).
 // build(guide) returns HTML text and uses no page objects, so Node can run it too (to make a one-file copy).
 // pen(guide, page) draws single topics, patterns and cases, so that subject.html can put pieces of several guides on one page.
-// wire(root) adds the behavior: the "Only More important" filter, open and close all answers, and the
-// marker for the section being read. In every text, [[key other]] names sources; they become small numbered links.
+// wire(root) adds the behavior: the "Only More important" filter, open and close all answers, the ratings of answers said out
+// loud, and the marker for the section being read. In every text, [[key other]] names sources; they become small numbered links.
 // A guide may leave out symptoms, commands, patterns, scenarios and leadership: the part is not drawn. It may also put
 // its own words in G.labels (the keys are in say() calls below; {n} becomes the number of items) and group its sources
 // with G.sourceGroups (names in order) and g on a source.
@@ -118,7 +118,7 @@
     }
     // ---------------- the two study modes (page.mode, set by subject.html): quick review and deep dive
     // A question to answer out loud first: a timer, then the answer on a tap, then the points to tick (when there are any)
-    // and a rating. wire() runs the timer and keeps the rating in this browser (s.said[key]).
+    // and a rating. wire() runs the timer and records the rating in the answer log (kind say, id: key).
     function recall(key, q, inside, points) { return recallHtml(key, fmt(q), inside, (points || []).map(txt)); }
     // The first sentence of an answer, the one line to say; the rest stays closed.
     function oneLine(a) {
@@ -335,7 +335,8 @@
   }
 
   // ------------------------------------------------------------ behavior
-  // store (optional): { get(key), set(key, value) } remembers the filter on this device.
+  // store (optional): { get(key), set(key, value) } remembers the filter on this device. store.log: the answer log, if the page
+  // has read it already. Returns { reveal(el) }: shows a part that is closed or hidden by the filter, and goes to it.
   function wire(root, store) {
     var secs = Array.prototype.slice.call(root.querySelectorAll('section.topic')), links = root.querySelectorAll('[data-sec]'), bar = root.querySelector('.iv-bar'), side = root.querySelector('.toc-side'), current = null, queued = false;
     function all(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
@@ -357,21 +358,47 @@
       if (scrollY < 40) return;
       for (var i = 0; i < tops.length; i++) if (shown(items[i])) { scrollBy(0, items[i].getBoundingClientRect().top - tops[i]); return; }
     }
-    function setMore(on) { root.classList.toggle('only-more', on); press('more', on); if (store) store.set('more', on); }
+    // keep: false leaves the setting on this device as it is, for a link that has to show a hidden part.
+    function setMore(on, keep) { root.classList.toggle('only-more', on); press('more', on); if (store && keep !== false) store.set('more', on); }
+    // The tags (data-imp) are on the items. A list, a table or a card whose items are all Less important or Can skip gets the tag
+    // too, with its heading, so the filter leaves no heading without a text. When nothing of a numbered part is left, it says so.
+    (function lift() {
+      function list(x) { return Array.prototype.slice.call(x); }
+      function low(e) { var i = e.getAttribute('data-imp'); return i === 'less' || i === 'skip'; }
+      function allLow(els) { return els.length > 0 && els.every(low); }
+      function tag(e) { if (!e.hasAttribute('data-imp')) e.setAttribute('data-imp', 'less'); }
+      function withHead(e) { tag(e); var h = e.previousElementSibling; if (h && /^H[2-5]$/.test(h.tagName)) tag(h); }
+      all('ul.index, .rows').forEach(function (l) { if (allLow(list(l.children))) withHead(l); });
+      all('.tw').forEach(function (w) { if (allLow(list(w.querySelectorAll('tbody > tr')))) withHead(w); });
+      // What introduces a card (its heading and the line under it) goes when the rest goes.
+      all('.card').forEach(function (c) { if (allLow(list(c.children).filter(function (e) { return !/^H[2-5]$/.test(e.tagName) && !e.matches('.ih, p.what, p.muted, p.small'); }))) tag(c); });
+      all('h3.group').forEach(function (h) {
+        for (var mine = [], e = h.nextElementSibling; e && !e.matches('h3.group'); e = e.nextElementSibling) mine.push(e);
+        if (allLow(mine)) tag(h);
+      });
+      secs.forEach(function (x) {
+        if (!allLow(list(x.children).filter(function (e) { return !e.classList.contains('topic-head'); }))) return;
+        x.querySelector('.topic-head').insertAdjacentHTML('afterend', '<p class="only-note muted">Everything in this part is Less important, so the filter hides it. <button type="button" class="linkish" data-show-all>Show it</button></p>');
+      });
+    })();
     function setOpen(on) { all('details.model').forEach(function (d) { d.open = on; }); press('open', on, on ? 'Close all answers' : 'Open all answers'); }
 
     root.addEventListener('click', function (e) {
       var b = e.target.closest('[data-tool]');
+      if (e.target.closest('[data-show-all]')) { setMore(false); spy(); return; }
       if (!b) return;
       var on = b.getAttribute('aria-pressed') !== 'true';
       steady(function () { if (b.getAttribute('data-tool') === 'more') setMore(on); else setOpen(on); });
       spy();
     });
 
-    // Saying an answer out loud (recall() above): a timer, the answer on a tap, then a rating. The ratings stay in this
-    // browser, in s.said[key] (the last six). They are not sent to serve.js, which refuses a whole batch with an unknown kind.
-    var Prep = typeof window !== 'undefined' && window.Prep;
-    function lastSaid(key) { var l = Prep ? (Prep.load().said || {})[key] : null; return l && l.length ? l[l.length - 1] : null; }
+    // Saying an answer out loud (recall() above): a timer, the answer on a tap, then a rating. Each rating goes to the answer
+    // log ({ kind: 'say', id: key, rate, secs, of, pts }), like a quiz answer, so the laptop, the iPad and the voice quiz agree
+    // on what to say again. learn/review.js said() reads them back, with the older ones that only this browser has (state.said).
+    var Prep = typeof window !== 'undefined' && window.Prep, SAID = {};
+    function readSaid(log) { var L = window.Learn, s = Prep.load(); SAID = L && L.said ? L.said(log || s.log, s.said) : s.said || {}; }
+    if (Prep) readSaid(store && store.log);
+    function lastSaid(key) { var l = SAID[key]; return l && l.length ? l[l.length - 1] : null; }
     function clock(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
     function paintSaid(box) {
       var last = lastSaid(box.getAttribute('data-say')), art = box.closest('.item'), chip = art && art.querySelector('.ih [data-state]');
@@ -401,7 +428,8 @@
       var key = box.getAttribute('data-say'), boxes = box.querySelectorAll('[data-pt]'), rec = { r: r.getAttribute('data-r'), at: new Date().toISOString() };
       if (box.getAttribute('data-secs')) rec.secs = +box.getAttribute('data-secs');
       if (boxes.length) { rec.of = boxes.length; rec.pts = Array.prototype.filter.call(boxes, function (c) { return c.checked; }).map(function (c) { return +c.getAttribute('data-pt'); }); }
-      Prep.update(function (s) { s.said = s.said || {}; var l = s.said[key] = s.said[key] || []; l.push(rec); if (l.length > 6) l.splice(0, l.length - 6); });
+      Prep.record({ kind: 'say', id: key, rate: rec.r, secs: rec.secs, of: rec.of, pts: rec.pts });
+      (SAID[key] = SAID[key] || []).push(rec);
       paintSaid(box);
       var note = box.querySelector('[data-rated]');
       if (note) note.textContent = rec.r === 'got' ? ' Saved.' : ' Saved. It comes back in your review.';
@@ -412,16 +440,21 @@
       var d = e.target, box = d.classList && d.classList.contains('reveal') && d.open && d.closest('[data-say]');
       if (box) stopTimer(box);
     }, true);
-    all('[data-say]').forEach(paintSaid);
+    function paintAllSaid() { all('[data-say]').forEach(paintSaid); }
+    paintAllSaid();
+    // The answers of the other devices, when the page has not read the log.
+    if (Prep && Prep.answers && !(store && store.log) && all('[data-say]').length) Prep.answers(function (log) { readSaid(log); paintAllSaid(); });
 
     // A link to a hidden or closed item shows it first.
+    function reveal(el, where) {
+      for (var d = el.closest('details'); d; d = d.parentNode.closest('details')) d.open = true;
+      if (!shown(el) && root.classList.contains('only-more')) setMore(false, false);
+      room();
+      el.scrollIntoView(where || true);
+    }
     function show() {
       var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (!el || !root.contains(el)) return;
-      if (!shown(el) && root.classList.contains('only-more')) setMore(false);
-      for (var d = el.closest('details'); d; d = d.parentNode.closest('details')) d.open = true;
-      room();
-      el.scrollIntoView();
+      if (el && root.contains(el)) reveal(el);
     }
 
     // Mark the section being read, and keep its chip in view in the bar.
@@ -446,9 +479,10 @@
     addEventListener('beforeprint', function () { closed = all('details').filter(function (d) { return !d.open; }); closed.forEach(function (d) { d.open = true; }); });
     addEventListener('afterprint', function () { closed.forEach(function (d) { d.open = false; }); closed = []; });
 
-    if (store && store.get('more')) setMore(true);
+    if (store && store.get('more')) setMore(true, false);
     spy();
     show();
+    return { reveal: reveal };
   }
 
   var api = { build: build, layout: layout, wire: wire, pen: pen, recallHtml: recallHtml };

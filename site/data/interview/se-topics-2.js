@@ -1044,6 +1044,8 @@
       ],
       q: "You get the documentation of an API that you have never used, and two hours to load its orders into our system. How do you go about it?",
       a: "I spend the first fifteen minutes reading, not typing. I look for four things: how I sign in, how the results are split into pages, what the limits are, and what an error looks like. Then I make one call by hand, with a tool like curl, and look at one real order. The field names in the documentation and in the data are not always the same. Next I write the smallest version: one page of orders, mapped to our fields, and saved. I run it and count. Then I add the pages, and I stop when the API says that there are no more. After that come the errors. If I get a 429, I wait as long as the API asks and try again. If a single order is broken, I write it to a list of failures and go on, so that one bad row doesn't stop the whole load. At the end I compare three counts: how many orders the API reported, how many I saved, and how many failed, each with its reason. In the last ten minutes I write down how to run it, and what I'd add next, such as loading only the new orders.",
+      short: "I read for fifteen minutes first: how I sign in, how pages work, the limits, and what an error looks like. Then I call it once by hand and look at one real order. I load one page, mapped and counted, then add paging, waits on a 429, and a list for broken orders. At the end I compare three counts: reported, saved and failed.",
+      points: ["**Read first.** Sign-in, paging, limits and errors, before typing anything.", "**One call by hand.** Look at a real order; field names can differ from the docs.", "**Smallest version.** One page, mapped and saved, then run it and count.", "**Errors and limits.** Wait as long as a 429 asks; log broken orders and go on.", "**Three counts.** Reported, saved and failed with reasons, then how to run it."],
       basis: "know",
       s: "tally_fde"
     },
@@ -1094,6 +1096,8 @@
       ],
       q: "Halfway through a fixed-price project, the customer asks for a feature that is not in the statement of work. What do you do?",
       a: "I don't say no on the call, and I don't say yes. First I make sure that I understand it. \"What would this let your team do?\" Sometimes it's already possible with what we're building, and a short demo settles it. If it's new work, I check it against the statement of work, which says what we deliver and how it's accepted. Then I write down what it would take: the days, what it would push back, and the risk to the go-live date. I take that to my project manager the same day, because a change to scope and price is agreed with the customer, not by me alone. Then we give the customer two honest choices. We add it as a change to the contract, with more days or a new date. Or we finish what we agreed, go live on time, and plan the feature as the next phase. I say which one I'd pick, and why. Often the customer chooses the second, once they see the date. What I never do is build it quietly. Unplanned work is how fixed-price projects end late, and then nobody trusts the next estimate.",
+      short: "I don't say yes or no on the call. I ask what it would let their team do, because sometimes we already cover it. If it's new work, I write down the days, what it pushes back and the risk to go-live, and take it to my project manager that day. Then the customer chooses: a contract change, or the feature as the next phase.",
+      points: ["**Neither yes nor no.** Understand first: what would this let their team do?", "**Size it.** Days, what it pushes back, and the risk to the go-live date.", "**Not alone.** Take it to the project manager the same day; scope and price are agreed with the customer.", "**Two honest choices.** A contract change with more days, or go live on time and add it next phase.", "**Never quietly.** Unplanned work makes fixed-price projects late and breaks trust in estimates."],
       basis: "sample",
       s: "aws_hire aws_rec tally_fde"
     },
@@ -1141,6 +1145,8 @@
       ],
       q: "Teach us something in 15 minutes. What would you choose, and how would you run it?",
       a: "I'd choose one small task that the listeners will do this week, not the whole product. Say it's how to set up a rule that sends urgent tickets to the right team. I'd start with why it matters, in one minute: \"Last month urgent tickets waited two hours on average, because nobody saw them.\" Then I'd show it once, slowly, and say each click out loud. Then they do it themselves in a test account, while I watch and help. That's the main part, about eight minutes. Next I'd show the one mistake that people make most, and how to spot it. At the end I'd ask one question that shows whether it worked: \"A ticket from your biggest customer comes in at night. Where does it go?\" If two people get it wrong, I know what to fix in the next session. I'd also leave a one-page sheet with the steps, because nobody remembers clicks a day later. Fifteen minutes is short, so I'd practice it twice with a timer, and cut whatever didn't fit.",
+      short: "I'd choose one small task they'll do this week, such as a rule that sends urgent tickets to the right team. One minute on why it matters, then I show it once, slowly. Then they do it themselves in a test account for about eight minutes while I help. I end with the most common mistake and one question that shows whether it worked.",
+      points: ["**One small task.** Something they will do this week, not the whole product.", "**Why, then show.** One minute on why it matters, then one slow demo, saying each click.", "**They do it.** About eight minutes in a test account while you watch and help.", "**Mistake and check.** Show the common mistake; end with one question that tests it.", "**Leave and rehearse.** A one-page sheet of steps; practice twice with a timer."],
       basis: "sample",
       s: "tally_fde"
     },
@@ -1204,6 +1210,8 @@
       ],
       q: "A trigger works in testing, and fails when the customer loads 5,000 records. What happened, and what do you do?",
       a: "My first guess is a governor limit. Salesforce runs a trigger on up to 200 records at a time, so a load of 5,000 calls it 25 times. The limits count for each transaction, such as 100 queries and 150 saves in normal code. A test with one record never shows that. So I look for a query or a save inside a loop. Say the trigger looks up each contact's account with its own query. With 200 contacts, that is 200 queries, and it fails at the 101st. The fix is to bulkify it, as Salesforce calls it. I collect all the account ids first, run one query for all of them, keep the accounts in a map, and save the whole list with one update. Then I change the test. It inserts 200 records and checks the result on each one, not only that no error came. If the customer needs to update a million records every night, I move that work out of the trigger into batch Apex, which splits it into chunks with their own limits. Last, I tell the customer which records failed in their load, so that they can load them again.",
+      short: "My first guess is a governor limit. Salesforce runs a trigger on up to 200 records at a time, and the limits count per transaction, such as 100 queries, so a query for each record fails at the 101st. I bulkify it: collect the ids, run one query, keep a map, and save with one update. Then the test inserts 200 records and checks each.",
+      points: ["**The cause.** A governor limit: a trigger gets up to 200 records, and limits count per transaction.", "**Find the loop.** A query or a save inside a loop hits 100 queries fast.", "**Bulkify.** Collect ids, one query, a map, and one update for the whole list.", "**Better tests.** Insert 200 records and check the result on each one.", "**Big jobs, failed rows.** Batch Apex for a million a night; tell them which records failed."],
       basis: "know",
       s: "qb2_sf_bulk qb2_sf_test qb2_sf_batch",
       deep: [
@@ -1216,6 +1224,7 @@
       group: "end",
       imp: "more",
       title: "The questions you ask them",
+      why: "Every round ends with it, and it is still part of the interview: a Cresta recruiter sees it come up in the feedback again and again when someone asked nothing. [[cresta]] Good questions show that you already think about the work, and the answers tell you if the job is a good one.",
       see: "support#t-g-ask",
       what: "Every round ends with \"What questions do you have?\" It is still part of the interview. Good questions show that you already think about the work, and the answers tell you if the job is a good one.",
       table: {

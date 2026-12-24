@@ -205,13 +205,13 @@
     allSubjects().forEach(function (id) { var x = stateOf(id, st, said); if (x !== 'new') out[id] = x; });
     return out;
   }
-  // The answers said out loud, by key: from the answer log and from this browser (learn/review.js said).
-  function saidIn(log) { return window.Learn && window.Learn.said ? window.Learn.said(log || [], stored().said) : stored().said || {}; }
+  // The answers said out loud, by key (learn/review.js said): from the answer log, or without it from this browser's own.
+  function saidIn(log) { return window.Learn && window.Learn.said ? window.Learn.said(log || stored().log, stored().said) : stored().said || {}; }
   var STATE = { new: 'New', missed: 'Learning', learning: 'Learning', got: 'Got it' };
   // The subjects among these with an answer said out loud that was last rated Partly or Missed: they come back in a review.
   // said: what saidIn() gives; without it, only this browser's.
   function saidMissed(ids, said) {
-    said = said || stored().said || {};
+    said = said || saidIn();
     return ids.filter(function (id) { return saidKeys(id).some(function (k) { var l = said[k]; return l && l.length && l[l.length - 1].r !== 'got'; }); });
   }
   // prepare(o, cb, log): reads the answer log once for this plan (log, if the page has it already), then cb(). Every page of

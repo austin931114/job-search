@@ -98,11 +98,13 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - More important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: the closest loop on the site.
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: planning, risks, influence and status reports.
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: the PDLC and requirements; it holds the MoSCoW term ([19]).
+- More important: [Prioritization and intake: RICE, one front door and a capacity budget](../../site/subject.html?id=pm-intake) `pm-intake`: prioritization is named, and the manager round likely asks for your scoring method; RICE against WSJF and MoSCoW.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the posting asks you to bring structure to ambiguity.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: business cases are required; `bizcase` has the topic "A required return, payback and NPV" ([19]).
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Improve a dashboard](../../site/subject.html?id=dash) `dash`: operating metrics.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: healthcare is required; HIPAA and data standards.
-- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: how health plans, Quest's buyers, earn and spend money, and the 2027 changes; nothing on network adequacy.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: how health plans, Quest's buyers, earn and spend money, and the 2027 changes; network adequacy is in Health plans, networks and the numbers behind them.
+- More important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: network adequacy, the rule Quest's software measures: time and distance, minimum counts and provider directory data.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, and the form already asked for a figure.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a case or presentation is in the printed process.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI is required.
@@ -112,7 +114,7 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`, [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: case numbers and the career move.
 - Can skip: none. No report shows that a Quest round leaves any of these out.
 
-Missing from the site (site search, 2026-12-23; [20]): product operations as a job (running the systems and processes that support product managers; [18]); the PDLC stages (`pm-agile` has only the "Milestone gate" term); RICE scoring (WSJF and cost of delay are in the topic "Pushing back: urgent requests, conflicting dashboards, and Excel habits"); portfolio reviews, quarterly planning and OKRs; network adequacy and provider data.
+Missing from the site (site search, 2026-12-23; [20]): product operations as a job (running the systems and processes that support product managers; [18]); the PDLC stages (`pm-agile` has only the "Milestone gate" term); portfolio reviews, quarterly planning and OKRs.
 
 ## Gaps and how to answer them (Less important)
 

@@ -37,7 +37,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Market size:** investment managers spent about $2.8 billion on alternative data in 2025, up 17% (analyst estimate: Neudata, 2026-02-23). Brands' spending comes on top.",
           "**Competitors:** for funds, Bloomberg Second Measure (owned by Bloomberg), Consumer Edge (which closed its purchase of Earnest Analytics on 2025-04-28) and M Science (owned by Jefferies); for brands, the store sales data of NIQ and Circana (analyst view).",
-          "**What changed:** buyers now pull data into AI tools, and YipitData offers AI agents and MCP servers beside its reports and feeds (as of 2026-12). In August 2026 Reuters reported a possible sale at $2.5 billion to $3 billion (press report); no deal was announced by 2026-12-23.",
+          "**What changed:** buyers now pull data into AI tools, and YipitData offers AI agents and MCP servers beside its reports and feeds (as of 2026-12). In August 2026 Reuters reported a possible sale at $2.5 billion to $3 billion (press report); no deal was found by 2026-12-23.",
           "**Its position:** it says it fully owns its consumer and business panels and adds licensed data such as card transactions; it covers 2,600+ public companies and sells one data set to funds and brands alike (company site, read 2026-12-23)."
         ],
         "tier": "more",
@@ -80,7 +80,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "Vendors gather raw signals: card transactions, receipts that shoppers share through an app, business software spend, and web and app traffic. They match each messy merchant line to a company and brand, correct for panelists who join and leave, and publish growth, market share and customer counts. Buyers subscribe to reports, dashboards and feeds. YipitData's investor contract (June 2026) bills yearly in advance, keeps use inside the customer, and bars training AI models on the data.",
+        "p": "Vendors gather raw signals: card transactions, receipts that shoppers agree to share, business software spend, and web and app traffic. They match each messy merchant line to a company and brand, correct for panelists who join and leave, and publish growth, market share and customer counts. Buyers subscribe to reports, dashboards and feeds. YipitData's investor contract (June 2026) bills yearly in advance, keeps use inside the customer, and bars training AI models on the data.",
         "tier": "less",
         "part": "deep"
       },
@@ -89,7 +89,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Funds:** hedge funds want a company's numbers before earnings; quant funds want point-in-time history (the data as it stood on each past date) to test signals.",
           "**Corporations:** strategy, sales and category teams at brands and retailers; Ulta Beauty uses it for merchandising and assortment (2026-05-12).",
-          "**How they buy:** a trial, then a yearly contract. A fund's compliance team clears the vendor first, often with a due diligence questionnaire. Renewal follows the track record."
+          "**How they buy:** usually a trial, then a yearly contract (YipitData does not publish its steps). A fund's compliance team clears the vendor first, often with a due diligence questionnaire. Renewal follows the track record."
         ],
         "tier": "less",
         "part": "deep"
@@ -458,6 +458,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Counterpoint Research: HBM shipment shares for 2026 and 2027, December 21, 2026",
         "url": "https://counterpointresearch.com/en/insights/hbm-2027-samsung-shipment-share-lead",
         "why": "HBM shipment shares by maker (analyst estimate)"
+      },
+      {
+        "title": "TrendForce: NAND flash prices set to decline in 2027, November 19, 2026",
+        "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
+        "why": "Analyst view: NAND contract prices fall from early 2027"
       }
     ]
   },
@@ -489,7 +494,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "**The market:** publishers without a large ad operations team hand their ad space to a monetization partner, which runs the auctions for a share of the revenue. No public count sizes this niche. Freestar usually wants 1,000,000 pageviews a month (read 2026-12-23).",
-          "**Competitors:** Raptive, Mediavine, Ezoic, Playwire, Publift and Venatus, plus publishers' own header bidding setups. Mediavine publishes its split: 75% to the publisher, rising to 90% for the largest sites (sites launched from 2026).",
+          "**Competitors (our reading; Freestar names none):** Raptive, Mediavine, Ezoic, Playwire, Publift and Venatus, plus publishers' own header bidding setups. Mediavine publishes its split: 75% to the publisher, rising to 90% for the largest sites (sites launched from 2026).",
           "**What changed:** AI answers in search send fewer visitors. Pew found clicks on a result in 8% of Google visits with an AI summary, against 15% without (March 2025 data). In July 2026 PubMatic dropped its header bidding code for websites and recommended Playwire to its roughly 250 users (press report).",
           "**Freestar's position:** over $1 billion of revenue driven for publishers in ten years (Stagwell, 2026-10-26). Stagwell paid $50.0 million, plus up to $60.0 million more on earnings targets and a share of earnings above them (its quarterly filing, October 2026). Freestar's own revenue and split are not public."
         ],
@@ -677,10 +682,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**The market.** Home insurance where disasters set the price. Kin's 14 states hold half of the US market by its own count (2026-11-10). Florida has recovered since its 2022 legal reforms: Citizens, the state-backed insurer of last resort, fell from 1,036,913 policies (2024-10-31) to 196,179 (2026-11-30) as private insurers took them over.",
+          "**The market.** Home insurance where disasters set the price; Kin's 14 states hold half of the US market by its own count (2026-11-10). Since Florida's 2022 legal reforms, Citizens, the state-backed insurer of last resort, fell from 1,036,913 policies (2024-10-31) to 196,179 (2026-11-30).",
           "**How Kin earns.** The exchanges collect the premium, pay claims and buy reinsurance (insurance for insurers). Kin manages them as attorney-in-fact: for its Arizona exchange the fee is capped at 17% of earned premium for sales and underwriting plus 5% for claims (June 2025 agreement).",
-          "**The engine.** Kin sells direct, with no independent agents or commissions. 91% of customers renew when offered, and renewals earned a 50% margin in Q3 2026, which Kin spent on record new sales, leaving a $3.7 million adjusted EBITDA loss (profit before interest, tax and noncash costs). Cross-sell adds auto insurance (Florida and Texas from January 2026, Colorado from November) and home equity lines.",
-          "**What changed.** At June 1, 2026 the broker Guy Carpenter saw Florida reinsurance prices fall 15% to 20%, risk-adjusted, and Kin says its exchanges paid 25% less per dollar of cover. Kin cut South Florida rates by over 20% (2026-09-14) and opened its quotes to AI shopping agents in late 2026. It is private, with no public IPO filing at the SEC (checked 2026-12-23)."
+          "**The engine.** Kin sells direct, without independent agents. 91% of customers renew when offered, and renewals earned a 50% margin in Q3 2026. Kin spent that on record new sales, so it posted a $3.7 million adjusted EBITDA loss (profit before interest, tax and noncash costs). Cross-sell adds auto insurance and home equity lines.",
+          "**What changed.** On June 1, 2026 Florida reinsurance prices fell 15% to 20%, risk-adjusted (Guy Carpenter, a broker); Kin says its exchanges paid 25% less per dollar of cover. Kin cut South Florida rates by over 20% (2026-09-14), citing legal reforms. It is private, with no public IPO filing (checked 2026-12-23)."
         ],
         "tier": "more",
         "part": "points"
@@ -689,7 +694,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "ul": [
           "**Why us?** You sell direct, so quote, policy and renewal data are yours, and AI agents now work in that path. Keeping them healthy and measurable is the work I want.",
-          "**Who are our competitors?** Florida insurers such as Universal, HCI, Heritage and Slide, Citizens as the last resort, national carriers, and insurtechs such as Hippo and Lemonade.",
+          "**Who are our competitors?** Kin names none; I would say Florida insurers such as Universal, HCI, Heritage and Slide, Citizens as the last resort, national carriers, and insurtechs such as Hippo and Lemonade.",
           "**What would you improve?** I'd ask how you measure today, then build one funnel by channel, from quote to first renewal, with cost per policy, so prompt tests are judged by policies bound."
         ],
         "tier": "more",
@@ -749,7 +754,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Attachment rate",
-              "Home customers who add auto or a home loan, divided by home customers",
+              "Home customers who add auto or a home loan, divided by home customers (our definition; Kin gives none)",
               "About 10% a few months after launch (2026-02-23)"
             ]
           ]
@@ -822,12 +827,17 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Slide Insurance Holdings, Form 10-Q for the quarter ended September 30, 2026 (SEC)",
         "url": "https://www.sec.gov/Archives/edgar/data/1886428/000119312526437802/slde-20260930.htm",
-        "why": "A competitor: $506.6 million of gross premiums written in Q3 2026, the Citizens takeout program, and 47,718 policies assumed in 2026."
+        "why": "A competitor: $506.6 million of gross premiums written in Q3 2026, the Citizens takeout program,."
       },
       {
         "title": "SEC EDGAR, filing list for Kin Insurance, Inc. (CIK 0001708354), read December 23, 2026",
         "url": "https://data.sec.gov/submissions/CIK0001708354.json",
         "why": "Only private offering notices (Form D), the newest dated January 31, 2024; no IPO registration."
+      },
+      {
+        "title": "Kin Insurance: Kin Lowers South Florida Home Insurance Rates by More Than 20%, September 14, 2026",
+        "url": "https://www.kin.com/news/kin-lowers-south-florida-home-insurance-rates/",
+        "why": "The cut of more than 20%, and its stated reason: legal reforms and fewer lawsuits"
       }
     ]
   },
@@ -857,11 +867,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**Why trucking wants it:** trucks carry 72.7% of US freight by weight (2024, ATA, industry body) and cost $2.336 a mile to run (2025, ATRI, industry body), but a person may drive only 11 hours in a 14-hour window (FMCSA rule). Aurora says its trucks for some customers average an annual rate of over 225,000 miles, more than double a normal truck (company claim, 2026-09-23).",
-          "**Who runs driverless now:** Aurora, in Texas since May 2025, after closing its safety case (the evidence-backed argument that a truck is safe without a driver); an observer then sat in the driver's seat at a truck maker's request, until new trucks launched on 2026-07-22 with that seat empty; it counts over 500,000 driverless miles (2026-09-23). Kodiak, in the Permian oil fields since December 2024 and from Dallas to Houston since 2026-12-05. Gatik runs medium-duty trucks with no one in the driver's seat (press report, 2026-01-27). Plus, Waabi and Volvo still carry a person aboard (press report, 2026-12-14).",
-          "**Torc:** its first hub opened on 2025-05-13 in Fort Worth, on Interstate 35 toward Laredo. The plan: driver-out, with no one aboard, on public roads before the end of 2026, then paid freight in 2027 (press report, 2026-09-30). No report that it happened was found by 2026-12-23.",
-          "**Rules:** mostly state rules. Texas has required a state authorization and a first responder plan since 2026-05-28, and Torc is listed with 32 vehicles (state report, 2026-12-14); California opened a permit path for heavy trucks in April 2026 (press report). FMCSA allows cab-mounted warning beacons in place of hand-placed triangles under a five-year exemption (reported 2026-10-28).",
-          "**Money:** in driver as a service, the carrier owns the truck and pays for the driving software, often per mile. Kodiak sells it now. Aurora runs its own or leased trucks today and plans the switch from 2027 (company plan, 2026-09-23). Torc's CEO said fleets will buy or lease the trucks, and that Torc and Daimler will not run them (press report, 2025-05-20). No public price for the driving was found."
+          "**Why trucking wants it:** trucks carry 72.7% of US freight by weight (2024, ATA, industry body) and cost $2.336 a mile to run (2025, ATRI, industry body), but a person may drive only 11 hours in a 14-hour window (FMCSA rule).",
+          "**Who runs driverless now:** Aurora, in Texas since May 2025, with an observer in the driver's seat until new trucks launched on 2026-07-22; Kodiak, in the Permian oil fields since December 2024 and from Dallas to Houston since 2026-12-05; and Gatik, with medium-duty trucks (press report, 2026-01-27).",
+          "**Torc:** its first hub opened on 2025-05-13 in Fort Worth, on Interstate 35 toward Laredo. The plan: driver-out (no one aboard) on public roads before the end of 2026, then paid freight in 2027 (press report, 2026-09-30). No report that it happened was found by 2026-12-23.",
+          "**Rules:** mostly state rules. Texas has required a state authorization and a first responder plan since 2026-05-28, and lists Torc with 32 vehicles (state report, 2026-12-14). California opened a permit path for heavy trucks in April 2026 (press report).",
+          "**Money:** in driver as a service, the carrier owns the truck and pays for the driving software, often per mile. Kodiak sells it now; Aurora runs its own or leased trucks and plans the switch from 2027. Torc's CEO said that Torc and Daimler will not run the trucks (press report, 2025-05-20)."
         ],
         "tier": "more",
         "part": "points"
@@ -980,7 +990,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Aurora: third quarter 2026 results, October 28, 2026",
         "url": "https://ir.aurora.tech/news-events/press-releases/detail/155/aurora-announces-third-quarter-2026-results",
-        "why": "FMCSA's five-year exemption for cab-mounted warning beacons, partners, fleet plans"
+        "why": "Partners, fleet plans"
       },
       {
         "title": "Texas Legislature: SB 2807, enrolled text (automated motor vehicles), signed June 20, 2025",
@@ -1011,6 +1021,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Heavy Duty Trucking: how autonomous trucking advanced in 2026, December 14, 2026",
         "url": "https://www.truckinginfo.com/articles/how-autonomous-trucking-advanced-in-2026",
         "why": "Status of each developer, California's rules, Torc still testing with a safety driver (press report)"
+      },
+      {
+        "title": "Texas Department of Motor Vehicles: automated vehicle program report, December 14, 2026",
+        "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+        "why": "Companies authorized to run without a driver, Torc with 32 vehicles"
+      },
+      {
+        "title": "FreightWaves: Aurora races toward scale with new driverless hardware, July 23, 2026 (press report)",
+        "url": "https://www.freightwaves.com/news/aurora-autonomous-truck-production",
+        "why": "The observer's seat is empty from July 22, 2026"
+      },
+      {
+        "title": "FreightWaves: Gatik launches fully driverless commercial trucking operations, January 27, 2026 (press report)",
+        "url": "https://www.freightwaves.com/news/gatik-fully-driverless-trucks",
+        "why": "Medium-duty trucks with no one in the driver's seat"
+      },
+      {
+        "title": "FleetOwner: Torc Robotics, Daimler Trucks launch first autonomous trucking hub, May 20, 2025 (press report)",
+        "url": "https://www.fleetowner.com/technology/article/55290644/torc-robotics-daimler-trucks-launch-first-autonomous-trucking-hub",
+        "why": "Fleets will buy or lease the trucks; Torc and Daimler will not run them"
       }
     ]
   },
@@ -1138,7 +1168,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Databento: Pricing",
         "url": "https://databento.com/pricing",
-        "why": "Usage pricing per gigabyte of uncompressed binary data, the plans and their prices, the $125 credit, license fees passed through with no upcharge (read 2026-12-23)"
+        "why": "Usage pricing per gigabyte of uncompressed binary data, the plans and their prices, the $125 credit, license fees passed through without markup (read 2026-12-23)"
       },
       {
         "title": "Databento: Series C announcement, 2026-11-12",
@@ -1168,7 +1198,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Databento docs: Live data guide",
         "url": "https://databento.com/docs/portal/live-data",
-        "why": "How live data is licensed, non-display use, and the 2026 license fee table (CME $973 a month per exchange)"
+        "why": "How live data is licensed, non-display use, and the 2026 license fee table (CME $973 a month per exchange for commercial use; a 2.9% processing fee is added)"
       },
       {
         "title": "Databento blog: 23/5 trading in US equities, 2026-11-16",
@@ -1184,6 +1214,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Burton-Taylor (TP ICAP), republished by Mondo Visione, 2026-03-26",
         "url": "https://mondovisione.com/media-and-resources/news/realtime-analytics-drive-record-growth-across-the-financial-market-data-landsca-2026326",
         "why": "Analyst estimate: $49.2 billion spent on financial market data and analysis in 2025, up 6.5%"
+      },
+      {
+        "title": "Federal Register: SEC order 2026-13215, June 2026",
+        "url": "https://public-inspection.federalregister.gov/2026-13215.pdf",
+        "why": "Competing consolidators still have no start date"
       }
     ]
   },
@@ -1215,8 +1250,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**The market.** Software for community lenders: 4,205 FDIC-insured banks reported for Q3 2026, and federally insured credit unions fell to 4,186 at 2026-09-30 from 4,331 a year earlier, which NCUA calls long-running consolidation. Mergers among customers are a standing risk in MeridianLink's filings.",
           "**How it earns.** 2024 revenue was $316.3 million, up 4%: $249.3 million from lending software and $67.0 million from data verification (credit, income and property checks). 84% was subscription fees, and $39.5 million was professional services, the implementation work this job does (10-K for 2024).",
-          "**Indirect auto.** DecisionLender, the product in this posting, takes auto loan applications that dealers send through portals such as Dealertrack, RouteOne and CUDL, decides them by the lender's rules, sets stipulations, rate and dealer reserve, and funds by e-contract and ACH. Credit unions alone held $495.4 billion of auto loans at 2026-09-30, up 2.7% in a year.",
-          "**What changed.** Private since 2025-10-24 at $20.00 a share, so there are no quarterly reports after Q2 2025. In 2026 it announced AI agents under the name Millie (2026-05-12), with a document agent for mortgages due in late 2026 and for consumer loans in early 2027, and bought Credit Mountain (closed 2026-07-31), whose Pathway gives declined borrowers a plan toward approval."
+          "**Indirect auto.** DecisionLender, the product in this posting, takes auto loan applications that dealers send through portals such as Dealertrack, RouteOne and CUDL, decides them by the lender's rules, and funds by e-contract and ACH. Credit unions alone held $495.4 billion of auto loans at 2026-09-30, up 2.7% in a year.",
+          "**What changed.** Private since 2025-10-24 at $20.00 a share, so there are no quarterly reports after Q2 2025. In 2026 it announced AI agents called Millie (2026-05-12), the first due in late 2026, and bought Credit Mountain (closed 2026-07-31), whose Pathway gives declined borrowers a plan toward approval."
         ],
         "tier": "more",
         "part": "points"
@@ -1484,7 +1519,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Hologram: About (read December 23, 2026)",
         "url": "https://www.hologram.io/about/",
-        "why": "Over 8,000 customers, more than 3 TB a day, 99.95% uptime guarantee"
+        "why": "Over 8,000 customers, more than 3 TB a day, and the 99.95% uptime guarantee that comes with Outage Protection"
       },
       {
         "title": "Hologram Docs: SIM connectivity overview (undated, read December 23, 2026)",
@@ -1525,6 +1560,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Twilio: KORE to buy Twilio IoT, March 27, 2023, updated June 1, 2023 (closed)",
         "url": "https://www.twilio.com/en-us/blog/company/news/kore-twilio-iot",
         "why": "KORE bought Twilio's IoT business; the deal closed on June 1, 2023"
+      },
+      {
+        "title": "Hologram: Outage Protection product page, read December 23, 2026",
+        "url": "https://www.hologram.io/products/outage-protection/",
+        "why": "The 99.95% uptime guarantee, two independent cores and automatic fallback"
+      },
+      {
+        "title": "Verizon: 3G network shutdown, support page",
+        "url": "https://www.verizon.com/support/knowledge-base-218813/",
+        "why": "Verizon closed its 3G network in January 2023"
+      },
+      {
+        "title": "Searchlight Capital: KORE Begins New Chapter as Private Company, July 2026",
+        "url": "https://searchlightcap.com/news/kore-begins-new-chapter-as-private-company-backed-by-searchlight-capital-partners-and-abry-partners/",
+        "why": "KORE went private on July 21, 2026"
       }
     ]
   },
@@ -1740,6 +1790,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "ABC News: Congress rejects Trump's Department of War name change, 2026-12-09",
         "url": "https://abcnews.com/Politics/congress-rejects-trumps-department-war-change/story?id=138799969",
         "why": "Press report: neither chamber's defense bill draft includes the rename"
+      },
+      {
+        "title": "CNBC: the defense bill fails in the Senate, 2026-12-20",
+        "url": "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html",
+        "why": "Press report: a 56 to 42 vote, short of the 60 needed"
       }
     ]
   },
@@ -1762,7 +1817,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Recidiviz is a nonprofit that builds software for prison, parole and probation agencies. Its tools find people who are eligible for release, early discharge or lighter supervision, cut paperwork for staff, and show leaders how their system is doing. It works with about 20 state corrections departments, the Federal Bureau of Prisons and New York City's jails. Government revenue covered 44% of its costs in 2025, and gifts cover most of the rest.",
+        "p": "Recidiviz is a nonprofit that builds software for prison, parole and probation agencies. Its tools find people who are eligible for release, early discharge or lighter supervision, cut paperwork for staff, and show leaders how their system is doing. It works with about 20 state corrections departments, the Federal Bureau of Prisons and New York City's jails. Government revenue covered 44% of its costs in 2025, and gifts were 69% of its revenue in 2024.",
         "tier": "more",
         "part": "short"
       },
@@ -1965,6 +2020,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Equivant: home page, read 2026-12-23",
         "url": "https://www.equivant.com/",
         "why": "A vendor of corrections and supervision software for classification and case plans"
+      },
+      {
+        "title": "Recidiviz: 2026, A Year of Milestones, 2026-12-17",
+        "url": "https://www.recidiviz.org/updates/2026-a-year-of-milestones",
+        "why": "New York City's jails and the Federal Bureau of Prisons as new partners in 2026"
       }
     ]
   },
@@ -2137,7 +2197,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Deltek: 47th Annual Clarity Architecture and Engineering Industry Study",
         "url": "https://info.deltek.com/Clarity-AE",
-        "why": "Industry survey: median operating profit of 16.7% of net revenue at A&E firms"
+        "why": "Industry survey: median operating profit of 16.7% of net revenue at A&E firms, and a median net multiplier of 3.11"
+      },
+      {
+        "title": "Woolpert: expands U.K. architecture capabilities with acquisition of UMC Architects, 2026-04-21",
+        "url": "https://woolpert.com/news/woolpert-expands-u-k-architecture-capabilities-with-acquisition-of-umc-architects/",
+        "why": "The UK architecture firm that joined in 2026"
       }
     ]
   },
@@ -2167,9 +2232,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**The customers:** the Federal Transit Administration (FTA) estimates that 2,914 agencies and other public bodies report to the National Transit Database (2026-03-26). Ridership grew 6.0% in 2025 to 8.1 billion trips, still short of 2019 (American Public Transportation Association, or APTA, 2026-04-08). Trackit serves over 100 transit locations in the US and Canada (Solen, read 2026-12-23).",
-          "**The rules:** agencies with FTA urban money keep a **PTASP** (Public Transportation Agency Safety Plan), run it as a Safety Management System, review it every year and keep its documents 3 years. Drug and alcohol testing covers rural agencies too, and random drug tests stay at 50% of safety-sensitive staff for 2026 and 2027 (FTA, 2026-12-21).",
-          "**What changed:** the 2024 PTASP rule, in force since 2024-05-13, put into FTA's regulation two duties of large agencies from a 2021 law: safety committees, due since 2022, and a program against assaults on transit workers. The 2021 infrastructure law's transit programs expired on 2026-09-30 and now run on short extensions to 2027-03-19, without advance funding (press report, 2026-12-14).",
+          "**The customers:** the Federal Transit Administration (FTA) estimates that 2,914 agencies and other public bodies report to the National Transit Database (2026-03-26). Trackit serves over 100 transit locations in the US and Canada (Solen, read 2026-12-23). US ridership grew 6.0% in 2025 but is still short of 2019 (APTA, the industry body).",
+          "**The rules:** agencies with FTA urban money keep a **PTASP** (Public Transportation Agency Safety Plan), run it as a Safety Management System and review it every year. Drug and alcohol testing covers rural agencies too, and random drug tests stay at 50% of safety-sensitive staff for 2026 and 2027 (FTA, 2026-12-21).",
+          "**What changed:** the PTASP rule in force since 2024-05-13 put into FTA's regulation two duties of large agencies from a 2021 law: safety committees and a program against assaults on transit workers. That law's transit funding expired on 2026-09-30 and now runs on short extensions, to 2027-03-19 (press report, 2026-12-14).",
           "**Competitors:** Trapeze Group, part of Modaxo (Constellation Software's transportation group), sells safety and workforce software. Agencies also use general safety, HR and inspection tools, and paper. No market shares are public."
         ],
         "tier": "more",
@@ -2316,7 +2381,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "FTA: Safety Bulletin 25-01 on NTD reporting deadlines, September 25, 2025",
         "url": "https://content.govdelivery.com/accounts/USDOTFTA/bulletins/3f402b1",
-        "why": "Major event report within 30 days; non-major monthly summary by month end"
+        "why": "For full reporters, mostly larger agencies: major event report within 30 days; non-major monthly summary by month end"
       },
       {
         "title": "Federal Register: National Transit Database information collection, March 26, 2026",
@@ -2546,6 +2611,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "CEIA USA: news, including the Cleveland Browns partnership, June 30, 2026",
         "url": "https://ceia.net/news.aspx?sede=usa",
         "why": "A competitor's 2026 stadium win and its OPENGATE 2.0 launch"
+      },
+      {
+        "title": "Motley Fool: Evolv Q3 2026 earnings call transcript, November 10, 2026 (publisher's copy)",
+        "url": "https://www.webull.com/news/15902971444708352",
+        "why": "60% of the quarter's business came from existing customers; what drove ARR growth"
       }
     ]
   },
@@ -2693,7 +2763,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "Name three kinds of competitor.",
-        "a": "Salaried relief firms such as IndeVets; relief scheduling software such as Serenity Vet; recruiters and job boards for permanent hires, plus the relief vets a clinic already knows."
+        "a": "Salaried relief firms such as IndeVets; relief platforms such as Serenity Vet; recruiters and job boards for permanent hires, plus the relief vets a clinic already knows."
       }
     ],
     "sources": [
@@ -2775,7 +2845,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**The market:** business events drew $1.3 trillion of direct spending worldwide in 2025, 12.2% more than in 2019 (Events Industry Council study, summary of 2026-05-15). US trade shows recover more slowly: the CEIR index (Center for Exhibition Industry Research) was 6.4% under 2019 in 2025, with 2.1% growth forecast for 2026 (IAEE, the exhibitions association, 2026-05). Neither number measures event software.",
+          "**The market:** business events drew $1.3 trillion of direct spending worldwide in 2025, 12.2% more than in 2019 (Events Industry Council study). US trade shows recover more slowly: 6.4% under 2019 in 2025 (CEIR index, an industry measure). Neither number measures event software.",
           "**Competitors:** Cvent, owned by Blackstone since 2023, says 34,000+ organizations use it, and it bought the webinar company ON24 for about $400 million (closed 2026-04-01). Gartner's 2026 report named RainFocus, Cvent and vFairs Leaders, its top group, and Bizzabo a Visionary.",
           "**What changed:** AI agents reached event tools. RainFocus launched Nexus agents (2026-01-20), MCP connections, a standard way for AI agents to reach event data (2026-07-08), and an Anthropic Connector for running events from Claude (2026-11-10), plus a Base module for small events (2025-12-17).",
           "**RainFocus's position:** founded in 2013 in Utah, backed by JMI Equity and a KKR-led round (2021), with no newer round found. It says its revenue grew 151% from 2022 to 2025 (Deloitte Fast 500, 2026-11-19); revenue itself is not public."
@@ -2990,7 +3060,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**How an MSP earns:** a monthly fee per user or per device, plus paid projects such as office moves (NinjaOne pricing guide, 2026-10-01). RFA describes a per-user monthly fee (2026-01-21) and publishes no prices. Labor is the largest cost (General Catalyst, 2025-08-12), so each ticket a script prevents adds margin.",
           "**The market:** the analyst firm Grand View Research put global managed services at $401.2 billion in 2025, a broad count that includes outsourced back-office work (analyst estimate, 2026-06). Finance is a niche with specialist MSPs.",
           "**Competitors:** ECI (Eze Castle Integration, bought by private equity firm Wind Point in August 2026), Options Technology, and Abacus, formed when Abacus Group merged with Medicus IT in 2025. Netrio, another MSP, bought Agio (announced 2025-05-21). All now sell AI services.",
-          "**Rules:** the SEC's 2024 amendments to Regulation S-P make registered advisers, broker-dealers and funds keep an incident response program, notify affected customers within 30 days, and get vendors such as their MSP to report breaches within 72 hours. Larger firms complied by 2025-12-03, smaller ones by 2026-06-03. The SEC withdrew its 2022 cyber rule proposal for advisers on 2025-06-17."
+          "**Rules:** the SEC's 2024 amendments to Regulation S-P make registered advisers, broker-dealers and funds keep an incident response program, notify affected customers within 30 days, and get vendors such as their MSP to report breaches within 72 hours. Larger firms had to comply by 2025-12-03, the rest by 2026-06-03."
         ],
         "tier": "more",
         "part": "points"
@@ -3149,6 +3219,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Abacus: About (abacustechnology.com), read December 23, 2026",
         "url": "https://abacustechnology.com/about/",
         "why": "Abacus Group and Medicus IT merged in 2025"
+      },
+      {
+        "title": "Wind Point Partners: Wind Point Partners to acquire ECI, August 4, 2026",
+        "url": "https://www.wppartners.com/wind-point-partners-to-acquire-eci/",
+        "why": "A rival MSP's sale to private equity"
       }
     ]
   },
@@ -3338,7 +3413,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Amazon: An update on how we're accelerating the use of AI in robotics at scale, August 30, 2024",
         "url": "https://www.aboutamazon.com/news/company-news/amazon-covariant-ai-robots",
-        "why": "Covariant's founders and about a quarter of its staff join Amazon; non-exclusive license"
+        "why": "Three Covariant founders and about a quarter of its staff join Amazon; non-exclusive license"
       },
       {
         "title": "SiliconANGLE: Sereact raises $110M to scale its AI robotic brain and expand into the US, April 27, 2026 (press report)",
@@ -3378,7 +3453,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**The market:** more than 6,000 apps and integrations (Atlassian annual report, 2026-08-14) from over 2,000 vendors, with more than $6 billion in lifetime sales (Atlassian, read 2026-12-23). Atlassian's Marketplace and other revenue, mainly its cut of app sales plus support and training services, was $331 million in the year to June 2026, up 10%.",
+          "**The market:** more than 6,000 apps and integrations from over 2,000 vendors, with more than $6 billion in lifetime sales (Atlassian, read 2026-12-23). Atlassian's Marketplace and other revenue, mainly its cut of app sales plus support and training services, was $331 million in the year to June 2026, up 10%.",
           "**Competitors:** other app makers, app by app: Tempo (time tracking and planning, 30,000+ companies), the Adaptavist Group and Elevatic, maker of the Elements apps; and Atlassian when it builds a feature into Jira (inferred).",
           "**Its place:** on the Marketplace since 2012 and owned by private equity (TA Associates, since 2021); 700+ staff in 28 countries; over $200 million of annual recurring revenue in January 2024, the newest figure found. Best-known apps: JXL, Comala Document Management, 7pace Timetracker, Jira Misc Workflow Extensions and BigPicture.",
           "**What changed:** new cloud apps must be Forge apps since 2025-09-17; Data Center closed to new customers on 2026-03-30; and on 2026-10-01 Atlassian's cut rose to 17% on Forge apps and 25% on older Connect apps."
@@ -3544,6 +3619,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Appfire: Customer Success Manager posting",
         "url": "https://job-boards.greenhouse.io/appfire/jobs/4766281005",
         "why": "The job: a mid-market portfolio, renewals, GRR, NRR and ARR in Salesforce and Sigma; 700+ staff in 28 countries"
+      },
+      {
+        "title": "Atlassian: Data Center end of life, read 2026-12-23",
+        "url": "https://www.atlassian.com/licensing/data-center-end-of-life",
+        "why": "The end date, and the exceptions for Bitbucket and Bamboo Data Center"
+      },
+      {
+        "title": "Atlassian Marketplace: Configuration Manager Cloud Migration Tool, read 2026-12-23",
+        "url": "https://marketplace.atlassian.com/apps/1224900/configuration-manager-cloud-migration-tool?tab=overview",
+        "why": "Appfire retires this tool on 2027-01-27 and recommends Atlassian's assistant"
       }
     ]
   },
@@ -3576,7 +3661,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**iManage in 2026:** more than 4,000 customers and one million users (2026-12-22); 79% of the Am Law 100, the 100 largest US firms, and 78% of customers on its cloud (2026-05-20). Private, so revenue is not public; Bain Capital has held a minority stake since 2023-04-11.",
           "**Law firms are spending:** in 2025 demand (hours billed) had its third best growth year since the 2008 crisis, rates rose 7.3% and technology spending 9.7% (Thomson Reuters Institute, 2026-01-07).",
           "**Competitors:** NetDocuments for documents, Intapp for ethical walls, Litera Transact and Thomson Reuters HighQ with DealCloser for closings, and plain email with a spreadsheet.",
-          "**What changed, AI:** on 2026-08-24 iManage set October 2026 for the general release of its AI platform; its MCP server (a standard link) lets tools such as Claude use iManage content within each user's rights. Closing Folders added AI checklist import and signature detection, and claims 16,000 transactions a month, against 4,000 in 2020 (vendor claims)."
+          "**What changed, AI:** on 2026-08-24 iManage set October 2026 for the general release of its AI platform. Its MCP server (a standard link) lets tools such as Claude use iManage content within each user's rights. Closing Folders added AI checklist import and signature detection, and claims 16,000 transactions a month, against 4,000 in 2020 (vendor claims)."
         ],
         "tier": "more",
         "part": "points"
@@ -3632,7 +3717,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: customers and buyers",
         "ul": [
           "**Users:** associates (salaried lawyers) and paralegals (trained staff who are not lawyers) run checklists and signatures; partners, the owners, lead the deal.",
-          "**Buyers:** IT checks security; knowledge management and innovation teams choose tools and train; practice group leaders decide whether their lawyers must use it.",
+          "**Buyers (typical; iManage names none):** IT checks security; knowledge management and innovation teams choose tools and train; practice group leaders decide whether their lawyers must use it.",
           "**Renewal and growth:** firms renew when deal teams use it; growth is more practice groups, and iManage Work firms without Closing Folders."
         ],
         "tier": "less",
@@ -3753,6 +3838,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Thomson Reuters Institute: Law Firm Financial Index Q3 2026, 2026-11-03",
         "url": "https://www.thomsonreuters.com/en/institute/reports/lffi-q3-2026-expense-pressure",
         "why": "Q3 2026 demand up 3.2% and direct expenses up 8.9%"
+      },
+      {
+        "title": "iManage: general availability of the next generation platform, 2026-08-24",
+        "url": "https://imanage.com/resources/resource-center/news/imanage-announces-general-availability-next-generation-platform/",
+        "why": "General release planned for October 2026; about 4,000 customer organizations"
       }
     ]
   },
@@ -3854,7 +3944,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**2024-08-17:** MLSs stopped showing offers of pay to buyers' agents, and agents need a written agreement with a buyer before touring (NAR's settlement, approved November 2024).",
           "**2025-03-25:** sellers may file in the MLS but delay display on IDX (MLS listing feeds to brokers' websites) for a period the MLS sets.",
-          "**November 2025:** NAR repealed or amended rules linking association membership and MLS access; press reports say more MLSs may serve non-members, which could cut dues.",
+          "**November 2025:** NAR repealed or amended rules linking association membership and MLS access; press reports say more MLSs may serve non-members.",
           "**2026:** Zillow dropped its ban on listings first marketed on Compass or Redfin sites (2026-03-17); Washington's MLS settled with Compass over phased marketing (2026-08-31).",
           "**Mergers and data:** Rocket, the mortgage lender, bought Redfin (2025-07-01), Compass combined with Anywhere Real Estate (2026-01-09), and NAR's MLS data rules change in 2027."
         ],
@@ -3962,7 +4052,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "**The credential path:** in most states, a vet tech finishes a program accredited by CVTEA (the AVMA committee that approves technician schools), passes the VTNE (the national exam, run by the AAVSB) and applies to the state, which grants the title: RVT, LVT or CVT.",
-          "**Penn Foster's position:** about 78,000 learners finished its programs in 2025, up 23%; the CEO's goal (2025-08-12) is 150,000 a year by 2029. In vet tech, 1,400 of its graduates took the VTNE for the first time in 2023 to 2025, roughly a tenth of first-time takers nationally (worked out from AAVSB figures).",
+          "**Penn Foster's position:** about 78,000 learners finished its programs in 2025, up 23%; the CEO's goal is 150,000 a year by 2029 (2025-08-12). Its 1,400 first-time VTNE takers in 2023 to 2025 were roughly a tenth of the national count (worked out from AAVSB figures).",
           "**Who pays and why:** hospital groups fund training to attract and keep staff, the case Penn Foster makes to employers. Under section 127 of the tax code, up to $5,250 a year of it is tax-free to the employee.",
           "**Competitors:** for employer budgets, education benefit firms. Bright Horizons, which runs EdAssist, names EdCor, Guild, InStride and Tuition.io as rivals; its education advisory segment grew 9% in 2025, then held flat through September 2026 (SEC filings). For vet techs, the other accredited programs.",
           "**What changed:** the 2025 tax law (P.L. 119-21, 2025-07-04) made student loan payments a permanent part of section 127 and tied the cap to inflation: $5,400 for 2027. Illinois reserved technician titles for state-certified people from 2026-01-01."
@@ -4007,7 +4097,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "Employers pay the school each term (sponsorship or direct billing), pay staff back after a passed course (tuition reimbursement), or give scholarships, tax-free up to the yearly cap under a written section 127 plan. Schools sell to employers directly or through benefit platforms with a catalog of schools; Penn Foster does both, and joined SkillsWave's network on 2026-01-19. Vet tech learners also need two supervised externships at an approved clinic, which they find themselves. Laws protect the title more than the work: in 31 of 53 jurisdictions NAVTA reviewed in 2024, no task is reserved for credentialed technicians.",
+        "p": "Penn Foster does not publish its contract terms. In general, employers pay the school each term (sponsorship or direct billing), pay staff back after a passed course (tuition reimbursement), or give scholarships, tax-free up to the yearly cap under a written section 127 plan. Schools sell to employers directly or through benefit platforms with a catalog of schools; Penn Foster does both, and joined SkillsWave's network on 2026-01-19. Vet tech learners also need two supervised externships at an approved clinic, which they find themselves. Laws protect the title more than the work: in 31 of 53 jurisdictions NAVTA reviewed in 2024, no task is reserved for credentialed technicians.",
         "tier": "less",
         "part": "deep"
       },
@@ -4164,7 +4254,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**Size:** more than 1,700 clients, 450+ staff, 700,000+ voices tracked, 8,000 brands monitored daily, and tools behind 85% of the world's fashion shows, it says (2026-06-03). Its ARR (annual recurring revenue) was EUR 45 million at the end of 2025, up 8.7%, and its revenue was EUR 41.2 million in 2024, counted from January 23 (Lectra). Lectra's SaaS ARR, which includes it, was EUR 106.5 million on 2026-09-30.",
+          "**Size:** more than 1,700 clients, 450+ staff, 8,000 brands monitored daily, and tools behind 85% of the world's fashion shows, it says (2026-06-03). Its ARR (annual recurring revenue) was EUR 45 million at the end of 2025, up 8.7% (Lectra annual report).",
           "**Competitors:** Lefty, CreatorIQ and Traackr in influencer measurement; Meltwater and Cision, which owns Brandwatch, in media monitoring. Lefty publishes its own EMV (earned media value) for fashion weeks.",
           "**What changed:** Lectra raised its stake from 63.2% (June 2025) to 76.0% (June 2026), with the rest due in later stages. AI Visibility, a 0 to 100 score of how brands appear in AI assistants' answers, launched 2026-09-09; Meltwater also sells AI visibility tracking.",
           "**Its edge:** one platform from samples and shows to measurement, with CFDA (Council of Fashion Designers of America), CNMI (Camera Nazionale della Moda Italiana) and FHCM (Fédération de la Haute Couture et de la Mode) as partners (2026-06-03)."
@@ -4344,6 +4434,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "CFDA: Fashion Calendar, read December 23, 2026",
         "url": "https://fashioncalendar.com/fashion-calendar",
         "why": "New York Fashion Week dates; CFDA runs the official schedule"
+      },
+      {
+        "title": "Lectra: annual financial report 2025 (PDF)",
+        "url": "https://www.lectra.com/sites/default/files/investors_files/LECTRA_Rapport-financier-annuel_2025_EN.pdf",
+        "why": "Launchmetrics' ARR of EUR 45 million at the end of 2025, up 8.7%"
       }
     ]
   }

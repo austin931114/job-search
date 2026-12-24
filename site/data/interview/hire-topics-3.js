@@ -10,6 +10,7 @@
       group: "pay",
       imp: "more",
       title: "\"What are you expecting?\"",
+      why: "Almost every recruiter screen asks it, often in the first ten minutes. A number far above the budget can end the process: in Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above it. [[rgtrends]]",
       terms: ["pay-transparency"],
       see: "se#t-pay",
       what: "Almost every recruiter screen asks it, often in the first ten minutes. In Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above the budget. [[rgtrends]] Indeed's 2026 guide gives the usual advice: research the market first, ask for the employer's range, and if you must give a number, give a narrow range whose bottom is a number you would accept. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
