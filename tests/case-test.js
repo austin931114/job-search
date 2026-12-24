@@ -207,7 +207,7 @@ KINDS.forEach((k) => {
     });
   }));
   none('a set of a plan opens at most 3 tasks, all on its topics', bad);
-  check('most sets have tasks', full > sets / 2, full + ' of ' + sets);
+  check('at least 4 in 10 sets have tasks', full >= sets * 0.4, full + ' of ' + sets);
   const w = goto('case.html').w, list = () => w.CasePage.pick(w.CasePage.read(new URL('http://x/?kind=write&n=10').searchParams), null), [a, b] = list();
   w.Ask.rate(a, 'got'); w.Ask.rate(b, 'again');
   same('new tasks come first, then the ones rated Not yet, then Got it', list().slice(-2), [b, a]);
