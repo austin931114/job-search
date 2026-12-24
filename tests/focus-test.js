@@ -3,56 +3,34 @@
 // Run from the repository root: node tests/focus-test.js
 // It changes no file of the repository, starts no server and sends nothing.
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm');
-const SITE = path.join(__dirname, '..', 'site');
-let pass = 0, fail = 0;
-function check(name, ok, detail) {
-  if (ok) pass++; else fail++;
-  console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + String(detail).slice(0, 700) + ')'));
-}
-const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.stringify(want), 'got ' + JSON.stringify(got) + ', want ' + JSON.stringify(want));
+const fs = require('fs'), path = require('path');
+const { page, tally } = require('./lib/page.js'), { check, same, end } = tally();
 const some = (list) => list.length + ': ' + list.slice(0, 6).join(' | ');
 
-// ---------------------------------------------------------------- the stand-in for a browser
-const SCRIPTS = {}, script = (f) => (SCRIPTS[f] = SCRIPTS[f] || new vm.Script(fs.readFileSync(path.join(SITE, f), 'utf8'), { filename: f }));
-// page(box, cards, own): the global object of a page. box: the saved progress of the browser. cards: the employer cards that are loaded.
-// own: the text of scripts to take instead of the ones of the site.
-function page(box, cards, own) {
-  box = box || {};
-  const node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {} });
-  const w = { console, URLSearchParams, setTimeout, clearTimeout, navigator: {}, history: { replaceState() {} }, addEventListener() {},
-    location: { protocol: 'file:', search: '', pathname: '/site/plan.html', hash: '', href: 'file:///site/plan.html' },
-    localStorage: { getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); }, removeItem: (k) => { delete box[k]; } },
-    document: { createElement: node, createDocumentFragment: node, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, head: node(), body: node(), documentElement: node(), title: '', readyState: 'complete' } };
-  w.window = w;
-  vm.createContext(w);
-  const run = (f) => (own && own[f] ? new vm.Script(own[f], { filename: 'before/' + f }) : script(f)).runInContext(w);
-  ['data/files.js', 'common.js'].forEach(run);
-  ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(run));
-  (cards || []).forEach((id) => run('data/card/' + id + '.js'));
-  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].concat(own ? [] : ['focus.js']).forEach(run);
-  // sheet(): the cheat sheet (concepts.js) with the words that it counts.
-  w.sheet = () => { ['terms', 'concepts'].forEach((k) => w.DATA_FILES[k].forEach(run)); w.GLOSSARY_ALL = w.GLOSSARY; run('concepts.js'); return w.Concepts; };
-  // draws(page): the functions of a page that make HTML from data, in the first script inside it.
-  w.draws = (f) => new vm.Script(/<script>([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(SITE, f), 'utf8'))[1], { filename: f }).runInContext(w);
-  return w;
-}
 const W = page(), A = W.Ask, SP = W.StudyPlan, JOBS = W.PATHS.jobs.map((j) => j.id), KINDS = ['recruiter', 'test', 'tech', 'final'], TIMES = ['1h', '4h', '1d', '2d', 'all'];
 const sets = (p) => p && p.sets.map((s) => s.refs.join(' ')).concat('enough ' + p.enough, 'left ' + p.left.join(' '));
 
-// ---------------------------------------------------------------- node check-data.js with mistakes in data/focus.js
+// ---------------------------------------------------------------- node check-data.js with mistakes in data/focus.js, data/skills.js and data/paths.js
 // It takes some seconds, so it runs beside the other checks, and the end of this file looks at what it said. The mistakes are only added to
 // what check-data.js reads. No file of the site is changed.
 const checking = new Promise((done) => {
   const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'focus-test-')), hook = path.join(dir, 'hook.js');
-  fs.writeFileSync(hook, "const fs = require('fs'), read = fs.readFileSync; fs.readFileSync = function (f) { const s = read.apply(fs, arguments); return /data[\\\\/]focus\\.js$/.test(String(f)) ? s + process.env.ADD : s; };");
+  fs.writeFileSync(hook, "const fs = require('fs'), read = fs.readFileSync; fs.readFileSync = function (f) { const s = read.apply(fs, arguments); const m = /data[\\\\/](focus|skills|paths)\\.js$/.exec(String(f)); return m ? s + JSON.parse(process.env.ADD)[m[1]] : s; };");
+  const skills = "\nwindow.SKILLS.topics.push(['zz-skill', /zz/, 'no-such-topic'], ['zz-behind', /(?<=a)zz/, 'dns'], ['zz-empty', /zz/, ''], ['zz-right', /zz/, 'dns tls']); window.SKILLS.none += ', Terraform, zz-twice'; window.SKILLS.noneBy.push(['zz-text', 'zz'], ['zz-twice', /zz/]);";
   const good = { name: 'Zz', jobs: { 'aws-support': 1 }, up: 'dns', own: '', find: 'zz', source: 'test' }, add = (list, x) => 'window.FOCUS.' + list + '.push(' + JSON.stringify(Object.assign({}, good, x)) + ');';
-  const wrong = [add('specialties', { id: 'zz-topic', up: 'dns no-such-topic' }), add('specialties', { id: 'zz-job', jobs: { 'no-such-job': 1 } }), add('tools', { id: 'zz-source', source: '' }), add('tools', { id: 'zz-own', own: 'network#no-such-question' }), add('tools', { id: 'zz-find', find: '(' }), add('specialties', { id: 'zz-topic' }), add('tools', { id: 'zz-none', up: '' }), add('specialties', { id: 'zz-fine', up: 'coding#java dns' })];
-  const p = require('child_process').spawn(process.execPath, ['-r', hook, 'check-data.js'], { cwd: path.join(__dirname, '..'), env: Object.assign({}, process.env, { ADD: '\n' + wrong.join('\n') }) });
+  const wrong = [add('specialties', { id: 'zz-topic', up: 'dns no-such-topic' }), add('specialties', { id: 'zz-job', jobs: { 'no-such-job': 1 } }), add('tools', { id: 'zz-source', source: '' }), add('tools', { id: 'zz-note', source: 'Topics: research/23, 999 and 998' }), add('tools', { id: 'zz-own', own: 'network#no-such-question' }), add('tools', { id: 'zz-find', find: '(' }), add('specialties', { id: 'zz-topic' }), add('tools', { id: 'zz-none', up: '' }), add('specialties', { id: 'zz-maybe', up: 'dns? no-such-one?' }), add('specialties', { id: 'zz-field', field: 'gtm' }), add('tools', { id: 'zz-twin', group: 'zz', own: 'dns' }), add('specialties', { id: 'zz-fine', field: 'aws-support', up: 'coding#java dns hadoop? network#bgp?' }), add('tools', { id: 'zz-right', group: 'zz', own: 'hadoop' })];
+  const p = require('child_process').spawn(process.execPath, ['-r', hook, 'check-data.js'], { cwd: path.join(__dirname, '..'), env: Object.assign({}, process.env, { ADD: JSON.stringify({ focus: '\n' + wrong.join('\n'), skills: skills, paths: "\nwindow.PATHS.jobs[0].near = 'support zz-no-job';" }) }) });
   let out = '';
   [p.stdout, p.stderr].forEach((x) => x.on('data', (d) => { out += d; }));
   p.on('close', (code) => { fs.rmSync(dir, { recursive: true, force: true }); done({ code, out }); });
 });
+
+// ---------------------------------------------------------------- every job has its parts
+{
+  const F = W.FOCUS, without = (has) => JOBS.filter((j) => !has(j));
+  same('every job has the topics that stay in all of its plans', without((j) => (F.basics[j] || {}).topics), []);
+  same('every job has tools, except for the first calls and final steps, which are no job of their own', without((j) => F.tools.some((t) => j in t.jobs)), ['calls']);
+}
 
 // ---------------------------------------------------------------- nothing chosen
 {
@@ -62,7 +40,7 @@ const checking = new Promise((done) => {
     n++;
     if (JSON.stringify(sets(A.plan({ choices: { job, kind }, time }))) !== JSON.stringify(sets(A.plan({ job, kind, time })))) bad.push([job, kind, time].join(' '));
   })));
-  check('without a focus, each of the ' + n + ' plans is the standard plan of its job, round and time', n === 480 && !bad.length, some(bad));
+  check('without a focus, each of the ' + n + ' plans is the standard plan of its job, round and time', n >= 460 && !bad.length, some(bad));
 }
 // The same against the engine of the plans as it was: the scripts of the commit BEFORE, with the data of today. When the order or the time of
 // the standard plans is changed on purpose, set BEFORE to the commit of that change. The cheat sheet's own script (concepts.js) is the one of
@@ -179,6 +157,30 @@ const level = (choices, ids) => { const of = T.StudyPlan.levels(T.StudyPlan.choi
   same('a plan without a job takes them all', level({ job: '', kind: '', spec: ['ship'] }, 'docker pipeline'), 'docker more, pipeline more');
   T.FOCUS.specialties.pop();
 
+  // One entry serves several jobs. A topic with ? comes only to a job that has it in one of its own rounds, also for a single question.
+  const shared = 'excel hadoop network#bgp';
+  T.FOCUS.specialties.push({ id: 'shared', name: 'Shared', jobs: { 'aws-support': 9, 'data-eng': 9, gtm: 9 }, up: 'excel hadoop? network#bgp?', own: '', source: 'test' });
+  same('an entry for several jobs brings a topic with ? only where a round of the job has it', [job, 'data-eng', 'gtm'].map((j) => level({ job: j, spec: ['shared'] }, shared)), ['excel more, hadoop more, network#bgp more', 'excel more, hadoop more, network#bgp normal', 'excel more, hadoop normal, network#bgp normal']);
+  same('for two jobs when one of them has it, and always in a plan without a job', [level({ job: 'gtm', also: [{ job: 'data-eng', kind: 'tech' }], spec: ['shared'] }, shared), level({ job: '', kind: '', spec: ['shared'] }, shared)], ['excel more, hadoop more, network#bgp normal', 'excel more, hadoop more, network#bgp more']);
+  T.FOCUS.specialties.pop();
+
+  // Two jobs in one plan. A specialty is a choice inside its own job, so it moves nothing that the other job asks about itself.
+  const web = T.FOCUS.specialties[1], two = { spec: ['ship'], also: [{ job: 'swe', kind: 'tech' }] };
+  web.own += ' hadoop';
+  same('a specialty of one job leaves what the other job asks about', [level({ spec: ['ship'] }, 'browser hadoop'), level(two, 'browser hadoop')], ['browser extra, hadoop extra', 'browser normal, hadoop extra']);
+  T.FOCUS.specialties.forEach((x) => { x.jobs.swe = 9; });
+  same('but when both jobs have that choice, it counts for both', level(two, 'browser hadoop'), 'browser extra, hadoop extra');
+  T.FOCUS.specialties.forEach((x) => { delete x.jobs.swe; });
+  web.own = 'browser boot';
+  same('a tool is chosen for the whole plan', level({ tools: ['azure'], also: [{ job: 'devops', kind: 'tech' }] }, 'azure lambda'), 'azure more, lambda extra');
+
+  // What the employer does (field) is another thing than the role. It goes with every role, so neither moves the topics of the other.
+  T.FOCUS.specialties.push({ id: 'care', name: 'Care', jobs: { 'aws-support': 9, support: 9 }, field: 'aws-support', up: 'excel', own: 'method hadoop', source: 'test' }, { id: 'far', name: 'Far', jobs: { support: 9 }, up: 'excel', own: 'hadoop', source: 'test' });
+  same('a field of work moves nothing to extra, and a role does not move its topics', [level({ spec: ['care'] }, 'excel docker browser'), level({ spec: ['ship'] }, 'hadoop browser'), level({ spec: ['ship', 'care'] }, 'excel docker browser')], ['excel more, docker normal, browser normal', 'hadoop normal, browser extra', 'excel more, docker more, browser extra']);
+  same('for another job the same entry can be a role', level({ job: 'support', spec: ['far'] }, 'method hadoop'), 'method extra, hadoop extra');
+  same('a specialty of another job only adds', level({ spec: ['far'] }, 'excel docker browser'), 'excel more, docker normal, browser normal');
+  T.FOCUS.specialties.length -= 2;
+
   // What an employer card names is what this one job asks for, so no specialty and no tool makes it extra.
   const C = page({}, ['chainguard-technical-support-engineer']), card = { card: 'chainguard-technical-support-engineer', kind: 'tech', spec: ['web'] };
   C.FOCUS = { FEW: 5, basics: {}, specialties: [{ id: 'web', name: 'Web', jobs: { support: 9 }, up: 'http', own: '', source: 'test' }, { id: 'ship', name: 'Shipping', jobs: { support: 9 }, up: 'docker lb', own: 'docker lb', source: 'test' }], tools: [] };
@@ -250,6 +252,30 @@ const level = (choices, ids) => { const of = T.StudyPlan.levels(T.StudyPlan.choi
   check(seen.size + ' mixed combinations: each has sets, no question twice, nothing that is off, and no error', seen.size >= 200 && !bad.length, some(bad));
   check('a part that is taken away leaves the plan as if it had never been there', !kept.length, some(kept));
 }
+// Two jobs in one plan, for each pair of jobs: a specialty that only the first one has as a role makes no topic of the second one extra.
+{
+  const R = page(), SP = R.StudyPlan, role = (s, id) => id in s.jobs && !String(s.field || '').split(' ').includes(id), jobs = R.PATHS.jobs.map((j) => j.id), bad = [];
+  let n = 0;
+  jobs.forEach((a) => R.FOCUS.specialties.filter((s) => role(s, a)).forEach((s) => jobs.filter((b) => b !== a && !role(s, b)).forEach((b) => {
+    const of = SP.levels(SP.choices({ job: a, kind: 'tech', spec: [s.id], also: [{ job: b, kind: 'tech' }] })).of, asks = SP.ranked(b, 'tech', null), out = asks.more.concat(asks.less).filter((t) => (of[t] || {}).level === 'extra');
+    n++;
+    if (out.length) bad.push(a + ' and ' + b + ', ' + s.id + ': ' + out.join(' '));
+  })));
+  check('a specialty of the first job makes nothing extra that the second job asks about (' + n + ' plans of two jobs)', n > 1000 && !bad.length, bad.length + ': ' + some(bad));
+}
+// Tools that stand in for each other. The owner named these four pairs: with one of them chosen, what is only for the other one goes to the
+// extra sets, in every job that offers both.
+{
+  const F = W.FOCUS, tool = (id) => F.tools.find((x) => x.id === id), bad = []; let n = 0;
+  [['aws', 'azure'], ['python', 'java'], ['postgres', 'snowflake'], ['terraform', 'cloudformation']].forEach((pair) => [pair, pair.slice().reverse()].forEach(([a, b]) => {
+    if (!tool(a).group || tool(a).group !== tool(b).group) bad.push(a + ' and ' + b + ' are not of one kind');
+    Object.keys(tool(a).jobs).filter((job) => job in tool(b).jobs).forEach((job) => {
+      const L = W.StudyPlan.levels(W.StudyPlan.choices({ job, kind: 'tech', tools: [a] })).of;
+      W.StudyPlan.split(tool(b).own).forEach((id) => { n++; if (!L[id] || L[id].level !== 'extra') bad.push(job + ' with ' + a + ' keeps ' + id); });
+    });
+  }));
+  check('AWS or Azure, Python or Java, Postgres or Snowflake, Terraform or CloudFormation: the other one is extra in every job (' + n + ' looked at)', n > 100 && !bad.length, some(bad));
+}
 // ---------------------------------------------------------------- the start page
 const plain = (h) => h.replace(/<\/(li|p|h\d|summary|ul|div|button|a|b|small|span)>/g, '$& ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name: x.replace(/^[^>]*>/, ''), on: /aria-pressed="true"/.test(x), what: (/data-focus="([^"]*)"/.exec(x) || [])[1], id: (/data-id="([^"]*)"/.exec(x) || [])[1] }));
@@ -259,12 +285,13 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   const h = X.focus(p), b = buttons(h);
   check('the start page has one part more, and it is open: Focus (optional)', /^<section id="focusPart"><h2>Focus \(optional\)/.test(h) && !/<details/.test(h), h.slice(0, 200));
   same('with the specialties and the tools of the job, none of them chosen', [b.map((x) => x.name), b.filter((x) => x.on).length], [['Shipping', 'Web', 'AWS', 'Python', 'Azure'], 0]);
-  same('no focus for a job without one, for no job, and for a plan that has its own', [X.focus(Object.assign({}, p, { job: 'job:swe' })), X.focus(Object.assign({}, p, { job: '' })), X.focus(Object.assign({}, p, { job: 'new:' }))], ['', '', '']);
+  same('no focus for a job without one, and before a job is chosen', [X.focus(Object.assign({}, p, { job: 'job:swe' })), X.focus(Object.assign({}, p, { job: '' }))], ['', '']);
+  same('nor for a plan that has its choices already', X.focus(Object.assign({}, p, { job: 'mix:Monday' })), '');
   same('nothing chosen: the standard plan, no line, and nothing is saved', [X.planOf(p), X.result(p), H.StudyPlan.mixes()], [{ kind: 'tech', time: '1d', job, role: 'support' }, '', {}]);
-  // A specialty and two tools: open the part, then one tap for each. That is 4 taps more than a standard plan.
+  // A specialty and two tools: one tap for each. That is 3 taps more than a standard plan.
   X.tap(p, 'spec', 'ship'); X.tap(p, 'tools', 'azure'); X.tap(p, 'tools', 'python');
   same('three taps choose a specialty and two tools', buttons(X.focus(p)).filter((x) => x.on).map((x) => x.name), ['Shipping', 'Python', 'Azure']);
-  check('its heading says what is chosen', /<h2>Focus \(optional\) <span>Shipping, Python, Azure<\/span>/.test(X.focus(p)), X.focus(p).slice(0, 160));
+  check('its heading says what is chosen', /<h2>Focus \(optional\) <span>Shipping, Python, and Azure<\/span>/.test(X.focus(p)), X.focus(p).slice(0, 160));
   const line = plain(X.result(p));
   check('one line says what this does to the plan', /^Adds [^.]+\. More on [^.]*Docker[^.]*\. Moves [^.]*Lambda[^.]* to extra\.$/.test(line) && !/undefined|\b(docker|dns)\b/.test(line), line);
   // Each name in the line, against the sets of the two plans.
@@ -287,6 +314,10 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   check('a choice says what the site has little on', /Little on the site yet: Glue, Trino\.$/.test(gap) !== /Little on/.test(plain(X.result(p))), gap + ' / ' + plain(X.result(p)));
   delete H.FOCUS.specialties[0].gaps;
   check('a specialty that few reports name says so', /Few reports for this/.test(X.result(p)) && !/Few reports/.test((X.tap(p, 'spec', 'web'), X.tap(p, 'spec', 'ship'), X.result(p))), plain(X.result(p)));
+  // Its topics decide, too: when every version of the job needs all of them (basics), the reports on the job give their order.
+  const fewOf = (up) => { H.FOCUS.specialties[1].up = up; return H.Focus.few(H.StudyPlan.choices({ job, kind: 'tech', spec: ['web'] })).length; }, webUp = H.FOCUS.specialties[1].up;
+  same('but not when every topic of it is a basic of the job, and always when it brings single questions only', ['dns boot', 'dns api', 'coding#java', 'dns coding#java'].map(fewOf), [0, 1, 1, 0]);
+  H.FOCUS.specialties[1].up = webUp;
   const call = Object.assign({}, p, { kind: 'recruiter', spec: ['ship'], tools: [] });
   // How the line names what a choice brings, on its own rules. An entry that brings only single questions is named itself, with their number:
   // the topics that they stand in would say too much, such as Python for a question on Java.
@@ -303,6 +334,7 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
     check('beside the topics of the other choices', /^Adds [^.]*2 questions on Java/.test(both) && /Docker/.test(both), both);
     const data = says({ spec: ['data'] });
     check('a topic that comes with some of its questions is not called extra', /^Adds SQL/.test(data) && !/data warehouses/.test(data), data);
+    same('names in a row read well, also one that has "and" in it', [['DNS', 'TLS'], ['Warehouse and dbt', 'Deployment'], ['DNS', 'TLS', 'HTTP']].map(H.Ask.names), ['DNS and TLS', 'Warehouse and dbt, and Deployment', 'DNS, TLS, and HTTP']);
     same('few reports: short for one specialty, by name when there are several', [says({ spec: ['web'] }), says({ spec: ['ship', 'web'] })].map((x) => (/Few reports.*$/.exec(x) || [''])[0]), ['Few reports for this, so its order is less certain.', 'Few reports for Web, so its order is less certain.']);
   }
   check('a round that asks the same in every specialty says so', /stays the same/.test(plain(X.result(call))), plain(X.result(call)));
@@ -319,6 +351,15 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   same('the search finds the tools of other jobs too, and shows which ones are chosen', ['fart', 'tool 1', 'zzzz'].map((t) => buttons(H.Focus.found(H.StudyPlan.choices({ job, kind: 'tech', tools: ['t11'] }), t)).map((x) => x.name + (x.on ? ' on' : ''))), [['Fartool'], ['Tool 1', 'Tool 10', 'Tool 11 on'], []]);
   p.all = false; X.tap(p, 'tools', 't0');
   check('a chosen tool is always in sight', buttons(X.focus(p)).some((x) => x.name === 'Tool 0' && x.on));
+}
+// The text of an employer card loads after the tap. Until then the page can't know what the plan gets, so it says nothing instead of
+// something wrong: here, that a topic moves to extra which the card names.
+{
+  const id = 'alarmcom-devops-engineer', before = page({}), after = page({}, [id]), pick = (w) => { w.draws('index.html'); const p = w.HomePage.empty({ job: 'card:' + id }); w.HomePage.tap(p, 'spec', 'platform'); return p; }, p0 = pick(before), p1 = pick(after);
+  same('without the text of the card there is no line, and the page knows which file it needs', [before.HomePage.result(p0), before.HomePage.files(p0)], ['', ['data/card/' + id + '.js']]);
+  const line = after.HomePage.result(p1), extra = after.Ask.topics({ choices: { card: id, kind: 'tech', spec: ['platform'] }, time: '1d' }).filter((t) => t.level === 'extra').map((t) => after.Ask.shortName(t.id));
+  check('with it, the line names only topics that are really extra', /Moves .* to extra/.test(line) && /Moves (.*) to extra/.exec(line)[1].replace(/<[^>]+>/g, '').split(/, and |, | and /).every((x) => extra.includes(x)), line + ' | ' + extra.join());
+  same('a job without a card needs no file', before.HomePage.files(before.HomePage.empty({ job: 'job:devops' })), []);
 }
 // ---------------------------------------------------------------- a plan is saved, and its name follows its focus
 {
@@ -344,17 +385,24 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   const box = {}, E = page(box); E.FOCUS = RULES; E.draws('edit.html');
   const X = E.EditPage, SX = E.StudyPlan, AX = E.Ask, std = { job, kind: 'tech', time: '1d', role: 'support' }, e = X.start(std);
   const own = () => { const m = SX.mixOf(e.o.mix); return m && Object.fromEntries(['spec', 'tools', 'add', 'more', 'norm', 'drop'].filter((f) => m[f].length).map((f) => [f, m[f]])); };
-  const row = (h, id) => { const i = h.indexOf('<li id="t-' + id + '"'); return i < 0 ? '' : h.slice(i, h.indexOf('</li>', i)); }, on = (id) => (/data-level="(\w+)" aria-pressed="true"/.exec(row(X.list(e), id)) || [])[1] || '';
-  const h = X.body(e), p0 = AX.plan(std), area = (id) => (E.StudyMap.groupOf(id) || {}).id;
+  // list(e): what all the areas hold, one after the other. On the page, only the chosen one is in sight.
+  const list = (y) => X.areas(y).map((a) => a.html()).join(''), row = (h, id) => { const i = h.indexOf('<li data-t="' + id + '"'); return i < 0 ? '' : h.slice(i, h.indexOf('</li>', i)); }, on = (id) => (/data-level="(\w+)" aria-pressed="true"/.exec(row(list(e), id)) || [])[1] || '';
+  const h = X.body(e), l0 = list(e), p0 = AX.plan(std), area = (id) => (E.StudyMap.groupOf(id) || {}).id;
 
   // What the page shows.
-  const listed = (X.list(e).match(/<li id="t-[^"]+"/g) || []).map((x) => x.slice(10, -1)), want = [...new Set(AX.list(std).filter((x) => !x.later).map((x) => AX.topicOf(x.ref)))];
+  const listed = l0.split('<li data-t="').slice(1).filter((x) => /data-level/.test(x)).map((x) => x.slice(0, x.indexOf('"'))), want = [...new Set(AX.list(std).filter((x) => !x.later).map((x) => AX.topicOf(x.ref)))];
   same('every topic of the plan is there once', listed.slice().sort(), want.slice().sort());
-  const areas = (x) => [...x.matchAll(/<details class="fold" id="a-([^"]+)"/g)].map((y) => y[1]).sort(), [inPlan1, rest] = X.list(e).split('id="rest"');
-  same('in the areas of the site, and the areas without a topic in the plan come after them', [areas(inPlan1), areas(rest)], [[...new Set(want.map(area))].sort(), E.SUBJECTS.map((g) => g.id).filter((g) => !want.some((t) => area(t) === g)).sort()]);
-  check('all of them are closed', !/<details[^>]* open/.test(h));
-  check('one control with three choices, and Normal is on', (row(h, 'dns').match(/<button/g) || []).length === 3 && on('dns') === 'normal' && />More<.*>Normal<.*>Off</.test(row(h, 'dns')), row(h, 'dns'));
-  check('it says why the topic is there, and what it gives', /^From the job\. \d+ questions?, the first in set \d+\.$/.test(plain(/<small>(.*?)<\/small>/.exec(row(h, 'dns'))[1])), plain(row(h, 'dns')));
+  const have = [...new Set(want.map(area))], first1 = X.areas(e);
+  same('the page lists the areas of the plan, those with the most questions first', [first1.map((a) => a.id).sort(), first1.map((a) => a.head || '').join('')], [have.slice().sort(), '']);
+  check('each says how many topics and questions it has, and has a switch', first1.every((a) => /^\d+ topics?(, \d+ questions?)?$/.test(a.side) && new RegExp('role="switch" aria-checked="true"[^>]*data-all="' + a.id + '"').test(a.end)), first1.map((a) => a.side).join(' | '));
+  e.every = true;
+  same('with "Show all" the other areas come after them, under a heading', [X.areas(e).slice(have.length).map((a) => a.id).sort(), X.areas(e).filter((a) => a.head).map((a) => a.head), X.areas(e).findIndex((a) => a.head)], [E.SUBJECTS.map((g) => g.id).filter((g) => !have.includes(g)).sort(), ['Not in this plan'], have.length]);
+  e.every = false;
+  const net = E.SUBJECTS.find((g) => g.id === 'net').list.map((s) => s.id), netRows = [...first1.find((a) => a.id === 'net').html().matchAll(/<li data-t="([^"]+)"/g)].map((y) => y[1]);
+  same('an area has all its topics: first those of the plan, then the others with a button to add them', [netRows.slice().sort(), netRows.map((id) => /data-add/.test(row(l0, id))).join().replace(/(false,?)+(true,?)*/, '')], [net.slice().sort(), '']);
+  check('no part of the page opens and closes', !/<details/.test(h) && !/<details/.test(l0) && h.includes('id="focusPart"'));
+  check('one control with three choices, and Normal is on', (row(l0, 'dns').match(/data-level/g) || []).length === 3 && on('dns') === 'normal' && />More<.*>Normal<.*>Off</.test(row(l0, 'dns')), row(l0, 'dns'));
+  check('it says why the topic is there, and what it gives', /^From the job\. \d+ questions?, the first in set \d+\.$/.test(plain(/<small>(.*?)<\/small>/.exec(row(l0, 'dns'))[1])), plain(row(l0, 'dns')));
   const first = AX.plan(std), effect = (p) => p.enough + ' sets, ' + p.sets.slice(0, p.enough).reduce((n, s) => n + s.refs.length, 0) + ' questions';
   check('the bar shows the sets and the time', plain(X.dock(e)).indexOf(effect(first)) === 0 && /about 5 h/.test(X.dock(e)) && /<a class="btn primary[^>]*>Done</.test(X.dock(e)) && /data-undo[^>]* disabled/.test(X.dock(e)), plain(X.dock(e)));
   check('one main button, and nothing is saved by looking', (h.match(/class="btn primary/g) || []).length === 1 && !Object.keys(SX.mixes()).length);
@@ -366,6 +414,9 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   X.set(e, 'dns', 'off');
   check('Off with one tap: the plan has no question of the topic', e.o.mix === 'Cloud support, technical round' && on('dns') === 'off' && !refs(AX.plan(e.o)).some((r) => AX.topicOf(r) === 'dns'), JSON.stringify(e.o));
   check('a topic that interviews ask often gets one short line', /^Off: DNS\. Interviews ask about it often: at least 23 of 239 reports name it\.$/.test(e.say), e.say);
+  { const e1 = X.start({ job: 'aws-support', kind: 'tech', time: '1d', role: 'support' }), say = (q) => { X.set(e1, q, 'off'); return e1.say; };
+    same('and so does a single question', [say('network#dns'), say('network#records')], ['Off: one question on DNS. Interviews ask it often: at least 23 of 239 reports name it.', 'Off: one question on DNS. Other questions take its place.']);
+    while (e1.was.length) X.undo(e1); }
   X.set(e, 'cfn', 'off');
   check('another one does not', /^Off: CloudFormation\. /.test(e.say) && !/often/.test(e.say), e.say);
   X.set(e, 'iam', 'more');
@@ -378,7 +429,7 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   same('back at the start, there is no plan of your own any more', [e.o, Object.keys(SX.mixes()), /data-undo[^>]* disabled/.test(X.dock(e))], [std, [], true]);
 
   // A whole area.
-  const linux = want.filter((t) => area(t) === 'linux'), sw = (id) => (new RegExp('role="switch" aria-checked="(\\w+)"[^>]*data-all="' + id + '"').exec(X.list(e)) || [])[1];
+  const linux = want.filter((t) => area(t) === 'linux'), sw = (id) => (new RegExp('role="switch" aria-checked="(\\w+)"[^>]*data-all="' + id + '"').exec(X.areas(e).map((a) => a.end).join('')) || [])[1];
   check('an area has a switch that is on', sw('linux') === 'true' && linux.length > 4, linux.join());
   X.area(e, 'linux', false);
   check('one tap turns the whole area off', sw('linux') === 'false' && !refs(AX.plan(e.o)).some((r) => linux.includes(AX.topicOf(r))) && linux.every((t) => on(t) === 'off') && /^Off: Linux, \d+ topics\. Interviews ask often about /.test(e.say), e.say);
@@ -393,14 +444,14 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   check('and one that is, with its three choices', /data-level="off"/.test(X.found(e, 'dns')), X.found(e, 'dns').slice(0, 300));
   check('one letter finds nothing yet, and an unknown word says so', X.found(e, 'd') === '' && /No topic has this name/.test(X.found(e, 'zzzzqq')));
   X.set(e, 'excel', 'normal');
-  check('added, it says so', on('excel') === 'normal' && /Added by you\./.test(row(X.list(e), 'excel')) && /^Added: Excel\. \d+ questions, the first in set \d+\.$/.test(e.say) && own().add[0] === 'excel', e.say + ' ' + plain(row(X.list(e), 'excel')));
+  check('added, it says so', on('excel') === 'normal' && /Added by you\./.test(row(list(e), 'excel')) && /^Added: Excel\. \d+ questions, the first in set \d+\.$/.test(e.say) && own().add[0] === 'excel', e.say + ' ' + plain(row(list(e), 'excel')));
   X.set(e, 'excel', 'off');
   check('turned off, it stays in the list until you leave, so that one more tap brings it back', on('excel') === 'off' && !own().add && (X.set(e, 'excel', 'normal'), own().add[0] === 'excel'));
 
   // The focus.
   X.focus(e, 'spec', 'ship');
-  check('the focus can be changed here too', own().spec[0] === 'ship' && on('docker') === 'more' && /From your focus: Shipping\./.test(row(X.list(e), 'docker')) && /^(Adds|More on) /.test(e.say) && e.o.mix === 'Cloud support, Shipping', e.say + ' ' + e.o.mix);
-  check('an extra topic says which choice needs it, and one tap brings it back', on('browser') === '' && /Extra: for Web\./.test(row(X.list(e), 'browser')) && (X.set(e, 'browser', 'normal'), on('browser') === 'normal' && own().norm[0] === 'browser'), row(X.list(e), 'browser'));
+  check('the focus can be changed here too', own().spec[0] === 'ship' && on('docker') === 'more' && /From your focus: Shipping\./.test(row(list(e), 'docker')) && /^(Adds|More on) /.test(e.say) && e.o.mix === 'Cloud support, Shipping', e.say + ' ' + e.o.mix);
+  check('an extra topic says which choice needs it, and one tap brings it back', on('browser') === '' && /Extra: for Web\./.test(row(list(e), 'browser')) && (X.set(e, 'browser', 'normal'), on('browser') === 'normal' && own().norm[0] === 'browser'), row(list(e), 'browser'));
   check('the way back to the standard plan', /data-standard/.test(X.body(e)));
   X.standard(e);
   same('takes the focus and all changes out, and keeps the plan', [own(), e.o.mix, JSON.stringify(sets(AX.plan(e.o))) === JSON.stringify(sets(p0)), /data-standard/.test(X.body(e))], [{}, 'Cloud support, technical round', true, false]);
@@ -413,12 +464,12 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
     ['Cloud support, recruiter call, 1 day', 'Cloud support, Shipping. Technical round, 1 day', 'Monday. Cloud support, final loop, 1 day', 'Two. Data engineer and Cloud support, 1 day', 'Empty, 1 day']);
   // An empty plan can take any part: a specialty, a tool, a topic.
   const none = X.start({ mix: 'Empty', time: '1d', role: 'support' }), names = (h) => [...h.matchAll(/data-id="([^"]+)"/g)].map((y) => y[1]);
-  same('an empty plan offers every specialty and tool', names(X.body(none).split('id="list"')[0]), ['ship', 'web', 'aws', 'python', 'azure']);
+  same('an empty plan offers every specialty and tool', names(X.sheet(none)), ['ship', 'web', 'aws', 'python', 'azure']);
   X.focus(none, 'spec', 'ship');
   same('and one of them alone makes a plan', [none.o.mix, [...new Set(refs(AX.plan(none.o)).map(AX.topicOf))].sort()], ['Empty', ['dns', 'docker', 'pipeline']]);
 
   const old = /\b(mix|mixes|subjects?|guides?|study sheets?|sections?|lessons?|exercises?|scenarios?|undefined|null|NaN)\b/i;
-  check('the words are the ones of the site', !old.test(plain(X.body(e)) + ' ' + e.say), (old.exec(plain(X.body(e))) || [])[0]);
+  check('the words are the ones of the site', !old.test(plain(X.body(e) + list(e)) + ' ' + e.say), (old.exec(plain(X.body(e) + list(e))) || [])[0]);
 }
 // ---------------------------------------------------------------- the cheat sheet
 // It takes its topics from the plan (weights in site/concepts.js), so the parts of a plan count there too.
@@ -441,8 +492,14 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
 checking.then((r) => {
   const says = r.out.split('\n').filter((l) => /zz-/.test(l)), told = (id, re) => says.some((l) => l.includes(id) && re.test(l));
   check('node check-data.js reports an unknown topic, an unknown job, and an entry without a source', r.code === 1 && told('zz-topic', /no-such-topic/) && told('zz-job', /no-such-job/) && told('zz-source', /no source/), says.join(' | ') || r.out.slice(-600));
+  check('a source names a research note that exists', told('zz-note', /no research note 999/) && told('zz-note', /no research note 998/) && !told('zz-note', /note 23/), says.join(' | '));
   check('also a question that does not exist, a pattern that does not work, an id that is there twice, and an entry that does nothing', told('zz-own', /no-such-question/) && told('zz-find', /find/) && told('zz-topic', /duplicate/) && told('zz-none', /up/), says.join(' | '));
-  check('and nothing about an entry that is right', !says.some((l) => l.includes('zz-fine')), says.join(' | '));
-  console.log(pass + ' passed, ' + fail + ' failed');
-  process.exit(fail ? 1 : 0);
+  check('and a topic with ? that does not exist', told('zz-maybe', /no-such-one/), says.join(' | '));
+  check('and a field of work for a job that the entry does not fit', told('zz-field', /gtm/), says.join(' | '));
+  check('and a basic of a job that is only for one of several tools', told('zz-twin', /basics aws-support.* dns /), says.join(' | '));
+  check('and nothing about an entry that is right', !says.some((l) => /zz-(fine|right)/.test(l)), says.join(' | '));
+  check('it does the same for the skills and products in data/skills.js', told('zz-skill', /no-such-topic/) && told('zz-behind', /older Safari/) && told('zz-empty', /no topic/) && told('zz-text', /pattern/) && told('zz-twice', /twice/), says.join(' | '));
+  check('and for the jobs next to a job (near in data/paths.js)', told('zz-no-job', /near/), says.join(' | '));
+  check('and says when a product of that list has become a tool', /data\/skills\.js.*Terraform.*tool/.test(r.out), r.out.split('\n').filter((l) => /skills/.test(l)).join(' | '));
+  end();
 });

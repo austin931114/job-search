@@ -102,7 +102,7 @@ none('every address has a role', bad.role);
 none('a tap opens the whole address of a link', bad.cut);
 {
   const g = goes(X.change(plan(job('ai-eng', 'tech', '1d')), NOW)).filter((x) => x.indexOf(P.START) === 0);
-  same('a second interview and another interview open the start page with their choices', g, [P.START + '?also=1&job=ai-eng&kind=tech&time=1d&role=data-ai', P.START + '?role=data-ai#other']);
+  same('another job, a second interview and another interview open the start page with their choices', g, ['?change=1&job=ai-eng&kind=tech&time=1d&role=data-ai', '?also=1&job=ai-eng&kind=tech&time=1d&role=data-ai', '?role=data-ai#other'].map((x) => P.START + x));
 }
 none('no old words and no long dashes in the headings and buttons', bad.words);
 check('a plan page is drawn fast', slow < 400, slow + ' ms');
@@ -205,13 +205,46 @@ check('put back, it is there again', have(W, o, 'dns') && !SP.mixOf(o.mix).drop.
 // "Edit topics" is the one place for topics. My plan leads there.
 h = X.top(plan(o), NOW);
 check('My plan has a button "Edit topics" near the top', /<a class="btn" href="edit\.html\?mix=[^"]*&amp;time=1d[^"]*">Edit topics<\/a>/.test(h) && /<a class="btn" href="edit\.html\?job=aws-support&amp;kind=tech&amp;time=1d/.test(X.top(plan(tech), NOW)), h);
+{
+  const mine = X.change(plan(o), NOW), standard = X.change(plan(job('support', 'tech', '1d')), NOW), url = X.address(plan(o)), back = SP.ofLink(new URLSearchParams(url.split('?')[1]));
+  check('a plan can be copied, and so can its link', [mine, standard].every((h) => />Copy link<\/button>/.test(h) && />Copy this plan<\/button>/.test(h)));
+  check('only a plan of your own can be deleted', /data-delete/.test(mine) && !/data-delete/.test(standard));
+  same('the link opens the same choices', [url.split('?')[0], back.time, Object.assign({}, back.m, { name: '', at: '' })], ['plan.html', o.time, Object.assign({}, SP.mixOf(o.mix), { name: '', at: '', auto: undefined })]);
+  same('the link of a standard plan is its address', X.address(plan(job('support', 'tech', '1d'))), A.href.plan(job('support', 'tech', '1d')));
+  check('the page shows the link, for a browser that does not copy', /<input[^>]*readonly[^>]*value="http:\/\/a\.b\/plan\.html\?x=1&amp;y=2"/.test(X.linked('http://a.b/plan.html?x=1&y=2', false)) && /Copied/.test(X.linked('http://a.b/', true)) && !/Copied/.test(X.linked('http://a.b/', false)));
+}
+{
+  // A set can go one place earlier or later, or stand first. What a tap on the set shows has one button for it, and the choices take its place.
+  const w = page('plan.html', {}), PX = w.PlanPage, std = job('support', 'tech', '1d'), sets = (x) => w.Ask.plan(x).sets.map((s) => s.refs.join(' ')), was = sets(std), line = (x, n) => part(PX.detail(w.Ask.plan(x), n, 0, n).foot, /(<span class="pick place"[\s\S]*?<\/span>)/);
+  check('a set has one button to move it', /data-place="3">Move</.test(PX.detail(w.Ask.plan(std), 3).foot) && !/data-move/.test(PX.detail(w.Ask.plan(std), 3).foot));
+  check('a tap on it gives three choices', plain(line(std, 3)) === 'Earlier Later Pin first' && !/disabled|aria-pressed="true"/.test(line(std, 3)), line(std, 3));
+  check('the first set cannot go earlier, nor the last one later', /data-move="earlier"[^>]* disabled/.test(line(std, 1)) && !/data-move="later"[^>]* disabled/.test(line(std, 1)) && /data-move="later"[^>]* disabled/.test(line(std, was.length)));
+  let x = PX.moved(std, 3, 'earlier');
+  same('one tap: the set changes places with the one before, in a plan of your own', [x.num, !!x.o.mix, sets(x.o).slice(0, 4)], [2, true, [was[0], was[2], was[1], was[3]]]);
+  x = PX.moved(x.o, x.num, 'pin');
+  same('pinned, it is the first set', [x.num, sets(x.o).slice(0, 3)], [1, [was[2], was[0], was[1]]]);
+  check('the line says so, and one more tap takes the pin away', /data-move="unpin"[^>]* aria-pressed="true"/.test(line(x.o, 1)));
+  same('nothing goes before a pinned set', PX.moved(x.o, 2, 'earlier'), null);
+  x = PX.moved(x.o, 1, 'unpin');
+  same('without the pin, the sets are in the first order again', sets(x.o), was);
+  const small = w.SUBJECTS.flatMap((g) => g.list).find((s) => w.Ask.topic(s.id).core.length === 1).id, alone = { mix: w.Focus.make(w.StudyPlan.choices({ add: [small] })), time: '1d' };
+  check('a plan with one set has no such button', w.Ask.plan(alone).sets.length === 1 && !/data-place/.test(PX.detail(w.Ask.plan(alone), 1).foot), small);
+
+  // How many sets a plan has: the same choice as the number of questions, counted in sets.
+  const key = (y) => 'plan:' + w.StudyPlan.key(y), box = (y) => part(PX.change(w.Ask.plan(y), NOW), /(<p class="many"[^>]*data-per="\d+"[\s\S]*?<\/p>)/), value = (y) => part(box(y), / value="(\d*)"/);
+  same('the tab Change says how many sets the plan has', [plain(box(std)), Number(value(std))], ['Sets in this plan', w.Ask.plan(std).enough]);
+  w.Prep.setMany(key(std), 20);
+  same('20 questions are 4 sets of 5', [value(std), w.Ask.plan(std).sets.length], ['4', 4]);
+  w.Prep.setMany('set', 10);
+  same('and 2 sets of 10', [value(std), w.Ask.plan(std).sets.length], ['2', 2]);
+}
 check('and no second place to add or drop a topic', !/data-(add|drop|add-group)=|topicFind|Add or drop/.test(X.change(plan(o), NOW)), X.change(plan(o), NOW).slice(0, 200));
 check('a plan of your own says its job and round too', plain(h).indexOf(o.mix + ' ') === 0 && (o = W.Focus.rename(o, 'Monday'), plain(X.top(plan(o), NOW)).indexOf('Monday Cloud support engineer: technical round. ') === 0), plain(X.top(plan(o), NOW)));
 check('its round can be changed, as in every plan', /data-round="final"/.test(X.change(plan(o), NOW)) && (o = X.withRound(o, 'final'), plan(o).kind === 'final' && o.mix === 'Monday' && SP.mixOf('Monday').add.join() === 'excel,dbt') && (o = X.withRound(o, 'tech'), plan(o).kind === 'tech'));
 {
   // A focus moves topics to the extra sets. Those that no set holds are named under "Not in this plan", with the others.
   const y = { mix: 'Ship', time: '4h', role: 'support' };
-  SP.saveMix({ name: 'Ship', job: 'aws-support', kind: 'tech', spec: [W.FOCUS.specialties.filter((s) => s.own)[0].id] });
+  SP.saveMix({ name: 'Ship', job: 'aws-support', kind: 'tech', spec: [W.FOCUS.specialties.filter((s) => s.own && 'aws-support' in s.jobs)[0].id] });
   const p4 = plan(y), gone4 = p4.left.map(A.topicOf), extra = Object.entries(SP.levels(SP.mixOf('Ship')).of).filter(([, v]) => v.level === 'extra').map(([id]) => id);
   check('what the focus moved to extra is not lost', extra.length > 2 && X.own(p4).left.some((r) => extra.includes(A.topicOf(r))), extra.join() + ' / ' + gone4.slice(0, 5));
   SP.dropMix('Ship');
@@ -253,8 +286,8 @@ check('a dropped one can be added again', have(G, mixed, 'dns') && !G.StudyPlan.
 // ---------------------------------------------------------------- the start page
 const E = page(P.START, {}), HE = E.HomePage;
 h = HE.body(null, 0, HE.first(), null);
-check('without a plan: the three choices and one main button', /Which interview is coming up\?/.test(h) && count(h, /class="btn[^"]* primary/g) === 1 && count(h, /data-field="kind"/g) === 1 && count(h, /data-field="time"/g) === 1 && controls(h) <= 12, controls(h));
-same('nothing is chosen for the job', HE.first(), { job: '', kind: 'tech', time: '1d' });
+check('without a plan: the three choices and one main button', /Which interview is coming up\?/.test(h) && count(h, /class="btn[^"]* primary/g) === 1 && count(h, /data-field="kind"/g) === 1 && count(h, /data-field="time"/g) === 1 && controls(h) <= 13, controls(h));
+same('nothing is chosen for the job', (({ job, kind, time, spec, tools, post }) => [job, kind, time, spec, tools, post])(HE.first()), ['', 'tech', '1d', [], [], []]);
 check('each round says what happens in it', KINDS.every((k) => new RegExp('data-v="' + k + '"[^>]*>[^<]+<small>[^<]{15,}').test(h)));
 check('no plan was opened before', HE.lastPlan() === null);
 check('the words of the page are the new ones', !OLD.test(plain(h)), plain(h));
@@ -274,8 +307,8 @@ check('with a plan: the next step, and the choices are closed', /Next: Cloud sup
 check('it offers the questions to repeat', /Repeat 4 questions/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));
 check('"Continue" is the next step of the plan', H.step(p) === hrefs(X.next(p))[0].replace(/&amp;/g, '&'), H.step(p));
 check('an online test goes on with its quiz', /^practice\.html\?set=1&go=1&.*kind=test/.test(H.step(plan(test))), H.step(plan(test)));
-check('the jobs of the last plans are one tap away, and "No job yet"', H.offers().slice(0, 2).join() === 'job:aws-support,card:' + W.CARDS[2].id && H.offers().slice(-1)[0] === 'new:', H.offers().join());
-check('a second interview is a job, not a plan of your own', H.offers(true).every((v) => /^(job|card):/.test(v)));
+check('the jobs of the last plans are one tap away, then "No job yet" and an empty plan', H.offers().slice(0, 2).join() === 'job:aws-support,card:' + W.CARDS[2].id && H.offers().slice(-2).join() === 'new:,none:', H.offers().join());
+check('a second interview is a job, not a plan of your own', H.offers('also').every((v) => /^(job|card):/.test(v)));
 // A round without a job: the questions that all jobs ask most in it.
 {
   const N = page(P.START, {}), HN = N.HomePage, got = {};

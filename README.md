@@ -55,7 +55,11 @@ Behind it is one shared knowledge base: a question, term, scenario or guide sect
 
 **The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card. A second interview, or topics that you add, can join the same plan.
 
-**Two jobs with the same title can need different topics.** Under "Focus (optional)" on the start page, pick a specialty, such as Deployment, and the tools of the posting, such as Python and AWS. One line says what that changes. Without a focus, you get the standard plan of the job. "Edit topics" on a plan shows each of its topics with More, Normal and Off. For now, Cloud support engineer has specialties and tools.
+**Two jobs with the same title can need different topics.** Under "Focus (optional)" on the start page, pick a specialty, such as Deployment, and the tools of the posting, such as Python and AWS. One line says what that changes. Without a focus, you get the standard plan of the job. A plan can also start empty, with only the parts you add.
+
+**Or paste the job posting.** The page finds the job, the specialty and the tools in its text, shows the words that led to each, and names the products that the site has nothing on. You check it, and then you make the plan. This works by matching words in the browser. The text is not sent anywhere and not saved.
+
+**You can change every part of a plan.** "Edit topics" shows why each topic is there, with More, Normal and Off for a topic, a single question or a whole area. There you also move a topic, pin it as the first one, and save your choices as your own specialty for other plans. On My plan, sets can be moved and pinned. Its tab Change has "Change the job", which also takes a posting and keeps your own changes. It has the number of questions and sets, the name, a second interview, a copy of the plan, and "Copy link", which opens the same plan on another device. The link holds only your choices.
 
 **One question per screen.** It asks first. Then it shows a 30-second answer, the key points and the common mistake, with the follow-up questions and the details closed below. The most important ideas have a chart. A quick review stops there, a deep dive opens the details too, and one tap switches.
 
@@ -77,9 +81,9 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 
 | Page | Content |
 |---|---|
-| `site/index.html` | The start page: go on with the last plan, or pick the interview that is coming up |
+| `site/index.html` | The start page: go on with the last plan, or pick the interview that is coming up, by hand or from a pasted job posting. With `?change=1` it has the choices of a plan, to change its job or its posting |
 | `site/plan.html` | One plan: its sets of 5 questions, what is done, and the one next step. Each set is a mix of reading, a mock interview, a quick quiz and tasks, and is practiced on `practice.html`. `?job=fde&kind=tech&time=1d` for a job family, `?card=<id>` for a job in the tracker |
-| `site/edit.html` | Edit topics: the topics of one plan by area, why each is there, and More, Normal or Off for each. A search adds any other topic, and Undo takes a tap back. The same addresses as `plan.html` |
+| `site/edit.html` | Edit topics: the focus of one plan and its topics by area, why each is there, and More, Normal or Off for each. A topic opens with its questions, its place in the plan and the same choice for each question. A search adds any other topic, and Undo takes a tap back. Your own specialties are made and changed here. The same addresses as `plan.html` |
 | `site/learn.html` | One question at a time: the question, its answer, then "Got it" or "Not yet". `?topic=dns` opens a topic, `?topic=dns&q=network%23dns` one question of it. The last screen of a topic holds the rest: more questions, short questions, commands and tasks |
 | `site/topics.html` | All topics in 21 groups, and the search over questions, topics, tasks, employers and words |
 | `site/practice.html` | Where practice starts, in three choices: what (the plan, the whole job, any topics, what was missed), how (read the answers, mock interview, quick quiz, tasks, one or several in a row) and how many |
@@ -118,6 +122,7 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | `site/marks.js` | Highlights and Important marks. They are entries of the answer log, so they go to every device that uses `serve.js` |
 | `site/data/plans.js`, `site/plan.js` | The rounds and the times to choose from, the topics that each round covers and their order, the time of the interview, and the plans you made yourself. The sets of a plan are made in `site/ask.js` |
 | `site/data/focus.js`, `site/focus.js` | The specialties and tools of a plan's focus, one entry each: the jobs it fits, the topics it brings forward, the topics that go to extra without it, the words that find it in a posting, and its source. `focus.js` draws the buttons and says what they do. How the parts of a plan count, and in which order, is in one place: `levels` in `site/plan.js` |
+| `site/data/skills.js`, `site/posting.js` | "Paste the job posting": the other skills that a posting can name, with their topics, and the products that the site has nothing on. `posting.js` reads the text |
 | `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
 | `site/data/topics.js` | Every topic id with its name |
 | `site/roles/<role>.js` | One profile per role: its name, its topics in study order with their tier, the related topics of other roles, and the advice for its kinds of task (`scenarioHow`) |
@@ -135,6 +140,38 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | `site/sections.js` | The same for the sections of `site/data/guide/` |
 
 Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21, the web and mobile term cards and the networking items added on 2026-12-22 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, the support role's Deployment items added on 2026-12-22 use `support-deploy:id`, its database items added on 2026-12-22 use `support-db:id`, and its web, API, log, operating system, customer, AI and security items added on 2026-12-22 use `support-reports:id`, the term cards about support teams and interview rounds added on 2026-12-22 use `support-rounds:id`, the solutions role's interview items added on 2026-12-22 use `se-fde:id`, the DevOps role's items added on 2026-12-22 use `devops:id`, the BI and analytics engineer role's items added on 2026-12-22 use `bi-ae:id`, and the solutions role's design items added on 2026-12-22 use `solutions-design:id`). A question, term or scenario can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id.
+
+### How to add a job, a specialty, or a tool
+
+A specialty or a tool is one entry in `site/data/focus.js`, and nothing else changes. The start page, the plan, Edit topics and "Paste the job posting" all read it from there. The comment at the top of the file explains every field. This would add the specialty Storage to two jobs:
+
+```js
+{ id: 'storage', name: 'Storage',
+  jobs: { 'aws-support': 0, devops: 0 },       // the jobs it fits, and how many interview reports name it there
+  up: 'objstore hosting cdn disk cloud-cost',  // the topics it brings forward, the most important one first
+  own: '',                                     // the topics that a job needs only for it: extra when another specialty is chosen
+  find: '\\bobject storage\\b|\\bblock storage\\b|\\bS3\\b',  // the words that find it in a posting
+  source: 'research/63, part 3' },             // where the topics and the numbers come from
+```
+
+It goes under `specialties`. A tool looks the same and goes under `tools`. Its numbers say how many of 100 postings ask for it, and `group` names the tools that take each other's place, such as AWS and Azure. The ids of the topics are in `site/data/subjects.js`.
+
+A job has an entry in three files:
+
+1. `site/data/paths.js`: the job, with the titles that belong to it (`match`), the topics of each round, and the jobs next to it (`near`), whose questions fill a long plan. Its id also goes into one of the `groups`.
+2. `site/data/plans.js`: one line under `rounds`, which says what each of its rounds is: a recruiter call, an online test, a technical round or a final loop.
+3. `site/data/focus.js`: the topics that every version of the job needs (`basics`), and its id under `jobs` of the specialties and tools that fit it.
+
+Then run these, and the tests in `tests/`:
+
+```sh
+node tools/subject-picks.js
+node tools/build-asked.mjs
+node tools/build-search.js
+node check-data.js
+```
+
+The last one names what is missing or wrong, such as a topic that doesn't exist or an entry without a source.
 
 ### Check the data
 
@@ -169,9 +206,9 @@ It prints an address such as `http://192.168.68.52:8080`. Open it on the other d
 
 While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html` and the `site` folder, read-only. Everything else, including `.git`, `serve.js`, `README.md`, `research/`, `tests/` and `private/`, returns 404.
 
-**The same on every device.** Opened through `serve.js`, the pages keep one state for all devices: ratings, missed questions, highlights and Important marks in `private/answers.jsonl`, and plans, stories, drafts and settings in `private/state.json` (`site/sync.js`, `POST /api/state`). A page takes over what other devices changed when it opens. When two devices changed the same text, the later one counts, and the other one is kept in `private/state-history.jsonl`. A device without a connection keeps its changes and sends them later. Devices of the same Tailscale network can use it from anywhere.
+**The same on every device.** Opened through `serve.js`, the pages keep one state for all devices: ratings, missed questions, highlights and Important marks in `private/answers.jsonl`, and plans, stories, drafts and settings in `private/state.json` (`site/sync.js`, `POST /api/state`). A page takes over what other devices changed when it opens. When two devices changed the same text, the later one counts, and the other one is kept in `private/state-history.jsonl`. A device without a connection keeps its changes and sends them later. Devices of the same Tailscale network can use it from anywhere. "Copy link" on a plan is for a device that does not share this state. On a page opened with `localhost`, the link gets the name of this computer (`GET /api/host`).
 
-**How many questions.** Every start has a box for any number, and the choice is kept for the next time. Under "Change this plan" the plan page has the number of questions in the plan and in a set.
+**How many questions.** Every start has a box for any number, and the choice is kept for the next time. The tab Change of My plan has the number of questions in the plan and in a set, and the number of sets.
 
 **Always on (macOS).** A LaunchAgent in `~/Library/LaunchAgents` can start the server at login: run `node serve.js` with the variable `RESTART=1` and the key `KeepAlive`. Then the server also starts again by itself when `serve.js` or `check-answer.js` changes. Use the name of the computer as the address, such as `http://my-mac.local:8080`, because its number can change.
 
@@ -280,6 +317,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/63-check-…`, `64-check-…`, `66-check-…`, `67-check-…` | Fact checks of the site from 2026-12-24, one per area: what is wrong or out of date, with sources, and which topics are missing |
 | `research/68-aws-support-role-and-similar-jobs-2026-12-16.md` | The job at AWS that the interviews are for (10624392) and similar jobs elsewhere: what the team does, what 53 people who say they worked in AWS support report, pay, and what separates those who do well |
 | `research/74-data-center-operations-plan.md` | The plan for data center operations and the new order of the technician plan: what 69 interview reports ask, where the new answers come from, and what is open |
+| `research/75-specialties-and-tools-for-every-job-2026-12-24.md` | The specialties and tools that the start page offers for each job: how they were counted, what is thin, and how well "Paste the job posting" reads saved postings |
 
 ## How reliable the content is
 

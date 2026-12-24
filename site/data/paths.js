@@ -4,8 +4,11 @@
 //   groups  the job families as the start page shows them.
 //   jobs    one entry per job family:
 //     match   which job titles belong here (a pattern, tried from the top of the list down)
+//     needs   words of which a posting of this job has at least two, for a title that fits another job too (a pattern, site/posting.js)
 //     also    a few titles to show
 //     role    the role profile that the quiz, the terms and the stories use (roles/*.js)
+//     near    the jobs next to it, whose questions fill a long plan when this one has too few of its own. work: what a person in this job
+//             takes on, for the question "Which of the support cases would I take on first?". Both can be missing.
 //     sure    where the order comes from, and how far to trust it
 //     rounds  name, time, what (what to expect), then the subjects of data/subjects.js in order: more, less and skip.
 //             An item is a subject id, or [id, why it is here]. also: rounds that the same interview may include.
@@ -61,8 +64,10 @@ window.PATHS = {
     // ------------------------------------------------------------ support and operations
     { id: 'aws-support', name: 'Cloud support engineer', short: 'Cloud support', role: 'support',
       match: 'cloud support|aws support|support engineer i{1,3}\\b|support engineer.*(aws|azure|cloud)|(aws|azure|cloud).*support engineer|network (engineer|operations|administrator|technician|support)',
+      needs: '\\baws\\b|amazon web services|\\bazure\\b|google cloud|\\bgcp\\b|cloud support',
       also: ['AWS Support Engineer', 'Cloud Support Engineer', 'Cloud Support Associate', 'Azure Support Engineer'],
       about: 'You help the customers of a cloud provider when something is broken, by ticket, chat and phone.',
+      work: 'the support cases',
       sure: 'Counted in 20 interview reports, 24 postings for cloud support and 13 detailed postings from the United States. No full report of a Support Engineer II interview in the United States could be found. (Research notes 25 and 28)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', ['rounds-support', 'So that you know what the recruiter is talking about.']], ask: ['How many interviews are there, which ones are technical, and is one of them in person?', 'Does the area that I chose decide the topics?', 'Is there a document to prepare with?', 'Is there a coding task, a log file or a live exercise?', 'May I use notes or AI tools?'] },
@@ -132,6 +137,7 @@ window.PATHS = {
       match: '\\bIT (technician|specialist|analyst)|desktop support|service desk|computer support|help ?desk|\\bIT support (technician|specialist)|information technology (technician|specialist|analyst)|end user support',
       also: ['IT Technician', 'IT Analyst', 'Desktop Support Technician', 'IT Specialist'],
       about: 'You support the staff of one organization: their accounts, PCs, printers and devices, or one business system such as an HR and payroll system.',
+      near: 'support aws-support', work: 'the tickets',
       sure: 'From the hiring pages of Fairfax and Prince William counties, four county postings, and two candidate reviews read only as search summaries. No report gives the questions of these jobs. (Research notes 15 and 35)',
       rounds: [
         { id: 'apply', name: 'Application and supplemental questions', short: 'Application', time: 'before any call', what: 'HR scores the application and the supplemental answers, and credits an answer only when the work history backs it. Fairfax refers 10 to 15 applicants and interviews at least half plus one of them.', more: [
@@ -164,6 +170,7 @@ window.PATHS = {
       match: '^(?!.*program support).*support (engineer|specialist|analyst)|technical support|product support|customer (support|service|incident)|help ?desk|\\bIT (support|technician|analyst|specialist)|systems? admin|customer reliability|data support|(client|customer) care',
       also: ['Technical Support Engineer', 'Product Support Engineer', 'Customer Reliability Engineer', 'IT Support'],
       about: 'You help the customers of one product. You read logs, rebuild the fault, and write the answer.',
+      work: 'the customer problems',
       sure: 'Counted in 15 reports that can be read in full. Most are from India, from 2020 to 2024, and 9 of them from people who came straight from college. They show what the rounds are made of, and not how hard they are. (Research note 29)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-support'] },
@@ -212,6 +219,7 @@ window.PATHS = {
       match: 'devops|\\bsre\\b|site reliability|reliability engineer|platform engineer|infrastructure engineer|cloud (operations|systems|engineer|infrastructure)|build and release|release engineer|^(?!.*\\bgtm\\b).*systems engineer|observability',
       also: ['Site Reliability Engineer', 'Platform Engineer', 'Cloud Operations Engineer', 'Infrastructure Engineer'],
       about: 'You build and run the systems that other teams release their software on.',
+      work: 'the incidents and pipeline problems',
       sure: 'Counted in 12 reports by people with experience, and in 721 postings. Most of the reports are about very large companies. (Research notes 23 and 30)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-devops'] },
@@ -253,6 +261,7 @@ window.PATHS = {
       match: 'data ?cent(er|re) (technician|operations tech)|break.?fix|hardware technician|server technician|field (service )?technician',
       also: ['Server Break-Fix Technician', 'Data Center Operations Technician'],
       about: 'You replace server parts, find hardware faults, and lay cables, safely and by the procedure.',
+      near: 'dc-ops support', work: 'the hardware and network faults',
       sure: 'Counted in 39 candidate reports, nearly all read only as search summaries (Amazon, Microsoft, Google, Digital Realty, Equinix and others), and in 22 postings of 8 employers. No employer publishes its questions. (Research notes 15, 35, 66 and 74)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Is this job about the servers, or about power and cooling? Some employers use the title for both.', 'Is there a practical test with real hardware?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and how long is each one?'] },
@@ -270,6 +279,7 @@ window.PATHS = {
       match: 'critical (facilit|environment|operations|systems? (technician|engineer|operator))|(facilit(y|ies)|engineering (and |& )?operations) (technician|engineer|manager|supervisor|operator|specialist|lead)|data ?cent(er|re) operations (engineer|manager|supervisor|lead)|(manager|supervisor),? (of )?(engineering operations|facilities)|chief engineer|\\bsite engineer|^(senior |sr\\.? )?lead engineer$|operating engineer|^(?!.*project controls).*controls (technician|engineer)|(generator|chiller|hvac|\\bups) (service )?(technician|engineer|mechanic)|data ?cent(er|re) operator',
       also: ['Critical Facilities Technician', 'Engineering Operations Technician', 'Critical Environment Technician', 'Data Center Chief Engineer'],
       about: 'You run the power, the cooling and the fire systems of a data center, by written procedures and often in shifts.',
+      near: 'dc-tech dc-capacity support', work: 'the alarms and the maintenance work',
       sure: 'Counted in 32 candidate reports, read only as search summaries (Amazon, Microsoft, Meta, QTS, T5, Keppel and others), and in 59 postings, most of them in Virginia. No employer publishes its questions. (Research notes 66 and 74)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Which systems does the team maintain itself, and what do contractors do?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and who is in them?'] },
@@ -288,6 +298,7 @@ window.PATHS = {
       match: 'solutions? (engineer|architect|consultant|specialist)|sales engineer|pre-?sales|customer engineer|partner (engineer|solutions)|solutions engineering',
       also: ['Sales Engineer', 'Solutions Architect', 'Pre-Sales Engineer', 'Customer Engineer'],
       about: 'You work with salespeople: find out what the customer needs, show the product, and win the technical side of the deal.',
+      work: 'the customer problems',
       sure: 'Counted in 22 jobs that print their steps, 24 reports by solutions architects and 552 postings, and checked again in 20 printed loops. In December 2026, 417 questions reported from 2024 to 2026 for this family were scored against this site, 120 of them for solutions, presales, partner and delivery titles. (Research notes 31, 33, 36 and 45)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-solutions'], less: [['rounds-similar', 'For a partner solutions architect title, start with the topic "Partner solutions architect".'], ['reply', 'Some forms ask for written answers before any call: 4 of 7 forms that were read did. Write short, true stories for them.'], ['tests', 'More important when the posting names a test: Shopify\'s posting has a Life Story talk and then an online assessment, and AWS and Epic test early too. 12 of 417 questions in the 2026 bank are about tests.']] },
@@ -333,6 +344,7 @@ window.PATHS = {
       match: 'forward deployed|\\bfde\\b|deployment (strategist|engineer|specialist)|ai (deployment|enablement|solutions)|enablement engineer|field engineer',
       also: ['Deployment Strategist', 'Forward Deployed Software Engineer', 'AI Deployment Engineer'],
       about: 'You sit with a customer, turn a vague problem into software, and make it work in their systems. At some employers, such as Vultr, the title is a 24/7 support shift job instead, so read the posting.',
+      work: 'the customer deployments',
       sure: 'Counted in 25 jobs that print their steps, 45 and 55 reports (two counts), 274 postings, and 10 named employers. In December 2026, 94 forward deployed and deployment strategist questions reported from 2024 to 2026, at 13 employers, were scored against this site. (Research notes 31, 33, 36 and 45)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-fde', ['project', 'Your own project is asked about in 18 of 417 questions in the 2026 bank, often in the first call.']], less: ['leader'] },
@@ -376,6 +388,7 @@ window.PATHS = {
       match: 'implementation|onboarding|integrations? (engineer|specialist|analyst)|technical account manager|\\btam\\b|customer success|client success|delivery consultant|professional services|account manager|application engineer|migration|\\bconsult(ant|ing)',
       also: ['Implementation Engineer', 'Technical Account Manager', 'Customer Success Engineer', 'Integration Engineer', 'Delivery Consultant'],
       about: 'You bring a customer from the contract to daily use, and keep it working.',
+      work: 'the customer accounts',
       sure: 'Counted per employer, mostly from search snippets of review sites: 24 employers for implementation engineers, 8 for implementation analysts, 7 for integration engineers, and 9 reports on AWS Professional Services. Also 7 customer success jobs that print their steps, and 28 postings. In December 2026, 75 implementation, integration and enablement questions and 51 partner and delivery questions, reported from 2024 to 2026, were scored against this site. (Research notes 31, 33, 36 and 45)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-similar'], less: [['oa-speed', 'Keeper: one March 2025 report describes an adjective list and a timed test of about 50 questions right after the HR screen.'], ['sec-frameworks', 'More important for Exiger: its phone screen tests industry knowledge, such as what FedRAMP means for who may reach the data.'], ['trade-risk', 'First, for a supplier risk company such as Exiger: phone screens ask about the industry.']] },
@@ -418,6 +431,7 @@ window.PATHS = {
       match: 'gtm engineer|go-to-market engineer|\\bgtme\\b|gtm (systems|automation|data) engineer',
       also: ['Founding GTM Engineer', 'Go-to-Market Engineer', 'GTM Systems Engineer'],
       about: 'You build the systems that find possible customers, add facts about them, rank them and reach them, often with Clay, APIs and AI. At Clay the same title is also a customer-facing technical seller: for that job, use the solutions engineer sheet as well.',
+      near: 'bizops fde', work: 'the workflows to build',
       sure: 'Counted in 8 startup postings that print their steps, and in 30 GTM engineer postings read on 2026-12-23. None of the 8 prints a mock discovery call or a product demo, but a 2026 Clay review (a search summary) describes a mock discovery call after the case. In December 2026, 51 GTM and operations questions reported from 2024 to 2026 were scored against this site; 9 of them are about the take-home or build. No loop from a large company was found. (Research notes 36 and 45)',
       rounds: [
         { id: 'founder', name: 'Founder or executive call', short: 'Founder call', time: '15 to 60 minutes', what: '6 of 8 printed loops have a call with a founder, the CEO or another executive, and in at least 3 of them it is the first call. One more has a vice president. It is about fit with the mission and the pace of a startup.',
@@ -446,6 +460,7 @@ window.PATHS = {
       match: 'analytics engineer|business intelligence|\\bbi\\b|power bi|tableau|looker|dashboard|reporting (analyst|engineer|developer)|data visuali[sz]ation',
       also: ['BI Engineer', 'BI Developer', 'Power BI Developer', 'Data Analytics Engineer'],
       about: 'You turn raw data into tables and reports that people can trust.',
+      work: 'the data models and reports',
       sure: 'Counted in 46 postings, ten published grading guides for take-homes, 26 candidate reports and the printed steps of 11 employers. (Research notes 32 and 37)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-data'] },
@@ -469,6 +484,7 @@ window.PATHS = {
       match: '^(?!.*data ?cent)(.*\\b(data|product|marketing|risk|credit|fraud|insights?|quantitative|financial|finance|budget(ing)?|workforce)\\b.*(analyst|analytics)|.*analyst.*(data|analytics|risk|insights)|.*statistic|.*data (quality|governance)|.*financial planning|.*fp&a)',
       also: ['Product Analyst', 'Risk Analyst', 'Reporting Analyst', 'Insights Analyst'],
       about: 'You answer business questions with data, and explain the answer to people who decide.',
+      work: 'the questions you get from the business',
       sure: 'From the process pages of Capital One, Recidiviz, Navy Federal, Fairfax County and Freddie Mac, about 30 candidate accounts read as search extracts (1 to 9 for each employer), and the postings applied to. The counts are small. (Research notes 11 and 37)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-analyst'] },
@@ -511,6 +527,7 @@ window.PATHS = {
       match: 'data engineer|\\betl\\b|data platform|data infrastructure|data warehouse|snowflake|databricks|big data|data (systems|architect|integration)|database (engineer|specialist|developer|admin)',
       also: ['Associate Data Engineer', 'Snowflake Data Engineer', 'Data Platform Engineer', 'ETL Developer'],
       about: 'You move data from where it starts to where it is used, on time and complete.',
+      work: 'the data pipelines',
       sure: 'Thin: the 8 analytics and data engineer postings applied to, 11 data engineer reports read mostly as summaries, and the printed steps of Amazon and Coinbase. Research note 46 adds 74 reported data engineering questions and 87 SQL questions from 2024 to 2026 (mostly prep sites and search extracts), and two interview guides that hold their follow-ups: Data engineering, and SQL and Python rounds. (Research notes 13, 37 and 46)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter' },
@@ -547,6 +564,7 @@ window.PATHS = {
       match: 'data scien|machine learning scientist|research scientist|decision scien|applied scien',
       also: ['Associate Data Scientist', 'Applied Scientist'],
       about: 'You use statistics and models to answer questions and to predict.',
+      work: 'the problems to model',
       sure: 'Thin: research note 46 collected 128 reported statistics, A/B test and case questions from 2024 to 2026, 63 of them for data scientist titles and 48 from Capital One, mostly from prep sites. The interview guide Statistics, tests and cases holds their follow-ups. Ask the recruiter for the topics. (Research note 46)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter' },
@@ -566,6 +584,7 @@ window.PATHS = {
       match: '\\b(ai|ml|llm|genai)\\b.*(engineer|developer|scientist)|machine learning engineer|generative ai|agentic|prompt engineer|engineer.{0,12}\\b(ai|ml)\\b|people engineer',
       also: ['Applied AI Engineer', 'Machine Learning Engineer', 'AI Software Engineer', 'LLM Engineer'],
       about: 'You build products on top of AI models: assistants, agents and the tests that show that they work.',
+      work: 'the AI features in progress',
       sure: 'From 30 AI engineer reports from 2025 and 2026 (most are rewritten reposts, read through summaries), the postings and process pages of 11 target employers, and employers\' rules on AI tools, plus the design counts of research note 33. Research note 46 adds 116 reported AI engineer questions from 2024 to 2026 and the interview guide Applied AI engineering, which holds their follow-ups. (Research notes 13, 33, 37 and 46)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-ai'] },
@@ -595,6 +614,7 @@ window.PATHS = {
       match: 'software (engineer|developer)|back.?end|front.?end|full.?stack|python developer|web developer|automation engineer|programmer',
       also: ['Backend Engineer', 'Full-Stack Engineer', 'Python Developer'],
       about: 'You write and run the software itself.',
+      work: 'the projects in progress',
       sure: 'From 30 mid-level software engineer reports, most from late 2026 and read through summaries. Only 3 are for Twilio, 1 for Lumen and none for Appian. The sheet puts together the parts that fit. If the job matters to you, plan extra practice on puzzles. (Research note 37)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-ai'] },
@@ -622,6 +642,7 @@ window.PATHS = {
       match: '(business|sales|revenue|commercial|growth|gtm|go-to-market|marketing) (operations|ops|systems|process|technology)|business development operations|\\bbd operations|(sales|revenue|business|commercial) strategy (and|&) operations|capture analyst|\\brevops\\b|\\bgtm\\b|business analyst|business process|salesforce|\\bcrm\\b|\\berp\\b|sales compensation|growth engineer|ai business|applications? analyst|technology analyst|quotation|incentive|\\bhris\\b|revenue (specialist|analyst)|(product|people)( ai)? operations',
       also: ['Sales Operations Analyst', 'Revenue Operations Analyst', 'Growth Operations Analyst', 'Business Operations Analyst', 'Business Analyst'],
       about: 'You keep the numbers, the tools and the processes of a sales or business team in order.',
+      work: 'the reports and process problems',
       sure: 'Counted in 21 process descriptions: a case in 16, a take-home in 9, a walkthrough or presentation in 7, and a timed SQL or Excel test in 1. Most come from summaries of review sites. Clipboard prints its steps. For growth operations at a government contractor: 8 postings, and 4 Leidos reports for other jobs: 2 from 2017 and 2018, and 2 with no date. In the 2026 question bank (51 GTM and operations questions from 2024 to 2026), Excel came up more often than SQL: a live Excel test at Figment, Excel functions at Signifyd, and formulas and pivot tables at Salesforce. (Research notes 11, 36 and 45)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-revops'], less: ['rounds-analyst'] },
@@ -664,6 +685,7 @@ window.PATHS = {
       match: 'project controls|scheduler|planning engineer|cost engineer|estimator|procore|primavera|\\bp6\\b',
       also: ['Project Controls Engineer', 'Project Scheduler', 'Scheduler', 'Procore Administrator'],
       about: 'You keep the schedule, the costs and the records of a construction or engineering job up to date, and show early where they are heading.',
+      near: 'pm dc-capacity implementation', work: 'the schedule and cost problems',
       sure: 'From candidate reports: P6 experience in 5, earned value in 5, critical path and float in 4 (medium). Updates, baselines, delays, change orders and Procore rest on 0 to 2 reports, postings and practitioner guides (weak). P6 practical tests come only from a recruiter guide, a blog and test vendors (weak). (Research note 38)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why'] },
@@ -688,6 +710,7 @@ window.PATHS = {
       match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|engineer|lead|coordinator|operation|planner)|\\btpm\\b|\\bpmo\\b|epmo|scrum|delivery manager|operations? lead|product (analyst|manager|owner)|capital projects|construction (manager|project|program|coordinator)',
       also: ['Technical Program Manager', 'Project Manager', 'Program Manager', 'IT Project Manager'],
       about: 'You bring work of many people to an end date, and say early when it will not hold.',
+      near: 'controls implementation', work: 'the projects',
       sure: 'From the hiring pages of Amazon, Google, Verizon and Eaton, and from candidate reports: behavioral questions in more than 25 (strong); methods, the life cycle or program against project in 6, and a project that slipped in 6 (medium); Leadership Principles in 5 at Amazon (strong, with Amazon\'s own pages). Most knowledge topics rest on 0 to 2 reports and on postings (weak). (Research notes 10 and 38)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-pm'], less: [['tests', 'Some employers start with a recorded video screen or an online test.'], 'oa-video', ['sec-frameworks', 'More important for Tevora: know what CMMC Level 2 covers, and know PCI DSS and SOC 2 for the hiring manager.']] },
@@ -716,6 +739,7 @@ window.PATHS = {
       match: 'procure|buyer|purchas|sourcing|contracts? administrat|subcontract|supply chain (specialist|analyst|coordinator|manager|associate)|category manager',
       also: ['Procurement Buyer', 'Procurement Agent', 'Site Procurement Manager', 'Supply Chain Specialist'],
       about: 'You find suppliers, compare their bids, agree the terms, and see that each order arrives as agreed.',
+      near: 'logistics ie dc-capacity pm bizops', work: 'the purchases and suppliers',
       sure: 'From five buying postings, and from about 60 candidate reports and report summaries across this family, most for similar titles at other employers: an Excel test or hands-on Excel task in about 11 reports (medium); a negotiation in 1 report and in one report site\'s list of common buyer questions (medium); MRP and the shortage report in 4 reports for buyers at manufacturers (weak); the bid cycle in three postings for construction buying, with few reports (weak). Microsoft and Agilent publish their stages. (Research note 14; supply family check, 2026-12-23)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], less: [['tests', 'Three candidate reports at Bechtel describe a recorded video round first. No employer page says so, so ask.'], 'oa-video'] },
@@ -736,6 +760,7 @@ window.PATHS = {
       match: 'logistic|warehous|inventory|freight|transportation|supply (chain )?(planner|planning)|demand planner|materials? (planner|coordinator)',
       also: ['Logistics Analyst', 'Logistics Planning Specialist', 'Supply Planner', 'Inventory Analyst'],
       about: 'You plan and track how goods move and where stock sits, and find out what it costs.',
+      near: 'procure ie dc-capacity pm bizops', work: 'the supply and shipping problems',
       sure: 'From the logistics postings of Legrand and Nebius and from candidate reports for similar titles at other employers: an Excel test or a data set to analyze in several reports (medium); freight cost and carrier topics in one posting with few reports (weak); the rolling delivery forecast in one posting with no reports (weak). Nebius publishes interview steps for its engineers only. (Research note 14; supply family check, 2026-12-23)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
@@ -760,6 +785,7 @@ window.PATHS = {
       match: 'industrial engineer|manufacturing engineer|continuous improvement|\\blean\\b',
       also: ['Industrial Engineer', 'Manufacturing Engineer', 'Continuous Improvement Engineer'],
       about: 'You find what limits a production line, such as a busy tool or a long queue, and change the line so that more good parts come out.',
+      near: 'logistics procure dc-capacity pm bizops', work: 'the process problems',
       sure: 'From one fab scheduling posting at Micron and a few candidate reports, most of them at chip makers: capacity planning and bottlenecks in 2 reports, lean and process improvement in 3, SPC in 1, and an online assessment at Micron in 2 (all weak). Micron\'s page for students and new graduates names behavioral questions and, depending on the role, technical assessments. (Supply family check, 2026-12-23)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
@@ -781,6 +807,7 @@ window.PATHS = {
       match: 'capacity|\\bofci\\b|colocation',
       also: ['Data Center Capacity Analyst', 'Capacity Planner', 'Colocation Capacity Manager'],
       about: 'You make sure that space, power and cooling are there before somebody needs them.',
+      near: 'pm procure ie bizops', work: 'the capacity questions',
       sure: 'From the CoreSite and Hines postings: space and power inventory, drawings, dashboards and rack-level capacity. No capacity analyst report was found and no employer here publishes a test, so the order is weak. Microsoft and Google publish how they interview. (Research note 14; supply family check, 2026-12-23)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
@@ -797,6 +824,7 @@ window.PATHS = {
       match: 'recruiter (call|screen)|phone screen|hr screen|staffing agency|agency call|contract.to.hire|\\bc2c\\b|corp.to.corp|\\bw-?2 contract|1099 contract|job offer|offer call|negotiat|reference check|background check|mandarin interview|bilingual interview',
       also: ['Recruiter screen', 'Staffing agency call', 'Contract-to-hire', 'Job offer'],
       about: 'The first calls and the last steps of any hiring process: the recruiter and hiring manager screens, staffing agencies and contracts, pay, the offer and its checks, and interviews in Mandarin.',
+      near: 'support implementation',
       sure: 'From the guide "Recruiter calls, staffing agencies, pay and offers": laws and government pages, employer and agency pages, surveys of 1,000 to 1,500 hiring managers, and career guides. No survey counts how often each question comes up, so the order is a judgment from those sources. (Research note 42)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', name: 'Recruiter screen',

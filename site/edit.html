@@ -8,55 +8,84 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-/* This page only: the areas with a switch, the topics with three choices, and the bar that says what a tap did. */
+/* This page only: the areas with a switch, the topics with three choices, and the bar that says what a tap did. The list of areas is in ui.css. */
 main.one { padding-bottom: 9rem; }
 .stepline { margin: 0; }
-.find { margin: 1.1rem 0 0.4rem; }
-#topicFind { width: 100%; box-sizing: border-box; min-height: 48px; margin: 0; padding: 0.4rem 0.9rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+main.one > .lab { display: block; margin: 1.1rem 0 0.4rem; font-weight: 600; }
+.find { margin: 0 0 0.4rem; }
+#topicFind { width: 100%; box-sizing: border-box; min-height: 48px; margin: 0; padding: 0.4rem 0.9rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--field); border-radius: 12px; }
 .hint { margin: 0 0 1rem; color: var(--muted); font-size: 0.94rem; line-height: 1.45; }
-.area { position: relative; border-bottom: 1px solid var(--hair); }
-.area > details.fold { border: 0; }
-.area > details.fold > summary { min-height: 58px; padding-right: 66px; }
-.area > details.fold > summary > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; flex: 1; margin: 0; color: var(--text); font-weight: 600; font-size: 1rem; }
-.area > details small { color: var(--muted); font-weight: 400; font-size: 0.88rem; }
-.area > .switch { position: absolute; right: 0; top: 7px; }
-#rest .area:last-child { border-bottom: 0; }
-.switch { width: 54px; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.areas2 > .rows2 li:not(.hd) { display: flex; align-items: center; }
+.areas2 > .rows2 li > [data-area] { flex: 1; min-width: 0; flex-wrap: wrap; gap: 0 0.9rem; min-height: 56px; padding-right: 0.5rem; }
+/* A long name has the line for itself, with the numbers below it. A word never breaks. */
+.areas2 > .rows2 li > [data-area] .t { flex: 1 1 auto; }
+.areas2 > .rows2 li > [data-area] b { overflow-wrap: break-word; }
+.areas2 > .rows2 .hd { padding: 0.9rem 1rem 0.35rem; }
+.areas2 > .rows2 .hd h3 { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.areas2 > .rows2 li > .switch { flex: none; display: block; position: relative; width: 54px; height: 44px; min-height: 0; margin: 0 0.6rem 0 0; padding: 0; background: none; }
 .switch::before { content: ""; position: absolute; inset: 8px 3px; border-radius: 99px; background: var(--hair-strong); transition: background-color 0.15s var(--ease-out); }
 .switch::after { content: ""; position: absolute; top: 10px; left: 5px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: transform 0.15s var(--ease-out); }
 .switch[aria-checked="true"]::before { background: var(--good); }
 .switch[aria-checked="true"]::after { transform: translateX(20px); }
 .topics { list-style: none; margin: 0 0 1rem; padding: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
 .topics:empty { display: none; }
-.topics li { display: flex; align-items: center; gap: 0.6rem 1rem; max-width: none; margin: 0; padding: 0.7rem 1rem; }
+.pane .topics { margin: 0; background: none; box-shadow: none; }
+.pane .topics li { padding-left: 0; padding-right: 0; }
+.topics li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; max-width: none; margin: 0; padding: 0.7rem 1rem; }
+.topics .hd { padding-top: 1.1rem; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
 .topics li + li { border-top: 1px solid var(--hair); }
-.topics .t { flex: 1; min-width: 0; line-height: 1.35; }
+.topics .t { flex: 1 1 14rem; min-width: 0; line-height: 1.35; }
+button.t { display: block; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .topics .t b { display: block; font-weight: 600; }
+button.t u { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .topics .t small { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.88rem; }
 .topics .off b { color: var(--muted); font-weight: 400; }
 .topics .btn { flex: none; min-height: 44px; }
+/* The focus: one line, and the sheet with its choices and your own specialties. */
+#focusPart { display: flex; align-items: center; gap: 0.5rem 0.9rem; margin: 1.1rem 0; padding: 0.5rem 0.6rem 0.5rem 1rem; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+#focusPart h2 { display: block; margin: 0; font-size: 1rem; }
+#focusPart p { flex: 1; min-width: 0; max-width: none; margin: 0; color: var(--muted); line-height: 1.35; }
+#mine { padding-top: 0.2rem; }
+#mine h3 { margin: 0 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); font-size: 1rem; }
+#mine form, #mine .go { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.5rem; }
+#mine form { flex: 1; }
+#mine .lab { flex: 1 0 100%; margin-bottom: -0.3rem; font-size: 0.94rem; font-weight: 600; }
+#mine .topics form { margin: 0; }
+#mine input { flex: 1 1 13rem; min-width: 0; min-height: 46px; box-sizing: border-box; margin: 0; padding: 0.4rem 0.9rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--field); border-radius: 12px; }
+#mine .topics { margin-bottom: 0.9rem; }
+/* One topic with its questions, in the place of the list of its area. */
+.up { margin: -0.4rem 0 0; }
+.name { margin: 0.2rem 0 0.2rem; font-size: 1.15rem; line-height: 1.3; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0 0 0.9rem; }
+.acts > .three, .pane .acts > .three, .sheet .acts > .three { flex: 1 0 14.5rem; }
+[data-q] .t b { font-weight: 500; }
 .three { flex: none; display: flex; border: 1px solid var(--hair-strong); border-radius: 12px; overflow: hidden; }
 .three button { flex: 1; min-width: 4.7rem; min-height: 44px; margin: 0; padding: 0 0.6rem; justify-content: center; border: 0; border-radius: 0; background: var(--card); color: var(--text); font: inherit; font-size: 0.94rem; }
 .three button + button { border-left: 1px solid var(--hair); }
 .three button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .three button[data-level="off"][aria-pressed="true"] { background: var(--hover); color: var(--text); }
 .three button:focus-visible { outline-offset: -3px; }
-.dock.tell { align-items: center; }
+.tell { display: flex; align-items: center; gap: 0.6rem 0.75rem; }
+.foot .tell { width: 100%; }
+.foot .tell p { max-width: none; }
 .tell p { flex: 1; max-width: 26rem; margin: 0; line-height: 1.35; font-size: 0.94rem; }
 .tell b, .tell span { display: block; }
 .tell span { color: var(--muted); }
-.tell .btn { flex: 0 1 9rem; }
+.tell .btn { flex: 0 1 9rem; justify-content: center; }
+.topics li:has(.btn) { flex-wrap: nowrap; }
+.topics li:has(.btn) .t { flex: 1 1 0; }
+.pane .three, .sheet .three { flex: 1 1 14.5rem; max-width: 22rem; }
+/* The areas need little room, and the topics with their choices need more. */
+@media (min-width: 46rem) and (max-width: 65.99rem) { main.one:has(> #list) { max-width: 56rem; } }
+@media (min-width: 46rem) { .areas2 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .areas2 > .pane { max-height: calc(100dvh - 12rem); } .areas2 > .rows2 li:has(> [aria-pressed="true"]) { background: var(--accent-soft); } }
+@media (min-width: 66rem) { .areas2 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .areas2 > .rows2 { columns: 1; } }
 @media (max-width: 40rem) {
   main.one { padding-bottom: 12.5rem; }
-  .topics li { flex-wrap: wrap; }
   .topics .t { flex: 1 0 100%; }
-  .topics .btn, .three { flex: 1; }
-  .topics li:has(.btn) { flex-wrap: nowrap; }
-  .topics li:has(.btn) .t { flex: 1; }
-  .topics li .btn { flex: none; }
-  .area > details.fold > summary > span { display: block; line-height: 1.3; }
-  .area > details.fold > summary small { display: block; }
-  .dock.tell { flex-wrap: wrap; gap: 0.6rem 0.75rem; }
+  #mine .topics li { flex-wrap: wrap; }
+  #mine .topics .t { flex: 1 0 100%; }
+  .three, .pane .three, .sheet .three { flex: 1; max-width: none; }
+  .tell { flex-wrap: wrap; }
   .tell p { flex: 1 0 100%; max-width: none; }
   .tell .btn { flex: 1; }
 }
@@ -86,16 +115,21 @@ main.one { padding-bottom: 9rem; }
   // ------------------------------------------------------------ one visit
   // e.o: the plan, as StudyPlan.here() gives it. e.m: its choices. e.first: the plan at the start. e.was: the choices before each tap, for
   // Undo. e.areas: [{ id, ids }], in the order of the start, so that nothing moves under the finger. e.kept: topics that were turned off in this
-  // visit, which stay in the list. e.p, e.t: the plan and its topics by id, worked out after each tap. e.say: what the last tap did.
+  // visit, which stay in the list. e.ofPosting: the topics that a pasted posting brought, which stay in sight too. e.p, e.t: the plan and its topics
+  // by id, worked out after each tap. e.out: how many single questions of a topic are off. e.topic: the topic that is open. e.say: what the last tap did. e.every: the areas that are not in the plan are in sight too.
   function start(o) {
     var e = { o: o, first: o, m: F.of(o), was: [], areas: [], kept: {}, say: '' };
+    e.ofPosting = F.ofPlan(e.m);
     look(e);
+    e.empty = !e.areas.length;
     e.areas = e.areas.map(function (a, i) { return { a: a, i: i, n: a.ids.reduce(function (n, id) { return n + e.t[id].n; }, 0) }; }).sort(function (x, y) { return y.n - x.n || x.i - y.i; }).map(function (x) { return x.a; });
     return e;
   }
   function areaOf(e, id) { return e.areas.filter(function (a) { return a.id === id; })[0]; }
   function look(e) {
-    e.p = A.plan(e.o); e.t = {};
+    var of = SP.levels(e.m).of;
+    e.p = A.plan(e.o); e.t = {}; e.out = {};
+    Object.keys(of).forEach(function (y) { var t = of[y].level === 'off' && ofOne(y); if (t) e.out[t] = (e.out[t] || 0) + 1; });
     A.topics(e.o).forEach(function (t) {
       var g = M.groupOf(t.id).id;
       e.t[t.id] = t;
@@ -104,6 +138,9 @@ main.one { padding-bottom: 9rem; }
     });
   }
   function topicIn(e, id) { return e.t[id] || { id: id, level: 'off', why: { what: 'me' }, n: 0, of: 0, set: 0 }; }
+  // A single question has a name like network#dns or sec:lin-disk (A.nameIn), a topic only an id.
+  function ofOne(id) { return /#|^sec:/.test(id) ? A.topicOf(A.refOf(id)) : ''; }
+  function one(e, id) { return A.questions(e.o, ofOne(id)).filter(function (x) { return x.name === id; })[0]; }
   // The topics of an area that are on the page now. One that only a choice of the focus had brought leaves with it.
   function shown(e, a) { return a.ids.filter(function (id) { return e.t[id] || e.kept[id]; }); }
   function isOn(e, id) { return topicIn(e, id).level !== 'off'; }
@@ -113,18 +150,35 @@ main.one { padding-bottom: 9rem; }
   function change(e, m) { e.was.push(e.m); keep(e, m); }
   // The rest of the line after something was turned off.
   function after(n, e) { var d = n - e.p.enough; return !e.p.sets.length ? 'Now the plan is empty.' : d > 0 ? 'Your plan has ' + plural(d, 'set') + ' less.' : 'Other questions take its place.'; }
+  function reports(says, often) { return says + ': at least ' + often.n + ' of ' + often.of + ' reports name it.'; }
   function gives(t) { return t.n ? plural(t.n, 'question') + ', the first in set ' + t.set : t.set ? 'Only in the extra sets' : 'No room for it in this time'; }
+  function where(e, x) { return !x.set ? 'No room for it in this time' : x.set > e.p.enough ? 'In the extra sets' : 'In set ' + x.set; }
+  function setOne(e, id, level) {
+    var was = one(e, id).level, n = e.p.enough, t = ofOne(id), often = level === 'off' && A.often(e.o, id);
+    if (was === level) return;
+    e.kept[t] = true;
+    change(e, A.change(e.m, id, level));
+    e.say = (level === 'off' ? 'Off' : level === 'more' ? 'More' : was ? 'Normal' : 'Added') + ': one question on ' + A.shortName(t) + '. ' + (often ? reports('Interviews ask it often', often) : level === 'off' ? after(n, e) : where(e, one(e, id)).replace(/^In/, 'It is in') + '.');
+  }
+  // Earlier, later, pinned as the first one, or not pinned any more.
+  function move(e, id, how) {
+    var m = A.move(e.m, id, how), name = A.shortName(id);
+    if (m === e.m) { e.say = name + " can't come " + how + '.'; return; }
+    change(e, m);
+    e.say = (how === 'pin' ? 'First: ' : how === 'unpin' ? 'Not pinned any more: ' : how === 'earlier' ? 'Earlier: ' : 'Later: ') + name + '. ' + gives(topicIn(e, id)) + '.';
+  }
   function set(e, id, level) {
+    if (ofOne(id)) { setOne(e, id, level); return; }
     if (e.t[id] && e.t[id].level === level) return;
-    var had = !!e.t[id] || e.kept[id], n = e.p.enough, often = level === 'off' && A.often(e.o, id), name = A.shortName(id);
+    var inPlan = !!e.t[id] || e.kept[id], n = e.p.enough, often = level === 'off' && A.often(e.o, id), name = A.shortName(id);
     e.kept[id] = true;
     change(e, A.change(e.m, id, level));
-    e.say = level === 'off' ? 'Off: ' + name + '. ' + (often ? 'Interviews ask about it often: at least ' + often.n + ' of ' + often.of + ' reports name it.' : after(n, e))
-      : (level === 'more' ? 'More' : had ? 'Normal' : 'Added') + ': ' + name + '. ' + gives(topicIn(e, id)) + '.';
+    e.say = level === 'off' ? 'Off: ' + name + '. ' + (often ? reports('Interviews ask about it often', often) : after(n, e))
+      : (level === 'more' ? 'More' : inPlan ? 'Normal' : 'Added') + ': ' + name + '. ' + gives(topicIn(e, id)) + '.';
   }
   // A whole area. Off: every topic of it. On: those that were turned off come back, or, when the plan has none, all topics of the area.
   function area(e, g, on) {
-    var a = areaOf(e, g), had = a ? shown(e, a) : [], ids = had.filter(function (id) { return isOn(e, id) !== on; }), n = e.p.enough, name = A.capital(A.areaName(g)), often, m;
+    var a = areaOf(e, g), here = a ? shown(e, a) : [], ids = here.filter(function (id) { return isOn(e, id) !== on; }), n = e.p.enough, name = A.capital(A.areaName(g)), often, m;
     if (!on) {
       often = ids.filter(function (id) { return A.often(e.o, id); });
       ids.forEach(function (id) { e.kept[id] = true; });
@@ -132,18 +186,15 @@ main.one { padding-bottom: 9rem; }
       e.say = 'Off: ' + name + ', ' + plural(ids.length, 'topic') + '. ' + (often.length ? 'Interviews ask often about ' + F.some(often.map(function (id) { return { id: id }; })) + '.' : after(n, e));
       return;
     }
-    if (!had.length) ids = window.SUBJECTS.filter(function (x) { return x.id === g; })[0].list.map(function (s) { return s.id; });
+    if (!here.length) ids = window.SUBJECTS.filter(function (x) { return x.id === g; })[0].list.map(function (s) { return s.id; });
     change(e, A.change(e.m, ids, 'on'));
-    e.say = (had.length ? 'On: ' : 'Added: ') + name + ', ' + plural(ids.length, 'topic') + '.';
+    e.say = (here.length ? 'On: ' : 'Added: ') + name + ', ' + plural(ids.length, 'topic') + '.';
   }
-  function focus(e, what, id) { var m = SP.choices(e.m); F.tap(m, what, id); change(e, m); e.say = F.line(e.m, e.o.time) || 'No focus now.'; }
-  function isStandard(e) { return !['spec', 'tools'].concat(SP.MINE).some(function (f) { return e.m[f].length; }); }
-  function standard(e) {
-    var m = SP.choices(e.m);
-    ['spec', 'tools'].concat(SP.MINE).forEach(function (f) { m[f] = []; });
-    change(e, m);
-    e.say = 'This is the standard plan again.';
-  }
+  function focus(e, what, id) { var m = SP.choices(e.m); F.tap(m, what, id, e.ofPosting); change(e, m); e.say = F.line(e.m, e.o.time) || 'No focus now.'; }
+  function isStandard(e) { return JSON.stringify(SP.standard(e.m)) === JSON.stringify(e.m); }
+  function standard(e) { change(e, SP.standard(e.m)); e.say = bare(e) ? 'This plan is empty again.' : 'This is the standard plan again.'; }
+  // A plan without an interview and without a round has no standard plan: without its parts it is empty.
+  function bare(e) { return !e.m.kind && !SP.roundsOf(e.m).length; }
   // Back at the start of a visit to a standard plan, the plan that this visit made goes away again.
   function undo(e) {
     var m = e.was.pop();
@@ -154,46 +205,76 @@ main.one { padding-bottom: 9rem; }
   }
 
   // ------------------------------------------------------------ the parts of the page
-  function why(t) {
-    var w = t.why, from = t.level === 'extra' ? 'Extra: for ' + w.name : w.what === 'job' ? 'From the job' : w.what === 'card' ? 'From the posting: ' + w.name : w.what === 'me' ? 'Added by you' : 'From your focus: ' + w.name;
-    return from + (t.mine && w.what !== 'me' ? ', changed by you' : '') + '.' + (t.level === 'off' ? '' : ' ' + gives(t) + '.');
+  function why(e, t) {
+    var w = t.why, from = t.level === 'extra' ? 'Extra: for ' + w.name : w.what === 'job' ? 'From the job' : w.what === 'card' ? 'From the posting' + (w.name && ': ' + w.name) : w.what === 'me' ? 'Added by you' : 'From your focus: ' + w.name;
+    return from + (t.mine && w.what !== 'me' ? ', changed by you' : '') + '.' + (t.level === 'off' ? '' : ' ' + gives(t) + '.' + (e.out[t.id] ? ' ' + e.out[t.id] + ' turned off.' : ''));
   }
-  // pre: the start of the id of the row, because a topic can be in the list and among the search results.
-  function row(e, id, pre) {
+  function three(id, name, level) {
+    return '<div class="three" role="group" aria-label="' + esc(name) + '">' + LEVELS.map(function (l) { return '<button type="button" data-set="' + esc(id) + '" data-level="' + l[0] + '" aria-pressed="' + (l[0] === level) + '">' + l[1] + '</button>'; }).join('') + '</div>';
+  }
+  function row(e, id) {
     var t = topicIn(e, id), name = M.subject(id).name;
-    return '<li id="' + pre + id + '"' + (t.level === 'off' ? ' class="off"' : '') + '><div class="t"><b>' + esc(name) + '</b><small>' + esc(why(t)) + '</small></div><div class="three" role="group" aria-label="' + esc(name) + '">' +
-      LEVELS.map(function (l) { return '<button type="button" data-set="' + id + '" data-level="' + l[0] + '" aria-pressed="' + (l[0] === t.level) + '">' + l[1] + '</button>'; }).join('') + '</div></li>';
+    return '<li data-t="' + id + '"' + (t.level === 'off' ? ' class="off"' : '') + '>' + opens(id, name, why(e, t)) + three(id, name, t.level) + '</li>';
   }
-  function areaRow(e, g) {
-    var a = areaOf(e, g.id), ids = a ? shown(e, a) : [], on = ids.filter(function (id) { return isOn(e, id); }), n = on.reduce(function (k, id) { return k + topicIn(e, id).n; }, 0);
-    var note = !ids.length ? plural(g.list.length, 'topic') : !on.length ? 'Off' : on.length < ids.length ? on.length + ' of ' + plural(ids.length, 'topic') : plural(on.length, 'topic') + (n ? ', ' + plural(n, 'question') : '');
-    return '<div class="area"><details class="fold" id="a-' + g.id + '"><summary><span>' + esc(g.name) + ' <small>' + note + '</small></span></summary>' +
-      (ids.length ? '<ul class="topics">' + ids.map(function (id) { return row(e, id, 't-'); }).join('') + '</ul>' : '<ul class="topics">' + g.list.map(function (s) { return other(s.id, 'o-', s.can); }).join('') + '</ul>') +
-      '</details><button type="button" class="switch" role="switch" aria-checked="' + !!on.length + '" aria-label="' + esc(g.name) + '" data-all="' + g.id + '"></button></div>';
+  // The name of a topic opens it. The number of its questions is underlined, so that this can be seen.
+  function opens(id, name, text) {
+    var t = A.topic(id);
+    if (!/\d questions?\b/.test(text)) text = text.replace(/[^.?!]$/, '$&.') + ' ' + plural(t.core.length + t.extra.length, 'question') + '.';
+    return '<button type="button" class="t" data-topic="' + id + '"><b>' + esc(name) + '</b><small>' + esc(text).replace(/\d+ questions?\b/, '<u>$&</u>') + '</small></button>';
   }
+  function add(id) { return '<button type="button" class="btn" data-add="' + esc(id) + '">Add</button>'; }
   // A topic that the plan does not have.
-  function other(id, pre, text) { return '<li id="' + pre + id + '"><div class="t"><b>' + esc(M.subject(id).name) + '</b><small>' + esc(text) + '</small></div><button type="button" class="btn" data-add="' + id + '">Add</button></li>'; }
-  function list(e) {
-    var groups = window.SUBJECTS, had = e.areas.filter(function (a) { return shown(e, a).length; }).map(function (a) { return a.id; });
-    function group(id) { return groups.filter(function (g) { return g.id === id; })[0]; }
-    var rest = groups.filter(function (g) { return had.indexOf(g.id) < 0; });
-    return had.map(function (id) { return areaRow(e, group(id)); }).join('') +
-      (rest.length ? '<div class="area"><details class="fold" id="rest"><summary><span>Not in this plan <small>' + plural(rest.length, 'area') + '</small></span></summary><div>' + rest.map(function (g) { return areaRow(e, g); }).join('') + '</div></details></div>' : '') +
-      (isStandard(e) ? '' : '<p><button type="button" class="linkish quiet" data-standard>Back to the standard plan</button></p>');
+  function other(id, text) { return '<li data-t="' + id + '">' + opens(id, M.subject(id).name, text) + add(id) + '</li>'; }
+
+  // One topic, in the place of the list of its area: its choice, its place in the plan, and each of its questions with the same choices.
+  // open(e, id): shows it. Without an id, the list is back.
+  function open(e, id) { e.topic = id; if (id && !areaOf(e, M.groupOf(id).id)) e.every = true; }
+  function question(e, x) {
+    var name = A.q(x.ref).ask;
+    return '<li data-q="' + esc(x.name) + '"' + (x.level === 'off' ? ' class="off"' : '') + '><div class="t"><b>' + esc(name) + '</b><small>' + (x.level === 'off' ? 'Turned off.' : x.level ? where(e, x) + '.' : 'Not in this plan.') + '</small></div>' + (x.level ? three(x.name, name, x.level === 'extra' ? '' : x.level) : add(x.name)) + '</li>';
+  }
+  // Its place. What has no question in the sets that are enough cannot come later.
+  function place(e, id) { return F.place(e.m.pin.indexOf(id) >= 0, topicIn(e, id).n ? [] : ['later']); }
+  function topic(e, g) {
+    var id = e.topic, s = M.subject(id), inPlan = e.t[id] || e.kept[id], t = topicIn(e, id);
+    return '<button type="button" class="linkish up" data-topic="">All ' + plural(g.list.length, 'topic') + '</button><h3 class="name">' + esc(s.name) + '</h3><p class="hint">' + esc(inPlan ? why(e, t) : s.can) + '</p>' +
+      '<div class="acts">' + (inPlan ? three(id, s.name, t.level) : add(id)) + (inPlan && t.level !== 'off' ? place(e, id) : '') + '</div><ul class="topics">' + A.questions(e.o, id).map(function (x) { return question(e, x); }).join('') + '</ul>';
+  }
+  // One area for Prep.areas: its topics in the plan, and then the ones that can be added. head: a heading above it in the list.
+  function areaRow(e, g, head) {
+    var a = areaOf(e, g.id), ids = a ? shown(e, a) : [], on = ids.filter(function (id) { return isOn(e, id); }), n = on.reduce(function (k, id) { return k + topicIn(e, id).n; }, 0);
+    var rest = g.list.filter(function (s) { return ids.indexOf(s.id) < 0; });
+    return { id: g.id, name: g.name, head: head || '',
+      side: !ids.length ? plural(g.list.length, 'topic') : !on.length ? 'Off' : on.length < ids.length ? on.length + ' of ' + plural(ids.length, 'topic') : plural(on.length, 'topic') + (n ? ', ' + plural(n, 'question') : ''),
+      end: '<button type="button" class="switch" role="switch" aria-checked="' + !!on.length + '" aria-label="' + esc(g.name) + '" data-all="' + g.id + '"></button>',
+      html: function () { return e.topic && M.groupOf(e.topic).id === g.id ? topic(e, g) : '<ul class="topics">' + ids.map(function (id) { return row(e, id); }).join('') + (ids.length && rest.length ? '<li class="hd">Not in this plan</li>' : '') + rest.map(function (s) { return other(s.id, s.can); }).join('') + '</ul>'; },
+      foot: function () { return foot(e); } };
+  }
+  // The areas of the plan, in the order of the start, and with e.every the others after them. A plan that was empty when the page opened
+  // (e.empty) has all of them in their usual order, so that none moves away while the plan is filled.
+  function areas(e) {
+    if (e.empty) return window.SUBJECTS.map(function (g) { return areaRow(e, g); });
+    var used = e.areas.filter(function (a) { return shown(e, a).length; }).map(function (a) { return a.id; }), rest = window.SUBJECTS.filter(function (g) { return used.indexOf(g.id) < 0; });
+    return used.map(function (id) { return areaRow(e, window.SUBJECTS.filter(function (g) { return g.id === id; })[0]); }).concat(e.every || !used.length ? rest.map(function (g, i) { return areaRow(e, g, i || !used.length ? '' : 'Not in this plan'); }) : []);
+  }
+  // Under the list: the other areas, and the way back.
+  function end(e) {
+    return (areas(e).length < window.SUBJECTS.length ? '<button type="button" class="btn" data-every>Show all ' + window.SUBJECTS.length + ' areas</button>' : '') + (isStandard(e) ? '' : '<button type="button" class="linkish quiet" data-standard>' + (bare(e) ? 'Empty this plan again' : 'Back to the standard plan') + '</button>');
   }
   // What the search field finds: topics of the plan with their three choices, and any other topic of the site.
   function found(e, text) {
     if (text.trim().length < 2) return '';
-    return M.findSubjects(text).slice(0, 8).map(function (x) { return e.t[x.s.id] || e.kept[x.s.id] ? row(e, x.s.id, 'f-') : other(x.s.id, 'f-', x.at ? 'Has: ' + x.at : x.s.can); }).join('') || '<li class="muted">No topic has this name. Try a shorter word.</li>';
+    return M.findSubjects(text).slice(0, 8).map(function (x) { return e.t[x.s.id] || e.kept[x.s.id] ? row(e, x.s.id) : other(x.s.id, x.at ? 'Has: ' + x.at : x.s.can); }).join('') || '<li class="muted">No topic has this name. Try a shorter word.</li>';
   }
   function effect(e) {
     var y = e.p.sets.slice(0, e.p.enough), n = 0, min = 0;
     y.forEach(function (s) { n += s.refs.length; min += s.minutes; });
     return n ? plural(y.length, 'set') + ', ' + plural(n, 'question') + ', about ' + P.mins(min) : 'No questions. Turn a topic on.';
   }
-  function dock(e) {
-    return '<div class="dock tell"><p><b id="effect">' + effect(e) + '</b><span id="did" role="status">' + esc(e.say) + '</span></p><button type="button" class="btn" data-undo' + (e.was.length ? '' : ' disabled') + '>Undo</button><a class="btn primary" id="ready" href="' + esc(A.href.plan(e.o)) + '">Done</a></div>';
-  }
+  // What the plan is now, what the last tap did, and Undo: in the bar of the page, and in that of the sheet on a phone.
+  function tell(e) { return '<p><b>' + effect(e) + '</b><span role="status">' + esc(e.say) + '</span></p><button type="button" class="btn" data-undo' + (e.was.length ? '' : ' disabled') + '>Undo</button>'; }
+  function foot(e) { return '<div class="tell">' + tell(e) + '</div>'; }
+  function dock(e) { return tell(e) + '<a class="btn primary" href="' + esc(A.href.plan(e.o)) + '">Done</a>'; }
   // The name of the plan, and what it does not say: the jobs, the round of a single interview, and the time left. For example
   // "Cloud support, Deployment. Technical round, 1 day".
   function who(e) {
@@ -202,15 +283,80 @@ main.one { padding-bottom: 9rem; }
     if (n.slice(-k.length).toLowerCase() === k.toLowerCase()) k = '';
     return n + (jobs.length ? '. ' + A.names(jobs) + (k && ', ' + k.toLowerCase()) : k && '. ' + k) + ', ' + e.p.when.toLowerCase();
   }
-  function chosen(e) { return F.chosen(e.m).map(function (x) { return x.name; }).join(', '); }
+  // ------------------------------------------------------------ the focus: one line on the page, and its choices in a sheet
+  // The sheet also has your own specialties: the choices of a plan under a name, to use in any other plan (saveOwn in plan.js).
+  // e.own: { what, id, name }, the one that gets another name ('name'), or that waits for an answer: delete it ('ask'), or put these
+  // choices in the place of the ones that it has ('same'). e.typed: the name in the field, when it was changed.
+  function chosen(e) { return F.chosen(e.m).map(function (x) { return x.name; }).concat(e.m.post.length ? 'from a posting' : []).join(', '); }
+  function line(e) { var c = chosen(e); return '<h2>Focus</h2><p id="chosen">' + esc(c || 'None.') + '</p><button type="button" class="btn" data-choose>' + (c ? 'Change' : 'Choose') + '</button>'; }
+  function part(m) { var x = SP.whole(m); return JSON.stringify(['spec', 'tools'].concat(SP.MINE).map(function (f) { return x[f]; })); }
+  function mineOf(id) { return SP.owns().filter(function (x) { return x.id === id; })[0]; }
+  function savable(e) { var now = part(e.m); return now !== part(SP.choices({})) && !SP.owns().some(function (x) { return part(SP.choices(x)) === now; }); }
+  // A name for them: the own specialty that the plan has and that was changed, or what is chosen, such as "Deployment with Azure".
+  function idea(e) {
+    var l = F.chosen(e.m), mine = l.filter(function (x) { return x.mine; });
+    function names(spec) { return A.names(l.filter(function (x) { return (e.m.spec.indexOf(x.id) >= 0) === spec; }).map(function (x) { return x.name; })); }
+    return mine.length === 1 ? mine[0].name : names(true) && names(false) ? names(true) + ' with ' + names(false) : names(true) || names(false) || 'My topics';
+  }
+  function plans(id) { return SP.uses(id).length; }
+  function own(e, what, id, name) {
+    var w = e.own || {}, x = mineOf(id), n;
+    name = (name || '').trim();
+    e.own = null;
+    if (what === 'name' || what === 'ask') e.own = { what: what, id: id };
+    else if ((what === 'save' || what === 'rename') && !name) { e.say = 'Give it a name first.'; e.own = what === 'rename' ? { what: 'name', id: id } : null; }
+    else if (what === 'save') {
+      x = SP.owns().filter(function (y) { return y.name === name; })[0];
+      if (x) e.own = { what: 'same', id: x.id, name: name };
+      else { SP.saveOwn({ name: name, from: e.m }); e.typed = ''; e.say = 'Saved: ' + name + '. You can pick it in any plan.'; }
+    } else if (what === 'replace') {
+      n = plans(w.id); SP.saveOwn({ name: w.name, from: e.m }); e.typed = ''; look(e);
+      e.say = 'Changed: ' + w.name + '.' + (n ? ' ' + plural(n, 'plan') + (n > 1 ? ' have' : ' has') + ' it.' : '');
+    } else if (what === 'rename') {
+      if (SP.owns().some(function (y) { return y.name === name && y.id !== id; })) { e.own = { what: 'name', id: id }; e.say = 'There is one with this name already.'; return; }
+      SP.nameOwn(id, name); e.say = 'Its name is ' + name + ' now.';
+    } else if (what === 'drop') {
+      // Also the steps of Undo keep what it held.
+      e.was = e.was.map(function (m) { return SP.whole(m, id); });
+      SP.dropOwn(id);
+      if (e.o.mix) e.m = SP.mixOf(e.o.mix);
+      look(e); e.say = 'Deleted: ' + x.name + '.';
+    }
+  }
+  function form(what, name, id) {
+    var field = 'own-' + what;
+    return '<form data-form="' + what + '"' + (id ? ' data-id="' + id + '"' : '') + '><label class="lab" for="' + field + '">Name</label><input type="text" name="own" id="' + field + '" value="' + esc(name) + '" maxlength="60" autocomplete="off"><button type="submit" class="btn" data-own="' + what + '">Save</button>' + (id ? act('stop', 'Cancel') : '') + '</form>';
+  }
+  function act(what, name, id) { return '<button type="button" class="btn" data-own="' + what + '"' + (id ? ' data-id="' + id + '"' : '') + '>' + name + '</button>'; }
+  // What an own one holds: "Deployment, Azure, and 3 changed topics".
+  function holds(x) {
+    var n = {};
+    SP.MINE.forEach(function (f) { x[f].forEach(function (y) { n[ofOne(y) || y] = 1; }); });
+    n = Object.keys(n).length;
+    return A.names(F.chosen(SP.choices({ spec: x.spec, tools: x.tools })).map(function (y) { return y.name; }).concat(n ? plural(n, 'changed topic') : []));
+  }
+  function ownRow(e, x) {
+    var w = e.own && e.own.id === x.id ? e.own.what : '', n = plans(x.id), have = plural(n, 'plan') + (n > 1 ? ' have' : ' has') + ' it.';
+    return '<li data-mine="' + x.id + '">' + (w === 'name' ? form('rename', x.name, x.id)
+      : w === 'ask' ? '<div class="t"><b>Delete ' + esc(x.name) + '?</b><small>' + (n ? have + (n > 1 ? ' They keep' : ' It keeps') + ' the choices.' : 'No plan has it.') + '</small></div>' + act('drop', 'Delete', x.id) + act('stop', 'Keep')
+      : '<div class="t"><b>' + esc(x.name) + '</b><small>' + esc(holds(x)) + '. ' + (n ? 'In ' + plural(n, 'plan') : 'In no plan yet') + '.</small></div>' + act('name', 'Rename', x.id) + act('ask', 'Delete', x.id)) + '</li>';
+  }
+  function mine(e) {
+    var l = SP.owns(), w = e.own || {}, n = w.what === 'same' ? plans(w.id) : 0;
+    return '<h3>My own specialties</h3>' + (l.length ? '<ul class="topics">' + l.map(function (x) { return ownRow(e, x); }).join('') + '</ul>' : '') +
+      (w.what === 'same' ? '<p class="hint">There is one with this name already.' + (n ? ' ' + plural(n, 'plan') + (n > 1 ? ' have it, and change' : ' has it, and changes') + ' with it.' : '') + '</p><p class="go">' + act('replace', 'Replace it') + act('stop', 'Keep it') + '</p>'
+      : savable(e) ? '<p class="hint">Save the choices of this plan as a specialty of your own. Then you can pick it in any plan.</p>' + form('save', e.typed || idea(e))
+      : l.length ? '' : '<p class="hint">Choose something, or change a topic. Then you can save it here as a specialty of your own.</p>');
+  }
+  function sheet(e) { return '<div id="focus">' + F.rows(e.m, e.all || !F.offers(e.m), e.ofPosting) + '</div><section id="mine">' + mine(e) + '</section>'; }
   function body(e) {
     return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(e.o)) + '">My plan</a></p><h1>Edit topics</h1><p class="lead" id="who">' + esc(who(e)) + '</p>' +
-      (F.offers(e.m) ? '<section id="focusPart"><h2>Focus <span id="chosen">' + esc(chosen(e)) + '</span></h2><div id="focus">' + F.rows(e.m, e.all) + '</div></section>' : '') +
-      '<div class="find"><input type="search" id="topicFind" aria-label="Find or add a topic" placeholder="Find or add a topic, such as DNS" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><ul class="topics" id="topicFound" aria-live="polite"></ul>' +
-      '<p class="hint">More: its questions come earlier, and all of them. Off: none of them.</p><div id="list">' + list(e) + '</div>' + dock(e);
+      '<section id="focusPart">' + line(e) + '</section>' +
+      '<label class="lab" for="topicFind">Find or add a topic</label><div class="find"><input type="search" id="topicFind" placeholder="Such as DNS" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><ul class="topics" id="topicFound" aria-live="polite"></ul>' +
+      '<p class="hint">More: its questions come earlier, and all of them. Off: none of them.</p><div id="list"></div><p class="end" id="end">' + end(e) + '</p><div class="dock tell" id="dock">' + dock(e) + '</div>';
   }
 
-  window.EditPage = { start: start, set: set, area: area, focus: focus, standard: standard, undo: undo, body: body, list: list, found: found, dock: dock, effect: effect, who: who, chosen: chosen };
+  window.EditPage = { start: start, open: open, topicIn: topicIn, set: set, move: move, area: area, focus: focus, standard: standard, undo: undo, body: body, areas: areas, end: end, found: found, dock: dock, foot: foot, effect: effect, who: who, line: line, sheet: sheet, own: own };
 })();
 </script>
 <script>
@@ -226,37 +372,72 @@ Ask.ready(function () {
   }
   e = X.start(o);
   main.innerHTML = X.body(e);
+  P.areas(document.getElementById('list'), { list: X.areas(e), on: function (g) { if (!g) e.topic = ''; } });
+  var focus = null;
   function el(id) { return document.getElementById(id); }
-  // Draws what a tap changed. The open parts stay open, and the button that was tapped keeps the focus of the keyboard.
-  function draw(at) {
-    var ids = Array.prototype.map.call(main.querySelectorAll('#list details[open]'), function (d) { return d.id; }), y = window.scrollY, t;
-    el('list').innerHTML = X.list(e);
-    ids.forEach(function (id) { if (el(id)) el(id).open = true; });
-    if (el('focus')) { el('focus').innerHTML = Focus.rows(e.m, e.all); el('chosen').textContent = X.chosen(e); }
+  // The focus and your own specialties, in a sheet.
+  function choose() {
+    focus = P.sheet({ title: 'Focus', html: X.sheet(e), foot: X.foot(e) });
+    focus.addEventListener('close', function () { focus = null; e.own = null; });
+  }
+  // Draws what a tap changed, on the page and in the sheet of a phone. The button that was tapped keeps the focus of the keyboard. at: the
+  // way to it, from the part that it was in. top: something else is open now, so it is shown from its start.
+  // area: the one to show beside the list from now on, where there is room for it.
+  function draw(at, top, area) {
+    var y = window.scrollY, sheet, t;
+    el('list').drawAreas(X.areas(e), area);
+    el('end').innerHTML = X.end(e);
+    el('focusPart').innerHTML = X.line(e);
+    if (focus) { t = focus.scrollTop; focus.fill(X.sheet(e), X.foot(e)); focus.scrollTop = t; }
     el('topicFound').innerHTML = X.found(e, el('topicFind').value);
     el('who').textContent = X.who(e);
-    el('effect').textContent = X.effect(e);
-    el('did').textContent = e.say;
-    main.querySelector('[data-undo]').disabled = !e.was.length;
-    el('ready').href = main.querySelector('.back').href = Ask.href.plan(e.o);
+    el('dock').innerHTML = X.dock(e);
+    main.querySelector('.back').href = Ask.href.plan(e.o);
     history.replaceState(history.state, '', Ask.href.edit(e.o));
     window.scrollTo(0, y);
-    t = at && main.querySelector(at);
-    if (t) t.focus({ preventScroll: true });
+    sheet = document.querySelector('dialog.sheet[open]');
+    if (top) (sheet || main.querySelector('.pane')).scrollTop = 0;
+    t = at && (sheet || main).querySelector(at);
+    if (t) t.focus({ preventScroll: top !== false });
   }
-  main.addEventListener('input', function (ev) {
+  // Opens a topic, or goes back to the others of its area (id ''). From the search, its area is selected too.
+  function show(id, found) {
+    var was = e.topic;
+    X.open(e, id); draw(id ? '[data-topic=""]' : '[data-topic="' + was + '"]', !!id);
+    if (!found) return;
+    el('list').showArea(StudyMap.groupOf(id).id);
+    if (document.querySelector('dialog.sheet[open]')) return;
+    el('topicFind').value = ''; el('topicFound').innerHTML = '';
+    main.querySelector('.pane').scrollIntoView({ block: 'nearest' });
+  }
+  document.addEventListener('input', function (ev) {
     if (ev.target.id === 'topicFind') el('topicFound').innerHTML = X.found(e, ev.target.value);
     if (ev.target.id === 'focusFind') el('focusFound').innerHTML = Focus.found(e.m, ev.target.value);
+    if (ev.target.closest('[data-form="save"]')) e.typed = ev.target.value;
   });
-  main.addEventListener('click', function (ev) {
-    var b = ev.target.closest('button'), li = b && b.closest('li'), v;
-    if (!b) return;
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target.closest('[data-form]');
+    if (!f) return;
+    ev.preventDefault();
+    X.own(e, f.getAttribute('data-form'), f.getAttribute('data-id'), f.elements.own.value);
+    draw('#mine input, #mine [data-own="replace"], #mine [data-own="name"]');
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('main button, dialog.sheet button'), v, from;
+    if (!b || (b.type === 'submit' && b.form)) return;
     function is(k) { v = b.getAttribute('data-' + k); return v !== null; }
-    if (is('set')) { X.set(e, v, b.getAttribute('data-level')); draw('#' + li.id + ' [data-level="' + b.getAttribute('data-level') + '"]'); }
-    else if (is('add')) { X.set(e, v, 'normal'); draw('#' + (li.id.indexOf('o-') ? li.id : 't-' + v) + ' [data-level="normal"]'); }
-    else if (is('all')) { X.area(e, v, b.getAttribute('aria-checked') === 'false'); draw('[data-all="' + v + '"]'); }
+    from = b.closest('#topicFound') ? '#topicFound ' : b.closest('.pane') ? '.pane ' : '';
+    if (is('topic')) show(v, from === '#topicFound ');
+    else if (is('area')) { if (e.topic) { e.topic = ''; draw(); } }
+    else if (is('move')) { X.move(e, e.topic, v); draw(from + (v === 'pin' || v === 'unpin' ? '[data-move*="pin"]' : '[data-move="' + v + '"]')); }
+    else if (is('set')) { X.set(e, v, b.getAttribute('data-level')); draw(from + '[data-set="' + v + '"][data-level="' + b.getAttribute('data-level') + '"]'); }
+    else if (is('add')) { X.set(e, v, 'normal'); draw(from + '[data-set="' + v + '"][data-level="normal"]'); }
+    else if (is('every')) { e.every = true; draw(); }
+    else if (is('all')) { X.area(e, v, b.getAttribute('aria-checked') === 'false'); draw('[data-all="' + v + '"]', false, v); }
     else if (is('focus') && v === 'more') { e.all = true; draw('#focusFind'); }
     else if (is('focus')) { X.focus(e, v, b.getAttribute('data-id')); draw('#focus [data-id="' + b.getAttribute('data-id') + '"]'); }
+    else if (is('choose')) choose();
+    else if (is('own')) { X.own(e, v, b.getAttribute('data-id')); draw(v === 'name' ? '[data-form="rename"] input' : v === 'ask' ? '[data-own="drop"]' : '#mine [data-own]'); if (v === 'name') document.activeElement.select(); }
     else if (is('standard')) { X.standard(e); draw('[data-undo]'); }
     else if (is('undo')) { X.undo(e); draw('[data-undo]'); }
   });

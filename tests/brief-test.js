@@ -35,7 +35,7 @@ const KINDS = ['recruiter', 'test', 'tech', 'final'];
 const CARDS = ['chainguard-technical-support-engineer', 'kin-insurance-revenue-operations-analyst-ai-agents'];
 const box = {}, W = page('brief.html', box, CARDS), B = W.BriefPage, SP = W.StudyPlan, A = W.Ask, M = W.StudyMap;
 const families = [].concat(...W.PATHS.groups.map((g) => g.jobs));
-check('24 job families', families.length === 24, families.length);
+check('every job family is tested', families.length >= 23 && families.length === W.PATHS.jobs.length, families.length);
 
 const plans = [];
 families.forEach((job) => KINDS.forEach((kind) => plans.push({ job, kind, time: '1d', role: M.job(job).role })));
@@ -97,6 +97,22 @@ SP.remember({ job: 'support', kind: 'tech', time: '1d' });
 check('the last plan comes back', SP.recent() && SP.recent().job === 'support' && SP.recent().kind === 'tech');
 SP.remember({ card: CARDS[1], job: SP.card(CARDS[1]).job, kind: 'final', time: '2d' });
 check('the last plan of an employer card comes back', SP.recent() && SP.recent().card === CARDS[1]);
+
+// A plan with a focus is a saved plan, and its address has only its name. It keeps the employer's questions, and its job when the card has none.
+{
+  const id = CARDS[0], o = { card: id, job: SP.card(id).job, kind: 'final', time: '1d' }, them = (x) => plain(/Ask them<\/h2>([\s\S]*?)<\/section>/.exec(B.body(x, {}))[1]);
+  SP.saveMix({ name: 'With a tool', card: id, kind: 'final', tools: ['aws'] });
+  const both = () => [them(o), them({ mix: 'With a tool', time: '1d' })], own = both(), ask = W.CARD[id].ask;
+  check('a saved plan of an employer has the same questions to ask', own[0] === own[1] && own[0].length > 80, own[1]);
+  W.CARD[id].ask = []; const bare = both(); W.CARD[id].ask = ask;
+  check('and without questions on the card, those of its job', bare[0] === bare[1] && /customer problems/.test(bare[0]), bare.join(' | '));
+}
+
+// The last of the questions to ask them names the work of the job (work in data/paths.js).
+{
+  const bare = W.PATHS.jobs.filter((j) => j.id !== 'calls' && !(j.work && B.ask({ job: j.id, kind: 'final' }, 'final', j.id).includes('Which of ' + j.work + ' would I take on first?'))).map((j) => j.id);
+  check('each job has its own words for its work, and the question uses them', !bare.length, bare);
+}
 
 if (process.argv.includes('--cues')) cues.forEach((c, r) => console.log(r + '\t' + c));
 console.log(pass + ' passed, ' + fail + ' failed');

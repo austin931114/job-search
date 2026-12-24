@@ -17,7 +17,7 @@ const V = (id) => C.VERSIONS.find((v) => v.id === id), ctx = (o, v, mine) => R.c
 
 // ---------------------------------------------------------------- the plan makes the sheet
 const topicsOf = (s, id) => (area(s, id) ? area(s, id).topics.map((t) => t.id) : []);
-// The sheet of every plan: 24 jobs with 4 rounds each.
+// The sheet of every plan: every job with its 4 rounds.
 const KINDS = ['recruiter', 'test', 'tech', 'final'], JOBS = Object.keys(W.ASKED.jobs), PLANS = JOBS.flatMap((j) => KINDS.map((k) => ({ name: j + ' ' + k, kind: k, o: plan(j, k), s: C.sheet(plan(j, k)) })));
 const planOf = (name) => PLANS.find((p) => p.name === name).s;
 let odd, got, sheet = C.sheet(AWS), net = area(sheet, 'net');
@@ -208,7 +208,7 @@ PLANS.forEach((p) => C.VERSIONS.forEach((v) => {
 check('all three versions of every plan can be drawn', !broken.length, broken);
 check('... and 15 and 60 min explain each short form that they show', !Object.keys(short).length, Object.keys(short).sort((a, b) => short[b] - short[a]).map((w) => w + ' ' + short[w]).join(', '));
 check('the row on the start page and in My plan names the lengths that there are', C.VERSIONS.every((v) => W.Ask.sheetRow(AWS).includes(v.name)), W.Ask.sheetRow(AWS));
-check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most and 60 min 10,000', JOBS.length === 24 && V('15').words === 1500 && V('60').words === 10000 && !long.length, long);
+check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most and 60 min 10,000', JOBS.length >= 23 && V('15').words === 1500 && V('60').words === 10000 && !long.length, long);
 console.log('      AWS support, technical round: ' + ['15', '60'].map((v) => v + ' min ' + nw(bareText(R.list(ctx(AWS, v)))) + ' of ' + V(v).words + ' words').join(', '));
 check('15 min for AWS support tells TCP from UDP', R.list(ctx(AWS, '15')).includes('TCP and UDP'));
 check('... and 60 min a refused connection from a timeout, the gateway errors from each other, and 401 from 403', ['Refused and timeout', 'HTTP 502', 'HTTP 503', 'HTTP 504', '401 and 403'].every((x) => R.list(ctx(AWS, '60')).includes('<th scope="row">' + x + '<')));

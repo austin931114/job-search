@@ -75,6 +75,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .line input { min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .line input[type="text"] { flex: 1 1 14rem; min-width: 0; }
 .line .btn { min-height: 46px; }
+#linked input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--muted); background: var(--card); border: 1px solid var(--field); border-radius: var(--radius-sm); }
 .pick .x { margin-left: 0.25rem; color: var(--muted); font-weight: 400; }
 .about { list-style: none; margin: 0 0 0.9rem; padding: 0; }
 .about li { margin: 0 0 0.7rem; line-height: 1.45; }
@@ -179,7 +180,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   function next(p, now) {
     var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, ten = { kind: 'quiz', d: 10 }, twenty = { kind: 'quiz', d: 20 };
-    if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', A.href.edit(p.o), 'Add a topic', '<button type="button" class="linkish"' + data('go', alsoHref(p)) + '>Add an interview</button>');
+    if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', A.href.edit(p.o), 'Add a topic', '<button type="button" class="linkish"' + data('go', startHref(p, 'also')) + '>Add an interview</button>');
     // The sets that are enough are done, and no extra one is begun: the full mock interview comes before more sets.
     if (!s || p.roundDone) {
       again = notYet(p);
@@ -198,16 +199,22 @@ main.one > .segs { margin: 0 0 1.1rem; }
     return '<li><a href="' + esc(href) + '"><span>' + esc(A.q(ref, p.o).ask) + '</span>' + (st === 'got' ? '<i class="got">Got it</i>' : st === 'again' ? '<i>Not yet</i>' : '') + '</a></li>';
   }
   // A set that was tapped: its questions, and the way to practice them. foot: the buttons.
-  function foot(p, s) {
-    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="btn"' + data('reset', s.num) + '>Reset this set</button>' : '');
+  function foot(p, s, open) {
+    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="btn"' + data('reset', s.num) + '>Reset this set</button>' : '') + place(p, s, open);
   }
   function inside(p, s) {
     return '<p class="mixed">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul>';
   }
-  // What the list has selected, beside it or in a sheet: { title, html, foot }. sel: the number of a set, or 'left'.
-  function detail(p, sel, n) {
+  // Moves the set one place, or keeps it as the first one (move in ask.js). One button, and after a tap on it (open) the three choices.
+  function place(p, s, open) {
+    var pins = (mixOf(p) || { pin: [] }).pin, on = s.refs.some(function (r) { return pins.indexOf(A.nameIn(r)) >= 0; });
+    return p.sets.length < 2 ? '' : open ? Focus.place(on, [s.num === 1 && 'earlier', s.num === p.sets.length && 'later'], data('num', s.num)) : '<button type="button" class="linkish"' + data('place', s.num) + '>Move</button>';
+  }
+  // What the list has selected, beside it or in a sheet: { title, html, foot }. sel: the number of a set, or 'left'. n: how many of the left
+  // questions. place: the number of the set that is being moved.
+  function detail(p, sel, n, place) {
     var s = p.sets[sel - 1];
-    return sel === 'left' ? { title: 'Not in this plan', html: left(p, n), foot: '' } : s ? { title: 'Set ' + s.num + ': ' + s.title, html: inside(p, s), foot: foot(p, s) } : null;
+    return sel === 'left' ? { title: 'Not in this plan', html: left(p, n), foot: '' } : s ? { title: 'Set ' + s.num + ': ' + s.title, html: inside(p, s), foot: foot(p, s, place === s.num) } : null;
   }
   // How many questions of a set are rated Not yet. A set that was gone through has the green tick when there are none.
   function missed(s) { return s.refs.filter(function (r) { return A.state(r) === 'again'; }).length; }
@@ -239,26 +246,34 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // ------------------------------------------------------------ change this plan
   // The ways to the start page are buttons (data-go): old-links.js cuts a tapped link to index.html down to the name of the page.
-  function alsoHref(p) { return P.href(P.START, 'also=1' + SP.ctx(p.o), p.o.role); }
+  // what: 'change' for another job, or 'also' for a second interview.
+  function startHref(p, what) { return P.href(P.START, what + '=1' + SP.ctx(p.o), p.o.role); }
   function choice(name, id, list, cur, attr) {
     return '<span class="lab" id="l-' + id + '">' + name + '</span><div class="pick" role="group" aria-labelledby="l-' + id + '">' + list.map(function (x) { return '<button type="button"' + attr(x) + ' aria-pressed="' + (x.id === cur) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>';
   }
   function change(p, now) {
-    var o = p.o, m = mixOf(p), xs = interviews(p), also = xs.filter(function (x) { return x.at >= 0; }), exact = (SP.clockOf(o, now) || {}).set;
+    var o = p.o, m = mixOf(p), xs = interviews(p), also = xs.filter(function (x) { return x.at >= 0; }), one = xs.filter(function (x) { return x.at < 0; })[0], size = P.many('set', 5), exact = (SP.clockOf(o, now) || {}).set;
     function other(k) { return function (x) { var y = { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; y[k] = x.id; return data('go', A.href.plan(y)); }; }
     function group(name, html) { return '<div class="setting"><span class="lab">' + name + '</span>' + html + '</div>'; }
     function opt(html) { return '<div class="setting">' + html + '</div>'; }
-    return '<div class="settings">' + (xs.length ? opt(choice('The round', 'kind', window.PLANS.kinds, xs[0].kind.id, m ? function (x) { return data('round', x.id); } : other('kind'))) : '') + opt(choice('Time left', 'time', window.PLANS.times, o.time, function (x) { return other('time')(x) + data('clock', x.id); })) +
+    return '<div class="settings">' +
+      group('The job', '<p class="mixed">' + esc(!one ? 'No job yet' : one.card ? one.card.employer + ', ' + one.card.title : one.job.name) + '. Pick another one, or paste a posting. Your own changes stay.</p><p><button type="button" class="btn"' + data('go', startHref(p, 'change')) + '>Change the job</button></p>') +
+      (xs.length ? opt(choice('The round', 'kind', window.PLANS.kinds, xs[0].kind.id, m ? function (x) { return data('round', x.id); } : other('kind'))) : '') + opt(choice('Time left', 'time', window.PLANS.times, o.time, function (x) { return other('time')(x) + data('clock', x.id); })) +
       opt('<label class="lab" for="at">Exact time of the interview</label><div class="line"><input type="datetime-local" id="at" value="' + (exact ? new Date(p.at - new Date(p.at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '') + '"><button type="button" class="btn" data-at-save>Save</button>' + (exact ? '<button type="button" class="linkish" data-at-clear>Remove</button>' : '') + '</div>') +
-      group('Questions in this plan', P.manyField('plan:' + SP.key(o), 0, { max: p.of, picks: [10, 20, 40], auto: 'What fits the time', label: 'Questions in this plan' }) + (p.sets.length ? mixed(p) : '')) +
+      group('Questions in this plan', P.manyField('plan:' + SP.key(o), 0, { max: p.of, picks: [10, 20, 40], auto: 'What fits the time', label: 'Questions in this plan' }) + (p.sets.length ? P.manyField('plan:' + SP.key(o), own(p).sets.length * size, { small: true, per: size, max: p.of, label: 'Sets in this plan' }) + mixed(p) : '')) +
       group('Questions in a set', P.manyField('set', 5, { picks: [3, 5, 10], noAll: true, label: 'Questions in a set' })) +
       opt(choice('How deep', 'depth', [{ id: 'quick', name: 'Quick review' }, { id: 'deep', name: 'Deep dive' }], p.depth, function (x) { return data('depth', x.id); })) +
       '<div class="setting" id="second"><span class="lab">' + (xs.length ? 'A second interview' : 'Add an interview') + '</span>' + (also.length ? '<div class="pick">' + also.map(function (x) { return chip('drop-also', x.at, nameOf(x), '×', 'Drop'); }).join('') + '</div>' : '') +
-        '<p class="mixed">' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><button type="button" class="btn"' + data('go', alsoHref(p)) + '>Pick the interview</button></p></div>' +
+        '<p class="mixed">' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><button type="button" class="btn"' + data('go', startHref(p, 'also')) + '>Pick the interview</button></p></div>' +
       (A.started(o) ? '<div class="setting" id="reset"><span class="lab">Start again</span><p class="mixed">All questions, quizzes and tasks on the topics of this plan are new again. The plan stays as it is.</p><p><button type="button" class="btn" data-reset="">Reset this plan</button></p></div>' : '') +
-      (m ? '<div class="setting" id="name"><label class="lab" for="planName">Name of this plan</label><div class="line"><input type="text" id="planName" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button><button type="button" class="linkish" data-delete>Delete this plan</button></div></div>' : '') +
+      (m ? '<div class="setting" id="name"><label class="lab" for="planName">Name of this plan</label><div class="line"><input type="text" id="planName" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button></div></div>' : '') +
+      '<div class="setting" id="copy"><span class="lab">For another device, or for a similar job</span><div class="line"><button type="button" class="btn" data-link>Copy link</button><button type="button" class="btn" data-copy>Copy this plan</button>' + (m ? '<button type="button" class="linkish" data-delete>Delete this plan</button>' : '') + '</div><div id="linked" role="status"></div></div>' +
       '</div><p><button type="button" class="linkish"' + data('go', P.href(P.START, '', o.role) + '#other') + '>Prepare for another interview</button></p>';
   }
+  // The address that opens this plan on another device: for a plan of your own, with its choices in it (StudyPlan.linkOf).
+  function address(p) { var m = mixOf(p); return m ? 'plan.html?' + SP.linkOf(m, p.o.time) : A.href.plan(p.o); }
+  // What a tap on "Copy link" shows. copied: false when the browser does not copy by itself.
+  function linked(url, copied) { return '<p class="mixed">' + (copied ? 'Copied. Open it on the other device.' : 'Copy this link, and open it on the other device.') + '</p><input type="text" readonly aria-label="The link to this plan" value="' + esc(url) + '">'; }
   function chip(attr, value, name, sign, say) { return '<button type="button"' + data(attr, value) + ' aria-label="' + esc(say + ': ' + name) + '">' + esc(name) + ' <span class="x" aria-hidden="true">' + sign + '</span></button>'; }
 
   // ------------------------------------------------------------ what did not fit
@@ -376,7 +391,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   // changed. st: { view, sel, all, more }: the tab, the selected set, whether all sets are shown, how many of the left questions.
   // On a wide screen the selected set stands beside the list (#pane), and on a phone it comes in a sheet.
   var VIEWS = [['sets', 'Sets'], ['day', 'Interview'], ['change', 'Change']];
-  function pane(p, st) { var d = detail(p, st.sel, st.more); return '<section id="pane" aria-live="polite">' + (d ? '<h2>' + esc(d.title) + '</h2>' + d.html + '<div class="steps">' + d.foot + '</div>' : '') + '</section>'; }
+  function pane(p, st) { var d = detail(p, st.sel, st.more, st.place); return '<section id="pane" aria-live="polite">' + (d ? '<h2>' + esc(d.title) + '</h2>' + d.html + '<div class="steps">' + d.foot + '</div>' : '') + '</section>'; }
   function body(p, now, st) {
     st = Object.assign({ view: 'sets', sel: p.next ? p.next.set : p.sets.length ? 1 : 0 }, st);
     var view = p.sets.length ? st.view : st.view === 'sets' ? 'change' : st.view, views = VIEWS.filter(function (v) { return v[0] !== 'sets' || p.sets.length; });
@@ -396,6 +411,14 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // Another round for a plan of your own. It keeps its focus and its topics.
   function withRound(o, kind) { var m = F.of(o); m.kind = kind; return F.save(o, m); }
+  // Moves the set with this number: how is earlier, later, pin or unpin. Gives { o, num }, the plan and the new number of the set, or null when
+  // it cannot go there.
+  function moved(o, num, how) {
+    var m = F.of(o), name = A.nameIn(A.plan(o).sets[num - 1].refs[0]), x = A.move(m, name, how);
+    if (x === m) return null;
+    o = F.save(o, x);
+    return { o: o, num: A.plan(o).sets.filter(function (s) { return s.refs.some(function (r) { return A.nameIn(r) === name; }); })[0].num };
+  }
   // Marks a set as done by hand, or takes its ticks away.
   function mark(p, num, on) { if (on) A.mark(p.o, num, 'mocked'); else A.unmark(p.o, num); }
   // The old plan had blocks of topics (b:dns+tls.2). The questions of a block that was ticked there count as learned. Once per plan.
@@ -410,9 +433,10 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
 
   window.PlanPage = {
+    address: address, linked: linked,
     body: body, top: top, next: next, list: list, days: days, inside: inside, detail: detail, foot: foot, pane: pane, change: change, left: left, about: about, aboutOne: aboutOne, stepsOf: stepsOf, morning: morning,
     whenText: whenText, tidy: tidy, clip: clip, fact: fact, own: own, notYet: notYet, interviews: interviews, nameOf: nameOf,
-    withInterview: withInterview, withRound: withRound, mark: mark, carry: carry
+    withInterview: withInterview, withRound: withRound, moved: moved, mark: mark, carry: carry
   };
 })();
 </script>
@@ -460,7 +484,7 @@ Ask.ready(function () {
   }
   // A set, or the questions in no set: beside the list, or in a sheet when there is no room.
   function select(sel) {
-    var d = X.detail(p, sel, st.more), box = document.getElementById('pane');
+    var d = X.detail(p, sel, st.more, st.place), box = document.getElementById('pane');
     if (!d || !box) return;
     st.sel = sel;
     if (getComputedStyle(box).display === 'none') { Practice.sheet({ title: d.title, html: d.html, foot: d.foot }); return; }
@@ -478,6 +502,18 @@ Ask.ready(function () {
     t.scrollIntoView({ block: 'center' });
     if (field) t.focus({ preventScroll: true });
   }
+  // "Copy link". On this computer the page may have the address localhost, which no other device can open. Then the server says its name, and it
+  // does so before the tap, because Safari copies only right after one.
+  var origin = location.origin;
+  if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) fetch('/api/host').then(function (r) { return r.json(); }).then(function (x) { origin = x.origin || origin; }).catch(function () {});
+  function link() {
+    var box = document.getElementById('linked'), url = origin + location.pathname.replace(/[^/]*$/, '') + X.address(p), ok = false;
+    function field() { var f = box.querySelector('input'); f.focus({ preventScroll: true }); f.select(); f.setSelectionRange(0, url.length); }
+    function done() { box.innerHTML = X.linked(url, true); }
+    box.innerHTML = X.linked(url, false); field();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) done(); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () {});
+  }
   // Another number of questions in the plan or in a set: the sets are made again. A moment later, so that a tap that ends the typing
   // still reaches its button.
   P.onMany(function (k, n, done) {
@@ -489,7 +525,11 @@ Ask.ready(function () {
     if (P.broken) return; // the plan may be fine: only its data is missing, and common.js says so
     var last = SP.last(), c = last && last.card && SP.card(last.card), job = last && StudyMap.job(c ? c.job : last.job);
     if (last && last.mix && !SP.mixOf(last.mix)) last = null;
-    if (P.params.get('mix')) say('This plan is not on this device', 'A plan with your own topics stays in the browser that made it.', P.START, 'Make a plan');
+    // A link from another device (Copy link): it makes the plan here, or finds the one that has the same choices.
+    var from = SP.ofLink(P.params);
+    if (from) { location.replace(Ask.href.plan({ mix: Focus.make(from.m), time: from.time })); return; }
+    if (P.params.get('share')) say('This link holds no plan', 'Copy it again: on the other device, in My plan, under Change.', P.START, 'Make a plan');
+    else if (P.params.get('mix')) say('This plan is not on this device', 'Maybe it has another name now, or it was deleted. A device that has it can copy its link: in My plan, under Change.', P.START, 'Make a plan');
     else location.replace(last && !P.params.get('kind') ? P.href('plan.html', SP.ctx(last).slice(1), job ? job.role : P.role) : P.START);
     return;
   }
@@ -499,11 +539,12 @@ Ask.ready(function () {
   draw();
   var h = location.hash.slice(1);
   if (h === 'topics' || h === 'mix') { location.replace(Ask.href.edit(o)); return; } // the topics have a page of their own now
-  if (h) show(h === 'ask' ? 'about' : h);
+  if (h) show(h === 'ask' ? 'about' : h === 'copied' ? 'name' : h);
+  if (h === 'copied') document.getElementById('linked').innerHTML = '<p class="mixed">This is the copy. The first plan stays as it is.</p>';
 
   main.addEventListener('change', function (e) { var k = e.target.getAttribute('data-tick'); if (k) SP.tick(o, k, e.target.checked); });
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('main button, main a[data-open], main a[data-show], dialog.sheet button'), v, m;
+    var b = e.target.closest('main button, main a[data-open], main a[data-show], dialog.sheet button'), v, m, t;
     if (!b) return;
     function is(k) { v = b.getAttribute('data-' + k); return v !== null; }
     if (is('open')) { e.preventDefault(); show(v); }
@@ -516,6 +557,15 @@ Ask.ready(function () {
       location.href = v;
     }
     else if (is('depth')) { P.update(function (s) { s.studyMode = v; }); redraw('[data-depth="' + v + '"]'); }
+    else if (is('move')) {
+      m = Focus.of(o); v = X.moved(o, Number(b.getAttribute('data-num')), v);
+      if (!v) { Marks.toast('It can\'t go there: a pinned set stays first.'); return; }
+      if (v.o.mix !== o.mix) { location.replace(Ask.href.plan(v.o) + '#set-' + v.num); return; }
+      // On a phone the sheet goes, so that the list shows the new order and Undo can be tapped. Beside the list the choices stay.
+      Practice.closeSheet(); st.sel = st.place = v.num; redraw('#set-' + v.num + ' a');
+      Marks.toast('It is set ' + v.num + ' now.', function () { st.place = 0; Focus.save(o, m); redraw('#set-' + v.num + ' a'); });
+    }
+    else if (is('place')) { st.place = Number(v); select(st.place); t = document.querySelector('dialog.sheet [data-move], #pane [data-move]'); if (t) t.focus({ preventScroll: true }); }
     else if (is('mark')) { X.mark(p, Number(v), !!b.getAttribute('data-on')); Practice.closeSheet(); redraw('#set-' + v + ' a'); }
     else if (is('reset')) {
       if (!v && !confirm('Reset the progress of this plan? Its sets start again from the first one. If another plan has the same topics, they are new there too. Your answers stay in Review, History, and your highlights and stories stay too.')) return;
@@ -529,6 +579,8 @@ Ask.ready(function () {
     else if (is('drop-also')) { m = SP.mixOf(o.mix); m.also.splice(Number(v), 1); go(Focus.save(o, m), '#second button'); }
     else if (is('at-save')) { m = new Date(document.getElementById('at').value).getTime(); if (m > Date.now()) { SP.setInterview(o, m); redraw('#at'); } else alert('Pick a time that is still to come.'); }
     else if (is('at-clear')) { SP.setInterview(o, 0); redraw('#at'); }
+    else if (is('link')) link();
+    else if (is('copy')) location.href = Ask.href.plan(Focus.copy(o)) + '#copied';
     else if (is('rename')) {
       v = document.getElementById('planName').value.trim();
       if (!v || v === o.mix) return;

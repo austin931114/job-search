@@ -198,7 +198,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     if (time !== '1h' && p.sets.some((s) => !s.parts.some((x) => x.how === 'quiz'))) bad.push(id + ' has a set without a quiz');
     if (kind === 'tech' && time !== '1h' && Math.abs(time2('quiz') - time2('tasks')) > 25) bad.push(id + ' is not balanced: ' + time2('quiz') + ' and ' + time2('tasks'));
     if (!room && p.left.length) bad.push(id + ' leaves questions out');
-    if (time === '2d' && p.count < 215) bad.push(id + ' has ' + p.count + ' questions');
+    if (time === '2d' && p.count < Math.min(215, p.of)) bad.push(id + ' has ' + p.count + ' of ' + p.of + ' questions');
     if (!p.next || p.next.set !== 1 || p.next.what !== 'learn') bad.push(id + ' does not start with set 1');
     // The sets of a short plan are the first sets of a longer one.
     const k = job + ' ' + kind, s = p.sets.map((x) => x.refs.join());

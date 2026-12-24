@@ -9,6 +9,7 @@
 // The pages also send each answer to /api/answers, which appends it to private/answers.jsonl on this computer
 // (git-ignored), so the laptop and an iPad share one record. GET /api/answers returns that log.
 // GET /site/files?f=data/a.js,data/b.js gives many files of the site in one zipped answer, so that a page asks once and not 200 times.
+// GET /api/host gives the address of this computer for other devices, for "Copy link" on a page that was opened with localhost.
 // They send the plan, the stories and the drafts to /api/state the same way (site/sync.js), which keeps them in private/state.json. A
 // text that another device replaced is kept in private/state-history.jsonl.
 // POST /api/check checks one answer (check-answer.js): what was said, by Claude Code on this computer, or a query, on a database in memory.
@@ -287,6 +288,11 @@ const server = http.createServer((req, res) => {
   if (rel === '/api/state') return apiState(req, res);
   if (rel === '/api/check') return apiCheck(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
+  if (rel === '/api/host') {
+    const name = os.hostname();
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ origin: 'http://' + (name.includes('.') ? name : name + '.local').toLowerCase() + ':' + port }));
+  }
   if (rel === '/' + SITE + '/files') return files(req, res, new URLSearchParams(query).get('f') || '').catch(() => send(res, 500, 'Cannot read the files'));
   // An address without its last slash, such as /site, goes to the folder's page.
   if (rel === '/' + SITE) { res.writeHead(302, { Location: rel + '/' + query, 'Cache-Control': 'no-cache' }); return res.end(); }

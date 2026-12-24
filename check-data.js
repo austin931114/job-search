@@ -373,6 +373,7 @@ PT.jobs.forEach((j) => {
   ['name', 'short', 'match', 'about', 'sure'].forEach((k) => { if (!isStr(j[k])) bad(w, 'no ' + k); });
   if (!roleIds.has(j.role)) bad(w, 'no role ' + j.role);
   if (PT.groups.filter((g) => g.jobs.indexOf(j.id) >= 0).length !== 1) bad(w, 'must be in exactly one group');
+  (j.near || '').split(' ').filter(Boolean).forEach((id) => { if (id === j.id || !PT.jobs.some((x) => x.id === id)) bad(w, 'near names ' + id + ', which is no other job'); });
   uniqueIds(j.rounds, w + ' round');
   try { new RegExp(j.match, 'i'); } catch (e) { return bad(w, 'match is a bad pattern: ' + e.message); }
   j.rounds.forEach((r) => {
@@ -425,23 +426,32 @@ subj(PL.anyTest, 'data/plans.js anyTest');
 // The focus of a plan (data/focus.js): every specialty and tool fits jobs that exist, names topics or questions that exist, can be found in
 // a posting, and says where its topics come from.
 const FO = W.FOCUS || { basics: {}, specialties: [], tools: [] };
-const topicOrQuestion = (ids, where) => SP.split(ids).forEach((id) => { if (/#|^sec:/.test(id) ? !picker.find(W, id.replace(/^sec:/, '')) : !subjectIds.has(id)) bad(where, 'no topic or question ' + id); });
+// A ? at the end means: only for a job that has the topic in one of its own rounds (levels in site/plan.js).
+const topicOrQuestion = (ids, where) => SP.split(ids).map((id) => id.replace(/\?$/, '')).forEach((id) => { if (/#|^sec:/.test(id) ? !picker.find(W, id.replace(/^sec:/, '')) : !subjectIds.has(id)) bad(where, 'no topic or question ' + id); });
+// The research notes that a source names, such as "research/23, 30", are there.
+const NOTES = new Set(fs.readdirSync(path.join(__dirname, 'research')).map((f) => (/^\d+/.exec(f) || [''])[0]));
+const sourceNotes = (text, where) => (String(text || '').match(/research\/\d+(?:(?:, | and )\d+)*/g) || []).forEach((m) => m.slice(9).split(/, | and /).forEach((n) => { if (!NOTES.has(n)) bad(where, 'no research note ' + n + ', which source names'); }));
 if (!(FO.FEW > 0)) bad('data/focus.js', 'FEW must be a number above 0');
 Object.keys(FO.basics).forEach((f) => {
   const w = 'data/focus.js basics ' + f;
   if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f);
   if (!isStr(FO.basics[f].source)) bad(w, 'no source');
+  sourceNotes(FO.basics[f].source, w);
   if (!SP.split(FO.basics[f].topics).length) bad(w, 'no topics');
   topicOrQuestion(FO.basics[f].topics, w);
+  // A basic never goes to the extra sets. So it can't be what is only for one of several tools, or the plan would keep it with another tool.
+  SP.split(FO.basics[f].topics).forEach((id) => FO.tools.filter((t) => t.group && SP.split(t.own).indexOf(id) >= 0).forEach((t) => bad(w, 'the topic ' + id + ' is only for the tool ' + t.id + ', and other tools can stand in for it')));
 });
 [['specialty', FO.specialties], ['tool', FO.tools]].forEach(([kind, list]) => {
   uniqueIds(list, 'data/focus.js ' + kind);
   list.forEach((x) => {
     const w = 'data/focus.js ' + kind + ' ' + x.id, jobs = Object.keys(x.jobs || {});
     ['name', 'source', 'find'].forEach((k) => { if (!isStr(x[k])) bad(w, 'no ' + k); });
+    sourceNotes(x.source, w);
     if (x.gaps != null && !isStr(x.gaps)) bad(w, 'gaps must be a text');
     if (!jobs.length) bad(w, 'jobs names no job family');
     jobs.forEach((f) => { if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f); if (!(x.jobs[f] >= 0)) bad(w, 'jobs.' + f + ' must be a number'); });
+    SP.split(x.field).forEach((f) => { if (jobs.indexOf(f) < 0) bad(w, 'field names ' + f + ', which is not one of its jobs'); });
     if (!SP.split(x.up).length) bad(w, 'up names no topic, so the choice does nothing');
     topicOrQuestion(x.up, w + ' up'); topicOrQuestion(x.own, w + ' own');
     try { new RegExp(x.find, 'i'); } catch (e) { bad(w, 'find is a bad pattern: ' + e.message); }
@@ -449,6 +459,21 @@ Object.keys(FO.basics).forEach((f) => {
   });
 });
 notes.push('focus: ' + FO.specialties.length + ' specialties and ' + FO.tools.length + ' tools');
+// What else a posting can ask for (data/skills.js, for site/posting.js): skills with topics of the site, and products without.
+const SK = W.SKILLS || { topics: [], none: '', noneBy: [] }, products = SK.none.split(', ').filter(Boolean);
+SK.topics.concat(SK.noneBy).forEach((x) => {
+  const w = 'data/skills.js ' + x[0];
+  if (!(x[1] && isStr(x[1].source))) return bad(w, 'no pattern');
+  if (/\(\?<[=!]/.test(x[1].source)) bad(w, 'the pattern looks behind a word, which an older Safari cannot do');
+});
+SK.topics.forEach((x) => { if (!SP.split(x[2]).length) bad('data/skills.js ' + x[0], 'names no topic, so it belongs to none or noneBy'); subj(x[2], 'data/skills.js ' + x[0]); });
+if (SK.skip && /\(\?<[=!]/.test(SK.skip.source)) bad('data/skills.js skip', 'the pattern looks behind a word, which an older Safari cannot do');
+const isTool = (n) => FO.tools.some((t) => { try { return new RegExp('^(?:' + t.find + ')$', 'i').test(n); } catch (e) { return false; } }); // a bad find is reported above
+products.concat(SK.noneBy.map((x) => x[0])).forEach((n, i, l) => {
+  if (l.indexOf(n) < i) bad('data/skills.js ' + n, 'is there twice');
+  if (isTool(n)) bad('data/skills.js ' + n, 'is a product without questions here, but a tool in data/focus.js');
+});
+PT.jobs.forEach((j) => { if (j.needs != null) { try { new RegExp(j.needs, 'i'); } catch (e) { bad('data/paths.js ' + j.id, 'needs is a bad pattern: ' + e.message); } } });
 // The employer cards: the list on the start page, and the text of each that a plan page loads.
 uniqueIds(CARDS, 'card');
 const cardDir = path.join(SITE, 'data', 'card'), cardFiles = fs.existsSync(cardDir) ? fs.readdirSync(cardDir).filter((f) => f.endsWith('.js')) : [];

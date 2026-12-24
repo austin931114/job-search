@@ -1,0 +1,175 @@
+// What a job posting can ask for besides the specialties and the tools with a button of their own (data/focus.js), for "Paste the job posting"
+// (site/posting.js). tools/jd-skill-coverage.mjs counts our saved postings with the same list, and with a list of its own: habits and wide
+// fields, such as clear writing or security in general. Those say little about one job, so they are only there.
+//
+//   skip      the sentences of a posting that say nothing about the work: pay, benefits, equal treatment, and how the employer hires
+//   topics    [name, pattern, topics, site pattern]. pattern: the words that find it. Capital letters count, unless the pattern ends with i. No
+//             look-behind, because an older Safari cannot read it. topics: what the site has on it. site pattern: only for the tool, when the
+//             site says it in other words than a posting.
+//   none      products that the site has no question about, so the page says that they are missing. Each is found as a whole word, with its
+//             capital letters. When the site gets a question about one, move it to topics, or make it a tool in data/focus.js.
+//   noneBy    the same for names that are also common words, or that are written in several ways: [name, pattern].
+//
+// How it was checked which products the site covers: research/75-specialties-and-tools-for-every-job-2026-12-24.md
+window.SKILLS = {
+  skip: /\b(?:401 ?\(?k\b|benefits?(?: package| summary)?:|benefits (?:package|include)|(?:health|medical|dental|vision|life|disability) (?:insurance|coverage|plans?|benefits)|medical, dental|paid (?:time off|holidays?|leave|vacation)|PTO\b|parental leave|tuition|wellness|stock options|equity (?:package|grants?|compensation)|equal (?:employment )?opportunit|EEO\b|protected (?:veterans?|class|status)|reasonable accommodations?|without regard to|sexual orientation|gender identity|privacy (?:notice|policy)|background checks?|(?:base|annual) (?:salary|pay)|(?:salary|pay|compensation) (?:range|band)|total (?:compensation|rewards)|(?:recruiting|recruitment|hiring|interview|application|selection) process|recruit(?:ing|ment) (?:agenc|fraud|scam))/i,
+  topics: [
+    // ------------------------------------------------ code
+    ['pandas', /\bpandas\b|\bnumpy\b|jupyter/i, 'code-data'],
+    ['Data structures and algorithms', /data structures|\balgorithms? (?:and|&) /i, 'code-puzzle', /algorithms?|data structures/i],
+    ['Code review', /code reviews?|pull[- ]request reviews?/i, 'code-read'],
+    ['C#, Ruby, PHP or Perl', /\bC#|\.NET\b|\bRuby\b|\bPHP\b|\bPerl\b/, 'langs'],
+    ['Angular', /\bAngular(?:JS)?\b/, 'frontend'],
+    // ------------------------------------------------ design
+    ['Microservices', /micro-?services/i, 'design-blocks'],
+    ['Distributed systems', /distributed (?:systems|computing)|fault[- ]toleran|high availability/i, 'design-cloud design-blocks'],
+    ['Queues, events and caching', /event-driven|message (?:queues?|brokers?)|\bSQS\b|\bSNS\b|RabbitMQ|pub\/sub|\bcaching\b/i, 'messages design-blocks'],
+    ['System design', /solutions? (?:architecture|design)\b|architecture (?:diagrams|reviews|decisions)|system design|technical design/i, 'design-how design-defend'],
+    // ------------------------------------------------ cloud
+    ['S3', /\bS3\b/, 'hosting'],
+    ['EC2 and Auto Scaling', /\bEC2\b|[Aa]uto[- ]?[Ss]caling/, 'compute'],
+    ['Lambda and serverless', /\bLambda\b|[Ss]erverless|Azure Functions|Cloud Functions/, 'lambda'],
+    ['VPC, Route 53 or CloudFront', /\bVPCs?\b|Route 53|CloudFront|Transit Gateway|Direct Connect/, 'vpc'],
+    ['CloudWatch or CloudTrail', /\bCloudWatch\b|\bCloudTrail\b|\bX-Ray\b/, 'watch'],
+    ['IAM and access control', /\bIAM\b|access control|access management|least privilege|role-based access|\bRBAC\b/i, 'iam'],
+    ['Cloud cost', /FinOps|cloud cost|cost optimi[sz]ation|Savings Plans|Reserved Instances/i, 'cloud-cost'],
+    ['DynamoDB', /\bDynamoDB\b/i, 'dynamo'],
+    ['Vertex AI', /\bVertex AI\b/, 'gcp'],
+    ['Azure OpenAI', /\bAzure OpenAI\b|\bAzure AI\b|\bAI Foundry\b/i, 'azure rag'],
+    ['SageMaker or Bedrock', /\bSageMaker\b|\bBedrock\b/, 'ml-basics ml'],
+    // ------------------------------------------------ systems and operations
+    ['Operating systems', /operating systems?/i, 'os'],
+    ['Virtual machines', /\bVMware\b|\bvSphere\b|\bESXi?\b|\bHyper-V\b|\bhypervisors?\b|virtual machines?/i, 'os'],
+    ['Backups and disaster recovery', /\bbackups?\b|disaster recovery|business continuity|\bRTO\b|\bRPO\b/i, 'db-copies survive'],
+    ['Infrastructure as code', /[Ii]nfrastructure[- ][Aa]s[- ][Cc]ode|\bIaC\b|\bCDK\b|\bBicep\b|\bPuppet\b|\bChef\b|configuration management/, 'terraform'],
+    ['CI/CD', /CI\s?\/\s?CD|continuous (?:integration|delivery|deployment)|(?:build|deployment) pipelines?/i, 'pipeline'],
+    ['CircleCI, Bamboo or Azure DevOps', /\bCircleCI\b|\bBamboo\b|\bAzure DevOps\b/, 'ci'],
+    ['Rancher', /\bRancher\b|\bRKE2\b/, 'k8s-self'],
+    ['Monitoring', /observability|\bmonitoring\b(?! (?:of )?(?:progress|customer|compliance|performance against))|\balerting\b/i, 'monitoring'],
+    ['Dynatrace or Honeycomb', /\bDynatrace\b|\bHoneycomb\b/, 'otel'],
+    ['SLOs and error budgets', /\bSLOs?\b|\bSLIs?\b|error budgets?/, 'monitoring'],
+    ['Incidents and on-call', /\bon-?call\b|incident (?:management|response|command|handling|resolution)|\boutages?\b/i, 'incident'],
+    ['Root causes', /root[- ]cause|\bRCAs?\b|post-?mortems?/i, 'postmortem'],
+    ['Runbooks', /runbooks?|playbooks?/i, 'ready', /runbooks?|playbooks?|standard operating procedures|\bSOPs?\b/i],
+    ['Logs', /\blog (?:analysis|files?)\b|(?:analy[sz]\w+|read\w*|review\w*) logs\b/i, 'linux-logs', /log (analysis|files)|\blogs?\b(?! in)/i],
+    ['Troubleshooting', /troubleshoot/i, 'method'],
+    // ------------------------------------------------ networks
+    ['TCP/IP', /TCP\/IP|\bTCP\b|\bUDP\b|\bOSI\b|\bsubnet/, 'tcp ip'],
+    ['DNS', /\bDNS\b/, 'dns'],
+    ['HTTP', /\bHTTPS?\b(?!:)/, 'http'],
+    ['TLS and certificates', /\bTLS\b|\bSSL\b/, 'tls'],
+    ['Load balancers', /load balanc|reverse prox|\bnginx\b|\bHAProxy\b/i, 'lb'],
+    ['Firewalls', /\bfirewalls?\b/i, 'firewalls'],
+    ['VPN and routing', /\bVPNs?\b|\bBGP\b|\bOSPF\b|\bSD-?WAN\b/, 'hybrid'],
+    ['CDN', /\bCDNs?\b|\bCloudflare\b/, 'cdn'],
+    ['Wireshark', /\bWireshark\b|\btcpdump\b|packet captures?/i, 'net-tools'],
+    // ------------------------------------------------ access and security
+    ['SSO, OAuth or SAML', /\bSSO\b|single sign-on|\bOAuth\b|\bSAML\b|\bOIDC\b|OpenID/i, 'signin'],
+    ['Okta and user access', /\bOkta\b|\bSCIM\b|user provisioning/i, 'access-life'],
+    ['Vulnerabilities', /vulnerabilit|\bCVEs?\b/, 'vuln'],
+    ['Patching', /\bpatching\b|patch management|\bJamf\b|\bIntune\b|\bSCCM\b/i, 'patch'],
+    ['Security frameworks', /\bSOC ?2\b|\bISO ?27001\b|\bNIST\b|\bPCI\b|\bHITRUST\b|\bFedRAMP\b|\bCMMC\b/, 'sec-frameworks'],
+    ['Privacy laws', /\bGDPR\b|\bCCPA\b|data privacy|privacy laws?/i, 'privacy-laws'],
+    // ------------------------------------------------ the IT desk and hardware
+    ['Service desk', /\bITIL\b|\bITSM\b|service desk|help ?desk/i, 'it-desk'],
+    ['Laptops and printers', /\blaptops?\b|\bprinters?\b|peripherals/i, 'it-desk'],
+    ['Server hardware', /server hardware|\bRAID\b|\bIPMI\b|\bBMC\b|bare[- ]metal|break[- ]?fix/i, 'hw'],
+    ['Racks and cables', /\bracks?\b|\bcabling\b/i, 'hw-safety'],
+    ['Power and cooling', /\bUPS systems?\b|backup generators?|switchgear|\bcooling\b|\bHVAC\b|chillers?/i, 'dc-power dc-plant'],
+    // ------------------------------------------------ web and connected systems
+    ['APIs', /\bREST(?:ful)?\b|\bAPIs?\b|\b[Ww]ebhooks?\b/, 'api'],
+    ['API testing', /\bPostman\b|\bcurl\b|API testing/i, 'api-fault'],
+    ['Connected systems', /(?:system|software|data|third-party|API|customer|product) integrations?|integrations? (?:with|between)|\bSFTP\b|\bEDI\b|flat files?/i, 'design-connect'],
+    ['Fivetran, Airbyte, Informatica or Marketo', /\bFivetran\b|\bAirbyte\b|\bInformatica\b|\bMarketo\b/, 'ipaas'],
+    ['Health records', /\bHL7\b|\bFHIR\b|\bEHRs?\b|\bHIPAA\b|electronic (?:health|medical) records?/i, 'health'],
+    ['Mobile apps', /\biOS\b|\bAndroid\b|mobile (?:apps?|SDK|development)/, 'mobile'],
+    ['Browser tools', /\bDevTools\b|browser developer tools|\bHAR files?\b|Charles Proxy/i, 'browser'],
+    // ------------------------------------------------ data
+    ['ETL and pipelines', /\bETL\b|\bELT\b|[Dd]ata [Pp]ipelines?|[Dd]ata ingestion|\bTemporal\b/, 'pipes'],
+    ['Streaming', /\bKinesis\b|[Ee]vent streaming|[Ss]treaming (?:data|pipelines?|platforms?)|[Rr]eal-time (?:data|pipelines?)/, 'stream'],
+    ['Hadoop or Hive', /\bHadoop\b|\bHive\b|\bHDFS\b|\bHBase\b/, 'hadoop'],
+    ['Data warehouses', /[Dd]ata ?[Ww]arehous|[Ll]akehouse|[Dd]ata [Ll]akes?\b|\bAWS Glue\b|\bGlue\b(?=,| or | and )|\bAthena\b|\bIceberg\b/, 'warehouse'],
+    ['Relational databases', /relational databases?|\bRDBMS\b|\bNoSQL\b/i, 'db-choose'],
+    ['SQL Server', /\bSQL Server\b|\bT-SQL\b|\bMSSQL\b|\bSSIS\b|\bSSRS\b/i, 'db-choose db-change'],
+    ['Query speed', /query (?:optimi[sz]ation|performance|tuning)|execution plans?|\bindexing\b|performance tuning/i, 'db-slow', /slow quer|execution plan|query plan|\bEXPLAIN\b|indexes|index scan/i],
+    ['Replication and failover', /\breplication\b|\bfailover\b/i, 'db-copies'],
+    ['Harder SQL', /window functions?|\bCTEs?\b|stored procedures?|complex (?:SQL|queries)|advanced SQL/i, 'sql-more'],
+    ['Data models', /data model|dimensional model|star schema|\bKimball\b|schema design/i, 'model'],
+    ['Data quality', /data (?:quality|validation|integrity|accuracy|cleans|hygiene)/i, 'quality'],
+    ['Data migration', /data migration|data mapping|migrat(?:e|ing) data|data conversion/i, 'legacy-move', /migrat|data mapping|cutover/i],
+    ['Reconciling numbers', /reconcil/i, 'reconcile'],
+    ['Dashboards', /dashboards?|data visuali[sz]ation|ad[- ]hoc (?:reports|analys)/i, 'dash'],
+    ['Microsoft Fabric', /Microsoft Fabric/i, 'powerbi'],
+    ['Power Query or VBA', /Power Query|\bVBA\b/i, 'excel'],
+    ['Sigma, Domo, Hex or Metabase', /\bSigma Computing\b|\bSigma\b(?=,| or )|\bDomo\b|\bMetabase\b|\bHex\b(?=,| or | and |\))/, 'looker'],
+    ['Statistics', /\bstatistic(?:s|al)\b|regression (?:analysis|models?)|hypothesis test/i, 'stats-basics', /statistic|regression|hypothesis|probabilit|significance/i],
+    ['A/B tests', /\bA\/B test|\bexperimentation\b|experimental design/i, 'stats'],
+    ['KPIs', /\bKPIs?\b|key performance indicators?/i, 'metrics'],
+    ['SaaS numbers', /\bARR\b|\bMRR\b|\bchurn\b|\bNRR\b|net revenue retention|unit economics|\bLTV\b|\bCAC\b/, 'metrics'],
+    ['Google Analytics or Amplitude', /Google Analytics|\bGA4\b|\bAmplitude\b/, 'quality attribution'],
+    ['Business cases', /business cases?|\bROI\b|cost[- ]benefit/i, 'bizcase'],
+    // ------------------------------------------------ AI
+    ['Language models', /\bLLMs?\b|large language models?|foundation models?|\bHugging ?Face\b/i, 'ml'],
+    ['AI agents', /\bAI agents?\b|\bagentic\b|\bmulti-agent\b|\bLlamaIndex\b|\bCrewAI\b/i, 'agents'],
+    ['RAG', /\bRAG\b|retrieval[- ]augmented|vector (?:databases?|search|stores?)|\bembeddings?\b|semantic search|\bPinecone\b|\bpgvector\b|\bWeaviate\b/i, 'rag'],
+    ['Prompts and evals', /prompt engineering|\bevals\b|(?:LLM|model|AI) evaluations?|hallucination|\bLangSmith\b|\bLangfuse\b/i, 'aieval'],
+    ['Guardrails', /guardrails?|responsible AI|AI (?:governance|safety)/i, 'agents'],
+    ['AI tools at work', /AI (?:tools|adoption|literacy|fluency)|\bChatGPT\b/i, 'ai-tools'],
+    ['Machine learning', /machine learning|\bscikit-learn\b|\bXGBoost\b|predictive model/i, 'ml-basics'],
+    ['MLOps', /\bMLOps\b|model (?:deployment|serving|monitoring)/i, 'ai-live'],
+    ['Fine-tuning and inference', /fine[- ]tun|\bvLLM\b|\bmodel inference\b|inference (?:infrastructure|serving|workloads?)/i, 'aicost'],
+    ['GPUs', /\bGPUs?\b|\bHPC\b/, 'gpu'],
+    ['Genesys, Five9 or Twilio', /\bGenesys\b|\bFive9\b|\bTwilio\b/, 'ind-voice'],
+    // ------------------------------------------------ customers
+    ['Support tickets', /support (?:tickets?|cases|queue)|technical support|customer support/i, 'reply'],
+    ['Escalations', /escalat/i, 'angry'],
+    ['Going live', /customer onboarding|onboard(?:ing)? (?:new )?(?:customers|clients|partners)|\bgo-?live\b/i, 'pm-implement'],
+    ['Keeping customers', /\brenewals?\b|customer health|product adoption|\bQBRs?\b|business reviews?|\bupsell/i, 'tam-account'],
+    ['Training customers', /customer training|train(?:ing)? (?:customers|clients|users|end[- ]users)|\bwebinars?\b/i, 'explain'],
+    ['Demos and discovery calls', /\bdemos?\b|product demonstrations?|\bdiscovery (?:calls?|sessions?|meetings?)\b/i, 'discovery'],
+    ['Customer trials', /proofs? of (?:concept|value)|\bPOCs?\b|\bPOVs?\b/, 'pilot'],
+    ['RFPs and security questionnaires', /\bRFPs?\b|\bRFIs?\b|security questionnaires?/, 'pilot vendors'],
+    // ------------------------------------------------ sales and business
+    ['CRM data', /\bCRMs?\b/, 'crm-data'],
+    ['CRM setup', /CRM (?:administ|config|setup)|Salesforce (?:administ|config)|\bGong\b/, 'crm-admin'],
+    ['Sales forecasts', /sales forecast|pipeline (?:management|reviews?|hygiene|reports?)|\bquotas?\b/i, 'salesops'],
+    ['Lead routing and territories', /lead routing|\bterritor(?:y|ies)\b/i, 'routing'],
+    ['Attribution', /\battribution\b/i, 'attribution'],
+    ['Lead tools', /lead (?:enrichment|scoring)|data enrichment|\bZoomInfo\b/, 'gtm-build'],
+    ['Financial models', /financial (?:analysis|model)|\bFP&A\b|variance analysis/i, 'pm-budget'],
+    ['Confluence, SharePoint or Google Workspace', /\bConfluence\b|\bSharePoint\b|\bPower (?:Automate|Apps|Platform)\b|\bCopilot Studio\b|\bGoogle Workspace\b|\bApps Script\b|\bGainsight\b|\bFreshdesk\b/i, 'worktools'],
+    // ------------------------------------------------ projects, buying and buildings
+    ['Project plans', /project (?:plans?|schedules?|charters?)|work breakdown|\bWBS\b/i, 'plan'],
+    ['Agile', /\bAgile\b|\bScrum\b|\bKanban\b|\bsprints?\b|user stories|acceptance criteria/i, 'pm-agile'],
+    ['Risk registers', /risk (?:management|assessment|mitigation|register)/i, 'pm-risk'],
+    ['Change orders', /change orders?|change control/i, 'changes'],
+    ['Critical path', /critical path|\bCPM\b|master schedule|\bGantt\b/i, 'plan p6'],
+    ['Budgets', /\bbudgets?\b|earned value|\bEVM\b|cost (?:tracking|control|reports?|estimat)/i, 'pm-budget'],
+    ['Capital projects', /capital projects?/i, 'pm-capital'],
+    ['Construction', /\bcommissioning\b|general contractors?|\bsubcontractors?\b/i, 'dc-build'],
+    ['Vendors and bids', /vendor (?:management|selection|performance)|\bprocurement\b|purchase orders?|\bsourcing\b|\bsuppliers?\b|\bAriba\b/i, 'vendors'],
+    ['Stock and lead times', /supply chain|\binventory\b|\bMRP\b|lead times?/i, 'dc-supply'],
+    ['Freight', /\bfreight\b|\bshipments?\b/i, 'ship-data'],
+    ['Demand forecasts', /demand (?:planning|forecast)|\bS&OP\b/i, 'demand'],
+    ['Capacity planning', /capacity (?:planning|management|forecast)|\bMaximo\b/i, 'dc-capacity'],
+    ['Lean and Six Sigma', /six sigma|\bkaizen\b|\blean (?:manufacturing|principles|methodolog)|\bSPC\b/i, 'ie'],
+    // ------------------------------------------------ fields
+    ['Payments', /payment (?:processing|gateways?|networks?|rails|methods)|card networks?/i, 'payments'],
+    ['Credit and fraud', /\bfraud\b|credit risk|underwriting/i, 'credit'],
+    ['Ad tech', /\bad[- ]?tech\b|programmatic (?:advertising|ads?|media)|header bidding|\bPrebid\b|\bGoogle Ad Manager\b/i, 'ind-ad'],
+    ['Online shops', /\be-?commerce\b|\bShopify\b/i, 'ind-commerce']
+  ],
+  none: 'Alteryx, Anaplan, AnyLogic, AppDynamics, ArcGIS, Arista, Auth0, AutoCAD, Azure Synapse, Bazel, Blue Yonder, Bluebeam, CaptivateIQ, Cassandra, Cerner, Cisco, Citrix, ClickHouse, Coupa, CrowdStrike, CUDA, CyberArk, Cypress, Dagster, Data Factory, Dify, Dynamics 365, Elasticsearch, Figma, Flink, Fortinet, gRPC, Intercom, Istio, JAX, Juniper, Kibana, Klaviyo, Kotlin, Kubeflow, Logstash, Lucidchart, MATLAB, Meraki, Minitab, Miro, Mixpanel, MLflow, Nagios, Navisworks, Neo4j, Next.js, Nutanix, OpenSearch, OpenShift, Oracle Cloud, PagerDuty, Palantir, Palo Alto Networks, Pendo, Playwright, Prefect, Pulumi, Qlik, QuickBooks, Qualys, Retool, Revit, Rust, SailPoint, Salesloft, SAS, Scala, Selenium, Sentry, ServiceNow, SolidWorks, SPSS, Stata, Superset, Swift, Talend, TeamCity, TeamViewer, Tenable, Trino, UiPath, Veeam, Visio, Vue, Workday, Xactly, Zabbix',
+  noneBy: [
+    ['R', /\bR\b(?=\s*[,/)]|\s+(?:or|and)\s+(?:Python|SQL|SAS|Stata)|\s+programming)|\bRStudio\b/],
+    ['Oracle Database', /\bOracle (?:Database|DB|SQL)\b|PL\/SQL/],
+    ['Epic', /\bEpic (?:EHR|EMR|systems|certif|Hyperspace|Cogito|Clarity)|\bEpic\b(?=,? (?:or|and) Cerner)/],
+    ['Vault', /\bHashiCorp Vault\b|\bVault\b(?=,| or )/],
+    ['F5', /\bF5\b(?=,| or | and |\s?BIG)/],
+    ['Apollo', /\bApollo(?:\.io)?\b(?=,| or | and |\/)/],
+    ['Outreach', /\bOutreach\.io\b|\bOutreach\b(?=, (?:Gong|Salesloft|Salesforce|HubSpot|Clay|Apollo)| or Salesloft)/],
+    ['Notion', /\bNotion\b(?=,| or | and |\/|\))/],
+    ['Autodesk Construction Cloud', /\bAutodesk (?:Construction|Build)\b|\bBIM ?360\b/],
+    ['Microsoft Sentinel', /\b(?:Microsoft|Azure) Sentinel\b/]
+  ]
+};

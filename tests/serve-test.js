@@ -54,6 +54,9 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
     // Many files in one answer, zipped for a browser. Only .js files of the site: other names and missing files are left out.
     {
       const two = ['data/files.js', 'data/plans.js'], pack = async (names, headers) => req(port, 'GET', '/site/files?f=' + names, null, headers), r = await pack(two.join(','));
+      const host = await req(port, 'GET', '/api/host'), said = host.status === 200 ? JSON.parse(host.body) : {};
+      check('GET /api/host gives the address of this computer for other devices', new RegExp('^http://[\\w.-]+\\.[\\w-]+:' + port + '$').test(said.origin) && !/localhost|127\.0/.test(said.origin) && Object.keys(said).length === 1, host.status + ' ' + host.body.slice(0, 80));
+      check('and only that way', (await req(port, 'POST', '/api/host', {})).status === 405);
       check('GET /site/files gives the texts of the files', r.status === 200 && two.every((f) => JSON.parse(r.body)[f] === fs.readFileSync(path.join(ROOT, 'site', f), 'utf8')) && Object.keys(JSON.parse(r.body)).join() === two.join(), r.status);
       const again = await pack(two.join(','), { 'If-None-Match': r.headers.etag }), other = await pack(two[0], { 'If-None-Match': r.headers.etag });
       check('unchanged files are a 304, and another list is a 200', again.status === 304 && again.body === '' && other.status === 200, again.status + ' ' + other.status);

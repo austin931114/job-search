@@ -136,14 +136,8 @@
   }
 
   // ------------------------------------------------------------ questions to ask them
-  var WORKS = {
-    'aws-support': 'the support cases', 'it-gov': 'the tickets', support: 'the customer problems', devops: 'the incidents and pipeline problems', 'dc-tech': 'the hardware and network faults', 'dc-ops': 'the alarms and the maintenance work', solutions: 'the customer problems',
-    fde: 'the customer deployments', implementation: 'the customer accounts', gtm: 'the workflows to build', 'analytics-eng': 'the data models and reports', 'data-analyst': 'the questions you get from the business', 'data-eng': 'the data pipelines',
-    'data-sci': 'the problems to model', 'ai-eng': 'the AI features in progress', swe: 'the projects in progress', bizops: 'the reports and process problems', controls: 'the schedule and cost problems', pm: 'the projects',
-    procure: 'the purchases and suppliers', logistics: 'the supply and shipping problems', ie: 'the process problems', 'dc-capacity': 'the capacity questions', calls: 'the tasks'
-  };
   function ask(o, kind, job) {
-    var t = o.card && SP().cardText(o.card), m = o.mix && SP().mixOf(o.mix), work = WORKS[job] || 'the tasks';
+    var t = o.card && SP().cardText(o.card), m = o.mix && SP().mixOf(o.mix), work = (window.StudyMap.job(job) || {}).work || 'the tasks';
     if (!t && m && m.card) t = SP().cardText(m.card);
     var given = kind !== 'test' && t && (t.ask || []).map(function (x) { return plain(x).replace(/\s*\[[^\]]*\]/g, '').replace(/^["“]|["”]$/g, '').trim(); }).filter(Boolean).slice(0, 3);
     if (given && given.length === 3) return given;
@@ -173,7 +167,7 @@
   // ------------------------------------------------------------ the page
   // body(o, beh): the page for one plan. The answers of picks(o) must be loaded.
   function body(o, beh) {
-    var c = o.card && SP().card(o.card), m = o.mix && SP().mixOf(o.mix), K = (SP().kind(m ? m.kind : o.kind) || SP().kind('tech')).id, job = c ? c.job : o.job || (m && m.job), p = picks(o);
+    var m = o.mix ? SP().mixOf(o.mix) || {} : o, c = SP().card(m.card), K = (SP().kind(m.kind) || SP().kind('tech')).id, job = c ? c.job : m.job, p = picks(o);
     var left = section('They will probably ask', cards(p.top.map(function (r) { return item(r, o); }))) +
       (p.again.length ? section('Rated Not yet', cards(p.again.map(function (r) { return item(r, o); }))) : '');
     var right = (K === 'test' ? '' : storyPart(beh, K, o.role)) +

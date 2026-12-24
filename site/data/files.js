@@ -519,6 +519,9 @@ window.DATA_FILES = {
     "data/concepts/screens.js",
     "data/concepts/market.js"
   ],
+  "posting": [
+    "data/skills.js"
+  ],
   "charts": [
     "data/charts/index.js",
     "data/charts/aieng.js",

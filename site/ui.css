@@ -125,10 +125,11 @@ details.fold > :not(summary) { margin-bottom: 1rem; }
 .does:empty { display: none; }
 #focusPart h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin: 1.1rem 0 0.5rem; font-size: 1rem; }
 #focusPart h2 span { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
-#focusFind { width: 100%; box-sizing: border-box; min-height: 46px; margin: 0 0 0.6rem; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+#focusFind { width: 100%; box-sizing: border-box; min-height: 46px; margin: 0 0 0.6rem; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--field); border-radius: var(--radius-sm); }
 
 /* Choices in a row that wraps */
 .pick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.1rem; }
+.pick.place { margin: 0; }
 .pick button { min-height: 44px; padding: 0.5rem 1rem; border-radius: 99px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
 p.many { margin: 0 0 0.9rem; }
 p.many label { display: inline-flex; align-items: center; gap: 0.6rem; }
@@ -137,6 +138,11 @@ p.many label { display: inline-flex; align-items: center; gap: 0.6rem; }
 .many input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .many input:not(:placeholder-shown) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .pick button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+/* The choices that a posting made (focus.js), each with its words from the posting under the name */
+.pick.said button { display: inline-flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 0 0.4rem; max-width: 100%; border-radius: 14px; text-align: left; line-height: 1.25; }
+.pick.said small { color: var(--muted); font-size: 0.82rem; font-weight: 400; overflow-wrap: anywhere; }
+.pick > span { align-self: center; }
+h3.focus { margin: 0 0 0.7rem; padding-top: 0.9rem; border-top: 1px solid var(--hair); font-size: 1rem; }
 
 @media (max-width: 40rem) {
   main.one { padding: 0.75rem 1rem 6.5rem; }
@@ -389,7 +395,7 @@ dialog.steps::backdrop { transition: opacity 180ms ease-out; }
   main.one:has(> .nextup):has(> .pick.four) > .none { grid-column: 2; }
 }
 
-dialog.steps:has(> .foot) { padding-bottom: 0; }
+dialog.steps:has(> .foot) { padding-bottom: 0; scroll-padding-bottom: 12rem; }
 .ask .name:empty { display: none; }
 .mine { display: block; margin: 0 0 0.35rem; font-weight: 600; }
 .startover { margin: 0.75rem 0 1.25rem; }

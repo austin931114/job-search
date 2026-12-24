@@ -39,7 +39,8 @@
   // ------------------------------------------------------------ how many questions
   // One choice for the whole site, on every device: state.many = { quiz, mock, task, drill, set }, and state.planMany for the number of
   // questions of one plan (kind 'plan:' and the key of the plan). d: the number of a place until the reader chooses one. ALL: all.
-  //   manyField   a few numbers to tap and a box for any other. o: { max, picks, auto: name of the button for 0, noAll, now, small }
+  //   manyField   a few numbers to tap and a box for any other. o: { max, picks, auto: name of the button for 0, noAll, now, small, per }
+  //               per, with small: the box counts in parts of so many questions, such as the sets of a plan
   //   manyWords   "10 questions". manyMark puts them into a text so that they follow the choice. o: { max, one: 'task', now }
   //   manyLink    the attribute of a link whose n= or count= follows the choice
   // Nothing is drawn again while a number is typed. onMany(fn) calls fn(kind, n, done), done: a button, or the end of typing.
@@ -65,7 +66,7 @@
     wireMany();
     if (n > max) n = max;
     // small: only the box, for a card or a last screen, which have few buttons.
-    if (o.small) return '<p class="many" data-many="' + esc(kind) + '" data-max="' + max + '"><label>' + esc(what) + ' <input type="number" inputmode="numeric" min="1" max="' + Math.min(max, 999) + '" step="1" placeholder="All" value="' + (n < ALL ? n : '') + '"></label></p>';
+    if (o.small) return '<p class="many" data-many="' + esc(kind) + '" data-max="' + max + '"' + (o.per ? ' data-per="' + o.per + '"' : '') + '><label>' + esc(what) + ' <input type="number" inputmode="numeric" min="1" max="' + Math.min(Math.ceil(max / (o.per || 1)), 999) + '" step="1" placeholder="All" value="' + (n < ALL ? Math.ceil(n / (o.per || 1)) : '') + '"></label></p>';
     if (!o.noAll) picks.push(max);
     if (o.auto) picks.unshift(0);
     return '<div class="pick many" role="group" aria-label="' + esc(what) + '" data-many="' + esc(kind) + '" data-max="' + max + '">' + picks.map(function (x) {
@@ -73,13 +74,14 @@
     }).join('') + '<input type="number" inputmode="numeric" min="1" max="' + Math.min(max, 999) + '" step="1" placeholder="Other" aria-label="' + esc(what) + ': another number" value="' + (picks.indexOf(n) < 0 ? n : '') + '"></div>';
   }
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function perOf(box) { return Number(box.getAttribute('data-per')) || 1; }
   function setMany(kind, n, done) {
     update(function (s) { var at = manyIn(s, kind); if (n) at[0][at[1]] = n; else delete at[0][at[1]]; });
     each('[data-many]', function (box) {
       if (box.getAttribute('data-many') !== kind) return;
       var k = Math.min(n, Number(box.getAttribute('data-max'))), field = box.querySelector('input'), hit = false;
       Array.prototype.forEach.call(box.querySelectorAll('[data-m]'), function (b) { var on = Number(b.getAttribute('data-m')) === k; hit = hit || on; b.setAttribute('aria-pressed', String(on)); });
-      if (field !== document.activeElement || done) field.value = hit || k >= ALL ? '' : k;
+      if (field !== document.activeElement || done) field.value = hit || !k || k >= ALL ? '' : Math.ceil(k / perOf(box));
     });
     // Only what changes: Safari drops a tap when the text under the finger is replaced, and a tap on Start also ends the typing.
     each('[data-mw]', function (x) { var t = words(n, Number(x.getAttribute('data-max')), x.getAttribute('data-one')); if (x.getAttribute('data-mw') === kind && x.textContent !== t) x.textContent = t; });
@@ -92,7 +94,7 @@
     manyWired = true;
     function typed(e, done) {
       var box = e.target.closest && e.target.closest('[data-many]'), n = box && manyRead(e.target.value);
-      if (n) setMany(box.getAttribute('data-many'), Math.min(n, 999), done);
+      if (n) setMany(box.getAttribute('data-many'), Math.min(n * perOf(box), 999), done);
     }
     document.addEventListener('input', function (e) { typed(e, false); });
     document.addEventListener('change', function (e) { typed(e, true); });
@@ -775,21 +777,42 @@
   // areas(box, { list: [{ id, name, side, html: function () }], at: id, first: id, on: function (id), ready: function (el) }): all areas as one
   // list. The topics of the chosen one stand beside it, or come in a sheet where there is no room (a phone).
   // one: the list has one column. label: the name as HTML. cls: a class for the row. at: chosen in the address. first: shown at the start, when the address has none.
+  // A list that changes while it is open (edit.html) has more. head: a heading above the row. end: html beside its button, such as a switch.
+  // foot(): the bar of the sheet. box.drawAreas(list, id) draws the rows and the chosen area again, in their place. id: another one to choose.
   function areas(box, c) {
-    box.innerHTML = '<div class="areas2' + (c.one ? ' one' : '') + '"><ul class="rows2">' + c.list.map(function (g) { return '<li' + (g.cls ? ' class="' + g.cls + '"' : '') + '><button type="button" data-area="' + esc(g.id) + '" aria-pressed="false"><span class="t"><b>' + (g.label || esc(g.name)) + '</b></span><span class="m">' + esc(g.side) + '</span></button></li>'; }).join('') + '</ul><section class="pane" aria-live="polite"></section></div>';
-    var side = box.querySelector('.pane');
-    function show(id, over) {
-      var g = c.list.filter(function (x) { return x.id === id; })[0], html, d;
-      if (!g) return;
-      html = g.html();
-      side.innerHTML = '<h2>' + (g.label || esc(g.name)) + '</h2>' + html;
-      [].forEach.call(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
+    var now = '', d = null, side;
+    function title(g) { return g.label || esc(g.name); }
+    function rows() { return c.list.map(function (g) { return (g.head ? '<li class="hd"><h3>' + esc(g.head) + '</h3></li>' : '') + '<li' + (g.cls ? ' class="' + g.cls + '"' : '') + '><button type="button" data-area="' + esc(g.id) + '" aria-pressed="' + (g.id === now) + '"><span class="t"><b>' + title(g) + '</b></span><span class="m">' + esc(g.side) + '</span></button>' + (g.end || '') + '</li>'; }).join(''); }
+    box.innerHTML = '<div class="areas2' + (c.one ? ' one' : '') + '"><ul class="rows2">' + rows() + '</ul><section class="pane" aria-live="polite"></section></div>';
+    side = box.querySelector('.pane');
+    function put(g) {
+      var html = g.html();
+      side.innerHTML = '<h2>' + title(g) + '</h2>' + html;
       if (c.ready) c.ready(side);
-      if (!over || !window.getComputedStyle || window.getComputedStyle(side).display !== 'none') return;
-      d = sheet({ title: g.name, sub: g.side, html: html });
-      if (c.ready) c.ready(d);
-      d.addEventListener('close', function () { if (c.on) c.on(''); });
+      return html;
     }
+    function show(id, over) {
+      var g = c.list.filter(function (x) { return x.id === id; })[0], html, mine;
+      if (!g) return;
+      now = id; html = put(g);
+      [].forEach.call(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
+      if (!over || !window.getComputedStyle || window.getComputedStyle(side).display !== 'none') return;
+      d = mine = sheet({ title: g.name, sub: g.side, html: html, foot: g.foot && g.foot() });
+      if (c.ready) c.ready(d);
+      d.addEventListener('close', function () { if (d === mine) d = null; if (c.on) c.on(''); });
+    }
+    box.drawAreas = function (list, id) {
+      var g, y = id && id !== now ? 0 : side.scrollTop, sub;
+      c.list = list; now = id || now;
+      box.querySelector('.rows2').innerHTML = rows();
+      g = c.list.filter(function (x) { return x.id === now; })[0];
+      if (!g) return;
+      put(g); side.scrollTop = y;
+      if (!d) return;
+      y = d.scrollTop; d.fill(g.html(), g.foot && g.foot()); d.scrollTop = y;
+      sub = d.querySelector('.head p'); if (sub) sub.textContent = g.side;
+      if (c.ready) c.ready(d);
+    };
     // The same box can be filled again: it listens once, and shows what it has now.
     if (!box.showArea) box.addEventListener('click', function (e) { var b = e.target.closest('[data-area]'); if (b) box.showArea(b.getAttribute('data-area')); });
     box.showArea = function (id) { if (c.on) c.on(id); show(id, true); };
