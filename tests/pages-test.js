@@ -267,6 +267,17 @@ function visible(html) {
     check('a cased card keeps its capital letter', marks(card('Glue', ['Glue'], { cased: true }), 'AWS Glue') && !marks(card('Glue', ['Glue'], { cased: true }), 'some glue code'));
   }
 
+  // ---------------------------------------------------------------- the look of all pages (ui.css, and the bar at the top in common.js)
+  {
+    const css = (f) => fs.readFileSync(path.join(SITE, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), all = css('style.css'), ui = css('ui.css');
+    const rule = (text, sel) => (text.split(sel + '{')[1] || text.split(sel + ' {')[1] || '').split('}')[0];
+    // A bar that stays in view while the page moves under it: one solid color, in light and in dark mode.
+    const solid = (r) => { const name = (/background:\s*var\((--[\w-]+)\)/.exec(r) || [])[1], values = all.match(new RegExp(name + ':[^;]+', 'g')) || [];
+      return values.length === 2 && values.every((v) => /#[0-9a-f]{6}$/.test(v)) && !/backdrop-filter:(?!none)/.test(r.replace(/:\s+/g, ':')); };
+    check('no text shows through the bar at the bottom, in light and in dark mode', solid(rule(ui, '\n.dock')), rule(ui, '\n.dock'));
+    check('nor through the bar at the top', solid(rule(fs.readFileSync(path.join(SITE, 'common.js'), 'utf8').replace(/' \+\s*'/g, ''), "'header.top")));
+  }
+
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
