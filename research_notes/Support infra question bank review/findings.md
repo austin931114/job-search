@@ -1170,4 +1170,4 @@ When row X3 was written, the same five pages were still linked in other files, a
 
 Some files are in more than one row. No count or verdict in a note changed. A search of every tracked and new file for the removed addresses, handles, names and keys found nothing on 2026-12-23 at 22:20.
 
-Left on purpose: journalists, articles under their author's own name, open-source projects, founders and chief executives, collections of questions, and five official releases or news articles about officers or officials whose address holds a name.
+Left on purpose: journalists, articles under their author's own name, open-source projects, founders and chief executives, collections of questions, and official releases or news articles about six officers or officials whose address or title holds a name.
