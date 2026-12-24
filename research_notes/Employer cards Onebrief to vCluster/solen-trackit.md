@@ -149,13 +149,13 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The risks are pay (not posted; "possibly under $80,000" is the evaluation report's guess, not a sourced figure), a less technical role than the candidate's target, a case study and a career deep dive, and occasional travel.
+The risks are pay (not posted; "possibly under $80,000" is the evaluation report's guess, not a sourced figure), a less technical role than the candidate's target, a case study and a career deep dive, and occasional travel.
 
 ### Cited Findings
 - Pay not posted; Customer Success Representative titles at small SaaS firms often pay under $80,000 (an estimate in the evaluation report, not a sourced figure) (as of 2026-12-22; [evaluation report](../../career-data/reports/134-solen-trackit-2026-12-22.md))
 - No pay for this job or for Trackit was found in a search on 2026-12-23. Two other postings on Solen's board list pay: Software Developer (posted 2026-11-18, US or Canada) and Software Subscription Renewals, Collections & Accounting Specialist (posted 2026-10-29, US), both $65,000 to $85,000 a year; senior and leadership roles list $100,000 and up (as of 2026-12-23; [Solen Breezy board](https://solen-software-group.breezy.hr/)). The posting was still open on 2026-12-23, with no pay; its listing names the United States and Canada, "Fully remote, within chosen location(s)", while its text says "Location: United States, Remote" (as of 2026-12-23; [posting](https://solen-software-group.breezy.hr/p/3e0823d67f0b-customer-success-representative))
 - Occasional travel to customer sites and industry conferences (as of 2026-12-22; [posting](https://solen-software-group.breezy.hr/p/3e0823d67f0b-customer-success-representative))
-- No citizenship or clearance line; location US or Canada, remote (as of 2026-12-22; posting and evaluation report)
+- Location: US or Canada, remote (as of 2026-12-22; posting and evaluation report)
 - Solen's process includes a case study and a career-history deep dive (as of 2026-12-23; [Solen careers](https://www.solensoftwaregroup.com/careers))
 
 ### Inferences

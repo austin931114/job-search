@@ -131,7 +131,7 @@ The site covers customer success and account rounds (`onboarding`, `tam-account`
 ## 7. Risks for this candidate
 
 ### Takeaway
-Pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen; Glassdoor's estimate from 3 salaries ($73K to $105K base; not re-read: blocked) straddles it, and an unchecked aggregator copy of a Penn Foster Client Success Manager posting shows $45,000 to $55,000 (section 4). The job is commercial (net revenue retention, renewals, forecast accuracy) and the CV shows no account management, renewal, forecasting or CRM history. Travel is occasional but its amount is not stated. No clearance or citizenship wording; the I-9 may need one in-person identity step. Recent candidates report going unanswered after late rounds.
+Pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen; Glassdoor's estimate from 3 salaries ($73K to $105K base; not re-read: blocked) straddles it, and an unchecked aggregator copy of a Penn Foster Client Success Manager posting shows $45,000 to $55,000 (section 4). The job is commercial (net revenue retention, renewals, forecast accuracy) and the CV shows no account management, renewal, forecasting or CRM history. Travel is occasional but its amount is not stated. The I-9 may need one in-person identity step. Recent candidates report going unanswered after late rounds.
 
 ### Cited Findings
 - CV match: account management, renewals, forecasting and CRM missing; client results in numbers strong ([evaluation report 179](../../career-data/reports/179-penn-foster-2026-12-23.md)).

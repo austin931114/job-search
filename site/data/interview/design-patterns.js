@@ -4,7 +4,7 @@
   G.patterns = [
     {
       id: "vague",
-      name: "1. A vague customer problem",
+      name: "A vague customer problem",
       ask: "It sounds like: \"Our deliveries are late. What can you do?\" There is no system in the sentence, and no number.",
       frame: [
         "Say it back in one sentence.",
@@ -43,7 +43,7 @@
     },
     {
       id: "breaks",
-      name: "2. What happens when it breaks?",
+      name: "What happens when it breaks?",
       ask: "It sounds like: \"And if their system is down?\" They want to hear that you thought of it before they asked.",
       frame: [
         "What does the user see at that moment?",
@@ -92,7 +92,7 @@
     },
     {
       id: "why",
-      name: "3. Why this and not that?",
+      name: "Why this and not that?",
       ask: "It sounds like: \"Why did you not use X?\" Sometimes it is a hint. Often they only want to see how you decide. So check your choice once more before you defend it.",
       frame: [
         "Say when the other option is better. It shows that you know it.",
@@ -130,7 +130,7 @@
     },
     {
       id: "change",
-      name: "4. Now we change one thing",
+      name: "Now we change one thing",
       ask: "It sounds like: \"Good. Now it is a hundred times bigger.\" Keep the drawing. Say what stays, then what breaks first.",
       frame: [
         "Repeat the change, and ask one question about it.",

@@ -208,7 +208,7 @@ Not on the site yet: contact center basics (phone menus and IVR, queues and rout
 ## 10. Risks for this candidate
 
 ### Takeaway
-The panel demo is the main test, and the candidate has no sales demo or contact center background. The West territory and the region answer need a clear, honest line. No clearance or citizenship wording appears.
+The panel demo is the main test, and the candidate has no sales demo or contact center background. The West territory and the region answer need a clear, honest line.
 
 ### Cited Findings
 - No sales, demo or contact center platform experience in the CV; the panel demo is the main interview test (report 023, section B gaps 1 and 2).
@@ -217,7 +217,6 @@ The panel demo is the main test, and the candidate has no sales demo or contact 
 - Posting age: first published 2026-10-13, last updated 2026-10-21, still live 2026-12-23 (Greenhouse API).
 - Process length: 4 weeks to more than 2 months, and one undated report of a cancellation over headcount [candidate reports only] (section 1).
 - Interviews are recorded and transcribed with BrightHire when the candidate consents; the form says declining will not affect the candidacy (form question).
-- Clearance or citizenship: none in the posting (JD file).
 
 ### Inferences
 - Before the recruiter call, decide what hours and travel you can cover for a Western territory, and say it plainly if asked.

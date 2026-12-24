@@ -103,7 +103,7 @@ Sardine sells an AI-agent risk platform for fraud, AML, KYC and sanctions, backe
 
 ### Inferences
 - A security vendor's own IT desk produces audit evidence (offboarding times, access changes, device encryption and compliance), and the GRC posting says the GRC analyst works with IT; expect a question on doing offboarding the same way every time.
-- The FedRAMP effort and the federal sales job may bring access rules for some systems; the helpdesk posting has no citizenship or clearance wording. If the job needs a clearance or U.S. citizenship, settle it at the first call (site subject `hire-auth`).
+- The FedRAMP effort and the federal sales job may bring access rules for some systems.
 
 ### Gaps
 - No 2025 or 2026 layoffs or acquisitions were found (searches "Sardine acquires company 2026" and company news; nothing relevant).
@@ -147,14 +147,14 @@ The site covers ticket priority, sign-in failures and identity checks in Windows
 ## 7. Risks for this candidate
 
 ### Takeaway
-The main risk is fit: the core asks (2 to 4 years of Mac helpdesk, Google Workspace administration, MDM) are not in the CV, and the form asks about two of them. Pay, location and level pass. No clearance or citizenship wording; the FedRAMP effort is a question to ask. No timed algorithm test is expected. Recruiter follow-up has been poor in reports.
+The main risk is fit: the core asks (2 to 4 years of Mac helpdesk, Google Workspace administration, MDM) are not in the CV, and the form asks about two of them. Pay, location and level pass. The FedRAMP effort is a question to ask. No timed algorithm test is expected. Recruiter follow-up has been poor in reports.
 
 ### Cited Findings
 - CV match: helpdesk years, macOS, MDM and Workspace administration missing; AI-in-support strong; basic network troubleshooting partial ([evaluation report 168](../../career-data/reports/168-sardine-2026-12-23.md)).
 - Pay: US tier $82,400 to $107,000 plus equity, above the owner's $80,000 base floor ([Ashby API](https://api.ashbyhq.com/posting-api/job-board/sardine?includeCompensation=true)).
 - Location: remote US, must be based in Eastern or Central time; Virginia passes ([posting](https://jobs.ashbyhq.com/sardine/bd0c47e6-4d8a-4c3e-84b4-d941dad09c08)). Hours: owns the queue during US business hours; no on-call, shifts or travel named (same source).
 - Level: not senior; 2 to 4 years asked (same source).
-- Clearance or citizenship: none in the posting (same source); FedRAMP and PCI programs exist (GRC posting, [Ashby API](https://api.ashbyhq.com/posting-api/job-board/sardine?includeCompensation=true)).
+- FedRAMP and PCI programs exist (GRC posting, [Ashby API](https://api.ashbyhq.com/posting-api/job-board/sardine?includeCompensation=true)).
 - Recruiter follow-up: slow follow-up, an automated rejection the day before an interview, ghosting in 2023 ([Glassdoor](https://www.glassdoor.ca/Interview/Sardine-Interview-E7044956-RVW104154564.htm), [Blind](https://www.teamblind.com/post/sardine-sardineai-interview-experience-rgbxwnju)). [candidate reports only]
 
 ### Inferences

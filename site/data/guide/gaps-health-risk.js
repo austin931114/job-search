@@ -208,7 +208,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "ol": [
      "Count: 6 medicines in the text, and 6 minus 2 = 4 carry RxNorm codes, so 4 of 6 (66.7%) import.",
-     "Line 5: the validator flags a code outside the required RxNorm value set. ONC's test method does not expect a receiver to translate such codes, only to flag them.",
+     "Line 5: the validator flags a code outside the required RxNorm value set. ONC's test method expects a receiver to flag such codes, not translate them. Products differ: Canvas saves a code from a system it does not recognize as an unstructured coding.",
      "Line 6: no entry exists, so no software can import it, and no validator can tell that a coded entry was meant to be there.",
      "The receiving EHR worked as designed: both gaps come from the sender's document."
     ],
@@ -308,7 +308,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "the public validator, for test or de-identified files"
    },
    {
-    "title": "ONC: HTI-5 final rule, removals and revisions of certification criteria (2026-10-28)",
+    "title": "ONC: HTI-5 final rule, removals and revisions of certification criteria (2026-10-26)",
     "url": "https://healthit.gov/resources/hti-5-final-rule-removals-or-revisions-of-certification-criteria/",
     "why": "Direct and C-CDA performance criteria removed December 28, 2026; (b)(1) revised from January 1, 2030; (b)(2) made functional"
    },
@@ -318,8 +318,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "effective date December 28, 2026, and ONC's reasons for keeping the Direct standards and the (b)(1) check of received documents"
    },
    {
-    "title": "The Sequoia Project: TEFCA QHIN Technical Framework, version 2.0 (posted 2025-06)",
-    "url": "https://www.healthit.gov/wp-content/uploads/2025/06/QTF-v2_508.pdf",
+    "title": "The Sequoia Project: TEFCA QHIN Technical Framework, version 2.1 (effective 2025-12-04)",
+    "url": "https://rce.sequoiaproject.org/wp-content/uploads/2025/12/QTF-2.1-Draft-12.04.25-clean1.pdf",
     "why": "patient discovery (IHE XCPD) then document query and retrieve (IHE XCA); responder matches and may not ask for more details; C-CDA 2.1 expected"
    },
    {
@@ -450,7 +450,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "Rejection or denial. A rejected claim never entered adjudication: Medicare calls it returned as unprocessable (Part B) or returned to the provider (Part A), sends no remittance advice for it, and gives it no appeal rights; it is corrected and sent again. A denial is a payment decision on an accepted claim, explained on the 835 with reason codes, and it can be appealed. Some data problems cause denials, not rejections: Medicare denies Part B lab, imaging and equipment claims whose ordering or referring provider is not allowed to order. Medicare also uses the word 'rejected' for some accepted claims that do show on the remittance advice, and those may be corrected and resubmitted too (Chapter 1, Rev. 13725, 2026-04-10).",
+    "p": "Rejection or denial. A rejected claim never entered adjudication: Medicare calls it returned as unprocessable (Part B) or returned to the provider (Part A) and gives it no appeal rights; it is corrected and sent again. A front-end return gets no remittance advice, but a Part B claim caught later in processing comes back on one. A denial is a payment decision on an accepted claim, explained on the 835 with reason codes, and it can be appealed. Some data problems cause denials, not rejections: Medicare denies Part B lab, imaging and equipment claims whose ordering or referring provider is not allowed to order. Medicare also uses the word 'rejected' for some accepted claims that do show on the remittance advice, and those may be corrected and resubmitted too (Chapter 1, Rev. 13725, 2026-04-10).",
     "tier": "less"
    },
    {
@@ -655,7 +655,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "short",
     "h": "Short answer",
     "ask": "How is a Medicare claim checked before it is paid, and what would you watch for in a system that handles the replies?",
-    "p": "Institutions bill Part A on the 837I to an A/B MAC running FISS; doctors bill Part B on the 837P through MCS; equipment suppliers bill a DME MAC running VMS. The Common Working File (CWF), CMS's national prepayment check, tests every claim against entitlement, benefits used, other insurers and claim history. It replies with a disposition code and trailers. I would map them exactly, keep the arrival order, and expect later changes to paid claims.",
+    "p": "Institutions bill on the 837I to an A/B MAC running FISS; doctors bill Part B on the 837P through MCS; equipment suppliers bill a DME MAC running VMS. The Common Working File (CWF), CMS's national prepayment check, tests every claim against entitlement, benefits used, other insurers and claim history. It replies with a disposition code and trailers. I would map them exactly, keep the arrival order, and expect later changes to paid claims.",
     "tier": "more"
    },
    {
@@ -720,7 +720,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "Who sends what. Hospitals, SNFs and other institutions send the X12 837I (institutional, version 005010X223A2) to their A/B MAC, which processes it in the Fiscal Intermediary Shared System (FISS). Doctors, clinics and labs send the 837P (professional, 005010X222A1) to the A/B MAC, which processes it in the Multi-Carrier System (MCS). Suppliers of DME, prosthetics, orthotics and supplies send claims through CEDI, the common front end of the DME MACs, and the DME MACs process them in the ViPS Medicare System (VMS). Before a claim reaches the shared system it passes the front-end checks explained in Claims a clearinghouse rejects before the payer sees them.",
+    "p": "Who sends what. Hospitals, SNFs and other institutions send the X12 837I (institutional, version 005010X223A2) to their A/B MAC, which processes it in the Fiscal Intermediary Shared System (FISS). That includes hospital outpatient services, which Part B covers. Doctors, clinics and labs send the 837P (professional, 005010X222A1) to the A/B MAC, which processes it in the Multi-Carrier System (MCS). Suppliers of DME, prosthetics, orthotics and supplies send claims through CEDI, the common front end of the DME MACs, and the DME MACs process them in the ViPS Medicare System (VMS). Before a claim reaches the shared system it passes the front-end checks explained in Claims a clearinghouse rejects before the payer sees them.",
     "tier": "less"
    },
    {
@@ -837,7 +837,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "h": "Deep dive: common mistakes",
     "ul": [
-     "Mapping the disposition code as pass or fail. 02 needs the corrected amounts copied, and 50 to 56 need the person found, not the claim fixed.",
+     "Mapping the disposition code as pass or fail. 02 needs the corrected amounts copied. 50 to 56 each need their own step: correct the number, resend the claim later, or return it to the provider.",
      "Dropping trailers the team does not understand yet. They carry the error codes, the corrected amounts and the later corrections.",
      "Treating the three shared systems' codes as one field without a mapping table.",
      "Loading unsolicited responses as new claims instead of changes to old ones.",
@@ -1069,7 +1069,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Read the transaction code. B1 bills a claim, and the reply says paid (P), duplicate of a paid claim (D) or rejected, with reject codes. B2 reverses a paid claim. B3 rebills one. A paid reply carries the ingredient cost paid, the dispensing fee paid, the patient pay amount and the total amount paid.",
      "Net reversals. Match each B2 to its B1 on the pharmacy, prescription number, fill number, date of service and NDC. Keep both rows and mark the pair reversed, or store the reversal as a negative row; do not delete history.",
      "Bucket spend by date of service, not by the date the claim arrived. A reversal sent in February for a January fill belongs to January.",
-     "Price each claim with the row in force on its date of service. Keep each price row with a start date and an end date, the day before the next row starts. NADAC gives only the start, so derive the end with `LEAD()`, then join on NDC, price type and `date_of_service BETWEEN start_date AND end_date`.",
+     "Price each claim with the row in force on its date of service. Keep each price row with a start date and an end date, the day before the next row starts. NADAC gives only the start, and its weekly files repeat unchanged prices. Keep one row per NDC and effective date, set the end to the day before the `LEAD()` date, or a far future date for the current row. Then join on NDC, price type and `date_of_service BETWEEN start_date AND end_date`.",
      "Return the source with the number. An answer of $3.20 per tablet, NADAC, effective 2026-12-01 can be checked; a bare $3.20 cannot."
     ],
     "tier": "less"
@@ -1343,7 +1343,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**Federal law, as of December 2026.** The Consolidated Appropriations Act, 2026 (Public Law 119-75, signed February 3, 2026) changed ERISA, the federal law for employer benefit plans. PBMs must disclose their direct and indirect pay to plan fiduciaries, in force since February 3, 2026. From plan years beginning on or after August 3, 2028, they must pass rebates, fees and other payments through to the plan and send new reports on drug spending. The Labor Department's final rule on PBM fee disclosure (Federal Register, November 2, 2026) takes effect January 4, 2027 and applies to plan years beginning on or after July 1, 2027, for self-insured plans with 100 or more participants or offered by employers with 100 or more employees. For Medicare Part D, the law limits PBM pay to bona fide service fees (flat dollar amounts at fair market value, not tied to drug prices, rebates or formulary placement) from contract year 2028. CMS proposed its rule for this on October 20, 2026, comments closed December 15, 2026, and it was not final as of December 2026.",
+    "p": "**Federal law, as of December 2026.** The Consolidated Appropriations Act, 2026 (Public Law 119-75, signed February 3, 2026) changed ERISA, the federal law for employer benefit plans. PBMs must disclose their direct and indirect pay to plan fiduciaries, in force since February 3, 2026. For plan years beginning on or after August 3, 2028, new and renewed contracts must pass 100% of rebates, fees and similar payments through to the plan, and PBMs must send new reports on drug spending. The Labor Department's final rule on PBM fee disclosure (Federal Register, November 2, 2026) takes effect January 4, 2027 and applies to plan years beginning on or after July 1, 2027, for self-insured plans with 100 or more participants or offered by employers with 100 or more employees. For Medicare Part D, the law limits PBM pay to bona fide service fees (flat dollar amounts at fair market value, not tied to drug prices, rebates or formulary placement) from contract year 2028. CMS proposed its rule for this on October 20, 2026, comments closed December 15, 2026, and it was not final as of December 2026.",
     "tier": "less"
    },
    {
@@ -1618,7 +1618,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Follow-up questions",
     "ul": [
      "**How does a coding audit differ from a clinical validation audit?** A coding audit checks codes against the record and coding rules; a clinical validation audit asks whether the record supports the diagnosis at all, as OIG's severe malnutrition audit did.",
-     "**Why can one secondary diagnosis matter so much in a DRG?** Losing the only MCC, with no CC left, drops DRG 291 (weight 1.30) to 293 (0.70); at a made-up $6,500 base rate, payment falls from $8,450 to $4,550.",
+     "**Why can one secondary diagnosis matter so much in a DRG?** Losing the only MCC, with no CC left, drops DRG 291 (weight 1.2685) to 293 (0.5462); at a made-up $6,500 base rate, payment falls from $8,245 to $3,550.",
      "**What does Medicare pay for an APC with a weight of 3.0 where the wage index is 1.10?** $99.970 times 3.0 is $299.91; 60% of that times 1.10 is $197.94, plus the other 40%, $119.96, gives $317.90 in all, before the patient's share.",
      "**What does the 3-day payment window do?** Outpatient diagnostic services, and other related services, from the admitting hospital on the admission day or the 3 days before are paid inside the DRG; separate payment is an overpayment.",
      "**What is a conditional payment?** Medicare pays a claim that a liability, no-fault or workers' compensation payer may owe, then recovers when that payer pays; the money is due back within 60 days."
@@ -1652,7 +1652,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: what it is",
-    "p": "**Payment integrity** is a payer's work to pay each claim correctly: the right amount, for a covered service, once, by the right payer. Some checks run **before payment** (prepay): claim edits, repricing against the contract, and requests for records. Others run **after payment** (postpay): audits of medical records and itemized bills, and recovery of overpayments. Machinify's products follow that split: Pay (edits and repricing in real time), Audit (chart review for coding, including DRG, inpatient and outpatient claims), Coordinate (overlapping coverage), Subrogate (third-party liability) and Pharmacy (pharmacy overpayments). How Medicare itself processes a claim is in Medicare Part A and B claims and the CWF checks.",
+    "p": "**Payment integrity** is a payer's work to pay each claim correctly: the right amount, for a covered service, once, by the right payer. Some checks run **before payment** (prepay): claim edits, repricing against the contract, and requests for records. Others run **after payment** (postpay): audits of medical records and itemized bills, and recovery of overpayments. Machinify's products work on both sides: Pay (mainly edits and repricing before payment), Audit (chart review of DRG, inpatient and outpatient coding, before or after payment), Coordinate (overlapping coverage), Subrogate (third-party liability) and Pharmacy (pharmacy overpayments). How Medicare itself processes a claim is in Medicare Part A and B claims and the CWF checks.",
     "tier": "less"
    },
    {
@@ -2035,7 +2035,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**Brokers** place health coverage and stop-loss and are often paid commissions by carriers; **benefits consultants** advise for fees. Both run requests for proposal (RFPs) and bring vendors to the employer. Since December 27, 2021, a broker or consultant that expects $1,000 or more in direct or indirect pay for serving a group health plan must disclose it to the plan in advance (ERISA section 408(b)(2)(B), added by the Consolidated Appropriations Act, 2021).",
+    "p": "**Brokers** place health coverage and stop-loss and are often paid commissions by carriers; **benefits consultants** advise for fees. Both run requests for proposal (RFPs) and bring vendors to the employer. Since December 27, 2021, a broker or consultant that expects $1,000 or more in direct or indirect pay for serving a group health plan must disclose it to the plan in advance (ERISA section 408(b)(2)(B), added by the Consolidated Appropriations Act, 2021). Since February 3, 2026, under the Consolidated Appropriations Act, 2026, the same duty covers other plan vendors, such as TPAs, PBMs and disease management programs.",
     "tier": "less"
    },
    {
@@ -2350,7 +2350,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: a worked example, revenue per active consumer from GoodRx's reports",
-    "p": "GoodRx reports its average Monthly Active Consumers (MACs) by quarter. In 2025 they were 6.4, 5.7, 5.4 and 5.3 million; in 2024 they were 6.7, 6.6, 6.5 and 6.6 million. Prescription transactions revenue was $544.0 million in 2025 and $577.5 million in 2024.",
+    "p": "GoodRx reports its average Monthly Active Consumers by quarter. In 2025 they were 6.4, 5.7, 5.4 and 5.3 million; in 2024 they were 6.7, 6.6, 6.5 and 6.6 million. Prescription transactions revenue was $544.0 million in 2025 and $577.5 million in 2024.",
     "tier": "less"
    },
    {
@@ -2358,9 +2358,9 @@ window.GUIDE = (window.GUIDE || []).concat([
     "table": {
      "head": [
       "Year",
-      "Average MACs",
+      "Average consumers",
       "Revenue",
-      "Revenue per MAC-month"
+      "Revenue per consumer-month"
      ],
      "rows": [
       [
@@ -2382,9 +2382,9 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "ol": [
-     "Average MACs in 2025: (6.4 + 5.7 + 5.4 + 5.3) / 4 = 5.7 million.",
-     "MAC-months in 2025: 5.7 million × 12 = 68.4 million.",
-     "Revenue per MAC-month in 2025: $544.0 million / 68.4 million = about $7.95.",
+     "Average consumers in 2025: (6.4 + 5.7 + 5.4 + 5.3) / 4 = 5.7 million.",
+     "Consumer-months in 2025: 5.7 million × 12 = 68.4 million.",
+     "Revenue per consumer-month in 2025: $544.0 million / 68.4 million = about $7.95.",
      "The same for 2024: (6.7 + 6.6 + 6.5 + 6.6) / 4 = 6.6 million, and $577.5 million / 79.2 million = about $7.29."
     ],
     "tier": "less"
@@ -2470,7 +2470,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "short",
     "h": "Short answer",
     "ask": "How do regulators decide whether a health plan's provider network is adequate, and why does provider data matter?",
-    "p": "Network adequacy rules make a health plan prove it has enough providers near its members. In Medicare Advantage, each specialty and county type has a maximum travel time and distance and a minimum count, and 90% of members in large metro and metro counties, 85% elsewhere, must be within the limits. The tests rest on provider data that is often wrong, so plans must verify directories at least every 90 days.",
+    "p": "Network adequacy rules make a health plan prove it has enough providers near its members. In Medicare Advantage, each specialty and county type has a maximum travel time and distance and a minimum count, and 90% of beneficiaries in large metro and metro counties, 85% elsewhere, must be within the limits. The tests rest on provider data that is often wrong, so commercial plans must verify directories every 90 days, and Medicare Advantage from 2028.",
     "tier": "more"
    },
    {
@@ -2478,8 +2478,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Key points",
     "ul": [
      "**Network adequacy**: in Medicare Advantage, each of 29 provider and 14 facility types has a maximum time and distance and a minimum count, set for five **county types** (large metro, metro, micro, rural and CEAC, counties with extreme access considerations).",
-     "**Time and distance**: primary care in a metro county is 15 minutes or 10 miles, and at least 90% of members in large metro and metro counties, 85% elsewhere, must be within the limit.",
-     "**Minimum number**: a ratio per 1,000 times the members the plan must be ready to cover, divided by 1,000 and rounded up.",
+     "**Time and distance**: primary care in a metro county is 15 minutes or 10 miles, and at least 90% of beneficiaries in large metro and metro counties, 85% elsewhere, must be within the limit.",
+     "**Minimum number**: for provider types and acute hospitals, a ratio per 1,000 times the beneficiaries to cover, divided by 1,000 and rounded up; every other facility type needs 1.",
      "A **provider directory** must be verified at least every 90 days under the No Surprises Act, and a member who relied on a wrong in-network listing pays only in-network cost sharing.",
      "Provider data starts with the **NPI** in **NPPES**, plus a **taxonomy code** for the specialty; in CMS's 2018 directory review, 48.74% of listed locations had at least one error."
     ],
@@ -2496,7 +2496,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Follow-up questions",
     "ul": [
      "**Can telehealth help a plan pass time and distance?** Yes: a 10 percentage point credit for listed specialties, such as primary care, cardiology and psychiatry, when the plan contracts telehealth providers.",
-     "**Which providers count toward the minimum number?** Those within the time and distance limit of at least one member, and not telehealth-only.",
+     "**Which providers count toward the minimum number?** Those within the time and distance limit of at least one beneficiary, and not telehealth-only.",
      "**What changed for Medicare Advantage directories in 2026?** From plan year 2026, plans send directory data to CMS for Medicare Plan Finder, update it within 30 days of a change and attest yearly.",
      "**What is a ghost provider?** A listed provider who does not actually see the plan's members there; no claims from that address for months is a common flag.",
      "**Is NPPES enough to fix a directory?** No: providers report it themselves, and it shows where they say they practice, not which plans they take or whether they accept new patients."
@@ -2506,7 +2506,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "trap",
     "h": "Trap",
-    "trap": "Saying any listed provider counts. To count, a provider must be within the limits of at least one member and not telehealth-only, and a wrong address can make a gap look covered.",
+    "trap": "Saying any listed provider counts. To count, a provider must be within the limits of at least one beneficiary and not telehealth-only, and a wrong address can make a gap look covered.",
     "tier": "more"
    },
    {
@@ -2524,7 +2524,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "trap",
     "h": "Trap",
-    "trap": "Saying the 90-day directory rule is a Medicare rule. It comes from the No Surprises Act and binds group health plans and insurers from plan years beginning January 1, 2022.",
+    "trap": "Saying the 90-day directory rule already binds Medicare Advantage. It comes from the No Surprises Act and covers group plans and insurers; a Medicare Advantage version starts with plan year 2028 (Public Law 119-75).",
     "tier": "more"
    },
    {
@@ -2535,22 +2535,22 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "Time and distance: for primary care, a member in a metro county should be within 15 minutes or 10 miles of a contracted provider, and a member in a rural county within 40 minutes or 30 miles. At least 90% of members in large metro and metro counties, and 85% in micro, rural and CEAC counties, must be within the limits. A plan earns a 10 percentage point credit for contracted telehealth providers in listed specialties, and another in states whose certificate of need laws (state approval needed before new providers or facilities open) limit the number of providers. Minimum number: CMS multiplies a ratio per 1,000 by the number of members the plan must be ready to cover, divides by 1,000 and rounds up. Each year CMS publishes the limits and ratios in a Health Service Delivery (HSD) reference file, with a Provider Supply file of providers and their offices.",
+    "p": "Time and distance: for primary care, a beneficiary in a metro county should be within 15 minutes or 10 miles of a contracted provider, and one in a rural county within 40 minutes or 30 miles. At least 90% of beneficiaries living in large metro and metro counties, and 85% in micro, rural and CEAC counties, must be within the limits. A plan earns a 10 percentage point credit for contracted telehealth providers in listed specialties, and another in states whose certificate of need laws (state approval needed before new providers or facilities open) limit the number of providers. Minimum number: for provider types and acute hospitals, CMS multiplies a ratio per 1,000 by the beneficiaries to cover, divides by 1,000 and rounds up; every other facility type needs 1. Each year CMS publishes the limits and ratios in a Health Service Delivery (HSD) reference file, with a Provider Supply file of providers and their offices.",
     "tier": "less"
    },
    {
     "part": "deep",
-    "p": "Other markets, in brief: plans on the federal marketplace must meet time and distance standards (from plan years starting in 2023) and appointment wait time standards (from 2025), and their directories must show which providers are not taking new patients (45 CFR 156.230). In Medicaid managed care, states set the standards. From rating periods starting on or after July 9, 2027, routine primary care waits may be no longer than 15 business days and outpatient mental health and substance use waits no longer than 10. From rating periods starting on or after July 9, 2028, states must also run yearly secret shopper surveys (test calls made as if by a patient) of directories and waits (42 CFR 438.68). States also add rules for the insured plans they license.",
+    "p": "Other markets, in brief: plans on the federal marketplace must meet time and distance standards (from plan year 2023) and appointment wait time standards (from 2025), unless CMS has found the state's own review program effective; their directories must show which providers are not taking new patients (45 CFR 156.230). In Medicaid managed care, states set the standards. From rating periods starting on or after July 9, 2027, routine primary care waits may be no longer than 15 business days and outpatient mental health and substance use waits no longer than 10. From rating periods starting on or after July 9, 2028, states must also run yearly secret shopper surveys (test calls made as if by a patient) of directories and waits (42 CFR 438.68). States also add rules for the insured plans they license.",
     "tier": "less"
    },
    {
     "part": "deep",
-    "p": "A **provider directory** is the plan's searchable list of in-network providers. The No Surprises Act (42 U.S.C. 300gg-115, plan years from January 1, 2022) requires group health plans and insurers to verify directory entries at least every 90 days, to remove providers they cannot verify, to update an entry within 2 business days after a provider reports a change, and to answer a member's question about network status within 1 business day. If a member relied on a wrong listing, the plan may charge only in-network cost sharing, counted toward the in-network deductible. Medicare Advantage plans must also run a public directory API (an interface other software can query), updated within 30 days, and from plan year 2026 send directory data to CMS for Medicare Plan Finder, where CMS scheduled it to go live for 2027 plans on October 1, 2026 (as of December 2026). This is general information, not legal advice.",
+    "p": "A **provider directory** is the plan's searchable list of in-network providers. The No Surprises Act (42 U.S.C. 300gg-115, plan years from January 1, 2022) requires group health plans and insurers to verify directory entries at least every 90 days, to remove providers they cannot verify, to update an entry within 2 business days after a provider reports a change, and to answer a member's question about network status within 1 business day. If a member relied on a wrong listing, the plan may charge only in-network cost sharing, counted toward the in-network deductible. Medicare Advantage plans must also run a public directory API (an interface other software can query), updated within 30 days, and from plan year 2026 send directory data to CMS for Medicare Plan Finder, where CMS scheduled it to go live for 2027 plans on October 1, 2026 (as of December 2026). CMS guidance already asks Medicare Advantage plans to contact providers quarterly. From plan year 2028, the law requires network plans to verify entries every 90 days (hospitals at least yearly) and to remove departed providers within 5 business days (Public Law 119-75). This is general information, not legal advice.",
     "tier": "less"
    },
    {
     "part": "deep",
-    "p": "**Provider data** is the set of facts behind each listing. The **NPI** (National Provider Identifier) is a 10-digit number whose last digit is a check digit; it carries no meaning and is never reused. Each person gets one Type 1 NPI; organizations such as hospitals, nursing homes and physician groups get Type 2 NPIs and may have several. **NPPES** (the National Plan and Provider Enumeration System) issues NPIs and publishes them in a public registry and in monthly full files with weekly updates, and providers must report changes within 30 days. A **taxonomy code** is a 10-character code from the NUCC (National Uniform Claim Committee) list that names a provider's type and specialty, such as 207Q00000X for family medicine; version 26.1 took effect July 1, 2026. A directory also needs each office address and phone, group and hospital affiliations, and whether the provider accepts new patients.",
+    "p": "**Provider data** is the set of facts behind each listing. The **NPI** (National Provider Identifier) is a 10-digit number whose last digit is a check digit; it carries no meaning and is never reused. Each person gets one Type 1 NPI; organizations such as hospitals, nursing homes and physician groups get Type 2 NPIs and may have several. **NPPES** (the National Plan and Provider Enumeration System) issues NPIs and publishes them in a public registry and in monthly full files with weekly updates, and providers must report changes within 30 days. A **taxonomy code** is a 10-character code from the NUCC (National Uniform Claim Committee) list that names a provider's type and specialty, such as 207Q00000X for family medicine; the latest version, 26.1, came out July 1, 2026 and took effect October 1, 2026. A directory also needs each office address and phone, group and hospital affiliations, and whether the provider accepts new patients.",
     "tier": "less"
    },
    {
@@ -2575,8 +2575,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ol": [
      "Step 1: Load the plan's contracted providers and facilities: one row per provider, office and specialty.",
      "Step 2: Clean the keys: validate each NPI's check digit, match it to NPPES, map taxonomy codes to the regulator's specialty types, and geocode each address.",
-     "Step 3: Flag rows that cannot count: telehealth-only providers, offices too far from any member, and closed or duplicate offices.",
-     "Step 4: For each county and specialty, measure each member's time and distance to the nearest provider and compute the share within the limit.",
+     "Step 3: Flag rows that cannot count: telehealth-only providers, offices too far from any beneficiary, and closed or duplicate offices.",
+     "Step 4: For each county and specialty, measure each beneficiary's time and distance to the nearest provider (CMS uses a sample census) and compute the share within the limit.",
      "Step 5: Compute each county's minimum number, compare it with the providers that count, and list the gaps.",
      "Step 6: For each gap, check the data first (a missing office, a wrong specialty), then recruit providers, add telehealth, or ask for an exception.",
      "Step 7: Run directory checks on a 90-day cycle: outreach, provider attestation (the provider confirms its data), claims activity, and removal of entries that cannot be verified. Quest describes this mix: a rolling 90-day outreach schedule, attestations, claims activity to spot ghost providers, and machine learning scores for whether a doctor really works at an office."
@@ -2626,7 +2626,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ol": [
      "Primary care: 1.67 × 4,000 / 1,000 = 6.68, rounded up to 7.",
      "Cardiology: 0.27 × 4,000 / 1,000 = 1.08, rounded up to 2.",
-     "Time and distance: 86% of members live within 15 minutes or 10 miles of a contracted primary care provider, short of the 90% bar.",
+     "Time and distance: 86% of beneficiaries live within 15 minutes or 10 miles of a contracted primary care provider, short of the 90% bar.",
      "If the plan contracts telehealth primary care providers, the 10 point credit gives 86% + 10 = 96%, and the county passes."
     ],
     "tier": "less"
@@ -2641,7 +2641,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Deep dive: common mistakes",
     "ul": [
      "Running adequacy on raw rosters, so one doctor listed at 14 offices counts 14 times.",
-     "Mapping taxonomy codes to specialties once and never again, though NUCC keeps publishing new versions, the latest effective July 1, 2026.",
+     "Mapping taxonomy codes to specialties once and never again, though NUCC can publish changes twice a year, effective April 1 and October 1.",
      "Removing a provider from the directory after one missed outreach call, instead of trying again and checking claims.",
      "Mixing up markets: Medicare Advantage, the federal marketplace and Medicaid each have their own standards."
     ],
@@ -2719,7 +2719,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "Monthly full file (version 2, December 14, 2026), weekly updates, deactivation files; version 1 not supported since March 3, 2026."
    },
    {
-    "title": "NUCC: Health Care Provider Taxonomy code set (version 26.1, effective 2026-07-01, read 2026-12-23)",
+    "title": "NUCC: Health Care Provider Taxonomy code set (version 26.1, released 2026-07-01, read 2026-12-23)",
     "url": "https://www.nucc.org/index.php/code-sets-mainmenu-41/provider-taxonomy-mainmenu-40",
     "why": "10-character codes in three levels, used in HIPAA transactions and the NPI application; 207Q00000X is Family Medicine."
    },
@@ -2829,7 +2829,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "Two cousins: a health **FSA** (flexible spending arrangement) is an employer plan funded mostly from salary, limited to $3,400 for 2026, and mostly use-it-or-lose-it; the plan may allow a grace period of up to two and a half months, or a carryover of up to $680. An **HRA** (health reimbursement arrangement) is funded only by the employer, with no federal limit on a standard HRA. Both stay with the employer. A general-purpose FSA or HRA blocks HSA contributions; a limited-purpose one, such as dental and vision only, does not.",
+    "p": "Two cousins: a health **FSA** (flexible spending arrangement) is an employer plan funded mostly from salary, limited to $3,400 for 2026 and $3,500 for 2027, and mostly use-it-or-lose-it; the plan may allow a grace period of up to two and a half months, or a carryover of up to $680 ($700 for 2027). An **HRA** (health reimbursement arrangement) is funded only by the employer, with no federal limit on a standard HRA. Both stay with the employer. A general-purpose FSA or HRA blocks HSA contributions; a limited-purpose one, such as dental and vision only, does not.",
     "tier": "less"
    },
    {
@@ -3087,7 +3087,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "When assessments are due: the **assessment reference date (ARD)** is the last day of the look-back period, which is usually 7 days. For all residents (OBRA assessments, named for the Omnibus Budget Reconciliation Act that requires them): admission by day 14 of the stay; quarterly, no more than 92 days after the last assessment's ARD; a comprehensive annual one no more than 366 days after the last; plus significant change and discharge assessments. Most must be completed within 14 days after the ARD (the admission assessment by day 14 of the stay) and submitted within 14 days after completion. For a Medicare Part A stay (PPS assessments): the 5-Day, with its ARD on days 1 to 8, sets payment for the whole stay; an optional Interim Payment Assessment (IPA) can change it from its own ARD; and a Part A PPS discharge assessment closes the Part A stay.",
+    "p": "When assessments are due: the **assessment reference date (ARD)** is the last day of the look-back period, which is usually 7 days. For all residents (OBRA assessments, named for the Omnibus Budget Reconciliation Act that requires them): admission by day 14 of the stay; quarterly, no more than 92 days after the last assessment's ARD; a comprehensive annual one no more than 366 days after the last; plus significant change and discharge assessments. Most must be completed within 14 days after the ARD (the admission assessment by day 14 of the stay) and submitted within 14 days after completion, or after the care plan is completed for comprehensive ones. For a Medicare Part A stay (PPS assessments): the 5-Day, with its ARD on days 1 to 8, sets payment for the whole stay; an optional Interim Payment Assessment (IPA) can change it from its own ARD; and a Part A PPS discharge assessment closes the Part A stay.",
     "tier": "less"
    },
    {
@@ -3117,7 +3117,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ol": [
      "Step 1: Picture the tables: Resident (one person), Stay (entry date to discharge date), Assessment (type, ARD, completion date, submission date, HIPPS code), and Payer by date range. Real schemas differ, so ask for the diagram.",
      "Step 2: Census by day: join a calendar table to stays where `s.EntryDate <= c.CalendarDate AND (s.DischargeDate > c.CalendarDate OR s.DischargeDate IS NULL)`, then count per day.",
-     "Step 3: Late checks: a 5-Day ARD after day 8 of the Part A stay; completion more than 14 days after the ARD; submission more than 14 days after completion.",
+     "Step 3: Late checks: a 5-Day ARD after day 8 of the Part A stay; completion more than 14 days after the ARD; submission more than 14 days after completion (for comprehensive ones, after the care plan date).",
      "Step 4: Missing checks: a Part A stay with no 5-Day; a resident with no assessment for more than 92 days; a resident with no recent records but no discharge.",
      "Step 5: Reconcile your census with the facility's own report and with CMS's `MDScensus` for the same days, and explain every gap.",
      "Step 6: Before any fix, back up the rows and log the change, because these records drive payment and public quality ratings."
@@ -3212,7 +3212,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "q": "Which three dates on an assessment each have a deadline?",
-    "a": "The ARD, the completion date (within 14 days after the ARD for most) and the submission date (within 14 days after completion)."
+    "a": "The ARD, the completion date (within 14 days after the ARD for most) and the submission date (within 14 days after completion, or after the care plan for comprehensive ones)."
    }
   ],
   "sources": [
@@ -3401,7 +3401,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: a worked example, sizing each kind in 100,000 applications",
-    "p": "SentiLink's report on the first half of 2026 covers more than 170 million applications. Its mean rates across partners were 6.12% for identity theft, 0.62% for synthetic fraud and 2.00% for first-party fraud. These are attempts scored high-risk, not losses, and most were stopped. Apply them to a lender with 100,000 applications a month.",
+    "p": "SentiLink's report on the first half of 2026 covers more than 170 million applications. Its mean rates across partners were 6.12% for identity theft, 0.62% for synthetic fraud and 2.00% for first-party fraud. These are estimated attempts, not losses, and most were stopped. Apply them to a lender with 100,000 applications a month.",
     "tier": "less"
    },
    {
@@ -3433,7 +3433,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        "Later: payments, stacked loans, a bust-out"
       ],
       [
-       "All three",
+       "All three, at most",
        "8.74%",
        "8,740",
        "Checks at the application and after it"
@@ -3446,7 +3446,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "ol": [
      "Multiply each rate by 100,000: 0.0612 × 100,000 = 6,120; 0.0062 × 100,000 = 620; 0.0200 × 100,000 = 2,000.",
-     "Add them: 6,120 + 620 + 2,000 = 8,740 applications, or 8.74%, would score high-risk for one of the three.",
+     "Add them: 6,120 + 620 + 2,000 = 8,740 applications, or 8.74%. That is a ceiling, because an application that is two kinds at once counts twice.",
      "Now look past the application. In SentiLink's retro studies with more than a dozen banks, auto lenders and telecoms, 2.89% of funded accounts scored high-risk for first-party fraud, about 5 times as many as identity theft and synthetic together, and SentiLink says they held 72% of preventable identity fraud losses (its own figures, September 2026)."
     ],
     "tier": "less"
@@ -3461,7 +3461,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Deep dive: common mistakes",
     "ul": [
      "Using one fraud label for everything. A model trained on identity theft and first-party fraud mixed together learns neither well, because their signals differ.",
-     "Reading a vendor's fraud rates as losses. SentiLink's rates are high-risk attempts, and most were stopped.",
+     "Reading a vendor's fraud rates as losses. SentiLink's rates are estimated attempts, and most were stopped.",
      "Trusting a local IP address. Residential proxies make a remote fraudster look local.",
      "Declining every late-issued SSN or ITIN (the IRS taxpayer number for people who can't get an SSN). That rejects many real immigrants, and SentiLink found no extra identity theft risk in ITIN applications in 2025 or the first half of 2026."
     ],
@@ -3566,7 +3566,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "points",
     "h": "Key points",
     "ul": [
-     "Treasury's identity rule for banks, the **Customer Identification Program**, asks for a name, date of birth, address and ID number before an account opens, and verification by documents, other methods or both within a reasonable time before or after it opens.",
+     "Treasury's identity rule for banks, the **Customer Identification Program**, asks for a name, date of birth, address and ID number before an account opens, and verification by documents, other methods or both within a reasonable time after it opens.",
      "**eCBSV**, the Social Security Administration's consent-based SSN check, says yes or no on whether a name, date of birth and SSN match its records, but it needs signed consent and doesn't prove the applicant is that person.",
      "**Document verification** compares a photo of a government ID with a selfie, and a **liveness check** tests that the selfie comes from a live person, not a photo, mask or injected video.",
      "**Step-up verification** adds a harder check only when a signal fires, because the good applicants who give up usually cost more than the fee.",
@@ -3607,7 +3607,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "trap",
     "h": "Trap",
-    "trap": "Blocking on a high name score alone. A score measures name similarity; a date of birth, nationality or ID number that clearly differs makes it a false positive, which you clear and document.",
+    "trap": "Blocking on a high name score alone. A score measures name similarity; a different date of birth, nationality or ID number points to a false positive, so compare the full entry before you clear it, and document why.",
     "tier": "more"
    },
    {
@@ -3629,7 +3629,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**eCBSV** (electronic Consent Based Social Security Number Verification) is the Social Security Administration's (SSA's) service for financial institutions and the companies that run checks for them. It answers yes or no on whether a name, date of birth and SSN match SSA's records, and flags a death record. It needs the person's written consent, by wet or electronic signature, which the user keeps for 5 years. SSA prices it by annual tier, from $5,100 for up to 10,000 checks to $5,878,125 for up to 200 million; that schedule took effect April 7, 2025, and SSA kept it for fiscal year 2026. In March 2026 SSA also proposed telling users which element doesn't match (as of December 2026).",
+    "p": "**eCBSV** (electronic Consent Based Social Security Number Verification) is the Social Security Administration's (SSA's) service for financial institutions and the companies that run checks for them. It answers yes or no on whether a name, date of birth and SSN match SSA's records, and flags a death record. It needs the person's written consent, by wet or electronic signature, which the user keeps for 5 years. SSA prices it by annual tier, from $5,100 for up to 10,000 checks to $5,878,125 for up to 200 million; that schedule took effect April 7, 2025, and SSA kept it for fiscal year 2026. An answer of no also says which elements don't match (SSA notice, March 2026).",
     "tier": "less"
    },
    {
@@ -3684,10 +3684,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ol": [
      "Run the cheap checks on every application: the data match (name, date of birth, SSN, address), eCBSV where the lender uses it, phone and email ownership and age, device and IP, and sanctions screening.",
      "Score the risk and set bands: pass, step up, send to a person, decline. Pick the bands from a score band table, as in Score band tables and precision at a cutoff.",
-     "Match the step to the signal. If the phone may not be the applicant's, send a one-time code to a number already on file or ask for a document check. If the SSN doesn't fit the identity, ask for a document check or send the case to a person. A sanctions alert always goes to a person.",
+     "Match the step to the signal. If the phone may not be the applicant's, send a one-time code to a number already on file or ask for a document check. If the SSN doesn't fit the identity, check it with eCBSV or send the case to a person: someone using a false SSN can still pass with a real driver's license. A sanctions alert always goes to a person.",
      "Measure each step: how many applicants get it, how many finish, how many pass, the fee, and the fraud found later in each group.",
      "Test a new step as an A/B test: approval and completion rates as the main measures, fraud loss and first payment default as guardrails, read once the first payments are due.",
-     "Work a sanctions alert in OFAC's order. Check which list it is (other agencies' lists go to those agencies). Check whether US sanctions reach the activity, which OFAC calls a nexus. Compare the full entry: name and aliases, date and place of birth, nationality, passport and ID numbers, address. If it still fits, check whether a license or exemption applies. Then block or reject, keep records and report to OFAC within 10 business days. Most alerts end at the comparison as false positives.",
+     "Work a sanctions alert in OFAC's order. Check which list it is (other agencies' lists go to those agencies). Check what was hit: a listed name, a sanctioned country or government, or an unlisted target. Compare the full entry: name and aliases, date and place of birth, nationality, passport and ID numbers, address. If it still fits, check whether a license or exemption applies. Then block or reject, keep records and report to OFAC within 10 business days. Most alerts end at the comparison as false positives.",
      "Keep the records. Under the identity rule, the identifying data stays 5 years after the account closes, and the verification methods, results and how each mismatch was resolved stay 5 years after they are written down. OFAC's reporting rules have required 10 years since March 12, 2025 (as of December 2026)."
     ],
     "tier": "less"
@@ -3695,7 +3695,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: a worked example, a document check for everyone, or only the riskiest 5%",
-    "p": "A lender gets 100,000 applications a month. Assume 1% are fraud (1,000) and 99,000 are good. Assume 20% of good applicants quit or fail when asked for a document and selfie check, and the check stops 90% of the fraudsters who reach it. A risk rule flags the riskiest 5% of applications, 5,000, and catches 60% of all fraud in them. These rates are assumptions to replace with your own; the price is Socure's self-serve document check, $0.80 (as of December 12, 2026).",
+    "p": "A lender gets 100,000 applications a month. Assume 1% are fraud (1,000) and 99,000 are good. Assume 20% of good applicants quit or fail when asked for a document and selfie check, and the check stops 90% of the fraudsters who reach it. A risk rule flags the riskiest 5% of applications, 5,000, and catches 60% of all fraud in them. These rates are assumptions to replace with your own; the price is Socure's self-serve document check, $0.80 before its $1,000 monthly credit (as of December 12, 2026).",
     "tier": "less"
    },
    {
@@ -3761,7 +3761,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   "check": [
    {
     "q": "Which step-up fits a doubt about the phone, and which fits an SSN that doesn't match the identity?",
-    "a": "For the phone, a one-time code to a number already on file, or a document check; for the SSN, a document check or a person."
+    "a": "For the phone, a one-time code to a known number or a document check. For the SSN, eCBSV or a person: a real license can hide a false SSN."
    },
    {
     "q": "What is OFAC's 50 Percent Rule?",
@@ -3786,7 +3786,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "Federal Register (SSA): agency information collection notice, 2026-05600, item on eCBSV (2026-03-23)",
     "url": "https://www.govinfo.gov/content/pkg/FR-2026-03-23/html/2026-05600.htm",
-    "why": "Tiers kept for fiscal year 2026; yes or no answer with a death indicator; does not authenticate the number holder; proposed detail on which element doesn't match."
+    "why": "Tiers kept for fiscal year 2026; yes or no answer with a death indicator; does not authenticate the number holder; a no names the elements that don't match."
    },
    {
     "title": "NIST: SP 800-63A-4, Digital Identity Guidelines, Identity Proofing and Enrollment (August 2025 (final))",
@@ -3821,7 +3821,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "OFAC: FAQ 5, how to work a potential match (updated 2026-09-09)",
     "url": "https://ofac.treasury.gov/faqs/5",
-    "why": "Steps: which list, nexus, compare the full entry, licenses, block or reject, report within 10 business days; many alerts are false positives; OFAC does not confirm matches."
+    "why": "Steps: which list, what was hit, compare the full entry, licenses, block or reject, report within 10 business days; many alerts are false positives; OFAC does not confirm matches."
    },
    {
     "title": "OFAC: FAQ 18, what is the SDN list (2002-09-10)",
@@ -3972,7 +3972,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**Counting the loss.** Bank examiners want fraud well defined and kept apart from credit loss. The OCC's retail lending handbook asks whether fraud losses are booked as operating losses rather than to the allowance for loan and lease losses (the reserve for credit losses), and whether fraudulent accounts are charged off within 90 days of discovery. The interagency retail credit policy of 2000 sets that limit: 90 days after discovery, or the normal 120 days past due for closed-end loans and 180 for open-end, whichever is shorter. The OCC's card handbook splits card fraud by who did it: by someone other than the cardholder, to other noninterest expense; by the cardholder, to the allowance.",
+    "p": "**Counting the loss.** Bank examiners want fraud well defined and kept apart from credit loss. The OCC's retail lending handbook asks whether fraud losses are booked as operating losses rather than to the allowance for credit losses, and whether fraudulent accounts are charged off within 90 days of discovery. The interagency retail credit policy of 2000 sets that limit: 90 days after discovery, or the normal 120 days past due for closed-end loans and 180 for open-end, whichever is shorter. The OCC's card handbook splits card fraud by who did it: by someone other than the cardholder, to other noninterest expense; by the cardholder, to the allowance.",
     "tier": "less"
    },
    {
@@ -4636,7 +4636,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**Result:** Both scores have an AUC of 0.92, a Gini of 0.845 and a KS of 72 to 73, yet at the lender's 1 percent review rate score A finds 200 more frauds than score B for the same 2,000 reviews. The single numbers average over cutoffs the lender never uses.",
+    "p": "**Result:** Both scores have an AUC of 0.92, a Gini of 0.845 and a KS of 72 to 73, yet at the lender's 1 percent review rate score A finds 200 more frauds than score B for the same 2,000 reviews. The single numbers mostly reflect cutoffs the lender never uses.",
     "tier": "less"
    },
    {
@@ -4908,7 +4908,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   "check": [
    {
     "q": "Where does reviewing stop paying for score A in the worked example, and why?",
-    "a": "Past the 5 percent edge: a band pays while its fraud rate beats $25 / $2,500 = 1.00 percent, and the band from 5 to 10 percent runs at 0.8 percent."
+    "a": "Past the 5 percent edge. A band pays only above a fraud rate of $25 / $2,500 = 1.00 percent, and the next band runs at 0.8 percent."
    },
    {
     "q": "What does SentiLink ask for in the file itself?",
@@ -5128,7 +5128,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Before sampling: 180 deploys against 176 linked tickets means 4 deploys have no ticket at all. Expect the auditor to ask about every one of them.",
      "Exception rate in the sample: 2 of 25, or 8%. The late approval counts, because the control is approval before release.",
      "Rate the deficiency: an unapproved billing change could misstate revenue. A monthly revenue reconciliation that finance reviews might catch a wrong change, as a compensating control; the auditor decides how much weight it carries.",
-     "Fix it in the tool, not by reminders: the release pipeline refuses a deploy without an approved ticket, an emergency change gets its ticket within one business day, and a second person reviews the weekly deploy list."
+     "Fix it in the tool, not by reminders: the release pipeline refuses a deploy without an approved ticket, an emergency change gets a short ticket approved before release and its full record within one business day, and a second person reviews the weekly deploy list."
     ],
     "tier": "less"
    },
@@ -5501,7 +5501,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ul": [
      "**Trial balance**: every general ledger account with its number, name, type and balance at a date, and because debits equal credits, the values add up to 0 when debits are positive and credits negative.",
      "**Chart of accounts mapping**: each client account goes to a group in the audit firm's own chart of accounts, which rolls up to financial statement lines, so the same templates and tests work for every client.",
-     "**Risk and control matrix**: one row per control, with the risk it covers, the control activity, owner, frequency, manual or automated, preventive or detective, and the test and its result.",
+     "**Risk and control matrix**: usually one row per control, with the risk it covers, the control activity, owner, frequency, manual or automated, preventive or detective, and the test and its result.",
      "**PBC list** (prepared by client): the auditor's request list of documents and system exports, each with an owner and a due date.",
      "**Engagements**: a SOC 2 runs scope, an optional readiness check, the observation period, requests, testing and the report, while a SOX audit runs planning and risk assessment, walk-throughs, interim testing, year-end testing and the report on deficiencies."
     ],
@@ -5557,12 +5557,12 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**Chart of accounts mapping** links the client's accounts to the audit firm's own chart of accounts: standard groups such as Cash, Accounts receivable or Revenue that roll up into financial statement lines. In Fieldguide, its AI suggests a group from the firm's chart of accounts for each account; a person reviews the Mapped Group column, and Finalize Import stays disabled until every account has a group.",
+    "p": "**Chart of accounts mapping** links the client's accounts to the audit firm's own chart of accounts: standard groups such as Cash, Accounts receivable or Revenue that roll up into financial statement lines. In Fieldguide, its AI suggests a group from the firm's chart of accounts for each account; a person reviews the Mapped Group column, and Finalize Import stays disabled until every account has a group and that person clicks \"Yes, I've reviewed\".",
     "tier": "less"
    },
    {
     "part": "deep",
-    "p": "A **risk and control matrix** (Fieldguide calls it a risk control matrix) is the table the audit runs on: what could go wrong, which control prevents or detects it, and how the auditor will test it. In Fieldguide each sheet has its own CSV import template; Control Activity and Section are required, a blank Control Key gets a unique key assigned, and data imports only into a sheet with no existing rows.",
+    "p": "A **risk and control matrix** (Fieldguide calls it a risk control matrix) is the table the audit runs on: what could go wrong, which control prevents or detects it, and how the auditor will test it. In Fieldguide each sheet has its own CSV import template; Section is required (as is Control Activity if the sheet has it), a blank Control Key gets a unique key assigned, and data imports only into a sheet with no existing rows.",
     "tier": "less"
    },
    {
@@ -5686,7 +5686,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "q": "In Fieldguide, what must happen before you can finalize a trial balance import?",
-    "a": "Every account needs a group in the Mapped Group column; the AI suggests one, a person reviews it, and Finalize Import stays disabled until all are mapped."
+    "a": "Every account needs a group in the Mapped Group column. The AI suggests one. A person checks it and clicks \"Yes, I've reviewed\" to enable Finalize Import."
    }
   ],
   "sources": [
@@ -5807,7 +5807,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**SEC Rule 17a-4.** Paragraph (b)(4) covers originals of all communications received and copies of all sent relating to the business as such, including inter-office memos and communications under the self-regulatory organizations' rules on communications with the public: at least 3 years, the first 2 easily accessible. Paragraph (f) sets the rules for electronic recordkeeping systems: either a complete time-stamped audit trail of all changes and deletions, with who made them and when, that lets the original be recreated, or storage exclusively in a non-rewriteable, non-erasable format (WORM). Either way the system must verify storage automatically, be able to download and transfer records with their audit trail in a human-readable and a reasonably usable electronic format, and keep a backup. Paragraph (j) requires prompt production when the SEC asks.",
+    "p": "**SEC Rule 17a-4.** Paragraph (b)(4) covers originals of all communications received and copies of all sent relating to the business as such, including inter-office memos and communications under the self-regulatory organizations' rules on communications with the public: at least 3 years, the first 2 easily accessible. Paragraph (f) sets the rules for electronic recordkeeping systems: either a complete time-stamped audit trail of all changes and deletions, with who made them and when, that lets the original be recreated, or storage exclusively in a non-rewriteable, non-erasable format (WORM). Either way the system must verify storage automatically, be able to download and transfer records with their audit trail in a human-readable and a reasonably usable electronic format, and have a backup system or other redundancy. Paragraph (j) requires prompt production when the SEC asks.",
     "tier": "less"
    },
    {
@@ -5832,7 +5832,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**The December 2026 proposal.** On December 10, 2026 the SEC proposed (Release 34-107098) a safe harbor for investment advisers, broker-dealers, security-based swap entities, municipal advisors and credit rating agencies: no recordkeeping violation for missing off-channel records if the firm adopts and implements written policies reasonably designed to detect and prevent them, reviews them at least annually and fixes deficiencies promptly, and keeps records of all three. Comments are due February 12, 2027; as of December 2026 it has not been adopted.",
+    "p": "**The December 2026 proposal.** On December 10, 2026 the SEC proposed (Release 34-107098) a safe harbor for investment advisers, broker-dealers, security-based swap entities, municipal advisors and credit rating agencies: no recordkeeping violation for missing off-channel records if the firm adopts and implements written policies reasonably designed to detect and prevent them, with a list of approved platforms and yearly staff training, reviews them at least annually and fixes deficiencies promptly, and keeps records of all this. Comments are due February 12, 2027; as of December 2026 it has not been adopted.",
     "tier": "less"
    },
    {
@@ -5852,11 +5852,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ol": [
      "**List the channels**: email, Teams chat and calls, desk phones and trader turrets, mobile texts and any approved messaging app, and who uses which.",
      "**Capture all of them, and prove it**: a recorder or connector that fails quietly is a recordkeeping failure. Daily checks compare what each platform sent with what reached the archive and alert on gaps; Rule 17a-4(f) itself asks for automatic verification of the storage process.",
-     "**Store** under 17a-4(f): WORM or an audit-trail system, a backup copy, and the undertaking from a designated executive officer or a third party.",
-     "**Retain by record type**: 3 years for broker-dealer communications, 6 years where FINRA Rule 4511 sets no other period, 1 year for CFTC oral records and 5 years for most other CFTC records; then dispose of them under policy unless a hold applies.",
+     "**Store** under 17a-4(f): WORM or an audit-trail system, a backup system or other redundancy, and the undertaking from a designated executive officer or a third party.",
+     "**Retain by record type**: 3 years for broker-dealer communications, 6 years under FINRA Rule 4511 where no other rule sets a period, 1 year for CFTC oral records and 5 years for most other CFTC records; then dispose of them under policy unless a hold applies.",
      "**Supervise** under FINRA Rule 3110: risk-based sampling or keyword review, done by a principal, with a record of who reviewed what, when, and the action taken.",
      "**Hold and produce**: holds that override retention in the system itself, search across channels, and export with senders, times and the audit trail in a usable electronic format when the SEC, FINRA, the CFTC or a court asks.",
-     "**Prevent off-channel use**: written policies and approved tools, ways to detect use of unapproved channels, a review at least once a year with prompt fixes, and records of both, which are the conditions the December 2026 proposal would reward."
+     "**Prevent off-channel use**: written policies, a list of approved platforms, yearly staff training, ways to detect unapproved channels, a review at least once a year with prompt fixes, and records of all this, which are the conditions the December 2026 proposal would reward."
     ],
     "tier": "less"
    },
@@ -5928,7 +5928,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   "check": [
    {
     "q": "Besides WORM or an audit trail, what else does Rule 17a-4(f) ask of an electronic records system?",
-    "a": "Automatic verification of storage, a backup copy, and the ability to download and transfer records with their audit trail in a human-readable and reasonably usable electronic format."
+    "a": "Automatic verification of storage, a backup system or other redundancy, and the ability to download and transfer records with their audit trail in a human-readable and reasonably usable electronic format."
    },
    {
     "q": "A recorded futures call from March 16, 2026 falls under a legal hold placed on January 11, 2027. Can the archive delete it in March 2027?",
@@ -6086,7 +6086,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "points",
     "h": "Key points",
     "ul": [
-     "**PCI DSS v4.0.1** (June 2024) is the current version, and 51 future-dated requirements became mandatory on March 31, 2025, such as MFA (multi-factor authentication) for all access into the CDE (8.4.2).",
+     "**PCI DSS v4.0.1** (June 2024) is the current version, and 51 future-dated requirements became mandatory on March 31, 2025, such as MFA (multi-factor authentication) for all non-console access into the CDE (8.4.2).",
      "Twelve requirements sit under six goals: a secure network and systems (1 and 2), protect account data (3 and 4), manage vulnerabilities (5 and 6), strong access control (7, 8 and 9), monitor and test networks (10 and 11), and a security policy program (12).",
      "**Segmentation** (network controls that cut the CDE off from other networks) and **tokenization** (replacing the card number with a stand-in value) shrink the CDE, but the token vault and anything that can turn a token back into a card number stay in scope.",
      "Each card brand sets its own levels: for Visa, a merchant with over 6 million Visa transactions a year, or a service provider with over 300,000, is Level 1 and needs a yearly ROC by a QSA.",
@@ -6127,7 +6127,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "trap",
     "h": "Trap",
-    "trap": "Mixing up compensating controls and the customized approach. A compensating control needs a documented constraint; the customized approach needs none but must meet the objective, and the two can't be used together for one requirement.",
+    "trap": "Mixing up compensating controls and the customized approach. A compensating control needs a documented constraint; the customized approach needs none but must meet the objective, and the two can't be combined on the same systems, though one requirement may use each for different systems.",
     "tier": "more"
    },
    {
@@ -6159,7 +6159,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "Version 4.0.1 (June 2024) is the current version. Its 51 future-dated requirements became mandatory on March 31, 2025. They were 51 of the 64 requirements new in v4.0, such as MFA for all access into the CDE (8.4.2) and reviewing all user accounts at least once every six months (7.2.4). Version 4.0.1 fixed wording only: no requirement was added or removed, and v4.0 retired on December 31, 2024. The 2025 payment page rules (6.4.3 and 11.6.1) are explained in Fintech: payments, lending, identity and insurance.",
+    "p": "Version 4.0.1 (June 2024) is the current version. Its 51 future-dated requirements became mandatory on March 31, 2025. They were 51 of the 64 requirements new in v4.0, such as MFA for all non-console access into the CDE (8.4.2) and reviewing all user accounts at least once every six months (7.2.4). Version 4.0.1 added or removed no requirement, but it narrowed some: the 30-day patch rule covers only critical vulnerabilities again, and 8.4.2 covers only non-console access and exempts accounts that use only phishing-resistant factors. Version 4.0 retired on December 31, 2024. The 2025 payment page rules (6.4.3 and 11.6.1) are explained in Fintech: payments, lending, identity and insurance.",
     "tier": "less"
    },
    {
@@ -6177,7 +6177,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "h": "Deep dive: how it works, step by step",
     "ol": [
-     "Step 1, scope: confirm the CDE, the data flows, every place card data sits (backups included), connected systems and third parties. Requirement 12.5.2 asks the client to confirm its scope at least once every 12 months and after a significant change.",
+     "Step 1, scope: confirm the CDE, the data flows, every place card data sits (backups included), connected systems and third parties. Requirement 12.5.2 asks the client to confirm its scope at least once every 12 months and after a significant change; a service provider does it every six months (12.5.2.1).",
      "Step 2, choose the path: confirm the client's level and report type (a ROC by a QSA, or which SAQ) with its acquirer.",
      "Step 3, send the evidence request list: policies, configuration exports, the four quarterly ASV scan reports, internal scans, the yearly penetration and segmentation test reports, access review records, log retention settings, the yearly incident response plan test (12.10.2), and each provider's AOC.",
      "Step 4, fieldwork: the assessor examines documents and settings, observes processes and interviews staff.",
@@ -6261,7 +6261,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   "check": [
    {
     "q": "When did the 51 future-dated requirements become mandatory, and what is one of them?",
-    "a": "March 31, 2025. One is MFA for all access into the cardholder data environment (8.4.2)."
+    "a": "March 31, 2025. One is MFA for all non-console access into the cardholder data environment (8.4.2)."
    },
    {
     "q": "Who decides which report a business files, and what does the PCI Security Standards Council do?",
@@ -6269,7 +6269,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "q": "How often must a client confirm its PCI scope?",
-    "a": "At least once every 12 months and after a significant change (requirement 12.5.2)."
+    "a": "At least once every 12 months and after a significant change (12.5.2). A service provider does it every six months (12.5.2.1)."
    }
   ],
   "sources": [
@@ -6346,7 +6346,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ul": [
      "The **HITRUST CSF** maps each requirement to the laws and standards it supports, so one test can answer HIPAA, NIST and ISO questions together.",
      "The **e1** shows basic hygiene and the **i1** leading practices, scoring only whether each requirement is implemented, while the **r2** shows a full risk-based program scored on five maturity levels (policy, procedure, implemented, measured and managed).",
-     "Every domain must pass, with an average of at least 83 on the core requirements for an e1 or i1, or at least 62 on all requirements for an r2, whose weak requirements need a **corrective action plan (CAP)**, a dated fix plan.",
+     "Every domain must pass, with an average of at least 83 on the core requirements for an e1 or i1, or at least 62 on all requirements for an r2. Some weak requirements then need a **corrective action plan (CAP)**, a dated fix plan; the rest are recorded as gaps.",
      "**Inheritance** reuses scores from a provider's own HITRUST certification, such as a cloud platform's, for the parts that provider performs.",
      "The External Assessor must be independent of what it tests and has at most 90 days of fieldwork, then HITRUST's QA analysts re-perform a sample of its testing."
     ],
@@ -6406,7 +6406,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "HITRUST also offers an AI Security certification, on its own or together with an e1, i1 or r2.",
+    "p": "HITRUST also offers an AI Security certification. Its website says it can stand alone, but Assessment Handbook v1.2 (15.1.13) ties it to an underlying e1, i1 or r2 certification.",
     "tier": "less"
    },
    {
@@ -6584,7 +6584,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "short",
     "h": "Short answer",
     "ask": "Can you walk me through CMMC: the levels, who assesses them, and where it stands now?",
-    "p": "CMMC checks that defense contractors protect Federal Contract Information (FCI) at Level 1 and Controlled Unclassified Information (CUI) at Levels 2 and 3. Level 1 is a yearly self-assessment; Level 2 covers the 110 requirements of NIST SP 800-171, self-assessed or certified by a C3PAO (an accredited assessor firm); DIBCAC, a government team, assesses Level 3. As of December 2026 it is paused in Phase 1, which allows only the two self-assessment levels.",
+    "p": "CMMC checks that defense contractors protect Federal Contract Information (FCI) at Level 1 and Controlled Unclassified Information (CUI) at Levels 2 and 3. Level 1 is a yearly self-assessment; Level 2 covers the 110 requirements of NIST SP 800-171, self-assessed or certified by a C3PAO (an authorized assessor firm); DIBCAC, a government team, assesses Level 3. As of December 2026 it is paused in Phase 1, which allows only the two self-assessment levels.",
     "tier": "more"
    },
    {
@@ -6680,7 +6680,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "The card leaves one point open: the rule does not define who counts as participating in the Level 2 assessment process, so ask whether a PM's role needs the Tier 3 investigation.",
+    "p": "The card leaves one point open: the rule names the assessment team and the quality reviewer as people who need the Tier 3 investigation, but it does not mention project managers, so ask whether a PM's role needs it.",
     "tier": "less"
    },
    {
@@ -6837,7 +6837,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "short",
     "h": "Short answer",
     "ask": "A government client asks where its data lives and who can see it. What do you tell them?",
-    "p": "A FedRAMP certification covers one cloud service offering, and only inside its boundary. Each agency still grants its own authority to operate (ATO). Federal customer data, what an agency or its users put in, stays inside that boundary; contracts can add rules, such as keeping data in the US or support only by screened US persons. When a client asks, name the exact offering, its level and data locations, and send contract questions to compliance.",
+    "p": "A FedRAMP certification covers one cloud service offering, and only inside its boundary. Each agency still grants its own authority to operate (ATO). Federal customer data, what an agency or its users put in, stays inside that boundary; contracts can add rules, such as keeping data in the US or support only by screened US persons. When a client asks, name the exact offering, its class and data locations, and send contract questions to compliance.",
     "tier": "more"
    },
    {
@@ -6845,10 +6845,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Key points",
     "ul": [
      "Federal customer data is what an agency or its users upload or store, and FedRAMP's definition leaves out account information, service metadata, analytics and telemetry, though a contract can protect more (as of December 2026).",
-     "Impact levels follow how bad a breach would be: Class B matches Low, Class C Moderate and Class D High, and Class A is a starter class.",
-     "In 2026 the names changed: the Rev5 path (mostly a document review) leads to FedRAMP Certified, and **FedRAMP 20x** (automated, ongoing checks, started in March 2025) leads to FedRAMP Validated.",
+     "Classes replaced the old level names: Class B was Low, Class C Moderate and Class D High, and Class A is a starter class. A class shows how much assurance evidence the provider gives; the agency still sets its own system's impact level.",
+     "In 2026 the names changed: authorization is now called certification. Rev5 (mostly a document review) and **FedRAMP 20x** (automated, ongoing checks, started in March 2025) both lead to one label, FedRAMP Certified.",
      "The agency ATO: FedRAMP certifies the service, but each agency authorizes its own use and stays responsible for the risks to its mission, data and settings (FedRAMP at 15, December 9, 2026).",
-     "Contracts add data rules: a Defense Department cloud contract keeps government data in the US unless the contracting officer agrees in writing (DFARS 252.239-7010), and the Transportation Department requires its cloud support staff to be US persons with a background check (TAR 1239.7203)."
+     "Contracts add data rules: a Defense Department cloud contract keeps government data in the US or its outlying areas unless the contracting officer agrees in writing (DFARS 252.239-7010), and the Transportation Department requires its cloud support staff to be US persons with a background check (TAR 1239.7203)."
     ],
     "tier": "more"
    },
@@ -6902,7 +6902,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "A cloud service offering is one specific, packaged product or service. Its certification covers only the information resources inside its boundary: every resource likely to handle federal customer data, the metadata about that data, and the data flows between them. Third-party services it relies on must be listed with a reason and how their risks are reduced. FedRAMP's 2026 rules call this boundary the Minimum Assessment Scope.",
+    "p": "A cloud service offering is one specific, packaged product or service. Its certification covers only the information resources inside its boundary: every resource likely to handle federal customer data or affect its security, the metadata about that data, and the data flows between them. Third-party services it relies on must be listed with a reason and how their risks are reduced. FedRAMP's 2026 rules call this boundary the Minimum Assessment Scope.",
     "tier": "less"
    },
    {
@@ -6940,7 +6940,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "h": "Deep dive: how it works, step by step",
     "ol": [
-     "Step 1, name the offering: find it on the FedRAMP Marketplace and note its exact name, its designation (Certified or Validated), its class or impact level, and the agencies that use it.",
+     "Step 1, name the offering: find it on the FedRAMP Marketplace and note its exact name, its type (Rev5 or 20x), its class, and the agencies that use it.",
      "Step 2, data location: list the regions and services that hold the client's data, all inside the boundary.",
      "Step 3, who may see it: which roles, after what approval, and whether the contract sets a US persons or background check rule.",
      "Step 4, support tools: confirm that the ticket system, logs, screen sharing and any AI tool you use are inside the boundary or approved for the data; keep agency records out of anything that is not.",
@@ -6957,7 +6957,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "A short answer pattern to the agency's question about who can see its data, with your own facts filled in: our offering is listed on the FedRAMP Marketplace at Moderate; your data stays in its US regions inside the certified boundary; only named support roles can reach it, after your admin approves access; any staffing rule in your contract applies on top. I will send this in writing, and compliance will confirm the contract terms.",
+    "p": "A short answer pattern to the agency's question about who can see its data, with your own facts filled in: our offering is listed on the FedRAMP Marketplace as Class C (Moderate); your data stays in its US regions inside the certified boundary; only named support roles can reach it, after your admin approves access; any staffing rule in your contract applies on top. I will send this in writing, and compliance will confirm the contract terms.",
     "tier": "less"
    },
    {
@@ -7005,7 +7005,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**Result:** 2 of the 4 items must stay inside the boundary; the answer to the client names the offering, the level, the data locations and who can see the data.",
+    "p": "**Result:** 2 of the 4 items must stay inside the boundary; the answer to the client names the offering, the class, the data locations and who can see the data.",
     "tier": "less"
    },
    {
@@ -7013,7 +7013,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Deep dive: common mistakes",
     "ul": [
      "Copying an agency's file into a personal or commercial tool to work faster.",
-     "Answering yes to FedRAMP High when the listing shows Moderate.",
+     "Answering yes to Class D (High) when the listing shows Class C (Moderate).",
      "Forgetting that an agency's ATO can add its own conditions.",
      "Mixing up FedRAMP and CMMC: FedRAMP covers a cloud service sold to agencies; CMMC covers a defense contractor's own systems."
     ],
@@ -7022,16 +7022,16 @@ window.GUIDE = (window.GUIDE || []).concat([
   ],
   "check": [
    {
-    "q": "Which classes match the Low, Moderate and High impact levels?",
-    "a": "Class B matches Low, Class C Moderate and Class D High. Class A is a starter class."
+    "q": "Which FedRAMP classes replaced the old Low, Moderate and High labels?",
+    "a": "Class B was Low, Class C Moderate and Class D High; Class A is a starter class. A class shows assurance evidence, not an agency system's impact level."
    },
    {
-    "q": "What is the difference between FedRAMP Certified and FedRAMP Validated?",
-    "a": "Certified comes from the Rev5 path, mostly a document review. Validated comes from FedRAMP 20x, with automated, ongoing checks."
+    "q": "What is the difference between the Rev5 and 20x certification types?",
+    "a": "Rev5 is mostly a review of documents. 20x relies on automated, ongoing checks. Both lead to the same label, FedRAMP Certified."
    },
    {
     "q": "Where must a Defense Department cloud contract keep government data?",
-    "a": "In the US, unless the contracting officer agrees in writing (DFARS 252.239-7010)."
+    "a": "In the US or its outlying areas, unless the contracting officer agrees in writing (DFARS 252.239-7010)."
    }
   ],
   "sources": [
@@ -7051,9 +7051,9 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "20x launched in March 2025; first full 20x Class C certification in October 2026; Class D and Class G pilots in January 2027; agencies remain responsible for authorizing their use; the Board no longer issues P-ATOs."
    },
    {
-    "title": "FedRAMP: Marketplace designations (as of 2026-12-23)",
-    "url": "https://www.fedramp.gov/brand/fedramp-marketplace/marketplace-designations/",
-    "why": "FedRAMP Certified (Rev5) against FedRAMP Validated (20x); Classes A to D and the levels they match."
+    "title": "FedRAMP: NTC-0004, initial outcome from RFC-0020, authorization designations (2026-02-25, read 2026-12-23)",
+    "url": "https://www.fedramp.gov/notices/0004/",
+    "why": "One label, FedRAMP Certified, for Rev5 and 20x; Classes B, C and D follow the old Low, Moderate and High baselines."
    },
    {
     "title": "FedRAMP RFC-0037: Proposed End of Life for FedRAMP Tailored LI-SaaS (as of 2026-12-23)",
@@ -7451,12 +7451,12 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "AI that makes or shapes decisions about people at work has its own rules, as of December 2026. New York City's Local Law 144 has required, since July 5, 2023, a bias audit done within one year before use and a notice 10 business days before automated tools are used for hiring or promotion; AI at work: use cases, value and rules covers bias audits. Since January 1, 2026, Illinois (Public Act 103-0804) has treated AI that discriminates in hiring, promotion, discipline or firing as a civil rights violation, and also ZIP codes used as a stand-in for a protected group and AI used without telling staff. Its notice rules were proposed on May 15, 2026; I found no final rule as of December 23, 2026. In California, Civil Rights Council rules on automated decision systems at work have applied since October 1, 2025, and the privacy agency's rules on automated decisionmaking technology (ADMT) for hiring, pay, promotion and firing apply from January 1, 2027, the day Colorado's 2026 law (SB 26-189) starts. In the EU, AI used to recruit, select, promote, fire, allocate tasks or monitor workers is high risk under the AI Act from December 2, 2027. Employers must tell workers and their representatives first, and emotion recognition at work has been banned since February 2, 2025.",
+    "p": "AI that makes or shapes decisions about people at work has its own rules, as of December 2026. New York City's Local Law 144 has required, since July 5, 2023, a bias audit done within one year before use and a notice 10 business days before automated tools are used for hiring or promotion; AI at work: use cases, value and rules covers bias audits. Since January 1, 2026, Illinois (Public Act 103-0804) has treated AI that discriminates in hiring, promotion, discipline or firing as a civil rights violation, and also ZIP codes used as a stand-in for a protected group and AI used without telling staff. Its notice rules, proposed on May 15, 2026 and withdrawn in June, were proposed again on December 18, 2026; none is final. In California, Civil Rights Council rules on automated decision systems at work have applied since October 1, 2025, and the privacy agency's rules on automated decisionmaking technology (ADMT) for hiring, pay, promotion and firing apply from January 1, 2027, the day Colorado's 2026 law (SB 26-189) starts; the Attorney General's office said on December 11, 2026 that it will not enforce it for the first three months. In the EU, AI used to recruit, select, promote, fire, allocate tasks or monitor workers is high risk under the AI Act from December 2, 2027. Employers must tell workers and their representatives first, and emotion recognition at work has been banned since February 2, 2025.",
     "tier": "less"
    },
    {
     "part": "deep",
-    "p": "The EU Pay Transparency Directive (2023/970) adds duties on pay data. Applicants must get the starting pay or its range before the interview, and may not be asked about past pay. Workers can ask in writing for their own pay level and the average pay, by sex, of workers doing the same work or work of equal value, and must get it within two months. Employers with 150 or more workers first report their gender pay gap by June 7, 2027, and those with 100 to 149 by June 7, 2031. Countries had to make it national law by June 7, 2026; on December 16, 2026 the European Commission sent formal notices to 7 of them (Denmark, Croatia, Cyprus, Luxembourg, Hungary, the Netherlands and Portugal) for not reporting that they had. Where an answer would reveal one identifiable worker's pay, a country may limit it to workers' representatives, the labor inspectorate or the equality body.",
+    "p": "The EU Pay Transparency Directive (2023/970) adds duties on pay data. Applicants must get the starting pay or its range in time to negotiate, such as in the job ad, and may not be asked about past pay. Workers can ask in writing for their own pay level and the average pay, by sex, of workers doing the same work or work of equal value, and must get it within two months. Employers with 150 or more workers first report their gender pay gap by June 7, 2027, and those with 100 to 149 by June 7, 2031. Countries had to make it national law by June 7, 2026; on December 16, 2026 the European Commission sent formal notices to 7 of them (Denmark, Croatia, Cyprus, Luxembourg, Hungary, the Netherlands and Portugal) for not reporting that they had. Where an answer would reveal one identifiable worker's pay, a country may limit it to workers' representatives, the labor inspectorate or the equality body.",
     "tier": "less"
    },
    {
@@ -7467,7 +7467,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: why the job needs it",
-    "p": "vCluster Labs' People Engineer posting asks the engineer to own access controls and privacy for sensitive employee information, and to treat pay, performance and personal data with care from day one. The posting says the company is growing across more than 20 countries and asks for experience with employer of record (EOR) models, where another company legally employs staff for you in a country where you have no entity. The HR answer agent the posting describes in Slack answers questions on benefits, time off, policies and payroll, so it reads exactly the data these rules protect.",
+    "p": "vCluster Labs' People Engineer posting asks the engineer to own access controls and privacy for sensitive employee information, and to treat pay, performance and personal data with care from day one. The posting says the company is growing across more than 20 countries and lists as a plus familiarity with employer of record (EOR) models, where another company legally employs staff for you in a country where you have no entity. The HR answer agent the posting describes in Slack answers questions on benefits, time off, policies and payroll, so it reads exactly the data these rules protect.",
     "tier": "less"
    },
    {
@@ -7542,7 +7542,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "ol": [
      "Count what had no permission: 10 allowed fields plus the 6 named extras make 16, and 6 / 16 = 37.5 percent of them were outside the works agreement.",
-     "Test the lawful basis. The company relied on its legitimate interest in testing. The court found the extra fields were not necessary for a test, because fake (dummy) data would have done, so that basis failed for them.",
+     "Test the lawful basis. The company relied on its legitimate interest in testing. The court found the extra fields were not necessary: the works agreement left them out, and the company never claimed the test needed them. So that basis failed.",
      "Work out the damages: the court awarded EUR 200 of the EUR 3,000 claimed, 200 / 3,000 = about 6.7 percent. It saw the harm in the loss of control over the data itself.",
      "Turn the lesson into code: the loader gets an allowlist that matches the works agreement, test systems get fake data, and the load fails if a new field appears."
     ],
@@ -7568,7 +7568,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   "check": [
    {
     "q": "Why did the Workday test load in Germany cost the employer damages?",
-    "a": "It sent fields the works agreement did not allow, such as salary and tax ID; fake data would have done, so the legitimate interest basis failed."
+    "a": "It sent fields the works agreement did not allow, such as salary and tax ID; the test did not need them, so the legitimate interest basis failed."
    },
    {
     "q": "What can a worker in the EU ask about pay under the Pay Transparency Directive?",
@@ -7683,7 +7683,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "Illinois Joint Committee on Administrative Rules: Flinn Report, volume 50, issue 20 (2026-05-15)",
     "url": "https://ilga.gov/documents/commission/jcar/flinn/20260515_May%2015,%202026%20-%20Issue%2020.pdf",
-    "why": "The Department of Human Rights proposed its AI notice rules (56 IAC 2520); no final rule found as of 2026-12-23"
+    "why": "The Department of Human Rights first proposed its AI notice rules (56 IAC 2520), later withdrawn and proposed again on 2026-12-18"
    },
    {
     "title": "NYC Department of Consumer and Worker Protection: automated employment decision tools (as of 2026-12-23)",
@@ -7802,12 +7802,12 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "A regulated entity (a business of any size that does business in Washington or targets its people) needs consent to collect consumer health data, except what is needed for the product or service the person asked for, and a separate consent to share it. Consent must be a clear affirmative act (opt-in). Accepting general terms, hovering over or closing a banner, or a deceptive design does not count, and the request must name the categories of data, the purpose, who receives it and how to withdraw. Selling needs a valid authorization signed by the person, separate from consent, which expires one year after signing. People can see their data and the list of third parties, delete it (backups included) and withdraw consent; the business answers within 45 days, once extendable by 45 more. It is illegal to put a geofence (a virtual border of 2,000 feet or less) around a place that gives in-person health care to identify or track people, collect their data or send them ads. A violation is an unfair or deceptive act under Washington's Consumer Protection Act, so both the Attorney General and consumers can sue. The geofence ban has applied since July 23, 2023, the rest since March 31, 2024 (June 30, 2024 for small businesses).",
+    "p": "A regulated entity (a business of any size that does business in Washington or targets its people) needs consent to collect consumer health data, except what is needed for the product or service the person asked for, and a separate consent to share it, with the same exception. Consent must be a clear affirmative act (opt-in). Accepting general terms, hovering over or closing a banner, or a deceptive design does not count, and the request must name the categories of data, the purpose, who receives it and how to withdraw. Selling needs a valid authorization signed by the person, separate from consent, which expires one year after signing. People can see their data and the list of third parties, delete it (backups included) and withdraw consent; the business answers within 45 days, once extendable by 45 more. It is illegal to put a geofence (a virtual border of 2,000 feet or less) around a place that gives in-person health care to identify or track people, collect their data or send them ads. A violation is an unfair or deceptive act under Washington's Consumer Protection Act, so both the Attorney General and consumers can sue. The geofence ban has applied since July 23, 2023, the rest since March 31, 2024 (June 30, 2024 for small businesses).",
     "tier": "less"
    },
    {
     "part": "deep",
-    "p": "Other states followed. Nevada's law (NRS 603A.400 to 603A.550, from SB 370 of 2023) has applied since March 31, 2024; it bans geofences within 1,750 feet of medical facilities and other in-person care, and only the Attorney General enforces it. Connecticut's privacy law (CTDPA, in force since July 1, 2023) treats consumer health data as sensitive data that needs consent, bans selling it without consent and bans geofences around mental, reproductive or sexual health facilities; its consumer health data rules reach businesses of any size, and only the Attorney General enforces them. Most other state privacy laws treat health data as sensitive too: Virginia needs opt-in consent to process a mental or physical health diagnosis, and California's CCPA lets people limit the use of sensitive personal information, which includes information about their health.",
+    "p": "Other states followed. Nevada's law (NRS 603A.400 to 603A.550, from SB 370 of 2023) has applied since March 31, 2024; it bans geofences within 1,750 feet of medical facilities and other in-person care, and people cannot sue under it; state officials and district attorneys enforce it. Connecticut's privacy law (CTDPA, in force since July 1, 2023) treats consumer health data as sensitive data that needs consent, bans selling it without consent and bans geofences around mental, reproductive or sexual health facilities; its consumer health data rules reach businesses of any size, and only the Attorney General enforces them. Most other state privacy laws treat health data as sensitive too: Virginia needs opt-in consent to process a mental or physical health diagnosis, and California's CCPA lets people limit the use of sensitive personal information, which includes information about their health.",
     "tier": "less"
    },
    {
@@ -7940,7 +7940,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "q": "How do Washington's and Nevada's consumer health laws differ on geofences and lawsuits?",
-    "a": "Washington bans geofences of 2,000 feet or less around in-person care and lets consumers sue; Nevada bans them within 1,750 feet and only its Attorney General enforces."
+    "a": "Washington bans geofences of 2,000 feet or less around in-person care and lets consumers sue; Nevada bans them within 1,750 feet and gives consumers no right to sue."
    },
    {
     "q": "In the one-week audit, 42,000 of 300,000 condition-page events reached ad platforms with ad consent denied. What share is that, and what is the fix?",

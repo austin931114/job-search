@@ -105,6 +105,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       sf_clone: { g: SF, t: "Snowflake: cloning considerations", u: SFD + "user-guide/object-clone" },
       sf_clonestore: { g: SF, t: "Snowflake: data storage considerations, cloned tables share micro-partitions", u: SFD + "user-guide/tables-storage-considerations" },
       sf_share: { g: SF, t: "Snowflake: about Secure Data Sharing", u: SFD + "user-guide/data-sharing-intro" },
+      sf_autofill: { g: SF, t: "Snowflake: auto-fulfillment for listings (Cross-Cloud Auto-Fulfillment, refreshed every 1 minute to 8 days)", u: SFD + "collaboration/provider-listings-auto-fulfillment" },
+      sf_autofillcost: { g: SF, t: "Snowflake: auto-fulfillment costs (the provider pays for the transfer, storage and compute)", u: SFD + "collaboration/provider-understand-cost-auto-fulfillment" },
       sf_hll: { g: SF, t: "Snowflake: estimating the number of distinct values (HyperLogLog)", u: SFD + "user-guide/querying-approximate-cardinality" },
       sf_iceberg: { g: SF, t: "Snowflake: Apache Iceberg tables", u: SFD + "user-guide/tables-iceberg" },
       sf_distinct: { g: SF, t: "Snowflake: IS [ NOT ] DISTINCT FROM", u: SFD + "sql-reference/functions/is-distinct-from" },

@@ -58,20 +58,17 @@ One new behavioral question: a mistake you made and what you learned. A written 
 ## 4. Open items from the first round
 
 ### Takeaway
-Project Manager reports from 2025 or 2026: none found. The CMMC rule (32 CFR 170.9) requires a Tier 3 background investigation for all C3PAO company personnel "participating in the Level 2 certification assessment process", naming the assessment team and the quality assurance person, and lets people who are not eligible for Tier 3 meet a Defense Department "equivalent" instead. The rule does not say whether a project manager who is not an assessor counts as participating. A Tier 3 is not a security clearance.
+Project Manager reports from 2025 or 2026: none found. The CMMC rule (32 CFR 170.9) requires a Tier 3 background investigation for all C3PAO company personnel "participating in the Level 2 certification assessment process", naming the assessment team and the quality assurance person. The rule does not say whether a project manager who is not an assessor counts as participating.
 
 ### Cited Findings
 - 170.9(b)(3): C3PAOs shall "Require all C3PAO company personnel participating in the Level 2 certification assessment process to complete a Tier 3 background investigation resulting in a determination of national security eligibility. This includes the CMMC Assessment Team and the quality assurance individual. This Tier 3 background investigation will not result in a security clearance and is not being executed for the purpose of government employment." It is started on the SF 86 form, and the positions are "non-critical sensitive" with a "Moderate Risk" designation (read 2026-12-23; [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9); the page shows no amendment date).
-- 170.9(b)(4): the same personnel "who are not eligible to obtain a Tier 3 background investigation" must "meet the equivalent of a favorably adjudicated Tier 3 background investigation. DoD will determine the Tier 3 background investigation equivalence for use with the CMMC Program only." (same source).
 - The quality assurance person must be a CMMC Certified Assessor (b)(13) (same source).
 - 170.4 defines the Assessment Team for Level 2 as the CMMC Certified Assessors and CMMC Certified Professionals taking part; "participating" is not defined (read 2026-12-23; [32 CFR 170.4](https://www.law.cornell.edu/cfr/text/32/170.4)).
 - CAICO, the body that certifies CMMC professionals: CCPs and CCAs must "Hold an active Tier 3 favorable determination". The Defense Department is to give the CAICO a list of "equivalent" background checks that meet the requirement, and the CAICO will share the list once it has it. A Tier 3 cannot be expedited, though a current clearance "may expedite" processing (as of 2024-09-25; [CAICO FAQ](https://cyberab.org/portals/0/Documents/FAQforcurrentCCPCCA9252024.pdf)). Older source; no later list of equivalents was found (searched 2026-12-23).
 - A staffing blog applies the Tier 3 rule to CCAs and CCPs and says nothing about project managers (as of 2026-10-26; [ClearedJobs.Net](https://blog.clearedjobs.net/cmmc-level-2-staffing/)).
-- None of Tevora's 21 postings mentions citizenship, a clearance or a background investigation (first round, as of 2026-12-23).
 
 ### Inferences
 - Coordinating a Level 2 assessment (scheduling fieldwork, sending evidence requests, handling the client) could be read as "participating" or not. "This includes" names the team and quality assurance as examples, not as a closed list. Only Tevora can say how it reads it.
-- The PM sits in a PMO that serves every practice (PCI, SOC, ISO and others), so Tevora may be able to keep a PM off CMMC assessments if needed.
 
 ### Gaps
 - The Defense Department FAQ answers; its list of Tier 3 equivalents; how Tevora applies the rule to PMO staff.
@@ -83,14 +80,13 @@ Replace "the rule text could not be read" with section 4, sharpen the recruiter 
 
 ### Cited Findings
 - Rule facts: section 4.
-- Recruiter question to replace question 5 (wording set in review on 2026-12-23): "Would this role take part in CMMC Level 2 assessments, and what background investigation would that need?" Basis: [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9).
-- The risk section can say: Tier 3 is a background investigation, not a security clearance, and the open question is whether the PM counts as taking part in Level 2 assessments.
+- Question 5, new wording (set in review on 2026-12-23): "Would this role take part in CMMC Level 2 assessments, or only in the readiness work before them?" Basis: [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9).
 - New question for the card: a mistake you made and what you learned [candidate reports only] (section 3).
 - Built In lists an earlier posting of the same Project Manager (Level 1) job, hybrid in Irvine or Fairfax, at $69K to $80K; Built In says it was removed on 2025-12-01. Keep the card's pay from the current posting, $72,384 to $85,000 (review, read 2026-12-23; [Built In](https://builtin.com/job/project-manager/7262813)).
 - Coverage line for the card: 1point3acres 0 (searched), Blind 0 interview posts (searched), LeetCode 0 (searched), Glassdoor about 2 new (none for a PM, none from 2025 or 2026), Reddit and Indeed not searched (blocked).
 
 ### Inferences
-- The posting itself still names no clearance.
+- None.
 
 ### Gaps
 - As in section 4.

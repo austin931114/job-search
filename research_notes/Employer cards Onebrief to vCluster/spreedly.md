@@ -195,10 +195,10 @@ Ordered for this job (subject ids from `site/data/subjects.js`):
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The real risks: payments and SDK depth, a level that may sit above entry (coaching, Tier 3 groundwork, Jobicy's "Senior" tag), a work sample whose format is unknown (engineering roles got take-home coding, older ones in Ruby), unknown incident or on-call hours, and occasional travel to Durham.
+The real risks: payments and SDK depth, a level that may sit above entry (coaching, Tier 3 groundwork, Jobicy's "Senior" tag), a work sample whose format is unknown (engineering roles got take-home coding, older ones in Ruby), unknown incident or on-call hours, and occasional travel to Durham.
 
 ### Cited Findings
-- Work authorization, in the Jobicy copy (2026-12-15) and the saved copy (2026-12-21) but not on the live page read 2026-12-23: "At this time Spreedly is unable to provide sponsorship for employment"; Spreedly is "not set up to support remote employees who reside in New York"; finalists need "a successful background and reference check"; no citizenship or clearance wording (as of 2026-12-15). [Jobicy copy](https://jobicy.com/jobs/155268-support-engineer-2)
+- Work authorization, in the Jobicy copy (2026-12-15) and the saved copy (2026-12-21) but not on the live page read 2026-12-23: "At this time Spreedly is unable to provide sponsorship for employment"; Spreedly is "not set up to support remote employees who reside in New York"; finalists need "a successful background and reference check" (as of 2026-12-15). [Jobicy copy](https://jobicy.com/jobs/155268-support-engineer-2)
 - Wellfound shows "Visa Sponsorship: Not Available", relocation allowed, and a remote policy of "In office - WFH flexibility", which conflicts with "Remote, USA" on the other copies (as of 2026-12-23). [Wellfound copy](https://wellfound.com/jobs/5194800-support-engineer)
 - Level: Jobicy tags the experience level "Senior"; the title has no Senior word; the duties include coaching teammates and owning cross-functional projects; Jobicy's salary estimate (about $115,000 median) is Jobicy's own, not Spreedly's (as of 2026-12-15). [Jobicy copy](https://jobicy.com/jobs/155268-support-engineer-2)
 - Payments experience is "strongly preferred"; Ruby on Rails, React, Android or iOS SDKs and Zendesk or Jira are nice to have (as of 2026-12-23). [Wellfound copy](https://wellfound.com/jobs/5194800-support-engineer)
@@ -209,7 +209,7 @@ No clearance or citizenship wording. The real risks: payments and SDK depth, a l
 
 ### Inferences
 - Risk order: (1) payments and SDK knowledge, the most likely place to lose points, so learn section 3 before the first call; (2) the level, since coaching and Tier 3 groundwork suggest the team wants a few years of support behind the hire, so be honest about having no support title and lead with investigation stories; (3) the work sample, which may include reading or writing Ruby, so ask the recruiter what it is and how long it takes; (4) hours, since round-the-clock Tier 1 coverage may mean an escalation rotation; (5) travel to Durham, likely occasional.
-- Clearance and citizenship: no wording in any copy. The sponsorship line is only in the Jobicy and saved copies; settle work authorization at the first call (as of 2026-12-23).
+- The sponsorship line is only in the Jobicy and saved copies (as of 2026-12-23).
 
 ### Gaps
 - On-call, weekend and holiday coverage; the time zone of the team; how often staff visit Durham; the pay range.

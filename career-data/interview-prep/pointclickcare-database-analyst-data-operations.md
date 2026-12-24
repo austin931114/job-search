@@ -117,6 +117,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: hand-written SQL from a schema, with joins, functions and keys.
 - More important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks`: transactions, rollback and blocking during big changes; the database guide covers SQL Server isolation levels.
+- More important: [Data fixes and database releases: SQL Server, Liquibase, Power BI](../../site/subject.html?id=db-release) `db-release`: SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches.
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: large changes and batches.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: validating before and after.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: imports for implementations, half-finished loads, reruns that are safe to repeat.
@@ -124,7 +125,8 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: scripts from teammates, Git or AI tools.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the consultant role, notes, due dates and updates.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: patient data in tickets and logs.
-- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the EHR, clinical and billing data rules behind what the posting prefers; nothing on skilled nursing.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the EHR, clinical and billing data rules behind what the posting prefers; skilled nursing is in Health plans, networks and the numbers behind them.
+- More important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: skilled nursing and senior living data, which the posting prefers: residents, census, MDS 3.0 and PDPM.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a SQL test is in every database report found.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start` and [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: in case the SQL test arrives as a timed online test; no reports either way on its platform.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the shared on-call rotation.
@@ -132,14 +134,10 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - Less important: [Git](../../site/subject.html?id=git) `git` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Git, Bash or PowerShell are preferred.
 - Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: imports for new customers.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
+- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: only its paragraph on older Microsoft tools, which says what SSIS and SSRS are; old tests named them.
 - Can skip: none (no reports either way).
 
-Missing from the site (site search, 2026-12-23; [19]):
-- SQL Server error handling for data fixes: `SET XACT_ABORT`, `TRY...CATCH`, `THROW`, `XACT_STATE()` and `@@TRANCOUNT`. None appears; the database guide's rollback text is not specific to SQL Server.
-- Backing up and auditing changed rows: `SELECT INTO` a holding table, `OUTPUT deleted.* INTO` an audit table, counts before and after.
-- Batched large changes in SQL Server: `TOP (n)` loops, log growth, lock escalation. The site's batch text covers loads, not change scripts.
-- Skilled nursing and senior living data: residents, census, MDS 3.0 assessments, PDPM billing, long-term and post-acute care.
-- SSIS and SSRS (low priority): the posting does not name them, but the 2016 to 2017 tests did, so know what they are (SSIS moves and transforms data; SSRS builds reports; [18]).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

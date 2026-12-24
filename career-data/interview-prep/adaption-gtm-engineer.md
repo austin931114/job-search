@@ -124,6 +124,7 @@ In order of importance:
 - More important: [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: route the right people to the right next step.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for sellers, and when a person must take over.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code, agents and MCP every day; it explains how MCP works and how to work with a coding agent such as Claude Code.
+- More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: the posting asks you to build with MCP servers every day; it builds a small server with one tool and says how to make it safe for real data.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs and webhooks are named in the posting.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python or TypeScript on real account data.
@@ -142,8 +143,7 @@ In order of importance:
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: no reports either way, and the posting names no pricing or retention topic; it explains why AI agents now do research and outreach that once needed more sales seats, and how software prices moved to usage and outcomes, which can help with why Adaption.
 
 Missing from the site:
-- A Claude Code skill, and an MCP server built to give sellers account research: the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, and its MCP term and quiz questions cover what a server offers and how it answers a bad tool call, but nothing shows how to write a skill or build a server; the site has no match for Claude Code skills.
-- Scoring accounts on product use in a self-serve trial (dataset uploads, runs, sign-ups): gtm-build covers intent signals and lead scoring, and onboarding uses product use in a health score, but nothing scores trial accounts on product use; no match for product-led or product-qualified.
+- A Claude Code skill that gives sellers account research: Building an MCP server now shows how to build the server, and the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, but nothing shows how to write a skill; the site has no match for Claude Code skills.
 
 ## Gaps and how to answer them (Less important)
 

@@ -229,10 +229,10 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-The posting has no clearance, citizenship or on-site wording. The real risks are the hours (noon to 9 PM Eastern), a likely on-call rotation with weekends and holidays, the "4+ years of advanced customer-facing technical support" ask with no support title, and a technical bar on database internals (MySQL query tuning, distributed SQL, memory) that the CV only partly covers. A LeetCode-style timed test is not reported for support in the reports through 2023, and there are no reports either way since then.
+The posting has no on-site wording. The real risks are the hours (noon to 9 PM Eastern), a likely on-call rotation with weekends and holidays, the "4+ years of advanced customer-facing technical support" ask with no support title, and a technical bar on database internals (MySQL query tuning, distributed SQL, memory) that the CV only partly covers. A LeetCode-style timed test is not reported for support in the reports through 2023, and there are no reports either way since then.
 
 ### Cited Findings
-- No citizenship, clearance or public trust wording in the JD; the form asks only work authorization and sponsorship, plus Greenhouse's standard voluntary veteran survey (as of 2026-12-16). [Report 011](../../career-data/reports/011-singlestore-2026-12-16.md)
+- The form asks work authorization and sponsorship, plus Greenhouse's standard voluntary veteran survey (as of 2026-12-16). [Report 011](../../career-data/reports/011-singlestore-2026-12-16.md)
 - Remote: Greenhouse office "Remote-US"; no travel stated (as of 2026-12-23). [Greenhouse API, job 8230462](https://boards-api.greenhouse.io/v1/boards/singlestore/jobs/8230462)
 - Hours: Monday to Friday, 9:00 AM to 6:00 PM Pacific, which is noon to 9:00 PM Eastern (as of 2026-12-23). [Greenhouse API, job 8230462](https://boards-api.greenhouse.io/v1/boards/singlestore/jobs/8230462)
 - On-call: earlier SingleStore support postings required "our on-call rotation that may include weekends and holidays" (West Coast, removed 2026-04-09; Cloud Database Support Engineer, date not shown) (as of 2026-12-23). [Built In](https://builtin.com/job/support-engineer-west-coast/8722576); [Greenhouse, Cloud Database Support Engineer](https://job-boards.greenhouse.io/singlestore/jobs/6866449)

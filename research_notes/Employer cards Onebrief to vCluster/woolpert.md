@@ -134,17 +134,17 @@ Woolpert is a global architecture, engineering and geospatial firm founded in 19
 - The CEO was not verified: the leadership page returned 404.
 - No source names Woolpert's ERP or project accounting system.
 
-## 6. Does this job need US citizenship or a clearance?
+## 6. Work authorization, and the CLEAR identity check
 
 ### Takeaway
-No. The posting has no citizenship or clearance line; it only says Woolpert cannot sponsor visas and applicants must already be allowed to work. The CLEAR step is an identity check, not a clearance and not a background check.
+The posting says Woolpert cannot sponsor visas and applicants must already be allowed to work. The CLEAR step is an identity check, not a background check.
 
 ### Cited Findings
-- No visa sponsorship; applicants must already be authorized to work; no citizenship or clearance line (as of 2026-12-22; [Woolpert posting](https://job-boards.greenhouse.io/woolpert/jobs/4541376009); [report 066](../../career-data/reports/066-woolpert-2026-12-22.md), gates).
+- No visa sponsorship; applicants must already be authorized to work (as of 2026-12-22; [Woolpert posting](https://job-boards.greenhouse.io/woolpert/jobs/4541376009); [report 066](../../career-data/reports/066-woolpert-2026-12-22.md), gates).
 - CLEAR checks identity only and does not screen candidates or affect hiring decisions (as of 2026-10-30; [Greenhouse, CLEAR FAQ for candidates](https://support.greenhouse.io/hc/en-us/articles/40497797083419-CLEAR-FAQ-for-candidates)).
 
 ### Inferences
-- Woolpert does defense and national government work, but this internal BI job reports on the firm's own finance and operations data, so a clearance is unlikely to matter. Some project data for defense clients could be restricted; ask if it comes up.
+- Woolpert does defense and national government work; this internal BI job reports on the firm's own finance and operations data.
 
 ### Gaps
 - None beyond those above.
@@ -196,7 +196,6 @@ No hard blocker. The main risk is that Power BI and DAX are required and missing
 - Pay is $75,400 to $94,300, which includes the $80,000 floor but tops out under the owner's $100,000 target (as of 2026-12-22; report 066, section D).
 - The CLEAR identity check is part of the application (as of 2026-12-22; report 066).
 - Interns reported a drug test and a background check, from a sample of three [candidate reports only] (year not visible; Glassdoor summary in section 1).
-- No citizenship or clearance wording (as of 2026-12-22; posting).
 
 ### Inferences
 - Honest framing for the gap: strong SQL, star schemas and data quality, Tableau dashboards, and Power BI study under way. Do not claim DAX experience.

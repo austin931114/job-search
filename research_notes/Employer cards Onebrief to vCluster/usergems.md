@@ -156,7 +156,7 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The risks are commercial: required Salesforce and CS years, a net retention target from day 60, a heavy unpaid work sample, slow or silent hiring, and possibly stale company claims.
+The risks are commercial: required Salesforce and CS years, a net retention target from day 60, a heavy unpaid work sample, slow or silent hiring, and possibly stale company claims.
 
 ### Cited Findings
 - Requires 2 to 4 years in Customer Success with metrics and at least 1 year of Salesforce; the candidate has neither a CSM title nor Salesforce (as of 2026-12-22; [evaluation report](../../career-data/reports/141-usergems-2026-12-22.md)).
@@ -164,7 +164,7 @@ No clearance or citizenship wording. The risks are commercial: required Salesfor
 - The mock account review was described as laborious for the pay, and the final round left one 2026 candidate with a poor view of the leaders. [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW85822627.htm))
 - Silence: one 2026 applicant heard nothing for 32 days; CSM loops average 31 days on Glassdoor. [candidate reports only] (section 1)
 - Evergreen listing first published 2024-10-13 (as of 2026-12-22; evaluation report).
-- No citizenship or clearance line; a remote-first company "with employees across the Americas and Europe"; company and department in-person off-sites around the world, how often not stated (as of 2026-12-23; posting).
+- A remote-first company "with employees across the Americas and Europe"; company and department in-person off-sites around the world, how often not stated (as of 2026-12-23; posting).
 
 ### Inferences
 - Pay ($100,000 to $125,000) is on target, so the main question is whether the candidate can show commercial ownership. Lead with ROI measurement and data, and say plainly that a quota-style retention target is new.

@@ -174,7 +174,7 @@ No hard blocker. The risks are pay, a possible trip to Charlotte, the gap in exp
 - Experiments, decision engines, LTV, retention and churn are missing from the CV; dbt and LookML are partial (as of 2026-12-18; report 050, section B).
 - An executive interview is part of the reported process [candidate reports only] (as of 2026-04; [Glassdoor RVW103531738](https://www.glassdoor.com/Interview/RVO-Health-Interview-E7975232-RVW103531738.htm)).
 - Employee reviews describe repeated layoffs [employee reviews only], and one headcount estimate fell about 11% in 2025 (as of 2026; sources in section 5).
-- No citizenship or clearance wording; the posting only says RVO does not sponsor visas for this job (as of 2026-12-23; posting; report 050).
+- The posting says RVO does not sponsor visas for this job (as of 2026-12-23; posting; report 050).
 
 ### Inferences
 - No timed algorithm test is reported; the one technical round was called average. No reports either way on a live coding format.

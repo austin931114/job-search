@@ -10,6 +10,7 @@
       group: "hard",
       imp: "more",
       title: "Why did you leave, and what have you done since?",
+      why: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. Layoffs were common, as US employers announced 1.2 million job cuts in 2025 [[challenger25]], yet in a 2026 poll 63% of hiring managers said a gap raises questions that deserve an explanation. [[rgtrends]]",
       what: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. Layoffs were common: US employers announced 1.2 million job cuts in 2025, and tech cuts from January to November 2026 were 16% above the same months of 2025. [[challenger25 challenger26]] In November 2026, 28% of unemployed people had been looking for 27 weeks or more. [[bls_ted]] So a long search is not unusual, but it still needs a short, true answer: in a 2026 online poll by Resume Genius, a career-tools company, 63% of hiring managers said a gap raises questions that deserve an explanation, and only 12% treated it as a big negative. [[rgtrends]]",
       table: {
         head: ["They ask", "Say", "Don't say"],
@@ -47,6 +48,8 @@
       ],
       q: "\"I see your last full-time role ended this year. What happened, and what have you been doing since?\"",
       a: "My full-time role at [employer] ended in [month and year], when [the company cut a group of roles in a restructuring]. [Only if true: it wasn't about performance, and my manager there is one of my references.] Since then I've kept working as [your contract title], about [true hours] a week, mostly [the kind of work]. The project I'd point to is [one project], where [the result, with its number]. I've also been [a course, a certificate or a project] to get ready for [this kind of role]. I've been choosing carefully which full-time roles to go after, and this one stands out because [one must-have from the posting that matches your work]. I can start [your true start date].",
+      short: "My full-time role at [employer] ended in [month and year], when [the company cut a group of roles in a restructuring]. Since then I've worked as [your contract title], about [true hours] a week, and the project I'd point to is [one project], where [the result, with its number]. I've been choosing carefully which full-time roles to go after, and this one stands out because [one must-have from the posting].",
+      points: ["**What ended.** One true sentence, with the month and year.", "**Performance, only if true.** Say it wasn't about performance, and that your manager there is a reference.", "**What since.** Your real contract work, true hours and one result with its number.", "**Turn to the job.** Two or three sentences, then one must-have from the posting."],
       basis: "frame",
       own: "Your own version, with the real dates, is kept outside this public site.",
       s: "challenger26 bls_ted rgtrends wgu iza rg_layoffs"
@@ -56,6 +59,7 @@
       group: "hard",
       imp: "more",
       title: "Why this kind of job, after a different one?",
+      why: "Every application in a new job family invites it, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 Harris Poll for a staffing firm, 74% of hiring decision makers worried that a person who looks like a step down will leave. [[express]]",
       see: "se#t-why support#t-y-why",
       what: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 Harris Poll of 1,000 hiring decision makers for Express Employment Professionals, a staffing firm, 74% worried that a person who looks like a step down will leave when something better comes along. [[express]] The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay.",
       table: {
@@ -89,6 +93,8 @@
       ],
       q: "\"You've been a [your last kind of job]. Why move into [this kind of role]?\"",
       a: "In my work as a [your last title], the part I did best and enjoyed most was [one true example, for an engineer: debugging production problems with users, turning messy data into answers, or explaining systems to customers]. At [employer], for example, I [one piece of work that looks like this job], and [its result, with a number]. I want a job where that is the center of the work, not a side task. The gap I see for this role is [one honest gap], and I'm closing it by [what you are doing: a course, practice, a project]. My background helps here, because [one way your past work makes you better at this job]. I'm looking for a team to grow with: in two years I'd like to be [a realistic next step inside this job family].",
+      short: "The part of my work as a [your last title] I enjoyed most was [one true example]. At [employer] I [work that looks like this job], with [its result, with a number], and I want that at the center of my job. The gap I see is [one honest gap], and I'm closing it by [what you are doing]. In two years I'd like to be [a next step inside this job family].",
+      points: ["**Pull.** The part of your past work you liked best: a move toward something.", "**Proof.** One piece of work like this job, with its result and number.", "**Plan for the gap.** One honest gap, and what you're doing to close it.", "**Reason to stay.** A realistic next step inside this job family, not a promise never to leave."],
       basis: "frame",
       s: "bu_change express rgtrends"
     },
@@ -97,6 +103,7 @@
       group: "hard",
       imp: "more",
       title: "\"This role pays less than your last one. Is that OK?\"",
+      why: "It comes up when your resume shows a higher-paid title than the job, and the worry behind it is real. In Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose expectations were above the budget. [[rgtrends]]",
       terms: ["pay-transparency", "salary-history-ban"],
       what: "It comes up when your resume shows a higher-paid title than the job. The worry behind it is real: in Resume Genius's 2026 poll of 1,500 hiring managers, 47% feared that an overqualified person's pay expectations would exceed the budget, and 82% had stopped replying to a candidate whose expectations were above it. [[rgtrends]] A pay cut is common now: in ZipRecruiter's survey of new hires, 27% of those hired in late 2025 took one. [[zip_q4]] So a plain yes, with a reason, is believable.",
       more: [
@@ -118,6 +125,8 @@
       ],
       q: "\"Your last role probably paid more than this one. Is that a problem?\"",
       a: "No, it isn't. I saw the range of [the posted range] before I applied, and it works for me. I've planned for the change. What I'm choosing here is [the work, the team or the growth path], because [one true reason tied to this job]. Pay matters to me, of course, so I'd hope to land [where in the range you are aiming], given my experience with [the skill the posting asks for most]. But I'd rather do work I'm good at, on a team I want to stay with, than chase a title. I'm also flexible on [something true: the start date, onsite days, or the timing of the first review], and I'm glad to talk about the full offer when we get there.",
+      short: "No, it isn't. I saw the range of [the posted range] before I applied, and it works for me. What I'm choosing here is [the work, the team or the growth path], because [one true reason tied to this job]. I'd rather do work I'm good at, on a team I want to stay with, than chase a title.",
+      points: ["**Plain yes.** Answer first: no, it isn't a problem.", "**The posted range.** You saw it before you applied, and it works for you.", "**A work reason.** What you're choosing here besides the pay, tied to this job.", "**Where in the range.** Where you hope to land, given the skill the posting asks for most.", "**No old salary.** Don't name what you earned before."],
       basis: "frame",
       s: "rgtrends zip_q4 express va_law"
     },
@@ -126,6 +135,7 @@
       group: "hard",
       imp: "more",
       title: "\"You seem overqualified. Won't you be bored, or leave?\"",
+      why: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you, but in a 2025 Harris Poll for a staffing firm, 74% of hiring decision makers worried the person would leave, and 75% that they would lose motivation. [[express]]",
       what: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you: 70% of hiring decision makers said they do in the 2025 Harris Poll for Express, a staffing firm. But in the same survey, 74% worried the person would leave, and 75% that they would lose motivation. [[express]] In Resume Genius's 2026 poll, 36% had passed on someone they expected to be hard to manage, and only 20% judged overqualified applicants like everyone else. [[rgtrends]]",
       table: {
         head: ["Their worry", "Answer it with"],
@@ -154,6 +164,8 @@
       ],
       q: "\"Honestly, you look overqualified for this. Won't you be bored here?\"",
       a: "I understand the concern, and I'd ask the same thing. I'm applying because [a specific part of this job] is the work I want to do every day. In my last role, [an example where you did that work], and that was the part I enjoyed most. My background means I'll ramp up fast on [tools or systems in the posting], so the team gets value early. At the same time, your team knows this product and these customers far better than I do, and I'm glad to learn your way of doing things from the people who built it. I'd like to stay and grow into [a realistic next step inside this team]. And on pay, the posted range works for me.",
+      short: "I understand the concern. I'm applying because [a specific part of this job] is the work I want to do every day; in my last role, [an example] was what I enjoyed most. I'll ramp up fast on [tools in the posting], and I'm glad to learn your team's way of doing things. I'd like to grow into [a next step inside this team], and the posted range works for me.",
+      points: ["**Name the worry.** Accept the concern calmly; don't argue that you're not overqualified.", "**The daily work.** The part of this job you want to do every day, with an example.", "**Fast and coachable.** You'll ramp up fast, and you're glad to learn the team's way.", "**Reason to stay.** A realistic next step inside this team.", "**Pay is fine.** The posted range works for you."],
       basis: "frame",
       s: "express rgtrends"
     },
@@ -162,6 +174,7 @@
       group: "hard",
       imp: "more",
       title: "Tell me about your freelance work",
+      why: "Any line of freelance or contract work on a resume draws this question. Background check companies verify self-employment with documents, not with a call to HR, so your answer must match your 1099s and contracts. [[hireright_self]]",
       terms: ["contract-1099"],
       what: "Freelance work counts as real experience when it reads like a job: a title with Freelance or Contract in it, true dates, named or clearly described clients, the scope, the results and proof. Background check companies verify self-employment with documents, not with a call to HR. HireRight, for example, asks for 1099 forms covering the start and end years, a business name record, a business license, or a Schedule C prepared by someone else. [[hireright_self]]",
       table: {
@@ -195,6 +208,8 @@
       ],
       q: "\"I see freelance work on your resume since [year]. Tell me about it.\"",
       a: "Since [year] I've done contract work as [your title], under [your business name, or my own name]. My clients have included [a named client, or a description such as a mid-size logistics company when an NDA applies]. A typical engagement ran [length] and covered [the tasks]. For example, for [a client] I [what you built], and [the result, with its number]. Until [month and year] it was part-time, about [hours] a week outside my full-time job. Since then it has been my main work, at about [hours] a week. It taught me [one skill this job needs, such as scoping work with a customer]. I can share references from [number] clients, and I have the contracts and tax forms if you need to verify it.",
+      short: "Since [year] I've done contract work as [your title], for clients such as [a client, named or described if an NDA applies]. For [a client] I [what you built], and [the result, with its number]. [Only if true:] Until [month and year] it was part-time, about [hours] a week outside my full-time job; since then it has been my main work. I have client references, and the contracts and tax forms to verify it.",
+      points: ["**Title and dates.** A freelance or contract title, true dates and true hours a week.", "**Clients.** Named, or described by industry and size when an NDA applies.", "**One result.** One project: what you built, and its number.", "**Proof.** Client references, plus the 1099s, contracts or invoices to verify it."],
       basis: "frame",
       own: "Keep the part-time sentence only if it is true for you.",
       s: "hireright_self resumeworded"
@@ -204,6 +219,7 @@
       group: "hard",
       imp: "more",
       title: "Work authorization: the two questions",
+      why: "Almost every application, and many first calls, ask these two questions, which the Justice Department's office for immigrant and employee rights calls appropriate. [[ier_letter]] A wrong click on either one can end the application before a person reads it.",
       terms: ["form-i-9", "e-verify"],
       what: "Almost every application, and many first calls, ask two questions that the Justice Department's office for immigrant and employee rights (IER) calls appropriate: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa. [[ier_letter]] A US citizen or a green card holder answers yes, then no. Someone whose permission to work is temporary or tied to one employer, such as a student on OPT or an H-1B worker, usually answers yes, then yes. IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]] This is general information, not legal advice.",
       table: {
@@ -234,6 +250,8 @@
       ],
       q: "\"Before we go further: are you authorized to work in the US, and will you need sponsorship?\"",
       a: "Yes, I'm authorized to work in the US, and [no, I won't need sponsorship, now or in the future / yes, I will: I'm on (your status), so a new employer would need to (file an H-1B transfer, or sponsor me by a date)]. When we get to an offer, I'll complete Form I-9 like everyone else. Is there anything about the role itself, such as a security clearance or a citizenship requirement from a government contract, that I should know about? I'd rather we both find that out now than later, so neither of us loses time on a role that doesn't fit.",
+      short: "Yes, I'm authorized to work in the US, and [no, I won't need sponsorship, now or in the future / yes, I will: I'm on (your status), so a new employer would need to (file an H-1B transfer, or sponsor me by a date)]. When we get to an offer, I'll complete Form I-9 like everyone else. Does the role need a security clearance, or citizenship for a government contract?",
+      points: ["**Two answers.** One true sentence each: authorized to work, then sponsorship now or later.", "**Keep it short.** Say it plainly once, with no immigration history.", "**Documents later.** Form I-9 comes after you accept an offer; send no ID copies before.", "**Ask back.** Whether a clearance or a government contract requires citizenship."],
       basis: "frame",
       own: "Keep only the part that is true for you. Your own answers are kept outside this public site.",
       s: "ier_letter ier_fact eeoc_cit dla_h1b uscis_h1b gnf_order"
@@ -243,6 +261,7 @@
       group: "hard",
       imp: "more",
       title: "\"Are you a US citizen?\" Clearances and Northern Virginia",
+      why: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions, and so do federal competitive service jobs. [[cfr117 cfr5_73]] Asking early whether citizenship is a real requirement saves both sides weeks.",
       terms: ["us-person"],
       what: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions tied to one contract, and federal competitive service jobs require citizenship too. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR count a permanent resident as a US person, and they contain no hiring rules. [[itar ear ier_export]]",
       table: {
@@ -274,10 +293,12 @@
       next: [
         { q: "\"Can you obtain a security clearance?\"", a: "A citizen: \"I'm a US citizen. I don't hold one now, and I'm willing to go through the investigation.\" Don't predict the result. A non-citizen: \"No. Clearances require US citizenship. I can do the unclassified work.\" A non-citizen who counts as a US person under the export rules (a green card holder, a refugee or someone granted asylum) can add: \"And I'm a US person for export control.\"" },
         { q: "\"Do you hold an active clearance?\"", a: "The level, whether it is active, and when the last investigation was, in one sentence. If you have none, say so, and say whether you would go through one." },
-        { q: "\"The client requires citizens only.\"", a: "First ask what is behind it: \"Is that because of a clearance or a government contract?\" A law, a regulation or a government contract makes it lawful. A client's preference alone does not, and an agency that goes along with one can share the liability; \"green card holders only\" is unlawful in the same way. [[osc_staff]] If the requirement is real and you are not a citizen: \"Then I'm not eligible for this one. If you have roles without a clearance requirement, or commercial clients, I'd like to be considered for those.\" This is general information, not legal advice." }
+        { q: "\"The client requires citizens only.\"", a: "First ask what is behind it: \"Is that because of a clearance or a government contract?\" A law, regulation or government contract makes it lawful. A client's preference alone does not, and an agency that goes along can share the liability; \"green card holders only\" is unlawful in the same way. [[osc_staff]] If it's real and you aren't a citizen: \"Then I'm not eligible. Any roles without a clearance, or commercial clients?\" Not legal advice." }
       ],
       q: "A Reston recruiter asks: \"Are you a US citizen?\"",
       a: "If you are a citizen: \"Yes, I am. Does the role need a clearance? I [hold an active (level) clearance / don't hold one now, and I'm willing to go through the investigation].\" If you are not: \"No. I'm [your status, in a few words]. I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it is, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that.\" If they name export control, a non-citizen who counts as a US person under those rules (a green card holder, a refugee or someone granted asylum) can add: \"Under ITAR and the EAR I count as a US person, so that wouldn't be a barrier.\"",
+      short: "[Yes, I am / No, but I'm authorized to work, and I (will / won't) need sponsorship]. Does the role need a clearance, or citizenship for a federal contract? [A citizen: I (hold an active one / am willing to go through the investigation).] [Anyone else: If it does, I'm not eligible, but I'd like to be considered for work without a clearance.]",
+      points: ["**True answer first.** A plain yes or no, never a false answer, even to a question that shouldn't be asked.", "**Ask what's behind it.** Whether a clearance or a federal contract makes citizenship a requirement.", "**Clearance status.** A citizen says whether they hold one, or will go through the investigation.", "**Not eligible? Redirect.** Say so early, and ask about work without a clearance or commercial clients.", "**US person, if true.** Under ITAR and the EAR, green card holders, refugees and people granted asylum are US persons."],
       basis: "frame",
       own: "Say only the version that is true for you. Your own answer is kept outside this public site.",
       s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact osc_staff"

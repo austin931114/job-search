@@ -40,6 +40,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "cap-tips": { g: OWN, t: "Capital One: 4 tips to ace your case interview (a recommendation, and no single right answer)", u: "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students" },
       fairfax: { g: OWN, t: "Fairfax County: hiring process overview (panels of three or more, exercises, 6 to 8 weeks)", u: "https://www.fairfaxcounty.gov/hr/hiring-process-overview" },
       opm: { g: OWN, t: "US Office of Personnel Management: structured interviews", u: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/" },
+      "opm-merit": { g: OWN, t: "US Office of Personnel Management: Merit Hiring Plan, May 29, 2025 (federal hiring managers should conduct structured interviews)", u: "https://www.opm.gov/chcoc/latest-memos/merit-hiring-plan.pdf" },
 
       // Statistics courses and handbooks
       "psu-corr": { g: STAT, t: "Penn State STAT 501, Lesson 1: correlation, causation and R-squared", u: PSU + "stat501/Lesson01" },

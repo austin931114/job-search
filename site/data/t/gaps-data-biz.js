@@ -212,7 +212,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "term": "Linked record field (Airtable)",
    "full": "",
    "match": [
-    "linked record",
+    "linked record field",
     "link to another record"
    ],
    "short": "An Airtable field that links one record to records in another table, like a foreign key that both tables can see.",
@@ -277,11 +277,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "manually scheduled",
     "manual scheduling"
    ],
-   "short": "A task whose dates MS Project never moves. New tasks start this way by default.",
-   "more": "Links and longer durations do not push a manually scheduled task. Set Task Mode to Auto Schedule on the Task tab, and the links, durations and calendars drive the dates.",
+   "short": "A task that MS Project does not move when its predecessor changes. New tasks start this way by default.",
+   "more": "A new link places it once; later changes to its predecessor do not move it. Set Task Mode to Auto Schedule on the Task tab, and the links, durations and calendars drive the dates.",
    "ex": "You lengthen Build the API from 10 to 13 days and Connect the screens does not move: it is still manually scheduled.",
    "vs": "An auto scheduled task is placed by its links, its duration, the calendar and any constraint.",
-   "test": "If the dates do not move after you link tasks, check Task Mode first.",
+   "test": "If a task does not move when its predecessor slips, check Task Mode first.",
    "see": [
     "critical-path",
     "summary-task"
@@ -491,6 +491,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "solutions": "more"
    },
    "id": "report-type",
+   "local": true,
    "term": "Report type",
    "match": [
     "report type",
@@ -524,6 +525,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "solutions": "more"
    },
    "id": "permission-set",
+   "local": true,
    "term": "Permission set",
    "match": [
     "permission set",
@@ -532,7 +534,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "permission set groups"
    ],
    "short": "A bundle of Salesforce permissions added to users on top of their profile.",
-   "more": "Permission set groups bundle several sets by job. Salesforce recommends minimal profiles with access from permission sets and groups; in 2023 it said it would not enforce its planned end of permissions on profiles.",
+   "more": "Permission set groups bundle several sets by job. Salesforce recommends minimal profiles with access from permission sets and groups; it has cancelled its planned end of permissions on profiles.",
    "ex": "A Finance permission set gives read access to Opportunity and its Margin field.",
    "vs": "A profile: every user has exactly one, while permission sets add to it and a user can have many.",
    "test": "Grant access with permission sets, and keep profiles minimal.",
@@ -694,10 +696,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "conditional stage properties"
    ],
    "short": "A HubSpot property shown, and optionally required, when a user puts a deal or other record into a pipeline stage.",
-   "more": "It acts when a person creates or moves the record by hand, so imports, workflows and integrations need their own checks. Read-only properties cannot be stage properties.",
+   "more": "It acts when a person creates or moves the record by hand and, since API version 2026-09, on API writes. Check workflows, imports and older integrations yourself. Read-only properties cannot be stage properties.",
    "ex": "A fee and a start date are required to enter Interest from both sides.",
    "vs": "A Salesforce validation rule, which checks every save from every source.",
-   "test": "Name the gap: it stops people, not integrations.",
+   "test": "Name the gap: it stops people and current API writes, not workflows.",
    "see": [
     "validation-rule",
     "required-field",
@@ -758,7 +760,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "short": "HubSpot's name, since 2025, for what it used to call a list: a group of records chosen by filters.",
    "more": "An active segment updates itself as records meet or stop meeting its filters; a static segment keeps its members until someone changes them. Contact segments can receive marketing email and enroll in workflows.",
    "ex": "Active: employees of a client who have not enrolled. Static: the holdout group of one campaign.",
-   "vs": "A Salesforce list view, which shows records but does not enroll them in sends.",
+   "vs": "A Salesforce list view, which filters records; a user can send a list email from it by hand.",
    "test": "Use a static segment for test and holdout groups, so they do not shift.",
    "see": [],
    "from": [
@@ -783,7 +785,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "open rates"
    ],
    "short": "The share of delivered emails that were opened; HubSpot counts an open when images load or a link is clicked.",
-   "more": "Since Apple's Mail Privacy Protection (2021), many opens are machines loading images, so the open rate overstates reading. HubSpot filters suspected bots by default.",
+   "more": "Since Apple's Mail Privacy Protection (2021), many opens are machines loading images, so an unfiltered open rate overstates reading. HubSpot says it filters these out by default.",
    "ex": "4,410 opens out of 9,800 delivered emails is a 45% open rate.",
    "vs": "Click rate: clicks out of delivered emails, a more reliable sign of interest.",
    "test": "Never judge a campaign by its open rate alone.",
@@ -846,7 +848,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "short": "An email that could not be delivered, usually for a permanent reason such as an address that does not exist.",
    "more": "HubSpot stops marketing email to a contact after a hard bounce, to protect the sender's reputation. A soft bounce is a temporary problem; HubSpot retries for up to 72 hours first, and the contact stays eligible.",
-   "ex": "A typo in the domain, such as gmial.com, gives a hard bounce.",
+   "ex": "A typo in the name, such as jnoes@ for jones@, usually gives an unknown user hard bounce.",
    "vs": "Soft bounce: temporary, and the contact still gets future emails.",
    "test": "Many bounces mean a list problem: fix the source of the bad addresses.",
    "see": [
@@ -876,8 +878,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "short": "An Apple Mail setting, announced in June 2021, that hides from senders whether an email was opened and the reader's IP address.",
    "more": "Apple says it stops senders from using invisible pixels to collect information. It does not cover links, so clicks still count, but opens from Apple Mail users no longer show real reading.",
-   "ex": "An open rate jumps after a list gains many iPhone users, while clicks stay flat.",
-   "vs": "Bot filtering: HubSpot's removal of suspected machine opens and clicks from its numbers.",
+   "ex": "With bot filtering off, an open rate jumps after a list gains many iPhone users, while clicks stay flat.",
+   "vs": "Bot filtering: HubSpot's removal of suspected machine opens and clicks. It is on by default and counts Mail Privacy Protection as bot activity.",
    "test": "Opens are unreliable since 2021; use clicks and outcomes.",
    "see": [
     "open-rate"
@@ -931,8 +933,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "match": [
     "Gong"
    ],
-   "short": "A revenue intelligence tool that records and transcribes sales calls and links them to CRM deals.",
-   "more": "It matches calls to CRM contacts by email address, then by email domain, and to the open opportunity with the closest activity date. Its API allows 3 requests per second and 10,000 per 24 hours by default.",
+   "short": "A Revenue AI platform that records and transcribes sales calls and links them to CRM deals.",
+   "more": "It matches calls to CRM contacts by email address or phone number, then to accounts by website domain, then to deals open around the call date. Its API allows 3 requests per second and 10,000 per 24 hours by default.",
    "ex": "A weekly report flags Commit deals with no call with the buyer in 14 days.",
    "vs": "A dialer or a meeting tool makes or hosts calls; Gong records and analyzes them.",
    "test": "Check how calls were matched to deals before trusting per-deal numbers.",
@@ -1342,7 +1344,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "short": "A shared list of the steps to a decision, such as a renewal signature, each with an owner on both sides and a date.",
    "more": "You build it with the customer, backward from their date, and both sides review it. UserGems' CSM posting names it; sales software vendors describe it, and no standard defines it.",
-   "ex": "Renewal on June 30: usage review May 2 (CSM and champion), security review May 16 (customer IT), quote May 23 (account executive), signature June 20 (CFO).",
+   "ex": "Renewal on June 30: usage review May 4 (CSM and champion), security review May 18 (customer IT), quote May 25 (account executive), signature June 22 (CFO).",
    "vs": "A success plan covers the customer's goals over the year. A mutual action plan covers the steps to one decision.",
    "test": "Write one with four steps, owners on both sides and dates, working back from the signature date.",
    "see": [
@@ -1713,7 +1715,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "short": "Segment's add-on that stores the tracking plan, flags events that break it, and can block them.",
    "more": "It works in four steps: agree on a plan, validate incoming calls (violations), enforce it by blocking unplanned events or properties, and fix data with transformations. It is a paid add-on for the Business tier.",
    "ex": "The plan has Subscription Cancelled, so a call named subscription_cancelled is flagged as unplanned and, if blocking is on, dropped.",
-   "vs": "A schema check in the warehouse catches bad events after they land; Protocols can stop them before they reach any tool.",
+   "vs": "A schema check in the warehouse catches bad events after they land; Protocols can block them earlier, but device-mode tools still get events with invalid properties.",
    "test": "Blocked events that are not forwarded to a quarantine source are discarded for good, so forward them while you tune the plan.",
    "see": [
     "pipe-schema-evolution"
@@ -1769,7 +1771,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "short": "A GA4 event marked as important to the business, called a conversion in GA4 until 2024.",
    "more": "'Conversion' now means a Google Ads conversion action, often built from a key event and used for bidding. GA4's attribution reports credit key events to channels.",
    "ex": "Marking sign_up as a key event makes GA4 credit sign-ups to channels in its attribution reports.",
-   "vs": "A key event lives in GA4; a conversion lives in Google Ads and steers its bidding.",
+   "vs": "GA4's standard reports show key events; a conversion is shared by Google Ads and GA4's Advertising section, and steers bidding.",
    "test": "Older dashboards still say conversions, so check which one a number means.",
    "see": [
     "attribution-model"
@@ -1834,7 +1836,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "more": "It has 4 signals: ad_storage, analytics_storage, ad_user_data and ad_personalization. In basic mode tags wait for consent; in advanced mode they send cookieless pings while consent is denied, which Google uses for modeling.",
    "ex": "A visitor in France says no to analytics cookies, so analytics_storage is denied and no analytics cookie is set.",
    "vs": "A consent banner collects the choice; consent mode passes it on to Google's tags.",
-   "test": "Since early March 2024, Google's ads features need these signals for users in the EEA, a rule known as consent mode v2.",
+   "test": "Since early March 2024, Google's ads features need consent signals for users in the EEA. Consent mode v2 added ad_user_data and ad_personalization.",
    "see": [
     "cookie",
     "third-party-cookie"
@@ -2123,7 +2125,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "short": "Snowflake's managed search service over a text column, mixing vector search, keyword search and reranking.",
    "more": "One CREATE CORTEX SEARCH SERVICE statement names the column, the filter attributes, the warehouse and how far the index may fall behind its source, and the service then refreshes itself. It answers with its owner's rights.",
    "ex": "A support assistant sends each question to the service, filtered to `product = 'portal'`, and passes the top 5 chunks to the model.",
-   "vs": "A vector store you run yourself needs your own embedding jobs and refreshes; Cortex Search does both inside Snowflake and bills serving per GB per month even when idle.",
+   "vs": "A vector store you run yourself needs your own embedding jobs and refreshes; Cortex Search does both inside Snowflake and bills serving per GB per month, even when idle unless you set AUTO_SUSPEND.",
    "test": "Say how you test it (a golden set and recall at 5) and who can see what (owner's rights).",
    "see": [
     "hybrid-search",
@@ -2666,7 +2668,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "Spotter"
    ],
    "short": "ThoughtSpot's AI analyst: type a question and it answers from your data.",
-   "more": "It turns a question into search tokens checked against the semantic model, then into SQL. ThoughtSpot's December 2026 documentation lists Spotter 3, which also reads unstructured data, and Spotter Classic.",
+   "more": "It turns a question into search tokens, or AgentQL for complex ones, built on the semantic model, then into SQL. ThoughtSpot's December 2026 documentation lists Spotter 3, which also reads unstructured data, and Spotter Classic.",
    "ex": "Revenue by region last quarter, answered as a chart with the tokens it used.",
    "vs": "A Liveboard is a dashboard someone built ahead of time; Spotter builds an answer for each question.",
    "test": "The semantic model decides what words like revenue mean.",
@@ -2757,7 +2759,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "short": "Days from a requisition opening to its being filled.",
    "more": "Oracle's analytics also offer a version that subtracts the time a requisition was suspended. Some teams start the clock at the posting date instead, so write down which you use.",
    "ex": "Opened 2026-09-01 and filled 2026-10-13: 42 days.",
-   "vs": "Time to hire often starts at the application, or stops at a different step; it measures the candidate's wait, not the requisition's.",
+   "vs": "Applicant time to hire starts at the application, so it measures the candidate's wait. Oracle's plain time to hire starts at the requisition opening too.",
    "test": "Name both ends of the clock.",
    "see": [
     "time-to-hire",
@@ -2785,7 +2787,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "time-to-hire"
    ],
    "short": "Days to a hire, with no single standard for where the clock starts.",
-   "more": "Oracle's analytics count from the requisition opening to the latest move into the HR step, and offer an applicant version from the application to the HR step. OPM's federal standard is 80 calendar days from a validated hiring need to the first day at work.",
+   "more": "Oracle's analytics count from the requisition opening to the latest date an application entered the HR Processed state, and offer an applicant version from the application to the move into the HR phase. OPM's federal standard is 80 calendar days from a validated hiring need to the first day at work.",
    "ex": "Applied 2026-09-20 and moved to HR 2026-10-13: 23 days of applicant time to hire.",
    "vs": "Time to fill is the requisition's clock; applicant time to hire is the candidate's.",
    "test": "Always say where your clock starts and stops.",
@@ -2901,7 +2903,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "eligibility files"
    ],
    "short": "The employer's list of people allowed to use a benefit, sent to the vendor.",
-   "more": "Maven asks for a weekly CSV file over SFTP that holds the full eligible population, one row per employee, and removes leavers on their last day. Registration matches name, work email and date of birth against it.",
+   "more": "Maven asks for a weekly CSV file over SFTP that holds the full eligible population, one row per employee, with leavers removed on their last day. Registration matches name, work email and date of birth against it.",
    "ex": "A new hire can't register until the file with their row has been processed.",
    "vs": "The X12 834 transaction tells a health plan who is covered; an eligibility file tells a vendor who may sign up.",
    "test": "A stale file breaks the enrollment rate's denominator.",

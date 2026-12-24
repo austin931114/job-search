@@ -128,6 +128,7 @@ In order of importance:
 - More important: [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: EKS is a plus, and premium images are now in ECR Public.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD and GitHub, and scanner terms such as SBOM.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: supply chain security and vulnerability scanning are the posting's bonus points: fix flaws in CISA's KEV list first rather than by CVSS score alone, what an SBOM answers, what SOC 2 proves, and how security vendors earn renewals.
+- More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: the likely ticket where two scanners report different CVE counts for one image, and how to tell whether an image is affected by a CVE; vulnerability scanning is a bonus point in the posting.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux is a requirement; read its logs when a container will not start.
@@ -143,7 +144,6 @@ In order of importance:
 
 Missing from the site:
 - Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]); `linux-inside` shows strace finding a file that a program cannot open, but no subject covers shared libraries, glibc versus musl, or the -dev variants.
-- Why two vulnerability scanners report different CVE counts for one image, and how to explain the difference to a customer: a likely ticket [inferred from JD]; `docker` covers what a scan finds and what a clean scan does not prove, and `ind-sec` now covers which flaws to fix first (KEV before a CVSS score) and what an SBOM answers, but no subject explains why two scanners disagree.
 
 ## Gaps and how to answer them (Less important)
 

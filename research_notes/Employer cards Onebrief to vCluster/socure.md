@@ -151,10 +151,9 @@ Machine learning basics, Credit and fraud risk, SQL and practical Python first. 
 ## 8. Risks for this candidate
 
 ### Takeaway
-The posting has no citizenship or clearance requirement. The risks are a live SQL and Python screen that can widen to PySpark, a take-home plus panel presentation, hybrid office days and travel, and ghosting.
+The risks are a live SQL and Python screen that can widen to PySpark, a take-home plus panel presentation, hybrid office days and travel, and ghosting.
 
 ### Cited Findings
-- No clearance or citizenship line (report, 2026-12-22).
 - Hybrid: Tuesday and Wednesday at a hub; the nearest is Tysons, Virginia; travel up to about 30% (report and posting, 2026-12-22).
 - A medium Python problem and a PySpark surprise in the technical screen; a final that turned into ML case studies; ghosting `[candidate reports only]` (section 1 and 2 sources).
 - Fraud and identity experience is "strongly preferred" (posting, 2026-12-22).

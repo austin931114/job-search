@@ -196,10 +196,10 @@ Not on the site yet: Packer (building machine images); Spacelift and OpenTofu (r
 ## 10. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording, and Virginia is allowed. The risks are the tool gaps (Windows Server, PowerShell, Packer, Ansible, Spacelift, Datadog, Azure networking), on-call, and an unknown loop.
+Virginia is allowed. The risks are the tool gaps (Windows Server, PowerShell, Packer, Ansible, Spacelift, Datadog, Azure networking), on-call, and an unknown loop.
 
 ### Cited Findings
-- No clearance or citizenship line; asks for US work authorization without sponsorship and US residence (as of 2026-12-22; report 091; JD file).
+- Asks for US work authorization without sponsorship and US residence (as of 2026-12-22; report 091; JD file).
 - On-call: "participating in operational or on-call support" (as of 2026-12-18; JD file).
 - Gaps named in report 091: Windows Server, PowerShell, Packer, Ansible, Spacelift and Datadog not in the CV; networking, private connectivity and backup partly covered; no on-call history (as of 2026-12-22; report 091 sections B and Risk Summary).
 - HIPAA environment (as of 2026-12-18; JD file).

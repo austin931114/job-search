@@ -213,7 +213,7 @@ Not on the site yet: ecommerce and Shopify platform basics (Admin GraphQL API, a
 ## 11. Risks for this candidate
 
 ### Takeaway
-The domain gap is the main risk, and the form already asked about it. Level, travel, the unknown online assessment and the NDA are the rest. No clearance or citizenship wording appears.
+The domain gap is the main risk, and the form already asked about it. Level, travel, the unknown online assessment and the NDA are the rest.
 
 ### Cited Findings
 - Missing: ecommerce and platform fundamentals, Shopify, cross-border and tax (report 024, section B).
@@ -224,7 +224,6 @@ The domain gap is the main risk, and the form already asked about it. Level, tra
 - The candidate NDA (tracker row 24).
 - Restructuring in the same division (section 8).
 - Pay not posted (posting).
-- Clearance or citizenship: none in the posting (JD file).
 
 ### Inferences
 - Spend study time on the domain first: one page on how an international order flows through Shopify with a Merchant of Record, and one on US sales tax and VAT basics.

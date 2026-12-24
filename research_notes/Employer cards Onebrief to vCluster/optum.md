@@ -222,11 +222,11 @@ Not on the site yet: Java and Spring Boot basics; React or Angular basics; HIPAA
 ## 10. Risks for this candidate
 
 ### Takeaway
-The biggest risk is the required 2+ years of Java and Spring Boot (plus Kafka). A timed online test and a HireVue one-way video are possible. There is no citizenship or clearance wording.
+The biggest risk is the required 2+ years of Java and Spring Boot (plus Kafka). A timed online test and a HireVue one-way video are possible.
 
 ### Cited Findings
 - Required: "2+ years of experience in Proficiency in Java and familiarity with Spring Boot, REST APIs, and event-driven architecture such as Kafka"; report 047 rates it a critical gap (as of 2026-12-18; JD file; report 047 section B).
-- No citizenship, clearance, polygraph or public trust language; a drug test is required (as of 2026-12-18; report 047 section A).
+- A drug test is required (as of 2026-12-18; report 047 section A).
 - Online assessment "for some positions" (as of 2026-12-23; [UHG hiring process](https://www.unitedhealthgroup.com/careers/en/hiring-process.html)); older UHG reports used HackerRank [candidate reports only].
 - Remote under "UnitedHealth Group's Telecommuter Policy"; no travel stated (as of 2026-12-18; JD file).
 - 2026 raises capped at 0% to 2% ([Becker's Payer](https://www.beckerspayer.com/workforce/unitedhealth-pay-raises-not-to-exceed-2-amid-layoffs-bloomberg)).

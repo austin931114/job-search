@@ -2,9 +2,8 @@
 
 Researched 2026-12-23 for the card `career-data/interview-prep/shift5-revenue-operations-specialist.md`. Inputs read: evaluation report `career-data/reports/175-shift5-2026-12-23.md`, JD file `career-data/jds/175-2026-12-23_shift5_revenue-operations-specialist.md`, the shared brief, `site/data/subjects.js`, `site/data/paths.js` (study sheet `bizops`), `site/data/interview/revops-topics-1.js` (topics `loop`, `govpipe`, `capture`, `feddata`, `leaveout`) and a grep of `site/data/` (the site says nothing about Shift5). Repo notes that mention Shift5: `research_notes/Solutions GTM question bank/jd_depth.md` (group (d), GTM and revenue operations; "3+ years") and `research_notes/Online assessments and screening tests/employers-p-to-z.md` (no test found).
 
-- Posting: Greenhouse job 6261970004, requisition 261, department General & Administrative, "Rosslyn, VA or Remote" (office "Remote/HQ"); base $90,000 to $120,000 plus a bonus program and equity; posted 2026-11-16 and still listed 2026-12-23; cover letter required; the form asks only work authorization and sponsorship (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/shift5/jobs/6261970004), report 175).
+- Posting: Greenhouse job 6261970004, requisition 261, department General & Administrative, "Rosslyn, VA or Remote" (office "Remote/HQ"); base $90,000 to $120,000 plus a bonus program and equity; posted 2026-11-16 and still listed 2026-12-23; cover letter required; the form asks work authorization and sponsorship (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/shift5/jobs/6261970004), report 175).
 - Legitimacy: High Confidence (report 175, section G).
-- Clearance and export control: none in the posting or the form (read 2026-12-23). See section 6.
 
 ## 1. Interview steps in order, number of rounds, time to offer
 
@@ -115,20 +114,19 @@ Shift5 is a Rosslyn, Virginia company of about 100 people that captures and anal
 ### Gaps
 - No public revenue figures. Who the role reports to is not stated.
 
-## 6. Clearance, citizenship and export control
+## 6. What other Shift5 jobs ask
 
 ### Takeaway
-This posting has no clearance, citizenship, ITAR, EAR or "U.S. person" wording, and the form asks only work authorization and sponsorship. Several other Shift5 jobs do ask for clearances, so the question may come up.
+This posting's form asks about work authorization and sponsorship. Several other Shift5 jobs ask for clearances.
 
 ### Cited Findings
-- The Revenue Operations Specialist posting and form: no clearance, citizenship, export-control or "U.S. person" wording (read 2026-12-23; [posting](https://job-boards.greenhouse.io/shift5/jobs/6261970004), report 175).
 - Other Shift5 postings on the same board ask for clearance eligibility with TS/SCI preferred (Senior Reverse Engineer), a Secret clearance or the ability to obtain one (Senior Technical Project Manager), an active Secret (Solutions Engineer) and an active clearance (Systems Engineer) (as of 2026-12-23; [Greenhouse API with content](https://boards-api.greenhouse.io/v1/boards/shift5/jobs?content=true)).
 
 ### Inferences
-- If the job needs a clearance or U.S. citizenship, settle it at the first call (see `hire-auth`, Work authorization and citizenship). Ask whether any part of the job needs access to classified data or spaces, now or later.
+- None.
 
 ### Gaps
-- None for the posting itself. Whether the job could later require a clearance is unknown.
+- None.
 
 ## 7. Five questions to ask
 
@@ -151,7 +149,7 @@ More important, in order:
 - `looker` (Tableau and Looker) and `dash` (Improve a dashboard): Tableau is required.
 - `worktools` (Tools in the posting that you have not used): Salesforce administration, Monday.com, GovWin, TechnoMile, Usul, Belisar.
 - `ind-gov` (Public sector: budgets, contracts and deadlines): the federal fiscal year and continuing resolutions.
-- `why` (Why this job, and why them?) and `hire-auth` (Work authorization and citizenship): mission fit is a reported theme, and other Shift5 jobs ask for clearances.
+- `why` (Why this job, and why them?): mission fit is a reported theme.
 - `stories` and `explain`: influence without authority, and presenting to leaders.
 - `takehome`: the 2025 Data Analyst presented a case to the team; a field engineer had homework (2024).
 
@@ -177,7 +175,6 @@ Missing from the site (grep of `site/data/`, 2026-12-23):
 
 - Required and missing: 3+ years of revenue operations, Salesforce administration, federal sales, and sales playbooks and training (report 175).
 - Posted 2026-11-16; five weeks old when applied, so the loop may be far along (report 175).
-- Defense context: other Shift5 jobs ask for clearances; this one does not. Be ready for a clearance question anyway (section 6).
 - A software engineer (2025-02-14) described a 2-month process with long gaps between rounds, and was declined after the final for not being senior enough [candidate reports only; the loop re-checked through a search summary; the date of the seniority point not re-read].
 - Hours: an Analytics Engineer candidate (2023-09-05) declined after hearing the expected hours (over 40 a week, not re-read) and a lower pay range than expected [candidate reports only]. Ask about a normal week.
 - Remote is allowed, but the HQ is in Rosslyn; in-person meetings are possible (report 175).

@@ -148,10 +148,10 @@ Start with Credit and fraud risk, SQL and the take-home subject. The site has no
 ## 8. Risks for this candidate
 
 ### Takeaway
-The posting has no clearance or citizenship requirement. The risks are the missing fraud domain, a long take-home, and repetitive high-volume casework.
+The risks are the missing fraud domain, a long take-home, and repetitive high-volume casework.
 
 ### Cited Findings
-- No citizenship, clearance or export wording; the form asks about work authorization and sponsorship only (report, 2026-12-22; `career-data/reports/135-sentilink-2026-12-22.md`).
+- The form asks about work authorization and sponsorship (report, 2026-12-22; `career-data/reports/135-sentilink-2026-12-22.md`).
 - The posting asks for 2 to 3 years in fraud, risk "or a related analytical field" (posted 2026-12-12).
 - In-person events: SentiWeeks twice a year and team offsites (as of 2026-12-23; [careers](https://www.sentilink.com/careers)); one 2026 review calls yearly offsites mandatory `[candidate reports only]`.
 - A take-home took one FIT candidate 3 days `[candidate reports only]`.

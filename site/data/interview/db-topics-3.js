@@ -5,7 +5,7 @@
     // ------------------------------------------------------------ moves, upgrades and changes
     { id: "migrate", group: "change", imp: "more", title: "Moving a database",
       terms: ["dms", "pipe-cdc", "replication", "cutover", "data-migration-validation"],
-      what: "Copy everything once, keep the copy up to date while the old one still runs, then switch the app over. AWS's posting for a database support engineer names migrations, and two AWS candidates report questions about them. [[aws_job r22]] AWS's tool for it is DMS, the Database Migration Service. In AWS Support, DMS can also mean a team: Developer and Mobile Services. [[aws_leo]]",
+      what: "Copy everything once, keep the copy up to date while the old one still runs, then switch the app over. AWS's posting for a database support engineer names migrations, and two AWS candidates report questions about them. [[aws_job r22]] AWS's tool for it is DMS, the Database Migration Service. AWS Support also has an area with the same first letters: Developer and Mobile Services. [[aws_dms]]",
       table: { head: ["What people check", "What they forget", "What happens then"],
         rows: [
           ["Row counts", "The ID counters (sequences)", "The first insert fails: `duplicate key value` [[pg_lrlim]]"],

@@ -154,12 +154,12 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The risks are pay (IC1, not posted), the XSLT gap, being over-qualified for an entry role, and a fast, strict first screen that may be scored by a fixed scorecard.
+The risks are pay (IC1, not posted), the XSLT gap, being over-qualified for an entry role, and a fast, strict first screen that may be scored by a fixed scorecard.
 
 ### Cited Findings
 - Pay not posted; "IC1 level"; the range is given in the first interview (as of 2026-12-22; [posting](https://productsup.careers.hibob.com/jobs/574fdb29-ddab-4343-bd27-12f848bd876f); [evaluation report](../../career-data/reports/081-productsup-2026-12-22.md))
 - XSLT not in the CV; e-commerce feed tools new (as of 2026-12-22; evaluation report)
-- Must be on the US East Coast and eligible to work remotely in the US; no citizenship or clearance line (as of 2026-12-22; posting)
+- Must be on the US East Coast and eligible to work remotely in the US (as of 2026-12-22; posting)
 - AI-assisted resume matching with human review (as of 2026-12-22; posting)
 - The 2026 first screen asked behavioral questions at once and ended early with an automated rejection. [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/Productsup-Interview-E2066782-RVW104172546.htm))
 

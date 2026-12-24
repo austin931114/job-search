@@ -137,16 +137,16 @@ Vantage builds and runs large data center campuses for hyperscalers, cloud provi
 - The VEDP release could not be read; the Stafford facts rest on report 003.
 - No source describes the Utility Billing team's size or tools.
 
-## 6. Does this job need US citizenship or a clearance?
+## 6. Site access
 
 ### Takeaway
-No. The posting says nothing about citizenship, clearances or sponsorship.
+No source read says what Vantage requires for site access in this job.
 
 ### Cited Findings
-- The posting has no sponsorship, citizenship or clearance language (as of 2026-12-15; [report 003](../../career-data/reports/003-vantage-data-centers-2026-12-15.md), Work authorization and Dealbreaker gate).
+- None.
 
 ### Inferences
-- Site access at a data center usually involves a background check and badge rules; no source read says what Vantage requires for this job.
+- Site access at a data center usually involves a background check and badge rules.
 
 ### Gaps
 - No source on Vantage's pre-hire checks.
@@ -198,7 +198,6 @@ No hard blocker. The risks are the 3 days on site (fine at Ashburn, which still 
 - The 3+ years in PostgreSQL, MySQL, MariaDB or SQL Server is partial on the CV; Golang and Java are missing; Liquibase and Azure DevOps are partial; BMS, Ignition, Historian and billing are missing (as of 2026-12-15; report 003, section B).
 - Occasional lifting of up to 25 pounds, plus standing, climbing stairs and kneeling (as of 2026-12-15; posting).
 - Pay is $110,000 to $115,000 base plus a bonus, on Colorado data; the Virginia figure is not stated (as of 2026-12-15; posting; report 003, section D).
-- No citizenship or clearance wording (as of 2026-12-15; report 003).
 
 ### Inferences
 - No timed algorithm test is reported for any Vantage role; no reports either way for a SQL test.

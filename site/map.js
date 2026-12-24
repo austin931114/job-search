@@ -118,6 +118,57 @@
     return i < 0 ? window.Prep.href('guide.html#' + key) : window.Prep.href('interview.html#' + key.slice(i + 1), 'guide=' + key.slice(0, i));
   }
 
+  // ------------------------------------------------------------ from a question back to the text that explains it
+  // A question does not name the part of a guide that explains it. "Read again" finds it by words: the quiz puts the words of
+  // the question into the link (findWords), and the subject page goes to the part that fits them best (fit). On the 724
+  // questions whose own source is cited in exactly one part of their subject, this picks that part for 84 of 100; the first
+  // part of the subject would be right for 30 of 100 (measured 2026-12-23).
+  var COMMON = {};
+  ('a an the and or but if then than that this these those there here is are was were be been being to of in on at by for from with without into onto ' +
+    'over under up down out off as it its their his her your you they them we our not no nor so such can could should would may might must will do does did done ' +
+    'has have had having which who whom whose what when where why how all any each every both few more most other some only own same too very just also about ' +
+    'after again before between during through while because until against once one two three first last next new use used uses using user get gets got make makes ' +
+    'made need needs run runs work works does right wrong answer option correct best team company customer data').split(' ').forEach(function (w) { COMMON[w] = true; });
+  // The words of a text that say what it is about, as word stems, repeats included.
+  function stems(text) {
+    return String(text || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[`*"'\u2019()]/g, ' ').split(/[^a-z0-9.+#\/_-]+/).map(function (w) { return w.replace(/^[.\/_-]+|[.\/_-]+$/g, ''); })
+      .filter(function (w) { return w && (w.length > 2 || /\d/.test(w) || /^(ip|os|vm|ai|db)$/.test(w)) && !COMMON[w]; })
+      .map(function (w) { return w.replace(/ies$/, 'y').replace(/(ss|sh|ch|x)es$/, '$1').replace(/([^s])s$/, '$1').replace(/(ing|ed)$/, ''); }).filter(function (w) { return w.length > 1; });
+  }
+  // The words of a question for the link: its right options first, then the question, then the explanation.
+  function findWords(x, max) {
+    var out = [], seen = {};
+    x.a.map(function (i) { return x.o[i]; }).concat(x.q, x.e).forEach(function (t) { stems(t).forEach(function (w) { if (!seen[w]) { seen[w] = true; out.push(w); } }); });
+    return out.slice(0, max || 24);
+  }
+  // fit(words, texts): how well each text fits the words, a number for each (the usual search formula, BM25). A word counts
+  // more when few of the texts have it, and a long text needs more hits. texts: arrays of stems().
+  function fit(ws, texts) {
+    var n = texts.length, mean = texts.reduce(function (a, t) { return a + t.length; }, 0) / (n || 1) || 1;
+    var has = texts.map(function (t) { var m = {}; t.forEach(function (w) { m[w] = (m[w] || 0) + 1; }); return m; });
+    return texts.map(function (t, i) {
+      return ws.reduce(function (a, w) {
+        var f = has[i][w] || 0, d = f ? has.filter(function (m) { return m[w]; }).length : 0;
+        return f ? a + Math.log(1 + (n - d + 0.5) / (d + 0.5)) * f * 2.4 / (f + 1.4 * (0.4 + 0.6 * t.length / mean)) : a;
+      }, 0);
+    });
+  }
+  function bestOf(scores) { var at = -1; scores.forEach(function (x, i) { if (x > 0 && (at < 0 || x > scores[at])) at = i; }); return at; }
+  // Of several subjects that hold a question, the one whose name and titles fit it best.
+  function teacherOf(x, ids) {
+    if (ids.length < 2) return ids[0] || '';
+    var titles = {}, PL = window.PLACES || {};
+    Object.keys(PL).forEach(function (k) { (titles[PL[k][1]] = titles[PL[k][1]] || []).push(PL[k][0]); });
+    var at = bestOf(fit(findWords(x, 30), ids.map(function (id) { var s = subject(id); return stems([s.name, s.name, s.can].concat(titles[id] || []).join(' ')); })));
+    return ids[at < 0 ? 0 : at];
+  }
+  // The address that opens the text about a question. x: the question; ids: the subjects that may explain it. &t= is its quiz
+  // topic, for when no part fits the words, and &src= its source page, because a part that cites it is the likeliest one.
+  function readHref(x, ids) {
+    var id = teacherOf(x, ids);
+    return id ? window.Prep.href('subject.html', 'id=' + id + '&t=' + encodeURIComponent(x.t) + '&find=' + encodeURIComponent(findWords(x).join(' ')) + (x.s ? '&src=' + encodeURIComponent(x.s.replace(/#.*$/, '')) : '')) : '';
+  }
+
   // ------------------------------------------------------------ search
   function words(text) { return text.toLowerCase().split(/[^a-z0-9.+#]+/).filter(Boolean); }
   function hasAll(hay, ws) { hay = hay.toLowerCase(); return ws.every(function (w) { return hay.indexOf(w) >= 0; }); }
@@ -162,6 +213,7 @@
     split: split, subject: subject, groupOf: groupOf, picks: picks, jobs: jobs, job: job, sheet: sheet, here: here,
     done: done, tick: tick, dayName: dayName, useLog: useLog, states: states, stat: stat, statText: statText, minutes: minutes, quizIds: quizIds,
     subjectHref: subjectHref, quizHref: quizHref, exHref: exHref, sheetHref: sheetHref, placeHref: placeHref,
+    stems: stems, findWords: findWords, fit: fit, bestOf: bestOf, teacherOf: teacherOf, readHref: readHref,
     words: words, hasAll: hasAll, findJobs: findJobs, findSubjects: findSubjects, box: box, wire: wire, plural: plural
   };
 })();

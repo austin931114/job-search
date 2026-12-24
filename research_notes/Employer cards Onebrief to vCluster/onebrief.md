@@ -48,7 +48,7 @@ All from the posting, paraphrased (as of 2026-12-22; [Onebrief posting](https://
 - First six months: a versioned metrics catalog and a map of the data pipelines from end to end; no conflicting definitions, with automatic validation checks; fewer ad hoc requests because people can serve themselves; fixed tracking gaps; a name for fast, careful, error-free delivery with clear caveats.
 
 ### Inferences
-- Recruiter screen: remote work across time zones, pay inside the posted range, the form's clearance question (settle it at the first call; see the site subject `hire-auth`), and why defense software.
+- Recruiter screen: remote work across time zones, pay inside the posted range, the form's clearance question, and why defense software.
 - Hiring manager: how you would build the metrics catalog (definitions, owners, lineage, tests, versions), and how you handle a stakeholder who wants a number the data cannot support.
 - Technical: live SQL with window functions and CTEs, a broken query written by someone else, and possibly AI-written SQL to review. A take-home is possible; no reports either way.
 - Finance or Product talk: ARR and retention definitions, matching usage data to finance reports, and pricing and packaging analysis.
@@ -128,18 +128,17 @@ Onebrief sells AI-assisted planning and collaboration software to military staff
 ### Gaps
 - No public customer count, revenue figure or BI stack. Headcount figures conflict.
 
-## 6. Does this job need US citizenship or a clearance?
+## 6. Classified networks, and the clearance question on the form
 
 ### Takeaway
-No. The posting has no citizenship line and no clearance requirement; clearance eligibility is only preferred, and the form notes that not every role needs one. The risk is softer: product usage data from classified networks may be out of reach without a clearance, and cleared candidates may be favored.
+The posting lists clearance eligibility as preferred, and the form notes that not every role needs one. Usage data from deployments on classified networks may never reach the company's data stack.
 
 ### Cited Findings
-- No citizenship or clearance requirement; under Preferred, the ability to get and keep a US government security clearance; the form asks whether you hold an active clearance and notes that not all roles need one (as of 2026-12-22; [report 078](../../career-data/reports/078-onebrief-2026-12-22.md), Work Auth line; [Onebrief posting](https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f)).
+- Under Preferred: the ability to get and keep a US government security clearance; the form asks whether you hold an active clearance and notes that not all roles need one (as of 2026-12-22; [report 078](../../career-data/reports/078-onebrief-2026-12-22.md), Work Auth line; [Onebrief posting](https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f)).
 - Onebrief plans to run Battle Road on classified networks (SIPR, JWICS) as well as NIPR and coalition networks (as of 2026-01-23; [Onebrief blog](https://onebrief.com/content-hub/onebrief-acquires-battle-road-blog)).
 
 ### Inferences
-- The BI job works on internal business data (product usage, operations, finance), which normally needs no clearance. Usage data from deployments on classified or cut-off networks may never reach the company's data stack. Ask how those deployments are counted.
-- How export-control and clearance rules apply depends on each candidate's own status; the site subject `hire-auth` covers settling it at the first call.
+- The BI job works on internal business data (product usage, operations, finance). Usage data from deployments on classified or cut-off networks may never reach the company's data stack. Ask how those deployments are counted.
 
 ### Gaps
 - No Onebrief statement on export-controlled data access for business staff.
@@ -184,10 +183,9 @@ Ordered by importance (subject ids from `site/data/subjects.js`):
 ## 9. Risks for this candidate
 
 ### Takeaway
-No hard blocker. The risks are a preferred clearance (ask whether the job touches classified work), missing SaaS finance metrics, a pay band that implies a higher bar, and an unknown technical format that may include live coding.
+The risks are missing SaaS finance metrics, a pay band that implies a higher bar, and an unknown technical format that may include live coding.
 
 ### Cited Findings
-- Clearance eligibility is preferred, not required, and the form notes that not all roles need one (as of 2026-12-23; [Onebrief posting](https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f)).
 - The CV has no SaaS metrics experience (ARR, retention) (as of 2026-12-22; [report 078](../../career-data/reports/078-onebrief-2026-12-22.md), section B).
 - Pay is $126,000 to $154,000 plus equity, above the owner's usual target (as of 2026-12-22; [report 078](../../career-data/reports/078-onebrief-2026-12-22.md), section D).
 - Engineering candidates faced live coding in CoderPad, including algorithm questions [candidate reports only] (years mostly not visible; [Glassdoor Onebrief interviews](https://www.glassdoor.ca/Interview/Onebrief-Interview-Questions-E4302037.htm)).
@@ -198,7 +196,7 @@ No hard blocker. The risks are a preferred clearance (ask whether the job touche
 - Fully remote, so no on-site need is stated; the October in-person week is unverified.
 
 ### Gaps
-- No evidence on whether cleared candidates are favored for this job in practice.
+- None beyond those above.
 
 ## Coverage
 

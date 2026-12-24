@@ -46,10 +46,10 @@
   ];
 
   G.patternLines = [
-    { t: "1. A vague customer problem", d: "\"Let me say it back.\" Then: who has it, how often, what does it cost, and one real case from last week." },
-    { t: "2. What happens when it breaks?", d: "Three parts: what the user sees, where the work waits, who notices and how it heals." },
-    { t: "3. Why this and not that?", d: "What I took, what I did not take, the reason from your numbers, and what would change my mind." },
-    { t: "4. Now we change one thing", d: "What stays, what breaks first, and the smallest change that repairs it." }
+    { t: "A vague customer problem", d: "\"Let me say it back.\" Then: who has it, how often, what does it cost, and one real case from last week." },
+    { t: "What happens when it breaks?", d: "Three parts: what the user sees, where the work waits, who notices and how it heals." },
+    { t: "Why this and not that?", d: "What I took, what I did not take, the reason from your numbers, and what would change my mind." },
+    { t: "Now we change one thing", d: "What stays, what breaks first, and the smallest change that repairs it." }
   ];
 
   G.symptoms = [

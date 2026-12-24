@@ -56,7 +56,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Airflow starts dbt at 06:30 every day. The Fivetran sync that feeds it starts at 06:00 and usually takes 20 minutes, but on some days it takes over an hour. What is the best fix?",
    "o": [
-    "Have Airflow trigger the sync and wait for it, then run dbt",
+    "Have Airflow trigger the sync, wait for it, then run dbt",
     "Move the dbt run to 08:00 so the sync always has time",
     "Change the Fivetran sync frequency from 6 hours to 1 hour",
     "Add a retry to the dbt task in case it fails"
@@ -94,7 +94,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Fivetran has not synced since the customer was deleted",
     "Snowflake shows deleted rows until Time Travel expires",
     "Fivetran does not copy deletes from Salesforce",
-    "The model does not filter out rows where `_fivetran_deleted` is true"
+    "The model keeps rows marked `_fivetran_deleted`"
    ],
    "a": [
     3
@@ -128,7 +128,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A client's database sits in its own data center behind a firewall that allows no inbound connections. How does an integration platform such as Workato or Informatica usually reach it?",
    "o": [
     "The client opens an inbound port for the vendor's cloud",
-    "An agent inside the client's network connects out to the vendor's cloud",
+    "An agent inside the network connects out to the vendor",
     "The client emails a nightly export for the platform to read",
     "The vendor joins the client's VPN with a shared login"
    ],
@@ -197,7 +197,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "An MSP's old PowerShell script creates users with the MSOnline module. It has failed for every client since mid 2025. What is the right fix?",
    "o": [
-    "Rewrite it with Microsoft Graph PowerShell or Microsoft Entra PowerShell",
+    "Rewrite it with the Microsoft Graph PowerShell module",
     "Reinstall the MSOnline module from the PowerShell Gallery",
     "Give the script's account the Global Administrator role",
     "Point the script at the Azure AD Graph API instead"
@@ -239,7 +239,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     3
    ],
-   "e": "`DUPLICATES_DETECTED` is Salesforce's own error, returned when a duplicate rule blocks a create. Ask the Salesforce admin which rule fired, then merge with the existing records or change the rule, as Adobe's guidance says.",
+   "e": "`DUPLICATES_DETECTED` is Salesforce's own error, returned when a duplicate rule blocks a create. Ask the Salesforce admin which rule fired, look for the matching records, then merge them or change the rule.",
    "w": [
     "Records waiting for the next cycle show no sync error.",
     "A merge inside Marketo would not produce a Salesforce error.",
@@ -305,7 +305,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Carta never receives terminations from an HRIS",
     "Carta reads terminations from Lattice, not from BambooHR",
-    "The termination is waiting as pending for a Carta admin to review",
+    "The termination is pending until a Carta admin reviews it",
     "Carta needs the person's equity to vest before it can sync"
    ],
    "a": [
@@ -339,7 +339,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A buyer used punchout from their purchasing system, filled a cart on the distributor's store and returned it. Two days later they ask why nothing has shipped. What do you check first?",
    "o": [
-    "Whether the approved purchase order ever reached the distributor",
+    "Whether the approved purchase order ever arrived",
     "Whether the cart's prices matched the buyer's contract",
     "Whether the store's punchout start page still loads",
     "Whether the items were in stock while the buyer shopped"
@@ -378,7 +378,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Payments made in the portal never reach the ERP",
     "A payment counts only if the customer logged in first",
     "Every online payment triggers a reminder as a receipt",
-    "The payment had not posted to the invoice in the ERP when the reminder ran"
+    "The payment had not posted in the ERP at that point"
    ],
    "a": [
     3
@@ -446,7 +446,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "In a new plan in Jira Plans, dozens of dependencies appear between work items that the teams only linked with \"relates to\". What is the likely cause?",
    "o": [
     "The teams chose the wrong kind of space, so Jira turned their links into blocks links",
-    "By default a plan counts every link type as a dependency, until an admin picks the types",
+    "By default a plan counts every link type as a dependency until an admin limits it",
     "A relates to link always means a dependency in Jira, in plans and on space timelines",
     "The plan copied links from Confluence pages that mention the same work items"
    ],
@@ -487,7 +487,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     3
    ],
-   "e": "New tasks in MS Project are manually scheduled by default, and Project never moves the dates of a manually scheduled task. Switch them to Auto Schedule, and the links and durations drive the dates. A baseline only stores a copy of the plan for comparison.",
+   "e": "New tasks in MS Project are manually scheduled by default, and a manually scheduled task does not move when its predecessor changes. Switch them to Auto Schedule, and the links and durations drive the dates. A baseline only stores a copy of the plan for comparison.",
    "w": [
     "A baseline is a stored copy for comparison; it does not stop Project from rescheduling.",
     "With start to start links, a longer task 3 would not move the tasks after it at all, so the link type neither explains nor fixes this.",
@@ -549,7 +549,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "In a number field on Agreements, with one field for each project",
     "In a lookup field on Projects that reads each agreement's total",
-    "In a join table with one record per agreement and project, linked to both",
+    "In a join table with one record per agreement and project pair",
     "In a long text field on Projects that lists each funder and its trees"
    ],
    "a": [
@@ -584,7 +584,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Requests arrive through an Asana form into an Intake project. You want each request routed to the right team, and unclear ones held for a person. Which design fits best?",
    "o": [
     "A portfolio that groups the requests by team and sends each team its own",
-    "An automation that routes by Request type, and an AI step that flags unclear ones",
+    "An automation routes by Request type, and an AI step flags unclear ones",
     "An AI Teammate that reads, approves and assigns every request on its own",
     "A weekly meeting where an analyst reads every request and assigns it by hand"
    ],
@@ -658,7 +658,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "100%, because the sales leader knows the market best",
     "80%, the middle value, since nobody can know for sure",
     "None: leave confidence out until there is data",
-    "50% or less, and plan a quick test to raise or lower it"
+    "50% or less, and plan a quick test to change it"
    ],
    "a": [
     3
@@ -691,7 +691,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A change that a new state rule requires by 2027-03-01 reaches few users, and RICE ranks it last of ten requests. What do you do?",
    "o": [
-    "Schedule it by the deadline as must-do work outside the RICE order, and write down why",
+    "Schedule it by the deadline, outside the RICE order, and write down why",
     "Keep it last, because the score already weighs how many users gain from it",
     "Raise its impact to 3, so that it scores high enough to make the cut",
     "Ask the team that raised it to find more users, so that its reach grows"
@@ -764,7 +764,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "What should a shared team of specialists promise when a request comes in?",
    "o": [
     "A finish date for every request, on the day it arrives",
-    "A first answer by a set time: accepted, needs information, declined or urgent",
+    "A first answer by a set time, such as five working days",
     "Nothing until the work is scheduled, to avoid broken promises",
     "First come, first served, so that the order is always fair"
    ],
@@ -886,7 +886,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Process Builder lost support on 2025-12-31 as well.",
     "Apex is code for cases Flow cannot handle; a task on a won deal is a plain flow."
    ],
-   "s": "https://trailhead.salesforce.com/content/learn/projects/migrate-workflows-and-processes-to-flows/understand-automation-changes",
+   "s": "https://help.salesforce.com/s/articleView?id=001096524&language=en_US&type=1",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-crm-02"
    ]
@@ -915,14 +915,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     2
    ],
-   "e": "In 2023 Salesforce said it would not enforce its planned end of permissions on profiles, but it still recommends a permission-set-led model: minimal profiles, with access from permission sets and groups. Field access in a permission set controls the Margin field everywhere, including reports and the API. Taking a field off a layout hides it on one page only.",
+   "e": "Salesforce has cancelled its planned end of permissions on profiles, but it still recommends a permission-set-led model: minimal profiles, with access from permission sets and groups. Field access in a permission set controls the Margin field everywhere, including reports and the API. Taking a field off a layout hides it on one page only.",
    "w": [
     "Cloned profiles multiply, and every later change must be made in each copy.",
     "System Administrator gives far more than read access, including all of setup.",
     "",
     "A field off the layout still shows in reports, list views and the API when the user has access to it."
    ],
-   "s": "https://trailhead.salesforce.com/trailblazer-community/feed/0D54V00007Sq3WPSAZ",
+   "s": "https://help.salesforce.com/s/articleView?id=003834041&language=en_US&type=1",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-crm-03"
    ]
@@ -980,12 +980,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "HubSpot dropped the rule during an overnight update",
     "The Fee property is read-only, so HubSpot ignores the rule for it",
     "The rule covers only deals created after it was set",
-    "An import or integration set the stage, which the rule skips"
+    "A workflow set the stage, which the rule skips"
    ],
    "a": [
     3
    ],
-   "e": "HubSpot shows and requires conditional stage properties when a user creates a deal in a stage or moves it there by hand. Imports, workflows and API calls can set the stage without them. Catch those with a report or workflow that flags deals in the stage with the property empty.",
+   "e": "HubSpot shows and requires conditional stage properties when a user creates a deal in a stage or moves it there by hand. A workflow can set the stage without them. API writes could too until API version 2026-09, which rejects a write that misses a required value. Catch those with a report or workflow that flags deals in the stage with the property empty.",
    "w": [
     "Rules do not vanish overnight; 40 deals at once points to a bulk move.",
     "A read-only property cannot be made a stage property at all, so this rule could not exist.",
@@ -1115,20 +1115,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "imp": {
     "solutions": "more"
    },
-   "q": "After a list change, the open rate rises from 22% to 41%, but clicks per delivered email stay at 2%. What is the best first explanation?",
+   "q": "HubSpot's bot filtering is off. After a list change, the open rate rises from 22% to 41%, but clicks per delivered email stay at 2%. What is the best first explanation?",
    "o": [
     "Click tracking broke during the list change",
-    "HubSpot's bot filtering was switched on",
+    "The new list has fewer hard bounces",
     "The new subject lines are far more interesting",
-    "More recipients now use Apple Mail, which hides real opens"
+    "More recipients now use Apple Mail"
    ],
    "a": [
     3
    ],
-   "e": "Apple's Mail Privacy Protection keeps senders from seeing whether a message was opened, and images loaded by a privacy proxy or a scanner count as opens. If people were really reading more, clicks would usually move too. Check the share of Apple Mail recipients and whether bot filtering settings changed.",
+   "e": "Apple's Mail Privacy Protection keeps senders from seeing whether a message was opened, and images loaded by a privacy proxy or a scanner count as opens. If people were really reading more, clicks would usually move too. Check the share of Apple Mail recipients. With bot filtering on, its default, HubSpot says it leaves such opens out.",
    "w": [
     "Broken click tracking would drop clicks toward zero, not hold them at 2%.",
-    "Bot filtering removes machine opens, so the open rate would fall, not rise.",
+    "HubSpot's open rate is out of delivered emails, so bounces are not in its base.",
     "Subject lines that win real readers usually lift clicks as well.",
     ""
    ],
@@ -1196,7 +1196,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "e": "The invitation's job is registrations, so count them per delivered email and compare with a baseline, such as a similar past invite or a holdout. Opens are unreliable since Apple's privacy change, and clicks out of opens inherit that error. Emails sent measure effort, not effect.",
    "w": [
     "",
-    "Opens include machine opens, so they overstate interest.",
+    "Opens miss some real readers and can count machines, so they are a weak sign.",
     "With opens as its base, this rate inherits the errors in opens.",
     "The number sent says nothing about whether people came."
    ],
@@ -1219,7 +1219,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "You want a renewal opportunity created for every contract 120 days before it ends. Which kind of flow fits?",
    "o": [
-    "A record-triggered flow on the contract",
+    "A record-triggered flow with no scheduled path",
     "A screen flow that a CSM runs",
     "A platform event-triggered flow",
     "A schedule-triggered flow that runs nightly"
@@ -1227,9 +1227,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     3
    ],
-   "e": "A schedule-triggered flow runs at a time and frequency you set, so each night it can find contracts ending in 120 days with no renewal and create one. A record-triggered flow runs only when its records are created, edited or deleted, and nothing edits a contract as its end date nears. A screen flow depends on someone remembering to run it.",
+   "e": "A schedule-triggered flow runs at a time and frequency you set, so each night it can find contracts ending in 120 days with no renewal and create one. A record-triggered flow would need a scheduled path set 120 days before the end date, and it misses contracts last saved before the flow existed. A screen flow depends on someone remembering to run it.",
    "w": [
-    "It fires only when the contract is created, edited or deleted, not as time passes.",
+    "Without a scheduled path it runs only when the contract is saved or deleted, not as time passes.",
     "It needs a person to run it, which is the step that gets forgotten.",
     "It runs when a platform event message arrives, and no event marks 120 days before an end date.",
     ""
@@ -1357,7 +1357,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Why keep each record's old ID in an external ID field during a CRM move?",
    "o": [
-    "Reloads update matches instead of adding duplicates",
+    "A reload then adds no duplicates",
     "Salesforce requires one on every object",
     "It makes each load several times faster",
     "It hides old data from users"
@@ -1425,7 +1425,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Gong attached a call to the wrong opportunity on an account with two open deals. Why does this happen?",
    "o": [
-    "It picks the open deal with activity nearest the call",
+    "If no deal owner joined, it links every open deal",
     "It always picks the opportunity created most recently",
     "It attaches calls to closed deals first",
     "It asks the rep to choose the deal each time"
@@ -1433,14 +1433,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     0
    ],
-   "e": "Gong's help says that once a call is linked to an account, it looks at the account's open opportunities and picks the one with an activity date closest to the call date. With two open deals, the call can land on the wrong one. Check the link before trusting per-deal call counts.",
+   "e": "Gong starts from the account's deals that were open around the call. By default it links those whose owner joined, or all of them if no owner did, and an admin can add filters and tie breakers. Check the link before trusting per-deal call counts.",
    "w": [
     "",
-    "Gong uses activity dates, not the date a deal was created.",
-    "Gong looks at open opportunities only.",
+    "That is not the default; an admin can choose a date as a tie breaker.",
+    "It starts from deals open around the call; a deal closed more than 14 days before it is left out.",
     "The matching is automatic; no one is asked."
    ],
-   "s": "https://help.gong.io/docs/associating-salesforce-accounts-and-leads-to-calls",
+   "s": "https://help.gong.io/docs/default-crm-entity-association",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-crm-18"
    ]
@@ -1462,12 +1462,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Add more API keys, because each one gets its own limit",
     "Retry each failed request at once, in a loop",
     "Pull transcripts instead of call records",
-    "Pull only what changed, and wait as Retry-After says"
+    "Pull only new calls, and wait as Retry-After says"
    ],
    "a": [
     3
    ],
-   "e": "By default Gong allows 3 requests per second and 10,000 per 24 hours, shared by all of the company's keys and integrations, and it rejects requests over the limit with HTTP 429 and a Retry-After header. Pulling only what changed cuts the requests, and waiting the Retry-After seconds avoids more rejections.",
+   "e": "By default Gong allows 3 requests per second and 10,000 per 24 hours, shared by all of the company's keys and integrations, and it rejects requests over the limit with HTTP 429 and a Retry-After header. Pulling only new calls cuts the requests, and waiting the Retry-After seconds avoids more rejections.",
    "w": [
     "All keys share one company limit, so more keys do not help.",
     "Retrying at once keeps hitting the limit and wastes the day's quota.",
@@ -1495,7 +1495,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Total minutes talked this quarter, by rep",
     "Average call length across all open deals",
-    "A Commit deal with no call with the buyer in 14 days",
+    "Commit deals without a recent buyer call",
     "Number of words the rep spoke per call"
    ],
    "a": [
@@ -1564,7 +1564,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Average PWin across the whole pipeline",
     "Logins per user over the last year",
     "All opportunities ever created, by agency",
-    "Due opportunities with a missing or stale gate field, by owner"
+    "Due deals with empty or old gate fields"
    ],
    "a": [
     3
@@ -1747,7 +1747,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     0
    ],
-   "e": "A meeting lets everyone use voice, video, chat and screen sharing, and it has breakout rooms. Town hall attendees can't turn on their mics or cameras or chat with each other. Teams live events retired on June 30, 2026, and town halls replaced them.",
+   "e": "A meeting lets everyone use voice, video, chat and screen sharing, and it has breakout rooms. Town hall attendees can't turn on their mics or cameras, and town halls have no breakout rooms. Teams live events retired on June 30, 2026, and town halls replaced them.",
    "w": [
     "",
     "Town hall attendees can watch and use Q&A, but can't turn on mics or cameras, so they can't practice with you.",
@@ -2050,7 +2050,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Nothing special: the import skips one of the rows, which is what the vendor intends.",
     "Merge them into one patient before the import, since the name and date of birth agree.",
-    "Put the pair on a review list for the clinic before the load, and report every row the import skips.",
+    "Put the pair on a review list for the clinic, and report every row the import skips.",
     "Change one row's date of birth by a day, so that the import accepts both rows."
    ],
    "a": [
@@ -2186,7 +2186,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A Monday web release sends Account Created from the browser after the form, while the server still sends it when the account row is saved. What happens to daily sign-ups, and how do you spot it?",
    "o": [
-    "Web sign-ups about double; look for 2 Account Created events per user under a second apart",
+    "Web sign-ups about double; look for copies under a second apart",
     "Sign-ups fall, because the analytics tool drops the server copy",
     "Nothing changes, because the tool merges events that share a name",
     "Sign-ups double on every platform, the apps included"
@@ -2198,7 +2198,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "w": [
     "",
     "Nothing drops the server copy; both copies arrive.",
-    "Analytics tools keep every event they receive; a shared name does not merge two events into one.",
+    "A shared name merges nothing. Tools drop a copy only by a shared id, such as GA4's transaction_id on purchases or Amplitude's insert_id.",
     "Only the web release changed, so the apps still send one event."
    ],
    "s": "https://segment.com/docs/protocols/tracking-plan/best-practices/",
@@ -2223,7 +2223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "After an app update, GA4 shows two events, plan_selected and Plan_Selected, where there used to be one. What happened, and what is the effect?",
    "o": [
     "GA4 merges names that differ only in case, so the total is still right",
-    "Names are case sensitive, so one action is split across two events and each report undercounts",
+    "Names are case sensitive, so one action is split across two events",
     "GA4 rejects names with capital letters, so the Plan_Selected events are lost",
     "Plan_Selected is a reserved name, so GA4 renamed the new events"
    ],
@@ -2297,7 +2297,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Clicked Pro Plan Button, with no properties",
     "plan_selected_pro, plan_selected_team, and one more event for each plan",
     "Button Click, with button_text (string, optional)",
-    "Plan Selected, with plan (string: free, pro or team, required) and source_page (string)"
+    "Plan Selected, with plan (free, pro or team) as a required property"
    ],
    "a": [
     3
@@ -2331,7 +2331,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Account Created events in the warehouse are 55% of the same weekday last week. The load finished on time, and new rows in the users table look normal. What is the most likely cause, and the first check?",
    "o": [
     "Fewer people signed up, so tell marketing about the drop",
-    "A tracking break: split the count by platform and app version, then check the latest release",
+    "A tracking break: split the count by platform and app version",
     "The warehouse is late, so wait a day before you look",
     "Duplicates were removed, so the lower count is the correct one"
    ],
@@ -2437,7 +2437,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "In December 2026 a manager asks for a linear attribution view of last quarter's web conversions in GA4. What do you do?",
    "o": [
     "Switch the GA4 reporting model to linear in the property's attribution settings",
-    "Build it from the BigQuery export, giving each touch an equal share, and label it as your own model",
+    "Build it from the BigQuery export, and label it as your own model",
     "Use the linear model in Google Ads, which kept the rule-based models",
     "Use last click, which gives the same answer as linear on most paths"
    ],
@@ -2508,7 +2508,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Agree to count any deal your contacts touched as sourced, so the numbers match",
     "Say the other tool's attribution is wrong and should be turned off",
-    "Show both rules: sourced means your contact started the deal, while their tool credits any touch",
+    "Show both rules: your contact started the deal; their tool credits any touch",
     "Drop sourced pipeline from the review and show only meetings booked"
    ],
    "a": [
@@ -2541,7 +2541,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Google Ads shows 18% fewer conversions this month. The only change: on the 1st, someone cut the click-through conversion window from 30 days to 7. What explains it?",
    "o": [
     "The change rewrote last month's conversions too, so both months fell",
-    "Conversions 8 to 30 days after a click no longer count, so the months are not comparable",
+    "Conversions 8 to 30 days after a click no longer count this month",
     "A shorter click window moves those conversions into the view-through count",
     "Changing the window turned off data-driven attribution for the account"
    ],
@@ -2574,7 +2574,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A dbt model runs AI_CLASSIFY over all 40 million rows of a tickets table every night, and the AI bill has jumped. Which change cuts the cost most?",
    "o": [
-    "Classify only the tickets that are new or changed since the last run, and keep the earlier labels.",
+    "Classify only new or changed tickets, and keep the earlier labels for the rest.",
     "Move the model to a 4X-Large warehouse, so that the nightly run finishes much sooner.",
     "Switch back to CLASSIFY_TEXT, the older function, because it has no token charge.",
     "Set CORTEX_ENABLED_CROSS_REGION to ANY_REGION, so that a cheaper region does the work."
@@ -2587,7 +2587,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "",
     "The model's work bills as tokens, not warehouse time, and Snowflake advises a warehouse no larger than MEDIUM for these queries, so a bigger one only adds cost.",
     "The older functions bill tokens too, and Snowflake says CLASSIFY_TEXT will be deprecated by the end of 2026.",
-    "Cross-region inference changes where a request runs, not its price: credits are charged in the requesting region."
+    "Global routing does lower the AI credit price ($2.00 against $2.20), but all 40 million rows are still sent every night."
    ],
    "s": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-cost",
    "from": [
@@ -2609,7 +2609,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "An analyst whose role cannot SELECT from the HR salary table still sees salary passages in the results of a Cortex Search service built over HR documents. Why?",
    "o": [
     "The analyst's role holds a future grant on the HR schema that nobody noticed.",
-    "The service searches with its owner's rights, so it returns whatever it indexed.",
+    "The service searches with its owner's rights, not with the analyst's rights.",
     "The index keeps cached results from an earlier user who did have access.",
     "USAGE on the service also grants SELECT on every table the service reads."
    ],
@@ -2644,7 +2644,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Ask the team to try some questions in the app for a week and report how it feels.",
     "Check that every search returns 10 results, the default limit, without any errors.",
-    "Run one golden set of questions, each with its known right chunks, through both, and compare recall at 5.",
+    "Run one golden set of questions through both, and compare recall at 5.",
     "Compare the sizes of the two indexes, since the larger index holds more of the content."
    ],
    "a": [
@@ -2677,7 +2677,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A provider's Snowflake account is in AWS US East. A new customer's account is in Azure West Europe and wants the provider's tables as a share. What works?",
    "o": [
     "A direct share: the customer runs CREATE DATABASE ... FROM SHARE in its own account.",
-    "A listing with Cross-Cloud Auto-Fulfillment, which copies the data to the customer's region.",
+    "A listing with Cross-Cloud Auto-Fulfillment, which copies the data to Europe.",
     "A reader account for the customer, which lets it query the data with no copy at all.",
     "Giving the customer's users a role in the provider's account, so they query in place."
    ],
@@ -2711,7 +2711,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A provider shares a secure view that keeps rows where `a.snowflake_account = CURRENT_ACCOUNT()`, using a mapping table of customers. A new consumer sees the view but gets 0 rows. The mapping table lists that consumer as `ACME_BANK_PROD`, its account name. What is the most likely cause?",
    "o": [
     "The share needs a few hours to copy the rows into the consumer's account first.",
-    "CURRENT_ACCOUNT() returns the account locator, not the account name, so no row matches.",
+    "CURRENT_ACCOUNT() returns the account locator, not the name, so nothing matches.",
     "The consumer's warehouse is suspended, so the view returns an empty result set.",
     "A secure view hides all of its rows from a consumer until the provider refreshes it."
    ],
@@ -2742,11 +2742,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "imp": {
     "solutions": "more"
    },
-   "q": "A customer compares daily row counts of a shared trades table with yours. Each day differs by a few thousand rows, some days up and some down, but the 7-day totals match exactly. What is the likely cause?",
+   "q": "A customer compares daily row counts of a shared trades table with yours. Each day differs by a few thousand rows, some days up and some down, but the totals over the whole table match exactly. What is the likely cause?",
    "o": [
     "The share drops rows at random under heavy load, so the daily counts drift.",
     "Late rows that the provider loaded after the customer had counted those days.",
-    "The customer groups by its local date, while your counts group by the UTC date.",
+    "The customer counts by its local date, while you count by the UTC date.",
     "A secure view filter that hides some of the customer's rows on each day."
    ],
    "a": [
@@ -2915,7 +2915,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "You have 3 strategic accounts worth millions each, 40 accounts in two industries that share the same problems, and 600 more that fit your profile. Which ABM mix fits?",
    "o": [
     "One-to-many for all 643 accounts",
-    "One-to-one for the 3, one-to-few for the 40 in clusters, one-to-many for the 600",
+    "One-to-one for the 3, one-to-few for the 40, one-to-many for the 600",
     "One-to-one for all 643 accounts",
     "One-to-few for the 3, one-to-one for the 40, one-to-many for the 600"
    ],
@@ -3017,7 +3017,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "You want to test a PQL rule on last year's accounts. Which pair of numbers tells you most?",
    "o": [
     "How many accounts it flagged, and how many sellers liked",
-    "Share of flagged accounts that paid, and share of payers it flagged",
+    "Share of flags that paid, and share of payers flagged",
     "The total usage of flagged accounts, and their size",
     "How many deals it touched, and their total value"
    ],
@@ -3087,7 +3087,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Turn it on; the visitors came to our site, so tracking is fine",
     "Only identify people who have not opted out of cookies",
     "It is impossible, so the question does not arise",
-    "Ask legal first: the GDPR treats IP addresses and cookie IDs as identifiers"
+    "Ask legal first: the GDPR counts IP addresses as identifiers"
    ],
    "a": [
     3
@@ -3264,14 +3264,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     1
    ],
-   "e": "ThoughtSpot's documentation says Spotter turns a question into search tokens checked against the semantic model, then into SQL. So the meaning of revenue and market comes from the model, and you can read the tokens and the query behind the number.",
+   "e": "ThoughtSpot's documentation says Spotter turns a simple question like this one into search tokens on the semantic model, then into SQL. So the meaning of revenue and market comes from the model, and you can read the tokens and the query behind the number.",
    "w": [
     "A Liveboard is a dashboard built earlier; it is not what Spotter answers from, and the numbers can differ.",
     "",
     "Spotter checks the words against the semantic model, so the model matters a great deal.",
     "Spotter answers from your data; Spotter 3 can also read documents, but not only those."
    ],
-   "s": "https://docs.thoughtspot.com/cloud/26.12.0.cl/spotter",
+   "s": "https://docs.thoughtspot.com/cloud/26.12.0.cl/agentql",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-bitools-05"
    ]
@@ -3563,7 +3563,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Return data is complete through 2026-06-30. You report the share of people who returned to prison within 1 year of release. Which people belong in the denominator?",
    "o": [
     "Everyone released from 2025-01-01 to 2026-06-30",
-    "Everyone released on or before 2025-06-30, within the period you report",
+    "Everyone released by 2025-06-30 in the period you report",
     "Only the people who have returned so far",
     "Everyone released, with recent releases counted as half a person"
    ],
@@ -3598,7 +3598,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "As someone who did not return within the year",
     "Not at all: you drop the person",
-    "As at risk for 120 days, then out of the count, never as a return",
+    "As at risk until day 120, then removed",
     "As a return on day 120, to be safe"
    ],
    "a": [
@@ -3633,7 +3633,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "70%",
     "62.5%",
     "50%",
-    "About 66.7%"
+    "66.7%"
    ],
    "a": [
     3
@@ -3664,7 +3664,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Deals created in Q1 2026: 40, with 16 won, 24 lost and 0 open. Deals created in Q3 2026: 40, with 12 won, 8 lost and 20 still open. What is the best reading?",
    "o": [
-    "Q3 can't be compared yet: half its deals are open, and the closed ones closed fast",
+    "Q3 can't be compared yet, because half its deals are open",
     "Q3's win rate of 60% beats Q1's 40%, so the team has improved",
     "Q3's win rate is 30%, because open deals count as lost",
     "Average the two quarters to 50% and report that"
@@ -3733,7 +3733,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "For matches made in October, the Kaplan-Meier share still unplaced is 62% at week 8, the last week of data. What is the median time to placement?",
    "o": [
     "8 weeks, the last week of data",
-    "Not reached yet: the curve has not fallen to 50%",
+    "Not reached: the curve is still above 50%",
     "About 4 weeks, half of the 8 weeks watched",
     "38% of 8 weeks, about 3 weeks"
    ],
@@ -3769,7 +3769,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A teammate says a random forest and XGBoost both build hundreds of trees, so they solve the same problem in the same way. What is the main difference?",
    "o": [
     "Both grow their trees independently, but XGBoost picks from a random subset of inputs at each split, which a forest never does",
-    "A forest averages independent deep trees to cut variance; boosting adds shallow trees one by one, each fitted to the errors so far, to cut bias",
+    "A forest averages independent deep trees to cut variance; boosting adds shallow trees one by one, each fitted to the errors, to cut bias",
     "A forest grows each new tree on the rows that earlier trees got wrong, while boosting grows its trees on bootstrap samples and lets them vote",
     "A forest handles only yes or no targets while boosting handles only numbers, so the kind of target decides which one you use"
    ],
@@ -3879,7 +3879,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "The random column must carry real signal about fraud, so keep it in the model and look for the pattern it picks up",
     "The forest is broken, so switch to a single decision tree, whose built-in importance cannot be fooled in this way",
     "Nothing is wrong with the importance itself; the forest only needs more trees, and then the random column drops to the bottom",
-    "Built-in importance comes from training splits and favors columns with many distinct values; check permutation importance on held-out rows"
+    "Built-in importance comes from training splits and favors many-valued columns; check permutation importance on held-out rows"
    ],
    "a": [
     3
@@ -3913,7 +3913,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A card fraud training set has 990,000 good payments and 10,000 fraud. You train XGBoost with `scale_pos_weight` set to the value its documentation suggests. Which statement is right?",
    "o": [
     "The value is 0.01, the share of fraud, and the model's outputs are still true chances of fraud",
-    "The value is 99, and the outputs rank payments well but run high, so they are no longer true chances of fraud",
+    "The value is 99, and the outputs rank payments well but run high, so they are not true chances of fraud",
     "The value is 99, and the outputs become better calibrated chances of fraud than they were without the weight",
     "The value is 100, all rows over fraud rows, and it should also be set on a regression of fraud losses"
    ],

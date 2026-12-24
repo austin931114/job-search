@@ -105,15 +105,15 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why` (the values); [Lead an incident](../../site/subject.html?id=incident) `incident`, [After the incident](../../site/subject.html?id=postmortem) `postmortem` (on-call); [SQL](../../site/subject.html?id=sql) `sql` (a reported database design).
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it uses Twilio's per-message price as its usage pricing example and explains net revenue retention, close to Twilio's dollar-based net expansion.
 - Less important, named in the posting, no reports either way: [Machine learning basics](../../site/subject.html?id=ml) `ml`, [Docker](../../site/subject.html?id=docker) `docker`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`, [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`, [DynamoDB and caches](../../site/subject.html?id=dynamo) `dynamo`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost` (the LLM gateway), [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`.
+- Less important: [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu) `gpu`: serving self-hosted LLMs with TGI or vLLM, named in the posting; no reports either way.
+- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Parquet files and Iceberg or Delta tables with versions, for the versioned datasets the posting names; no reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`.
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
 Missing from the site:
 - A timed build of a small HTTP service (create, read, update, delete, an aggregate query) or a chat server; `code-data` has no timed drill.
-- ML platform basics named in the posting: experiment tracking and versioned datasets (Iceberg, Parquet). `ml` has only a model registry row and a short MLflow note.
-- GPU model serving: TGI is not on the site (`ml` covers vLLM).
+- ML platform basics named in the posting: experiment tracking. The site has only a model registry row and a short MLflow note.
 - Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit).
-- Site gap that changes what you do: the Twilio row in `rounds-ai` leaves out the disclosure duty and the ban on avatars and stand-ins ([3]); only `oa-ai` covers disclosure. If a take-home appears, add a disclosure note.
 
 ## Gaps and how to answer them (Less important)
 

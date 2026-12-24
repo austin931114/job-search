@@ -187,7 +187,6 @@ Pay is the decisive risk: a job board's $50K to $75K estimate (search summary), 
 - Pay not posted ("competitive salaries"); 24/7 desk; "shifts may vary"; on-call "may be required" (as of 2026-12-22; [posting](https://jobs.lever.co/rainfocus/18d7cb7c-61de-4e0d-abc6-03a744006a92))
 - CRM such as Salesforce required; not in the CV (as of 2026-12-23; evaluation report)
 - Interview experience 40% positive; candidates report no reply after interviews (2026) and a dismissive recruiter screen (2024). [candidate reports only] ([Glassdoor](https://www.glassdoor.com/Interview/RainFocus-Interview-Questions-E1853925.htm))
-- No citizenship, clearance or sponsorship line (as of 2026-12-22; posting)
 
 ### Inferences
 - Ask the range at the recruiter screen before investing in later rounds; if it tops out under $80,000, the owner's rule makes this Consider at most.

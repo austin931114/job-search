@@ -180,11 +180,11 @@ No hard blocker. The main risk is the stated live coding in SQL and pandas, for 
 - Take-homes for other roles were called vague or a lot of unpaid work [candidate reports only] (sources in section 3).
 - Forecasting and causal inference are preferred and missing from the CV (as of 2026-12-18; report 035, section B).
 - Controls aligned with CJIS (as of 2026-12-23; [llms.txt](https://www.recidiviz.org/llms.txt)); the evaluation report found no posting line on background checks but noted that some state corrections agencies require fingerprint checks for people who handle their data (as of 2026-12-18; report 035, dealbreaker gate).
-- No citizenship or clearance wording; the posting says visa sponsorship is not available, and that applicants are considered regardless of criminal history (as of 2026-12-23; posting).
+- The posting says visa sponsorship is not available, and that applicants are considered regardless of criminal history (as of 2026-12-23; posting).
 - Fully remote in the US is allowed, with offices in Oakland and New York (as of 2026-12-18; posting).
 
 ### Inferences
-- Whether any background or fingerprint check applies, and what it covers, is not stated; ask the recruiter (question 5), and see the site subject `hire-auth` for work authorization questions.
+- Whether any background or fingerprint check applies, and what it covers, is not stated; ask the recruiter (question 5).
 
 ### Gaps
 - No source on whether any partner requires a fingerprint check for this role.

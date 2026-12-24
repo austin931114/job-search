@@ -181,7 +181,7 @@ Pay is the main risk (not posted, junior bar); the job is non-technical coordina
 ### Cited Findings
 - Pay not posted; 1 to 3 years asked; the evaluation report flags pay possibly under $80,000 (as of 2026-12-23; evaluation report). The only Glassdoor pay point is weak (1 salary, 2022) (as of 2026-12-23; [Glassdoor salaries](https://www.glassdoor.com/Salary/Solera-Health-Client-Success-Manager-Salaries-E1110548_D_KO14,36.htm))
 - Health tech preferred; PowerPoint and Excel required; CRM upkeep is a core duty (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/solera/jobs/8508306))
-- No citizenship, clearance or sponsorship line; remote US; 5% travel (as of 2026-12-22; posting)
+- Remote US; 5% travel (as of 2026-12-22; posting)
 - Background checks appear in 16% of reported stages (as of 2026-12-23; [Glassdoor](https://www.glassdoor.com/Interview/Solera-Health-Interview-Questions-E1110548.htm))
 
 ### Inferences

@@ -60,7 +60,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A clinic says a hospital's discharge summary never arrived. In the EHR's import list you find the file with the status 'Patient not matched'. What do you do first?",
   "o": [
-   "Compare the name, birth date, sex and address in the document header with the chart, then match it through the product's process",
+   "Compare the header's demographics with the chart, then match it",
    "Ask the hospital to resend it by Direct, because the message failed",
    "Run the file through the C-CDA Validator, because it failed validation",
    "Escalate to engineering as an import bug"
@@ -98,7 +98,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A CCD's Problems section has no entries and carries nullFlavor NI. A clinician asks whether that means the patient has no problems. What is the right answer?",
   "o": [
-   "No: NI means the sender had no information to report, not that the patient has no problems",
+   "No: NI means the sender had no information to report",
    "Yes: an empty Problems section means no active problems",
    "The document is invalid, because a required section may never be empty",
    "NI means the problems failed to import because of a code error"
@@ -179,7 +179,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A Medicare Part B claim comes back on the 277CA with A7:164:IL. What do you check first?",
   "o": [
-   "The Medicare Beneficiary Identifier (MBI) on the claim against the patient's Medicare card",
+   "The Medicare number (MBI) on the claim",
    "The billing provider's NPI in the practice setup",
    "The principal diagnosis code",
    "The 835 for the denial reason"
@@ -290,8 +290,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "The CWF returns disposition code 02 on an inpatient claim, with trailers 07 and 11. What should the MAC's system do?",
   "o": [
-   "Copy the corrected deductible or payment figures from trailers 07 and 11 and pay the claim, without resubmitting it",
-   "Correct the CWF claim record and resubmit it",
+   "Copy the corrected figures from trailers 07 and 11 and pay, without resubmitting",
+   "Correct the CWF claim record using trailers 07 and 11, then resubmit the claim for approval",
    "Look up the beneficiary, because the record was not in file",
    "Hold the claim until an unsolicited response arrives"
   ],
@@ -324,8 +324,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "In a parallel test of the old and new claim checks, both systems get the same totals for one person, but the new one puts the Part A deductible on a different claim. What do you check first?",
   "o": [
-   "Whether the new run processed the claims in date-of-service order instead of the order they were received",
-   "Whether the new system has the wrong 2026 deductible amount",
+   "Whether the new run took claims in date-of-service order, not received order",
+   "Whether the new system has the wrong 2026 Part A deductible amount in its settings",
    "Whether the person has a Medicare Secondary Payer record",
    "Whether one of the claims is an exact duplicate"
   ],
@@ -503,7 +503,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which statement about manufacturer rebates is right?",
   "o": [
-   "Drug makers pay them after the sale, mostly to the PBM for formulary placement, and the plan's contract sets how much reaches the plan.",
+   "Drug makers pay them after the sale, mostly to the PBM for formulary placement.",
    "They lower the member's price at the counter on every claim.",
    "Pharmacies pay them to the PBM to join its network.",
    "Federal law has required PBMs to pass every rebate to employer plans since February 2026."
@@ -541,7 +541,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "As of December 2026, where does the FTC's insulin case against the three largest PBMs stand?",
   "o": [
-   "Express Scripts and Caremark agreed to proposed consent orders in February and July 2026, and the Optum part was withdrawn from adjudication to consider a settlement.",
+   "Two agreed to settle; Optum is pending.",
    "The FTC dropped the case in 2025.",
    "A court fined the three PBMs $7 billion.",
    "All three PBMs signed final orders in 2024."
@@ -725,8 +725,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "The HR director of a self-funded client asks your digital health program for each employee's name, enrollment date and weight change, to plan next year's benefits. What do you do?",
   "o": [
-   "Offer an aggregate, de-identified report with small groups hidden, and send any request for named data to the plan's privacy contact under the plan documents",
-   "Send the full list, since a self-funded employer pays the claims and so owns the data",
+   "Offer a de-identified summary, and refer requests for names to the plan's privacy contact",
+   "Send the full list, since a self-funded employer pays the claims and therefore owns the claims data",
    "Refuse any report at all, since HIPAA bars employers from all plan data",
    "Send the list marked confidential, so that only HR reads it"
   ],
@@ -763,10 +763,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which statement about a self-funded employer health plan is right?",
   "o": [
-   "It must spend at least 80% to 85% of premiums on care under the medical loss ratio rule",
+   "It must spend at least 80% to 85% of premiums on medical care under the medical loss ratio rule",
    "Buying stop-loss insurance turns it into a fully insured plan",
    "ERISA covers it in the same way as a city government's plan",
-   "State insurance laws do not reach the plan directly, because ERISA says a plan is not an insurer; the Department of Labor oversees it"
+   "State insurance laws do not reach it directly, because ERISA says a plan is not an insurer"
   ],
   "a": [
    3
@@ -797,8 +797,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A customer pays $12 for a generic at the pharmacy with a discount card. Which money flow is right?",
   "o": [
-   "The customer's health plan pays the card company a rebate for steering the fill",
-   "The customer pays the pharmacy $12; the pharmacy pays the PBM behind the card a fee for the claim; the PBM passes part of that fee to the card company",
+   "The customer's health plan pays the card company a rebate for steering the fill to a cheap generic",
+   "The pharmacy pays the PBM a fee per claim, and the PBM shares it with the card company",
    "The card company pays the pharmacy the gap between the list price and $12",
    "The customer pays the card company a small fee on each fill"
   ],
@@ -868,7 +868,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Whether the PBM cut the fee it pays per fill",
    "Whether searches rose, since more searches bring more savings",
    "Nothing yet: wait another month in case it is noise",
-   "The mix of fills, plus list prices and how list price is recorded: a shift toward cheap generics lowers savings per fill with no change in discounts"
+   "The mix of drugs filled, and how list prices are recorded"
   ],
   "a": [
    3
@@ -939,7 +939,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "Out-of-network cost sharing, since the doctor had left",
    "Nothing at all; the plan must pay the whole bill",
-   "No more than in-network cost sharing, counted toward the in-network deductible",
+   "No more than the in-network cost sharing",
    "Out-of-network cost sharing, but the plan must fix the listing within 90 days"
   ],
   "a": [
@@ -976,7 +976,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Her practice address in NPPES, copied into every record",
    "Nothing: delete her from the directory until she confirms",
    "Nothing: leave all 14, since more offices help the time and distance test",
-   "Where each office record came from and whether she has billed claims from each address recently, then verify or remove the rest"
+   "Each record's source, and recent claims billed from each address"
   ],
   "a": [
    3
@@ -1043,7 +1043,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "Interchange: fees merchants pay when members use the HSA card",
    "Service fees charged to employers, partners and members",
-   "Custodial revenue: earnings on members' HSA cash held by partner insurers, banks and credit unions",
+   "Custodial revenue: earnings on members' HSA cash",
    "A share of the tax that members save"
   ],
   "a": [
@@ -1111,7 +1111,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "A resident's 5-Day PPS assessment has its ARD on day 11 of the Part A stay, and the resident is still on Part A. What does the facility bill?",
   "o": [
    "The default code for days 9 to 11 only",
-   "The default code for days 1 to 3, then the HIPPS code from the late assessment for the rest of the stay",
+   "The default code for days 1 to 3, then the late assessment's HIPPS code",
    "Nothing for the whole stay, because the assessment is late",
    "The normal HIPPS code for every day, since the MDS was submitted within 14 days"
   ],
@@ -1144,10 +1144,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which statement about the HIPPS code on a skilled nursing claim is right?",
   "o": [
-   "It has one character for each of PT, OT, SLP, nursing and NTA",
+   "It has one character for each of the five payment components: PT, OT, SLP, nursing and NTA",
    "The billing office picks it from the claim lines",
    "ZZZZZ is the code for the highest-paying groups",
-   "The first four characters are the PT/OT, SLP, nursing and NTA groups, and the fifth shows the assessment type"
+   "Its first four characters are payment groups, and the fifth is the assessment type"
   ],
   "a": [
    3
@@ -1214,7 +1214,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "An applicant's SSN was issued when they were 29, and they have a 2-year credit file. A colleague wants to decline the application as synthetic. What do you say?",
   "o": [
    "Agree: an SSN issued in adulthood proves a synthetic identity.",
-   "It is a reason to look further, not proof: people who came to the US as adults get SSNs late. Check whether the name, date of birth and SSN belong together and whether the rest of the history fits.",
+   "It is a lead, not proof: adult immigrants get SSNs late, so check the core data match.",
    "Ignore it: since 2011 an SSN's issue date can't be known, so it carries no signal.",
    "Decline only if the applicant used an ITIN before, since ITIN users carry more identity theft risk."
   ],
@@ -1249,7 +1249,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "Claims fraud",
    "A synthetic identity",
-   "Rate evasion through a misstated garaging address",
+   "Rate evasion",
    "Account takeover"
   ],
   "a": [
@@ -1321,12 +1321,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "The applicant is the person the SSN belongs to.",
    "SSA has also screened the person against OFAC's sanctions list.",
    "The bank's identity rule is now fully met, so no other check is needed.",
-   "The three elements belong together in SSA's records, so the identity is probably not synthetic; a thief using a real person's data would still pass."
+   "The three data elements belong together, but a thief could also pass."
   ],
   "a": [
    3
   ],
-  "e": "SSA says eCBSV does not authenticate the identity of the number holder; it answers only whether the data matches its records, with a death indicator (notice of March 23, 2026). Proving that the applicant is that person needs another check, such as a phone, device, or document and selfie check.",
+  "e": "SSA says eCBSV does not authenticate the identity of the number holder; it answers whether the data matches its records, names any element that doesn't, and flags a death record (notice of March 23, 2026). Proving that the applicant is that person needs another check, such as a phone, device, or document and selfie check.",
   "w": [
    "A stolen identity passes, because its data really does belong together; SSA says the service doesn't authenticate the person.",
    "eCBSV checks only SSA's records; screening against the SDN list is a separate step.",
@@ -1354,8 +1354,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Your screening tool flags a new customer with a name score of 92 against an SDN entry. What do you do first?",
   "o": [
-   "Block the account and report it to OFAC within 10 business days.",
-   "Compare the rest of the entry, such as date and place of birth, nationality, passport or ID numbers and address, with the customer's data.",
+   "Block the account at once, and report the blocked property to OFAC within 10 business days.",
+   "Compare the entry's birth date, ID numbers and address with the customer's data.",
    "Ask OFAC to confirm whether it is a match.",
    "Raise the tool's threshold to 95 so that this alert and others like it go away."
   ],
@@ -1390,8 +1390,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "Exactly 360 labels are wrong.",
    "3% are wrong, give or take half a point.",
-   "200 is too small a sample to say anything.",
-   "About 3% are wrong, with a 95% interval of about 1.4% to 6.4%, so roughly 170 to 770 wrong labels in the 12,000."
+   "200 cases is too small a sample to say anything useful about 12,000.",
+   "About 3% are wrong, with a 95% interval of about 1.4% to 6.4%."
   ],
   "a": [
    3
@@ -1403,7 +1403,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "200 cases already give a usable range; more cases only make it narrower.",
    ""
   ],
-  "s": "https://jobs.ashbyhq.com/sentilink/3aa87c92-1dfa-4959-ad79-c87ec55f4b4c",
+  "s": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
   "from": [
    "gaps-health-risk-2026-12-23:ghr-45"
   ]
@@ -1423,7 +1423,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "A closed-end personal loan is 40 days past due when the lender finds that it was opened with a stolen identity. By when should it be charged off, and how is the loss booked?",
   "o": [
    "By 130 days past due, 90 days after discovery; book it to the allowance for credit losses.",
-   "By 120 days past due, the closed-end limit, because it comes before 90 days after discovery; book it as an operating loss, not a credit loss.",
+   "By 120 days past due, before 90 days after discovery; book it as an operating loss.",
    "At 180 days past due, like a credit card; book it as a credit loss.",
    "Only after the victim files a police report; until then it stays a normal loan."
   ],
@@ -1458,7 +1458,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "File a suspicious activity report when it sees links to a known ring.",
    "Clear a possible sanctions match because the name score was under 90.",
-   "Approve an application where every check passed (data match, document and selfie, no sanctions alert), writing each check and result to the audit trail.",
+   "Approve an application that passed every check, and log each result.",
    "Close an existing customer's account after a login from a new device."
   ],
   "a": [
@@ -1559,15 +1559,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A prospect plans to decline the riskiest 0.1 percent of applications outright and review the next 0.9 percent. Your draft readout shows ten equal bands of 10 percent each. What do you change first?",
   "o": [
-   "Cut finer bands at the top, such as 10, 25 and 50 basis points and 1 percent, and check that the file holds enough frauds in each to trust its rate.",
+   "Cut finer bands at the top, such as 10 basis points and 1 percent, and check the frauds in each.",
    "Nothing. The top 10 percent band already covers both decisions.",
-   "Replace the table with the AUC, which covers every cutoff at once.",
+   "Replace the table with the AUC, which covers every cutoff at once, so no bands are needed for either decision.",
    "Report the KS statistic, which gives the best cutoff."
   ],
   "a": [
    0
   ],
-  "e": "Both decisions sit inside the top 10 percent band: 0.1 percent is 10 basis points, and 1 percent is 100. A band ten times wider than the review rate hides the precision the prospect will live with. SentiLink reports its retrostudies at the riskiest 10, 25 and 50 basis points for this reason (blog of 2026-05-05). Fine bands need a big file: 10 basis points of 200,000 applications is only 200 applications, and SentiLink asks for at least 100,000.",
+  "e": "Both decisions sit inside the top 10 percent band: 0.1 percent is 10 basis points, and 1 percent is 100. A band ten times wider than the review rate hides the precision the prospect will live with. SentiLink's tables show the riskiest 10, 25 and 50 basis points (blog of 2026-05-05). Fine bands need a big file: 10 basis points of 200,000 applications is only 200 applications, and SentiLink asks for at least 100,000.",
   "w": [
    "",
    "The top 10 percent mixes the riskiest 0.1 percent with 9.9 percent of milder cases, so its precision and capture describe neither decision.",
@@ -1628,7 +1628,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A band table gives a score an AUC of 0.9226. Which statement about its Gini coefficient is right?",
   "o": [
-   "It is 2 x 0.9226 - 1 = 0.845, on a scale where 0 means random ranking and 1 perfect ranking.",
+   "It is 2 x 0.9226 - 1 = 0.845, where 0 is random ranking and 1 is perfect.",
    "It is 0.9226 / 2 = 0.461, half the AUC.",
    "It means the score ranks 84.5 percent of applications correctly.",
    "It is the Gini impurity of the file, which a decision tree makes as small as it can."
@@ -1663,7 +1663,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "Two vendors score the same 200,000 applications. The lender reviews the riskiest 1 percent. Which score should it choose, and why?",
   "x": "measure | score A | score B\nAUC | 0.9226 | 0.9225\nKS | 73.37 | 72.36\nfrauds caught at a 1% review rate | 500 of 1,000 | 300 of 1,000\nfrauds caught at a 30% review rate | 930 | 950",
   "o": [
-   "Score A, because at the lender's 1 percent review rate it catches 200 more frauds for the same 2,000 reviews.",
+   "Score A: at a 1 percent review rate it catches 200 more frauds.",
    "Score B, because it catches more fraud by the 30 percent review rate.",
    "Either one, because equal AUCs mean equal value.",
    "Score A, because its KS is higher."
@@ -1697,7 +1697,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A retro study covers applications from January 2025 to October 2026, with outcomes through November 2026. The fraud rate is 0.5 percent for the 2025 applications and 0.15 percent for those from the last six months. The client asks whether fraud is falling. What do you check first?",
   "o": [
-   "How long each account has been on the books, and the fraud rate by months on book, because young accounts have not had time to show their fraud.",
+   "Months on book: young accounts have not had time to show their fraud.",
    "Whether the score has stopped working on recent applications, and retrain it on the newest months.",
    "Nothing: report that fraud fell by 70 percent in 2026.",
    "Drop the 2025 applications, because the newest data matters most."
@@ -1731,7 +1731,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A lender sends only booked accounts for a head-to-head retro study. Its rules declined 40,000 other applications that year, many for suspected fraud. What is the best way to handle the declines?",
   "o": [
-   "Ask for the declines with their reason tags, show where they fall in each score's bands, and keep them out of capture and precision, saying so in the readout.",
+   "Ask for them with reason tags, show their bands, and keep them out of capture and precision.",
    "Ignore them: without outcomes they cannot change the result.",
    "Give each decline the fraud rate of booked accounts with a similar score, and count them as real outcomes.",
    "Count every decline as fraud, since the rules turned them away."
@@ -1799,7 +1799,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which statement about a material weakness in internal control over financial reporting is right?",
   "o": [
-   "It is a deficiency, or a combination of deficiencies, with a reasonable possibility that a material misstatement of the annual or interim statements is not prevented or detected on time.",
+   "It is a deficiency, or several, with a reasonable possibility that a material misstatement is missed.",
    "It is any control the auditor found not working in at least one sampled item.",
    "It is a significant deficiency that is still open at year end.",
    "Management may still conclude that internal control is effective if it has a plan to fix the weakness next year."
@@ -1807,7 +1807,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "PCAOB AS 2201 (Appendix A) defines a material weakness this way. Under SEC Regulation S-K Item 308, management must disclose it and is not permitted to conclude that internal control is effective while one or more material weaknesses exist. General information, not legal advice.",
+  "e": "PCAOB AS 2201 (Appendix A) defines it this way: one or more deficiencies with a reasonable possibility that a material misstatement of the annual or interim statements will not be prevented or detected on time. Under SEC Regulation S-K Item 308, management must disclose it and is not permitted to conclude that internal control is effective while one or more material weaknesses exist. General information, not legal advice.",
   "w": [
    "",
    "One failed sample item is an exception. It may or may not point to a deficiency, and a deficiency is a material weakness only if it meets the severity test in the definition.",
@@ -1873,7 +1873,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "On a three-person team, the engineer who writes changes to the billing system must also deploy them. Which step best keeps separation of duties for the SOX audit?",
   "o": [
    "Have the engineer approve their own ticket before each deploy, so every change still has an approval.",
-   "Add a weekly review, with a recorded sign-off, in which another person matches every deploy in the deploy log to an approved ticket.",
+   "Have a second person match each week's deploys to approved tickets, with a recorded sign-off.",
    "Give the engineer a standing admin account so deploys need fewer steps and fail less often.",
    "Nothing: SOX does not apply to teams of fewer than five people."
   ],
@@ -1914,7 +1914,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "A SOC 1 covers controls relevant to clients' internal control over financial reporting and is meant for clients and their auditors (AICPA). A Type II adds tests of operating effectiveness throughout a period, which an auditor needs for a whole year (GAO Financial Audit Manual glossary, June 2025).",
+  "e": "A SOC 1 covers controls relevant to clients' internal control over financial reporting and is meant for clients and their auditors (AICPA). A Type II adds tests of operating effectiveness throughout a period, which an auditor needs for a whole year (GAO Financial Audit Manual, Volume 2, June 2026).",
   "w": [
    "",
    "A SOC 2 covers the Trust Services Criteria, such as security, not financial reporting objectives, and a Type I tests nothing over time.",
@@ -1940,7 +1940,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A custodian's SOC 1 Type II report uses the carve-out method for its cloud hosting provider. What does that mean for you as a reader?",
   "o": [
-   "The provider's relevant controls are outside the report and the auditor's tests, so you need other evidence about them, such as the provider's own report.",
+   "The provider's controls are outside this report, so you need more evidence, such as its own report.",
    "The service auditor tested the provider's controls, found exceptions, and so carved them out of the opinion.",
    "The report period was cut short because the custodian changed cloud providers.",
    "The provider's controls are covered, because the custodian chose the provider and monitors it."
@@ -1974,7 +1974,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "The fund's fiscal year is January 1 to December 31, 2026. The custodian's SOC 1 Type II covers October 1, 2025 to September 30, 2026. What is the gap, and what usually covers it?",
   "o": [
-   "3 months; a bridge letter from the custodian's management and questions about changes, with more procedures if the auditor needs them",
+   "3 months; a bridge letter from the custodian, plus questions about changes",
    "None; any 12-month report covers any 12-month fiscal year",
    "9 months; a new Type I report as of December 31",
    "3 months; a bridge letter, which is the service auditor's opinion on those months"
@@ -2011,7 +2011,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "A client's trial balance export, with debits positive and credits negative, sums to 30,000 instead of 0. Which account most likely has the wrong sign?",
   "x": "1000 Cash | Asset | 52,000\n1200 Accounts receivable | Asset | 18,000\n2000 Accounts payable | Liability | 15,000\n4000 Revenue | Income | -95,000\n6000 Salaries | Expense | 40,000\nSum | | 30,000",
   "o": [
-   "Cash",
+   "Accounts receivable",
    "Accounts payable",
    "Revenue",
    "Salaries"
@@ -2021,7 +2021,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "e": "A liability normally has a credit balance, so accounts payable should be -15,000. One wrong sign moves the sum by twice the balance: 2 times 15,000 = 30,000. With -15,000 the sum is 0, and debits (52,000 + 18,000 + 40,000 = 110,000) equal credits (15,000 + 95,000 = 110,000).",
   "w": [
-   "Cash is an asset with a normal debit balance, so positive is right. A wrong sign on cash would put the sum off by 104,000 (twice 52,000), not 30,000.",
+   "Accounts receivable is an asset with a normal debit balance, so positive is right. A wrong sign there would put the sum off by 36,000 (twice 18,000), not 30,000.",
    "",
    "Revenue is a credit, so negative is right. A wrong sign on revenue would put the sum off by 190,000.",
    "Salaries is an expense with a normal debit balance, so positive is right. A wrong sign there would put the sum off by 80,000."
@@ -2047,10 +2047,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which row belongs in a risk and control matrix?",
   "o": [
-   "Risk: unapproved changes reach billing. Control: the deploy tool blocks a release without an approved ticket. Owner: release manager. Frequency: each release. Test: inspect a sample of releases.",
+   "Risk: unapproved changes. Control: ticket check at deploy. Owner: release manager.",
    "Policy: all staff follow the change management policy.",
    "Account 4000 Subscription revenue, mapped to the Revenue line.",
-   "Request: export of all production changes, from the release manager, due March 3."
+   "Request: export of all production changes this year, from the release manager, due March 3."
   ],
   "a": [
    0
@@ -2083,7 +2083,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "In a SOX audit, the auditor asks for the list of everyone who left the company during the year, to test that their access was removed. What do you check first before sending it?",
   "o": [
-   "That the list is a complete export from the HR system of record for the whole year, with how and when it was pulled.",
+   "That it is a complete, dated export from HR for the whole year.",
    "That the list includes only the leavers whose offboarding went smoothly.",
    "That today's user directory shows no former staff, in a screenshot taken now.",
    "That the IT manager signs a statement that all leavers were removed."
@@ -2117,8 +2117,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A broker-dealer receives a customer's email about an order on March 16, 2026. Under SEC Rule 17a-4(b)(4), what is the minimum it must do with the email?",
   "o": [
-   "Keep it until at least March 16, 2029, in an easily accessible place until at least March 16, 2028",
-   "Keep it until at least March 16, 2032, easily accessible the whole time",
+   "Keep it until at least March 16, 2029, easily accessible until at least March 16, 2028",
+   "Keep it until at least March 16, 2032, in an easily accessible place for the whole six years",
    "Keep it until at least March 16, 2027",
    "Keep it until a registered principal has reviewed it, then delete it"
   ],
@@ -2152,14 +2152,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "A prospect's IT architect says that SEC rules force them onto WORM storage, so an archive built on an audit trail is out. What is the accurate reply?",
   "o": [
    "That is right: Rule 17a-4(f) still allows only non-rewriteable, non-erasable storage.",
-   "Since the 2022 amendments, Rule 17a-4(f) allows either WORM or a system with a complete time-stamped audit trail that can recreate the original record.",
+   "The 2022 amendments allow WORM or a system with a complete audit trail.",
    "Neither is required any more; any cloud backup meets the rule.",
    "The audit-trail option applies only to investment advisers, not to broker-dealers."
   ],
   "a": [
    1
   ],
-  "e": "The SEC adopted the audit-trail alternative on October 12, 2022 (press release 2022-187); the compliance date was May 3, 2023. Either way, the system must verify storage automatically, keep a backup, and produce records with their audit trail in a reasonably usable electronic format. General information, not legal advice.",
+  "e": "The SEC adopted the alternative, a complete time-stamped audit trail that can recreate the original record, on October 12, 2022 (press release 2022-187); the compliance date was May 3, 2023. Either way, the system must verify storage automatically, keep a backup or other redundancy, and produce records with their audit trail in a reasonably usable electronic format. General information, not legal advice.",
   "w": [
    "WORM was the only option before the 2022 amendments; now it is one of two.",
    "",
@@ -2187,13 +2187,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "A final rule, in force from January 1, 2027, that removes the duty to keep text messages",
    "A ban on WhatsApp and Signal at every registered firm",
-   "A safe harbor: no recordkeeping violation for missing off-channel records if the firm has written policies reasonably designed to detect and prevent them, reviews them at least annually and fixes gaps promptly, and keeps records of this",
+   "A safe harbor for firms with written prevention policies, yearly reviews and records",
    "Higher minimum penalties for each off-channel message"
   ],
   "a": [
    2
   ],
-  "e": "The SEC's fact sheet for Release 34-107098 (December 10, 2026) lists these three conditions, for investment advisers, broker-dealers, security-based swap entities, municipal advisors and credit rating agencies. It is a proposal: comments are due February 12, 2027, and as of December 2026 it has not been adopted. General information, not legal advice.",
+  "e": "The SEC's fact sheet for Release 34-107098 (December 10, 2026) lists three conditions: written policies reasonably designed to detect and prevent such messages, a review at least yearly with prompt fixes, and records of both. It covers investment advisers, broker-dealers, security-based swap entities, municipal advisors and credit rating agencies. It is a proposal: comments are due February 12, 2027, and as of December 2026 it has not been adopted. General information, not legal advice.",
   "w": [
    "It is only proposed, with comments due February 12, 2027, and it keeps the recordkeeping duty; it would excuse missing off-channel records only for firms that meet its conditions.",
    "The proposal bans no app; it rewards policies that detect and prevent the use of unapproved channels.",
@@ -2221,7 +2221,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A client's online store sends every card entry to a payment provider's hosted payment page and never sees card numbers. The owner says the store is now out of PCI. What is the best reply?",
   "o": [
-   "Scope is much smaller, but the store still validates every year, usually with a short SAQ and an AOC, and must check the provider's own compliance.",
+   "Scope shrinks, but it must still validate, usually by SAQ, and check the provider.",
    "Right: with no card numbers, PCI DSS no longer applies to the store.",
    "The store now needs a Report on Compliance from a QSA, because it uses a third party.",
    "PCI DSS applies only to banks, so the acquirer handles it."
@@ -2229,14 +2229,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Handing card entry to a compliant provider shrinks the cardholder data environment, but a merchant that accepts cards still validates. SAQ A is meant for merchants that have outsourced all account data functions, and every SAQ ends with an AOC (SAQ A v4.0, April 2022). Requirement 12.8 also asks the merchant to manage its service providers and check their compliance status.",
+  "e": "Handing card entry to a compliant provider shrinks the cardholder data environment, but a merchant that accepts cards still validates. SAQ A is meant for merchants that have outsourced all account data functions, and every SAQ ends with an AOC. The January 2025 SAQ A, for v4.0.1, took effect on March 31, 2025. Requirement 12.8 also asks the merchant to manage its service providers and check their compliance status.",
   "w": [
    "",
    "The store still accepts cards, so it is still a merchant that must validate, even with much less in scope.",
    "Using a provider does not trigger a ROC; the brand level, set by transaction counts, decides who needs a QSA.",
    "Merchants and service providers must comply; the acquirer asks the merchant for its SAQ or ROC and its AOC."
   ],
-  "s": "https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-A.pdf",
+  "s": "https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a",
   "from": [
    "gaps-health-risk-2026-12-23:ghr-79"
   ]
@@ -2258,7 +2258,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "A Report on Compliance by a QSA, because it is over 1 million a year.",
    "Nothing formal: under 6 million, the acquirer sets the rules as for Level 4.",
-   "A yearly SAQ, quarterly ASV scans and an AOC: 4.56 million a year makes it Level 2.",
+   "A yearly SAQ, quarterly ASV scans and an AOC: 4.56 million is Level 2.",
    "A Level 3 SAQ, because only online sales count."
   ],
   "a": [
@@ -2291,9 +2291,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "A client can't meet one PCI DSS requirement as written. It wants to use the customized approach and file its usual SAQ. What do you tell its project lead first?",
   "o": [
    "Fine: mark the requirement In Place with CCW in the SAQ.",
-   "Combine it with a compensating control so the SAQ accepts it.",
+   "Combine it with a compensating control for the same requirement so that the SAQ accepts it.",
    "The customized approach is open only to service providers.",
-   "The customized approach can't be documented in an SAQ; it needs an assessment in the ROC template, with a controls matrix and a targeted risk analysis, so check with the acquirer first."
+   "It can't go in an SAQ: it needs the ROC template, so check with the acquirer first."
   ],
   "a": [
    3
@@ -2327,9 +2327,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "Which statement about the HITRUST r2 is right, as of December 2026?",
   "o": [
    "It has a fixed list of 182 requirements and lasts one year.",
-   "Its requirements are tailored to the organization's risk factors, it lasts two years, and it needs an interim assessment before the first anniversary.",
+   "It is tailored to risk, lasts two years and needs an interim assessment.",
    "HHS issues it to show that a company complies with HIPAA.",
-   "It may carve out the cloud provider's controls, as an e1 or i1 can."
+   "It may carve out the cloud provider's controls, as an e1 or i1 assessment can."
   ],
   "a": [
    1
@@ -2365,7 +2365,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Yes: the average falls from 62.5 to 60, and the r2 mark is 50.",
    "No: any requirement under 71 fails the domain by itself.",
    "Yes: only the core requirements count, and the mark for them is 83.",
-   "No: the average falls from 62.5 to 60, under the r2 mark of 62, so the r2 can't be certified until it is fixed."
+   "No: the average falls to 60, under the r2 mark of 62."
   ],
   "a": [
    3
@@ -2398,7 +2398,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Your company's cloud provider holds a HITRUST certification and accepts inheritance requests. A teammate says the backup requirements are covered by the provider for your r2. What do you check first?",
   "o": [
-   "Which parts of each backup requirement the provider performs, by its published responsibility split, and what your team must still prove, such as your backup settings and restore tests.",
+   "Which parts the provider performs, and which you must still prove.",
    "Nothing: the provider's certificate covers every backup requirement.",
    "Whether the provider's certificate is less than five years old.",
    "Whether HITRUST allows inheritance in an r2 at all."
@@ -2410,7 +2410,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "",
    "A provider covers only what it performs; tenant settings, access and restore tests stay with you.",
-   "Only certified, unexpired assessments can be inherited, and an r2 lasts two years, so five years is the wrong test.",
+   "Expired assessments cannot be inherited, and an r2 lasts two years, so five years is the wrong test.",
    "Inheritance is allowed in an r2; 69% of r2 assessments used it in 2024."
   ],
   "s": "https://hitrustalliance.net/hubfs/Website/PDF%20Downloads/Final%20-%20HITRUST%20Assessment%20Handbook%20v1.2.pdf",
@@ -2433,9 +2433,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "Use the exhibit. What is the CMMC Level 2 score, and can the company get Conditional Level 2 (C3PAO)?",
   "x": "NOT MET after a C3PAO assessment (every other requirement MET)\nAC.L2-3.1.8 limit failed logon attempts | 1 point\nAC.L2-3.1.10 session lock | 1 point\nPE.L2-3.10.4 physical access logs | 1 point\nSC.L2-3.13.11 encryption used, not FIPS-validated | 3 points",
   "o": [
-   "104; yes, all four items can go on a POA&M because the score is at least 88.",
+   "104; yes, because the score is at least 88, so all four open items can go on a POA&M.",
    "106; yes, because non-FIPS encryption counts 1 point like the others.",
-   "104; not yet, because physical access logs (PE.L2-3.10.4) can never be on a POA&M, so that one must be met first.",
+   "104; not yet, because PE.L2-3.10.4 (physical access logs) can never be on a POA&M.",
    "104; no, because encryption worth 3 points can never be on a POA&M."
   ],
   "a": [
@@ -2470,9 +2470,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "Which pairing of CMMC level, data and assessment is right?",
   "o": [
    "Level 1: CUI, 110 requirements, C3PAO every three years.",
-   "Level 2: CUI, the 110 requirements of NIST SP 800-171 Rev 2, self-assessment or C3PAO every three years.",
+   "Level 2: CUI, 110 requirements, self or C3PAO every three years.",
    "Level 3: FCI, 15 requirements, yearly self-assessment.",
-   "Level 3: any C3PAO can assess it once Level 2 is done."
+   "Level 3: CUI, 24 added requirements, any C3PAO once Level 2 is done."
   ],
   "a": [
    1
@@ -2506,7 +2506,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Yes, if the consultant is a CCA.",
    "Yes, once the consultant passes a Tier 3 background investigation.",
    "Yes, as the quality reviewer, because quality review is not part of the assessment team.",
-   "No: anyone who consulted to prepare the client for a CMMC assessment within the past 3 years may not take part in its Level 2 certification assessment."
+   "No: the rule bars anyone who prepared the client for CMMC within the past 3 years."
   ],
   "a": [
    3
@@ -2537,11 +2537,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "solutions": "more",
    "pm": "less"
   },
-  "q": "An agency user on your FedRAMP Moderate service emails you a spreadsheet of its supplier records and asks you to run it through an AI tool that your sales team uses, which is not part of the certified offering. What do you do first?",
+  "q": "An agency user on your FedRAMP Class C (Moderate) service emails you a spreadsheet of its supplier records and asks you to run it through an AI tool that your sales team uses, which is not part of the certified offering. What do you do first?",
   "o": [
-   "Keep it out of that tool: the spreadsheet is federal customer data, so handle it only with tools inside the certified boundary, and tell the user how you will handle it.",
+   "Keep it out: it is federal customer data, so use only tools inside the boundary.",
    "Run it: the agency asked for it.",
-   "Remove the agency's name from the file, then use the tool.",
+   "Remove the agency's name and contact details from the file, then run it through the tool.",
    "Ask the user to sign a waiver, then go ahead."
   ],
   "a": [
@@ -2575,9 +2575,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which statement about FedRAMP is right as of December 2026?",
   "o": [
-   "A FedRAMP certification lets any agency use the service without its own ATO.",
+   "A FedRAMP certification lets any agency start using the service without issuing its own ATO.",
    "The FedRAMP Board still issues provisional ATOs (P-ATOs).",
-   "Account information and service telemetry are not federal customer data under FedRAMP's definition, though an agency's contract may protect them.",
+   "FedRAMP's definition of federal customer data leaves out account information and telemetry.",
    "A certification covers every product the company sells."
   ],
   "a": [
@@ -2684,9 +2684,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Your compliance tool pulled a list of 118 production changes from the ticket system for January to June. The assessor asks how you know the list is complete. What is the best evidence?",
   "o": [
-   "The saved query with its filters and date range, the system it ran against, the run date, and a check of the count against the deployment pipeline's history.",
+   "The saved query, its filters and run date, and a count check against deploys.",
    "The tool's green connected badge for the ticket system.",
-   "A note from the change manager saying nothing was left out.",
+   "A signed note from the change manager saying that no production change was left out.",
    "Screenshots of 25 tickets you picked."
   ],
   "a": [
@@ -2720,7 +2720,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A company in Germany asks every employee to tick a box saying they consent, so its new HR assistant can read their pay and leave records. What is the main problem with relying on that consent under the GDPR?",
   "o": [
-   "Employees can rarely refuse their employer freely, so the consent is unlikely to be valid; the company should rely on another lawful basis, such as the contract or a legal duty.",
+   "Staff can rarely refuse their employer, so consent is likely invalid.",
    "Consent under the GDPR expires after one year and must be collected again.",
    "The GDPR forbids consent for pay data and allows it only for health data.",
    "Nothing, once the works council has signed off on the consent form."
@@ -2757,7 +2757,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "Under the EU Pay Transparency Directive, an employer with 300 workers reports pay by category of workers. What is the gender pay gap in this category, and what follows if the employer cannot justify it?",
   "x": "Software engineers, level 2 | Workers | Average yearly pay\nWomen | 12 | EUR 61,750\nMen | 20 | EUR 65,000",
   "o": [
-   "5.0 percent; if it is not justified by objective, gender-neutral criteria and not fixed within six months of the report, a joint pay assessment with workers' representatives is required.",
+   "5.0 percent; unless justified or fixed in six months, a joint pay assessment follows.",
    "5.3 percent, because the gap is measured against women's average pay.",
    "5.0 percent, which does not trigger anything, because the gap must be more than 5 percent.",
    "EUR 3,250, because the directive sets its threshold in euros, not as a percentage."
@@ -2793,7 +2793,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "You are about to launch an HR answer bot in Slack for staff in Germany. It keeps every question with the asker's name for 90 days to improve its answers. What do you check first?",
   "o": [
-   "Whether the works council must agree, because a tool that records who asked what is objectively able to monitor behavior, and get a works agreement before launch.",
+   "Whether the works council must agree, since logs of who asked what can monitor staff.",
    "Whether each employee accepts a consent pop-up the first time they open the bot.",
    "Whether the bot has passed a bias audit under New York City's Local Law 144.",
    "Whether the model provider is certified to the EU-US Data Privacy Framework, because that settles the German rules."
@@ -2827,7 +2827,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which of these is consumer health data under Washington's My Health My Data Act?",
   "o": [
-   "A pregnancy prediction score that a retailer infers from a Washington shopper's purchases.",
+   "A pregnancy score inferred from a Washington shopper's purchases.",
    "A record that a Washington shopper bought toilet paper and deodorant.",
    "The sick days an employer records for its staff in Seattle.",
    "Lab results that a Washington hospital holds as PHI under HIPAA."
@@ -2861,7 +2861,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A symptom-tracking app outside HIPAA lets users keep their own health records, synced from their watch. On March 10, 2026 it discovers that its ad SDK sent 12,000 users' symptom logs to an ad platform without their permission. Under the FTC's Health Breach Notification Rule, what must it do?",
   "o": [
-   "Notify each user no later than May 9, 2026, and notify the FTC at the same time, because 500 or more people are affected.",
+   "Notify each user by May 9, 2026, and the FTC at the same time, as 500 or more are affected.",
    "Nothing, because nobody hacked the app.",
    "Notify the FTC within 72 hours, and the users only if the FTC asks.",
    "Notify users within 60 days, and list the breach in the yearly log the FTC receives after the year ends."
@@ -2895,7 +2895,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Marketing wants to move the Meta Pixel on your health site into a server-side container, so that the browser no longer sends health data to Meta. What do you check first?",
   "o": [
-   "Which events and fields the server container will forward to Meta from condition pages, and whether each carries the consent it needs.",
+   "Which events and fields the container will send Meta from condition pages, and whether each has the consent it needs.",
    "Nothing more: once the data passes through your own server it is first-party data, so the state health privacy laws no longer apply.",
    "Whether the privacy policy mentions server-side tagging, since disclosure makes the sharing lawful.",
    "Whether Google's advanced consent mode is on, since then nothing is sent until the visitor agrees."

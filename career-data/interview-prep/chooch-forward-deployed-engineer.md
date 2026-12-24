@@ -126,6 +126,7 @@ In order of importance:
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: staged rollouts with customer sign-off.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the 90-day goal is to lead a customer rollout or integration, with customer sign-off and current onboarding notes; go or no-go criteria, cutover, rollback and hypercare.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: JavaScript, TypeScript and React basics, a must-have; your CV has React but no TypeScript project.
+- More important: [Python web backends with Django: requests, migrations, DRF and Celery](../../site/subject.html?id=django) `django`: the backend: Django, DRF, the ORM and migrations, Celery schedules, and the drf-spectacular contract with generated TypeScript types; Django is a must-have.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Django and Celery, which you have not used; Django is a must-have.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is a must-have: GitHub Actions and preview builds.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: basic Kubernetes is a must-have, and releases go out with Helm; one of your strengths.
@@ -149,9 +150,6 @@ In order of importance:
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the site files Chooch under vertical software, where the edge is deep knowledge of one industry's rules and AI features must be accurate and easy to audit; no reports either way, and the posting names no SaaS measures.
 
 Missing from the site:
-- Django and Django REST Framework: models, serializers, views, the ORM and migration files. The backend is Django ([1]); `worktools` covers only how to answer about a tool you have not used, and `db-change` covers changing a big table, not Django's migrations.
-- Celery: workers, a message broker, beat schedules, retries and tasks that are safe to run twice. Daily rollups run on Celery schedules ([1]); `pipes` covers a daily load, not Celery itself.
-- An OpenAPI contract with generated TypeScript client types (drf-spectacular). The typed API contract is in the posting ([1]); `langs` now covers JavaScript, TypeScript and React basics, but no subject covers API contracts or generated clients.
 - Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these ([7], [11]); `dc-supply` covers reorder points and freight, `demand` covers forecasts by item and location for replenishment, and `health` covers patient data rules, but none covers hospital supply rooms.
 - Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this ([10]); no subject covers it.
 

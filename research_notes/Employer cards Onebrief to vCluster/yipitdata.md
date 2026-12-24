@@ -192,14 +192,14 @@ Not on the site yet: alternative data basics: what a card or receipt panel is; p
 ## 9. Risks for this candidate
 
 ### Takeaway
-The new domain and the lack of sales history are the main risks; the take-home method and the reference step are process risks. No clearance or citizenship wording appears.
+The new domain and the lack of sales history are the main risks; the take-home method and the reference step are process risks.
 
 ### Cited Findings
 - Alternative data and market research: missing, a new domain; sales engineering or account management: partial, with no quota or deal support on the CV (report 060, section B). Risk summary: no sales engineering or account management history; alternative data is new; required acknowledgments of NYS tax withholding and reference calls (report 060, Risk Summary).
 - Take-homes in other roles were judged on following the expected method [candidate reports only] (section 2).
 - The form makes reference calls with former managers a final step (section 1).
 - Remote work outside YipitData's offices means income "may be subject to New York State tax withholding" (posting).
-- Sponsorship: the posting will not consider candidates who need visa sponsorship now or in the future (posting). No clearance or citizenship line (report 060, section A). Settle work authorization at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
+- Sponsorship: the posting will not consider candidates who need visa sponsorship now or in the future (posting).
 - Pay: a single base figure, "anticipated to be $125K" (posting).
 
 ### Inferences

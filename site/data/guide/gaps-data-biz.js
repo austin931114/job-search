@@ -656,7 +656,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Why a sync stops without anyone noticing: the sync user lost a permission or was deactivated, a new required field or validation rule in Salesforce rejects records, the Salesforce API limit runs out (Adobe says that at a 30-minute interval the sync uses about 1,000 API calls a day), or the records never entered the sync because a filter left them out.",
+     "p": "Why a sync stops without anyone noticing: the sync user lost a permission or was deactivated, a new required field or validation rule in Salesforce rejects records, the Salesforce API limit runs out (Adobe says the default 5-minute check alone uses 7,200 API calls a day, or about 1,000 at a 30-minute interval), or the records never entered the sync because a filter left them out.",
      "tier": "less",
      "part": "deep"
     },
@@ -724,8 +724,8 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Pave",
         "Pay bands and pay planning",
-        "Reads pay, job and location data from one connected HRIS, plus one cap table",
-        "No manual uploads of HR data, so a wrong HRIS field shows in pay planning"
+        "Reads pay, job and location data from the HRIS; equity comes from the cap table (for Carta, two reports you upload)",
+        "A wrong HRIS field shows in pay planning; Carta grants stay as old as the last upload"
        ],
        [
         "Carta",
@@ -793,12 +793,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Aldrich's Service & Invoice Portal lets customers pay invoices without logging in, schedule payments ahead and pay by card or ACH (bank transfer); it sends automated **dunning** emails (reminders about past-due invoices) and syncs payments to the ERP. So the first question on \"I paid but still got a reminder\" is whether the payment had posted to the ERP before the reminder ran.",
+     "p": "Aldrich's Service & Invoice Portal lets customers pay invoices without logging in, schedule payments ahead and pay by card or ACH (bank transfer); it sends automated **dunning** emails (reminders about past-due invoices) and syncs payments to the ERP (on the Enterprise plan only, as are the emails and payment without a login). So the first question on \"I paid but still got a reminder\" is whether the payment had posted to the ERP before the reminder ran.",
      "tier": "less",
      "part": "deep"
     },
     {
-     "p": "A **PIM** (product information management: the system that holds descriptions, images, attributes and categories) feeds the store's catalog; WebAlliance includes one, and Aldrich's pricing page lists punchout among its Enterprise features and a 12-week onboarding on every plan. Aldrich says sync frequencies can be adjusted, so check a customer's settings before promising \"real time\".",
+     "p": "A **PIM** (product information management: the system that holds descriptions, images, attributes and categories) feeds the store's catalog; WebAlliance includes one, and Aldrich's pricing page lists punchout on the Professional and Enterprise plans and a 12-week onboarding on every WebAlliance plan (1 week for the invoice portal). Aldrich says sync frequencies can be adjusted, so check a customer's settings before promising \"real time\".",
      "tier": "less",
      "part": "deep"
     },
@@ -920,7 +920,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Adobe: How Marketo uses the Salesforce API, read 2026-12-23",
      "url": "https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-28190",
-     "why": "About 1,000 API calls a day at a 30-minute interval (read as a search summary)"
+     "why": "7,200 API calls a day at the default 5 minutes, about 1,000 at 30 minutes"
     },
     {
      "title": "Adobe: Data hygiene for Salesforce CRM sync with Marketo Engage, read 2026-12-23",
@@ -965,7 +965,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Pave Help Center: HRIS integrations, read 2026-12-23",
      "url": "https://support.pave.com/articles/hris-integrations-AFbgKlxVH5",
-     "why": "Fields Pave reads; one HRIS and one cap table; no manual uploads (read as a search summary)"
+     "why": "Fields Pave reads from the HRIS, and the ways to connect one"
     },
     {
      "title": "Carta: how to review HRIS updates to stakeholder information, read 2026-12-23",
@@ -990,7 +990,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Aldrich Web Solutions: pricing, read 2026-12-23",
      "url": "https://www.aldrichsolutions.com/pricing",
-     "why": "12-week onboarding, punchout in the Enterprise plan, PIM"
+     "why": "12-week onboarding, punchout on the Professional and Enterprise plans, PIM"
     },
     {
      "title": "cXML User's Guide, version 1.2.037, read 2026-12-23",
@@ -1040,7 +1040,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "A space's own timeline shows only Blocks links inside that one space, so a view across teams needs a saved filter on a dashboard, or a plan in Jira Plans (old name Advanced Roadmaps) on Premium or Enterprise.",
       "Asana renamed rules to automations on 2026-09-21: a trigger, conditions and actions. With custom fields, portfolios (Advanced plan and up) and AI Studio steps they make an intake flow, with a person reviewing the exceptions.",
       "In Airtable, make a join table when two things link many to many with a number for each pair, then roll the numbers up; plans cap records per base (50,000 on Team, 125,000 on Business).",
-      "In MS Project, new tasks are manually scheduled by default, so links do not move their dates until you switch to Auto Schedule; type predecessors as ID, link type and lag, such as `3FS+2d`."
+      "In MS Project, new tasks are manually scheduled by default, so a new link places a task once, and later changes do not move it until you switch to Auto Schedule; type predecessors as ID, link type and lag, such as `3FS+2d`."
      ],
      "tier": "more",
      "part": "points"
@@ -1071,7 +1071,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Trap",
-     "trap": "\"I typed the links, so the dates are right.\" In MS Project a manually scheduled task ignores its links, and new tasks start that way. Check Task Mode.",
+     "trap": "\"I typed the links, so the dates are right.\" In MS Project a manually scheduled task moves once, when you add the link, and not when its predecessor changes. New tasks start that way. Check Task Mode.",
      "tier": "more",
      "part": "trap"
     },
@@ -1212,7 +1212,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**AI.** **AI Studio** adds AI steps to a workflow: on a trigger, such as a form submission, it follows plain-language instructions to sort and route a request, check that it is complete, or flag a likely duplicate. An admin has to turn it on, and it spends monthly credits that depend on the plan. **AI Teammates** are Asana's ready-made AI agents for larger pieces of work, with a monthly cap on requests. Use a plain automation wherever a field can decide, and AI only where someone would otherwise read free text.",
+     "p": "**AI.** **AI Studio** adds AI steps to a workflow: on a trigger, such as a form submission, it follows plain-language instructions to sort and route a request, check that it is complete, or flag a likely duplicate. An admin has to turn it on, and it spends monthly credits that depend on the plan. **AI Teammates** are Asana's ready-made AI agents for larger pieces of work, with 5 included requests per user each month, up to a limit per account, and more for sale. Use a plain automation wherever a field can decide, and AI only where someone would otherwise read free text.",
      "tier": "less",
      "part": "deep"
     },
@@ -1244,7 +1244,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Plans cap automation actions each month: 250 on Standard and 25,000 on Pro as of December 2026, shared with integrations. Count the runs a design needs before you promise it on a small plan.",
+     "p": "Plans cap automation actions each month: 250 on Standard and 25,000 on Pro as of December 2026, with a separate cap of the same size for integrations. Count the runs a design needs before you promise it on a small plan.",
      "tier": "less",
      "part": "deep"
     },
@@ -1286,12 +1286,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "A **baseline** (Pro, Business or Enterprise plans; set by the sheet's owner or an admin from the Baselines button in the Gantt view) adds three columns you cannot edit: Baseline Start, Baseline Finish and Variance, the gap between the actual end date and the baseline end date. A project sheet holds one baseline, while MS Project keeps up to 11.",
+     "p": "A **baseline** (Business or Enterprise plan; the help page also lists Pro, but the pricing table does not; set by the sheet's owner or an admin from the Baselines button in the Gantt view) adds three columns you cannot edit: Baseline Start, Baseline Finish and Variance, the gap between the actual end date and the baseline end date. A project sheet holds one baseline, while MS Project keeps up to 11.",
      "tier": "less",
      "part": "deep"
     },
     {
-     "p": "**Workflows** automate a sheet: a trigger (a date arrives, rows are added or changed), conditions, and actions such as an alert, an update or approval request, a changed cell, or rows moved or copied. A change made by a cross-sheet formula does not trigger a workflow, which surprises many teams. **Reports** combine rows from many sheets, and an edit in a report changes the source sheet; on the Pro plan a report can draw on only one sheet. Dashboards show reports and charts.",
+     "p": "**Workflows** automate a sheet: a trigger (a date arrives, rows are added or changed), conditions, and actions such as an alert, an update or approval request, a changed cell, or rows moved or copied. A change made by a cross-sheet formula does not trigger a workflow that changes the sheet, such as moving or copying a row. **Reports** combine rows from many sheets, and an edit in a report changes the source sheet; on the Pro plan a report can draw on only one sheet. Dashboards show reports and charts.",
      "tier": "less",
      "part": "deep"
     },
@@ -1308,7 +1308,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "ol": [
-      "**Switch to Auto Schedule first.** New tasks are manually scheduled by default, and Project never moves the dates of a manually scheduled task, so links and longer durations would change nothing. Set Task Mode to Auto Schedule on the Task tab, for new tasks too.",
+      "**Switch to Auto Schedule first.** New tasks are manually scheduled by default, and Project does not move a manually scheduled task when its predecessor changes, so a longer duration would move nothing after it. Set Task Mode to Auto Schedule on the Task tab, for new tasks too.",
       "**Enter each task with a duration**, such as `5d`. A task with a duration of `0d` is a milestone.",
       "**Indent** the tasks of each phase or team under a summary task. A summary task's start, finish and duration come from its subtasks, so you never type them.",
       "**Type the links in the Predecessors column**: the predecessor's task ID, the link type (FS, SS, FF or SF) and the lag, such as `3FS+2d`, which starts the task 2 days after task 3 finishes. An ID alone, such as `3`, means finish to start with no lag. Separate several predecessors with commas.",
@@ -1409,7 +1409,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "The screens have 3 days of float (slack, in MS Project's words) and the security review has 1. If the API build grows from 10 to 13 days, launch moves from day 22 to day 25. If the screens take 11 days instead of 8, launch stays on day 22, but now both chains are critical and the next slip anywhere moves launch.",
+     "p": "The screens have 3 days of float (slack, in MS Project's words) and the security review has 1. If the API build grows from 10 to 13 days, launch moves from day 22 to day 25. If the screens take 11 days instead of 8, launch stays on day 22, but now both chains into Connect the screens are critical, and the next slip on either moves launch.",
      "tier": "less",
      "part": "deep"
     },
@@ -1473,12 +1473,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Tracking a dependency between teams in a comment or a chat message instead of a blocks link, so no filter, plan or dashboard can see it.",
       "Merging two teams into one Jira space to get one board, which breaks each team's workflow. Join the spaces with a filter or a plan instead.",
       "Leaving \"relates to\" links counted as dependencies in Jira Plans, so the plan shows waits that do not exist.",
-      "Linking tasks in MS Project while they are still manually scheduled, then trusting dates that never moved.",
+      "Linking tasks in MS Project while they are still manually scheduled, then trusting dates that stay put when a predecessor slips.",
       "Linking summary tasks instead of the work under them, which hides which piece of work really drives the date (common scheduling advice, not a Microsoft rule).",
       "Showing a vendor's delivery time as a lag instead of its own task; Scope, schedule and critical path explains why.",
       "Adding a field for every month or stage in Airtable instead of records in a linked table.",
       "Using an AI step where a plain automation can decide, which spends credits and adds output that someone has to check.",
-      "Expecting a Smartsheet workflow to fire when a cross-sheet formula changes a cell. It does not."
+      "Expecting a Smartsheet workflow to move, copy or lock a row when a cross-sheet formula changes a cell. It does not."
      ],
      "tier": "less",
      "part": "deep"
@@ -1683,7 +1683,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Smartsheet Help: Automate processes with workflows, read 2026-12-23",
      "url": "https://help.smartsheet.com/articles/2479061-automate-processes-end-to-end-with-visual-workflows",
-     "why": "Trigger, condition and action blocks; cross-sheet formula changes do not trigger (read as a search summary)"
+     "why": "Trigger, condition and action blocks; cross-sheet formula changes do not trigger actions that change the sheet"
     },
     {
      "title": "Smartsheet Help: Report on data from multiple sheets, read 2026-12-23",
@@ -1708,7 +1708,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Microsoft Support: Task Mode task field, read 2026-12-23",
      "url": "https://support.microsoft.com/en-us/project/task-mode-task-field",
-     "why": "New tasks are manually scheduled by default; Project never moves them"
+     "why": "New tasks are manually scheduled by default, and how to switch the mode"
     },
     {
      "title": "Microsoft Support: How Project schedules tasks behind the scenes, read 2026-12-23",
@@ -2460,8 +2460,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "why": "The rule that requires a field by opportunity stage"
     },
     {
-     "title": "Permissions on profiles: end-of-life date not enforced (Salesforce post, 2023-11-29), read 2026-12-23",
-     "url": "https://trailhead.salesforce.com/trailblazer-community/feed/0D54V00007Sq3WPSAZ",
+     "title": "Permissions in Profiles Retirement Cancelled (Salesforce Help, 2026-06-06), read 2026-12-23",
+     "url": "https://help.salesforce.com/s/articleView?id=003834041&language=en_US&type=1",
      "why": "Profiles keep their permissions; a permission-set-led model is still recommended"
     },
     {
@@ -2480,9 +2480,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "why": "Flow types and when each one runs"
     },
     {
-     "title": "Understand Automation Changes (Trailhead), read 2026-12-23",
-     "url": "https://trailhead.salesforce.com/content/learn/projects/migrate-workflows-and-processes-to-flows/understand-automation-changes",
-     "why": "Workflow Rules and Process Builder are disabled; the Migrate to Flow tool"
+     "title": "Workflow Rules & Process Builder End of Support (Salesforce Help, 2026-09-29), read 2026-12-23",
+     "url": "https://help.salesforce.com/s/articleView?id=001096524&language=en_US&type=1",
+     "why": "Support ended 2025-12-31; old ones still run, without fixes; the Migrate to Flow tool"
     },
     {
      "title": "Deploy Your Flow to Production (Trailhead), read 2026-12-23",
@@ -2547,7 +2547,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Short answer",
      "ask": "How would you set up a HubSpot deal pipeline so every deal has the data it needs?",
-     "p": "A HubSpot pipeline is an ordered set of stages for one kind of deal; I match them to the buyer's real steps. Conditional stage properties keep a deal out of a stage until its required properties are filled. That only covers moves by hand, so I also report on deals that imports or integrations moved without them. Association labels link one deal to two records with named roles, such as the clinic and the vet.",
+     "p": "A HubSpot pipeline is an ordered set of stages for one kind of deal; I match them to the buyer's real steps. Conditional stage properties keep a deal out of a stage until its required properties are filled. Workflows and older API versions can skip that rule, so I also report on deals with gaps. Association labels link one deal to two records with named roles, such as the clinic and the vet.",
      "tier": "more",
      "part": "short"
     },
@@ -2556,7 +2556,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "Use one pipeline per sales motion (new business, renewals, placements), not one per team or rep, so stage reports compare like with like.",
       "Conditional stage properties appear, and can be required, when a user creates a deal in a stage or moves it there; read-only properties cannot be stage properties.",
-      "The rule acts on manual moves in HubSpot, so imports, workflows and integrations need their own checks.",
+      "The rule acts on manual moves and, since API version 2026-09, on API writes; check deals from workflows, imports and older integrations yourself.",
       "Association labels name the role of each link (up to 50 labels per object pair), and segments, workflows and custom reports can filter on them.",
       "Set stage probabilities from past win rates by stage, because the weighted amount on the board multiplies by them."
      ],
@@ -2572,7 +2572,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Follow-up questions",
      "ul": [
-      "**An integration moved 40 deals to a stage that requires a fee, and none has one. How?** Stage rules apply only when someone creates or moves a deal by hand. Imports, workflows and API calls skip them; a daily report or workflow flags those deals to owners.",
+      "**An integration moved 40 deals to a stage that requires a fee, and none has one. How?** It likely uses an API version older than 2026-09, which ignores stage rules; the new version rejects such writes. Upgrade it, and run a daily report of deals with gaps.",
       "**Why not make a separate pipeline for each sales rep?** A pipeline describes a process, not a person. The owner property already splits deals by rep, and one pipeline per motion keeps stage reports, probabilities and win rates comparable.",
       "**How do you link one placement to both the hospital and the vet?** Associate one deal with the hospital's company record and the vet's contact record, labeling each link, such as Hospital and Relief vet. Reports and segments can filter by label.",
       "**How would you retire the spreadsheet the team tracks placements in?** Load the open placements into the pipeline, run both in parallel for two weeks while checking that counts match, then make the sheet read-only and run every review from HubSpot."
@@ -2588,7 +2588,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Trap",
-     "trap": "Trusting stage requirements to keep the data clean. They stop a person in the HubSpot screen, not an import or an API call.",
+     "trap": "Trusting stage requirements to keep the data clean. They stop a person in the HubSpot screen and, since API version 2026-09, an API write, but not a workflow.",
      "tier": "more",
      "part": "trap"
     },
@@ -2717,7 +2717,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    ],
    "sources": [
     {
-     "title": "Set up and customize pipelines (HubSpot), read 2026-12-23",
+     "title": "Set up and manage object pipelines (HubSpot), read 2026-12-23",
      "url": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
      "why": "Stages, deal probability and the weighted amount, conditional stage properties"
     },
@@ -2730,6 +2730,16 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Revenue Operations Analyst (Roo posting), read 2026-12-23",
      "url": "https://job-boards.greenhouse.io/roo/jobs/5519107008",
      "why": "The Relief-to-Hire stages and the data standards (saved copy)"
+    },
+    {
+     "title": "CRM API write validation enforcement (HubSpot developer changelog, 2026-08-11), read 2026-12-23",
+     "url": "https://developers.hubspot.com/changelog/crm-api-write-validation-enforcement",
+     "why": "API version 2026-09 rejects writes that miss a conditionally required property"
+    },
+    {
+     "title": "Set up conditional logic for enumeration properties (HubSpot), read 2026-12-23",
+     "url": "https://knowledge.hubspot.com/properties/set-up-conditional-logic-for-enumeration-properties",
+     "why": "Conditional logic applies to manual edits, not to edits by workflows"
     }
    ]
   },
@@ -2759,7 +2769,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Key points",
      "ul": [
-      "Rates are out of delivered emails, not sent, so bounces do not hide in the base.",
+      "Open and click rates are out of delivered emails, not sent, so bounces do not hide in the base.",
       "A hard bounce is usually permanent and HubSpot stops marketing email to that contact; a soft bounce is temporary and the contact stays eligible.",
       "Apple's Mail Privacy Protection prevents senders from seeing whether a message was opened, but it does not cover links, so clicks still carry information.",
       "HubSpot filters suspected bot activity by default (security scanners, privacy filters such as Apple's, corporate screeners), so its rates can look lower than another tool's.",
@@ -2777,7 +2787,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Follow-up questions",
      "ul": [
-      "**Our open rate jumped from 22% to 41% after we changed audiences. Good news?** Not yet. Check the Apple Mail share and any bot filtering change, then clicks and registrations per delivered email. If those did not move, the jump is mostly machine opens.",
+      "**Our open rate jumped from 22% to 41% after we changed audiences. Good news?** Not yet. Check whether bot filtering is off, Apple Mail's share, then clicks and registrations per delivered email. If those did not move, the jump is mostly machine opens.",
       "**What is the difference between click rate and click-through rate in HubSpot?** Click rate divides people who clicked by people who received the email. HubSpot's click-through rate divides them by people who opened it, so it inherits the errors in opens.",
       "**When do you stop emailing a contact?** After a hard bounce, which HubSpot already handles, or an unsubscribe. I would also stop mailing people who have not clicked for months: unwanted mail leads to spam reports."
      ],
@@ -2824,7 +2834,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Open rate",
         "Recipients who opened, out of those who received it; an open counts when images load or a link is clicked",
-        "Machine opens by privacy proxies and scanners"
+        "Real opens with images blocked; it also counts machine opens when not filtered"
        ],
        [
         "Click rate",
@@ -3061,8 +3071,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "ul": [
       "**Why not track renewals as a date field on the account?** A date has no owner, stage, amount or forecast category. An opportunity puts the renewal into the pipeline review, shows risk early, and records wins and losses like other deals.",
-      "**Which automation creates renewals 120 days ahead?** A nightly schedule-triggered flow that creates a renewal for each contract ending in 120 days without one. Record-triggered flows would not fire: nothing edits the contract as its end nears.",
-      "**Usage fell 40% and the renewal is 90 days out. What changes in the CRM?** The renewal's forecast category comes down, the risk and the save plan go into its next step, and the account owner is told. A book of accounts: renewals, contacts and upsell covers the conversation with the customer.",
+      "**Which automation creates renewals 120 days ahead?** A nightly schedule-triggered flow that creates a renewal for each contract ending within 120 days without one. A record-triggered flow needs a scheduled path, and misses contracts saved before it.",
+      "**Usage fell 40% and the renewal is 90 days out. What changes in the CRM?** The renewal's forecast category comes down, the risk and the save plan go into its next step, and the account owner is told.",
       "**Where does an upsell found during the renewal go?** Into its own expansion opportunity, or as a separate line on the renewal, but with one rule for everyone, so expansion is neither missed nor counted twice."
      ],
      "tier": "more",
@@ -3102,7 +3112,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: how it works, step by step",
      "ol": [
       "Store each contract's start date, end date and annual value on a contract record (or on the closed opportunity, if there is no contract object).",
-      "Run a scheduled automation every night: for each contract ending in 120 days with no renewal linked to it, create one.",
+      "Run a scheduled automation every night: for each contract ending within 120 days with no renewal linked to it, create one.",
       "Set the renewal's owner (the CSM or account manager), amount (the current annual value), close date (the end date) and its link to the contract.",
       "Move it through the renewal stages, and keep the forecast category honest as usage and the customer's mood change.",
       "When it closes won, create the next contract record, which starts the cycle again; when it closes lost, record the reason."
@@ -3202,7 +3212,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "why": "Schedule-triggered and record-triggered flows"
     },
     {
-     "title": "Set up and customize pipelines (HubSpot), read 2026-12-23",
+     "title": "Set up and manage object pipelines (HubSpot), read 2026-12-23",
      "url": "https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines",
      "why": "Separate pipelines for separate processes"
     },
@@ -3259,8 +3269,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "**Salesforce's Data Import Wizard or Data Loader?** Salesforce's guide suggests the wizard for under 50,000 records on supported objects with fewer than 50 fields, and Data Loader for bigger or repeated loads, other objects, or complex mappings.",
       "**Do you bring everything across?** No. Open deals, accounts and contacts in use, closed deals for the years reporting needs, and recent activity. The rest stays in an archive export, not the new CRM.",
-      "**Counts match, but open pipeline is 3% lower than in the old tool. Where do you look?** At statuses mapped to the wrong stage (an open status mapped to closed), amounts and currencies mapped or rounded differently, and the error file of rows that failed to load.",
-      "**How do you get sellers to use the new CRM?** Run every pipeline review from it and nowhere else, keep required fields few, train people on their own deals, and fix the first complaints fast. Customer training: run a session, build a program, prove adoption covers running the sessions."
+      "**Total deal counts match, but open pipeline is 3% lower than in the old tool. Where do you look?** At statuses mapped to the wrong stage (an open status mapped to closed), amounts and currencies mapped or rounded differently, and the error file of rows that failed to load.",
+      "**How do you get sellers to use the new CRM?** Run every pipeline review from it and nowhere else, keep required fields few, train people on their own deals, and fix the first complaints fast."
      ],
      "tier": "more",
      "part": "followups"
@@ -3329,8 +3339,8 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Open deals",
         "312",
-        "312",
-        "None"
+        "308",
+        "Find the 4 missing deals"
        ],
        [
         "Open pipeline",
@@ -3341,8 +3351,8 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Closed won, last 2 years",
         "640",
-        "640",
-        "None"
+        "644",
+        "Find the 4 extra deals"
        ]
       ]
      },
@@ -3433,33 +3443,33 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Short answer",
      "ask": "What is Gong, and how would you use its data as a GTM engineer?",
-     "p": "Gong records and transcribes sales calls and links each one to CRM contacts, accounts and opportunities by matching participants' email addresses. For a builder that is data: when a deal last had a call, who joined, and transcripts a model can summarize. I would pull it through Gong's API and flag deals with no recent buyer contact. Because matching works by email address and domain, I check the links before trusting a flag.",
+     "p": "Gong records and transcribes sales calls and links each one to CRM contacts, accounts and opportunities by matching participants' emails and phone numbers. For a builder that is data: when a deal last had a call, who joined, and transcripts a model can summarize. I would pull it through Gong's API and flag deals with no recent buyer contact. Because matching works by email address and domain, I check the links before trusting a flag.",
      "tier": "less",
      "part": "short"
     },
     {
      "h": "Key points",
      "ul": [
-      "Gong links a call to a Salesforce contact by exact email address, falls back to the email domain, and picks the account's open opportunity with the activity closest to the call date.",
-      "The API returns call data (participants, topics, trackers and reviewers' scores) and transcripts; detailed call data comes from `POST /v2/calls/extensive`.",
-      "All of a company's API keys share one limit, and Gong rejects requests over it with HTTP 429 and a Retry-After header.",
+      "Gong links a call to a CRM contact by email address or phone number, falls back to an account whose website matches the email domain, then picks among deals open around the call date.",
+      "The API returns call data (participants, topics, trackers and Gong AI's summary), scorecards and transcripts; detailed call data comes from `POST /v2/calls/extensive`.",
+      "All of a company's API keys and OAuth integrations share one limit, and Gong rejects requests over it with HTTP 429 and a Retry-After header.",
       "Useful deal-risk facts from calls are simple: days since the last call, whether a decision maker joined, and whether a next step was agreed.",
-      "Transcripts hold what customers said, so send a tool only the parts it needs, and follow the company's rules for recordings."
+      "Transcripts hold what customers said, so send a tool only the parts it needs. Recording also needs consent: some US states require everyone's, others one party's."
      ],
      "tier": "less",
      "part": "points"
     },
     {
      "h": "Who asks this",
-     "p": "Lattice (gtm, card read 2026-12-23): the posting names Gong among the GTM tools a candidate should know, and gives weekly forecasting risk analysis and executive business review generation as examples of work to automate. The card only infers questions on them from the posting, and no round is known to test Gong, so this is Less important.",
+     "p": "Lattice (gtm, card read 2026-12-23): the posting lists Gong among preferred GTM tools, and gives weekly forecasting risk analysis and executive business review generation as examples of work to automate. The card only infers questions on them from the posting, and no round is known to test Gong, so this is Less important.",
      "tier": "less",
      "part": "who"
     },
     {
      "h": "Follow-up questions",
      "ul": [
-      "**A call shows up on the wrong opportunity. Why?** Gong picks the account's open opportunity with activity closest to the call date. With two open deals, a call can land on the other; check before trusting per-deal counts.",
-      "**A sync that pulls every call each night starts failing with HTTP 429. Why?** The default limit is 3 requests per second and 10,000 per 24 hours, shared by every key. Pull only calls changed since the last run, and wait the Retry-After seconds.",
+      "**A call shows up on the wrong opportunity. Why?** Gong links the call to the account's open deals whose owner joined, or to all of them if none did. With two open deals, check before trusting counts.",
+      "**A sync that pulls every call each night starts failing with HTTP 429. Why?** The default limit is 3 requests per second and 10,000 per 24 hours, shared by every key. Pull only calls started since the last run, and wait the Retry-After seconds.",
       "**What goes in a weekly forecast pre-read?** Changes since last week: slipped close dates, stage moves, amount or category changes, and deals with no call or email in 14 days, each linked with a one-line reason."
      ],
      "tier": "less",
@@ -3479,7 +3489,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: what it is",
-     "p": "**Gong** is a revenue intelligence tool: it records sales calls and meetings, transcribes them, and finds topics and phrases with what it calls trackers. It reads the CRM to attach each call to contacts, accounts and opportunities. Through its API a builder can pull call data and transcripts, user activity and interaction statistics, and can upload CRM data and calls from other phone systems.",
+     "p": "**Gong** calls itself a Revenue AI platform: it records sales calls and meetings, transcribes them, and finds topics and phrases with what it calls trackers. It reads the CRM to attach each call to contacts, accounts and opportunities. Through its API a builder can pull call data and transcripts, user activity and interaction statistics, and can upload CRM data and calls from other phone systems.",
      "tier": "less",
      "part": "deep"
     },
@@ -3492,10 +3502,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: how Gong matches calls to the CRM",
      "ol": [
-      "Exact email: a participant's email address matches a Salesforce contact, and the call joins that contact's account.",
+      "Contact: a participant's email address or phone number matches a CRM contact, and the call joins that contact's account.",
       "Lead: if no contact matches, a lead with the same email address.",
-      "Domain: if neither matches, a contact or lead with the same email domain, and Gong creates a virtual contact or lead for the participant.",
-      "Opportunity: among the account's open opportunities, the one with an activity date closest to the call."
+      "Domain: if no participant is a CRM contact, an account whose website has the same domain as a participant's email address.",
+      "Opportunity: among the account's deals open around the call, those whose owner joined it, or all of them if no owner did. An admin can add filters and tie breakers."
      ],
      "tier": "less",
      "part": "deep"
@@ -3567,7 +3577,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "Flagging every deal with no call in 14 days, including deals that are only waiting for a signature.",
       "Letting the model write a risk reason without the facts behind it.",
-      "Pulling every call every night instead of only what changed, and running into the daily limit."
+      "Pulling every call every night instead of only the new ones, and running into the daily limit."
      ],
      "tier": "less",
      "part": "deep"
@@ -3588,7 +3598,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    "check": [
     {
      "q": "In what order does Gong try to match a call's participants to Salesforce records?",
-     "a": "Exact email to a contact, then a lead with the same email address, then a contact or lead with the same email domain."
+     "a": "A contact with the same email address or phone number, then a lead, then an account whose website matches the participant's email domain."
     },
     {
      "q": "Which deal-risk facts from calls are most useful?",
@@ -3611,8 +3621,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "why": "Call data, transcripts, user activity and statistics, CRM and call uploads"
     },
     {
-     "title": "Associating Salesforce accounts and leads to calls (Gong), read 2026-12-23",
-     "url": "https://help.gong.io/docs/associating-salesforce-accounts-and-leads-to-calls",
+     "title": "Default CRM entity association (Gong, updated 2026-12-22), read 2026-12-23",
+     "url": "https://help.gong.io/docs/default-crm-entity-association",
      "why": "How calls are matched to contacts, leads, accounts and opportunities"
     },
     {
@@ -3668,7 +3678,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "**How would you raise adoption of a CRM that people see as reporting overhead?** Run the weekly pipeline review from the CRM only, prefill records from market data so people type less, show each capture manager their own numbers, and cut fields nobody uses.",
       "**What data quality report would you build first?** Opportunities due for a gate review in the next 30 days with a gate field missing or not updated in 30 days, by owner, sent before each review.",
-      "**Finance's award numbers and the CRM disagree. What do you check?** Whether both count the same thing (ceiling or funded value, the whole contract or our share), the dates, and awards never closed out in the CRM. When two numbers disagree has the method."
+      "**Finance's award numbers and the CRM disagree. What do you check?** Whether both count the same thing (ceiling or funded value, the whole contract or our share), the dates, and awards never closed out in the CRM."
      ],
      "tier": "more",
      "part": "followups"
@@ -3866,7 +3876,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "Solutions (implementation and fde families): OVHcloud's Product Enablement Engineer posting (read 2026-12-23) asks for webinars and workshops, short how-to videos, competitive battle cards, quizzes, and tracking of video views, battle card downloads and module completion, then impact on win rates; its hiring steps include a practical assessment, and 4 of 12 similar enablement sources had a teaching session. Beam's Customer Success Manager posting (2026-12-22) names training among the levers for frontline staff, and its hands-on exercise is probably an adoption plan [inferred]. Evolv (posted 2026-12-18), iManage (2026-12-22) and Solen (2026-12-17) ask for live or virtual end-user training, Solen also for short training videos, and Maven Clinic (2026-12-10) for monthly employee webinars and a video library. Support: Cordance's Customer Support Specialist posting (2026-12-17) requires remote or live training in Teams or Zoom, and its card lists a mini training as a possible step [inferred]. Reports are thin either way, so the tags follow the postings.",
+     "p": "Solutions (implementation and fde families): OVHcloud's Product Enablement Engineer posting (read 2026-12-23) asks for webinars and workshops, short how-to videos, competitive battle cards, quizzes, and tracking of video views, battle card downloads and module completion, then impact on win rates; the group's hiring steps include a practical assessment if relevant to the role, and 4 of 12 similar enablement sources had a teaching session. Beam's Customer Success Manager posting (2026-12-22) names training among the levers for frontline staff, and its hands-on exercise is probably an adoption plan [inferred]. Evolv (posted 2026-12-18), iManage (2026-12-22) and Solen (2026-12-15) ask for live or virtual end-user training, Solen also for short training videos, and Maven Clinic (2026-12-10) for monthly employee webinars and a video library. Support: Cordance's Customer Support Specialist posting (2026-12-17) requires remote or live training in Teams or Zoom, and its card lists a mini training as a possible step [inferred]. Reports are thin either way, so the tags follow the postings.",
      "tier": "more",
      "part": "who"
     },
@@ -3992,7 +4002,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "rows": [
        [
         "People talk and practice",
-        "A meeting: everyone can use voice, video, chat and screen sharing. Town hall attendees can watch and use Q&A, but can't turn on mics or cameras or chat with each other",
+        "A meeting: everyone can use voice, video, chat and screen sharing. Town hall attendees can watch and use Q&A, and chat if the organizer turns it on, but can't turn on mics or cameras",
         "A meeting: all participants can share their screens. Webinar attendees join view-only, in listen-only mode"
        ],
        [
@@ -4105,7 +4115,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: measure it: Kirkpatrick's four levels, tied to usage",
-     "p": "The Kirkpatrick Model, from Kirkpatrick Partners, judges training at four levels. It says to start planning with Level 4 and work back, and that the four levels are linked but not a straight line: a good Level 1 doesn't guarantee Level 4. Its Level 2 counts confidence and commitment as well as knowledge and skill.",
+     "p": "The Kirkpatrick Model, from Kirkpatrick Partners, judges training at four levels. It says to start planning with Level 4 and work back, and that the four levels are linked but not a straight line: a good Level 1 doesn't guarantee Level 4. Its Level 2 counts confidence and commitment as well as knowledge and skill. In 2026 it added the performance environment: conditions at work that help or block each level.",
      "tier": "less",
      "part": "deep"
     },
@@ -4120,7 +4130,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "1 Reaction",
         "Did they find it useful and relevant?",
-        "A 3-question survey at the end; attendance and time in session from the meeting report"
+        "A quick pulse check during the session and a 3-question survey at the end; attendance and time in session from the meeting report"
        ],
        [
         "2 Learning",
@@ -4263,7 +4273,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Switch from Microsoft Teams live events to town halls (Microsoft Support), read 2026-12-23",
      "url": "https://support.microsoft.com/en-US/teams/meetings/switch-from-microsoft-teams-live-events-to-town-halls",
-     "why": "Live events retired June 30, 2026; town hall attendees can't use mics, cameras or chat"
+     "why": "Live events retired June 30, 2026; town hall attendees can't use mics or cameras"
     },
     {
      "title": "Overview of meetings and events in Microsoft Teams (Microsoft Learn, updated 2026-07-16), read 2026-12-23",
@@ -4384,7 +4394,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "Implementation family (role solutions): UserGems' Customer Success Manager posting (updated 2026-12-18) wants a new CSM managing the book against a net retention target by day 60, finding whitespace and upsell, and building mutual action plans; a 2026 candidate reported a mock account review as the work sample. Penn Foster's Client Success Manager posting (2026-11-12) scores net revenue retention, renewal performance, churn exposure, multi-threaded relationships, account plans and forecast accuracy; a mock business review or 30-60-90 plan is possible [inferred]. Lone Wolf's CSM, MLS and Associations posting (2026-11-11) asks for renewal risks surfaced early, with governance processes, budget cycles and formal reviews in mind, and for presenting to boards; its hiring manager round tests portfolio work (2025 report). Maven Clinic's Client Success Operations Manager posting (2026-12-10) asks you to surface qualified leads across the book, partner with Sales on whitespace and carry a revenue target; its hiring manager round tests commercial sense.",
+     "p": "Implementation family (role solutions): UserGems' Customer Success Manager posting (updated 2026-12-18) wants a new CSM managing the book against a net retention target by day 60, finding whitespace and upsell, and building mutual action plans; a 2026 candidate reported a mock account review as the work sample. Penn Foster's Client Success Manager posting (2026-11-12) scores net revenue retention, renewal performance, churn exposure, multi-threaded relationships, account plans and forecast accuracy; a mock business review or 30-60-90 plan is possible [inferred]. Lone Wolf's CSM, MLS and Associations posting (2026-11-11) asks for renewal risks surfaced early, with governance processes, budget cycles and formal reviews in mind, and for presenting to boards; its hiring manager round probably tests portfolio work [inferred]. Maven Clinic's Client Success Operations Manager posting (2026-12-10) asks you to surface qualified leads across the book, partner with Sales on whitespace and carry a revenue target; its hiring manager round probably tests commercial sense [inferred].",
      "tier": "more",
      "part": "who"
     },
@@ -4442,7 +4452,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "The rounds test it with a mock account review or presentation (UserGems, reported in 2026), a hiring manager who probes portfolio work or commercial sense (Lone Wolf, Maven), and probably a mock business review or a 30-60-90 plan (Penn Foster [inferred]). Expect \"walk me through your first 90 days with our book\" and \"how would you hit your retention number?\"",
+     "p": "The rounds test it with a mock account review or presentation (UserGems, reported in 2026), probably a hiring manager who probes portfolio work or commercial sense (Lone Wolf, Maven [inferred]), and probably a mock business review or a 30-60-90 plan (Penn Foster [inferred]). Expect \"walk me through your first 90 days with our book\" and \"how would you hit your retention number?\"",
      "tier": "less",
      "part": "deep"
     },
@@ -4564,7 +4574,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "A **mutual action plan** is a shared list of the steps to the signature, each with an owner on both sides and a date, built backward from the customer's date. Sales software vendors describe it; UserGems' posting names it.",
+     "p": "A **mutual action plan** is a shared list of the steps to the signature, each with an owner on both sides and a date, built backward from the customer's date. Sales software vendors describe it. UserGems' posting uses the term more broadly, for plans that drive customer success.",
      "tier": "less",
      "part": "deep"
     },
@@ -4635,7 +4645,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: clients that buy for their employees: Maven Clinic",
-     "p": "Maven Clinic sells women's and family health programs to employers and health plans, more than 2,300 of them, its posting says. Its employer page lists Fertility & Family Building, Maternity & Newborn Care, Parenting & Pediatrics, and Menopause & Midlife Health, plus program extensions such as Maven Wallet. The posting names the client stakeholders as HR, Benefits and Finance, and the testimonials on its employer page come from benefits leaders.",
+     "p": "Maven Clinic sells women's and family health programs to employers and health plans, more than 2,300 of them, its posting says. Its employer page lists Fertility & Family Building, Maternity & Newborn Care, Parenting & Pediatrics, and Menopause & Midlife Health, plus program extensions such as Maven Wallet. The posting names the client stakeholders as HR, Benefits and Finance, and two of the four testimonials on its employer page come from benefits directors.",
      "tier": "less",
      "part": "deep"
     },
@@ -4776,7 +4786,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Maven for employers (Maven Clinic), read 2026-12-23",
      "url": "https://www.mavenclinic.com/for-employers",
-     "why": "Program names, program extensions, testimonials from benefits leaders"
+     "why": "Program names, program extensions, client testimonials"
     },
     {
      "title": "Overview of CSQL (Gainsight Support, updated 2026-12-01), read 2026-12-23",
@@ -5011,7 +5021,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Tools work the same way. AWS DMS validation, for example, compares each source row with its target row by primary key and reports rows that differ, rows missing from the target and rows missing from the source. It needs a primary key, and it does not support consolidating several databases into one, which is what a merger often does. So expect to write your own reconciliation queries.",
+     "p": "Tools work the same way. AWS DMS validation, for example, compares each source row with its target row by primary key and reports rows that differ, rows missing from the target and rows missing from the source. It needs a primary key or a unique index, and it does not support consolidating several databases into one, which is what a merger often does. So expect to write your own reconciliation queries.",
      "tier": "less",
      "part": "deep"
     },
@@ -5602,7 +5612,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Client side, with a library",
         "Code in the page or app (gtag.js, Segment's analytics.js, Amplitude's library, Adobe's Web SDK) sends events from the device",
-        "Lost when consent is denied, a blocker stops the tag or the phone is offline; sent twice on a retry or a double click"
+        "Lost when consent is denied or a blocker stops the tag; late when the phone is offline, and ignored by GA4 after about 2 days; sent twice on a retry or a double click"
        ],
        [
         "Tag manager and data layer",
@@ -5620,7 +5630,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "GA4's Measurement Protocol is meant to add server and offline events to what the tag collects, not to replace the tag, and it has a validation server for testing payloads. Google's data layer rules: declare `window.dataLayer = window.dataLayer || [];` before the container code, never reset it with `dataLayer = []`, and spell each variable the same way everywhere (`visitorType`, not `visitor_type`).",
+     "p": "GA4's Measurement Protocol adds server and offline events to what the tag collects; it does not replace the tag. It has a validation server. For new server-to-server work, Google now recommends its Data Manager API (page updated June 2026). Google's data layer rules: declare `window.dataLayer = window.dataLayer || [];` before the container code, never reset it with `dataLayer = []`, and spell each variable the same way everywhere (`visitorType`, not `visitor_type`).",
      "tier": "less",
      "part": "deep"
     },
@@ -5681,7 +5691,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**GA4**: names are case sensitive and up to 40 characters, with up to 25 parameters per event and 100 characters per value; data over the limits is not logged. Recommended events such as `sign_up` and `purchase` are not sent automatically, and `purchase` needs a `transaction_id`. GA4 renamed conversions to **key events** in 2024. The daily BigQuery export of a standard property is limited to 1 million events a day, and the streaming export is best effort.",
+     "p": "**GA4**: names are case sensitive and up to 40 characters, with up to 25 parameters per event and 100 characters per value (more for page titles and addresses); data over the limits is not logged. Recommended events such as `sign_up` and `purchase` are not sent automatically, and `purchase` needs a `transaction_id`. GA4 renamed conversions to **key events** in 2024. The daily BigQuery export of a standard property is limited to 1 million events a day, and the streaming export is best effort.",
      "tier": "less",
      "part": "deep"
     },
@@ -5696,7 +5706,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**Amplitude**: the plan lists events, properties with types and required flags, and sources (iOS, Android, Web, Backend). Changes go through branches and approved merge requests, and each merge makes a new version of the plan.",
+     "p": "**Amplitude**: the plan lists events, properties with types and required flags, and sources (iOS, Android, Web, Backend). Changes can go through branches (on higher price tiers) and approved merge requests, and each merge makes a new version of the plan.",
      "tier": "less",
      "part": "deep"
     },
@@ -5707,7 +5717,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Its case study for a large broadcaster (undated) covers 20+ apps on Roku, Apple TV and mobile in 12 metro markets: about 12,000 data calls each run and about 150 data issues a quarter. Engagement managers turn the client's call specs into a test plan. One finding: a 'Video_Start' call that arrived as 'video_start' undercounted unique viewers.",
+     "p": "Its case study for a large broadcaster (undated) covers 20+ apps on Roku, Apple TV and mobile in 12 metro markets: about 12,000 data calls each run and about 150 data issues a quarter. Engagement managers turn the client's call specs into a test plan. Its example of an error that is hard to catch: 'Video_Start' sent as 'video_start' undercounts unique viewers.",
      "tier": "less",
      "part": "deep"
     },
@@ -5891,8 +5901,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "why": "Branches, merge requests with approvals, a new version on each merge"
     },
     {
-     "title": "Validate in CI (Amplitude Docs), read 2026-12-23",
-     "url": "https://amplitude.com/docs/sdks/ampli/validate-in-ci",
+     "title": "Ampli CLI (Amplitude Docs), read 2026-12-23",
+     "url": "https://amplitude.com/docs/sdks/ampli/ampli-cli",
      "why": "ampli status compares the code with the plan and fails when planned events are missing"
     },
     {
@@ -6169,7 +6179,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "UserGems defines three levels of its own: **Sourced** when a contact it found was the first contact added to the opportunity, **Assisted** when its contact joined an open opportunity that already had contacts, and **Suspected** when its contacts had many activities on the account before the opportunity but were never added to it. Its help article calls the method conservative, says models will always disagree, and asks you to treat the numbers as directional. Two of its pages give different thresholds for Suspected (5 activities in one, 10 or more in the other), so ask which one the product uses before you quote it.",
+     "p": "UserGems defines three levels of its own: **Sourced** when a contact it found was the first contact added to the opportunity, **Assisted** when its contact joined an open opportunity that already had contacts, and **Suspected** when a contact it found was active on the account before the opportunity but was never added to it. Its help article calls Sourced and Assisted conservative, says models will always disagree, and asks you to treat the numbers as directional. Two of its pages give different thresholds for Suspected (5 activities in one, 10 or more in the other), so ask which one the product uses before you quote it.",
      "tier": "less",
      "part": "deep"
     },
@@ -6362,7 +6372,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Time decay: a touch d days before the deal was created weighs `2^(-d/7)`, so the 4 weights are 0.057, 0.125, 0.453 and 1, which add up to 1.635. Each share is its weight divided by 1.635, times $60,000.",
+     "p": "Time decay: a touch d days before the deal was created weighs `2^(-d/7)`, so the 4 weights are 0.057, 0.125, 0.453 and 1, which add up to 1.634 before rounding. Each share is its weight divided by that sum, times $60,000.",
      "tier": "less",
      "part": "deep"
     },
@@ -6596,9 +6606,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Key points",
      "ul": [
       "Cortex AI Functions keep the data in Snowflake, and by default every role may call them, because Snowflake grants the USE AI FUNCTIONS privilege and the CORTEX_USER database role to PUBLIC; an admin can revoke both.",
-      "Their cost is tokens (credits per million, by model) plus the warehouse, so run a new prompt on 1,000 rows, read the usage view, and multiply before you run a whole table.",
+      "Their cost is tokens (AI credits per million, by function or model) plus the warehouse, so run a new prompt on 1,000 rows, read the usage view, and multiply before you run a whole table.",
       "Cortex Search mixes vector search, keyword search and reranking, and it answers with its owner's rights: whoever may query the service sees what it indexed, even rows the source table hides from them.",
-      "A Streamlit in Snowflake app also runs with its owner's rights: a viewer needs only USAGE on the app, its database and its schema, and every query runs as the owner's role.",
+      "A Streamlit in Snowflake app also runs with its owner's rights by default: a viewer needs only USAGE on the app, its database and its schema, and every query runs as the owner's role.",
       "A stale share is usually the provider's pipeline, a listing refresh across regions or a replication lag; rows missing for one consumer usually mean a filter in a secure view, a time zone cut or late data."
      ],
      "tier": "more",
@@ -6606,7 +6616,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "Bold Orange, Snowflake Data Engineer, applied 2026-12-22, family data-eng: the posting's GenAI duties name Cortex Search, Cortex AI Functions, retrieval quality evaluation and building and deploying Streamlit in Snowflake apps, and the card expects a round on RAG and GenAI on Snowflake, with no AI help allowed in any interview [inferred from the posting; card researched 2026-12-23]. So More important for data-ai. Dune, Solutions Engineer, applied 2026-12-22, family solutions: customers receive Dune's tables as datashares in Snowflake, BigQuery, Databricks or S3, and the card expects a practical exercise such as a mock call that onboards a bank to a BigQuery datashare or debugs a missing-data complaint [inferred from the posting]. So More important for solutions, for the share parts; the Cortex and Streamlit parts matter for data-ai only.",
+     "p": "Bold Orange, Snowflake Data Engineer, applied 2026-12-22, family data-eng: the posting's GenAI duties name Cortex Search, Cortex AI Functions, retrieval quality evaluation and building and deploying Streamlit in Snowflake apps, and the card expects a round on RAG and GenAI on Snowflake, with no AI help allowed in any interview [inferred from the posting; card researched 2026-12-23]. So More important for data-ai. Dune, Solutions Engineer, applied 2026-12-22, family solutions: the posting names datashares in Snowflake, BigQuery, Databricks and S3 (S3 now carries only a customer's own tables), and the card expects a practical exercise such as a mock call that onboards a bank to a BigQuery datashare or debugs a missing-data complaint [inferred from the posting]. So More important for solutions, for the share parts; the Cortex and Streamlit parts matter for data-ai only.",
      "tier": "more",
      "part": "who"
     },
@@ -6630,7 +6640,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Trap",
-     "trap": "\"AI functions are free because they run in SQL.\" Every call bills tokens on top of the warehouse, so a prompt over 10 million rows bills 10 million rows of tokens.",
+     "trap": "\"AI functions are free because they run in SQL.\" Calls bill tokens on top of the warehouse, so a prompt over 10 million rows bills 10 million rows of tokens.",
      "tier": "more",
      "part": "trap"
     },
@@ -6669,7 +6679,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Cortex AI Functions (AI_COMPLETE, AI_CLASSIFY, AI_FILTER, AI_AGG and others)",
         "Language model calls from SQL",
-        "Preview 2025-06-02; most generally available (GA) 2025-11-04; AI_COMPLETE GA 2025-11-21",
+        "Preview 2025-06-02; AI_CLASSIFY and others generally available (GA) 2025-11-04, AI_COMPLETE 2025-11-21, AI_FILTER and AI_AGG 2026-01-22",
         "Cortex AISQL; before that, LLM functions such as COMPLETE and CLASSIFY_TEXT"
        ],
        [
@@ -6719,7 +6729,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Dune sells its onchain data as datashares into Snowflake, BigQuery, Databricks or S3. A solutions engineer onboards a customer to a share and answers when something looks wrong, so expect a mock call: a bank's analyst says the share is a day behind, or a table is missing rows. The skill tested is a calm order of checks that separates the provider's pipeline from the delivery and from the customer's own query.",
+     "p": "Dune sells its onchain data as datashares into Snowflake, BigQuery or Databricks, or through an Iceberg catalog. A solutions engineer onboards a customer to a share and answers when something looks wrong, so expect a mock call: a bank's analyst says the share is a day behind, or a table is missing rows. The skill tested is a calm order of checks that separates the provider's pipeline from the delivery and from the customer's own query.",
      "tier": "less",
      "part": "deep"
     },
@@ -6748,7 +6758,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "`AI_CLASSIFY`",
         "An object with the chosen labels",
         "Sorting tickets or reviews into your own categories, one or several labels each",
-        "Replaces `CLASSIFY_TEXT`; up to 500 labels"
+        "Replaces `CLASSIFY_TEXT`; more than 20 labels can lower accuracy"
        ],
        [
         "`AI_FILTER`",
@@ -6772,7 +6782,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "`AI_EXTRACT`",
         "Fields pulled from text or a document",
         "Invoice numbers, dates and amounts",
-        "GA by 2025-11-04"
+        "GA 2025-10-16"
        ]
       ]
      },
@@ -6791,7 +6801,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: access, cost and region",
-     "p": "**Who may call them.** A role needs the account privilege USE AI FUNCTIONS (added 2026-02-20) and a database role: SNOWFLAKE.CORTEX_USER, or SNOWFLAKE.AI_FUNCTIONS_USER (GA 2026-04-02), which covers every AI function except AI_AGG and AI_SUMMARIZE_AGG. USE AI FUNCTIONS and CORTEX_USER are granted to PUBLIC by default, so every user can call the functions until an admin narrows that; AI_FUNCTIONS_USER is not. Which models a role may use is set with privileges on the model objects in SNOWFLAKE.MODELS, or with an older account parameter, CORTEX_MODELS_ALLOWLIST.",
+     "p": "**Who may call them.** A role needs the account privilege USE AI FUNCTIONS (added 2026-02-20), or since 2026-05-13 USE AI FUNCTION for a single function, and a database role: SNOWFLAKE.CORTEX_USER, or SNOWFLAKE.AI_FUNCTIONS_USER (GA 2026-04-02), which covers every AI function except AI_AGG and AI_SUMMARIZE_AGG. USE AI FUNCTIONS and CORTEX_USER are granted to PUBLIC by default, so every user can call the functions until an admin narrows that; AI_FUNCTIONS_USER is not. Which models a role may use is set with privileges on the model objects in SNOWFLAKE.MODELS, or with an older account parameter, CORTEX_MODELS_ALLOWLIST.",
      "tier": "less",
      "part": "deep"
     },
@@ -6801,12 +6811,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**What they cost.** Billing is by tokens, about 4 characters of text each. Functions that write text bill input and output tokens; AI_EMBED and AI_SIMILARITY bill input only. The credits per million tokens depend on the model and are listed in Snowflake's Service Consumption Table. The warehouse that runs the query bills as usual, and Snowflake advises one no larger than MEDIUM for these queries. AI_COUNT_TOKENS counts tokens without a token charge. Hourly usage per function, model, query and user is in the ACCOUNT_USAGE view CORTEX_AI_FUNCTIONS_USAGE_HISTORY (data from 2026-01-05, updated within about 5 minutes); account totals show in METERING_DAILY_HISTORY under the service type AI_SERVICES.",
+     "p": "**What they cost.** Billing is by tokens, about 4 characters of text each. Functions that write text bill input and output tokens; AI_EMBED and AI_SIMILARITY bill input only. The AI credits per million tokens depend on the function, and for AI_COMPLETE on the model; Snowflake's Service Consumption Table lists them. The warehouse that runs the query bills as usual, and Snowflake advises one no larger than MEDIUM for these queries. AI_COUNT_TOKENS counts tokens without a token charge. Hourly usage per function, model, query and user is in the ACCOUNT_USAGE view CORTEX_AI_FUNCTIONS_USAGE_HISTORY (data from 2026-01-05, updated within about 5 minutes); account totals show in METERING_DAILY_HISTORY under the service type AI_FUNCTIONS or AI_SERVICES (Snowflake's pages differ, so check both).",
      "tier": "less",
      "part": "deep"
     },
     {
-     "p": "**Where the model runs.** Not every model is offered in every region, and Snowflake says its newest models need cross-region inference. The account parameter CORTEX_ENABLED_CROSS_REGION, which only ACCOUNTADMIN can set, lets requests run in another region: ANY_REGION, a group such as AWS_US or AWS_EU, or DISABLED. Accounts in organizations created after 2026-03-09 start with ANY_REGION; other accounts start with their own cloud and geography, such as AWS_US or AZURE_EU. Check it with `SHOW PARAMETERS LIKE 'CORTEX_ENABLED_CROSS_REGION' IN ACCOUNT;`. Snowflake says data at rest stays in the home region and only the prompt and response travel, credits are charged in the requesting region, and there is no egress charge. A client with data residency rules, such as an EU bank, needs to know this setting.",
+     "p": "**Where the model runs.** Not every model is offered in every region, and Snowflake says its newest models need cross-region inference. The account parameter CORTEX_ENABLED_CROSS_REGION, which only ACCOUNTADMIN can set, lets requests run in another region: ANY_REGION, a group such as AWS_US or AWS_EU, or DISABLED. Accounts in organizations created after 2026-03-09 start with ANY_REGION; other accounts start with their own cloud and geography, such as AWS_US or AZURE_EU. Check it with `SHOW PARAMETERS LIKE 'CORTEX_ENABLED_CROSS_REGION' IN ACCOUNT;`. Snowflake says data at rest stays in the home region and only the prompt and response travel, credits are charged in the requesting region (an AI credit costs $2.00 with global routing and $2.20 with regional routing), and there is no egress charge. A client with data residency rules, such as an EU bank, needs to know this setting.",
      "tier": "less",
      "part": "deep"
     },
@@ -6833,7 +6843,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**What it costs.** The warehouse runs each refresh (no credits when nothing changed), embeddings bill tokens when rows are added or changed, and serving bills per GB per month of indexed data for as long as the service exists, even with no queries, so drop services nobody uses. Limits to know: the source query must return fewer than 400 million rows, and a service takes 20 queries per second (140 per account), so clients should retry HTTP 429 answers with backoff.",
+     "p": "**What it costs.** The warehouse runs each refresh (no credits when nothing changed), embeddings bill tokens when rows are added or changed, and serving bills per GB per month of indexed data while the service is available, even with no queries. Since May 2026 AUTO_SUSPEND (preview, off by default) can pause idle serving; set it, or drop unused services. Limits to know: the source query must return fewer than 400 million rows, and a service takes 20 queries per second (140 per account), so clients should retry HTTP 429 answers with backoff.",
      "tier": "less",
      "part": "deep"
     },
@@ -6963,7 +6973,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Dune is a real example. It delivers its tables into Snowflake (Snowflake Marketplace or a direct share, in any region), BigQuery (a copy in the customer's region, US Central 1 or EU West 2), Databricks (Delta Sharing into the customer's Unity Catalog, with changes applied every 5 minutes by default as of October 2026) and S3 (Iceberg tables in a bucket Dune manages, now only for existing customers of an older plan; Dune also offers an Iceberg catalog that the customer's own query engine reads). Dune asks only for an identifier, such as the Snowflake data sharing account identifier or the Databricks sharing identifier, never a password or key. Its stated freshness: within 24 hours for most tables on the standard plan, hourly on enterprise plans, and every few minutes for some key tables. Since February 2026 Dune's status page has a Datashare section per target warehouse, and since December 2026 enterprise teams can see each shared table's sync status and recent syncs in the app.",
+     "p": "Dune is a real example. It delivers its tables into Snowflake (Snowflake Marketplace or a direct share, in any region), BigQuery (a copy in the customer's region, US Central 1 or EU West 2), Databricks (Delta Sharing into the customer's Unity Catalog, with changes applied every 5 minutes by default as of October 2026) and an Iceberg catalog that the customer's own query engine reads. Its S3 export carries only a customer's own tables, and only for existing customers of an older plan. Dune asks only for an identifier, such as the Snowflake data sharing account identifier or the Databricks sharing identifier, never a password or key. Its stated freshness: within 24 hours for most tables on the standard plan, hourly on enterprise plans, and every few minutes for some key tables. Since February 2026 Dune's status page has a Datashare section per target warehouse, and since November 2026 enterprise teams can see each shared table's sync status and recent syncs in the app.",
      "tier": "less",
      "part": "deep"
     },
@@ -7059,7 +7069,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: a worked example: estimating the token cost before tagging 2 million tickets",
-     "p": "The rate is left out on purpose, because it differs by model: read the credits per million tokens for your model in Snowflake's Service Consumption Table. The method:",
+     "p": "AI_CLASSIFY has one rate: 1.62 AI credits per million tokens in Snowflake's Service Consumption Table of 2026-12-18. AI_COMPLETE's rate differs by model. The method:",
      "tier": "less",
      "part": "deep"
     },
@@ -7100,7 +7110,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "If the rate for your model were 1 credit per million tokens, the first full run would cost about 1,010 credits plus the warehouse. After that, an incremental model that tags only the 20,000 new tickets of a day costs about 1% of that each day. The sample run matters more than the arithmetic, because real prompts carry more text than people expect.",
+     "p": "At 1.62 AI credits per million tokens, the first full run costs about 1,636 AI credits, or about $3,300 at $2.00 each, plus the warehouse. After that, an incremental model that tags only the 20,000 new tickets of a day costs about 1% of that each day. The sample run matters more than the arithmetic, because real prompts carry more text than people expect.",
      "tier": "less",
      "part": "deep"
     },
@@ -7114,7 +7124,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Telling a customer the share is broken before comparing counts by day in one time zone.",
       "Filtering a secure view on account names when `CURRENT_ACCOUNT()` returns the account locator.",
       "Forgetting that a listing in another region is a copy, only as fresh as its last refresh.",
-      "Leaving unused search services running: serving bills per GB per month even with no queries.",
+      "Leaving unused search services running: serving bills per GB per month even with no queries, unless AUTO_SUSPEND is set.",
       "Writing new code with SNOWFLAKE.CORTEX.COMPLETE: it still runs, but AI_COMPLETE has been its updated version since 2025-11-21, and Snowflake says the old one will be deprecated by the end of 2026."
      ],
      "tier": "less",
@@ -7123,8 +7133,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: more follow-up questions",
      "ul": [
-      "**Who pays when a consumer queries a share?** The provider pays for storage, the consumer for the warehouse that runs its queries. A reader account is the exception: the provider creates it, owns it and pays its compute too.",
-      "**Does Snowflake's end of password-only sign-in affect a consumer?** Yes for its own users: from August to October 2026 human users lose password-alone sign-in, and jobs need a service user with key-pair or OAuth sign-in. Reader accounts are not covered by those phases."
+      "**Who pays when a consumer queries a share?** The provider pays for storage, the consumer for the warehouse that runs its queries. A reader account is the exception: the provider owns it and pays its compute too.",
+      "**Does Snowflake's end of password-only sign-in affect a consumer?** Yes for its own users: from August to October 2026 people lose password-only sign-in, and jobs need a service user with key-pair or OAuth. Reader accounts are not covered."
      ],
      "tier": "less",
      "part": "deep"
@@ -7349,7 +7359,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Dune: Changelog, read 2026-12-23",
      "url": "https://dune.com/docs/changelog.md",
-     "why": "the Datashare status page section (February 2026), table health in the app (December 2026) and the 5-minute Databricks default (October 2026)"
+     "why": "the Datashare status page section (February 2026), table health in the app (November 2026) and the 5-minute Databricks default (October 2026)"
     }
    ]
   },
@@ -7572,7 +7582,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Overall, 15 against 5.2 looks like nearly 3 times as many meetings. But two thirds of the signal accounts are enterprise, which book more meetings anyway. Within segments the lift is 2 times for enterprise (20 against 10) and 1.25 times for mid-market (5 against 4). At the no-signal rates of their own segments, the 300 signal accounts would have booked 24 meetings (200 x 10% plus 100 x 4%), so the signal added about 21 meetings, not 29. Report the 21, segment by segment. A gap that shrinks or flips once you split by group is the pattern statisticians call Simpson's paradox.",
+     "p": "Overall, 15 against 5.2 looks like nearly 3 times as many meetings. But two thirds of the signal accounts are enterprise, which book more meetings anyway. Within segments the lift is 2 times for enterprise (20 against 10) and 1.25 times for mid-market (5 against 4). At the no-signal rates of their own segments, the 300 signal accounts would have booked 24 meetings (200 x 10% plus 100 x 4%), so the signal added about 21 meetings, not 29. Report the 21, segment by segment. A gap that disappears or flips once you split by group is called Simpson's paradox; here the gap only shrinks.",
      "tier": "less",
      "part": "deep"
     },
@@ -7590,7 +7600,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: more follow-up questions",
      "ul": [
-      "**Which do you act on first: a pricing page visit, a funding round, or a past champion who just joined?** The past champion: a known person who already trusts the product, at a company I can check for fit. A funding round says money may exist, and an anonymous pricing visit may be a student or a competitor."
+      "**Which do you act on first: a pricing page visit, a funding round, or a past champion who just joined?** The past champion: a known person who trusts the product, at a company I can check. Funding says money may exist; an anonymous visit may be a student or competitor."
      ],
      "tier": "less",
      "part": "deep"
@@ -7666,7 +7676,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Simpson's paradox (Stanford Encyclopedia of Philosophy), read 2026-12-23",
      "url": "https://plato.stanford.edu/entries/paradox-simpson/",
-     "why": "An overall difference can shrink or reverse inside groups, as in the job-change example"
+     "why": "An overall difference can disappear or reverse inside groups; in the job-change example it only shrinks"
     }
    ]
   },
@@ -7823,7 +7833,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: more follow-up questions",
      "ul": [
-      "**The posting mentions signals on third-party platforms. Which would you look at?** I would ask which they use today. For a developer product, examples are public code that uses its libraries and questions in developer forums; each needs a way to tie a person to a company, and a test like any other signal."
+      "**The posting mentions signals on third-party platforms. Which would you look at?** I would ask which they use today. Examples are public code that uses its libraries and questions in developer forums; each needs a tie to a company, and a test."
      ],
      "tier": "less",
      "part": "deep"
@@ -7937,7 +7947,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**How would you lower a Domo bill without losing dashboards?** Run DataFlows only as often as decisions need, drop unused outputs, keep fewer old rows, and use views (half the storage credits). Users are free, so removing them saves nothing.",
       "**The Domo dashboard and the CloudZero dashboard disagree for October. What do you check?** Whether both use the same cost basis (billed or amortized), dates (usage or invoice) and shared-cost split. Then whether the Domo DataFlow ran after the last data load.",
       "**A Hex Threads answer and the published Hex app show different revenue. What do you do?** Open the answer's steps to see its tables and filters, and compare with the app's SQL. Point Threads at endorsed data or the semantic model, so both use one definition.",
-      "**What are Spotter and a Liveboard in ThoughtSpot?** A Liveboard is ThoughtSpot's interactive dashboard. Spotter is its AI analyst: it turns a typed question into search tokens checked against the semantic model, then into SQL."
+      "**What are Spotter and a Liveboard in ThoughtSpot?** A Liveboard is ThoughtSpot's interactive dashboard. Spotter is its AI analyst: it turns a typed question into search tokens, or AgentQL for complex ones, on the semantic model, then SQL."
      ],
      "tier": "more",
      "part": "followups"
@@ -8130,7 +8140,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: ThoughtSpot and Sigma in brief",
-     "p": "ThoughtSpot is built on search over data. Its AI analyst, **Spotter**, turns a typed question into search tokens checked against the semantic model, then into SQL, so the model decides what a word like revenue means. ThoughtSpot's December 2026 documentation lists Spotter 3, which also reads unstructured data (text such as documents), next to Spotter Classic. A **Liveboard** is ThoughtSpot's interactive dashboard, and Spotter can work beside it in a side panel.",
+     "p": "ThoughtSpot is built on search over data. Its AI analyst, **Spotter**, turns a simple typed question into search tokens and, since 2026, a complex one into AgentQL (its own query language). Both are built on the semantic model and become SQL, so the model decides what a word like revenue means. ThoughtSpot's December 2026 documentation lists Spotter 3, which also reads unstructured data (text such as documents), next to Spotter Classic. A **Liveboard** is ThoughtSpot's interactive dashboard, and Spotter can work beside it in a side panel.",
      "tier": "less",
      "part": "deep"
     },
@@ -8213,7 +8223,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: more follow-up questions",
      "ul": [
-      "**What changed at Domo in 2025 and 2026?** AI Pro features began to use credits on 2025-10-01, Progress Software completed its purchase of Domo's AI and data platform business on 2026-09-22, and Domo's AI chat moved into AI Pro on 2026-11-01."
+      "**What changed at Domo in 2025 and 2026?** AI Pro features began to use credits on 2025-10-01, Progress Software bought Domo's AI and data platform business on 2026-09-22, and AI chat moved into AI Pro on 2026-11-01."
      ],
      "tier": "less",
      "part": "deep"
@@ -8388,7 +8398,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Key points",
      "ul": [
       "A **job requisition** is an approved request to hire, with a number of openings; time to fill and aging are counted per requisition, not per candidate.",
-      "Name the clock: Oracle's time to hire runs from requisition open to the hire step, its applicant version starts at the application, and the federal standard from OPM (the Office of Personnel Management) is 80 calendar days from a validated hiring need to the first day at work.",
+      "Name the clock: Oracle's time to hire runs from requisition open to the HR Processed state, its applicant version starts at the application, and the federal standard from OPM (the Office of Personnel Management) is 80 calendar days from a validated hiring need to the first day at work.",
       "An average time to fill covers finished requisitions only, while the slow ones are still open, so show aging beside it.",
       "Variance to plan is actual minus plan; split it into hires behind plan, exits ahead of plan and accepted offers that start next month.",
       "Merge or hide any group smaller than a minimum size, often 5, and check that totals cannot give the hidden number back."
@@ -8489,8 +8499,8 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Time to hire",
         "Requisition opened",
-        "The latest move of an application into the HR step",
-        "Oracle's applicant time to hire starts at the application instead"
+        "The latest date an application entered the HR Processed state",
+        "Oracle's applicant version runs from the application to the move into the HR phase"
        ],
        [
         "Offer acceptance rate",
@@ -8501,7 +8511,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Requisition open since (aging)",
         "Requisition opened",
-        "Days until today, for requisitions not filled, cancelled or deleted",
+        "Days until the last data load, for requisitions not filled, cancelled or deleted",
         "Cancelled requisitions do not belong"
        ],
        [
@@ -8719,7 +8729,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "q": "Where does Oracle's time to hire start and end, and how does its applicant version differ?",
-     "a": "From requisition open to the latest move of an application into the HR step. The applicant version starts at the application instead."
+     "a": "From requisition open to the latest date an application entered the HR Processed state. The applicant version starts at the application and stops at the move into HR."
     }
    ],
    "sources": [
@@ -8774,9 +8784,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "why": "EEO-1 to EEO-6 rescinded effective 2027-02-09, no 2025 collection, general record rules kept, a non-binary option not restored"
     },
     {
-     "title": "EEOC: EEO Data Collections, read 2026-12-23",
-     "url": "https://www.eeoc.gov/data/eeo-data-collections",
-     "why": "The 2024 EEO-1 collection is closed; its instruction booklet offered only male or female and gave the 2025-05-20 to 2025-06-24 window"
+     "title": "EEOC: 2024 EEO-1 Component 1 instruction booklet (copy hosted by Seyfarth), read 2026-12-23",
+     "url": "https://www.seyfarth.com/a/web/5p8SE85PZxuSHPYsL444XG/2024eeo1component1instructionbookletrevised.pdf",
+     "why": "Only male or female offered, and the 2025-05-20 to 2025-06-24 window"
     },
     {
      "title": "Hilton: Analyst, Workforce Insights & Analytics posting, read 2026-12-22",
@@ -8811,7 +8821,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Key points",
      "ul": [
-      "An **eligibility file** has one row per eligible employee; Maven wants the full file weekly, not only the changes, and removes leavers on their last day.",
+      "An **eligibility file** has one row per eligible employee; Maven wants the full file weekly, not only the changes, with leavers removed on their last day.",
       "Enrollment rate divides by eligible employees from a current file; engagement divides a named activity by enrolled members, for a named period.",
       "**Open enrollment** is the yearly window to choose benefits for the next plan year; outside it, a change needs a life event.",
       "Most employers choose and renew benefits with a **benefits broker** or consultant, so the adviser shapes the vendor's shortlist.",
@@ -8822,7 +8832,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Who asks this",
-     "p": "More important for solutions: Maven Clinic, Client Success Operations Manager (applied 2026-12-23). The posting drives enrollment toward annual targets, owns quarterly reporting for every client in the book and analyzes engagement with monthly webinars; The card expects the hiring manager video interview to probe that reporting, and lists Analytics among the partners in the three cross-functional interviews (inferred from the posting). The card, researched 2026-12-23, lists eligibility files, enrollment and engagement rates, open enrollment and benefits brokers as missing.",
+     "p": "More important for solutions: Maven Clinic, Client Success Operations Manager (applied 2026-12-23). The posting drives enrollment toward annual targets, owns quarterly reporting for every client in the book and analyzes engagement with monthly webinars. The card expects the hiring manager video interview to probe that reporting, and lists Analytics among the partners in the three cross-functional interviews (inferred from the posting). The card, researched 2026-12-23, lists eligibility files, enrollment and engagement rates, open enrollment and benefits brokers as missing.",
      "tier": "more",
      "part": "who"
     },
@@ -8863,7 +8873,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: what it is",
-     "p": "An **eligibility file** is the employer's list of people allowed to use a benefit. Maven asks for a CSV file with a header row, with fields such as employee_id, work_email, date_of_birth, first_name and last_name, and one row per employee. It prefers a weekly file holding the full population of eligible employees each time, sent over SFTP (a secure way to send files), often straight from the HR system, and it removes people on their last day of employment. Its FAQ adds that where an employer offers Maven through COBRA (the federal right to keep group health coverage for a time after leaving a job), an employee who elects it should stay on the file to keep access.",
+     "p": "An **eligibility file** is the employer's list of people allowed to use a benefit. Maven asks for a CSV file with a header row, with fields such as employee_id, work_email, date_of_birth, first_name and last_name, and one row per employee. It prefers a weekly file holding the full population of eligible employees each time, sent over SFTP (a secure way to send files), often straight from the HR system, and it says employers should take people off the file on their last day of employment. Its FAQ adds that where an employer offers Maven through COBRA (the federal right to keep group health coverage for a time after leaving a job), an employee who elects it should stay on the file to keep access.",
      "tier": "less",
      "part": "deep"
     },
@@ -8888,7 +8898,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ol": [
       "Eligible: the people in the employer's latest processed file on the last day of the period. Put the file's date in the report.",
       "Enrolled: eligible people who have registered for the benefit by that day. A leaver who had already enrolled keeps the program until the end of its track, Maven's FAQ says, so decide whether to count them.",
-      "Enrollment rate: enrolled divided by eligible. Split it by client, client size, program and months since launch.",
+      "Enrollment rate: enrolled divided by eligible. Count partners separately: many can join, but the file lists employees. Split it by client, client size, program and months since launch.",
       "Engagement: enrolled members who did a named activity in the period, such as a visit or a webinar, divided by enrolled members. Name the activity and the period, because there is no single standard.",
       "Before you compare with a client's own number, ask which denominator they use: all employees and eligible employees give very different rates."
      ],
@@ -8919,7 +8929,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: Form 1095-C since the 2024 law",
-     "p": "Form 1095-C is the employer's yearly statement of the health coverage it offered each full-time employee. Since the Paperwork Burden Reduction Act (Public Law 118-167, 2024-12-23), an employer may instead post a clear notice on its website that people can ask for their form, then send it within 30 days of a request. IRS Notice 2025-15 applies this to statements for 2024 onward; for 2026 forms the notice must be up by 2027-03-02. The returns still go to the IRS, so the HR data behind them is unchanged.",
+     "p": "Form 1095-C is the yearly statement of the health coverage that an employer with 50 or more full-time employees (or the equivalent) offered each full-time employee. Since the Paperwork Burden Reduction Act (Public Law 118-167, 2024-12-23), an employer may instead post a clear notice on its website that people can ask for their form, then send it by January 31 or within 30 days of a request, whichever is later. IRS Notice 2025-15 applies this to statements for 2024 onward; for 2026 forms the notice must be up by 2027-03-02. The returns still go to the IRS, so the HR data behind them is unchanged.",
      "tier": "less",
      "part": "deep"
     },
@@ -8981,7 +8991,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: more follow-up questions",
      "ul": [
       "**What is in an eligibility file?** One row per eligible employee: an ID, name, date of birth and work email, plus fields the employer's rules use, such as location. Maven asks for the full population weekly, as a CSV file over SFTP (a secure way to send files).",
-      "**How is an eligibility file different from an 834?** The X12 834 is the standard file, required by HIPAA (the federal health data law), that a plan sponsor sends to tell a health plan who is covered. Maven's eligibility file is a CSV with a header row, agreed with each employer."
+      "**How is an eligibility file different from an 834?** The X12 834 is the standard file under HIPAA (the federal health data law) for telling a health plan who is covered. Plans must accept it, but employers need not use it. Maven's eligibility file is a CSV with a header row, agreed with each employer."
      ],
      "tier": "less",
      "part": "deep"
@@ -9002,7 +9012,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    "check": [
     {
      "q": "What is an eligibility file, and how often does Maven want it?",
-     "a": "The employer's list of who may use the benefit, one row per eligible employee. Maven wants the full file weekly, not only changes, and removes leavers on their last day."
+     "a": "The employer's list of who may use the benefit, one row per eligible employee. Maven wants the full file weekly, not only changes, with leavers removed on their last day."
     },
     {
      "q": "How do you define engagement so two people get the same number?",
@@ -9052,7 +9062,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "IRS: Instructions for Forms 1094-C and 1095-C (2026), read 2026-12-23",
      "url": "https://www.irs.gov/instructions/i109495c",
-     "why": "Post the notice by 2027-03-02 and send a requested form within 30 days"
+     "why": "Post the notice by 2027-03-02 and send a requested form by 2027-02-01 or within 30 days of the request, whichever is later"
     }
    ]
   },
@@ -9104,7 +9114,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Many deals are still open. How do you report win rate by quarter?** Group deals by the quarter they were created. Show won, lost and open as shares of all deals created, and compare quarters at the same age, such as 90 days.",
       "**When can you call a cohort?** When it is older than the age by which older cohorts had made almost all of their placements, read from their curves. Before that, report it as in progress.",
       "**What does a Kaplan-Meier curve assume?** That people you stopped watching had the same chances as those still watched. If people leave the data because they moved to another state, that may be false: say so.",
-      "**Three states launched a tool in 2023, 2024 and 2025. How do you estimate its effect?** Compare each launch group with states not yet launched over the same years, line the results up by years since launch, then average. The 2025 group shows only year one."
+      "**Three states launched a tool in 2023, 2024 and 2025. How do you estimate its effect?** Compare each launch group with states not yet launched, line results up by years since launch, then average. In 2025 no comparison state is left unless some never launched."
      ],
      "tier": "more",
      "part": "followups"
@@ -9207,7 +9217,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "For deals, HubSpot sets the Create date when a deal is made and sets the Close date to the day the deal moves to closed won or closed lost. For a new open deal without a close date, it fills in the last day of the month, which is a forecast, not an event. Its Days to close property is the time from create date to close date, so it describes closed deals only. A survival curve treats each open deal as censored at the data date.",
+     "p": "For deals, HubSpot sets the Create date when a deal is made and sets the Close date to the day the deal moves to closed won or closed lost. For a new open deal without a close date, it fills in the last day of the month, which is a forecast, not an event. Its Days to close property is the time from create date to close date, so filter it to closed deals first. A survival curve treats each open deal as censored at the data date.",
      "tier": "less",
      "part": "deep"
     },
@@ -9521,7 +9531,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**Dataiku, Sales Engineer (East).** Dataiku's visual machine learning (DSS 15) trains random forests, gradient boosted trees, XGBoost, LightGBM and CatBoost next to logistic regression, uses early stopping for XGBoost and LightGBM, and explains single predictions with Shapley values. In a demo, be ready to say in 2 sentences why the boosted model won. No reported round asks more, so this is Less important there.",
+     "p": "**Dataiku, Sales Engineer (East).** Dataiku's visual machine learning (DSS 15) trains random forests, gradient boosted trees, XGBoost, LightGBM and CatBoost next to logistic regression, uses early stopping for XGBoost, LightGBM and CatBoost, and explains single predictions with Shapley values. In a demo, be ready to say in 2 sentences why the boosted model won. No reported round asks more, so this is Less important there.",
      "tier": "less",
      "part": "deep"
     },
@@ -9619,7 +9629,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Version notes, as of December 2026. Since XGBoost 2.0 (2023), hist is the default tree method, GPU training is `device='cuda'` (it replaced `gpu_hist` and `gpu_id`), and base_score, the starting guess, is estimated from the labels for selected objectives. Version 3.0 came out on 2025-02-27. Version 3.5.0, in December 2026, made one-hot splits the default for categories (`max_cat_to_onehot=4` restores the old behavior) and limited scale_pos_weight to logistic objectives.",
+     "p": "Version notes, as of December 2026. Since XGBoost 2.0 (2023), hist is the default tree method, GPU training is `device='cuda'` (it replaced `gpu_hist` and `gpu_id`), and base_score, the starting guess, is estimated from the labels for selected objectives. Version 3.0 came out on 2025-03-15. Version 3.5.0, in December 2026, made one-hot splits the default for categories (`max_cat_to_onehot=4` restores the old behavior) and limited scale_pos_weight to logistic objectives.",
      "tier": "less",
      "part": "deep"
     },
@@ -9997,7 +10007,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Dataiku DSS 15: in-memory Python algorithms, read 2026-12-23",
      "url": "https://doc.dataiku.com/dss/latest/machine-learning/algorithms/in-memory-python.html",
-     "why": "random forests, gradient boosted trees, XGBoost, LightGBM, CatBoost; early stopping for XGBoost and LightGBM"
+     "why": "random forests, gradient boosted trees, XGBoost, LightGBM, CatBoost; early stopping for XGBoost, LightGBM and CatBoost"
     },
     {
      "title": "Dataiku DSS 15: individual prediction explanations, read 2026-12-23",

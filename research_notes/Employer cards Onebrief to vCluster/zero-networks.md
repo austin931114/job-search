@@ -201,7 +201,6 @@ The biggest risk is the must-have Windows stack: Active Directory, PowerShell an
 - "Ideal candidate is based in Charlotte, but we are open to other remote locations" (as of 2026-12-22; [posting](https://zeronetworks.com/careers/details?uid=F5.778))
 - 2024 Customer Engineer review: one job covered presales, post-sales, customer success, support, scripting, trade shows and travel. [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW90973074.htm)). The 2026 CSE posting names no travel or on-call; the Chicago Customer Engineer posting requires travel (as of 2026-12-23; [Comeet board](https://www.comeet.com/jobs/zeronetworks/39.00F))
 - Interview experience 37.5% positive; two 2026 reports and one 2025 report describe no answer after the final rounds (R&D roles in Israel). [candidate reports only] (section 1)
-- No citizenship, clearance or sponsorship line (as of 2026-12-22; posting)
 
 ### Inferences
 - Answer the gap with the plan in the report: Python and REST APIs now; Active Directory basics and PowerShell first; the PowerShell module wraps the same REST API, so the API knowledge transfers.

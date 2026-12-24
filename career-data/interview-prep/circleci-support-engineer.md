@@ -120,7 +120,9 @@ In order of importance:
 - More important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting requires the Linux command line; a build killed by a signal or stuck on open files is read with these tools [inferred from JD].
 - More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: kubectl and failing installs are named in the posting.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm and self-hosted installs are required; Helm is covered here.
+- More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: a CircleCI server install that fails on Kubernetes, read through its support bundle; self-hosted installs and support bundles are named in the posting.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: the product is CI/CD, and a build that turns red with no code change is a typical ticket.
+- More important: [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci) `ci`: CircleCI's own config, orbs, executors, contexts and runners, and an iOS build that fails at signing; iOS code signing is named in the posting.
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO and OAuth troubleshooting is named, and it is a gap.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: incident updates and handoffs across time zones.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: incident updates and the on-call rotation are named.
@@ -129,6 +131,7 @@ In order of importance:
 - More important: [DNS](../../site/subject.html?id=dns) `dns`: networking basics are required and a gap; builds that fail on name lookups.
 - More important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: certificate problems are a nice to have, and security basics are required.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this subject explains the CVE and KEV lists and which flaws to fix first.
+- More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: CVE triage, a nice to have in the posting: whether a customer's build image is affected by a CVE.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names iOS code signing, support bundles and identity providers, which are gaps for you.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why support" after engineering work.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that your CV has no support title, and the posted band is below your usual target (report 022).
@@ -137,11 +140,7 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms; a 2025 Senior Software Engineer screen had an easy one ([18]), and a 2026 prep site says CircleCI asks fewer of them than many companies ([24]).
 - Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: a 2025 Senior Software Engineer's first screen ran on Karat ([18]); no reports either way for support. Added on 2026-12-23 (review).
 
-Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
-- Supporting a customer's self-hosted install: what a support bundle collects, and how to read it for a CircleCI server install that fails on Kubernetes: no subject; no match for support bundle. `boot` has one case on a self-managed GitLab server, but on one Linux server, not Kubernetes, and `k8s` covers running a cluster, not a vendor's self-hosted install.
-- iOS builds and code signing: certificates, provisioning profiles, keychains on a CI machine and Fastlane match: no subject; no match for code signing, provisioning profile or Fastlane (`mobile` covers push messages, not signing).
-- CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows and self-hosted runners: no match for orb, and runners appear only for GitLab CI. CircleCI appears only in the online test guide, a career-move topic and `ind-saas`, which gives its price in credits a minute (`pipeline` teaches GitHub Actions and Jenkins, and its terms cover GitLab CI).
-- CVE triage, a nice to have in the posting, narrowed on 2026-12-23: `ind-sec` now explains what a CVE (a public vulnerability record) and the KEV list are, and which flaws to fix first. Still missing: deciding whether a customer's build image is affected by a CVE. No subject teaches that; `docker` covers what an image scan finds and what a clean scan does not prove, but not how to match a CVE to a customer's image.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

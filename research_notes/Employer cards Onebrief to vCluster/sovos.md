@@ -195,12 +195,12 @@ Not on the site yet: e-invoicing and tax compliance basics (invoice formats UBL,
 ## 10. Risks for this candidate
 
 ### Takeaway
-Two automated screens come before any person: a timed aptitude and personality test, then a one-way video. A background check and drug test come with the offer. There is no citizenship or clearance wording.
+Two automated screens come before any person: a timed aptitude and personality test, then a one-way video. A background check and drug test come with the offer.
 
 ### Cited Findings
 - Timed assessment before any person (as of 2026-12-22; posting); CCAT is 50 questions in 15 minutes (as of 2026-12-23; [Criteria](https://www.criteriacorp.com/candidates/ccat-prep)); a 2026 report says the assessment cannot be paused [candidate reports only].
 - "Background check and drug test upon hire" (as of 2026-12-22; JD file).
-- No citizenship or clearance line; the form asks only work authorization and sponsorship (as of 2026-12-22; report 082).
+- The form asks work authorization and sponsorship (as of 2026-12-22; report 082).
 - Nice to have but missing: French; e-invoicing and EDI formats (as of 2026-12-22; report 082 section B).
 - Pay not posted (as of 2026-12-22; posting).
 - Reviewers describe silence after the assessment or video steps [candidate reports only] (Glassdoor search snippets).

@@ -209,7 +209,7 @@ Not on the site yet: Salesforce platform basics (objects, permission sets and sh
 ## 9. Risks for this candidate
 
 ### Takeaway
-The main risks are a possible timed coding test, a platform the candidate has not used, an in-person interview before any offer, and travel of about 25%, inside the owner's limit of about 30% (`_profile.md`, read 2026-12-23; report 017 used the older 25% limit). No clearance or citizenship wording appears on this posting.
+The main risks are a possible timed coding test, a platform the candidate has not used, an in-person interview before any offer, and travel of about 25%, inside the owner's limit of about 30% (`_profile.md`, read 2026-12-23; report 017 used the older 25% limit).
 
 ### Cited Findings
 - Timed test: HackerRank in one FDE report [candidate reports only] and in Salesforce's 2026 engineering roadmap, which assesses algorithms and data structures (read 2026-12-23; sources in section 1). A nearby AI Engineer loop had a take-home exam with two coding questions (August 2026) [candidate reports only] (section 3).
@@ -218,7 +218,6 @@ The main risks are a possible timed coding test, a platform the candidate has no
 - "Office - Flexible": Salesforce's hybrid guidelines describe about three office days a week for flexible roles (report 017, citing [Salesforce hybrid work guidelines](https://www.salesforce.com/news/stories/hybrid-work-guidelines/); not re-read on 2026-12-23).
 - Senior bar: the same requisition and band cover senior levels, and customer-facing delivery is a hard requirement (as of 2026-12-16; report 017).
 - Platform gap: Agentforce, Apex, Flow, Data 360, Snowflake and Databricks are not in the candidate's background (report 017, section B).
-- Clearance: none on this posting; the sibling Public Sector FDE posting may carry clearance terms and was not checked (report 017).
 - Restructuring: the 2026 cuts touched Agentforce-related teams (section 6).
 
 ### Inferences

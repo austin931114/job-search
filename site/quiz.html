@@ -575,9 +575,10 @@ Prep.ready(function (R) {
       } else d.appendChild(fig);
     }
     var t = session ? home(item) : q.t, info = P.topicInfo(t), links = [];
-    // The subject that teaches this question (data/picks.js), opened at the part about its topic: read it again.
-    var ss = subjectsOf(q.id), rs = ss.filter(function (x) { return subj.indexOf(x) >= 0; })[0] || ss[0];
-    if (rs) links.push('<a href="' + P.esc(P.href('subject.html', 'id=' + rs + '&t=' + encodeURIComponent(q.t))) + '" target="_blank" rel="noopener">Read again: ' + P.esc(window.StudyMap.subject(rs).name) + '</a>');
+    // Read it again: the subject that teaches this question (map.js readHref), opened at the part that fits it best. In a new
+    // tab, because the quiz or its results would be lost in this one.
+    var ss = subjectsOf(q.id), near = ss.filter(function (x) { return subj.indexOf(x) >= 0; }), rs = window.StudyMap.teacherOf(q, near.length ? near : ss);
+    if (rs) links.push('<a href="' + P.esc(window.StudyMap.readHref(q, [rs])) + '" target="_blank" rel="noopener">Read again: ' + P.esc(window.StudyMap.subject(rs).name) + '</a>');
     links.push('<a href="' + P.esc(guideHref(t)) + '" target="_blank" rel="noopener">' + (!guideId(t) && info.interview ? 'Interview guide: ' : 'Study guide: ' + (info.n ? info.n + ' ' : '')) + P.esc(info.name) + '</a>');
     var vf = P.videoFor(q.id), vid = vf && vf.v;
     if (vid) links.push('<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid.id) + (vid.start ? '&amp;t=' + vid.start + 's' : '') + '" target="_blank" rel="noopener">Watch: ' + P.esc(vid.title) + (vid.seconds ? ' (' + P.fmtDur(vid.seconds) + ')' : '') + ' ↗</a>');

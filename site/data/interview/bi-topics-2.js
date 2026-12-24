@@ -376,6 +376,8 @@
       ],
       q: "How does a change get from your laptop to production?",
       a: "I make a branch for one change. I edit the model, add or update a test, and run it on my own copy of the data. Then I open a pull request that says what changed, why, and how I checked it, with the old and new totals side by side. A check runs by itself. It builds the changed models, and everything that depends on them, in a separate place and runs the tests. A teammate reads it. If both are happy I merge, and the next scheduled run uses the new code. I stay around for that first run. If something breaks, I undo the change first and look for the cause second. And if a published number is going to move, I tell the people who use it before it goes live, not after.",
+      short: "I make a branch for one change, update the model and its test, and run it on my own copy of the data. The pull request says what changed, why, and how I checked it, with old and new totals. An automatic check builds and tests the changed models and everything downstream, and a teammate reviews. Then I merge and watch the first run, and if it breaks, I undo it first.",
+      points: ["**One branch, one change.** Edit the model and its test, and run it on my own copy of the data.", "**Pull request.** Say what changed, why, and how I checked it, with old and new totals side by side.", "**Automatic check and review.** Changed models and everything downstream are built and tested; a teammate reads it.", "**Merge and watch.** Stay for the first scheduled run; if it breaks, undo first, find the cause second.", "**Warn users.** If a published number will move, tell its users before it goes live."],
       basis: "know",
       s: "dbt-ci git-revert",
       deep: [

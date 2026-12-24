@@ -221,9 +221,9 @@
         "**You learn questions by heart.** They change. The kind of task stays: repair, explain, review, write."
       ],
       deep: [
-        "**Counted.** 12 longer accounts come from people with experience. [[e-etsy e-te e-bb e-meta1 e-meta2 e-meta3]] [[e-apple1 e-apple2 e-goog1 e-goog2 e-many e-appledo]] All 12 had some coding, 11 a round about behavior or with the manager, 8 Linux, 7 a design task, 7 a troubleshooting problem, and 5 monitoring or incidents. Four of them hide a part behind a paywall, so every number is a minimum. The Apple account from 2024 is by the same person as the last row of the table.",
+        "**Counted.** 12 longer accounts come from people with experience. Nine are linked here. [[e-etsy e-te e-bb e-meta1 e-meta2]] [[e-apple1 e-apple2 e-goog1 e-appledo]] The other three are by one candidate and aren't linked. All 12 had some coding, 11 a round about behavior or with the manager, 8 Linux, 7 a design task, 7 a troubleshooting problem, and 5 monitoring or incidents. Four of them hide a part behind a paywall, so every number is a minimum. The Apple account from 2024 is by the same person as the last row of the table.",
         "**What an employer reads in your resume.** GitLab tells candidates for infrastructure jobs what it pays special attention to: Linux administration, CI/CD, a language such as Ruby or Go, monitoring, cloud and containers, and being on call. Then comes one technical interview of 90 minutes, and three talks about behavior or situations: with the manager, a colleague and a senior manager. The page changed in November 2026. [[e-gl-infra]]",
-        "**Why people think they got a no.** One person at AWS and one at Bloomberg blame their answers about behavior. At Nvidia, the no came after that round, the last of five. Somebody who interviewed at Google names details of how Linux works inside, and an application log that they opened too late. [[e-gd-aws2 e-bb e-nvidia e-goog2]]",
+        "**Why people think they got a no.** One person at AWS and one at Bloomberg blame their answers about behavior. At Nvidia, the no came after that round, the last of five. [[e-gd-aws2 e-bb e-nvidia]] One more candidate names details of how Linux works inside, and an application log that they opened too late.",
         "**How people with an offer prepared.** For Meta, one person learned alone for four weeks without much progress. Then practice interviews with a person made the difference. For Apple, somebody did 116 easy and medium puzzles, wrote hundreds of flash cards, repaired broken servers on SadServers, and used the stories they had prepared for Amazon's Leadership Principles. [[e-meta2 e-apple1]]"
       ],
       checks: ["After each interview, write down the topics within an hour, and what you couldn't explain. That's your list for the next one."],
@@ -233,17 +233,17 @@
 
     { id: "coding", group: "live", imp: "more", title: "The coding round",
       terms: ["live-coding", "clarifying-question", "edge-case", "big-o", "sliding-window"],
-      what: "Ask the recruiter if there is one, and which kind. All 12 accounts from people with experience had some coding. 7 had an algorithm puzzle. 4 describe a practical script: read a log or a CSV file, or build a small tool. 3 more only say \"scripting\". But 9 of the 12 are about Apple, Meta, Google or Bloomberg. [[e-etsy e-meta1 e-meta3 e-apple2 e-bb]] Two people who talked to many companies disagree. One had no coding at all in six months. The other one, after about 32 companies in 2025, says that they want puzzles of medium difficulty, and not only scripts. [[e-hn-none e-many2]]",
+      what: "Ask the recruiter if there is one, and which kind. All 12 accounts from people with experience had some coding. 7 had an algorithm puzzle. 4 describe a practical script: read a log or a CSV file, or build a small tool. 3 more only say \"scripting\". But 9 of the 12 are about Apple, Meta, Google or Bloomberg. [[e-etsy e-meta1 e-apple2 e-bb]] Two people who talked to many companies disagree. One had no coding at all in six months. The other one, after about 32 companies in 2025, says that they want puzzles of medium difficulty, and not only scripts. [[e-hn-none e-many2]]",
       table: { head: ["What you may get", "What to take care of", "How to practice"], rows: [
         ["Read a log or a CSV file, and count or compare something [[e-etsy e-meta1]]", "Does it survive a huge file and a broken line?", "The topic A script that reads a log, the small scripts in the cases, and the exercises on the Scenarios page"],
-        ["Build a small version of a Linux tool [[e-te e-goog2]]", "The same, and how you handle options and errors", "Write your own `tail -n` and `uniq -c`"],
-        ["A puzzle, mostly easy or medium: lists, text, dictionaries. One, at Apple, was harder. One person had trouble with trees and graphs [[e-bb e-meta2 e-meta3 e-apple1 e-apple2 e-many]]", "Do you ask about odd input? Can you explain your idea?", "Eight patterns and small programs, in the guide for solutions engineers. The study plan has the links"],
+        ["Build a small version of a Linux tool [[e-te]]", "The same, and how you handle options and errors", "Write your own `tail -n` and `uniq -c`"],
+        ["A puzzle, mostly easy or medium: lists, text, dictionaries. One, at Apple, was harder [[e-bb e-meta2 e-apple1 e-apple2]]", "Do you ask about odd input? Can you explain your idea?", "Eight patterns and small programs, in the guide for solutions engineers. The study plan has the links"],
         ["Write a small file, or review one [[e-prac e-honey]]", "Do you know why each line is there?", "The files to write and to review in the cases"],
         ["Call a web API page by page, or repair a broken program. None of the 12 accounts has one, but a writer who collects such reports lists both [[e-many-levels]]", "The last page, and an answer that says \"too many requests\". For broken code: run it, and read the message first", "\"Get all pages\" on the Scenarios page, and \"Working in code you did not write\" in the guide for solutions engineers"]
       ] },
       breaks: [
         "**You type before you agreed on an example.** At Apple, the interviewer kept asking about odd input. So first write down two lines of input and the answer you expect. [[e-apple2]]",
-        "**You read the whole file into memory.** It works with the sample, and it fails with the real log. At Google, one candidate did read line by line, and the interviewer still asked for a sliding window: keep a fixed number of lines, and let each new one push out the oldest. In Python, `deque(maxlen=10)` does that. [[e-goog2 py-coll]]",
+        "**You read the whole file into memory.** It works with the sample, and it fails with the real log. One candidate did read line by line, and the interviewer still asked for a sliding window: keep a fixed number of lines, and let each new one push out the oldest. In Python, `deque(maxlen=10)` does that. [[py-coll]]",
         "**You look for the best solution first.** One person with an offer from Meta chose simple solutions that they could explain well. A candidate at Bloomberg, who didn't get the job, also started with a simple one, and then talked about how to make it faster. [[e-meta2 e-bb]]"
       ],
       deep: [
@@ -253,7 +253,7 @@
       checks: ["Which language may I use, and may I look things up?", "What does one line of the input look like?", "What should happen with an empty file, or with a broken line?", "How big can it get?"],
       q: "Here's a task you haven't seen before. How do you go about it?",
       a: "I start with an example, before I write any code. I write down a few lines of input and the answer I'd expect, and I ask if that's right. Then I ask about the odd cases: an empty file, a broken line, two entries at the same second. After that I say my plan in two sentences, and I take the simple way first, even if it's slow. I'd rather have something that runs after ten minutes than a clever idea that's half done. While I type, I say what each part is for. Then I run it with my example and with one odd case. If there's time, I talk about size: does it read line by line, and what do I keep in memory? And if I'm stuck, I say where. \"I need the last value here, and I'm not sure where to keep it.\" Then you can help me, and you still see how I think.",
-      basis: "know", s: "e-etsy e-te e-meta1 e-meta2 e-bb e-apple1 e-apple2 e-goog1 e-goog2 e-many e-appledo e-hn-none",
+      basis: "know", s: "e-etsy e-te e-meta1 e-meta2 e-bb e-apple1 e-apple2 e-goog1 e-appledo e-hn-none",
       next: [
         { q: "How do you explain what it costs?", a: "In plain words. \"I look at every line once, so twice the lines take twice the time. In memory I only keep one number for each address.\" If you sort first, that's usually the slowest part." },
         { q: "What if you've forgotten the name of a function?", a: "Say so. Ask if you may look it up, or write what it does by hand. The plan counts more than the name." }
@@ -279,7 +279,7 @@
 
     { id: "design", group: "live", imp: "more", title: "The design round",
       terms: ["load-balancer", "single-point-of-failure", "static-stability", "graceful-degradation", "cache-aside"],
-      what: "7 of the 12 accounts from people with experience had one. At Etsy, the task was the platform for an app that already exists. At Apple, it was a system that survives failures, with releases, rollbacks and monitoring. At Google and Cisco ThousandEyes, it was a service for very many users. [[e-etsy e-appledo e-goog2 e-te]] Four tasks with a checklist are on the Scenarios page.",
+      what: "7 of the 12 accounts from people with experience had one. At Etsy, the task was the platform for an app that already exists. At Apple, it was a system that survives failures, with releases, rollbacks and monitoring. At Cisco ThousandEyes, it was a service at scale. [[e-etsy e-appledo e-te]] Four tasks with a checklist are on the Scenarios page.",
       table: { head: ["Step", "What you say"], rows: [
         ["1. Ask", "Who uses it, and how much? How long may it be down? How much data may be lost? How many people look after it?"],
         ["2. Do the numbers", "\"A million requests a day are about 12 a second on average. In the busiest hour it's several times that.\""],
@@ -291,13 +291,13 @@
       ] },
       breaks: [
         "**You name tools before you know the numbers.** A tool for forty people and a shop for a million need different answers.",
-        "**Everything hangs on one part.** Somebody at Google did the numbers well, and then added a part that would take down the rest when it fails. [[e-goog2]]",
+        "**Everything hangs on one part.** The numbers can be right, and one part still takes down the rest when it fails. [[sre-nalsd]]",
         "**You only draw the good day.** Ask for every part what happens when it fails, and say it before they do. [[sre-nalsd]]"
       ],
       checks: ["How many requests come in during the busiest hour?", "How long may it be down, and how much data may be lost?", "Is there something that has to stay as it is?", "How long do we have, and which part interests you most?"],
       q: "I'd like you to design something. Where do you start?",
       a: "With questions. Who uses it, and how many requests is that in the busiest hour? How long may it be down, and how much data could we lose? And who looks after it at night? The answers decide most of it. For a tool that forty people use at work, one server with a backup we've tried can be right. For a shop, it isn't. Then I draw the path of one request, from the name to the database, and I only add what's needed. After that I break it on purpose. What happens if a copy dies, or a whole zone, or if the new version is bad? That's where the second copy, the health check and the standby database come in. Then I talk about the day after: how a change goes live, how we go back, and what we watch. And at the end I say what I left out, and what would make me add it.",
-      basis: "know", own: "One thing you left out of a system on purpose, and what would have changed your mind.", s: "sre-nalsd e-etsy e-appledo e-goog2",
+      basis: "know", own: "One thing you left out of a system on purpose, and what would have changed your mind.", s: "sre-nalsd e-etsy e-appledo",
       next: [
         { q: "How do you size it?", a: "From the busiest hour, and not from the average. Then test one copy until it gets slow, and you know how many copies you need. Then add enough that the rest can carry the busiest hour when a whole zone is gone. With two zones, each one has to manage alone. With three, that's half as much again." },
         { q: "What do you do when they push back?", a: "Take it as new information. \"If it has to stay up when a whole region fails, the plan changes. Then I'd start with the data, because that's the hard part.\"" }
@@ -305,7 +305,7 @@
       deep: [
         "**Two numbers for the board.** 99.9% in 30 days leaves about 43 minutes of downtime. 100 requests a second are about 8.6 million a day.",
         "**A zone is gone.** AWS plans for that before it happens. With three zones, it runs 50% more than the busiest hour needs, so nothing has to start in the middle of the outage. [[a-static]]",
-        "**Google goes further.** You add up storage, traffic and machines until you have a list of parts. [[e-goog2 sre-nalsd]]"
+        "**Google goes further.** You add up storage, traffic and machines until you have a list of parts. [[sre-nalsd]]"
       ] },
 
     { id: "ticket", group: "live", imp: "more", title: "The written update",

@@ -16,7 +16,7 @@
         "Use one real moment when you helped someone with a technical problem, and what they could do afterwards.",
         "Say what you did to check that you'd like the job: used the product, read a support team's handbook, talked to someone who does it.",
         "Don't talk development down. You're choosing something. You aren't running away.",
-        "You're not a strange case. Elastic's support director names developers who want more contact with people as one of the usual kinds of hire. [[i_sager]] Former developers at GitLab and MongoDB describe the move. [[j_gldev j_mdb]]"
+        "You're not a strange case. Elastic's support director names developers who want more contact with people as one of the usual kinds of hire. [[i_sager]] Former developers at GitLab and MongoDB describe the move. [[j_gldev j_mdbts]]"
       ],
       q: "Your resume looks like a developer's. Why support?",
       a: "I understand why you ask, so let me be direct. The part of my work I like most is when something is broken, someone is waiting, and I find out why. In [your last role] I [one real example: who had the problem, what you found, what they could do afterwards]. I got more out of that than out of the feature I was building that week. In development I had days like that now and then. In support, it's the job. I know what I'd give up: I'd write less new code, and I'd answer some questions more than once. What I bring is that I can read the code and the logs myself, reproduce a bug, and hand your engineers a report they can use. To be sure, I [what you did: used your product, read how your support team works, talked to someone who does this]. So this isn't a stop on the way to something else.",

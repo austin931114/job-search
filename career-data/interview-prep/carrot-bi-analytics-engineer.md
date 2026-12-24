@@ -117,6 +117,8 @@ In order of importance:
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the posting's ad hoc analyses of business questions, such as why a number moved.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: claims data, claims that arrive late, HIPAA and Safe Harbor de-identification; healthcare data is a nice-to-have in the posting.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: Carrot sells its benefit to employers, health plans and unions; member months and PMPM worked by hand, the medical loss ratio, and reports that show buyers better outcomes and lower claims spend; healthcare data is a nice-to-have in the posting.
+- More important: [HR and benefits data: recruiting funnels, headcount plans and enrollment](../../site/subject.html?id=hr-data) `hr-data`: eligibility files, and enrollment and engagement rates for one employer, behind the reports employers see; healthcare data is a nice-to-have in the posting.
+- More important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: the panel's expected question on reporting health data safely: one employer's report from aggregate counts, with small groups hidden.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another tool the posting lists; which BI tool Carrot uses is not stated.
 - More important: [Git](../../site/subject.html?id=git) `git`: the posting names Git as its preferred version control.
@@ -130,7 +132,7 @@ In order of importance:
 - Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
 
 Missing from the site:
-- Benefits data for employer reports: members and their eligibility periods, employer customers, and per-member metrics. Carrot sells to employers and health plans ([1]); `health` covers claims, claims that arrive late and de-identification, and `ind-health` now covers member months and PMPM with a worked example, but no subject covers eligibility files (each member's coverage dates under each employer) or one report per employer customer.
+- Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans ([1]). Narrowed on 2026-12-23: HR and benefits data: recruiting funnels, headcount plans and enrollment (`hr-data`) now covers eligibility files and enrollment and engagement rates for one employer, and Health plans, networks and the numbers behind them (`hc-plans`) covers one report per employer built from aggregate counts, with small groups hidden; `health` covers claims, claims that arrive late and de-identification, and `ind-health` covers member months and PMPM with a worked example.
 
 ## Gaps and how to answer them (Less important)
 

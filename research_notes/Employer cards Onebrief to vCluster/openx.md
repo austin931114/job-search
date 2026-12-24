@@ -202,10 +202,10 @@ Study first: discrepancies (`reconcile`), SQL (`sql`), the browser's network and
 ## 8. Risks for this candidate
 
 ### Takeaway
-The posting has no clearance, citizenship or on-site wording. The real risks: the "3-5 years" of support and "2+ years" customer-facing asks with no support title, required ad tech knowledge with no ad tech job yet, a possible live JavaScript or browser exercise, unknown hours and incident duty on a global team, and a CEO seat that changed hands three times in 2026.
+The posting has no on-site wording. The real risks: the "3-5 years" of support and "2+ years" customer-facing asks with no support title, required ad tech knowledge with no ad tech job yet, a possible live JavaScript or browser exercise, unknown hours and incident duty on a global team, and a CEO seat that changed hands three times in 2026.
 
 ### Cited Findings
-- No citizenship, clearance, polygraph or public trust language in the JD or the form; the form asks only about sponsorship (as of 2026-12-18). [Report 048](../../career-data/reports/048-openx-2026-12-18.md)
+- The form asks about sponsorship (as of 2026-12-18). [Report 048](../../career-data/reports/048-openx-2026-12-18.md)
 - Location: "US - Remote"; hours and on-call are not stated; "Stakeholders sit across several offices and time zones" (as of 2026-12-23). [Lever postings API, OpenX](https://api.lever.co/v0/postings/openx?mode=json)
 - Level: Support Engineer II with "3-5 years of technical support, support engineering, or technical operations experience" and "2+ years in a customer-facing role" (as of 2026-12-18). [Report 048, archived JD](../../career-data/reports/048-openx-2026-12-18.md)
 - The form had a required ad tech question; for the answer given, check the application draft (as of 2026-12-18). [Application draft 048](../../career-data/application-drafts/048-openx-2026-12-18.md)

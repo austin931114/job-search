@@ -204,10 +204,10 @@ Not on the site yet: HR systems and HR data (an applicant tracking system such a
 ## 10. Risks for this candidate
 
 ### Takeaway
-No clearance, citizenship or work authorization wording. Fully remote. The main risks are the gaps the report names (HR systems, TypeScript, Cloudflare Workers, people analytics) and an unknown challenge format.
+Fully remote. The main risks are the gaps the report names (HR systems, TypeScript, Cloudflare Workers, people analytics) and an unknown challenge format.
 
 ### Cited Findings
-- No citizenship or clearance line; the form had no work authorization question (as of 2026-12-21; report 064).
+- The form had no work authorization question (as of 2026-12-21; report 064).
 - "Remote, United States"; "fully remote, globally distributed team" (as of 2026-12-23; [Ashby job board data](https://api.ashbyhq.com/posting-api/job-board/vClusterLabs); [careers](https://www.vcluster.com/careers)).
 - Gaps: no HR systems or people analytics; TypeScript and Cloudflare Workers not in the CV; sensitive employee data (as of 2026-12-21; report 064 risk summary).
 - "2+ years" required; title not senior (as of 2026-12-17; JD file).

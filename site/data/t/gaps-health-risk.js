@@ -785,7 +785,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "National Average Drug Acquisition Cost"
   ],
   "short": "CMS's national average of what retail pharmacies paid for a drug, from a monthly survey of their invoices, updated weekly per NDC. States may use it as the acquisition cost in Medicaid payment.",
-  "ex": "Each row has an `ndc`, a `nadac_per_unit`, a `pricing_unit` (EA, ML or GM) and an `effective_date`, but no end date; take the end from the next row's effective date.",
+  "ex": "Each row has an `ndc`, a `nadac_per_unit`, a `pricing_unit` (EA, ML or GM) and an `effective_date`, but no end date. The file repeats prices weekly, so keep one row per effective date, then take the end from the next.",
   "vs": "WAC and AWP are list prices; NADAC comes from invoices, so it is closer to what pharmacies really paid.",
   "test": "How do you find the NADAC in force on a claim's date of service?",
   "see": [
@@ -849,7 +849,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "OPPS"
   ],
   "short": "A group of hospital outpatient services that are alike clinically and in cost, under Medicare's outpatient system (OPPS). Each APC has a relative weight, and payment is the weight times the conversion factor, adjusted for local wages.",
-  "ex": "For 2027 the conversion factor is $99.970 and 60% of the amount is wage adjusted: a made-up weight of 3.0 in an area with a wage index of 1.10 pays $317.90.",
+  "ex": "For 2027 the full conversion factor is $99.970 and 60% of the amount is wage adjusted: a made-up weight of 3.0 in an area with a wage index of 1.10 pays $317.90, before the 2% 340B offset that most hospitals take.",
   "vs": "A DRG pays an inpatient stay as one bundle; APCs pay outpatient services line by line, with some items packaged into the main service.",
   "test": "Which two numbers do you multiply to get an APC's national rate?",
   "see": [
@@ -1354,7 +1354,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "Health Care Provider Taxonomy"
   ],
   "short": "A 10-character code from the NUCC list that names a provider's type, classification and specialty; it is used on claims and in NPPES.",
-  "ex": "207Q00000X is Family Medicine and 207RC0000X is Internal Medicine, Cardiovascular Disease (version 26.1, effective July 1, 2026).",
+  "ex": "207Q00000X is Family Medicine and 207RC0000X is Internal Medicine, Cardiovascular Disease (version 26.1, in effect since October 1, 2026).",
   "vs": "It describes the provider's specialty, not the services on a claim; CPT codes name services.",
   "test": "Who picks a provider's taxonomy code? (The provider, when applying for or updating an NPI.)",
   "see": [
@@ -1627,9 +1627,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "third-party fraud",
    "third party fraud"
   ],
-  "short": "Fraud with an identity that isn't the applicant's own: identity theft, with a real person's identity, or a synthetic identity, with data that doesn't belong to one real person.",
-  "ex": "In SentiLink's report on the first half of 2026, identity theft averaged 6.12% of applications across partners and synthetic fraud 0.62%.",
-  "vs": "First-party fraud uses the applicant's own real identity; third-party fraud uses someone else's or a made-up one.",
+  "short": "Fraud with an identity that isn't the applicant's own: a stolen one (identity theft) or a wholly made-up one (third-party synthetic).",
+  "ex": "In SentiLink's report on the first half of 2026, identity theft averaged 6.12% of applications; only 7% of the high-risk synthetic applications it could classify were third-party.",
+  "vs": "First-party fraud uses the applicant's own identity. Synthetic fraud can be either: most of it is the applicant's own name with a false SSN, which SentiLink calls first-party synthetic.",
   "test": "Which question does identity theft fail: is the identity real, or is the applicant that person?",
   "see": [
    "first-party-fraud",
@@ -2704,7 +2704,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "control matrices"
   ],
   "short": "The table an audit runs on: each risk, the control that covers it, the control's owner, how often it runs, whether it is manual or automated, and how it will be tested, with the result.",
-  "ex": "Fieldguide's risk control matrix sheet holds a client's controls, tests and extra control data; Control Activity and Section are required in its CSV import (help page updated 2026-10-22).",
+  "ex": "Fieldguide's risk control matrix sheet holds a client's controls, tests and extra control data; Section is required in its CSV import, and so is Control Activity if the sheet has it (help page updated 2026-10-22).",
   "vs": "A RAID log tracks a project's risks, assumptions, issues and dependencies; a control matrix maps business risks to the controls an auditor tests.",
   "test": "Name the columns you check before importing a control matrix.",
   "see": [
@@ -2974,7 +2974,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "electronic discovery"
   ],
   "short": "Finding, holding, reviewing and producing electronically stored information, such as email, chat and recordings, for a lawsuit, investigation or regulator.",
-  "ex": "Federal Rule of Civil Procedure 34 lets a party request electronically stored information and requires it in the form it is ordinarily kept or a reasonably usable form.",
+  "ex": "Federal Rule of Civil Procedure 34 lets a party request electronically stored information and, if the request names no form, requires the form it is ordinarily kept in or a reasonably usable one.",
   "vs": "Discovery in sales means the questions you ask a prospect; eDiscovery is the legal process.",
   "test": "Why is an export without senders, timestamps and the audit trail weak evidence?",
   "see": [
@@ -3038,7 +3038,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "PCI DSS v4.0.1"
   ],
   "short": "The card industry's security standard for every business that stores, processes or transmits card data; version 4.0.1 is current.",
-  "ex": "Since March 31, 2025, a merchant must use MFA for all access into its cardholder data environment (requirement 8.4.2).",
+  "ex": "Since March 31, 2025, a merchant must use MFA for all non-console access into its cardholder data environment (requirement 8.4.2).",
   "vs": "PCI DSS is enforced by the card brands and banks through contracts; HIPAA and CMMC come from federal rules.",
   "test": "Name the six goals and how a business proves compliance: an SAQ or a ROC, then an AOC.",
   "see": [
@@ -3072,7 +3072,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "The people, processes and systems that store, process or transmit card data, plus systems with unrestricted connections to them.",
   "ex": "A payment API, its database and the jump host admins use to reach them are in the CDE; a marketing site cut off by segmentation is not.",
   "vs": "PCI scope is wider than the CDE: it also covers systems connected to it or able to affect its security.",
-  "test": "Ask what proves segmentation: a penetration test of the segmentation controls at least once every 12 months (11.4.5).",
+  "test": "Ask what proves segmentation: a penetration test of the segmentation controls at least every 12 months (11.4.5), or every six months for a service provider (11.4.6).",
   "see": [
    "pci-dss"
   ],
@@ -3196,7 +3196,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "A PCI DSS v4.x option to meet a requirement's stated objective with a control you design, backed by a targeted risk analysis and tested by the assessor.",
   "ex": "A company replaces a fixed rule with its own design, documents it in a controls matrix, and the QSA designs tests for it.",
-  "vs": "A compensating control is for a documented constraint that stops you meeting a requirement; the customized approach needs no constraint, and the two can't be combined.",
+  "vs": "A compensating control is for a documented constraint that stops you meeting a requirement; the customized approach needs no constraint, and the two can't be combined on the same systems.",
   "test": "It can't go in an SAQ; it needs the ROC template.",
   "see": [
    "pci-dss"
@@ -3258,7 +3258,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "HITRUST's risk-based, two-year certification: its requirements are tailored to the organization's risk factors and scored on five maturity levels.",
   "ex": "Each domain must average at least 62, and an interim assessment is due in the 90 days before the first anniversary.",
-  "vs": "The e1 (43 controls) and i1 (182 requirements) are fixed lists, valid one year, with a mark of 83 on core requirements.",
+  "vs": "The e1 (44 requirements in CSF v11.9) and i1 (182) are fixed lists, valid one year, with a mark of 83 on core requirements.",
   "test": "Ask how the cloud provider's controls are handled: an r2 can't carve them out, so they are inherited or tested.",
   "see": [
    "hitrust-csf"
@@ -3322,7 +3322,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "plan of action and milestones"
   ],
   "short": "A dated list of security gaps that are still open, with who fixes each one and by when.",
-  "ex": "In CMMC Level 2, a POA&M is allowed only with a score of at least 88 of 110 and only for 1-point items plus non-FIPS encryption, and it must close within 180 days.",
+  "ex": "In CMMC Level 2, a POA&M is allowed only with a score of at least 88 of 110 and only for most 1-point items plus non-FIPS encryption, and it must close within 180 days.",
   "vs": "In HITRUST, a corrective action plan (CAP) does a similar job for low-scoring requirements.",
   "test": "CMMC Level 1 never allows one.",
   "see": [
@@ -3384,7 +3384,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "Minimum Assessment Scope",
    "FedRAMP boundary"
   ],
-  "short": "The set of resources a FedRAMP certification covers: everything likely to handle federal customer data, its metadata and data flows, plus documented third-party services.",
+  "short": "The set of resources a FedRAMP certification covers: everything likely to handle federal customer data or affect its security, with its metadata and data flows. Outside services it uses must be documented, but they are not part of it.",
   "ex": "If support staff export an agency's records to a ticket tool outside the boundary, that tool handles federal customer data without being certified.",
   "vs": "The boundary belongs to one offering: the company's other products are not covered.",
   "test": "Before using any tool on agency data, ask: is it inside the boundary?",
@@ -3415,11 +3415,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "FedRAMP 20x",
    "20x path",
    "20x pilots",
-   "FedRAMP Validated"
+   "20x certification"
   ],
-  "short": "FedRAMP's newer path, started in March 2025, that checks security with automated, ongoing validation instead of mostly paperwork; services that pass are listed as FedRAMP Validated.",
+  "short": "FedRAMP's newer path, started in March 2025, that checks security with automated, ongoing validation instead of mostly paperwork; services that pass are listed as FedRAMP Certified, type 20x.",
   "ex": "The first full 20x Class C certification came in October 2026, and a 20x Class D pilot starts in January 2027 (as of December 2026).",
-  "vs": "Rev5 is the older, document-based path; services that pass it are listed as FedRAMP Certified.",
+  "vs": "Rev5 is the older, document-based type. Both types use one label, FedRAMP Certified, and FedRAMP plans to stop new Rev5 certifications by mid-2027.",
   "test": "Read the path and class from the product's FedRAMP Marketplace listing.",
   "see": [
    "fedramp"

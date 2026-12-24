@@ -145,10 +145,10 @@ Connect two systems, APIs, failing API calls and sign-in come first, then data p
 ## 8. Risks for this candidate
 
 ### Takeaway
-The only export question is about sanctioned countries and regions, and the posting asks for no clearance. If the job needs a clearance or U.S. citizenship, settle it at the first call (site subject `hire-auth`). The real risks are a possible coding assessment, the missing HR, ERP and identity integration experience, Ansible, and a posting that has been open for seven weeks.
+The form's export question is about sanctioned countries and regions. The real risks are a possible coding assessment, the missing HR, ERP and identity integration experience, Ansible, and a posting that has been open for seven weeks.
 
 ### Cited Findings
-- The application asks: "U.S. Export Control Requirements - Are you a citizen, national, or resident of any of the following countries/regions?"; it says "Torc is committed to complying with applicable export control and technology transfer laws" and "Citizenship or residency in these countries will not automatically disqualify you from consideration"; it also asks about work authorization and sponsorship (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/torcrobotics/jobs/8924000002)). The listed places are Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions (JD file, fetched 2026-12-22). No ITAR, EAR, clearance or citizenship requirement appears.
+- The application asks: "U.S. Export Control Requirements - Are you a citizen, national, or resident of any of the following countries/regions?"; it says "Torc is committed to complying with applicable export control and technology transfer laws" and "Citizenship or residency in these countries will not automatically disqualify you from consideration"; it also asks about work authorization and sponsorship (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/torcrobotics/jobs/8924000002)). The listed places are Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions (JD file, fetched 2026-12-22).
 - Torc's own page says engineering roles get coding assessments (2019); autonomy software reports describe two algorithm problems and C++ multiple choice `[candidate reports only]`.
 - Gaps in the CV: HCM, ERP, CRM and IAM integrations; Ansible (report, 2026-12-22).
 - First published 2026-11-02; updated 2026-11-30 ([Greenhouse API](https://boards-api.greenhouse.io/v1/boards/torcrobotics/jobs/8924000002)).

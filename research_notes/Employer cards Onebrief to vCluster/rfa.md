@@ -149,10 +149,9 @@ Agents with guardrails, scripts, the Windows and Intune service desk subject, an
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The risks are the missing MSP tool stack, unclear on-site travel, unposted pay, an AI resume screen, and a company in the middle of an ownership and strategy change.
+The risks are the missing MSP tool stack, unclear on-site travel, unposted pay, an AI resume screen, and a company in the middle of an ownership and strategy change.
 
 ### Cited Findings
-- No citizenship, clearance or sponsorship line (report, 2026-12-22).
 - Most required tools are missing from the CV: MSP years, RMM, Intune, SOAR, RPA tools, Windows and PowerShell (report, 2026-12-22).
 - On-site client meetings: where and how often not stated (posting, 2026-11-11). RFA's U.S. offices are in New York, Boston, Connecticut, San Francisco, Raleigh and Miami (homepage, 2026-12-23); none in Northern Virginia.
 - AI may assist hiring decisions (Lever board, 2026-12-23).

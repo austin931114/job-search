@@ -189,14 +189,14 @@ Not on the site yet: GPU server operations (nvidia-smi and rocm-smi output, DCGM
 ## 9. Risks for this candidate
 
 ### Takeaway
-The skill gap on GPU, BMC and fabrics is the main risk, then the shift pattern. No clearance or citizenship wording appears.
+The skill gap on GPU, BMC and fabrics is the main risk, then the shift pattern.
 
 ### Cited Findings
 - Missing: GPU server operations (HGX/DGX, Instinct, nvidia-smi, DCGM) and networking (VLANs, BGP, InfiniBand/RDMA). Partial: BMC/IPMI and bare metal. Strong: supporting customers directly, written communication in real-time channels, Python and Bash, Kubernetes (report 100, section B).
 - Shifts: fixed 5 × 8-hour shifts with rotating weekends, possibly overnight US hours; the tracker notes "fixed 24/7 shifts incl. weekends (owner OK)" (posting; tracker row 100).
 - Several Vultr applications at once (#26, #100, and #190 if sent) (tracker).
 - Pay: the top of the range fell from $160,000 to $150,000 between 2026-12-22 and 2026-12-23 (JD file; Ashby feed).
-- Clearance and citizenship: none; background check only after an accepted offer (JD file).
+- Background check only after an accepted offer (JD file).
 - Interview format unknown, from one report on record (section 1).
 
 ### Inferences

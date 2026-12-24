@@ -56,6 +56,8 @@
       ],
       q: "Charging sessions fell 15% last week. How would you find out why?",
       a: "First, what counts as a session, and 15% compared with what: last week or the same week last year? Next I rule out a data problem. Did every station send data, and did anything change in the pipeline? If the data is fine, I split the number. Sessions are active drivers times sessions per driver, so I see which one fell. Then I split by station, by day and by app or card. Usually one slice explains most of the drop. Say it is one station, starting on Wednesday. Now I can form two or three causes, such as a broken charger, a price change or road work, and name the check for each. I start with the cheapest check. At the end I say what I would do today, how sure I am, and what would change my mind.",
+      short: "First I clarify what counts as a session and what the 15% is compared with. Then I rule out a data problem, like a station that stopped sending data. Next I split sessions into active drivers times sessions per driver, then by station, day, and app or card, to find the slice that moved. I test two or three causes, cheapest check first, and end with what I would do today.",
+      points: ["**Clarify.** What counts as a session, and 15% compared with what: last week or the same week last year.", "**Rule out data problems.** Did every station send data, and did anything change in the pipeline?", "**Split the number.** Active drivers times sessions per driver, then by station, day, and app or card.", "**Test causes.** Two or three causes, each with a check, cheapest first.", "**Recommend.** Say what to do today, how sure you are, and what would change your mind."],
       basis: "know",
       s: "monzo k-bi",
       deep: [
@@ -114,6 +116,8 @@
       ],
       q: "How would you test a cheaper overnight price?",
       a: "The goal is to move charging to quiet hours, so my main number is the share of drivers who charge overnight at least once in the test period. I pick drivers at random, not sessions, because the same person should always see the same price. I also watch one number for harm, which is revenue per driver. Before I start, I work out how many drivers I need to spot a change worth having, and I run for whole weeks, so weekdays and weekends both count. When it ends, I first check that the two groups are the size I planned. Then I report the difference with its range, and compare that with the cost of the discount. If the range includes zero, I say we did not see a clear effect. I do not keep running it until it looks good.",
+      short: "To move charging to quiet hours, my main number is the share of drivers who charge overnight at least once, and revenue per driver is the harm metric. I assign drivers at random, not sessions, so each person always sees one price. I work out the sample size first and run whole weeks. At the end I check the group sizes, then compare the difference and its range with the discount's cost.",
+      points: ["**One main metric.** Share of drivers who charge overnight at least once, tied to the goal.", "**Drivers, not sessions.** Assign at random by driver, so each person always sees the same price.", "**Harm metric.** Watch revenue per driver alongside the main number.", "**Size and length.** Work out the drivers needed first, and run whole weeks.", "**Read it honestly.** Check group sizes, report the range against the cost, and do not keep running it until it looks good."],
       basis: "know",
       s: "miller ms-srm asa-p",
       deep: [
@@ -181,6 +185,8 @@
       ],
       q: "How do you use AI in your work?",
       a: "I use it for first drafts: a query outline, a test, or a table description. I give it the tables, what one row means, and the rule I want. Then I check it the way I would check a new teammate. I read every line, run it, and compare one total with a number I already trust. The mistakes are usually quiet ones. The query runs, but a join repeats rows, or the last day of the month is missing. I do not let it decide what a metric means, because that is a business decision. I do not paste customer data into a tool the company has not approved. And if I cannot explain a line, it does not go in. The time I save goes into checking, and into talking to the people who use the number.",
+      short: "I use it for first drafts: a query outline, a test or a table description. I check it like a new teammate's work: read every line, run it, and compare one total with a number I trust. It does not decide what a metric means, and customer data stays out of tools the company has not approved. If I cannot explain a line, it does not go in.",
+      points: ["**First drafts.** A query outline, a test or a table description, given the tables, what one row means and the rule.", "**Check like a teammate.** Read every line, run it, and compare one total with a trusted number.", "**Quiet mistakes.** The query runs, but a join repeats rows or the last day is missing.", "**Limits.** It does not decide what a metric means, and customer data stays out of unapproved tools.", "**Explain every line.** If I cannot explain a line, it does not go in."],
       basis: "sample",
       s: "i-trustwill i-vercel",
       deep: [
@@ -260,6 +266,8 @@
       ],
       q: "Walk me through a project you are proud of.",
       a: "Our operations team had two different numbers for how busy each station was, so nobody trusted either one. My job was to give them one number. I met the two people who used it most and found that one counted failed starts and the other did not. We agreed to count completed charges only. I built one table with a row per charge, and a check that compares its total with the raw data every morning. The hard choice was how far back to go. I fixed six months, not two years, because six months is all they compare against. The weekly meeting stopped arguing about the number and started talking about two slow stations. One thing I would do differently: I told people about the change on the day it went live. A week of notice would have saved a lot of questions.",
+      short: "Operations had two numbers for how busy each station was, so nobody trusted either. I found one counted failed starts and the other did not, so we agreed on completed charges, and I built one table checked daily against the raw data. I kept six months, not two years, because that is all they compare against. The meeting moved on to two slow stations, and next time I would give a week's notice.",
+      points: ["**The problem.** Who needed what, and what went wrong without it.", "**Say \"I\".** Name my part: meeting the two main users, agreeing on the rule, building the table.", "**The hard choice.** Two options, the one I picked, and what I gave up: six months, not two years.", "**The result.** What people do now: the meeting talks about slow stations, not the number.", "**One lesson.** What I would change, like giving a week's notice."],
       basis: "sample",
       s: "monzo",
       deep: [
@@ -378,6 +386,8 @@
       ],
       q: "How do you work through a live SQL question?",
       a: "I read the question twice and say it back in my own words. Then I ask what one row of each table means, and what to do with ties, missing values and canceled orders. I say my plan before I type. For example: total the fees to one row per session, then join. I build the query in steps and look at a few rows after each one, so a mistake shows up early. While I type, I say what I am doing and why. If I forget a function name, I say what it should do and ask if I can look it up. When I have a result, I check it. Does the total match the table I started from? Does the number of rows make sense? If I get stuck, I say what I know, what I am unsure of, and what I would try next.",
+      short: "I read the question twice and say it back, then ask what one row of each table means and how to treat ties, missing values and canceled orders. I say my plan before I type, build the query in steps, and look at a few rows after each one. I explain as I type. At the end I check that the total matches the starting table and the row count makes sense.",
+      points: ["**Restate and ask.** Say it back, then ask what one row means and how to treat ties and missing values.", "**Plan out loud.** Say the plan before typing, such as total fees per session, then join.", "**Build in steps.** Look at a few rows after each step, so a mistake shows up early.", "**Keep talking.** Say what I am doing and why, and ask before looking something up.", "**Check the result.** Does the total match the starting table, and does the row count make sense?"],
       basis: "know",
       s: "amazon-bie b-gdo-sql",
       deep: [
@@ -460,6 +470,8 @@
       ],
       q: "Walk us through your take-home.",
       a: "The question was [one sentence]. The short answer is [number], and I trust it because it matches [source total]. The main table has one row per [thing]. I chose that because [question] needs it. I found [count] problems in the raw data. The biggest was [problem], and it would have changed the answer by [amount]. I handled it by [rule], and that is written in the README. There was one real judgment call: [call]. I chose [option]. If the business sees it the other way, the change is one line, here. I did not get to [gap]. With another day I would do that first. Before running this every day, I would add [check] and [alert]. I can show you the tests or make a change live, whichever is more useful.",
+      short: "The question was [one sentence], and the answer is [number], which I trust because it matches [source total]. The main table has one row per [thing]. I found [count] problems in the raw data, handled the biggest by [rule] as the README says, and made one judgment call, [option], which is one line to change. I did not get to [gap], and I can show the tests or make a change live.",
+      points: ["**Answer first.** The question, the number, and the source total it matches.", "**Grain and why.** One row per [thing], because the question needs it.", "**Data problems.** How many, the biggest with its effect on the answer, and the rule in the README.", "**One judgment call.** The option I chose, and the one-line change if the business disagrees.", "**Gaps and next steps.** What I did not get to, the checks I would add, and an offer to change it live."],
       basis: "frame",
       deep: [
         "**Employer A, a 3-hour exercise:** correct, reproducible numbers 30%; finding and measuring defects 25%; model and judgment 15%; tests and what they protect 15%; use of AI 10%; one-command run 5%.",

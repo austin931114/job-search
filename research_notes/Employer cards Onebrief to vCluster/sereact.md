@@ -183,7 +183,7 @@ The commercial record (renewals, expansion, CRM) and unknown travel are the main
 - Required: "Proven experience managing and growing enterprise or strategic customer accounts" and a "Commercial track record" in retention and expansion (as of 2026-12-22; [CSM posting](https://jobs.ashbyhq.com/sereact/6b930054-a810-4321-8709-5863474c2ba0))
 - Travel: "regular customer site visits across North America", share not stated; the form asks for a travel share (0%, 25%, 50% or 75%+ of days per month) (as of 2026-12-23; evaluation report; for the answer given, check the tracker note). Comparable Sereact customer roles based in Europe state about 50% (both Account Executive, Europe postings) and up to 50% (Strategic Accounts Manager; Solutions Manager, to warehouses across Europe); the North America Account Executive says only "as needed", the North America Business Development Representative "occasional travel", and the North America Senior Support Engineer about 10% (as of 2026-12-23; [Sereact board API](https://api.ashbyhq.com/posting-api/job-board/sereact?includeCompensation=true), re-read 2026-12-23)
 - Location: Ashby shows "United States" with a Boston address, workplace Hybrid, and marks it remote-eligible; the text says "Hybrid/Remote" (as of 2026-12-23; evaluation report)
-- No citizenship or clearance line; "Employment may be contingent upon a background check" (as of 2026-12-22; posting)
+- "Employment may be contingent upon a background check" (as of 2026-12-22; posting)
 - Glassdoor interview experience 30.4% positive; candidates report long silences after take-homes. [candidate reports only] ([Glassdoor Sereact interviews](https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-Questions-E10527786.htm))
 
 ### Inferences

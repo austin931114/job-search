@@ -206,7 +206,7 @@ Not on the site yet: ML platform basics (experiment tracking and model registry 
 ## 10. Risks for this candidate
 
 ### Takeaway
-A timed LeetCode-style test is likely, and AI help is banned in live rounds. On-call is part of the job. There is no citizenship or clearance requirement.
+A timed LeetCode-style test is likely, and AI help is banned in live rounds. On-call is part of the job.
 
 ### Cited Findings
 - HackerRank test at LeetCode medium: 100 minutes in one SWE II report (Toronto, interviewed October 2024, posted April 2025); 90 to 120 minutes in L2 reports from 2021 to 2024; three mediums in 50 minutes and about 3 hours (2025, Channels team) in two other L2 reports seen only in a search summary; no 2026 L2 report gives a length (corrected 2026-12-23) [candidate reports only] ([Glassdoor](https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW96854786.htm), [Jointaro](https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-ii-toronto-on-october-1-2024-no-offer-positive-2cbbd066)).
@@ -214,7 +214,7 @@ A timed LeetCode-style test is likely, and AI help is banned in live rounds. On-
 - On-call, SLAs and incident response are named duties; report 044 rates on-call a missing match (as of 2026-12-18; JD file; report 044 section B).
 - "4+ years of professional software engineering experience, including building and operating production services" (as of 2026-12-18; JD file).
 - Remote in Virginia is allowed; occasional travel and "ad-hoc" in-person meetings (as of 2026-12-18; JD file).
-- The application asks whether the applicant is a citizen or resident of Cuba, Iran, North Korea, Syria or Crimea, a sanctions screen, not a US citizenship rule; Twilio uses E-Verify in certain locations; no clearance wording (as of 2026-12-18; report 044 sections A and G; JD file).
+- The application asks whether the applicant is a citizen or resident of Cuba, Iran, North Korea, Syria or Crimea; Twilio uses E-Verify in certain locations (as of 2026-12-18; report 044 sections A and G; JD file).
 - Twilio may see a second application from the same person (Partner Program Manager, job 8370335) (as of 2026-12-18; report 044 section G).
 
 ### Inferences

@@ -70,7 +70,7 @@ Gateways: say "140+ payment gateways". That figure is on Spreedly's About page, 
 - The Jobicy copy (2026-12-15) said Spreedly is not set up for remote employees living in New York and cannot sponsor (round one). [Jobicy copy](https://jobicy.com/jobs/155268-support-engineer-2)
 
 ### Inferences
-- The New York and sponsorship lines may sit in the application form or a removed paragraph; the live page read on 2026-12-23 does not show them, so confirm both at the first call.
+- The New York and sponsorship lines may sit in the application form or a removed paragraph; the live page read on 2026-12-23 does not show them.
 - The 120+ (April 2026) and "more than 100" (July 2026) figures in round one describe narrower scopes (Composer and Checkout integrations; vault providers), so they do not conflict with 140+.
 
 ### Gaps

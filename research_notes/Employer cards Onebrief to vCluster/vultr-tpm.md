@@ -186,14 +186,14 @@ Not on the site yet: the data center design process (basis of design, schematic 
 ## 9. Risks for this candidate
 
 ### Takeaway
-The data center architecture gap is the main risk. Level ambiguity and several Vultr applications at once are smaller. No clearance or citizenship wording appears.
+The data center architecture gap is the main risk. Level ambiguity and several Vultr applications at once are smaller.
 
 ### Cited Findings
 - "Background in data center architecture and program management" is the first ideal-candidate line; report 026 calls the missing background "the most likely reason for a screen-out" (report 026, section B).
 - Title says TPM, body says Program Manager (Ashby feed, 2026-12-23).
 - Posted 2026-11-11 and still listed on 2026-12-23 (Ashby feed).
 - Several Vultr applications at once (tracker rows 26, 100 and 190).
-- Clearance or citizenship: none; the form asks only about work authorization and sponsorship (report 026, section G).
+- The form asks about work authorization and sponsorship (report 026, section G).
 
 ### Inferences
 - Close the gap with homework you can show: the intake and tracking plan from report 026, and a one-page map of a data hall's design packages and their dependencies.

@@ -327,7 +327,6 @@
       deep: [
         "Three short things to read: Google's chapter on troubleshooting, Julia Evans's debugging manifesto, and Brendan Gregg's list for the first 60 seconds on a slow server. [[p_sre p_manifesto p_gregg]]",
         "Break your own server. Install a web server on a small machine, then stop it, change its port, fill the disk, block the port. Come back the next day and repair it without your notes.",
-        "The candidate who looked at the application's log too late also recommends the 60-second list. [[c_gsre]]",
         "The founder of an engineering school kept hearing the same thing from employers: the graduates lacked practice in troubleshooting. So the students got servers that were broken on purpose. [[i_school]]"
       ],
       basis: "frame" },
@@ -379,9 +378,9 @@
           ["Two people at AWS: one lacked load balancers, the other server administration. [[c_l4]]", "Read the posting for basics that you've never touched at work."],
           ["Seen by a student who was hired: others knew networks and operating systems well, and were turned down after the round with HR and the manager. [[c_csa21]]", "Practice your stories as much as your commands."],
           ["A strong resume, and no idea how to see what's running on port 80. [[i_pair]]", "Type the basics until you don't have to think: `ss -ltnp`."],
-          ["Looked at the application's log only at the end. [[c_gsre]]", "Read the app's own log early."],
+          ["One candidate's own reason: they looked at the application's log only at the end.", "Read the app's own log early."],
           ["Azure Linux support at Microsoft in Europe. Both interviews went well, and it ended over the salary they named. [[c_msel]]", "Know the range for this job in this place before somebody asks."],
-          ["AWS phone interviews: too thin in several answers, long or unclear answers, or a resume that promises more than the person can show. [[i_nick]]", "One weak answer isn't the end. Answer the question that was asked, and keep it short."]
+          ["AWS phone interviews, in an interviewer's public advice: too thin in several answers, long or unclear answers, or a resume that promises more than the person can show.", "One weak answer isn't the end. Answer the question that was asked, and keep it short."]
         ] },
       breaks: [
         "One answer goes badly, and you think about it during the next three.",
@@ -400,7 +399,7 @@
         { q: "And if we say no?", a: "\"Then I'd ask you for one thing to work on, and when I may apply again.\"" }
       ],
       deep: [
-        "The AWS interviewer looks for things that make up for a gap, such as how fast you found your way into a new role before. [[i_nick]] Have one example ready.",
+        "An AWS interviewer's public advice: they look for things that make up for a gap, such as how fast you found your way into a new role before. Have one example ready.",
         "The answer can also be \"yes, one level lower\". One of the two at AWS was asked about the lower role three weeks later, and someone hired at Meta was moved down a level after the first round. [[c_l4 c_meta]] Decide before the last round whether you'd take it.",
         "Read these as hints, not as statistics. Each one is somebody's own explanation."
       ],
@@ -409,7 +408,7 @@
 
     { id: "g-day", group: "ready", imp: "more", title: "What the day looks like",
       why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in 2024 to 2026 candidate reports and prep vendor guides for Atlassian, Zendesk, Bloomberg and an IT employer, and 12 of 32 saved postings name shifts, weekends, on-call or handoffs across time zones. [[r_qtsea r_qsre r_qit r_depth]]",
-      what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, engineers take cases from a queue, and most of the skill is in reproducing the customer's problem. [[j_mdb]] Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
+      what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, an engineer starts the day with two queues, their own and the support queue, and works on the cases by urgency and severity. [[j_mdbts]] Another post on MongoDB's blog puts most of the skill in reproducing the customer's problem. Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
       breaks: [
         "You picture a help desk with a script to read from.",
         "You picture a developer job with a few tickets.",
@@ -453,7 +452,7 @@
       q: "Do you have any questions for us?",
       a: "Yes, three. The first is about the work: when the same bug brings in the tenth ticket, what happens? I'd like to know how support gets heard by the people who build the product. The second is about learning: what do new people here find hardest in the first two months, and who do they ask? And the third is for you personally: what was the last case you enjoyed, and why? If there's time for one more, I'd like to know how you measure good work. Some teams count closed tickets, others look at whether the customer had to write again, and I think that changes how people behave. And before we finish: is there a part of my answers that you'd like to hear more about?",
       deep: [
-        "Should you ask how you did? One AWS interviewer avoids that question, because giving candidates feedback can bring legal trouble. [[i_nick]] Two people who were hired for AWS support asked for feedback anyway, in 2017 and 2019. The one in Japan heard later that it had counted in their favor. [[c_jp17 c_csa19]] The last question in the answer above is a safe way to do it.",
+        "Should you ask how you did? Amazon's prep page for student jobs says that it can't give feedback on how the interview went. [[a_nofb]] Two people who were hired for AWS support asked for feedback anyway, in 2017 and 2019. The one in Japan heard later that it had counted in their favor. [[c_jp17 c_csa19]] The last question in the answer above is a safe way to do it.",
         "Write down the answers right after the call. You'll need them for the next round, and for your decision.",
         "Someone who passed at AWS warns against basic questions about what the role is. By the last round you should know that. [[c_tamloop]]"
       ],

@@ -7,7 +7,7 @@ Shared by every researcher and card writer in this group. Read it all before you
 - AI and data engineer, laid off, about 4 years of Python, SQL, data pipelines, and ML and LLM applications.
 - BS in Statistics; M.Eng. in Industrial Engineering and Operations Research.
 - Lives in Northern Virginia. Wants Northern Virginia jobs or fully remote US jobs.
-- Work authorization, citizenship and clearance: never write the owner's own status in any file, because the repository is public. Flag any citizenship, clearance, export-control or sponsorship wording in a posting as a question to settle at the first call. (Review, 2026-12-23: the status line that stood here was removed.)
+- Private details: never write the owner's own personal details in any file, because the repository is public. In a card, say what the posting or the form asks, and nothing about how the owner meets it.
 - Fluent in Mandarin. Weak at LeetCode-style algorithm puzzles, so flag any round that is a timed algorithm test.
 - Has applied to about 87 employers across support, solutions, data, AI, program and supply chain roles.
 - Wants material that is quick to study, covers only what the interviews test, ordered by importance, with every fact current as of December 2026.
@@ -111,7 +111,7 @@ Found in a second tracker check (2026-12-23, both applied 2026-12-23 in batch 5)
 4. Company facts: what it sells, its customers, recent news from 2025 and 2026 (funding, layoffs, launches, acquisitions, leadership changes), and the team the role sits in.
 5. Five good questions to ask the interviewer, specific to this employer and team.
 6. Site topics to study for this job (subject ids from the list), and any topic the job needs that the site does not have.
-7. Any risk for this candidate: clearance or citizenship wording, on-site needs, a timed algorithm test, a senior bar.
+7. Any risk for this candidate: on-site needs, a timed algorithm test, a senior bar.
 
 If intel on the exact role is thin, use the same employer's nearby roles (say which), then the role archetype at similar companies, and say plainly that intel is sparse.
 

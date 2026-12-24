@@ -172,10 +172,10 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The real risks are the 4-year customer success requirement, missing SFDC, Gainsight or an equivalent CRM and identity experience, a possible timed cognitive test, after-hours coverage, pay at the low end, and a 2026 pattern of slow or abrupt hiring decisions.
+The real risks are the 4-year customer success requirement, missing SFDC, Gainsight or an equivalent CRM and identity experience, a possible timed cognitive test, after-hours coverage, pay at the low end, and a 2026 pattern of slow or abrupt hiring decisions.
 
 ### Cited Findings
-- No citizenship or clearance line; the form asks only about right to work and sponsorship (as of 2026-12-22; [evaluation report](../../career-data/reports/151-ping-identity-2026-12-22.md)).
+- The form asks about right to work and sponsorship (as of 2026-12-22; [evaluation report](../../career-data/reports/151-ping-identity-2026-12-22.md)).
 - Requires "A minimum of 4 years of related experience in Customer Success / Experience" and experience with SFDC, Gainsight or an equivalent CRM (review, 2026-12-23: the posting allows an equivalent CRM); the candidate has client-facing years but no CSM title, and no CRM (as of 2026-12-23; JD and evaluation report).
 - After-hours or weekend coverage and occasional travel to customer sites (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/pingidentity/jobs/8912619002)).
 - Pay $76,000 to $95,000 plus variable, given as the Colorado range under Colorado's pay law; the bottom is under the owner's $80,000 floor and the top is under the $100,000 target (as of 2026-12-23; posting).
@@ -183,7 +183,7 @@ No clearance or citizenship wording. The real risks are the 4-year customer succ
 - Slow or abrupt decisions in 2026: 5 to 6 weeks of silence before an offer (TAM) and a second interview cancelled with less than 24 hours' notice (Service Design Lead). [candidate reports only] (section 1)
 
 ### Inferences
-- Ping has public-sector teams (a North America Public Sector CS listing appeared in search results), but this posting is "USA - Remote" with no clearance wording, so the clearance risk is low for this job. Confirm with the recruiter that the book is not a public-sector one.
+- Ping has public-sector teams (a North America Public Sector CS listing appeared in search results); this posting says "USA - Remote" and names no segment. Ask the recruiter which segment the book is in.
 - Negotiation: one 2026 report says an email negotiation went badly. Keep any counter on a call and short.
 
 ### Gaps

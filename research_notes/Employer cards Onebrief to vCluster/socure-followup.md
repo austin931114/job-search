@@ -76,7 +76,7 @@ Open item: a report naming Client Analysis, or analyst and data science reports 
 ### Inferences
 - The Washington, DC hub is the nearest for this candidate; round one placed its address in Tysons, Virginia.
 - Repeated postings for the team (senior in 2025, DS II in mid-2026 and again in December 2026) suggest growth or turnover; asking "Is this a new seat or a backfill?" is fair.
-- The postings say Socure cannot sponsor a visa, now or later. Settle work authorization at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
+- The postings say Socure cannot sponsor a visa, now or later.
 
 ### Gaps
 - Who sits on the panel, and whether a sales leader joins it.

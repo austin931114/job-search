@@ -76,6 +76,7 @@
       group: "calls",
       imp: "more",
       title: "When the first interviewer is an AI",
+      why: "It is common in tech, it is growing, and it costs little to prepare for. In Greenhouse's 2026 survey, 52% of 568 US hiring managers and recruiters said their employers already use AI interviewers, and most candidates are not clearly told in advance. [[gh_2026 hrdive_aiquit]]",
       terms: ["recruiter-screen"],
       what: "Some first interviews are run by software: a voice, chat or video agent asks the questions, and a model scores the answers. In Gartner's survey from the third quarter of 2025, 9% of candidates had done one, and 15% in technology. [[gartner_ai]] In a 2026 survey by Greenhouse, a hiring software vendor, 52% of 568 US hiring managers and recruiters said their employers already use them. [[gh_2026]] Most candidates are not clearly told in advance. [[hrdive_aiquit]]",
       table: {
@@ -110,6 +111,8 @@
       ],
       q: "An AI interviewer asks: \"Tell me about a time you solved a hard technical problem.\"",
       a: "At [employer or client], [the system] had a problem: [what was going wrong, in one sentence, with a number if you have one]. It mattered because [who it hurt, and how]. I was responsible for [your part]. First I [the first check you made], and that showed [what you learned]. Then I [the change you made], and I tested it by [how you checked that it worked]. The result was [the result with its number: before and after]. What I took from it is [one habit you kept, such as comparing counts against the source]. If it happened again, I would [one thing you would do earlier]. Everything in that answer is something I did, not something I would do, because that is what a scorer counts as evidence.",
+      short: "At [employer], [the system] had a problem: [what went wrong, with a number], and I was responsible for [your part]. First I [the first check], which showed [what you learned]. Then I [the change you made], tested it by [how you checked], and the result was [before and after, with the number]. What I took from it is [one habit you kept, such as comparing counts against the source].",
+      points: ["**A real problem.** One true situation, with a number, and who it hurt.", "**Your part.** What you yourself were responsible for.", "**Your steps.** The first check, what it showed, the change, and how you tested it.", "**Result and lesson.** Before and after, with the number, and one habit you kept.", "**Did, not would.** Only what you did: one documented scorer doesn't count \"I would\" answers."],
       basis: "frame",
       own: "Use your strongest troubleshooting story, with its real numbers. Say it in under 90 seconds.",
       s: "connect_scoring gartner_ai"
@@ -119,6 +122,7 @@
       group: "calls",
       imp: "more",
       title: "Tell me about yourself: 60 seconds, one version for each job family",
+      why: "Nearly every first call starts here, and it steers what comes next, because the manager will dig into what you name. Career guides suggest about 30 to 90 seconds, in three parts: what you do now, what you did before, and why this job. [[penn]]",
       see: "se#t-recruiter",
       what: "Nearly every first call starts here. Career guides suggest about 30 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] No study measures the best length, and the often-quoted \"93% of hiring managers ask it\" traces back to a statistics blog that names no source.",
       table: {
@@ -155,6 +159,8 @@
       ],
       q: "Tell me about yourself.",
       a: "I'm a [your title] with [number] years of experience, and the part of the work I like most is [the part that this job is made of]. Most recently I was [role] at [employer], where I [the most relevant thing you did]. The result I'm proudest of is [result with its number]. Before that, at [earlier employer], I [one earlier piece of work], which is where I learned [the skill this job needs]. I also have [a degree or a skill that sets you apart, such as a second language]. What I'm looking for now is a role where [what this job is, in your words]. Your posting says the team needs someone who can [the first must-have in the posting], and that is close to what I did at [employer]. That's why this role caught my eye.",
+      short: "I'm a [your title] with [number] years of experience. Most recently, at [employer], I [the most relevant thing you did], and the result I'm proudest of is [result with its number]. Before that, at [earlier employer], I [one earlier piece of work], where I learned [the skill this job needs]. Your posting asks for [the first must-have], which is close to what I did, so this role caught my eye.",
+      points: ["**Now.** Your current or most recent role, with one result and its number.", "**Before.** One or two earlier jobs that explain your strengths for this one.", "**Why this job.** One must-have from the posting that matches your work, then stop.", "**Right length.** About 60 to 90 seconds for a recruiter, about 30 for an AI interview.", "**Same facts.** The same numbers in every call; only the first example and the last line change."],
       basis: "frame",
       own: "Fill it in for one job family and time it. Your own versions, one for each job family, are kept outside this public site.",
       s: "penn"
@@ -164,6 +170,7 @@
       group: "calls",
       imp: "more",
       title: "The hiring manager screen",
+      why: "It is in almost every process, and by recruiters' accounts the manager's view often carries the most weight. The recruiter checks the limits; the manager checks whether you can do this team's work, and whether you want to. Capital One, for one, calls it a 30-minute pre-screen to judge fit. [[c1]]",
       see: "se#t-manager support#t-y-resume",
       what: "The recruiter checks the limits. The manager checks whether you can do this team's work, and whether you want to. Capital One calls it a 30-minute pre-screen about the role and your background, to judge fit. [[c1]] Expect a walkthrough of one project, why this team, and how you work.",
       table: {
@@ -200,6 +207,8 @@
       ],
       q: "\"Why do you want to work on this team?\"",
       a: "Three reasons. First, the work itself: your posting says the team [the first duty in the posting], and that is close to what I did at [employer], where I [what you did, with a number]. I'd like to do more of that, and do it for [this team's users or customers]. Second, what I learned about the team: in [the recruiter call, a talk, a blog post or the product], I saw that you [one concrete thing], and [why that appeals to you]. Third, what I'd bring that you may not have yet: [one skill or experience, such as a language, a degree or a kind of system]. What I'd still need to learn is [an honest gap], and I'd start on that by [a plan]. Can I ask what the team's biggest problem is right now? That would tell me where I could help first.",
+      short: "First, the work: your posting says the team [the first duty], which is close to what I did at [employer], where I [what you did, with a number]. Second, I saw that you [one concrete thing about the team], and that appeals to me because [why]. Third, I'd bring [one skill or experience you may not have yet]. Can I ask what the team's biggest problem is right now?",
+      points: ["**The work.** The posting's first duty, matched to work you did, with a number.", "**The team.** One concrete thing you learned about this team, and why it appeals.", "**What you add.** One skill or experience the team may not have yet.", "**An honest gap.** What you'd still need to learn, and how you'd start.", "**Ask back.** The team's biggest problem now, to show where you'd help first."],
       basis: "frame",
       own: "Say the first reason with your own project and number. Keep the whole answer under two minutes.",
       s: "c1 booz"
@@ -211,6 +220,7 @@
       group: "after",
       imp: "more",
       title: "Questions to ask in each round",
+      why: "Every round ends with \"What questions do you have?\", and having none was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey. [[li_mistakes]] It is easy to prepare, and a good question shows you are already thinking about the work.",
       see: "se#t-ask support#t-g-ask",
       what: "Every round ends with \"What questions do you have?\" Having none was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey, and not researching the company for 21%. [[li_mistakes]] Ask each person what only they can answer.",
       table: {
@@ -243,6 +253,8 @@
       ],
       q: "The hiring manager asks: \"What questions do you have for me?\"",
       a: "Thank you, I have three. First, you mentioned that the team is moving its reports to a new warehouse this spring. What would my part in that be in the first few months? Second, think of the person who did best in this role. What did they do in their first 90 days that made you sure it was a good hire? And third, what is the hardest problem on the team right now, the one you'd most like the new person to help with? I ask that one because it tells me where I'd start. If we have time, I'd also like to know how you give feedback, and how often. Then, before we finish, can you tell me the next steps and when I should expect to hear? I'll make a note of it.",
+      short: "Thank you, I have three. You mentioned the move to a new warehouse this spring: what would my part in that be in the first few months? What did the best person in this role do in their first 90 days, and what is the team's hardest problem right now? And could you tell me the next steps, and when I should expect to hear?",
+      points: ["**From the talk.** One question about something the interviewer said, such as a project.", "**First 90 days.** What the best person in the role did early on.", "**Hardest problem.** The team's hardest problem now, which tells you where you'd start.", "**Next steps.** When you'll hear back; write down the date.", "**Right person.** Ask what only this interviewer can answer; pay goes to the recruiter."],
       basis: "sample",
       s: "li_mistakes amz"
     },
@@ -251,6 +263,7 @@
       group: "after",
       imp: "more",
       title: "Thank-you notes and follow-up timing",
+      why: "It comes after every round, and it costs minutes. A note rarely decides, since only 16% of hiring managers in a LinkedIn survey named a missing one as a top mistake, but it can tip a close call. [[li_mistakes]] Silence after an interview is normal, so knowing when to follow up lets you wait without worry.",
       what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse, a hiring software vendor, puts the average US time to fill a job at about 62 days in its customers' data, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]] The follow-up timing below is common career-guide advice, not a measured rule.",
       table: {
         head: ["When", "Do this"],
@@ -284,6 +297,8 @@
       ],
       q: "Write the thank-you email after a hiring manager screen.",
       a: "Subject: Thank you for today's conversation. Hi Dana, thank you for taking the time to talk with me today about the Data Analyst role. I enjoyed hearing about the move of your reports to the new warehouse, and especially your point that the team spends too long checking numbers by hand. That is the kind of problem I like most: in my last role I added checks that ran on every load, and they cut the time we spent on validation in half. One more thought on your question about dashboards: I'd start by agreeing with the finance team on what one row means, before building anything. I'm very interested in the role, and I look forward to hearing about the next steps. Best regards, and thanks again.",
+      short: "Subject: Thank you for today's conversation. Hi Dana, thank you for talking with me today about the Data Analyst role. I enjoyed hearing about the move to the new warehouse, and your point that the team spends too long checking numbers by hand: in my last role, checks on every load cut our validation time in half. I'm very interested in the role, and I look forward to hearing about the next steps.",
+      points: ["**Same day.** Send it within a few hours, to each interviewer or through the recruiter.", "**From the talk.** Name something the interviewer said, not your resume.", "**Your own proof.** One line on how you solved that kind of problem, with a number.", "**Add one thought.** One sentence can add to, or fix, an answer from the call.", "**Keep it short.** About 3 to 5 sentences, ending with your interest and the next steps."],
       basis: "sample",
       s: "rh_thanks ashby"
     }

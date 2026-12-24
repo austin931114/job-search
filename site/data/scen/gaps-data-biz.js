@@ -21,7 +21,7 @@ window.SCEN = (window.SCEN || []).concat([
     "ipaas"
    ],
    "title": "The new hire who arrived twice",
-   "scenario": "You run the automation that creates employees in BambooHR when Ashby sends a hire event. On Monday the People team finds two BambooHR records for one new hire, created 4 minutes apart. Your log shows the same Ashby application ID twice: your endpoint answered too slowly the first time, so the event was sent again. Lattice has already copied both records. What do you do?",
+   "scenario": "You run the automation that creates employees in BambooHR when Ashby sends a hire event. On Monday the People team finds two BambooHR records for one new hire, created less than a minute apart. Your log shows the same Ashby application ID twice: your endpoint answered too slowly the first time, so the event was sent again. Lattice has already copied both records. What do you do?",
    "options": [
     {
      "t": "Pause the create step, ask HR which record to keep, remove the other in BambooHR the way HR approves, and check that Lattice follows on its next sync. Then store the Ashby application ID on each employee and skip any event whose ID already exists.",
@@ -469,8 +469,8 @@ window.SCEN = (window.SCEN || []).concat([
    "scenario": "You are the CSM for Harbor Logistics (made up): $180,000 a year, renewing in 60 days, usage steady. This morning your champion, the operations director who bought the product and runs your monthly calls, wrote that Friday is their last day; they are moving to another company. You met the CFO, who signs, once, a year ago.",
    "options": [
     {
-     "t": "Today, ask the champion who takes over and for a meeting this week to hand over the relationship. Then meet the new owner and the CFO with a one-page summary of results and the renewal steps, and pass the champion's new company to sales as a possible lead.",
-     "why": "Best. It uses the champion's last days to hand over the relationship, brings in the person who signs while there is still time, and turns the departure into a lead."
+     "t": "Ask the champion today for a handover meeting this week, then meet the new owner and CFO.",
+     "why": "Best. It uses the champion's last days to hand over the relationship, brings in the person who signs while there is still time, and shows them results before a price talk. Bring a one-page results summary and the renewal steps, and pass the champion's new company to sales as a possible lead."
     },
     {
      "t": "Send the renewal quote to the CFO today, so that it is signed before anything else changes.",
@@ -761,7 +761,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Your account shows December 21 complete and December 22 filling up, so the source is current. The copy to Europe is what stopped."
     },
     {
-     "t": "The refreshes into the fund's region have failed since 12:00 UTC on December 21, so the fund sees the data as of 06:00 that day. Find why the refresh fails, fix it, run a refresh, and tell the fund what to recount.",
+     "t": "Refreshes into the fund's region have failed since 12:00 UTC on December 21, so its copy stops at 06:00. Fix that, refresh, and tell the fund.",
      "why": "Right. December 19 and 20 match exactly, December 21 holds about a quarter of a day (6 of 24 hours), and nothing after. That is the shape of a copy that stopped at 06:00. Read LISTING_REFRESH_HISTORY and the daily failure email for the cause, and give the fund times and counts once it is fixed."
     },
     {
@@ -828,7 +828,7 @@ window.SCEN = (window.SCEN || []).concat([
      "how": "16 extra paying accounts x $2,000 = $32,000. 200 calls x $150 = $30,000. $32,000 less $30,000 leaves $2,000."
     }
    ],
-   "model": "The rule is a good filter: flagged accounts paid at 35% against a 5% base rate, and it finds about half of all buyers. The calls added less than it looks. Called accounts paid at 28% against 20% for the held-out ones, so the calls added about 16 paying accounts out of 200, not 56. At $150 a call and $2,000 of first-year revenue, that is $32,000 for $30,000 of seller time, close to break-even in the first year.\n\nRecommendation: keep the rule, send flagged accounts a self-serve offer first, keep sellers for the largest accounts, and keep a holdout group to measure it again next quarter.",
+   "model": "The rule is a good filter: flagged accounts paid at 35% against a 5% base rate, and it finds about half of all buyers. The calls added less than it looks. Called accounts paid at 28% against 20% for the held-out ones, so the calls added about 16 paying accounts out of 200, not 56. With 200 accounts a side, a gap this size could still be chance (p is about 0.06). At $150 a call and $2,000 of first-year revenue, that is $32,000 for $30,000 of seller time, close to break-even in the first year.\n\nRecommendation: keep the rule, send flagged accounts a self-serve offer first, keep sellers for the largest accounts, and keep a holdout group to measure it again next quarter.",
    "rubric": [
     "Did you separate how well the rule finds buyers from what the calls added?",
     "Did you credit only the difference over the holdout group?",
