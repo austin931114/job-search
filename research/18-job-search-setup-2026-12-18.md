@@ -265,7 +265,7 @@ Four Applied rows sit in the Consider band (016 Holder 3.4, 020 Fairfax County 3
 |---|---|
 | `research_notes/job-search-2026-12-18/REPORT.md` | The rule changes (`:7-29`), what each source returned (`:31-44`), 27 evaluations with Apply and Consider lists (`:46-87`), batch 1 proposal and owner-only questions (`:89-118`), still open (`:120-123`), batch 1 and batch 2 results (`:125-167`) |
 | `research_notes/job-search-2026-12-17/REPORT.md` | Rows 1 to 5 confirmed, two pay-rule changes, six submissions, an afternoon search of blocked boards, failed commands (`:5-111`) |
-| `research_notes/job-search-2026-12-16/REPORT.md` | First submissions, a ranked list of 91 new postings, decisions needed, the 2026-12-16 install, and the questions still open from 2026-12-15 (`:1-253`) |
+| `research_notes/job-search-2026-12-16/REPORT.md` | First submissions, a ranked list of 90 new postings, decisions needed, the 2026-12-16 install, and the questions still open from 2026-12-15 (`:1-253`) |
 | `research_notes/job-search-2026-12-15/` | Setup and first run (`REPORT.md`, `NEW-SOURCES.md`, agent outputs) |
 
 ### 4.6 Open questions for the owner

@@ -111,13 +111,13 @@ Every posting above was checked open today (`check-liveness.mjs`, all "active", 
 
 ## 4. Today's scan and triage
 
-- `node scan.mjs`: 195 employers, 39,972 postings seen, **91 new** added to the pipeline.
-- Triage with the `modes/_brief.md` formula: **4 PASS, 4 MARGINAL, 80 FAIL, 2 already known, 1 duplicate.** No new posting reached 4.0.
+- `node scan.mjs`: 195 employers, 39,972 postings seen, **90 new** added to the pipeline.
+- Triage with the `modes/_brief.md` formula: **4 PASS, 4 MARGINAL, 79 FAIL, 2 already known, 1 duplicate.** No new posting reached 4.0.
 - The browser check of the boards the scanner could not read added 8 more (3 kept, 5 failed).
 - The 11 full evaluations were pipeline entries already scored 4.0 or higher on 2026-12-15, Bechtel first.
 - The pipeline now has 32 pending entries. Fails, known and duplicate entries were moved to Processed with a reason.
 
-The full ranked table of all 99 postings is in section 7.
+The full ranked table of all 98 postings is in section 7.
 
 ## 5. Sync and install
 
