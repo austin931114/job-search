@@ -37,7 +37,8 @@ check('every plan with Networking has all its basic concepts, also in 15 min', !
 odd = PLANS.filter((p) => (area(p.s, 'aws') || { topics: [] }).topics.some((t) => t.n >= 1)).flatMap((p) => ['ec2', 's3', 'ebs', 'rds', 'region', 'availability-zone'].filter((id) => !shown(area(p.s, 'aws'), '15').includes(id)).map((id) => p.name + ' ' + id));
 check('... and every plan whose reports name AWS has EC2, S3, EBS and RDS', !odd.length && ['aws-support', 'support', 'devops'].every((j) => area(C.sheet(plan(j)), 'aws')), odd);
 got = C.sheet(plan('dc-tech'));
-check('... a topic that is there only for a basic concept stands behind those of the plan', topicsOf(got, 'net').slice(0, 5).join(' ') === 'ip tcp dns vpc net-tools' && area(got, 'net').topics.slice(5).every((t) => !t.n && t.concepts.filter((c) => c.from !== 'full').every((c) => BASIC.includes(c.id))), area(got, 'net').topics.map((t) => t.id + ':' + t.concepts.filter((c) => c.from !== 'full').map((c) => c.id).join(',')));
+const named = area(got, 'net').topics.filter((t) => t.n).length; // the topics that reports of this job name
+check('... a topic that is there only for a basic concept stands behind those of the plan', named >= 5 && area(got, 'net').topics.every((t, i) => (i < named ? t.n > 0 : !t.n && t.concepts.filter((c) => c.from !== 'full').every((c) => BASIC.includes(c.id)))) && area(got, 'net').topics.length > named, area(got, 'net').topics.map((t) => t.id + ':' + t.concepts.filter((c) => c.from !== 'full').map((c) => c.id).join(',')));
 check('... and is no reason to bring an area into a plan', !area(C.sheet(plan('procure')), 'net') && !shown(area(C.sheet(plan('data-analyst')), 'aws'), '60').includes('ebs'));
 check('business operations has no Networking', !area(C.sheet(plan('bizops')), 'net'));
 odd = PLANS.flatMap((p) => p.s.areas.flatMap((a) => ['15', '60'].filter((v) => !shown(a, v).length).map((v) => p.name + ' ' + a.id + ' ' + v)));

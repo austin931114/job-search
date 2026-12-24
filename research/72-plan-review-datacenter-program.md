@@ -2,7 +2,7 @@
 
 Reviewed: commit `32adeb03` (2026-12-24, 16:36). Nothing on the site was changed. Reviewed is the plan as My plan shows it with the standard settings. Numbers in this report were counted by a script or seen in a browser. The scores follow from them by rules that I chose (part 5). Parts 2 and 3 are my opinion, built on these numbers. The reader I had in mind comes from another field and has little time.
 
-**Since then (2026-12-24):** the technician plan has a new order, from 39 interview reports, and data center operations has a plan of its own. [Note 74](74-data-center-operations-plan.md) says how, and tests the new order with the reports of Appendix A. All numbers for the technician below are from before that. The 33 reports of Appendix A are not in the question bank yet, so change 1 is still open for them.
+**Since then (2026-12-24):** the technician plan has a new order, from 39 interview reports, and data center operations has a plan of its own. [Note 74](74-data-center-operations-plan.md) says how, and tests the new order with the reports of Appendix A. All numbers for the technician below are from before that. Change 1 is built too: part 2 says how, and what it brought.
 
 ## 1. Verdict
 
@@ -113,10 +113,26 @@ The buyer's plan gets longer with the new reports (about 209 instead of 150 minu
 ### 1. Put the new reports into the question bank
 
 - **Measured:** the technician's order comes from 8 rows. 6 of them lead to questions about power, cooling and building a data center, and only 2 are from 2025 or 2026. So set 2 asks a technician what drives a construction schedule. In the 33 new reports, at most 4 touch power or cooling, and 14 ask about the parts of a server.
-- **Change:** one new file in `research_notes/Asked questions by job/`, made from Appendix A and B, then `node tools/build-asked.mjs`. The reports of `research/35` belong there too.
+- **Change:** one new file in `research_notes/Asked questions by job/`, made from Appendix A and B, then `node tools/build-asked.mjs`. The reports behind `research/35` belong there too.
 - **Tried in a copy:** the build and `node check-data.js` found no problem. Set 1 of the technician became server parts, finding a fault, two power supplies, OSI layers and power. The technician's cheat sheet also put server parts first, and now has DHCP, DNS and switches.
-- **Take care of three things.** The build counts a page and its year as one report, so give each report its own address ending, such as `#DT04`. One line of `tests/sheet-test.js` expects the old cheat sheet. And make change 5 at the same time: the technician then passes 50 reports, and the plan for 2 days shrinks from 360 to 250 minutes (1 day from 290 to 250).
+- **Take care of three things.** The build counts a page and its year as one report. One line of `tests/sheet-test.js` expects the old cheat sheet. And make change 5 at the same time: the technician then passes 50 reports, and the plan for 2 days shrinks from 360 to 250 minutes (1 day from 290 to 250).
 - **For later tests:** keep about a third of the buyer and program manager reports out of the bank, as report 70 advises. The other two jobs have too few to spare.
+- **Built on 2026-12-24:** `dc-buying-program.json`, with 366 questions from 124 reports. 32 of them have no answer on the site yet, and the file lists the gaps that matter.
+  - **Kept out for tests:** every third buyer and program manager report (15 and 25). The file names them under `held`. Don't add them.
+  - **Left out:** four reports that a bank had already (DT07, DT09, DT23, and perhaps PM62), PR10 (perhaps the same person as PR38), PM74 (the same report as CA08), and CA01, CA06, CA12, CA19 and PR18, whose job is not sure. DT04 and DT10 are the same reviews as two in `data-center.json`, so they share their page and year.
+  - **A correction:** an address ending such as `#DT04` doesn't keep two reports apart, because the build cuts it off. Two pairs still count as one report each (DT08 with DT30, CA02 with CA03).
+  - **`research/35`:** its notes have only totals, without the questions of single reports, so there was nothing to add. `data-center.json` (note 74) has 35 technician reports from the same kind of search.
+
+**What it brought.** I built the 1-day plan 40 times, each time without a random third of the job's new reports, and tested it on that third. "Before" is the plan of the same day, with the new technician order of note 74:
+
+| Covered after | 50 minutes | 100 minutes | The whole plan | Length of the plan |
+|---|---|---|---|---|
+| Technician | 33 > **42%** | 52 > 49% | 67 > **71%** | 200 > 270 min |
+| Capacity planner | 35 > **42%** | 55 > **62%** | 72 > 72% | 300 > 290 min |
+| Buyer | 41 > **52%** | 59 > 57% | 63 > **66%** | 150 > 170 min |
+| Program manager | 33 > **37%** | 49 > **56%** | 67 > **70%** | 300 > 300 min |
+
+So the first hour gets better for all four jobs, and no plan got much shorter. The gain is smaller than in the table above, because the technician plan was already better by then.
 
 ### 2. Read the 15-minute cheat sheet first, and again right before the interview
 
@@ -787,7 +803,7 @@ I started at `3e676efe` (15:20) and checked again at `b9d06b08`, `5324cf78`, `c4
 
 Format: report | round | question of the site that answers it | what was asked, in short. `~` means that the question of the site answers it only partly, `-` that the site has nothing. The texts were shortened or come from summaries, so don't take them as the words of a person. Questions from online tests are left out.
 
-To make a file for `research_notes/Asked questions by job/`: `id`, `ref`, `kind` and `words` are here, `src` and `year` are in Appendix A. The round `behavioral` becomes the kind `tech`. Use one row for each report and question of the site, and give each address its own ending, such as `#DT04`.
+To make a file for `research_notes/Asked questions by job/`: `id`, `ref`, `kind` and `words` are here, `src` and `year` are in Appendix A. The round `behavioral` becomes the kind `tech`. Use one row for each report and question of the site. Change 1 did this on 2026-12-24, with a second look at every partial match, so the file in the bank counts, and not this list.
 
 **dc-tech**
 
