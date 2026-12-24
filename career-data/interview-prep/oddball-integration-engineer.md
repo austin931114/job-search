@@ -48,7 +48,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 ### Recruiter screen (More important)
 - Not reported for this title. Likely: work authorization and the citizenship and background investigation question the posting raises; remote Agile work; AI tools in your work (as of 2026-12-23; [1]) [inferred from JD].
 - Follow-up depth: not reported.
-- Pay: the form did not ask (report 130). If the recruiter asks, use the standing answer in `career-data/modes/_profile.md` (Salary expectations). The posted range is $100,000 to $130,000 (as of 2026-12-23; [1]).
+- Pay: the form did not ask (report 130). If the recruiter asks, use the standing answer in `private/career-profile/profile-private.md` (the salary script; not in git). The posted range is $100,000 to $130,000 (as of 2026-12-23; [1]).
 
 ### Technical interview: integrations, REST and data files (More important)
 - No reports either way for this title. The posting names REST API design, data mapping and ingestion of CMS data files, ETL, pipelines on AWS, and troubleshooting data and interoperability issues during testing (as of 2026-12-23; [1]).

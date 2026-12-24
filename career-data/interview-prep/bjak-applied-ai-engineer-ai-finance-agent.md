@@ -152,7 +152,7 @@ Missing from the site:
 - The coding test (risk in the report; [18]): practice timed problems in Python; if stuck, write a correct slower version first and say how you would improve it.
 - Insurance claims and renewals: the report rates your fintech and insurance fit strong through the Proptimal financial modeling agent, a crypto market-data agent and support automation ([18]), but you have not built for claims or renewals. Say so, and show the same pattern: data in, checks, a person approves.
 - A second application to BJAK within a day (risk in the report; [18]): be open about it and ask which team fits you best.
-- Pay is not posted ([1] [18]): the form did not ask for pay. If the recruiter asks, use your standing answer (see the evaluation report, Block D) and ask for their range first.
+- Pay is not posted ([1] [18]): the form did not ask for pay. If the recruiter asks, use your standing answer (in `private/career-profile/profile-private.md`, not in git) and ask for their range first.
 
 ## Sources (Can skip)
 

@@ -45,12 +45,12 @@ How long the eligible list lasts is not stated on the pages read (as of 2026-12-
 ## What each round tests, and how to prepare (More important)
 
 ### Application and supplemental questions (Less important)
-- Already done. Your answers are in report 052; the panel may ask you to back any of them with an example.
+- Already done. Your answers are in the private copy of report 052 (`private/status-cleanup-2026-12-23/before/career-data/reports/`, not in git); the panel may ask you to back any of them with an example.
 - The minimum is a high school diploma and four years of related technical experience; preferred: an associate degree, RecTrac or a similar database, SharePoint, Teams, ServiceNow, and a Microsoft certification (as of 2026-12; [5]).
 - Follow-up depth: not reported.
 
 ### Phone screen (Less important)
-- For some positions only (as of 2025-07; [1]). Expect availability, interest and your support background [inferred from JD]. If asked about pay, give the same number you gave on the form (see the tracker note).
+- For some positions only (as of 2025-07; [1]). Expect availability, interest and your support background [inferred from JD]. If asked about pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 - Follow-up depth: not reported.
 
 ### Panel interview (More important)

@@ -20,7 +20,7 @@
 - News to use: on 2026-12-10 the SEC proposed a safe harbor for off-channel messages. A firm whose written policies are reasonably designed to detect and prevent them, with training, annual reviews and prompt fixes, would not be in violation; comments are due 2027-02-12, and FINRA still brings cases (as of 2026-12-14; [18] [20]). Buyers move from fear of fines to proving their controls work.
 - Know the risk: NICE is selling Actimize, the unit this job sits in. Brookfield was reported in exclusive talks at about $2 billion, not finalized (as of 2026-09-23; [14]); NICE said it had no further update (as of 2026-11-04; [10]); no sale had been announced by 2026-12-23 (news search and NICE's releases, 2026-12-23).
 - For "why NICE": one cloud platform for compliance recording, archiving and surveillance (Compliancentral), and NICE says its Teams recording is certified by Microsoft for every Teams communication type (as of 2026-12-23; [5] [6] [8]).
-- If pay comes up: give the same number you gave on the form (see the tracker note). The posted range is $104,793 to $141,471 a year, and the role may also be eligible for a bonus (as of 2026-12-23; [1]).
+- If pay comes up: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posted range is $104,793 to $141,471 a year, and the role may also be eligible for a bonus (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
 

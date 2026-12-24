@@ -41,7 +41,7 @@ Take-home: none in any report read (as of 2026-12-23; [11] [12]) [candidate repo
 ### Recruiter or background call (More important)
 - Expect a talk about background and experience (as of 2025-01; [11]) [candidate reports only, 1 of 11], and eligibility questions on location and work authorization [inferred from JD].
 - Ask what "Remote Type: Yes, 10%" means for this job. The careers page now gives "Location: Reston, VA" with Remote Type "Yes, 10%", and the Workday job data lists Reston, VA with no remote tag. The "Remote, United States" header seen earlier probably came from a display rule, now removed from the page code, that showed "Remote" for any job whose remote type starts with "Yes" (as of 2026-12-23; [1] [15]).
-- Pay: the form did not ask for it (see the tracker note); decide your number before the call. The posted range is $89,700 to $162,150 (as of 2026-12-23; [1]).
+- Pay: the form did not ask for it (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git); decide your number before the call. The posted range is $89,700 to $162,150 (as of 2026-12-23; [1]).
 - Follow-up depth: not reported.
 
 ### Panel with the growth team (More important)

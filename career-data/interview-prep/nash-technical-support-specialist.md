@@ -38,7 +38,7 @@ Typical: not reported for this role. No candidate report for a Nash support role
 - What they probe [inferred from JD]: residence in the Eastern time zone (no exceptions), the Friday to Tuesday shift, the 4 training weeks, and years in SaaS support or a related technical role (as of 2026-10-20; [1]).
 - Likely questions [inferred from JD]: Why technical support at a logistics platform? Walk me through a hard problem you diagnosed. Are you comfortable with weekend shifts?
 - Follow-up depth: not reported.
-- What a strong answer shows: a plain yes on location and schedule, and one diagnosis story with a number. The posted pay is $75K to $95K plus equity (as of 2026-10-20; [1]). The form had only 3 fields (report 085), so no number was given yet; if one was given later, give the same number (see the tracker note).
+- What a strong answer shows: a plain yes on location and schedule, and one diagnosis story with a number. The posted pay is $75K to $95K plus equity (as of 2026-10-20; [1]). The form had only 3 fields (report 085), so no number was given yet; if one was given later, give the same number (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 
 ### Technical interview (More important)
 - What they probe [inferred from JD]: configuration questions, known error patterns, API and webhook issues and account-specific behavior; judgment on when to investigate further and when to escalate; Datadog dashboards, alerts and logs (as of 2026-10-20; [1]).

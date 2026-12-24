@@ -17,7 +17,7 @@
 - The evidence is thin. After two searches, nobody has reported an FDE or solutions loop at ArmorCode (as of 2026-12-23; [8], [14]). Reports for other roles describe 3 to 5 rounds, mostly technical, plus HR; a task in the last technical round; and a round with the CEO, reported in 2024 and again in 2026 ([9], [11], [8]). Engineering loops in India add a coding test first, a system design round and a database round with the CTO ([14]) [candidate reports only], so ask the recruiter whether the FDE loop uses that test. Everything about the FDE rounds below is inferred from the posting.
 - What decides it: a hands-on build. Expect to pull data from a REST API, clean the JSON, remove duplicates and push the result somewhere, plus a design talk about an AI agent and how you would check its answers [inferred from JD]. The posting asks for Python or JavaScript, REST APIs, JSON, webhooks, SQL and building with LLMs (as of 2026-11-30; [1]).
 - The one test to practice: a short Python script against a paginated API with auth and rate limits, said out loud, then the same data sent on as tickets through a webhook [inferred from JD].
-- Biggest gap: the posting asks for 7 or more years in a customer-facing technical role, and the CV shows 4+ years in all ([13]). The form asks it as a required Yes or No question: give the same answer you gave on the form (see the tracker note). Honest answer: "I have 4+ years in all, and I have worked with clients as a solution engineer since October 2024. What I can show is the work itself: LLM agents, API integrations and production code built for clients, plus security data work at CrowdStrike."
+- Biggest gap: the posting asks for 7 or more years in a customer-facing technical role, and the CV shows 4+ years in all ([13]). The form asks it as a required Yes or No question: give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). Honest answer: "I have 4+ years in all, and I have worked with clients as a solution engineer since October 2024. What I can show is the work itself: LLM agents, API integrations and production code built for clients, plus security data work at CrowdStrike."
 - Why us: on 2026-03-03 ArmorCode raised $16M, partly to scale customer success with more solution architects and AI security specialists ([3]). Its Anya Agents (2026-05-19) run inside the platform or outside it through APIs and MCP, and customers can build their own ([4]): that is the agent work this job does.
 - Travel is up to 25% and pay is not posted ([1]). Some candidates report slow or missing replies from HR ([8]) [candidate reports only], so polite follow-ups after each round are normal here.
 
@@ -160,13 +160,13 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- 7+ years in a customer-facing technical role is missing: 4+ years in all, solution engineer for a client since October 2024 ([13]). The form asks it as a required Yes or No question: give the same answer you gave on the form (see the tracker note). Do not stretch the years. Answer it once, plainly, then move to what you have built.
+- 7+ years in a customer-facing technical role is missing: 4+ years in all, solution engineer for a client since October 2024 ([13]). The form asks it as a required Yes or No question: give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). Do not stretch the years. Answer it once, plainly, then move to what you have built.
 - AppSec and vulnerability management are partial: at CrowdStrike you built a Llama threat classifier and a BigQuery database of normalized CVE data, but you have not run SAST, DAST or SCA scanners ([13]). Learn the terms and say where your work stops.
 - Jira, ServiceNow, Jenkins and scanners are partial: GitHub Actions, Azure, AWS, GCP, Kubernetes and Terraform are in the CV; the named tools are not ([13]). Say so, and show how their APIs look like the ones you have used.
 - Cybersecurity domain is partial: a data science internship at CrowdStrike, August 2023 to May 2024 ([13]).
 - Security certifications are missing (a nice-to-have): none ([13]). Say so without apology.
 - Pay is not posted and the form did not ask ([13]): ask for the range.
-- Travel up to 25% ([1]): the form asks about it. Give the same answer you gave on the form (see the tracker note), and keep it the same in every round.
+- Travel up to 25% ([1]): the form asks about it. Give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git), and keep it the same in every round.
 
 ## Sources (Can skip)
 

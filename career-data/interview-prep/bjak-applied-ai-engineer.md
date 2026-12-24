@@ -149,7 +149,7 @@ Missing from the site:
 - The coding test (risk in the report; [18]): there is no shortcut. Practice timed problems in Python; if stuck, write a correct slower version first and say how you would improve it.
 - KYC, fraud and banking: the report rates your fintech fit strong through the Proptimal financial modeling agent, a crypto market-data agent and support automation ([18]), but none of it is KYC. Say so, and point to the same pattern: documents in, checks, a person approves.
 - Two form questions to be ready for (report 062; [18]): the application form asked about Node.js at work and about AI evaluation frameworks. Be ready with one true example of each, name only tools you really used, and say plainly where your experience ends. Expect to read a small async function in JavaScript or TypeScript; cv.md lists Next.js and React. Node.js may matter more than the posting suggests (see the technical interview). (Rewritten on 2026-12-23 in the review, so that the card no longer says what was answered on the form.)
-- Pay is not posted ([1] [18]): the form did not ask for pay. If the recruiter asks, use your standing answer (see the evaluation report, Block D) and ask for their range first.
+- Pay is not posted ([1] [18]): the form did not ask for pay. If the recruiter asks, use your standing answer (in `private/career-profile/profile-private.md`, not in git) and ask for their range first.
 - Mass posting and two applications (risk in the report; [18]): if asked, say both postings fit your agent and finance work, and ask which team fits you best.
 
 ## Sources (Can skip)

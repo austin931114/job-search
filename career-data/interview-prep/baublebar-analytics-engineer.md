@@ -39,7 +39,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 ### Recruiter or HR screen (Less important)
 - What they probe: not reported. The application form asked for a target salary and whether you can work core hours of 9:00 am to 6:00 pm Eastern ([1] [12]). Likely: why BaubleBar, the remote setup, pay [inferred from JD].
 - Follow-up depth: none found (no data-role report in two searches).
-- What a strong answer shows: for pay, give the same number you gave on the form (see the tracker note); the posted starting range is $105,000 to $115,000 ([1]). Then ask for the steps and whether there is a SQL test or a take-home.
+- What a strong answer shows: for pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git); the posted starting range is $105,000 to $115,000 ([1]). Then ask for the steps and whether there is a SQL test or a take-home.
 
 ### SQL and data modeling (More important)
 - What they probe [inferred from JD]: joins, CTEs, aggregations, window functions, conditional logic and multi-step transformations; grain, relationships, cardinality, duplication, nulls and unexpected results; staging, intermediate, dimensional, fact and reporting layers; refactoring models as needs change (as of 2026-10-20; [1]).

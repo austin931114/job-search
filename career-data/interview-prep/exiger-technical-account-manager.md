@@ -47,7 +47,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 - What a strong answer shows:
   - A one-minute story: client-facing technical work, pipelines and integrations, and one fault you traced end to end.
   - One sentence on what Exiger does (supply chain and third-party risk, 1EXIGER.AI) and why the TAM seat matters after implementation.
-  - On pay, give the same number you gave on the form (see the tracker note). Ask the government account question here.
+  - On pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). Ask the government account question here.
 
 ### Technical round (More important)
 - What they probe [inferred from JD]: Python and SQL; pipelines (Airflow, Spark, pandas, dbt); PostgreSQL or Snowflake; ML deployment and monitoring on AWS or Azure; reading logs and data flows; API updates, configuration changes, credential rotations and change orders; documented versus actual configuration; release impact; REST APIs, SFTP, SSO/SAML and webhooks (preferred) (as of 2026-12-23; [1]).

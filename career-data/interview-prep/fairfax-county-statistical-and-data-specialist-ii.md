@@ -67,7 +67,7 @@ No drug test is named on the county pages read (as of 2026-12-23; [1]). The Dece
 ### References, background checks and offer (Less important)
 - References are collected at the interview stage (as of 2024-12; [4]). Have three ready.
 - This job needs criminal background and Child Protective Services Registry checks (as of 2026-12; [8]).
-- Pay starts at the range minimum unless the agency justifies more, never above the midpoint without extra approval (as of 2026-12-23; [3] [7]). If asked about pay, give the same number you gave on the form (see the tracker note).
+- Pay starts at the range minimum unless the agency justifies more, never above the midpoint without extra approval (as of 2026-12-23; [3] [7]). If asked about pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 
 ## Values and the behavioral round (More important)
 

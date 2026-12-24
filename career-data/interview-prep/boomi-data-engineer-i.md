@@ -198,6 +198,6 @@ Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, t
 21. Boomi blog, "What to Expect During the Interview Process at Boomi", https://boomi.com/blog/boomi-interview-what-to-expect/, published 2023-03-16, read in full 2026-12-23 (the steps, HackerRank for technical roles, a possible presentation on an assignment, and tips; no timeline). employer page [2023 source; no newer employer page found]
 22. Boomi, "Boomi Data Hub" product page, https://boomi.com/platform/data-hub/, no date shown (copyright 2026), read in full 2026-12-23. employer page
 23. Boomi, Elementary Data product page, https://boomi.com/platform/elementary-data/, no date shown, read in full 2026-12-23 (it links Boomi's release on the purchase and a page saying Elementary is joining Boomi). employer page
-24. Application draft 159, ../application-drafts/159-boomi-2026-12-23.md (the form's questions and the answers given), read 2026-12-23. local file
+24. Application draft 159, ../application-drafts/159-boomi-2026-12-23.md (now a short public stub; the form's questions and the answers given are in `private/application-drafts/`, not in git), read 2026-12-23. local file
 
 Mandarin sources: one search on 2026-12-23 (search 15, Boomi data engineer with Chinese terms for interview write-ups and 1point3acres) found 0 interview posts; Zhihu and Xiaohongshu were not searched by name for Boomi ([19]). None found is a fact about this search, not proof that no post exists.

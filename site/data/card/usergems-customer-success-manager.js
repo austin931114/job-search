@@ -12,14 +12,14 @@ window.CARD["usergems-customer-success-manager"] = {
  "status": "Applied",
  "job": "implementation",
  "line": "recruiter or agency screen (possibly a recorded video), hiring manager, one or two team conversations, a presentation or mock account review, then the head of Customer Success with a team lead; about 4 to 5 rounds over 4 to 8 weeks.",
- "risk": "a commercial CSM job (renewals, upsell and a net retention target from day 60) that requires customer success years and Salesforce, which you do not have.",
+ "risk": "a commercial CSM job (renewals, finding upsell and a net retention target from day 60, while an expansion account manager closes the upsells) that requires customer success years and Salesforce, which you do not have.",
  "first": [
   "tam-account",
   "metrics",
   "gtm-build"
  ],
  "short": [
-  "What decides it: commercial ownership. This CSM owns adoption, retention, renewals and upsell for mid-market and enterprise customers, and carries a net retention target from day 60 (as of 2026-12-22). That is more commercial than the advisory CSM the study site describes, so talk about renewals and growth as yours.",
+  "What decides it: commercial ownership. This CSM owns adoption, retention and renewals for mid-market and enterprise customers, finds upsell and whitespace, and carries a net retention target from day 60 (as of 2026-12-22). An expansion account manager owns the expansion pipeline and closes the upsells (as of 2026-12-23). Talk about renewals as yours and upsell as something you find and hand over.",
   "The one exercise: a mock account review. CSM loops had a presentation (2024) and a \"mock account review\" that one candidate called too much work for the pay (as of 2026-01-15) [candidate reports only]. Build 10 minutes on a made-up customer: goals, adoption of signals and plays, pipeline and meetings sourced, ROI against cost, risks before renewal, one expansion idea, and a mutual action plan with dates [inferred from JD].",
   "The rounds: recruiter or agency screen, hiring manager, one or two team conversations, the work sample, then the head of CS with another team lead; a 2024 loop ended with the CEO. CSM loops average 31 days on Glassdoor, and the 2026 one took 2 months (as of 2026-12-23) [candidate reports only]. A recorded screen is possible: in 2025, one Account Executive candidate recorded a 3 to 5 minute Loom video instead of a phone screen (as of 2025-09-03), and in 2024 a CSM candidate's recruiter asked to record the first screening call (as of 2024-08-10) [candidate reports only].",
   "Biggest gap: 2 to 4 years in customer success hitting metrics, and at least 1 year of Salesforce, are required; you have neither (as of 2026-12-22). Answer: \"I have not carried a retention number. I have built what customer teams use and measured it: KPI dashboards for Aden, and a support classifier that cut processing time 90% at Volvo Cars. I would learn Salesforce and your renewal motion in the first 30 days, as your ramp plan sets out.\"",
@@ -72,7 +72,7 @@ window.CARD["usergems-customer-success-manager"] = {
  "ask": [
   "\"What net retention target does a new CSM carry by day 60, and how is it measured?\"",
   "\"How many accounts and how much ARR are in a typical book, and how does it split between mid-market and enterprise?\"",
-  "\"How do CSMs and the Account Manager for expansion split upsell?\"",
+  "\"How does an upsell a CSM finds pass to the expansion account manager, and does it count toward the CSM's net retention target?\"",
   "\"How are customers adopting Gem-E for ABM and the MCP, and how does that change the ROI story at renewal?\"",
   "For the recruiter: \"For the mock account review, what data do you give me, how long should I spend, and who is in the room?\""
  ],
@@ -89,7 +89,7 @@ window.CARD["usergems-customer-success-manager"] = {
    "ids": [
     "onboarding"
    ],
-   "why": "health scores, success plans, EBRs, churn. The site's CSM card puts renewal strategy \"in support of the AE or Renewals Manager, not as a salesperson\"; at UserGems the CSM owns renewals and upsell with a net retention target, so practice the commercial version."
+   "why": "health scores, success plans, EBRs, churn. The site's CSM card puts renewal strategy \"in support of the AE or Renewals Manager, not as a salesperson\"; at UserGems the CSM owns renewals and a net retention target and finds upsell, which an expansion account manager closes, so practice the commercial version."
   },
   {
    "tier": "more",
@@ -174,6 +174,6 @@ window.CARD["usergems-customer-success-manager"] = {
   "Account-based marketing (ABM) and buying signals: job changes and website visits. The site defines intent signals (`gtm-build`) and the roles in a buying group (`discovery`), not these.",
   "Mutual action plans: named in the posting.",
   "Salesforce for a CSM: renewal opportunities and the views a CSM works from. \"Leads, contacts, accounts and opportunities\" (`crm-data`) defines Salesforce's records, but not a CSM's use of them.",
-  "Renewal and expansion talks against a net retention target, as the owner of the number. `ind-saas` now gives NRR and GRR medians, and the industry guide's practice questions include a renewal where the customer cuts seats by 30%; planning a book of accounts against the target and leading the upsell talk are not covered."
+  "Renewal and expansion talks against a net retention target, as the owner of the number. `ind-saas` now gives NRR and GRR medians, and the industry guide's practice questions include a renewal where the customer cuts seats by 30%; planning a book of accounts against the target is not covered."
  ]
 };

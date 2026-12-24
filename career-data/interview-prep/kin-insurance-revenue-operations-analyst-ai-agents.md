@@ -41,7 +41,7 @@ Typical: not stated for this role. The posting says the process varies by role (
 - What they probe: most Kin processes start with a short recruiter call (reviews of 2019 to 2026; [14]) [candidate reports only].
 - Likely questions [inferred from JD]: Why revenue operations and AI agents? Why an entry-level seat? Are you willing to attend huddles, review call recordings and shadow agents? Which allowed state do you live in?
 - Follow-up depth: not reported.
-- What a strong answer shows: a clear reason for this level (hands-on agent QA and experiments are what you want to do), and comfort with listening to calls. The posted pay is $70K to $80K plus equity (as of 2026-12-18; [1]); the form asked no salary question (see the tracker note).
+- What a strong answer shows: a clear reason for this level (hands-on agent QA and experiments are what you want to do), and comfort with listening to calls. The posted pay is $70K to $80K plus equity (as of 2026-12-18; [1]); the form asked no salary question (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 
 ### Hiring manager interview (More important)
 - What they probe [inferred from JD]: QA across agents and escalation of issues; building, iterating and deploying agents; dashboards and reports on agent health; A/B tests with clean test and control environments and readouts; drivers of operational metrics; written summaries; working with RevOps, Product, Finance and Marketing; how agents interact with the CRM and the policy administration platform (as of 2026-12-18; [1]).

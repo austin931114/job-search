@@ -41,7 +41,7 @@ No take-home and no separate behavioral round are reported (as of 2026-11; [3]).
 - They probe background, projects, motivation and autonomy (as of 2026-11; [3]).
 - Questions reported: the project you are proudest of, and what you personally built in it, as opposed to the team (as of 2025; [4]) [candidate reports only, 1 of 1]. Likely: why forward deployed, why voice AI, and how much customer travel you can do [inferred from JD].
 - Follow-up depth: the recruiter kept pressing on individual contributions (as of 2025; [4]) [candidate reports only].
-- A strong answer: a 2-minute version of the Proptimal agent with your own part and one number; a clear yes to regular customer onsites, which the posting promises (as of 2026-12-23; [1]). Ask for the pay range and the travel share (report 079). The form did not ask for pay; if asked, use the standing answer in report 079, section D.
+- A strong answer: a 2-minute version of the Proptimal agent with your own part and one number; a clear yes to regular customer onsites, which the posting promises (as of 2026-12-23; [1]). Ask for the pay range and the travel share (report 079). The form did not ask for pay; if asked, use the standing answer in `private/career-profile/profile-private.md` (not in git).
 
 ### Online test (More important)
 - Shape: CodeSignal, 60 minutes, medium pattern-based tasks with runnable tests, graded on fluency, correctness, clarity and use of time; no behavioral part (as of 2026-11; [3]).

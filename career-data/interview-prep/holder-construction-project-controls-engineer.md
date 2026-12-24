@@ -42,7 +42,7 @@ Typical: 2 steps after the application (a short recruiter or HR phone screen, th
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute answer: the data accuracy work you have done, and why data center construction and this project.
-  - On pay, give the same number you gave on the form (see the tracker note). The posting gives no range ([1]).
+  - On pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posting gives no range ([1]).
   - Ask whether the Manassas seat is still open, and what MEP manifest billing means on this project.
 
 ### Interviews with the team and leaders (More important)

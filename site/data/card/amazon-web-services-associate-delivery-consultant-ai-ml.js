@@ -11,7 +11,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
  "score": "4.2",
  "status": "Applied",
  "job": "implementation",
- "line": "maybe a work style assessment and a work sample simulation, one or two phone screens of 30 to 60 minutes (questions from your resume plus Leadership Principles, and in one 2025 report a medium LeetCode-style problem), then a loop of 4 to 6 interviews of 45 to 60 minutes with a Bar Raiser; decisions within 2 and 5 business days, about 3 to 6 weeks in all (as of 2025).",
+ "line": "maybe a work style assessment and a work sample simulation; one or two phone screens of 30 to 45 minutes (about 1 hour in three reports from 2021 and 2022 [candidate reports only]), with questions from your resume and the Leadership Principles, and in one 2025 report a medium LeetCode-style problem; then a loop of 4 to 6 interviews of 45 to 60 minutes with a Bar Raiser; a decision within 2 business days after a phone screen and 5 after the loop, about 3 to 6 weeks in all (as of 2025).",
  "risk": "every interview scores the Leadership Principles, and the story bank has no story yet for Have Backbone; Disagree and Commit, the weakest principle in your practice runs, so find a real disagreement and write it up before the phone screen.",
  "first": [
   "stories",
@@ -19,15 +19,15 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   "aws-core"
  ],
  "short": [
-  "What decides it: the Leadership Principles, which Amazon says every interview assesses, at any role or level, usually without telling you which one (read 2026-12-23). The loop is 4 to 6 interviews of 45 to 60 minutes with a Bar Raiser from outside the team, and technical roles spend about half of it on technical work (as of 2025-04-08). This posting is filed under Software Development, so expect a technical half [inferred from JD]. For AWS Professional Services (ProServe) consultants, a 2020 report gives a technical fundamentals phone screen, then 4 or 5 one-on-one interviews with one whiteboard session and no LeetCode-style questions; a 2025 associate report had a medium LeetCode-style problem and three principle questions with follow-ups in the first phone interview, then a loop of 5 to 7 hours that the recruiter said would have no LeetCode-type questions [candidate reports only, 2 read in full].",
-  "The tests to practice: if invited, a work style assessment on the principles (10 to 20 minutes) and a work sample simulation of job tasks (20 to 60 minutes), some with a deadline (read 2026-12-23). The site's Amazon's work style survey and work simulation and the work styles drill cover both. Also warm up on easy to medium Python problems, because of.",
-  "The site already covers ProServe: start with the topic Delivery consultant, built on 9 ProServe reports, then the study sheet's round AWS Professional Services. For the AWS technical part, use the site's support guides, made for the Support Engineer II interviews, instead of new notes: networking, web apps on AWS, databases, DevOps and design.",
-  "Biggest gap, and an honest answer: your cloud architecture is mostly Azure (Terraform, Kubernetes and Helm); the CV lists S3, EC2, Lambda, SageMaker and one API on AWS, but not RDS, IAM, VPC or CloudFormation, and has no migration project, though migration is a stated duty (as of 2026-12-22). Say: \"I designed an enterprise Spark platform's architecture on Azure with Terraform, and I deployed a cancer-detection model as an API on AWS. Here is that platform drawn in AWS services, and here is how I would plan a move to AWS.\" Prepare that drawing before the loop.",
+  "What decides it: the Leadership Principles, which Amazon says every interview assesses, at any role or level, usually without telling you which one (read 2026-12-23). The loop is 4 to 6 interviews of 45 to 60 minutes with a Bar Raiser from outside the team, and technical roles spend about half of it on technical work (as of 2025-04-08). This posting is filed under Software Development, so expect a technical half [inferred from JD]. For AWS Professional Services (ProServe) consultants, a 2020 report gives a technical fundamentals phone screen, then 4 or 5 one-on-one interviews with one whiteboard session and no LeetCode-style questions; a 2025 associate report had a medium LeetCode-style problem and three principle questions with follow-ups in the first phone interview, and the recruiter said the loop ahead would take 5 to 7 hours with no LeetCode-type questions [candidate reports only, 2 read in full].",
+  "The tests to practice: if invited, a work style assessment on the principles (10 to 20 minutes) and a work sample simulation of job tasks (20 to 60 minutes), some with a deadline (read 2026-12-23). The site's Amazon's work style survey and work simulation and the work styles drill cover both. Also warm up on easy to medium Python problems: one 2025 phone screen had a medium one, and the site's ProServe topic cites a Glassdoor summary, updated November 2025, of loops with 2 coding rounds [candidate reports only].",
+  "The site already covers ProServe: start with the topic Delivery consultant, built on 9 ProServe reports, then the study sheet's round AWS Professional Services. For the AWS technical part, use the guides the site already has instead of new notes: the ones the support role uses for the Support Engineer II interviews, networking, web apps on AWS, databases and DevOps, and the solutions role's design guide for the whiteboard.",
+  "Biggest gap, and an honest answer: your cloud architecture is mostly Azure (Terraform, Kubernetes and Helm); the CV lists S3, EC2, Lambda and SageMaker among its skills and one model deployed as an API on AWS, but not RDS, IAM, VPC or CloudFormation, and has no migration project, though migration is a stated duty (as of 2026-12-22). Say: \"I designed an enterprise Spark platform's architecture on Azure with Terraform, and I deployed a cancer-detection model as an API on AWS. Here is that platform drawn in AWS services, and here is how I would plan a move to AWS.\" Prepare that drawing before the loop.",
   "For \"why AWS\": A2C Delivery, the early-career team behind this seat, says its consultants use generative and agentic AI on customer work (2026-10-21); ProServe's Delivery Agent now works beside consultants on engagements worldwide, and AWS says \"This is not a pilot\" (2026-06-12); and AWS sales grew 39% in Q3 2026, to $46.0 billion.",
-  "Before the recruiter call: decide on five office days a week, the Amazon rule since 2025-01-02, and on travel. This posting lists only on-site locations and says nothing about travel, while the A2C intern postings say the full-time role has up to 75% travel (2026-10-21). Ask."
+  "Before the recruiter call: decide on five office days a week, the Amazon rule since 2025-01-02, which the A2C manager posting of 2026-09-17 repeats as at least 5 days a week in an AWS office or at customer sites, and on travel. This posting lists only on-site locations and says nothing about travel, while the A2C intern postings say the full-time role has up to 75% travel (2026-10-21). Ask."
  ],
  "steps": {
-  "lead": "Typical: an online assessment for some roles, one or two phone screens, then a loop; about 3 to 6 weeks from start to end (as of 2025-02-19). Amazon's own pages give the steps, lengths and decision times ( to). The ProServe detail comes from reports for nearby associate and consultant titles; none is for this AI/ML associate title ( to).",
+  "lead": "Typical: for some roles, online assessments when you apply or after; one or two phone screens, which Amazon's 2025 article says may be followed by role-specific assessments; then a loop; about 3 to 6 weeks in all (as of 2025-02-19). Amazon's own pages give the steps, lengths and decision times ( to). The ProServe detail comes from reports for nearby associate and consultant titles; none is for this AI/ML associate title ( to).",
   "head": [
    "Step",
    "Format, length, platform",
@@ -49,7 +49,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    ],
    [
     "Loop",
-    "4 to 6 interviews of 45 to 60 minutes (Amazon); 5 to 7 hours in a 2025 report; 4 or 5 one-on-ones with one whiteboard session in a 2020 report; in person or by video",
+    "4 to 6 interviews of 45 to 60 minutes (Amazon); 5 to 7 hours expected in a 2025 report; 4 or 5 one-on-ones with one whiteboard session in a 2020 report; in person or by video",
     "2 to 7 people: the hiring manager, team members, stakeholders and a Bar Raiser",
     "The principles in every interview; technical work about half the loop for technical roles; architecture and application design in a 2021 report"
    ],
@@ -99,7 +99,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "aws-core"
    ],
-   "why": "the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and its terms list the Well-Architected Framework's six pillars, which the report asks you to learn."
+   "why": "the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and the subject's terms list the Well-Architected Framework's six pillars, which report 118 asks you to learn."
   },
   {
    "tier": "more",
@@ -183,7 +183,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "explain"
    ],
-   "why": "the posting asks you to explain to technical and non-technical audiences."
+   "why": "the posting prefers someone who explains technical ideas to technical and non-technical audiences."
   },
   {
    "tier": "more",
@@ -197,7 +197,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "design-cloud"
    ],
-   "why": "scalable, secure AWS solutions; the seven migration choices sit here too."
+   "why": "scalable, secure AWS solutions; its topic Replace an old system: move, check, switch, and a way back lists AWS's seven migration choices."
   },
   {
    "tier": "more",
@@ -218,7 +218,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "code-puzzle"
    ],
-   "why": "a 2025 associate phone screen had a medium LeetCode-style problem."
+   "why": "a 2025 associate phone screen had a medium LeetCode-style problem, and a November 2025 Glassdoor summary that the site cites names 2 coding rounds in the loop [candidate reports only]."
   },
   {
    "tier": "more",
@@ -226,6 +226,13 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
     "sql"
    ],
    "why": "the posting names SQL and PostgreSQL."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "db-choose"
+   ],
+   "why": "RDS is named in the posting, not in your CV, and this subject's terms cover RDS."
   },
   {
    "tier": "more",
@@ -253,7 +260,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "net-short"
    ],
-   "why": "the site's AWS round lists it, and a 2022 phone screen covered networking (search summary)."
+   "why": "the site's AWS round lists it, and a 2022 phone screen covered networking (search summary) [candidate reports only]."
   },
   {
    "tier": "less",

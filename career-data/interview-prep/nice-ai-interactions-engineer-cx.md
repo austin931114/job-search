@@ -19,7 +19,7 @@
 - The one case to practice: in 20 minutes, design a virtual agent for one use case (for example, a customer who wants to change a delivery date): intents, the happy path, two failure paths, the handover to a human agent, and how you would test it. Then present it as you would in a customer workshop [inferred from JD].
 - Biggest gap: no CCaaS, ACD or IVR work and no conversation designer title (report 065). Honest answer: you have built LLM agents with a person in the loop and measured them, and you have learned how Cognigy builds agents and the contact center words (see Gaps).
 - For "why NiCE": AI annual recurring revenue grew 46% to $392 million (as of 2026-11-04; [9]), and on the results call the CEO said that within AI, Cognigy "continues to be the key growth driver" (the transcript spells it "NICE Cognitive"; as of 2026-11-04; [19]).
-- If pay comes up: give the same number you gave on the form (see the tracker note). The posted range is $102,080 to $125,280 a year, and the role may also be eligible for an annual bonus (as of 2026-12-23; [1]).
+- If pay comes up: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posted range is $102,080 to $125,280 a year, and the role may also be eligible for an annual bonus (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
 

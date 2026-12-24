@@ -43,7 +43,7 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 
 ### Recruiter screen (More important)
 - Reported: no questions for the recruiter. A 2021 Data Migration Engineer's first round covered work history and the job's basics ([16] [candidate reports only; old; different role]). A June 2021 applicant who applied online had a basic interview that opened with questions on willingness to work extra hours, and heard nothing after (added 2026-12-23 in the review; [10] [candidate reports only; old; role not shown]). One candidate said the process felt rushed and the recruiter stopped replying (date not shown; [10] [candidate reports only, 1 of about 6]).
-- Likely questions [inferred from JD]: your no-code and Asana experience; PMO or healthcare background; years of experience (3 to 5 required, 5 or more preferred); pay. The posted base is $125,000 to $145,000 (as of 2026-12-17; [1]). If asked for a number, give the same number you gave on the form (see the tracker note).
+- Likely questions [inferred from JD]: your no-code and Asana experience; PMO or healthcare background; years of experience (3 to 5 required, 5 or more preferred); pay. The posted base is $125,000 to $145,000 (as of 2026-12-17; [1]). If asked for a number, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 - Follow-up depth: not reported.
 - A strong answer: lead with automation that saved measured time (support processing time down 90% at Volvo Cars, validation time down 50% at Stampin' Up!), requirements turned into specs as product owner at Proptimal, and BI dashboards for KPI tracking at Aden; then say plainly that Asana AI Studio is new to you [2].
 

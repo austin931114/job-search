@@ -44,7 +44,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 - Follow-up depth: not reported.
 - A strong answer shows:
   - A one-minute story: you build the kind of systems customers buy and explain them; solution engineer for a client since October 2024; a support classifier that cut processing time 90% ([15]).
-  - Pay: ask for their range first. If they ask for a number, give the same number you gave on the form (the application draft records it; the tracker note does not).
+  - Pay: ask for their range first. If they ask for a number, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 
 ### Online test (Less important)
 - Not reported for any non-developer role at Appspace. A developer in Malaysia had an online technical test with screen sharing (date not shown; [14]) [candidate reports only]. The careers page says some specialty roles may add a skills assessment ([2]). No reports either way for this role: ask the recruiter.

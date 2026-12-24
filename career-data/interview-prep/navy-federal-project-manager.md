@@ -41,7 +41,7 @@ Case, take-home or tool test: not reported.
 
 ### Recruiter or phone screen (More important)
 - Prepare the elevator pitch the guide asks for: who you are, your goals, what you add (as of 2026-12-23; [1]).
-- Expect: your project management years (2 or more asked), tools, the hybrid schedule of at least 3 days on site in Vienna or Pensacola, Monday to Friday 8:00 to 4:30 (as of 2026-12-21; [4]). If asked about pay, give the same number you gave on the form (see the tracker note).
+- Expect: your project management years (2 or more asked), tools, the hybrid schedule of at least 3 days on site in Vienna or Pensacola, Monday to Friday 8:00 to 4:30 (as of 2026-12-21; [4]). If asked about pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 - Follow-up depth: not reported.
 
 ### Panel interview (More important)

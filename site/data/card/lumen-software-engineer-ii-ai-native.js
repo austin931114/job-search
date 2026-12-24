@@ -24,7 +24,7 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
   "After Vervoe: a recruiter asks basic pre-screening questions, then the hiring manager asks skill and behavior questions, by video (as of 2026-12-23). Software engineer reports add one to three technical rounds and a panel (2024 to 2026) [candidate reports only].",
   "The one thing to practice: a 3-minute demo story of a prototype you built fast with Claude Code or Copilot, and exactly how you checked the AI's code (report 096). Also review data structures and algorithms in Python: the posting asks for strong computer science fundamentals (as of 2026-12-21).",
   "For \"why Lumen\": the chief technology and product officer wants new product development to take half the time, and engineers already use GitHub Copilot with OpenAI and Anthropic models (as of 2026-03-18).",
-  "If pay comes up: give the same number you gave on the form (see the tracker note). Lumen's posted base range for Virginia is $73,013 to $97,350 (as of 2026-12-23)."
+  "If pay comes up: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). Lumen's posted base range for Virginia is $73,013 to $97,350 (as of 2026-12-23)."
  ],
  "steps": {
   "lead": "Typical: a Vervoe assessment for some roles, a recruiter pre-screen, then hiring manager interviews; the FAQ says the process takes several weeks (as of 2026-12-23). Glassdoor's software engineer average is 11 days across 52 interviews, against 24 days for all Lumen roles (date not shown), and Interview Query describes two rounds over about a month (date not shown) [candidate reports only].",

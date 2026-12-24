@@ -45,7 +45,7 @@ A model from another company, not Adaption: a GTM engineering posting at Ashby, 
 - No reported questions exist for this employer (as of 2026-12-23).
 - Likely questions [inferred from JD]: why a founding GTM role after data and AI engineering; who buys Adaptive Data and AutoScientist, and how you would find them; how the hybrid setup with SF HQ visits and offsites works for you ([1]).
 - Follow-up depth: not reported; no candidate report exists for Adaption.
-- A strong answer ties your pipelines and agents to the posting's scorecard (meetings booked, pipeline created, hours saved) and says plainly that sales tooling is new. Pay is not posted (as of 2026-12-21; [1]); if the form asked for a number, give the same one (see the tracker note).
+- A strong answer ties your pipelines and agents to the posting's scorecard (meetings booked, pipeline created, hours saved) and says plainly that sales tooling is new. Pay is not posted (as of 2026-12-21; [1]); if the form asked for a number, give the same one (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
 
 ### Deep dive on what you built (More important)
 - Likely questions [inferred from JD]: walk me through a pipeline you built end to end; how would you join CRM, product usage and enrichment data in Postgres and keep one source of truth?

@@ -19,7 +19,7 @@
 - After Vervoe: a recruiter asks basic pre-screening questions, then the hiring manager asks skill and behavior questions, by video (as of 2026-12-23; [3]). Software engineer reports add one to three technical rounds and a panel (2024 to 2026; [13] [15] [16]) [candidate reports only].
 - The one thing to practice: a 3-minute demo story of a prototype you built fast with Claude Code or Copilot, and exactly how you checked the AI's code (report 096). Also review data structures and algorithms in Python: the posting asks for strong computer science fundamentals (as of 2026-12-21; [1]).
 - For "why Lumen": the chief technology and product officer wants new product development to take half the time, and engineers already use GitHub Copilot with OpenAI and Anthropic models (as of 2026-03-18; [8]).
-- If pay comes up: give the same number you gave on the form (see the tracker note). Lumen's posted base range for Virginia is $73,013 to $97,350 (as of 2026-12-23; [1]).
+- If pay comes up: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). Lumen's posted base range for Virginia is $73,013 to $97,350 (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
 

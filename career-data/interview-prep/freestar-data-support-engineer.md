@@ -39,7 +39,7 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 - What they probe: background and fit. Reported as relaxed (marketing, 2025; [14]) and friendly, with an automated rejection later (2026; [15]) [candidate reports only, 2 of 4].
 - Likely questions [inferred from JD]: Why data support after engineering work? How do you work in a fully remote team across countries? What have you done in BigQuery?
 - Follow-up depth: not reported.
-- What a strong answer shows: "I like finding out why a number is wrong and explaining it" in one sentence, then one example with a count. If pay comes up, give the same number you gave on the form (see question 10 in [the application draft](../application-drafts/045-freestar-2026-12-18.md)).
+- What a strong answer shows: "I like finding out why a number is wrong and explaining it" in one sentence, then one example with a count. If pay comes up, give the same number you gave on the form (see question 10 in the private copy of draft 045, `private/application-drafts/045-freestar-2026-12-18.md`, which is not in git).
 
 ### Technical or SQL round (More important)
 - What they probe [inferred from JD]: BigQuery SQL; Python to read and debug Airflow DAGs and to pull APIs; Zendesk and Jira tickets on revenue discrepancies, mapping gaps and partner feed differences; monitoring Airflow DAGs and Dataflow jobs; month-end revenue share, payout and invoice reconciliation; Claude Code with output checked before any number is shared (as of 2026-12-16; [1]).

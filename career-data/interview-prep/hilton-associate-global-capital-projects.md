@@ -40,7 +40,7 @@ Typical: 2 to 3 steps after the application (a recruiter screen, a hiring manage
 - Questions reported: walk me through your resume and past experience (McLean, Aug 2026); a question about hospitality (Nov 2025) ([4]) [candidate reports only].
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - On pay, give the same number you gave on the form (see the tracker note). The posted range is $57,500 to $80,000 a year plus the Hilton Annual Incentive (Bonus) Plan (as of 2026-12-23; [1]).
+  - On pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posted range is $57,500 to $80,000 a year plus the Hilton Annual Incentive (Bonus) Plan (as of 2026-12-23; [1]).
   - One sentence on why a data person fits a capital projects team: budgets, dashboards and executive reporting are half the posting ([1]).
   - Ask whether the job is on-site every day: the text says on-site at headquarters, while the Oracle job record says Hybrid (as of 2026-12-23; [1]).
 

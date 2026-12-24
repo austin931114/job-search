@@ -44,7 +44,7 @@ Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 mont
 
 ### Hiring manager (More important)
 - Reported: none for this job; no reports either way.
-- The application form asked for one data transformation task: the goal and data formats, how you did it, and the biggest challenge (as of 2026-12-23; [18]). Re-read your answer in the application draft before this round.
+- The application form asked for one data transformation task: the goal and data formats, how you did it, and the biggest challenge (as of 2026-12-23; [18]). Re-read your answer in the private copy of the application draft (`private/application-drafts/`, not in git) before this round.
 - Likely [inferred from JD]: Walk me through a data transformation you built: source format, target format, edge cases, how you checked it. What XSLT or XPath have you written, or how would you learn it this week? A client's feed was rejected by Google Shopping: how do you find out why? How do you double-check a mapping before it goes live? When did you escalate something outside your scope? How do you work with a team across time zones?
 - Follow-up depth, on the pattern of the one technical question reported: a 2025 infrastructure loop asked why a web server was not responding, and the cause was DNS, not the server; the question was built so the first guess is wrong (as of 2026-01-12; [8]) [candidate reports only]. For a rejected feed: read the channel's error report first, then the attribute in the source data, then the transformation rule, and say why in that order.
 

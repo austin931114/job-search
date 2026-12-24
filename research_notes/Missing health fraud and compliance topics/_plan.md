@@ -35,3 +35,7 @@ Eight writers ran in parallel, each with the same brief (format, rules and tags)
 ## Left to other sessions
 
 From index item 1 of `index-acquia-to-ellkay.md`, only the C-CDA and clearinghouse parts are in this list. E-prescriptions (EPCS) and lab orders (Canvas Medical), eligibility files (Carrot), hospital supply rooms (Chooch) and archiving an old clinical system (ELLKAY) were not assigned here. SIPREC and voice capture (NICE) belong to the contact center item.
+
+## After the study modes note (2026-12-23, 18:17)
+
+The shared note on the study modes format arrived after the writers had finished, so each writer trimmed its own draft to the format's limits (a short answer of at most 75 words, 3 to 5 key points, follow-up answers of at most 30 words, traps of at most 40, and 3 check questions per section) and added the interview question each short answer answers. Facts and numbers did not change; details cut from a short answer moved to the deep dive. The counts of follow-ups and key points in the writers' notes describe the drafts before that trim. The coordinator rechecked every new check answer that carries a number.
