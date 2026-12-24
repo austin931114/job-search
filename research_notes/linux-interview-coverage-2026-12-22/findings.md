@@ -98,11 +98,11 @@ Sources: <https://handbook.gitlab.com/handbook/hiring/interviewing/customer-supp
 
 DEEPER ROLES: production engineer and SRE interviews go deeper than support interviews, so use them as the upper limit and not as the target. A Meta Production Engineer candidate (E4, March 2025) had a separate Linux round on memory management, processes, file systems, security basics and basic networking.
 
-Evidence: Type: first-hand reports, 1 voted and 3 more. The Meta 2025 author gives no questions or depth because of a confidentiality agreement, and the newsletter may retell other people's interviews. The screening exercise there was a website outage whose cause was a full disk, while the interviewer kept changing the situation. Checked by me: a second Meta candidate (December 2024) met three forms in one round: troubleshoot a server, explain command output, explain internals. Extracted but not re-read: a Google SRE report of about 2025, with a spoken incident in which the interviewer supplied the command output, and an Amazon L5 Systems Development Engineer (June 2025) with zombies, the /proc folder and sudden network latency.
+Evidence: Type: first-hand reports, 1 voted and 3 more. The Meta 2025 author gives no questions or depth because of a confidentiality agreement, and the newsletter may retell other people's interviews. The screening exercise there was a website outage whose cause was a full disk, while the interviewer kept changing the situation. Checked by me: a second Meta candidate (2024) met three forms in one round: troubleshoot a server, explain command output, explain internals. Extracted but not re-read: a Google SRE report of about 2025, with a spoken incident in which the interviewer supplied the command output, and an Amazon L5 Systems Development Engineer (June 2025) with zombies, the /proc folder and sudden network latency.
 
 Votes: 3-0 for the Meta report of 2025; the others were not voted
 
-Sources: <https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview>, <https://bala-krishnan.com/posts/18-meta/>, <https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4>, <https://www.teamblind.com/post/amazon-system-vs-software-development-engineer-interview-process-pvzsxvwb>
+Sources: <https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview>, a candidate's personal blog about Meta, 2024 (no link: the address names a private person), <https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4>, <https://www.teamblind.com/post/amazon-system-vs-software-development-engineer-interview-process-pvzsxvwb>
 
 ## 11. (high confidence)
 
@@ -148,11 +148,11 @@ Sources: <https://news.ycombinator.com/item?id=11624356>, <https://news.ycombina
 
 PRACTICE THAT CANDIDATES CREDIT: repairing broken practice servers (SadServers), Brendan Gregg's 60-second checklist for a slow server, and selected chapters of a few books. The RHCSA objectives are a useful check for basic administration, but not for internals.
 
-Evidence: Type: first-hand reports and official pages. Each item is credited by one or two people, all for SRE-type roles: SadServers by an Apple SRE candidate with an offer (2024), the checklist by a Meta candidate (December 2024, not hired). The checklist is uptime, dmesg, vmstat, mpstat, pidstat, iostat, free, sar (twice) and top. Books named: UNIX and Linux System Administration Handbook, Systems Performance, The Linux Programming Interface. The RHCSA objectives (EX200) name links, the full disk chain, NFS mounts, packages, file transfer and small scripts. They do not name virtual memory, fork, strace, sar, RAID, sysctl or SUID. LFCS, LPIC-1 and Linux+ were not checked.
+Evidence: Type: first-hand reports and official pages. Each item is credited by one or two people, all for SRE-type roles: SadServers by an Apple SRE candidate with an offer (2024), the checklist by a Meta candidate (2024, not hired). The checklist is uptime, dmesg, vmstat, mpstat, pidstat, iostat, free, sar (twice) and top. Books named: UNIX and Linux System Administration Handbook, Systems Performance, The Linux Programming Interface. The RHCSA objectives (EX200) name links, the full disk chain, NFS mounts, packages, file transfer and small scripts. They do not name virtual memory, fork, strace, sar, RAID, sysctl or SUID. LFCS, LPIC-1 and Linux+ were not checked.
 
 Votes: not voted
 
-Sources: <https://sadservers.com/>, <https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf>, <https://reliabilitywhisperer.substack.com/p/06-2024apple-sre-interview-experience>, <https://bala-krishnan.com/posts/18-meta/>, <https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam>
+Sources: <https://sadservers.com/>, <https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf>, <https://reliabilitywhisperer.substack.com/p/06-2024apple-sre-interview-experience>, a candidate's personal blog about Meta, 2024 (no link: the address names a private person), <https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam>
 
 ## 16. (medium confidence)
 

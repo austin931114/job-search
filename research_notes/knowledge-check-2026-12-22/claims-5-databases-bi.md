@@ -57,7 +57,7 @@ Date of the check: 2026-12-22. 389 claims checked on a page. F numbers point to 
 | db#t-migrate | DMS waits for the commit before it sends a transaction | holds | https://repost.aws/knowledge-center/dms-high-source-latency |
 | db#t-migrate | MySQL source: binlog_format ROW and automatic backups | holds | https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Source.MySQL.html |
 | db#t-migrate | a slot stays behind on a PostgreSQL source | holds | https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Source.PostgreSQL.html |
-| db#t-migrate | DMS can mean Developer and Mobile Services | holds | https://leozzmc.github.io/en/posts/c0ef3a5f.html |
+| db#t-migrate | DMS can mean Developer and Mobile Services | holds | https://atoz.amazon/en-us/jobs/job/10604685 (the area's full name) https://aws.amazon.com/jp/careers/teams/supportengineering/ (DMS as the name of a support area) |
 | db#t-migrate | the AWS posting names migrations | holds | https://www.amazon.jobs/en/jobs/10629585/cloud-support-engineer-databases |
 | db#t-joins | a WHERE filter cancels a left join (also run) | holds | https://www.postgresql.org/docs/current/queries-table-expressions.html |
 | db#t-joins | NOT IN with one NULL returns nothing (also run) | holds | https://www.postgresql.org/docs/current/functions-subquery.html |

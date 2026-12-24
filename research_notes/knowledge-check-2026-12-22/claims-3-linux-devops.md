@@ -360,8 +360,8 @@ Date of the check: 2026-12-22. "holds" means that the words on the linked page, 
 | devops#t-rounds | Nvidia: five rounds, the no came after the talk about behavior | holds | https://reliabilitywhisperer.substack.com/p/06-2025nvidia-sre-interview-experience |
 | devops#t-rounds | Apple 2024: 116 easy and medium puzzles, hundreds of flash cards, SadServers | holds | https://reliabilitywhisperer.substack.com/p/06-2024apple-sre-interview-experience |
 | devops#t-rounds | Meta: four weeks alone, then practice interviews | holds | https://reliabilitywhisperer.substack.com/p/2025-meta-from-prep-to-offer-my-meta |
-| devops#t-rounds | Google: Linux internals, and the application log was opened too late | holds | https://bala-krishnan.com/posts/google-sre-onsite/ |
-| devops#t-coding | Google: line by line, the interviewer asked for a sliding window | holds | https://bala-krishnan.com/posts/google-sre-onsite/ |
+| devops#t-rounds | Google: Linux internals, and the application log was opened too late | holds | a candidate's personal blog, 2022 (no link: the address names a private person) |
+| devops#t-coding | Google: line by line, the interviewer asked for a sliding window | holds | the same candidate's blog, 2022 (no link) |
 | devops#t-coding | about 32 companies in 2025 | holds | https://reliabilitywhisperer.substack.com/p/the-state-of-sredevops-interviews |
 | devops#t-coding | another task after 15 to 20 minutes without progress | holds | https://reliabilitywhisperer.substack.com/p/candidate-evaluation-pesre-coding |
 | devops#t-design | Etsy: the platform for an app that already exists | holds | https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience |

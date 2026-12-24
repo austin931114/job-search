@@ -130,7 +130,7 @@ None of this has had a test scan, because career-ops is not installed on this co
 ## 6. Poor value, skip
 
 - **HiringCafe:** blocks every automated read (Cloudflare 403), and has no public API. Check by hand only if you like its search.
-- **a16z portfolio board (runs on Consider):** 18,049 jobs, but in Northern Virginia nearly all are defense (Shield AI, Anduril, Saronic). Only Tanium fits, and its own board is better.
+- **a16z portfolio board (runs on Consider):** 18,049 jobs, but in Northern Virginia nearly all are at Shield AI, Anduril and Saronic. Only Tanium fits, and its own board is better.
 - **Insight Global:** its old job pages are gone and the new site is a JavaScript app.
 - **Dominion Energy:** its Northern Virginia jobs are mostly technician and field work; the analyst jobs are in Richmond. (Unverified)
 - **WMATA:** readable, but nearly all openings are operations and trades. (Unverified)
