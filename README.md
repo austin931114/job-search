@@ -46,9 +46,13 @@ The hooks run only when Claude Code is opened in the `job-search` folder itself.
 
 ## The practice site
 
-Open `site/index.html` in a browser (or `index.html` at the top, which opens it). It asks which interview is coming up. Type the title of the job or choose one of 16 job families, then the round. You get a study sheet: the subjects for that round in order of importance, with times. Each subject, such as DNS or window functions, has one page with the best text, the cases, the quiz, the exercises and the terms.
+Open `site/index.html` in a browser (or `index.html` at the top, which opens it). It asks which interview is coming up. Type the title of the job or choose one of 23 job families, then the round. You get a study sheet: the subjects for that round in order of importance, with times. Each subject, such as DNS or window functions, has one page with the best text, the cases, the quiz, the exercises and the terms.
 
 Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The full study plan of a role is one tap further down on the start page.
+
+**For an interview 1 hour to 2 days away,** choose the job, the round and the time left on the start page. You get a plan: timed blocks to do in order, with a quiz after each one. A job you applied to brings its own employer card (123 cards). You can also mix subjects from any job family into a plan of your own.
+
+**Each subject opens in one of two modes.** A quick review asks the question first, then shows the short answer, the key points, the follow-ups and the traps. A deep dive explains first and tests after. One tap switches.
 
 The 9 roles:
 
@@ -70,7 +74,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 |---|---|
 | `site/index.html` | The start page: which interview is coming up, a search by job title or word, the last sheet you used, and all subjects by group. With `?role=`: that role's full study plan in order of importance with times, ticks and live progress, the practice pages, related items from other roles, hiring stages, the checklist and the background |
 | `site/prepare.html` | `?job=fde` shows the rounds of a job family, and `&round=...` the study sheet of one round: what to expect, how sure the order is, the subjects by importance with ticks, one quiz for the whole sheet, and what to ask the recruiter |
-| `site/subjects.html` | All 153 subjects in 16 groups with times and ticks, and a search over names, guides, cases, terms and quiz questions |
+| `site/subjects.html` | All 314 subjects in 21 groups with times and ticks, and a search over names, guides, cases, terms and quiz questions |
 | `site/subject.html` | `?id=dns`: one subject on one page. The goal, what to read, cases, more if there is time, terms and sources. Opened from a sheet, it leads on to the next subject |
 | `site/guide.html` | Study guide sections, the role's own first in its study order, each with a "same topic in other roles" list, diagrams, videos and reading |
 | `site/interview.html` | Interview guides: one area in depth on one page, `?guide=linux`, `?guide=web` (web and mobile apps on AWS), `?guide=network` (networks in general and on AWS), `?guide=db` (databases and SQL), `?guide=incident` (incidents, reviews and customer advice, for every support area), `?guide=support` (the rounds, questions about you, and the customer on the line, for every support area), `?guide=se` (solutions and forward deployed engineer: each round, stories, vague problems, objections and role-plays), `?guide=devops` (Docker, Kubernetes, pipelines, Terraform and monitoring, with live rounds, files and small scripts to write, and files to review), `?guide=bi` (analytics engineer and BI roles: SQL, data models, dbt, BI tools, two numbers that disagree, business cases, take-homes and the rounds), `?guide=design` (the light system design round of customer-facing engineers: integrations, access, AI systems, cloud apps and finding a fault, with 23 prompts), `?guide=oa` (online tests and screens, for every role), `?guide=hire` (first calls and final steps: recruiter screens, offers and background checks, for every role), `?guide=industry` (how each industry makes money: ad tech, builders, data centers, payments, the public sector, healthcare, SaaS and security, for every role), `?guide=revops` (sales and revenue operations), `?guide=analytics` (statistics, tests and cases), `?guide=coding` (the SQL and Python rounds), `?guide=dataeng` (data engineering) or `?guide=aieng` (applied AI engineering), with a row of links to switch. A quick review that prints on one sheet, how to answer, topics with model answers, commands by question, the three question patterns, troubleshooting scenarios, Leadership Principles (Linux and networking), practice questions with a separate answer section, and numbered sources. A button shows only the More important items |
@@ -92,10 +96,12 @@ The old folders now hold only small pages with the old file names, which open th
 | Path | Content |
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
-| `site/data/subjects.js` | The subject map: 153 subjects in 16 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
-| `site/data/paths.js` | The study sheets: 16 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
+| `site/data/subjects.js` | The subject map: 314 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
+| `site/data/paths.js` | The study sheets: 23 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
 | `site/map.js` | Reads the map and the sheets for all pages: links, ticks, times and the search |
+| `site/data/plans.js`, `site/plan.js` | The short plans: how much fits in 1 hour, 4 hours, 1 day and 2 days, and the code that packs a round into timed blocks |
+| `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
 | `site/data/topics.js` | Every topic id with its name |
 | `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list) or the interview guide it links to (`interview`), the study plan, page text, scenario types and rules, checklist and background |
 | `site/data/q/<topic>.js` | Quiz questions, by primary topic |
@@ -120,6 +126,18 @@ Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `
 node tools/subject-picks.js
 node check-data.js
 ```
+
+Other checks and lists:
+
+| Command | What it does |
+|---|---|
+| `node tests/serve-test.js`, `plan-test.js`, `learn-test.js` in `tests/` | Test the server, the short plans and the learning rules |
+| `node tools/card-digest.js` | Copies the employer cards into the site. Run it after a change in `career-data/interview-prep/` |
+| `node tools/study-modes.js` | Counts the items that are ready for a quick review and for a deep dive, and lists what the others lack |
+| `node tools/plan-gaps.js` | Lists the slow spots in the short plans |
+| `node tools/jd-skill-coverage.mjs` | Counts the skills in the saved job postings and how well the site covers each one |
+
+To be quizzed out loud, ask Claude Code in this folder, for example "quiz me on DNS". The skill in `.claude/skills/voice-quiz/` asks the site's own questions and records the answers in the same log.
 
 The first command updates `site/data/picks.js` and is needed after any change to questions, exercises, terms, guides or the subject map. The second one checks everything.
 
@@ -152,7 +170,7 @@ Test the server and both endpoints with:
 node tests/serve-test.js
 ```
 
-It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched, and runs 42 checks.
+It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched, and runs 58 checks.
 
 ### Study next
 
@@ -202,9 +220,33 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/32-bi-analytics-engineer-interviews-2026-12-22.md` | Interviews for analytics engineers and BI roles: what 46 postings name, the rounds as employers and candidates describe them, how published take-homes are graded, what hiring managers look for, how six people prepared, what was missing on the practice site and where it is now, and what stays unknown. One row per posting and per account, the counting script, the research run and the fact-check record are in `research_notes/bi-ae-interviews-2026-12-22/` |
 | `research/33-design-rounds-second-pass-2026-12-22.md` | Design rounds for solutions, forward deployed and implementation engineers, second pass: 99 candidate reports, 16 employers' exercises, 8 interviewers and 269 postings counted by topic, which round each role gets, why people were turned down, what they used to prepare, the updated 20 things to learn first, and what stays unknown. One row per report is in `research_notes/light-system-design-2026-12-22/accounts.csv`, and the posting counts are in `posting-topic-counts.csv` next to it. They replace the percentages in guide 20 |
 | `research/34-study-map-and-knowledge-check-2026-12-22.md` | How all study material is organized since 2026-12-22 (job family, round, subject), how the best text for each subject was chosen, the second fact check of all interview guides with the corrections worth knowing, what nobody could check, what is still missing, and how to add something. Every checked claim, the findings and the corrections are in `research_notes/knowledge-check-2026-12-22/` |
+| `research/35-support-infra-verification-2026-12-23.md` | Second check of the support, cloud and infrastructure prep: what nine checks read, what they fixed and what stays open |
+| `research/36-solutions-gtm-verification-2026-12-23.md` | Check of the solutions, forward deployed, implementation and go-to-market prep, with the evidence behind each change |
+| `research/37-data-ai-verification-2026-12-23.md` | Check of the data, analytics and AI prep: about 1,500 claims tested, 83 facts corrected in 166 places, 15 topics and 171 practice items added |
+| `research/38-program-behavioral-verification-2026-12-23.md` | Check of the program, supply chain and behavioral prep: every fix, added topic and tag change with its source |
+| `research/39-online-assessments-and-screening-tests-2026-12-23.md` | Online assessments and screening tests: the sources, test by test. To study, open `site/interview.html?guide=oa` |
+| `research/40-recent-changes-2025-2026-2026-12-23.md` | What changed in 2025 and 2026 in AWS, Azure, Google Cloud, Linux, the web, containers, data platforms, BI, AI and business tools, and how the site caught up |
+| `research/41-industry-knowledge-2026-12-23.md` | The evidence behind the site's answers to "What do you know about our industry?" for eight industries |
+| `research/42-recruiter-screens-and-offers-2026-12-23.md` | Recruiter screens, staffing agencies, pay and offers: what the first calls and the final steps ask, with sources |
+| `research/43-amazon-question-gap-audit-2026-12-23.md` | Why the site missed many questions of one Amazon assessment, how coverage was measured question by question, and what was added |
+| `research/44-question-bank-support-infra-2026-12-23.md` | Support and infrastructure question bank: 481 reported questions scored against the site. It answers 449 at the depth asked, up from 229 |
+| `research/45-question-bank-solutions-gtm-2026-12-23.md` | Solutions, forward deployed, implementation and go-to-market question bank: reported questions from 2024 to 2026 scored against the site |
+| `research/46-question-bank-data-ai-2026-12-23.md` | Data, analytics and AI question bank: 594 reported questions scored against the site. It answers 586 at the depth asked, up from 224 |
+| `research/47-question-bank-program-supply-2026-12-23.md` | Program, supply chain and behavioral question bank: the site answers 316 of 335 dated role questions, up from 166 |
+| `research/48-job-posting-skill-coverage-2026-12-23.md` | What 170 saved job postings ask for (223 skills), and how well the site covers each skill |
+| `research/49-gaps-infra-2026-12-23.md` | Infrastructure and operations topics that the employer cards found missing: what was added and from which sources |
+| `research/49-short-plans-2026-12-23.md` | The short plans for an interview 1 hour to 2 days away: how they are built, the two study modes, and what was measured |
+| `research/50-gaps-data-biz-2026-12-23.md` | Data, analytics and business systems topics that the employer cards found missing |
+| `research/51-gaps-health-risk-2026-12-23.md` | Healthcare, fraud and compliance topics that the employer cards found missing |
+| `research/52-gaps-industries-2026-12-23.md` | Industry topics that the employer cards found missing: voice agents, public sector work, shipment tracking, crypto, export controls, sales tax and more |
+| `research/53-gaps-markets-2026-12-23.md` | Market primers for 22 employers: what the company sells, to whom, how it earns money and who it competes with |
+| `research/54-learning-skills-2026-12-23.md` | Learning skills for AI assistants that were read and checked, and what they changed on the site |
 
 ## How reliable the content is
 
+- **Checked on 2026-12-23, new topics:** the topics that the employer cards found missing (research notes 49 to 53). AI reviewers compared 5,456 statements about markets, health, fraud, compliance, infrastructure, data and business systems with the source that each one names. A second reviewer tried to refute each correction before it went in. 1,196 texts changed.
+- **Checked on 2026-12-23, question banks:** interview questions reported from 2024 to 2026 were matched to the site and scored, area by area (research notes 44 to 47). What was missing was added, with sources.
+- **Checked on 2026-12-23, all areas:** a second fact check of the support, solutions, data and program prep (research notes 35 to 38), and of everything that changed in 2025 and 2026 (note 40).
 - **Checked again on 2026-12-22:** all 10 interview guides, the Deployment sections, and the whole site for contradictions. Seven AI checkers, each with one part, compared 2,541 claims with the documentation, standards, man pages or source code that own them. 70 texts needed a change, none of them serious, and all are corrected. 16 claims stay open, mostly because a site refuses automated readers. Details: `research/34-study-map-and-knowledge-check-2026-12-22.md`.
 - **Checked against sources on 2026-12-16:** every quiz question (732), scenario (156), guide section (63), term card (1,246) and employer entry (30). An agent opened each cited source, recomputed every number with a script and ran every SQL exercise in SQLite; a second agent tried to refute each proposed fix before it was applied. 2,129 items were correct as written, 84 were fixed (51 facts, 33 sources only), 4 are flagged and 10 cite a page that blocks automated readers. No answer key was wrong. Details, every change and the flagged items: `research/17-knowledge-verification-2026-12-16.md`.
 - **Checked twice:** the support role's questions, scenarios and guide sections. On 2026-12-15 review agents checked each question then in the quiz; on 2026-12-16 a full pass and a second, adversarial pass checked all of them again.

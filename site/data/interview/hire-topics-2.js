@@ -103,9 +103,9 @@
       group: "hard",
       imp: "more",
       title: "\"This role pays less than your last one. Is that OK?\"",
-      why: "It comes up when your resume shows a higher-paid title than the job, and the worry behind it is real. In Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose expectations were above the budget. [[rgtrends]]",
+      why: "It comes up when your resume shows a higher-paid title than the job, and the worry behind it is real. In Resume Genius's 2026 poll of 1,500 hiring managers, 47% feared that an overqualified person's pay expectations would exceed the budget, and 82% had stopped replying to a candidate whose expectations were above it. [[rgtrends]]",
       terms: ["pay-transparency", "salary-history-ban"],
-      what: "It comes up when your resume shows a higher-paid title than the job. The worry behind it is real: in Resume Genius's 2026 poll of 1,500 hiring managers, 47% feared that an overqualified person's pay expectations would exceed the budget, and 82% had stopped replying to a candidate whose expectations were above it. [[rgtrends]] A pay cut is common now: in ZipRecruiter's survey of new hires, 27% of those hired in late 2025 took one. [[zip_q4]] So a plain yes, with a reason, is believable.",
+      what: "The interviewer wants to hear that the lower pay is really fine with you. A pay cut is common now: in ZipRecruiter's survey of new hires, 27% of those hired in late 2025 took one. [[zip_q4]] So a plain yes, with a reason, is believable.",
       more: [
         "**Say yes to the range out loud.** If the posting shows a range and it works for you, say so. Since July 1, 2026, Virginia has required a good-faith pay range in every job posting, so a Virginia posting gives you one to point to. [[va_law]]",
         "**Steady income is a fair reason.** In a 2025 survey for a staffing firm, the need for income was the most common reason job seekers gave for applying to roles they were overqualified for (59%), just ahead of better work-life balance (56%). [[express]] Pair it with a reason about the work.",
@@ -135,8 +135,8 @@
       group: "hard",
       imp: "more",
       title: "\"You seem overqualified. Won't you be bored, or leave?\"",
-      why: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you, but in a 2025 Harris Poll for a staffing firm, 74% of hiring decision makers worried the person would leave, and 75% that they would lose motivation. [[express]]",
-      what: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you: 70% of hiring decision makers said they do in the 2025 Harris Poll for Express, a staffing firm. But in the same survey, 74% worried the person would leave, and 75% that they would lose motivation. [[express]] In Resume Genius's 2026 poll, 36% had passed on someone they expected to be hard to manage, and only 20% judged overqualified applicants like everyone else. [[rgtrends]]",
+      why: "The worries behind it are common: in the 2025 Harris Poll for Express, 74% of hiring decision makers worried the person would leave, and 75% that they would lose motivation. [[express]] In Resume Genius's 2026 poll, 36% of hiring managers had passed on someone they expected to be hard to manage. [[rgtrends]]",
+      what: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you: 70% of hiring decision makers said they do in the 2025 Harris Poll for Express, a staffing firm. [[express]] But in Resume Genius's 2026 poll, only 20% of hiring managers judged overqualified applicants like everyone else. [[rgtrends]]",
       table: {
         head: ["Their worry", "Answer it with"],
         rows: [

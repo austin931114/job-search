@@ -335,11 +335,12 @@
     if (!MORE) { MORE = {}; SM().jobs().forEach(function (j) { var seen = {}; (j.rounds || []).forEach(function (r) { var sh = SM().sheet(j.id, r.id); (sh ? sh.items : []).forEach(function (x) { if (x.tier === 'more' && !seen[x.id]) { seen[x.id] = true; MORE[x.id] = (MORE[x.id] || 0) + 1; } }); }); }); }
     return MORE[id] || 0;
   }
-  // The further interviews of a mix, each with its card (if it has one), its job family, its round and the text of its card.
+  // The further interviews of a mix, each with its card (if it has one), its job family, its round, the text of its card, and its
+  // place in m.also.
   function alsoOf(m) {
-    return (m.also || []).map(function (a) {
+    return (m.also || []).map(function (a, i) {
       var c = a.card ? card(a.card) : null, J = SM().job(c ? c.job : a.job), K = kind(a.kind);
-      return J && K && (c || !a.card) ? { card: c, job: J, kind: K, text: c ? cardText(c.id) : null, key: (c ? 'card:' + c.id : 'job:' + J.id) + ':' + K.id } : null;
+      return J && K && (c || !a.card) ? { at: i, card: c, job: J, kind: K, text: c ? cardText(c.id) : null, key: (c ? 'card:' + c.id : 'job:' + J.id) + ':' + K.id } : null;
     }).filter(Boolean);
   }
   // The job families of a mix: the family of its start (a family, or a card's), those of its further interviews, then the home

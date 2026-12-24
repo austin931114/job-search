@@ -216,7 +216,7 @@ Prep.ready(function (R) {
     var inPlan = plan.more.concat(plan.usedLess || []), base = X ? (c ? c.employer + ', ' + c.title : J ? J.name : '') + (K ? ': ' + K.name.toLowerCase() : '') : '';
     // Two interviews close together: the second job joins the plan, and the plan takes turns between them.
     function alsoBox() {
-      var on = plan.also.map(function (a, i) { return '<button type="button" data-drop-also="' + i + '" aria-label="Take out: ' + esc(alsoName(a)) + '">' + esc(alsoName(a)) + '<span class="x" aria-hidden="true">×</span></button>'; }).join('');
+      var on = plan.also.map(function (a) { return '<button type="button" data-drop-also="' + a.at + '" aria-label="Take out: ' + esc(alsoName(a)) + '">' + esc(alsoName(a)) + '<span class="x" aria-hidden="true">×</span></button>'; }).join('');
       return '<h3>' + (on ? 'It also prepares' : 'Another interview close to this one?') + '</h3>' + (on ? '<div class="chips">' + on + '</div>' : '') +
         '<p class="small muted">' + (on ? 'The plan takes turns between the interviews. The quizzes and reviews cover all of them.' : 'Add it here. The plan then takes turns between the two, and the quizzes and reviews cover both.') + '</p>' +
         '<div class="row"><label class="sr-only" for="alsoJob">The other job</label><select id="alsoJob"><option value="">The other job</option>' + SP.jobOptions() + '</select>' +
@@ -374,10 +374,8 @@ Prep.ready(function (R) {
           if (!v) { document.getElementById('alsoJob').focus(); return; }
           a[v.slice(0, at)] = v.slice(at + 1);
           if (X) { var mm = SP.mixOf(o.mix); mm.also = (mm.also || []).concat([a]); SP.saveMix(mm); }
-          var nm = X ? o.mix : makeMixOf([a]), to = SP.href({ mix: nm, time: o.time, role: o.role });
-          // The page loads again, with the card of the other job.
-          if (X) location.reload(); else location.href = to;
-        } else if ((id = b.getAttribute('data-drop-also'))) change(function (m) { var i = Number(id), all = SP.alsoOf(m); m.also = (m.also || []).filter(function (x, n) { return n !== i && all[n] !== null; }); });
+          location.href = SP.href({ mix: X ? o.mix : makeMixOf([a]), time: o.time, role: o.role }); // loads the card of the other job too
+        } else if ((id = b.getAttribute('data-drop-also'))) change(function (m) { m.also = m.also.filter(function (x, n) { return n !== Number(id); }); });
       });
       var find = document.getElementById('mixFind'), found = document.getElementById('mixFound');
       if (!find) return;
