@@ -24,7 +24,7 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
   "The process for this job is unknown. Engineering candidates had a recruiter call on role and pay, then live coding in CoderPad (reports from 2022 to 2026, most years not shown) [candidate reports only]. Ask what the technical step is and whether AI assistants are allowed in it, since the job expects them (as of 2026-12-22).",
   "The one exercise: 45 minutes of SQL in a plain editor: monthly active users per customer organization with the change from last month (a CTE and a window function), a query whose totals are too high (a join that repeats rows), and how you would check an AI-written version [inferred from JD].",
   "Biggest gap: ARR, retention and unit economics are required, and your CV shows no SaaS metrics work (as of 2026-12-22). Say: \"I have not owned SaaS finance metrics. I build numbers from source tables and tie them to an independent total, as with the Excel export I verified against a separate recalculation engine. For a contract business I would define ARR from contract dates first and reconcile it to what Finance books.\"",
-  "Clearance: only preferred, with no citizenship line; the form asks whether you hold an active clearance and notes that not all roles need one (as of 2026-12-23). Do not raise it yourself. If the job turns out to need a clearance or U.S. citizenship, settle it at the first call (see Work authorization and citizenship `hire-auth`), and ask whether any part of the work touches classified networks.",
+  "Clearance: the posting lists clearance eligibility as preferred; the form asks whether you hold an active clearance and says that not all roles need one (as of 2026-12-23).",
   "Why Onebrief: the Army chose its planning software for Next Generation Command and Control (NGC2) work in 2026, after a $200 million Series D at a $2.15 billion valuation and the purchase of the simulation startup Battle Road Digital in January (as of 2026-10-23). Fast growth plus an acquisition is why teams count \"active user\" and \"ARR\" differently, which this job fixes [inferred].",
   "Work setting and pay: all-remote, with company-wide meetings, all-hands and team offsites; office use is optional (as of 2025-12-09). Ask how often people meet in person. Pay is $126,000 to $154,000 plus equity, above your usual target, so expect a higher bar (as of 2026-12-23)."
  ],
@@ -125,10 +125,9 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "ai-tools",
-    "hire-auth"
+    "ai-tools"
    ],
-   "why": "the AI rule to ask about, and the clearance question."
+   "why": "the AI rule to ask about."
   },
   {
    "tier": "more",
@@ -148,6 +147,20 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
    "why": "its Onebrief facts (the Series D, authorizations up to Top Secret, the Army NGC2 contract, FedRAMP and CMMC) and how federal money, backlog and book-to-bill work (added to the site 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-onebrief"
+   ],
+   "why": "staff planning, NGC2 and the NIPR, SIPR and JWICS networks, and how yearly license orders become ARR and renewals."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "events"
+   ],
+   "why": "product event tracking is a named duty; what to log, who owns the spec and how events are tested."
+  },
+  {
    "tier": "less",
    "ids": [
     "dash",
@@ -165,14 +178,18 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
     "questions"
    ],
    "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "hire-auth"
+   ],
+   "why": "the authorization and clearance questions on the form."
   }
  ],
  "missing": [
-  "Defense planning basics (staff planning, NGC2, the NIPR, SIPR and JWICS networks): the product and its users.",
   "Metrics catalog and lineage design (versioned definitions, owners, source-to-report maps): the first six-month goal.",
-  "Pricing and packaging analytics (feature adoption, depth of use, cohort profit): a named duty.",
-  "Product event tracking (what to log, who owns the spec, how events are tested): a named duty.",
-  "Government contracts as revenue: how orders and licenses become ARR and renewals. `ind-gov` now explains backlog, funded backlog and book-to-bill (topic \"Public sector money: taxes, budgets and contracts\"), and `growth-ops` explains an IDIQ."
+  "Pricing and packaging analytics (feature adoption, depth of use, cohort profit): a named duty."
  ],
  "market": "market-onebrief"
 };

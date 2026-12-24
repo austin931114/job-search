@@ -590,7 +590,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A model where the carrier owns or leases the truck and pays the self-driving developer for the driving software, often per mile.",
     "ex": "DTL Transport agreed on 2026-10-28 to own and operate 75 trucks with the Kodiak Driver and pay Kodiak a per-mile fee.",
-    "vs": "In transport as a service, the developer runs the trucks itself and sells the haul; Aurora uses both models (2026-09-23).",
+    "vs": "In transport as a service, the developer runs the trucks itself and sells the haul; Aurora does that today and plans driver as a service from 2027 (2026-09-23).",
     "test": "Ask who owns the truck, who holds the operating authority, and how the fee is counted: per mile, per truck or per load.",
     "see": [],
     "from": [
@@ -777,7 +777,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stipulation"
     ],
     "short": "A condition attached to a loan approval, such as proof of income or residence, that must be cleared before the lender funds the loan.",
-    "ex": "MeridianLink's Doc Agent, announced May 12, 2026, turns underwriting conditions into clear requests to the borrower.",
+    "ex": "MeridianLink's Doc Agent for mortgages, announced May 12, 2026, is meant to turn underwriting conditions into clear requests to the borrower.",
     "vs": "A counteroffer changes the loan terms; a stipulation keeps the terms but adds proof the lender needs.",
     "test": "Count stipulations per approval and days to clear them by dealer: they explain much of the gap between approvals and funded loans.",
     "see": [
@@ -860,7 +860,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "eSIM"
     ],
     "short": "A SIM that can hold several carrier profiles and download new ones over the air, so a device can change networks without a SIM swap.",
-    "ex": "Hologram's Hyper SIMs are eUICCs; its Conductor tool, in alpha on 2026-12-23, switches their profiles by rule when one fails.",
+    "ex": "Hologram's Hyper SIMs are eUICCs; its Conductor tool, open for early access on 2026-12-23, switches their profiles by rule when one fails.",
     "vs": "A multi-IMSI SIM carries several identities loaded at the factory; adding a carrier later needs the device in hand (Hologram, 2026-12-11).",
     "test": "Before you promise a carrier switch, check that the eUICC has room for the profile and that the device passed eUICC compatibility testing.",
     "see": [
@@ -1237,7 +1237,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Brooks Act"
     ],
     "short": "The federal way to hire architects, engineers, surveyors and mappers: rank firms on qualifications first, then negotiate a fair fee with the top firm.",
-    "ex": "FAR subpart 36.6, as of FAC 2026-01 (effective 2026-03-13), has an evaluation board hold talks with at least three of the most highly qualified firms and list them in order.",
+    "ex": "The overhauled FAR Part 36, used by defense buyers since 2026-02-01, has an evaluation board hold talks with at least three firms and recommend at least three in order.",
     "vs": "In a price competition the lowest acceptable offer can win; under QBS the fee is negotiated only after the ranking, with the top firm first.",
     "test": "Asked how Woolpert wins federal work, say: qualifications and past work on the SF 330 form, then a negotiated fee, then task orders under an IDIQ contract.",
     "see": [
@@ -1264,7 +1264,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "net multiplier"
     ],
     "short": "At a design firm, net revenue divided by the direct labor cost behind it: how many dollars of fees each dollar of project salary brings in.",
-    "ex": "A project with $300,000 of net revenue and $100,000 of project salaries has a net multiplier of 3.0 (made-up numbers; firms publish no common target).",
+    "ex": "A project with $300,000 of net revenue and $100,000 of project salaries has a net multiplier of 3.0 (made-up numbers; Deltek's 2026 study puts the median at 3.11).",
     "vs": "Utilization measures time (billable hours over hours worked); the net multiplier measures price (fees over labor cost). Profit needs both after overhead.",
     "test": "When a project's margin drops, check both: were the hours billable, and did fees per labor dollar fall from overruns or write-offs?",
     "see": [
@@ -1294,7 +1294,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Agency Safety Plan"
     ],
     "short": "The safety plan a US transit agency with FTA urban money must keep, run as a Safety Management System and review every year (49 CFR Part 673).",
-    "ex": "FTA's April 2024 update, in force since May 13, 2024, added safety committees and risk reduction programs for large agencies, with no fixed deadline.",
+    "ex": "FTA's April 2024 update, in force since May 13, 2024, put into the regulation the safety committees and risk reduction programs that a 2021 law requires of large agencies, with no fixed deadline.",
     "vs": "The National Transit Database is where an agency reports its safety events; the PTASP is its own plan for managing safety risk, and its targets use that data.",
     "test": "Ask whether a customer is a large urbanized area provider. If so, its safety committee approves the plan before the board does.",
     "see": [
@@ -1353,7 +1353,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "NTD"
     ],
     "short": "FTA's national database of transit agencies' money, service, assets and safety events, reported by the agencies themselves.",
-    "ex": "FTA estimated 2,914 respondents a year (notice of March 26, 2026); a major safety event is due within 30 days (bulletin of September 25, 2025).",
+    "ex": "FTA estimated 2,914 respondents a year (notice of March 26, 2026); a full reporter files a major safety event within 30 days (bulletin of September 25, 2025).",
     "vs": "The NTD is where agencies report; the PTASP is each agency's own safety plan.",
     "test": "If an agency's monthly safety summary does not match its event log, reconcile them before the month-end due date.",
     "see": [
@@ -1716,7 +1716,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "first-party events"
     ],
     "short": "An event a company hosts itself for its customers and prospects, such as a user conference, roadshow or field marketing event.",
-    "ex": "Gartner's 2026 Magic Quadrant for event marketing and management platforms (March 26, 2026) covers tools for first-party hosted events.",
+    "ex": "Gartner's 2026 report on event platforms covers tools that B2B marketers use to run in-person events for external audiences (definition quoted by Bizzabo).",
     "vs": "At a trade show a show organizer sells booths to many exhibitors; at a first-party event the host owns the attendee data and the sales follow-up.",
     "test": "Ask whose event it is. If the client hosts it, its sales team expects every lead in its systems soon after the show.",
     "see": [
@@ -2016,8 +2016,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Forge apps"
     ],
     "short": "Atlassian's platform for building cloud apps that run on Atlassian's own hosting, storage and functions.",
-    "ex": "From 2025-09-17 only Forge apps can be submitted as new Marketplace apps, and from 2026-01-01 vendors keep 100% of their first $1 million of lifetime Forge revenue.",
-    "vs": "Connect, the older cloud framework, runs the app on the vendor's own servers; its end of support began in the fourth quarter of 2026, with only critical and security fixes.",
+    "ex": "From 2025-09-17 only Forge apps can be submitted as new cloud apps, and from 2026-01-01 vendors keep 100% of their first $1 million of lifetime Forge revenue.",
+    "vs": "Connect, the older cloud framework, runs the app on the vendor's own servers; its end of support starts on 2027-01-31, with only critical security patches after that.",
     "test": "If a customer's app is still a Connect app, ask the vendor when its Forge version ships.",
     "see": [
       "atlassian-marketplace"
@@ -2046,8 +2046,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Cloud Migration Assistant"
     ],
     "short": "Atlassian's tool that copies Jira users, projects and issues from Server or Data Center into a Jira Cloud site.",
-    "ex": "Appfire's Cloud Advantage Alliance (2025-04-07) pairs it with Appfire's own Configuration Manager for Jira for large, multi-instance moves.",
-    "vs": "It moves an app's data only when the app's vendor built an automated migration path; dashboards, cross-project filters and global permissions stay behind.",
+    "ex": "Appfire retires its own Configuration Manager Cloud Migration Tool on 2027-01-27 and recommends this assistant for moving projects to Cloud.",
+    "vs": "It moves an app's data only when the app's vendor built an automated migration path; global permissions, passwords and system dashboards stay behind.",
     "test": "Before a move, list each app, whether it has a cloud version, and whether it has a migration path.",
     "see": [
       "data-center-eol"
@@ -2075,7 +2075,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Atlassian's phased end of its self-managed Data Center products: no new customers from 2026-03-30, no new licenses or expansions after 2028-03-30, and read-only licenses from 2029-03-28.",
     "ex": "Atlassian announced it in September 2025; its annual report of 2026-08-14 adds about three years of extended maintenance for certain customers with unique needs.",
-    "vs": "Cloud is hosted by Atlassian; Data Center runs on the customer's own servers. Bitbucket Data Center is exempt and stays on sale.",
+    "vs": "Cloud is hosted by Atlassian; Data Center runs on the customer's own servers. Bitbucket and Bamboo Data Center are exempt.",
     "test": "For each Data Center account, know its renewal date against 2028-03-30 and 2029-03-28.",
     "see": [
       "jcma",
@@ -2499,7 +2499,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "advertising value equivalents"
     ],
     "short": "What the space a piece of coverage fills would have cost as an advertisement.",
-    "ex": "AMEC's Barcelona Principles 3.0 (July 2020) say AVEs are not the value of communication.",
+    "ex": "AMEC's Barcelona Principles 4.0 (2025) call AVEs invalid and say they should not be used.",
     "vs": "MIV starts from advertising rates for print and an AVE-based value online, then adds source and content weights.",
     "test": "If a number is called the value of PR, ask whether it is an advertising equivalent.",
     "see": [],

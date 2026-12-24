@@ -23,7 +23,7 @@ window.CARD["nice-product-solution-consultant"] = {
   "No published steps. NICE presales and sales engineer reports describe 3 to 5 interviews that end in a demo or presentation of 30 to 60 minutes to several NICE people, in two reports on a product of the candidate's choice; a 2025 Actimize sales engineer loop had five interviews, one of them with peers [candidate reports only, 3 of 11]. Expect the demo to decide it.",
   "The one thing to practice: a 20-minute storyboard demo for a compliance officer and an IT architect at a broker-dealer. Open with discovery (which channels do staff use: Teams, phones, mobile, WhatsApp?), then show capture, archive, a supervisor's review, a search and export of one conversation and a legal hold, and close with POC success criteria [inferred from JD].",
   "Biggest gap: no presales years, no deal wins, no DCGA or financial regulation work (report 184). Honest answer: say so, then show the client-facing solution engineering, cloud architecture and secure deployment work you have done, and that you already learned the buyer's rules (see Gaps).",
-  "News to use: on 2026-12-10 the SEC proposed a safe harbor for off-channel messages. A firm whose written policies are reasonably designed to detect and prevent them, with training, annual reviews and prompt fixes, would not be in violation; comments are due 2027-02-12, and FINRA still brings cases (as of 2026-12-14). Buyers move from fear of fines to proving their controls work.",
+  "News to use: on 2026-12-10 the SEC proposed a safe harbor for off-channel messages. A firm would not be in violation if its written policies are reasonably designed to detect and prevent them. The policies must include a list of approved platforms, keeping approved messages and any unapproved ones it detects, training at least once a year, a yearly review and prompt fixes. Comments are due 2027-02-12, and FINRA still brings cases (as of 2026-12-14). Buyers move from fear of fines to proving their controls work.",
   "Know the risk: NICE is selling Actimize, the unit this job sits in. Brookfield was reported in exclusive talks at about $2 billion, not finalized (as of 2026-09-23); NICE said it had no further update (as of 2026-11-04); no sale had been announced by 2026-12-23 (news search and NICE's releases, 2026-12-23).",
   "For \"why NICE\": one cloud platform for compliance recording, archiving and surveillance (Compliancentral), and NICE says its Teams recording is certified by Microsoft for every Teams communication type (as of 2026-12-23).",
   "If pay comes up: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posted range is $104,793 to $141,471 a year, and the role may also be eligible for a bonus (as of 2026-12-23)."
@@ -97,6 +97,13 @@ window.CARD["nice-product-solution-consultant"] = {
     "discovery"
    ],
    "why": "the posting leads with discovery and requirements."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "fin-records"
+   ],
+   "why": "capture, archiving, retention, supervision, eDiscovery and legal holds, SEC and FINRA rules, CFTC rules and off-channel messages, all named in the posting."
   },
   {
    "tier": "more",
@@ -226,8 +233,7 @@ window.CARD["nice-product-solution-consultant"] = {
   }
  ],
  "missing": [
-  "DCGA basics: capture, archiving, retention by record type, legal holds, supervision reviews, eDiscovery export and communications surveillance. No subject covers them (keyword check, 2026-12-23: no \"FINRA\", \"off-channel\" or \"SIPREC\" on the site).",
-  "US rules for financial communications: SEC Rule 17a-4, FINRA Rule 3110, CFTC Rule 1.35, the off-channel cases and the December 2026 SEC proposal.",
-  "Voice and Teams capture: SIPREC, session border controllers, trader turrets and Teams compliance recording."
+  "Communications surveillance: alerts on risky words or behavior in captured messages and calls, and how a reviewer closes them. `fin-records` covers supervisor reviews, not surveillance.",
+  "Voice and Teams capture: SIPREC, session border controllers and Teams compliance recording. `fin-records` lists phones, turrets and Teams as channels to capture, not how they are recorded."
  ]
 };

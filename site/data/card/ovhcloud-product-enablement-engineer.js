@@ -93,6 +93,13 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "training"
+   ],
+   "why": "the posting names training sessions, battle cards, short videos, quizzes and tracking completion and win rates."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "demo"
    ],
    "why": "pre-sales demos, named in the posting."
@@ -183,6 +190,6 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
   }
  ],
  "missing": [
-  "how to design a full training program (learning goals, certification, completion and win-rate tracking); battle cards (no site page mentions them); OVHcloud's own products (bare metal, hosted private cloud on VMware, public cloud); making short product videos. Now on the site, in part: how to answer \"how would you know that the training worked?\" and how to write quiz questions for salespeople, in the topic \"Product enablement engineer\" of Architect, partner, account manager, implementation, integration, delivery and enablement interviews."
+  "OVHcloud's own products (bare metal, hosted private cloud on VMware, public cloud). Now on the site, in part: how to answer \"how would you know that the training worked?\" and how to write quiz questions for salespeople, in the topic \"Product enablement engineer\" of Architect, partner, account manager, implementation, integration, delivery and enablement interviews."
  ]
 };

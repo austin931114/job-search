@@ -42,7 +42,7 @@ Every row rests on candidate reports only.
 ### Recruiter call (More important)
 - Probes logistics, pay and background (as of 2024-06-19; [18]) [candidate reports only].
 - Reported (2 reports, 2021 and 2023; round not stated): why do you want to leave, and why Ping; follow-ups: not reported (as of 2023-08-06; [20]) [candidate reports only].
-- Ask whether a test follows, and which segment the book is in (enterprise, commercial or public sector). The posting names none (as of 2026-12-22; [1]) [inferred from JD]. If a public-sector book needs a clearance or U.S. citizenship, settle it at this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
+- Ask whether a test follows, and which segment the book is in (enterprise, commercial or public sector). The posting names none (as of 2026-12-22; [1]) [inferred from JD].
 
 ### Reasoning test, if sent (More important)
 - Format: one test before 5 interviews (CSM 2021), verbal and non-verbal reasoning (CSM 2023), cognitive and personality tests (support 2025); no report gives the length or the vendor, or says the test was emailed; only the sellers' CCAT claim implies a time limit (as of 2026-12-23; [15], [16], [20], [23]) [candidate reports only].

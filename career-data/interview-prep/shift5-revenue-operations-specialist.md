@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- Clearance: the posting has no clearance line and no citizenship or export-control wording, and the form asks only work authorization and sponsorship (as of 2026-12-23; [1] [2]). Other Shift5 jobs ask for Secret or Top Secret clearances ([8]), so the question may come up. Ask at the first call whether any part of this job needs classified access, now or later, and settle it there (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth)).
+- The form asks about work authorization and sponsorship, and other Shift5 jobs ask for Secret or Top Secret clearances (as of 2026-12-23; [2] [8]).
 - What decides it: whether they believe you can build the revenue engine. The posting asks for "the architect of our Salesforce CRM" (customer relationship management system), Tableau revenue reporting, 100% data integrity, and sales enablement (playbooks, internal service-level agreements, training) for a government contracting business that runs its CRM in Monday.com today (as of 2026-12-23; [1]).
 - How Shift5 tests: no process is published, and no report covers sales or revenue operations. Search summaries of reports for other roles describe a recruiter screen, the hiring manager, a technical assessment or take-home, team interviews, and a final with a senior engineering leader or, once, the CEO, over about 2 weeks to 2 months; fit, seniority and why you want to work at a defense contractor weigh heavily, and engineers got a coding test first (as of 2026-12-23; [15] [16]) [candidate reports only]. The closest loop, a Data Analyst (2025-02-18), presented a case on provided materials to the team [candidate reports only; not re-read].
 - The one exercise to practice: the Monday.com to Salesforce plan plus the first Tableau pipeline dashboard, in 10 minutes. The plan: what you audit (objects, fields, owners, the reports people rely on), how you map fields and keep history, the cutover and the training. The dashboard: stage definitions, a weighted and a category forecast, aging deals, and how federal deals differ (long cycles, contract vehicles, task orders) [inferred from JD].
@@ -38,8 +38,8 @@ Typical: 3 to 5 rounds over about 2 weeks to 2 months; Interview Query's summary
 
 ### Recruiter screen (More important)
 - What they probe: background and fit; the recruiter screen comes first (Field Engineer, 2024-07-26) (as of 2026-12-23; [15]) [candidate reports only]. Not re-read: a casual tell-me-about-yourself talk with no curve balls (Marketing, 2020-11); your experience and why you fit, then an onsite (Office Manager, 2024-10-22); your development background (Senior Software Engineer, 2026-03-30).
-- For this job [inferred from JD]: the posted pay, remote or Rosslyn, start date, hours, and possibly clearance ([1]).
-- Your angle: settle any clearance question on this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth)), then open with the data side of revenue operations: dashboards, data models, data quality, integrations.
+- For this job [inferred from JD]: the posted pay, remote or Rosslyn, start date and hours ([1]).
+- Your angle: open with the data side of revenue operations: dashboards, data models, data quality, integrations.
 
 ### Hiring manager (More important)
 - What they probe: fit and expectations; search summaries say fit and seniority weigh heavily (as of 2026-12-23; [15] [16]) [candidate reports only]. Not re-read: HR and hiring manager interviews mostly about fit, with time for your questions, and a question on your experience in defense and avionics (Data Analyst, 2025-02-18).
@@ -82,9 +82,9 @@ Typical: 3 to 5 rounds over about 2 weeks to 2 months; Interview Query's summary
 1. What is in Monday.com today, and what is the timeline and budget for Salesforce? [the posting: assess, audit and implement the CRM stack; [1]]
 2. How does the NGC2 award change pipeline tracking: task orders under the IDIQ, or a new motion? [[13]]
 3. Who owns the forecast today, and which number does leadership trust least? [the posting asks for predictable forecasting; [1]]
-4. Does any part of this job need classified access, now or later? [other Shift5 jobs ask for clearances; [8]]
+4. Which of GovWin, TechnoMile, Usul and Belisar are you already paying for? [[1] [11]]
 5. How do commercial deals in aviation and rail fit into the same CRM as federal deals? [[5]]
-- Spare: which of GovWin, TechnoMile, Usul and Belisar are you already paying for, and who does this role report to? [[1] [11]]
+- Spare: who does this role report to? [[1]]
 
 ## Site topics to study for this job (More important)
 
@@ -97,7 +97,7 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau dashboards and data models are required. The site's topic "What to keep short, and what you can leave out" tags Tableau and Salesforce limits Less important, but this posting names both ([1] [21]).
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` and [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: the dashboard and the forecast.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce administration, Monday.com, GovWin, TechnoMile, Usul and Belisar.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: mission fit is a reported theme, and a clearance question may come up.
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: mission fit is a reported theme.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: influence, presenting to leaders, and the take-home or case reported for other roles ([15]).
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`, [Data quality](../../site/subject.html?id=quality) `quality` and [Data modeling](../../site/subject.html?id=model) `model`: 100% data integrity and revenue numbers.
 - Less important: [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: handoff SLAs and the GTM stack integration.
@@ -129,7 +129,7 @@ Missing from the site (site search, 2026-12-23; [22]):
 5. Shift5, Company, https://shift5.io/company, read 2026-12-23. employer page
 6. Shift5, Platform, https://shift5.io/platform, read 2026-12-23. employer page
 7. Shift5, Insights, https://shift5.io/insights, read 2026-12-23. employer page
-8. Shift5 Greenhouse job board data with content, https://boards-api.greenhouse.io/v1/boards/shift5/jobs?content=true, read 2026-12-23 (other postings ask for clearance eligibility, a Secret clearance or an active clearance). employer page
+8. Shift5 Greenhouse job board data with content, https://boards-api.greenhouse.io/v1/boards/shift5/jobs?content=true, read 2026-12-23. employer page
 9. Shift5, "Shift5 raises $75 million Series C", https://shift5.io/shift5-raises-75-million-series-c/, 2025-09-03, read 2026-12-23. employer page
 10. Shift5, "Shift5 appoints L3Harris executive Toby Magsig President and Interim CEO", https://shift5.io/insights/shift5-appoints-l3harris-executive-toby-magsig-president-and-interim-ceo, 2026-01-26, read 2026-12-23. employer page
 11. Shift5, "Shift5 Formalizes Executive Leadership Team Following Best Q1 in Company History", https://shift5.io/insights/shift5-formalizes-executive-leadership-team, 2026-06-23, read 2026-12-23. employer page

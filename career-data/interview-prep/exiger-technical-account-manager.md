@@ -12,11 +12,11 @@
 **Study first:** [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault)
 **Biggest risk:** the posting asks for 3 to 6 years in a client-facing technical role, and SFTP, SAML and webhooks are not yet in your record, so the technical round is where the gap shows.
 
-**Government customers, citizenship and clearance (read first):**
-- The posting has no citizenship, clearance, public trust, federal or background check wording. It describes "a portfolio of enterprise customer accounts" in the Client Delivery organization, department "Delivery: Technical Account Management" (as of 2026-12-23; [1]).
+**Government customers:**
+- The posting describes "a portfolio of enterprise customer accounts" in the Client Delivery organization, department "Delivery: Technical Account Management" (as of 2026-12-23; [1]).
 - Exiger as a whole serves 80+ government and defense industrial organizations and is FedRAMP authorized (as of 2026-09-10; [4]).
-- On 2026-12-23, 25 of the 49 postings on Exiger's board carried citizenship or clearance wording: 12 in government delivery, 3 of the 5 federal account executive jobs, a government pre-sales engineer, 3 forward deployed strategy jobs in go to market, 4 software engineering jobs, a technical recruiter, and Application Support Specialist in McLean, a team the TAM works with, which requires US citizenship and a Top Secret clearance after the first year. The three government customer success postings, for example Customer Success Manager, Department of War, sit in separate departments and carry no such wording (as of 2026-12-23; [2]).
-- So, by its own text, this seat is commercial and asks for neither. Ask the recruiter in the first call whether any account in the portfolio is a government account, or needs US citizenship for data access [inferred from [1] and [2]].
+- On 2026-12-23, Exiger's board had 49 postings, and the government work had departments of its own: at least 12 postings in government delivery, 5 federal account executive jobs, a government pre-sales engineer, and three government customer success jobs, for example Customer Success Manager, Department of War (as of 2026-12-23; [2]).
+- So, by its own text, this seat is commercial. Ask the recruiter in the first call whether any account in the portfolio is a government account [inferred from [1] and [2]].
 
 ## The 15-minute version (More important)
 
@@ -94,7 +94,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 
 ## Five questions to ask (More important)
 
-1. Are any accounts in this portfolio government or defense accounts, and does any of them need US citizenship for data access? [1], [2], [4]
+1. Are any accounts in this portfolio government or defense accounts, and how does the work on them differ? [1], [2], [4]
 2. With 1EXIGER.AI on an AI product development lifecycle, how far ahead does a TAM see a release, and what does a release impact review look like? [1], [4]
 3. Which integration patterns do enterprise clients use most: REST APIs, SFTP file drops, SSO/SAML or webhooks? Which one causes the most escalations? [1]
 4. How is technical account health measured, and how does it feed the QBR with the CSM? [1]
@@ -122,7 +122,7 @@ In order of importance:
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the phone screen asks for salary expectations.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake), [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring` (ML monitoring), [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding` (QBRs); no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: how to ask in the first call whether a government account needs US citizenship.
+- Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the authorization questions on the form.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:

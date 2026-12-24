@@ -114,6 +114,13 @@ window.CARD["yugabyte-technical-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "distsql"
+   ],
+   "why": "tablets and how they split, Raft leaders and majorities, hybrid logical clocks and read restarts, xCluster and read replicas."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "linux-logs",
     "linux-short",
     "tls"
@@ -204,10 +211,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
   }
  ],
  "missing": [
-  "Raft and quorum: each tablet is copied to as many nodes as the replication factor; one leader serves consistent reads and writes; a write is complete once a majority has it. Leaderless and under-replicated tablets show up in the pre-checks. The site has quorums only in Cassandra's form (`db-copies`), and Raft only as the base of Kafka's KRaft.",
-  "Sharding and tablets: hash sharding spreads rows over at most 64K tablets; range sharding keeps key order and splits as data grows. The site covers hashed and growing shard keys for MongoDB only (`db-choose`).",
-  "Time: hybrid logical clocks order transactions; clock skew can cause a read restart error; the three isolation levels match PostgreSQL's.",
-  "Cross-region replication: xCluster (asynchronous, one or two directions), read replicas and CDC. Read replicas (`db-copies`) and CDC (`pipes`) are on the site only in general form.",
+  "YugabyteDB details beyond the site's Distributed SQL subject: leaderless and under-replicated tablets, which the pre-checks look for; its three isolation levels, which match PostgreSQL's; and change data capture from YugabyteDB, where the site covers CDC only in general (`pipes`).",
   "Vendor support mechanics: severity levels (2021 agreement, older source, the only one found: Severity One is production down, a 1-hour response and round-the-clock effort); support bundles, an archive per universe with master and tablet server logs, `.out` and `.err` files, flags and metrics, kept ten days by default."
  ]
 };

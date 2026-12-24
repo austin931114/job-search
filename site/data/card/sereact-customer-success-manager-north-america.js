@@ -181,7 +181,7 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
    "ids": [
     "hire-auth"
    ],
-   "why": "the form asks for your work authorization status; the posting has no citizenship or clearance line (as of 2026-12-23)."
+   "why": "the form asks for your work authorization status (as of 2026-12-23)."
   },
   {
    "tier": "skip",

@@ -95,6 +95,7 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 In order of importance:
 - More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with the topic "Product enablement engineer".
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training sales teams is the core of the job.
+- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the posting names training sessions, battle cards, short videos, quizzes and tracking completion and win rates.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: pre-sales demos, named in the posting.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: proofs of concept and pilot setups, named in the posting.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: whitepapers, FAQs and knowledge-base articles, named in the posting.
@@ -110,7 +111,7 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the group promises an answer within 4 weeks, about 2027-01-15 for you; if nothing comes by then, send one short follow-up.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: how to design a full training program (learning goals, certification, completion and win-rate tracking); battle cards (no site page mentions them); OVHcloud's own products (bare metal, hosted private cloud on VMware, public cloud); making short product videos. Now on the site, in part: how to answer "how would you know that the training worked?" and how to write quiz questions for salespeople, in the topic "Product enablement engineer" of [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar).
+Missing from the site: OVHcloud's own products (bare metal, hosted private cloud on VMware, public cloud). Now on the site, in part: how to answer "how would you know that the training worked?" and how to write quiz questions for salespeople, in the topic "Product enablement engineer" of [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar).
 
 ## Gaps and how to answer them (Less important)
 

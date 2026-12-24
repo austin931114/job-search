@@ -5,7 +5,7 @@
   G.ideas = [
     { imp: "more", t: "They watch how you search", d: "The way to the answer counts as much as the answer. Say what you expect, check it, and say what it ruled out. [[e_gl i_sre]]" },
     { imp: "more", t: "Ask three things before you touch anything", d: "Since when? Who else has it? What changed just before?" },
-    { imp: "more", t: "Reaching your limit is part of the plan", d: "The questions get harder until you stop. An AWS interviewer counts a wrong answer four times worse than \"I don't know\". [[i_nick]] Say what's sure, where it ends, and how you'd find out." },
+    { imp: "more", t: "Reaching your limit is part of the plan", d: "The questions get harder until you stop. An AWS interviewer's public advice counts a wrong answer four times worse than \"I don't know\". Say what's sure, where it ends, and how you'd find out." },
     { imp: "more", t: "Have a true answer to \"why support?\"", d: "It came up in 10 of 15 accounts, or somebody pointed at a developer background. One real person whom you helped is worth more than any reason." },
     { imp: "more", t: "Every line of your resume is a question", d: "10 of 15 accounts had questions about the person's own resume or projects. Take out what you couldn't talk about for three minutes." },
     { imp: "more", t: "Talk while you work", d: "They can only judge what they hear. If you're reading, say what you're reading." },
@@ -19,7 +19,7 @@
     { imp: "more", t: "Bring five true stories in STAR order", d: "14 of 15 accounts had a round, or part of one, about the person. Situation, task, action, result: say \"I\" for your part, end with a number, and keep it to 2 to 3 minutes, as Amazon's guide says. [[a_guide]]" },
     { imp: "more", t: "People who weren't hired name two reasons", d: "A gap in the basics, or a weak round about the person. Prepare both halves, not only the technical one." },
     { imp: "less", t: "Expect a second fault", d: "Exercises often hide more than one. After each fix, run the first test again and read the new error from the start. [[i_hn]]" },
-    { imp: "less", t: "Look into the log early, and count before you read", d: "A candidate who wasn't hired at Google names the log they opened too late. [[c_gsre]] Group equal lines first. A thousand errors are often three." },
+    { imp: "less", t: "Look into the log early, and count before you read", d: "One candidate who wasn't hired names the log they opened too late. Group equal lines first. A thousand errors are often three." },
     { imp: "less", t: "The loud error is often a result", d: "Look for the first one, and for the one that happened only once." },
     { imp: "less", t: "The same number every time is a clue", d: "Exactly 100 rows is a page size. Exactly 5 seconds is a timer. Exactly one hour is a token." },
     { imp: "less", t: "\"Works here, fails there\" is half the answer", d: "List what's different between the two places: network, account, version, time, data. The cause is on that list." },
@@ -34,7 +34,7 @@
   ];
 
   G.symptoms = [
-    { imp: "more", see: "Tell me about yourself.", check: "Can you sum up? One AWS interviewer asks for three to four minutes and doesn't read the resume before. [[i_nick]]", do: "What you do, one example with a person in it, why you're here. Stop after a minute or two and ask if they want more." },
+    { imp: "more", see: "Tell me about yourself.", check: "Can you sum up? One AWS interviewer's public advice: three to four minutes, and they don't read the resume before.", do: "What you do, one example with a person in it, why you're here. Stop after a minute or two and ask if they want more." },
     { imp: "more", see: "Why support?", check: "Will you be bored, and will you leave?", do: "The part of your work that's already like this, with one real case." },
     { imp: "more", see: "Tell me more about this line.", check: "Did you do it yourself?", do: "What it was for, your part, and what broke." },
     { imp: "more", see: "How does that work underneath?", check: "Where does your knowledge end?", do: "One layer down. Then what's sure, where it ends, and how you'd find out." },

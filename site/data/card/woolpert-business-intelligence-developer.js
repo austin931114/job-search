@@ -120,6 +120,13 @@ window.CARD["woolpert-business-intelligence-developer"] = {
   {
    "tier": "more",
    "ids": [
+    "db-release"
+   ],
+   "why": "how Power BI content moves from development to production, with a rule per stage for the data source, and from Azure DevOps through the REST APIs or the Power BI automation tools extension."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "limit"
    ],
    "why": "DAX questions past what you know."
@@ -143,6 +150,13 @@ window.CARD["woolpert-business-intelligence-developer"] = {
    "why": "the guide's Woolpert line, its data center growth through B-Global Tech, and what backlog and margins mean for builders, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-woolpert"
+   ],
+   "why": "how a design and mapping firm wins and bills work, staff utilization and the net multiplier, and the mapping words (lidar, map layers, coordinate systems, Esri)."
+  },
+  {
    "tier": "less",
    "ids": [
     "db-slow",
@@ -164,10 +178,7 @@ window.CARD["woolpert-business-intelligence-developer"] = {
   }
  ],
  "missing": [
-  "CI/CD for Power BI with Azure DevOps: \"Power BI service, Power Query and Excel\" (`powerbi`) now covers Power BI projects in Git and deployment pipelines, and \"Azure for a DevOps or platform job: AKS, Pipelines and Bicep\" (`azure`) covers Azure Pipelines; a release pipeline that deploys Power BI content is still missing.",
-  "Microsoft Fabric parts named in the posting beyond OneLake, lakehouses and Direct Lake: Data Warehouse, Dataflows Gen2, Notebooks.",
-  "Project financial reporting for engineering firms: the site now has backlog and margins for builders (\"How builders make money: contracts, margins, backlog\"), the work-in-progress schedule (\"Cost forecasting, billing and month-end\", `pm-forecast`) and budget against actual (\"Capex, opex and budget reports\", `capex`); staff utilization and project profitability at a design firm are still missing.",
-  "Geospatial basics for a BI developer (lidar, map layers, coordinate systems, Esri tools)."
+  "Microsoft Fabric parts named in the posting beyond OneLake, lakehouses and Direct Lake: Data Warehouse, Dataflows Gen2, Notebooks."
  ],
  "market": "market-woolpert"
 };

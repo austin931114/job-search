@@ -125,6 +125,13 @@ window.CARD["nash-technical-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "otel"
+   ],
+   "why": "Datadog dashboards and log search, which the posting names."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "roleplay"
    ],
    "why": "frustrated customers are named."
@@ -178,7 +185,6 @@ window.CARD["nash-technical-support-specialist"] = {
   }
  ],
  "missing": [
-  "Last-mile delivery basics: quotes from many providers, dispatch and autodispatch, courier status events, proof of delivery. The site's logistics material is about data center supply.",
-  "Datadog dashboards and log search. Now on the site: the Datadog Agent, its keys and checks, log collection and monitor delays, in Monitoring, targets and alerts."
+  "Last-mile delivery basics: quotes from many providers, dispatch and autodispatch, courier status events, proof of delivery. The site's logistics material is about data center supply."
  ]
 };

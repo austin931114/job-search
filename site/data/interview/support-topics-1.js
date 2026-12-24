@@ -51,9 +51,9 @@
       basis: "frame" },
 
     { id: "r-ladder", group: "rounds", imp: "more", title: "Questions that get harder until you stop", terms: ["bar-raiser", "interview-loop", "panel-interview"],
-      what: "The interviewer starts with something easy and goes one step deeper each time, until you can't answer. They may then start again with another topic. Reaching the end is part of the plan. It isn't a failure. 3 of the 15 accounts describe it. [[c_gtse c_nx25 c_netapp]] Someone who passed at AWS saw the same: the deeper they answered, the deeper the next question went. [[c_tamloop]] At Amazon, one person met it with network questions. [[c_dep21]] An AWS interviewer says it from the other side: they push every candidate until they hear \"I don't know\". [[i_nick]]",
+      what: "The interviewer starts with something easy and goes one step deeper each time, until you can't answer. They may then start again with another topic. Reaching the end is part of the plan. It isn't a failure. 3 of the 15 accounts describe it. [[c_gtse c_nx25 c_netapp]] Someone who passed at AWS saw the same: the deeper they answered, the deeper the next question went. [[c_tamloop]] At Amazon, one person met it with network questions. [[c_dep21]] An AWS interviewer's public advice says it from the other side: they push every candidate until they hear \"I don't know\".",
       breaks: [
-        "You guess when you reach the end, and you say it as a fact. In 2012, a Microsoft support engineer who interviewed students described two camps: people who say \"I don't know\", and people who make up a reason. For them, the first was the right answer. [[i_msblog]] For the AWS interviewer, a wrong answer counts four times worse than \"I don't know\", and a secret search during the call is worse still. [[i_nick]]",
+        "You guess when you reach the end, and you say it as a fact. In 2012, a Microsoft support engineer who interviewed students described two camps: people who say \"I don't know\", and people who make up a reason. For them, the first was the right answer. [[i_msblog]] An AWS interviewer's public advice counts a wrong answer four times worse than \"I don't know\", and a secret search during the call as worse still.",
         "You use a big word you can't explain. Every word you say can be the next question.",
         "You give one short sentence and stop. They can't see how much more you know."
       ],
@@ -74,7 +74,7 @@
         "When they jump to another topic, that's normal. They've found your limit there and want to find the next one. One hired candidate then had a second round that went deeper into what the first one had left open. [[c_nx25]]",
         "There's a second kind of follow-up. It doesn't go deeper, it takes something away: you name a check, and they say that it isn't possible here. [[c_ms2]] For each check you like, have a second way to find out the same thing. The guide Web and mobile on this site has a table for that, under \"They take your tool away\".",
         "Some companies ask you to rate yourself in several areas first. Expect the first questions where you rated yourself highest. Someone at Amazon and another commenter wrote that in 2022. [[c_tam22]] So give a high number only to what you can go deep in.",
-        "The networking guide on this site practices the same thing with network questions. It also has the very wide question: tell me everything you know about load balancers. Ask what they're after before you start. The AWS interviewer is surprised how few people do. [[i_nick]]"
+        "The networking guide on this site practices the same thing with network questions. It also has the very wide question: tell me everything you know about load balancers. Ask what they're after before you start. Amazon's own tips say that it's okay to ask for more information when a question doesn't give you enough. [[a_loop]]"
       ],
       basis: "know" },
 
@@ -122,7 +122,7 @@
         "You suspect your own laptop for too long. One lookup against a public resolver rules it out. [[i_hn]]",
         "You run commands that aren't needed, or one that does harm. Both are on a published scoring list. [[i_exercises]]",
         "You can't say why you chose this check and not another. For example, `ping` can't test a website's port 80: it sends ICMP echo messages, and ICMP has no ports.",
-        "You look at the application's log last. A candidate who wasn't hired names that as one of their mistakes. [[c_gsre]]",
+        "You look at the application's log last. A candidate who wasn't hired names that as one of their mistakes.",
         "You fix what hurts and stop. They also want the cause, and how to keep it from coming back. [[i_sre]]",
         "You type in silence."
       ],

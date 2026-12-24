@@ -15,9 +15,9 @@ window.CARD["vultr-forward-deployed-engineer"] = {
  "line": "no published process; the January 2026 Vultr report had four video interviews (recruiter, a peer, the hiring manager, a director) on Zoom or Google Meet, no puzzles, one listed question on a conflict with another engineer, about 2 weeks.",
  "risk": "the job needs hands-on GPU server, BMC/IPMI and InfiniBand or RoCE skills you do not have yet, on fixed 24/7 shifts that include weekends and may include nights.",
  "first": [
+  "gpu",
   "rounds-support",
-  "hw-diag",
-  "hw"
+  "hw-diag"
  ],
  "short": [
   "What the job is: despite the title, a 24/7 infrastructure shift job, not a software forward deployed job. A shift group gives Vultr's largest GPU customers an engineer within 5 minutes at any hour, watches GPU health, XID and ECC errors (GPU driver error codes and memory errors) and link flaps, and owns each issue to the end; the manager posting describes three shift groups, each led by two Senior FDEs (as of 2026-12-22 and 2026-12-23). Prepare with \"Support interviews, round by round\", not the forward deployed guide.",
@@ -91,6 +91,13 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "rounds-support"
    ],
    "why": "the closest round guide."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "gpu"
+   ],
+   "why": "the core of the job: nvidia-smi, DCGM and XID codes, ECC errors, when to drain a node and send it back (RMA), NVLink, InfiniBand and RoCE, and Slurm next to Kubernetes."
   },
   {
    "tier": "more",
@@ -198,8 +205,8 @@ window.CARD["vultr-forward-deployed-engineer"] = {
   }
  ],
  "missing": [
-  "GPU server operations, the core of the job: nvidia-smi and rocm-smi output, DCGM health checks, XID codes, GPU ECC errors, NVLink and PCIe faults, drivers and firmware.",
-  "GPU fabrics: InfiniBand, RDMA and RoCE, and finding the bad cable, port or driver behind a link flap.",
-  "Slurm basics, bare metal provisioning (PXE, BMC, Redfish), NVIDIA HGX/DGX versus AMD Instinct (ROCm next to CUDA), and the RMA flow with a vendor. Where the site and the record differ: the site's forward deployed guide is built on software FDE loops with coding and vague-problem cases, which do not fit this job. The repo's industry note gives one-line definitions of XID errors, ECC errors and link flaps, not checked against NVIDIA documentation."
+  "AMD GPU servers: rocm-smi, ROCm next to CUDA, and Instinct nodes. `gpu` teaches the NVIDIA side only.",
+  "A link flap on a GPU fabric: how to find the bad cable, port or driver. `gpu` explains the fabrics, not this search.",
+  "Bare metal provisioning: network boot (PXE), and setting up a node through its BMC (IPMI, Redfish). The glossary defines BMC and Redfish; no subject walks through it. Where the site and the record differ: the site's forward deployed guide is built on software FDE loops with coding and vague-problem cases, which do not fit this job. For XID and ECC errors, use the site's `gpu` subject, not the one-line definitions in the repo's industry note."
  ]
 };

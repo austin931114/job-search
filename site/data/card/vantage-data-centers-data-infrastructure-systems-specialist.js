@@ -105,6 +105,13 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "db-release"
+   ],
+   "why": "Liquibase changesets, the tracking and lock tables, contexts, rollback and checksums, and a database release through a pipeline."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "scripts",
     "method"
    ],
@@ -132,6 +139,13 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "dc-basics"
    ],
    "why": "where meters sit between the utility and the rack; how customers pay for power."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "dc-data"
+   ],
+   "why": "interval meter data and its gaps, meter tags, Ignition and historians, and the checks before a bill goes out."
   },
   {
    "tier": "more",
@@ -179,11 +193,6 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
   }
  ],
  "missing": [
-  "Liquibase and database change management (changelogs, changesets, the tracking and lock tables, contexts, rollback, checksums).",
-  "Ignition, SCADA and historian databases (tags, OPC UA, MQTT).",
-  "BMS meter tags and point mapping; the site has only a glossary line on BMS.",
-  "Interval meter data (15-minute intervals, cumulative registers, meter multipliers, daylight saving gaps, approved interpolation and audit trails). For energy versus demand, \"The rules: Virginia power and land first, standards second\" now explains demand charges and load factor.",
-  "Utility billing at a colocation provider (monthly cycle, statements, mock bill checks at commissioning). Capacity planning covers flat-rate versus metered pricing, and \"The rules: Virginia power and land first, standards second\" now covers what Dominion bills a large site from 2027 and checking each minimum charge against the contract.",
-  "Azure DevOps pipelines for database releases: \"Azure for a DevOps or platform job: AKS, Pipelines and Bicep\" (`azure`) covers Azure Pipelines in general, not a database release."
+  "The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill and the mock bill check before release (`dc-data`), flat-rate against metered pricing (Capacity planning), and what Dominion bills a large site (\"The rules: Virginia power and land first, standards second\")."
  ]
 };

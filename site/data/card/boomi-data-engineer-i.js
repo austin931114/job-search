@@ -126,6 +126,13 @@ window.CARD["boomi-data-engineer-i"] = {
   {
    "tier": "more",
    "ids": [
+    "ipaas"
+   ],
+   "why": "what Boomi, Rivery (now Boomi Data Integration) and Boomi Data Hub do, how they load into Snowflake, and where Airflow takes over."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "code-data"
    ],
    "why": "working Python is required, and the 2023 test had 3 programming questions."
@@ -370,7 +377,5 @@ window.CARD["boomi-data-engineer-i"] = {
    "why": "2025 and 2026 reports describe slow processes and a freeze after several rounds."
   }
  ],
- "missing": [
-  "How an integration platform (iPaaS) such as Boomi and a managed ELT tool such as Rivery (now Boomi Data Integration) work: their connectors, how they load into Snowflake, how they split loads with Airflow, and Boomi Data Hub for master data. No subject or text names Rivery or iPaaS, Boomi appears only as the source of one solutions engineer question, the design guide mentions a managed loader (Fivetran) only in passing, and `pm-techbasics` explains master data in general."
- ]
+ "missing": []
 };

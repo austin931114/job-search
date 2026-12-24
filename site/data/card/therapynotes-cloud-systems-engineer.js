@@ -183,6 +183,20 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
    "why": "for the one-minute answer to \"what do you know about us\"."
   },
   {
+   "tier": "more",
+   "ids": [
+    "patch"
+   ],
+   "why": "patching Windows Server and RHEL without an outage, which the posting names."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "sec-frameworks"
+   ],
+   "why": "read \"Audit evidence from cloud work: what passes and fails\" for access reviews, patch records and restore tests under HIPAA and HITRUST."
+  },
+  {
    "tier": "less",
    "ids": [
     "health",
@@ -221,9 +235,7 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
   "Packer, for building machine images.",
   "Spacelift, and OpenTofu as a daily tool.",
   "Azure networking specifics: Virtual WAN, Azure Firewall, hub-and-spoke, private DNS zones.",
-  "Patching a Windows Server and RHEL fleet.",
-  "Azure backup and restore testing (the site's restore-test text is about databases).",
-  "Audit evidence from infrastructure work for HIPAA and HITRUST: access reviews, patch records, backup test records.",
+  "Azure backup and restore testing for VMs and files (the site's restore-test text covers databases, and the record a restore test leaves for an auditor).",
   "C# on the site: the topic \"C#, Ruby and the rest\" in `langs` is Less important, and More important when the posting or the employer's own test names C# or.NET; since the 2026-12-23 review it cites the TherapyNotes developer test. (It was Can skip when this card was written.) If the recruiter says the cloud test includes C#, review C# basics, which your CV lists."
  ]
 };

@@ -109,6 +109,13 @@ window.CARD["appfire-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "renewals"
+   ],
+   "why": "renewal plans, the renewal talks and a retention forecast; the CSM forecasts renewals each week."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "metrics"
    ],
    "why": "GRR, NRR and ARR are named."
@@ -214,6 +221,13 @@ window.CARD["appfire-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "market-appfire"
+   ],
+   "why": "how the Atlassian Marketplace works and pays, the end of Data Center on 2029-03-28, and how app makers move customers to Cloud."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "recruiter"
    ],
    "why": "Appfire's first step is a talk with a Talent Acquisition Partner about the role, your experience and what you want next."
@@ -290,9 +304,8 @@ window.CARD["appfire-customer-success-manager"] = {
   }
  ],
  "missing": [
-  "The Atlassian ecosystem as a market: Marketplace apps, Data Center against Cloud, the dates up to end of life on 2029-03-28, and how app vendors move customers to Cloud (Jira Cloud Migration Assistant). No match for Atlassian Marketplace, Data Center to Cloud, Jira Data Center or cloud migration; Atlassian appears on the site only as the maker of tools (Jira Service Management, Opsgenie, Rovo) and as a source for project guides. Jira and Confluence themselves are covered in `worktools` (and Jira in `pm-agile`), and so is Sigma.",
-  "Forecasting renewals each week: calling each renewal likely, at risk or lost, and a renewal plan at 90, 60 and 30 days. `salesops` covers forecast categories for new deals and `onboarding` gives one renewal timeline; no match for a renewal forecast.",
-  "Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. No match for channel partner or solution partner.",
+  "Forecasting renewals each week: calling each renewal likely, at risk or lost. `renewals` teaches plans worked back from the renewal date and a retention forecast, and `salesops` covers forecast categories for new deals.",
+  "Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. The Appfire market primer explains what solution partners do, not how a CSM shares an account with one.",
   "Appfire's flagship apps (JXL, Comala Document Management, 7Pace Time Tracker, Jira Misc Workflow Extensions, BigPicture): no subject, and the research notes do not describe them, so read their product pages before the craft step."
  ],
  "market": "market-appfire"

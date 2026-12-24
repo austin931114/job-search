@@ -12,7 +12,7 @@ window.CARD["leidos-growth-operations-analyst"] = {
  "score": "3.8",
  "status": "Applied",
  "job": "bizops",
- "line": "Leidos publishes no steps; reports for other Leidos jobs describe a Workday application with export-control questions, a background call of about 30 minutes, then an interview of about an hour with the hiring manager or a panel of two to four, with situational, competency, behavioral, industry and values questions, and Reston financial analyst loops add a group case; then the offer and E-Verify, with no clearance for this job (the rounds rest on candidate reports only).",
+ "line": "Leidos publishes no steps; reports for other Leidos jobs describe a Workday application with export-control questions, a background call of about 30 minutes, then an interview of about an hour with the hiring manager or a panel of two to four, with situational, competency, behavioral, industry and values questions, and Reston financial analyst loops add a group case; then the offer and E-Verify (the rounds rest on candidate reports only).",
  "risk": "the posting asks for typically 4 to 8 years of relevant experience (2 to 6 with a master's) and makes the analyst the Sector WinIT CRM focal point, and report 053 finds no business development or capture job and no WinIT, so the panel's pipeline, gate review and CRM questions are where the gap will show.",
  "first": [
   "growth-ops",

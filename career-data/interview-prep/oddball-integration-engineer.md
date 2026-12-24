@@ -10,19 +10,18 @@
 **Evidence strength:** Weak: Oddball says its loop has four steps but does not name them; no candidate has reported this title; federal contract records show what the team builds. Glassdoor summaries for other roles now give dated steps (2022, 2023 and 2025-06). Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** four interview steps that Oddball does not name, "measured in weeks, not months", with about 21 days to fill a seat on average (employer); for other Oddball roles, an HR screen, a technical or pair programming round with engineers, and a manager or VP round, over 2 weeks to 2 months [candidate reports only, other roles, 2022 to 2025-06].
 **Study first:** [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [Practical code on messy data](../../site/subject.html?id=code-data)
-**Biggest risk:** the posting does not say whether this role needs a CMS background investigation or at what risk level, and no candidate has reported this title; settle the questions in the block below at the first call.
+**Biggest risk:** health care claims data, Java and COBOL are pluses in the posting that your record does not show (report 130), and no candidate has reported an interview for this title.
 
-**Citizenship, background investigation and residency (read first, More important):**
-- The posting does not say that this role needs US citizenship. Every one of Oddball's 21 open postings carries the same line: "certain roles may also require U.S. citizenship" and the ability to obtain a federal background investigation or a clearance (as of 2026-12-23; [1] [2]).
+**The contract behind this job (More important):**
+- Every one of Oddball's 21 open postings carries the same line: "certain roles may also require U.S. citizenship" and the ability to obtain a federal background investigation or a clearance (as of 2026-12-23; [1] [2]).
 - The work is most likely on CMS's Common Working File (CWF), the Medicare Part A and B claims check system: Oddball holds the CWF task orders, and a COBOL and CWF business rules expert role is open on the same team. The posting names no contract, and three other postings for this team speak of working with "the prime", meaning the prime contractor, as a separate party, so this work may sit under another firm's prime contract (as of 2026-12-23; [1] [2] [7] [8]). The federal award record lists no staff rules (as of 2026-11-25; [8]).
 - CMS policy requires background checks for all individuals that system owners identify as having access to CMS information systems, contractors included, at a level set by each position's sensitivity (policy last reviewed 2026-07-02; [9]). By federal rule, positions designated moderate or high risk are public trust positions (as of 2026-12-23; [10]).
-- Not found in any readable source: whether CMS requires US citizenship or a minimum number of years of US residency for this contract. The HHS personnel security handbook that CMS cites could not be read (as of 2026-12-23; [9]).
-- Likely, since the role maps and loads CMS claims files: a background investigation; whether at a public trust level is unknown [inferred from JD].
-- Ask at the first call: (1) Does this role need a CMS background investigation, and at what risk level? (2) Is US citizenship required? (3) Is there a minimum period of US residency? Bring the exact answers back before preparing further; the tracker note says what each one means for this application.
+- The HHS personnel security handbook that CMS cites could not be read (as of 2026-12-23; [9]).
+- Ask at the first call which contract this role is on, and what checks come after an offer.
 
 ## The 15-minute version (More important)
 
-- Settle the citizenship and background investigation question above at the recruiter call, before preparing further.
+- Ask the recruiter which contract this role is on, and what checks come after an offer (see the block above).
 - The work: build REST APIs and data integrations that map and load CMS data files, write tested code, build pipelines on AWS, and troubleshoot data and interoperability issues during testing, to help replace legacy Medicare claims processing (as of 2026-12-23; [1]).
 - Expect four steps within a few weeks (as of 2026-12-23; [3]). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown; [5]) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06; [16]) [candidate reports only, 2 of 4].
 - Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].
@@ -46,7 +45,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- Not reported for this title. Likely: work authorization and the citizenship and background investigation question the posting raises; remote Agile work; AI tools in your work (as of 2026-12-23; [1]) [inferred from JD].
+- Not reported for this title. Likely: work authorization; the checks after an offer; remote Agile work; AI tools in your work (as of 2026-12-23; [1]) [inferred from JD].
 - Follow-up depth: not reported.
 - Pay: the form did not ask (report 130). If the recruiter asks, use the standing answer in `private/career-profile/profile-private.md` (the salary script; not in git). The posted range is $100,000 to $130,000 (as of 2026-12-23; [1]).
 
@@ -89,7 +88,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 
 ## Five questions to ask (More important)
 
-1. Does this role need a CMS background investigation, and at what risk level? Does it need US citizenship or a minimum period of US residency? [posting line [1]; CMS policy [9]]
+1. What checks come after an offer, and how long do they take before the first day? [posting line [1]; CMS policy [9]]
 2. Which contract is this role on: Oddball's CWF task order, which runs to March 2027 with options to June 2027, or work for the prime contractor that other postings for this team mention? How is the work split, and what comes after March 2027? [award record [8]; other postings [2]]
 3. Which CMS data files will I map first, and in what formats? [posting: data mapping and ingestion of CMS data files [1]]
 4. How do you prove that a new integration gives the same results as the legacy claims checks? [posting: troubleshooting during testing [1]]
@@ -113,7 +112,6 @@ In order of importance:
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: the job maps and loads CMS claims files, and health care data is a plus in the posting; HIPAA, the 837 and 835 claim files, HL7 and FHIR.
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: the work is most likely on the CWF; how Part A and B claims flow and what the CWF checks before payment.
 - More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: COBOL or mainframe work is a plus in the posting; reading copybook files and proving the new flow lost nothing.
-- More important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the posting says certain roles may require US citizenship and a federal background investigation; settle it at the first call.
 - Less important: [Git](../../site/subject.html?id=git) `git` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: code reviews.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: ETL work; no reports either way.
 - Less important: [Docker](../../site/subject.html?id=docker) `docker`: fault cases reported for other Oddball roles.
@@ -121,17 +119,16 @@ In order of importance:
 - Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: a parallel run compares old and new outputs, for proving the new claims flow matches the legacy one.
 - Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: one Oddball software engineer report mentions a skills test, platform not known; ask which test it is.
-- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the background check and Form I-9 after an offer; the federal investigation itself is not on the site.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the background check and Form I-9 after an offer, and the authorization questions every form asks.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: what each federal background investigation and public trust level means. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in [Healthcare data and privacy rules](../../site/subject.html?id=health); which kinds of federal work really require citizenship, and how to ask early, in [Work authorization and citizenship](../../site/subject.html?id=hire-auth).
+Missing from the site: the background check process for federal contractor staff. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in [Healthcare data and privacy rules](../../site/subject.html?id=health).
 
 ## Gaps and how to answer them (Less important)
 
 - Health care or claims data (plus, missing; report 130): "New to me. I have learned new domains fast on client work, and the hard part of claims files, exact mapping and counting every row, is work I have done."
 - Java, COBOL or mainframe (plus, missing; report 130): "I have worked in C# and .NET besides Python. I can read old code and its data layouts and map them; I would pair with your COBOL expert at first." Oddball has a COBOL and CWF business rules expert role open on the same team (as of 2026-12-23; [2]).
 - Agile not named in the CV (partial; report 130): describe the remote team you led, with specs, assignments, reviews and a regular planning rhythm.
-- Citizenship and background investigation (not settled; report 130): see the block at the top; ask first.
 
 ## Sources (Can skip)
 

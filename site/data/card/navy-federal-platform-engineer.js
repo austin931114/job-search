@@ -94,6 +94,13 @@ window.CARD["navy-federal-platform-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "k8s-self"
+   ],
+   "why": "upgrades, patching and node pools are named; its AKS column says who runs upgrades and that node images come weekly and must be applied within 90 days."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "azure"
    ],
    "why": "AKS, Azure networking and Azure Monitor are named."
@@ -111,6 +118,13 @@ window.CARD["navy-federal-platform-engineer"] = {
     "monitoring"
    ],
    "why": "Prometheus, Grafana and Azure Monitor are named."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "otel"
+   ],
+   "why": "Dynatrace, which the posting names among its monitoring tools."
   },
   {
    "tier": "more",
@@ -263,6 +277,6 @@ window.CARD["navy-federal-platform-engineer"] = {
   }
  ],
  "missing": [
-  "Dynatrace (no mention), because the posting names it; AKS node image upgrades and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic \"Azure for a DevOps or platform job: AKS, Pipelines and Bicep\" in Azure operations; drains, version skew and PodDisruptionBudgets in the topic \"Drains, upgrades and disruption budgets\" in Kubernetes: how it works."
+  "the steps of an AKS node image upgrade and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic \"Azure for a DevOps or platform job: AKS, Pipelines and Bicep\" in Azure operations; drains, version skew and PodDisruptionBudgets in the topic \"Drains, upgrades and disruption budgets\" in Kubernetes: how it works."
  ]
 };

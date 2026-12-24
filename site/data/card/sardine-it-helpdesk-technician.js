@@ -21,7 +21,7 @@ window.CARD["sardine-it-helpdesk-technician"] = {
  ],
  "short": [
   "What decides it: owning the employee IT queue in US hours after a teammate in Germany hands over: remote Mac fixes in Jamf, Okta and YubiKey sign-in help with an identity check before any recovery, access and Google Workspace requests, onboarding and offboarding, and AI to cut repeat tickets (as of 2026-12-22).",
-  "Pay, hours and level: the US tier is $82,400 to $107,000 plus equity, above your $80,000 floor (as of 2026-12-23). You must live in Eastern or Central time; no on-call, shifts, travel, clearance or citizenship rule is named. It asks 2 to 4 years of helpdesk, below your level: read A new kind of job, less pay, or \"overqualified\" (as of 2026-12-23).",
+  "Pay, hours and level: the US tier is $82,400 to $107,000 plus equity, above your $80,000 floor (as of 2026-12-23). You must live in Eastern or Central time; no on-call, shifts or travel rule is named. It asks 2 to 4 years of helpdesk, below your level: read A new kind of job, less pay, or \"overqualified\" (as of 2026-12-23).",
   "Terms: MDM (mobile device management) enrolls, configures and updates company devices remotely; Jamf is the usual one for Macs. Okta is the sign-in service; Okta Verify is its app, and FastPass its passwordless sign-in on a managed device. A passkey or a YubiKey (a hardware key) is a FIDO sign-in that resists phishing (as of 2025-07-29).",
   "The one exercise: on Slack, \"Lost my phone, locked out of Okta, board deck due in an hour.\" Verify first with a factor that is left, such as FastPass on the managed Mac or a registered YubiKey (Okta calls this Caller Verify); then a short-lived Temporary Access Code, not a temporary password; then a new phishing-resistant factor and the ticket note (as of 2025-12-10). Why: attackers pose as employees to get help desks to reset passwords and move MFA (CISA, as of 2025-07-29).",
   "Second drill: \"A Mac failed its update and is out of compliance in Jamf.\" macOS 27 removed the old MDM update commands; updates now use declarative device management (DDM: the Mac gets the plan and applies it itself), which in Jamf needs macOS 14 or later, plus an escrowed Bootstrap Token on Apple silicon (stored with Jamf so updates install without the user's password) (as of 2026-12-23).",
@@ -98,6 +98,14 @@ window.CARD["sardine-it-helpdesk-technician"] = {
   {
    "tier": "more",
    "ids": [
+    "access-life",
+    "patch"
+   ],
+   "why": "failed Mac updates in Jamf and getting Macs back into compliance."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "method",
     "net-short",
     "dns",
@@ -139,6 +147,13 @@ window.CARD["sardine-it-helpdesk-technician"] = {
   {
    "tier": "less",
    "ids": [
+    "id-fraud"
+   ],
+   "why": "device and behavior signals, which are Sardine's product; no round is known to test them."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "ind-fin",
     "ind-sec",
     "scripts",
@@ -155,12 +170,8 @@ window.CARD["sardine-it-helpdesk-technician"] = {
   }
  ],
  "missing": [
-  "Site searches on 2026-12-23:",
-  "Mac fleet work in Jamf: enrollment, smart groups, configuration profiles, Self Service, FileVault keys, the Bootstrap Token, DDM updates. No \"Jamf\" on the site; MDM appears only for Microsoft Intune.",
-  "Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes, group rules. No \"YubiKey\" on the site.",
-  "Google Workspace administration: groups, shared drive roles, licenses, moving Calendar and Drive data at departure. No \"shared drive\" on the site.",
-  "Onboarding and offboarding runbooks, and their audit record. No \"offboarding\" on the site.",
-  "Mac network tools (Wireless Diagnostics, `networkQuality`, `scutil --dns`); `net-tools` covers curl, dig and traceroute.",
-  "Device intelligence, Sardine's core product: `ind-fin` covers identity fraud and account takeover, not device data."
+  "Mac fleet work in Jamf beyond updates: enrollment, smart groups, configuration profiles, Self Service and FileVault keys. `patch` covers enforced updates and the bootstrap token.",
+  "Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes and group rules. `access-life` covers what Okta does when an account is deactivated, suspended or deleted.",
+  "Mac network tools (Wireless Diagnostics, `networkQuality`, `scutil --dns`); `net-tools` covers curl, dig and traceroute."
  ]
 };

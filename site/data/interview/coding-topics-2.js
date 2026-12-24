@@ -66,6 +66,8 @@
       ],
       q: "Find the users who logged in on at least 3 days in a row. A user can log in several times a day.",
       a: "Repeated logins are the trap, so I start with SELECT DISTINCT user id and login day. Then, for each user, I number the days in order with ROW_NUMBER. In an unbroken run the date goes up by one each row and so does the row number, so the date minus the row number stays the same; the first gap changes it. That constant is my group key. I group by user and that key, and keep the groups with a count of 3 or more. If I skip the DISTINCT, a second login on one day takes a row number but not a new date, and it breaks the run: on my sample, user 1 logged in on the 1st, twice on the 2nd and on the 3rd, and was missed without the DISTINCT. At the end I return each user once, because one user can have two runs.",
+      short: "Repeated logins are the trap, so I first keep one row per user and day. Then I number each user's days with `ROW_NUMBER`: in an unbroken run the date and the row number go up by one together, so the date minus the row number stays the same. I group by user and that key, and keep groups of 3 or more days. A user can have two runs, so I return each user once.",
+      points: ["**One row per day.** `DISTINCT` user and day first; a second login on one day breaks the run.", "**Date minus row number.** Within an unbroken run it stays constant, so it is the group key.", "**Keep 3 or more.** Group by user and key, and keep groups with a count of at least 3.", "**Each user once.** One user can have two runs, so return distinct users."],
       basis: "know",
       s: "c-amzn-de c-airbnb p-prachub-de2 pg-window",
       terms: ["gaps-and-islands", "window-function", "sql-window-frame"],

@@ -121,7 +121,7 @@ Missing from the site:
 - RPA tools (required; missing; [13]): "I have built the same flows in code, with APIs and webhooks."
 - Lead with your strong matches: Python automation, Azure, daily AI use with review of AI code, responsible AI (human approval, local LLMs for secure inference), agents with tool calling, RAG and MCP, REST APIs, Git and GitHub Actions, Linux ([13]).
 - A company in change: owner, leadership and strategy all changed within a year ([6] [8]); ask how the job will look in a year [inferred].
-- No clearance, citizenship or sponsorship line ([13]). Financial clients may require background checks; no RFA source says so [inferred].
+- Financial clients may require background checks; no RFA source says so [inferred].
 
 ## Sources (Can skip)
 

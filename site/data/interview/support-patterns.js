@@ -46,7 +46,7 @@
       ] },
 
     { id: "plain", name: "Explain it simply",
-      ask: "They name a technical thing, and you explain it to somebody who isn't technical. 2 of the 15 accounts had this. [[c_nx24 c_cisco]] An AWS interviewer does it too: what does that mean for a person who doesn't know this area? [[i_nick]] In the job it's every day.",
+      ask: "They name a technical thing, and you explain it to somebody who isn't technical. 2 of the 15 accounts had this. [[c_nx24 c_cisco]] An AWS interviewer's public advice has the same question: what does that mean for a person who doesn't know this area? In the job it's every day.",
       frame: [
         "What it's for, in one sentence, without a technical word.",
         "One picture from daily life. Only one, and don't stretch it.",

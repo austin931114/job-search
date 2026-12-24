@@ -43,7 +43,7 @@ Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 r
 ### Recruiter (More important)
 - What they probe: not reported.
 - Likely: why data center programs; your program background; pay; whether the seat is Program Manager or TPM level; which Vultr role you want first [inferred from JD].
-- Your angle: ask the level question here, and the pay range for that level. The posting asks only about work authorization and sponsorship; no clearance or citizenship wording appears (report 026, section G; [12]).
+- Your angle: ask the level question here, and the pay range for that level. The posting asks about work authorization and sponsorship ([12]).
 
 ### Director, Data Center Architecture, or hiring manager (More important)
 - What they probe: no report. The posting's bar: real fluency in data center architecture plus program management skill; intake and prioritization for a shared pool of architects with limited time; resource and capacity planning across concurrent projects; linking a technical team to the rest of the company; preferred: data center design processes, hardware BOMs or physical infrastructure deployment (as of 2026-12-23; [2]).

@@ -128,7 +128,7 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
    "ids": [
     "adtech"
    ],
-   "why": "media measurement and counts that disagree; the only site text that names Charles."
+   "why": "media measurement and counts that disagree."
   },
   {
    "tier": "more",
@@ -161,6 +161,20 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
     "oa-self"
    ],
    "why": "two 2025 reports for other Testlio roles had tests before the interviews, including likely TestGorilla logic, reading and personality tests."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "proxy-debug"
+   ],
+   "why": "Charles Proxy setup on iPhone and Android, which the posting requires."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "events"
+   ],
+   "why": "tracking specs and proving each event fires as specified, the core duty."
   },
   {
    "tier": "less",
@@ -218,10 +232,9 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
   }
  ],
  "missing": [
-  "Analytics tagging and event validation: tracking specifications, event names and parameters, case and spelling errors, missing calls, the expected order of video events. `pipes` covers duplicate events and a schema check only from the pipeline side.",
-  "Charles Proxy setup: SSL proxying, installing and trusting the root certificate on iOS and Android, throttling. Only the \"Certificate pinning\" term touches it.",
-  "Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. \"Connected TV\" appears only in ad tech text (`adtech`, `ind-ad`), not in anything on testing.",
-  "Media analytics platforms: Adobe Analytics and its media analytics, Google Analytics 4, Segment, Amplitude, Nielsen. An outside reference: Adobe's \"Test 1: standard playback\" validation page.",
+  "Video event order: the full expected sequence of a video session's events; `events` checks only that a start comes before its complete.",
+  "Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. \"Connected TV\" appears in ad tech text (`adtech`, `ind-ad`) and in passing in `events`, not in anything on testing.",
+  "Media analytics platforms: Adobe's media analytics and Nielsen. An outside reference: Adobe's \"Test 1: standard playback\" validation page.",
   "Contractor pay through payment platforms such as PayPal and Payoneer: `hire-agency` covers W2, 1099 and self-employment tax, but not payment platforms."
  ]
 };

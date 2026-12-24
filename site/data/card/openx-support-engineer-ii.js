@@ -105,6 +105,13 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "more",
    "ids": [
+    "proxy-debug"
+   ],
+   "why": "Charles and editing JavaScript and the DOM are named in the posting; SSL proxying, DOM change breakpoints and the Console's frame context."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "method",
     "rounds-support"
    ],
@@ -181,7 +188,6 @@ window.CARD["openx-support-engineer-ii"] = {
   "Ad quality and invalid traffic controls: required. The `ind-ad` guide now defines viewability and the quality share (\"How adtech makes money: fees, quality and CTV\"), names TAG's fraud certification (\"Adtech rules: consent, state privacy laws and audits\") and has a practice question on an ad that sends phones to a fake virus warning; how an exchange filters invalid traffic and screens creatives is still missing.",
   "Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 added a file for server-side ad insertion, and SIMID replaces the deprecated VPAID (as of 2026-12-17); OpenRTB 2.6 added ad pods. \"How adtech makes money: fees, quality and CTV\" now gives CTV prices and the share of CTV spend that could not be measured, not these formats.",
   "ads.txt, app-ads.txt and `schain` in depth: who may sell a publisher's inventory, and every seller on the path (as of 2026-09-14).",
-  "JavaScript and DOM debugging: console errors are in \"Browser developer tools\" and \"JavaScript basics: one thread, promises and fetch\" (`browser`); breakpoints and editing the DOM are missing, and the site's \"DOM\" pages mean optical monitoring.",
-  "Charles (only a key term on the site), Looker Studio (two lines) and GCP Logs Explorer (named once, in the `ind-ad` guide)."
+  "Looker Studio (two lines) and GCP Logs Explorer (named once, in the `ind-ad` guide)."
  ]
 };

@@ -126,7 +126,7 @@ Missing from the site (beyond what `ind-fin` covers; [21]):
 
 - 2 to 3 years in fraud, risk or a related field (required; partial; [18]): "My 4 years are in data and AI work; the risk-adjacent part is CrowdStrike threat data."
 - Identity, fraud or insurance domain (missing; [18]): "This is new to me. Here is what I learned for this interview," once it is true.
-- No clearance or citizenship line; the form asked only about work authorization and sponsorship (as of 2026-12-22; [18]).
+- The form asked about work authorization and sponsorship (as of 2026-12-22; [18]).
 
 ## Sources (Can skip)
 

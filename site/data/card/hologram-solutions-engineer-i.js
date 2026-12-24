@@ -109,6 +109,13 @@ window.CARD["hologram-solutions-engineer-i"] = {
   {
    "tier": "more",
    "ids": [
+    "market-hologram"
+   ],
+   "why": "cellular networks, radio technologies and eUICC are named requirements : SIM and device numbers, registration and the data session, the APN, roaming profiles, LTE-M and NB-IoT, the 2G and 3G shutdowns, SGP.32 and AT commands."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "messages"
    ],
    "why": "has MQTT, under AWS IoT Core."
@@ -239,7 +246,6 @@ window.CARD["hologram-solutions-engineer-i"] = {
   }
  ],
  "missing": [
-  "Cellular IoT basics: SIM identifiers (ICCID, IMSI, IMEI), network registration and the data session, the APN, roaming and multi-carrier profiles, radio technologies (2G, 3G, LTE Cat-1, LTE-M, NB-IoT) and the network shutdowns, eUICC and SGP.32, and AT commands to query a modem. A word search of the site finds no \"eUICC\", \"LTE-M\", \"NB-IoT\" or \"roaming\".",
   "MQTT on unreliable links: brokers, topics, QoS levels, keep-alive and reconnects (the site covers MQTT only inside AWS IoT Core)."
  ],
  "market": "market-hologram"

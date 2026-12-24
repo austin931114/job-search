@@ -143,6 +143,13 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "frontend"
+   ],
+   "why": "React, Angular and Node.js are named in the posting; Angular's building blocks next to React."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "sql",
     "health",
     "stories"
@@ -188,11 +195,16 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
     "stream"
    ],
    "why": "named in the posting; no reports either way."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "hc-plans"
+   ],
+   "why": "health savings accounts and how Optum Financial earns from its accounts; no round is known to test them."
   }
  ],
  "missing": [
-  "Spring Boot basics (dependency injection, REST controllers, exception handlers) and Java streams: a 2025 Optum loop asked each, then asked for code; `langs` covers Java's core ideas but not Spring.",
-  "Angular basics: named in the posting; the site has no text on it.",
-  "Health savings accounts and Optum Financial's payment products: not in `ind-health`."
+  "Spring Boot basics (dependency injection, REST controllers, exception handlers) and Java streams: a 2025 Optum loop asked each, then asked for code; `langs` covers Java's core ideas but not Spring."
  ]
 };

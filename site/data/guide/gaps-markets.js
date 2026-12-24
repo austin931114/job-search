@@ -28,7 +28,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "YipitData sells alternative data: sales and market share estimates built from its own panels of millions of US shoppers' card transactions and receipts, plus business software spend. Hedge funds and other investors use it to read a company's quarter before it reports; brands and retailers such as Ulta Beauty use it to track market share. More than 650 customers buy it as yearly subscriptions (as of 2026-12).",
+        "p": "YipitData sells alternative data: sales and market share estimates built from panels of millions of US shoppers' card transactions and receipts, plus business software spend. Hedge funds and other investors use it to read a company's quarter before it reports; brands and retailers such as Ulta Beauty use it to track market share. More than 650 customers buy it as yearly subscriptions (as of 2026-12).",
         "tier": "more",
         "part": "short"
       },
@@ -38,7 +38,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Market size:** investment managers spent about $2.8 billion on alternative data in 2025, up 17% (analyst estimate: Neudata, 2026-02-23). Brands' spending comes on top.",
           "**Competitors:** for funds, Bloomberg Second Measure (owned by Bloomberg), Consumer Edge (which closed its purchase of Earnest Analytics on 2025-04-28) and M Science (owned by Jefferies); for brands, the store sales data of NIQ and Circana (analyst view).",
           "**What changed:** buyers now pull data into AI tools, and YipitData offers AI agents and MCP servers beside its reports and feeds (as of 2026-12). In August 2026 Reuters reported a possible sale at $2.5 billion to $3 billion (press report); no deal was announced by 2026-12-23.",
-          "**Its position:** it owns its card and receipt panels, covers 2,600+ public companies, and sells one data set to funds and brands alike (company site, read 2026-12-23)."
+          "**Its position:** it says it fully owns its consumer and business panels and adds licensed data such as card transactions; it covers 2,600+ public companies and sells one data set to funds and brands alike (company site, read 2026-12-23)."
         ],
         "tier": "more",
         "part": "points"
@@ -46,7 +46,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** You own your panels, sell to funds and brands alike, and this team's job is to make a prospect trust the numbers. I want work where proving a number is the product.",
+          "**Why us?** You run your own consumer panel and sell to funds and brands alike. This team makes prospects trust the numbers, and proving a number is the work I want.",
           "**Who are our competitors?** Bloomberg Second Measure, Consumer Edge and M Science for funds; NIQ and Circana for brands. Your edge is owned receipt panels at item level across many retailers.",
           "**What would you improve?** From outside I can't judge much; I'd ask whether each corporate category has a ready coverage and backtest sheet, so a prospect's first doubt already has an answer.",
           "**How do you know a panel estimate is right?** Backtest it: line up past estimates with reported results on the company's own fiscal calendar, then study each miss."
@@ -74,7 +74,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Comparing weeks across mismatched calendars. Many retailers use the 4-5-4 calendar, which adds a 53rd week every five or six years (fiscal 2023 was the latest), and Easter moves between quarters.",
+        "trap": "Comparing weeks across mismatched calendars. Many retailers use the 4-5-4 calendar, which adds a 53rd week every five or six years (fiscal 2023 was the latest), and Easter moves between March and April.",
         "tier": "more",
         "part": "trap"
       },
@@ -158,11 +158,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "A prospect asks whether your data could be inside information. What do you say?",
-        "a": "It is aggregated, de-identified data, and the contract says it holds no MNPI. SEC staff wrote in 2022 that alternative data does not necessarily contain MNPI, but funds must have policies for it, so their compliance teams check how it was sourced. App Annie (2021) shows what happens when a vendor breaks its promises."
+        "a": "It is de-identified or aggregated, and the contract warrants it holds no MNPI. SEC staff say alternative data does not necessarily contain MNPI, but funds check how it was sourced."
       },
       {
         "q": "How does a panel number become a revenue estimate, and how do you check it?",
-        "a": "Measure growth on a steady group of panelists, line it up with the company's fiscal calendar, apply it to past reported revenue, then backtest: compare past estimates with what the company later reported."
+        "a": "Measure growth on steady panelists, line it up with the company's fiscal calendar, apply it to past reported revenue, then compare past estimates with what the company later reported."
       }
     ],
     "sources": [
@@ -250,7 +250,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Makers:** DRAM: Samsung 37.8%, SK hynix 28.7%, Micron 20.6%. NAND: Samsung 27.9%, SK hynix with Solidigm, Kioxia 15%, Micron 14.5%, Sandisk 11.0% (third quarter of 2026, analyst estimate, TrendForce). HBM: SK hynix 46%, Samsung 31%, Micron 22% of 2026 shipments (analyst estimate, Counterpoint).",
           "**The swing:** in the fiscal 2023 glut, Micron's revenue halved to $15.5 billion, with a $5.8 billion loss. In fiscal 2026, prices rose about 180% for DRAM and 200% for NAND, while bit shipments grew only in the mid-20s percent (10-K).",
           "**Changes:** business units by customer since 2025; Crucial consumer products ended in February 2026; multi-year take-or-pay agreements with big customers; HBM4 bit shipments set to pass HBM3E in early 2027.",
-          "**US build-out:** over $250 billion planned through 2035 (2026-07-09), with up to $6.4 billion of CHIPS Act grants: Idaho wafers from mid-2027, New York from 2030, HBM packaging in Marcy, New York from about 2031."
+          "**US build-out:** over $250 billion planned through 2035 (2026-07-09), plus $25 billion for HBM packaging in Marcy, New York, from about 2031 (2026-12-17). Up to $6.4 billion of CHIPS Act grants. Idaho wafers from mid-2027, New York from 2030."
         ],
         "tier": "more",
         "part": "points"
@@ -258,10 +258,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Demand exceeds supply through 2028, Micron says. For the AI job, AI tools that help finance, supply chain and sales plan faster pay back fast; for the fab job, every hour cut from cycle time at Manassas is more memory sold.",
-          "**Who are our competitors?** Samsung and SK hynix in DRAM and HBM; Kioxia, Sandisk and Solidigm in NAND; and China's CXMT and YMTC, growing with state support (Micron's 10-K).",
+          "**Why us?** Micron says demand exceeds supply through 2028. AI job: better planning sends scarce chips where they matter most. Fab job: better scheduling at Manassas gets more from the same tools.",
+          "**Who are our competitors?** Samsung and SK hynix (with Solidigm) in DRAM, HBM and NAND; Kioxia and Sandisk in NAND; and China's CXMT and YMTC, growing with state support (Micron's 10-K).",
           "**What would you improve?** After learning the tools: link supply plans to customer agreements, so a fab slip shows at once which commitments are at risk.",
-          "**How long will the shortage last?** Micron sees tight supply through 2028; TrendForce (analyst estimate, 2026-11-27) sees DRAM contract price rises narrowing in 2027 and a risk of declines from 2028. Plan for both."
+          "**How long will the shortage last?** Micron sees tight supply through 2028. TrendForce (November 2026) sees NAND contract prices falling from early 2027 and DRAM from early 2028. Plan for both."
         ],
         "tier": "more",
         "part": "followups"
@@ -374,7 +374,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Revenue guidance, fiscal Q2 2027 (to early March)",
-              "$68 billion, plus or minus $1.5 billion",
+              "$68 billion, plus or minus $1.5 billion, after a record $63.6 billion in fiscal Q1",
               "2026-12-17, Micron"
             ],
             [
@@ -389,7 +389,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The AI Product Engineer builds AI tools for finance, supply chain and sales in IT's Business Function team. With supply sold years ahead, better planning protects revenue, and Micron says its AI spending paid back over 10 times in fiscal 2026. The industrial engineer works on scheduling at the Manassas fab, which began 1-alpha DDR4 production in 2026 and adds Apple's LPDDR5X in 2028. Shorter cycle time there (see Semiconductor fab basics) means more wafers sold while prices are high.",
+        "p": "The AI Product Engineer builds AI tools for finance, supply chain and sales in IT's Business Function team. With supply sold years ahead, better planning protects revenue, and Micron says its AI spending paid back over 10 times in fiscal 2026, mainly through better yield and output in its fabs. The industrial engineer works on scheduling at the Manassas fab, which began 1-alpha DDR4 production in 2026 and will make LPDDR5X for Apple's modems from 2028, backed by about $8.5 billion of commitments. Better scheduling there keeps the bottleneck tools busy (see Semiconductor fab basics), so the fab can ship more while prices are high.",
         "tier": "less",
         "part": "deep"
       }
@@ -397,15 +397,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Say in one sentence each what DRAM, NAND and HBM are, and where each goes.",
-        "a": "DRAM is fast working memory that forgets without power (servers, PCs, phones, cars). NAND flash keeps data without power (SSDs, phones). HBM is DRAM stacked beside an AI chip for speed (AI accelerators)."
+        "a": "DRAM is fast working memory that forgets without power (servers, phones). NAND flash keeps its data (SSDs, phones). HBM is DRAM stacked beside an AI chip."
       },
       {
         "q": "Who are Micron's rivals in DRAM and NAND, and about what share does Micron have?",
-        "a": "DRAM: Samsung about 38% and SK hynix about 29%, Micron about 21% (TrendForce, third quarter of 2026). NAND: Samsung, SK hynix with Solidigm, Kioxia and Sandisk; Micron about 14.5%. China's CXMT and YMTC are growing."
+        "a": "DRAM: Samsung 38%, SK hynix 29%, Micron 21%. NAND: Samsung, SK hynix with Solidigm, Kioxia and Sandisk, with Micron at 14.5% (TrendForce, third quarter of 2026)."
       },
       {
         "q": "Why might memory prices turn down, and when?",
-        "a": "High prices bring new fabs: Micron's first Idaho wafers come in mid-2027, and other makers add capacity too. TrendForce (2026-11-27) expects DRAM contract price rises to narrow through 2027 and risk falling from 2028, sooner if server demand slows."
+        "a": "High prices bring new fabs, so supply catches up. TrendForce (November 2026) sees NAND contract prices falling from early 2027 and DRAM from early 2028, sooner if server demand slows."
       }
     ],
     "sources": [
@@ -481,7 +481,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Freestar sells ad space for over 1,000 websites and apps, such as Fortune and the Boston Globe. Its header bidding code asks Google, Amazon and other buyers to bid on each ad slot at once, and its yield team tunes the prices. Freestar keeps a share of the ad revenue and sends each publisher one payment for all of it. Stagwell, an agency holding company, bought it in October 2026.",
+        "p": "Freestar sells ad space for over 1,000 websites and apps, such as Fortune and the Boston Globe. Its header bidding code asks Amazon and many ad exchanges for bids at once, and Google competes in the ad server. Freestar's yield team tunes the prices. Freestar keeps a share of the ad revenue and sends each publisher one payment for all of it. Stagwell, an agency holding company, bought it in October 2026.",
         "tier": "more",
         "part": "short"
       },
@@ -491,7 +491,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**The market:** publishers without a large ad operations team hand their ad space to a monetization partner, which runs the auctions for a share of the revenue. No public count sizes this niche. Freestar usually wants 1,000,000 pageviews a month (read 2026-12-23).",
           "**Competitors:** Raptive, Mediavine, Ezoic, Playwire, Publift and Venatus, plus publishers' own header bidding setups. Mediavine publishes its split: 75% to the publisher, rising to 90% for the largest sites (sites launched from 2026).",
           "**What changed:** AI answers in search send fewer visitors. Pew found clicks on a result in 8% of Google visits with an AI summary, against 15% without (March 2025 data). In July 2026 PubMatic dropped its header bidding code for websites and recommended Playwire to its roughly 250 users (press report).",
-          "**Freestar's position:** over $1 billion of revenue driven for publishers in ten years (Stagwell, 2026-10-26). Stagwell paid $50.0 million, plus up to $60.0 million more on earnings targets (its quarterly filing, October 2026). Freestar's own revenue and split are not public."
+          "**Freestar's position:** over $1 billion of revenue driven for publishers in ten years (Stagwell, 2026-10-26). Stagwell paid $50.0 million, plus up to $60.0 million more on earnings targets and a share of earnings above them (its quarterly filing, October 2026). Freestar's own revenue and split are not public."
         ],
         "tier": "more",
         "part": "points"
@@ -499,10 +499,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Your posting has this team support month-end revenue share, payout and invoice reconciliation with Finance. One on-time payment from all buyers works only if every partner's number is traced, and that is the work I want.",
+          "**Why us?** This team supports month-end revenue share, payout and invoice reconciliation. One on-time payment works only if every partner's number is traced, and that is the work I want.",
           "**Who are our competitors?** Raptive, Mediavine, Ezoic, Playwire, Publift and Venatus, and big publishers' own header bidding setups.",
           "**What would you improve?** I would ask first. If publishers see only the daily estimate and the payment, a monthly bridge by partner, from estimate to payout, could cut payout tickets.",
-          "**What does the Stagwell deal change?** All staff and leaders stayed (press report). Stagwell plans to route Freestar's inventory through its AI Media Machine, its AI media buying system, and Future B2B (closing in early 2027) adds properties."
+          "**What does the Stagwell deal change?** Staff and leaders stayed (press report). Stagwell plans to run Freestar's inventory through its AI Media Machine, and buying Future B2B (closing early 2027) gives Freestar more properties to sell."
         ],
         "tier": "more",
         "part": "followups"
@@ -559,7 +559,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "rows": [
             [
               "Stagwell's price",
-              "$50.0 million, plus up to $60.0 million on targets",
+              "$50.0 million, plus up to $60.0 million on targets and a share of earnings above them",
               "2026-10-23; Stagwell 10-Q"
             ],
             [
@@ -587,15 +587,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Walk through one month of money for a Freestar publisher.",
-        "a": "Buyers report daily estimates after their fees. At month end each finalizes its number, takes out invalid traffic, converts currency and pays on its own terms. Freestar checks each payment against its data and the partner's report, keeps its share and sends the publisher one payment."
+        "a": "Buyers report daily estimates. At month end each removes invalid traffic, sets its final number and pays. Freestar checks each payment, keeps its share and sends the publisher one sum."
       },
       {
         "q": "Name four competitors and one change in the market in 2025 or 2026.",
-        "a": "Raptive, Mediavine, Ezoic and Playwire (also Publift and Venatus). AI summaries cut clicks to publishers (Pew: 8% against 15% of visits), and PubMatic sent its wrapper publishers to Playwire in July 2026."
+        "a": "Raptive, Mediavine, Ezoic and Playwire. AI summaries cut clicks to publishers: Pew found clicks in 8% of visits with a summary, against 15% without (March 2025)."
       },
       {
         "q": "What did Stagwell pay for Freestar, and what does it plan?",
-        "a": "$50.0 million, plus up to $60.0 million if earnings targets are met. It plans to route Freestar's inventory through its AI Media Machine, and its Future B2B deal, expected to close in early 2027, adds properties for Freestar to sell."
+        "a": "$50.0 million, plus up to $60.0 million on earnings targets and a share of earnings above them. It plans to run Freestar's inventory through its AI Media Machine."
       }
     ],
     "sources": [
@@ -688,22 +688,22 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** You sell direct, so the path from quote to policy to renewal is your own data, and AI agents now sit in it. The posting asks me to keep those agents healthy and measurable, which is the funnel work I want.",
-          "**Who are our competitors?** Florida insurers such as Universal, HCI, Heritage, American Integrity and Slide, Citizens as the last resort, national carriers, and insurtechs such as Hippo and Lemonade. Slide wrote $506.6 million of premium in Q3 2026, helped by 47,718 policies taken from Citizens in 2026 with no upfront sales cost (its quarterly filing).",
-          "**What would you improve?** After asking how the team measures today, I would build one funnel by channel (web, phone, AI agent, cross-sell) from quote to bound policy to first renewal, with cost per policy beside it, so a prompt test is judged by policies bound, not only by call scores."
+          "**Why us?** You sell direct, so quote, policy and renewal data are yours, and AI agents now work in that path. Keeping them healthy and measurable is the work I want.",
+          "**Who are our competitors?** Florida insurers such as Universal, HCI, Heritage and Slide, Citizens as the last resort, national carriers, and insurtechs such as Hippo and Lemonade.",
+          "**What would you improve?** I'd ask how you measure today, then build one funnel by channel, from quote to first renewal, with cost per policy, so prompt tests are judged by policies bound."
         ],
         "tier": "more",
         "part": "followups"
       },
       {
         "h": "Trap",
-        "trap": "Don't quote a bind rate for Kin. It publishes growth rates, the 91% renewal rate and a $2,303 average premium on new home policies (Q3 2026), not funnel rates. And don't call its $63.7 million of revenue premium: the premium belongs to the exchanges.",
+        "trap": "Don't quote a bind rate for Kin: it publishes growth rates, 91% renewal and a $2,303 average new home premium (Q3 2026). Its $63.7 million is revenue, not premium; the premium belongs to the exchanges.",
         "tier": "more",
         "part": "trap"
       },
       {
         "h": "Trap",
-        "trap": "Don't read a rising loss ratio (claims divided by premium) as failure: Kin's exchanges ran 25.3% through September 30, 2026, partly because Kin grows where reinsurance costs less.",
+        "trap": "Don't read a rising loss ratio (claims divided by premium) as failure: Kin's exchanges ran an adjusted 25.3%, after reinsurance recoveries, through September 30, 2026, partly because Kin grows where reinsurance costs less.",
         "tier": "more",
         "part": "trap"
       },
@@ -767,15 +767,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "How does Kin earn money if the exchanges hold the premium?",
-        "a": "It manages the exchanges as attorney-in-fact for fees, capped at 17% of earned premium for sales and underwriting plus 5% for claims in the Arizona exchange's June 2025 agreement. It also earns home loan income and commissions. The exchanges pay claims and buy reinsurance, and their profit belongs to the policyholders."
+        "a": "Kin manages the exchanges for fees: in the Arizona one, up to 17% of earned premium for sales and underwriting plus 5% for claims. It adds loan income and commissions."
       },
       {
         "q": "What happened to reinsurance prices at June 1, 2026, and why does it matter to sales?",
-        "a": "Guy Carpenter saw Florida prices fall 15% to 20%, risk-adjusted, and Kin says its exchanges paid 25% less per dollar of cover. Cheaper cover lets the exchanges file lower rates, such as Kin's South Florida cut of more than 20%, which helps quotes turn into policies."
+        "a": "Guy Carpenter saw Florida prices fall 15% to 20%; Kin's exchanges paid 25% less per dollar of cover. Cheaper cover leaves room for lower rates, which helps quotes become policies."
       },
       {
         "q": "Define bind rate and renewal rate, and give Kin's public figure for one.",
-        "a": "Bind rate: quotes that become policies within a set window, divided by quotes. Renewal rate: policies renewed divided by policies offered renewal; Kin's was 91% in Q3 2026. Kin does not publish its bind rate."
+        "a": "Bind rate: quotes that become policies in a set window, divided by quotes. Renewal rate: policies renewed divided by policies offered renewal; Kin's was 91% in Q3 2026."
       }
     ],
     "sources": [
@@ -850,18 +850,18 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Torc, part of Daimler Truck, builds Level 4 software that drives a Freightliner truck on set highways with no one in the cab. Freight carriers would use it hub to hub: people drive the first and last miles, and the self-driving truck runs the long middle, from Torc's first hub on Interstate 35 in Fort Worth, Texas. Paid freight is planned from 2027, and in 2023 Daimler set a goal of over 3 billion euros of revenue from it in 2030.",
+        "p": "Torc, part of Daimler Truck, is building Level 4 software to drive a Freightliner truck on highways with no one in the cab. Carriers would use it hub to hub: people drive the first and last miles, and the truck drives the long middle. Its first hub is on Interstate 35 in Fort Worth, Texas. Tests still carry a safety driver, and paid freight is planned from 2027.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "**Why trucking wants it:** trucks carry 72.7% of US freight by weight (2024, ATA, industry body) and cost $2.336 a mile to run (2025, ATRI, industry body), but a person may drive only 11 hours in a 14-hour window (FMCSA rule). Aurora says its driverless trucks run over 225,000 miles a year, more than double a normal truck (company claim, 2026-09-23).",
-          "**Who runs driverless now:** Aurora, in Texas since May 2025, after closing its safety case (the evidence-backed argument that a truck is safe without a driver); it counts over 500,000 driverless miles (2026-09-23). Kodiak, in the Permian oil fields since December 2024 and from Dallas to Houston since 2026-12-05. Plus, Waabi and Volvo still carry a person aboard (press report, 2026-12-14).",
+          "**Why trucking wants it:** trucks carry 72.7% of US freight by weight (2024, ATA, industry body) and cost $2.336 a mile to run (2025, ATRI, industry body), but a person may drive only 11 hours in a 14-hour window (FMCSA rule). Aurora says its trucks for some customers average an annual rate of over 225,000 miles, more than double a normal truck (company claim, 2026-09-23).",
+          "**Who runs driverless now:** Aurora, in Texas since May 2025, after closing its safety case (the evidence-backed argument that a truck is safe without a driver); an observer then sat in the driver's seat at a truck maker's request, until new trucks launched on 2026-07-22 with that seat empty; it counts over 500,000 driverless miles (2026-09-23). Kodiak, in the Permian oil fields since December 2024 and from Dallas to Houston since 2026-12-05. Gatik runs medium-duty trucks with no one in the driver's seat (press report, 2026-01-27). Plus, Waabi and Volvo still carry a person aboard (press report, 2026-12-14).",
           "**Torc:** its first hub opened on 2025-05-13 in Fort Worth, on Interstate 35 toward Laredo. The plan: driver-out, with no one aboard, on public roads before the end of 2026, then paid freight in 2027 (press report, 2026-09-30). No report that it happened was found by 2026-12-23.",
-          "**Rules:** mostly state rules. Texas requires a state authorization and a first responder plan (law in effect 2025-09-01); California opened a permit path for heavy trucks in April 2026 (press report). FMCSA allows cab-mounted warning beacons in place of hand-placed triangles under a five-year exemption (reported 2026-10-28).",
-          "**Money:** Aurora and Kodiak sell driver as a service: the carrier owns the truck and pays for the driving software, for example per mile. Daimler has not said publicly how it will charge; in 2023 Torc planned to own the first lane's trucks and hubs, with customers owning trucks later (press report, 2023-11-16)."
+          "**Rules:** mostly state rules. Texas has required a state authorization and a first responder plan since 2026-05-28, and Torc is listed with 32 vehicles (state report, 2026-12-14); California opened a permit path for heavy trucks in April 2026 (press report). FMCSA allows cab-mounted warning beacons in place of hand-placed triangles under a five-year exemption (reported 2026-10-28).",
+          "**Money:** in driver as a service, the carrier owns the truck and pays for the driving software, often per mile. Kodiak sells it now. Aurora runs its own or leased trucks today and plans the switch from 2027 (company plan, 2026-09-23). Torc's CEO said fleets will buy or lease the trucks, and that Torc and Daimler will not run them (press report, 2025-05-20). No public price for the driving was found."
         ],
         "tier": "more",
         "part": "points"
@@ -869,10 +869,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Torc belongs to a truck maker, so its software goes into a Freightliner Cascadia built for driverless use, with backup steering and braking. I want to build the integrations that keep people, access and money in step as it nears paid freight.",
-          "**Who are our competitors?** Aurora, driverless since May 2025; Kodiak; Plus, which supplies Traton, Iveco and Hyundai; Waabi with Volvo; Bot Auto; and Gatik on shorter middle-mile routes.",
+          "**Why us?** Torc belongs to a truck maker, so its software goes into a Cascadia built with backup steering and braking. I want to build the integrations behind its move to freight.",
+          "**Who are our competitors?** Aurora, whose new trucks dropped the observer in July 2026; Kodiak; Plus, which supplies Traton, Iveco and Hyundai; Waabi with Volvo; Bot Auto; and Gatik on shorter middle-mile routes.",
           "**What would you improve?** I cannot judge the driving from outside. In my area: make access follow the HR system automatically into every tool, since each hire, vendor and partner adds accounts.",
-          "**When will Torc go driverless?** Planned: public roads before the end of 2026, a few trucks with paid freight in 2027 and scale from 2028, all tied by Daimler's CEO to the driver-out test working (press report, 2026-09-30)."
+          "**When will Torc go driverless?** The plan is public roads by the end of 2026, a few paid trucks in 2027 and scale from 2028, if the driver-out test works (press report, 2026-09-30)."
         ],
         "tier": "more",
         "part": "followups"
@@ -950,15 +950,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "What is Level 4, and why does hub to hub suit it?",
-        "a": "The system does all the driving inside its operating area, with no person as backup. The interstate between two hubs is a simpler, repeatable area than city streets, so the truck drives the middle and people drive the ends."
+        "a": "The system does all the driving inside its operating area, with no person as backup. Interstates are simpler and more repeatable than city streets, so people drive only the ends."
       },
       {
         "q": "Where does Torc stand in December 2026 against Aurora and Kodiak?",
-        "a": "Torc: hub on Interstate 35 in Fort Worth since May 2025, safety driver still aboard, paid freight planned for 2027. Aurora: driverless since May 2025, over 500,000 driverless miles by its count. Kodiak: driverless in the Permian since December 2024 and from Dallas to Houston since December 5, 2026."
+        "a": "Torc still tests with a safety driver and plans paid freight in 2027. Aurora launched trucks without an observer in July 2026. Kodiak went driverless on highways December 5, 2026."
       },
       {
         "q": "Why do carriers want driverless trucks?",
-        "a": "Hours and cost. A person may drive 11 hours in a 14-hour window; Aurora says its driverless trucks run over 225,000 miles a year, double a normal truck. Running a truck cost about $2.34 a mile in 2025 (ATRI)."
+        "a": "Hours and cost. A person may drive 11 hours in a 14-hour window, and a truck cost about $2.34 a mile to run in 2025 (ATRI)."
       }
     ],
     "sources": [
@@ -975,7 +975,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Aurora: 2030 vision at Analyst and Investor Day, September 23, 2026",
         "url": "https://ir.aurora.tech/news-events/press-releases/detail/152/aurora-outlines-2030-vision-to-scale-to-30000-driverless-trucks-at-analyst-and-investor-day",
-        "why": "Over 500,000 driverless miles, over 225,000 miles a year per truck, driver as a service"
+        "why": "Over 500,000 driverless miles, an annual rate of over 225,000 miles for some customers' trucks, driver as a service from 2027"
       },
       {
         "title": "Aurora: third quarter 2026 results, October 28, 2026",
@@ -1033,7 +1033,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Databento sells market data: the orders, quotes and trades of exchanges such as CME and Nasdaq, live and historical, through one API. Its customers are trading firms, funds, brokers, developers and, as of November 2026, five of the six largest frontier AI labs. It charges per gigabyte of history and by monthly plan for live data; the exchanges add their own license fees, which Databento passes through without markup.",
+        "p": "Databento sells market data: the orders, quotes and trades of exchanges such as CME and Nasdaq, live and historical, through one API. Its customers are trading firms, funds, brokers, developers and, as of November 2026, five of the six largest frontier AI labs. It charges per gigabyte of history and by monthly plan for live data; the exchanges add their own license fees, which Databento passes on without markup, plus a 2.9% processing fee.",
         "tier": "more",
         "part": "short"
       },
@@ -1086,7 +1086,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "An exchange runs the matching engine, the computer that pairs buy and sell orders, and owns the messages it sends: each order, change, cancel and trade. It earns from them through vendor fees, monthly license fees from users by type of use, and sales of history. Databento records the feeds in data centers next to the exchanges, timestamps each packet, puts every venue into one format and sells access: history by the gigabyte after $125 of free credit, and plans from $199 to $4,500 a month (read 2026-12-23). Live users also pay the exchange: commercial use of CME data cost $973 a month per exchange in 2026, and CME Group runs four. Funds test strategies on history and trade on live data; the AI labs' use is not public.",
+        "p": "An exchange runs the matching engine, the computer that pairs buy and sell orders, and owns the messages it sends: each order, change, cancel and trade. It earns from them through vendor fees, monthly license fees from users by type of use, and sales of history. Databento records the feeds in data centers next to the exchanges, timestamps each packet, puts every venue into one format and sells access: history by the gigabyte after $125 of free credit, and plans from $199 to $4,500 a month (read 2026-12-23). Commercial users of live data also pay the exchange: CME data cost $973 a month per exchange in 2026, and CME Group runs four. For personal use, the Standard plan includes the CME fee. Funds test strategies on history and trade on live data; the AI labs' use is not public.",
         "tier": "less",
         "part": "deep"
       },
@@ -1108,7 +1108,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Live and historical:** streamed as it happens, under the exchange's license; or stored and fetched later.",
           "**Symbology:** maps names such as `ESH7` (E-mini S&P 500, March 2027) to numeric instrument IDs; `ES.c.0` follows the front contract across rolls.",
           "**Timestamps:** nanoseconds since 1970. `ts_event` is the matching engine's time, `ts_recv` Databento's capture time, synced to UTC within a microsecond.",
-          "**SIP:** the processors that join all US stock exchanges' quotes and trades into one feed. The SEC's 2020 market data infrastructure rule reaches it in parts: smaller round lots (standard order sizes) for stocks over $250 since 2025-11-03; some odd-lot quotes (smaller orders) delayed to May 2028 (order of 2026-01-15); competing consolidators, meant to rival the SIPs, still without a start date (newest found: 2026-02-20)."
+          "**SIP:** the processors that join all US stock exchanges' quotes and trades into one feed. The SEC's 2020 market data infrastructure rule reaches it in parts: smaller round lots (standard order sizes) for stocks over $250 since 2025-11-03; some odd-lot quotes (smaller orders) delayed to May 2028 (order of 2026-01-15); competing consolidators, meant to rival the SIPs, still without a start date (newest found: SEC order of 2026-06-26)."
         ],
         "tier": "less",
         "part": "deep"
@@ -1127,11 +1127,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "Who charges a customer for live CME data, and on what basis?",
-        "a": "Databento charges for the plan. CME, which owns the data, charges a monthly license fee by type of use: $973 a month per exchange for commercial use in 2026, passed through by Databento without markup."
+        "a": "Databento charges for the plan. CME charges a license fee by type of use: $973 a month per exchange for commercial use in 2026. Databento adds a 2.9% processing fee."
       },
       {
         "q": "What is the difference between ts_event and ts_recv?",
-        "a": "ts_event is the time the exchange's matching engine received the event; ts_recv is when Databento's capture server received the packet, synced to UTC within a microsecond. Both count nanoseconds since 1970."
+        "a": "ts_event is when the exchange's matching engine received the event; ts_recv is when Databento's capture server received the packet. Both count nanoseconds since 1970."
       }
     ],
     "sources": [
@@ -1206,7 +1206,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "MeridianLink sells cloud software that banks and credit unions use to open accounts and make loans: consumer, auto, mortgage and business. About 2,000 institutions used it at the end of 2024, mostly community banks and credit unions. It earns subscription fees with monthly minimums plus fees per application or funded loan, so revenue follows loan volume. Centerbridge Partners took it private for about $2.0 billion on October 24, 2025.",
+        "p": "MeridianLink sells cloud software that banks and credit unions use to open accounts and make loans: consumer, auto, mortgage and business. It serves more than 1,800 community financial institutions (company release, August 2026). It earns subscription fees with monthly minimums plus fees per application or funded loan, so revenue follows loan volume. Centerbridge Partners took it private for about $2.0 billion on October 24, 2025.",
         "tier": "more",
         "part": "short"
       },
@@ -1216,7 +1216,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**The market.** Software for community lenders: 4,205 FDIC-insured banks reported for Q3 2026, and federally insured credit unions fell to 4,186 at 2026-09-30 from 4,331 a year earlier, which NCUA calls long-running consolidation. Mergers among customers are a standing risk in MeridianLink's filings.",
           "**How it earns.** 2024 revenue was $316.3 million, up 4%: $249.3 million from lending software and $67.0 million from data verification (credit, income and property checks). 84% was subscription fees, and $39.5 million was professional services, the implementation work this job does (10-K for 2024).",
           "**Indirect auto.** DecisionLender, the product in this posting, takes auto loan applications that dealers send through portals such as Dealertrack, RouteOne and CUDL, decides them by the lender's rules, sets stipulations, rate and dealer reserve, and funds by e-contract and ACH. Credit unions alone held $495.4 billion of auto loans at 2026-09-30, up 2.7% in a year.",
-          "**What changed.** Private since 2025-10-24 at $20.00 a share, so there are no quarterly reports after Q2 2025. In 2026 it launched AI agents under the name Millie (2026-05-12), starting with a document agent, and bought Credit Mountain (closed 2026-07-31), whose Pathway gives declined borrowers a plan toward approval."
+          "**What changed.** Private since 2025-10-24 at $20.00 a share, so there are no quarterly reports after Q2 2025. In 2026 it announced AI agents under the name Millie (2026-05-12), with a document agent for mortgages due in late 2026 and for consumer loans in early 2027, and bought Credit Mountain (closed 2026-07-31), whose Pathway gives declined borrowers a plan toward approval."
         ],
         "tier": "more",
         "part": "points"
@@ -1224,10 +1224,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** In indirect auto, speed wins: dealers usually take the fastest answer or the best buy rate, so the rules I set up in DecisionLender decide whether a credit union gets the loan. I want to own that setup with clients from kickoff to go-live.",
-          "**Who are our competitors?** In consumer lending, the core banking vendors (Fiserv, FIS, Jack Henry, Temenos), nCino and Q2, and narrower players such as Origence and Sync1; in mortgage, ICE, Calyx and Mortgage Cadence. Some core vendors also resell MeridianLink (10-K for 2024).",
-          "**What would you improve?** I would ask first. Then I would track each deployment from contract to first funded loan: days to go-live, integrations that failed testing, and pull-through (approved loans that fund) in the first 90 days, so a slow core connection shows up before the client escalates.",
-          "**How do the lender and the dealer each earn?** The lender earns its buy rate; the dealer may write a higher contract rate, up to the lender's cap, and the gap builds the dealer reserve, paid under the dealer agreement (OCC)."
+          "**Why us?** Dealers usually take the fastest answer or the best buy rate, so DecisionLender's rules help decide who gets the loan. I want to own that setup from kickoff to go-live.",
+          "**Who are our competitors?** Consumer loans: core vendors Fiserv, FIS, Jack Henry and Temenos, some of them also partners, plus nCino, Q2, Origence and Sync1. Mortgages: ICE, Calyx and Mortgage Cadence (10-K for 2024).",
+          "**What would you improve?** I would ask first. Then I would track days to go-live, failed integration tests and pull-through (approved loans that fund), so a slow core connection shows before the client escalates.",
+          "**How do the lender and the dealer each earn?** The lender earns its buy rate. The dealer may write a higher rate, up to the lender's cap, and the gap builds the dealer reserve (OCC)."
         ],
         "tier": "more",
         "part": "followups"
@@ -1253,7 +1253,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Deep dive: how the market works",
         "tier": "less",
-        "p": "A bank or credit union keeps its accounts on a core system and buys separate software to open accounts and originate loans: a loan origination system takes the application, pulls credit, decides, prices, prepares documents and hands the loan to the core. MeridianLink sells three-year contracts with a monthly minimum that covers a set number of applications; past that, consumer loans pay per application, approved or denied, and mortgages per funded loan. Its customers are mostly institutions with $100 million to $10 billion in assets, for which lending was about 70% of revenue in 2023 (FDIC data cited in the 10-K). How the lender itself earns is in \"Lending, identity and insurance: how they make money\"; delinquency and loss are in \"Credit and fraud risk\".",
+        "p": "A bank or credit union keeps its accounts on a core system and buys separate software to open accounts and originate loans: a loan origination system takes the application, pulls credit, decides, prices, prepares documents and hands the loan to the core. MeridianLink typically sells three-year contracts with a monthly minimum that covers a set number of applications; past that, consumer loans pay per application, approved or denied, and mortgages per funded loan. Its customers are mostly institutions with $100 million to $10 billion in assets, for which lending was about 70% of revenue in 2023 (FDIC data cited in the 10-K). How the lender itself earns is in \"Lending, identity and insurance: how they make money\"; delinquency and loss are in \"Credit and fraud risk\".",
         "part": "deep"
       },
       {
@@ -1278,15 +1278,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "How does MeridianLink earn money?",
-        "a": "Multi-year subscriptions with a monthly minimum that covers a set number of applications, then fees per application for consumer loans or per funded loan for mortgages, plus professional services for implementation. In 2024 revenue was $316.3 million, 84% of it subscription fees."
+        "a": "Multi-year subscriptions with a monthly minimum, then fees per consumer application or per funded mortgage, plus implementation services. In 2024 revenue was $316.3 million, 84% of it subscription fees."
       },
       {
         "q": "What is dealer reserve, and who holds it?",
-        "a": "The gap between the contract rate the dealer writes and the lender's buy rate. The lender collects it in an account and pays it to the dealer under the dealer agreement, often adjusted for early payoffs or defaults."
+        "a": "The gap between the dealer's contract rate and the lender's buy rate. The lender holds it in an account and pays the dealer, often less after early payoffs or defaults."
       },
       {
         "q": "Give two dated numbers on MeridianLink's customer base.",
-        "a": "4,205 FDIC-insured banks reported for Q3 2026, and there were 4,186 federally insured credit unions at September 30, 2026, down from 4,331 a year earlier."
+        "a": "About 2,000 customers of all kinds at the end of 2024 (10-K), and more than 1,800 community financial institutions in its release of August 3, 2026."
       }
     ],
     "sources": [
@@ -1333,7 +1333,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "MeridianLink, Meet Millie: MeridianLink Intelligence Agents Embed AI Within MeridianLink One Platform, May 12, 2026",
         "url": "https://www.meridianlink.com/press-release/meet-millie-meridianlink-intelligence-agents-embed-ai-within-meridianlink-one-platform/",
-        "why": "The AI agents, starting with Doc Agent for mortgage and consumer lending."
+        "why": "The AI agents: Doc Agent for mortgages planned for Q4 2026, for consumer loans in early 2027."
       },
       {
         "title": "MeridianLink Acquires Credit Mountain, August 3, 2026 (PDF)",
@@ -1369,10 +1369,10 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "**A big, growing market:** cellular IoT connections are expected to pass 5 billion at the end of 2026 and reach 8.4 billion by 2032 (Ericsson Mobility Report, November 2026).",
-          "**Old networks are closing:** by August 2026, 102 operators had finished shutting 3G and 56 had fully switched off 2G (Ericsson); US carriers closed 3G in 2022. A 2G-only or 3G-only device then needs new hardware, which brings migrations and new SIM orders.",
-          "**Competitors:** KORE, which took over Twilio's IoT SIMs (Twilio's IoT page now redirects to KORE); 1NCE, which sells 10 years of connectivity for $14; emnify; Soracom; Onomondo, with data from 0.003 euros per MB; and Particle, bought by Digi International on 2026-01-27.",
-          "**What changed in 2026: eSIM for IoT.** GSMA's SGP.32 standard reached version 1.3 on 2026-05-22, but device certification was not yet available in December 2026 (Hologram, citing GSMA, 2026-12-21). Rivals already list SGP.32 products; Hologram's Conductor, which switches profiles by rule, was in alpha on 2026-12-23.",
-          "**Hologram's position:** over 8,000 customers, more than 3 TB of data a day, and a 99.95% uptime guarantee (read 2026-12-23). Its Outage Protection SIMs carry two independent mobile cores and fall back to the second when the first fails."
+          "**Old networks are closing:** by August 2026, 102 operators had finished shutting 3G and 56 had fully switched off 2G (Ericsson); US carriers finished closing 3G by January 2023. A 2G-only or 3G-only device then needs new hardware, which brings migrations and new SIM orders.",
+          "**Competitors:** KORE, which bought Twilio's IoT business in 2023 and went private on 2026-07-21; 1NCE, which sells 10 years of connectivity for $14; emnify; Soracom; Onomondo, with data from 0.003 euros per MB; and Particle, bought by Digi International on 2026-01-27.",
+          "**What changed in 2026: eSIM for IoT.** GSMA's SGP.32 standard reached version 1.3 on 2026-05-22, but device certification was not yet available in December 2026 (Hologram, citing GSMA, 2026-12-21). Rivals already list SGP.32 products; Hologram's Conductor, which switches profiles by rule, was open for early access on 2026-12-23.",
+          "**Hologram's position:** over 8,000 customers and more than 3 TB of data a day (read 2026-12-23). Its 99.95% uptime guarantee comes with Outage Protection, for contracted accounts: two independent mobile cores on one SIM, with fallback to the second."
         ],
         "tier": "more",
         "part": "points"
@@ -1380,10 +1380,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Hologram sells staying online, not just data: two independent cores on one SIM, an uptime guarantee and rule-based profile switching. I want to be the one who gets customers' devices live and keeps them there.",
+          "**Why us?** Hologram sells staying online, not just data: with Outage Protection, one SIM has two independent cores and an uptime guarantee. I want to get devices live and keep them there.",
           "**Who are our competitors?** KORE, now home of Twilio's former IoT SIMs; 1NCE; emnify; Soracom; Onomondo; Particle, now part of Digi; and the big carriers' own IoT plans.",
-          "**What would you improve?** From outside I cannot see your data, so I would ask first. One idea: a migration checklist in the Help Center for fleets leaving 2G and 3G, since every closure forces device swaps.",
-          "**What does SGP.32 change for us?** A fleet owner can change carrier profiles over the air without the first SIM vendor, so lock-in falls and providers must win on coverage, reliability and tools. Most fleets are not there yet."
+          "**What would you improve?** I would ask first, since I cannot see your data. One idea: a Help Center checklist for fleets leaving 2G and 3G, since every closure forces device swaps.",
+          "**What does SGP.32 change for us?** Fleet owners can change carrier profiles over the air without the first SIM vendor. Lock-in falls, so providers compete on coverage, reliability and tools. Device certification is still pending."
         ],
         "tier": "more",
         "part": "followups"
@@ -1402,7 +1402,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Treating 2G and 3G as finished. US 3G closed in 2022, but other countries are still shutting networks, and Ericsson expects 2G to last longer for legacy IoT, so a global fleet needs a plan per country.",
+        "trap": "Treating 2G and 3G as finished. US 3G closed by January 2023, but other countries are still shutting networks, and Ericsson expects 2G to last longer for legacy IoT, so a global fleet needs a plan per country.",
         "tier": "more",
         "part": "trap"
       },
@@ -1464,15 +1464,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "What does Hologram sell, and how does it earn?",
-        "a": "Cellular connectivity for IoT devices: one SIM over 550+ networks in 190+ countries, with a dashboard and an API. It earns per SIM each month and per megabyte, or on custom plans with data pools."
+        "a": "Cellular connectivity for IoT devices: one SIM for over 550 networks, plus a dashboard and an API. It earns per SIM each month and per megabyte, or through custom plans."
       },
       {
         "q": "Why do 2G and 3G shutdowns matter to a connectivity provider?",
-        "a": "Devices with 2G-only or 3G-only modems lose service and need new hardware, usually LTE-M, NB-IoT or Cat-1. By August 2026, 102 operators had finished shutting 3G; US carriers closed 3G in 2022."
+        "a": "Devices with 2G-only or 3G-only modems lose service and need new hardware, usually LTE-M, NB-IoT or Cat-1. By August 2026, 102 operators had finished shutting 3G."
       },
       {
         "q": "What does SGP.32 change, and is it ready?",
-        "a": "The fleet owner can manage carrier profiles over the air, so changing carriers no longer means swapping SIMs or staying with the first vendor. Version 1.3 came out on 2026-05-22, but device certification was not yet available in December 2026."
+        "a": "The fleet owner manages carrier profiles over the air, without the first vendor. Version 1.3 came out on 2026-05-22, but device certification was not yet available in December 2026."
       }
     ],
     "sources": [
@@ -1492,9 +1492,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "ICCID, IMSI, IMEI and EID, the APN, profiles and Outage Protection"
       },
       {
-        "title": "Hologram Docs: Conductor (undated, read December 23, 2026)",
-        "url": "https://docs.hologram.io/guides/sims/conductor",
-        "why": "Conductor in alpha, rule-based failover, SGP.32 SIMs in limited supply"
+        "title": "Hologram: Conductor product page (undated, read December 23, 2026)",
+        "url": "https://www.hologram.io/products/conductor/",
+        "why": "Conductor with Hyper SIMs, early access, rule-based failover, SGP.02 and SGP.32 support"
       },
       {
         "title": "Hologram: MNO vs MVNO vs MVNA, December 2, 2026",
@@ -1522,9 +1522,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Digi bought Particle"
       },
       {
-        "title": "KORE: Super SIM (twilio.com's IoT page redirects here, checked December 23, 2026)",
-        "url": "https://www.korewireless.com/super-sim-card",
-        "why": "Twilio's former IoT SIM is now sold by KORE"
+        "title": "Twilio: KORE to buy Twilio IoT, March 27, 2023, updated June 1, 2023 (closed)",
+        "url": "https://www.twilio.com/en-us/blog/company/news/kore-twilio-iot",
+        "why": "KORE bought Twilio's IoT business; the deal closed on June 1, 2023"
       }
     ]
   },
@@ -1548,14 +1548,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Onebrief sells software in which a military staff builds and updates its plans together, with AI help and wargaming built in. Its users are planners at US commands, from Air Combat Command to Army corps, on unclassified and classified networks. Commands buy yearly licenses through orders, and in October 2026 the Army picked it as one of nine apps for its Next Generation Command and Control effort. Investors valued it at $2.15 billion (2026-01).",
+        "p": "Onebrief sells software in which a military staff builds and updates its plans together, with AI help and wargaming built in. Its users are planners at US commands, from Air Combat Command to Army corps, on unclassified and classified networks. Commands buy yearly licenses through orders, and in October 2026 the Army picked it as one of nine app makers for its Next Generation Command and Control effort. Investors valued it at $2.15 billion (2026-01).",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "**How the buyer changed:** a defense memo of 2025-03-06 made Commercial Solutions Openings and Other Transactions the default ways to buy software, which favors fast purchases of commercial products. The Army's first-year NGC2 app awards to nine companies came to about $93.6 million (2026-10-07).",
+          "**How the buyer changed:** a defense memo of 2025-03-06 made Commercial Solutions Openings and Other Transactions the default ways to buy under the Software Acquisition Pathway, which favors fast purchases of commercial products. The Army's first-year NGC2 app awards to nine companies came to about $93.6 million (2026-10-07).",
           "**Competitors:** in NGC2, Anduril, Palantir, Raft and Striveworks run the data layer and core AI while eight other app makers compete for staff work; Scale AI leads Thunderforge, an AI planning prototype for Indo-Pacific and European Commands (2025-03-05); and staffs can always stay with documents, slides and email.",
           "**What changed in 2025 and 2026:** the $200 million Series D and the purchase of Battle Road Digital's wargaming software (2026-01), a single-award Army IDIQ with a $20 million ceiling (2026-09-11), the NGC2 award, and new buyers such as the Defense Threat Reduction Agency (2026-09).",
           "**Its position:** revenue is private. The best public signal is about $39.8 million of prime contract obligations in federal records from 2020 to 2026, mostly yearly licenses (USAspending, pulled 2026-12-23). It says it runs on all networks, including SIPR and JWICS."
@@ -1566,9 +1566,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** You sell a product to a buyer that has just made commercial software its default, and this job shows which commands use it and renew. Proving that with clean numbers is the work I want.",
-          "**Who are our competitors?** In NGC2, the data layer firms such as Anduril and Palantir and eight other app makers; Scale AI's Thunderforge for AI planning; and the habit of planning in documents and slides.",
-          "**What would you improve?** From outside, I'd first check that every license maps to a customer command, not a contract number, since renewals can arrive on a new contract; ARR, retention and usage all rest on that table.",
+          "**Why us?** Your buyer now defaults to faster ways of buying software, and this job shows which commands use yours and renew. Proving that with clean numbers is the work I want.",
+          "**Who are our competitors?** In NGC2, data layer firms such as Anduril and Palantir, plus eight other app makers; Scale AI's Thunderforge for AI planning; and planning by documents and slides.",
+          "**What would you improve?** I'd first check that every license maps to a customer command, not a contract number, since renewals can arrive on a new contract. ARR and retention rest on that table.",
           "**How does an order become ARR?** Count the yearly value of the license terms active today. Ceilings and unexercised option years stay out until they are funded.",
           "**What is NGC2?** The Army's effort to give commanders one data layer plus apps bought commercially, tested with the 4th and 25th Infantry Divisions and going next to I Corps."
         ],
@@ -1589,7 +1589,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Saying the Pentagon was renamed by law. Executive Order 14347 (2025-09-05) allows \"Department of War\" as a second title, and statute still says Department of Defense; both chambers' final drafts of the defense bill left the rename out (press report, 2026-12-09). Use the customer's term.",
+        "trap": "Saying the Pentagon was renamed by law. Executive Order 14347 (2025-09-05) allows \"Department of War\" as a second title; statute still says Department of Defense. The December 2026 defense bill omitted the rename, then stalled (press). Use the customer's term.",
         "tier": "more",
         "part": "trap"
       },
@@ -1636,7 +1636,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "rows": [
             [
               "Valuation after the Series D",
-              "$2.15 billion; about $200 million raised, partly from existing holders",
+              "$2.15 billion; a $200 million round, part of it a sale of existing shares",
               "Announced 2026-01-13"
             ],
             [
@@ -1679,7 +1679,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "What are NIPR, SIPR and JWICS, and why do they matter to Onebrief's sales?",
-        "a": "The defense networks for unclassified work, for Secret information and for Top Secret intelligence. Each needs its own approval, and Onebrief sells licenses for named networks, such as Air Combat Command's licenses on NIPR, CUI, SIPR and JWICS."
+        "a": "The defense networks for unclassified work, for Secret information and for Top Secret intelligence. Software needs approval on each, and Onebrief sells licenses for named networks."
       },
       {
         "q": "An order has $2.5 million obligated for one year and options up to $7.46 million. What is its ARR today?",
@@ -1687,7 +1687,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "What is NGC2, and where does Onebrief fit in it?",
-        "a": "The Army's Next Generation Command and Control: a data layer from Anduril, Palantir, Raft and Striveworks, plus apps from many vendors. Onebrief was one of nine app awards on 2026-10-07, and I Corps gets the software next."
+        "a": "The Army's Next Generation Command and Control: a shared data layer plus apps from many vendors. Onebrief was one of nine app makers picked on 2026-10-07; I Corps is next."
       }
     ],
     "sources": [
@@ -1779,9 +1779,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** You measure impact in people home sooner, and this job builds that measure for product and funders. Getting the definitions of release, discharge and return right is the work I want.",
+          "**Why us?** You measure impact in people home sooner, and this job builds that measure for product and funders. Getting release, discharge and return defined right is the work I want.",
           "**Who are our competitors?** Whoever runs the offender management system, state IT or a vendor, plus case management vendors such as Equivant and manual reviews that miss eligible people.",
-          "**What would you improve?** From outside: show each state's definitions next to every impact number, because states record them differently. Florida, for one, reports no technical violation admissions to the Bureau of Justice Statistics (BJS).",
+          "**What would you improve?** Show each state's definitions next to every impact number, because states record them differently. Florida, for one, reports no technical violation admissions to the Bureau of Justice Statistics (BJS).",
           "**How does a nonprofit earn from agencies?** Through a contract with each agency, while unrestricted gifts pay to build a tool before any contract does (2026-07-09)."
         ],
         "tier": "more",
@@ -1789,7 +1789,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Reading the violator count as all supervision failures. BJS counted 105,190 violation admissions to state prisons in 2023; the Council of State Governments (CSG) Justice Center, which also counts probation revocations, found nearly 200,000. BJS files people sent to prison from ordinary probation under new court commitments.",
+        "trap": "Reading the violator count as all supervision failures. BJS counted 105,190 violation admissions to state prisons in 2023, but files ordinary probation revocations under new court commitments. The CSG Justice Center counts both: nearly 200,000.",
         "tier": "more",
         "part": "trap"
       },
@@ -1997,7 +1997,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Its place:** No. 36 on ENR's 2026 Top 500 Design Firms; 2025 revenue over $750 million, up from about $650 million (Woolpert, 2026-04-24). No primary source sizes the geospatial services market; contract ceilings are the best public signal.",
           "**Federal wins:** NOAA shoreline mapping, a $250 million ceiling shared by several firms (2025-06-19); Army Corps airborne lidar support, $49.9 million over two years (2026-03-26).",
           "**Competitors:** NV5 (with Acuren, under the parent TiC Solutions), Dewberry, Merrick and large design firms. Esri, maker of the ArcGIS mapping software, is a partner more than a rival.",
-          "**What changed:** USGS reported its first national baseline of high-resolution elevation data as of 2026-09-30. Woolpert bought Bluesky, the UK's largest aerial survey firm (2025-05-13), Dawood, a survey firm (2025-07-22), and B-Global Tech, a data center designer (2026-11-17)."
+          "**What changed:** USGS reported its first national baseline of high-resolution elevation data as of 2026-09-30. Woolpert bought Bluesky, the UK's largest aerial survey firm (2025-05-13); Dawood, an engineering and geospatial firm (2025-07-22); UMC Architects in the UK (2026-04-21); and B-Global Tech, a data center designer (2026-11-17)."
         ],
         "tier": "more",
         "part": "points"
@@ -2005,9 +2005,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** A firm that collects data from aircraft, ships and scanners and keeps buying firms needs one trusted set of numbers; as BI developer I would build the models that show which projects and service lines earn their keep.",
+          "**Why us?** A firm that keeps buying other firms needs one trusted set of numbers. I want to build the models that show which projects and service lines earn their keep.",
           "**Who are our competitors?** NV5, Dewberry and Merrick in mapping and engineering, large design firms in engineering, and the other holders of the same federal contracts.",
-          "**What would you improve?** I would first check that utilization, net multiplier and project margin mean the same thing in each acquired firm's data, since each brings its own way to count hours. I would ask before assuming.",
+          "**What would you improve?** I would first ask whether utilization, net multiplier and project margin mean the same thing in each acquired firm's data, since each may count hours its own way.",
           "**How does Woolpert win federal work?** Under the Brooks Act: agencies rank firms on qualifications, negotiate a fair fee with the top firm, then order work task by task under multi-year IDIQ contracts."
         ],
         "tier": "more",
@@ -2039,7 +2039,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "Clients hire a design or mapping firm for one project or a multi-year contract. Federal agencies buy surveying, mapping and design under the Brooks Act: firms file a qualifications form (the SF 330), a board ranks at least three, the agency negotiates a fair fee with the top one, and work comes as task orders under an IDIQ contract, which has a ceiling but no set amount of work. USGS's 3D Elevation Program also takes cost-sharing partners each year. States, cities, utilities and companies buy by their own rules. Fees come as hours at agreed rates, a fixed fee or costs plus a fee, and the aircraft, sensors and vessels a mapping firm owns must stay busy to pay for themselves (inferred).",
+        "p": "Clients hire a design or mapping firm for one project or a multi-year contract. Federal agencies buy design, surveying and the mapping tied to real property work under the Brooks Act: firms file a qualifications form (the SF 330), a board ranks at least three, the agency negotiates a fair fee with the top one, and work comes as task orders under an IDIQ contract, which has a ceiling but no set amount of work. USGS's 3D Elevation Program also takes cost-sharing partners each year. States, cities, utilities and companies buy by their own rules. Fees come as hours at agreed rates, a fixed fee or costs plus a fee, and the aircraft, sensors and vessels a mapping firm owns must stay busy to pay for themselves (inferred).",
         "tier": "less",
         "part": "deep"
       },
@@ -2061,7 +2061,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**GIS:** software that ties data to places on a map. Esri makes the ArcGIS software; Woolpert names Esri, Google and Trimble as technology partners.",
           "**Map layer:** one dataset of one kind of feature, such as parcels, roads, flood zones or aerial photos, stacked with others on one map.",
           "**Lidar:** laser pulses from an aircraft, placed with GPS and an inertial unit, build a point cloud with a position and height for each point; green-light bathymetric lidar also sees through shallow water. USGS grades it by quality level, such as QL2.",
-          "**Coordinate system and datum:** the frame that turns a place into numbers, such as latitude and longitude on NAD 83, with heights on NAVD 88. NOAA's National Geodetic Survey is replacing both with new frames such as NATRF2022 (release date not found).",
+          "**Coordinate system and datum:** the frame that turns a place into numbers, such as latitude and longitude on NAD 83, with heights on NAVD 88. NOAA's National Geodetic Survey is replacing both with new frames such as NATRF2022, and takes no new survey submissions to the current system after 2027-01-13.",
           "**Hydrographic survey:** mapping water depth and the seafloor, mostly with sonar from vessels, for nautical charts."
         ],
         "tier": "less",
@@ -2069,7 +2069,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The BI developer sits in Data Analytics and owns the Power BI models and reports on Snowflake. Finance and operations use them for the general ledger, budgets, forecasts and project profitability, so the job turns hours, rates and costs into the utilization, net multiplier and margin numbers that show which projects, offices and service lines make money. With at least three acquisitions since May 2025, making those numbers mean the same thing everywhere is much of the value.",
+        "p": "The BI developer sits in Data Analytics and owns the Power BI models and reports on Snowflake. Finance and operations use them for the general ledger, budgets, forecasts and project profitability, so the job turns hours, rates and costs into the utilization, net multiplier and margin numbers that show which projects, offices and service lines make money. With at least four acquisitions since May 2025, making those numbers mean the same thing everywhere is much of the value.",
         "tier": "less",
         "part": "deep"
       }
@@ -2077,7 +2077,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "How does a federal agency hire a mapping or design firm under the Brooks Act?",
-        "a": "It ranks at least three firms on qualifications, then negotiates a fair and reasonable fee with the top firm; if talks fail, it moves to the next firm. Work then comes as task orders under an IDIQ contract."
+        "a": "It ranks at least three firms on qualifications, then negotiates a fair fee with the top one. If talks fail, it tries the next. Task orders follow under an IDIQ."
       },
       {
         "q": "What do utilization and net multiplier measure?",
@@ -2110,8 +2110,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Ranking at least three most highly qualified firms; with 1102 (surveying and mapping are covered) and 1104 (negotiate a fair fee with the top firm first)"
       },
       {
-        "title": "FAR subpart 36.6, Architect-Engineer Services (FAC 2026-01, effective 2026-03-13)",
-        "url": "https://www.acquisition.gov/far/subpart-36.6",
+        "title": "FAR Part 36, overhauled text (in defense use since 2026-02-01; page updated 2026-07-28)",
+        "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-36",
         "why": "SF 330, evaluation boards, negotiation in order, and surveying as an architect-engineer service"
       },
       {
@@ -2169,7 +2169,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**The customers:** the Federal Transit Administration (FTA) estimates that 2,914 agencies and other public bodies report to the National Transit Database (2026-03-26). Ridership grew 6.0% in 2025 to 8.1 billion trips, still short of 2019 (American Public Transportation Association, or APTA, 2026-04-08). Trackit serves over 100 transit locations in the US and Canada (Solen, read 2026-12-23).",
           "**The rules:** agencies with FTA urban money keep a **PTASP** (Public Transportation Agency Safety Plan), run it as a Safety Management System, review it every year and keep its documents 3 years. Drug and alcohol testing covers rural agencies too, and random drug tests stay at 50% of safety-sensitive staff for 2026 and 2027 (FTA, 2026-12-21).",
-          "**What changed:** the 2024 PTASP rule, in force since 2024-05-13, gave large agencies safety committees and a program against assaults on transit workers. The 2021 infrastructure law's transit programs expired on 2026-09-30 and now run on short extensions to 2027-03-19, without advance funding (press report, 2026-12-14).",
+          "**What changed:** the 2024 PTASP rule, in force since 2024-05-13, put into FTA's regulation two duties of large agencies from a 2021 law: safety committees, due since 2022, and a program against assaults on transit workers. The 2021 infrastructure law's transit programs expired on 2026-09-30 and now run on short extensions to 2027-03-19, without advance funding (press report, 2026-12-14).",
           "**Competitors:** Trapeze Group, part of Modaxo (Constellation Software's transportation group), sells safety and workforce software. Agencies also use general safety, HR and inspection tools, and paper. No market shares are public."
         ],
         "tier": "more",
@@ -2180,7 +2180,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Why us?** Agencies rely on Trackit's records when FTA reviews them, so support protects their compliance, and I want to own each problem from the first call to the fix.",
           "**Who are our competitors?** Trapeze's safety and workforce software, general safety and HR tools, and most of all paper and spreadsheets.",
-          "**What would you improve?** I cannot see usage data from outside, but since the license covers every module, I would find the modules each agency leaves unused and offer a short guide or video for each.",
+          "**What would you improve?** The license covers every module, so I would find the modules each agency leaves unused and offer a short guide or video for each. I cannot see usage from outside.",
           "**How does an agency buy software like ours?** Through public procurement, a quote or a request for proposal, paid from fares, local and state money and federal grants. Public sector: budgets, contracts and deadlines explains the budget calendar."
         ],
         "tier": "more",
@@ -2212,7 +2212,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "Agencies are public bodies paid by fares, local and state taxes and federal grants. Grants bring conditions: each year the agency certifies that it follows FTA's rules, and FTA reviews it every three years. Trackit sets one price per agency with every module, user and location included, so it grows by winning and keeping agencies (inference). The records run on clocks: a major safety event reaches the National Transit Database within 30 days, smaller ones go in a monthly summary, and positive drug test records stay on file 5 years.",
+        "p": "Agencies are public bodies paid by fares, local and state taxes and federal grants. Grants bring conditions: each year the agency certifies that it follows FTA's rules, and FTA reviews agencies with urban money every three years. Trackit sets one price per agency with every module, user and location included, so it grows by winning and keeping agencies (inference). The records run on clocks: larger agencies report a major safety event to the National Transit Database within 30 days and other events monthly, smaller agencies generally file one yearly summary, and positive drug test records stay on file 5 years.",
         "tier": "less",
         "part": "deep"
       },
@@ -2263,7 +2263,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Major safety event report due",
-              "Within 30 days",
+              "Within 30 days (full reporters, mostly larger agencies)",
               "2025-09-25, FTA bulletin"
             ],
             [
@@ -2286,11 +2286,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Which two federal rules make a US transit agency keep Trackit's kind of records? Give one number from each.",
-        "a": "PTASP (49 CFR Part 673): a Safety Management System, a yearly plan review and documents kept 3 years. Drug and alcohol testing (49 CFR Part 655): random drug tests for at least 50% of safety-sensitive staff in 2026 and 2027."
+        "a": "PTASP (49 CFR Part 673): documents kept 3 years. Drug and alcohol testing (Part 655): random drug tests for at least 50% of safety-sensitive staff in 2026 and 2027."
       },
       {
         "q": "What changed for Trackit and its customers in 2026?",
-        "a": "Trackit joined Solen in February. The 2021 infrastructure law's transit programs expired on September 30 and run on short extensions to March 19, 2027, without advance funding; the safety and testing rules did not pause."
+        "a": "Trackit joined Solen in February. The 2021 law's transit programs expired on September 30 and run on extensions to March 19, 2027. The safety and testing rules stayed."
       },
       {
         "q": "How does Trackit charge, and why does that matter for customer success?",
@@ -2378,7 +2378,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Size:** revenue was $145.9 million in 2025, with guidance of $182 to $185 million for 2026 (2026-11-10). Evolv counts about 700,000 entrances it could serve (10-K for 2025); no primary source sizes the market in dollars.",
           "**Competitors:** metal detectors and wands (CEIA, Garrett), and open-pillar rivals: CEIA's OPENGATE, chosen by the Cleveland Browns on 2026-06-30, and the smaller Xtract One.",
-          "**What changed:** a CEO change and the FTC order in late 2024; in 2026, final approval of a $15.0 million investor settlement (2026-09-24) and a $3.5 million SEC penalty agreed in principle, pending SEC approval (2026-11-10).",
+          "**What changed:** a CEO change and the FTC order in late 2024; in 2026, final approval of a $15.0 million investor settlement (after a hearing on 2026-09-24) and a $3.5 million SEC penalty agreed in principle, pending SEC approval (2026-11-10).",
           "**Sports:** 100+ sports and entertainment venues (2026-11-24); 2026 renewals often added Gen2 (second-generation) hardware or eXpedite, as at SoFi Stadium."
         ],
         "tier": "more",
@@ -2387,7 +2387,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Renewals and upgrades at venues Evolv already serves drive its growth, and I can turn a venue's own data into an honest value story.",
+          "**Why us?** On the Q3 2026 call, the CEO said about 60% of business came from existing customers, and I can turn a venue's own data into an honest value story.",
           "**Who are our competitors?** CEIA's OPENGATE and Xtract One at the gate, and old metal detectors plus more staff as the cheap default.",
           "**What would you improve?** I'd ask whether each QBR (quarterly business review) shows the alert rate by gate and setting, so a venue sees what a bag rule or eXpedite would change.",
           "**Alerts doubled at one gate. What do you do?** Check the setting, the event and what fans carried, then tune it with Technical Sales and Solutions; never promise a detection rate."
@@ -2415,7 +2415,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "A venue either leases the hardware in a pure subscription, or buys it plus a multi-year subscription for software, updates and support. Most contracts can't be canceled and run about four years, so revenue is earned evenly over the term. Evolv sells directly and through dozens of resellers. On an alert, a tablet shows a **Red Box** where the object is, and a screener checks only there. Each alert costs staff time, so the venue picks a sensitivity setting that trades risk against lines.",
+        "p": "A venue either leases the hardware in a pure subscription, or buys it plus a multi-year subscription for software, updates and support. Most contracts can't be canceled and run about four years, so subscription revenue is earned evenly over the term; sold hardware counts up front. Evolv sells directly and through dozens of resellers. On an alert, a tablet shows a **Red Box** where the object is, and a screener checks only there. Each alert costs staff time, so the venue picks a sensitivity setting that trades risk against lines.",
         "tier": "less",
         "part": "deep"
       },
@@ -2423,7 +2423,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: the gate, the setting and the staff",
         "ul": [
           "**Roles at a lane** (NCS4, a US center for sports venue security, 2022): a pacer, a tablet operator, secondary screeners, a supervisor, and police nearby.",
-          "**Setting against alerts:** for one school, Express Gen1 alone alerted on about 5% of people at level D (of A to G) and an estimated 27% to 60% at E to G; Gen2 with bags sent to eXpedite ran 2% to 6% at E and F (Evolv brief, data through 2025).",
+          "**Setting against alerts:** for one school, Express Gen1 alone alerted on about 5% of people at level D of A to G (Express 11.0 adds a 1 to 100 slider) and an estimated 27% to 60% at E to G; Gen2 with bags sent to eXpedite ran 2% to 6% at E and F (Evolv brief, data through 2025).",
           "**Lane math:** searches per hour = people per hour × alert rate. At an assumed 1,000 people an hour and a 60-second search, 5% needs about one screener; 27% needs five.",
           "**Bags:** the NFL allows clear bags up to 12 by 6 by 12 inches plus a small clutch (as of 2026-12); NCS4 warns that skipping X-ray for bags lets more prohibited items in."
         ],
@@ -2435,7 +2435,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Barred unless proven** (FTC order of 2024-12-05; the short version is in Security and identity): claims on detecting weapons, ignoring harmless items, accuracy, false alarms, speed and labor cost (also against metal detectors), testing, and any material part of performance, AI included.",
           "**The proof:** **competent and reliable evidence**, held when the claim is made: objective tests by qualified people, using methods the field accepts.",
-          "**Who it binds:** staff and agents who know of the order, for stated or implied claims. Evolv must record each unique ad and each related complaint for 10 years.",
+          "**Who it binds:** staff and agents who know of the order, for stated or implied claims. For 10 years Evolv must record each unique ad and each related complaint, and keep each record 5 years.",
           "**How Evolv words it now:** Express 11.0 (2026-12-17) names its baseline, calls its tests internal, reports median alert cuts at early-release sites (23% at schools, 28% at hospitals) and says detection at low settings is not guaranteed."
         ],
         "tier": "less",
@@ -2477,7 +2477,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The customer success manager (CSM) sits on the Customer Experience team in the Revenue Organization. After Sales signs a venue, the CSM runs go-live with Program Management, Technical Sales and Solutions and Support, trains staff on site and through Evolv Academy courses, and holds QBRs from dashboards of scans, alerts and detections. At-risk venues go to the Red Accounts team. The goal is a clean renewal, often with Gen2 or eXpedite added: that is where ARR grows.",
+        "p": "The customer success manager (CSM) sits on the Customer Experience team in the Revenue Organization. After Sales signs a venue, the CSM runs go-live with Program Management, Technical Sales and Solutions and Support, trains staff on site and through Evolv Academy courses, and holds QBRs from dashboards of scans, alerts and detections. At-risk venues go to the Red Accounts team. The goal is a clean renewal, often with Gen2 or eXpedite added: upgrades add to ARR, as new customers do.",
         "tier": "less",
         "part": "deep"
       }
@@ -2485,11 +2485,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "What must be true before anyone at Evolv claims something about detection, false alarms, speed or labor cost?",
-        "a": "The claim must not mislead, and when it is made it must be backed by competent and reliable evidence: objective tests by qualified people with accepted methods. The 2024 FTC order binds employees who know of it and covers implied claims too."
+        "a": "It must not mislead, and competent and reliable evidence must back it when it is made. The FTC order covers implied claims and binds employees who know of it."
       },
       {
         "q": "A venue raises its sensitivity setting. What happens at the gate, and what can help?",
-        "a": "More people alert, so more secondary searches: more screeners or longer lines. Bags cause many alerts, so a clear bag rule or sending bags through eXpedite lets Express run at a higher setting with fewer alerts."
+        "a": "More people alert, so the venue needs more screeners or gets longer lines. Sending bags through eXpedite cuts alerts on Express; a clear bag rule can help too."
       },
       {
         "q": "How does Evolv make money, and which number shows it?",
@@ -2533,7 +2533,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "A sports renewal with Gen2 and eXpedite; 100+ sports and entertainment venues"
       },
       {
-        "title": "Evolv: Unified Screening with Evolv Express and Evolv eXpedite, solution brief, no date shown (data through 2025)",
+        "title": "Evolv: Unified Screening with Evolv Express and Evolv eXpedite, solution brief, copyright 2026 (data through 2025)",
         "url": "https://learn.evolvtechnology.com/hubfs/Active%20DoCenter%20Content/Continuously%20Synching%20Content/LIVE%20Seismic%20Content%20-%20DO%20NOT%20EDIT/Public%20(Website)%20Content%20ONLY/Product%20Brochures/Solution%20Briefs/Unified%20Screening_with_Evolv%20Express_Evolv%20eXpedite_Solution_Brief.pdf",
         "why": "One school's alert rates by sensitivity level, with and without eXpedite"
       },
@@ -2575,10 +2575,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**Size:** over 30,000 professionals, over 10,000 hospitals and more than 5 million hours covered (Roo posting, 2026-12-22). Private, no revenue published; its last round was an $11 million Series A (2023-01-18), and SEC records show no newer offering (checked 2026-12-23).",
+          "**Size:** over 30,000 professionals, over 10,000 hospitals and more than 5 million hours covered (Roo posting, 2026-12-22). Private, no revenue published; its last known round is an $11 million Series A (announced 2023-01-18), and SEC records show no newer offering (checked 2026-12-23).",
           "**Who works in a clinic:** 91,100 vets, 131,400 technicians and 132,100 assistants (2025), each up about 9% by 2035. Most openings replace leavers: about 13,400 technician openings a year, but only 12,300 new technician jobs in ten years (BLS).",
-          "**Shortage, but local:** an AVMA-commissioned forecast says US vet schools should meet national demand through 2035 (press report, 2024-11-25), so gaps are by town, day and type of shift. Canada projects a strong risk of vet shortage through 2035 (2026-10).",
-          "**Competitors:** salaried relief firms such as IndeVets (250+ vets in 36 states, 2026-12), relief scheduling software such as Serenity Vet (launched 2025-12-03, press report), recruiters and job boards.",
+          "**Shortage, but local:** an AVMA-commissioned forecast says US vet schools should meet national demand through 2035 (press report, 2024-11-25), but USDA still lists local shortage areas, mostly for beef cattle care (2026-09). Canada projects a strong risk of vet shortage through 2035 (2026-10).",
+          "**Competitors:** salaried relief firms such as IndeVets (250+ vets in 36 states, 2026-12), relief platforms such as Serenity Vet (it added a subscription for a clinic's own relief vets on 2025-12-01, press report), recruiters and job boards.",
           "**What changed:** Roo Uni for vet student externships (2025-08-19, press report), an Analytics Center with fill rate and cancellations by location (2026-07-22), and locum shifts around Toronto (2026-09-10)."
         ],
         "tier": "more",
@@ -2589,8 +2589,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Why us?** Relief-to-Hire turns trial shifts into hires, and this job makes that revenue visible: clean stages, a weekly scorecard and invoices that match.",
           "**Who are our competitors?** IndeVets, Serenity Vet, recruiters and job boards. Roo's edge is that both sides try the fit on real shifts first.",
-          "**What would you improve?** I cannot see the data yet, so I would first learn how placement credit is split between relief and Relief-to-Hire, and how long a mutual match takes to become a hire in each city.",
-          "**How does Roo make money?** A service fee inside each shift price, charged 72 hours before the shift, and a one-time placement fee: 20% of first-year base up to $40,000 for a vet, $1,000 to $4,000 for a technician."
+          "**What would you improve?** I would first learn how placement credit is split between relief and Relief-to-Hire, and how long a mutual match takes to become a hire in each city.",
+          "**How does Roo make money?** A service fee inside each shift price, and a one-time placement fee: 20% of first-year base up to $40,000 for a vet, $1,000 to $4,000 for a technician."
         ],
         "tier": "more",
         "part": "followups"
@@ -2685,11 +2685,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "How does Roo earn money on a shift, and on a hire?",
-        "a": "A service fee inside the shift price the hospital pays, charged 72 hours before the shift. For a hire, a one-time placement fee: 20% of first-year base salary up to $40,000 for a vet, and $1,000 to $4,000 for a technician by tier."
+        "a": "A service fee inside the shift price. For a hire, a one-time fee: 20% of first-year base up to $40,000 for a vet, $1,000 to $4,000 for a technician."
       },
       {
         "q": "Is there one national vet shortage? Answer for the US and for Canada.",
-        "a": "US: an AVMA-commissioned forecast (2024) says vet schools should meet national demand through 2035, so gaps are local and by shift. Canada: federal projections (2026) see a strong risk of veterinarian shortage through 2035."
+        "a": "US: a 2024 forecast sees vet schools meeting national demand through 2035, but USDA lists local shortage areas. Canada: federal projections see a strong shortage risk through 2035."
       },
       {
         "q": "Name three kinds of competitor.",
@@ -2768,7 +2768,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "RainFocus sells a cloud platform that large companies use to run their own conferences: registration and payments, session catalogs, speaker and exhibitor portals, meetings, badges and check-in, a mobile app, and virtual or hybrid sessions. Event and marketing teams at companies such as Adobe, Cisco and Oracle buy it; prices are not public. Its pitch is data: attendee and lead data flow into the client's sales and marketing systems, so the event works as a sales channel.",
+        "p": "RainFocus sells a cloud platform that large companies use to run their own conferences: registration and payments, session catalogs, speaker and exhibitor portals, meetings, badges and check-in, a mobile app, and virtual or hybrid sessions. Event and marketing teams at companies such as Adobe, Cisco and Oracle buy it; prices are not public. Its pitch is data: attendee and lead data flow into the client's sales and marketing systems, making the event a sales channel.",
         "tier": "more",
         "part": "short"
       },
@@ -2776,9 +2776,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "**The market:** business events drew $1.3 trillion of direct spending worldwide in 2025, 12.2% more than in 2019 (Events Industry Council study, summary of 2026-05-15). US trade shows recover more slowly: the CEIR index (Center for Exhibition Industry Research) was 6.4% under 2019 in 2025, with 2.1% growth forecast for 2026 (IAEE, the exhibitions association, 2026-05). Neither number measures event software.",
-          "**Competitors:** Cvent, owned by Blackstone since 2023, is the biggest: 34,000+ organizations use it, it says, and it bought the webinar company ON24 for about $400 million (closed 2026-04-01). Gartner's 2026 report named RainFocus and Cvent Leaders, its top group, and Bizzabo a Visionary.",
+          "**Competitors:** Cvent, owned by Blackstone since 2023, says 34,000+ organizations use it, and it bought the webinar company ON24 for about $400 million (closed 2026-04-01). Gartner's 2026 report named RainFocus, Cvent and vFairs Leaders, its top group, and Bizzabo a Visionary.",
           "**What changed:** AI agents reached event tools. RainFocus launched Nexus agents (2026-01-20), MCP connections, a standard way for AI agents to reach event data (2026-07-08), and an Anthropic Connector for running events from Claude (2026-11-10), plus a Base module for small events (2025-12-17).",
-          "**RainFocus's position:** founded in 2013 in Utah, backed by JMI Equity and a KKR-led round (2021), with no newer round found. It reported 151% revenue growth for Deloitte's 2026 Fast 500 (2026-11-19); revenue itself is not public."
+          "**RainFocus's position:** founded in 2013 in Utah, backed by JMI Equity and a KKR-led round (2021), with no newer round found. It says its revenue grew 151% from 2022 to 2025 (Deloitte Fast 500, 2026-11-19); revenue itself is not public."
         ],
         "tier": "more",
         "part": "points"
@@ -2786,8 +2786,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Your clients run their biggest events on RainFocus, so a fast, calm fix at registration or on show day protects their sales pipeline and your renewal, and that is the moment I want to own.",
-          "**Who are our competitors?** Cvent first, now with ON24's webinars; then Bizzabo and smaller platforms such as Swoogo, Stova and vFairs.",
+          "**Why us?** Your clients run their biggest events on RainFocus. A fast, calm fix on show day protects their sales pipeline and your renewal, and I want to own that moment.",
+          "**Who are our competitors?** Cvent first, now with ON24's webinars; then vFairs (also a 2026 Gartner Leader), Bizzabo, Swoogo and Stova.",
           "**What would you improve?** I would find the tickets that repeat before every show, such as payment or badge questions, and turn the top ones into Help Center articles before the next registration launch.",
           "**When is the desk busiest?** Around each client's own dates: registration launch, deadlines, the final two weeks and the show days. With many clients the peaks overlap, so the desk runs 24/7."
         ],
@@ -2878,7 +2878,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "RainFocus revenue growth",
-              "151%, Deloitte Fast 500",
+              "151% from 2022 to 2025, Deloitte Fast 500",
               "2026-11-19, RainFocus"
             ]
           ]
@@ -2903,7 +2903,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "a": "Registration launch, deadlines and the show days push many people through payment, sign-in, badges, scanning and the app at once, during the client's biggest marketing moment."
       },
       {
-        "q": "Who is RainFocus's biggest rival, and what did it do in 2026?",
+        "q": "Name RainFocus's main rival. What did it do in 2026?",
         "a": "Cvent, owned by Blackstone. It closed its purchase of ON24 on April 1, 2026, and was named a Leader with RainFocus in Gartner's 2026 report."
       }
     ],
@@ -2980,7 +2980,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "RFA is a managed service provider (MSP) for investment firms such as hedge funds, private equity firms, family offices and fund administrators. For a monthly fee it runs their help desk, networks, cloud and 24/7 security, and keeps them ready for exams by the SEC, the US markets regulator, and for investors' security questionnaires. Titan, an AI company backed by General Catalyst, bought RFA in 2025, and RFA relaunched in August 2026 as an \"AI-native MSP\".",
+        "p": "RFA is a managed service provider (MSP) for investment firms such as hedge funds, private equity firms, family offices and fund administrators. For a monthly fee it runs their help desk, networks, cloud and 24/7 security, and keeps them ready for exams by the SEC, the US markets regulator, and for investors' security questionnaires. Titan, an AI company backed by General Catalyst, bought RFA in 2025. RFA relaunched in August 2026 as an \"AI-native MSP\".",
         "tier": "more",
         "part": "short"
       },
@@ -2989,7 +2989,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**How an MSP earns:** a monthly fee per user or per device, plus paid projects such as office moves (NinjaOne pricing guide, 2026-10-01). RFA describes a per-user monthly fee (2026-01-21) and publishes no prices. Labor is the largest cost (General Catalyst, 2025-08-12), so each ticket a script prevents adds margin.",
           "**The market:** the analyst firm Grand View Research put global managed services at $401.2 billion in 2025, a broad count that includes outsourced back-office work (analyst estimate, 2026-06). Finance is a niche with specialist MSPs.",
-          "**Competitors:** ECI (Eze Castle Integration), Options Technology, and Abacus, formed when Abacus Group merged with Medicus IT in 2025. Agio's old web address now opens the site of Netrio, another MSP (checked 2026-12-23). All now sell AI services.",
+          "**Competitors:** ECI (Eze Castle Integration, bought by private equity firm Wind Point in August 2026), Options Technology, and Abacus, formed when Abacus Group merged with Medicus IT in 2025. Netrio, another MSP, bought Agio (announced 2025-05-21). All now sell AI services.",
           "**Rules:** the SEC's 2024 amendments to Regulation S-P make registered advisers, broker-dealers and funds keep an incident response program, notify affected customers within 30 days, and get vendors such as their MSP to report breaches within 72 hours. Larger firms complied by 2025-12-03, smaller ones by 2026-06-03. The SEC withdrew its 2022 cyber rule proposal for advisers on 2025-06-17."
         ],
         "tier": "more",
@@ -2998,9 +2998,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** RFA is rebuilding an MSP around AI agents whose actions engineers approve and log. That is the human-in-the-loop automation I want to build, for clients where a mistake can reach a regulator.",
+          "**Why us?** RFA is rebuilding an MSP around AI agents whose actions engineers approve. I want to build that kind of automation, for clients where a mistake can reach a regulator.",
           "**Who are our competitors?** Specialist MSPs for finance such as ECI, Abacus, Options Technology and Netrio, general MSPs, and the in-house IT teams of larger funds.",
-          "**What would you improve?** I would rank the ticket types that repeat across many clients, such as low disk space, password resets and failed patches, automate the safest first, and report tickets per user before and after.",
+          "**What would you improve?** I would rank the tickets that repeat across clients, such as password resets and failed patches, automate the safest first, and report tickets per user before and after.",
           "**What does Regulation S-P change for us?** Clients must make vendors like RFA report a breach of customer information within 72 hours, so every automated action needs a log a client can show an examiner."
         ],
         "tier": "more",
@@ -3172,7 +3172,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Sereact, from Stuttgart, sells robot stations run by Cortex, its AI model, which pick and sort single items without training on each one. They work at AutoStore ports, where a storage grid brings bins to the picker, at put walls and on returns lines, for retailers, grocers and 3PLs (third-party logistics firms). Many customers buy them as a service, paying for robots that perform. This job owns North American customers after signature, through go-live, renewal and expansion.",
+        "p": "Sereact, from Stuttgart, sells robot stations run by Cortex, its AI model, which pick and sort single items without training on each one. They work at AutoStore ports, where a storage grid brings bins to the picker, at put walls and on returns lines, for retailers, grocers and 3PLs (third-party logistics firms). Many customers buy them as a service, paying for robots that perform. This job owns North American customers after signature: go-live, renewal, expansion.",
         "tier": "more",
         "part": "short"
       },
@@ -3180,9 +3180,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "**Market:** transport and logistics robots led professional service robot sales in 2025: 117,500 sold, up 21% (IFR, 2026-09-30). AutoStore, the storage grid many robot pickers work at, grew revenue 38% to USD 192 million in Q3 2026.",
-          "**Competitors:** RightHand Robotics, Nomagic and OSARO in piece picking; Berkshire Grey in picking and sorting; robot AI labs such as Physical Intelligence and Skild AI (press report, 2026-04-27). Covariant's founders and about a quarter of its staff joined Amazon on 2024-08-30.",
-          "**What changed:** a $110 million Series B (2026-04-27), a Boston office (June 2026), a Teradyne Robotics partnership for Universal Robots arms (2026-10-21), and returns programs with Zalando and CEVA, Otto Group, and BESTSECRET (25 stations planned).",
-          "**Its position:** 300+ live systems in Europe and the US and over 2 billion production picks (company site, read 2026-12-23), up from 200+ and 1 billion in April 2026. Revenue is not public; it had raised over $140 million by April 2026 (press report)."
+          "**Competitors:** RightHand Robotics, Nomagic and OSARO in piece picking; Berkshire Grey in picking and sorting; robot AI labs such as Physical Intelligence and Skild AI (press report, 2026-04-27). Three Covariant founders and about a quarter of its staff went to Amazon (announced 2024-08-30).",
+          "**What changed:** a $110 million Series B (2026-04-27) that grew to $116 million when Zalando joined (2026-07-20), a Boston office (June 2026), a Teradyne Robotics partnership for Universal Robots arms (2026-10-21), and returns programs with Zalando and CEVA, Otto Group, and BESTSECRET (25 stations planned).",
+          "**Its position:** 300+ live systems in Europe and the US and over 2 billion production picks (company site, read 2026-12-23), up from 200+ and 1 billion in April 2026. Revenue is not public; it has raised over $145 million (posting, 2026-12-04)."
         ],
         "tier": "more",
         "part": "points"
@@ -3288,7 +3288,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Which numbers show whether a robot picking station is healthy, and why agree their definitions first?",
-        "a": "Units per hour, first-grasp success, mispicks, remote help per pick, uptime and mean time to repair. Vendors count them differently, for example first attempt against eventual success, so agree the definition, items and period before go-live."
+        "a": "Units per hour, first-grasp success, mispicks, remote help per pick, uptime and mean time to repair. Vendors count them differently, so agree definitions, items and period before go-live."
       },
       {
         "q": "Picks per hour fall at one station while grasp success and uptime hold. Where do you look?",
@@ -3378,10 +3378,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**The market:** more than 6,000 apps and integrations (Atlassian annual report, 2026-08-14) from over 2,000 vendors, with more than $6 billion in lifetime sales (Atlassian, read 2026-12-23). Atlassian's own cut, booked as Marketplace and other revenue, was $331 million in the year to June 2026, up 10%.",
+          "**The market:** more than 6,000 apps and integrations (Atlassian annual report, 2026-08-14) from over 2,000 vendors, with more than $6 billion in lifetime sales (Atlassian, read 2026-12-23). Atlassian's Marketplace and other revenue, mainly its cut of app sales plus support and training services, was $331 million in the year to June 2026, up 10%.",
           "**Competitors:** other app makers, app by app: Tempo (time tracking and planning, 30,000+ companies), the Adaptavist Group and Elevatic, maker of the Elements apps; and Atlassian when it builds a feature into Jira (inferred).",
           "**Its place:** on the Marketplace since 2012 and owned by private equity (TA Associates, since 2021); 700+ staff in 28 countries; over $200 million of annual recurring revenue in January 2024, the newest figure found. Best-known apps: JXL, Comala Document Management, 7pace Timetracker, Jira Misc Workflow Extensions and BigPicture.",
-          "**What changed:** new Marketplace apps must be Forge apps since 2025-09-17; Data Center closed to new customers on 2026-03-30; and on 2026-10-01 Atlassian's cut rose to 17% on Forge apps and 25% on older Connect apps."
+          "**What changed:** new cloud apps must be Forge apps since 2025-09-17; Data Center closed to new customers on 2026-03-30; and on 2026-10-01 Atlassian's cut rose to 17% on Forge apps and 25% on older Connect apps."
         ],
         "tier": "more",
         "part": "points"
@@ -3389,9 +3389,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Appfire's apps sit in the daily work of more than 25,000 companies, and the next three years decide which come along to Cloud. I want to help mid-market customers make that move and keep the value they bought.",
+          "**Why us?** More than 25,000 companies use Appfire, and those on Data Center must move to Cloud by 2029. I want to help mid-market customers make that move.",
           "**Who are our competitors?** Other Marketplace vendors app by app, such as Tempo, the Adaptavist Group and Elevatic; Atlassian's own features; and customers who drop an app when they move to Cloud.",
-          "**What would you improve?** For each Data Center account I would track which apps have a cloud version and a migration path, and start the renewal talk well before the move, after asking how the team tracks this now.",
+          "**What would you improve?** After asking how the team tracks this now, I would list which apps in each Data Center account have a cloud version and a migration path.",
           "**How does Appfire get paid?** Atlassian bills the customer and pays Appfire a share of gross revenue: since 2026-10-01, 83% for Forge apps and 75% for Connect and Data Center apps."
         ],
         "tier": "more",
@@ -3431,7 +3431,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "rows": [
             [
               "2025-09-17",
-              "Only Forge apps can be submitted as new Marketplace apps"
+              "Only Forge apps can be submitted as new cloud apps"
             ],
             [
               "2025-12-16",
@@ -3442,8 +3442,8 @@ window.GUIDE = (window.GUIDE || []).concat([
               "No Data Center subscriptions or apps for new customers"
             ],
             [
-              "Late 2026",
-              "Connect apps lose support: only critical and security fixes"
+              "2027-01-31",
+              "Connect apps lose support: only critical security patches (moved from December 2026)"
             ],
             [
               "2028-03-30",
@@ -3455,7 +3455,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Exception",
-              "Bitbucket Data Center and its apps stay on sale"
+              "Bitbucket and Bamboo Data Center have no end of life; from 2029-03-28 they are sold only under the Bitbucket Hybrid License"
             ]
           ]
         },
@@ -3465,9 +3465,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Deep dive: how app makers move customers to Cloud",
         "ul": [
-          "**The tool:** Atlassian's Jira Cloud Migration Assistant copies users, groups, projects and issues with comments, attachments and history; dashboards, cross-project filters, global permissions and webhooks stay behind.",
+          "**The tool:** Atlassian's Jira Cloud Migration Assistant copies users, groups, projects, dashboards, filters, webhooks, and issues with comments, attachments and history; global permissions, passwords and system dashboards stay behind.",
           "**App data:** moves only if the vendor built an automated migration path. Vendors also publish a cloud version, list what differs from Data Center and write a migration FAQ.",
-          "**Appfire's offer:** its Configuration Manager for Jira handles large or multi-instance moves, and its Cloud Advantage Alliance (2025-04-07) is an invitation-only group of solution partners for big migrations.",
+          "**Appfire's offer:** it retires its Configuration Manager Cloud Migration Tool on 2027-01-27 and points customers to Atlassian's assistant; its Cloud Advantage Alliance (2025-04-07) is an invitation-only group of solution partners for big migrations.",
           "**A second move:** vendors also rebuild Connect apps on Forge, where all new app features now arrive."
         ],
         "tier": "less",
@@ -3487,11 +3487,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "How does an app vendor such as Appfire get paid on the Atlassian Marketplace?",
-        "a": "Atlassian bills the customer and pays the vendor a share of gross revenue: since 2026-10-01, 83% for Forge apps and 75% for Connect and Data Center apps, after 100% of the first $1 million of lifetime Forge revenue."
+        "a": "Atlassian bills the customer and pays the vendor 83% on Forge apps and 75% on Connect and Data Center apps. The first $1 million of lifetime Forge revenue pays 100%."
       },
       {
         "q": "What does the Jira Cloud Migration Assistant leave behind?",
-        "a": "Dashboards, cross-project filters, global permissions, webhooks, and the data of any Marketplace app whose vendor built no migration path."
+        "a": "Global permissions, passwords, system dashboards, and the data of any Marketplace app whose vendor built no migration path."
       }
     ],
     "sources": [
@@ -3511,9 +3511,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Revenue by deployment, Marketplace fees booked net, 6,000+ apps, the Data Center end-of-life plan and extended maintenance"
       },
       {
-        "title": "Atlassian developer blog: Connect end-of-support timeline and next steps (2025-03-17)",
-        "url": "https://www.atlassian.com/blog/developer/announcing-connect-end-of-support-timeline-and-next-steps",
-        "why": "Only Forge apps from 2025-09-17; Connect end of support from the fourth quarter of 2026"
+        "title": "Atlassian developer blog: Getting ready for Connect end of support (2026-08-03)",
+        "url": "https://www.atlassian.com/blog/developer/getting-ready-for-connect-end-of-support",
+        "why": "No new Connect apps since September 2025; Connect end of support moved to 2027-01-31; links to the 2025 timeline"
       },
       {
         "title": "Atlassian Support: What gets migrated with the Jira Cloud Migration Assistant",
@@ -3566,7 +3566,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "iManage sells software, mostly as a cloud subscription, that stores, secures and finds the documents and emails of law firms and corporate legal teams. In 2026 more than 4,000 customers use it, including 79 of the 100 largest US law firms. Closing Folders, bought in 2020, runs the end of a corporate deal: the closing checklist, the signature pages and the closing book. This job keeps deal teams using it, so firms renew and buy more.",
+        "p": "iManage sells software, mostly as a cloud subscription, that stores, secures and finds the documents and emails of law firms and corporate legal teams. In 2026 more than 4,000 customers use it, including 79 of the 100 largest US law firms. Closing Folders, bought in 2020, runs the end of a corporate deal: the closing checklist, the signature pages and the closing book. This job keeps deal teams using it, so firms renew.",
         "tier": "more",
         "part": "short"
       },
@@ -3574,9 +3574,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "**iManage in 2026:** more than 4,000 customers and one million users (2026-12-22); 79% of the Am Law 100, the 100 largest US firms, and 78% of customers on its cloud (2026-05-20). Private, so revenue is not public; Bain Capital has held a minority stake since 2023-04-11.",
-          "**Law firms are spending:** in 2025 demand (hours billed) grew the most since the 2008 crisis, rates rose 7.3% and technology spending 9.7% (Thomson Reuters Institute, 2026-01-07).",
+          "**Law firms are spending:** in 2025 demand (hours billed) had its third best growth year since the 2008 crisis, rates rose 7.3% and technology spending 9.7% (Thomson Reuters Institute, 2026-01-07).",
           "**Competitors:** NetDocuments for documents, Intapp for ethical walls, Litera Transact and Thomson Reuters HighQ with DealCloser for closings, and plain email with a spreadsheet.",
-          "**What changed, AI:** in May 2026 iManage previewed a platform for AI agents; its MCP server (a standard link) lets tools such as Claude use iManage content within each user's rights. Closing Folders added AI checklist import and signature detection, and claims 16,000 transactions a month, against 4,000 in 2020 (vendor claims)."
+          "**What changed, AI:** on 2026-08-24 iManage set October 2026 for the general release of its AI platform; its MCP server (a standard link) lets tools such as Claude use iManage content within each user's rights. Closing Folders added AI checklist import and signature detection, and claims 16,000 transactions a month, against 4,000 in 2020 (vendor claims)."
         ],
         "tier": "more",
         "part": "points"
@@ -3584,7 +3584,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Closings are still largely manual at a deal's riskiest moment, and Closing Folders now uses AI for the checklist and signature pages; turning that into a habit for deal teams is work I want.",
+          "**Why us?** Closings are risky and still largely manual. Closing Folders now uses AI for checklists and signature pages, and I want to make that a habit for deal teams.",
           "**Who are our competitors?** NetDocuments, Litera Transact, HighQ with DealCloser, Intapp for walls, and email with a spreadsheet.",
           "**What would you improve?** After learning the data, I would track each firm's share of deals run in Closing Folders and make a new associate's first closing easy.",
           "**Why is adoption hard at a law firm?** Learning time is not billed, partners decide how teams work, and 90% of legal dollars are billed hourly (2026-01-07); so sell fewer errors and calmer closings."
@@ -3674,7 +3674,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Law firm demand growth",
-              "3.2%, expenses 8.9%",
+              "3.2%; direct expenses 8.9%",
               "Q3 2026, Thomson Reuters Institute"
             ]
           ]
@@ -3684,7 +3684,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The job is on the Closing Folders customer success team: remote in the US, Pacific hours, 4 to 5 trips a year. You map each firm's path to daily use, train everyone from partners to IT administrators through webinars and demos, and write account plans that raise use and find new practice groups for Sales. Renewals and growth depend on that use.",
+        "p": "The job is on the Closing Folders customer success team: remote in the US, Pacific hours, 4 to 5 trips a year. You map each firm's path to daily use, train users from the C suite to IT administrators through webinars and demos, and write account plans that raise use and find new practice groups for Sales. Renewals and growth depend on that use.",
         "tier": "less",
         "part": "deep"
       }
@@ -3692,15 +3692,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Walk through how a corporate deal closes in five steps, and say what Closing Folders does in each.",
-        "a": "Checklist of documents, signers and conditions precedent (the AI importer builds it); conditions met or waived; signature packets signed in wet ink or by e-signature (signature pages found and assigned, DocuSign or OneSpan); held pages released at closing; closing book for the client (built by the product)."
+        "a": "Checklist (AI importer builds it); signatures (pages found, sent to DocuSign or OneSpan); conditions met or waived; closing, when held pages are released; closing book (the product builds it)."
       },
       {
         "q": "At a law firm, who uses Closing Folders, who decides to buy it, and what makes the firm renew?",
-        "a": "Associates and paralegals use it while partners lead the deal; IT, knowledge management or innovation teams and practice group leaders decide; the firm renews when its deal teams run their deals in it."
+        "a": "Associates and paralegals use it. IT, knowledge management or innovation teams and practice group leaders decide. The firm renews when its deal teams run their deals in it."
       },
       {
         "q": "Give three numbers with dates about iManage and its market.",
-        "a": "More than 4,000 customers and one million users (2026-12-22); 79% of the Am Law 100 (2026-05-20); law firm technology spending up 9.7% in 2025 while 90% of legal dollars are still billed by the hour (2026-01-07)."
+        "a": "More than 4,000 customers (2026-12-22); 79% of the Am Law 100 (2026-05-20); law firm technology spending up 9.7% in 2025 (2026-01-07)."
       }
     ],
     "sources": [
@@ -3775,7 +3775,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Lone Wolf sells software for the paperwork of a home sale: state contract forms, e-signature, an online file for each deal, and comparative market analyses, the reports agents use to price a home. It says over 1.5 million agents use it. Brokerages and agents subscribe, and many REALTOR associations (agents' trade groups) and MLSs (their shared listing databases) pay so every member gets the tools at no extra cost. This job keeps those customers seeing member value, so their boards renew.",
+        "p": "Lone Wolf sells home sale software: state contract forms, e-signature, an online file for each deal, and reports agents use to price a home. It says over 1.5 million agents use it. Brokerages and agents subscribe, and many REALTOR associations (agents' trade groups) and MLSs (their shared listing databases) pay so every member gets the tools at no extra cost. This job keeps those customers seeing member value, so their boards renew.",
         "tier": "more",
         "part": "short"
       },
@@ -3871,15 +3871,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "What does an MLS do, who often owns it, and why does an association buy software as a member benefit?",
-        "a": "An MLS is the shared database where brokers in a region file listings and get sales data; one or more REALTOR associations often own it; an association buys tools for every member at no extra cost, as part of what dues pay for, so members see value and stay."
+        "a": "An MLS is a region's shared listing database, often owned by REALTOR associations. An association buys tools for every member, out of dues, so members see value and stay."
       },
       {
         "q": "Name three rule changes since 2024 that affect MLS customers, with dates.",
-        "a": "Offers of pay to buyers' agents off the MLS and written buyer agreements before touring (2024-08-17); delayed marketing next to the Clear Cooperation Policy (2025-03-25, in place by 2025-09-30); new NAR rules on MLS data feeds, data use and copyright with the 2027 handbook (approved November 2026)."
+        "a": "No pay offers on the MLS, and written buyer agreements (2024-08-17); delayed marketing (2025-03-25); new MLS data feed, data use and copyright rules for 2027 (approved November 2026)."
       },
       {
         "q": "A statewide association renews in six months. Who decides, what do you bring, and when?",
-        "a": "Staff recommend, a committee reviews and the board approves within its yearly budget, sometimes after a formal review or an RFP; bring member use and value against its goals, the risks and a recovery plan, and give Sales an honest health view months before the board meets."
+        "a": "Staff recommend, a committee reviews and the board approves. Months ahead, bring member use against its goals, risks and a recovery plan, and give Sales an honest health view."
       }
     ],
     "sources": [
@@ -3954,7 +3954,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Penn Foster Group runs online career schools, such as Penn Foster, CareerStep and Ashworth College, for over 133,000 active students, paid by the learners or by more than 1,000 partner organizations. In the veterinary vertical, hospital groups such as Banfield, VCA and Petco pay for staff to earn an accredited vet tech degree online while they keep working. Sponsoring employers pay tuition per learner, so renewals ride on how many staff enroll, finish and pass the national credential exam.",
+        "p": "Penn Foster Group runs online career schools such as Penn Foster, CareerStep and Ashworth College. The Penn Foster site claims over 133,000 active students and 1,000 partner organizations. In the veterinary vertical, hospital groups such as Banfield, VCA and Petco pay for staff to earn an accredited vet tech degree online while they keep working. Employers fund the training, so renewals depend on how many staff enroll, finish and pass the national credential exam.",
         "tier": "more",
         "part": "short"
       },
@@ -4016,7 +4016,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Hospital groups:** companies that own many clinics. Banfield, BluePearl, NVA, Petco, Thrive and VCA are among Penn Foster's listed partners (read 2026-12-23); Banfield has worked with it since 2013, and Petco enrolled 671 students in 2021 to 2025.",
           "**Who signs and renews:** not public; likely HR or learning leaders, backed by medical and operations leaders.",
-          "**Learners:** vet assistants and other clinic staff who study while working. The degree has 4 semesters, about 2 years at the fastest, with an average of 13 months per semester (read 2026-12-23). Their labor market is in Roo: a marketplace for veterinary shifts and hires."
+          "**Learners:** vet assistants and other clinic staff who study while working. The degree has 4 semesters of 13 months each on average, so over 4 years. The fast track is 9 months each, or 3 years, though the same page also says 2 years is possible (read 2026-12-23). Their labor market is in Roo: a marketplace for veterinary shifts and hires."
         ],
         "tier": "less",
         "part": "deep"
@@ -4078,7 +4078,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "What is the section 127 limit, and what did the 2025 tax law change?",
-        "a": "Up to $5,250 a year per employee, tax-free. P.L. 119-21 (2025-07-04) made student loan payments a permanent part of it and tied the cap to inflation after 2026: $5,400 for 2027."
+        "a": "Up to $5,250 a year per employee, tax-free. P.L. 119-21 (2025-07-04) made student loan payments a permanent part and tied the cap to inflation: $5,400 for 2027."
       },
       {
         "q": "Which numbers would a veterinary client judge in a business review?",
@@ -4164,7 +4164,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Key points",
         "ul": [
-          "**Size:** more than 1,700 clients, 450+ staff, 700,000+ voices tracked, 8,000 brands monitored daily, and tools behind 85% of the world's fashion shows, it says (2026-06-03). Its revenue is not published; Lectra's SaaS ARR (annual recurring revenue), which includes it, was EUR 106.5 million on 2026-09-30.",
+          "**Size:** more than 1,700 clients, 450+ staff, 700,000+ voices tracked, 8,000 brands monitored daily, and tools behind 85% of the world's fashion shows, it says (2026-06-03). Its ARR (annual recurring revenue) was EUR 45 million at the end of 2025, up 8.7%, and its revenue was EUR 41.2 million in 2024, counted from January 23 (Lectra). Lectra's SaaS ARR, which includes it, was EUR 106.5 million on 2026-09-30.",
           "**Competitors:** Lefty, CreatorIQ and Traackr in influencer measurement; Meltwater and Cision, which owns Brandwatch, in media monitoring. Lefty publishes its own EMV (earned media value) for fashion weeks.",
           "**What changed:** Lectra raised its stake from 63.2% (June 2025) to 76.0% (June 2026), with the rest due in later stages. AI Visibility, a 0 to 100 score of how brands appear in AI assistants' answers, launched 2026-09-09; Meltwater also sells AI visibility tracking.",
           "**Its edge:** one platform from samples and shows to measurement, with CFDA (Council of Fashion Designers of America), CNMI (Camera Nazionale della Moda Italiana) and FHCM (Fédération de la Haute Couture et de la Mode) as partners (2026-06-03)."
@@ -4178,14 +4178,14 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Why us?** Launchmetrics holds data built for fashion, from samples and shows to MIV; this job turns it into decisions a PR team can defend.",
           "**Who are our competitors?** Lefty, CreatorIQ, Traackr, Meltwater, and Cision with Brandwatch; the pitch is one platform from pre-launch to measurement.",
           "**What would you improve?** From the outside: a one-line note on each report saying what MIV counts, so clients stop comparing it with EMV.",
-          "**MIV fell 30% after Paris. Why?** Split it by voice, market and channel (fewer celebrity posts, less media pickup, a show outside the tracked dates), then check rivals in the same week, as in Business cases: why did this number move?"
+          "**MIV fell 30% after Paris. Why?** Split it by voice, market and channel, check the tracked dates, then compare rivals in the same week, as in Business cases: why did this number move?"
         ],
         "tier": "more",
         "part": "followups"
       },
       {
         "h": "Trap",
-        "trap": "Calling MIV revenue or ROI. AMEC's Barcelona Principles 3.0 (2020) say AVEs (advertising value equivalents) are not the value of communication, and MIV's online base is rooted in AVE.",
+        "trap": "Calling MIV revenue or ROI. AMEC's Barcelona Principles 4.0 (2025) say AVEs (advertising value equivalents) should not be used, and MIV's online base is rooted in AVE.",
         "tier": "more",
         "part": "trap"
       },
@@ -4283,7 +4283,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Name MIV's five voices, and say why the split matters in an account review.",
-        "a": "Celebrities, media, influencers, partners and owned media. The split shows where a result came from, so a drop can be traced, for example to fewer celebrity posts, and next season's effort moved to the voices that worked."
+        "a": "Celebrities, media, influencers, partners and owned media. The split shows where a result came from, so a drop can be traced and next season's effort moved."
       },
       {
         "q": "Why can two vendors' media values for the same fashion week differ?",
@@ -4326,9 +4326,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Lectra's stake in Launchmetrics (63.2% in June 2025, 76.0% in June 2026) and its SaaS ARR"
       },
       {
-        "title": "AMEC: Barcelona Principles 3.0, July 2020",
-        "url": "https://amecorg.com/barcelona-principles-3-0-translations/",
-        "why": "Principle 5: AVEs are not the value of communication"
+        "title": "AMEC: Barcelona Principles 4.0, 2025",
+        "url": "https://amecorg.com/amec-resources-centre-communication-measurement-evaluation-tools/barcelona-principles-4-0/",
+        "why": "Principle 5: AVEs are invalid measures and should not be used"
       },
       {
         "title": "FHCM: Paris Fashion Week next dates, read December 23, 2026",

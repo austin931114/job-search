@@ -177,6 +177,13 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "gpu"
+   ],
+   "why": "GPU exposure is a bonus in the posting; what a GPU cluster build needs, and when a failed GPU goes back under RMA."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "demand"
    ],
    "why": "the posting names forecast accuracy and a weekly supply-demand review; bias, MAD and the S&OP cycle."
@@ -240,6 +247,6 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   }
  ],
  "missing": [
-  "Project44 and TMS shipment tracking (milestones and ETA updates), named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting (this posting's bonus list names customs and trade compliance; the site covers export rules only for ITAR in buyer postings); the RMA flow (returns of failed hardware), a demand source in the posting (the site defines RMA only as a technician term); slot booking and security pre-arrival information at sites. Now on the site: what a 3PL is and what to check before renewing one in Freight cost analysis; dock to stock time, defined and used as a first-month measure, in Supply chain cases out loud."
+  "Project44 shipment tracking and its ETA updates, named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting (this posting's bonus list names customs and trade compliance; the site covers export rules only for ITAR in buyer postings); the logistics side of the RMA flow (returns of failed hardware), a demand source in the posting; slot booking and security pre-arrival information at sites. Now on the site: what a 3PL is and what to check before renewing one, and how a TMS records the carrier's status updates (the EDI 214 message), in Freight cost analysis; dock to stock time, defined and used as a first-month measure, in Supply chain cases out loud."
  ]
 };

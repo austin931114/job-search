@@ -109,6 +109,13 @@ window.CARD["dune-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "snowflake-more"
+   ],
+   "why": "how a customer receives Dune's tables by share in Snowflake, BigQuery or Databricks, or as files, and what to check when a share is stale or missing rows."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "api"
    ],
    "why": "the API is one of the three delivery channels."
@@ -263,7 +270,6 @@ window.CARD["dune-solutions-engineer"] = {
  ],
  "missing": [
   "Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. Narrowed on 2026-12-23: `ind-fin` has a one-line entry for Dune (onchain data from 130-plus chains as SQL tables, sold by subscription, API, datashares and feeds) and a payment stablecoin term, but nothing shows what onchain records look like as rows, and Ethereum is not mentioned.",
-  "DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere.",
-  "Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. Google Cloud for an AWS person now covers BigQuery and Google Cloud access, and Warehouses: speed and cost has one table line on Snowflake's Secure Data Sharing, but no subject explains how a customer receives a share or what to check in one; the Dune entry in `ind-fin` only names them."
+  "DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere."
  ]
 };

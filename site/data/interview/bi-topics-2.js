@@ -172,6 +172,8 @@
       ],
       q: "What is an incremental model, and when would you use one?",
       a: "An incremental model processes only new or changed rows, so I do not rebuild the whole table every run. I use it when the full rebuild is too slow or costs too much, and not before, because it adds ways to be wrong. The hard part is late data. If I only take rows newer than the latest event date, a charge that happened on Monday but arrived on Wednesday never gets in. So I filter on when the row was loaded, if the source gives me that, and I set a unique key so a corrected row replaces the old one. If there is no load time, I read the last few days again. That misses anything later than the window, so I also compare totals with the source and run a full refresh now and then.",
+      short: "An incremental model processes only new or changed rows, not the whole table. I use it only when a full rebuild is too slow or costly, because it adds ways to be wrong. The hard part is late data, so I filter on load time, not event date, and set a unique key so corrected rows replace old ones. I also compare totals with the source and run a full refresh now and then.",
+      points: ["**What it is.** Processes only new or changed rows, not the whole table each run.", "**Only when needed.** Use it when a full rebuild is too slow or costly; it adds ways to be wrong.", "**Late data.** Filter on load time, so a Monday charge that arrives Wednesday still gets in.", "**Unique key.** A corrected row replaces the old one instead of adding a repeat.", "**Safety net.** Compare totals with the source and run a full refresh now and then."],
       basis: "know",
       s: "dbt-mat dbt-inc",
       deep: [
@@ -198,7 +200,7 @@
           "**Prefer timestamp** when the source has a reliable `updated_at`. It copes better with added and removed columns. Use check when there is no such column. [[dbt-snap]]",
           "**Run it between hourly and daily.** If you need it more often than that, dbt suggests looking for another way to capture changes. [[dbt-snap]]",
           "**Keep it plain.** Snapshot the source as it is when you can (our advice). If you have to clean it first, dbt's docs say to do that in an ephemeral or staging model and snapshot that. Keep business rules in later models: a wrong rule would stay in the history, because a snapshot cannot be rebuilt. [[dbt-snap]]",
-          "**Join facts to it by date**, using the half-open rule in **Slowly changing dimensions, types 1, 2 and 3**."
+          "**Join facts to it by date**, using the half-open rule in **Keeping history when a value changes**."
         ]
       ],
       breaks: [
@@ -221,6 +223,8 @@
       ],
       q: "What is a dbt snapshot for?",
       a: "A snapshot keeps history for a table that the source system overwrites. Say a driver moves from the Basic plan to the Plus plan. The app only shows Plus. If I want October revenue by the plan the driver had in October, I need the old value. Each time it runs, the snapshot compares the table with its last copy. When something changed, it closes the old row with an end date and adds a new row. That is a type 2 slowly changing dimension. Two limits matter. It only sees what is there when it runs, so a change that gets undone between runs is lost. And I cannot rebuild it, because the source no longer has the old values. So I start it early, run it on a schedule, and keep it in its own schema.",
+      short: "A snapshot keeps history for a table the source overwrites, such as a driver's plan. Each run compares the table with its last copy, closes changed rows with an end date and adds new rows: a type 2 slowly changing dimension. It only sees what is there when it runs, and it cannot be rebuilt, so I start it early, run it on a schedule, and keep it in its own schema.",
+      points: ["**Purpose.** Keeps history for a table the source overwrites, like a plan change from Basic to Plus.", "**How it works.** Each run compares with the last copy, closes changed rows and adds new ones.", "**Only at run time.** A change that is undone between runs is lost.", "**Cannot be rebuilt.** The source no longer has the old values, so start early and use its own schema."],
       basis: "know",
       s: "dbt-snap",
       deep: [
@@ -259,6 +263,8 @@
       ],
       q: "What is a macro, and when would you write one?",
       a: "dbt runs a template language called Jinja over my SQL files. A macro is a piece of SQL I can reuse, like a function. I write one when the same SQL shows up in three or four models, for example a set of pivot columns or a unit conversion. Before I write it, I check whether a package like dbt_utils already has it. I also try to hold back, because each macro means the reader has to look in two places. Business rules stay in models, where people can see them and test them. The main thing to remember is timing. Jinja runs first and writes the query. Then the database runs the query. So a macro can loop over a list of column names, but it cannot look at the value in a row.",
+      short: "A macro is a reusable piece of SQL, like a function, written in Jinja, the template language dbt runs over SQL files. I write one when the same SQL shows up in three or four models, after checking that `dbt_utils` does not already have it. Business rules stay in models. Jinja runs before the database does, so a macro can loop over column names but cannot see a row's value.",
+      points: ["**What it is.** A reusable piece of SQL, like a function, written in Jinja.", "**When to write one.** The same SQL in three or four models, such as pivot columns or a unit conversion.", "**Check packages first.** `dbt_utils` may already have it.", "**Rules stay in models.** People can see and test them there; each macro means looking in two places.", "**Timing.** Jinja runs before the database, so it can loop over column names but not read a row's value."],
       basis: "know",
       s: "dbt-jinja dbt-utils",
       deep: [
@@ -312,6 +318,8 @@
       ],
       q: "How do you make sure the data is right?",
       a: "I check five things. Is it fresh: did today's data arrive? Is it complete: is the row count close to normal, and are the key columns filled in? Is it unique: one row per key? Is it valid: are values possible, and do IDs match a real station? And does it agree: does my total match the source system or finance? The first four catch a broken pipeline. The last one catches wrong logic, which is worse, because nothing looks broken. I put checks close to the source, so a bad file stops before it reaches a dashboard. Checks on keys and money are errors, so nothing that depends on the bad table gets built. Softer checks send a warning to a named owner. When something does go wrong, I tell the users before they find it, fix the cause, and add a check so it cannot come back quietly.",
+      short: "I check five things: fresh, complete, unique, valid, and whether my total agrees with the source or finance. The first four catch a broken pipeline, and the last catches wrong logic, which is worse because nothing looks broken. Checks sit close to the source; those on keys and money are errors, and softer ones warn a named owner. If something goes wrong, I tell users first, fix the cause, and add a check.",
+      points: ["**Five checks.** Fresh, complete, unique, valid, and agreeing with the source or finance.", "**The total matters most.** Agreement with the source catches wrong logic, which is worse because nothing looks broken.", "**Close to the source.** A bad file stops before it reaches a dashboard.", "**Error or warn.** Keys and money are errors; softer checks warn a named owner.", "**When it breaks.** Tell users before they find it, fix the cause, and add a check."],
       basis: "know",
       s: "dbt-fresh dbt-tests dbt-severity",
       deep: [

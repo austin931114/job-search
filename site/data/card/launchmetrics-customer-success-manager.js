@@ -71,7 +71,7 @@ window.CARD["launchmetrics-customer-success-manager"] = {
  },
  "ask": [
   "Is there a US opening on the Customer Success team now, and which product and clients would it cover?",
-  "How are clients using the AI Visibility Score next to MIV, and has it changed what an account review covers?",
+  "How are clients using AI Visibility (AIV) next to MIV, and has it changed what an account review covers?",
   "When a client wants a custom analysis, where does the CSM's work end and the Brand Insights Manager's begin?",
   "What does the skills assessment look like for this team: a case presented live, or homework, and how long does it take?",
   "How is a CSM measured here: renewals, adoption, net revenue retention or upsell, and is Gainsight or Salesforce the record?"
@@ -176,6 +176,13 @@ window.CARD["launchmetrics-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "market-launchmetrics"
+   ],
+   "why": "how MIV, earned media value and share of voice are built and why vendors' numbers differ, and the fashion calendar, samples and showrooms."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "hire-pay"
    ],
    "why": "the People Ops intro call covers location and pay."
@@ -232,9 +239,6 @@ window.CARD["launchmetrics-customer-success-manager"] = {
    "why": "implementations are named, done with the pre-sales team."
   }
  ],
- "missing": [
-  "Brand and media measurement: MIV, earned media value, share of voice, media tiers and influencer measurement, and why two vendors' numbers differ (keyword check, 2026-12-23: no \"share of voice\", \"earned media\" or \"influencer\" on the site).",
-  "Fashion industry basics: the fashion week calendar and seasons, samples and showrooms, PR agencies, and how brands buy measurement tools."
- ],
+ "missing": [],
  "market": "market-launchmetrics"
 };

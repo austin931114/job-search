@@ -21,7 +21,7 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   "looker"
  ],
  "short": [
-  "Clearance: the posting has no clearance line and no citizenship or export-control wording, and the form asks only work authorization and sponsorship (as of 2026-12-23). Other Shift5 jobs ask for Secret or Top Secret clearances, so the question may come up. Ask at the first call whether any part of this job needs classified access, now or later, and settle it there (see Work authorization and citizenship).",
+  "The form asks about work authorization and sponsorship, and other Shift5 jobs ask for Secret or Top Secret clearances (as of 2026-12-23).",
   "What decides it: whether they believe you can build the revenue engine. The posting asks for \"the architect of our Salesforce CRM\" (customer relationship management system), Tableau revenue reporting, 100% data integrity, and sales enablement (playbooks, internal service-level agreements, training) for a government contracting business that runs its CRM in Monday.com today (as of 2026-12-23).",
   "How Shift5 tests: no process is published, and no report covers sales or revenue operations. Search summaries of reports for other roles describe a recruiter screen, the hiring manager, a technical assessment or take-home, team interviews, and a final with a senior engineering leader or, once, the CEO, over about 2 weeks to 2 months; fit, seniority and why you want to work at a defense contractor weigh heavily, and engineers got a coding test first (as of 2026-12-23) [candidate reports only]. The closest loop, a Data Analyst (2025-02-18), presented a case on provided materials to the team [candidate reports only; not re-read].",
   "The one exercise to practice: the Monday.com to Salesforce plan plus the first Tableau pipeline dashboard, in 10 minutes. The plan: what you audit (objects, fields, owners, the reports people rely on), how you map fields and keep history, the cutover and the training. The dashboard: stage definitions, a weighted and a category forecast, aging deals, and how federal deals differ (long cycles, contract vehicles, task orders) [inferred from JD].",
@@ -75,9 +75,9 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   "What is in Monday.com today, and what is the timeline and budget for Salesforce?",
   "How does the NGC2 award change pipeline tracking: task orders under the IDIQ, or a new motion?",
   "Who owns the forecast today, and which number does leadership trust least?",
-  "Does any part of this job need classified access, now or later?",
+  "Which of GovWin, TechnoMile, Usul and Belisar are you already paying for?",
   "How do commercial deals in aviation and rail fit into the same CRM as federal deals?",
-  "Spare: which of GovWin, TechnoMile, Usul and Belisar are you already paying for, and who does this role report to?"
+  "Spare: who does this role report to?"
  ],
  "study": [
   {
@@ -133,10 +133,9 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "why",
-    "hire-auth"
+    "why"
    ],
-   "why": "mission fit is a reported theme, and a clearance question may come up."
+   "why": "mission fit is a reported theme."
   },
   {
    "tier": "more",

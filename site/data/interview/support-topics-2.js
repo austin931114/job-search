@@ -70,7 +70,7 @@
       breaks: [
         "One story for every question.",
         "A story with no ending. What happened, and what did you do differently after that?",
-        "\"We\" from start to end. An AWS interviewer: if you hadn't been there, what would have been different? [[i_nick]]",
+        "\"We\" from start to end. Amazon's own tips ask for your part, with \"I\" instead of \"we\", even for work in a team. [[a_loop]] An AWS interviewer's public advice has a test for it: if you hadn't been there, what would have been different?",
         "A weakness that's really a compliment to yourself.",
         "You blame a colleague or a customer."
       ],
@@ -93,7 +93,7 @@
         "At Amazon, each round is built on two or three principles, so the same story shouldn't come twice. [[c_amz]]",
         "The stories can decide it. One person with an offer for an entry-level AWS support role says that the technical interviews went poorly, and that practicing the behavioral answers got them the job. [[c_l4]]",
         "Someone hired for AWS support from college saw others who knew their networks well fail in the round about the person. [[c_csa21]]",
-        "The follow-ups that an AWS interviewer uses again and again: what else could you have done, what was the hard part, what did it change, what did you give up for it, and what would you change today? [[i_nick]] Have those five answers for each story.",
+        "The follow-ups in an AWS interviewer's public advice: what else could you have done, what was the hard part, what did it change, what did you give up for it, and what would you change today? Have those five answers for each story.",
         "No story fits the question? Say so, and ask for another one. The person with the 26 stories did that once, and got the offer. [[c_nde]]",
         "The stories don't wait for their own round. One person at AWS was asked for three of them in the middle of the round on technical depth. [[c_tamloop]] Practice the jump: a technical answer, then a story, without a break.",
         "Next to each story, write the two themes it fits. Then you can move it when a question surprises you.",

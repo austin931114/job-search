@@ -21,7 +21,7 @@
 - Biggest gap: HCM, ERP, CRM and IAM integrations are missing from your CV, and Ansible is partial (GitHub Actions, Terraform, Crossplane) (as of 2026-12-22; [23]). Say so plainly, then bridge with your API integrations, ETL work and data integrity checks. Torc has posted Workday administration roles for finance and HR, so Workday is likely in scope (search summaries; as of 2026-12-23; [3]); confirm with the recruiter.
 - Coding and AI: engineering roles may get a coding assessment (as of 2019-06-21; [4]); a Software Engineer 1 had an online test of multiple choice plus 4 LeetCode-style problems (as of 2025-02; [10]) [candidate reports only]. The IT Specialist report (not re-read: blocked) names no test, so ask this role's format and language. Torc's Candidate AI Policy (updated 2026-12-14) covers only its own AI resume matching, with people deciding and an opt-out; it is silent on candidates using AI, so ask first (as of 2026-12-23; [5]).
 - For "why us": Torc, part of Daimler Truck, builds software for self-driving heavy trucks; it opened its first autonomous truck hub near Fort Worth in May 2025 and aimed to run driverless trucks on public roads before the end of 2026, with paying freight in 2027 (as of 2026-09-30; [14] [15]). No source confirms the driverless public-road start as of 2026-12-23 ([9] [17]), so do not say it happened; ask what 2027 freight will need from Enterprise IT.
-- Export and clearance: the only export question covers Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions, and the posting asks for no clearance (as of 2026-12-23; [1] [2]). If the job needs a clearance or U.S. citizenship, settle it at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
+- Export control: the form's export question covers Cuba, Iran, North Korea, Syria and the Crimea, Donetsk and Luhansk regions (as of 2026-12-23; [1] [2]).
 
 ## Interview steps, in order (More important)
 
@@ -120,7 +120,6 @@ Missing from the site (as of 2026-12-23; [27]):
 - Ansible (core duty; partial; [23]): "I automate infrastructure with Terraform, Crossplane and GitHub Actions. I have not used Ansible yet."
 - A formal change board (partial; [23]): "I wrote specs and reviewed code as a product owner; I have not sat on a change advisory board."
 - Level and pay: Engineer 1 tops out at $107,500, and with 4 years you may sit at the top of the band ([1] [23]).
-- Export or clearance: if the job needs a clearance or U.S. citizenship, settle it at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
 
 ## Sources (Can skip)
 

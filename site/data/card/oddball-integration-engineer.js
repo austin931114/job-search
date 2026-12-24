@@ -13,14 +13,14 @@ window.CARD["oddball-integration-engineer"] = {
  "status": "Applied",
  "job": "implementation",
  "line": "four interview steps that Oddball does not name, \"measured in weeks, not months\", with about 21 days to fill a seat on average (employer); for other Oddball roles, an HR screen, a technical or pair programming round with engineers, and a manager or VP round, over 2 weeks to 2 months [candidate reports only, other roles, 2022 to 2025-06].",
- "risk": "the posting does not say whether this role needs a CMS background investigation or at what risk level, and no candidate has reported this title; settle the questions in the block below at the first call.",
+ "risk": "health care claims data, Java and COBOL are pluses in the posting that your record does not show (report 130), and no candidate has reported an interview for this title.",
  "first": [
   "rounds-similar",
   "api",
   "code-data"
  ],
  "short": [
-  "Settle the citizenship and background investigation question above at the recruiter call, before preparing further.",
+  "Ask the recruiter which contract this role is on, and what checks come after an offer (see the block above).",
   "The work: build REST APIs and data integrations that map and load CMS data files, write tested code, build pipelines on AWS, and troubleshoot data and interoperability issues during testing, to help replace legacy Medicare claims processing (as of 2026-12-23).",
   "Expect four steps within a few weeks (as of 2026-12-23). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06) [candidate reports only, 2 of 4].",
   "Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].",
@@ -82,7 +82,7 @@ window.CARD["oddball-integration-engineer"] = {
   "notes": []
  },
  "ask": [
-  "Does this role need a CMS background investigation, and at what risk level? Does it need US citizenship or a minimum period of US residency?",
+  "What checks come after an offer, and how long do they take before the first day?",
   "Which contract is this role on: Oddball's CWF task order, which runs to March 2027 with options to June 2027, or work for the prime contractor that other postings for this team mention? How is the work split, and what comes after March 2027?",
   "Which CMS data files will I map first, and in what formats?",
   "How do you prove that a new integration gives the same results as the legacy claims checks?",
@@ -170,9 +170,16 @@ window.CARD["oddball-integration-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-auth"
+    "hc-payment"
    ],
-   "why": "the posting says certain roles may require US citizenship and a federal background investigation; settle it at the first call."
+   "why": "the work is most likely on the CWF; how Part A and B claims flow and what the CWF checks before payment."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "legacy-move"
+   ],
+   "why": "COBOL or mainframe work is a plus in the posting; reading copybook files and proving the new flow lost nothing."
   },
   {
    "tier": "less",
@@ -215,7 +222,7 @@ window.CARD["oddball-integration-engineer"] = {
    "ids": [
     "ind-health"
    ],
-   "why": "how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the nearest page to the claims checks this team rebuilds."
+   "why": "how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks."
   },
   {
    "tier": "less",
@@ -227,12 +234,13 @@ window.CARD["oddball-integration-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-checks"
+    "hire-checks",
+    "hire-auth"
    ],
-   "why": "the background check and Form I-9 after an offer; the federal investigation itself is not on the site."
+   "why": "the background check and Form I-9 after an offer, and the authorization questions every form asks."
   }
  ],
  "missing": [
-  "Medicare claims data and the CWF (Part A and B claims, the checks run before payment); COBOL and mainframe data files and how their records map into modern formats; what each federal background investigation and public trust level means. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in Healthcare data and privacy rules; which kinds of federal work really require citizenship, and how to ask early, in Work authorization and citizenship."
+  "the background check process for federal contractor staff. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in Healthcare data and privacy rules."
  ]
 };

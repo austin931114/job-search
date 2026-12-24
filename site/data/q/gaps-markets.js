@@ -21,7 +21,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "A fee on each trade that customers place using its signals",
       "Selling individual consumers' purchase records to advertisers",
-      "Yearly subscriptions, paid in advance, for research, dashboards and data feeds",
+      "Yearly subscriptions to research, dashboards and feeds",
       "One-time fees for custom consulting projects"
     ],
     "a": [
@@ -30,7 +30,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "YipitData's investor contract (updated June 2026) says fees are due in advance on a yearly basis and are non-refundable, and its products are research, dashboards, data files and feeds. Reuters reported about $280 million of expected recurring revenue for 2026 (press report, 2026-08-21).",
     "w": [
       "It takes no part in trades; its site says it is not a registered investment adviser and does not sell securities.",
-      "It sells aggregated, de-identified data to investors and companies, and its contract bars customers from re-identifying people.",
+      "It sells de-identified or aggregated data to investors and companies, and its contract bars customers from re-identifying people.",
       "",
       "Custom work may exist, but the products and contract terms point to recurring yearly subscriptions."
     ],
@@ -56,7 +56,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Why does a hedge fund's compliance team review an alternative data vendor before the fund buys?",
     "o": [
       "Every alternative data set counts as MNPI by law, so the fund needs an exemption",
-      "Advisers must keep written policies to prevent misuse of MNPI, and in 2022 SEC staff found advisers using alternative data without them",
+      "Advisers must keep written policies to prevent misuse of MNPI",
       "Data vendors must register with the SEC as investment advisers before they can sell",
       "Funds may buy data only from vendors whose shares trade on an exchange"
     ],
@@ -92,7 +92,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A retailer's fiscal year had 53 weeks and its reported yearly sales rose 4%. Your weekly panel shows 2% growth over the same 52 weeks as last year. What explains most of the gap?",
     "o": [
       "The panel lost half its members during the year",
-      "The extra week adds about one fifty-second of a year's sales, so compare 52 weeks with 52 weeks before blaming the panel",
+      "The extra week adds about one fifty-second of a year's sales",
       "Retailers report sales before returns, and panels after returns",
       "The 4-5-4 calendar makes every quarter exactly 13 weeks long, so the gap must be in the panel"
     ],
@@ -125,10 +125,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai": "more",
       "dc-capacity": "more"
     },
-    "q": "Micron's revenue was about 3.6 times higher in fiscal 2026 than in fiscal 2025. What explains most of the jump?",
+    "q": "Micron's revenue was about 3.6 times as high in fiscal 2026 as in fiscal 2025. What explains most of the jump?",
     "o": [
       "Micron's DRAM market share roughly tripled",
-      "Average selling prices: about +180% for DRAM and +200% for NAND, while bit shipments grew only in the mid-20s percent",
+      "Average selling prices rose about 180% for DRAM and 200% for NAND",
       "The Crucial consumer business grew fast after the 2025 reorganization",
       "Micron bought a large NAND competitor"
     ],
@@ -164,7 +164,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A news story says memory spot prices fell last week. Why can Micron's own prices still be rising?",
     "o": [
       "Spot prices are set by governments and do not apply to Micron",
-      "Big buyers pay contract prices agreed for a period, often under multi-year agreements, while spot prices are daily prices for small lots traded by distributors and brokers",
+      "Big buyers pay contract prices; spot prices cover small daily trades",
       "Micron sells only on the spot market, which lags contract prices by a year",
       "Spot prices cover only HBM"
     ],
@@ -200,7 +200,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Why does the memory market swing between shortage and glut?",
     "o": [
       "Memory chips wear out and must all be replaced every year",
-      "New fabs cost billions and take years, so when prices are high every maker adds capacity, and the new supply arrives as demand cools",
+      "New fabs take years, so extra supply arrives as demand cools",
       "The CHIPS Act sets yearly output quotas for each maker",
       "Only one company makes DRAM, so its choices move the whole market"
     ],
@@ -212,7 +212,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Memory lasts for years in a device; demand comes from new servers, phones, PCs and cars, and from more memory in each one.",
       "",
       "The CHIPS Act pays grants and tax credits for building fabs in the US; it sets no output quotas.",
-      "Three companies make almost all DRAM: Samsung, SK hynix and Micron (TrendForce, third quarter of 2026), and China's CXMT is growing."
+      "Samsung, SK hynix and Micron together take about 87% of DRAM revenue (TrendForce, third quarter of 2026), and China's CXMT is growing."
     ],
     "s": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
     "from": [
@@ -236,7 +236,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Micron stopped selling Crucial memory and SSDs to consumers in early 2026. What is the business logic?",
     "o": [
       "US export rules banned consumer memory sales",
-      "In a shortage, its output sells to larger, faster-growing customers such as data centers, so Micron moved supply to them",
+      "It moved scarce supply to larger, faster-growing customers",
       "Micron sold the Crucial brand to Samsung",
       "Consumer memory needs a separate factory, which Micron closed"
     ],
@@ -272,7 +272,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A publisher's daily dashboard showed $20,000 for March, but the payout statement is built on $19,200. Which explanation fits how the money flows?",
     "o": [
       "The dashboard counts clicks, while the payout counts impressions.",
-      "The daily figures were estimates; at month end each buyer finalizes its number, taking out invalid traffic among other changes, and the payout is built on the final amounts.",
+      "The daily figures were estimates; each buyer's final number came out lower once invalid traffic was removed.",
       "The revenue share is applied before partner fees, so the payout should be higher than the dashboard, never lower.",
       "Revenue earned in a foreign currency is dropped from the payout because it is never converted."
     ],
@@ -309,7 +309,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Ad impressions are only counted 65 days after they are shown.",
       "Publishers ask to be paid late so the income falls in a later tax quarter.",
-      "The buyers pay the monetization partner on their own terms after the month ends, and it must collect and check those payments before paying out one sum.",
+      "Buyers pay the partner later, and it must collect and check that money.",
       "A federal rule sets 65 days as the wait for all online advertising payments."
     ],
     "a": [
@@ -346,7 +346,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Partner X, because 90% is the higher share.",
       "They pay the same, because shares and page RPM cancel out.",
       "You cannot tell without the number of ad slots on each page.",
-      "Partner Y: 75% of $14 is $10.50, against 90% of $10, which is $9.00."
+      "Partner Y, because it pays $10.50 against $9.00."
     ],
     "a": [
       3
@@ -379,7 +379,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Which change of 2025 and 2026 most directly cuts the number of ad impressions a publisher can sell?",
     "o": [
-      "AI summaries in search results, which lead fewer people to click through to the publisher's pages.",
+      "AI summaries in search results, which cut clicks.",
       "Stagwell buying Freestar in October 2026.",
       "Chrome removing third-party cookies in 2025.",
       "The court order that Google must work with Prebid."
@@ -414,7 +414,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Kin's exchanges had $740.5 million of premium in force at September 30, 2026, yet Kin's revenue for Q3 2026 was $63.7 million. Which explanation fits Kin's model?",
     "o": [
       "Kin books premium as revenue only when a policy renews, so most of it has not arrived yet.",
-      "The premium belongs to the exchanges, which pay claims and buy reinsurance; Kin earns fees for managing them, plus home loan income and commissions.",
+      "The premium belongs to the exchanges; Kin earns management fees and some other income.",
       "Premium in force counts only Florida policies, while Kin's revenue counts all 14 states.",
       "Kin passes most of the premium on to Citizens under the takeout program."
     ],
@@ -448,7 +448,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "In March an AI phone agent gave 4,000 home quotes, and 480 became policies by April 30, at a sales cost of $120,000. A human team gave 1,000 quotes, and 150 became policies, at $90,000. Which reading is right?",
     "o": [
       "The AI agent wins on both counts: a higher bind rate and a lower cost per policy.",
-      "The human team has the higher bind rate (15% against 12%), but the AI agent costs less per policy ($250 against $600).",
+      "The human team has the higher bind rate, but the AI agent costs less per policy.",
       "Both have the same bind rate, so cost alone decides.",
       "The bind rate cannot be worked out without the renewal rate."
     ],
@@ -482,14 +482,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Florida reinsurance prices fell 15% to 20% at June 1, 2026. Under Kin's model, where does the saving land first?",
     "o": [
       "In Kin's management fee, which rises by the amount saved.",
-      "With the exchanges, which buy the reinsurance; lower costs leave room to file lower rates or build surplus.",
+      "With the exchanges, which buy the reinsurance and file the rates.",
       "With Citizens, which buys reinsurance for every Florida insurer.",
       "Nowhere, because reinsurance prices do not affect home insurance rates."
     ],
     "a": [
       1
     ],
-    "e": "Kin's June 30, 2026 release says the reciprocal exchanges it manages secured their reinsurance at 25% less per dollar of protection. The exchanges carry that cost, and Kin's Q3 2026 release says rates are set to cover expected claims and the cost of reinsurance. Kin then cut South Florida rates by more than 20% in September 2026.",
+    "e": "Kin's June 30, 2026 release says the reciprocal exchanges it manages secured their reinsurance at 25% less per dollar of protection. The exchanges carry that cost, and Kin's Q3 2026 release says rates are set to cover expected claims and the cost of reinsurance. Kin's South Florida rate cut of more than 20% (September 2026) had another stated reason: legal reforms and fewer lawsuits.",
     "w": [
       "The fee is a share of premium set in the agreement; it does not grow when reinsurance gets cheaper.",
       "",
@@ -550,7 +550,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Torc and Daimler Truck plan a hub-to-hub service. What does that mean?",
     "o": [
       "The truck drives itself door to door, city streets included",
-      "The self-driving truck runs the long highway stretch between transfer hubs near the interstate, and people drive the first and last miles",
+      "Trucks drive themselves hub to hub; people drive each end",
       "Drivers sitting in a hub steer the trucks by remote control",
       "The hubs are charging stations where trucks wait between loads"
     ],
@@ -584,14 +584,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Why can a driverless truck change the economics of a long-haul lane?",
     "o": [
       "Driverless trucks pay less for diesel",
-      "It is not bound by the human hours-of-service limits, so it keeps moving and covers far more miles a year",
+      "It has no legal driving-hour limit, so it runs more miles",
       "Driverless trucks need no inspections or maintenance",
       "Driverless trucks are exempt from all federal trucking rules"
     ],
     "a": [
       1
     ],
-    "e": "Under FMCSA rules a person may drive at most 11 hours within a 14-hour window after 10 hours off (49 CFR 395.3). Aurora says its driverless trucks average over 225,000 miles a year, more than double a traditional truck (company claim, 2026-09-23).",
+    "e": "Under FMCSA rules a person may drive at most 11 hours within a 14-hour window after 10 hours off (49 CFR 395.3). Aurora says its trucks for some customers average an annual rate of over 225,000 miles, more than double a traditional truck (company claim, 2026-09-23).",
     "w": [
       "Fuel costs the same per gallon either way; fuel is part of ATRI's average cost of $2.336 a mile in 2025.",
       "",
@@ -618,7 +618,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Which statement about Torc in December 2026 is accurate?",
     "o": [
       "Torc has hauled paid driverless freight on public roads since 2025",
-      "Torc opened its first hub on Interstate 35 in 2025, tests on public roads with a safety driver, and plans its first paid freight in 2027",
+      "Torc tests with a safety driver and plans paid freight in 2027",
       "Torc stopped work on trucks to build robotaxis",
       "Torc sells its software to every major truck maker"
     ],
@@ -627,7 +627,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "Torc opened its Fort Worth hub on Interstate 35 on 2025-05-13. Daimler Truck said on 2026-09-30 that first commercial freight comes in 2027 with a small number of trucks, and in mid-December 2026 Torc's public-road testing still used a safety driver (press report, 2026-12-14).",
     "w": [
-      "The developers running driverless freight are Aurora (since May 2025) and Kodiak (oil fields since December 2024, highway since 2026-12-05).",
+      "Aurora, Kodiak and Gatik run driverless freight. Torc's public-road tests still carry a safety driver (press report, 2026-12-14).",
       "",
       "Torc's own FAQ says its self-driving semi-trucks will be commercially available in 2027 (read 2026-12-23).",
       "Torc is a Daimler Truck subsidiary building for the Freightliner Cascadia; Plus is the developer that supplies several truck makers."
@@ -652,14 +652,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "What does driver as a service mean in self-driving trucking?",
     "o": [
       "A staffing agency that supplies human truck drivers",
-      "The carrier owns or leases the truck and pays the developer for the driving software, for example a fee per mile",
+      "The carrier runs the truck and pays a fee for the driving software",
       "The developer sells the truck once, software included, with no later fees",
       "The shipper pays each driver directly by the hour"
     ],
     "a": [
       1
     ],
-    "e": "In Kodiak's binding deal of 2026-10-28, DTL Transport agreed to own and operate 75 trucks with the Kodiak Driver and pay Kodiak a per-mile fee, under a Driver-as-a-Service model. Aurora also sells driver as a service (2026-09-23).",
+    "e": "In Kodiak's binding deal of 2026-10-28, DTL Transport agreed to own and operate 75 trucks with the Kodiak Driver and pay Kodiak a per-mile fee, under a Driver-as-a-Service model. Aurora plans the same model from 2027; today it runs its own or leased trucks (2026-12-14).",
     "w": [
       "The point of the service is that no human drives the truck on the highway.",
       "",
@@ -686,7 +686,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "On the usage-based plan, a customer downloads a year of MBO data for a busy futures product and pays far more than for a year of daily OHLCV bars on the same product. What explains the difference?",
     "o": [
       "Databento charges per API call, and MBO needs more calls",
-      "History is priced per gigabyte, and MBO records every order event, so it is far larger",
+      "History is priced by size, and MBO records every order",
       "CME charges a license fee on every historical download",
       "Daily bars are free on the usage-based plan"
     ],
@@ -727,7 +727,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Non-display use is market data used without a human-readable display, such as algorithmic trading or internal analytics, and exchanges license and charge it separately (Databento's live data guide, 2026 fees). Databento passes such fees through without an upcharge.",
+    "e": "Non-display use is market data used without a human-readable display, such as algorithmic trading or internal analytics, and exchanges license and charge it separately (Databento's live data guide, 2026 fees). Databento passes such fees through without an upcharge, plus a 2.9% processing fee.",
     "w": [
       "Display use means a person sees the data on a screen; here no one does.",
       "",
@@ -754,7 +754,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer saved instrument ID 206299 as the E-mini S&P 500 future and requested all of 2023 with it. The data stops in March 2023. What is the most likely reason?",
     "o": [
       "The exchange deleted the rest of the history",
-      "The March contract expired and the front month rolled to June, a different contract with a different instrument ID",
+      "That contract expired; June has its own ID",
       "The customer's API key expired in March",
       "Instrument IDs are reset every January"
     ],
@@ -787,7 +787,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Since 2026-12-06, five US stock exchanges trade 23 hours a day, 5 days a week. Which customer problem is most likely to reach support because of it?",
     "o": [
-      "Code that assumes a trading day starts at midnight or at 4 AM ET now splits sessions wrongly, because the day starts at 9 PM ET the evening before",
+      "Code assuming a midnight or 4 AM start splits days wrongly",
       "Every API key had to be issued again",
       "Futures data stopped, because futures cannot trade overnight",
       "Exchange license fees doubled for overnight data"
@@ -821,7 +821,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A credit union's consumer loan applications rise 20% in a month, but approvals stay flat. Under MeridianLink's usual consumer pricing, what happens to its fees?",
     "o": [
-      "They can rise once applications pass the monthly minimum, because consumer applications are charged whether approved or denied.",
+      "They can rise, because denied applications past the minimum count too.",
       "They stay flat, because consumer fees are charged only on funded loans.",
       "They fall, because denied applications earn refunds.",
       "They do not change, because MeridianLink charges one flat yearly license."
@@ -856,7 +856,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A credit union's buy rate on a used-car loan is 6.0%, and its rate sheet lets dealers charge up to 8.0%. The dealer writes the contract at 7.5%. What happens to the 1.5 points?",
     "o": [
       "The credit union keeps them as extra margin.",
-      "They build the dealer reserve, which the credit union holds and pays to the dealer under the dealer agreement.",
+      "They fund the dealer reserve, paid out to the dealer.",
       "They go to the portal, such as RouteOne, as its fee.",
       "They are set aside and returned to the borrower at payoff."
     ],
@@ -890,7 +890,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An auto loan is approved at 10:05 with two stipulations: proof of income and proof of residence. The dealer delivers the car at 11:00 and sends the contract. When does the lender pay the dealer?",
     "o": [
       "At approval, because the decision is final.",
-      "When the stipulations are cleared and the documents check out.",
+      "When the stipulations clear and the documents check out.",
       "When the borrower makes the first monthly payment.",
       "At month end, when the portal pays out all loans together."
     ],
@@ -923,7 +923,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Why do core banking vendors such as Fiserv and Jack Henry count as both competitors and partners of MeridianLink?",
     "o": [
-      "They sell their own loan origination tools to the same banks and credit unions, and some also resell or white label MeridianLink.",
+      "They sell rival loan tools, and some also resell MeridianLink.",
       "They own MeridianLink since the 2025 deal.",
       "They run the dealer portals that send auto applications.",
       "They are the credit bureaus that MeridianLink buys reports from."
@@ -958,14 +958,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer's trackers will run for eight years across several countries. Why does an eUICC SIM matter to them?",
     "o": [
       "It makes cellular data free after the first year",
-      "It can download a new carrier profile over the air, so the fleet can change carriers or add a local profile without touching the devices",
+      "It can download a new carrier profile over the air",
       "It removes the need to set an APN",
       "It keeps devices working on 3G after the network closes"
     ],
     "a": [
       1
     ],
-    "e": "An eUICC stores several carrier profiles and can download, update or delete them over the air (Hologram, 2026-12-11). Hologram's Conductor, in alpha on 2026-12-23, switches those profiles by rule when one fails.",
+    "e": "An eUICC stores several carrier profiles and can download, update or delete them over the air (Hologram, 2026-12-11). Hologram's Conductor, open for early access on 2026-12-23, switches those profiles by rule when one fails.",
     "w": [
       "The price comes from the data plan, not the type of SIM.",
       "",
@@ -992,7 +992,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Why do 2G and 3G shutdowns create work for an IoT connectivity provider?",
     "o": [
       "They affect only phones, not IoT devices",
-      "Devices with 2G-only or 3G-only modems lose service and must be replaced with hardware that uses LTE-M, NB-IoT or LTE Cat-1",
+      "Devices limited to 2G or 3G must be replaced",
       "An update to the SIM moves each device to LTE",
       "Only US devices are affected"
     ],
@@ -1004,7 +1004,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "IoT modules on those networks lose service too, which is why IoT providers publish sunset guides.",
       "",
       "The radio technology lives in the modem hardware; a SIM update cannot add LTE to a 3G-only module.",
-      "The shutdowns are worldwide: Ericsson counts 102 operators done with 3G, and US 3G closed back in 2022."
+      "The shutdowns are worldwide: Ericsson counts 102 operators done with 3G, and US 3G closed by January 2023."
     ],
     "s": "https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/iot-connections-outlook",
     "from": [
@@ -1026,7 +1026,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Hologram calls itself an IoT-focused MVNO. What does that mean?",
     "o": [
       "It owns cell towers and spectrum in 190 countries",
-      "It buys access from network operators and resells it with its own platform, billing and support",
+      "It buys network access wholesale and resells it",
       "It sells software only, with no SIM cards",
       "It resells a single carrier's network"
     ],
@@ -1060,9 +1060,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "What problem does the GSMA's SGP.32 standard solve?",
     "o": [
       "It speeds up LTE-M data",
-      "It lets a fleet owner manage eSIM profiles on devices with no screen or user, choosing carriers without being tied to the first SIM vendor",
+      "It lets a fleet owner change carriers without vendor lock-in",
       "It replaces the APN",
-      "It sets battery life rules for IoT devices"
+      "It sets battery life rules for devices with no screen or user"
     ],
     "a": [
       1
@@ -1096,7 +1096,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An Army purchase order for Onebrief licenses, signed 2026-03-13, has $2.5 million obligated for a year that runs to 2027-03-15, and is worth up to $7.46 million with options to 2028-03-15. What belongs in ARR today?",
     "o": [
       "$7.46 million, the full value with options",
-      "About $2.5 million, the yearly value of the license year now active",
+      "About $2.5 million, the license year now active",
       "Nothing, because government money is not recurring",
       "About $3.73 million, the full value spread over two years"
     ],
@@ -1132,14 +1132,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Air Combat Command's $3.0 million Onebrief license order ran to 2025-12-15 under an Air Force IDIQ. A new $3.0 million purchase order for its licenses began 2025-12-23. How should the metrics catalog record this?",
     "o": [
       "One customer lost and one customer won, since the contract numbers differ",
-      "A renewal of the same customer at the same value, matched by customer and license rather than by contract",
+      "A renewal by the same customer, matched by customer rather than contract",
       "A $3.0 million expansion",
       "Nothing until the IDIQ ceiling is used up"
     ],
     "a": [
       1
     ],
-    "e": "Both records name licenses for Air Combat Command, at $3.0 million each, with an eight-day gap (federal records, pulled 2026-12-23). Military buyers can renew on a new contract, so retention and ARR must join on the customer and the license, not the contract number.",
+    "e": "Both records name licenses for Air Combat Command, at $3.0 million each, with a seven-day gap (federal records, pulled 2026-12-23). Military buyers can renew on a new contract, so retention and ARR must join on the customer and the license, not the contract number.",
     "w": [
       "That would show false churn and a false new logo, and it would make retention look worse and new sales look better.",
       "",
@@ -1168,7 +1168,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Why did the Secretary of Defense's software memo of 2025-03-06 matter to a startup like Onebrief?",
     "o": [
       "It barred commercial software from classified networks",
-      "It made Commercial Solutions Openings and Other Transactions the default ways to buy software, which suits commercial products bought fast",
+      "It made Commercial Solutions Openings a default way to buy software",
       "It required all planning software to come through one Microsoft agreement",
       "It renamed the department, so older contracts had to be signed again"
     ],
@@ -1202,7 +1202,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A state's prison data show 10,000 admissions: 7,000 new court commitments and 3,000 supervision violators. A colleague says only 30% of admissions come from probation or parole failures. What is the problem?",
     "o": [
       "None; the violators are exactly the 3,000",
-      "People sent to prison from ordinary probation are usually counted as new court commitments, so 30% can understate supervision failures",
+      "Probation failures can count as new court commitments",
       "The 3,000 should be divided by releases, not admissions",
       "New court commitments always include parole violators"
     ],
@@ -1236,7 +1236,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "In the 2024 BJS data, 46.2% of all parole exits were completions and 22.0% were returns to incarceration, and the type was unknown for 25.2%. Which completion rate should you quote?",
     "o": [
       "46.2%, because it uses every exit",
-      "61.6%, the share among exits of known type, stated with the 25.2% that were unknown",
+      "61.6%, with the 25.2% unknown share stated",
       "71.4%, counting the unknown exits as completions",
       "None, because parole data cannot be used"
     ],
@@ -1270,7 +1270,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Recidiviz's 2024 Form 990 shows $24.1 million of revenue: $16.6 million of gifts and grants, $5.3 million of program service revenue and $2.2 million of investment income, against $15.0 million of expenses. What does it tell you?",
     "o": [
       "It runs on agency contracts alone",
-      "Gifts still fund most of it, but earned revenue is growing: program service revenue was $1.2 million in 2022",
+      "Gifts still bring in most of its money",
       "It lost money in 2024",
       "Investment income is its main source of money"
     ],
@@ -1304,14 +1304,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "The Army Corps of Engineers needs surveying and mapping for a levee design. Under the Brooks Act, how does it choose the firm?",
     "o": [
       "It takes the lowest bid that meets the specification",
-      "It ranks the most highly qualified firms, then negotiates a fair fee with the top firm, moving down the list only if talks fail",
+      "It ranks qualified firms, then negotiates a fair fee",
       "It runs a reverse auction among firms on a price list",
       "It picks the firm with the most staff near the site"
     ],
     "a": [
       1
     ],
-    "e": "The Brooks Act (40 U.S.C. 1103 and 1104) has agencies rank at least three of the most highly qualified firms, then negotiate compensation that is fair and reasonable with the top one first. 40 U.S.C. 1102 counts surveying and mapping among architect-engineer services, and FAR 36.601-4 (as of FAC 2026-01, 2026-03-13) treats surveying the same way.",
+    "e": "The Brooks Act (40 U.S.C. 1103 and 1104) has agencies rank at least three of the most highly qualified firms, then negotiate compensation that is fair and reasonable with the top one first. 40 U.S.C. 1102 counts surveying and mapping among architect-engineer services, and the overhauled FAR Part 36, which defense buyers have used since 2026-02-01, treats surveying the same way (36.102-2).",
     "w": [
       "Price is not the basis of selection; it is negotiated only after the ranking.",
       "",
@@ -1338,7 +1338,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An office's staff billed 80% of their hours this quarter, yet its project margins fell. Which explanation fits best?",
     "o": [
       "Utilization over 75% always lowers margins",
-      "The fees earned per dollar of project salary, the net multiplier, fell: for example fixed-fee projects ran over or hours were written off",
+      "The fees earned per dollar of project salary fell",
       "Billable hours do not count toward revenue",
       "Margins depend only on overhead, never on projects"
     ],
@@ -1371,7 +1371,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You join a parcel layer to a flood zone layer by location. Both cover the same county, yet almost nothing matches. What do you check first?",
     "o": [
-      "That both layers use the same coordinate system and datum",
+      "That both layers share one coordinate system",
       "That every user has a Power BI license",
       "That both layers have the same number of rows",
       "That the flood zone data is less than a year old"
@@ -1407,13 +1407,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "The PTASP rule: it must keep an Agency Safety Plan with a safety committee",
       "None: rural agencies are outside FTA's safety and testing rules",
-      "Drug and alcohol testing under 49 CFR Part 655 for its safety-sensitive staff",
+      "Drug and alcohol testing under 49 CFR Part 655 for safety-sensitive staff",
       "Only the 2024 safety committee rule, because it covers every agency"
     ],
     "a": [
       2
     ],
-    "e": "Part 655 applies to recipients of Section 5307, 5309 or 5311 money and their contractors, so a rural agency tests its drivers, dispatchers and mechanics. The PTASP rule (Part 673) leaves out agencies that get only Section 5310 or 5311 money unless they run rail (eCFR, current text in December 2026). So Trackit's drug and alcohol records matter to more agencies than its safety plan features do.",
+    "e": "Part 655 applies to recipients of Section 5307, 5309 or 5311 money and their contractors, so a rural agency tests its drivers, dispatchers and own mechanics (a repair shop it hires is exempt). The PTASP rule (Part 673) leaves out agencies that get only Section 5310 or 5311 money unless they run rail (eCFR, current text in December 2026). So Trackit's drug and alcohol records matter to more agencies than its safety plan features do.",
     "w": [
       "PTASP leaves out agencies that get only Section 5310 or 5311 money unless they run rail, and safety committees are only for large urban agencies.",
       "Rural agencies are outside PTASP but not outside drug and alcohol testing.",
@@ -1440,7 +1440,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Trackit's license includes every module, unlimited users and extra locations at no added charge. What does that mean for its customer success team?",
     "o": [
       "Revenue grows with each user added, so the team should push agencies to add users",
-      "Adoption across modules is the value an agency sees for its price, so adoption protects the renewal",
+      "Agencies pay for value, so wide use of the modules protects the renewal",
       "FTA pays the license, so the team reports usage to FTA",
       "Selling extra modules is the team's main goal"
     ],
@@ -1505,17 +1505,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more"
     },
-    "q": "What did the April 2024 PTASP rule add for large agencies (Section 5307 money in an urban area of 200,000 people or more)?",
+    "q": "What does the April 2024 PTASP rule require of large agencies (Section 5307 money in an urban area of 200,000 people or more)?",
     "o": [
       "A move of all safety records into federal software by the end of 2024",
-      "A joint labor-management safety committee and a risk reduction program that covers assaults on transit workers",
+      "A joint labor-management safety committee and a risk reduction program",
       "Random alcohol tests for 50% of staff",
-      "One fixed compliance date, December 31, 2024, for every agency"
+      "A new safety plan, approved by FTA before December 31, 2024, at every agency"
     ],
     "a": [
       1
     ],
-    "e": "The rule, in force since 2024-05-13, requires large urbanized area providers to set up a safety committee with equal frontline and management members, run a risk reduction program for accidents, injuries and assaults on transit workers, and put at least 0.75% of their Section 5307 money into safety projects. FTA set no fixed deadline and expects each agency to adopt the changes in its next plan update.",
+    "e": "The rule, in force since 2024-05-13, requires large urbanized area providers to set up a safety committee with equal frontline and management members, run a risk reduction program for accidents, injuries and assaults on transit workers, and put at least 0.75% of their Section 5307 money into safety projects. The committees come from the 2021 infrastructure law, and FTA first set 2022 dates for them. The 2024 rule has no fixed deadline: agencies adopt it in their next plan update.",
     "w": [
       "The rule names no software; agencies choose how to keep their records.",
       "",
@@ -1542,7 +1542,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A stadium moves Evolv Express from a medium to a higher sensitivity level before a big game. What should its CSM expect and plan for?",
     "o": [
       "Fewer alerts, because the AI is more precise at higher settings",
-      "More alerts, so more secondary screeners or slower lines, unless bags go through a separate X-ray",
+      "More alerts, so plan more secondary screeners or expect slower lines",
       "No change in alerts; only the detection of large guns improves",
       "A lower subscription price, because higher settings use less of the system"
     ],
@@ -1577,7 +1577,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Express detects all weapons while ignoring phones and keys.",
       "Express cuts your screening labor cost by 70% compared with metal detectors.",
-      "From August to October your gates screened 412,000 visitors at your chosen setting, with a 4% alert rate and 23 items tagged by your staff.",
+      "At your setting, 4% of 412,000 visitors alerted from August to October.",
       "Express is certified by DHS to stop terrorist attacks."
     ],
     "a": [
@@ -1610,14 +1610,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Why does a venue renewal, such as SoFi Stadium's in November 2026, matter more to Evolv than a one-time hardware sale?",
     "o": [
       "Renewal revenue is all recognized on the day the contract is signed.",
-      "Most revenue comes from multi-year subscriptions counted in ARR and earned over time, so a renewal with a Gen2 or eXpedite upgrade keeps and grows that ARR.",
+      "It keeps multi-year subscription ARR, and an upgrade can add more.",
       "Venues are not allowed to buy Evolv hardware outright.",
       "The FTC order stops Evolv from signing new customers."
     ],
     "a": [
       1
     ],
-    "e": "Evolv's contracts typically run four years and most can't be canceled (10-K for 2025). ARR was $140.5 million on 2026-09-30, up 20%, and the CEO credits a renewal and expansion motion (Q3 release, 2026-11-10).",
+    "e": "Evolv's contracts typically run four years and most can't be canceled (10-K for 2025). ARR was $140.5 million on 2026-09-30, up 20%, and the company credits new customers, bigger deployments at existing ones and renewals (Q3 call, 2026-11-10).",
     "w": [
       "Subscription revenue is earned over the contract term, not on the signing day.",
       "",
@@ -1678,7 +1678,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A city shows a 90% fill rate on Roo. Why might that still overstate how well the marketplace serves its hospitals?",
     "o": [
       "Fill rate always leaves out filled shifts, so it can only understate",
-      "If filled means booked, shifts cancelled later still count, and shifts filled only after the hospital raised the price look the same as easy ones",
+      "Shifts booked and later cancelled may still count as filled",
       "Fill rate can only be measured nationally, not by city",
       "Fill rate counts permanent placements, not shifts"
     ],
@@ -1713,13 +1713,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Every US city lacks vets, because the national shortage is the same everywhere",
       "Technician jobs are shrinking, so demand for relief technicians will fade",
-      "Nationally, US vet supply should keep up to 2035, but gaps are local, and most technician openings come from people leaving",
-      "Canada expects more veterinarians than jobs through 2035"
+      "US vet supply should keep up overall, and most tech openings are replacements",
+      "Canada projects a surplus of veterinarians through 2035"
     ],
     "a": [
       2
     ],
-    "e": "An AVMA-commissioned forecast (2024-11) found that US vet schools should meet national demand through 2035. BLS projects about 13,400 technician openings a year but only 12,300 new technician jobs from 2025 to 2035, so most openings replace people who leave. That is why demand shows up shift by shift and town by town.",
+    "e": "An AVMA-commissioned forecast (2024-11) found that US vet schools should meet national demand through 2035. BLS projects about 13,400 technician openings a year but only 12,300 new technician jobs from 2025 to 2035, so most openings replace people who leave. The shortage areas that USDA still lists are local, mostly for beef cattle care (2026-09).",
     "w": [
       "The AVMA-commissioned forecast found no overall shortage; local gaps are not one national shortage.",
       "BLS projects technician jobs to grow about 9% from 2025 to 2035.",
@@ -1746,7 +1746,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An exhibitor says the badge scans from day one of a client's conference are missing from its leads. Why does this matter to the client, not only to the exhibitor?",
     "o": [
       "It does not: exhibitors buy their own tools, so the host is not affected",
-      "Leads are what exhibitors pay the host for, and they feed the host's sales pipeline, so missing scans hit the event's value",
+      "Exhibitors pay the host to get leads, so lost scans cut the event's value",
       "It only affects the session catalog, which attendees use to book seats",
       "It is a refund question, because exhibitors pay RainFocus directly for booths"
     ],
@@ -1779,7 +1779,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Cvent closed its purchase of ON24 on April 1, 2026. What does the deal say about the market RainFocus competes in?",
     "o": [
-      "Large rivals are adding webinars and digital events to in-person tools, so one platform can run every event format",
+      "Rivals are building one platform for every event format",
       "Cvent is leaving in-person events to focus on webinars",
       "ON24 was RainFocus's owner, so RainFocus now belongs to Cvent",
       "Webinar tools are being banned for business events"
@@ -1814,7 +1814,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An hour after registration opens, a client's attendees cannot pay. Another client reports a typo in a confirmation email. Why does the payment case come first?",
     "o": [
       "RainFocus takes a fee on every ticket sold, so its own revenue stops",
-      "It stops registrations and fees at the busiest moment of the event's life, and people who give up may not return",
+      "It stops registrations and fees at a peak, and people may not return",
       "Payment failures are always the attendee's bank, so the case closes fast",
       "Email content belongs only to the client's marketing team"
     ],
@@ -1848,7 +1848,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An interviewer asks how big your market is. What do the Events Industry Council's $1.3 trillion and the CEIR index of 93.6 measure?",
     "o": [
       "Event software revenue worldwide, and RainFocus's market share",
-      "All direct spending on business events worldwide in 2025, and the size of US trade shows in 2025 against 2019",
+      "Spending on business events, and US trade shows against 2019",
       "Cvent's bookings, and ON24's revenue",
       "Consumer concert ticket sales, and stadium attendance"
     ],
@@ -1883,7 +1883,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A client pays RFA a flat monthly fee per user. A new script stops 200 repeat disk-space tickets a month across clients. Who gains most directly?",
     "o": [
-      "RFA, because revenue stays the same while engineer time falls",
+      "RFA, because its fee stays flat while engineer time falls",
       "The client, because its bill drops automatically each month",
       "The RMM vendor, which bills the MSP per ticket",
       "No one, because tickets cost nothing under a flat fee"
@@ -1919,7 +1919,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Since June 3, 2026, even small SEC-registered advisers must comply with amended Regulation S-P. What does that mean for RFA as an adviser's IT provider?",
     "o": [
-      "The adviser's policies must make RFA report a breach of customer information within 72 hours",
+      "The adviser must make sure RFA reports a breach within 72 hours",
       "RFA must register with the SEC as an investment adviser",
       "RFA must notify each of the adviser's customers itself within 30 days",
       "Nothing, because Regulation S-P covers only banks"
@@ -1955,7 +1955,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An interviewer says the SEC's cyber rule for advisers will soon drive security spending. What is the accurate reply?",
     "o": [
-      "The SEC withdrew that 2022 proposal in June 2025; demand now comes from Regulation S-P, exams and investors",
+      "The SEC withdrew it in 2025; Regulation S-P drives demand now",
       "The rule took effect in 2024 and requires a SOC 2 report from every MSP",
       "The rule was adopted in 2025 with a 2027 compliance date",
       "The rule applies only to public companies"
@@ -1991,7 +1991,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "RFA runs hundreds of client firms, each with its own Microsoft 365 tenant, from shared RMM and PSA tools. Why does that shape how it automates?",
     "o": [
-      "One change can reach every client at once, so automated actions need staging, approval and logs",
+      "One change can reach every client, so it needs approval and logs",
       "Each client needs its own RMM vendor, so scripts are never shared",
       "All clients share one tenant, so their data cannot be kept apart",
       "The PSA runs scripts on machines, so the RMM is not needed"
@@ -2028,7 +2028,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Three weeks after go-live, a robot station at an AutoStore port runs 20% under its picks-per-hour target, while first-grasp success and uptime are on target. Where should the CSM look first?",
     "o": [
       "Retrain the robot's grasping model",
-      "The flow around the robot: bins presented too slowly, empty totes, item data or late order release",
+      "The flow around the robot, such as slow bins",
       "Lower the contract target so the station meets it",
       "Replace the robot arm"
     ],
@@ -2064,7 +2064,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "What did the International Federation of Robotics report in September 2026 about how logistics robots are paid for?",
     "o": [
       "Nearly all logistics robots are bought outright, in every market.",
-      "Sales remain the main channel overall, but Robotics-as-a-Service keeps growing and is already the dominant model in the US.",
+      "Sales lead overall, but Robotics-as-a-Service dominates in the US.",
       "Robotics-as-a-Service is shrinking because customers prefer leases.",
       "Most logistics robots are now paid per pick through government programs."
     ],
@@ -2100,7 +2100,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Paxon ran 2 Sereact robots in 2025 and had 10 ordered by December 2026. What does this show about how robot picking accounts grow?",
     "o": [
       "Most of the money comes from the first pilot.",
-      "Customers add stations and sites once the first robots prove their numbers, so performance after go-live drives growth.",
+      "Customers add robots once the first ones perform.",
       "Robots are sold only in fleets of ten.",
       "Customers expand only when the vendor raises new funding."
     ],
@@ -2167,7 +2167,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer has run Jira Data Center since 2023. In June 2028 it asks to add 500 users to its Data Center license. What can it do?",
     "o": [
-      "Nothing on Data Center: the last day for existing customers to buy licenses, apps and expansions was 2028-03-30, so growth means Cloud",
+      "Nothing on Data Center: expansions ended on 2028-03-30, so growth means Cloud",
       "Add the users, because Data Center sales go on until end of life on 2029-03-28",
       "Nothing since 2026-03-30, when every Data Center sale ended",
       "Open a second Data Center site as a new customer and buy there"
@@ -2175,7 +2175,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Atlassian's timeline (2025-09-08): new customers could not buy Data Center from 2026-03-30; existing customers could buy new licenses, Marketplace apps and expansions until 2028-03-30; on 2029-03-28 the licenses expire and become read-only. Bitbucket Data Center is the exception.",
+    "e": "Atlassian's timeline (2025-09-08): new customers could not buy Data Center from 2026-03-30; existing customers could buy new licenses, Marketplace apps and expansions until 2028-03-30; on 2029-03-28 the licenses expire and become read-only. Bitbucket and Bamboo Data Center are the exceptions.",
     "w": [
       "",
       "Sales end a year before end of life; 2029-03-28 is when licenses become read-only.",
@@ -2201,7 +2201,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer moves Jira from Data Center to Cloud with the Jira Cloud Migration Assistant. Its projects and issues arrive, but one Marketplace app's data is missing. What is the most likely reason?",
     "o": [
-      "The app's vendor has not built an automated migration path, so the assistant cannot carry that app's data",
+      "The app's vendor has not built an automated migration path",
       "The assistant moves only users, never projects or issues",
       "Marketplace apps cannot run in Cloud",
       "App data moves only after the Data Center license becomes read-only"
@@ -2236,7 +2236,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Why is a time-saving tool often hard to roll out across a US law firm?",
     "o": [
       "Most US law firms may not keep client files in a cloud service",
-      "About 90% of legal dollars are still billed by the hour, so learning time earns nothing and saved hours can shrink the bill",
+      "About 90% of legal dollars are billed by the hour, so learning time earns nothing",
       "Law firms have no IT or knowledge management staff to support new tools",
       "E-signatures have no legal effect in US corporate deals, so lawyers must meet in person"
     ],
@@ -2270,14 +2270,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "On a deal's closing checklist, what is a condition precedent?",
     "o": [
       "A clause that lets each party sign a separate copy of the agreement",
-      "Something that must happen, or be waived, before the parties must close, such as a board approval or a regulator's clearance",
+      "Something that must happen, or be waived, before the parties must close",
       "The indexed set of final signed documents that the client gets after closing",
       "The page at the end of a document where one party signs"
     ],
     "a": [
       1
     ],
-    "e": "Conditions precedent are what must be met or waived before closing: board and shareholder approvals, consents from other parties, regulatory approvals and similar items (closing checklist guide, 2026-08-06). The checklist tracks each one beside the documents and signers.",
+    "e": "Conditions precedent are what must be met before closing: board and shareholder approvals, consents from other parties, regulatory approvals and similar items (closing checklist guide, 2026-08-06). The parties can waive some of them (Euronext glossary). The checklist tracks each one beside the documents and signers.",
     "w": [
       "That is a counterparts clause.",
       "",
@@ -2304,7 +2304,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A lawyer joins a firm from the firm on the other side of a live deal. What must the new firm's document system support?",
     "o": [
       "Deleting the lawyer's old emails from the new firm's servers",
-      "An ethical wall that keeps the lawyer out of that matter's files, applied everywhere the files live",
+      "An ethical wall that keeps the lawyer out of that matter's files",
       "Nothing, because conflict rules apply only to partners",
       "Moving the matter's files to the client's own system for the rest of the deal"
     ],
@@ -2338,7 +2338,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An association gives Lone Wolf's forms software to its members as a member benefit. Who pays, and who decides the renewal?",
     "o": [
       "Each agent pays a monthly fee and decides alone whether to renew",
-      "The association pays from its budget, funded by dues and MLS fees, and its staff and board decide, weighing the value members got",
+      "The association pays from its budget, and its staff and board decide",
       "NAR buys it for every association in the country, so local boards have no say",
       "The MLS system vendor bundles it free, so no one has to renew it"
     ],
@@ -2372,7 +2372,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Which change took effect on 2024-08-17 under the NAR settlement?",
     "o": [
       "Commissions are now set by federal law at a fixed percentage",
-      "MLSs may no longer show offers of pay to buyers' agents, and agents need a written agreement with a buyer before touring a home",
+      "MLS pay offers ended, and tours need a written buyer agreement",
       "MLSs were closed, and listings now go straight to public portals",
       "Sellers must pay the buyer's agent in every sale"
     ],
@@ -2407,7 +2407,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Market it publicly on the brokerage's own website but never file it with the MLS",
       "Nothing, because NAR repealed the Clear Cooperation Policy in 2025",
-      "File it with the MLS so other MLS members see it, but delay display on IDX and other websites for a period the MLS sets, with the seller's signed consent",
+      "File it in the MLS but delay public display, with the seller's signed consent",
       "Publish it on the MLS with an offer of pay to the buyer's agent"
     ],
     "a": [
@@ -2441,7 +2441,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "A licensed appraiser's valuation, ordered by the buyer's lender",
       "A portal's automatic price estimate, made by a model",
-      "An agent's report comparing a home with recent nearby sales and listings from the MLS, used to suggest a price",
+      "An agent's report that prices a home from recent nearby sales",
       "The broker's report of commissions paid on closed sales"
     ],
     "a": [
@@ -2474,7 +2474,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A vet assistant at a hospital group wants to become a credentialed technician. In most states, which path fits?",
     "o": [
       "Pass the VTNE, and the AAVSB issues a national license",
-      "Finish a CVTEA accredited program, pass the VTNE, then meet the state's rules for the credential",
+      "Finish a CVTEA program, pass the VTNE, then apply to the state",
       "Work two years in a clinic, and the title follows automatically",
       "Finish any online course, then use the title veterinary nurse"
     ],
@@ -2509,7 +2509,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "It makes all $6,000 tax-free, because education benefits have no cap",
       "It makes nothing tax-free, because it covers only four-year college degrees",
-      "It keeps up to $5,250 tax-free for the employee; the other $750 falls outside it",
+      "It keeps up to $5,250 tax-free for the employee, but not the other $750",
       "It allows $10,500 tax-free if the employee used none of the benefit in 2025"
     ],
     "a": [
@@ -2542,7 +2542,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A hospital group renews in three months. Its staff enrolled steadily, but few have finished. What best supports the renewal?",
     "o": [
       "The count of new enrollments alone",
-      "Progress for its own learners: active learners by semester, externships done, completions so far and VTNE results, against the goals set at the start",
+      "Its own learners' progress, completions and VTNE results to date",
       "Penn Foster's company-wide count of about 78,000 completions in 2025",
       "The self-reported pay gains of learners at other employers"
     ],
@@ -2576,7 +2576,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A beauty client says its influencer platform reports a higher EMV for its show than Launchmetrics' MIV. What is the best first answer?",
     "o": [
       "One of the two tools must have a bug",
-      "The two use different methods, so compare the brand with its rivals inside one method",
+      "Methods differ, so compare rivals inside one method",
       "MIV is always lower because it leaves out social media",
       "Add the two numbers to get the full value"
     ],
@@ -2610,21 +2610,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A client's marketing head wants to tell the board that a show earned $12 million of revenue, because its MIV was $12 million. What should the CSM say?",
     "o": [
       "Agree, because MIV is revenue",
-      "MIV is a media value for comparing brands, voices and seasons, not revenue; pair it with the client's own sales or traffic data",
-      "Keep MIV out of board reports",
+      "Call MIV a media value, not revenue, and add the client's own sales data",
+      "Keep MIV out of board reports, because a media value means nothing to a board",
       "Double it to add organic reach"
     ],
     "a": [
       1
     ],
-    "e": "AMEC's Barcelona Principles 3.0 (July 2020) state that AVEs are not the value of communication, and Launchmetrics' own guide says MIV's online base is rooted in AVE (2026-06-09). MIV is strongest as a benchmark against rivals, so label it as a media value and add the client's own outcomes.",
+    "e": "AMEC's Barcelona Principles 4.0 (2025) say AVEs should not be used, and Launchmetrics' own guide says MIV's online base is rooted in AVE (2026-06-09). MIV is strongest as a benchmark against rivals, so label it as a media value and add the client's own outcomes.",
     "w": [
       "MIV values coverage; it is not money the brand received.",
       "",
       "MIV belongs in a board pack when it is labelled as a media value.",
       "There is no basis for doubling; MIV already values the posts it counts."
     ],
-    "s": "https://amecorg.com/barcelona-principles-3-0-translations/",
+    "s": "https://amecorg.com/amec-resources-centre-communication-measurement-evaluation-tools/barcelona-principles-4-0/",
     "from": [
       "gaps-markets-2026-12-23:mkt-launchmetrics-2"
     ]
@@ -2644,7 +2644,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "In February and March 2027, which collections do the New York, Milan and Paris womenswear weeks show?",
     "o": [
       "Spring/Summer 2027",
-      "Fall/Winter 2027 (autumn/winter 2027 to 2028)",
+      "Fall/Winter 2027",
       "Haute couture only",
       "Resort 2028"
     ],

@@ -109,6 +109,13 @@ window.CARD["navy-federal-project-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "pm-tools"
+   ],
+   "why": "MS Project and Smartsheet are named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "rounds-pm"
    ],
    "why": "how panels judge project managers."
@@ -216,6 +223,6 @@ window.CARD["navy-federal-project-manager"] = {
   }
  ],
  "missing": [
-  "Smartsheet basics (task lists, dependencies, baselines), because the posting names it; PMP and PMBOK terms (only passing mentions on the site), because the PMP is preferred. Now on the site: MS Project steps for the critical path, a baseline and the status date in Primavera P6 schedules."
+  "PMP and PMBOK terms (only passing mentions on the site), because the PMP is preferred. Now on the site: MS Project steps for the critical path, a baseline and the status date in Primavera P6 schedules."
  ]
 };
