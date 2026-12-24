@@ -18,7 +18,7 @@ export const LIMITS = {
   payWideLow: 110_000, //        a wide range that starts at or below this is no stop
   payFloor: 80_000, //            top of the range below this: at most `maybe`
   travelMax: 30, //               percent
-  yearsStop: 7, //                lowest number of years the posting requires
+  yearsStop: 7, //                a posting that requires this many years
   readFrom: 3.5,
   maybeFrom: 2.8,
   employerMax: 2, //             applications to one employer in `employerDays` days

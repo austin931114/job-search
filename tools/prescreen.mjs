@@ -13,9 +13,10 @@
 //
 // Options:
 //   --write        save the result: a job the rules stop moves to Processed with the reason, the others
-//                  get a `rules` note. With --dropped, the jobs that pass are added under Pending.
-//   --add 40       with --dropped --write: add at most 40 jobs (this is the default), the best first.
-//                  What is left comes back in the next run with --days 2 or more
+//                  get a `rules` note. With --dropped, links or a file, the jobs that pass and are not in
+//                  pipeline.md yet are added under Pending
+//   --add 40       how many jobs --write may add (40 is the default), the best first. With --dropped,
+//                  what is left comes back in the next run with --days 2 or more
 //   --all          also list the jobs the rules stop
 //   --max 50       read at most 50 postings
 //   --json <file>  write the results to a file, for another tool
@@ -280,15 +281,18 @@ async function main() {
   report(results, { all: opts.all });
   if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ pipelineLine, line, addon, addonNotes, cvNotes, ...j }) => ({ ...j, reason: reason({ line }) })), null, 1));
   if (!opts.write) return;
-  if (opts.dropped) {
-    const now = bestFirst(results, opts.add), all = bestFirst(results).length;
-    console.log(`\n${await addToPipeline(now, 'prescreen-dropped', today)} jobs added under Pending in pipeline.md${all > now.length ? `, ${all - now.length} left out (--add ${opts.add})` : ''}.`);
-    return;
+  const listed = new Set(records.pipeline.map((j) => postingKey(j.url)));
+  if (opts.dropped || opts.links.length || opts.file) {
+    const fresh = results.filter((j) => !listed.has(postingKey(j.url)));
+    const now = bestFirst(fresh, opts.add), all = bestFirst(fresh).length;
+    console.log(`\n${await addToPipeline(now, opts.dropped ? 'prescreen-dropped' : 'prescreen-links', today)} jobs added under Pending in pipeline.md${all > now.length ? `, ${all - now.length} left out (--add ${opts.add})` : ''}.`);
   }
+  const old = results.filter((j) => listed.has(postingKey(j.url)));
+  if (!old.length) return;
   const { withPipelineLock } = await load('pipeline-lock.mjs');
   const { atomicWriteFile } = await load('scan.mjs');
   await withPipelineLock(FILES.pipeline, async () => {
-    const next = markPipeline(readText(FILES.pipeline), results, today);
+    const next = markPipeline(readText(FILES.pipeline), old, today);
     atomicWriteFile(FILES.pipeline, next.text);
     console.log(`\nSaved in pipeline.md: ${next.skipped} moved to Processed, ${next.marked} marked.`);
   });

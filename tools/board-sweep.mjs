@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Finds new jobs on every public Greenhouse, Ashby and Lever job board and in Workable's public feed.
 // career-ops has a sweep of its own (scan-ats-full.mjs), but it asks without a pause: on
-// 2026-12-22 Greenhouse refused 7,751 of its 8,333 boards. This tool asks each system 5 times a
-// second. On 2026-12-23 Greenhouse answered for all 8,091 names that way, in 27 minutes.
+// 2026-12-22 Greenhouse refused 7,751 of its 8,333 boards. This tool asks Greenhouse and Ashby 5
+// times a second, and Lever once a second, as Lever's robots.txt asks. On 2026-12-23 Greenhouse
+// answered for all 8,091 names that way, in 27 minutes.
 //
 // What a run does:
 //   1. Takes the board names from career-ops' own list of employers. Workable needs no list: one
@@ -36,7 +37,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { checkJob } from './job-rules.mjs';
-import { fromAshby, fromLever, getJson, openReader, postingKey } from './read-posting.mjs';
+import { PAUSE, fromAshby, fromLever, getJson, openReader, postingKey } from './read-posting.mjs';
 import { ROOT, addToPipeline, bestFirst, isoDay, load, openRecords, reason, report, screen } from './prescreen.mjs';
 
 const INDEX = join(ROOT, 'career-data', 'data', 'cache', 'job-boards.json');
@@ -103,12 +104,13 @@ export function dueBoards(names, known, today) {
 export async function sweep(system, names, known, { today, until, get = getJson, gapMs = GAP_MS, log = () => {} }) {
   const jobs = [];
   const count = { read: 0, gone: 0, failed: 0, refused: 0, jobs: 0 };
+  const gap = gapMs && Math.max(gapMs, PAUSE[new URL(system.board('a')).host] ?? 0);
   let next = 0, slot = Date.now();
   const worker = async () => {
     while (next < names.length && count.refused < MAX_REFUSALS && Date.now() < until) {
       const name = names[next++];
       const wait = slot - Date.now();
-      slot = Math.max(slot, Date.now()) + gapMs;
+      slot = Math.max(slot, Date.now()) + gap;
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       try {
         const found = system.jobs(await get(system.board(name)), name);

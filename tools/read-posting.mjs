@@ -147,19 +147,23 @@ export function fromPage(html) {
 }
 // ── The reader ──────────────────────────────────────────────────────
 
+// Sites whose robots.txt asks for a longer pause between two requests, in milliseconds.
+export const PAUSE = { 'api.lever.co': 1000 };
+
 // open({ delayMs }) returns { read(url), refused }. read() gives { title, company, location,
 // text, pay, posted, questions } with '' for what the site does not say, { closed: true } for
 // a posting that is gone, or { error } when it could not be read.
 export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, fallback = careerOpsText, page = getPage, allowed = robotsAllow } = {}) {
   const boards = new Map(); // one request for a whole Ashby board
   const refused = new Map();
-  let next = 0;
-  const turn = async () => {
-    const wait = Math.max(0, next - Date.now());
-    next = Math.max(next, Date.now()) + delayMs;
-    if (wait) await new Promise((r) => setTimeout(r, wait));
+  const next = new Map(); // the pause is kept for each site by itself
+  const turn = async (url) => {
+    const { host } = new URL(url);
+    const at = Math.max(next.get(host) ?? 0, Date.now());
+    next.set(host, at + (delayMs && Math.max(delayMs, PAUSE[host] ?? 0)));
+    if (at > Date.now()) await new Promise((r) => setTimeout(r, at - Date.now()));
   };
-  const ask = async (url) => { await turn(); return get(url); };
+  const ask = async (url) => { await turn(url); return get(url); };
 
   async function fresh(url) {
     const link = parseLink(url);
@@ -169,7 +173,7 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
       return fromAshby(await boards.get(link.board), link.id);
     }
     if (link?.system === 'lv') return fromLever(await ask(`https://api.lever.co/v0/postings/${encodeURIComponent(link.board)}/${link.id}`));
-    await turn();
+    await turn(url);
     const text = await fallback(url, boards);
     if (text) return { title: '', location: '', text: textOf(text), pay: '', posted: '' };
     if (!await allowed(url)) return { error: "the site's robots.txt does not allow this page" };
