@@ -84,9 +84,7 @@ window.CONCEPTS.add('design', {
     'audit-log': 'Who did what, and when; normal users can\'t change it',
     'encryption-at-rest': 'Can\'t be read without a key, on disk and between machines',
     'ds-security': 'Large customer\'s security team asks questions before going live',
-    'soc-2-report': 'Outside auditor\'s report on how a company protects customers\' data',
     'ds-private': 'Private connection, or the product runs in the customer\'s account',
-    'permission-filter': 'Search returns only what this person may open',
     'ds-standard': 'Load balancer, app in two zones, database standby, files outside servers, queue',
     'stateless-app': 'Servers keep nothing that you would miss if one died',
     'ds-scaleup': 'Out: many small copies; up: a bigger instance, short downtime',
@@ -124,7 +122,7 @@ window.CONCEPTS.add('design', {
     'ds-judged': { name: 'Signs of a good design', what: 'design#graded.short:1', how: 'design#graded.short:4', ex: '-', vs: '-' },
 
     // defend
-    'ds-why': { name: 'Defending a choice', what: 'design#p-why.frame:2-3', how: 'design#p-why.frame:1 design#p-why.frame:4', ex: 'design#pushback.points:2-4', vs: '-', texts: 'design#pushback design#p-why' },
+    'ds-why': { name: 'Defending a choice', what: 'design#p-why.frame:2-3', how: 'design#p-why.frame:1/1 design#p-why.frame:4', ex: 'design#pushback.points:2-4', vs: '-', texts: 'design#pushback design#p-why' },
     'ds-change': { name: 'A change of requirements', what: 'design#p-change.frame:3-4', how: 'design#p-change.frame:2 design#p-change.frame:5', ex: 'design#p-change.short:2-3', vs: '-', texts: 'design#p-change' },
     'ds-breaks': { name: 'Behavior when a part fails', what: 'design#structure.points:4', how: 'design#p-breaks.frame:1-4', ex: 'design#ratelimits.breaks:2', vs: '-', texts: 'design#p-breaks' },
     'graceful-degradation': { how: 'coding#micro.points:5', ex: 'design#cache.points:4', vs: '-' },
@@ -197,9 +195,7 @@ window.CONCEPTS.add('design', {
     'audit-log': { how: '1-2', ex: '1', vs: '1-2', not: 'an app log' },
     'encryption-at-rest': { how: '1-2', ex: '1', vs: '1-2', not: 'access rules' },
     'ds-security': { name: 'Security review', what: 'design#security.what:1', how: 'design#security.points:1 design#security.points:3', ex: 'design#security.breaks:3', vs: '-', texts: 'design#security', also: 'security-questionnaire data-residency business-associate-agreement fedramp' },
-    'soc-2-report': { how: '1-2', ex: '1', vs: '1-2', not: 'ISO 27001' },
     'ds-private': { name: 'Private access for a customer', what: 'design#network.what:1', how: 'design#network.points:2-4', ex: 'design#network.deep:2/1-3', vs: '-', texts: 'design#network', also: 'privatelink external-id customer-cloud' },
-    'permission-filter': { how: '1-2', ex: '1', vs: '1-2', not: 'an instruction in the prompt', texts: 'aieng#r-access', also: 'security-trimming' },
 
     // cloud
     'ds-standard': { name: 'Standard web app in the cloud', what: 'design#app.what:1', how: 'design#app.points:4', ex: 'design#app.breaks:1', vs: '-', texts: 'design#app' },
@@ -282,7 +278,8 @@ window.CONCEPTS.add('design', {
         ['60', 'ds-ha', 'Five parts at 99.9% each', 'The whole is up 99.5%', 'design#numbers.deep:4/2'],
         ['full', 'ds-load', 'A row in a table', 'Often under 1 KB', 'design#numbers.deep:5/4'],
         ['60', 'exponential-backoff', 'Retries in five layers, three tries each', '243 times the load on the last one', 'design#retries.deep:2/2'],
-        ['full', 'ds-upload', 'S3 parts', 'Up to 10,000 parts, each 5 MiB to 5 GiB', 'design#filestore.deep:1']
+        ['full', 'ds-upload', 'S3 parts', 'Up to 10,000 parts, each 5 MiB to 5 GiB', 'design#filestore.deep:1'],
+        ['60', 'webhook', 'GitLab webhook after failures in a row', 'Disabled for a while after 4, and for good after 40', 'webhook.more:3']
       ],
       choices: [
         ['15', 'ds-scaleup', 'Bigger server or more servers', 'design#basics.table:13'],

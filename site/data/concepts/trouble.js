@@ -18,7 +18,7 @@ window.CONCEPTS.add('trouble', {
     'tr-suspect': 'Each pattern names a suspect, such as only large requests: size limit',
     'tr-tries': '95% chance needs 29 tries if 10% fail, 299 if 1%',
     'tr-undo': 'Most tools don\'t undo the part that finished',
-    troubleshoot: 'CompTIA Server+: identify, theory, test, plan, implement, verify, root cause, document',
+    troubleshoot: 'Identify the problem, theory, test, plan, implement, verify, root cause, document',
     'blast-radius': 'How much is hit when something goes wrong',
     'tr-facts': 'Error text, example, request ID, who, what changed, how often',
     'tr-halve': 'Start in the middle: if the port connects, lower layers work',
@@ -74,7 +74,7 @@ window.CONCEPTS.add('trouble', {
     'tr-tries': { name: 'Tries needed to see a rare fault', what: 'support#r-method.next:6/3', how: 'support#r-method.next:6/2', ex: 'support#r-method.next:6/4', vs: '-' },
     'tr-undo': { name: 'Rollback behavior of tools', what: 'sup-dep-patterns.short:1', how: 'sup-dep-patterns.short:2', ex: 'sup-dep-patterns.points:4', vs: '-', texts: 'sup-dep-patterns' },
 
-    troubleshoot: { how: '1', ex: '1', vs: '1', not: 'the A+ version', texts: 'support#r-method' },
+    troubleshoot: { how: '1', ex: '1', vs: '-', texts: 'support#r-method' },
     'blast-radius': { how: '1-3', ex: '1-2', vs: '1-2', not: 'severity' },
     'tr-facts': { name: 'Facts to collect first', what: 'support#r-method.deep:5', how: 'support#t-proof.deep:3/1-2', ex: 'support#r-method.next:2/1', vs: '-', also: 'request-id' },
     'tr-halve': { name: 'Cutting the problem in half', what: 'network#layers.checks:1/1-3', how: 'network#layers.points:2-4', ex: 'devops#git.next:3', vs: '-' },

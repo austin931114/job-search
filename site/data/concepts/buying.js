@@ -176,6 +176,10 @@ window.CONCEPTS.add('buying', {
   },
   rows: {
     facts: {
+      requests: [
+        ['60', 'request-for-information', 'RFI, RFP and RFQ', 'To learn, to compare full solutions, to price a defined buy', 'request-for-information.test:1'],
+        ['60', 'by-lastmile', 'Failing webhook at Svix', 'Up to eight tries over about 27.5 hours. A 410 answer turns the endpoint off', 'gi-sh-lastmile.points:5']
+      ],
       formulas: [
         ['15', 'takt-time', 'Takt time', 'Available production time ÷ customer demand', 'takt-time.short'],
         ['15', 'oee', 'OEE', 'Availability × performance × quality', 'oee.short:1'],

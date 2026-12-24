@@ -264,6 +264,10 @@ window.CONCEPTS.add('industry', {
   },
   rows: {
     facts: {
+      employer: [
+        ['60', 'in-riskfactors', 'Risk factors of a public company', 'Item 1A of the 10-K, in its annual report', 'revops#loop.next:2/2'],
+        ['60', 'in-results', 'Latest results of a company', 'An annual report, a quarterly report or a letter to investors', 'industry#answer.checks:1/1']
+      ],
       finance: [
         ['15', 'payment-stablecoin', 'Federal stablecoin law (GENIUS Act) takes effect', 'January 18, 2027', 'industry#fin-new.table:17 industry#fin-rules.what:2'],
         ['15', 'in-adverse', 'US credit decline notice', 'Within 30 days, with the main reasons', 'industry#fin-rules.points:1'],
@@ -328,7 +332,8 @@ window.CONCEPTS.add('industry', {
       ['60', 'warm-transfer', 'Warm and cold transfer', 'warm-transfer.vs:1'],
       ['full', 'ecpm', 'CPM and eCPM', 'ecpm.vs:1'],
       ['full', 'design-build', 'Design-build and design-bid-build', 'design-build.vs:1'],
-      ['full', 'usage-pricing', 'Seat and usage pricing', 'usage-pricing.vs:1-2']
+      ['full', 'usage-pricing', 'Seat and usage pricing', 'usage-pricing.vs:1-2'],
+      ['60', 'in-results', 'Public and private employer', 'Public: read its latest results. Private: read its newest press releases.', 'industry#answer.checks:1/1']
     ]
   }
 });

@@ -93,7 +93,6 @@ window.CONCEPTS.add('db', {
     'db-disk': 'Make it write again safely, then find what grew',
     'storage-full': 'RDS instance has used all its storage and needs more',
     'db-memory': 'High use is normal; swapping and a killed process are not',
-    swap: 'Disk space used as overflow memory when RAM is short',
     'db-iostat': 'Shows how busy disks are and how long requests take',
     tempdb: 'SQL Server\'s shared work space for temporary tables and sorts',
     'storage-autoscaling': 'Adds storage when free space runs low, up to a maximum',
@@ -207,7 +206,6 @@ window.CONCEPTS.add('db', {
     'db-disk': { name: 'A full database disk', what: 'db#disk.what:1-2', how: 'db#disk.points:1 db#disk.points:2', ex: 'db#disk.checks:1', vs: '-', texts: 'db#disk' },
     'storage-full': { what: '1', how: '1-2', ex: '1-2', vs: '-', also: 'freestoragespace' },
     'db-memory': { name: 'Database memory', what: 'db#memory.what:1-3', how: 'db#memory.breaks:2/1-3', ex: 'db#memory.breaks:1/2', vs: '-', texts: 'db#memory' },
-    swap: { what: '1', how: '1', ex: '1-2', vs: '1-2', not: 'the page cache' },
     'db-iostat': { name: 'Disk figures in iostat', what: 'db#iostat.what:3', how: 'db#iostat.breaks:3/2', ex: 'db#iostat.checks:1', vs: '-', texts: 'db#iostat' },
     tempdb: { what: '1-2', how: 'db#disk.next:2/2', ex: '1-2', vs: '-' },
     'storage-autoscaling': { what: '1', how: '1-2', ex: '1-2', vs: '-' },
@@ -238,6 +236,14 @@ window.CONCEPTS.add('db', {
   drop: 'coding#fanout.more:3 bi#sql.more:1 read-replica.vs:1 having.test:1 window-function.test:1 union-all.test:1 acid.test:1-2 transaction.test:1 isolation-level.test:1 cap-theorem.test:1 normalization.test:1-2 redis-rdb.test:1 redis-aof.test:1 redis-sentinel.test:1 redis-hash-slot.test:1 mongodb-replica-set.test:1 yb-tablet.test:1 raft-consensus.test:1 singlestore-aggregator.test:1 db#slowcase.what:1-2 db#iostat.what:1-2 db#iostat.checks:2 db#acid.points:5 db#cap.points:4 db#names.points:3-4 db#names.checks:1-2 db#names.breaks:1-2 db#parts.checks:1-2 db#parts.breaks:1 db#backup.next:2 db#acid.breaks:1',
   rows: {
     facts: {
+      sql: [
+        ['15', 'sql-logical-order', 'Order in which SELECT clauses take effect', 'FROM and joins, WHERE, GROUP BY, HAVING, window functions, SELECT, DISTINCT, ORDER BY, LIMIT', 'sql-logical-order.short:1 sql-logical-order.more:1'],
+        ['15', 'sql-null', '`= NULL`', 'Never true. Use `IS NULL` or `IS NOT NULL`', 'sql-null.more:1-2 sql-null.test:2'],
+        ['60', 'sql', 'What each clause does', '`WHERE` filters rows, `GROUP BY` forms groups, `HAVING` filters groups, `JOIN` combines tables, `ORDER BY` sorts', 'sql.test:1'],
+        ['60', 'sql-null', '`COUNT(*)`', 'Counts every row, but `COUNT(column)` skips `NULL` values', 'sql-null.test:3'],
+        ['60', 'window-function', 'Scores 90, 90, 80 in `row_number()`, `rank()`, `dense_rank()`', '1, 2, 3 and 1, 1, 3 and 1, 1, 2', 'db#window.table:1 db#window.table:2 db#window.table:3'],
+        ['60', 'sql-exists', '`NOT IN` if the list contains one NULL', 'Returns nothing at all', 'sql-exists.vs:1']
+      ],
       defaults: [
         ['15', 'isolation-level', 'Default isolation', 'PostgreSQL, SQL Server and Oracle: Read Committed. MySQL: Repeatable Read', 'isolation-level.more:1 isolation-level.more:3 db#names.table:6'],
         ['15', 'max-connections', 'MySQL connection limit', '151 by default', 'db#pool.table:3'],
@@ -315,7 +321,8 @@ window.CONCEPTS.add('db', {
       ['60', 'db-distsql', 'Stretched cluster and xCluster', 'ginf-distsql.points:5/2'],
       ['full', 'db-snapshot', 'Incremental and differential backup', 'db#backup.next:5/1-2'],
       ['full', 'db-lock', 'Deadlock and lock escalation', 'lock-escalation.vs:1'],
-      ['60', 'pitr', 'RPO and RTO', 'RPO: how much recent data may be lost. RTO: how long it may be down.', 'db#backup.table:1 db#backup.table:2']
+      ['60', 'pitr', 'RPO and RTO', 'RPO: how much recent data may be lost. RTO: how long it may be down.', 'db#backup.table:1 db#backup.table:2'],
+      ['60', 'db-cant-connect', 'Timeout and refused', 'db#cantconnect.points:2-3']
     ]
   }
 });

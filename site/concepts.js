@@ -259,7 +259,7 @@
     while (a.length > 1 && same(a[a.length - 1], b[b.length - 1])) { a.pop(); b.pop(); }
     short = a.filter(function (x) { return /^[A-Z][A-Za-z&]*[A-Z0-9][A-Za-z0-9]*$/.test(x); });
     if (short.length !== 1 || b.some(function (x) { return same(x, short[0]); })) return null;
-    if (a.length > 1) return b.map(function (x) { return x.charAt(0); }).join('').toUpperCase() === short[0] ? [short[0], b.join(' ')] : null;
+    if (a.length > 1) return b.join('-').split('-').map(function (x) { return x.charAt(0); }).join('').toUpperCase() === short[0] ? [short[0], b.join(' ')] : null;
     letters = a[0].toLowerCase().replace(/[\d&]/g, '');
     b.join(' ').toLowerCase().split('').forEach(function (c) { if (c === letters.charAt(i)) i++; });
     return i === letters.length ? [a[0], b.join(' ')] : null;

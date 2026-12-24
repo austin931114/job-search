@@ -361,6 +361,10 @@ window.CONCEPTS.add('web', {
   },
   rows: {
     facts: {
+      access: [
+        ['60', 'joiner-mover-leaver', 'At termination (NIST SP 800-53, PS-4)', 'Disable access within a set time, revoke credentials, get company property back', 'ginf-access.table:11 access-review.more:3'],
+        ['60', 'ssl-proxying', 'Port of the Charles proxy', 'Usually 8888', 'charles-proxy.more:1 charles-proxy.short:1']
+      ],
       codes: [
         ['15', 'http-401', 'HTTP 401', 'Unauthorized: the request lacks valid credentials, such as a missing or expired token', 'http-401.short:1'],
         ['15', 'http-403', 'HTTP 403', 'Forbidden: the server understood the request but refuses to carry it out', 'http-403.short:1'],
@@ -415,7 +419,9 @@ window.CONCEPTS.add('web', {
       ['60', 'server-sent-events', 'SSE and WebSocket', 'server-sent-events.vs:1-2'],
       ['60', 'pagination', 'Offset and keyset pagination', 'pagination.vs:1-2'],
       ['full', 'select-related', '`select_related` and `prefetch_related`', 'ginf-django.trap:4/2'],
-      ['full', 'rest-api', 'PUT and PATCH', 'web#web-rest.next:2/1-2']
+      ['full', 'rest-api', 'PUT and PATCH', 'web#web-rest.next:2/1-2'],
+      ['60', 'ssl-proxying', 'Debugging proxy and office proxy', 'ssl-proxying.vs:1'],
+      ['60', 'joiner-mover-leaver', 'Access review and audit log', 'access-review.vs:1']
     ]
   }
 });

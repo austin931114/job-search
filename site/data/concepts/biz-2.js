@@ -13,6 +13,7 @@ window.CONCEPTS.add('biz', {
     'privacy-laws': 'gdpr ccpa lawful-basis data-subject-access-request consumer-health-data my-health-my-data-act health-breach-notification-rule standard-contractual-clauses works-council tracking-pixel server-side-tagging'
   },
   lines: {
+    'soc-2-report': 'Outside auditor\'s report on how a company protects customers\' data',
     hipaa: 'US law protecting health information at covered entities and business associates',
     phi: 'Health, care or payment information that could identify a person, under HIPAA',
     'bk-minimum-necessary': 'Use, share or request only the minimum the purpose needs',
@@ -111,6 +112,7 @@ window.CONCEPTS.add('biz', {
     'server-side-tagging': 'Sends tracking events first to a server the site controls'
   },
   cards: {
+    'soc-2-report': { how: '1-2', ex: '1', vs: '1-2', not: 'ISO 27001' },
     // health
     hipaa: { how: 'psk-health.points:1', ex: '1', vs: '1-2', not: 'GDPR', texts: 'psk-health' },
     phi: { what: 'vs:2 short:1', how: 'psk-health.points:2', ex: '1', vs: '1', not: 'PII' },
@@ -339,7 +341,8 @@ window.CONCEPTS.add('biz', {
       ['60', 'sec-rule-17a-4', 'SEC 17a-4 and FINRA 3110', 'finra-rule-3110.vs:1'],
       ['full', 'coordination-of-benefits', 'Coordination of benefits and subrogation', 'subrogation.vs:1'],
       ['full', 'consumer-health-data', 'Consumer health data and PHI', 'consumer-health-data.vs:1'],
-      ['full', 'hitrust-csf', 'HITRUST and HIPAA', 'hitrust-csf.vs:1']
+      ['full', 'hitrust-csf', 'HITRUST and HIPAA', 'hitrust-csf.vs:1'],
+      ['60', 'bk-self-funded', 'Fully insured and self-funded', 'industry#hc-money.more:1/2']
     ]
   }
 });

@@ -146,9 +146,15 @@ check('A to Z has one list for each area, without headings of topics', (() => { 
 html = R.list(R.context(AWS, V('60'), {}, { area: 'net' }));
 odd = ['Application Load Balancer', 'Network Load Balancer', 'Amazon Elastic Compute Cloud', 'Amazon Simple Storage Service', 'access control list', 'Secure Shell', 'Media Access Control', 'Top-level domain'].filter((x) => count(html, new RegExp('\\(' + x + '\\)', 'g')) > 1);
 check('... once, also when it stands in the text and in a table', !odd.length && /\(Amazon Elastic Compute Cloud\)/.test(html), odd);
-html = R.whole('tcp', ctx(AWS, 'full'), {});
+html = R.single('tcp', ctx(AWS, 'full')).html;
 check('Full: a concept has all of that, a chart, its checked texts, its commands and its faults', ['What it is:', 'Not the same as UDP:', '<svg', 'How it breaks', 'How to check it', 'Closing a connection', 'Sources'].every((x) => html.includes(x) || (x === 'Closing a connection' && html.includes('close'))), ['What it is:', 'Not the same as UDP:', '<svg', 'How it breaks', 'How to check it', 'Sources'].filter((x) => !html.includes(x)));
-const FULL = ctx(AWS, 'full'), WHOLE = Object.fromEntries(ALL.map((id) => [id, R.whole(id, FULL, {})]));
+const FULL = ctx(AWS, 'full'), ALONE = Object.fromEntries(ALL.map((id) => [id, R.single(id, FULL)])), WHOLE = Object.fromEntries(ALL.map((id) => [id, ALONE[id].html]));
+check('... under its name, with the long form of a short name beside it', ALONE.tcp.title === 'TCP' && ALONE.tcp.name === 'TCP <span class="fn">Transmission Control Protocol</span>' && ALONE['availability-zone'].name === 'Availability Zone <span class="fn">AZ</span>', [ALONE.tcp.title, ALONE.tcp.name, ALONE['availability-zone'].name]);
+const beside = (id) => (ALONE[id].name.match(/<span class="fn">([^<]+)<\/span>/) || [])[1];
+odd = ALL.filter((id) => beside(id) && !said(id, 'full').some((t) => t.includes('(' + beside(id) + ')')) && WHOLE[id].split('<div class="txt"')[0].includes('(' + beside(id) + ')'));
+check('... and its lines do not explain that name a second time', !odd.length, odd);
+odd = ALL.filter((id) => beside(id) && (said(id, 'full')[0] || '').includes('(' + beside(id) + ')'));
+check('... nor does the name, when its first line gives the long form itself: "OSPF (Open Shortest Path First) is a routing protocol"', !odd.length, odd);
 odd = ALL.filter((id) => C.card(id, '60').parts.flatMap((p) => p.pieces).some((x) => !WHOLE[id].includes('<span data-from="' + x.from + '">')));
 check('... and every line of the 60 min version', !odd.length, odd);
 check('... and one list of sources for the concept, each source once, with no numbers in the text', !/<sup/.test(html) && !/Key terms/.test(html) && count(html, /<ol class="srclist">/g) === 1 && (() => { const l = html.match(/<ol class="srclist">[\s\S]*<\/ol>/)[0].match(/href="[^"]+"/g); return new Set(l).size === l.length; })());

@@ -302,7 +302,9 @@ window.CONCEPTS.add('biz', {
         ['15', 'precision-recall', 'Precision', 'TP / (TP + FP)', 'confusion-matrix.test:1'],
         ['15', 'precision-recall', 'Recall', 'TP / (TP + FN)', 'confusion-matrix.test:2'],
         ['60', 'gini-score', 'Gini of a score', '2 x AUC - 1', 'gini-score.short:1'],
-        ['full', 'false-positive-ratio', 'False positive ratio', '(1 - precision) / precision', 'false-positive-ratio.short:2']
+        ['full', 'false-positive-ratio', 'False positive ratio', '(1 - precision) / precision', 'false-positive-ratio.short:2'],
+        ['60', 'gross-margin', 'Margin and markup', 'Profit divided by price, and the same profit divided by cost', 'gross-margin.short:1-2'],
+        ['60', 'fill-rate', 'Fill rate', 'Shifts filled divided by shifts posted', 'fill-rate.short:1']
       ],
       limits: [
         ['60', 'bz-org', 'se#sfdc.table:2'],
@@ -338,7 +340,9 @@ window.CONCEPTS.add('biz', {
       ['60', 'precision-recall', 'Precision and capture', 'capture-rate.vs:1'],
       ['60', 'ks-statistic', 'KS and AUC', 'ks-statistic.vs:1'],
       ['full', 'bookings-billings-revenue', 'Bookings, billings and revenue', 'bookings-billings-revenue.short:1'],
-      ['full', 'gate-review', 'Color team and gate review', 'gate-review.vs:1-2']
+      ['full', 'gate-review', 'Color team and gate review', 'gate-review.vs:1-2'],
+      ['60', 'fill-rate', 'Win rate and fill rate', 'fill-rate.vs:1'],
+      ['60', 'bz-enrichment', 'Enrichment and signal', 'revops#enrich.what:1-2']
     ]
   }
 });

@@ -244,6 +244,10 @@ window.CONCEPTS.add('data', {
   },
   rows: {
     facts: {
+      dimensions: [
+        ['60', 'slowly-changing-dimension', 'Types 0, 1, 2 and 3 of a dimension', 'Keeps the original value, overwrites, adds a new row, adds a column', 'slowly-changing-dimension.more:1-4'],
+        ['full', 'dm-fact-table', 'Time of day as its own dimension', '1,440 rows by minute or 86,400 by second', 'bi#star.deep:4']
+      ],
       formulas: [
         ['15', 'mrr', 'ARR', 'usually MRR x 12', 'mrr.short:2'],
         ['15', 'churn', 'Churn rate', 'What was lost in a period divided by what was there at its start', 'churn.more:1'],
@@ -299,7 +303,9 @@ window.CONCEPTS.add('data', {
       ['60', 'mrr', 'Cash and MRR', 'mrr.vs:1-2'],
       ['60', 'pipe-cdc', 'Watermark load and CDC', 'pipe-cdc.vs:1'],
       ['full', 'patient-overlay', 'Overlay and duplicate', 'patient-matching.vs:1'],
-      ['full', 'dbt-source', 'source() and ref()', 'dbt-ref.vs:1-2']
+      ['full', 'dbt-source', 'source() and ref()', 'dbt-ref.vs:1-2'],
+      ['60', 'dq-freshness', 'Freshness and volume', 'dq-freshness.vs:1'],
+      ['60', 'drill-down', 'Filter and drill-down', 'drill-down.vs:1-2']
     ]
   }
 });

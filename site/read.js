@@ -60,11 +60,14 @@
   }
   // "Must know": the tag of a concept of the sheet.
   function tag(c) { return ' <span class="lv' + (c.tag === C().VERSIONS[0].id ? ' top' : '') + '">' + versionOf(c.tag).tag + '</span>'; }
-  // What stands beside a name: its long form, unless the text starts with it: "TTL. Time to live: a limit attached to data". Without one, the
-  // long forms of the short forms in it that the page has not explained yet (say, a speller).
+  // What stands beside a name: its long form, unless the first line gives it: "TTL. Time to live: a limit attached to data", "OSPF (Open Shortest
+  // Path First) is a routing protocol". Without one, the long forms of the short forms in it that the page has not explained yet (say, a speller).
   function named(x, link, say) {
-    var p = (x.parts || []).filter(function (y) { return y.pieces; })[0], twice = p && x.full && p.pieces[0].text.replace(/\*/g, '').toLowerCase().indexOf(x.full.toLowerCase()) === 0;
-    return link + beside(x.full ? (twice ? '' : say(x.full)) : say.beside(x.name));
+    var p = (x.parts || []).filter(function (y) { return y.pieces; })[0], first = p ? p.pieces[0].text.replace(/\*/g, '').toLowerCase() : '', long = x.full || say.beside(x.name), l = long.toLowerCase(), more;
+    if (first.indexOf(l) === 0 || first.indexOf('(' + l + ')') > 0) return link;
+    // A name that is the long form itself explains the short one beside it: "Availability Zone AZ".
+    more = x.full ? say(long) : long;
+    return link + beside(more.toLowerCase() === l + ' (' + x.name.toLowerCase() + ')' ? long : more);
   }
   function beside(long) { return long ? ' <span class="fn">' + text(long) + '</span>' : ''; }
   function link(id, ctx, name) { return '<a class="cn" href="' + esc(address(ctx, { c: id })) + '" data-c="' + esc(id) + '">' + text(name) + '</a>'; }
@@ -78,7 +81,7 @@
   // seen: the texts that stand on the page already, each with the concept that shows it. all: a list that collects the sources, for a page with
   // one list at its end.
   function whole(id, ctx, seen, say, all) {
-    var x = C().card(id, last().id, ctx.parts), done = {}, sources = all || [], html = lines(x, true, say = say || C().speller(C().areaOf(id), [id]));
+    var x = C().card(id, last().id, ctx.parts), done = {}, sources = all || [], html = lines(x, true, say);
     x.parts.forEach(function (p) { (p.pieces || []).forEach(function (y) { done[y.from] = true; }); });
     x.parts.forEach(function (p) {
       if (p.id === 'texts') p.list.forEach(function (ref) {
@@ -96,6 +99,11 @@
       }).join('') + '</dl></div>';
     });
     return html + (all ? '' : origin(sources));
+  }
+  // One concept as a page of its own: its title as text, its name, and all of the above. The name comes first, because say explains a short form once.
+  function single(id, ctx) {
+    var x = C().card(id, last().id), say = C().speller(C().areaOf(id), [id]);
+    return { title: text(x.name), name: named(x, text(x.name), say), html: whole(id, ctx, {}, say) };
   }
   function origin(sources) { return sources.length ? '<div class="src"><h5>Sources</h5>' + A().sourceList(sources) + '</div>' : ''; }
 
@@ -292,9 +300,10 @@
     };
   }
   function concept(id, show) {
-    var x = C().card(id, last().id), p = topics().filter(function (y) { return y.topic.concepts.some(function (c) { return c.id === id; }); })[0];
+    var p = topics().filter(function (y) { return y.topic.concepts.some(function (c) { return c.id === id; }); })[0];
     load([id], [], last().id, function () {
-      show(text(x.name), named(x, text(x.name)), p ? esc(p.area.name + ', ' + p.topic.name) + tag(p.topic.concepts.filter(function (c) { return c.id === id; })[0]) : '', '<article class="full">' + whole(id, ctx, {}) + '</article>' + (p ? '<p>' + questions(p.topic) + '</p>' : ''));
+      var x = single(id, ctx);
+      show(x.title, x.name, p ? esc(p.area.name + ', ' + p.topic.name) + tag(p.topic.concepts.filter(function (c) { return c.id === id; })[0]) : '', '<article class="full">' + x.html + '</article>' + (p ? '<p>' + questions(p.topic) + '</p>' : ''));
     });
   }
   function reading(id, show) {
@@ -426,5 +435,5 @@
     }, { need: ['terms', 'concepts'], more: function () { return ['concepts.js']; } });
   }
 
-  window.ReadPage = { start: start, context: context, areas: areas, list: list, whole: whole, topic: topic, controls: controls, summary: summary, versionOf: versionOf };
+  window.ReadPage = { start: start, context: context, areas: areas, list: list, single: single, topic: topic, controls: controls, summary: summary, versionOf: versionOf };
 })();

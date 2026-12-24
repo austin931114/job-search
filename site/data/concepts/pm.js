@@ -369,6 +369,10 @@ window.CONCEPTS.add('pm', {
   },
   rows: {
     facts: {
+      tools: [
+        ['60', 'pj-jira', 'Renamed in Jira Cloud', 'An issue is a work item, and a project is a space', 'gdb-worktools.deep:3'],
+        ['60', 'pj-permission-levels', 'Project manager who may see the budget but not change it', 'Read Only on the Budget tool', 'pm-procore.next:5/2']
+      ],
       formulas: [
         ['15', 'cost-variance', 'pm-cost.table:2'],
         ['15', 'schedule-variance', 'pm-cost.table:1'],
@@ -447,7 +451,9 @@ window.CONCEPTS.add('pm', {
       ['60', 'product-backlog', 'Product Backlog and Sprint Backlog', 'product-backlog.short:1 product-backlog.vs:1'],
       ['full', 'pj-sprint', 'Sprint Review and Retrospective', 'sprint-review.vs:1-2'],
       ['full', 'time-impact-analysis', 'Recovery and revised schedule', 'pm-delay.deep:31 pm-delay.deep:32'],
-      ['full', 'space-utilization', 'Occupancy and utilization', 'gi-cap-workplace.short:1']
+      ['full', 'space-utilization', 'Occupancy and utilization', 'gi-cap-workplace.short:1'],
+      ['60', 'pj-jira', 'Jira space and Confluence space', 'gdb-worktools.deep:3/5'],
+      ['60', 'pj-procore-levels', 'Company tools and project tools', 'pm-procore.points:1']
     ]
   }
 });

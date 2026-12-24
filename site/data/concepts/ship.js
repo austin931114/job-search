@@ -341,6 +341,10 @@ window.CONCEPTS.add('ship', {
   },
   rows: {
     facts: {
+      git: [
+        ['60', 'git-reset', '`git reset --hard`', 'Also throws away uncommitted work', 'git-reset.short:1-2'],
+        ['60', 'sh-commit', '`git log --oneline -10` and `git show COMMIT`', 'What changed, and when', 'devops#git.checks:1/1']
+      ],
       codes: [
         ['15', 'exit-status', 'Exit code 137', 'devops#dexit.table:5'],
         ['60', 'exit-status', 'Exit code 143', 'devops#dexit.table:6'],

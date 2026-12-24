@@ -248,6 +248,12 @@ window.CONCEPTS.add('data', {
   },
   rows: {
     facts: {
+      excel: [
+        ['15', 'absolute-reference', '`$E1` and `E$1`', 'Fixes only the column, and only the row. Press F4 to cycle', 'absolute-reference.vs:1 absolute-reference.test:1'],
+        ['60', 'sumifs', 'SUMIFS', 'Takes the sum range first, and SUMIF puts it last', 'sumifs.more:1-2'],
+        ['60', 'numbers-stored-as-text', '`COUNT` and `COUNTA`', 'Counts only numbers, and counts every filled cell', 'numbers-stored-as-text.test:1'],
+        ['full', 'xlookup', 'XLOOKUP is in', 'Microsoft 365, Excel 2021 and Excel 2024, but not in Excel 2016 or 2019', 'chg-excel.points:1']
+      ],
       formulas: [
         ['15', 'break-even', 'Break-even volume', 'fixed cost divided by the margin per unit', 'analytics#c-breakeven.what:1'],
         ['15', 'dx-sample-size', 'Sample size per group', '16 x variance / effect squared', 'analytics#ab-design.more:2/2'],
@@ -296,7 +302,9 @@ window.CONCEPTS.add('data', {
       ['60', 'filter-context', 'Row context and filter context', 'row-context.vs:1-2'],
       ['60', 'mapreduce', 'Spark and MapReduce', 'MapReduce writes each job\'s result to HDFS; Spark can keep data in memory', 'mapreduce.more:1 mapreduce.vs:1'],
       ['60', 'confidence-interval', 'p-value and confidence interval', 'analytics#st-pvalue.what:2'],
-      ['full', 'hbase', 'Hive and HBase', 'hbase.vs:1-2']
+      ['full', 'hbase', 'Hive and HBase', 'hbase.vs:1-2'],
+      ['15', 'xlookup', 'XLOOKUP and VLOOKUP', 'XLOOKUP takes an exact match by default. VLOOKUP takes an approximate one unless you set FALSE.', 'xlookup.short:1 xlookup.more:1'],
+      ['60', 'excel-table', 'Excel table and plain range', 'A table grows when you add rows. Formulas built on a plain range miss rows added below it.', 'excel-table.short:1 excel-table.vs:1']
     ]
   }
 });

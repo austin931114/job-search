@@ -41,7 +41,7 @@ const FIELD = { what: 'short', how: 'more', ex: 'ex', vs: 'vs' }, FOUR = Object.
 const pointer = (id, part, q, p = q.replace(/^\+/, '')) => (/^\d/.test(p) ? id + '.' + FIELD[part] + ':' + p : /^[a-z]+(:|$)/.test(p) ? id + '.' + p : p);
 const ASKS = /^(how|what|why|when|which|who|can|do|does|is|are|tell|describe|walk|a customer|a user|your)\b/i;
 // Small words, which a cell may have on its own, and the end of a word, so that "ports" stands for "port".
-const SMALL = new Set('a an and are as at but by can for from has in into is it its no not of on or so that the their this to under until what which who will with'.split(' '));
+const SMALL = new Set('a an and are as at but by can example for from has in into is it its no not of on or so that the their this to under until what when which who will with'.split(' '));
 const stem = (x) => x.toLowerCase().replace(/(ies|y)$/, 'i').replace(/(ing|ed|es|s|e)$/, '');
 // The forms of a verb that its end does not show.
 const VERB = Object.fromEntries('send sent, take taken took, do done didn doesn don, make made, choose chosen chose, build built, keep kept, buy bought, sell sold, hold held, pay paid pays, repay repaid repays, lose lost, run ran, write written wrote, break broken broke, know known knew, show shown, give given gave, spend spent, tell told, find found, begin begun began, lay laid lays, say said says, have has had hasn hadn, see seen saw, get got, go gone went, grow grown grew, draw drawn drew, mean meant, bring brought, rise risen, tie tied ties tying'.split(', ').flatMap((l) => l.split(' ').map((x, i, all) => [x, all[0]])));
@@ -64,7 +64,8 @@ const NAMES = {
   industry: 'PJM GS SNOMED CT LOINC FIRST SR GENIUS USDC HBM3E KFF ICD CM FY2025 FY2027 AA SP NICE OASIS COMPASS CIO SP3 ETH VELO AERO CME NGN25 ESZ6 FUT OPT SC BT BR CO CFDI GS1 EAN CA EA FIDO RIDA AFAI IDFA SF',
   market: 'NIQ NAND SK CXMT YMTC CME ICE FIS KORE GSMA SGP SF UMC CEIA OPENGATE ON24 OSARO CEVA JXL REALTOR RPR VCA NVA KCD NIPR JWICS',
   net: 'NXDOMAIN SERVFAIL',
-  data: 'XLOOKUP SUMIFS IMPORTRANGE CALCULATE RANKX',
+  web: 'PS',
+  data: 'VLOOKUP SUMIF FALSE XLOOKUP SUMIFS IMPORTRANGE CALCULATE RANKX',
   code: 'SOLID',
   pm: 'HTTP CR CD3 PLAT WEB RUP',
   screens: 'SHL VS CTRS',

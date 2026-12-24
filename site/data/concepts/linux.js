@@ -16,6 +16,7 @@ window.CONCEPTS.add('linux', {
     'it-analyst': 'ln-change-test test-environment access-review foia otbi fast-formula'
   },
   lines: {
+    swap: 'Disk space used as overflow memory when RAM is short',
     'ln-boot': 'Firmware, GRUB, kernel and initramfs, systemd, then the services',
     systemd: 'PID 1 on most Linux systems; starts services, collects logs',
     grub: 'Loads the chosen kernel and initramfs, then hands over control',
@@ -145,6 +146,7 @@ window.CONCEPTS.add('linux', {
     'fast-formula': 'Oracle HCM\'s formula language: English words and basic math'
   },
   cards: {
+    swap: { what: '1', how: '1', ex: '1-2', vs: '1-2', not: 'the page cache' },
     // boot
     'ln-boot': { name: 'Boot order', what: 'linux#boot.what:1', how: 'linux#boot.what:2', ex: 'linux#boot.breaks:2', vs: '-', texts: 'linux#boot sup-ch-ec2', also: 'bios-uefi ec2-system-log' },
     systemd: { how: '1-2', ex: '1', vs: '1', not: 'init', texts: 'linux#systemd', also: 'systemctl daemon' },
@@ -406,6 +408,12 @@ window.CONCEPTS.add('linux', {
   },
   rows: {
     facts: {
+      support: [
+        ['60', 'powershell-remoting', '`Invoke-Command` on 50 servers', '32 at a time', 'powershell-remoting.ex:1'],
+        ['60', 'account-lockout', 'Lockout threshold of 0', 'Accounts never lock', 'account-lockout.more:1'],
+        ['60', 'active-directory', 'Sign-in to Active Directory', 'Kerberos, and DNS to find a domain controller', 'active-directory.more:2'],
+        ['60', 'foia', 'Public body under Virginia\'s act', 'Must respond within five working days, or say in writing why it needs up to seven more', 'foia.more:1']
+      ],
       signals: [
         ['15', 'ln-stop', 'SIGTERM, signal 15', 'Asks a process to stop', 'sigterm.short'],
         ['15', 'ln-stop', 'SIGKILL, signal 9', 'Ends a process at once', 'sigkill.short:1'],
@@ -498,7 +506,8 @@ window.CONCEPTS.add('linux', {
       ['60', 'service-request', 'Service request and incident', 'service-request.ex:1'],
       ['60', 'account-lockout', 'Locked and disabled account', 'account-lockout.vs:1'],
       ['full', 'gmsa', 'Standalone and group managed service account', 'gmsa.vs:1'],
-      ['full', 'update-ring', 'Deferral, deadline and grace period', 'ginf-patch.points:3/2']
+      ['full', 'update-ring', 'Deferral, deadline and grace period', 'ginf-patch.points:3/2'],
+      ['60', 'foia', 'The federal FOIA and Virginia\'s act', 'foia.vs:1']
     ]
   }
 });

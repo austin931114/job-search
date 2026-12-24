@@ -207,6 +207,8 @@ check('15 min for AWS support tells TCP from UDP', R.list(ctx(AWS, '15')).includ
 check('... and 60 min a refused connection from a timeout, the gateway errors from each other, and 401 from 403', ['Refused and timeout', 'HTTP 502', 'HTTP 503', 'HTTP 504', '401 and 403'].every((x) => R.list(ctx(AWS, '60')).includes('<th scope="row">' + x + '<')));
 odd = PLANS.filter((p) => p.kind === 'tech' && !p.s.areas.some((a) => a.rows.filter((r) => r.table === 'facts' && r.from === '15').length > 1)).map((p) => p.name);
 check('... 15 min has facts to remember in the areas that are asked about most', !odd.length, odd);
+odd = PLANS.flatMap((p) => p.s.areas.filter((a) => shown(a, '60').length > 2).flatMap((a) => ['facts', 'pairs'].filter((t) => !a.rows.some((r) => r.table === t && C.shows('60', r.from))).map((t) => p.name + ' ' + a.id + ' ' + t)));
+check('... 60 min has facts and comparisons in every area of every plan, unless the area has only one or two concepts', !odd.length, odd);
 check('... and facts of three kinds: ports, status codes and limits', (() => { const h = R.list(ctx(AWS, '60')).split('Facts to remember')[1].split('</table>')[0]; return /Ports? \d/.test(h) && /<th scope="row">HTTP \d\d\d</.test(h) && /\d+ seconds/.test(h); })());
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

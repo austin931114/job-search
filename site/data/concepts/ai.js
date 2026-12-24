@@ -12,6 +12,7 @@ window.CONCEPTS.add('ai', {
     'ai-biz': 'am-nollm am-intake am-rollout am-adoption am-govern am-highrisk'
   },
   lines: {
+    'permission-filter': 'Search returns only what this person may open',
     rag: 'Adds relevant passages from your own documents to the prompt',
     embedding: 'List of numbers for meaning; similar meanings get nearby vectors',
     'rag-chunking': 'Cuts documents into pieces that search can find',
@@ -105,6 +106,7 @@ window.CONCEPTS.add('ai', {
     'am-highrisk': 'Compares pass rates by group on past applicants'
   },
   cards: {
+    'permission-filter': { how: '1-2', ex: '1', vs: '1-2', not: 'an instruction in the prompt', texts: 'aieng#r-access', also: 'security-trimming' },
     // rag
     rag: { how: 'more:1-2', ex: '1', vs: '1-2', not: 'fine-tuning', texts: 'aieng#r-explain design#rag aieng#r-types aieng#r-code chg-rag dai-llm' },
     embedding: { how: '2 more:1', ex: '1', vs: '2', not: 'a token', texts: 'aieng#b-embed' },
@@ -244,7 +246,8 @@ window.CONCEPTS.add('ai', {
         ['60', 'message-batches', 'Batch price', 'half the normal price', 'message-batches.short:1'],
         ['full', 'context-window', "Context window, Claude's current models", 'one million tokens (December 2026)', 'aieng#b-tokens.points:4'],
         ['full', 'am-stream', 'Idle timeout, nginx and AWS load balancer', '60 seconds by default', 'aieng#d-lb.points:4'],
-        ['full', 'eval-set', 'Eval with 40 of 40 right', 'true rate of 91% or more, at a 95% level', 'design#aieval.deep:1/2']
+        ['full', 'eval-set', 'Eval with 40 of 40 right', 'true rate of 91% or more, at a 95% level', 'design#aieval.deep:1/2'],
+        ['60', 'step-limit', 'Limits for one run of an agent', '8 steps, 60 seconds, 20 cents, for example', 'step-limit.ex:1 step-limit.short:1']
       ],
       protocol: [
         ['60', 'mcp', 'Current MCP version', '2026-07-28, stateless (December 2026)', 'mcp.more:4'],
