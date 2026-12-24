@@ -455,6 +455,10 @@ window.DATA_FILES = {
     "data/charts/design.js",
     "data/charts/devops.js",
     "data/charts/incident.js",
-    "data/charts/sections.js"
+    "data/charts/linux.js",
+    "data/charts/network.js",
+    "data/charts/sections.js",
+    "data/charts/support.js",
+    "data/charts/web.js"
   ]
 };

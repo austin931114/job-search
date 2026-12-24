@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: One nc test, four answers
+  accDescr: Run nc from where the app runs. Each of its four answers points to another place: DNS, the app's login, the route or firewall, or a database that does not listen.
+  a[Test where the app runs]:::key --> n{{Does the name resolve?}}
+  n -->|no| d[DNS]
+  n -->|yes| q{{What does nc say?}}
+  q -->|connected| ok[Path is fine: check login]:::good
+  q -->|timeout| t[Route or security group]
+  q -->|refused| r[Nothing listens there]

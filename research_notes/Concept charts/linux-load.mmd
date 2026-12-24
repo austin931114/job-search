@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: The load average is 8. Is that bad?
+  accDescr: Compare the load with the number of CPUs. If it is higher, look at top: a busy CPU means a hungry process, an idle CPU means tasks that wait for the disk, and high steal means the host or used-up CPU credits.
+  a([Load average is 8]) --> n{{More than your CPUs?}}
+  n -->|no| ok[Usually fine]:::good
+  n -->|yes| c{{What does top show?}}
+  c -->|CPU busy| p[Find the top process]
+  c -->|CPU idle| d[Tasks wait for disk]:::key
+  c -->|steal high| h[Host or CPU credits]

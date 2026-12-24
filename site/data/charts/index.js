@@ -43,5 +43,16 @@ window.CHART_FILES = {
   "devops#state": "data/charts/devops.js",
   "devops#svc": "data/charts/devops.js",
   "incident#res-dr": "data/charts/incident.js",
-  "sup-dep-basics": "data/charts/sections.js"
+  "linux#load": "data/charts/linux.js",
+  "linux#strace": "data/charts/linux.js",
+  "linux#typels": "data/charts/linux.js",
+  "network#dhcp": "data/charts/network.js",
+  "network#dns": "data/charts/network.js",
+  "network#down": "data/charts/network.js",
+  "network#http": "data/charts/network.js",
+  "network#nc": "data/charts/network.js",
+  "sup-dep-basics": "data/charts/sections.js",
+  "support#r-method": "data/charts/support.js",
+  "web#sso": "data/charts/web.js",
+  "web#web-oauth": "data/charts/web.js"
 };

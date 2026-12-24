@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: You type ls and press Enter
+  accDescr: The shell finds the program, copies itself with fork, and the copy becomes ls with exec. ls asks the kernel for the folder, and the shell takes the exit code before it shows the prompt.
+  a([You type ls]) --> b{{Does the shell find it?}}
+  b -->|no| x[command not found]:::bad
+  b -->|yes| f[fork: shell copies itself]
+  f --> m{{May it run?}}
+  m -->|no| y[Permission denied]:::bad
+  m -->|yes| e[exec: copy becomes ls]:::key
+  e --> k[Kernel reads the folder]
+  k --> z[Exit code, then prompt]

@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: What 401, 403, 502 and 504 mean
+  accDescr: The load balancer sends 502 when the app gives a bad answer or hangs up, and 504 when none comes in time. An app that answers sends 401 when it does not know you, and 403 when it knows you and still says no.
+  lb([Load balancer asks app]) --> app{{Does the app answer?}}
+  app -->|badly, or hangs up| e502[502: bad answer, or crash]:::bad
+  app -->|in time| who{{Who are you?}}
+  app -->|too late| e504[504: nothing in time]:::bad
+  who -->|unknown| e401[401: check the token]:::bad
+  who -->|known| may{{Are you allowed?}}
+  may -->|no| e403[403: not allowed]:::key
+  may -->|yes| ok[200: here it is]:::good

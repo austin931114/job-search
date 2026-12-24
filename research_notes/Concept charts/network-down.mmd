@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: "My website is down": from outside in
+  accDescr: First ask who is affected, what they see and what changed. Then test the name, port 443 and the answer. The first test that fails names the layer.
+  a[Ask: who, what, what changed]:::key --> n{{Does the name resolve?}}
+  n -->|no| d[DNS]
+  n -->|yes| p{{Does port 443 connect?}}
+  p -->|timeout| f[Route, security group, network ACL]
+  p -->|refused| l[Nothing listens]
+  p -->|yes| s{{Which status code?}}
+  s -->|502, 504| t[Targets of the load balancer]
+  s -->|500| g[The app's log]

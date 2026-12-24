@@ -1,0 +1,10 @@
+sequenceDiagram
+  accTitle: DHCP: four messages to get an address
+  accDescr: A new laptop sends discover to the whole local network. A server offers an address, the laptop requests it, again to all, and the server acknowledges and lends it with mask, router and DNS server.
+  participant L as New laptop
+  participant S as DHCP server
+  L->>S: Discover: is anybody there? (to all)
+  S-->>L: Offer: take 10.0.0.25
+  L->>S: Request: yes, please (to all)
+  S-->>L: Acknowledge: lent, with mask, router and DNS
+  Note over L,S: No answer? The laptop gives itself 169.254.x.x

@@ -1,0 +1,262 @@
+#!/usr/bin/env node
+// Sorts new job postings before anyone reads them. It opens each posting, applies the plain
+// rules in tools/job-rules.mjs, and prints one line for each, best first, with the reason.
+// No model reads anything, so it costs no tokens.
+//
+// Where the postings come from:
+//   node tools/prescreen.mjs                 the lines under Pending in pipeline.md without a triage note
+//   node tools/prescreen.mjs --dropped       jobs that today's scan dropped on title or place and that
+//                                            pass the title and place rules here
+//   node tools/prescreen.mjs --dropped --days 3   the last 3 days, today included
+//   node tools/prescreen.mjs <link> ...      these links
+//   node tools/prescreen.mjs --file jobs.txt one job a line: link | employer | title | place
+//
+// Options:
+//   --write        save the result: a job the rules stop moves to Processed with the reason, the others
+//                  get a `rules` note. With --dropped, the jobs that pass are added under Pending.
+//   --all          also list the jobs the rules stop
+//   --max 50       read at most 50 postings
+//   --json <file>  write the results to a file, for another tool
+//
+// Read the jobs marked `read` first, then `maybe`. The rules know the title, place, pay, years and
+// travel. They do not know whether the work itself fits, so a person or a model still reads those.
+//
+// It reuses career-ops' own readers and writers, so career-ops/ must be installed. Without --write
+// it changes no file in the repository.
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checkJob, checkPlace, toolsIn, LIMITS } from './job-rules.mjs';
+import { each, openReader, postingKey } from './read-posting.mjs';
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CO = join(ROOT, 'career-ops');
+const DATA = join(ROOT, 'career-data');
+const FILES = { pipeline: join(DATA, 'data', 'pipeline.md'), tracker: join(DATA, 'data', 'applications.md'), history: join(DATA, 'data', 'scan-history.tsv') };
+export const load = (rel) => import(pathToFileURL(join(CO, rel)).href);
+// Optional, and not in git: a file with more steps for this computer. It says itself what it does.
+const ADDON = join(ROOT, 'private', 'career-profile', 'local-steps.mjs');
+
+const DAY = 24 * 60 * 60 * 1000;
+export const isoDay = (ms = Date.now()) => new Date(ms - new Date(ms).getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+const daysSince = (day, today) => Math.round((Date.parse(today) - Date.parse(day)) / DAY);
+const readText = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '');
+const plain = (s) => String(s ?? '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/\b(?:inc|llc|ltd|corp|corporation|company|co|the|group|holdings)\b/g, ' ').replace(/[^a-z0-9]/g, '');
+const sameJob = (company, title) => `${plain(company)}|${plain(title)}`;
+
+// ── What the system knows already ───────────────────────────────────
+
+const SENT = /^(?:applied|assessment|interview|offer|rejected|no response|responded)/i;
+export function readTracker(text) {
+  const rows = [];
+  for (const line of text.split('\n')) {
+    const c = line.split('|').map((x) => x.trim());
+    if (!/^\d+$/.test(c[1] ?? '')) continue;
+    rows.push({ n: Number(c[1]), date: c[2], company: c[3], title: c[4], status: (c[6] ?? '').replace(/\*/g, ''), sent: SENT.test((c[6] ?? '').replace(/\*/g, '')), links: line.match(/https?:\/\/[^\s)|>\]]+/g) ?? [] });
+  }
+  return rows;
+}
+// The jobs of pipeline.md: { line, url, company, title, place, posted, note, section }.
+export function readPipeline(text) {
+  const jobs = [];
+  let section = '';
+  for (const line of text.split('\n')) {
+    if (/^##\s/.test(line)) section = line.replace(/^#+\s*/, '').trim().toLowerCase();
+    if (!/^- \[[ x]\]/.test(line)) continue;
+    const c = line.replace(/^- \[[ x]\]\s*/, '').split(' | ').map((x) => x.trim());
+    const url = c.find((x) => /^https?:\/\//.test(x)) ?? '';
+    const field = (name) => (c.find((x) => x.startsWith(`${name}:`)) ?? '').slice(name.length + 1).trim();
+    jobs.push({ line, url, section, company: c[1] ?? '', title: c[2] ?? '', place: /^[a-z]+:/i.test(c[3] ?? '') ? '' : c[3] ?? '', posted: field('posted'), note: field('note') });
+  }
+  return jobs;
+}
+export function openRecords({ files = FILES, today = isoDay() } = {}) {
+  const tracker = readTracker(readText(files.tracker));
+  const pipeline = readPipeline(readText(files.pipeline));
+  const byLink = new Map(tracker.flatMap((r) => r.links.map((u) => [postingKey(u), r])));
+  const byJob = new Map(tracker.map((r) => [sameJob(r.company, r.title), r]));
+  // What stands in the way of applying, or null.
+  function flag(job) {
+    const own = byLink.get(postingKey(job.url)) ?? byJob.get(sameJob(job.company, job.title));
+    if (own) return `in the tracker as #${own.n} (${own.status} ${own.date})`;
+    const recent = tracker.filter((r) => r.sent && plain(r.company) === plain(job.company) && daysSince(r.date, today) <= LIMITS.employerDays);
+    if (recent.length >= LIMITS.employerMax) return `employer limit: ${recent.length} applications in ${LIMITS.employerDays} days`;
+    return null;
+  }
+  return { tracker, pipeline, flag, files };
+}
+
+// ── The screening ───────────────────────────────────────────────────
+
+// Reads and checks every job of `list` ({ url, company, title, place, posted }). Returns the same
+// jobs with { verdict, score, line, age, error, addon }.
+export async function screen(list, { records, today = isoDay(), log = () => {}, reader = openReader(), workers = 6 } = {}) {
+  const { parseYearsRequirement } = await load('jd-years.mjs');
+  const addon = existsSync(ADDON) ? await import(pathToFileURL(ADDON).href) : null;
+  const cv = readText(join(DATA, 'cv.md'));
+  const cvTools = cv ? toolsIn(cv) : null;
+  const out = [];
+  let done = 0;
+  await each(list, workers, async (job) => {
+    const posting = await reader.read(job.url);
+    if (++done % 50 === 0) log(`${done} of ${list.length} postings read`);
+    if (posting.closed) return out.push({ ...job, verdict: 'skip', score: 0, stops: ['closed'], line: 'skip: closed' });
+    if (posting.error) return out.push({ ...job, verdict: 'unread', score: 0, stops: [], line: `not read: ${posting.error}`, error: posting.error });
+    const title = posting.title || job.title;
+    const place = [...new Set([posting.location, job.place].filter(Boolean))].join(' · ');
+    const result = checkJob({ title, company: job.company, location: posting.location || job.place, text: posting.text, pay: posting.pay }, { years: parseYearsRequirement(posting.text), cvTools });
+    const posted = posting.posted || job.posted;
+    const age = /^\d{4}-/.test(posted ?? '') ? Math.max(0, daysSince(posted, today)) : null;
+    const flag = records?.flag({ ...job, title }) ?? null;
+    if (flag && result.verdict !== 'skip') { result.verdict = 'skip'; result.stops.push(flag); result.line = `skip: ${flag}`; }
+    const own = result.verdict !== 'skip' ? addon?.check?.([title, ...posting.text.split(/\n|(?<=[a-z0-9)]{2}[.!?;])\s+(?=[A-Z])/)], posting.questions ?? []) : null;
+    out.push({ ...job, title, place, posted, age, ...result, addon: own?.drop?.length ? own.drop : null, addonNotes: own?.notes ?? [] });
+  });
+  const order = { read: 0, maybe: 1, unread: 2, skip: 3 };
+  return out.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (a.age ?? 99) - (b.age ?? 99) || a.company.localeCompare(b.company));
+}
+
+const clip = (s, n) => (String(s ?? '').length > n ? `${String(s).slice(0, n - 1)}…` : String(s ?? ''));
+export const reason = (job) => job.line.replace(/^(?:read|maybe|skip)(?: [\d.]+)?: /, '');
+export function report(results, { all = false, print = console.log } = {}) {
+  const shown = results.filter((j) => !j.addon);
+  for (const [verdict, head] of [['read', 'READ FIRST'], ['maybe', 'MAYBE'], ['unread', 'NOT READ (open by hand)'], ['skip', 'SKIPPED']]) {
+    const group = shown.filter((j) => j.verdict === verdict);
+    if (!group.length || (verdict === 'skip' && !all)) continue;
+    print(`\n${head} (${group.length})`);
+    for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.age != null ? ` | ${j.age}d` : ''} | ${j.url}`);
+  }
+  const own = results.filter((j) => j.addon && j.verdict !== 'skip');
+  if (own.length) {
+    print(`\nRuled out by the add-on: ${own.length} (a plain word search; open any that look wrong):`);
+    for (const j of own) print(`  ${clip(j.company, 28)} | ${clip(j.title, 60)} | "${clip(j.addon.join('", "'), 60)}" | ${j.url}`);
+  }
+  const why = {};
+  for (const j of shown.filter((x) => x.verdict === 'skip')) for (const s of new Set((j.stops.length ? j.stops : ['points']).map((x) => x.replace(/:.*| \d+%.*| as #.*/, '')))) why[s] = (why[s] ?? 0) + 1;
+  const n = (v) => shown.filter((j) => j.verdict === v).length;
+  print(`\n${results.length} postings: ${n('read')} read first, ${n('maybe')} maybe, ${n('skip')} skipped, ${n('unread')} not read${own.length ? `, ${own.length} ruled out by the add-on` : ''}.`);
+  if (n('skip')) print(`Skipped for: ${Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}.${all ? '' : ' List them with --all.'}`);
+}
+
+// ── Saving ──────────────────────────────────────────────────────────
+
+const oneLine = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/\|/g, '/').trim();
+// The new text of pipeline.md. A stopped job leaves Pending for the end of Processed, in the form
+// triage uses. The others keep their line and get a `rules` note. A job the add-on rules out keeps
+// its line as it is.
+export function markPipeline(text, results, today) {
+  const byLine = new Map(results.filter((j) => j.pipelineLine).map((j) => [j.pipelineLine, j]));
+  const processed = [];
+  let marked = 0;
+  const lines = text.split('\n').flatMap((line) => {
+    const j = byLine.get(line);
+    if (!j || j.addon || j.verdict === 'unread') return [line];
+    if (j.verdict === 'skip') {
+      processed.push(`- [x] #-- | ${j.url} | skipped (rules ${today}: ${oneLine(j.company)} ${oneLine(j.title)}: ${oneLine(reason(j))})`);
+      return [];
+    }
+    marked++;
+    const note = `rules ${j.verdict} ${j.score.toFixed(1)} (${today}): ${oneLine(reason(j))}`;
+    return [/ \| note: /.test(line) ? line.replace(/ \| note: /, ` | note: ${note}; `) : `${line} | note: ${note}`];
+  });
+  let out = lines.join('\n');
+  if (processed.length) out = /^## Processed/m.test(out) ? `${out.replace(/\s*$/, '')}\n${processed.join('\n')}\n` : `${out.replace(/\s*$/, '')}\n\n## Processed\n\n${processed.join('\n')}\n`;
+  return { text: out, skipped: processed.length, marked };
+}
+// Adds jobs that passed to pipeline.md and the scan log, through career-ops' own writers.
+export async function addToPipeline(results, source, today) {
+  const scan = await load('scan.mjs');
+  const offers = results.filter((j) => !j.addon && (j.verdict === 'read' || j.verdict === 'maybe')).map((j) => ({
+    url: j.url, company: j.company, title: j.title, location: j.place, source, postedAt: j.posted ? Date.parse(j.posted) : undefined,
+    note: [`rules ${j.verdict} ${j.score.toFixed(1)}: ${reason(j)}`, ...(j.addonNotes ?? [])].join('; '),
+  }));
+  const added = await scan.appendToPipeline(offers);
+  await scan.appendToScanHistory(offers, today, 'added');
+  return added;
+}
+
+// ── The command ─────────────────────────────────────────────────────
+
+function parseArgs(argv) {
+  const opts = { links: [], dropped: false, days: 1, write: false, all: false, max: Infinity, json: null, file: null };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--dropped') opts.dropped = true;
+    else if (a === '--write') opts.write = true;
+    else if (a === '--all') opts.all = true;
+    else if (a === '--days' || a === '--max') opts[a.slice(2)] = Number(argv[++i]);
+    else if (a === '--json' || a === '--file') opts[a.slice(2)] = argv[++i];
+    else if (/^https?:\/\//.test(a)) opts.links.push(a);
+    else return null;
+  }
+  return Number.isNaN(opts.days) || Number.isNaN(opts.max) ? null : opts;
+}
+
+// Jobs the scanner dropped on title or place that pass the title and place rules here.
+export async function droppedJobs(records, { today, days }) {
+  const { parseScanHistoryLine, scanHistoryDataLines } = await load('lib/scan-history-columns.mjs');
+  const from = isoDay(Date.parse(`${today}T12:00:00`) - (days - 1) * DAY);
+  const known = new Set(records.pipeline.map((j) => postingKey(j.url)));
+  const jobs = new Map();
+  let rows = 0;
+  for (const line of scanHistoryDataLines(readText(records.files.history))) {
+    const r = parseScanHistoryLine(line);
+    const key = postingKey(r.url);
+    if (r.status === 'added' || r.status === 'skipped_expired') { known.add(key); jobs.delete(key); }
+    if ((r.status !== 'skipped_title' && r.status !== 'skipped_location') || r.first_seen < from || known.has(key)) continue;
+    rows++;
+    const c = checkJob({ title: r.title, company: r.company, location: r.location });
+    const place = checkPlace({ title: r.title, location: r.location });
+    if (c.stops.length || c.facts.group === 'far' || c.facts.group === 'model' || (place.ok === null && /unclear|not stated$/.test(place.why))) continue;
+    jobs.set(key, { url: r.url, company: r.company, title: r.title, place: r.location, posted: /^\d{4}-/.test(r.posted_at ?? '') ? r.posted_at.slice(0, 10) : '' });
+  }
+  return { rows, jobs: [...jobs.values()] };
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (!opts) {
+    console.error('Usage: node tools/prescreen.mjs [--dropped [--days N]] [--write] [--all] [--max N] [--json file] [--file list.txt] [links]');
+    process.exit(1);
+  }
+  if (!existsSync(join(CO, 'scan.mjs'))) {
+    console.error('career-ops/ is not installed in this folder. README.md has the setup steps.');
+    process.exit(1);
+  }
+  const today = isoDay();
+  const records = openRecords({ today });
+  const log = (s) => process.stderr.write(`[${new Date().toTimeString().slice(0, 8)}] prescreen: ${s}\n`);
+  let list;
+  if (opts.links.length || opts.file) {
+    const lines = opts.file ? readText(opts.file).split('\n').filter((l) => /https?:\/\//.test(l)) : opts.links;
+    const byKey = new Map(records.pipeline.map((j) => [postingKey(j.url), j]));
+    list = lines.map((l) => {
+      const c = l.replace(/^- \[[ x]\]\s*/, '').split('|').map((x) => x.trim());
+      const known = byKey.get(postingKey(c[0]));
+      return { url: c[0], company: c[1] ?? known?.company ?? '', title: c[2] ?? known?.title ?? '', place: c[3] ?? known?.place ?? '', posted: known?.posted ?? '' };
+    });
+  } else if (opts.dropped) {
+    const found = await droppedJobs(records, { today, days: opts.days });
+    log(`${found.rows} jobs dropped on title or place; ${found.jobs.length} pass the title and place rules here`);
+    list = found.jobs;
+  } else {
+    list = records.pipeline.filter((j) => j.section === 'pending' && j.line.startsWith('- [ ]') && j.url && !/\b(?:triage|rules (?:read|maybe)|quick fit|OWNER)\b/i.test(j.note + j.place)).map((j) => ({ ...j, pipelineLine: j.line }));
+  }
+  if (list.length > opts.max) { log(`reading the first ${opts.max} of ${list.length}`); list = list.slice(0, opts.max); }
+  if (!list.length) return console.log('Nothing to screen.');
+  const results = await screen(list, { records, today, log });
+  report(results, { all: opts.all });
+  if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ pipelineLine, line, addon, addonNotes, ...j }) => ({ ...j, reason: reason({ line }) })), null, 1));
+  if (!opts.write) return;
+  if (opts.dropped) return console.log(`\n${await addToPipeline(results, 'prescreen-dropped', today)} jobs added under Pending in pipeline.md.`);
+  const { withPipelineLock } = await load('pipeline-lock.mjs');
+  const { atomicWriteFile } = await load('scan.mjs');
+  await withPipelineLock(FILES.pipeline, async () => {
+    const next = markPipeline(readText(FILES.pipeline), results, today);
+    atomicWriteFile(FILES.pipeline, next.text);
+    console.log(`\nSaved in pipeline.md: ${next.skipped} moved to Processed, ${next.marked} marked.`);
+  });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

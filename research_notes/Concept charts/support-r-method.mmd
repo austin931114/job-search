@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: How to troubleshoot, as a loop
+  accDescr: Say the problem back, ask what changed, and help people first. Then narrow it down from the outside in, one change at a time, and run the same small test again until it passes.
+  a[Who can't do what?] --> b[What changed just before?]
+  b --> c{{Can people work?}}
+  c -->|no| d[Help first, perhaps roll back]
+  c -->|yes| e[Smallest test that fails]
+  d --> e
+  e --> f[Narrow down, change one thing]:::key
+  f --> g{{Does the test pass?}}
+  g -->|no| f
+  g -->|yes| h[Write down the cause]:::good

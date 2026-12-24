@@ -219,6 +219,11 @@ function problemsOf(c, d) {
   if (seq && d.messages > LIMIT.messages) p.push(d.messages + ' messages, at most ' + LIMIT.messages);
   d.boxes.forEach((b) => { if (b.n > LIMIT.words + (b.note ? 3 : 0)) p.push('the box "' + b.s + '" has ' + b.n + ' words, at most ' + (LIMIT.words + (b.note ? 3 : 0))); if (b.rows > 5) p.push('the table "' + b.s + '" has ' + b.rows + ' rows, at most 5'); });
   d.labels.forEach((l) => { if (l.n > LIMIT.label) p.push('the label "' + l.s + '" has ' + l.n + ' words, at most ' + LIMIT.label); });
+  // A message of a sequence can take several printed lines, so its words are counted in the source.
+  if (seq) c.src.split('\n').forEach((l) => {
+    const t = (/^\s*\w+\s*-{1,2}(?:>>?|x|\))\s*[+-]?\w+\s*:\s*(.+)$/.exec(l) || [])[1], n = t ? t.replace(/<br\s*\/?>/g, ' ').split(/\s+/).filter((x) => /[\p{L}\p{N}]/u.test(x)).length : 0;
+    if (n > LIMIT.label) p.push('the message "' + t + '" has ' + n + ' words, at most ' + LIMIT.label);
+  });
   const keys = d.boxes.filter((b) => b.cls === 'key').length;
   if (keys !== 1) p.push(keys + ' boxes are marked as the one that matters most, not 1');
   if (d.w > LIMIT.width) p.push('it is ' + d.w + ' px wide, at most ' + LIMIT.width);

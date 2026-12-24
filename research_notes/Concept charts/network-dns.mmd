@@ -1,0 +1,16 @@
+sequenceDiagram
+  accTitle: DNS: who asks whom
+  accDescr: Your device asks a resolver. With no saved copy, the resolver asks a root server, then a .com server, then the domain's own servers. It saves the address for its TTL and passes it on.
+  participant B as Your device
+  participant R as Resolver
+  participant N as Root and .com
+  participant A as Domain's servers
+  B->>R: example.com?
+  R->>N: No copy? Ask root
+  N-->>R: Go to .com
+  R->>N: Ask .com
+  N-->>R: Domain's servers
+  R->>A: Address?
+  A-->>R: 203.0.113.10, TTL 300
+  Note over R: Saved for the TTL
+  R-->>B: 203.0.113.10

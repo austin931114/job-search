@@ -5,7 +5,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'mock-interview-test-'));
@@ -17,6 +17,7 @@ function learner(log) {
   const env = Object.assign({}, process.env, { ANSWERS_FILE: file, MOCK_SESSION: session }); delete env.MOCK_SERVER;
   return {
     run(line, more) { const r = spawnSync(process.execPath, [path.join(HERE, 'mock.mjs')].concat(line.split(' '), more || []), { env, encoding: 'utf8' }); assert.ok(!r.stderr, r.stderr); return { out: r.stdout, code: r.status }; },
+    later: (line) => new Promise((done) => { const p = spawn(process.execPath, [path.join(HERE, 'mock.mjs')].concat(line.split(' ')), { env }); let out = ''; p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; }); p.on('close', (code) => done({ out, code })); }),
     log: () => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []),
     s: () => JSON.parse(fs.readFileSync(session, 'utf8')),
     now() { const s = this.s(); return s.queue[s.idx]; }
@@ -82,16 +83,19 @@ ok('a full technical round, up to the summary', () => {
   assert.strictEqual(L.run('status').code, 1, 'the interview is over');
 });
 
+// Many rounds, so 4 run at the same time, each with its own learner. More would load the computer too much.
+const jobs = learner().run('start --job xx').out.match(/Job families: (.*)/)[1].split(', '), bad = [];
+const rounds = [].concat(...jobs.map((j) => ['recruiter', 'tech', 'final'].map((r) => [j, r])));
+await Promise.all([1, 2, 3, 4].map(async () => {
+  const L = learner();
+  for (let x; (x = rounds.shift());) {
+    const [j, r] = x, a = await L.later('start --job ' + j + ' --round ' + r);
+    if (a.code || !L.s().queue.some((y) => y.kind === 'own story')) bad.push(j + ' ' + r + ' ' + a.out.slice(0, 80));
+    else if (r === 'tech' && !L.s().queue.some((y) => y.kind === 'find the cause') && !/No "find the cause" task/.test(a.out)) bad.push(j + ' ' + r + ' says nothing about the task');
+  }
+}));
 ok('every job family has a recruiter, a technical and a final round, each with an own story', () => {
-  const L = learner(), jobs = L.run('start --job xx').out.match(/Job families: (.*)/)[1].split(', ');
-  assert.ok(jobs.length > 15, jobs.length);
-  const bad = [];
-  jobs.forEach((j) => ['recruiter', 'tech', 'final'].forEach((r) => {
-    const a = L.run('start --job ' + j + ' --round ' + r);
-    if (a.code || !L.s().queue.some((x) => x.kind === 'own story')) bad.push(j + ' ' + r + ' ' + a.out.slice(0, 80));
-    else if (r === 'tech' && !L.s().queue.some((x) => x.kind === 'find the cause') && !/No "find the cause" task/.test(a.out)) bad.push(j + ' ' + r + ' says nothing about the task');
-  }));
-  assert.deepStrictEqual(bad, []);
+  assert.ok(jobs.length > 15, jobs.length); assert.strictEqual(rounds.length, 0); assert.deepStrictEqual(bad, []);
 });
 
 ok('an employer card and a set', () => {

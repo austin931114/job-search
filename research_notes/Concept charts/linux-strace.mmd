@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: A process hangs: start with its state
+  accDescr: The state in ps decides the tool. Running with a full CPU: busy in its own code. Sleeping: strace shows the call that does not return. State D: /proc shows where in the kernel it waits.
+  a([A process hangs]) --> s{{Which state in ps?}}
+  s -->|running, full CPU| r[Busy in own code]
+  s -->|sleeping| t["strace -p PID"]:::key
+  s -->|state D| d["Waits in the kernel: wchan"]
+  t -->|read on a socket| o[Other side is slow]
+  t -->|futex| l[Waits for a lock]

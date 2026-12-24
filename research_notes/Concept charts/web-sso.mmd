@@ -1,0 +1,13 @@
+sequenceDiagram
+  accTitle: Single sign-on with SAML
+  accDescr: The app sends the browser to the company's sign-in. The company returns a signed note, and the app checks its signature with the company's certificate that it saved. If that copy is old, the whole company fails.
+  participant B as Browser
+  participant A as App
+  participant C as Company sign-in
+  B->>A: Open the app
+  A-->>B: Go to your company
+  B->>C: Sign in
+  C-->>B: Signed SAML response
+  B->>A: Hands it over
+  Note over B,A: App has the old certificate? Whole company fails
+  A-->>B: Signed in
