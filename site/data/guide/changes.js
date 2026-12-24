@@ -773,7 +773,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Since November 2025, a distribution can subscribe to a flat-rate pricing plan instead of paying by usage. So a CloudFront billing question now starts with whether the distribution is on a plan.",
-          "Since November 2026, CloudFront Functions, the small functions that run at the edge on every request, can call other services with `cf.fetch()`. Before, they could only change the request or the response.",
+          "Since November 2026, CloudFront Functions, the small functions that run at the edge on every request, can call other services with `cf.fetch()`. Before, they could not make network calls.",
           "CloudFront can check a certificate from the viewer (mutual TLS, November 2025) and offers TLS 1.3-only security policies (2025). A security policy sets which TLS versions viewers may use, so an old client can fail after a change."
         ],
         "tier": "more"
@@ -979,7 +979,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Public certificates are becoming server-only: Let's Encrypt dropped client authentication from its default certificates in February 2026 and from all of them in July 2026, and Chrome's root program allows only server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
           "ACM has had ACME endpoints since June 2026, so standard ACME clients can get certificates from it; the ACME client, not ACM, renews those. AWS plans to stop issuing email-validated ACM certificates on March 31, 2027 and to stop renewing them on September 30, 2027, so move them to DNS validation.",
-          "Let's Encrypt's default certificates last 90 days (as of December 2026). It plans 64 days from February 10, 2027 and 45 days from February 16, 2028, so a renewal timer fixed at 60 days will fail. \"On the way: certificates, DNS, CDNs, proxies and load balancers\" has the details.",
+          "Let's Encrypt's default certificates last 90 days (as of December 2026). It plans 64 days from February 10, 2027 and 45 days from February 16, 2028. A renewal timer fixed at 60 days is too slow for a 45-day certificate, and it leaves only 4 days on a 64-day one. \"On the way: certificates, DNS, CDNs, proxies and load balancers\" has the details.",
           "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses.",
           "Since November 21, 2025, Application and Network Load Balancers offer post-quantum key exchange in the security policies with PQ in their name, on TLS 1.3 only. As of December 2026, a new HTTPS listener made in the console gets ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (TLS 1.2 and 1.3), but one made with the CLI, CloudFormation or the CDK without a policy gets ELBSecurityPolicy-2016-08, which still allows TLS 1.0 and 1.1 and has no TLS 1.3."
         ],
@@ -1005,7 +1005,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "ACM document history", "url": "https://docs.aws.amazon.com/acm/latest/userguide/dochistory.html", "why": "198 days, renewal timing, ACME endpoints and email validation." },
       { "title": "AWS What's New: ACM moves from email to DNS validation", "url": "https://aws.amazon.com/about-aws/whats-new/2026/08/AWS-Certificate-Manager-Email-DNS-Switch/", "why": "No new email-validated certificates from March 31, 2027, and no renewals from September 30, 2027." },
       { "title": "Let's Encrypt: upcoming features", "url": "https://letsencrypt.org/upcoming-features/", "why": "OCSP, expiry emails, client authentication (February and July 2026) and the 64-day and 45-day dates." },
-      { "title": "Let's Encrypt: decreasing certificate lifetimes to 45 days", "url": "https://letsencrypt.org/2025/12/02/from-90-to-45", "why": "Why a fixed 60-day renewal will fail, and renewing at two thirds or with ARI." },
+      { "title": "Let's Encrypt: decreasing certificate lifetimes to 45 days", "url": "https://letsencrypt.org/2025/12/02/from-90-to-45", "why": "Why a fixed 60-day renewal is too slow for 45-day certificates, and renewing at two thirds or with ARI." },
       { "title": "Let's Encrypt: 6-day and IP address certificates are generally available", "url": "https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability", "why": "Short-lived and IP address certificates, January 2026." },
       { "title": "Cloudflare Radar 2026 year in review", "url": "https://blog.cloudflare.com/radar-2026-year-in-review/", "why": "The share of post-quantum connections." },
       { "title": "Apple: post-quantum TLS and legacy servers", "url": "https://support.apple.com/en-us/122756", "why": "Why some old servers fail on the larger first message." },
@@ -1974,9 +1974,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**A customer is still on Developer Support. What should they do?** Opt in to Business Support+ before January 1, 2027, when the plan ends, except in AWS GovCloud (US). Otherwise the account drops to Basic Support.",
+          "**What happens to a customer on Developer Support?** The plan's end date is January 1, 2027, except in AWS GovCloud (US). An account that hasn't opted in to Business Support+ by then drops to Basic Support.",
           "**How does a Unified Operations customer get the 5-minute response?** With a technical case: service Incident Detection and Response, category Active Incident, severity Business-critical system down.",
-          "**What happens to Enterprise On-Ramp accounts?** They move to Enterprise Support during 2026 (as of December 2026).",
+          "**What happens to Enterprise On-Ramp accounts?** AWS upgrades them to Enterprise Support, at renewal or in batches, by the plan's end date, January 1, 2027.",
           "**What was the critical target before December 2025?** 1 hour on Business Support and 30 minutes on Enterprise On-Ramp."
         ],
         "tier": "more",
@@ -1998,7 +1998,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "Since December 2, 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations. Developer Support and Business Support took no new customers after that day, and they end on January 1, 2027 together with Enterprise On-Ramp, except in AWS GovCloud (US). Developer and Business Support customers must opt in to Business Support+ before then, and a Developer Support account that doesn't choose drops to Basic Support; Enterprise On-Ramp accounts move to Enterprise Support during 2026 (as of December 2026). \"Support practice and incident handling\" has the whole picture.",
+          "Since December 2, 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations. Developer Support and Business Support took no new customers after that day. January 1, 2027 is the end date of both, and of Enterprise On-Ramp, except in AWS GovCloud (US). AWS told Developer and Business Support customers to opt in to Business Support+ before that date, and a Developer Support account that didn't choose drops to Basic Support; Enterprise On-Ramp accounts were due to move to Enterprise Support during 2026 (as of December 2026). \"Support practice and incident handling\" has the whole picture.",
           "First-response targets on every paid plan: General guidance 24 hours, System impaired 12 hours, Production system impaired 4 hours, Production system down 1 hour. Business-critical system down gets under 30 minutes on Business Support+, under 15 on Enterprise Support and 5 on Unified Operations; before December 2025 it was 1 hour on Business Support and 30 minutes on Enterprise On-Ramp (as of December 2026). They are targets for the first answer, not for the fix; \"How bad is it? Set the severity\" explains how to choose one.",
           "Only Enterprise Support and Unified Operations customers can change a case's severity after opening it. On Basic and Business Support+ the case keeps the severity it was opened with, so the customer tells the support agent when things change (as of December 2026).",
           "On Business Support+ a case starts with an AI assistant, which the customer can skip to open a case directly. The response clock starts when the case is submitted, not at the AI chat (as of December 2026).",
@@ -2035,7 +2035,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "AWS Support: case management", "url": "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html", "why": "Severities, first-response targets, and who can change a severity." },
       { "title": "AWS Support plans", "url": "https://aws.amazon.com/premiumsupport/plans/", "why": "Plans and Ops Agent credits." },
       { "title": "AWS Support pricing", "url": "https://aws.amazon.com/premiumsupport/pricing/", "why": "The price of each plan." },
-      { "title": "AWS Support: end of support for older plans", "url": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html", "why": "Plans that end on January 1, 2027." }
+      { "title": "AWS Support: end of support for older plans", "url": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html", "why": "The plans with an end date of January 1, 2027." }
     ]
   },
   {
@@ -2048,7 +2048,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "New Free Tier rules, the lists of closing services, and renamed certifications.",
     "when": "About 3 minutes",
     "summary": [
-      "New accounts get credits and a free plan that closes after 6 months unless it moves to a paid plan.",
+      "New customers get credits on the free plan or the paid plan. A free-plan account closes after 6 months unless it moves to a paid plan.",
       "AWS lists services in maintenance (no new customers) and in sunset (an end date is set).",
       "SysOps Administrator is now the CloudOps Engineer exam (SOA-C03)."
     ],
@@ -2056,14 +2056,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "How does the AWS Free Tier work for a new account today?",
-        "p": "A new account gets credits, and its free plan is temporary. It gets $100 in credits at sign-up and up to $100 more. A free-plan account closes after 6 months or when the credits run out, unless it moves to a paid plan. AWS keeps the content for 90 days after that, and an upgrade in that time keeps the account.",
+        "p": "A new customer picks the free plan or the paid plan, and gets $100 in credits at sign-up and up to $100 more on either one. A free-plan account closes after 6 months or when the credits run out, unless it moves to a paid plan. AWS keeps the content for 90 days after that, and an upgrade in that time keeps the account.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "Since July 2025, a new account gets $100 in credits at sign-up and can get up to $100 more.",
+          "Since July 2025, a new customer gets $100 in credits at sign-up and can get up to $100 more, on the free plan or the paid plan.",
           "The free plan covers select services and ends after 6 months or when the credits run out, whichever comes first.",
           "AWS keeps the content of a closed account for 90 days, and an upgrade to a paid plan in that time keeps the account.",
           "A service in maintenance takes no new customers, and a service in sunset has an end date.",
@@ -2098,7 +2098,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "Since July 2025, new accounts get $100 in credits at sign-up and up to $100 more, on a free plan with select services, and a free-plan account closes after 6 months or when the credits run out unless it moves to a paid plan. AWS keeps the content of a closed account for 90 days, and an upgrade in that time keeps the account (as of December 2026). A billing case about a closed new account often starts here.",
+          "Since July 2025, new customers get $100 in credits at sign-up and up to $100 more, on the free plan or the paid plan. The free plan covers select services, and a free-plan account closes after 6 months or when the credits run out unless it moves to a paid plan. AWS keeps the content of a closed account for 90 days, and an upgrade in that time keeps the account (as of December 2026). A billing case about a closed new account often starts here.",
           "AWS keeps two public lists: services in maintenance take no new customers (for example Cloud9, CloudSearch and Kendra), and services in sunset have an end date (for example WorkMail on March 31, 2027) (as of December 2026). The maintenance page gives the day of the announcement, which can come before the day a service stops taking new customers, so open the service's own page before you quote a date."
         ],
         "tier": "more"
@@ -2130,7 +2130,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       { "title": "AWS Free Tier", "url": "https://aws.amazon.com/free/", "why": "Credits and the free plan." },
       { "title": "AWS What's New: the new Free Tier", "url": "https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/", "why": "Announced July 16, 2025." },
-      { "title": "AWS Billing: Free Tier plans", "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html", "why": "What happens when a free plan ends, and the 90 days." },
+      { "title": "AWS Billing: Free Tier plans", "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html", "why": "Credits on both plans, what happens when a free plan ends, and the 90 days." },
       { "title": "AWS services in maintenance", "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html", "why": "Services that take no new customers." },
       { "title": "AWS services in sunset", "url": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html", "why": "Services with an end date." },
       { "title": "AWS Certification: coming soon", "url": "https://aws.amazon.com/certification/coming-soon/", "why": "SOA-C03 and its dates." },
@@ -2426,7 +2426,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "You deploy a new daily DAG on Airflow 3 with a start date six months back. How many runs do you get, and how do you load the past?",
-        "a": "One run, for the latest date, because catchup is off by default in Airflow 3. For the past I'd run `airflow backfill create --dag-id ... --from-date ... --to-date ...` with a low `--max-active-runs`, and make each run read only its own data interval, so reruns don't make duplicates."
+        "a": "One run, for the latest date, because catchup is off by default in Airflow 3. For the past I'd run `airflow backfill create --dag-id ... --from-date ... --to-date ...` with a low `--max-active-runs`, and make each run read only its own data interval, so reruns don't make duplicates. With a bare cron string that interval is empty, so I'd give `CronTriggerTimetable` an `interval`, or set `create_cron_data_intervals=True`."
       },
       {
         "q": "After a move to Airflow 3, a daily DAG succeeds but its query returns no rows. What do you suspect?",
@@ -2441,7 +2441,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Airflow DAG runs: catchup", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html", "why": "Catchup is off by default." },
       { "title": "Airflow backfill", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html", "why": "The backfill command and its options." },
       { "title": "Airflow 3.2.0", "url": "https://airflow.apache.org/blog/airflow-3.2.0/", "why": "Asset partitions." },
-      { "title": "Airflow release notes", "url": "https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html", "why": "3.0.0 removed schedule_interval, and 3.4.0 needs Python 3.11 or later." }
+      { "title": "Airflow release notes", "url": "https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html", "why": "3.0.0 removed schedule_interval, and 3.4.0 needs Python 3.11 or later." },
+      { "title": "Airflow timetables", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html", "why": "CronTriggerTimetable and its interval argument." }
     ]
   },
   {
@@ -4018,7 +4019,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "SAP ECC's mainstream maintenance ends at the end of 2027 and extended maintenance at the end of 2030. After that, SAP's largest and most complex customers can keep a supported ECC only through a paid cloud subscription, the SAP ERP, private edition, transition option: they must move to it, on SAP HANA, before the end of 2030, and since SAP's update of October 13, 2026 it may run to December 31, 2035, with further conditions. SAP says it is not an extension of maintenance, so many buying teams will work through an ERP move."
+          "SAP ECC's mainstream maintenance ends at the end of 2027 and extended maintenance at the end of 2030. After that, SAP's largest and most complex customers can keep a supported ECC only through a paid cloud subscription, the SAP ERP, private edition, transition option. They must first move to SAP ERP, private edition, on SAP HANA, before the end of 2030, and then switch to the option in 2031. Since SAP's update of October 13, 2026 it may run to December 31, 2035, with further conditions. SAP says it is not an extension of maintenance, so many buying teams will work through an ERP move."
         ],
         "tier": "more"
       },

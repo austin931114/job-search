@@ -731,7 +731,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Your page calls service A, A calls B, and B calls C. The page, A and B each try a call up to three times. C is down. How many calls can one click cause at C?",
     "o": [
-      "3",
+      "81",
       "9",
       "27",
       "6"
@@ -741,7 +741,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "Tries multiply: 3 x 3 x 3 = 27. This is how a small problem becomes a flood. Try again in one place only, wait longer each time, and stop.",
     "w": [
-      "That is one layer. There are three.",
+      "That is four layers of tries. There are three.",
       "That is two layers.",
       "",
       "Tries multiply. They do not add up."
@@ -1876,8 +1876,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer's prompts grew from 1,000 to 8,000 tokens, and the answers are as short as before. Which number gets clearly worse?",
     "o": [
       "Nothing changes, because only the output tokens take time",
-      "The time to the first token, because the whole prompt is processed before the first word",
-      "The length of the answers, because the model repeats the prompt",
+      "The time to the first token, because the model reads the prompt first",
+      "The length of the answers, because the model repeats parts of the long prompt",
       "Only the accuracy, because a long prompt confuses the model"
     ],
     "a": [
@@ -1909,10 +1909,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "You build a model that predicts which customers cancel next month, from three years of monthly data. Which test gives an honest picture of how it will do live?",
     "o": [
-      "Shuffle all the rows and use 5-fold cross-validation, because it uses all the data",
+      "Shuffle all the rows and use 5-fold cross-validation, because then every row gets tested",
       "Test on the same rows you trained on, to confirm that the model learned them",
       "Pick 20% of the customers at random as the test set, with all their months",
-      "Train on the older months and test on the latest ones, with cleaning steps fitted on the training months only"
+      "Train on the older months and test on the latest, fitting the cleaning on training data"
     ],
     "a": [
       3
@@ -1944,14 +1944,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A cancel model scored well in testing and much worse live. Its training features were built in SQL in the warehouse, and the live features are computed in the app's own code. What is the most likely cause, and the fix?",
     "o": [
       "The model is too small, so train a bigger one on the same features",
-      "Training and serving skew, so build each feature in one code path or a feature store, and log the features that were served",
+      "Training and serving skew, so build each feature in one place for both",
       "Live users act at random, so lower the threshold until the numbers match",
       "The test set was too large, so use a smaller one"
     ],
     "a": [
       1
     ],
-    "e": "Google's Rules of Machine Learning name different code for training and serving as one cause of training and serving skew. Its advice: reuse code between the two, and save the features used at serving time so that you can train on them.",
+    "e": "Google's Rules of Machine Learning name different code for training and serving as one cause of training and serving skew. Its advice: reuse code between the two, and save the features used at serving time so that you can train on them. A feature store also helps: it keeps one definition of each feature for both.",
     "w": [
       "A bigger model learns the training features even better. It does not fix features that differ live.",
       "",

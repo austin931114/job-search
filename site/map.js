@@ -128,7 +128,8 @@
     'over under up down out off as it its their his her your you they them we our not no nor so such can could should would may might must will do does did done ' +
     'has have had having which who whom whose what when where why how all any each every both few more most other some only own same too very just also about ' +
     'after again before between during through while because until against once one two three first last next new use used uses using user get gets got make makes ' +
-    'made need needs run runs work works does right wrong answer option correct best team company customer data').split(' ').forEach(function (w) { COMMON[w] = true; });
+    'made need needs run runs work works does right wrong answer option correct best team company customer data still whether nothing anything something yet now ' +
+    'show shows mean means instead never always many much another within says said say ask asks asked tell tells give gives come comes back go goes take takes').split(' ').forEach(function (w) { COMMON[w] = true; });
   // The words of a text that say what it is about, as word stems, repeats included.
   function stems(text) {
     return String(text || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/[`*"'\u2019()]/g, ' ').split(/[^a-z0-9.+#\/_-]+/).map(function (w) { return w.replace(/^[.\/_-]+|[.\/_-]+$/g, ''); })
@@ -154,12 +155,15 @@
     });
   }
   function bestOf(scores) { var at = -1; scores.forEach(function (x, i) { if (x > 0 && (at < 0 || x > scores[at])) at = i; }); return at; }
-  // Of several subjects that hold a question, the one whose name and titles fit it best.
+  // Of several subjects that hold a question: one that names it by hand (q in subjects.js), then the one whose name and titles
+  // fit it best. This picks the subject that cites the question's source for 77 of 100 of them; the first one would for 21.
   function teacherOf(x, ids) {
     if (ids.length < 2) return ids[0] || '';
     var titles = {}, PL = window.PLACES || {};
     Object.keys(PL).forEach(function (k) { (titles[PL[k][1]] = titles[PL[k][1]] || []).push(PL[k][0]); });
-    var at = bestOf(fit(findWords(x, 30), ids.map(function (id) { var s = subject(id); return stems([s.name, s.name, s.can].concat(titles[id] || []).join(' ')); })));
+    var at = bestOf(fit(findWords(x, 30), ids.map(function (id) { var s = subject(id); return stems([s.name, s.name, s.can].concat(titles[id] || []).join(' ')); })).map(function (n, i) {
+      return n + (split(subject(ids[i]).q).indexOf(x.id) >= 0 ? 8 : 0);
+    }));
     return ids[at < 0 ? 0 : at];
   }
   // The address that opens the text about a question. x: the question; ids: the subjects that may explain it. &t= is its quiz

@@ -41,9 +41,11 @@
   G.topics = (G.topics || []).concat([
     // ---------------------------------------------------------------- the coding round
     { id: "sre-code", group: "rounds-sre", imp: "more", title: "Puzzle or script: what the SRE coding round asks",
-      why: "57 reported coding tasks from SRE, production engineer, DevOps and support interviews, from 15 named employers and some that the reports don't name.",
+      why: "More important: 57 reported coding tasks from SRE, production engineer, DevOps and support interviews, from 15 named employers and some that the reports don't name.",
       terms: ["live-coding", "big-o", "edge-case", "clarifying-question"],
       what: "The question bank behind this site (December 2026) holds 57 coding tasks from SRE, DevOps and support interviews. 29 are algorithm puzzles and 28 are practical scripts. 25 of the 29 puzzles come from Google, Meta, Apple and Bloomberg. [[r-goog-dub r-meta-int e-apple1 e-bb]] Outside those four, most tasks are scripts: read a log, restart a service, automate a cloud task, build a small tool. [[e-etsy e-te r-medianet]] Meta's production engineer screens are mostly files and text. Google's SRE screens mix both, and the follow-ups turn a small task into a question about size. [[r-meta-int r-pf-meta r-goog-dub r-pf-goog]]",
+      short: "Practical tasks are home ground for me, but I get ready for both, because I don't get to choose. For scripts I practice the follow-ups: an empty file, a broken line, a wrong argument, a file that doesn't fit in memory. For puzzles I use about ten patterns, and with a new problem I ask which one it looks like. Then I say the simple version first, with its cost, and improve it.",
+      points: ["Get ready for both kinds, because you don't get to choose.", "For scripts, practice the follow-ups: an empty file, a broken line, a wrong argument, a file that doesn't fit in memory.", "For puzzles, learn about ten patterns instead of hundreds of problems.", "With a new problem, ask which of the patterns it looks like.", "Say the simple version first with its cost, then improve it."],
       table: { head: ["Where", "What came up", "Get ready with"], rows: [
         ["Google, SRE and technical support: 11 puzzles, 5 scripts","Merge sorted lists, a wildcard pattern with follow-ups that end on many machines, a graph, an LRU cache. A file to parse, then an empty file, a huge file and broken lines [[r-goog-dub r-pf-goog r-aced-gq]]", "Ten puzzles for SRE screens, and Too big for one machine"],
         ["Meta, mostly production engineer: 8 puzzles, 9 scripts","Top N words with arguments and errors, words shared by several files, two CSV files joined, top stories above a cutoff. A grid, a palindrome, a sentence rewritten by rules [[r-meta-int r-meta-pe r-meta-e5 r-pf-meta]]", "File tasks that grow"],
@@ -67,9 +69,11 @@
       ] },
 
     { id: "sre-patterns", group: "rounds-sre", imp: "more", title: "Ten puzzles for SRE screens",
-      why: "Two pointers, text tasks and grid or graph search make up more than half of the 29 reported puzzles, and all but one of those come from Google, Meta, Apple and Bloomberg.",
+      why: "More important: two pointers, text tasks and grid or graph search make up more than half of the 29 reported puzzles, and all but one of those come from Google, Meta, Apple and Bloomberg.",
       terms: ["two-pointers", "breadth-first-search", "heap", "binary-search", "lru-cache", "big-o"],
       what: "These ten original tasks have the shapes that came up in SRE and support screens. Each has a plain answer of 10 to 15 lines. Seven of them, with tests and model answers, are in the practice file `labs/support/coding_tasks.py`, and the other three answers are below. The patterns themselves are explained in the solutions guide, in the topic When the coding round is a puzzle. This table only says which idea each task needs and what it costs.",
+      short: "Sorting both together costs n log n, but they're sorted already, so I can do better. I keep one pointer at the start of each list, and each time I take the smaller number and move its pointer. When one list runs out, I add what's left of the other. Every number is looked at once, so the time is one length plus the other, and the memory is the result list.",
+      points: ["Putting the lists together and sorting works, but it costs n log n.", "Keep one pointer per list, take the smaller number each time, and move its pointer.", "When one list runs out, add what's left of the other.", "The time is one length plus the other, O(n + m), and the memory is the result list.", "Test an empty list, equal values, and one list much longer than the other."],
       table: { head: ["Task", "Idea", "Cost"], rows: [
         ["Is a sentence a palindrome, if you ignore case and signs?", "Two pointers, one from each end, that skip what isn't a letter or a digit", "O(n) time, O(1) memory"],
         ["Can the letters be rearranged into a palindrome?", "Count the letters. At most one may appear an odd number of times", "O(n)"],
@@ -106,9 +110,11 @@
       ] },
 
     { id: "sre-files", group: "rounds-sre", imp: "more", title: "File tasks that grow",
-      why: "15 reported tasks read files and count or compare, at Meta, Google, Etsy, Cisco ThousandEyes and others. Several of the reports list follow-ups.",
+      why: "More important: 15 reported tasks read files and count or compare, at Meta, Google, Etsy, Cisco ThousandEyes and others. Several of the reports list follow-ups.",
       terms: ["sort-uniq", "heap", "py-counter", "edge-case", "inverted-index", "regular-expression"],
       what: "The most common practical task reads one or more files and counts or compares something. What makes it a round is the follow-ups: the file is missing, it is empty, N is bigger than the number of words, the file is 50 GB, now there are ten files. 15 of the reported tasks have this shape, most of them at Meta and Google. [[r-meta-int r-meta-pe r-pf-goog e-etsy e-te]] Write the first version so that each follow-up changes only one part of it.",
+      short: "First I'd agree on an example and on what a word is. The script checks its two arguments and exits with 2 if they're wrong, and if it can't read the file, it prints the reason to stderr and exits with 1. Then it reads line by line, counts words in a `Counter`, and prints the top N, with ties in alphabetical order. Time grows with the file, and memory with the different words.",
+      points: ["Agree on an example and on what counts as a word before you write code.", "Check the arguments first, and exit with 2 and a usage line if they're wrong.", "If the file is missing, print its name and the reason to stderr, and exit with 1.", "Read line by line and count the words in a `Counter`, so a big file is no problem.", "Print ties in alphabetical order, and say so when there are fewer words than N."],
       table: { head: ["The follow-up", "Change this", "Say"], rows: [
         ["The file is missing, or N isn't a number", "Check the arguments first. Catch `OSError` around `open`. Print to stderr and exit with 1 or 2", "\"The message names the file and the reason, and the exit code tells a calling script that it failed.\" `argparse` exits with 2 on wrong arguments [[py-argparse]]"],
         ["Fewer different words than N", "Print what there is, and say so", "\"That's not an error. The answer is just shorter.\""],
@@ -138,9 +144,11 @@
       ] },
 
     { id: "sre-bigdata", group: "rounds-sre", imp: "more", title: "Too big for one machine",
-      why: "Google's reported follow-ups ask for this after a file task and after a wildcard task, and the session count from a log has the same follow-up.",
+      why: "More important: Google's reported follow-ups ask for this after a file task and after a wildcard task, and the session count from a log has the same follow-up.",
       terms: ["sessionization", "generator", "kafka-partition", "unix-time"],
       what: "After a working script, interviewers in these reports ask what changes when the input doesn't fit in memory, and then when it doesn't fit on one machine. [[r-pf-goog r-goog-dub]] The answer has three steps. Stream instead of loading. Sort or group outside memory. Split the work by a key, so that everything about one user ends up in one place.",
+      short: "I'd agree on the rule first: a gap of more than 30 minutes starts a new session. I read line by line and keep a list of times per user, because lines from several servers aren't in order. Then I sort each user's times and count the gaps longer than 30 minutes, plus one. If the file doesn't fit in memory, I sort it on disk by user and time, then walk through it once.",
+      points: ["Agree on the rule with an example: a gap of more than 30 minutes starts a new session.", "Ask if the lines are in time order, because lines from several servers aren't.", "Sort each user's times, count the gaps longer than 30 minutes, and add one.", "If the file is too big for memory, sort it on disk by user and time, then walk through it once.", "On many machines, send all lines of one user to the same machine, chosen by a hash of the user."],
       table: { head: ["Size", "What you do", "Watch out for"], rows: [
         ["Fits in memory", "One pass, a dictionary per user. If lines can come out of order, sort each user's times", "One user with millions of lines"],
         ["Bigger than memory, one machine", "Stream the file. Sort it by user and time with `sort`, which uses temporary files (`-T` picks their folder), or merge sorted parts with `sort -m` or `heapq.merge` [[man-sort py-heapq]]", "Disk space for the temporary files"],
@@ -225,9 +233,11 @@
 
     // ---------------------------------------------------------------- the infrastructure design round
     { id: "sre-nalsd", group: "rounds-sre", imp: "more", title: "Design with numbers (NALSD)",
-      why: "Google names the method and asks for the numbers. Design rounds at Cisco ThousandEyes and Meta were about systems at scale. The scaling questions (millions of requests, scaling up or out) are the same skill.",
+      why: "More important: Google names the method and asks for the numbers. Design rounds at Cisco ThousandEyes and Meta were about systems at scale. The scaling questions (millions of requests, scaling up or out) are the same skill.",
       terms: ["nalsd", "peak-load", "latency-and-throughput", "single-point-of-failure", "static-stability"],
       what: "Google's SRE workbook calls it non-abstract large system design: a design is only done when you can say how many machines, disks and network links it needs. Its method asks in turn: is it possible, can we do better, is it feasible at this size, is it resilient, can we do better. [[sre-nalsd]] Reported prompts include real-time analysis of social media posts, ad bidding and a multiplayer game. [[r-pf-goog]] The general sums for a design round are in the design guide, in the topic Numbers: size, load, cost and value. This topic adds the SRE part: machines, disks and failure.",
+      short: "Numbers first: say 10 million requests a day, about 115 a second on average and maybe a few hundred in the busiest hour. If a load test shows one server handles 100 a second, I need about four at the peak, and I'd run six across three zones, so losing a zone leaves four. They sit behind a load balancer and keep no user data in memory. Then comes the database, usually the real limit.",
+      points: ["Turn \"millions\" into requests a second, on average and in the busiest hour.", "Measure what one server can handle with a load test, then work out how many you need.", "Run enough copies that losing a whole zone still leaves enough for the peak.", "Scale out with many small copies that keep no user data in memory, behind a load balancer.", "Look at the database next, because it's usually the real limit."],
       table: { head: ["Step", "Example: 20,000 servers send their logs to one search service"], rows: [
         ["1. One machine first", "Could one program take all the logs? Say what it does with one line"],
         ["2. Load", "20,000 servers x 50 lines a second = 1 million lines a second. At 500 bytes a line, that's 500 MB a second, about 43 TB a day"],
@@ -256,9 +266,11 @@
       ] },
 
     { id: "sre-logpipe", group: "rounds-sre", imp: "more", title: "Design a log pipeline, and the broker inside it",
-      why: "A message broker at Meta, logging in Etsy's platform design, and real-time analysis of posts at Google: three reports, three employers.",
+      why: "More important: a message broker at Meta, logging in Etsy's platform design, and real-time analysis of posts at Google: three reports, three employers.",
       terms: ["kafka-partition", "backpressure", "at-least-once", "kafka-consumer-lag"],
       what: "Most infrastructure designs have a pipe in the middle: many servers send events, a buffer holds them, and several readers use them. Meta's reported prompts include a message broker, and Etsy's platform design included logging. [[r-pf-meta e-etsy]] Kafka is the usual example. A topic is split into partitions, and events with the same key go to the same partition and are read in the order they were written. Events are not deleted when they are read, but after a retention time, and three copies is a common setting. Producers never wait for consumers. [[kafka-intro]]",
+      short: "If 20,000 servers each write 50 lines of 500 bytes a second, that's about 43 terabytes a day, too much for one machine. An agent on each server buffers on disk and sends batches to a broker such as Kafka, with three copies. One reader builds the search index, and another fills cheap storage. If the index falls behind, the broker holds the lines until its retention runs out, so I alert on the lag.",
+      points: ["Do the numbers first: about 43 terabytes a day, so roughly 600 for two weeks before copies and compression.", "An agent on each server keeps a buffer on local disk and sends batches, so a network problem doesn't lose lines.", "The agents send to a broker such as Kafka, partitioned by host, with three copies.", "Two independent readers build the search index and fill the cheap long-term storage.", "Alert on the lag well before the broker's retention time runs out."],
       table: { head: ["Part", "Choose", "Why"], rows: [
         ["An agent on each server", "It reads the log files, buffers on local disk, and sends in batches", "The network or the broker will be down sometimes"],
         ["Broker", "Partitions by a key such as host or service, three copies [[kafka-intro]]", "Order within a key, and it survives a lost machine"],
@@ -283,9 +295,11 @@
       ] },
 
     { id: "sre-metricsys", group: "rounds-sre", imp: "more", title: "Design metrics and alerting",
-      why: "Observability was one focus of an Apple design round and part of Etsy's platform design, and a Datadog SRE design round asked for a metrics and alerting system, with a follow-up on missing and late metrics.",
+      why: "More important: observability was one focus of an Apple design round and part of Etsy's platform design, and a Datadog SRE design round asked for a metrics and alerting system, with a follow-up on missing and late metrics.",
       terms: ["cardinality", "high-cardinality", "metric-counter", "p99"],
       what: "When the design is a monitoring system, or the monitoring part of a bigger design, four questions carry it: how the numbers get in, how many series there are, how you tell a dead source from a quiet one, and how alerts reach a person without a flood. [[e-blind e-etsy]] What to measure and when to wake someone are in the topics What to measure: four signals, and Alerts that are worth waking up for. This topic is the system underneath.",
+      short: "With pull, the monitoring server asks each host for its numbers, so a host that doesn't answer shows right away: the scrape fails and `up` goes to 0. With push, silence is unclear, so I give every source a deadline, say three intervals, and then alert that the data is missing. Late data is still stored, so the graphs fill in. Alerts are grouped by rack, so one dead rack doesn't send a hundred pages.",
+      points: ["With pull, a failed scrape sets `up` to 0, so a host that doesn't answer shows right away.", "With push, silence is unclear, so every source gets a deadline, such as three intervals.", "The alert fires when the series is absent, not only when a value is high.", "Late data is still stored, so the graphs fill in, and the alert is marked as missing data.", "Alerts are grouped by rack, so one dead rack doesn't send a hundred pages."],
       table: { head: ["Question", "One answer", "The fact behind it"], rows: [
         ["Pull or push?", "Pull: the server asks each target over HTTP, so a target that stops answering shows at once. Push through a gateway for short jobs", "Prometheus pulls over HTTP and takes pushes through a gateway [[p-over]]. A failed scrape sets `up` to 0 [[p-jobs]]"],
         ["How many series?", "Count the label combinations before you add a label", "Every unique combination of labels is a new series. Don't use user IDs or email addresses as labels [[p-naming]]"],

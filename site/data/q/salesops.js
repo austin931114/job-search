@@ -1529,10 +1529,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "In Clay, what changes when you connect your own API key for a data provider?",
     "o": [
-      "The Data Credit cost for that provider goes away, but each run still uses an Action",
+      "That provider stops using Data Credits, but each run still uses an Action",
       "Both Actions and Data Credits go away",
       "Nothing: Clay charges the same as before",
-      "The rows no longer count toward the table's row limit"
+      "The rows filled by that provider no longer count toward the table's row limit"
     ],
     "a": [
       0

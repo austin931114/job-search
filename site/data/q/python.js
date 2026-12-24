@@ -433,7 +433,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "ok, done, bad, done",
       "ok, bad, done",
       "ok, done, bad",
-      "ok, bad"
+      "ok, bad, done, done"
     ],
     "a": [
       0
@@ -443,7 +443,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "`finally` runs once per call, so the first call also prints \"done\".",
       "`finally` still runs when the `except` block returns, so the second call prints \"done\" too.",
-      "`finally` runs even though both branches `return`."
+      "`finally` runs before each call returns, so each result is followed at once by \"done\"."
     ],
     "s": "https://docs.python.org/3/tutorial/errors.html",
     "from": [

@@ -278,8 +278,10 @@
 
     { id: "drain", group: "k8s", imp: "less", title: "Drains, upgrades and disruption budgets",
       terms: ["node-drain", "pod-disruption-budget", "eks-upgrade-insights"],
-      why: "Less important for most DevOps jobs: the reports of real interviews rarely ask about cluster upgrades. For a platform job that runs the clusters itself, such as a posting that names AKS or EKS administration, node pools or upgrades, it's More important. Then study it right after the topics on Pending, ImagePullBackOff, CrashLoopBackOff and OOMKilled.",
+      why: "Less important for most DevOps jobs: about 4% of DevOps postings name cluster upgrades. For a platform job that runs the clusters itself, such as a posting that names AKS or EKS administration, node pools or upgrades, it's More important. Meta (2025) asked a related question: a pipeline that upgrades the kernel on thousands of machines.",
       what: "Before you update or remove a node, you drain it: Kubernetes stops placing Pods there and moves the others away. A PodDisruptionBudget says how many Pods of an app may be down during such planned work. It doesn't help when a node simply dies. [[k-drain k-pdb]]",
+      short: "I'd go one node at a time: drain it, wait until the moved Pods are ready, update it, put it back, and look at the error rate before the next one. Before I start, I'd check that every important app has at least two copies on different nodes, a disruption budget that lets one Pod go, and room on the other nodes. If a drain hangs, I'd look for a budget that allows zero.",
+      points: ["Check that every important app has at least two copies on different nodes, and a disruption budget that lets one Pod go.", "Check that the other nodes have room for the moved Pods, or add a node first.", "Read the release notes for things that were removed, and try it on the test cluster.", "Drain one node, wait until the moved Pods are ready, update it, put it back, and look at the error rate.", "If a drain hangs, look for a budget that allows zero and ask the team that owns the app, instead of forcing it."],
       breaks: [
         "**The drain hangs.** The budget allows no Pod to go, for example `maxUnavailable: 0`, or one copy with `minAvailable: 1`. [[k-pdb]]",
         "**The drain refuses to start.** DaemonSet Pods are on the node. Add `--ignore-daemonsets`. [[k-drain]]",

@@ -454,9 +454,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A head of engineering and a product manager from the same customer join one demo. What does each of them most likely need to see?",
     "o": [
-      "The product manager needs the user's job and the result. The head of engineering needs how it fits their systems, how it is kept secure, and the work to run it.",
+      "The product manager needs the user's job and result; engineering needs fit, security and upkeep.",
       "Both need every feature, in the same order, so that nobody misses anything.",
-      "The product manager needs the price, and the head of engineering needs the roadmap.",
+      "The product manager needs the price list, and the head of engineering needs the product roadmap.",
       "Only the head of engineering matters, because engineers choose the tools."
     ],
     "a": [

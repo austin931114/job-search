@@ -489,9 +489,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A delivery firm says that too many orders arrive late, and gives you three tables. Which first cut can you make from orders alone, before any join?",
     "x": "orders   (id, store_id, placed_at, delivered_at)\ndrivers  (id, name, zone)\nshifts   (driver_id, day, start, end)",
     "o": [
-      "Which drivers are the slowest",
-      "How the share of late orders changes by store and by hour of the day",
-      "Whether late orders come from short shifts",
+      "Which drivers have the most late orders",
+      "How the share of late orders changes by store and hour",
+      "Whether the late orders come from drivers with short shifts",
       "Which zones have too few drivers"
     ],
     "a": [1],
@@ -514,8 +514,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer's sign-ups fell by 30% this week. You see three possible causes: the sign-up page broke in one browser, a marketing campaign ended, or the tracking stopped counting some sign-ups. Which first check rules out the most, the fastest?",
     "o": [
       "Ask the marketing team for the full results of the campaign",
-      "Count the new accounts in the database for the week, and split them by browser and by where the visitors came from",
-      "Rebuild the sign-up page, because a broken page is the most common cause",
+      "Count the week's new accounts in the database, by browser and by visitor source",
+      "Rebuild the sign-up page at once, because a broken page is the most common cause",
       "Wait one more week, to see whether the number comes back"
     ],
     "a": [1],
@@ -537,13 +537,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"solutions": "more"},
     "q": "A shop turned on a new box of recommendations for everyone last month, and sales rose by 8%. The manager says that the box did it. What is the best way to know?",
     "o": [
-      "Compare the people who clicked the box with those who didn't",
-      "Turn the box off for a random 5% of visitors for a few weeks, and compare sales for each visitor in the two groups, while watching returns",
+      "Compare sales per visitor for the people who clicked the box and for the people who didn't",
+      "Hide the box from a random 5% of visitors, and compare sales per visitor in both groups",
       "Compare this month with the same month last year",
       "Ask customers in a survey whether the box helped them"
     ],
     "a": [1],
-    "e": "Only a random group without the box separates the box from the season, prices and campaigns, because users are assigned to the two groups at random and everything else is the same for both. People who click were keen buyers already. Watch returns too: a box that sells things that people send back is not a win.",
+    "e": "Only a random group without the box separates the box from the season, prices and campaigns, because users are assigned to the two groups at random and everything else is the same for both. People who click were keen buyers already. Run it for a few weeks, and watch returns too: a box that sells things that people send back is not a win.",
     "w": [
       "People who click were keen buyers already, so the box gets credit for them.",
       "",
@@ -561,9 +561,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"solutions": "more"},
     "q": "A city hands you a year of data and says: \"Find something useful, and show us something in a week.\" What do you do first?",
     "o": [
-      "Build a dashboard with every column, so that they can explore it themselves",
+      "Build a dashboard with every column in the data, so that they can explore it themselves",
       "Train a model that predicts next year's numbers",
-      "Ask who would act on a result and for which decision, then check the data for gaps before looking for patterns",
+      "Ask who would act on a result, for which decision, then check the data for gaps",
       "Find the strongest correlation in the data and present it"
     ],
     "a": [2],
@@ -586,8 +586,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An online shop gets 9,000 returns a day, and its team can check 300 by hand. A new fraud score ranks the returns, and the team checks the top 300 each day. After a month, the score looks better every week. What is the risk?",
     "o": [
       "None: a score that gets better every week is working",
-      "It learns only from the returns that it chose to check, so it keeps finding the kinds of cases that it already knows",
-      "300 checks a day are too few, so the shop must hire more checkers first",
+      "It learns only from returns it picked, so it keeps finding the cases it knows",
+      "300 checks a day are too few, so the shop must hire more checkers before anything else",
       "The score should block refunds on its own, to save the team's time"
     ],
     "a": [1],

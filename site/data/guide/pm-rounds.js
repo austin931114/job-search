@@ -2658,7 +2658,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "On a capital project the owner pays and decides; the owner's representative speaks for the owner and checks the money, the schedule and the changes.",
       "MEP is mechanical, electrical and plumbing, often with fire protection and controls: the long-lead equipment, the ceiling coordination and many of the inspections.",
       "In an operating hotel or hospital, plan the work around the guests or patients: phasing, quiet hours, dust control and planned shutdowns.",
-      "Closeout starts months before the end: punch list, documents, training, final lien waivers, then retainage and final payment.",
+      "Closeout starts months before the end: training, punch list, documents, final lien waivers, then retainage and final payment.",
       "More important for owner's side and capital projects jobs. Change orders and budget changes are in Change orders and cost reports and in Budget, earned value and KPIs."
     ],
     "blocks": [
@@ -2848,10 +2848,10 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ol": [
           "**Start months before the end** with a closeout log: every document, test and training session owed, each with an owner and a date.",
+          "**Commissioning and most of the training**, with test records, sign-in sheets and recorded sessions. GSA's guide puts both, and the commissioning documents, before substantial completion. Deferred and seasonal tests come later.",
+          "**Final inspections** and the certificate of occupancy, which must come before anyone moves in.",
           "**Substantial completion**: the owner can use the building. Walk it and write the punch list of items still to fix.",
-          "**Commissioning and training** finish, with sign-in sheets and recorded sessions.",
-          "**Documents**: operations and maintenance manuals, warranties, as-built drawings, spare parts and extra stock, test records.",
-          "**Final inspections** and the certificate of occupancy.",
+          "**Documents** still owed: operations and maintenance manuals, warranties, as-built drawings, spare parts and extra stock. Each contract sets its own dates for these.",
           "**Final lien waivers** from the contractor and the subcontractors.",
           "**Retainage and final payment.** Under the federal construction payment clause, after substantial completion the government keeps only what it needs to protect itself, and pays the final amount after completion and acceptance of all work and a release of claims. Private contracts set their own terms, so read them."
         ]
@@ -2953,7 +2953,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "GSA Commissioning Guide, September 2020 (on WBDG)",
         "url": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
-        "why": "Training before substantial completion, the documents handed over, and deferred tests at turnover."
+        "why": "Most training and the commissioning documents before substantial completion, the certificate of occupancy before anyone moves in, and deferred tests at turnover."
       }
     ]
   }

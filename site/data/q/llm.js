@@ -582,8 +582,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An agent passed pre-production evaluation on a 400-item test set. Two months after launch, member questions shift toward a new card product, answer quality drops, and nobody notices for weeks. Which Foundry capability is designed to catch this?",
     "o": [
-      "Continuous evaluation of sampled production traffic, with Azure Monitor alerts when scores fall below a threshold.",
-      "Re-running the original 400-item test set once a quarter.",
+      "Continuous evaluation of sampled live traffic, with alerts when scores drop.",
+      "Re-running the original 400-item test set once a quarter, with alerts on a drop.",
       "The AI red teaming agent, run before deployment.",
       "Model benchmarks in the Foundry portal."
     ],

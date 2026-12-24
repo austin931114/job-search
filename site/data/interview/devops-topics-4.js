@@ -339,7 +339,10 @@
 
     { id: "ticket", group: "live", imp: "more", title: "The written update",
       terms: ["support-case", "case-severity", "escalation"],
+      why: "More important: GitLab's written assessment has customer scenarios to answer, a Datadog support interview (2026) asked how you'd write a reply to a ticket, and a Cloudflare question in a prep guide is about a customer whose fix takes longer than expected. 11 of 17 saved support engineer postings ask for written replies or live calls.",
       what: "Support work ends with writing: a reply to a customer, or a note for the colleague who takes over. GitLab's hiring starts with a written task, and PostHog looks for people who can explain a complex fix in plain words. [[e-gl-cs e-ph]]",
+      short: "I'd write now, because silence is worse than \"not yet\". I'd say what I know for sure, what I've ruled out and what I'm looking at next, without guessing at a cause. I'd give them something they can do meanwhile, and a time when they'll hear from me again, even if I have nothing new. In the ticket I'd leave my colleagues the exact time, the request IDs and the commands I ran.",
+      points: ["Write now, because silence is worse than \"not yet\".", "Say what you know for sure and what you've ruled out, and don't guess at a cause.", "Give them something they can do until it's fixed.", "Name the time when they'll hear from you again, even if there's nothing new.", "Leave colleagues a note in the ticket with the exact time, the request IDs and the commands you ran."],
       table: { head: ["For a customer", "For a colleague"], rows: [
         ["What doesn't work, in their words", "What's broken, for whom, since when"],
         ["What we've done, and what they can do now", "What you know for sure, with the command that showed it"],
@@ -358,13 +361,23 @@
 
     { id: "ai", group: "live", imp: "more", title: "AI tools, in the interview and at work",
       terms: ["interview-ai-policy", "ai-overreliance", "package-hallucination", "log-redaction"],
+      why: "More important: Datadog, Red Hat, GitLab and PostHog publish their own rules on AI in interviews, and the rules differ. PostHog allows it on its paid trial day and looks at how you use it. 14 of 32 saved postings for support, DevOps and IT jobs name AI tools, and three say to check the output before using it.",
       what: "The rules differ, so ask before the round. Datadog says no in live interviews, unless you're told in advance. Red Hat forbids it in business and panel interviews. In technical interviews some of its teams allow it, so you ask first and say what you use. PostHog allows it on the paid trial day, and looks at how you use it. [[e-dd e-rh e-ph]] GitLab wants you to say when you've used it, and to answer in your own words. [[e-gl-ai]] Amazon told CNBC in 2025 that candidates have to confirm they won't use unauthorized tools in an interview or an assessment. [[e-cnbc]]",
+      short: "I use them for things I can check, such as a first version of a script or a summary of long documentation, and a line I can't explain doesn't go in. On a live system I'm stricter: I look up what a command does, try it somewhere safe, and start with commands that only read. Customer data, keys and internal addresses never go in. The tool suggests, and I decide and answer for it.",
+      points: ["Use them for things you can check, such as a first version of a script or an unfamiliar error message.", "Read every line before it runs, and leave out what you can't explain.", "On a live system, look up what a command does, try it somewhere safe, and start with commands that only read.", "Never paste in customer data, keys or internal addresses.", "The tool suggests, and you decide and answer for it."],
       breaks: [
         "**You use it for every step.** One team allowed ChatGPT in its test. A candidate asked it everything, and the team learned next to nothing about them. [[e-hn-ai]]",
         "**You can't explain a line of your own take-home.** Expect a talk about it afterwards. [[e-dd]]",
         "**You paste a customer's data or a key into it.** That's a real mistake at work too."
       ],
       checks: ["Ask the recruiter in one sentence: \"May I use search or AI tools in this round?\" Without a clear yes, don't. Amazon's own page says that you have to do its assessments alone. [[e-atoz]]"],
+      deep: [
+        "**Ask for the rule first.** Before the round, ask the recruiter in one sentence whether you may use search or AI tools. Without a clear yes, don't.",
+        "**Plan the steps yourself, out loud.** Then ask the tool for one detail, such as a flag or a syntax, and say that you're using it and for what.",
+        "**Check it before it runs.** Read every line and look up the flags in the manual, because these tools can make up flags and names that look real.",
+        "**Start where nothing can break.** Try the command on a test system or as a dry run, and on a live system begin with commands that only read.",
+        "**Keep private data out.** Replace customer data, keys and internal addresses with placeholders, or use the tool the company approved for that kind of data."
+      ],
       q: "How do you use AI tools when you work on a live system?",
       a: "I use them a lot, and I have some rules. I use them to go faster at things I can check: a first version of a script, an unfamiliar error message, a summary of long documentation. I read every line before it runs. If I can't explain a line, it doesn't go in. On a live system I'm stricter. The tool can suggest a command, but I look up what it does and try it somewhere safe, and I start with commands that only read. I don't paste in customer data, keys or internal addresses. With infrastructure code, I look for the things that often go wrong there: access that's too open, old versions, names that don't exist. The product I built at Proptimal works the same way. The model suggests a change, a person approves it, and fixed code does the calculation. I like that split at work too: the tool suggests, and I decide and answer for it.",
       basis: "work", s: "e-dd e-rh" }

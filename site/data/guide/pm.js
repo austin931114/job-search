@@ -859,8 +859,8 @@ window.GUIDE = (window.GUIDE || []).concat([
               "Losses on both sets that leave neither able to carry the load"
             ],
             [
-              "2N+1",
-              "10 modules in two sets of 5, also written 2(N+1)",
+              "2(N+1)",
+              "10 modules in two sets of 5. Some also call this 2N+1, but for others, such as CoreSite, 2N+1 is 2N plus one spare, 9 modules",
               "A whole set out, with N+1 still on the other side",
               "A whole set out plus two failures in the other set"
             ]
@@ -1072,7 +1072,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "CoreSite, Data center redundancy: N+1 vs 2N+1",
         "url": "https://www.coresite.com/blog/data-center-redundancy-n-1-vs-2n-1",
-        "why": "N, N+1, 2N, 2N+1 with unit counts"
+        "why": "N, N+1 and 2N with unit counts, and 2N+1 as 2N plus one extra component"
+      },
+      {
+        "title": "Fuji Electric, What are N+1, 2N, and 2(N+1) redundancy?",
+        "url": "https://americas.fujielectric.com/what-are-n1-2n-and-2n1-redundancy/",
+        "why": "2(N+1) as two independent systems, each with N+1 units"
       },
       {
         "title": "Generac, How does an automatic transfer switch work",

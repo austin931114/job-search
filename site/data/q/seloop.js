@@ -501,8 +501,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "In a screen for a forward deployed job, you are asked why you want it, and not a software engineer job on a product team. Which answer shows best that you know the difference?",
     "o": [
       "\"Both jobs write code for customers, so I want the one with more customer contact.\"",
-      "\"A product engineer builds one product for many users, from a roadmap. Here I would solve one customer's problem inside their data and systems, in short cycles, and be judged by whether they use it. That is the part of my last job that I liked most.\"",
-      "\"A forward deployed engineer is a solutions engineer who also codes, so I would bring my demos and deals.\"",
+      "\"A product engineer builds one product for many users. Here I'd solve one customer's problem in their systems, in short cycles, and be judged by whether they use it. That is what I liked most in my last job.\"",
+      "\"A forward deployed engineer is a solutions engineer who also codes. Here I'd bring my demos and my deals, show customers what the product can do, and write less code than before. That is what I liked most in my last job.\"",
       "\"A forward deployed engineer builds the core features of the product, faster than the product team can.\""
     ],
     "a": [
@@ -534,15 +534,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An interviewer asks you to explain to a manager how AI, machine learning and deep learning relate. Which explanation is right?",
     "o": [
-      "AI and machine learning are the same thing. Deep learning is the part of it that writes text.",
+      "AI and machine learning are two names for the same thing: software that learns from data. Deep learning is the part of it that writes text.",
       "Machine learning is the broad field, and AI is the part of it that uses neural networks.",
-      "AI is the broad field of software that does tasks we link with thinking. Machine learning is the part of AI in which the program learns from data, instead of from rules that people write. Deep learning is the part of machine learning that uses neural networks with many layers.",
+      "AI is the broad field, machine learning is the part that learns from data, and deep learning is machine learning with neural networks.",
       "Deep learning is AI with rules written by experts, and machine learning is AI that learns from data."
     ],
     "a": [
       2
     ],
-    "e": "The three are nested, from the widest to the narrowest: AI, then machine learning, then deep learning, which is built on neural networks. Generative AI, which makes new text, images or code, relies on foundation models: large, general models trained on huge amounts of data. Interviews at Elastic and Snowflake asked about these terms, in search summaries of single reviews in our question bank.",
+    "e": "The three are nested, from the widest to the narrowest: AI, which is software that does tasks we link with thinking; then machine learning, which learns from data instead of from rules that people write; then deep learning, which is built on neural networks with many layers. Generative AI, which makes new text, images or code, relies on foundation models: large, general models trained on huge amounts of data. Interviews at Elastic and Snowflake asked about these terms, in search summaries of single reviews in our question bank.",
     "w": [
       "Machine learning is one part of AI, not all of it. And deep learning does far more than write text.",
       "This turns the nesting around. Machine learning sits inside AI.",
