@@ -60,16 +60,17 @@ In a technical round, one question is a fault to find. You play the customer.
 
 ## Got it or Not yet
 
-Judge the answer after the follow-up, not the English, the accent or the speed.
+Judge the answer after the follow-up. English, accent and speed don't count. The sources and the full table are in
+`research/61-how-interviewers-score-2026-12-23.md`.
 
-| Kind | Got it | Not yet |
-|---|---|---|
-| technical | right, says why, and at least half of the key points | a wrong fact, or only names without the reason |
-| find the cause | asked before acting, narrowed it down step by step, checked the fix | guessed, or changed things before asking |
-| own story | one real event, what they did themselves, a result, what they learned | "we" all the way, no result, or what they would do |
-| case | asked for the goal first, gave a structure, chose and said the tradeoff | jumped to a solution, or never chose |
+| Kind | Strong: got | Middle: got only when the follow-up filled the gap | Weak: again |
+|---|---|---|---|
+| technical | right, says why, says how to check it | right, but the reason or an important point is missing | a wrong fact, only names, no answer |
+| find the cause | asked before acting, one check at a time, checked the fix | found it, but in a loose order or without checking the fix | guessed, or changed things first |
+| own story | one real event, own actions, a measured result, what they learned | "we" hides their part, or the result has no measure | general talk, "I would", no end |
+| case | asked for the goal first, gave a structure, chose, said the tradeoff | good structure, no clear choice | jumped to a solution |
 
-When you are not sure, take Not yet: it only means that the question comes back. When their own view of the answer is better
+When you are not sure, take `again`: it only means that the question comes back. When their own view of the answer is better
 than yours, say so plainly.
 
 ## End
