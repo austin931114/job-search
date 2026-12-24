@@ -55,7 +55,7 @@ plans.forEach((o) => {
   });
   [{}, beh].forEach((b, i) => {
     const h = B.body(o, b), t = plain(h.replace(/<div class="short">[\s\S]*?<\/div><\/details>/g, ''));
-    if ((h.match(/class="btn primary/g) || []).length !== 1) bad.primary.push(name);
+    if (/class="btn primary/.test(h) || !/<button class="btn noprint" type="button" data-print>/.test(h)) bad.primary.push(name);
     if (/undefined|\[object|\bNaN\b/.test(t)) bad.html.push(name);
     if (/[\u2013\u2014]/.test(t) || /\b(study guide|interview guide|scenario|more important|can skip)\b/i.test(t)) bad.words.push(name + ': ' + (/.{0,40}(?:[\u2013\u2014]|study guide|interview guide|scenario|more important|can skip).{0,30}/i.exec(t) || [''])[0]);
     if (o.kind === 'test') { if (/Your stories|Have an answer ready|>Ask them</.test(h)) bad.stories.push(name); }
@@ -69,8 +69,9 @@ plans.forEach((o) => {
 check(plans.length + ' plans: 6 to 8 questions, each once', !bad.top.length, bad.top.slice(0, 4));
 check(cues.size + ' cues: 1 to 12 words, no pointing back, no markup', !bad.cue.length, bad.cue.slice(0, 6));
 check('most cues come from the answer, not the topic name (' + fallback + ' names)', fallback < cues.size / 5);
-check('one primary button', !bad.primary.length, bad.primary.slice(0, 4));
+check('nothing to do but read: Print is no main button, and a phone does not show it', !bad.primary.length && /@media screen and \(max-width: 40rem\) \{[^@]*\.head \[data-print\] \{ display: none; \}/.test(fs.readFileSync(path.join(SITE, 'brief.html'), 'utf8')), bad.primary.slice(0, 4));
 check('three questions to ask', !bad.ask.length, bad.ask.slice(0, 4));
+check('in a technical round the first one is the same for every job', new Set(families.map((job) => B.ask({ job }, 'tech', job)[0])).size === 1, families.map((job) => B.ask({ job }, 'tech', job)[0])[0]);
 check('no broken text', !bad.html.length, bad.html.slice(0, 4));
 check('no old words or dashes', !bad.words.length, bad.words.slice(0, 4));
 check('stories: own titles, else three questions, none for an online test', !bad.stories.length, bad.stories.slice(0, 4));

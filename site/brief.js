@@ -78,7 +78,7 @@
   function head(o) {
     var c = o.card && SP().card(o.card), m = o.mix && SP().mixOf(o.mix), J = window.StudyMap.job(c ? c.job : o.job), K = SP().kind(m ? m.kind : o.kind) || SP().kind('tech'), a = ABOUT[K.id];
     var line = [c ? c.title : J ? J.name : o.mix || '', c ? c.employer : '', K.name].filter(Boolean).map(esc).join(' · ');
-    return '<div class="head"><h1>Last 10 minutes</h1><button class="btn primary big noprint" type="button" data-print>Print</button></div>' +
+    return '<div class="head"><h1>Last 10 minutes</h1><button class="btn noprint" type="button" data-print>Print</button></div>' +
       '<p class="one-line"><b>' + line + '</b><br>Takes about ' + a.long + '. Usually with ' + a.who + '.</p>';
   }
 
@@ -150,7 +150,7 @@
     return {
       recruiter: ['What are the next steps, and when will I hear back?', 'What will the next round test, and who will I meet?', 'What matters most in the person you hire?'],
       test: ['What comes after the test, and when will I hear back?', 'Who reads the result, and what do they look for?', 'What should I prepare for the next round?'],
-      tech: ['What are ' + work + ' like in a normal week?', 'How does a new person learn your systems in the first months?', 'What is the hardest part of this job right now?'],
+      tech: ['What does a normal week look like in this job?', 'How does a new person learn your systems in the first months?', 'What is the hardest part of this job right now?'],
       final: ['What would make you say after 90 days that this hire went well?', 'Which of ' + work + ' would I take on first?', 'What are the next steps, and when will I hear back?']
     }[kind];
   }
