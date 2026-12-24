@@ -252,7 +252,28 @@ KINDS.forEach((k) => {
   const later = goto('case.html?again=1', t.local);
   same('again=1 opens the ones rated Not yet', [later.at('.where'), later.at('.name')], ['Find the cause', text(parse(t.w.Ask['case'](t.w.Ask.topic('dns').cases[2]).title))]);
   check('the first screen of the page has them too', /Rated Not yet/.test(text(goto('case.html', t.local).main)));
-  same('a new visit starts with the ones not done well', goto('case.html?topic=dns', t.local).at('.name'), later.at('.name'));
+  same('a new visit starts with the ones not done well, and each of them says its kind', goto('case.html?topic=dns', t.local).at('.name'), 'Find the cause. ' + later.at('.name'));
+}
+
+// ---------------------------------------------------------------- the end of a fault: its cause, what showed it, the fix, the words
+// The data has the cause (cause) and what showed it (proof) as plain sentences. Two tasks get them here, one of them a live round.
+['linux#sim-502', 'support#s-522'].forEach((ref) => {
+  const t = goto('case.html?id=' + encodeURIComponent(ref)), [g, id] = ref.split('#'), x = t.w.INTERVIEW[g].scenarios.find((s) => s.id === id);
+  Object.assign(x, { cause: 'The rule names `an old address`.', proof: 'The list shows it.' });
+  const before = t.at('main');
+  while (/Show/.test(t.dock)) t.click('[data-do=open]');
+  const own = t.w.Ask['case'](ref), said = t.at('.answer'), at = ['The cause The rule names an old address .', (own.sim ? 'What showed it' : 'What shows it') + ': The list shows it.', 'The fix: ' + text(parse(own.fix)).slice(0, 20), own.tellName].map((s) => said.indexOf(s));
+  check(ref + ' ends with the cause, what showed it, the fix and the words', at.every((n, i) => n > (i ? at[i - 1] : 0)), at.join() + ' in ' + said.slice(-400));
+  check('and says nothing of it before', !/The rule names|The list shows/.test(before));
+  check('the cause is one line of its own', t.main.querySelectorAll('.cause').length === 1 && t.at('.cause') === 'The rule names an old address .', t.at('.cause'));
+});
+// A judgment, a build and a task that reads a picture have no hidden cause. All others need one as soon as their list has one.
+{
+  const JUDGE = ['devops#cs-two', 'bi#s-copies', 'bi#s-inuse', 'bi#s-tile', 'bi#s-best', 'bi#s-3pct', 'bi#s-assistant'], has = {}, bad = [], data = (r) => G[r.split('#')[0]].scenarios.find((s) => s.id === r.split('#')[1]);
+  const faults = A.cases({ kind: 'fault' }).filter((r) => A['case'](r).stepsName === 'Order of checks' && !JUDGE.includes(r));
+  faults.forEach((r) => { if (data(r).cause) has[r.split('#')[0]] = true; });
+  faults.filter((r) => has[r.split('#')[0]]).forEach((r) => { const x = data(r); ['cause', 'proof', 'fix', 'tell'].forEach((k) => { if (!String(x[k] || '').trim()) bad.push(r + ' has no ' + k); }); if (String(x.cause).split(/\s+/).length > 40) bad.push(r + ' has a long cause'); });
+  none('a fault names its cause, what shows it, the fix and the words', bad);
 }
 
 // ---------------------------------------------------------------- a live round, step by step
