@@ -43,17 +43,19 @@ header.top { position: sticky; }
 .answer .deep > h2:first-child { margin-top: 0; }
 .answer .callout > .label { font-size: 0.94rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .answer li, .answer p { max-width: none; }
-.answer pre, .answer .tw { overflow-x: auto; }
+#learn pre, .answer .tw { overflow-x: auto; }
 @media (max-width: 40rem) {
-  .answer pre .gap { display: none; }
+  #learn pre .gap { display: none; }
   .answer.iv .stack tr:first-child { padding-top: 0; }
   .answer.iv .stack td:first-child { font-weight: 600; }
   .answer.iv .stack td + td::before { content: attr(data-l) " "; font-size: inherit; }
 }
 /* A line of code that is too long for the screen goes on under its own beginning (LearnPage.hang). */
-.answer pre .ln { display: block; padding-left: var(--n); text-indent: calc(-1 * var(--n)); white-space: pre-wrap; overflow-wrap: anywhere; }
-.answer pre .row { padding: 0; text-indent: 0; white-space: pre; }
-.answer pre .rem { display: inline-block; text-indent: 0; }
+#learn pre { font-size: 0.75rem; }
+#learn pre code { font-size: inherit; }
+#learn pre .ln { display: block; padding-left: var(--n); text-indent: calc(-1 * var(--n)); white-space: pre-wrap; overflow-wrap: anywhere; }
+#learn pre .row { padding: 0; text-indent: 0; white-space: pre; }
+#learn pre .rem { display: inline-block; text-indent: 0; }
 .answer .ran { margin: 0 0 0.35rem; }
 .answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .answer.text td code, .answer.text pre code { white-space: pre-wrap; }
@@ -483,10 +485,22 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       if (row[i]) return '<span class="ln row">' + esc(l) + '</span>';
       column.lastIndex = start;
       while (column.exec(l) && column.lastIndex <= 16) n = column.lastIndex;
-      return '<span class="ln" style="--n:' + n + 'ch">' + (esc(l).replace(REMARK, '$1<span class="gap">$2</span><span class="rem">$3</span>') || ' ') + '</span>';
+      // A long call may break after "(" or ",", and not in the middle of a name.
+      l = esc(l).replace(/\S{24,}/g, function (w) { return w.replace(/[(,](?=[^)\]])/g, '$&<wbr>'); });
+      return '<span class="ln" style="--n:' + n + 'ch">' + (l.replace(REMARK, '$1<span class="gap">$2</span><span class="rem">$3</span>') || ' ') + '</span>';
     }).join('');
   }
 
+  // What a question such as "Here is a query plan" is about: the first code of its text, without the remarks and without the repair.
+  function look(q) {
+    var about = /\b(this|here is)\b[^.,?!]{0,40}\b(code|query|query plan|pull request|iostat|error|project)\b/i.test(q.ask), first = about ? deepParts(q).parts.slice(0, 2).map(function (p) { return p.html; }).join('') : '', m = /<pre\b[^>]*>([\s\S]*?)<\/pre>/.exec(first), end = false;
+    if (!m) return '';
+    return m[1].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').split('\n').filter(function (l) {
+      var remark = /^\s*(#|--|\/\/) /.test(l);
+      end = end || /^\$ /.test(l) || remark && /\b(fixed|after|repaired)\b/i.test(l);
+      return !end && !remark;
+    }).join('\n').replace(/ {2,}(#|--|\/\/) .*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+  }
   // A command in the text: a line doesn't end inside a short part of it, or "free -h" would become "free -" and "h".
   function whole(code, most) {
     return code.split(/(\s+)/).map(function (w) { return w.length > 1 && w.length <= most && /[^\w\s]/.test(w) ? '<span class="nowrap">' + esc(w) + '</span>' : esc(w); }).join('');
@@ -544,7 +558,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var n = r.refs.length, ask = q.ask;
     return topline(r, from ? 'Read again' : again ? 'Question ' + (r.at + 1) + ' again' : (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n, !!from) + '<article class="q"><div class="qtop"><p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' +
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
-      '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' +
+      '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' + (shown && r.depth === 'deep' ? '' : '<div class="look iv"></div>') +
       (shown ? '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
         : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p><button type="button" class="btn primary big" data-act="open">Show the answer</button>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
       '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '');
@@ -658,7 +672,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
+  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -697,7 +711,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     else if (R.at < R.refs.length) question(mine);
     else end(mine);
     // The short items of the last screen come after the answers, so that they are there when it opens.
-    A.load(R.refs, function () { gloss(); if (mine === turn && R.topic) A.loadMore(R.topic.id); });
+    A.load(R.refs, function () { gloss(); if (mine === turn) exhibit(); if (mine === turn && R.topic) A.loadMore(R.topic.id); });
   }
   function question(mine) {
     var ref = R.refs[R.at];
@@ -706,7 +720,13 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     Q = A.q(ref, R.by); shown = !!state().open;
     if (!shown) place = null;
     paint(L.question(R, Q, shown, returned(), from()), (from() ? 'Read again' : 'Question ' + (R.at + 1) + ' of ' + R.refs.length) + ': ' + R.name);
+    exhibit();
     if (shown) answer(mine);
+  }
+  // The code that a question is about, once its file is there.
+  function exhibit() {
+    var at = box.querySelector('.look'), code = at && Q && Q.loaded ? L.look(Q) : '';
+    if (code) at.innerHTML = '<pre><code>' + L.hang(code) + '</code></pre>';
   }
   // The answer, once its files are there.
   function answer(mine) {
@@ -739,6 +759,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     box.classList.add('still');
     history.replaceState(Object.assign({}, state(), { open: true }), '');
     box.innerHTML = L.question(R, Q, true, returned());
+    exhibit();
     A.fix(box);
     box.querySelector('.answer').focus({ preventScroll: true });
     answer(turn);
