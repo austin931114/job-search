@@ -409,7 +409,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "change orders"
     ],
     "short": "A written order that changes the scope, method, schedule or price of a contract after award.",
-    "more": "Under the federal construction changes clause, an informal order from the contracting officer counts as a change only if the contractor gives written notice, and costs incurred more than 20 days before that notice are not covered.",
+    "more": "Under the federal construction changes clause, an informal order from the contracting officer counts as a change only if the contractor gives written notice, and costs incurred more than 20 days before that notice are not covered, except where the government's own specifications were defective.",
     "ex": "Change order 7 adds 12 cabinets to the cage layout, plus $38,000 and 5 working days.",
     "vs": "A submittal does not change the contract. A change order does.",
     "test": "Show discipline: every scope change goes through a written change order with cost and schedule impact before work starts.",

@@ -3339,7 +3339,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "SAP ECC's mainstream maintenance ends at the end of 2027 and extended maintenance at the end of 2030. After that, SAP's largest and most complex customers can keep a supported ECC only through a paid cloud subscription, the SAP ERP, private edition, transition option. They must first move to SAP ERP, private edition, on SAP HANA, before the end of 2030, and then switch to the option in 2031. Since SAP's update of October 13, 2026 it may run to December 31, 2035, with further conditions. SAP says it is not an extension of maintenance, so many buying teams will work through an ERP move."
+          "For SAP ECC 6.0 with its latest three enhancement packages, mainstream maintenance ends at the end of 2027 and extended maintenance at the end of 2030. After that, SAP's largest and most complex customers can keep a supported ECC only through a paid cloud subscription, the SAP ERP, private edition, transition option. They must first move to SAP ERP, private edition, on SAP HANA, before the end of 2030, and then switch to the option in 2031. Since SAP's update of October 13, 2026 it may run to December 31, 2035, with further conditions. SAP says it is not an extension of maintenance, so many buying teams will work through an ERP move."
         ],
         "tier": "more"
       },
@@ -3370,6 +3370,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "sources": [
       { "title": "SAP: S/4HANA maintenance to 2040, and the ECC dates", "url": "https://news.sap.com/2020/02/sap-s4hana-maintenance-2040-clarity-choice-sap-business-suite-7/", "why": "End of 2027 and end of 2030." },
+      { "title": "SAP: maintenance strategy for SAP S/4HANA and SAP Business Suite 7", "url": "https://support.sap.com/en/release-upgrade-maintenance/maintenance-information/maintenance-strategy/s4hana-business-suite7.html", "why": "The dates hold for the latest three enhancement packages of SAP ERP 6.0 (read December 24, 2026)." },
       { "title": "SAP: ERP private edition transition option", "url": "https://news.sap.com/2025/02/sap-erp-private-edition-transition-option-navigate-complex-rise-with-sap-transformations/", "why": "The offer, announced in February 2025, for the largest and most complex customers." },
       { "title": "SAP: updates for the ERP private edition transition option", "url": "https://news.sap.com/2025/08/rise-with-sap-journey-sap-erp-private-edition-transition-option-updates/", "why": "The prerequisites, and the update of October 13, 2026: subscriptions may run to December 31, 2035." },
       { "title": "SAP: next-gen SAP Ariba", "url": "https://news.sap.com/2026/03/next-gen-sap-ariba-foundation-for-intelligent-procurement/", "why": "The rebuilt platform, and Intake Management." },

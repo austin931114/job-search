@@ -254,7 +254,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "NMFC class"
     ],
     "short": "The NMFC classification of a commodity for LTL pricing, from 50 to 500.",
-    "more": "Set by four characteristics: density, handling, stowability, and liability. Lower classes usually cost less per pound. Since July 19, 2025 (NMFC Docket 2025-1), many more items are classed by density alone, on a 13-step density scale.",
+    "more": "Set by four characteristics: density, handling, stowability, and liability. Lower classes usually cost less per pound. Since July 19, 2025 (NMFC Docket 2025-1), many more items are classed by density alone, on a 13-step density scale. Later updates moved more items: December 6, 2025, May 23, 2026 and December 12, 2026.",
     "ex": "Dense steel parts may be class 50 to 70; light bulky items rate higher.",
     "vs": "Not the same as a hazardous materials class.",
     "test": "Misclassified freight is reclassified and rebilled.",
@@ -350,9 +350,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Harmonized System",
       "Schedule B"
     ],
-    "short": "The classification number for imported goods that sets the duty rate. The first 6 digits follow the international Harmonized System; the US uses 10 digits.",
-    "more": "Imports use the HTS; exports use Schedule B. The importer is responsible for the classification.",
-    "ex": "Imported switchgear gets a 10-digit HTS code that sets its duty.",
+    "short": "The classification number for imported goods that sets the normal duty rate. The first 6 digits follow the international Harmonized System; the US uses 10 digits.",
+    "more": "Imports use the HTS; exports use Schedule B. The importer is responsible for the classification. The extra duties of 2025 and 2026 also depend on the country of origin.",
+    "ex": "Imported switchgear gets a 10-digit HTS code that sets its normal duty.",
     "vs": "Freight class is for LTL pricing, not customs.",
     "test": "A wrong code changes landed cost and can bring penalties.",
     "see": [

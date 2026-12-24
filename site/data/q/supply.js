@@ -262,7 +262,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "NMFTA assigns each commodity a freight class from 50 to 500 based on four transportation characteristics: density, handling, stowability, and liability. Lower classes are usually dense, easy-to-handle freight and cost less per pound. Misclassified freight can be reclassified and rebilled. On July 19, 2025, NMFC Docket 2025-1 moved about 2,000 items to density-based classes on a new 13-step density scale, so check the current NMFC item before you quote a class.",
+    "e": "NMFTA assigns each commodity a freight class from 50 to 500 based on four transportation characteristics: density, handling, stowability, and liability. Lower classes are usually dense, easy-to-handle freight and cost less per pound. Misclassified freight can be reclassified and rebilled. On July 19, 2025, NMFC Docket 2025-1 moved about 2,000 items to density-based classes on a new 13-step density scale. Updates in December 2025, May 2026 and December 2026 moved more items, so check the current NMFC item before you quote a class.",
     "w": [
       "None of these are classification factors.",
       "",
@@ -398,7 +398,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The International Trade Administration says the US expands the Harmonized System's 6-digit level to a 10-digit number to classify imports and exports. Imports use the Harmonized Tariff Schedule; exports use Schedule B. The code sets the duty rate, so a wrong code changes landed cost.",
+    "e": "The International Trade Administration says the US expands the Harmonized System's 6-digit level to a 10-digit number to classify imports and exports. Imports use the Harmonized Tariff Schedule; exports use Schedule B. The code sets the normal duty, so a wrong code changes landed cost. The extra duties of 2025 and 2026 also depend on the country of origin.",
     "w": [
       "Only the first 6 digits are shared internationally.",
       "",

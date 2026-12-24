@@ -625,7 +625,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "International Traffic in Arms Regulations"
     ],
     "short": "The US rules on defense articles and their technical data.",
-    "more": "Releasing ITAR technical data to a foreign person counts as an export, even inside the US, so a company controls who may see it. The definitions are in 22 CFR part 120, subpart B; a reorganization changed the section numbers, so cite the current text.",
+    "more": "Releasing ITAR technical data to a foreign person counts as an export, even inside the US, so a company controls who may see it. The definitions are in 22 CFR part 120, subpart C; a reorganization changed the section numbers, so cite the current text.",
     "ex": "An electronics buyer posting lists ITAR, EAR and OFAC compliance among the duties.",
     "test": "Say that you follow the export control rules on who may see drawings and data.",
     "see": [

@@ -1,6 +1,6 @@
 // Written by tools/build-search.js from the data of the site. Do not edit by hand.
 window.SEARCH = {
-dict: `×|é|÷| the| and| that| you| customer| with| for|...| What| do| from| of| would| does| in| to|What| service| one|The| data| what| is| between| server| each| your| system| difference| database| which| when| it| about| work| How| through| an| change| first| after| request| such| customers| every| how| time| without| table| before| or|How| on| network| function| customer's| check| model| this| its| product| process| are| pipeline| number| many| address|Design| another| minutes| have| test| instance| runs| users| people| says| requests| file| account| not| project| company| contract| can| changes| order| where| works| into| but| command| different| shows| their| record| security| code| container| answer| happens| group| new| application| use| numbers| fails| memory| as| business| changed| records| same| them| has| deployment| problem| keeps| Kubernetes| servers| version| small|Which| list| program| connection| services| agent| query| share| know| returns| app| something| two| error| value| at| find| questions| only| several| call| whether| wrong| by| revenue| capacity| other| start| user| question| standard| report| setting| out| everything| person| over| client| our| transaction| cluster| management| production| technical| design| make| used| balancer| right| rows| status| feature| load| nothing| name| plan| rate| files| run| tool| build| dashboard| three|Explain| set| never| sends| choose| delivery| API| Lambda| access| inside| page| private| who|Amazon| keep| endpoint| cannot| AWS| missing| month| rule| running| why| times| platform| control| cost| team| they| traffic| Linux| calls| takes| then| because| gets| instead| million| open| power| orders| more| tell| assistant| price| answers| release| slow| accounts| should| step| own| documents| job| sales| search| schedule| still| failed| asks| browser| dimension| gives| write| checks| decide| events| get| seconds| systems| second| reach| storage| connections| key| rules| part| read| task| internet| CloudFront| example| instances| payment| take-home| column| writes| log| back| state| environment| last| reports| training| written| troubleshoot| Terraform| health| source| Gateway| manager| next| wants| response| handle| information| interview| money| policy| public| tables| tools| values| warehouse| whose| average| most| must| once| usually| engineer| identity| language| together| differ| Which| Why| managed| processes| support| target| Salesforce| machines| costs| did| divided| line| machine| per| than| itself| cloud| resources| happened| provider| settings|Your| against| down| errors| need| uses| website| show| transactions| under| Redshift| messages| resource| starts| decides| me| measure| message| was| day| behind| certificate| interviewer| permissions| so| CloudFormation| Snowflake| Windows| all| default| document| fixed| large| site| software| type| year|Write| AI| card| review| built| needs|Tell| evaluation| someone| Python| called| event| holds| partition| store| while| already| can't| since| market| nobody| update| decision| supplier| case| mean| operations| Where| again| framework| now| steps| up| Bedrock| connect| kernel| live| look| morning| object| output| real| script| stored| tasks| total| way| DynamoDB| building| controls| row| say| schema| window| Support| cause| limit| metrics| names| queries| applications| Amazon| domain| fraud| groups| limits| makes| return| stops| goes| like| long| working| functions| index| named| recruiter| round| split| token| PostgreSQL| center| containers| device| government| move| role| take| Protocol| forecast| industry| SQL| Spark| configuration| doesn't| good| requirements|DynamoDB| counts| method| result| stores| worked| days| SageMaker| hours| interface| parts| point| score| Manager| columns| employer| experience| firewall| full| old| outside| partitions| partner| payments| protocol| some| stop| want|Employer| launch| office| shared| comes| may| reply| space| tests| much|Build| no| addresses| better| broken| budget| copy| engineering| equipment| incremental| integration| logs| meeting| metric| often| pays| performance| period| reads| statement| stopped| stream| volume| whole|CloudFront| deployed| problems| products| conversion| interviews| unit| count| layer| level| until| credit| engine| passes|You| Service| failure| gateway| virtual| web| will| Azure| checkout| computer| critical| delivered| learning| queue| recovery| see| separate| sometimes| there| twice| workflow|Snowflake| left| bucket| builds| screen| subnet|When| HTTP| authorization| explain| finds||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| four| node| results| sign-in| success| text| updates| analysis| approach| chance| changing| export| keys| practice| risk| week| Microsoft| cases| company's| empty| image| input| loads| short| arrives| contact| disk| federal| history| hour| join| percent| started| were| added| ask| field| filter| fix| format| laptop| match| models| night| normal| AccessDenied| CloudWatch| acceptance| both| construction| date| duplicates| processing| activity| commands| password| DNS| Power| agreement| be| could| daily| fail| later| looks| monthly| operating| operation| parameter| port| range| send| session| sets| tickets| video|Kubernetes|Security| across| agents| claims| copies| online| prompt| vendor| fast| made| path| cache| offer| types| weeks| years| Outreach| attached| hardware| merchant| sessions| yourself|SageMaker| JavaScript| Server| allowed| amount| charge| coding| controller| created| current| encryption| five| host| monitoring| package| pattern| permission| requirement| size| statistics| testing| user's| any| architecture| buyer| contracts| directory| distribution| lines| lists| pipelines| retention| yesterday|Connection| lead| main| too| blocks| common| faster| minute| prints| really| ticket|One| VPC| also| approved| collects| deal| demo| devices| done| lets| mode| opens| personal| prepare| primary| receives| severity| strategy| turns| waiting|Software| PowerShell| background| contractor| definition| relational| Athena| Directory| System| agreed| block| connected| during| email| emails| including| insurance| merge| migration| phone| place| prices| reason| recurring| signal| stakeholder| structure| switch| tokens| words|Find|Our| authentication| end| give| infrastructure| manages| planned| quality| refused| restart| NetSuite| Security| anything| approval| client's| directly| invoices| networks| projects| snapshot| solution| transfer| variable| versions| we| class| joins| route| sells| units|Walk| Docker| active| always| arrive| ends| help| loop| paid| things|Data| Beanstalk| JSON| Management| assessment| automation| available| billing| companies| compare| condition| conditions| consistent| cooling| deals| duplicate| electrical| exactly| fact| given| item| jobs| largest| objects| reached| reaches| registered| side| sources| spend| teams| today| trigger|Where| action| commit| denied| discount| employee| enough| everyone|||||||| folder| incident| longer| matching| option| others| points| seller| sentence| signed| simple| single| smallest| sorted| starting| within|Construction| Data| free| link| sent| sure|Two| VPN| add| don't| final| front| piece| tells| worth| Dataiku| Explain| The| content| creates| failing| highest| invoice| late| model's| organization| pay| posting| replica| shop| targets| writing|Spark| agency| breaks| deploy| energy| happen| implementation| matter| safely| sample| supply|Network| Functions| break| claim| databases| if| inference| items| moves| panel| situation| stays| streaming| temporary|Healthcare| Dockerfile| best| consumer| exchange| expression| interval| measures| metadata| person's| plus| purchase| regression| replaces| safe| sell| sign| switchgear| template| throughput|AWS|Certificate|Customers| few| Kinesis| backup| balance| carries| closed| context| create| demand| description| development| differently| documentation| drivers| effect| fields| found| going| half| halfway| hangs| header| hold| impact| impressions| independent| manage| margin| matches| microservices| mistake| moment| months| ordered| pandas| plain| plans| present| profile| protect| quarter| region| routing| safety| sharing| signals| stack| stage| stock| summary| upload| watch|Change|Here|Since|Why| CPU| RAG| ten| adds| come| fine| hand| kept| wait|After|Every| Balancer| HTTPS| analytics| batch| benefits| clean| compared| component| dbt| describes| employees| executive| existing| important| injection| login| overnight| owner| positive| programs| progress| ratio| scheduler| these| tracking| using|Permission|This| GitLab| Google| Region| allows| branch| certificates| driver| leaves| matrix| random| reboot| resume| subscription| thread| vector|Service| CodeDeploy| Deployment| Elastic| TCP| analyst| applicants| been| centers| chatbot| competitor| console| dataset| dimensions| flagged| forward| freight| high| improve| keeping| longest| nightly| ones| packets| pass| renewal| scripts| simulation| talk| technician| timeout| very|Users| chain| classification| close| drive| green| least| links| proxy| ready| recommendation| speech-to-text| story| form| lock| view| well|Power|Three| Affirm| RDS| What's| actual| clause`,
+dict: `×|é|÷| the| and| that| you| customer| with| for|...| What| do| from| of| would| does| in| to|What| service| one|The| data| what| is| between| server| each| your| system| difference| database| which| when| it| about| work| How| through| an| change| first| after| request| such| customers| every| how| time| without| table| before| or|How| on| network| function| customer's| check| model| this| its| product| process| are| pipeline| number| many| address|Design| another| minutes| have| test| instance| runs| users| people| says| requests| file| account| not| project| company| contract| can| changes| order| where| works| into| but| command| different| shows| their| record| security| code| container| answer| happens| group| new| application| use| numbers| fails| memory| as| business| changed| records| same| them| has| deployment| problem| keeps| Kubernetes| servers| version| small|Which| list| program| connection| services| agent| query| share| know| returns| app| something| two| error| value| at| find| questions| only| several| call| whether| wrong| by| revenue| capacity| other| start| user| question| standard| report| setting| out| everything| person| over| client| our| transaction| cluster| management| production| technical| design| make| used| balancer| right| rows| status| feature| load| nothing| name| plan| rate| files| run| tool| build| dashboard| three|Explain| set| never| sends| choose| delivery| API| Lambda| access| inside| page| private| who|Amazon| keep| endpoint| cannot| AWS| missing| month| rule| running| why| times| platform| control| cost| team| they| traffic| Linux| calls| takes| then| because| gets| instead| million| open| power| orders| more| tell| assistant| price| answers| release| slow| accounts| should| step| own| documents| job| sales| search| schedule| still| failed| asks| browser| dimension| gives| write| checks| decide| events| get| seconds| systems| second| reach| storage| connections| key| rules| part| read| task| internet| CloudFront| example| instances| payment| take-home| column| writes| log| back| state| environment| last| reports| training| written| troubleshoot| Terraform| health| source| Gateway| manager| next| wants| response| handle| information| interview| money| policy| public| tables| tools| values| warehouse| whose| average| most| must| once| usually| engineer| identity| language| together| differ| Which| Why| managed| processes| support| target| Salesforce| machines| costs| did| divided| line| machine| per| than| itself| cloud| resources| happened| provider| settings|Your| against| down| errors| need| uses| website| show| transactions| under| Redshift| messages| resource| starts| decides| me| measure| message| was| day| behind| certificate| interviewer| permissions| so| CloudFormation| Snowflake| Windows| all| default| document| fixed| large| site| software| type| year|Write| AI| card| review| built| needs|Tell| evaluation| someone| Python| called| event| holds| partition| store| while| already| can't| since| market| nobody| update| decision| supplier| case| mean| operations| Where| again| framework| now| steps| up| Bedrock| connect| kernel| live| look| morning| object| output| real| script| stored| tasks| total| way| DynamoDB| building| controls| row| say| schema| window| Support| cause| limit| metrics| names| queries| applications| Amazon| domain| fraud| groups| limits| makes| return| stops| goes| like| long| working| functions| index| named| recruiter| round| split| token| PostgreSQL| center| containers| device| government| move| role| take| Protocol| forecast| industry| SQL| Spark| configuration| doesn't| good| requirements|DynamoDB| counts| method| result| stores| worked| days| SageMaker| hours| interface| parts| point| score| Manager| columns| employer| experience| firewall| full| old| outside| partitions| partner| payments| protocol| some| stop| want|Employer| launch| office| shared| comes| may| reply| space| tests| much|Build| no| addresses| better| broken| budget| copy| engineering| equipment| incremental| integration| logs| meeting| metric| often| pays| performance| period| reads| statement| stopped| stream| volume| whole|CloudFront| deployed| problems| products| conversion| interviews| unit| count| layer| level| until| credit| engine| passes|You| Service| failure| gateway| virtual| web| will| Azure| checkout| computer| critical| delivered| learning| queue| recovery| see| separate| sometimes| there| twice| workflow|Snowflake| left| bucket| builds| screen| subnet|When| HTTP| authorization| explain| finds||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||| four| node| results| sign-in| success| text| updates| analysis| approach| chance| changing| export| keys| normal| practice| risk| week| Microsoft| cases| company's| empty| image| input| loads| short| arrives| contact| disk| federal| history| hour| join| percent| started| were| added| ask| field| filter| fix| format| laptop| match| models| night| AccessDenied| CloudWatch| acceptance| both| construction| date| duplicates| processing| activity| commands| password| DNS| Power| agreement| be| could| daily| fail| later| looks| monthly| operating| operation| parameter| port| range| send| session| sets| tickets| video|Kubernetes|Security| across| agents| claims| copies| online| prompt| vendor| fast| made| path| cache| offer| types| weeks| years| Outreach| attached| hardware| merchant| sessions| yourself|SageMaker| JavaScript| Server| allowed| amount| charge| coding| controller| created| current| encryption| five| host| monitoring| package| pattern| permission| requirement| size| statistics| testing| user's| any| architecture| buyer| contracts| directory| distribution| lines| lists| pipelines| retention| yesterday|Connection| lead| main| too| blocks| common| faster| minute| prints| really| ticket|One| VPC| also| approved| collects| deal| demo| devices| done| lets| mode| opens| personal| prepare| primary| receives| severity| strategy| turns| waiting|Software| PowerShell| background| contractor| definition| relational| Athena| Directory| System| agreed| block| connected| during| email| emails| including| insurance| merge| migration| phone| place| prices| reason| recurring| signal| stakeholder| structure| switch| tokens| words|Find|Our| authentication| end| give| infrastructure| manages| planned| quality| refused| restart| NetSuite| Security| anything| approval| client's| directly| invoices| networks| projects| snapshot| solution| transfer| variable| versions| we| class| joins| route| sells| units|Walk| Docker| active| always| arrive| ends| help| loop| paid| things|Data| Beanstalk| JSON| Management| assessment| automation| available| billing| companies| compare| condition| conditions| consistent| cooling| deals| duplicate| electrical| exactly| fact| given| item| jobs| largest| objects| reached| reaches| registered| side| sources| spend| teams| today| trigger|Where| action| commit| denied| discount| employee| enough| everyone|||||||| folder| incident| longer| matching| option| others| points| seller| sentence| signed| simple| single| smallest| sorted| starting| within|Construction| Data| free| link| sent| sure|Two| VPN| add| don't| final| front| piece| tells| worth| Dataiku| Explain| The| content| creates| failing| highest| invoice| late| model's| organization| pay| posting| replica| shop| targets| writing|Spark| agency| breaks| deploy| energy| happen| implementation| matter| safely| sample| supply|Network| Functions| break| claim| databases| if| inference| items| moves| panel| situation| stays| streaming| temporary|Healthcare| Dockerfile| best| consumer| exchange| expression| interval| measures| metadata| person's| plus| purchase| regression| replaces| safe| sell| sign| switchgear| template| throughput|AWS|Certificate|Customers| few| Kinesis| backup| balance| carries| closed| context| create| demand| description| development| differently| documentation| drivers| effect| fields| found| going| half| halfway| hangs| header| hold| impact| impressions| independent| manage| margin| matches| microservices| mistake| moment| months| ordered| pandas| plain| plans| present| profile| protect| quarter| region| routing| safety| sharing| signals| stack| stage| stock| summary| upload| watch|Change|Here|Since|Why| CPU| RAG| ten| adds| come| fine| hand| kept| wait|After|Every| Balancer| HTTPS| analytics| batch| benefits| clean| compared| component| dbt| describes| employees| executive| existing| important| injection| login| overnight| owner| positive| programs| progress| ratio| scheduler| these| tracking| using|Permission|This| GitLab| Google| Region| allows| branch| certificates| driver| leaves| matrix| random| reboot| resume| subscription| thread| vector|Service| CodeDeploy| Deployment| Elastic| TCP| analyst| applicants| been| centers| chatbot| competitor| console| dataset| dimensions| flagged| forward| freight| high| improve| keeping| longest| nightly| ones| packets| pass| renewal| scripts| simulation| talk| technician| timeout| very|Users| chain| classification| close| drive| green| least| links| proxy| ready| recommendation| speech-to-text| story| form| lock| view| well|Power|Three| Affirm| RDS| What's| actual| clause`,
 same: `k8s|kubernetes
 lb|load balancer|elb|alb|nlb
 tf|terraform
@@ -247,7 +247,7 @@ takehome	Take-homeåÄ trialʚ	0
 takehome-data	A×ǐ: layout, loadingÄÃȶő	0
 tests	Onlineʸ	0
 questions	ȎŎŌÃд,ÄÃ follow-up	0
-practice	öÒͽ,ÄƒĎƿ aʻ	0
+practice	öÒ;,ÄƒĎƿ aʻ	0
 rounds-support	Support˗,ʀŔʀ	0
 rounds-devops	DevOpsÄƔ˗,ʀŔʀ	0
 rounds-solutions	SolutionsǴ:Ã rounds,ÄÃŨմ	0
@@ -282,14 +282,14 @@ explain	żãÑԍа,Ä train aÇ	3
 discovery	DiscoveryőÄ mockЅ	3
 objections	Objections, competitorsÄ salespeople	3
 pilot	ProofÎ concept,İɋÄ questionnaires	3
-tam-account	Keeping aÇ: onboarding,ƬŌ;, renewals	3
+tam-account	Keeping aÇ: onboarding,ƬŌͿ, renewals	3
 vague	BreakȐ a vagueķ	3
 products	ProductsÎ six employers:ύ,֋, Ramp,м, Rescale, Schneider Electric	3
 patterns	֊ shapesÎ a fault:ӽ,˱,ŏ here	4
 method	öÒƳÉ a fault,Ş loud	4
 incident	Leadèҋ	4
 postmortem	ԫÃҋ	4
-risk	TalkÒ leadersä;ÄƖ	4
+risk	TalkÒ leadersäͿÄƖ	4
 ready	б risksôƘ hurt	4
 survive	Zones, RegionsÄ disasterˮ	4
 open	ÓħâÆƢ aȔ	5
@@ -371,7 +371,7 @@ db-server	ÖÛȗÃà	10
 db-products	Database˕: Redis, MongoDB, YugabyteDBÄ SingleStore	10
 reconcile	˻ŉĬ disagree	11
 model	њ modeling	11
-model-worked	Worked×Κ: rides, bookings, subscriptions,ӄ	11
+model-worked	Worked×Λ: rides, bookings, subscriptions,ӄ	11
 metrics	Metric definitionsÄ SaaSĬ	11
 dbt	dbt	11
 quality	њйÄȾՅ	11
@@ -386,16 +386,16 @@ dash	Improve aź	11
 excel	Excel	11
 stats	A/Bʸ:ũ, pitfallsÄÃ readout	11
 stats-basics	StatisticsŎ: p-values, spread,ӟÄñÒȾ	11
-bizcase	Business΁	11
+bizcase	Business΂	11
 rag	Assistantsšư (RAG)	12
 agents	AgentsÅ act,Äġɴ	12
 mcp-build	Buildingè MCPÛ	12
 aieval	DoesÃȴå? TestιÄ graders	12
 ai-live	AnȴŰÑŧ:ɬÄϠ	12
 aicost	AIŇũ:Ɩ, speedÄӑ	12
-ml	öǶΚå	12
+ml	öǶΛå	12
 ml-basics	Machineˬ basics: trees,ɬÄè MLÞ	12
-ai-biz	AIŌå:ī΁,ŋÄǇ	12
+ai-biz	AIŌå:ī΂,ŋÄǇ	12
 code-data	PracticalĤ÷ messy×	13
 code-build	ʺ aļĿÑ stages	13
 code-puzzle	Algorithm puzzlesÄļɼ	13
@@ -438,11 +438,11 @@ gpu	GPU clusters:ǝ, fabricsÄԖ	16
 hw-safety	Safety, racksÄ cabling	16
 vendors	VendorsÄ buying: sourcing, bids,ϬÄ negotiation	17
 ie	IndustrialˁÄ chip fabs	17
-sc-case	Supplyչ΁Ş loud	17
+sc-case	Supplyչ΂Ş loud	17
 demand	Demand forecastingÄ S&OP	17
 ship-data	Freight, shipmentĲÄ deliveries	17
 last-mile	Last-mileƁ platforms	17
-trade-risk	Supplier;, sanctionsÄͻɤ	17
+trade-risk	SupplierͿ, sanctionsÄͻɤ	17
 salesops	PipelineÄʌĬ	18
 crm-data	CRM×:Σ,ԲĲÄӡ bulkĘ	18
 crm-admin	CRM setupÄƲǁÍÃ builder'sѵ	18
@@ -452,7 +452,7 @@ gtm-build	Buildingϵǫ: enrich,ʠ,η	18
 attribution	Attribution:ƈƟ˝ÉĂÄŕ	18
 growth-ops	PipelineÄ awardĬŌ aʇЖ	18
 payments	Paymentу	18
-credit	CreditÄɲ;	18
+credit	CreditÄɲͿ	18
 id-fraud	IdentityɲÄ verificationƼ	18
 fraud-score	FraudʠȺÄ retro studies	18
 health	ӓ×Ä privacyǇ	18
@@ -474,7 +474,7 @@ ind-gov	Public sector: budgets,ϬÄ deadlines	19
 ind-sec	νÄǵ	19
 ind-ad	Ad tech:Ã auction,Ã feesÄÃ 2026Ǉ	19
 ind-build	ҚÄˁ	19
-ind-voice	VoiceοÄΉՠ	19
+ind-voice	VoiceοÄΊՠ	19
 ind-human	County humanŁ: casework,ĲÄ sign-off	19
 ind-grants	GrantsÄĿȺ:ǘ, allocationsÄ outcomes	19
 ind-fedbuy	Federal buying:Ė vehicles, optionsÄ ARR	19
@@ -523,15 +523,15 @@ se#present	2	25,1	GiveȝÃ two-minuteĻ,įӊ I ranÃİ.
 support#y-aws	2	8,1	ĽƍŁĉÆʙÈ?ǹÕÌÆŅӕ?
 se#stories	3	114,3	ȹȝä añÆ hadÒƦ aÇňƘȂēʯÒ hear.
 hire#conflict	3	48,3	ȹȝä a conflictÈ a coworker.æȂãд?
-support#y-reflect	3	46,3	ȹȝä añÆΑҟÆΑŭ, convincedҏ,ÄƝӺŞÆΑœ.
-se#p-story	3	38,3	ȹȝä añÃʓΑ unclearõı.æȂÆǤã?
+support#y-reflect	3	46,3	ȹȝä añÆΒҟÆΒŭ, convincedҏ,ÄƝӺŞÆΒœ.
+se#p-story	3	38,3	ȹȝä añÃʓΒ unclearõı.æȂÆǤã?
 hire#disagree	3	12,2	ȹȝä añÆ disagreedÈÝǠ.
 hire#notmyjob	3	11,2	ȹȝä aķÅȠēÝƱ,ÄÅÆ took÷ anyway.
 hire#faster	3	8,1	ȹȝä aĀÅÆφϺõʽ.
 hire#datachoice	3	5,1	ȹȝä aɉÅÆφÈ×.
 hire#standard	3	4,1	ȹȝä añÆ raisedÃśÎÝ team'så.
 hire#fastgood	3	3,1	ȹȝä añâÆ hadÒʈυ.æȂÆƊÃй?
-hire#honest	3	3,1	AÇ˿ aķÑÝ΂Ā.ËÌÆƦĴ?
+hire#honest	3	3,1	AÇ˿ aķÑÝ΃Ā.ËÌÆƦĴ?
 sol-values	3	3,1	ĽÎţǬ fitsÆӕ? GiveȝèǍ.
 network#stories	3	1,1	ˠ saidÑÝǍÅÆı aøƐ.ǹƐȠãѫ,ÄðȂÆŅÅãȠÃŭÕ?
 hire#nopower	4	16,2	ȹȝä añÆ neededіÍĎƈȂēŜÒÆ.
@@ -541,20 +541,20 @@ hire#teammate	4	4,1	ȹȝä a teammateƈȂēÌġǈ.ËȂÆÌ?
 hire#split	4	3,1	ȎƗĵĄɟ.æÏÆʁĴɓ?
 sup-lp	5	2,1	Ľ Leadership Principle mattersǰÑǽ,Äƒ?
 sup-dep-lp	5	2,1	ȹȝä aŧķÆ ownedÍŘÒ finish.
-se#leader	6	6,1	Ö founderĵӼè΍ÄțÈ: "So,ƒÆ,Äƒ here?"
+se#leader	6	6,1	Ö founderĵӼèΎÄțÈ: "So,ƒÆ,Äƒ here?"
 analytics#ba-leaders	6	4,1	PutÝւ÷Õ slideÉÃ board.
 network#limit	7	2,1	ÖȤɸ deeperÄ deeper: "AndðѫÐÅå?" AtʭʟÆÌēŅ.ËÌÆɦ?
 network#openq	7	1,1	ÖȤď: "ȹȝşÆŅäű balancers."æÌÆĦíèƢŚ?
 network#deeper	7		ˠ saidÅÃƸЊ aŀÒε 443. Go deeper:ØħÚÃê packetÄÃê byteÎÃƆ?
 psk-aicode	8	29,1	öÌÆīȴǫÑÝέå?
-aieng#ps-news	8	15,1	öÌÆƊɓÈȴ,âãĘïͿ?
+aieng#ps-news	8	15,1	öÌÆƊɓÈȴ,âãĘï΀?
 aieng#ps-prompt	8	12,1	ȳ aσ,ɗ,É aüÅ sortsÇС. Talkȝçã.
 incident#ai-work	8	6,1	öÌÆīȴÄοÑÝέˁå? Giveȝ aɜǍ,ÄƦȝĚÆң trustã.
 bi#ai	8	3,1	öÌÆīȴÑÝͷå,ÄðÌÆûÃʎãǒ?
 revops#aiwork	8	2,2	öÌÆûÃåÎèȴłôãĘţ CRM?
 support#y-ai	8		DidÆīȴÒЌÉýǦ?
 chg-ai-tools	8		ÓÙ happeningÒɰ Q Developer,ÄØӠã?
-coding#airound	9	52,2	ˠĉ 60ĈÄèȴƧÒΖ a bugÄҢ aŰÑè unfamiliar repo.æÌÆīÃŸ?
+coding#airound	9	52,2	ˠĉ 60ĈÄèȴƧÒΗ a bugÄҢ aŰÑè unfamiliar repo.æÌÆīÃŸ?
 coding#aitasks	9	31,1	Inè AI-allowedʀÆƿ:Ź aǊǠĚɟĉ dependencies,ÈҢ_task,ǡ_taskÄ complete.æÌÆ goäã?
 psk-tools	10	7,2	ՈƗěÑ ZendeskȪȡ. HaveÆūã?
 psk-power	10	1,1	ÓÙ delegationÑΩ Apps,ÄðÌÆǤãÈ a SharePointľ?
@@ -562,35 +562,35 @@ se#takehome	11	51,2	PresentÝǐÑŻĈ.
 bi#takehome	11	2,1	ѐ usçÝǐ.
 oa#worktask	11	2,1	ÖǐՌȴǫ. ȳÃ README section÷ðÆūĴ.
 se#trial	11	1,1	ItÙ nine o'clock÷Ý trialȡ. TheyеÆ aú messyͻÄɦ, "HelpĴÈý."ËÌÆÌê?
-dataeng#threview	12	4,1	ȎцΆşĜĮ.ËħŌ a hundredƓÃ×?
+dataeng#threview	12	4,1	Ȏц·şĜĮ.ËħŌ a hundredƓÃ×?
 dataeng#thlayout	12	2,1	ѐȝçðÆ structuredÝǐ.
 dataeng#thload	12	2,1	ShowðÆÏű a CSVđÎƤĜ aàӂ.
 se#assessment	13	67,3	In aåӏ,ŉÎÃƩɘʒ.æÌÆƀ?
-oa#upcoming	13		ˠĉÕ eveningÄŉ invitations: Lumen's Vervoeў, dueÑŉʚ,Ä Sovos's CriteriaĊ, dueÑ aͿ.æÌÆʁÃ evening?
-oa#likely	13		InÕϻ,ɦáĊÆ expectÍ Capital Ͽ, Twilio, HiltonÄ Fairfax County,ÄØÆÏͽÉÜ.
-oa#others	13		A BoomiɿǒÅ aʎĊʴǡ.ËÌÆÌÑÃǡ΍?
-oa#outofreach	13		A friendďÆė skip HireVueͽƞɰʑī HireVue. IsÅŭÉÆ?
+oa#upcoming	13		ˠĉÕ eveningÄŉ invitations: Lumen's Vervoeў, dueÑŉʚ,Ä Sovos's CriteriaĊ, dueÑ a΀.æÌÆʁÃ evening?
+oa#likely	13		InÕϻ,ɦáĊÆ expectÍ Capital Ͽ, Twilio, HiltonÄ Fairfax County,ÄØÆÏ;ÉÜ.
+oa#others	13		A BoomiɿǒÅ aʎĊʴǡ.ËÌÆÌÑÃǡΎ?
+oa#outofreach	13		A friendďÆė skip HireVue;ƞɰʑī HireVue. IsÅŭÉÆ?
 hire#ask	14	3,1	Ö hiringǠƷ: "ÓŎÌÆĉÉȝ?"
 hire#follow	14		ȳÃ thank-youРë a hiringǠ˹.
-support#g-day	15	6,1	ÓÌÆ think you'dÌ here÷ aΜ Tuesday?
+support#g-day	15	6,1	ÓÌÆ think you'dÌ here÷ aͽ Tuesday?
 support#g-fail	15	4,1	IfъƽȏÆ,Ø˦ÃЩΫ?
 support#g-how	15	4,1	öÌÆ learnňĩâ˲ isn'tʹñ?
 support#g-labs	15		öĉÆ preparedÉý kindÎå?
 sup-labs	15		ѐȝçðÆӺƒÃ checkoutsƶ.
 support#r-broken	16	4,1	Here's a˥ƆÅʑű. I'llȱ whateverÆƦȝ.ɎÌÆŘ?
-support#r-path	16		ÓÌÆΓÃɿôÃ˗Ř?
+support#r-path	16		ÓÌÆΔÃɿôÃ˗Ř?
 sup-dep-map	16		Ľ topicsԦɓÑ aǽǦ?
-devops#rounds	17	1,1	ÖɿƷӊÆĉϩŎäÃǡʀ.ËÌÆΓ?
-se#junior	18	2,1	ˠĉūÃÿÉÕͿ,ÄÃӎ knowsã farʽȇÆ.æÌÆŷÃЅ?
+devops#rounds	17	1,1	ÖɿƷӊÆĉϩŎäÃǡʀ.ËÌÆΔ?
+se#junior	18	2,1	ˠĉūÃÿÉÕ΀,ÄÃӎ knowsã farʽȇÆ.æÌÆŷÃЅ?
 sol-loop	18		DoÆĉϩŎäţǦĀ?
 se#screen	18		AÇ clicks Buy.æÐÅęƿĜ aź,ÄØÌÆûӊãÙƎ?
-se#leaveout	18		ˠĉÕͿôÃ˗.ËÌÆ leaveŞ?
+se#leaveout	18		ˠĉÕ΀ôÃ˗.ËÌÆ leaveŞ?
 se#loopfde	19	10,2	ÓÙÃßÚ a solutionsǴÄ aէ˓Ǵ,ÄáÕāÆ?
 se#strategist	19		öÏÆȕ aÇÅ a pilotȠҨÃǧ?
-se#impl	20	13,2	ˠŘ aĩӀ÷ Monday.ËÌÆÌÑÃêͿ?
+se#impl	20	13,2	ˠŘ aĩӀ÷ Monday.ËÌÆÌÑÃê΀?
 se#integration	20	9,2	ˠƿÃӶÎèƂÅÆĉžū,ÄŉʜÒűþƤĜţÞ.æÌÆ goäã?
 se#enablement	20	3,1	Teach usňÑ 15Ĉ.ËÏÆƀ,ÄðÏÆŷã?
-se#sa	20	1,1	TheyΓä aȉÔÅÆĉžū.ËÌÆɦ?
+se#sa	20	1,1	TheyΔä aȉÔÅÆĉžū.ËÌÆɦ?
 se#partner	20	1,1	Aʪĵȷè˄Èţÿ,ĝ noneÎġîīã.ËÌÆÌ?
 se#o2c	20	1,1	ѐȝçÃęÒ cashĀ.
 se#delivery	20		Halfwayç a fixed-priceĔ,ÃÇƷÉ aŰÅÙēÑÃˍÎå.ËÌÆÌ?
@@ -629,15 +629,15 @@ hire#equity	32		A startup offers 12,000 optionsŌ a $1.50 strike.æÌÆŋĴ?
 hire#checks	33	1,1	We'llȒŻ references. WhoÏÆе us?
 hire#timeline	33		ˠƿ a verbalω÷ a Tuesday,ÄÆĉ aҤʀ elsewhere÷ Thursday.ËÌÆɦ?
 hire#i9	33		żØ Form I-9ƷÎ aĩ hire.
-hire#sign	33		Öω includes a two-year non-compete.ËÌÆΓ?
+hire#sign	33		Öω includes a two-year non-compete.ËÌÆΔ?
 hire#langcheck	34	5,1	вƗěÈ headquartersÑ Taiwan.æÏÆŵÝ Mandarin,ÄðĉÆūãŌå?
 hire#firms	34		Ö hiringǠŌ a Taiwanese firmƷ: "DoÆĉϩŎÉ us?"
 hire#mterms	34		DescribeÕÎÝфÑ Mandarin,È Taiwanа.
 oa#pace	35	4,1	A CCATĵ 50ӌÑ 15Ĉ. ԫ 5ĈÆā÷Ѯ 12.ËÌÆé?
-oa#invite	35	1,1	ȳÃ·РÅÆηÃɿâèўҝΈ.
+oa#invite	35	1,1	ȳÃΈРÅÆηÃɿâèўҝΉ.
 oa#station	35		Ȏ Wi-Fi drops 25ĈĜ a timedĊ.ËÌÆÌ,Ñę?
 oa#phonecam	35		Ȏ invitationƷÉÝЦį aǂ camera. ѐȝçÝ setup,ÍÃȡôÒÃдÎÃĊ.
-oa#hackerrank	36	7,1	AȼŚĵ 12 hiddenĊ΁. ȎêĻ˟Ã 3Ӄ΁.ËÌÆÌǡ,Äƒ?
+oa#hackerrank	36	7,1	AȼŚĵ 12 hiddenĊ΂. ȎêĻ˟Ã 3Ӄ΂.ËÌÆÌǡ,Äƒ?
 oa#exactsql	36	6,2	ÖǊď "listÜԓÈþǯęϗ, roundedÒ 2 decimals,үê". ȎŃņÃŭĬĝ scores zero. NameÃ likely reasons.
 oa#codesignal	36	4,1	40ĈĜÃ GCA,ɟ 1Ä 2ā solvedÄ submitted,Ǌ 3ÙӼЇ,ÄǊ 4Ù unread.æÌÆѷÃǗ 30Ĉ?
 oa#karat	37	1,1	In a KaratǦ,ǈ 1ě,ÄÆė˯ aϺ͸.ËÌÆÌ?
@@ -648,17 +648,17 @@ oa#ccat	38		Ľ wordÙǰ nearlyÃ oppositeÎ LENIENT: tolerant, strict, generous�
 oa#picog	38		You're 9ĈĜ a PI Cognitive AssessmentÄĉ justѲѮ 30,Èŉ hardӌ skipped.æÌÆѷÃǗ 3Ĉ?
 oa#wonderlic	38		AӬƱρ 18 gigabytesÑ 4Ĉ. AtÃĳŵ,ðĄĈÐãʊÒˀ 45 gigabytes? SayÃυʖÄðɺãƭʊ.
 oa#shl	38		AllÃ analysts÷ aƗŅʎ. SomeĎƈŅʎЁŅʏ. DanaÙè՝÷ÃƗ.ǹǱΫ true: Dana knowsʏ, Dana knowsʎ, DanaʑŅʏ,õɇ÷ÃƗ knowsʏ?
-oa#amazon	39	2,2	In aåճ,Ý˭Ġ aÇǮŧźĵ՟ blankÉè΍, a teammate askingÉ aȶÎġӶ,Ä aǠ askingÉ a weeklyŜ due tomorrow.ËÌÆÌê,ÄØÌÆη?
+oa#amazon	39	2,2	In aåճ,Ý˭Ġ aÇǮŧźĵ՟ blankÉèΎ, a teammate askingÉ aȶÎġӶ,Ä aǠ askingÉ a weeklyŜ due tomorrow.ËÌÆÌê,ÄØÌÆη?
 oa#personality	39		A forced-choiceНƷÆÒ rankŻ statementsÍǰɹÆÒվɹÆ: I finishɟ aheadÎƴ. I enjoyˆĩĎ. I stay calmâԎé.æÌÆƀ,Äƒē rankŔØÃƱǢ?
-oa#games	39		A; gameˉ aӪ centsÉÜ pumpÎ a balloon,ÄÃ balloonʵ popÄ loseÅ round'sǧ.ËÙã measuring,ÄðÌÆ playã?
+oa#games	39		AͿ gameˉ aӪ centsÉÜ pumpÎ a balloon,ÄÃ balloonʵ popÄ loseÅ round'sǧ.ËÙã measuring,ÄðÌÆ playã?
 oa#hirevue	40		A recordedŚƷ, "ȹ usä añÆφ× easierÉҏÒī." ˠĉ 1ϻÒЌÄ 3ÒĦ. OutlineÝĦ.
-oa#vervoe	40		A VervoeǊƷÆÒĢ a 2-minuteλ: "A teammate'sɝÅΆέƲ×ƶýə,ÄÃŜÙ dueŌ noon.ËÌÆÌ?" OutlineÝĦ.
+oa#vervoe	40		A VervoeǊƷÆÒĢ a 2-minuteλ: "A teammate'sɝÅ·έƲ×ƶýə,ÄÃŜÙ dueŌ noon.ËÌÆÌ?" OutlineÝĦ.
 oa#aiint	40		AnȴȤƷ, "ѐȝçðÆÏû aźăÅ aЬďÙœ,"Ɲ followsɓ: "ÓӊÃǞ×Ù correct?" AnswerΠ, briefly.
 oa#airules	41		Ö invitationÒ aɗϙʀďŲäȴ. Last week'sǐÍÃĳʣϖã.ËÌÆÌ?
 oa#disclose	41		In aǐ walkthroughÃȤƷ, "ĽʞȂÃȴƻ?" AnswerÑȗ aϻ.
 oa#detect	41		ԫ aǐ,ÃɿǒÅÃƔզÝ submissionÉ similarity. ˠ wroteãϒ.æÌÆʶ?
 it-hire	42	4,1	ȹ usä añÆ helped ařƈȠ upset.
-oa#county	42	1,1	A supplementalŚƷðĄόÆĉǚʎɮȏИӉ,È bandsÎ none,ȗ 1, 1Ò 3, 3Ò 5,Ä 5õƥ. SupposeÃåΌĠä 4ό.ËÌÆ pick,ÄØǱÃĪȕ?
+oa#county	42	1,1	A supplementalŚƷðĄόÆĉǚʎɮȏИӉ,È bandsÎ none,ȗ 1, 1Ò 3, 3Ò 5,Ä 5õƥ. SupposeÃå΍Ġä 4ό.ËÌÆ pick,ÄØǱÃĪȕ?
 oa#countytest	42		A countyӎ handsÆ a spreadsheetÎ 2,000ÔĐ,ÜÈ a΢, a districtÄ aů,ÄƷÉÃŻ districtsÈÃ slowest closingƓýȲ,Ñ 20Ĉ. SayÝɒŞ loud.
 support#r-role	43	5,1	I'mÝÇ. ԠýəɇÑţʲėƢÃź,Ä my bossĵ aˆŌԤ. Go.
 network#down	43	3,1	AÇǒ: "MyȔÙȐ."ËÌÆÌ?
@@ -667,7 +667,7 @@ support#p-line	43		All myфĉ disappeared. Is my× gone?
 support#u-queue	44	6,1	֊κєŌǲ.æÌÆƽĚÒŘ?
 support#u-hand	44	4,1	ÖÿƗĵ hadÝɋÉϞʚ.ҫÇǒ: "Any news?"ËÌÆÌ?
 support#u-unsure	44	2,1	ÖÇƷƒãȋ,ÄÆңŅ yet.ËÌÆƻ?
-support#r-tickets	44	2,1	ˠĉÕ΍Ä eightκ.æÌÆѷã?
+support#r-tickets	44	2,1	ˠĉÕΎÄ eightκ.æÌÆѷã?
 incident#adv-write	44	1,1	AÇſ aɺ, angryȟÈŻ˔Ñã.æÌÆĦÑҹ?
 psk-docs	44	1,1	öÌÆ turn a solvedϾĜ a knowledge base article?
 support#u-first	44		AÇǒŏ: "Itʑå."ËÌÆƻǔ?
@@ -679,7 +679,7 @@ support#u-idea	45	4,1	ÖÇÙ certainÅÝàÙÃķ. ˠң thinkȦ.ËÌÆɦ?
 support#u-lost	45	1,1	ˠ advised aÇÒŪ backups. They didn't,ÄɑȪġ×Ù gone.ËÌÆÌ?
 incident#adv-hard	45		AÇ shouts: "Turn offÃģû. We goɗ tonight!"ËÌÆÌ?
 se#teach	46	14,2	żØèƂÙÒȻƈěÑ accounting.
-se#learning	46	10,2	ˠƿÃӶÎ aŸÅÆĉž seen,Äè΍.æÌÆѷÃêԤĈ?
+se#learning	46	10,2	ˠƿÃӶÎ aŸÅÆĉž seen,ÄèΎ.æÌÆѷÃêԤĈ?
 support#p-plain	46	9,1	AÇƷ:ËÙΨ,ÄƒÐãӁÒ myҷ?
 gdb-training	46	2,1	öÏÆ train aúƗ÷Ãÿ,ÄðÏÆŅãʙ?
 se#demo	47	11,2	ˠĉŉĈÒƢ aЅ.ËÌÆɦ?
@@ -689,20 +689,20 @@ se#objections	48	6,1	ÖÇď: "ȎբÐÃĳÉӼÃƨ."
 se#p-push	48	1,1	ȎЅ freezesÑҥÎ sixĎ.ËÌÆÌÑÃǡϻ?
 se#pilot	49	2,1	ÖÇƷÉ aҜ trialÎ 90ʚ,Èş switched÷.ËÌÆɦ?
 se#value	49	1,1	NiceЅ. ButƒƭъҴ $900 aƏÉý?
-se#rfp	49		A 60-pageìÉ proposalΈÍ aĕÅÆĉž spokenÒ. DoÆĦã?
-support#a-book	50	5,1	ˠƯ 30Ƭ.æÌÆƽĚÝñɸÜͿ?
+se#rfp	49		A 60-pageìÉ proposalΉÍ aĕÅÆĉž spokenÒ. DoÆĦã?
+support#a-book	50	5,1	ˠƯ 30Ƭ.æÌÆƽĚÝñɸÜ΀?
 support#a-present	50	5,1	You'llԏ a mock onboardingÉ aĩÇ.æÌÆЌ,Ä what'sÑã?
 support#a-churn	50	4,1	ϿÎÝƬȓ lessȇӼÎØã bought,ÄձÙÑͰԊ.ËÌÆÌ?
 support#a-role	50	2,1	ԡŨĒŦ,ÄðÙãğÍǽ?
 sol-cs	50	2,1	ԫ go-live,ðÌÆŅÅ aÇÙ healthy,ÄØӊã isn't?
-support#a-load	50	2,1	öĄîõфȂÆɘëŌǲ,ÄðȮΑƘ?
+support#a-load	50	2,1	öĄîõфȂÆɘëŌǲ,ÄðȮΒƘ?
 support#a-plan	50	2,1	öÏÆŹèĒŴǷÈÃĒԸ?
-support#a-review	50	1,1	Run a·ÔȶÉýÇ. We'reġ leadershipƗ.
+support#a-review	50	1,1	Run aΈÔȶÉýÇ. We'reġ leadershipƗ.
 gdb-renewals	50		ÓÏÆÌÑÝê 90ʚÈ aĩ bookÎƬ?
 se#decomp	51	30,3	"в county's animal shelterÙѓʦ. Help us."æÌÆŘ?
 se#p-vague	51	1,1	A city libraryď: "Peopleɶţ booksұ. Help us."
 se#fit	51		AÇƺÆ twelve wishesÄŉϋ.æÌÆƀ?
-se#change	51		ˠĉиÉӼè΍ around hourly×. NowÆ hearÅãΈŏǲ aͿ.ËÌÆÌ?
+se#change	51		ˠĉиÉӼèΎ around hourly×. NowÆ hearÅãΉŏǲ a΀.ËÌÆÌ?
 sol-products	52		ÓÐţÿÌ,ÄØÏÆÌÉţîÑýʉ?
 network#p-partial	53		AэóéѲŏʭÎÃ subnets.ËǕÙÃøÑ,ÄðÌÆ recover?
 network#p-sometimes	53		At busyƓ,ƇǎñŞâƘőÕʪƂ. Other siteså.Ǻ?
@@ -711,9 +711,9 @@ sup-dep-patterns	53		AnɈƶӽ.ËǕÙÃÞÑɑ?
 sup-web-cases	53		ItěÑÕЧÄĭÑć.ɎÌÆɘê?
 support#r-method	54	27,2	öÌÆǛ? ѐȝçÝʖ.
 web#no-tool	54	1,1	Aúùƭĉŷ,ĝ there'sŲÑΞ Logs.Ëɑ?
-support#t-proof	54		ÓÌÆΓ aÇÒηÆ,Äƒ?
+support#t-proof	54		ÓÌÆΔ aÇÒηÆ,Äƒ?
 incident#inc-lead	55	6,1	Aú˨ÙȐ. TenĎā÷Ãő,Ȫ talking.ËÌÆÌ?
-incident#inc-escalate	55	3,1	You'veʙ÷ aɋÉè΍,Ä you're stuck.ËÌÆÌ?
+incident#inc-escalate	55	3,1	You'veʙ÷ aɋÉèΎ,Ä you're stuck.ËÌÆÌ?
 sup-dep-incident	55	2,1	Errors jumpedŭë aúĶ.ËÌÆÌê?
 incident#inc-update	55	1,1	Öú directorƷ: "˻˦ãΫȭ?" ˠңŅ.ËÌÆɦ?
 devops#post	56	8,1	ȹȝä añňÎ yours brokeÑŧ.Ëı afterwards?
@@ -721,21 +721,21 @@ incident#inc-review	56		ԫè outage,ÃÇƷÉÃ rootɪ.æÌÆϵÅȶ?
 incident#adv-trade	57	7,1	ȹȝä aŨɉĚÆ hadÒеňɓ.æȂÆƽ,ÄðȂÆ˾ã?
 incident#adv-leaders	57		Ȏú managersʯÃ cheapҎ,ÄÆ think it's risky.æÌÆǤÅˆ?
 incident#adv-who	57		AÇ÷ Unified Operationsĵ a˪ outage. WhoÍƍь,ÄØÐÜÕÌ?
-incident#adv-review	58	1,1	AÇĠÆġ˥Ň:ÕÛ,Õà,ΠÑÕ zone. Theyőã˪.ËÌÆΓ,ÄØÌÆéê?
-incident#pre-launch	58	1,1	"We're÷ TV tonight,Äъ expect 20ƓţΜƙ. Areъց?"ËÌÆΓ?
+incident#adv-review	58	1,1	AÇĠÆġ˥Ň:ÕÛ,Õà,ΠÑÕ zone. Theyőã˪.ËÌÆΔ,ÄØÌÆéê?
+incident#pre-launch	58	1,1	"We're÷ TV tonight,Äъ expect 20Ɠţͽƙ. Areъց?"ËÌÆΔ?
 incident#pre-game	58		AÇĵž practiced aˢ,Ä they're nervousäã.æÌÆŘ?
 incident#pre-docs	58		AúƗ depends÷Õ expertƈ knowsş.æÌÆіĴ?
 devops#p-review	58		AӔțÈ FROM python:latest,ρş, installsÃ packages,Äžι ař.ËÌÆɦ?
-network#review	58		AÇ expectsԤƓƥ visitorsǡͿ. TheyΓÆÒûġø.ËÌÆɘŌ?
+network#review	58		AÇ expectsԤƓƥ visitorsǡ΀. TheyΔÆÒûġø.ËÌÆɘŌ?
 incident#res-dr	59	5,1	AÇǢʻ× lossÄʻ downtime,÷ aļʿ.ËÌÆɦ?
 incident#res-area	59	1,1	"ShouldъŷşÑŉ Regions?"ËÌÆƦÃÇ?
 incident#res-protect	59		AļւÔ gotƫ,ÄÃˑҷ wentȐ.Ǻ,ÄØÏÆé?
-incident#res-nines	59		AÇǢÒ promise 99.99Ώ.æÌÆōŞӊƘė?
-incident#res-quota	59		Öĩÿ launched,Äëè΍ʭĐƶ. NoÛȠ busy.ËÌÆû?
+incident#res-nines	59		AÇǢÒ promise 99.99ΐ.æÌÆōŞӊƘė?
+incident#res-quota	59		Öĩÿ launched,ÄëèΎʭĐƶ. NoÛȠ busy.ËÌÆû?
 network#open	60	35,2	Iȱ https://www.example.comÄ press Enter.Ëħ,ƮŔƮ?
 network#path	60		AřЊ aȔÅČÑÝЀ. NameÃɷ÷ÃɡÒÃŇ.æÐÜÕή?
 network#layers	61	14,1	öÌÆīÃ OSIüâÆǛ?
-network#dhcp	61	9,1	ˠɕ aĩΘÒÃʲø.ËħôãėƢ aȔ?
+network#dhcp	61	9,1	ˠɕ aĩΙÒÃʲø.ËħôãėƢ aȔ?
 network#mtu	61	4,1	Logině,ĝ big downloads hang.ËÙÝ theory,ÄðÌÆ proveã?
 network#cidr	61	3,1	ˠȒ a˺É 100ǎ.ǹϥÌÆƀ,Äƒ?
 network#switch	61	3,1	ÓÙÃßÚ aЮÄ a router?
@@ -752,14 +752,14 @@ network#records	63	5,1	AÇǢǍ.com,ò www,ÒʟÒ aűŬ. A CNAMEÙк.ËÌÆ sugge
 network#ttl	63		ˠ˦ʈ aȯÒ aĩ IPą÷ SaturdayŌ 10:00.æÌÆЌΨ?
 network#phz	64	1,1	AƇ zoneÄ aǩ zoneĉÃĳų.ËħƅÃЀ?
 network#vpcdns	64		PrivateɭåÑÃʧЀĝēÑ aĩÕ.ËÌÆѣ?
-network#r53pol	64		ˠʯÒη 10ΏÎÃčÒ aĩĻ.æÌÆÌãÈΨ,ÄØÙÃ catch?
+network#r53pol	64		ˠʯÒη 10ΐÎÃčÒ aĩĻ.æÌÆÌãÈΨ,ÄØÙÃ catch?
 network#r53hc	64		ÖǝûÙ red,ĝÃȯЊÑÝƸ.Ǻ?
 network#res	64		An EC2ċǱ resolveÛ.corp.example.com. OnlyÃʲΨÛ knowsýų.ËÌÆŽɓ?
 web#domains	64		ÖǌąěÄÃúƯɱʑ.Ǻ?
 network#tls	65	15,1	ոƿ aȣ warning. IfƘ clickã away,Ãȯě.ɎÌÆɘ?
 chg-tls	65		Ө lifetimesā getting shorter.ËÐÅéÉ aƗÅČ aȔ?
 network#http	66	28,1	ÓÙÃßÚ a 401Ä a 403? AndÚ a 502Ä a 504?
-network#proxy	66	5,1	AtÃʲ, aȯЊÑÃƸ. Aɝ÷ÃĳΘƓŞ.Ëά aրĉÒÌÈã?
+network#proxy	66	5,1	AtÃʲ, aȯЊÑÃƸ. Aɝ÷ÃĳΙƓŞ.Ëά aրĉÒÌÈã?
 web#web-200	66	2,1	AnƂņ 200,ĝʭƤžȕɓ.æÌÆ investigate?
 web#web-servers	66	2,1	ÓÙÃßÚ a˥ÛÄèĪÛ?
 web#web-headers	66		AnƂěâÆőãсĝņ 401çǌ.Ǻ?
@@ -771,9 +771,9 @@ network#vpc	68	6,1	Describe aҔЀÉ a˥Ň.
 network#nat	68	5,1	AʪǢÒ allowţƙÑġʥ.ǹąÌÆеĴ?
 network#natgw	68	3,1	InstancesÑ aƇ˺ƌ downloadͶ. A NATˣ exists.ËÌÆû,Ñę?
 network#subnet	68	2,1	Óɵ a˺ǩ?
-network#route	68	2,1	Ҡ routesΙÃĳą.ǹÕÐƍī?
+network#route	68	2,1	Ҡ routesΚÃĳą.ǹÕÐƍī?
 network#igw	68	1,1	Anċĵ aǩ IPąĝƌǃÃǋ.ËÌÆû?
-network#eip	68		SomebodyˎÄΐ aÛŌÃ weekend. Nowɇėǃã,ÄȪȍɘÃĳ.Ëȋ?
+network#eip	68		SomebodyˎÄΑ aÛŌÃ weekend. Nowɇėǃã,ÄȪȍɘÃĳ.Ëȋ?
 network#eni	68		A flowǓĠ aƇąÅɇ knows.æÌÆōŞØãÙ?
 network#ipv6	68		öÌƇǎǃÃǋš IPv6ò being reachable themselves?
 network#sgnacl	69	5,1	ÓÙÃßÚ aģĨÄ aø ACL,ÄðÌÆōŞáÕϸ?
@@ -796,10 +796,10 @@ web#cf-basics	72	6,1	Search÷ÃȯěâÆőÃÛс. Throughǌ,ïƳņÃĳͲ.Ǻ?
 web#web-cache	72	1,1	ԫ aƪ,ʭčƵ˯Ãʧȯ.Ǻ,ÄØÌÆÌ?
 web#cf-5xx	72	1,1	˒ņ 502,ĝÃÛěâÆƢãс.ËÌÆû?
 web#cf-403	72		˒ņ 403Éʭčŏ.ËÌÆѣ?
-web#cf-oac	72		Aȯ÷ǌÄ S3ņ 403ÉïƆ.æÌÆΖã?
+web#cf-oac	72		Aȯ÷ǌÄ S3ņ 403ÉïƆ.æÌÆΗã?
 network#ga	72		˻ÌÆƀ Global AcceleratorƠÎǌ?
 chg-cdn	72		ÓĵıÑǌ recentlyÅ aǽǴƭŅ?
-network#trace	73	4,1	AÇſÆè mtrŜÈ 60Ώ lossŌȄ 4Äʻ lossŌÃǗȄ.ËÌÆɦ?
+network#trace	73	4,1	AÇſÆè mtrŜÈ 60ΐ lossŌȄ 4Äʻ lossŌÃǗȄ.ËÌÆɦ?
 network#iperf	73	3,1	AÇď: "ÖøÚţŉǎÙƫ."æÌÆōŞӊýÙ true?
 network#nc	73	2,1	AnŇď "cannotɕÒÃà".æÐ ncіÆ?
 network#ping	73	2,1	Pingĭ,ĝÃȔЊ. Isňʾ?
@@ -810,27 +810,27 @@ linux#boot	74	16,2	ѐȝçÃƚ boot.
 sup-ch-ec2	74	4,1	ԫ aՓ,èċÐēĦ,Äþůûĭ.ËÌÆÌ?
 linux#systemd	74	2,1	ÓÙÃßÚ aƑÔÄè enabledÔ?
 linux#reboots	74	1,1	AÇďÅġÛĸ rebooting.æÌÆōŞƒ?
-linux#env	74	1,1	AnǖшěÑ my terminal,ĝ myÔʑ˯ã.Ǻ,ÄðÌÆΖã?
+linux#env	74	1,1	AnǖшěÑ my terminal,ĝ myÔʑ˯ã.Ǻ,ÄðÌÆΗã?
 linux#checks	74		ÓÙÃßÚÃÞůûÄÃċůû?
 linux#userdata	74		ˠʱèċÈ ař×ɝ,ĝÃŇÙē installed.ËÌÆû?
 linux#process	75	11,1	ÓÙÃßÚ killÄ kill -9?ǹÕÌÆīê?
 linux#perms	75	7,1	ÓÌ 644Ä 755Ɍ,ÄâÌÆīÜÕ?
 linux#zombie	75	2,1	ˠō 300 zombieǼ÷ aÛ.ËÌÆÌ?
-linux#users	75	1,1	ˠΒ ařÒ aĨ,ĝƘƵɄƢÃʳҊ.Ǻ?
+linux#users	75	1,1	ˠΓ ařÒ aĨ,ĝƘƵɄƢÃʳҊ.Ǻ?
 linux#typels	75	1,1	ÓħâÆȱ lsÄ press Enter?
 linux#selinux	75		Öđȥɘŭ,ĝ aÔƵƟ ՇѾ.Ë elseėãΫ?
-linux#full	76	11,1	dfďÃΊÙʦ,ĝ du˿ŏӼÎÅ.æėΠΫŭ?
+linux#full	76	11,1	dfďÃ΋Ùʦ,ĝ du˿ŏӼÎÅ.æėΠΫŭ?
 linux#fstab	76	4,1	ԡėÕœȄÑ /etc/fstabʮè EC2ċÍ booting?
 linux#links	76	4,1	ÓÙÃßÚ a hardҝÄ a symbolicҝ?
 linux#lvm	76	4,1	öÌÆеƥʷÒ ađÞ÷ LVM?
-linux#newdisk	76	2,1	AàȸþƯΊ.æÌÆҢ aĩ EBSːÒ aƑƚÛ,ȦÅãÙƵ˲ë aՓ?
+linux#newdisk	76	2,1	AàȸþƯ΋.æÌÆҢ aĩ EBSːÒ aƑƚÛ,ȦÅãÙƵ˲ë aՓ?
 linux#layout	76	1,1	ˠǓÑÒ aÛÆĉž seen.ɎÌÆɘÉȍ,˅Ä×?
 linux#ebs	76		AÇ grewè EBSːÍ 50Ò 100 GiB,ĝÃÛƵĠ 50.ËÙƎ?
 chg-disk	76		Aú gp2ːÙջÒþɴ.ËÌÆ suggest?
 linux#load	77	10,1	ÖűǯÙ 8. IsÅ aķ?
 linux#memory	77	8,1	AÇď: myÛĵŏ 200 MBÎҜĮ. Willã crash?
 linux#history	77	1,1	AÛȠշƫŌŻÑÃə. NowşÙԧ.æÌÆɘÉÃЩ?
-linux#oom	77		AĀ disappearedПÃΛ,ÄþƯǓĠʻŊ.æÌÆōŞƒ?
+linux#oom	77		AĀ disappearedПÃΜ,ÄþƯǓĠʻŊ.æÌÆōŞƒ?
 linux#limits	77		AÔĭÈ "TooĄƢŶ",ĝŏŌ busyƓ.ËÌÆÌ?
 linux#kernel	78	4,1	ÓÙÃɖ,ÄðÙ aɖՖğÍ ařĀ?
 linux#signals	78	3,1	ÓħâÆη aЫÒ aĀ,Äðė aĀԑȈÍÕ?
@@ -845,7 +845,7 @@ linux#tcpdump	79		ÖŇƗďÅÃìžѳÃÛ.ҫøƗďÅãÐ.æÌÆōŞƈÙŭ?
 linux#firewall	79		ÖģĨՌε 443,ĝ clientsƵñŞ.ËėНÃƙ÷ÃÛȈ?
 linux#cron	80	1,1	AɝěâÆŷãϒ,ĝēÍ cron.Ǻ?
 linux#logs	80		öÌÆī˅ÒōÃɪÎ a crash?
-linux#rotate	80		A˥ÔĭÉ aӪǀïΛŌÃĳñ.æėǓ rotationΫÃЩ?
+linux#rotate	80		A˥ÔĭÉ aӪǀïΜŌÃĳñ.æėǓ rotationΫÃЩ?
 linux#ways	81	7,1	SSHÒ aÛĭ.æÌÆ narrowãȐ,Äð elseėÆƿÑ?
 linux#pubkey	81	1,1	AÇĵ lostÃƇǆÎ aƑċ.æÌÆƿĴǔÑ?
 linux#distros	81		Ľ differencesÚɰƚÄ UbuntuӁâÆǽ aÇ?
@@ -861,17 +861,17 @@ ginf-patch	84		öÏÆ patch 2,000 laptopsÄ 300ĺïƏò breakingÃİ?
 it-pc	85	11,3	Ařďġ˩Ùēɻ. ѐȝçØÆÌ.
 network#usernet	85	10,3	Ařƛ: "Iĉʻǋ." ѐȝçã.
 it-accounts	85	6,1	AřƛÄďƘƌӣÑ.ËÌÆÌ?
-it-m365	85	3,1	AϨЦĸ askingĴÒ approve sign-insƘžΐ.ËÌÆÌ?
+it-m365	85	3,1	AϨЦĸ askingĴÒ approve sign-insƘžΑ.ËÌÆÌ?
 it-tickets	85	3,1	ˠĉŐƢκ.æÌÆƽáÕÒå÷ê?
-network#fwoffice	85	1,1	Öʥ causes aķÑÃʲ.æÌÆōãÄΖã?
-chg-it-desk	85		öÙ Teams licensedÑ΀ 365ɑ,ÄØÐÅɌÉÃі desk?
+network#fwoffice	85	1,1	Öʥ causes aķÑÃʲ.æÌÆōãÄΗã?
+chg-it-desk	85		öÙ Teams licensedÑ΁ 365ɑ,ÄØÐÅɌÉÃі desk?
 it-apps	86	2,1	öÏÆĊ aéÒÃ HRõ payrollÞôãɸɗ?
 web#web-cors	87	5,1	ÖĳƂőěÑ aϧŸĝĭÑÃƸ.Ǻ?
 web#web-perf	87	5,1	ÖŇÙƫ,ĝŏÉʭč.æÌÆ͸ã?
 web#web-cookies	87	4,1	ոɦƘƿғŞŌՒ.ɎÌÆɘ?
-web#code-js	87	4,1	AƆěÉÃ developer,ĝÉʭčÃľÙ˱΃. Noìƶ.Ǻ?
-web#web-render	87	1,1	Ö homeƆΆ,ĝ refreshingϩŗƆƺ a 404.֍œ?
-web#web-devtools	87		AÇď "theƆÙʾ"ÄŲ else.ËÌÆΓÉ?
+web#code-js	87	4,1	AƆěÉÃ developer,ĝÉʭčÃľÙ˱΄. Noìƶ.Ǻ?
+web#web-render	87	1,1	Ö homeƆ·,ĝ refreshingϩŗƆƺ a 404.֍œ?
+web#web-devtools	87		AÇď "theƆÙʾ"ÄŲ else.ËÌÆΔÉ?
 coding#react	88	35,1	öÌ React hookså,ÄØɵ aԴ renderɏ?
 coding#closure	88	26,1	ÓÙ a closure,ÄĚÌÆīÕ?
 coding#jsloop	88	24,1	öÐÃϔȾїå,ÄØħâÕǊƜɺ?
@@ -892,10 +892,10 @@ web#apigw-stages	92	1,1	ItěÑÃ console'sĊƆ,ĝ callersƿ 403 "Missing Authent
 web#apigw-types	92	1,1	˻ÏÆƦ aÇÒ pick a RESTƂšè˼Ƃ?
 web#apigw-cors	92	1,1	ˠ turned÷ CORSÑƂǟ,ÄÃƸƵĠ a CORSŊ.Ǻ?
 web#apigw-auth	92		AřÙғÑ. ϿƆěÄÃǡƺ 403.ËάɪÅ?
-web#api-files	92		AÇ uploads PDFsçƂǟÄƃ,ÄïđΈʾ.Ǻ?
+web#api-files	92		AÇ uploads PDFsçƂǟÄƃ,ÄïđΉʾ.Ǻ?
 web#apigw-ws	92		LiveͶʮë aɂ,Ä aƆ refresh fixesã.֍ happening?
 chg-apigw	92		ÓÙĩÑƂǟ REST APIs,ÄØɴ stayedÃĳ?
-web#web-jwt	93	19,1	AřƟ a 401ëè΍ÑÃŇ. SigningÑɏ fixesã.֍ӻ÷?
+web#web-jwt	93	19,1	AřƟ a 401ëèΎÑÃŇ. SigningÑɏ fixesã.֍ӻ÷?
 web#web-authz	93	7,1	ÓÙÃßÚгÄ˽?
 web#web-oauth	93	2,1	öÏÆ˾ "SignÑÈՊ"Ò aÇƈ isn'tŨ?
 web#sso	93	2,1	Ԡýə,ɇÍÕĕėӣÑÈҕ sign-on. Otherîāԧ.ËÌÆû?
@@ -904,20 +904,20 @@ web#cog-login	94		NobodyėӣÑɅýə.æÌÆŘ?
 web#cog-tokens	94		APIǟ rejects aʂÅ Cognito just issued.æÙÅ possible?
 web#cog-pools	94		What'sÃßÚ ař poolÄèǵ pool?
 ginf-access	95		ѐȝçØħÒ aӜƄÍġêȡÒġǗ.
-web#web-attacks	96	10,1	AÇƛ: "We'reȗ attack. TrafficÙԤƓΜ,ÄÃҷÙƫ."ËÌÆÌ?
+web#web-attacks	96	10,1	AÇƛ: "We'reȗ attack. TrafficÙԤƓͽ,ÄÃҷÙƫ."ËÌÆÌ?
 web#crypto	96	7,1	What'sÃßÚ encrypting, hashingÄ signing?ɎÐ a˥ŇīÜÕ?
 web#waf	96		Someîƿ a 403âƘ submit aɺօ. Short formså.֍Ý guess?
-ginf-vuln	97		Ȏ scannerǘ 300 findings÷ÕÔ.æÌÆƽØÒΖê,ÄØÌÆɦâ aǂ scannerǘ ağă?
+ginf-vuln	97		Ȏ scannerǘ 300 findings÷ÕÔ.æÌÆƽØÒΗê,ÄØÌÆɦâ aǂ scannerǘ ağă?
 web#web-mobile	98		AnŇě÷ Wi-Fiĝē÷ cellular.æÌÆōŞƒ?
 web#push	98		Pushșå÷ AndroidÄˎ÷ iPhonesϳ.ËÏÆû?
-web#mobile-links	98		We renewedţȣǗΛ.ҫȔě,ĝÃ AndroidŇɄɕ.Ǻ?
+web#mobile-links	98		We renewedţȣǗΜ.ҫȔě,ĝÃ AndroidŇɄɕ.Ǻ?
 web#devicefarm	98		A bugħŏ÷ÕЦü. ˠңƯÅЦ.ËÌÆÌ?
-ginf-proxy	99		AnŇõ aƆ behavesӵ÷ aúЦȇ÷ÝΘ.æÌÆ˯ØãϽſ,ÄðÌÆĊ aΖò aĩŹ?
+ginf-proxy	99		AnŇõ aƆ behavesӵ÷ aúЦȇ÷ÝΙ.æÌÆ˯ØãϽſ,ÄðÌÆĊ aΗò aĩŹ?
 web#s3-web	100	1,1	öÏÆϟ a Reactȯ÷ƍ,ÄØÏÆԝŞÉ?
 web#s3-types	100	1,1	ĽϊÎ S3 bucketsā˲,ÄâÌÆīÜÕ?
 chg-hosting	100	1,1	öĄĐȆǂė S3ʊ,ÄØÐ 503 Slow DownɌ?
 web#s3-upload	100		Small uploadsåÄȮծή.æÌÆōÃɪ?
-web#amp-host	100		ÖŇ˸÷Ã developer'sΘĝĭÑ Amplify.æÌÆ͸ã?
+web#amp-host	100		ÖŇ˸÷Ã developer'sΙĝĭÑ Amplify.æÌÆ͸ã?
 web#amp-backend	100		AÇď "AmplifyÙʾ".֍ÝêŚ?
 web#email	100		Password resetСєÉţƯ staff,ĝēÉî.֍ӻ÷?
 web#compute	101	6,1	ѻÏÆŷ aú˥Ň: EC2,՛ћ, ECSõƃ?
@@ -927,25 +927,25 @@ web#news	101		öÌÆƊɓÈĘÑƍ?
 chg-aws-core	101		öÐÃƍ Free TieråÉ aĩĒѹ?
 web#lam-sometimes	102	2,1	About 2Ñ 100ƛÒ aùή.æÌÆōŞƒ?
 web#lam-conc	102	2,1	Traffic didn'té,ĝÃùÙ suddenly throttled.æėÅΫ?
-web#lam-async	102	1,1	Files uploadedÒ S3Ѻ aù. AӪŶΑž processed,Äɇ sawèŊ.Ëȋ?
+web#lam-async	102	1,1	Files uploadedÒ S3Ѻ aù. AӪŶΒž processed,Äɇ sawèŊ.Ëȋ?
 web#lam-how	102	1,1	ÓÙ a coldŘ,ÄâÏÆÌňäã?
 sup-ch-lambda	102	1,1	Ͽ badĢϸ aˏÅ aƃùˌ.ËÌÆé?
 web#lam-perm	102		AƃùěâÆĊãÑÃգ,ĝēâƂǟƛã.Ǻ?
 web#lam-signs	102		ÖŊ graphÙ flat,ĝÃÇďÅƛή.æėÅΫ?
 web#lab	102		ȹȝäÝʤÈƃ.
 chg-lambda	102		ÓĵıÑƍƃÑÃǗŉόÅ affectsðÆǽî?
-web#lam-pack	103	1,1	Öùě÷Ã developer'sΘ. Inƃ,ïőĭÈè importŊ.Ǻ?
+web#lam-pack	103	1,1	Öùě÷Ã developer'sΙ. Inƃ,ïőĭÈè importŊ.Ǻ?
 sup-dep-lambda	103	1,1	öÏÆҽ aĩĻÎ aƃùӂ,Ä rollãǔ?
 web#lam-vpc	103	1,1	ԫÆɕ aùÒ aЀ,ƛÒ aǏȌñŞ.Ǻ?
 web#lam-limits	103		öÌÆƀ aնÉ aƃù?
 web#lam-url	103		AÇƷ:Ì IȒƂǟ,õÙ aù URLҁ?
-web#lam-web	103		AÇČ a FastAPIŇÑ aĥ,Ä it's idleŌΛ. Couldãŷ÷ƃ?
+web#lam-web	103		AÇČ a FastAPIŇÑ aĥ,Ä it's idleŌΜ. Couldãŷ÷ƃ?
 web#sqs	104	3,1	өƿÃĳ confirmationР˳.ҫŇȓ a˭.Ǻ?
 web#sfn	104	1,1	A˴ĵϞɒ. StepͰƶÉ 200ƤԽ.ËÌÆÌ?
 web#iot	104		ҠÎţ sensorsƊ connectingÄ disconnecting,ïӪǀ.ҫҏāԧ.Ǻ?
 web#sns	104		˻ÏÆī SNS, SQSõΠ?
 web#events	104		AƐƭŘ aùÉïĩę. SomeʚŲČ.ɎÌÆɘ?
-web#appsync	104		A GraphQLő "succeeds",ĝǈÎÃ˹Ù΃.ɎÌÆɘ?
+web#appsync	104		A GraphQLő "succeeds",ĝǈÎÃ˹Ù΄.ɎÌÆɘ?
 chg-messages	104		öȮė aȟΫÑ SQSÄ SNS?
 sup-ch-messages	104		Messages pileɓÑ a dead-letter˭.ËÌÆÌ?
 web#ddb-throttle	105	1,1	ʔ throttlesǒ,ĝÃóȓŏ 20%ÎþŖ.æÙÅ possible?
@@ -954,11 +954,11 @@ web#cache-app	105		ԫ aψл,ÃˑȯɸȐ.Ǻ,ÄØÌÆÌ?
 web#iam-role	106	4,1	ÓÙè IAMʉ,ÄâÏÆīÕƠÎèƄǆ?
 web#iam	106	2,1	AnŇƟΝ,ĝÃʉ "has S3ʦƄ".Ë elseėНã?
 sup-dep-iam	106	1,1	AĶĭÈΝ.æÌÆō what'sƎ?
-web#sdk-creds	106		ÖĳĤˌÍ S3÷Ã developer'sΘÄƟΝ÷ÃÛ.Ǻ?
+web#sdk-creds	106		ÖĳĤˌÍ S3÷Ã developer'sΙÄƟΝ÷ÃÛ.Ǻ?
 chg-iam	106		öƭĎÄĶϱƿƍ credentialsѹ?
 sup-dep-ssm	106		AnċʑȕɓÑ Systemsʡ.Ǻ?
 network#mon	107	1,1	AÇď: "вŇȠƫŌ 10 o'clock. WasãÃƍø?"æÌÆĦ?
-sup-chd-auto	107	1,1	öÏÆ detect a badǕÑƍÄΖã automatically?
+sup-chd-auto	107	1,1	öÏÆ detect a badǕÑƍÄΗã automatically?
 web#cw-logs	107		ˠĉÕƶìÄ millionsÎǓϯ.æÌÆōã?
 web#xray	107		AìƜ 6ǀÄ touchesϞŁ.æÌÆōÃƫÕ?
 web#trail	107		AÇď "nothingı,ã justˎɻ".ËÌÆÌ?
@@ -979,19 +979,19 @@ sup-dep-basics	113	8,1	ÓÙ CI/CD,ÄâÏÆī a blue/green, canaryõ rollingĶ?
 devops#rollout	113	7,1	You're switchingÍ blueÒս,ÄÃƪЁĘÃà.Ëά goœ,ÄðÌÆŴã?
 sup-dep-scenarios	113	1,1	AĶěÑ stagingÄĭÑŧ.æÌÆåçã?
 sup-dep-compare	113		AÇƷŒÒīȧ,ǜõÃ CDK.ËÌÆƦĴ?
-devops#image	114	10,1	An΄Ù 3 GB,ÄïŹƜ 14Ĉ.æÌÆժΠ?
+devops#image	114	10,1	An΅Ù 3 GB,ÄïŹƜ 14Ĉ.æÌÆժΠ?
 linux#container	114	5,1	żØ aĥÙÒ aÇƈ knowsŏˤȀ.
 devops#dexit	114	3,1	ÓÐ exitĤ 137ƦÆ,ÄØʑãƦÆ?
 devops#dnet	114	3,1	AĥÙƑ,ĝÃƸɄǃã.ËÌÆû?
-devops#supply	114	3,1	A scanner˿ 200˔Ñè΄Æ ship.ËÌÆÌ?
-devops#dfail	114	1,1	ÖĳӔ˸÷ÝΘÄĭÑÃĂ.ËÌÆѣ?
+devops#supply	114	3,1	A scanner˿ 200˔Ñè΅Æ ship.ËÌÆÌ?
+devops#dfail	114	1,1	ÖĳӔ˸÷ÝΙÄĭÑÃĂ.ËÌÆѣ?
 devops#dvol	114		AàĥȠ updated,ÄȪþ×Ù gone.Ëȋ?
 chg-docker	114		ÓĵıÑё recentlyÅėӇ aŹ?
 devops#pods	115	20,2	ˠ apply aĩ՚.ËĵÒҿô ařƟÃêĦ?
 devops#scale	115	5,1	˻ÏÆīè HPA,Äâ a VPA?
 sup-chd-k8s	115	5,1	ÓāÃʞÎ aĹť,ÄØÐÜÕÌ?
 devops#svc	115	4,1	All Podsā Running,ĝƛÒÃˡή. ѐȝçã.
-devops#rbac	115	3,1	AҽƱƟ ForbiddenâãͶ a՚.æÌÆΖã properly?
+devops#rbac	115	3,1	AҽƱƟ ForbiddenâãͶ a՚.æÌÆΗã properly?
 devops#probes	115	2,1	At 9:02ÃàƟƫ. At 9:03Ȫ 12Ƃ Podsл,ɏÄɏ.ҪÅ.
 devops#res	115	2,1	ÓÌč noticeâ aÔѳþԢɫ,ÄâãѳþĮɫ?
 devops#ingress	115	1,1	ոƿ a 502ɑÄƝ, mostlyП releases.ËÌÆɘÉ?
@@ -1001,8 +1001,8 @@ devops#drain	115		ˠĉÒɈïͱÎ aťò downtime.æÌÆŴã?
 chg-k8s	115		ÓÏÆûôÆ upgrade aĹťѹ?
 devops#crash	116	4,1	A Pod restartsïӪĈ,Ä kubectl˅Ġ aԲŘ.Ëǡ?
 devops#oomk	116	1,1	AĥÙ OOMKilled,Ä a teammateǢÒ doubleÃɫ. DoÆ agree?
-devops#pending	116		A Podĵ՟ PendingÉ 20Ĉ,ÄÃźďÅÃ nodesāӼ΃.Ҫ.
-devops#pull	116		New Podsȕ ImagePullBackOff,ĝÃʧ PodsÈÃĳ΄ŷԧ.ËÌÆ think?
+devops#pending	116		A Podĵ՟ PendingÉ 20Ĉ,ÄÃźďÅÃ nodesāӼ΄.Ҫ.
+devops#pull	116		New Podsȕ ImagePullBackOff,ĝÃʧ PodsÈÃĳ΅ŷԧ.ËÌÆ think?
 ginf-k8s-self	117		Weŷ clusters÷Π RKE2Ä AKS.ËÙğÉÆ÷Ã RKE2ѵ?
 sup-dep-eks	118	4,1	öÌÆǛ a podÅ isn'tƑ?
 sup-dep-ecs	118	3,1	During aĶ,Ãĩ ECSɟʮŭëƘŘ.ËÌÆû?
@@ -1016,11 +1016,11 @@ sup-dep-codedeploy	119	3,1	AĶˎëӼÃǎ.ËǕāƘÑ,ÄØɑ?
 devops#gitops	119	3,1	ԡÏ aƗ letÃť pullþĘ,âÃĂά pushĴ?
 sup-dep-pipeline	119	2,1	AÇ pushed aѽ,ĝÃĂž˓ã.æÌÆōŞƒ?
 devops#cisecret	119	2,1	A˴ deploysÒƍÈèƄǆÅ somebodyϛŉό ago.ËÏÆé?
-devops#jenkins	119	2,1	Weī Jenkins,Ä you'veū GitHub Actions.æÏÆƿΐ here?
+devops#jenkins	119	2,1	Weī Jenkins,Ä you'veū GitHub Actions.æÏÆƿΑ here?
 devops#cp-fail	119	2,1	AúĂʙϳ,Äѹãĭ.æÌÆōÃЩ?
 sol-devsecops	119	2,1	ÓÙՉ,ÄØÐãÌÉ aƗ?
 devops#failed	119	1,1	NobodyıÃĤ,ĝ today'sŹĭ.ɎÌÆɘ?
-devops#slow	119	1,1	ÖĂƜ 40Ĉ,ÄĎĉΐÒ skipã.ËÌÆÌ?
+devops#slow	119	1,1	ÖĂƜ 40Ĉ,ÄĎĉΑÒ skipã.ËÌÆÌ?
 devops#firstpipe	119	1,1	ReleasesāЇŔԨ here.æÏÆ bringÑ CI/CD,ƮŔƮ?
 devops#gha	119		Take a˴ÆŅֈ.æÐãå,ÄáϯÏÆûêÑ somebody else's?
 chg-pipeline	119		öÌÆƊ a GitHub ActionsĂ secure?
@@ -1035,7 +1035,7 @@ devops#apply	122	3,1	An apply finishes 8Î 14љÄɷÈèƄŊ.֍ trueɑ,ÄØÌÆÌ
 sup-chd-config	122	3,1	ÓÙʐŦ,ÄðÐ AnsibleɕÒÃĺãз?
 devops#drift	122	1,1	ÖխûďÅ aÛĨĵ 7ȀÄÃĤď 4. ItďȦïȡ.֍ӻ÷?
 chg-terraform	122		ÓĵıÈǜ recently,ÄØÏÆƦ aƗÅȓã?
-sup-chd-cfn2	123	3,1	öÌÆōÄΖĘÅȻφÒ aԘŔԨ?
+sup-chd-cfn2	123	3,1	öÌÆōÄΗĘÅȻφÒ aԘŔԨ?
 devops#cfn	123	1,1	What'sÃßÚ aƶǜ applyÄ aƶȧɈ?
 sup-dep-cfn	123	1,1	AȧĶƶ.Ëħ,ÄðÌÆƿÃԘɻɏ?
 devops#cfn-stuck	123		AúԘĭÈ "already exists",ĝƘɦÅƘžϛÅȚ.Ëɑ?
@@ -1045,7 +1045,7 @@ devops#newrelic	124	3,1	Setɓ New Relic APMÑ aļЅŇ,ƝȕȝÅãě.
 devops#mlt	124	2,1	ոɦÅÃŇÙƫɅýə.æÌÆīɬ,˅Ä tracesÒōŞƒ?
 devops#splunk	124	2,1	AÇďÕǓđžĠɓÑ Splunk, thoughŗŶÍÃĳÛÌ.Ëάɪã?
 devops#slo	124	1,1	Defineè SLOÉèς store's˨. UseɜĬ.
-devops#alert	124	1,1	ȎƗƟ 60 alerts aΛ,ÄɇˌĴ anymore.ËÌÆÌ?
+devops#alert	124	1,1	ȎƗƟ 60 alerts aΜ,ÄɇˌĴ anymore.ËÌÆÌ?
 chg-monitoring	124		ÓÏÆīÒ instrument aĩÔѹ,Äƒ?
 sol-obs	124		öÌ˅ƿÍ aúĺĜ Sumo Logic?
 ginf-otel	125		öÏÆҢ tracingÒ aȼÔ,ÄðÏÆƊÃ tracesÅӁò payingÒɁȪÎĴ?
@@ -1056,10 +1056,10 @@ coding#nth	127	23,2	бÃ thirdү salary.
 bi#sql	127	18,1	öÌÆƻʎÆė trust?
 db#grouping	127	13,1	AóĵѩŮ.æÌÆōĴ, removeĴ,ÄʮĴÍ comingǔ?
 db#window	127	11,1	öÏÆƿÃ latestęÉïÇ?
-coding#having	127	8,1	бÃ departmentsĚƥȇӼÎÃԷ metġƲǾ,ĝǮƲ growthÙ belowÃ΂ growth.
-coding#dates	127	7,2	ForÜȡ,˙Ã distinctčƈΑђÑÃ 7ʚ endingÅȡ.
+coding#having	127	8,1	бÃ departmentsĚƥȇӼÎÃԷ metġƲǾ,ĝǮƲ growthÙ belowÃ΃ growth.
+coding#dates	127	7,2	ForÜȡ,˙Ã distinctčƈΒђÑÃ 7ʚ endingÅȡ.
 coding#fanout	127	4,2	Table aĵÃͼ 1, 1, 2Ä NULL. Table bĵ 1, 2, 2, 3Ä NULL.æĄŮÌÃ inner,˶,ŭÄʦьɶ?
-dai-sql	127	3,1	InØęÐʎŷ aŃ,ÄðÌÃΎϊǸ?
+dai-sql	127	3,1	InØęÐʎŷ aŃ,ÄðÌÃΏϊǸ?
 bi#comeback	127	2,1	OfÃčƈғɓÜƏ,Øń cameǔÃǡƏ? ȳÃʎ.
 sol-ch-dates	127	1,1	ForÜř,˙ÃƤÑġê 7ʚë signingɓ.
 coding#speed	128	9,1	ՈŜˌÃƾóŻƓ:ǲÉ views,ǲÉ cartsÄǲÉ buyers. MakeãϺ.
@@ -1070,21 +1070,21 @@ coding#debug	128	2,1	ՈέђčŃĠÕȡÈ 4č,ĝÃ×ĵŉʚÈ 2čÜ.ËÙœ?
 coding#strings	128	1,1	AǑȿ stringsɹŴ=pro, country=USÄ seats=3, joinedŔ pipe characters. CountÃƾÄɠÃ seatsÉÜŴ.
 coding#state	128	1,1	Thereā 10яÑԚ. OrdersєÑñę. FillÜęӊÃԚ˶ė coverã, skipãӊē,ÄƊӻ.ǹƤā filled?
 db#indexes	129	33,1	AŃÙƫ,ĝÃǑĵèɽ.Ǻ mightÃàēīã?
-db#slowcase	129	9,1	AÇǒ: "ȎàÙƫ. PleaseΖã."ËÌÆÌ?
+db#slowcase	129	9,1	AÇǒ: "ȎàÙƫ. PleaseΗã."ËÌÆÌ?
 db#nplus1	129	2,1	AƆƜŻǀ,ĝʻŃƜҌȇ a millisecond.ËÙӻ÷?
 db#plans	129	1,1	ԟÙ aŃŴ.æÌÆǉã?
 db#cpu	129		CPUĵ՟Ō 95%Ʌýə,ĝ there'sʻƫŃÑÃǓ.æėÅΫ?
 db#stats	129		AŜÙυÉïȡ exceptѹ. Nobodyıã.ËÌÆ think?
 db#acid	130	15,1	ÓÐ ACIDɌ,Ñԍа?
 db#isolation	130	12,1	Ҡ purchases,É 30Ä 50, hit aӭÎ 100ŌÃĳԉ. NowãĠ 50.Ëȋ?
-db#deadlock	130	1,1	ÖŇ˱Ġ "deadlock detected".ËÐÅɌ,ÄðÌÆΖã?
+db#deadlock	130	1,1	ÖŇ˱Ġ "deadlock detected".ËÐÅɌ,ÄðÌÆΗã?
 db#vacuum	130	1,1	ÓÐ vacuumÌÑʃ,ÄØħâãɄƊɓ?
 db#blocking	130		SavingӾÉ҂,ĝ readingě,ÄԢÙ low.ËÙã,ÄØÌÆÌ?
 db#cantconnect	131	3,1	AnŇɄɕÒþà.æÌÆōŞƒ?
 db#login	131	1,1	ÖΧÙŭ,ÃÇĵ checkedã˳,ÄÃԼƵĭ.Ëǡ?
 db#pool	131		ÖÇǢ max_connections raisedÍ 100Ò 2,000.ËÌÆɦ?
 db#timeouts	131		Anͻѓĭëѫ 60ǀ.ËÐÅƦÆ?
-db#cap	132	6,1	öÌÆƽáȅȿ aǆ,ÄØħâÃȀ loseΉ?
+db#cap	132	6,1	öÌÆƽáȅȿ aǆ,ÄØħâÃȀ loseΊ?
 db#scaledb	132	3,1	CanÆ scale aИà?æÏÆÌãÉ aÇƈÙ growingυ?
 db#failover	132	2,1	öÌÆŪ aà highlyѠ,ÄØħÑ a failover?
 db#backup	132	1,1	Someone deletedÃœŮŌ 14:32.æÌÆƿĴǔ?
@@ -1103,9 +1103,9 @@ sup-ch-db	134	2,1	ÓÙÃßÚ DELETEÄ TRUNCATE?
 db#parts	134	1,1	ÓħƅÃàâèŇČ aŃ?
 db#names	134	1,1	ˠŅʃ. вîīʎϕÄ Oracle.æÏÆǤÅ?
 db#whatsql	134	1,1	ÓÙʎ,ÄØÌÆīãÉ?
-db#disk	135		ÖΊÙʦ,ÃàÙȐ,ÄÃǪāŏ 200 GBÎ 1 TB.ɎÌÆɘ?
+db#disk	135		Ö΋Ùʦ,ÃàÙȐ,ÄÃǪāŏ 200 GBÎ 1 TB.ɎÌÆɘ?
 db#iostat	135		ԟÙ iostatÍŉàĺ.ǹÕĵ aķ,ÄØÏÆûǡ?
-db#memory	135		Öà restartedŔȈǗΛ.ҫǓď aĀȠ terminatedŔЫ 9.Ëȋ?
+db#memory	135		Öà restartedŔȈǗΜ.ҫǓď aĀȠ terminatedŔЫ 9.Ëȋ?
 db#redis	136	17,1	öÐ RedisƊ×ӡӊÃÛ restartsõ dies?
 db#mongo	136	1,1	AÇ÷ MongoDB Atlasďġɮ gotƫ.ɎÌÆŘ?
 ginf-distsql	136		öÐ a distributedʎàɁ aó,ƊÃρÑƮ,Äŷ aŃξĺ?
@@ -1148,16 +1148,16 @@ dataeng#answer	143	5,1	Ć aĂ÷ƍÅĸɓįÃ×ː grows.
 design#batch	143	2,1	ÖÇďƘȒɜñ.ËÌÆɦ?
 dataeng#daily	143	2,1	öÌÆŪ aέű idempotent,ÄðÏÆ backfill aƏ?
 dataeng#docs	143	2,1	Ć aĂÅǼưдÒд.
-dataeng#cdc	143	1,1	öÐé× captureå,ÄâÏÆīãƠÎ a timestampΕ?
+dataeng#cdc	143	1,1	öÐé× captureå,ÄâÏÆīãƠÎ a timestampΖ?
 dataeng#airflow	143	1,1	Ҡխѯ depend÷Üŗ.æÌÆԄÅÑ Airflow?
 dataeng#flaky	143	1,1	AխǊĭÑä 10%ÎČ.ËÌÆÌ?
-dataeng#active	143	1,1	Ć aĂÉ hourly,έÄ weeklyђč, refreshedï΍.
+dataeng#active	143	1,1	Ć aĂÉ hourly,έÄ weeklyђč, refreshedïΎ.
 dataeng#platform	143	1,1	Ć aƔĚÜĩ×ǞÙŽɓÈ a YAML configđ.
 dataeng#temporal	143		ÓÙ Temporal,ÄðÙãğÍ Airflow?
 chg-pipes	143		ÓıÚ Airflow 2Ä Airflow 3Å affectsÝ DAGs?
 gdb-legacy	144	5,1	öÏÆ͸ moving aр× off a legacyÞ?
 dataeng#kafka	145	17,1	öÐ KafkaƊę,ÄØƁ guaranteeÏÆе a clicksĂ?
-dataeng#spark	145	11,2	ż narrowÄ wide transformations,ÄðÆÏ speedɓ aƫΎ.
+dataeng#spark	145	11,2	ż narrowÄ wide transformations,ÄðÆÏ speedɓ aƫΏ.
 sup-spark	145	7,1	ѐȝçØħâ aʏƱČ.
 dataeng#trending	145	5,1	Ć aÞÅ ranksÃ top 10 titlesŔ categoryÉÜñɨ,Ě aևʕŏŌ 80% watched.
 sup-ch-spark	145	4,1	ÓÙÃßÚè RDD, a DataFrameÄ a Dataset?
@@ -1176,7 +1176,7 @@ dataeng#retention	147	1,1	Ć cost-efficient ingestionÄ queryingÉ 600ơ Kafkaƾ
 gdb-snowflake	147		ÓÌ Cortexȴӆ, Cortex SearchÄ× sharesÌ,ÄðÏÆû ań aÇďÙ stale?
 chg-warehouse	147		AխűĜȨɑĭŌͳ.Ëı,ÄØÌÆÌ?
 bi#powerbi	148	2,1	öÌÆŹ aΩ BIü?
-bi#service	148	2,1	öÌÆƿ aŜÍÝΘÒÃˑĕ?
+bi#service	148	2,1	öÌÆƿ aŜÍÝΙÒÃˑĕ?
 bi#slowpbi	148	1,1	AΩ BIŜÙƫ.æÌÆ speedãɓòͺÃĬ?
 bi#calcgroups	148	1,1	Óā calculationɳÑΩ BI,ÄâÌƘі?
 bi#top5	148	1,1	ShowÃϞǰ profitableîÑïԓ,ÑΩ BI.
@@ -1184,7 +1184,7 @@ chg-powerbi	148		ÓıÑΩ BI licensing,Äƈȸá licenseɑ?
 bi#tableau	149	6,1	öÌÆåÑ Tableau?
 gdb-bitools	149		öÐ Domoå,Ěƭʳ logicɗ,ÄØā HexÄ ThoughtSpot?
 bi#looker	149		ÓÙ LookML?
-chg-looker	149		öÐ Looker letĎÄȴǫΓŎÎÃ×?
+chg-looker	149		öÐ Looker letĎÄȴǫΔŎÎÃ×?
 bi#dashboard	150	5,1	ԟÙ aź.ËÏÆé?
 dcc-analysis	151	15,3	Ľ ExcelɼÌÆīǰ,Äƒ?
 ana-excel	151	4,1	VLOOKUPõ XLOOKUP:ØÙÃß,Äƒė a VLOOKUPɶ aœƨ?
@@ -1200,7 +1200,7 @@ analytics#ab-network	152	4,1	ˠʯÒĊ aĩɡÎ assigningƁƤÒӷ.Ǻē just random
 analytics#ab-readout	152	3,1	ȎРĊ lifted conversions overall,ĝÕÎÃŉ regions wentȐ.ËÌÆƦÃƗ?
 analytics#ab-did	152	3,1	We gaveӷÑÕ city a weekly bonusÄʯÒŅŒã raisedġʜ. ThereȠʻĊ.æÏÆȞã?
 analytics#ab-pitfalls	152	2,1	AĊÎ aĩƳ rankingĠ a 3% liftëͰʚ,ÄÃÿǠǢÒ shipã.ËÌÆûê?
-analytics#ab-strat	152	2,1	LeadersʯÒĊ aĩȵω÷ŏ 10%Î՞,ÒɫÃ;.ËÐÅÌÒÃĊ?
+analytics#ab-strat	152	2,1	LeadersʯÒĊ aĩȵω÷ŏ 10%Î՞,ÒɫÃͿ.ËÐÅÌÒÃĊ?
 analytics#ab-defend	152	2,1	ȹȝäè A/BĊÆ designed.ǹ statisticalĊȂÆī,Äƒ?
 analytics#pr-notest	152	2,1	Legalȶ meansъƌŷè experiment÷ýւé.æÏÆƽŒÒʱã?
 analytics#st-regression	153	6,2	ԟÙÃӟɛÍţ˨Ċ.ҪãÒ aİʪƈĵʻϦЕ.
@@ -1213,19 +1213,19 @@ analytics#st-errors	153	1,1	Weāϧ aĩ feed ranking.ǹԈÏƖ usƥ here, a Type I
 analytics#st-causal	153	1,1	StoresÅѷƥ÷ local adsĉ higherƲ.ҫ marketingϵǢÒ double adѷ everywhere.ËÌÆɦ?
 gdb-tte	153		ÓńÎč cameǔҙ aȲ,ӊʭ˶ŏ aӪԊ ago?
 analytics#pr-case	154	11,1	Shouldţ tradingŇ letč buyǈÎ ań,ÉǍ $10Î a $500Ԛ?
-bi#case	154	9,2	Chargingϑ fell 15%ǗͿ.æÏÆōŞƒ?
+bi#case	154	9,2	Chargingϑ fell 15%Ǘ΀.æÏÆōŞƒ?
 analytics#c-breakeven	154	9,2	Aĕю a desk lampÉ $24. EachÕȁ $9ÒŪ,Äȭȁā $180,000 aȲ.æĄ lampsǱãӢÒӇ even?
-analytics#c-deals	154	7,1	A restaurantÙ offered aέЄ: $50 vouchers soldÉ $25÷ aѨȯ,áĸӼÎÃ $25. Foodȁ 35%ÎÃ menuƨ. ShouldÃ restaurantΎ?
+analytics#c-deals	154	7,1	A restaurantÙ offered aέЄ: $50 vouchers soldÉ $25÷ aѨȯ,áĸӼÎÃ $25. Foodȁ 35%ÎÃ menuƨ. ShouldÃ restaurantΏ?
 analytics#c-ev	154	6,1	AӑÔė renew a seriesÉ $8ơ,á brings $10ơÎŋ,õŘ aĩ seriesÉ $6ơ: a 40%͹Î a hitҨ $20ơ, otherwise $3ơ.ǹÏÆ pick?
 analytics#c-return	154	5,1	A wind farmȁ $50ơ, lasts 20ό,Äȁ $1ơ aȲÒŷ.ΩюÉ $40Ȇ MWh.Ë yearlyɛƺÃԾ a 10%ɶ?
 analytics#c-income	154	5,1	öÐ a theme parkŪǧ? ѐȝç a rough incomeˍ.
 analytics#c-capacity	154	3,1	ȎƗėʊÕÎŉ fixed-priceфô a 12-week deadline,ēΠ. Aˉ $400,000ÄƜ 10ϋ. Bˉ $260,000ÄƜ 5ϋ.ǹÏÆ pick?
 analytics#c-cannibal	154	2,1	A rival launched a plant-based burger. OursÏӢ 8,000 aƏŌ $11,È a $5.50Ɩ. But 3,000Î those buyersÏ otherwiseĉ boughtţ beef burger,á earns $6Ü.ҫʱԥ $30,000 aƏÎȭƖ. Shouldъʱ?
 analytics#favproduct	154	2,1	Name aÿÆɹ. Whoȓã,ðÏÆȞã,ÄØÏÆժ?
-aieng#r-explain	155	70,3	żԣÒȝįӊ IΑ aĩǴ÷ÃƗ.
+aieng#r-explain	155	70,3	żԣÒȝįӊ IΒ aĩǴ÷ÃƗ.
 design#rag	155	36,2	Ć aԣÞÉ aĕÈưÄİ×.
 aieng#r-index	155	34,2	öÐ՗Ƴå,ÄØÐèɽɹ HNSWé?
-aieng#b-embed	155	24,1	ÓÙè embedding,ÄðÏÆī embeddingsÒΙ receiptsÒȵȖ?
+aieng#b-embed	155	24,1	ÓÙè embedding,ÄðÏÆī embeddingsÒΚ receiptsÒȵȖ?
 aieng#r-chunk	155	24,1	öÌÆʁưĜ chunksÉԣ,ÄðÌÆƀÃϥ?
 aieng#r-code	155	17,1	ȳ aļԣĂÑȼ. Noɐ, please.
 aieng#r-rerank	155	16,1	ÓÙÃßÚ a bi-encoderÄ a cross-encoder,ÄâÌÆ rerank?
@@ -1252,14 +1252,14 @@ aieng#a-frame	156	17,1	ԡÏÆī LangGraphƠÎ aԍїõ a ReActł? AndĚÐ MCP fit
 aieng#a-multi	156	17,1	˻ÏÆīŐοƠÎÕ,ÄðÌƘåǷ?
 aieng#a-context	156	15,1	Ö conversationƟϷɺÉÃӰɨ.ËÌÆÌ?
 aieng#a-secure	156	13,1	öÏÆƊèłӡÍσԻ,ÄƊ customers'Ћ× awayÍèʨü?
-aieng#a-pick	156	12,1	Ȏł˱ picksÃœŸõſœ inputs.æÌÆΖÅ?
+aieng#a-pick	156	12,1	Ȏł˱ picksÃœŸõſœ inputs.æÌÆΗÅ?
 design#guardrails	156	12,1	öÌÆŪҟÅÃȴÐŲ stupid?
 chg-agents	156		Óĵı recentlyÑ MCPÄÑÃǫÉɣο?
 ginf-mcp	157		ʺÃҖ MCPÛÆė,ÈÕŸ. ѐȝçÃș,ÄƦȝØÆÏÌô givingãƄÒɜ×.
 aieng#e-halluc	158	27,1	ԡÌ LLMs hallucinate,ÄØÏÆÌÒ reduceãÑ aÿ?
 design#aieval	158	18,1	öÌÆ evaluateÃƩÎè LLM?
 aieng#e-regress	158	9,1	A teammateǢÒéÃÞσÒ sound friendlier.æÌÆŪҟãÐēӇо?
-aieng#e-agent	158	7,1	öÌÆ evaluateèł,ԳÈ aΜա?
+aieng#e-agent	158	7,1	öÌÆ evaluateèł,ԳÈ aͽա?
 aieng#e-judge	158	5,1	ˠʯè LLMÒ gradeÝ chatbot'sƩ.æÌÆŅÃ graderÙϩʒ?
 chg-aieval	158		ĽŸÏÆīÒŷ evals÷èȴŇѹ?
 aieng#d-prod	159	15,1	Ȏ prototypeěÑÃЅ.ËÌÆÌôãɸÒŧ?
@@ -1267,7 +1267,7 @@ aieng#ps-metrics	159	12,1	ոőÝȴŰ useless.æÌÆōŞƒ,ÄðÏÆȕÅã gotʽ?
 aieng#d-monitor	159	11,1	Ȏǽłĵ launched.ËÏÆ put÷þź?
 aieng#e-online	159		ˠıÃüȢ aǽƧ.æÏÆĊÃéÈɜč?
 aieng#d-model	160	19,1	öÌÆƀè LLMÉ aĔ?
-aieng#d-cost	160	15,1	ȎƧÙϷƫÄϷ expensiveŌ peak.æÌÆΖãò losingÃԕƼ?
+aieng#d-cost	160	15,1	ȎƧÙϷƫÄϷ expensiveŌ peak.æÌÆΗãò losingÃԕƼ?
 aieng#d-own	160	11,1	ˠĉÒŷèƢü÷ÝƯĺ.ËÌÆȒ,ÄØɸœ?
 aieng#d-json	160	11,1	AƮÑÝĂȸќÍè LLM,Ä˱ÃɛҼÃɧ.ËÌÆÌ?
 aieng#d-stream	160	8,1	Ć aաÅ streamsþƩÄ switchesÒćüâã hitsÃʂŵɫ.
@@ -1276,10 +1276,10 @@ aieng#d-voice	160	6,1	Ć a voicełÅ books appointmentsŔЦ.
 aieng#d-chat	160	6,1	Ć ChatGPT.
 aieng#d-cache	160	2,1	WouldÆψÃƩÎè LLM?æ?
 aieng#d-gpu	160	2,1	Manyčő aü÷Õ GPU.æÌÆ԰ġĐ?
-aieng#d-store	160	1,1	ȳ aùÅĸ a chatbot'sΌȗ aʂʿ.
+aieng#d-store	160	1,1	ȳ aùÅĸ a chatbot's΍ȗ aʂʿ.
 design#livetext	160	1,1	ՈփĿ waitsÉÃˑ recording. MakeãåɂĎāƵ talking.
-chg-aicost	160	1,1	öÌÆƀ aüÄƊþƖȗƕâШÄΚƊͺ?
-aieng#d-lb	160		Öա streamsԧ÷ÝΘ,ĝÑŧč˯ŲÉԤǀÄƝÃˑĦŌǲ.ËÙœ?
+chg-aicost	160	1,1	öÌÆƀ aüÄƊþƖȗƕâШÄΛƊͺ?
+aieng#d-lb	160		Öա streamsԧ÷ÝΙ,ĝÑŧč˯ŲÉԤǀÄƝÃˑĦŌǲ.ËÙœ?
 aieng#b-transformer	161	47,2	ÓÙ a transformer,ÄƒȂã replace RNNsÄ LSTMs?
 design#llmwork	161	24,1	AÇƷð aǶüě,ÄƒãƟ slowerâƥĎīã.ËÌÆɦ?
 aieng#b-kv	161	16,1	ÓÙ a KVψ,ÄƒÐãŪ generationϺ?
@@ -1304,20 +1304,20 @@ aieng#b-pca	162	2,1	ÓÙ PCA,ÄâÌÆīã?
 design#labeling	162	1,1	ո bring×,ÄÝÛČ labelingɼšãÒŪ aǙŽ. Ćã.
 sol-dsml	162	1,1	öÐ aĔÑҩå?
 sup-ch-ml	162	1,1	AúʛƋĭÒŘ.æÌÆǛã?
-aieng#ps-intake	163	14,1	FiftyѸʯȴǫ.æÏÆƽáī΁ÒÌê?
+aieng#ps-intake	163	14,1	FiftyѸʯȴǫ.æÏÆƽáī΂ÒÌê?
 aieng#ps-nollm	163	7,1	Ȏ text-to-SQLŰȓè LLM. Couldn'tҔ if-elseǇĉ mappedÃĐÒèƂő?
 aieng#ps-rollout	163	6,1	öÏÆ rollŞèȴƧÒ a 2,000-personĕÄȕÅãȠҨã?
-aieng#ps-govern	163	2,1	AnԸǢÒʱèȴՔ screenerǡͿ.æÌÆǤÃ;,ÄÏÆ ever delayÃʱ?
+aieng#ps-govern	163	2,1	AnԸǢÒʱèȴՔ screenerǡ΀.æÌÆǤÃͿ,ÄÏÆ ever delayÃʱ?
 coding#plain	164	20,1	Given aľÎęĲ,ɶÃŉ˕ÈÃǰя sold. DoēīԌ.
-se#coding	164	14,2	ÓÌÆΓôÆƻϩĤ?
+se#coding	164	14,2	ÓÌÆΔôÆƻϩĤ?
 web#code-python	164	14,1	AȼÔÙԧëÜл,ĝƟ slowerÄ diesëŉʚ.ËÌÆÌ?
 coding#api	164	11,1	FetchïƆÎͲÍèƂÅņ aǡҝ,ÄŪã surviveŵɴÄ timeouts.
 aieng#c-clean	164	9,1	ˠƿ a messy CSVđ.æÌÆԲã?
-coding#etl	164	8,1	ȳ aùÅΆÕȡÎќ Linesƾ, flattensÃ nested properties, removesΣ,ÄėΫŷɏÉÃĳȡò doublingÃ×.
+coding#etl	164	8,1	ȳ aùÅ·ÕȡÎќ Linesƾ, flattensÃ nested properties, removesΣ,ÄėΫŷɏÉÃĳȡò doublingÃ×.
 coding#bigfile	164	6,1	A 50 GB CSVĵ ařÄèϗ÷Üɥ. TotalÃϗȆř÷ aȅÈ 8 GBÎĮ.
-coding#pandas	164	6,2	JoinƤÒîÒƿŕŔ segmentÄƏ.æÌÆŪҟÃΎȂēéÃŕ?
+coding#pandas	164	6,2	JoinƤÒîÒƿŕŔ segmentÄƏ.æÌÆŪҟÃΏȂēéÃŕ?
 sol-code	164	3,1	ʺ aļƂÑȼÈՄ endpoints.
-bi#code	164		öÐ aéƿÍÝΘÒŧ?
+bi#code	164		öÐ aéƿÍÝΙÒŧ?
 chg-code-data	164		ÓҼâÆʈʧԌĤÒԌ 3?
 dai-py	164		ˠȒÒ removeΣÍ aơĲÄɘîɓŔ id.ǹ× structuresÌÆī,Äƒ?
 coding#classes	165	50,2	Ć aļ bank:ӱƬ, deposit,ч,ÄίŜÃ top spenders.
@@ -1325,7 +1325,7 @@ coding#lld	165	36,1	Ć a parking lot: cars, vansÄ motorbikesԦÑ, park,ÄҴâƘ
 coding#stages	165	20,1	Level 1Ù a key-valueɁÈŽ,ƿÄ delete.ËÌÆŹ, knowingƥ levelsā coming?
 coding#crud	165	18,1	ʺ aļƂÅʘ sensor readingsÄņÃ latest,Ã lowestÄÃүÕ.
 coding#testkinds	165	14,1	ˠҢ reminderСÒ aÔ.ǹʸÌÆƻ,ÄØÌÆ replaceÈ a fake?
-coding#service	165	10,1	ʺ aļÔ: submit aƫƱÄƿè idŌǲ,ƝΓÉþů: pending,Ƒ,Їõƶ.
+coding#service	165	10,1	ʺ aļÔ: submit aƫƱÄƿè idŌǲ,ƝΔÉþů: pending,Ƒ,Їõƶ.
 coding#merge3	165	9,1	ʺÕƋÉÃŘƆ. ItȸÃԐ,ÃǗƤÄÃ offersÍŻŁ.
 coding#apibuild	165	8,1	InèԹļŇ,Ң a refundƋÅƛÃǏȌ.ËÌÆŹ,ÄðÌÆƊãӡ?
 coding#tasks	165	8,1	ȳ aՃÅČɟë a delay, repeatsʭÎĴ,Äė cancelĴ.
@@ -1336,7 +1336,7 @@ coding#bfs	166	89,3	In a gridÈ walls,ōÃ fewestɒÍÃŘÒÃ goal, movingɓ,Ȑ,
 coding#hashmap	166	62,2	Given aľÎĬÄ aǾ,ɶÃ positionsÎŉĬÅҢɓÒÃǾ.
 coding#tree	166	49,2	ReturnÃ maximum depthÎ a binary tree.
 coding#warmups	166	41,1	ReverseÃęÎÃаÑ aȄ,òʁõ reverse.
-coding#stack	166	40,2	бÃê bracketÑ aȄÎĤÅʑΙ.
+coding#stack	166	40,2	бÃê bracketÑ aȄÎĤÅʑΚ.
 coding#lru	166	38,1	Implementè LRUψÈƿÄ putÑ O(1)ñ.
 coding#dp	166	36,1	ˠɄåŉʚÑ aɥ.ËÙÃǰÆė earn?
 coding#twoptr	166	30,1	VerticalϯÎѭ heights standŌ positions 0Ò n minus 1. PickŉϯÅ,ÈÃ floor,ԀÃǰ water.
@@ -1362,20 +1362,20 @@ coding#robot	166	1,1	A robotėŏʈ, turnÄԲ.æÐãԲ aˑ roomÅãɄ˯?
 coding#unfinished	166		ˠĉϞĈ˶ÄÝĤ isn't finished.ËÌÆÌ?
 coding#oop	167	59,2	ż object-oriented programmingÈèǍ.
 coding#threads	167	48,2	ÓÙÃßÚ aĀ, aՖÄ a coroutine,ÄâÌÆīá?
-coding#solid	167	25,1	żÃ SOLID principles,ÜÈ a·Ǎ.
+coding#solid	167	25,1	żÃ SOLID principles,ÜÈ aΈǍ.
 coding#copies	167	22,1	ÓÙÃßÚ a shallowÄ a deepˀ?
 coding#pyquick	167	22,1	AӪ quickȼŎê.ËÌ argsÄ kwargsÌ?
 coding#decor	167	19,1	ÓÙ a decorator? ȳÕÅӚðɺ aùƜ.
 coding#gen	167	13,1	ÓÙ a generator,ÄâÌÆīÕƠÎ aľ?
 coding#deadlock	167	12,1	ÓÙ a deadlock,ÄðÌÆ preventÕ?
-coding#pyclass	167	6,1	öÌ aΜʖ, aыʖÄ a staticʖǸ,ÄâÌÆīÜ?
+coding#pyclass	167	6,1	öÌ aͽʖ, aыʖÄ a staticʖǸ,ÄâÌÆīÜ?
 coding#tests	168	138,3	ˠ wrote aùÅņÃѰ sumÎ kĬÑ aɥ.æÏÆĊã?
 coding#debugrepo	168	54,1	ˠƿ aļ repoÈϞʸ,ÄͰή.æÌÆå?
 coding#review	168	33,1	ԟÙ a 40-lineù a teammate wrote. Reviewã.
 se#unfamiliar	168	12,1	ˠĉ 45ĈÄĤÅÆĉž seen. AÇďÅÃǗȡÎïƏÙƎÍġŜ.ɎÌÆŘ?
 coding#slowcode	168	11,1	AŜƜʹϷɺ. ˠƿÃĤÄ a flame graph.æÌÆ goäã?
 psk-review	168	7,1	öÌÆûĤÅèȴ wrote?
-coding#robin	168	7,1	ՈыƺĩκÒοÑ turn,Äã˱ crashes. бÃ bugsÄΖĴ.
+coding#robin	168	7,1	ՈыƺĩκÒοÑ turn,Äã˱ crashes. бÃ bugsÄΗĴ.
 web#code-read	168	1,1	ԟÙèŊÍ aúǓ. TalkȝçðÆǉã.
 coding#java	169	39,2	In Java,ØÙÃßÚ ==Ä equals,ÄƒÐ hashCodeӁ?
 coding#spring	169	24,1	ÓÐ Spring BootÌÉÆ,ÄâÐ aŤ annotation silentlyÌŲ?
@@ -1388,11 +1388,11 @@ sup-scripts	170	10,1	ȳ aɝÅ˿ÃǰϹȑÑ aȮǓ.
 devops#sre-files	170	9,2	ȳ aɝÅϼÃ NǰϹаÑ ađ. ItƜÃđųÄ N÷ÃĞȄ.
 devops#sre-patterns	170	9,1	ԟāŉҗϰÎĬ. MergeĴĜÕҗľ,ÄƦȝØãȁ.
 devops#script	170	5,1	Here's a˥ server'sǓ. ȹȝá pagesήǰˈ. TalkɂÆå.
-linux#script	170	1,1	öÏÆƻ aļɝÅ warnsâ aΊÙ nearlyʦ?
+linux#script	170	1,1	öÏÆƻ aļɝÅ warnsâ a΋Ù nearlyʦ?
 devops#sre-bigdata	170	1,1	Here's aǓÈ añ, ařÄèѼ÷ÜȄ. CountÃϑÎÜř. Aθѕë 30ĈòΥ.
 devops#sre-wildcard	170	1,1	Ȏùϰï wordÅ aϢÈ ? wildcardsėŪ. SomeoneƛãÈ 50 wildcards.Ëħ,ÄØÏÆÌ?
 design#structure	171	4,1	öÌÆ͸ aũŚ?
-design#clarify	171	4,1	ˠĉϞĈÈÃúɍϵ.ËÌÆΓ?
+design#clarify	171	4,1	ˠĉϞĈÈÃúɍϵ.ËÌÆΔ?
 design#kinds	171	2,1	Weŷ aչÎ clinics. WeɹÝÿ. MakeãåÉ us.ɎÌÆŘ?
 design#graded	171		ÓÐ aʒцũɘɹÒÆ?
 design#numbers	171		Ó˦ýƖ us,ÄØÌъƿÉã?
@@ -1433,12 +1433,12 @@ design#risk	176	2,1	Ć aûÅϸ riskyʫ. ө bookɑÄҴϋί.
 design#pos	176	1,1	öÏÆũèςʟÎ sale?
 design#feed	177	5,1	Ć a news feed. People post, followÜŗ,Ä˯Ã newest postsÎÃĎƘ follow.
 design#filestore	177	4,1	Ć aÔɹ Dropbox. PeopleԜȮŶ,ÄÃĳҬƭΫɞŏǲ.
-design#crawler	177	3,1	Ć a˥ crawlerÅΆ 100ơ pages aƏ.
+design#crawler	177	3,1	Ć a˥ crawlerÅ· 100ơ pages aƏ.
 design#searchbox	177	2,1	ĆÃƳ boxÎèςҷ,È suggestionsɂĎȱ.
 design#aggregator	177	2,1	Ć a newsȯÅЃ articlesÍ thousandsÎѶÄĠÜքǲ.
-design#livevideo	177	2,1	Ć aɗλˏ.æÌ RTMPÄ HLSǸ,ÄØÌÆÌâ pictureÄ soundңΙ?
+design#livevideo	177	2,1	Ć aɗλˏ.æÌ RTMPÄ HLSǸ,ÄØÌÆÌâ pictureÄ soundңΚ?
 design#leaderboard	177	1,1	ĆÃ leaderboardÎèς game:ÃêԤ players,Ä myƯЧ.
-design#security	178	4,1	вģƗĵÒ approveý.Ë˦ƘΓ,ÄØÌÆƦĴ?
+design#security	178	4,1	вģƗĵÒ approveý.Ë˦ƘΔ,ÄØÌÆƦĴ?
 design#signin	178	2,1	AÇÈ 5,000ԷǢÒīţÿ.æÌƘӣÑ?
 design#tenants	178	1,1	Weĉ 200îÑÕà.æÌÆƊġ× apart?
 design#network	178	1,1	ÖÇďÅʻ×ʵ leaveġø.ËÌÆÌ?
@@ -1458,12 +1458,12 @@ devops#sre-metricsys	181	1,1	MetricsÍ aϟˎ arriving.æÐÝϠÞƦ a deadϟÍ a�
 devops#sre-shortener	181	1,1	Ć a URL shortener. Focus÷ØĸãɓÄØ you'dԝ.
 pm-planning	182	21,3	öÌÆŹ aƴ,ÄðÌÆōþ˪χ?
 pm-delay	182	15,2	ȎĔ fallsȢƴ.ËÌÆÌ?
-pm-risk	183	18,3	öÌÆԄ;÷ aĿ?
+pm-risk	183	18,3	öÌÆԄͿ÷ aĿ?
 pm-stakeholders	184	33,3	A milestone˦ slip.æÌÆƦÃ leaders?
 analytics#ba-push	184	21,3	֊ managersÜƦÆġìÙÃǰ urgent.æÌÆƽØÒÌê?
 gdb-intake	184	7,1	öÌÆ prioritizeÄʊÑĐÉ aƗÅĄŗѸń?
 analytics#ba-notready	184	2,1	A directorǢαŕŔÿȄį a KPI,ĝÃѡÞĲŕŏȆҰ,ēȆÿ.ËÌÆÌ?
-pm-forecast	185	13,3	ÖĔÙ 70Ώ complete.æÌÆʌÃҤƖ?
+pm-forecast	185	13,3	ÖĔÙ 70ΐ complete.æÌÆʌÃҤƖ?
 pm-cost	185	12,2	ÓÌ CPIÄ SPIƦÆ,ÄðÌÆʌÃҤƖ?
 pm-capex	185		ÓÙÃßÚ capexÄ opex?
 pm-delivery	186	12,2	ĽƁʖÌÆī,ÄðÌÆƀ?
@@ -1493,13 +1493,13 @@ dcc-capacity	198	2,2	öÏÆʌâ aȯČŞÎŖ?
 psk-cmms	198		ÓÙÃßÚ preventiveÄ corrective maintenance,ÄØÐ a CMMSÌ?
 ginf-dcdata	199		Customerƣ billsԦÍ meter×ÑÃ BMSÄ a historian.æÌÆŪҟ aƏÎә×Ù completeÄŭôãɸ÷ a bill?
 dcc-supply	200	9,3	˻ÌÆę aǈ,ÄðʹԕԚÌÆƊ?
-dcc-mrp	200	7,3	öÐ MRPå,ÄØÌÆÌâ aǈČ·?
+dcc-mrp	200	7,3	öÐ MRPå,ÄØÌÆÌâ aǈČΈ?
 dct-stor	201	2,1	ż RAID,ÄðÆ replace aƶռӂ.
 dct-diag	201	1,1	AÛÑ a×ʄÙ offline. IsãÃϏ,ÃøõÃƣ?
 linux#hot	201	1,1	AʆƟϷ hot.æÌÆōŞƒ?
 dct-hw	201		ĽʞėÆ replaceɂÃÛČ?
 ginf-gpu	202		AÇďÕͱÑġǙƱÙƫÄþ GPU˅ȑ. ѐȝçØÆûÄØÆÌ.
-dct-safe	203	1,1	SomethingŌÃ rackÙēӡõÐēΙÃϾ.ËÌÆÌ?
+dct-safe	203	1,1	SomethingŌÃ rackÙēӡõÐēΚÃϾ.ËÌÆÌ?
 network#cable	203	1,1	ĽęÌÃ wiresÑè Ethernet cableĉ?
 dct-rack	203		ԡÐ aÛĉŉƣ supplies,ÄðÌÆ cableĴ?
 dcc-proc	204	12,3	ѐȝçðÆÏǞ aĩѮ.
@@ -1511,14 +1511,14 @@ chg-vendors	204		˻Ð SAPʮ maintaining ECC,ÄØė aĕÌëÅ?
 dcc-ie	205	10,3	öÌÆåŞðĄȀõ workers aȄȸ?
 pm-fab	205	1,1	Aĩÿ waitsŌÕƮÑÃ fab.ËÌÆûê?
 dcc-case	206	9,3	ԟÙ aӄչɋ.æÌÆ͸ã?
-dcc-demand	207	4,2	ˠĉ eightϋÎӲΌ.æÌÆʌǡͿ?
+dcc-demand	207	4,2	ˠĉ eightϋÎӲ΍.æÌÆʌǡ΀?
 analytics#arima	207	2,1	˻ÏÆī ARIMA,Äâ aüíį aՒ forest?
 dcc-freight	208	1,1	öÏÆō savingsÑţըѷ?
 gi-sh-track	208	1,1	öÌÆ track inboundϏ shipments,ÄðÌÆŅè ETAÙƵʒ?
 gi-sh-tms	208		öÐը auditÄǏå,ÄðÏÆ accrueըÅĵē՟ billed yet?
 dcc-forecast	208		öÏÆƊ trackÎϏ deliveriesÒĄ×ՠ?
 gi-sh-lastmile	209		öÐèęʈç aƁƔɹ Nash,ÄĚÌǽκԦÍ?
-gi-tr-suppliers	210		ÓÙ sub-tierɊ;,ÄðÏÆ˹ suppliersÉ forced laborÄ sanctions?
+gi-tr-suppliers	210		ÓÙ sub-tierɊͿ,ÄðÏÆ˹ suppliersÉ forced laborÄ sanctions?
 gi-tr-export	210		ĽǇ applyâÆ ship GPUĺÒ a×ʄʨÃ US?
 revops#funnel	211		Meetings bookedā flat,ĝĩŕ fell 20%ýԒ.ɎÌÆɘ?
 revops#winrate	211		Ȏ winŵ wentÍ 20%Ò 30%. IsÅʒ news?
@@ -1527,8 +1527,8 @@ revops#forecast	211		öÏÆŹǡ quarter'sʌ?
 revops#dupes	212	1,1	We think 10%ÎţƬāΣ.æÏÆԲĴɓ?
 revops#objects	212	1,1	öĄîÌъĉ? ȳȝÃ logic.
 revops#bulk	212		AƲ leaderǢ 5,000Ƭ movedÒĩ ownersŔ Friday.ËÌÆÌ?
-revops#hygiene	212		вĂŜĵѨÈջ datesÑÃ past.æÌÆΖãÉʒ?
-se#sfdc	213	4,1	AѺěÑϧ,ÄĭâÃÇΆ 5,000Ĳ.Ëȋ,ÄØÌÆÌ?
+revops#hygiene	212		вĂŜĵѨÈջ datesÑÃ past.æÌÆΗãÉʒ?
+se#sfdc	213	4,1	AѺěÑϧ,ÄĭâÃÇ· 5,000Ĳ.Ëȋ,ÄØÌÆÌ?
 gdb-crm	213	1,1	öÏÆŽɓǿÉ aƲƗįþ admin?
 gdb-crm-move	213	1,1	öÌÆʈ aƲƗÄþĲÍèʧŸÒǿ?
 gdb-crm-hubspot	213		öÏÆŽɓ a HubSpotЄĂȦïЄĵÃ×ãȸ?
@@ -1556,7 +1556,7 @@ ana-pay	219	2,1	Óħâ aÇˉ aɁŔȵ,Äƈ earnsǧÍã?
 psk-commerce	219		öÌÆ calculate˖ŵÄǯęŋ,ÄØÏÆÌӊ˖ dropped?
 analytics#c-card	220	3,1	Aȵ portfolioĵ 300,000Ƭ. 60% carryèǯӭÎ $2,000Ō 22% interest. Everyone spends $6,000 aȲ,È 2% interchangeÄ 1% rewards. LossesÄ fundingāÜ 4%Î balances,ÄƑèĒȁ $60 aȲ.ËÙÃ yearly profit?
 analytics#debitcredit	220	1,1	öÐ a debitȵǸÍ a˝ȵ,Äá earnsÃ bankƥ?
-ana-credit	220		öÏÆȞÃ˝;Ñ a portfolioÎ loans?
+ana-credit	220		öÏÆȞÃ˝ͿÑ a portfolioÎ loans?
 ghr-fraud-types	221		ÓāÃ϶ kindsÎǵɲ,ÄðÐÜÕȕɓÑèĪ?
 ghr-id-checks	221		ѻÌǵƼ sitÑèς loanĪ,ÄâÏÆƮɓÒ a harderû?
 ghr-fraud-review	221		öÏÆȶ aզĪÉɲÄ labelã,ÄØÏÆ letèłÌ?
@@ -1583,7 +1583,7 @@ ghr-soc-reports	229		ÓÙÃßÚ a SOC 1Ä a SOC 2,ÄÚ Type IÄ Type II?
 ghr-audit-data	229		ÓÙ a trialӭ,ÄØÌÆűÄûâÆŽɓè audit?
 ghr-comms-records	230		ĽǇŪ broker-dealersÄ futures firmsƊÄȶġ communications?
 ghr-pci-dss	231		ÓÌÆŅä PCI DSS,ÄðÐ aĕ proveã complies?
-ghr-hitrust	231		ÓÙ HITRUST,ÄƒÌǝ techîΓÉã?
+ghr-hitrust	231		ÓÙ HITRUST,ÄƒÌǝ techîΔÉã?
 ghr-cmmc	231		CanÆ walkȝç CMMC:Ã levels,ƈ assessesĴ,ÄĚã standsɑ?
 ghr-fedramp	231		AʇŢƷĚþ× livesÄƈė˯ã.ËÌÆƦĴ?
 ghr-audit-evidence	231		öÌÆȕè auditorÅÝжɤ actuallyå?
@@ -1592,7 +1592,7 @@ ghr-consumer-health	232		вǝҬȯſƾÒ ad platforms. If HIPAAÐē apply,áǇÌ,
 industry#answer	233		ÓÌÆŅäţʍ?
 industry#fin-pay	234		ÓÌÆŅäÃʫÄȵʍ?
 industry#fin-lend	234		ÓÌÆŅä lendingÄУ?
-industry#fin-rules	234		вΚ decline՞.ǹǇ shapeÅå,ÄØÌƘɌÉÆ?
+industry#fin-rules	234		вΛ decline՞.ǹǇ shapeÅå,ÄØÌƘɌÉÆ?
 industry#fin-new	234		ÓıÑÃ financial technologyʍýȲ?
 industry#dc-money	235		ÓÌÆŅäÃ×ʄʍ?
 industry#dc-rules	235		ÓÐ Dominion'sĩ GS-5ŵɌÉýʉ?
@@ -1612,25 +1612,25 @@ industry#sec-rules	239		вҵ mentions SOC 2Ä ISO 27001.ËÌƘɌÉýƱ?
 industry#sec-new	239		ÓıÑÃģʍýȲ?
 psk-adtech	240		ż programmatic advertising.æÐÕ adƿ soldÄ shown?
 industry#ad-money	240		ÓÌÆŅäÃ advertising technologyʍ?
-industry#ad-rules	240		RevenueÍÕ USǕ droppedë aĩ privacy lawΐ.æÏÆ investigate?
+industry#ad-rules	240		RevenueÍÕ USǕ droppedë aĩ privacy lawΑ.æÏÆ investigate?
 industry#ad-new	240		ÓıÑÃ advertising technologyʍýȲ?
 industry#con-money	241	2,1	ÓÌÆŅäÃΡʍ?
 industry#con-rules	241		вҵƷÉ Critical Chain Methodology.ËÏéÑÃɡÆƴ?
 industry#con-new	241		ÓıÑÃΡʍýȲ?
 gi-vo-loop	242		öÐ a voiceȴłǤ aЦő,ÄØÙÃ hardǈ?
-gi-vo-center	242		öÐ aΉʄэ aő,ÄáĬÏÆīÒŷã?
-gi-vo-phone	242		öÌƛƿÍÃЦøĜȰɹ aΉʄõ a voiceł,ÄðāƘ recorded?
+gi-vo-center	242		öÐ aΊʄэ aő,ÄáĬÏÆīÒŷã?
+gi-vo-phone	242		öÌƛƿÍÃЦøĜȰɹ aΊʄõ a voiceł,ÄðāƘ recorded?
 gi-hs-county	243		ÓÌÆŅäð a county humanŁƗěȡÒȡ?
 gi-gr-reports	244		öÏÆŹ aÞÒ track grantsÄŜÒ funders?
 gi-gr-eval	244		öÏÆƦŒ aǩĿÙɻ?
-gi-fed-vehicles	245		öÌ΋ agencies buyȰÄŁ,Äâ?
-gi-fed-revenue	245		öÌÆ turn΋ƤĜ ARRÄձ dates?
+gi-fed-vehicles	245		öÌΌ agencies buyȰÄŁ,Äâ?
+gi-fed-revenue	245		öÌÆ turnΌƤĜ ARRÄձ dates?
 gi-cr-basics	246		ÓÐ a crypto walletԀ,ÄØħâÆη aч?
 gi-cr-onchain	246		öÐ onchainΥȕɓį×ÆėŃ?
 gi-cr-custody	246		öÐè institutional crypto custodianƊŢ assetsӡ?
 gi-cr-assets	246		öÏÆŷ aʂХõ a delistingÉ custody clients?
 gi-cr-staking	246		öÐ stakingå,ÄØƭ a custodianԝÉ?
-gi-mk-book	247		öÐèӗΙƤ,ÄØÐÅɘɹÑÃ×?
+gi-mk-book	247		öÐèӗΚƤ,ÄØÐÅɘɹÑÃ×?
 gi-mk-data	247		öÏÆƀ aɆ×ɧÉ aÇ,ÄØƭƘŅäÃĲ?
 gi-mk-symbols	247		öÌ symbolsåÑ Databento's×,ÄƒÌǰ no-dataκҿ?
 gi-tx-sales	248		˻ÐèςґĉÒ collectƲ taxÑ a USǕ,ÄƈŶã?
@@ -1672,28 +1672,28 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 2	ԡÌÆʯýƱ,ÄƒŌţĕ?	ԡ us,ÄØÌÆŅäØъÌ?	ÓÌÆʯÍÝǡƱ?	ԡýĕ,Äƒɑ?
 3	ÓāÝ strengthsÄ weaknesses?	ÓʠÏÝǠеÆ,Äƒ?	öÏÝ teammates describeÆ?
 4	ÓÌÆŅäţÿ? HaveÆūã?	HaveÆūţƂô,ÄØȂÆŹ?	ĽÎţ˕ interestsÆǰ,Äƒ?
-5	ԡÌÆʯÒʈĜý kindÎå?	Ľ skillsÍÝʧƱіÆ here?	WillÆ goǔÒÝʧΔâƓƿʽ?	ȎՔΰɹ a developer's.Ǻǽ?
+5	ԡÌÆʯÒʈĜý kindÎå?	Ľ skillsÍÝʧƱіÆ here?	WillÆ goǔÒÝʧΕâƓƿʽ?	ȎՔΰɹ a developer's.Ǻǽ?
 6	ѻÌÆ˯ϒÑϞό?	ѻÌÆʯÒΫÑϞό,ÄðÌъ fitÑ?	ѻÌÆʯÝ careerÒ go?
 7	ˠɘ overqualified. WouldÆΫ happyÑýƱ?	ˠĉЇ biggerѯȇýÕ. WillÆ leave soon?
 8	ՈƱˉ lessȇÝǗÕ. IsÅȪŭÉÆ?
 9	TakeÕĔ÷ÝՔ.ËȠÃķ,ÄØȂÆƽ?	ȎՔď 18%ʽ.ËÐÅăȞ?	ÓÏÆéÑÅĔɑ?
 10	ѐȝç aĔÅÆȷ.	ÓȠÃ hardestǈÎÝĔ?	DrawÃϪÎÝǗÞ.	ѐȝç aĔÆā proudÎ.	ȹȝä aÞÆȷ.
 11	Pick aĔÍÝՔ.ËȂÆÌϒ,ÄáǫȂÆī?	ȹȝä añÆ supportedĎÈŨ˔.	ȹȝä a complexķÅÆ solvedÑ aҔɡ.
-12	Present aÞÅÆȷ,Ä defendÝ choices.	żÃĳũÒèǴ,ÄƝÒ a CEO.	PresentÝåÒ usįӊъΑÃú executives.
+12	Present aÞÅÆȷ,Ä defendÝ choices.	żÃĳũÒèǴ,ÄƝÒ a CEO.	PresentÝåÒ usįӊъΒÃú executives.
 13	ĽƍŁĉÆū,ÄáÕÌÆŅӕ?	ĽƍÔ interestsÆǰ,ÄðÏÆīã?	HaveÆūƍô?	ȹȝäÝȉʤ.
 14	ȹȝä a difficultӏŌå,ÄðÆ handledã.	ȹȝä añÆӺèŊÑ×ÅŗĎ relied÷.	ȹȝä aķÆ caughtôãȂ harm.	ȹȝä añâÆ hadÒеȻ bad news.
 15	öÌÆǤ conflictŌå?	öÌÆЄÈ a difficultЬ?	ˠÄ aЬȂē agree.Ëȋ?
 16	ȹȝä aԈõ aˢŌå,ÄØÆ learnedÍã.	ȹȝä a goalÅÆȂēǃ.	ȹȝä feedbackÅȠ hardÒ hear.
 17	öÌÆƽâÆңĉȪÃǥ?	ȹȝäɻÈ aƗǮ goalȠğÍ yours.	ȹȝä aɉÅÆφòȪÃǥ.
 18	öÌÆЄÈ a conflictÈÝǠ?	Management decidedňÅÆ thoughtȠœ.ËȂÆÌ?	ȹȝä añÆı somebody's mind.
-19	ȹȝäňÅÆΐò being asked.	ȹȝäԺåòèԾÅÆ tookš.	ÓȂÆÌÒŪÝ workplaceʽ?
+19	ȹȝäňÅÆΑò being asked.	ȹȝäԺåòèԾÅÆ tookš.	ÓȂÆÌÒŪÝ workplaceʽ?
 20	ȹȝä añÆӺ wasteÑ aĔÄȭã.	ȹȝä añ technology helpedÆŪ aĀʽ.	ȹȝä aƐÅȠœ,ĝēҨÃåÒé.
 21	ȹȝä añÆū a lotÎ×Ò solve aķ.	˻Ȃ×іÆƽň?	Ľ equationȂÆīÑÝå,ÄðȂÆƿÒã?
 22	ȹȝä raisingÃ standardsÎ aĨȗ a tight deadline.	ȹȝä aƗÅʙʽëÆ gaveã aĩʖõ routine.	Óɵ aշ seniorǴ great?
 23	ȹȝä añÆ˫ althoughÃ deadlineȠ tight.	ԡȂÆĉÒΫυ,ÄØȂã teachÆ?
 24	ԟÙ aɋ.ËÏÆÌ,ÄĵňɹãȋÒÆ?	ÓÌÆÌâÝ interestÄÃú interestά clash?
 25	ÓÌÆŅäţǬ?	ȹȝä añâÆ showedÕÎţǬ.	ĽÎţǬ fitsÆӕ,ÄâȂÆȕã?
-26	ˠı aøƐÑÝǍ.ǹƐѫ,ÄðȂÆŅ?	ȎՔɭýŸ.ËȠÃ exactĞõŝ?	öȂÆŅÅýȠÃŭΖ?
+26	ˠı aøƐÑÝǍ.ǹƐѫ,ÄðȂÆŅ?	ȎՔɭýŸ.ËȠÃ exactĞõŝ?	öȂÆŅÅýȠÃŭΗ?
 27	ˠȒіÍćƗ,ÄƘ refuse.ËÌÆÌ?	öÌÆƿĎÍğѸÒåǷ?	ˠφè unpopularɉ.æȂÆ winĎš?
 28	öÌÆϵĎ?	ȹȝä aƗÅÆ ledֈ.	öÌÆƊÝӕĎ motivated?
 29	öÌÆԄȻƈ performs badly?	DidÆ everĉÒ letȻ go?	ȹȝä a colleagueƈ neededіÒƿǔ÷ track.
@@ -1707,44 +1707,44 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 37	ȹȝşÆŅäű balancers.æÌÆĦíèƢŚ?	Pick a topicÆŅֈÄƦȝşäã.	ȹȝşÆŅäΨ.
 39	ĽȴϙǫÌÆī,ÄðÌÆʁÃå?	öÌÆīȴϙǫÑÝå?	ȹȝäňÆȷÈèȴŸ.æȂÆûþå?	öÌÆåÈȴǫâÆĤ?
 40	Ľ recentӴÑȴ caughtÝ attention,Äƒ?
-41	ȳÃσÉ aÇǽ bot,ÈÃ edge΁.	öÙÝÞσȷ,Äƒ?	öÌÆĊÄƪ aĩσĻ?
+41	ȳÃσÉ aÇǽ bot,ÈÃ edge΂.	öÙÝÞσȷ,Äƒ?	öÌÆĊÄƪ aĩσĻ?
 42	öÌÆīȴÑÝέå? Giveȝ aɜǍ.	ÓÌÆīȴÉÑÝƯ life?	ÖҵƷÉʤɣÈȴο.ËÙèł?	öÌÆīȴǫâÆå÷ aɗÞ?
 43	öÌÆīȴÑÝå?	ѻÌȴÄŗĩǫіÆÑÝͷå?	ÖƧ wroteýŃ,ÄãČ.æÌÆƽŒÒ trustÃă?
-44	ĽĀÏÆéÈȴ,ÄðÏÆӢÃʗ?	ÓÙÝŴâÃȴΚÆīé?
+44	ĽĀÏÆéÈȴ,ÄðÏÆӢÃʗ?	ÓÙÝŴâÃȴΛÆīé?
 47	ʺýļŇÈèȴƧɂъԝ.	бÃ bugÑýŇ,ÈèȴϙŸ.	SolveýǊÈèȴƧɂъԝ.
 48	ʺýŰÈèȴƧ,Ä˾ØÆƊ.	Solveý practicalǊÑŐʞ.	ʺ aǊǠĚɟ depend÷Üŗ,Èȴǫϖ.
 49	Ľ modulesÎÃÿĉÆŽɓ?	HaveÆūǫÉ reading drawingsÄ measuring quantities?	ÓĉÆЇÈÃ϶ŸÑţҵ?
 50	AΩ AppĠŏǈÎ aȮ SharePointľ.Ǻ?
 51	Take-home:Ź aļłõ aԣŇ,Ä˾ã afterwards.	ĽɉÑÝǐÏÆé?	ѐ usçÝǐ,Ä˾ïɉ.
 52	ѐ usçÝǐͷÑϞĈ.	InÝǐ,ðȂÆûÃ×,ÄØȂÆÌÈ outliers?	DoèͷÑʎ,ƝԏØÆӺ.
-53	ˠƿ aǐÈ 48ʜ.æÌÆŴã?	ʺ aĔŌ homeҙ aͿ.æȂÆûÃ AI'sɛ?
+53	ˠƿ aǐÈ 48ʜ.æÌÆŴã?	ʺ aĔŌ homeҙ a΀.æȂÆûÃ AI'sɛ?
 54	OnÝ trialȡÆƿ aú messyđ.ËÌÆÌê?	Spend aјȡÈ us÷ aɜǊ,Ɲ convince usÒ buy.	ˠĉÕȡÄƥåȇ fitsĜã.æÌÆƀ?
 55	PresentÝǐĂ,Ɲéãɗ.	WouldÝц scale?
 56	ʺ aļĂÃɡÆÏŌå,ÈʸÄӶ.
 57	Read nestedќÈ PySparkÄ flattenã.
 58	InèςĊ,ŉƩÒ aåӏɘʒ.æÌÆƀ?	AŨĊ covers networking, algorithmsÄʎ.æÌÆЌ?	Aǐ exam mixesϙ,ҹÄ theory.æÌÆЌ?
-63	ÓŎÌÆĉÉȝ?	Is˲оÆʯÒΓ us?	ÓÏÆɹÒΓ us?	DoÆĉϩŎÉ us?	ÓŎÌÆĉÉ us?
-65	ÓÐ aΜȡÑǽɘɹ?	CanÆå onsite,ÄāÆ ableÒ travel?	öÏÆіÃ restÎÃƗ?
+63	ÓŎÌÆĉÉȝ?	Is˲оÆʯÒΔ us?	ÓÏÆɹÒΔ us?	DoÆĉϩŎÉ us?	ÓŎÌÆĉÉ us?
+65	ÓÐ aͽȡÑǽɘɹ?	CanÆå onsite,ÄāÆ ableÒ travel?	öÏÆіÃ restÎÃƗ?
 66	ÓÙÝ greatest weakness?	Ľ weaknessÏĎÆʙÈų?	ÓάÆĉЇʽÑՄ˗?
-67	öÌÆ learnňĩ,ÄƊɓÈĘÑýΔ?	ÓÌÆ thinkä VMwareɅ Broadcom boughtã?	Ó˦î expectÑ aӪόÅƘң expectѹ?
-70	AļȔÙȐ. Askȝо,ÄōŞƒ.	Ո server'sĪÙʾ. Connectš SSHÄΖãɂъԝ.	Solve aļ exercise÷ aƚĊÛš SSH.
-74	ˠ hadÕͿÈţÿ. DemoãÉý made-upŢ.æÌÆŘ?	Setɓ a trialÎţÿ,ƝЅãÉ a made-upр˔.	Readýɋ,Ɲ pitch aцÒţӎÈ aӪ slides.
+67	öÌÆ learnňĩ,ÄƊɓÈĘÑýΕ?	ÓÌÆ thinkä VMwareɅ Broadcom boughtã?	Ó˦î expectÑ aӪόÅƘң expectѹ?
+70	AļȔÙȐ. Askȝо,ÄōŞƒ.	Ո server'sĪÙʾ. Connectš SSHÄΗãɂъԝ.	Solve aļ exercise÷ aƚĊÛš SSH.
+74	ˠ hadÕ΀Èţÿ. DemoãÉý made-upŢ.æÌÆŘ?	Setɓ a trialÎţÿ,ƝЅãÉ a made-upр˔.	Readýɋ,Ɲ pitch aцÒţӎÈ aӪ slides.
 75	ˠā÷ÃêőÈÃɿ.æÌÆōŞØÃ rounds˦Ϋ?
 78	ԡէ˓ˁ,ÄðÙÅğÍŗˁѯ?	ԡÃէ˓Ʊ,ÄēȰˁ÷ aÿƗ?	ĽÎÝ skills˦ŪÆʒŌէ˓å?
 80	ÓÙÝĀÉèӀ,ÍŘÒд?	ÖŢÐēηÃ×÷ñ.ËÌÆÌ?	öÌÆԄ clientsПèӀ?
 81	ԟÙèƂÆĉžū. LoadþƤĜţÞ.æÌÆŘ?	öֈÌÆŅ APIs? Give examplesÍÝå.	ԟÙèƂǊÈ looseʓ.ËÌÆÌê?
 82	Presentϩ topicÆɹÉԤĈ.	öÌÆ͸Ũ enablement?
-83	ȹȝäÝȉʤ.ËӊъΓä aÔÆĉžū?	ĽȉŁĉÆū,ÄØȂÆŹ÷Ĵ?
+83	ȹȝäÝȉʤ.ËӊъΔä aÔÆĉžū?	ĽȉŁĉÆū,ÄØȂÆŹ÷Ĵ?
 84	Aʪȷè˄Èţÿ,ĝʻÇȓã.ËÌÆÌ?
-87	Solve a·ʎķɂъմ.	ԟÙ aդ. ExploreãÈʎÄƦȝØÆō.	ȳýŃÑ roughʎ,Äմȝçã.	I˦еÆ aɧÄ aŚ. TalkȝçðÆ˦ solveã.	AӪ quickŨŎ,ÄƝ:ƻýʎŃ.
+87	Solve aΈʎķɂъմ.	ԟÙ aդ. ExploreãÈʎÄƦȝØÆō.	ȳýŃÑ roughʎ,Äմȝçã.	I˦еÆ aɧÄ aŚ. TalkȝçðÆ˦ solveã.	AӪ quickŨŎ,ÄƝ:ƻýʎŃ.
 90	ÓÏÆÌÑÝê 30, 60Ä 90ʚ?	ԟÙ aɋ. WorkãŞ,Ɲԏã.	ԟāţ˔ѹ.æÏÝʤі?
 91	PleaseÌýļ×ǊôÆ meetÃӎ.	Ľ SAS procedureʕðˈÜŋ appears?
-92	TodayÆ solveͰİ΁: aՕ,èУω,èŇÄ aȵ.
+92	TodayÆ solveͰİ΂: aՕ,èУω,èŇÄ aȵ.
 95	DoÆĉϩŎäţĀ?	Show usљÅÆȷ, automatedõ owned.	Ó˦Ϋ hardestÉţĕÑÃǡӪό?
 96	ˠƿ ađÎ 2,000ƬÄŉʜ.ǹƭÃƗőê?	Doý practicalĊŌ home.ȴǫā welcome.	PrepareýİɋôÆ meetÃǠ.
 97	AЬǢ aϤÅÏ harmÃĔ.æÌÆ respond?	öÌÆʊ ownershipâÃǊÙ unclear?	Takeȝç aӏÍÝ pastå,Ñ detail.
 98	NewƬÑ Texasƭ goÒÃĩ rep, Dana. CanÆéãɑ?	DemoÝåÄ˾ƒÆφÜ choice.	NowŪ aļéÒÝÞɂъԝ.
-100	AboutðĄӞƤȂÆǤÜͿ?	ö comfortableāÆÈ SAP?	Ľ vendorsȂÆ buyÍ?
+100	AboutðĄӞƤȂÆǤÜ΀?	ö comfortableāÆÈ SAP?	Ľ vendorsȂÆ buyÍ?
 102	ԡȂÆ leaveÝǗƱ,õƒāÆ leavingýÕ?	ԡāÆͺѯ?	ÓĉÆЇɅÝǗƱ ended?
 104	CanÆåÑÃ USò sponsorship?	WillÆȒ sponsorshipɑõί?	DoÆĉÃŭÒå here?
 105	AreÆ a US citizen?	ՈƱȸ a clearance. AreÆ a citizen,ÄάÆƿÕ?	CouldÆƿ aģ clearance?
@@ -1759,17 +1759,17 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 119	CanÆе usÝ referencesɑ?
 123	öÏÆŵÝ Mandarin,ÄðĉÆūãŌå?	CanъÌýǦÑ Mandarin?	CanÆմäÝåÑ Mandarin,ÄƝÑ English?
 126	AĊĵ 50ӌÑ 15Ĉ. ԫ 5Ĉ you're÷Ѯ 12.Ëɑ?	Solve aӪ puzzles.
-127	AĊҝΈôÃêő.ËÌÆΓÃɿ?
-130	ȎêĻ˟ÃӃ΁. HiddenĊ΁ƽÃʠ.Ëɑ?	A timedϙĊÈ hiddenĊ΁ʴê.æÌÆåçã?	ȎĤ˟ÃӃ΁,ĝ˲ā hiddenծ.ËÌÆÌǡ?
+127	AĊҝΉôÃêő.ËÌÆΔÃɿ?
+130	ȎêĻ˟ÃӃ΂. HiddenĊ΂ƽÃʠ.Ëɑ?	A timedϙĊÈ hiddenĊ΂ʴê.æÌÆåçã?	ȎĤ˟ÃӃ΂,ĝ˲ā hiddenծ.ËÌÆÌǡ?
 131	ȎŃņÃŭĬ,ĝ scores zeroÑ a timedʎĊ.Ǻ?	ȳʎɮÑèςĊ,Ɲ solve aɋ.	ȎʎņÃŭĬÑ a timedĊĝ scores zero.Ǻ?
 132	Ȏ CodeSignalĊĵͰɟÄñÙƑŞ.ËÌÆÌ?	ҠÎͰɟā solved,Ã thirdÙӼЇ,Ä 30Ĉā˶.Ëɑ?	öÌÆīÝñÑ aϙĊÈͰɟ?
-141	In aåճ, aÇÙȐÄŉ colleaguesʯň.Ëʴê?	ԟÙ aΜ workdayÈĄĐ.ËÌÆÌê?
+141	In aåճ, aÇÙȐÄŉ colleaguesʯň.Ëʴê?	ԟÙ aͽ workdayÈĄĐ.ËÌÆÌê?
 150	ÓʤÌÆĉÈ helpingîõč?	ȹ usä a difficultÇÆ dealtÈ.
 151	ÖօƷðĄόÆĉūʎ. ˠĉä 4.ËÌÆ pick?	öĄόĉÆ analyzed×,ÄĉÆūΩ BI,ʎÄИӉ?
-153	I'mÝÇ,ÄɇÑţʲėƢÃź. Go.	I'mÃÇ,ÄýÙ myķ.ËÌÆΓȝ?	бÃ fault,ÄƊÃÇ calm. ˠʵīţ docs.	I amÝÇ. MyŇĵēʙɅýə. Go.æÌÆŘ?
+153	I'mÝÇ,ÄɇÑţʲėƢÃź. Go.	I'mÃÇ,ÄýÙ myķ.ËÌÆΔȝ?	бÃ fault,ÄƊÃÇ calm. ˠʵīţ docs.	I amÝÇ. MyŇĵēʙɅýə. Go.æÌÆŘ?
 154	ˠāÃŏÕ÷ duty,Ä aȔÙȐ.ËÌÆÌ?	ÖÛƩ ping,ĝÃȔÐēű.ËÌÆû?	AÇĵ aøķ.æÌÆåçã?
-157	SeveralљāʾŌǲ.ǹÕÌÆΖê?	öÌÆåȗ pressureâşÙ urgent?	Ҡ˔ԦÑŌǲ. Whoʴê,ÄØÌÆƦÃŗÕ?
-158	AΖƜҌȇÃÇ expected.ËÌÆƦĴ?	AÇÙ annoyedÅãƜȦɺ.ËÌÆÌ?	öÌÆ speakɓÉ aÇƅÝƯĕ?
+157	SeveralљāʾŌǲ.ǹÕÌÆΗê?	öÌÆåȗ pressureâşÙ urgent?	Ҡ˔ԦÑŌǲ. Whoʴê,ÄØÌÆƦÃŗÕ?
+158	AΗƜҌȇÃÇ expected.ËÌÆƦĴ?	AÇÙ annoyedÅãƜȦɺ.ËÌÆÌ?	öÌÆ speakɓÉ aÇƅÝƯĕ?
 159	AÇƷňÅÆңŅ.ËÌÆɦ?	InϞĈ aÇƛä a technologyÆңŅ.ËÌÆÌ?
 160	RankՄÇС,ōÃ unhappyծ,ÄƻÃ replies.	AnswerՄÇκÑҹ.
 161	öÌÆƻ aʒʶÒ aúϾ?
@@ -1782,16 +1782,16 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 172	ԟāÃ docsÎ aŸÆĉž seen.æÌÆŘ?	AnswerՄİŎÑ aŃǶÅÆĉžū.	We teachÆţÿɑ,ÄƝъҢǇ.ËÌÆÌ?
 173	żňŨ,íįΨ,ÒȻƈÙēŨ.	żÕÎţ˕Ò aŢƈÙēŨ.	öÌÆ˾Ũ ideasÒŗĎ?
 174	öÏÆƿîÒ adoptÃÿ?
-175	Demo aÿÒ usįӊъΑÝÇ.æÌÆƢ?	öÏÆԏ aÿÒĎƈāēŨ?	ˠĉ 45ĈÄ eightĎ,ÍέčÒ a vice president. PlanÃЅ.	öÌÆŴÄŷ aЅ?
+175	Demo aÿÒ usįӊъΒÝÇ.æÌÆƢ?	öÏÆԏ aÿÒĎƈāēŨ?	ˠĉ 45ĈÄ eightĎ,ÍέčÒ a vice president. PlanÃЅ.	öÌÆŴÄŷ aЅ?
 176	Let's role-play aêő. I amÃÇ,ȦÆŘ.	ÓÌÆ focus÷âÆêմÒ aÇ?	Play aêőÈ a made-upÇ,ƝԏØÆÏωĴ.	öÌÆŷ a discoveryő?
 177	Ö salespersonҧ aÇňÅÙē true.ËÌÆÌ?	öÌÆåÈÃ salespeople÷ÃĳЄ?	ȹȝä añÆÄÃĒԸ saw aЄӵ.
 178	ȎբÐÃĳÉӼÃƨ.ǺƭъƀÆ?	AnotherτɃÐȪъȒ.ǺƭъմÒÆ?	MyÞɃ connectsÒţ CRM.ǺÙ yoursʽ?
-179	ԟāŐÇ΁.ËÏÆÌÑÜÕ?	InҥÎ everybody,ÃúǴďÅÆāœ.Ëɑ?
+179	ԟāŐÇ΂.ËÏÆÌÑÜÕ?	InҥÎ everybody,ÃúǴďÅÆāœ.Ëɑ?
 180	ÖÇǢ a 90-day trialÈş switched÷.æÌÆ scopeã?	öÌÆƊ a proofÎ conceptļ,Ä agreeÑҹ÷Øʕįʹ?	ȹ usä a proofÎ conceptÆ ran.ǹʗȠ bad newsÉÃÇ?
 181	ÖŨƗǢÃÿ,ĝ finance seesʻ clearɶ.ËÌÆÌ?
 183	öÌÆƽáîԦê?	Ҡ˪ҋƛȒÆŌÃĳñ.ËÌÆÌ?	ˠāȢ÷ÝҸ.ËÌÆÌ?
-184	Leadý mock onboardingő. ϿÎ us playsÃÇ.	PitchÒýӎįӊъΑÃŢ.	Give a· mock presentation,Äɦá assumptionsÆφ.
-185	AÇ hardlyȓÃÿÄʵ leave.ËÌÆÌ?	AÇĵ gone quiet.æÌÆ winĴǔ?	öÌÆ lowerÃ;Å aÇՐ?	AÇˉÉÝÿĝ hardlyȓã.ҫĖѕÑͰԊ.ËÌÆÌ?
+184	Leadý mock onboardingő. ϿÎ us playsÃÇ.	PitchÒýӎįӊъΒÃŢ.	Give aΈ mock presentation,Äɦá assumptionsÆφ.
+185	AÇ hardlyȓÃÿÄʵ leave.ËÌÆÌ?	AÇĵ gone quiet.æÌÆ winĴǔ?	öÌÆ lowerÃͿÅ aÇՐ?	AÇˉÉÝÿĝ hardlyȓã.ҫĖѕÑͰԊ.ËÌÆÌ?
 186	ԡƍ,ÄƒÌÆ fitÃʉÎ aŨĒǠ?	ԡýĕ,ÄƒÌÆʯÒԄÇƬ?
 187	öÌÆƿĎÒīÃÿë go-live?	öÌÆŅŒ aÇÙ healthy,ÄØÌÆÌâ it'sē?	öÏÆ growèĒÅÆɃĉ?
 189	ȹȝäèĒŴÆφÈƲ.	GiveèǍÎ sellingƥÒ aÇÆɃ had.	öÌÆƊèԺĒ growing?
@@ -1799,14 +1799,14 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 192	AÇ bringsÕ vagueķ: "в animal shelterÙѓʦ."æÌÆӇãȐ?	öÌÆ turn aշȮķĜļɒ?	Ć aŸÅ helpsĎƅÕĕ,ÉǍÒ meet coworkers.	AÇƺÆÕ vagueҒ.ËÌÆÌÈã?
 202	AķʴÄɸ.ËǥÌÆ collect?	ȹȝä aķÅÝ usualɒ didn't solve.	öÌÆƿ a bugȭÄƊ everybody informed?	öÌÆ͸ aķÆĉž seen?
 203	Lambda˅āƎ.ɎÌÆɘ?
-205	AȔÙȐŭë aƪ.ËÌÆÌÑÃêĈ?	WhomÌÆƦ,Ä whomÌÆ bringÑ?	AÇĵ˪ issues.æÌÆǽĴÄ stay calm?	It'sÝêͿ÷ő,ÄÃҷÙȐ. TakeȝçÃê 30Ĉ.
+205	AȔÙȐŭë aƪ.ËÌÆÌÑÃêĈ?	WhomÌÆƦ,Ä whomÌÆ bringÑ?	AÇĵ˪ issues.æÌÆǽĴÄ stay calm?	It'sÝê΀÷ő,ÄÃҷÙȐ. TakeȝçÃê 30Ĉ.
 206	˻ÌÆ escalate aɋ,ÄðÌÆԨãš?	ȹȝä a˪ķÆ solvedǷÈćƗ.	ReadՄ˅ÄŴÃ escalation.
-207	Öƪ lookedԧ,ĝɑčƿ 500ȑ.ËÌÆÌ?	Errorsΐë aƪ.æÌÆōÃɪ,ÄΖãÉʒ?
+207	Öƪ lookedԧ,ĝɑčƿ 500ȑ.ËÌÆÌ?	ErrorsΑë aƪ.æÌÆōÃɪ,ÄΗãÉʒ?
 208	AÞÙȐ.æÌÆƊÃÇ informedɂÃ engineerså?	öÌÆƊÃ engineersÄÃŢ informed?
 209	ѐȝç aɜҋ:Ø broke,ØȂÆƽ,ÄØı afterwards?	ȹȝä aƪÎ yoursÅ caused troubleÉćƗ.	ȹȝä aŨˢ,ÄðÆӺÃɪ.	ȹȝä añ aƪ hurtč.ËȂÆÌ,ÄØı afterwards?	CanÆƦȝä aƪÅ hurtč?
 211	ȹȝä a hardɉŌå.ËȂÆ weigh,ÄðȂÆ˾ã?	öÌÆŪ decisions,ÄðÌÆ defendĴ?	ȹȝä añÝŨ judgmentı aĔ.
 214	Reviewýũ:ÕÛ,Õà,ÄãÙ˪.ËÌÆéê?	ԟÙ aũ.ËÙœÈã,ÄØÏÆéê?
-215	öÌÆûÅ aÔÙցÉ aʱõ aշ busyȡ?	We expect 20ƓţΜƙ tonight. Areъց?
+215	öÌÆûÅ aÔÙցÉ aʱõ aշ busyȡ?	We expect 20Ɠţͽƙ tonight. Areъց?
 220	Óā RPOÄ RTO,ÄðÌÆƀĴÈ aÇ?	öÌİ continuityÄ disasterˮǸ?	ĆÃ failoverÎ a˪ workloadÒćՋ.	Ć disasterˮÉ aȮŇ.
 221	öÏÆŪèĪƥѠ:Ő zonesõŐ Regions?	öÏÆŪèĪƥѠ?
 225	ÓħâÆȱ a URLÑÃƸ?	ÓħâÆ curl aȔÍ aÛ?	ÓħâÆȱèąĜÃƸ?	ÓħâÆȱ a˥ąÄ press Enter?	ÖƆʑű.æÌÆōáƮƶ?	ѐȝçØħÚ aɝ callingÝƂŔųÄÃê byte comingǔ.Ëėή÷Ãɡ?
@@ -1826,10 +1826,10 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 241	ԡɄǍ.comȈΫ a CNAME,ÄØÌÆīƠ?	ĽΨĢϊÌÆŅ,ÄØÙÜÕÉ?	ÓÙÃßÚè AĢÄ a CNAME?
 243	öÌǩÄƇΨ zonesǸ?	ServersÑÃʲƌ resolve aųÑ aƇ hosted zone,ĝƅÃЀãě.ËÌÆŽɓ?
 249	ÓÐè SSLȣ prove,ÄƒÌčƿ aȣ warning?	ÓÙÃßÚ˼ÄԮ?	ѐȝçÃ TLS handshake.
-251	ÓÌ˼ů codesƦÆ? ForǍ, 401Ä 403,õ 502Ä 504?	ÓÙÃßÚ a 502Ä a 504?	ÓÌ 4xxÄ 5xxȑɌ?	What'sÃßÚ a 502Ä a 504?	AnƂőĭÈ aůĤ.æÌÆƦǮΖãÙ?	ÓÙÃßÚ GETÄ POST?	ÓÙÃßÚ PUTÄ PATCH?
+251	ÓÌ˼ů codesƦÆ? ForǍ, 401Ä 403,õ 502Ä 504?	ÓÙÃßÚ a 502Ä a 504?	ÓÌ 4xxÄ 5xxȑɌ?	What'sÃßÚ a 502Ä a 504?	AnƂőĭÈ aůĤ.æÌÆƦǮΗãÙ?	ÓÙÃßÚ GETÄ POST?	ÓÙÃßÚ PUTÄ PATCH?
 252	AȯЊÑÃƸ,ĝ aɝƓŞ. Could aրΫÃЩ?	AրÐē respond.ËÙÝ checklist?	Óā aէրÄ a reverseր?
 253	ÖƂņ 200,ĝÃÇƟʻ×.Ëɑ?	AnƂņÃœɛ.Ëάɪã?
-254	NginxƩÈ a 403õ a 404.æÌÆΖã?
+254	NginxƩÈ a 403õ a 404.æÌÆΗã?
 257	ĽϊÎű balancersÐƍĉ,ÄðÌÆƀ?	ÓÙÃßÚè Application LoadԭÄ a Ӆ Loadԭ?	ĽϊÎű balancersÐƍĉ?	˻ÌÆƀ˚ 4,Äâ˚ 7?
 258	A˥ŇȢ aűŬņ 5xxȑɑÄƝ.ɎÌÆɘ?	öÌÆ proveŒÃűŬõÃŇҞÃŊ?	ÓÌ 502, 503Ä 504Íè Application LoadԭɌ?
 259	HealthƼή,ĝÃŇě.Ǻ?
@@ -1843,7 +1843,7 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 272	ÓχÐƙÒ S3ʊÈÄò aЀƋ?
 273	öÐ aųϵÒ aƇƋƠÎÃǋ?	öÐ aųϵÒ aƇƋ?
 275	öÐЀ peeringå,Äė Aǃ Cç B?	ÓÙЀ peering?	ÓÐЀ peeringÌ?
-276	öÐ aҡήšÒÃǂ tunnel?	Ľ kindÎҡÏÆƀ?	ÓÐ BGPÌÚ aȉÄ a΂Ưø?
+276	öÐ aҡήšÒÃǂ tunnel?	Ľ kindÎҡÏÆƀ?	ÓÐ BGPÌÚ aȉÄ a΃Ưø?
 277	öÐ a site-to-siteҡå?	öÐ a site-to-siteŀå?
 278	ÓÙ a hub-and-spokeø,ÄðÐãǸÍ peering?	VPC AÄЀ BāώÒÃĳ transitˣ,ĝ Aƌǃ B.ɎėÃэΫƎ?
 279	AřÙ÷ÃҡĝЊŲ internal. IsãԔ,Ψõʁ tunnel?
@@ -1851,8 +1851,8 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 285	Searchě÷ÃÛȈ,ĝçǌïƳņÃĳͲ.Ǻ?	öÐ a CDNíįǌå?	ÓȜáˀǌſÒ ař?
 286	ˠ clearedÃ CDN,ÄčƵ˯ʧҬ.Ǻ?
 287	Óėɪ a 502õ a 504Íǌ?
-292	A traceĠ 60Ώ lossŌȄ 4Ä noneŌÃд. IsÃχʾ?	öÌ pingÄ tracerouteå?	öÌÆǉÃɛÎ tracerouteõ mtr?
-293	AÇďÃøÚŉĺÙƫ.æÌÆûÅ?	AÇďġøÙƫ.æÌÆōŞƒÄΖã?	öÌÆȞÄժÃø speedÎ aƚÛ?
+292	A traceĠ 60ΐ lossŌȄ 4Ä noneŌÃд. IsÃχʾ?	öÌ pingÄ tracerouteå?	öÌÆǉÃɛÎ tracerouteõ mtr?
+293	AÇďÃøÚŉĺÙƫ.æÌÆûÅ?	AÇďġøÙƫ.æÌÆōŞƒÄΗã?	öÌÆȞÄժÃø speedÎ aƚÛ?
 294	öÌÆĊӊ aε÷ćÛÙƢ?	ĽΦȕÆŒćȅÄþεėΫѲ?	ҠĺÑÃĳȉøɄǃÜŗ.ËÌÆû?
 295	Can pingƦÆŒε 80ÙƢ?	AȔÐēƢ.ǹŸÌÆīê?	Pingě,ĝ՜ʑ.æÐÝƳé?	AÇďÅġ˥ÛÙȐ,ƞ pingƟʻʶ.ËÌÆƦĴ,ÄØÌÆĊƠ?
 299	żÃƚ bootĀ,Íƣ÷ÒÃԼ.	AÛÐēԦǔë aՓ.æÌÆōĚãˎ?	ÓÙ aɖ panic,ÄðÌÆ recover?
@@ -1866,15 +1866,15 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 308	ÓÙÃßÚ a zombieÄè orphanĀ?	öÌÆō zombieǼ,ÄðÌÆƿ ridÎĴ?	ÓÙ a zombieĀ?
 309	AĩřƌƢ aҊÅҏėƢ.Ǻ?
 310	öÐÃ shellŷ aĞ?	ÓÐ ls -lÌ underneath,ȐÒÃƛÒÃɖ?
-312	AΊÙʦ.æÌÆōØȓÃʷ?	ThereÙҜʷ,ĝÆƌӱ ađ.Ǻ?	ĽԤ foldersīÃǰʷ?
+312	A΋Ùʦ.æÌÆōØȓÃʷ?	ThereÙҜʷ,ĝÆƌӱ ađ.Ǻ?	ĽԤ foldersīÃǰʷ?
 313	ոɦè NFSńÙƫ. IsãÃø,ÃÛõÃŢ?	ÓÙ NFS?	öÌÆ mount ađÞŔԨ,ÄðŌïŘ?
 314	öÌ softտÄ hardտǸ?	ÓÙè inode?	ÓħÒ a softҝâÆ deleteÃ originalđ?
 315	ÓÙ LVM,ÄØÌÆīãÉ?	ԡī LVMÄēԍʩ?	AđÞ÷ LVMÙʦ.æÌÆŪã bigger?
-316	öÌÆҢ aΊÒ aƚÛȦÅã survives aՓ?	öÌÆɀ,ΗÄ mount aĩΊ?
+316	öÌÆҢ a΋Ò aƚÛȦÅã survives aՓ?	öÌÆɀ,ΘÄ mount aĩ΋?
 317	żÃƚđÞ:ØÙĚ?	żÃƚđÞ.
-320	ÓÐÃűǯϽ˙?	AƚÛĵ aթű.ËÌÆûê?	ÖԢÎÕÛÙŌ 100Ώ. TakeȝçØÆÌ.
+320	ÓÐÃűǯϽ˙?	AƚÛĵ aթű.ËÌÆûê?	ÖԢÎÕÛÙŌ 100ΐ. TakeȝçØÆÌ.
 321	ÓÙˤĮ?	ÓÙ swap,ÄÙãʒõ bad?	öÌÆûĮ÷ƚ?
-322	AÛȠƫǗΛÄÙԧɑ.æÌÆɘÉÃЩ?	öÌÆ˯ pastԢī÷ aÛ?
+322	AÛȠƫǗΜÄÙԧɑ.æÌÆɘÉÃЩ?	öÌÆ˯ pastԢī÷ aÛ?
 325	ÓÙ aÞő?	ÓÐÃɖÌÉģ?	ÓÐÃɖÌâ aĿƷãÉň?
 326	ÓħâÆη aЫÒ aĀ,ÄðėãԑȈ?	ÓāԗÑƚ,ÄØė aĀÌÈĴ?	ÓāЫ handlers,ÄØÐ aЫ maskÌ?
 327	AĀӾÑǕ D.ËÐÅɌ,ÄØÌÆɘŌ?	AnŇ÷ aƚÛÑÃȉĵˎ answering.ËÌÆÌ?
@@ -1894,13 +1894,13 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 351	A˩Ðē turn÷.ËÌÆÌ?	AřďÃ˩Ùƫ.ËÌÆÌ?	A PCĠ a blue˹.ËÌÆÌ?
 352	A PCĵʻǋ.æÌÆōÃЩ?	Öʲ losesþǋŀ.ËÌÆÌ?	Ͽřĵʻ Wi-Fi,Ä҂ elseÐ.ËÌÆû,ƮŔƮ?
 353	Óā ActiveК, organizationalяÄ Group Policy?	öÐ Kerberosͳå?	Ař forgotÃΧ,ÄÃĒÙ locked.æÌƘƿǔÑ?
-354	AřƟͳ promptsƘžΐ. Is aĩΧҁ?
+354	AřƟͳ promptsƘžΑ. Is aĩΧҁ?
 355	ManyκāƢ.æÌÆƽáÕʴê?	öÌÆŽÃ priorityÎ aϾ?
 358	ÓʤÌÆĉÈ HRǁ?	PartÎ aİÞÙŽɓ badly.æÌÆéÄĊãӂ?
 359	ItěÑ PostmanĝēÍÃ˥Ɔ.Ǻ?	ÓÙ CORS?	ÖƸƟʻ×ÍÃ backend,ĝ curlÄ PostmanÌ.Ǻ?	ԡÐýőåÑ PostmanĝēÑţ˥Ň?
-360	AúĪÈŻ tiersΆ pages slowly.æÌÆ solveã?	Aр˥ƆΆ slowly.æÌÆōŞƒ?	ոÑÕ cityɦÃŇÙƫ.æÌÆōÃɪ?
+360	AúĪÈŻ tiers· pages slowly.æÌÆ solveã?	Aр˥Ɔ· slowly.æÌÆōŞƒ?	ոÑÕ cityɦÃŇÙƫ.æÌÆōÃɪ?
 361	öÐ aȔŅƈÆā?	öÌ cookiesÄϑƊ ařғÑ?	ÓÙÃßÚ aθ cookieÄ aʂ?
-362	AľÙ˱΃,Äʻìƶ.ËÑÃϔÙœ?	öÐϔå?ҪÃ basics.	öėϔÌĄљ÷ÕՖ?
+362	AľÙ˱΄,Äʻìƶ.ËÑÃϔÙœ?	öÐϔå?ҪÃ basics.	öėϔÌĄљ÷ÕՖ?
 363	öÌ client-sideÄ server-side renderingǸ,Äƒė a refreshе a 404?	˻ÌÆ pick server-side rendering?
 365	ÓÙÃˤ DOM?	˻ÌÆī useMemoÄ useCallback?	ʺ aļ ReactԴ.
 366	ÓÙ a closure?	ÓÙ hoisting?	ÓÙÃßÚ let, varÄ const?
@@ -1922,27 +1922,27 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 388	ÓÙ a JWT,ÄØÙÑã?	öÐ aԼÈ aʂå?	öÌÆԑÃ endpointsÎÝƂÈЯ?	AřÙғÑ,ĝë aɂÃŇƟ 401,Ä˱ 403.ËÙÃß,ÄØÌÆû?
 389	ÓÙг,ÄáϊĉÆū?
 390	ÓÙ OAuth,Ñԍа?	öÐ signingÑÈèĒÍćȯå?
-391	Ͽ΂čɄӣÑÈҕ sign-on,Äŗîė.ËÌÆû?	öÐҕ sign-onåÑƍ?	öÐҕ sign-onå,ÄØė goœÈã?
+391	Ͽ΃čɄӣÑÈҕ sign-on,Äŗîė.ËÌÆû?	öÐҕ sign-onåÑƍ?	öÐҕ sign-onå,ÄØė goœÈã?
 392	ĽÎՄͼʵ sitÑÃ˥Ɔ?
-397	TrafficÙԤƓΜÄÃҷÙƫ. Isãè attack?ËÌÆÌ?	ÓÙ a DDoS attack,ÄðÌÆԑ aÇÍã?	AÇÙȗ a DDoS attack.æÌÆ respond?	TrafficÙԤƓ higherȇΜ. Isãè attack?
+397	TrafficÙԤƓͽÄÃҷÙƫ. Isãè attack?ËÌÆÌ?	ÓÙ a DDoS attack,ÄðÌÆԑ aÇÍã?	AÇÙȗ a DDoS attack.æÌÆ respond?	TrafficÙԤƓ higherȇͽ. Isãè attack?
 398	ÓÙÃßÚ symmetricÄ asymmetricϝ?	ÓÙÃßÚϝÄ hashing?
 406	öÏÆϟ a staticȯÄ a dynamicȯ÷ƍ?	˻Ù a˷ҁÉ aȔ,ÄâÌÆȒ aÛ?
-408	S3Ʃ 503 Slow Down.Ë causesã,ÄðÌÆΖã?
+408	S3Ʃ 503 Slow Down.Ë causesã,ÄðÌÆΗã?
 413	WouldÆŷýŇ÷ EC2,՛ћ,ʅõƃ?	ĽɡÒϟýŇȁÃվ?	WouldÆŷý÷ƃõ÷ EC2?
 414	S3, EBSõ EFS:âÌÆīá,ÄðÐ aÛǃã?	ÓÙ S3ūÉÑ a typical setup?	ż S3, EBSÄ EFS,Äð aːÙ mounted.
 415	ÓÙÃßÚè explicitÄè implicit deny?
 418	AƃùƓŞ. ѐȝçÝɒ.	Aƃùĭŏ˱.ËÌÆû?
 419	ÓÙÃƃŝÅɴ concurrencyȽ?	Reservedõ provisioned concurrency:ØÙÃß?	Aƃőņ 429.Ǻ?
-420	FilesÑ S3Ѻ aƃù. SomeΑž processed,Äɇ sawèŊ.Ǻ?	An asynchronousƃőĭ. Who retriesã,ÄĚÐÃȾ go?	ÓÙ a dead-letter˭,ÄðÙ aˢ destinationğ?
+420	FilesÑ S3Ѻ aƃù. SomeΒž processed,Äɇ sawèŊ.Ǻ?	An asynchronousƃőĭ. Who retriesã,ÄĚÐÃȾ go?	ÓÙ a dead-letter˭,ÄðÙ aˢ destinationğ?
 421	öÐƃŷÝĤ,ÄØÙ a coldŘ?	ÓÙƃ?	ColdțŪÃêƛƫ.Ëė aÇÌ?
 422	Ͽ bad SQSȟɵʒծ repeat.Ǻ?	ÓÙ a partial԰ǣ?
 424	AƃùÙҮ.ɎÌÆɘ?
-427	Itě÷ÝΘÄĭÑƃ.Ǻ?
-428	ÓāƃщÄ aliases?	A canaryƪ rolledȈǔŌ 10Ώ. IsÅ aˢ?
+427	Itě÷ÝΙÄĭÑƃ.Ǻ?
+428	ÓāƃщÄ aliases?	A canaryƪ rolledȈǔŌ 10ΐ. IsÅ aˢ?
 429	Aƃù lostþǋƄë somebodyОãÒ aЀ.Ǻ?	AùÑ aЀƌőèʨƂ.ËÌÆû?
 433	AÇȠ charged˳.Ǻ,ÄðÌÆʮã?	ÓÙÃ visibilityնÑ SQS?	Aȟĸ comingǔÒÃ˭.Ǻ?
 434	Óā StepӆʒÉ,ÄØÌÆÌâÕƮĭ?	ԡȂÆī StepӆÑÝĔ?
-441	ÓÙ a hotǆÑɢ,ÄðÌÆΖã?	ʔ refusesʭǒ,ĝÃóÙ far belowþŖ.æėÅΫ?
+441	ÓÙ a hotǆÑɢ,ÄðÌÆΗã?	ʔ refusesʭǒ,ĝÃóÙ far belowþŖ.æėÅΫ?
 444	ÓÙè IAMʉ,ÄƒÙãʽȇèƄǆ?	ż rolesÄȥÑ IAM.	öÌÆ secureƃÄ EC2?
 445	S3 uploadsήÈ 403 Access Denied.ËÌÆû?	AnŇƟΝÍ S3âãǒ ađ.æÌÆǛã?	AnŇǱǉ a˷ÑćĒÄƟ 403.ËĵÒΫ true?	AÇƟΝ.æÌÆōŞƒ?
 446	ϿǴėҽÄćƌ.Ǻ?	öÌÆōáϣÙƎ?
@@ -1954,43 +1954,43 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 462	AÇɄǃġȩ VMÑ˧Ŕ Remote Desktop.ËÌÆû?	öÏÆǛ connectivityÑ˧?	AˤȅÑ˧ÐēŘ.ËÌÆû?
 463	ÓÙ aǻǵ,ÄØÙãʒÉÑ˧?
 464	AnŇĵĄԇ.æÏÆŽɓþϱÑ˧ DevOps?	ÓÙğâÆŷĹ÷˧?
-468	ÓÙ CI/CD?	ÓÙ CI/CD,ÄáǫĉÆū?	ԡÐ aƗī CI/CD?	AÇČ a˥Ň÷ EC2ǎȢ aűŬ. TheyΓáƪАÒī.ËÌÆΓ,ÄØÌÆ suggest?
+468	ÓÙ CI/CD?	ÓÙ CI/CD,ÄáǫĉÆū?	ԡÐ aƗī CI/CD?	AÇČ a˥Ň÷ EC2ǎȢ aűŬ. TheyΔáƪАÒī.ËÌÆΔ,ÄØÌÆ suggest?
 469	öÌÆƪ aĩĻӂ,ÄðÌÆʊãǔ?	öÌÆ rollǔ aƪÑ aĂ?	öÌÆÌ rollingͶÈʅ?
 470	ItěÑÕĒõՋÄĭÑć.ËÌÆѣ?
-472	öÌÆŪ aё΄ smallerÄþŹϺ?	ÓÌŐ stagesÑ aӔеÆ?	Weĉ a ReactŇ.ËÏþӔɘɹ?
+472	öÌÆŪ aё΅ smallerÄþŹϺ?	ÓÌŐ stagesÑ aӔеÆ?	Weĉ a ReactŇ.ËÏþӔɘɹ?
 473	InҔа,ØÐёÌ?	öÙ aĹ podğÍ aˤȅ?	öÙ aĥğÍ aˤȅ,ÄðÐãåƅ?
 474	Aĥˎ.ËÐ exitĤ 137ƦÆ,ÄØʑãƦÆ?	AĥțÄɷŌǲ.ËÌÆû?	ѐȝçÃ lifeÎ aĥ,ÄųÃʞÎё.	ԡÐ aĥ ignoreÃʮЫ?
 475	öÐё networkingå? AĥČ,ĝɇėƢã.ËÌÆû?	ÓÙÃßÚ bridgeÄϟ networkingÑё?	ÓÐё ComposeÌ,ÄðÐãå?	A˥ŇČÑ aĥ÷è EC2ċ. OnÃċ, curlƟÃƆ. Fromʨ,ɇėƢã.ËÌÆû?
 476	öÌÆŹģƼĜ aĂ?	öÌÆҢģ scansÒ aĂ?	öÌÆŹģĜ aĂ?
-477	ItČԧ÷ÝΘ,ĝēÑÃť.ǺάÅΫ?
+477	ItČԧ÷ÝΙ,ĝēÑÃť.ǺάÅΫ?
 480	öÐĹå? ѐȝçØħëÆ apply a՚.	˻ÌÆīŏё,ÄâĹ?	żĹÑ depth,ÑŐ rounds.
 481	öÐ autoscalingåÑĹ,ÄâÌÆīè HPAõ a VPA?	Traffic doubled,Äʻĩ podsŘ.ËÌÆû?	öÐÃ Cluster AutoscalerƽÒҢõ remove nodes?
 482	ÓÙĹ,ÄØÐãÌ?	A rolloutÙ stuck. DoesĹ rollǔŔȈ?	CallsÚŁ÷ EKSāƫɑÄƝ.Ǻ?	AĹ rolloutÙ stuck.Ëħ,ÄØÌÆÌ?
 483	ÓÙ aĹˡ,ÄØÌÆûâƛÒãή?	Ľˡϊā˲,ÄØÙ a headlessÕÉ?	öÌŁōÜŗÑĹ?	AnŇČÑĹ.ҫ podsā healthy,ĝčƌƢã.æÌÆōÃӇ?
-484	öÌÆƕƄÑ aĹť,ÄΖ aҽƱÅƟ Forbidden?	öÏÆ secureèĪÑĹ?	öÌĎӣÑÒĹÈġĕĒ?
+484	öÌÆƕƄÑ aĹť,ÄΗ aҽƱÅƟ Forbidden?	öÏÆ secureèĪÑĹ?	öÌĎӣÑÒĹÈġĕĒ?
 485	öÌ livenessÄ readiness probesǸ?Ǻά aƫàлï pod?	Ö app'sǓÙԲ,ĝ aƶ liveness probeĸ restartingþ pod.Ǻ?	ÓÙÃßÚ livenessÄ readiness?
 486	Óħâ a podѳþԢɫ,ÄâãѳþĮɫ?	öÌĐ,ɴÄ QoS classesƽá podsƿ evicted?	AͱČ low÷Į.ǹ pods goê?
 487	ԡÌÆȒè ingressϚ,ÄØÐãÌ?	ԡÌÆȒè ingressϚ?
 488	ShareÝ˹ÄҽՄļ appsÈёÄ Helm.	˻ÏÆī Helm,Äâē?
-492	A podÙÑ CrashLoopBackOff,Äþ˅ȕŲœ.æÌÆǛã?	A podĸ restarting,Äþ˅ā΃.Ëǡ?	ÓÌÃǗǕ,Ã exitĤÄÃʧ˅ƦÆ?
+492	A podÙÑ CrashLoopBackOff,Äþ˅ȕŲœ.æÌÆǛã?	A podĸ restarting,Äþ˅ā΄.Ëǡ?	ÓÌÃǗǕ,Ã exitĤÄÃʧ˅ƦÆ?
 493	A pod restartsÈ exitĤ 137.ËÙӻ÷,ÄÏÆ raiseÃɫ?	AĥÙ OOMKilled. WouldÆ doubleþĮɫ?
 497	A ReplicaSetÑÃťÐēå.æÌÆ debugã?	Ľ kubectlΦÌÆīÒɘĜ aķ?	A podÙ stuckÑ Pendingõ CrashLoopBackOff.ËÌÆÌ?	öÌÆ debug Pending, ImagePullBackOff, CrashLoopBackOffÄ OOMKilled?
-498	An ECSÔž becomes stable.Ǻ?	Aĥ΄ƌΫ pulled.ËÌÆû?	A FargateÔțɟ,ÄÜɷë aӪǀ.æÌÆōŞƒ?	An ECSÔțþɟ,ɷĴë aϻÄțĩծ,ɏÄɏ.ËÌÆû?
+498	An ECSÔž becomes stable.Ǻ?	Aĥ΅ƌΫ pulled.ËÌÆû?	A FargateÔțɟ,ÄÜɷë aӪǀ.æÌÆōŞƒ?	An ECSÔțþɟ,ɷĴë aϻÄțĩծ,ɏÄɏ.ËÌÆû?
 499	öÏÆʈ aú monolithÒʅ: ECSõ EKS,ÄĚÐÃ× go?	öÏÆʈ aú monolithÒԇ÷ƍ? ECSõ EKS,Äƒ?	CanèĪÅĸ×ʈÒʅ,ÄĚÐÃ× go?
-500	kubectlď Unauthorized.ËÐÅɌ,ÄðÌÆΖã?	A podƟΝÍƍ.ËÌÆû?	kubectlď Unauthorized,õ a podƟΝÍƍ.æÌÆƦՄ apart?
+500	kubectlď Unauthorized.ËÐÅɌ,ÄðÌÆΗã?	A podƟΝÍƍ.ËÌÆû?	kubectlď Unauthorized,õ a podƟΝÍƍ.æÌÆƦՄ apart?
 501	kubectlɄǃÃť.ËÐÃȟƦÆ?
 502	An Ingress÷ EKSƟʻűŬ.Ǻ?
-504	Ć a CI/CDĂ,Ä walkȝçãÍ a git pushÒŧ.	TurnèŇĜ aĥ΄Ä pushã,ȪÑÕĂ.	ÓÙ continuousϧ?
+504	Ć a CI/CDĂ,Ä walkȝçãÍ a git pushÒŧ.	TurnèŇĜ aĥ΅Ä pushã,ȪÑÕĂ.	ÓÙ continuousϧ?
 505	öÌÆ rollǔ aƶĶ,Äėè alarmÌã?	AĶɝӾõĭ÷ÃÛ.Ǻ?	ÖĶłÐēŜ.ËÌÆû?	AՙĶÒ EC2ĭŌ a lifecycleȾ÷Õċ.æÌÆåçã?
 506	ÓÙ GitOps,Äƒ letÃť pullþĘƠÎ pushingĴ?	ÓÙÃßÚǜÄ Argo CD?	öÌÆҽĄŁò drift?
-507	AŹě÷ÃΘÄĭÑ CodeBuild.Ǻ?	AĂԙƶ.ɎÌÆɘ?	ż CodePipeline,È a pushÒ GitHubįÃǍ.
+507	AŹě÷ÃΙÄĭÑ CodeBuild.Ǻ?	AĂԙƶ.ɎÌÆɘ?	ż CodePipeline,È a pushÒ GitHubįÃǍ.
 508	öÌÆŹģĜ CI/CD,ÄƊ secretsŞÎÃĂ?	öÌÆƊ secretsӡÑ aĂ?	AĂƵȓèƄǆÍŉό ago.ËÏÆé?
 509	Jenkinsõ GitHub:áÏÆҽÈ,Äƒ?	żÃϪÎ Jenkins:Ϛ,οÄϱ.	ÓĉÆЇÈ Jenkins?
-510	AĶÑÃĂƶ.æÌÆōÃɪÄΖã?	AĶĂĭ. ѐȝçðÆ debugã.
+510	AĶÑÃĂƶ.æÌÆōÃɪÄΗã?	AĶĂĭ. ѐȝçðÆ debugã.
 511	ÓÙ DevSecOps,ÄðÏÆ˾ãÒ aÇ?	ż DevSecOpsÒèԸ,ƝÒèǴ.	öÌģƼ fitĜ aƁĂ?
 512	NobodyıÃĤ,ĝÃŹĭѹ.ɎÌÆɘ?	AĶÑÃĂĭ.ËÌÆÌ?
-513	BuildsʊϞƓįɺįǗͿ.ɎÌÆɘ?	öÌÆŪ aŹϺ?
-518	A badѽÙ÷϶,Äҏĉ pulledã.æÌÆ undoã?	öÌÆ undo aѽ?	ÓÙÃßÚ revertÄ reset?	A badѽ wentÒÃ϶Սè΍ ago. ֊Ďĉ pulledã.æÌÆ undoã?	ˠ pushed a badѽÒÃʳ϶Ս.æÌÆ undoã?
+513	BuildsʊϞƓįɺįǗ΀.ɎÌÆɘ?	öÌÆŪ aŹϺ?
+518	A badѽÙ÷϶,Äҏĉ pulledã.æÌÆ undoã?	öÌÆ undo aѽ?	ÓÙÃßÚ revertÄ reset?	A badѽ wentÒÃ϶ՍèΎ ago. ֊Ďĉ pulledã.æÌÆ undoã?	ˠ pushed a badѽÒÃʳ϶Ս.æÌÆ undoã?
 519	ÓÙÃßÚ a forkÄ a clone?
 521	öÏÆ automateÛ setup?ËÐǜÌ,ÄØÐ AnsibleÌ?	ÓĉÆЇÈ Ansible,ÄðÐãå?	öÌÆī AnsibleÒéĄĺŌǲ?
 522	öÏÆ organizeǜĤÉ aȮÞ?	öÏÆ layŞǜÉŐ Regions?	TerraformďÅÃǕÙ locked.ËÌÆÌ?
@@ -2003,29 +2003,29 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 530	AԘÙ stuckÑ UPDATE_ROLLBACK_FAILED.ËÌÆÌ?	ÓÐ ROLLBACK_COMPLETEɌ,ÄØėÆÌǡ?	ϿÎ twentyȊĭ.ËħÒÃ rest?
 531	AȧԘӾÑ REVIEW_IN_PROGRESS,õďÅ aȚɃ exists.Ëɑ?
 532	öÌÆԝÃǝÎ 20ļŁ?	ÓÌÆ monitor,ÄÈáǫ?	ÓÌÆԝÑ aĹť?
-533	ÖłČ,ĝʻ×Έ. бÃ faultsÈȝ.	öÌÆōŞƒèłſʻ×?	ÖϠłÙŽɓœ. бÃķ.
-534	Add aϠłÒ aЅŇ,ÄȕÅ×Έ.	ĽÎţ˕ÏÆ recommendÒýÇ,Äƒ?
+533	ÖłČ,ĝʻ×Ή. бÃ faultsÈȝ.	öÌÆōŞƒèłſʻ×?	ÖϠłÙŽɓœ. бÃķ.
+534	Add aϠłÒ aЅŇ,ÄȕÅ×Ή.	ĽÎţ˕ÏÆ recommendÒýÇ,Äƒ?
 535	öÌÆīɬ,˅Ä tracesÒōŞƒèŇÙƫ?	Ͽì touchesϞŁ.æÌÆōÃƫÕ?	ÓÙ observability?æÌɬ,˅Ä tracesȕƒèŇÙƫ?
 536	ϿǓđžĠɓÑ Splunk, thoughҏÍÅÛÌ.Ǻ?	ÓÙÝʤÈ observabilityõ SIEMǫ?	AúǓđÙƎÍţÿ.Ëάɪã?
 537	Óā SLIsÄ SLOs? DefineÕÉ a shop's˨,ÈɜĬ.	öÏÆ put SLOsÑЧÉ aÔ?	ÓÙèŊʿ,ÄØħâãÙūɓ?
 538	öÏÆũ alertsÅĎÌē learnÒ ignore?	Óɵ aʒ alert?	öÌÆƽâè alertƭƆȻ?
-542	ԡȂÆƀÅǶÄÅЭÉÝĤ?	ÓȂÆīÉ CI/CD?	DescribeÃϱÆȷ,ÄĚÃŹͲΑԩ.
+542	ԡȂÆƀÅǶÄÅЭÉÝĤ?	ÓȂÆīÉ CI/CD?	DescribeÃϱÆȷ,ÄĚÃŹͲΒԩ.
 543	Faults spreadçŐŁ. бÃɪÑÃɗ˅,ÄɫÃ damage.	Repair aʾ installation÷ aƚÛ. ˠʵīÃǋ.	AĹĶÙʾ. RepairãÑä 15Ĉ.
 544	ȳ aŃÅϰԷÈġ departments,Ё thoseòÕ.	ĽьÌÆŅ,ÄðÌƘǸ?	бÃ studentsƈž borrowed a book.
 545	ȳ aŃÉÃǂү salary.	бÃүјŠÑÜ department.	бÃǂү salary.
-546	JoinՄǪÄɠĴŔĨ.æÌÆŅÃĬāŭ?	öĄƤÄðĄğîāÑýó?	ĽϞΚāǰ efficient,âÃ totals sitÑŐǪ?	ˠΎ aǂó,ÄÃɠɸɓ.Ëȋ?
+546	JoinՄǪÄɠĴŔĨ.æÌÆŅÃĬāŭ?	öĄƤÄðĄğîāÑýó?	ĽϞΛāǰ efficient,âÃ totals sitÑŐǪ?	ˠΏ aǂó,ÄÃɠɸɓ.Ëȋ?
 547	DeleteÃΣ,ĝƊÃɥÈÃ lowest id.	ShowȝÃѩŮÑýó.
 548	öÌÆ compute aƑɠ?	ShowÃ growthÍƏÒƏ.	öĄ followsāђɑ,Í aǓÎ followsÄ unfollows?	ReturnÜúǰ recent loan. Ҡ loansėńèƢ΢.
-549	Ľ departmentsĉƥȇӼÎġ staff aboveǾ,ĝ slower growthȇÃĕ?	ĽîūȪŻǏϊ?	ĽčȽŌվŻğĎǗͿ?
+549	Ľ departmentsĉƥȇӼÎġ staff aboveǾ,ĝ slower growthȇÃĕ?	ĽîūȪŻǏϊ?	ĽčȽŌվŻğĎǗ΀?
 550	Countέ, weeklyÄαђč.	Show a three-day movingǯÎ deposits.	From clock-inÄ clock-outŮ,ðĄʜȂÜҀå?
-551	Table aĵͼ 1,1,2,NULLÄó bĵ 1,2,2,3,NULL.æĄŮÐÜΎɶ?	ĽŮÐýŃɶÍՄŉǪ?	Caný WHEREѤʈĜÃ ON֏?	ՈŃƺ aɠÅÙϷթ.Ë wentœ?	öĄŮė aΎɶ?
-552	ÓÙè anti-join?	UNIONõ UNION ALL:ØÙÃß?	öÌÆƿÃ topŮÑÜĨ?	ÓÙÃßÚè innerΎÄ a˶Ύ,Äðė aΎ goœ?
+551	Table aĵͼ 1,1,2,NULLÄó bĵ 1,2,2,3,NULL.æĄŮÐÜΏɶ?	ĽŮÐýŃɶÍՄŉǪ?	Caný WHEREѤʈĜÃ ON֏?	ՈŃƺ aɠÅÙϷթ.Ë wentœ?	öĄŮė aΏɶ?
+552	ÓÙè anti-join?	UNIONõ UNION ALL:ØÙÃß?	öÌÆƿÃ topŮÑÜĨ?	ÓÙÃßÚè innerΏÄ a˶Ώ,Äðė aΏ goœ?
 554	ȳ aʎŃÅьǪÄ filtersŔ aζÎ dates.	öÌÆ˙ÜϨƤÑÃê 7ʚë signup,իčÈ none?
 555	ՈŜˌÕóŻƓ,É views, cartsÄ buyers.æÏÆŪãϺ?	UNIONõ UNION ALL,ÄáÙϺ?	öÌÆ speedɓ aʎŃ?
 556	ShowÜҀÈġǠ.	öĄĎ borrowed a book÷ aȡâ somebody else returnedÕ?
 557	бÃčƈ loggedÑ÷Ōվ 3ʚÑ aɥ.	GroupÜϨƾĜϑ.	Theseñ ranges overlap.ËÙÃɠñ, countedǲ?
 558	FlagÜ sale priced belowÃǯÎÃĳ product'sŻ previousƲ.	Ľ departmentsĉÃǰ˕ sellingŌ˳ġ usualέŕ?	бÃ books returnedò being checkedŞê.
-559	ՈέђčŃņœĬ.ËÙœ,ÄðÌÆΖã?	ՈŃņ far fewerŮȇ expected. бÃ bug.	Ո INSERTÍ a SELECTĭ.Ǻ?
+559	ՈέђčŃņœĬ.ËÙœ,ÄðÌÆΗã?	ՈŃņ far fewerŮȇ expected. бÃ bug.	Ո INSERTÍ a SELECTĭ.Ǻ?
 560	AǑȿ͵ɹŴ=pro|seats=3. SplitãÄɠÃ seatsȆŴ.	PullÃϟÄÃχŞÎ a˥ąÑʎ.	Split aľÑÕǑĜŮ.
 561	OrdersԦÑÕŔÕ. FillÜÕӊÃԚ˶ coversã.ǹā filled?
 562	öÐèɽå,ÄâÐãēі?	ÓÙ a clusteredɽ?	ÓħӊÆ putèɽ÷ïǑ?
@@ -2051,15 +2051,15 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 594	öÏÆǛè Oracleà?
 599	ÓÌÆī RedisÉ?	Ć a leaderboard.	öÐÃ append-onlyđ bringÃ×ǔë a crash?
 600	A MongoDBŃÙƫ.æÌÆōŞƒ?
-602	RecordsÑŉǁÌēΙ.æÌÆōŞƒ?	ÓńÎčÙÑŏÕÎŉǪ,ÄÑΠ?	Check aέóȏ aƑɠó.
-603	Ҡ managers bringÆŉğ totalsÉÕă.ËÌÆÌ?	ȎŜÄÃɍ team's spreadsheetȕğĬ.æÌÆōŞƒ?	öÌÆΙÃ×ÑÃ CRMÈÃѡÞ?	ҠǘȕğĬ.æÌÆōŞƒ?
+602	RecordsÑŉǁÌēΚ.æÌÆōŞƒ?	ÓńÎčÙÑŏÕÎŉǪ,ÄÑΠ?	Check aέóȏ aƑɠó.
+603	Ҡ managers bringÆŉğ totalsÉÕă.ËÌÆÌ?	ȎŜÄÃɍ team's spreadsheetȕğĬ.æÌÆōŞƒ?	öÌÆΚÃ×ÑÃ CRMÈÃѡÞ?	ҠǘȕğĬ.æÌÆōŞƒ?
 604	ĆÃàÉ aÔÅ parks carsÉ guests.	ĽǪÏÆȒÉýŇ?	ĆÃǪÉýŇ.
 605	Ć a×üÉ aƁ marketplace.	ÖˇÙ vague.ǹǪÌÆŹ?
 606	ÓÙ a starɧ? AndðÌÆ turnÃêɥĜǑɭ?	öÌÆũ a×ü?	Ć a starɧÅĠȖ almostÑɜñ.	ѐȝçðÆũ a starɧ.æÐ a snowflakeɧǸ?
-607	öɺȂÜř stay÷ aƆ, based÷ġǡȾ?	ԡ aɨùÄē a selfΎ?
-608	ʺ aȱ 2ÇƹÅ tracksąÄ membership.æÌÆűãέ?	AѬΈôþƹɥ.æÌÆűã?
-609	öÌÆƊÃΌÎƈǻÜɁ?	öÌÆé a product'sƨòͺÃʧƲĲ?	öÏÆũ aóÅĸÃΌÎïé?	AÇӍÍ VirginiaÒ Texas.æÌÆƊÃƲΌŭ?
-610	Add today's×Ò a cumulativeΌó.æÌÆƊãυ?
+607	öɺȂÜř stay÷ aƆ, based÷ġǡȾ?	ԡ aɨùÄē a selfΏ?
+608	ʺ aȱ 2ÇƹÅ tracksąÄ membership.æÌÆűãέ?	AѬΉôþƹɥ.æÌÆűã?
+609	öÌÆƊÃ΍ÎƈǻÜɁ?	öÌÆé a product'sƨòͺÃʧƲĲ?	öÏÆũ aóÅĸÃ΍Îïé?	AÇӍÍ VirginiaÒ Texas.æÌÆƊÃƲ΍ŭ?
+610	Add today's×Ò a cumulative΍ó.æÌÆƊãυ?
 612	Óė goœÈ a many-to-many relationshipÑ a×ü?
 614	Ć a rideԖɧ.ËĘ past 1 TB?	PickÕ KPIÉ a rideŇ.æÏÆժã?
 615	Model grocery purchasesÄШÉǘŔɁ,ÿÄƨ.	Ͽęė shipÑŐʞ.ËƭÕɥÎÃóΫ?
@@ -2068,38 +2068,38 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 621	AdsƖ $120ȆĩÇ. Each earns us $10 aƏ,Ä 5% leaveα. Worthã?	Ľ sign-up channel bringsÃǰ valuableč?	ĽĬȕÅè ad campaignÉĩčě,Äƭъ continueã?
 622	öÌÆŪҟÅïƗȓÃĳЗÎ a KPI?	ҠѸ understandÃĳ KPIӵ.ËÌÆÌ?	ѻÐ aİƐ belong:ÑÃǭ,ÑԵõÑΩ BI?	öÌÆ define aˇȦÅ everybodyȓÃĳă?
 624	ÓÙЪŕ,ÄðÌÆ˙ a yearlyŴ?
-625	ÓÙè˃üÑԵ?	ȹȝä aԵ˃üÆÏŹÉ aȮƾó.	HaveÆʙÈԵ˃Κ?
-626	öÌÆ organizeÃΚÑ aԵĔ?
+625	ÓÙè˃üÑԵ?	ȹȝä aԵ˃üÆÏŹÉ aȮƾó.	HaveÆʙÈԵ˃Λ?
+626	öÌÆ organizeÃΛÑ aԵĔ?
 629	˻Ù a macro a bad idea?
 631	Ľ×ƼÌÆŷôÆŹ aź?	ˠƿ a×ŽÆĉž seen.ËÌÆûê?	ˠƿ a messy×đ.æÌÆԲãÄƿãց?	öÌÆʮ bad×Í reaching aź?
 632	Clean a messyóÈԌ:ϊ, dates,͵ÄƎǬ.
-635	öÏÆŹ aĂÅΆţƲ×Ĝ aǭïȡ?	öÏÆƿ aúŶĜţ×ǭ?	ÓÙÝʤÈɣ×ϱ?
+635	öÏÆŹ aĂÅ·ţƲ×Ĝ aǭïȡ?	öÏÆƿ aúŶĜţ×ǭ?	ÓÙÝʤÈɣ×ϱ?
 636	Ć a real-time ad clickĂ.	Model clickƾÍŐІ,Èϑ.	ĆÃ×ѵÎ a URL shortener.
 637	öÌÆũ ETLÉշȮ×?	Ć aĂÅ streamsÇȖÍŐѶĜȨ.	öÌÆŪ a×ÞցÉʹƥ×,ÄÉŧ?
-638	ÖÇǢ aɗźÈ×Ñɜñ.ËÌÆɦ?	öÌÆƊ aźυâɗ× feedsã?	öÌÆǤ×ÅΈұ,Ñ԰ÄÑӑ?	˻ÏÆƀӑš԰?
+638	ÖÇǢ aɗźÈ×Ñɜñ.ËÌÆɦ?	öÌÆƊ aźυâɗ× feedsã?	öÌÆǤ×ÅΉұ,Ñ԰ÄÑӑ?	˻ÏÆƀӑš԰?
 639	RawŶєïȡ.ËӊÕÙƎõþʢé?	ȎέƱƶӽÄȠ rerun.æÌÆŪҟÃ rerunÐēӱΣ?
-640	Ć aĂÅΆÄ indexesĄ kindsÎưÉè LLM.
+640	Ć aĂÅ·Ä indexesĄ kindsÎưÉè LLM.
 641	ҠӉÈğ schemaséȪÃñ.æÌÆŹÕև?
 642	ϿխƱǱԪÉć.æÌÆŽÅɓ?
 648	öÌÆōÃ gapsÚÃʧÞÄÃĩÕ?	öÌÆ map,Բ,ûÄʈ aú×?	HaveÆʙ÷ a×Х?
 649	öÐ KafkaƊșÑę?	Kafkaõ SQS?	öÌÆǤ aȟÅʴ˳?
-650	ÓÙ a broadcastΎ?	ÓÙ× skew,ÄðÌÆΖã?	˻ÏÆƵ pick Hadoopšʏ?
+650	ÓÙ a broadcastΏ?	ÓÙ× skew,ÄðÌÆΗã?	˻ÏÆƵ pick Hadoopšʏ?
 651	ÓÌÃՏÄÃ executorsÌ?	ÓÙÃßÚ a transformationÄèѼ?	AʏõӑƱƶ.æÌÆ debugã?
 652	Ć aÞÅ ranksÃ top 10 titlesŔ categoryÉÜñɨ.	Show trending dishesŔ cityÑ nearɜñ.	Count rideĐÑÜ 15ϻɨÎ aˏ.
 653	żÃ KafkaϪ.Ëħâ a brokerĭ?	öÐ Kafka avoidʁ brain?
 655	żÃ HadoopϪ.	öÐ YARNå?	ÓÙ Hive,ÄØÙ bucketing?
 656	öÐ a MapReduceƱå,ƮŔƮ?	ÓÙ× locality,ÄØħÑÃ shuffle?	A MapReduceƱÙ stuckÑÃ reduce phase.ËÌÆÌ?
 657	An EMRƮõ a GlueƱƶ.æÌÆōÃɪ?
-658	żȨ streams,ɟ, clones, Time Travel,×ԖÄ Snowpipe.	öÏÆФɗƲÈΌÑȨ?	öÏÆűÄé×ÑȨÈ aˏÄ aǊ?
+658	żȨ streams,ɟ, clones, Time Travel,×ԖÄ Snowpipe.	öÏÆФɗƲÈ΍ÑȨ?	öÏÆűÄé×ÑȨÈ aˏÄ aǊ?
 659	żÃ medallionϪ.	ÓÙ Delta Lake?	Ć bronze, silverÄ gold layersÉ retail×.
 660	ÓÙÃßÚˀ÷ƻÄФ÷ǉ?	IAMՌÃŃ,ĝ Lake Formationϸã.Ǻ?	ÓÙÃßÚ OLTPÄ OLAP,õ aàÄ a×ǭ?
 661	Queries slowedį aó grewÍ 10 GBÒ 2 TB.æÌÆōŞƒ?	ÓÙ clusteringÑȨ?	öÏÆŪ aƫȨŃϺ?
 662	ÓÙӫ,ÄðÌ producers, shardsÄ consumers fitǷ?	AnЙŃÐēȕĩ×.ËÌÆû?	ÓÌս, yellowÄ redɌÉè Elasticsearchť?
 663	öÏÆɀÃ×Ä scaleÃÞ?	öÌÆʁ a bigóĜʩÑʏÄ Hive?
 664	ԟÙ aƫʎŃ.æÌÆōŞƒ,ÄØÌÆé?
-668	öÌÆŹ aΩ BIü,ÄØÌΩ QueryÄ DAXÌ?	։ BI,Ω QueryÄ DAX:ØÙÜÕÉ?	ÓÙÃßÚɥӰÄΕӰÑ DAX?
+668	öÌÆŹ aΩ BIü,ÄØÌΩ QueryÄ DAXÌ?	։ BI,Ω QueryÄ DAX:ØÙÜÕÉ?	ÓÙÃßÚɥӰÄΖӰÑ DAX?
 669	öÌÆ refreshŏÃĩ×Ñ aȮΩ BIü?	öÌÆɕΩ BIÑÃȉÒ×ƅÃĕø?	ÓÐŃ foldingɌÑΩ BI,ÄðėÆ˯Åãě?
-674	öÌ LOD expressionså,ÄØÙ aӰΕÑ Tableau?	öÐ× modelingÑΩ BIѣÈ Tableau?	ĽÌÆīƥ, TableauõΩ BI,ÄðĄ×ιȂÆǤ?
+674	öÌ LOD expressionså,ÄØÙ aӰΖÑ Tableau?	öÐ× modelingÑΩ BIѣÈ Tableau?	ĽÌÆīƥ, TableauõΩ BI,ÄðĄ×ιȂÆǤ?
 676	Óā aևÄè ExploreÑ Looker?
 678	ՈźÙ badly designed.ËÙœÈã,ÄØÏÆé?	Ȏ readersā managersò aŨЕ.æÌÆƊÃźҔ?	öÌÆƀÃŭ chartÉ aɉ?
 679	öʒÙÝ Excel,Í 1Ò 10?	ÓėÆÌÈ SolverÑ Excel?	ÓÙÃßÚ COUNT, COUNTIFÄ COUNTIFS?	Ľ ExcelɼÌÆī,ÄðÏÆŵÝ Excel?
@@ -2110,7 +2110,7 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 690	AnРĊ won overallĝ lostÑÕÎŉ regions. Doъʱ everywhere?	Ö p-valueÙ 0.10,ÄÆ hadМ÷ 0.05. DoÆʱ, yesõʻ?	DoъʱÉ everybody,ÉÕĨ,õēŌȪ?
 691	WeјӷÑÕ city a bonus,ò aĊ.æÌÆȞþӸ?	Didţ billboardså? ThereȠʻĊ.	Weʱ aÿ quietlyɂ adsāƑ.æÌÆȞþӸ?
 692	AĊÎ aĩƳ rankingΰʒëͰʚ. CanъʮÄ shipã?	öĄčÐýƳĊȒ,Äʵъʮ earlyӊãΰʒ?	öÌÆŽɓè experimentȦÅɇ misreadsÃʗ?
-693	ToɫÃ;, leadersʯÒĊ aȵω÷ŏ 10%Î՞.ËĘ?	Weé a card'sŵ noticeÄþ welcome bonus.æÏÆĊÃĩω?	öĄĎƭ aĨő allowŌǰ?æÏÆĊã?
+693	ToɫÃͿ, leadersʯÒĊ aȵω÷ŏ 10%Î՞.ËĘ?	Weé a card'sŵ noticeÄþ welcome bonus.æÏÆĊÃĩω?	öĄĎƭ aĨő allowŌǰ?æÏÆĊã?
 694	TakeÕ experimentÆ ran.ǹĊȂÆƀÉÃĬ,Äƒ?
 695	Legalďъƌŷè experiment÷ýé.æÌÆƽŒÒʱ?	ˠƌŷĄ experiments,ÄÃ×Ù imperfect.æÌÆƽ?	öÏÆ recommendҬâÆƌŷ aĊ?
 696	żýӟɛÍţ˨ĊÒ aİʪƈž studiedϦ.	Ոü predicts flight delays.ËÙœÈã?ҪãÒ aǠ.	öÌÆ rankÃ featuresÎ aӟ:Ŕ p-valueõŔ coefficient?
@@ -2118,23 +2118,23 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 698	400čѷ $52÷ǯ,ś deviation $40.ǹĊĠŒƘ beatţ $48Ǿ?	ԟÙ aİӏ.ǹ statisticalĊÏÆī,Äƒ?	ÖǯѷÑ aӃÙ aboveţǾ. DočϽѷƥ?
 699	ÓÙ a p-value?Ҫ p = 0.049Ò aÿǠ: 8%ȏ 9%˖.	ÓÌÃ p-valueÄÃƣɌÑ aĊÎŉС?	öÌÆåŞ a confidenceәÉ a˖ŵ,ÄØÐãɌ?	Ȏ A/BĊĠ a liftÎ 0.8ҐÈ p = 0.03.ËÌÆƦÃÿǠ?
 700	öÏÆ teach a beginnerØ aś deviationÙ?	ÓÐÃϮÎ searchesȆřɘɹ,ÄðÌÆ sumãɓ?	˻ÙÃ medianʽȇÃɌ?
-701	в logisticüÎȵ defaultsƺ "missed aǏ" a coefficientÎ 0.25.ËÐãɌ?	öÏÆ estimateÃȫ;Î aĩĨÎȵî?	ż precisionÄ recallÒȻƈÙēŨ.
+701	в logisticüÎȵ defaultsƺ "missed aǏ" a coefficientÎ 0.25.ËÐãɌ?	öÏÆ estimateÃȫͿÎ aĩĨÎȵî?	ż precisionÄ recallÒȻƈÙēŨ.
 702	WeĊ aĩ feed ranking.ǹȁ usƥ, a Type Iõ a Type IIŊ?	Inýɋ,áÙ worse: a false alarmõ a missedӸ?
 703	StoresÅѷƥ÷ adsӢƥ. Shouldъ double adѷ everywhere?	ҠĬʈǷ. DoesÕÎĴɪÃŗ?	Compute a correlationÑʎò a built-inù.
 704	ÓńÎčž bookedɏëġê cancellation?
 705	DoţčȒĨλƛ,ÄðÏÆƿƥĎÒīĴ?	öÏÆŪţÿ grow?	Ҡ leadersĉğ ideasÒƿƥέč.æÌÆƀ?	Aȵ issuerÙ thinkingÎ launching a cash-backȵ.æÏÆƽŒãƭ?
-706	SalesÄԅǸ a lotÚ regions.Ëά˾ã?	ConversionŌ a foodƁŇ fellÍ 12.6%Ò 10.1%.æÏÆōŞƒ?	AnԺă fellŌèςɁ.æÌÆōÃɪ?	Loan approvals fell 20%ýͿ.æÏÆōŞƒ?
+706	SalesÄԅǸ a lotÚ regions.Ëά˾ã?	ConversionŌ a foodƁŇ fellÍ 12.6%Ò 10.1%.æÏÆōŞƒ?	AnԺă fellŌèςɁ.æÌÆōÃɪ?	Loan approvals fell 20%ý΀.æÏÆōŞƒ?
 707	A lampюÉ $24Äȁ $9. Fixedȁā $180,000.æĄÒӇ even?	öĄ piecesǱъӢôъʮ losingǧ?	Fixedȁ wentɓ.æʹǱъӢÒ earnÃĳįǗȲ?
-708	AѨȯю a restaurant's $50 vouchersÉ $25ÄĸӼ. ShouldÃ restaurantΎ?	A restaurantю aέЄÈ a bigѿ. FromðĄ buyersÐãҴ?	AɁю garden mulch belowƖ. Shouldãʮ?
+708	AѨȯю a restaurant's $50 vouchersÉ $25ÄĸӼ. ShouldÃ restaurantΏ?	A restaurantю aέЄÈ a bigѿ. FromðĄ buyersÐãҴ?	AɁю garden mulch belowƖ. Shouldãʮ?
 709	Renew a seriesÉ $2ơ profit,õѷ $6ơ÷ a 40%͹Î $20ơ?	Renewèʧ series,õҴÉ aĩÕ?	öĄ donorsǱԦÒ a galaôã beatsèς appeal?
 710	A $50ơ wind farm lasts 20όÄюŌ $40Ȇ MWh.Ëɛņ 10%?	öʹҾǱ a windõ solar plant produceÒ earn 10% aȲ?	öʹǱ aƣ plant produce,ÄáÎŉ plantsˉǔ sooner?
 711	ѻÐ a theme park'sǧԦÍ,ÄØÙ˶ŌÃд?	ShouldъŹ a theme park? EstimateƲ,ȁÄ profit.	öÏÆ growŕò hurtingÃ grossԅ?
 712	Project Aˉ $400,000É 10ϋ, B $260,000É 5. ˠĉ 12ϋ.ǹÕ?	ˠėʊÕÎŉ fixed-priceϬÈýƗ.ǹÕ?	Can a groceryƁ startup earnǧ÷Üę,Ñïԓ?
 713	в plant-based burgerÏʊ 3,000Îþ 8,000 buyersÍţ beef burger. Shouldъʱ?	вբɑĵ a vegan burger. DoъʱÕǡÒţ beef burger?	Weе 30% off.æĄƥîÌъȒÒ earnÃĳ?
 715	żðԣě,ƮŔƮ.	ÓāÃ componentsÎ aԣÞ?	ԡÌъȒԣ?
-716	Ć aԣƧÉÇǽ.	Ć aաÅƩÍĕưÉ 100čŌǲ.	Ľ componentsÏÆƀÉ aԣ˴,Äƒ?	AĕǢèƧÅƩ staffŎÍ 10,000 internalư.ËÌÆ drawê?	Ć a question-answeringƧš a΂ internalư. StartҔ,Ɲ scaleã.
+716	Ć aԣƧÉÇǽ.	Ć aաÅƩÍĕưÉ 100čŌǲ.	Ľ componentsÏÆƀÉ aԣ˴,Äƒ?	AĕǢèƧÅƩ staffŎÍ 10,000 internalư.ËÌÆ drawê?	Ć a question-answeringƧš a΃ internalư. StartҔ,Ɲ scaleã.
 717	Ľ՗àÏÆƀ,Äƒ?	ÓÙÃßÚ semanticƳÄ keywordƳ?	öÐ a՗àǸÍ aИÕ?
-718	Óā embeddings,ÄðÌÆƀè embeddingü?	żÃ cosine similarityÎŉ embeddings,ÈÃ math.	Ľ embeddingΚȂÆѣ,ÄƒȂÆ pickýÕ?
+718	Óā embeddings,ÄðÌÆƀè embeddingü?	żÃ cosine similarityÎŉ embeddings,ÈÃ math.	Ľ embeddingΛȂÆѣ,ÄƒȂÆ pickýÕ?
 719	öÌÆʁưĜ chunks,ÄðÌÆƀÃϥ?	ԡÙ chunking needed,Äáϊā˲?	ԡÅ chunkϥ,ÄðȂÆûã?
 720	ȳ aļԣĂÑȼ.	ʺ a minimalԣÞÑ a notebook,ò aɐ.	RankՄӌŔÃ similarityÎġ embeddings,Ñ NumPy.
 721	ÓÙ reranking,ÄƒÐã beatԍ՗ similarity?	öÌÆ optimize retrievalâŐ chunksā almostÃĳ?
@@ -2167,18 +2167,18 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 752	öÌÆŅÅÝłϽě?	öÌÆ defineÃʹŵÎŸƛ?
 753	ÓÙè LLMį judge,ÄðÌÆŅÅþ scoresāŭ?	Ľ biasesÐè LLM judgeĉ?
 755	öÏÆʊè LLMĪÍϧÒŧ?	Öü lookedʒÑʸÄƶÑŧ.Ëȋ?
-756	öȂÆȞÅÝȴŰʙ?	ÓÐÝʹŵ˙,ÄØÙãȃŔ?	ոőÝȴŰ useless.æÌÆōŞƒÄΖã?
+756	öȂÆȞÅÝȴŰʙ?	ÓÐÝʹŵ˙,ÄØÙãȃŔ?	ոőÝȴŰ useless.æÌÆōŞƒÄΗã?
 757	öÏÆŅÅÝȴŰÙʾôčƦÆ?	ȹȝä añâÝüȠœÑŧ.	öÌÆ trace aɺłŷÄōÃƫõœƮ?
 759	ԡȂÆƀýü?	Aļüȁ 1Ä aȮÕȁ 10.æÌÆэÚĴ?
 760	öÌÆ cutÃƖÎè LLMŰòč noticing?	EstimateÃέʂƖÉ 50,000ǽС.	ÖƖȆì suddenly jumps,ÄƩāԧ.æÌÆ debugã?	Öȴě,ĝãȁϷʹ.ËÌÆé?
 761	ˠŷèƢü÷ÝƯĺ.ËÌÆȒ,ÄØɸœ?	öÐ OllamaǸÍ vLLM?	öÐ aüŷξŐ GPUs?
 762	AƮȸќÍè LLM,Ä˱ÃɛҼÃɧ.ËÌÆÌ?	öÌÆŪҟÅίĤė trustÃҲɛ?	öÌÆûÃɛÎèłȏ aɧ?
-763	ȎաÙϷƫ.æÌÆŪãϺ?	öÏÆŪýԤƓϺ?	Ć aաÅ streamsþƩÄ switchesΚŌÃʂŵɫ.
+763	ȎաÙϷƫ.æÌÆŪãϺ?	öÏÆŪýԤƓϺ?	Ć aաÅ streamsþƩÄ switchesΛŌÃʂŵɫ.
 764	öÌÆǤŵɴâĄƛŷŌǲ?	Öŷˎӽ.æÌÆ avoid doingÃå˳?
 765	öÏÆǤ noiseÑ aփĂ?	ԡýփÔ,ÄðÌÆȞþ accuracy?
 766	ĆÃ backendÎ a chatÿɹ ChatGPT.	öÌÆˏèĦÒÃƸ,ÄØħâÃŀҼ?
 767	ÓÙ a semanticψ,ÄâÐãе aœĦ?
-769	ȳĤÅ shortens a chatbot'sɺ conversationΌ.
+769	ȳĤÅ shortens a chatbot'sɺ conversation΍.
 770	Ԟ aփĿȦÅãěɂĎմ.	Turn a԰ transcriptionĜ aɗÕ.	öÌÆǤŐ speakersŌǲ?
 773	żð a transformerě.	ÓÙ self-attention,ÄØÐãƖ?	öÐ a transformerǸÍè RNN?
 774	öÐ aǶüå?	Óħƅâ ařƷ aա aŚ?	ÓÙ hardÉè LLM?
@@ -2186,7 +2186,7 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 776	ÓÙÃßÚ RLHF, DPOÄ PPO?	ÓÙÃßÚ pretraining, supervised fine-tuningÄ RLHF?	żð LoRAě,ҘÍ a weightՑ.
 777	Ľ prompting techniquesÌÆŅ?	ÓÙ chain-of-thought prompting,ÄâÐãēі?
 778	öÐ supervised fine-tuningå?	öĄ parametersÐ LoRAҢÉ a 500Ŕ 1,000ՑŌ rank 8?	ÓÙÃßÚ fine-tuningÄ distillation?
-779	ÓÌ temperature, top-pÄ top-kÌ,ÄðÌÆŽĴ?	ԡÐÃĳ΅еğ outputs?	ÖƩÎÃüā dull.æÌÆŪãƥ creative?
+779	ÓÌ temperature, top-pÄ top-kÌ,ÄðÌÆŽĴ?	ԡÐÃĳΆеğ outputs?	ÖƩÎÃüā dull.æÌÆŪãƥ creative?
 780	RAGõ fine-tuning:ðÌÆƀ?	ԡēŏ aʽσ?	ÓÙÝ honest opinion:ԣõ fine-tuning?
 781	ÓÌÆÌä vanishingõ exploding gradients?	ÓÙÃßÚ a CNNÄè RNN?
 782	öÐ Word2Vecå?	Isè LLMè encoderõ a decoderü?	ȳ TF-IDFÉ aľÎ texts.
@@ -2203,17 +2203,17 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 795	ĽüÏÆ tryêÉýķ,Äƒ?	Ľü familiesÌÆŅ,âÌÆīÜ,Äƒ?
 796	ÖƋÙÑÔ,ĝƛή.ËÌÆû?
 797	ѻάȴіÑţİ?	öÏÆīȴÑÝƯƱ?
-798	WouldÆīè LLM here,õň simpler?	ĽʞīǇ,Äáī aü?	ԡΑҔǇēҁÉÝ text-to-SQLĔ?
+798	WouldÆīè LLM here,õň simpler?	ĽʞīǇ,Äáī aü?	ԡΒҔǇēҁÉÝ text-to-SQLĔ?
 799	ԡÌѢ struggleÒ bringȴοĜī?	öÌÆі colleaguesÒåÈȴ?	öÏÆ rollŞèȴƧŌå,ÄȕÅãȠҨã?
-800	AnԸǢÒʱèȴՔ screenerǡͿ.æÌÆǤÃ;?	öÌÆӭ speedÄԕ,ÄâÏÆ delay aʱ?	ĆèȴŸÅ screens resumes.
+800	AnԸǢÒʱèȴՔ screenerǡ΀.æÌÆǤÃͿ?	öÌÆӭ speedÄԕ,ÄâÏÆ delay aʱ?	ĆèȴŸÅ screens resumes.
 801	Given aľÎęĲ,ɶÃŉ˕ÈÃǰя sold.	GivenĲÎřΥ,ōÃǰђř.	From aľÎƤ,ɶÃŉ˕ÈÃǰя,òԌ.
-802	ԟÙ a practicalϙǊ.ËÌÆΓôÆƻϩĤ?	Simulate aȵ gameÈŐ players,Ä˙Ã roundsÅÜÕ wins.	ScoreýԨÎ cards. Now a jokerė standÉϩȵ.
+802	ԟÙ a practicalϙǊ.ËÌÆΔôÆƻϩĤ?	Simulate aȵ gameÈŐ players,Ä˙Ã roundsÅÜÕ wins.	ScoreýԨÎ cards. Now a jokerė standÉϩȵ.
 803	Ľȼ basicsÌÆŅֈ?	ԡÙ FastAPIυ?	AÔÙԧëÜл,ƝƟ slowerÄ diesëŉʚ.Ǻ?
 804	FetchïƆÍèƂ,ÄŪÝĤ surviveŵɴÄ timeouts.	ȳ a crawlerÅ followsÜǣÒÃǡ URLÄ handlesȑ.	FixýĤÄҢ retriesÈ backoffÄ timeouts.
 805	Read a CSVđÄ fillÃƎǬÈÃ median.	öÌÆåÈƎ×?
 806	LoadÕȡÎќ Linesƾ: flattenĴ, removeΣ,ÄŪ a rerunӡ.	Flatten a nestedќǑÄƻԲŶŔ΢,È˘ʸ.	Load aȡÎ chat˅Ĝ aǭ,ÈƼÄʻΣ.
 807	TotalÃϗȆřÑ a 50 GB CSVÈŏ 8 GBÎĮ.	ȳÃ Unix tailĞò readingÃˑđ.	Clean aơưÑÕհÈ littleĮ.
-808	GetŕŔ segmentÄƏÑԌ.æÌÆŅÃΎÙŭ?	InԌõ PySpark,áÎŉƱɳĵƥʤ÷ǯ?	JoinŉǪÑԌÄ sumŔĨ.æÌÆ proveÃɠÙŭ?
+808	GetŕŔ segmentÄƏÑԌ.æÌÆŅÃΏÙŭ?	InԌõ PySpark,áÎŉƱɳĵƥʤ÷ǯ?	JoinŉǪÑԌÄ sumŔĨ.æÌÆ proveÃɠÙŭ?
 809	ʺ aļƂÑȼÅņќõ XML.	Wrap aǩƂÑ aļÔÎÝƯ.	ȳĤÅ trains aļü,ÄȕðÆûã.
 813	Ć aыÈ insert, deleteÄƿՒ,ȪÑ constantñ.	ʺèҀàÈƳÄ a reporting tree.	CountÃǰϹȑÎÃǗĈ.
 814	Ć a parking lot,ÈĤÅČ.	Ćè elevatorÞ.	ʺèŇÅ splitsʳ bills.
@@ -2246,13 +2246,13 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 841	Print aՑÑ spiralę.	Turn aՑŔ 90 degrees.
 842	бÃլ increasing subsequence.	ż Kadane's algorithm.	бÃլϹ substringÎŐ strings.
 843	ȳ aŵ limiterÉèƂÍ scratch.
-844	öÐÃƑñ growâÃ΅ƟԤƓ larger?	ÓÙÃñ complexityÎýĤ?	ÓÌ inheritanceÄ polymorphismɌÑĤ?
+844	öÐÃƑñ growâÃΆƟԤƓ larger?	ÓÙÃñ complexityÎýĤ?	ÓÌ inheritanceÄ polymorphismɌÑĤ?
 845	бÃÕăÅ appearsŏǲ.	AddŉĬò aӝӣ.
 846	Suggestɭɂ somebodyϊ.	ȳ a prefix tree.
 847	ʺ a basic calculatorÉ a stringíį 2 + 3 * (4 - 1).	Multiplyŉշ bigĬÅāѭį strings.
 848	бÃ k-thѰăò sortingÃˑľ.	бÃ medianÎ a billion unorderedĬ.	öÐ quickselectå,ÄØÐãƖ?
 849	MoveÃê letterÎÜ wordÒþд.	Rewriteï wordÎ aҒŔ aӪҔǇ.
-850	֊ boxesԀ screws, nailsÄ a mix,Äï labelÙœ.æĄ piecesǱÆʊŞ?	FourĎ cross a bridgeŌΛÈÕ lamp.ËÙÃ shortestñ?	Measure nineĈÈŉ hourglasses.
+850	֊ boxesԀ screws, nailsÄ a mix,Äï labelÙœ.æĄ piecesǱÆʊŞ?	FourĎ cross a bridgeŌΜÈÕ lamp.ËÙÃ shortestñ?	Measure nineĈÈŉ hourglasses.
 851	Make a cleaning robot coverè unknown room.
 853	ÓāÃͰ ideasÎ object-oriented programming?	ÓÙÃßÚ overloadingÄ overriding?	˻ÌÆīèʝ,Äâè abstractы?
 854	ÓÙÃßÚ aĀÄ aՖ?	ÓÙÃ GIL?	öÌǼ, threadsÄ coroutinesǸ?	ÓÙÃßÚ aĀÄ aՖ?æÐÅåÑȼ?
@@ -2263,9 +2263,9 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 859	ÓÙ a generator,ÄâÌÆīÕ?	ÓÐ yieldÌ?
 860	ĽѥÐ a deadlockȒ?	ÓÙÃßÚ a deadlockÄ a livelock?	AĿӾ.æÌÆōŞӊãÙ a deadlock?
 861	ÓÙÃßÚ aыʖÄ a staticʖ?	ÓÌ __new__Ä __init__Ì?	ȳèɚÉ aÈˍ.
-863	ԟÙ aļĔÈҮʸ. бÃ bugs.	Fixŉ bugsÑĤÅÆĉž seen.	ԟÙ aļÔÈҮʸ. бÃ bugsÄΖĴ.
+863	ԟÙ aļĔÈҮʸ. бÃ bugs.	Fixŉ bugsÑĤÅÆĉž seen.	ԟÙ aļÔÈҮʸ. бÃ bugsÄΗĴ.
 864	Reviewý pullì.ËÏÆɦ?	ÓÙœÈýҦÎĤ?	A teammateƷÆÒȶ aù.ËÌÆûê,ÄðÌÆɦã?
-865	бÃ bugÑĤÆĉž seen:ÃǗȡÎïƏÙƎ.	өƿÃĳ alert˳. бŞƒ,ÄΖã.	Fixý bug,ƝҢ aŰÄȕ usÃɛ.
+865	бÃ bugÑĤÆĉž seen:ÃǗȡÎïƏÙƎ.	өƿÃĳ alert˳. бŞƒ,ÄΗã.	Fixý bug,ƝҢ aŰÄȕ usÃɛ.
 866	ՈĤÙƫ.æÌÆōŞƒ?	öÌÆō aĮ leak?
 868	бÃ bugÑý round-robinűŬ.
 869	ԟÙ aԘ trace.ËÐãƦÆ?
@@ -2277,19 +2277,19 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 875	ÓÙ Java,ÄØÙãūÉ?
 876	öÌÆō a specific wordÑ a͵đ?	ĽĞÌÆīÒ edit a͵đ?	ĽƚΦÌÆŅ?
 877	AÔĸӻȐ. Script aл,Ä putã÷ aƴ.	ˠɝ aƱÅČïȡ.ǹǶÌÆ pick,Äƒ?	öÏÆ automateȉɟÈȼ?	ˠƿèƄǓÈ aơϯ.ҫÇď "it'sҮ".ËÌÆÌê?	öĄĐƶѹ,ÄØÌƘĉÑϹ?
-878	ȳ aɝÅϼÃ NǰϹаÑ ađ.	Readŉ CSVŶ,ΎĴ,Ä print aʗ.	ÓӊÃđÙƎ,΃õϷ bigÉĮ?
+878	ȳ aɝÅϼÃ NǰϹаÑ ađ.	Readŉ CSVŶ,ΏĴ,Ä print aʗ.	ÓӊÃđÙƎ,΄õϷ bigÉĮ?
 879	Solve aļϙ puzzle,íį mergingŉҗϰ,ÄƦȝØãȁ.	Combineŉҗ arraysĜÕ.æυÙÝц?	бÃ ships÷ a grid. Each shipÙ aĨÎ cellsÅ touch.
-880	PullÃŊϯŞÎýǓ,ǲÑÃ shellÄǲÑȼ.	ParseýǓÄƦȝØ standsŞ. UseÃ shellõȼ.	Here's aǓđÈ aơϯ.ǹ΍ hadÃǰȑ? Talkȝçã.	ȳ aùÅʕÃů codesÑ aǓđ,ÄմɂÆƻ.
+880	PullÃŊϯŞÎýǓ,ǲÑÃ shellÄǲÑȼ.	ParseýǓÄƦȝØ standsŞ. UseÃ shellõȼ.	Here's aǓđÈ aơϯ.ǹΎ hadÃǰȑ? Talkȝçã.	ȳ aùÅʕÃů codesÑ aǓđ,ÄմɂÆƻ.
 881	ÓÐÃêȄÎ a shellɝÌ?
 882	CountÜϨϑÑ aǓ. Aθѕë 30ĈòΥ.	ManyȀɑ˙ÃϑǷ.æÌÃʕ stayŭ?	Here's aǓÈñ,řÄѼ. CountÃϑÎÜř.
 883	Ȏùϰï word aϢÈ wildcardsėŪ.ËħÈ 50 wildcards?	Doesý word fit aϢÑá aŚ mark standsÉϩ letter?	ÓÐãƖÒľï wordÃϢėŪ?
 884	ԟÙè ideaÉèŇ.æÏÆũã?	Ć aҔӖŇ,íį foodƁ,Ō aթ˛.	ĆýÞ÷Ã whiteboard.ɎÌÆŘ?	Ć aļцÉýÇ.æÌÆŘ?
-885	öÌÆ gatherʓÍ aÇ,ÄØÌÆΓê?	ÓÌÆÌâ aрʓā vague?	öÌÆōŞØŨÄ non-technicalĎȒ?
+885	öÌÆ gatherʓÍ aÇ,ÄØÌÆΔê?	ÓÌÆÌâ aрʓā vague?	öÌÆōŞØŨÄ non-technicalĎȒ?
 886	Weŷ aչÎ clinics. MakeÝÿåÉ us.ɎÌÆŘ?	DrawÃ flowÄŴ aÞÉ aǝ careĕ.	I am aĩŢ. бŞØ IȒ,Ɲ drawÝц.
 889	ÖӏĘ.æÐÝũé?	ՈħÑÝũ.ËÏÆÌ?	ÖӏĘ.æÏÆéÝũ?
 890	PresentÝũ.ËÏÆժÑã?	ÓÏÆժÑÝũ?	PresentèжцÎÝ choice,È slides.
 891	ԡȂÆƀýϪ? ThinkÎ availability,ģÄ growth.	ԡȂÆŽɓÝƍũÑýɡ?
-895	ĆèƂÅЈîÄ partnersͻġƤӂ.	öÌÆé a×Ηò breakingÃ appsÅīã?	öÌÆԑƇ×â partnersīÝƂ?
+895	ĆèƂÅЈîÄ partnersͻġƤӂ.	öÌÆé a×Θò breakingÃ appsÅīã?	öÌÆԑƇ×â partnersīÝƂ?
 896	öÏÆɕ aÞÉɊ×ÈÃ rest?	öÏÆũÃ syncÚ aú×ÄţÞ?
 897	öÏÆɕ aú CRMÒţÿ,ÄƊΠÑ sync?	вÞÄÃú CRMǱԀÃĳ×.æÌÆÌÅ?
 899	ʺè automated flowÅӍ×Í a˥ƆĜ a spreadsheetŸ.
@@ -2309,16 +2309,16 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 917	Ć aƱՃÉĄ workers.
 918	Ć reviewsÈ votesÄ ratings.	öÌÆƊÕ voteÉÜŠ?
 919	Ć aĀš eightǁÅėʮӽÄ go÷ŔȈ.	SomebodyՐÃĕ. CloseȪġƄÈÕő.	Ć a refundĀ.
-920	Ć aÞÉ·տ,ÄɦðÆȞþӸ.
+920	Ć aÞÉΈտ,ÄɦðÆȞþӸ.
 921	Ćè auctionƔ.	HundredsÎĎ bidÑÃǗǂ. Who wins?	ʺè auctionÑĮĚÃү bidÅɇ elseφ wins.
-922	Ć aûÅϸ riskyʫõ bookings.	Ć a;˞.	ө bookɑÄҴί.æÌÆʮ stolen cards?
+922	Ć aûÅϸ riskyʫõ bookings.	Ć aͿ˞.	ө bookɑÄҴί.æÌÆʮ stolen cards?
 923	AҷǱӢòǋ.æ?
 924	Ć a news feedÈ postsÄ follows.	Ć Twitter.	Post, follow, unfollow,ÄȕÃ latestԤ posts.
 925	Ć aÔɹ Dropbox,ÄɁÃĳđŏǲ.	ĆèԜÔÉȮŶÅЁ˿Σ.	Upload ađš՜ÄȕɗՁ.
 926	Ć a˥ crawler.	Ć a˥ scraper.	With 1 MBÎĮ,ðÌÆ skipʼÅ you've seen?
 927	Ć aƳ boxÈ suggestionsɂĎȱ.	Ć autocomplete.	Ć aƳÞÅ supportsŐ kindsÎɮ.
 928	Ć a newsȯÅЃ articlesÍĄѶ.	Ć a news aggregator.	öÌÆȕÃĳքŏǲ?
-929	Ć aɗλˏ.æÌ RTMPÄ HLSǸ?	PictureÄ soundңΙ.ËÌÆÌ?	Ć aλõ×ӑÞ.
+929	Ć aɗλˏ.æÌ RTMPÄ HLSǸ?	PictureÄ soundңΚ.ËÌÆÌ?	Ć aλõ×ӑÞ.
 930	ĆÃ leaderboardÎèς game.	ShowÃêԤ playersÄ myƯЧ.	öÌÆƊ a ranking almostɗ?
 931	ĽģɤÏÆīÑÝũ?	AǩǄ˷ȿ sensitive×.æÏÆ secureã?
 932	öÏÆɕ aúĕƬÒţÿ?
@@ -2338,7 +2338,7 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 947	Ć aÞÉɬÄ alerts.æÐãƦ a deadϟÍ aұÕ?	Ć aÞÅƜÑɬÄſ alerts,ŌȮ scale.	öÌÆƦ aƎˇÍ aұÕ?
 949	ÓÙÃßÚҜ floatÄɠ float?	öÌÆ speedɓ aƴ?	˻Ð aĔȒ aĩ baseline?
 950	öÌÆ analyze a delay?	A trade fallsȢ.ËÌÆÌÑÃêŉʚ?	AǆƁ˦Ϋ sixϋұ.ËÌÆÌ?
-951	Ö scopeĘӽç.ËÌÆÌ?	ÓÙÃӕɡÒЄÈ scope creep?	ÓÙ a RAIDǓ,ÄðÐ a;ǸÍè issue?
+951	Ö scopeĘӽç.ËÌÆÌ?	ÓÙÃӕɡÒЄÈ scope creep?	ÓÙ a RAIDǓ,ÄðÐ aͿǸÍè issue?
 952	Ö϶ prioritiesé.æÌÆƊ expectations realistic?	öÌÆϵ aƗÅěÑŐñ zones?	ȹȝä aĔÅȠäÒ missþʱ΢.
 953	֊ managersÜɦġìÙÃǰ urgent.æÌÆƽØʴê?	ˠĉŐ urgentĐŌǲ.æÌÆƽØÒÌê?	ˠƌ finishş.æÌÆƀ?
 954	Ľ methodsÌÆīÒŽ priorities,Äƒ those?	AĿĵĄф.æÌÆƽáÕʴê?	öÌÆŴ a roadmap,Äӭʧ˔ȏĩå?
@@ -2356,7 +2356,7 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 967	ĽǫÌÆɹӕÉƑ aĔ,Äƒ?	Óāʒ habitsâÆåÑ MS Project?	HaveÆū Jira, Asanaõ Smartsheet,ÄÉØ?
 968	ÖЖƷÉ farϷʹÑ aéę.ËÌÆÌ?	öÌÆûÅ aéęÙ valid?	ÖԾǢ extraåôÃƨÙМ.Ëɑ?
 971	öĉÆū Procore'sǫ?	ÓÙÝʤÈĔȰíį Procore?
-972	Ćè elevator.ɎƭÃ΃ carsԪ?	Ć aÞÅʕ playsÄ losesŲâƙ jumps.	Ć a news feedÅ recommends posts.
+972	Ćè elevator.ɎƭÃ΄ carsԪ?	Ć aÞÅʕ playsÄ losesŲâƙ jumps.	Ć a news feedÅ recommends posts.
 973	New×ѶƊ coming.æÌÆʮ governanceǇÍ slipping?	ÓÙÃßÚ IaaS, PaaSÄ SaaS?	ĽʖÌÆīÒōģ threatsÑ aũ?
 974	öÌÆʊ aÿÍè ideaÒŧ?	öÌÆŹ a roadmap,ÄԄʿÄĎ?	Ö deliverablesé a lotëʱ.æÌÆƊ moraleɓ?
 975	ÖčŘϧ÷ Monday,ÄĄ defectsāƢ.Ëɑ?	˻ÌÆ rollǔƠÎӻɗ?	ԫ go-live,ÃÔ deskÙ flooded.ËÌÆÌ?
@@ -2366,15 +2366,15 @@ also: `0	Please introduceϒÑ aӪĈ.	IntroduceϒÄÝф.	ѐȝçÝЕ,ÄƦȝƒ you'
 980	ѐȝçÃѪչ.	öʹƣÐý rackȒ?	ÓÌ N+1Ä 2NɌ,ÄƒÌƘӁÒ aĿǠ?
 981	ĽĬȕҾ efficiencyÑ a×ʄ?	żÃ refrigeration cycle.	ÓāÃԱÎğѧ designs?
 982	öÌÆŴŖâ˲ā hardɴ?	öÐ aŖȶǸÉÃǡƏÄÃǡȲ?
-985	öÌÆ calculateԕԚ?	ÓÐ FOBɌ,Äá IncotermsÌÆŅ?	A transformerƜ 80ϋ.æÌÆŪҟãΈÑñ?
+985	öÌÆ calculateԕԚ?	ÓÐ FOBɌ,Äá IncotermsÌÆŅ?	A transformerƜ 80ϋ.æÌÆŪҟãΉÑñ?
 986	Ľ KPIsӁǰÉ a planner?	ÓÐ a plannerÌ,ÍŘÒд?	AɊ phones:ʻ deliveriesÉŻԊ.ËÌÆƦĴ?
 987	ż RAID.	ÓÙ RAID?
-992	Ö serialăÑÃ bayÐēΙÃϾ.ËÌÆÌ?
+992	Ö serialăÑÃ bayÐēΚÃϾ.ËÌÆÌ?
 995	öÌÆƀÚ suppliers?	ĽɒϵÍ aӞìÒ payingÃɊ?	Ȏ boss likesÕɊÄǢʻŗ quotes.ËÌÆÌ?
 996	Ҡ vendorsӢ similarʞ.æÌÆƀ?	HaveÆʙ÷ʇϬô?	ˠ depend÷ subcontractors.æÌÆƊÃ milestones÷ track?
 997	ÖɊďÃƨÙҤ.ËÌÆĦ?	OnlyÕɊėÌÃå.æÌÆ negotiate?	ȹȝä a negotiationÅ got difficult.
 998	öÌÆû biddersÉ˪å?	ÓÙÝʤÈ buying materialsÉ aĔ?
-1001	öÌÆō a bottleneck,ÄðÌÆΖã?	öÌÆåŞ taktñÍӲ?	ÓÙ OEE,ÄðÏÆ raiseã?
+1001	öÌÆō a bottleneck,ÄðÌÆΗã?	öÌÆåŞ taktñÍӲ?	ÓÙ OEE,ÄðÏÆ raiseã?
 1002	öÙ a chipφ,Ñ outline?
 1003	öÏÆŽɓ aĩǭ?	ShouldъƢ aǂϮʄ?	AÇƟ a damagedϡ.ɎȂãҿ?
 1004	öÌÆȞʌ accuracy?	ÓÌÆŅä S&OP?	ż linearӟ.
@@ -3962,7 +3962,7 @@ barcod mGcY
 bare iH
 barg nP
 bas Sf/9dK&fq!-,-"#,6O
-base cF/#!0d(cWT0Ed7*cKd,0L1EI!C&
+base cF/#!0d(cWT0Ed7*cKd,0L1E+?!C&
 base64 fScJ
 basebackup hc
 basedirectory fn
@@ -8858,6 +8858,7 @@ deepShort: `+ hF
 7 j!c;eYb
 70 hU
 740 nq
+76 nE
 8 kAF
 80 mn
 800 hrh?
@@ -9779,6 +9780,7 @@ holder l|
 holdout mV.
 holiday cO
 home c~dG
+homeland nE
 homeowner nq
 honest kad=c:
 honestly d1
@@ -10388,7 +10390,7 @@ recommend eAd8g+a:
 recommendat lhO
 reconciliat ng
 reconnect ceeact
-record Sd!McVAS(c(3f7c%%/:0#?')=S
+record Sd!McVAS(c(3f7c%%/:0#?')c0
 recover gN
 recruiter cx
 recur nWB
@@ -11025,11 +11027,11 @@ short	76	ԫ aՓ, aàțòèŊ,ĝȪ×Ù gone.ҫ EBSːÙώ.Ëȋ?
 short	74	AÔĵ Restart=always,ĝ systemdÐēŘãɏ.Ǻ?
 short	79	Containers÷ÕϟɄǃ aĕÛŌ 172.18.4.7,ĝŗ hostsė.ËÌÆ suspect?
 short	78	AĿǒþȍđ,ÄÃÛ crashesŌýԉ.æÌÆŪҟÅÃđÙžӼǚ?
-short	75	ˠā root,ÃΊÙēʦÄē read-only. Still, rmď Operationē permitted.ËÌÆû?
+short	75	ˠā root,Ã΋ÙēʦÄē read-only. Still, rmď Operationē permitted.ËÌÆû?
 short	75	ˠȱ ls -lÑ a bigҊÄãӾÉ aϻ,ĝԍ lsÙυ.ËÌÆ suspect?
 short	76	ÖːĨÙʦ,ÄÃđÞÆʯÒ shrinkÙ XFS.Ëɑ?
 see	77	SlowŌÃĳñïȡ (Tȱċ)	CPU creditsāūɓ.
-see	75	ExecΗŊ	ÖԢȱÎÃÛÄÎÃĿ.
+see	75	ExecΘŊ	ÖԢȱÎÃÛÄÎÃĿ.
 short	68	AэóĵŏÃ "local"э.ËėÃǎÑÅ˺ǃ?
 short	61	ÓāÃͰșÎ DHCP,ÑÃŭę?
 short	61	Is 10.1.7.200ƅ 10.1.7.128/26?
@@ -11058,9 +11060,9 @@ see	71	VPNÙɓ,ʻƙ	Routes÷Π sides.
 see	71	PeeringÙђ,ʻƙ	RouteǪ÷Π sides.
 short	116	öÌÆǉÃǓÎÃǂĥÑ a Pod?
 short	122	ÓÐ terraform initÌ?
-short	115	ÓÐãɌÅ aÔÙ stateless,ÄƒÌĎΓ?
+short	115	ÓÐãɌÅ aÔÙ stateless,ÄƒÌĎΔ?
 short	115	ҠʅÑÕ PodΠʯε 8080.Ëħ?
-short	116	ˠĉŉ΃ nodesÈ 2 CPUsÄ 8 GiBÜ. Each PodƷÉ 500mԢÄ 1 GiB. Do 10ÎĴ fit?
+short	116	ˠĉŉ΄ nodesÈ 2 CPUsÄ 8 GiBÜ. Each PodƷÉ 500mԢÄ 1 GiB. Do 10ÎĴ fit?
 short	115	AƱČï 5Ĉ,ÄÜŷƜ 8.Ëħ?
 short	119	ÖψǆÑ a˴Ù just pip.Ëɸœëʭϋ?
 short	119	ÖʸĉÒŷ÷ŻщÎȼ. DoÆƻŻѯ?
@@ -11069,21 +11071,21 @@ short	119	Someone scaled a՚ŔԨ,Ä aӪǀίãȠǔŌÃʧă. WhoȂÅ?
 short	115	ϿÎϞ PodsÐ 80%ÎÃå, althoughÃˡ spreadsÃƙ.æėÅΫ?
 short	124	ȎÔȸŻҏÉïì,ÄÜĵ 99.9%.ËėÆ promise?
 short	122	ҠѸʁɓ. A˷ĵÒʈÍÕǜǕÒć,Äɇʵ notice.æ?
-short	114	Ö scanner˿ŲÑè΄. Isãӡ?
+short	114	Ö scanner˿ŲÑè΅. Isãӡ?
 short	115	AĥČįř 1000ÄƟϣѾ÷þĩː.Ǻ,ÄØÌÆŽ?
 short	115	ÓÌÆûôÆʈ aťɓŔÕĻ?
 see	115	CreateContainerConfigError	A ConfigMap, SecretõǆÅʑ existÑý namespace
 see	116	ContainerCreatingÉĈ	AːÅɄΫ mounted,ˈƞþ SecretÙƎ
-see	116	Evicted	Öͱ ran low÷ň,ˈΊ
-see	119	A secretÙ΃ÑÃƱ	A fork, Dependabot,õ a secretÅ belongsÒèǖ
+see	116	Evicted	Öͱ ran low÷ň,ˈ΋
+see	119	A secretÙ΄ÑÃƱ	A fork, Dependabot,õ a secretÅ belongsÒèǖ
 see	122	Error acquiringÃǕֆ	Is˲ a Lock Infoǈ?
 see	122	already existsП apply	ÖɚÙɜ,ĝÃǕʑŅã.
-short	103	What'sÃȫƃն,ÄƒÐãɪ΁?
+short	103	What'sÃȫƃն,ÄƒÐãɪ΂?
 short	72	ĽĐÐǌĦÍþψ?
 short	101	Ař deleted ađÑè S3˷. CanÆ bringãǔ?
 short	102	ˠ reserve 900ÉÕùÑèĒÈ 1,000.֍ÃѵӸ?
 short	131	ȎŇĵþƯŀ pool.Ǻ mightÆƵȒ֌ ProxyÈƃ?
-short	107	ÖǯʶÙ 200 msÄč complain.ǹăÌÆΓÉ?
+short	107	ÖǯʶÙ 200 msÄč complain.ǹăÌÆΔÉ?
 short	104	An EventBridgeƐž fires.æÌÆĊãò touchingÃɗÞ?
 short	89	A SOAPÔƩ 500. IsÃÛȐ?
 short	87	ÖƆ freezesÉŉǀ,ÄʻìÙƑ.Ǻ?
@@ -11096,7 +11098,7 @@ short	92	AƱƜ 3ĈÄ sitsȢƂǟ. Sketch aʽũ.
 short	45	Aú˨ÙȐ,Ä they're angry.ËāÝêŻ sentences?
 short	107	"Someoneıţ˷Ǩϳ."æÌÆōŞƈ?
 short	56	You'veӺÃ rootɪ.ËƵĵÒҿôÆջÃɋ?
-short	102	AΧÉÃàÙı. Someùρå,ҏήÉè΍.Ǻ?
+short	102	AΧÉÃàÙı. Someùρå,ҏήÉèΎ.Ǻ?
 short	104	A˴ƮſèРÄƝĭ. ˠ continueÃ˴ÍÅƮ.Ëħ?
 short	113	Errors riseÈÜƪ,Ä 20Ĉί they're gone. Nobody fixesо.ËÙã?
 see	92	403 "UserÙē authorized"	Ö authorizerõ aǨ saidʻ.
@@ -11115,22 +11117,22 @@ see	66	ÖƂď 200,ÄŲȋ	ÖŊÙÑÃ body,õ aίƮ lostÃå.
 see	103	UnableÒ import module	A libraryÙƎõȠȷÉćÞ,õÃ handlerŝɭÃœđ.
 short	59	AàČÑŉ zones.ËÐÅԑȏ,ÄØē?
 short	50	ÓÙ aİȶÈ aÇ,ÄØ isn'tã?
-short	55	ÖŊ graphÙǔÒΜ. CanÆջÃҋ?
+short	55	ÖŊ graphÙǔÒͽ. CanÆջÃҋ?
 short	56	Ö alarm came 40ĈëÃêƶę.ËÌÆé?
-short	59	Ҡ zones,Ü 80Ώ busy. ϿÙ lost.Ëħ?
-short	59	ÖˮĊ tookŻʜ,ÄÃ RTOÙÕ΍.ËÌÆƦÃÇ?
+short	59	Ҡ zones,Ü 80ΐ busy. ϿÙ lost.Ëħ?
+short	59	ÖˮĊ tookŻʜ,ÄÃ RTOÙÕΎ.ËÌÆƦÃÇ?
 short	56	ÖʾÛȠ replaced,Äþ˅ā gone.ËÌÆ learnÍÅ?
 short	53	ˠ triedɏ,Äãʙ. IsÃɋӯ?
 short	55	Ȏ rollbackφã worse.Ëɑ?
 short	55	ҠѸÜɦÅ it'sÃŗ one's fault.æÌÆдÅ?
-short	57	ÖúƯΖě,ĝÆ think it's dangerous.ËÌÆÌ?
+short	57	ÖúƯΗě,ĝÆ think it's dangerous.ËÌÆÌ?
 short	59	A quotaϸ tonight'sʱ,Ä raisingãʵʊʚ.ËėÆƵÌ?
 short	59	ԡ might aǂՋŪ aÞ less reliable?
 see	55	"ՈÙ AWS's fault."	CheckΠ sidesŌÃĳñ.
 see	56	"Ոĵȋô."	PutȪÃ incidentsѵŔѵ.
-see	45	"I've toldÝ colleagueɃ."	ReadÃˑɋê,ƝΓÉÕĩ thing.
+see	45	"I've toldÝ colleagueɃ."	ReadÃˑɋê,ƝΔÉÕĩ thing.
 see	56	"CanÆ promiseÅã won'tҿɏ?"	PromiseØĘ,ēÅŲ˦ everή.
-short	44	What'sÃßÚ a workaroundÄ aΖ?
+short	44	What'sÃßÚ a workaroundÄ aΗ?
 short	55	ÓÌЏÄ priorityɌ?
 short	16	ÖȤƺÆ a hint.ËÌÆÌÈã?
 short	16	ԡÌÆɦÝ guessôÆ press Enter?
@@ -11162,16 +11164,16 @@ short	164	ÖđĵŉŮÉÃĳÇÈğЦĬ.ǹÕÌÆƊ?
 short	0	Öɿď: "I'mēŨ,ȦƊãҔ.ËȂÆŹ?" GiveÝĦÑŉ sentences.
 short	48	AբʴɓÑÃő.ǹŻ sentencesÌÆžɦ?
 short	19	PalantirďÅþǦĀÙЋÒÜ candidate.ËÐÅéÑðÆЌ?
-short	11	A startup invitesÆÒ a trialȡ.ËÌÆΓôÆɦ yes?
+short	11	A startup invitesÆÒ a trialȡ.ËÌÆΔôÆɦ yes?
 short	11	Aǐď "aboutͰʜ". ˠȒԤÒ finishã.ËÌÆÌ?
-short	2	öʹÎ a "hiringǠ"΍ƭÆմ?
-short	51	A museumď: "We'reʦ÷ SundaysÄ΃÷ Tuesdays." NameÃŠ,Ãă,Ä aêĻÉŉϋ.
+short	2	öʹÎ a "hiringǠ"ΎƭÆմ?
+short	51	A museumď: "We'reʦ÷ SundaysÄ΄÷ Tuesdays." NameÃŠ,Ãă,Ä aêĻÉŉϋ.
 short	158	ÖÇǢ "99% accuracy"ÍèȴƧ.æÌÆĦ?
 short	158	In a 40-questionĊ,Ļ AƟ 30ŭÄĻ BƟ 33.ҫÇǢÒЮÒ Bѹ.ËÌÆɦ?
 short	47	ˠōŞÑÃЅÅÃŠƈ askedÉãÙēÃÕÈÃķ.ËÌÆÌ?
 short	48	ҠϋôÃдÎÃԒ,ÃĒԸǢÆÒɦÅ aŰÙ "nearlyց". ItÙē.ËÌÆɦÒĴ?
-short	54	AƱÅČïΛ suddenlyƜŻʜÄē twentyĈ.ҫÇÙ÷ÃЦ. GiveÝêͰŎ.
-short	171	A radio stationĸ 40όÎ recordings÷ disksÑþ cellar.ҫ house˦Ϋ soldÑ eightԊ. TheyΓÆÉ "theȉ".ǹϞŎԦôϩ drawing?
+short	54	AƱÅČïΜ suddenlyƜŻʜÄē twentyĈ.ҫÇÙ÷ÃЦ. GiveÝêͰŎ.
+short	171	A radio stationĸ 40όÎ recordings÷ disksÑþ cellar.ҫ house˦Ϋ soldÑ eightԊ. TheyΔÆÉ "theȉ".ǹϞŎԦôϩ drawing?
 short	47	ÖȤ plays aÇƈď yesÒş.ǺÙÅ a hardɋ?
 short	15	ˠǉ÷ a prepȯÅ "40%ÎĎհýʀ".æʹÙÅҨ?
 short	47	ˠǱȕÃŋÎÝÿÑϞĈ,ôÃЅȈ.ËÙÃЭ?
@@ -11204,7 +11206,7 @@ see	133	duplicateǆŋŭë aʈ	Ö ID counter wasn't copied
 see	131	no pg_hba.conf entryÉϟ	ÖƐÉýą,řÄà,ÄŒÃŀÙ encrypted
 see	132	cannot execute INSERTÑ a read-onlyŤ	Usually you're÷ aҶ.
 see	135	SQLϕ 9002:ÃǓÙʦ	ÓÃǓÙВÉ
-short	127	AΕďР <> 'x@y.com'.ËħÒÃŮÈʻР?
+short	127	AΖďР <> 'x@y.com'.ËħÒÃŮÈʻР?
 short	141	NameÃͰʸÅԦÈԵ.
 short	148	ÓÐ DIVIDEɶÑ DAXâÃ bottomÙ zero?
 short	148	InΩ Query,ØÙ aФÄØÙè append?
@@ -11214,16 +11216,16 @@ short	148	AóĠÃŭƨȆ kWhÉÜ cityÄ aœÕÑÃɠɥ.ËÌÆ suspect?
 short	148	ÓÐ ALLSELECTEDƊÅ ALL throws away?
 short	150	ÓҧÆÅ aŠƈƷÉ aźȸ aľ?
 short	148	ÓÙŃ folding,ÄáŶėēÌã?
-short	140	өј $50,000ǗƏ. ՈƏ $3,000ÎÅ˶, upgradesΒ $1,000,ÄĩîΒ $4,000.ËÙ netŕϲ?
+short	140	өј $50,000ǗƏ. ՈƏ $3,000ÎÅ˶, upgradesΓ $1,000,ÄĩîΓ $4,000.ËÙ netŕϲ?
 short	140	Can grossŕϲΫ above 100%?
 short	137	ÖźĠѫ˳ finance'sɠ. Nameŉ likely causes,ÄðÆÏƦĴ apart.
 short	141	ԬĊÙս,ÄŕÙ 36%Ϸթ.ǺȂʻĊ catchã?
 short	21	ˠĉԤĈ˶Ñ aɗǊÄÕǈÙƎ.ËÌÆÌ?
-short	140	Financeď aƏÙӯ. Ȏü rebuildsÃˑΌïΛ.Ëė goœ?
+short	140	Financeď aƏÙӯ. Ȏü rebuildsÃˑ΍ïΜ.Ëė goœ?
 short	142	ˠŷ 200Ƽ aȡ,ÄÜƺ a false alarm 1%ÎÃñ.æĄʚā quiet?
-short	137	Ȏέ totalsǸÍćƗ,ĝÃα totals nearlyΙ. TheyåÑ UTC,ÄÆåÑ Virginiañ.Ҫã.
+short	137	Ȏέ totalsǸÍćƗ,ĝÃα totals nearlyΚ. TheyåÑ UTC,ÄÆåÑ Virginiañ.Ҫã.
 short	147	WHEREȾ_date = (SELECT max(day) FROMƱ_log)ˌïɀ.Ǻ,ÄØÌÆé?
-see	137	ȎɠÙ lowerȇÃǞ	An innerΎ dropsŮÈʻΙ,õ aΕ drops nulls.
+see	137	ȎɠÙ lowerȇÃǞ	An innerΏ dropsŮÈʻΚ,õ aΖ drops nulls.
 see	137	ÖɠÙѫ double	Ö×Ƞ loaded˳,õÕóȿŉ grains,íįέÄαŮ.
 see	154	ԬĨ fellŔÃĳń	AƐı,õňϽȋ everywhere.
 see	142	Ö refreshÙսÄÃ×ΰʧ	ÖƱ ran,ĝŲĩ cameÑ.
@@ -11240,15 +11242,15 @@ short	179	AƆÙǉŔ 25ơĎ aȡ.ËÌÆɘŌê?
 see	178	Everyoneʵ˯ş	"SalariesÄϬϷ?
 see	158	ÖȴǱēŪ mistakes	"ÓÐÕԈƖ?
 see	172	öÌъŅÅãě?	"ÓÏÆ˙ŔԨÒ believeã?"
-short	211	12ѨΑ won, 11Α lost,Ä 6āƵƢ.ËÙÃ winŵ?
+short	211	12ѨΒ won, 11Β lost,Ä 6āƵƢ.ËÙÃ winŵ?
 short	212	ÓÙè External IDÉ?
-short	212	ÓÙÃßÚ aϵÄ aΉÑǿ?
+short	212	ÓÙÃßÚ aϵÄ aΊÑǿ?
 short	212	ÓÙ a sandbox,Äá kindsԀ aˀÎÃ×?
 short	214	ÓÐʀ robinɌÑϵԔ?
 short	216	ÓÙ enrichment?
 short	216	ĽŻРƼǱ a bulk senderŽɓÉ Gmail?
-short	211	4ļѨÎ $50KÜΑ wonÄ 1ЄÎ $1MȠ lost.ËÙÃ winŵŔ˙,ÄŔŋ?
-short	211	200Ѩ entered Discovery, 80Ѳ Proposal,Ä 30Î thoseΑ won. GiveÃ˖ÎÜƮ,ÄÍ DiscoveryÒ won.
+short	211	4ļѨÎ $50KÜΒ wonÄ 1ЄÎ $1MȠ lost.ËÙÃ winŵŔ˙,ÄŔŋ?
+short	211	200Ѩ entered Discovery, 80Ѳ Proposal,Ä 30Î thoseΒ won. GiveÃ˖ÎÜƮ,ÄÍ DiscoveryÒ won.
 short	211	Aґĵ $300,000Î quota˶Ä $1,050,000ÎƢĂ. Their winŵÙ 25%. IsÃ coverageҁ?
 short	211	ÖʌȠ $2.0MÄÃ֎Ƞ $1.7M.ËÙÃŊ?
 short	211	ClosedÙ $400KÄ CommitÙ $300K.ËÐ a cumulative rollupȕÉ Commit?
@@ -11259,12 +11261,12 @@ short	212	Ͽ facility exists 7ƓÑǿ.æĄ mergesÐãʊ? AndÑ HubSpot?
 short	212	Ȏխ upsert÷è External IDņů 300ÉÕĢ.ËÐãɌ?
 short	212	AѩƐÙŽÒ allowÃ saveÈè alert. ȎƂɝ inserts aĢÅԆ.Ëħ?
 short	212	ȎűđĵÃĳĩ facility÷ŉŮ. AѩƐÙђ.Ëħ?
-short	212	AΔÙ required÷ÃƆ layout. Doesè˄ĉÒ fillã?
-short	216	1,000СΑҞ, 200 bounced,Ä 40Ď replied.ËÙÃʶŵ?
+short	212	AΕÙ required÷ÃƆ layout. Doesè˄ĉÒ fillã?
+short	216	1,000СΒҞ, 200 bounced,Ä 40Ď replied.ËÙÃʶŵ?
 short	218	ÓÙè IDIQĖ,Äƒėþ award bring littleǧŌê?
 short	211	Closed $400K, Commit $300KÄ Best Case $200K. In past quarters 85%Î CommitÄ 40%Î Best Caseӯ.ËÙÝʌ?
 short	211	Ҡ quarters hadʌȑÎ 17.6%Ä 5.0%ÎÃ֎, ignoringÃӣ.ËÙÃ MAPE?
-short	218	10 bidsΑ decided: 4 won,Ҩ $20M, $5M, $5MÄ $2M,Ä 6 lost,Ҩ $40MÑɠ. GiveÃ winŵŔ˙ÄŔŋ.
+short	218	10 bidsΒ decided: 4 won,Ҩ $20M, $5M, $5MÄ $2M,Ä 6 lost,Ҩ $40MÑɠ. GiveÃ winŵŔ˙ÄŔŋ.
 short	212	ԫ aФƱ,ΥŮƵʟÒÃ merged-awayĒ IDs.æÌÆ˙ђî?
 short	8	AnȴƮ got 10Î 10 labeledƲ notesŭ,ÄÃƗƛã 100% accurate.ËÌÆɦ?
 short	215	AЄÙ pricedŌ $100Äȁ $60Ò deliver.ËāþԅÄþ markup?
@@ -11273,7 +11275,7 @@ short	216	AϫƷØ ClayÐ. AnswerÑŻ sentences.
 short	216	A Clay waterfallƷȌ A,Ɲ B,Ɲ CÉåС÷ 100Ů. A˿ 50, B˿ 20ÎÃ rest,Ä C˿ 10. WhoÙј creditsÉØ?
 short	28	AօƷ: "AreÆ legally authorizedÒåÑÃ US?"Ä "WillÆɑõÑÃ future require sponsorship?"æÌ a US citizen, aսȵ holderÄ a student÷ OPTĦ?
 short	0	ĽͰɴÐ aɿ˹û?
-short	31	Ԡ July 1, 2026,ØǱ aƇ Virginiaʣ putÑ aƱҵ,ÄØʵãēΓ?
+short	31	Ԡ July 1, 2026,ØǱ aƇ Virginiaʣ putÑ aƱҵ,ÄØʵãēΔ?
 short	29	On a W2Ėçèһ,ƈÙÝʣ?
 short	29	ÓÐ corp-to-corp (C2C)Ɍ?
 short	30	ÓÙ aŭÒ represent (RTR)?
@@ -11282,27 +11284,27 @@ short	32	ÓÙ a vesting cliff?
 short	34	Aҵď MandarinÙ "aӝ". Isã aϤ?
 short	34	OnÃ ILR scale,ØÐ˛ 3Ɍ?
 short	29	SayÝǾÙ $110,000 baseÈԱ (a made-upă).Ë W2 hourlyŵ,ÈʻԱ, equalsã?
-short	14	Itĵ՟ aͿɅÃҤʀ,Èʻ word.ËÌÆÌ?
+short	14	Itĵ՟ a΀ɅÃҤʀ,Èʻ word.ËÌÆÌ?
 short	33	ÖЕûŜĠœ employment dates.ËāÝ rights?
 short	30	ÖɿƷÉ a scanÎÝ passportõć IDôÃêǦ.ËÌÆɦ?
 short	34	A Taiwanese firm'sǠ switchesÒ Mandarin: 請你用中文介紹一下你自己。ËÌÆÌ?
 short	33	Öω includes a non-competeÉ a $115,000 salariedƱÑ Virginia. Isã void?
-short	38	SpeedĊͽ: 3, 6, 12, 24,ÊËʴǡ?
-short	38	SpeedĊͽ: BOOKÙÒ LIBRARYį PAINTINGÙÒ: frame, museum, artistõ color?
-short	38	SpeedĊͽ: aΘ bagȁ $72ë a 10%ѿ.ËȠÃƨôÃѿ?
+short	38	SpeedĊ;: 3, 6, 12, 24,ÊËʴǡ?
+short	38	SpeedĊ;: BOOKÙÒ LIBRARYį PAINTINGÙÒ: frame, museum, artistõ color?
+short	38	SpeedĊ;: aΙ bagȁ $72ë a 10%ѿ.ËȠÃƨôÃѿ?
 short	35	Macõ iPadÉ a timedϙĊ?
 short	39	öɺā Amazon's Work Style AssessmentÄþåӃճ?
 short	11	ĽǈÎ aǐĀƼÅÃåÙÝƯ?
-short	38	SpeedĊͽ:Ȫǘāư,Äʭưā confidential. MustʭǘΫ confidential?
-short	38	SpeedĊͽ:Õ printerϼ aŜÑ 6Ĉ,Ä aǂϼãÑ 3. WorkingǷ,ðɺÌƘʊ?
-short	38	SpeedĊͽ: 2, 5, 11, 23, 47,ÊËʴǡ?
-short	38	SpeedĊͽ:á wordʑ belong: oak, maple, tulipõ pine?
+short	38	SpeedĊ;:Ȫǘāư,Äʭưā confidential. MustʭǘΫ confidential?
+short	38	SpeedĊ;:Õ printerϼ aŜÑ 6Ĉ,Ä aǂϼãÑ 3. WorkingǷ,ðɺÌƘʊ?
+short	38	SpeedĊ;: 2, 5, 11, 23, 47,ÊËʴǡ?
+short	38	SpeedĊ;:á wordʑ belong: oak, maple, tulipõ pine?
 short	36	FromƤ(customer_id,ϗ),ľÜÇÈġɠϗ,үê,ŏÉîÈƥȇ 1,000Ñɠ.
 short	38	Criteria flags a CCATŷÅÙ unusuallyυÄĵʻȑ.ËÙÃ flagȽ,ÄØÐãɌÉÆ?
-short	40	ÓÙÃ four-fifthsƐÅ HireVue'sΚǱհ?
-short	38	SpeedĊͽ: AÙ tallerȇ B. CÙ shorterȇ B. DÙ tallerȇ A. WhoÙÃǂ tallest?
-short	38	SpeedĊͽ: aƨ rises 25%ÄƝ falls 20%.ËÙÃ neté?
-short	38	SpeedĊͽ: 1, 4, 9, 16, 25,ÊËÙÃ 10thă?
+short	40	ÓÙÃ four-fifthsƐÅ HireVue'sΛǱհ?
+short	38	SpeedĊ;: AÙ tallerȇ B. CÙ shorterȇ B. DÙ tallerȇ A. WhoÙÃǂ tallest?
+short	38	SpeedĊ;: aƨ rises 25%ÄƝ falls 20%.ËÙÃ neté?
+short	38	SpeedĊ;: 1, 4, 9, 16, 25,ÊËÙÃ 10thă?
 short	36	A HackerRankʎŚČ÷ʃ. ˠ wrote IFNULL(amount, 0).Ëħ,ÄØÌÆƻƠ?
 short	36	FromԷ(name, dept, salary),ľÜ department's highest-paidҀ,Äȕ ties.
 short	36	A timed× scienceǊѕÈ a classifier÷×Ě 95%ÎÃŮā negative, judgedŔ precisionÄ recall.ǺÙ accuracy a poorǾ,ÄØÌÆÌ?
@@ -11313,7 +11315,7 @@ short	153	A͹Î 20%ÙØ odds? OddsÎ 3āØ͹?
 short	152	ˠѣ 5 pairsÎщÄʯŌǰ a 5%͹Îϩ false win overall.Ë˛ÌÆīÉÜ comparison?
 short	140	AՕ earns $15 aƏÑԅÄ loses 6%Îî aƏ.ËÙ aÇҨ?
 short	154	A $10Ͼˉ $50È a 15%͹, otherwiseŲ.ËÙÃ expected profitÎÕϾ?
-short	153	Of 100զȖ, 60āɲ. ThereΑ 80 fraudsÑȪ.ËāÃ precisionÄÃ recall?
+short	153	Of 100զȖ, 60āɲ. ThereΒ 80 fraudsÑȪ.ËāÃ precisionÄÃ recall?
 short	153	2%Î loanɯāɲ. Aü flags 80%ÎɲÄ 10%Îʒɯ. AnĪÙզ.ËÙÃ͹ãÙɲ?
 short	153	500čÜ convertÈ a 4%͹, independently.ËāÃɌ,Ã varianceÄÃś deviationÎÃăƈ convert?
 short	154	ˠ invest $100,000ɑÄƿ $60,000ŌÃдÎÜÎÃǡŉό.ËÙÃ NPVŌ 10%?
@@ -11324,7 +11326,7 @@ short	153	In aȫü,Ã coefficient÷ "has autopay"Ù -0.4. AÇò autopayĵ a 10%�
 short	152	A 50/50Ċ cameŞ 10,300ȏ 9,700č. IsÃʁ aķ?
 short	154	A $2ơȅ lasts 5ό.ËǱã saveÜȲÉè 8%ɶ,Т gettingÃǧǔ?
 short	154	Thatȅ saves $500,000 aȲ.ËÙþҔ payback,ÄØÐã leaveŞ?
-short	154	Eachł handles 6ƛè΍šè 8-hourȡ.æĄοÌÆȒÉ 1,100ƛ aȡ?
+short	154	Eachł handles 6ƛèΎšè 8-hourȡ.æĄοÌÆȒÉ 1,100ƛ aȡ?
 short	154	RevenueÙ $10M,ƖÎƲ $4M,β expenses $3.5M, interest $0.5MÄ tax 25%. Give gross profit,β profitÄ net income.
 short	220	AȵÇˉÑʦÄ spends $8,000 aȲ. InterchangeÙ 1.8%, rewards 1.5%,ÄÃĒȁ $40 aȲ. Profitable?
 short	152	Leadersʯ a 75/25ʁƠÎ 50/50.æʹ biggerǱÃĊΫÑɠ?
@@ -11333,7 +11335,7 @@ short	152	OrdersȆɁ wentÍ 40Ò 46ÑʘÈ aĩ displayÄÍ 38Ò 41Ñ similarʘò�
 short	153	400Î 2,000č clicked. Give a 95%әÉÃ clickŵ.
 short	152	AĊŜĠ 10ɬ,ÜŌÃ 5%˛,ÄŲϽı.ËÙÃ͹ŌվÕΰ significant?
 short	153	AҲ AUCÙ 0.5.ËÐÅɌ?
-short	153	Ͽ΅ĵè R-squaredÎ 0.8â regressed÷Ãŗ inputs.ËÙþ VIF,ÄÙã aķ?
+short	153	ϿΆĵè R-squaredÎ 0.8â regressed÷Ãŗ inputs.ËÙþ VIF,ÄÙã aķ?
 short	154	AѨȯĸ 40%Î a $25 voucherÉ a $50 meal,Ä foodȁ $17.50.ËÐ a guestƈ spendsѫ $50ŪÃ restaurant?
 short	154	A partnershipȁ $100,000. Each sign-upƟ a $35 bonusÄ earns $25 aȲÉ 3ό.æĄ sign-upsÒӇ even?
 short	162	Describe ARIMAÄ aՒ forestÑŉõŻ sentencesÜ. ˻ÏÆīÜ?
@@ -11350,12 +11352,12 @@ short	220	A transactor spends $6,000 aȲŌ 2% interchangeÄȁ $60 aȲ. AtØ rewa
 short	186	SplitÃ epic "membersėԄġȵ"ĜͰ slicesÅÜåÉ a member.
 short	153	Aù risesÉ x below -1Ä above 1,Ä fallsÚĴ. It bendsȐÉ x below 0Ä bendsɓÉ x above 0. SketchãÄųþ specialҐ.
 short	220	A bar chartĠŻ regionsÈ 50%, 30%Ä 20%Îî,Äȫ ratesÎ 2%, 5%Ä 10%.ËÙÃ overallȫŵ,ÄØńÎ defaultsԦÍÃ thirdԓ?
-short	154	RidersҴ $20 a trip,ÃƔĸ 20%,Ä aՏÐ 2 tripsÎ 20Ĉè΍.ËÐÃՏ grossè΍,ÄØÙÃ utilization?
+short	154	RidersҴ $20 a trip,ÃƔĸ 20%,Ä aՏÐ 2 tripsÎ 20ĈèΎ.ËÐÃՏ grossèΎ,ÄØÙÃ utilization?
 short	154	A groceryę:è $80 basketŌ a 20%ԅ, a $4 fee, $7Î picking, $9ÎƁÄ 3%ÎÃ basketÉǏ.ËÐã earn,ÄØ feeÏŪã $4?
 short	154	Keeping aȕÙҨ $6MšÃǡȲ. MoneyÆ receiveɑėΫ reinvestedŌ 25%ÉÅȲ.ËÙÃ lowestƨŌáÆÏӢ?
 short	154	Aĩ sandwichȁ $4Ñ ingredientsÄԥ $6,000 aƏÎȭƖ. ˠ expectÒӢ 3,000 aƏ.Ëƨƺ a 50%ԅ÷ʦƖ?
 short	154	A parkĵ 20,000 seasonհ holdersƈ visit 10ƓÜ,Ä 300,000ҕ visits. Aհȁ $120Ä aϾ $60.æĄ visitʚ,ÄðʹϾÄհŕ?
-short	184	Request A loses $3,000 aͿɂã waitsÄƜ 3ϋ. Request B loses $2,000 aͿÄƜ 1Ϳ.ǹɸêŔƖÎ delayȃŔ duration,ÄØÐÜęƖ?
+short	184	Request A loses $3,000 a΀ɂã waitsÄƜ 3ϋ. Request B loses $2,000 a΀ÄƜ 1΀.ǹɸêŔƖÎ delayȃŔ duration,ÄØÐÜęƖ?
 short	186	A permitìȸ 2ʜÎå,ĝƜ 15ɻʚÎ 8ʜÍŘÒд.ËńÎÃñÙå,ÄĚÌÆɘê?
 short	154	Aà bug skips a $2 admin fee÷ 3%Î 400,000Ȗ aƏ. Fixingãȁ $60,000. IsãҨã?
 short	156	ÓŻљÐ aŸЗеÃü?
@@ -11367,8 +11369,8 @@ short	156	AŸņ 40,000ЯÎǓϯÒÃł.ËÌÆé?
 short	156	˻ÏÆī MCPƠÎԍù calling?
 short	155	ChunksÎ 250аÈ 50аÎ overlap.æĄ chunksÐ a 1,050-wordȬе?
 short	155	KeywordƳņ D1, D2, D3. VectorƳņ D3, D1, D4. Using reciprocal rank fusionÈ k = 60,áȬʴê?
-short	158	Öʧσ˟ 46Î 50΁ÄÃĩÕ 47,ĝÃĩÕĭ 3΁ÃʧÕ passed. Shipã?
-short	160	A 6,000-tokenȭσɸŞ 100,000Ɠ aȡ,Ō $2Ȇơ΅Я.ËÐãƖ aȡò caching,ÄÈψ hitsŌ $0.10?
+short	158	Öʧσ˟ 46Î 50΂ÄÃĩÕ 47,ĝÃĩÕĭ 3΂ÃʧÕ passed. Shipã?
+short	160	A 6,000-tokenȭσɸŞ 100,000Ɠ aȡ,Ō $2ȆơΆЯ.ËÐãƖ aȡò caching,ÄÈψ hitsŌ $0.10?
 short	160	AnȤď LLMƛāƫ, vary a lotÄήˈ.Ëˁ skillsÐÅőÉ?
 short	161	Ͽ token's attention scoresšŉЯā 2Ä 0,ë scaling.ËāÃ weightsë softmax?
 short	180	In aĔ deep dive:Æ˓ÕȴÿÉŐî.ËȠʳ,ØȠ custom,ÄðȂÆǤщ?
@@ -11377,11 +11379,11 @@ short	156	ȳÃ stoppingƐÉèłÅ researches aĕÄǒ a one-page brief.
 short	156	ȎłČƅ a˥ì,ÄÃř closesÃ tabӽ.ËҼ,ÄðÌÆ redesignã?
 short	155	A legalƧ searches 2,000Ϭ,Ä top-5 retrieval missesĄ clauses. NameŻĘÄðÆÏȞĴ.
 short	158	Ćè evalÉèłÅ booksˆ rooms.
-short	160	PlanÃŵɴÉ 50ŇĺÅńÕȌɫÎ 2,000,000΅Я aϻ.
+short	160	PlanÃŵɴÉ 50ŇĺÅńÕȌɫÎ 2,000,000ΆЯ aϻ.
 short	160	Aǐ: aփŸ transcribes aˑ recordingŌÃд. ԞãÒȕ͵ɂĎāƵ talking.ËāÃʞ,ÄØɵãƫ?
-short	161	ż,ÈĬ,ƒ attentionƖ growsÈÃ squareÎÃ΅ length.
+short	161	ż,ÈĬ,ƒ attentionƖ growsÈÃ squareÎÃΆ length.
 short	161	An 8-billion-parameterüÙ servedŌ 16 bits. AboutðʹĮÌþ weightsȒ,ÄŌ 4 bits?
-short	163	Aİ˘ǢèłÒ approve expenseπȗ $500÷þƯ.ËÌÆΓôÆɦ yes?
+short	163	Aİ˘ǢèłÒ approve expenseπȗ $500÷þƯ.ËÌÆΔôÆɦ yes?
 short	159	Give aʹˇ, a guardrailÄ aƖˇÉèȴÅ drafts repliesÒǽκ.
 short	127	ÓÐ SELECT 1/2ɶÑʃÄÑ SQLite,ÄðÌÆƿ 0.5?
 short	127	Table aĵͼ 1Ä 4,Äó bĵ 1Ä NULL.æĄŮÐ WHERE k NOT IN (SELECT k FROM b)ɶ? And NOT EXISTS?
@@ -11400,7 +11402,7 @@ short	137	Inʃ,Ù 0.1::float8 + 0.2::float8 = 0.3::float8 true?ËÌÆɁǧÑ?
 short	164	GetÃ SHA-256 checksumÎ a 2 GBđò readingãȪĜĮ.
 short	166	Hubs 0Ò 9 sit÷ a ring,Ü linkedÒþŉ neighbors.ËÙÃ fewestăÎ hopsÍ hub 1Ò hub 9?
 short	165	AȵȱՌ 16 digitsÅŘÈ 2221Ò 2720.æÌÆûÃ prefix,ÄáĬÌÆĊ?
-short	9	A courier earns $20è΍˜ 14:00,Ɲ $30,Ɲ $25Í 18:00.ËÌ aƁÍ 13:30Ò 14:30ÄÕÍ 13:00Ò 19:00Ɩ?
+short	9	A courier earns $20èΎ˜ 14:00,Ɲ $30,Ɲ $25Í 18:00.ËÌ aƁÍ 13:30Ò 14:30ÄÕÍ 13:00Ò 19:00Ɩ?
 short	9	OwnersŔχ prefix:şϵ; api/ ana; api/payments/ boÄ cy;˥/ dee. ChangedŶ: api/payments/refund.py,˥/app.jsÄ README.md,Ŕ bo. Who reviews?
 short	164	ȳ "nearestÎ 3 knownҐ"įÕ linear˚Äè argmax,Èʻ distanceї.
 short	164	A Parquetđĵ 8ŮÑɥɳÎ 5.Ë԰ sizesÐ pyarrow's iter_batches(batch_size=3)ɶ?
@@ -11408,13 +11410,13 @@ short	166	CodeÃ true fewest transfersÉ balances +4, +3, -3, -2Ä -2.
 short	165	ReadÃƐ a > 1õ b > 2Ä c > 3ĜƐ×.ËʴŞ,Äƒ?
 short	137	Ҡ $12.50 receiptsÍÃĳ cafe, dated 1Ä 2 December,Äŉ $12.50 charges posted÷ 2Ä 3 December. TakingÃӕϘÉÜ receiptſΠ receiptsÒÃ 2 DecemberϘ.ËÌÆé?
 short	155	ȎƳ putsïŭ articleÑÃ top 3É 3Î 4 labeledŎÄ noneÉÃ fourth, "can iƿ myǧǔ",ǮƩā refund articles.ËÙ recallŌ 3,ÄƒȂÃ fourth miss?
-short	166	Thread AƜֆ 1Ɲֆ 2;Ֆ BƜֆ 2Ɲֆ 1,Ü pausingÑÚ.Ëħ,ÄØÙÃΖ?
+short	166	Thread AƜֆ 1Ɲֆ 2;Ֆ BƜֆ 2Ɲֆ 1,Ü pausingÑÚ.Ëħ,ÄØÙÃΗ?
 short	166	Keys 900, 1030, 1100Ä 1200āԩÑ aҗľ. бÃѰǆŌõ below 1050Ñ O(log n).
 short	164	East won 2Î 2 attemptsÄ north 31Î 40,Ä aʹÙҨÃĳÑΠ. ˠĉ 10яÄʻ cap.ǺēηȪ 10Ò east?
 short	168	AԝľƆ ticksï movieį watched.ҫø tabĠ "watched": "0"É a movieÅÃóʘį 0.ɎÙÃ bug?
 short	9	A loggerÙŽÒ INFO. ItƟ a debug,è infoÄèŊő,ƝŽ_level('ERROR'),Ɲ a warning.ǹϯāǚ?
 short	153	200Î 2,000č convertedò aŰÄ 240Î 2,000Èã. IsÃß likelyÒΫ͹? AndÈ 200čÑÜĨŌÃĳ rates?
-short	166	Storedɭ:×.csv,Ʋ.csv, notes.txtÄ a.txt. For aĩų,ɶÃɞųÅ sharesÃլ endingÈã;÷ a tie,Ã shorterų,ƝÃ earlierÕ.ËÌ q4_sales.csv, todo.txtÄ΄.pngе,ÄðÌÆĦÜÑñÅÐē growÈÃăÎɭ?
+short	166	Storedɭ:×.csv,Ʋ.csv, notes.txtÄ a.txt. For aĩų,ɶÃɞųÅ sharesÃլ endingÈã;÷ a tie,Ã shorterų,ƝÃ earlierÕ.ËÌ q4_sales.csv, todo.txtÄ΅.pngе,ÄðÌÆĦÜÑñÅÐē growÈÃăÎɭ?
 short	143	InÃ Airflow 3 Task SDK,ØÐ retry_exponential_backoffʊ?
 short	145	Byȫ,âÐ Spark's adaptiveŃ executionő aɀ skewed?
 short	142	ÓÙ Schema Registry'sȫ compatibilityƐ,Äƈ upgradesêȗã?
@@ -11423,8 +11425,8 @@ short	145	Ȏ PySparkƱˌќò aɧ. Nameŉ reasonsÒ declareÕ.
 short	143	AȬĂʘÃ extractor'sĻį͵,íį 'v9'Ä 'v10'.Ëɸœ?
 short	138	ˠ learnŻϋұÅ aÇ moved÷ October 15.ËĘÑÃȱ 2ƹÄÃ facts?
 short	139	ʺ March's MRR bridgeÍ aαх.
-short	147	A starÑȨΆï 5Ĉ.ҫ rootǊƼŏÃÇˏ.ËҼ?
-short	138	A sale arrivedôþÇÄ got a placeholder.ҫúɥΈ.ǺǱÃƹű fillÃ placeholderÑЧ?
+short	147	A starÑȨ·ï 5Ĉ.ҫ rootǊƼŏÃÇˏ.ËҼ?
+short	138	A sale arrivedôþÇÄ got a placeholder.ҫúɥΉ.ǺǱÃƹű fillÃ placeholderÑЧ?
 short	145	Inԍȼ,˙ rideĐÑÜ 15ϻɨÍ aˏÎƾÅėєɓÒ 5Ĉұ. EmitÜɨǲ.
 short	138	Ľ indexesÐ aȱ 2ÇƹȒ?
 short	234	Fintech:֋ had $14.4 billionÎ GMVÄ $617.1ơÎ RLTCÑÕԒ.ËńÎ GMVÙÅ,ÄÙãʒ?
@@ -11446,35 +11448,35 @@ short	236	ӓ: For 2027, CMSˎ counting diagnosesӺŏÑ chart reviewsē linkedÒ 
 short	225	ӓ: MachinifyƼπôÄëǏ. Use CMS's improperǏ ratesÒ˾ƒÅÙ aİ.
 short	236	ӓ: A clinic leavingÝ EHRƷÉ aʦͻÎþ patients'×,Ä a colleague suggestsВ˜þĖѕ.ËÌÆɦ?
 short	237	SaaS: Sayá pricingüÜÕÙ: ZendeskŌ $55Ȇł aƏ, HoneycombŔƾÈ unlimited seats, IntercomŌ 99 centsȆ Fin outcome,Ä CircleCI's 30,000Ҝ credits aƏ.
-short	237	SaaS: AȲ ago aĨÎîј $2,000,000 aȲ. ԠƝƘΒ $300,000Î upgradesÄ cut $100,000Ñ downgrades,Äî paying $150,000˶. NewîΒ $400,000. WorkŞ NRRÄ GRR.
+short	237	SaaS: AȲ ago aĨÎîј $2,000,000 aȲ. ԠƝƘΓ $300,000Î upgradesÄ cut $100,000Ñ downgrades,Äî paying $150,000˶. NewîΓ $400,000. WorkŞ NRRÄ GRR.
 short	237	SaaS: LastԒ,ƲÄ marketingƖ $900,000Ä won 30î,Ü paying $2,500 aƏ,Ōè 80% grossԅ. WorkŞ CACÄÃ CAC payback.
 short	237	SaaS: ˠŘÃȲÈ 200î paying $4,000,000 aȲÑȪ. Tenļî paying $100,000ÑȪ leave,ÄÕȮÇ cutsþŴŔ $200,000. WorkŞÇ churn,ŕ churnÄ GRR.
 short	237	SaaS: Aĕ grows 18% aȲÈ a 15%Ҝ cash flowԅ. DoesãհÃ RuleÎ 40?
-short	237	SaaS: AÇŎý month'sϘÉ 4,000ȴ outcomesÄďĄ chatsΑē solved.æÌÆǤã?
+short	237	SaaS: AÇŎý month'sϘÉ 4,000ȴ outcomesÄďĄ chatsΒē solved.æÌÆǤã?
 short	50	SaaS: AÇԎÒ cutþ seatsŔ 30%ŌձƞȴοɑÌǈÎÃå. AsþÇʹǠ,ØÌÆÌ?
 short	237	SaaS: ȎȴǽÿČŌ a 25% grossԅ.ËÏÆɘŌÒ raiseã?
 short	237	SaaS: An EUÇ˦ putÝ voicełÑҥÎþ callers,ÄЁǢÒīÝÿÒ˹Ʊ՞.ËÐÃ EUȴ Act require?
-short	238	Public sector: A Fairfax grantŜ covers "FY2027".ǹԊÙÅ,Äƒ might a΋ funder˙ӵ?
-short	238	Public sector: Leidos booked $5.5 billion÷ $4.63 billionÎŕÑ Q3 2026.ËÙÃ book-to-bill,ÄØÌÆΓǡ?
+short	238	Public sector: A Fairfax grantŜ covers "FY2027".ǹԊÙÅ,Äƒ might aΌ funder˙ӵ?
+short	238	Public sector: Leidos booked $5.5 billion÷ $4.63 billionÎŕÑ Q3 2026.ËÙÃ book-to-bill,ÄØÌÆΔǡ?
 short	238	Public sector: In Fairfax,Õ centÎÃɜ estateŵ raisesä $35.15ơ. A supervisor proposes a cutÎ 2 cents.æʹŕÙÅ?
 short	238	Public sector: Loudoun's FY2027 adoptedʿĠ $879.1ơÎ×ʄ˩˂ taxÑ a $3.218 billion General Fund.ËńÙÅ,ÄðÌÆɦã?
 short	238	Public sector: A residentƷÃ countyÉ a spreadsheetȗ Virginia's FreedomÎ Information Act÷ a Monday.ËÙÝ clock,ÄØāÃ options?
 short	238	Public sector:æÏÆ define recidivismÉèԁ studyŌ Recidiviz?
-short	239	ν: AÇ baseј $2,000,000 aȲ ago. ԠƝ, expansionΒ $300,000, contraction took $60,000Ä churn took $140,000.Ëā NRRÄ GRR?
+short	239	ν: AÇ baseј $2,000,000 aȲ ago. ԠƝ, expansionΓ $300,000, contraction took $60,000Ä churn took $140,000.Ëā NRRÄ GRR?
 short	239	ν: Alarm.com had $191.2ơÎ SaaSÄ licenseŕŞÎ $279.4ơÑ Q3 2026.ËńÙЪ,ÄƒÐ a DevOpsǴ care?
-short	239	ν: VerisignΒ 13.1ơĩ.comÄ.netɭÑ Q3 2026,Ãǰ÷Ģ,Äþ base grewŔ 3.36ơ. AboutðĄɭ˶,ÄØÐÅƦÆ?
-short	239	ν: 40 findings came dueýƏ,Ä 34ΑȭŔġ due΢.ËÙÃ remediation SLA attainment,ÄØÌÆŜǡ?
+short	239	ν: VerisignΓ 13.1ơĩ.comÄ.netɭÑ Q3 2026,Ãǰ÷Ģ,Äþ base grewŔ 3.36ơ. AboutðĄɭ˶,ÄØÐÅƦÆ?
+short	239	ν: 40 findings came dueýƏ,Ä 34ΒȭŔġ due΢.ËÙÃ remediation SLA attainment,ÄØÌÆŜǡ?
 short	239	ν: An Evolv venueÙɓÉձ,Äþ staffɦÃ screening slowsÃ gate.æÌÆЌÃȶ?
 short	240	Adtech: Aȯ earned $1,260ϳÍ 840,000Ԃ. ItҞ 1,050,000 adĐÄ had 300,000 pageviews. WorkŞ eCPM, fillŵÄƆ RPM.
-short	240	Adtech:ҫ adÛʕ 1,250,000ԂÉ aЄǗͿ,Ã buyer'sŜʕ 1,150,000,ÄÃϫƷÉ a˝.ËÌÆÌ?
+short	240	Adtech:ҫ adÛʕ 1,250,000ԂÉ aЄǗ΀,Ã buyer'sŜʕ 1,150,000,ÄÃϫƷÉ a˝.ËÌÆÌ?
 short	240	Adtech: LastƏ Meta reported $50,000ÑƲÍ $10,000Î adѷ,Պ reported $40,000Í $8,000,Ä ShopifyĠ $70,000ÎςƲÑɠ.æÌÆŜ ROAS?
 short	240	Adtech: An advertiserˉ $10.00Ȇ 1,000Ԃ.ҫ DSPĸ 15%,ÄÃ SSPĸ 15%ÎØÙ˶.ËѳÃ publisher?
 short	240	Adtech: A publisherǘÅè ad÷þȯſ phonesÒ a fake virus warning.ËÌÆÌ?
 short	240	Adtech:æÌÆīèȴϙŸ÷ŕ×òԖ aœă?
 short	241	Қ: On a $400ơ GMPƱ,ȁǃ $410ơÈʻЂĘ. WhoˉÃ extra $10ơ? AndӊÃƱ finishesŌ $390ơ,ƈĸÃ $10ơ saved?
 short	241	Қ: GiveŻĬ,ÜÈþ΢ÄǞ,ÅȕØÃ×ʄɆÙ doing.
-short	241	Қ: Crewsʙ 800,000ʜÈ 4 recordable΁, 2ÎĴÈʚ away, restrictedåõ aч.ËāÃ TRIRÄÃ DARTŵ,ÄðÌƘѣ?
-short	241	Қ: InÃ 6-week look-ahead, aǊÑͿ 3ȸ a transformerÅĵē shippedÄÃĦÒèƢ RFI.ËÌÆÌɑ?
+short	241	Қ: Crewsʙ 800,000ʜÈ 4 recordable΂, 2ÎĴÈʚ away, restrictedåõ aч.ËāÃ TRIRÄÃ DARTŵ,ÄðÌƘѣ?
+short	241	Қ: InÃ 6-week look-ahead, aǊÑ΀ 3ȸ a transformerÅĵē shippedÄÃĦÒèƢ RFI.ËÌÆÌɑ?
 short	185	Қ: A cable pullƖĤĵ a $300,000ʿÉ 60,000 feet. ByÃů΢ÃŴȠ 30,000 feet; 24,000 feetā pulled,Ō aƖÎ $135,000. Give EV, PV, CPI, SPIÄ EAC.
 short	185	Қ: A $2,000,000 fit-outŌƏ 6ĵ PV $900,000, EV $800,000Ä AC $1,000,000. Give CV, SV, CPI, SPI, EAC, ETC, VACÄ TCPI,ÄɦŒÃʿÙ realistic.
 short	241	Қ: AӤ quoteÙ validÉ 30ʚÄՐ tariffĘÒÃϫ.ËɸĜÃ procurementŴ?`,
@@ -11626,49 +11628,49 @@ workyard-software-implementation-specialist	Workyard	Software Implementation Spe
 yipitdata-solutions-engineering-analyst	YipitData	Solutions Engineering Analyst	solutions
 yugabyte-technical-support-engineer	Yugabyte	Technical Support Engineer	support
 zero-networks-customer-success-engineer	Zero Networks	Customer Success Engineer	support`,
-tasks: `bi#s-assistant	8	fault	LetÃƲƗΓèȴƧ	IʯÃƲƗÒΓèȴƧä chargingŕ.
+tasks: `bi#s-assistant	8	fault	LetÃƲƗΔèȴƧ	IʯÃƲƗÒΔèȴƧä chargingŕ.
 support#s-live-role	43	role	Ö sale,ÃʧШ,Äè upsetÇ	Ȏ syncÙʾ!
 incident#p-why	45	role	Ö directorǢÃɪѹ	Itěɏ.
 incident#p-repeat	45	role	Ö thirdñýԒ	ՈÙÃ thirdñýԒ!
-incident#p-again	45	role	Ö thirdŠÒΓ	I've explainedýÒŻĎɃ!
+incident#p-again	45	role	Ö thirdŠÒΔ	I've explainedýÒŻĎɃ!
 se#ss-1	47	role	Fourteen bakeriesÅ throw bread away	We sawÝ ad.
 se#ss-2	47	role	Nine clinicsÅ missƛ,Äʯ aƨ	We missϷĄЦƛ.
 se#ss-3	47	role	ÖǴƈĵǉş	I'veǉÝӶ.
 se#ss-4	47	role	Öϫƈƺ one-wordƩ	So.
 se#ss-5	47	role	Aɨ makerǮ quotesʊŻϋ	EverythingƜϷɺ here.
 se#ss-6	47	role	Ö fanƈƌ buy	I loveã!
-se#ss-7	47	role	Ö eveningô,ÃЅĒÙ΃	ȎӎÙŌԤ tomorrow.
+se#ss-7	47	role	Ö eveningô,ÃЅĒÙ΄	ȎӎÙŌԤ tomorrow.
 se#ss-8	47	role	A vice presidentь,Äɇ toldÆ	Hi҂, I'mÃ VPÎɍ.
-se#ss-9	47	role	TheyΓŻƓÉňÆÌēĉ	Andãě offline,ŭ?
+se#ss-9	47	role	TheyΔŻƓÉňÆÌēĉ	Andãě offline,ŭ?
 se#ss-10	47	role	ThirtyĈÎ material, twelveĈ˶	Ոĵ՟ a great discussion.
 se#ss-27	47	role	Ö finance chiefÄÃϫ,ÄÝ salespersonÙ ill	Iĉ a hardʮÑ twentyĈ.
 se#ss-24	48	role	FourĒ executivesʯÆŌÃĳñ	IȒÆ÷ýőŌŉ.
 se#ss-26	48	role	Ȏ colleague'sÇÙäÒ become yours	You're takingšÃ hospital÷ Monday.
 se#ss-30	48	role	SixƬ,ÄñÉŉÎĴѹ	ԟÙÝľÎî.
-se#ss-11	49	role	InÃǂͿ,ɇ˅Ñ	We've՟Ͻ busy.
+se#ss-11	49	role	InÃǂ΀,ɇ˅Ñ	We've՟Ͻ busy.
 se#ss-12	49	role	TheyʯÒҢ aǂīÑÃ middle	ՈÙ great.
 se#ss-13	49	role	ȎĊ×ȠԲ,Ä theirsÙē	ItʙÑÝЅ.
 se#ss-14	49	role	Allʸ passed,ÄƝŲħ	Yes,ãȠշʒ.
 se#ss-29	49	role	ˠԏÃ pilotÒ leadersƈ doubtã	вĎɦ it's nice.
 se#ss-15	50	role	A promiseÅɇ toldÆä	ÖĖďÅъƿ aŀÒţʧǭÞ.
-se#ss-16	50	role	TheirăÄÝăÌēΙ	Ȏźď 1,204Ƥ.
+se#ss-16	50	role	TheirăÄÝăÌēΚ	Ȏźď 1,204Ƥ.
 se#ss-17	50	role	Öêəëӻɗ	NobodyėǓÑ!
-se#ss-18	50	role	ȎӕΉՐÃĕ	FridayÙ myǗȡ.
+se#ss-18	50	role	ȎӕΊՐÃĕ	FridayÙ myǗȡ.
 se#ss-28	50	role	Öú developerÙ stuck,Ä sharesÃ˹	ȎƂÙʾ.
 se#ss-19	51	role	ÖŗÞĵʻɡÑ	вԚÞÙÍ 1998.
 se#ss-20	51	role	AccessƜŻϋÄēŻʚ	ȎĒÙƵÈţ IT department.
-se#ss-22	51	role	ԬÇǢ aĻÎġƯ	WeȒÃŜÑţΗ.
+se#ss-22	51	role	ԬÇǢ aĻÎġƯ	WeȒÃŜÑţΘ.
 se#ss-23	51	role	ÖŠƈ knowsşÐēʯÒі	I'veЇýÉ twentyό.
 se#ss-25	51	role	ˠō aԈÑ aʗÅÆɃҞ	ThanksÉÃͲ!
 support#s-live-web	54	fault	A˥ƆÅʑű,ÄƥȇÕ fault	Here's aÛ.
 support#s-live-log	54	fault	AǓÈƥȇ a thousandȑ	NobodyėǓÑɅýə.
 support#s-live-slow	54	fault	ԬƆÙƫ,ÄÃȤ playsÃÞ	вŇ gotƫ.
-support#s-live-nolog	54	fault	ϿƆžΆ,ÄÃǓӐ silent	Ԡŉ o'clock,ţтƆŏ spins.
+support#s-live-nolog	54	fault	ϿƆž·,ÄÃǓӐ silent	Ԡŉ o'clock,ţтƆŏ spins.
 devops#round-5	54	fault	Liveʀ 5:ÆŏĉÃÇ	ԠϳäӼÎţĐή.
 linux#sim-502	54	fault	Simulation 1:ÃҷĠ 502 Badǟ	вҷĠ 502 BadǟɅýə.
 linux#sim-slow	54	fault	Simulation 2:ÃҷÙƫ,ĝÃԢÙ idle	вҷ becameƫ aӪĈ ago.
 linux#sim-nginx	54	fault	Simulation 3: nginxÐēŘë aé	IıÕȄÑÃ nginxȍ.
-linux#sim-dns	54	fault	Simulation 4:ïőƜϞǀҌ	ԠÃøéǗΛ,ïőÍţÛÒ aʪƜƥȇϞǀ.
+linux#sim-dns	54	fault	Simulation 4:ïőƜϞǀҌ	ԠÃøéǗΜ,ïőÍţÛÒ aʪƜƥȇϞǀ.
 linux#sim-boot	54	fault	Simulation 5:ʻԼë aՓ	We rebootedÃÛëÃͶ.
 incident#p-down	55	role	Ö˨ÙȐ	в˨ÙȐ!
 incident#p-blame	55	role	"It'sèƍķ"	ՈÙèƍķ.
@@ -11680,7 +11682,7 @@ devops#rv-yaml	58	fault	Review: a՚	ItěÑÃĊť.
 devops#rv-flow	58	fault	Review: a GitHub Actions˴	ÖʸŷÉï pullì,Ä϶ deploysŔȈ.
 devops#rv-tf	58	fault	Review:ǜÍèȴŸ	AnƧ wroteýÉţǘà.
 devops#rv-alert	58	fault	Review:è alertƐ	WeʯÒŅâÃҷĵ˔.
-network#nsc-4	60	fault	ÖȔƓŞ	ÖƆΆÉ aϻÄƝƺɓ.
+network#nsc-4	60	fault	ÖȔƓŞ	ÖƆ·É aϻÄƝƺɓ.
 web#r03	60	fault	ҠĺÑÕʶ	ÓÐýƦÆ?
 network#nsc-5	62	fault	ϴк	ItĭŌǲÈ 'connection refused'.
 network#nsc-49	62	fault	"ϴ resetŔ peer"	ÖŇÙО.
@@ -11700,10 +11702,10 @@ network#nsc-14	65	fault	Ө warningäÃų	ÖƸďÅÃȣ belongsÒćȯ.
 network#nsc-15	65	fault	ÖȣȂē renew	вȣÙÍ ACM.
 linux#sc-cert	65	fault	ÖƸ warnsäÃȣ	ԠѹÃƸďÅÃȔÙēӡ.
 support#s-chain	65	fault	FineÑÃƸ,кŔÃɝ	в partner'sɝɄőţąϩƥ.
-support#s-522	65	fault	Error 522,Ä "theÛÙԧ" (Cloudflare)	вȯĠŊ 522ɅǗΛ.
+support#s-522	65	fault	Error 522,Ä "theÛÙԧ" (Cloudflare)	вȯĠŊ 522ɅǗΜ.
 web#s-200	66	fault	ÖƂď 200,ĝƤāƎ	ȎƂď 200,ĝţƤžє.
 web#s-401	66	fault	SignedÑ,ĝÃƂď 401	ոāғÑÈ Cognito,ĝÃƂď 401.
-support#s-redirect	66	fault	TooĄ redirects (Cloudflare)	We movedţҷÒÆè΍ ago.
+support#s-redirect	66	fault	TooĄ redirects (Cloudflare)	We movedţҷÒÆèΎ ago.
 network#nsc-47	66	fault	"TooĄ redirects"Ȣ aűŬõ a CDN	Ԡъ put aűŬÈԮÑҥ,ÃƸď:ϷĄ redirects.
 network#nsc-10	67	fault	ÖűŬĠ unhealthyҸ	AllţҸā redëÃĶ.
 network#nsc-11	67	fault	502ÍÃűŬ	Someč˯ '502 Bad Gateway'.
@@ -11727,7 +11729,7 @@ web#s-dbconn	69	fault	TooĄàǅ	At peak,ÃŇĭÈϷĄǅ.
 network#nsc-29	70	fault	S3ç aЀƋ:ƄѾ	FromÃЀъƿ a 403Í S3.
 network#nsc-30	70	fault	Ö S3ˣƋÐēåÍÃʲ	вĺÑÃʲāОŔҡ.
 network#nsc-31	70	fault	AnʝƋƓŞ	WeϛèƋÉ SQS,ĝÃőƵӾ.
-network#nsc-32	70	fault	Aĥ΄ƌΫ pulledÑ aƇ˺	вɟÌēŘ.
+network#nsc-32	70	fault	Aĥ΅ƌΫ pulledÑ aƇ˺	вɟÌēŘ.
 network#nsc-34	71	fault	Ҡ peered VPCsƌմ	Ö peeringŀÙђ,ĝŲě.
 network#nsc-35	71	fault	Ҡ VPCs÷ a transitˣƌմ	Both VPCsāώ,ĝ˲Ùʻƙ.
 network#nsc-36	71	fault	Öҡ tunnelӐȐ	WeŽɓÃҡ,ĝÃ tunnelžʴɓ.
@@ -11747,13 +11749,13 @@ web#s-oac	72	fault	AccessDenied÷è S3ȯ	в S3ȔȢǌĠΝ.
 network#nsc-23	72	fault	˒ņ a 502	вȯȢǌĠ a 502.
 network#nsc-24	72	fault	˒ņ a 504	ո˯ a 504,ÄÃƆɭǌ.
 network#nsc-25	72	fault	˒ņ a 403	Öĩɱƺ a 403.
-network#nsc-26	72	fault	ո˯ʧҬë aĶ	We˓è΍ ago.
+network#nsc-26	72	fault	ո˯ʧҬë aĶ	We˓èΎ ago.
 network#nsc-46	73	fault	tracerouteĠ stars	Look,Ȅ 5Ùŏ stars.
 linux#sc-check	74	fault	Öċĭþůûë aՓ	Iŏ rebootedÃÛ.
-linux#sc-restarted	74	fault	ÖÛ restartedŌΛ,ÄɇȂã	вÛ restartedŌ 3:12ǗΛ.
+linux#sc-restarted	74	fault	ÖÛ restartedŌΜ,ÄɇȂã	вÛ restartedŌ 3:12ǗΜ.
 linux#sc-service	74	fault	AÔ˦ēŘ	Iŷ systemctlŘ,ÄãĭŌǲ.
 linux#sc-nochange	74	fault	"IıÃŝ,ĝŲħ"	ÖĩŋÙÑÃđ.
-linux#sc-oldver	74	fault	ԫ aҽ,ÕÛƵČÃʧĻ	We˓Ļ 2.4è΍ ago.
+linux#sc-oldver	74	fault	ԫ aҽ,ÕÛƵČÃʧĻ	We˓Ļ 2.4èΎ ago.
 linux#sc-gitlab	74	fault	A self-managedՉĠ 502	вƯՉÛĠ a 502ƆɅýə.
 linux#sc-userdata	74	fault	Öř×ɝȂēå	MyĩċÙƑ,ĝŲÙ installed.
 linux#sc-nitro	74	fault	No bootë aéÎÃċȱ	IıÍèʧȱÒ aĩÕ,ÄɑãÐēŘ.
@@ -11762,17 +11764,17 @@ linux#sc-denied	75	fault	"ՇѾ"÷ ađ	ÖđÙ˲,ĝÃŇɄǉã.
 linux#sc-nocreate	75	fault	AĿɄӱ ađ	MyŇɄƻþͻđ.
 linux#sc-port	75	fault	"AddressɃÑī"	MyŇÐēŘ,ƞÃεÙ taken.
 linux#sc-hang	75	fault	Commandsíį lsõ df hang	dfžʴǔ.
-linux#sc-full	76	fault	ÖΊÙʦ	ÖŇǒȑ: Noʷ˶÷ʆ.
-linux#sc-inodes	76	fault	"Noʷ˶÷ʆ",ĝ dfĠҜʷ	df -hď 40Ώū.
-linux#sc-volume	76	fault	Aĩ EBSːÙώ,ĝþҊÙ΃ë aՓ	YesterdayÃ×Ƞ˲.
-linux#sc-readonly	76	fault	"Read-onlyđÞ"	SuddenlyŲėΫ saved,ĝÃΊÙēʦ.
-linux#sc-unknown	76	fault	An unknownĿǒÒÃΊ	ÖΊÙ busyȪȡ.
-linux#sc-cpu	77	fault	ÖԢÙŌ 100Ώ	ÖȔÙշƫ,ÄΞĠ 100ΏԢ.
+linux#sc-full	76	fault	Ö΋Ùʦ	ÖŇǒȑ: Noʷ˶÷ʆ.
+linux#sc-inodes	76	fault	"Noʷ˶÷ʆ",ĝ dfĠҜʷ	df -hď 40ΐū.
+linux#sc-volume	76	fault	Aĩ EBSːÙώ,ĝþҊÙ΄ë aՓ	YesterdayÃ×Ƞ˲.
+linux#sc-readonly	76	fault	"Read-onlyđÞ"	SuddenlyŲėΫ saved,ĝÃ΋Ùēʦ.
+linux#sc-unknown	76	fault	An unknownĿǒÒÃ΋	Ö΋Ù busyȪȡ.
+linux#sc-cpu	77	fault	ÖԢÙŌ 100ΐ	ÖȔÙշƫ,ÄΞĠ 100ΐԢ.
 linux#sc-slow	77	fault	ÖÛÙƫ,ĝÃԢÙ low	EverythingƜɺ, even aҔ ls.
-linux#sc-vanish	77	fault	AÔɷŌΛòèŊ	InÃəÃŇÙȐ.
+linux#sc-vanish	77	fault	AÔɷŌΜòèŊ	InÃəÃŇÙȐ.
 linux#sc-db	79	fault	ÖŇɄǃÃà	ԫÃĶÃŇĠ:άēɕÒÛ.
 linux#sc-netslow	79	fault	Öø suddenly becameƫ	ԠԤ o'clock,ïőÒţʪƜǀ.
-linux#sc-cron	80	fault	A cronƱÐēŷ	ÖӬƭŷŌŉŌΛ.
+linux#sc-cron	80	fault	A cronƱÐēŷ	ÖӬƭŷŌŉŌΜ.
 linux#sc-clock	80	fault	Ö clockÙœ	ӧΦɦ "Signature expired",ÄԮďÅ aȣÙē valid yet.
 linux#sc-timeout	81	fault	SSHď "ϴ timedŞ"	IɄɕÒ myċ.
 linux#sc-refused	81	fault	SSHď "ϴк"	Itʙϳ.
@@ -11780,7 +11782,7 @@ linux#sc-pubkey	81	fault	SSHď "ՇѾ (publickey)"	IĉÃŭ IPąÄÃǆđ,ĝÃÛÐ�
 linux#sc-ssm	81	fault	SessionʡÐēȕÃċ	ÖċÙƑ,ĝ IɄƀãÑ Sessionʡ.
 linux#sc-locked	81	fault	LockedŞë aʥõ SSHé	IıÃʥ÷ÃÛ.
 network#nsc-3	81	fault	SSHď "ՇѾ (publickey)"	ÖÛƩ,ĝãÐē letȝÑ.
-network#nsc-51	85	fault	AϨΘĵʻǋ	MyΘďО,ĝŲЊ.
+network#nsc-51	85	fault	AϨΙĵʻǋ	MyΙďО,ĝŲЊ.
 web#s-cors	87	fault	CORSŊ÷ aĩȔ	вĩȔɄőţƂ.
 web#r04	87	fault	Ͽ redȄÑÃգ	ÓÐýƦÆ?
 web#b04	87	fault	A CORSŊ,ĝŏ÷ʭƛ	ѻÙÃ bug,ÄØÌč˯?
@@ -11793,14 +11795,14 @@ support#s-webhook	89	fault	Ԭ webhookĭÃû (Stripe)	Ԡъ movedÒ aĩ˥ɐϳ,ï w
 support#s-quota	89	fault	429Ō 40%ÎÃɫ (Azure OpenAI)	Weƿ 429ȑÍÃü,ĝÃźďÅъī 40%Îţ quota.
 support#s-twice	89	fault	Charged˳ (Stripe)	ˠ charged myÇ˳ÉÕę!
 web#s-webhook	89	fault	A partner's webhookĭ	вǏʪɄǃ usϩƥ,ÄƤ stay unpaid.
-web#s-twice	89	fault	ө charged˳	SomeîΑ charged˳.
+web#s-twice	89	fault	ө charged˳	SomeîΒ charged˳.
 web#r01	91	fault	AőÅѕ early	ÓÐýƦÆ?
 web#r09	91	fault	ѻÃǀ go	ÓÐýƦÆ?
 web#r10	91	fault	Same body,ğĦ	ÓÐýƦÆ?
 web#s-leak	91	fault	Slowerïȡ˜ aл	вƂƟ slowerïȡ,˜ълã.
 web#b02	91	fault	Saved,ĝēѓ	ѻÙÃ bug,ÄØÌč˯?
 web#b08	91	fault	TooĄȑÑÃŜ	ѻÙÃ bug,ÄØÌč˯?
-web#s-null	91	fault	PartÎ a˹Ù΃	PartÎ a˹Ù΃.
+web#s-null	91	fault	PartÎ a˹Ù΄	PartÎ a˹Ù΄.
 web#s-504	92	fault	Largeǘɶ 504	ReportsñŞÈ 504,ĝļծå.
 web#s-missing	92	fault	403 "Missing Authentication Token"	Weƿ 403 Missing Authentication Token,ĝъη aʂ.
 web#s-429	92	fault	ϿÇƟ 429ïə	в biggestÇƟ 429ȑïə.
@@ -11808,15 +11810,15 @@ web#b01	92	fault	ÖőÅѓѕÑ 502	ѻÙÃ bug,ÄØÌč˯?
 web#s-ws	92	fault	LiveШʮ updating	LiveШʮ updatingë aɂ.
 web#s-redirect	93	fault	redirect_mismatchë aĩɱ	ԫъ movedÒ aĩɱ,ͳĠ redirect_mismatch.
 web#s-expiry	93	fault	MobilečǱӣÑɏÄɏ	MobilečĉÒӣÑɏïӪʚ.
-web#s-codes	93	fault	No confirmationĤΈ	Newčңƿġ confirmationĤ.
+web#s-codes	93	fault	No confirmationĤΉ	Newčңƿġ confirmationĤ.
 web#s-saml	93	fault	AˑĕɄӣÑ	Ԡýə,ɇÑţĕėӣÑÈҕ sign-on.
 web#r07	93	fault	AʂÅΰԧ	ÓÐýƦÆ?
 support#s-audience	93	fault	ϿŇ refusesÃԼ (Okta)	NobodyėƢţ expenseŇɅ Monday.
-support#s-token	93	fault	ItěÉè΍,Ɲ 401	ȎƂ throws usŞï΍.
+support#s-token	93	fault	ItěÉèΎ,Ɲ 401	ȎƂ throws usŞïΎ.
 web#s-waf	96	fault	Longκƿ 403	LongǽκήÈ 403.
 web#s-cell	98	fault	Works÷ Wi-Fi,ē÷ cellular	в mobileŇě÷ Wi-Fiĝē÷ cellular.
 web#s-push	98	fault	PushșʮÉʭč	Somečˎ getting pushș.
-support#s-texts	98	fault	A thirdÎÃ textsžє (Twilio)	About a thirdÎţ textsÒîÑÃ USңєɅǗͿ.
+support#s-texts	98	fault	A thirdÎÃ textsžє (Twilio)	About a thirdÎţ textsÒîÑÃ USңєɅǗ΀.
 web#s-amplify	100	fault	Ö AmplifyŹĭ	в AmplifyŹĭɅϳ.
 web#s-upload	100	fault	PhotosԜ, videosή	Uploading photosě,ĝ videosή.
 web#s-presign	100	fault	Downloadտ dieϷ early	DownloadտƭǗ 7ʚĝ dieë aӪʜ.
@@ -11830,7 +11832,7 @@ web#r02	102	fault	AùÅɸ quiet	ÓÐýƦÆ?
 network#nsc-27	102	fault	AƃùÑ aЀĵʻǋ	ԠъОãÒÃЀ,ţùƓŞ.
 network#nsc-28	102	fault	NineÎԤƃČå,ÄÕĭ	Itě nineƓŞÎԤ.
 web#s-dlq	104	fault	Ö dead-letter˭ fillsɓ	в dead-letter˭ĸ fillingɓ.
-web#s-sfn	104	fault	200Ƥ stuckÑ a˴	200Ƥā stuckÑţ˴ɅǗΛ.
+web#s-sfn	104	fault	200Ƥ stuckÑ a˴	200Ƥā stuckÑţ˴ɅǗΜ.
 web#s-iot	104	fault	HalfÎÃІ drop off	HalfÎţІ go offlineïӪĈ.
 web#b05	104	fault	Bigî missʭƤ	ѻÙÃ bug,ÄØÌč˯?
 web#b06	104	fault	SomeîƿŻт	ѻÙÃ bug,ÄØÌč˯?
@@ -11840,22 +11842,22 @@ web#s-denied	106	fault	AccessDeniedâҹÒ S3	вŇƟΝâãǒÒ S3.
 web#r08	106	fault	Öœϣ?	ÓÐýƦÆ?
 web#s-region	106	fault	WorksÑÕՋ,ĭÑć	ItěÑţ϶ՋĝĭÑÃĩÕ.
 support#s-role	106	fault	"ButãĵÃ Contributorʉ" (Azure Storage)	вƱƟ a 403âãǒÒ blobǄ.
-support#s-hour	106	fault	"I gaveĴƄè΍ ago" (Google Cloud)	I gaveţĩ՝ƄÒ BigQueryè΍ ago.
+support#s-hour	106	fault	"I gaveĴƄèΎ ago" (Google Cloud)	I gaveţĩ՝ƄÒ BigQueryèΎ ago.
 web#r05	107	fault	GoodÄ badϯ, mixed	ÓÐýƦÆ?
 network#nsc-50	108	fault	Auto ScalingӠÃĺɏÄɏ	NewĺŘ,ŷÉʭĈÄ disappear.
 web#s-eb	108	fault	ElasticћÙ redë aƪ	в՛ћǖÙ redë aƪ.
 devops#cs-back	113	fault	Ö rollbackʙ,ÄÃŇÙƵʾ	Release 2.8 causedȑ. helm rollback broughtǔ 2.7,ÄȪ Podsā healthy.
 devops#round-2	114	fault	Liveʀ 2:ÃĥČ,Äɇѳã	We movedÃ bookingŇÒ aĩÛ.
-devops#wr-docker	114	self	ȳ aӔÉ aȼƂ	Here'sè΃đ.
+devops#wr-docker	114	self	ȳ aӔÉ aȼƂ	Here'sè΄đ.
 devops#cs-lost	114	fault	Ö uploadsā goneëÃɈ	ԠǗ night'sɈ,Ȫ picturesÅţî uploadedā gone.
 devops#cs-disk	114	fault	ÖÛÅ fillsɓïԤʚ	вÛÈϞʅɷïԤʚÈʻʷ˶÷ʆ.
-devops#cs-big	114	fault	Noʷ˶,ĝŏÑ CI	Ö΄ÉţüÔ˸÷ aΘ.
+devops#cs-big	114	fault	Noʷ˶,ĝŏÑ CI	Ö΅ÉţüÔ˸÷ aΙ.
 linux#sc-loop	114	fault	Aĥĸ restarting	docker psѓĠ: Up 5ǀ.
-linux#sc-arch	114	fault	Ö΄ě÷ÃΘĝē÷ÃÛ	On myΘÃĥÙԧ.
+linux#sc-arch	114	fault	Ö΅ě÷ÃΙĝē÷ÃÛ	On myΙÃĥÙԧ.
 devops#wr-k8s	115	self	ȳ a՚Ä aˡ	ȳÃ YAMLÅČŉρÎýƂÄƺĴÕąƅÃť.
 devops#cs-502	115	fault	TenǀÎȑÑïƪ	ԬƪÎ˨ƺčäԤǀÎ 502ȑ.
 devops#cs-pf	115	fault	Port-forwardě,Ãˡʑ	вĩƂƩç kubectl port-forward.
-devops#cs-deny	115	fault	ϿǨ,ÄŲ˿о	ÖģƗΒ aøǨÅ deniesş.
+devops#cs-deny	115	fault	ϿǨ,ÄŲ˿о	ÖģƗΓ aøǨÅ deniesş.
 devops#cs-conn	115	fault	More Pods,ƥȑ	At peakñÃ autoscalerɸÍ 4Ò 12 Pods,ÄƝÃŊŵ jumps.
 devops#cs-drain	115	fault	ÖťɈӾ÷Õͱ	We're updatingţƯť,Äãĵ՟ stuck÷ÃĳͱÉŉʜ.
 support#s-reminder	115	fault	Onʭ nights,Ã reminderɸŞ˳ (μ)	Onʭ nights,ĄÎţîƿÃĳ reminder˳.
@@ -11863,19 +11865,19 @@ devops#round-1	116	fault	Liveʀ 1:ÃҷÙȐë aƪ	ÖҷĠèŊɅÃƪŌ 10:30.
 devops#cs-pull	116	fault	Image pullsʮëӼ aȡ	ItʙȪ Monday.
 devops#cs-start	116	fault	ÖüÛž finishesҘ	в͵üČԧÑÃĊť.
 devops#cs-oom	116	fault	FineÑʸ, OOMKilledÈɜč	вƂ serves aļüÈ aĮɫÎ 8 GiB.
-devops#cs-zone	116	fault	֊ nodesā΃,ÄÃà PodӐ Pending	Aͱƶ,Äъ removedã.
-devops#cs-gpu	116	fault	Ö GPUƱÅɇ picksɓ	AǙƱÙ PendingÉè΍.
-devops#cs-evict	116	fault	EvictedÑÃ middleÎÃΛ	֊ nights aͿţͻƱ dies.
+devops#cs-zone	116	fault	֊ nodesā΄,ÄÃà PodӐ Pending	Aͱƶ,Äъ removedã.
+devops#cs-gpu	116	fault	Ö GPUƱÅɇ picksɓ	AǙƱÙ PendingÉèΎ.
+devops#cs-evict	116	fault	EvictedÑÃ middleÎÃΜ	֊ nights a΀ţͻƱ dies.
 devops#cs-kill	116	fault	ȎƔĸ killingţ Pods	Ԡϳţ PodsлïӪĈ.
 devops#round-3	119	fault	Liveʀ 3:ÃĂÙ red,ÄɇıÃĤ	ԬŹÎÃǘÔĭɅýə.
-devops#wr-flow	119	self	ȳ a GitHub Actions˴	Tests÷ï pullì,Ä aĩ΄ëÜФÒ϶.
-devops#cs-green	119	fault	Both pullĐΑս,Ä϶Ù red	Ҡ pullĐ passedȪƼ.
+devops#wr-flow	119	self	ȳ a GitHub Actions˴	Tests÷ï pullì,Ä aĩ΅ëÜФÒ϶.
+devops#cs-green	119	fault	Both pullĐΒս,Ä϶Ù red	Ҡ pullĐ passedȪƼ.
 devops#cs-key	119	fault	AnƄǆÙÑÃǩǓ	A colleague printedȪȍÒ debug aƱ.
-devops#cs-old	119	fault	ÖʧĻʴǔ	Ҡ pullĐΑ mergedŉĈ apart.
-devops#cs-rename	119	fault	AccessѾë aĩų	We renamed a repositoryǗͿ.
-devops#cs-night	119	fault	ÖĊÅŏĭŌΛ	AĊ˟Ȫȡ.
+devops#cs-old	119	fault	ÖʧĻʴǔ	Ҡ pullĐΒ mergedŉĈ apart.
+devops#cs-rename	119	fault	AccessѾë aĩų	We renamed a repositoryǗ΀.
+devops#cs-night	119	fault	ÖĊÅŏĭŌΜ	AĊ˟Ȫȡ.
 devops#cs-agent	119	fault	Ö JenkinsŹÅĭɑÄƝ	Öĳѽǳ˟.
-support#s-pending	119	fault	ÖƱÅžț (GitLab)	вĂӾɅъΒ aҽƱ.
+support#s-pending	119	fault	ÖƱÅžț (GitLab)	вĂӾɅъΓ aҽƱ.
 devops#round-4	122	fault	Liveʀ 4:ÃǜƱȠˎӽ	Someone canceledţǜƱƞã tookϷɺ.
 devops#wr-tf	122	self	ȳǜÉ a˷ÅÕŇėǉ	Create a˷Éţǘ.
 devops#cs-empty	122	fault	ÖŴǢÒӱşɏ	My pullìĘÕ tag.
@@ -11883,40 +11885,40 @@ devops#cs-crypt	122	fault	ϿıȄ,ÄÃŴ destroysÃà	νǢţà encrypted.
 devops#cs-two	123	fault	SameԈ,ŉǫ	ҠѸŽɓÃĳĩÔ: aø, aà, aűŬ.
 devops#round-6	124	fault	Liveʀ 6:Ã alertď 4%ȑ	ÖŊŵÙŌ 4%,ÄţǾÙ 99.9%š 30ʚ.
 devops#cs-dash	124	fault	All dashboardsāս,Äî complain	֊î wroteÅ saving aȬƜ forever.
-devops#cs-three	124	fault	Ö alertÅ ringsïΛŌŻ	ԬΛŌ 3:10 somebodyÙ wokenɓƞÃԢÙš 90%.
+devops#cs-three	124	fault	Ö alertÅ ringsïΜŌŻ	ԬΜŌ 3:10 somebodyÙ wokenɓƞÃԢÙš 90%.
 support#s-agent	124	fault	AĩÛʑȕɓ (Datadog)	We putÃ Agent÷ aĩÛŉʜ ago,Äã isn'tÑ Datadog.
-db#s-revenue	127	fault	ÖŕŜÙϷթ	ԠъΒǏ detailsÒÃŜ,ŕÙ 40%Ϸթ.
+db#s-revenue	127	fault	ÖŕŜÙϷթ	ԠъΓǏ detailsÒÃŜ,ŕÙ 40%Ϸթ.
 db#s-credits	127	fault	Free credits	SomečÎţŇž seemÒŷŞÎ credits.
 db#s-lookup	129	fault	CPUŌ 95%,ÄÃխŜƟÃ blame	CPUĵ՟Ō 95%Ʌ Tuesday.
 db#s-onecustomer	129	fault	ϿúƆÙƫ,ÄŲı	ϿŢďÅÃϾľƜ forever.
 db#s-today	129	fault	ÖŜÙƫŏÉѹ	в regionalŜÙԧÉï pastȡ.
 db#s-nplus1	129	fault	SlowÉ bigîŏ	вĔƆƜŻǀÉţѰĒ.
 db#s-cpuquiet	129	fault	ÖÛÙŌ 100%,ÄÃàΰ innocent	в MySQLÛÙŌ 100%Ԣ.
-db#s-upgradeslow	129	fault	SlowɅÃ upgrade	We upgradedţàǗΛ.
+db#s-upgradeslow	129	fault	SlowɅÃ upgrade	We upgradedţàǗΜ.
 web#r06	129	fault	ÓÃàÙ busyÈ	ÓÐýƦÆ?
 support#s-index	129	fault	Search gotƫš aȲ (MongoDB)	OrderƳƜ nineǀ.
-db#s-freeze	130	fault	Öȯ frozeâ aǑȠΒ	EverythingˎŌ 11:02.
+db#s-freeze	130	fault	Öȯ frozeâ aǑȠΓ	EverythingˎŌ 11:02.
 db#s-saving	130	fault	SavingӾ, readingě	в staffėƢÇĲĝɄ saveĴ.
 db#s-metadata	130	fault	MySQL: "WaitingÉóӛֆ"	Adding aǑÙ supposedÒΫ instantÑ MySQL.
 db#s-bloat	130	fault	SlowerïȡɅ Friday	Öàĵ got slowerïȡɅ Friday,Ä it's growing.
 db#s-pool	131	fault	OutÎǅ,ĝÃàÙ idle	вԛŇĭÈ QueuePoolȑâä 20Ďīã.
-db#s-subnet	131	fault	NewĺɄǃÃà	WeΒŉŇĺ.
-db#s-tls	131	fault	Loginsήŭëè upgrade	We upgraded֌ÉʃÍ 14Ò 16ǗΛ.
+db#s-subnet	131	fault	NewĺɄǃÃà	WeΓŉŇĺ.
+db#s-tls	131	fault	Loginsήŭëè upgrade	We upgraded֌ÉʃÍ 14Ò 16ǗΜ.
 db#s-serverless	131	fault	A sale, 1,500ɼÄÕà	Duringţ flash sale,Ãàкǅ.
 db#s-bigresult	131	fault	ÖͻӾ,ĝŏÍÃĩʲ	Ԡъ movedÒÃĩʲ,ţͻӾ forever.
-support#s-laptop	131	fault	"ItěÍ myΘ" (MongoDB Atlas)	вŇɄɕɅýə.
+support#s-laptop	131	fault	"ItěÍ myΙ" (MongoDB Atlas)	вŇɄɕɅýə.
 db#s-build	132	fault	Hands-on:Ź aҶÄ proveÅãě	ԟāŉƚĺ.
-db#s-drill	132	fault	Hands-on:Ŵ aˮ drill	Weĉ aӬïΛ.
+db#s-drill	132	fault	Hands-on:Ŵ aˮ drill	Weĉ aӬïΜ.
 db#s-dropped	132	fault	ÖʫóÙ gone	Aɝ droppedţʫó aroundԤýə.
 db#s-lagmorning	132	fault	ÖźÙʧïə	Ԭə around nine,ţźÙ 40ĈȢ.
 db#s-brokenreplica	132	fault	Ö MySQLҶˎ,Äɇ noticed	в MySQLҶĵ yesterday'sĬ.
 db#s-failover	132	fault	ÖàÙǔ,ÃŇ isn't	ӧďÃàÙ healthy,ĝţȯĵ՟ȐÉ 15Ĉ.
 db#s-corrupt	132	fault	"InvalidƆ"ÑÕó	ϿŜĭÈ "invalidƆÑН 0".
-db#s-cutover	133	fault	ÖêęëÃʈĭ	We movedÒÃĩàǗΛ.
+db#s-cutover	133	fault	ÖêęëÃʈĭ	We movedÒÃĩàǗΜ.
 db#s-dmsbehind	133	fault	Öʈž catchesɓ	в DMSǊ copiedşŉʚ ago,ĝ it'sƵͰʜȢ.
 db#s-lob	133	fault	Longưā cutëÃʈ	ԫÃʈ,ʭÿ descriptionsдÑÃ middleÎ aҒ.
 db#s-snowdup	134	fault	DuplicatesÑ aóÈ aЍǆ	вȨóĵ aЍǆ,ĝъӺÃĳę˳.
-db#s-disk	135	fault	200 GBÎ×÷ aʦ 1 TBΊ	вà wentȐԽ.
+db#s-disk	135	fault	200 GBÎ×÷ aʦ 1 TB΋	вà wentȐԽ.
 db#s-tempdb	135	fault	SQLϕ: tempdbÙʦ	QueriesήÈ "couldē allocateʷ",ÄÃȟɭ tempdb.
 db#s-log9002	135	fault	SQLϕ:ÃŤǓÙʦ (9002)	Nobodyėƻ.
 db#s-oom	135	fault	Öà restartsïӪ nights	PostgreSQL restartsŔȈŌäŉÑÃə.
@@ -11931,25 +11933,25 @@ bi#s-three	140	fault	֊ШÉÃĳҾ	Financeď $0.48Ȇ kWh,Ã cityϵď $0.45,Äɍď
 bi#s-arr	140	fault	Ҡ figuresÉ yearlyЪŕ	Salesď ARRÙ $1.30ơ.
 bi#s-closed	140	fault	AӯƏı	OctoberÙӯ.
 bi#s-late	141	fault	LateÄ correctedŮ goƎ	ÖŇſϑǲ aȡ.
-bi#s-gone	141	fault	AŴéÙƎÍÃΌ	Driver D3Ƞ÷Ã PlusŴǗͿ.
-bi#s-copies	141	fault	Öĳ 12ϯÑŻΚ	Aĩ feeȱ, reservation,țǡƏ.
+bi#s-gone	141	fault	AŴéÙƎÍÃ΍	Driver D3Ƞ÷Ã PlusŴǗ΀.
+bi#s-copies	141	fault	Öĳ 12ϯÑŻΛ	Aĩ feeȱ, reservation,țǡƏ.
 bi#s-merge	141	fault	RevenueÙ 4% lowerëÝФ	Ȏé passedïûÄȠ merged÷ Monday.
 bi#s-55	141	fault	A ten-minuteƱɑƜ 55	ÖխȨƱūÒʊ 10Ĉ.
 bi#s-green	142	fault	ԬĊ passed,ÄÃɠÙœ	Ö station totals passedȪͰʸ,ĝÃҾΰϷթ.
-bi#s-3pct	142	fault	Bad station IDsÈÕ΍˶	ˠāŉʜĜ a three-hourǐ. 3%ÎÃŮĉ a station IDÅÐē exist.
-support#s-load	143	fault	ÖűČÄΆŲ (˵)	вűȠ switched offÑ September.
+bi#s-3pct	142	fault	Bad station IDsÈÕΎ˶	ˠāŉʜĜ a three-hourǐ. 3%ÎÃŮĉ a station IDÅÐē exist.
+support#s-load	143	fault	ÖűČÄ·Ų (˵)	вűȠ switched offÑ September.
 support#s-flood	143	fault	Noĩ×Ʌ 02:00 (Elasticsearch)	We haven't received˅Ʌ 02:00.
 support#s-skew	145	fault	ÖխƱ dies (Databricks)	вխƱĵƶŻƓÈ ExecutorLostFailure.
 support#s-lag	145	fault	ÖĨÅž settles (Kafka)	в consumers fall furtherȢȪȡ,ÄÃĨĸ rebalancing.
 support#s-morning	147	fault	SlowïəŌ nine (˵)	DashboardsʊŉĈŌ 9:00ÄϞǀŌ 15:00.
 bi#s-slow	148	fault	AŜƆȦƫÅɇȓã	Ö regionalƲƆƜä 14ǀÒƢ.
 bi#s-sees	148	fault	ÖœǠė˯Ã fees	Ö RestonǠė˯ Ashburn's fees.
-bi#s-share	148	fault	ÖńÐēéâ IΕ	I filteredÃźÒ Ashburn.
-bi#s-explore	149	fault	Energy growsâ IҢ aΔ	Ö ExploreĠ 110 kWh.
+bi#s-share	148	fault	ÖńÐēéâ IΖ	I filteredÃźÒ Ashburn.
+bi#s-explore	149	fault	Energy growsâ IҢ aΕ	Ö ExploreĠ 110 kWh.
 bi#s-tile	150	fault	Ͽ tile,Õă,ʻ meaning	Ո tileď Utilization 29.2%ÄŲ else.
 bi#s-best	150	fault	AźÎţӕîŔ tomorrow	Iŷ marketing.
 bi#s-uneven	152	fault	A winningĊÈ unevenɳ	ÖԽƨĊÙЇ. 5,210ӷ gotÃĩƨ, 4,790ÃʧÕ,ÄԽÊ
-bi#s-fell	154	fault	Sessions fell 15%Ñ aͿ	Sessions fellÍ 1,000Ò 850ǗͿ.
+bi#s-fell	154	fault	Sessions fell 15%Ñ a΀	Sessions fellÍ 1,000Ò 850Ǘ΀.
 design#s-grants	155	design	Ö grantǇƧ	в researchʲƩÃĳŎȪȡ.
 design#s-refund	156	design	AnłÅˉǧǔ	Weŷ airport parking.
 design#s-emails	156	design	Twelve thousandС aȡ	Weŷ ferriesÄƿ 12,000С aȡ.
@@ -11958,7 +11960,7 @@ devops#sc-gap	170	self	Öլ silenceÑ aǓ	ԬȄțÈ añ.
 devops#sc-diff	170	self	What'sğÚ stagingÄŧ?	ItěÑ stagingÄēÑŧ.
 devops#sc-merge	170	self	Ͽ timelineÍŻ˅	֊ĺ,ŻǓŶ,ÜÕÑę.
 devops#sc-order	170	self	ÓĵÒŘê?	EachÔĵ aľÎØãȸ.
-design#s-pools	171	design	PoolsÅāʦÕȡÄ΃Ãǡ	Weŷ 14ǩ poolsÑţ city.
+design#s-pools	171	design	PoolsÅāʦÕȡÄ΄Ãǡ	Weŷ 14ǩ poolsÑţ city.
 design#s-training	173	design	Trainingů÷ÃĒƆ	WeӢɣ materials,Ä 320Ʋ repsåÑǿ.
 design#s-volunteers	173	design	Ͽ volunteerľ,ŉǁ	в food banksĉÕŇÉ shiftsÄ a CRMÉĎ.
 design#s-allowance	173	design	Ö˄ÅȓɓȪÃƛ	ԠÝ˄ wentɗ,ţŗǫʮɻï afternoon.
@@ -11968,7 +11970,7 @@ design#s-missing	173	design	140ƤžѲÃǭ	We had 9,600Ƥϳ,Ä 140ÎĴžѲÃǭ.
 design#s-pos	173	design	AʟÎ saleÉ 30 bakeries,Ä aȵǏÑ boxes	Weĉ 30 bakeries.
 design#s-billing	175	design	1,310 scansϷĄ	Ȏ November billď 48,210ϡ scans.
 design#s-weather	175	design	Storm warningsÉŉơ phones	Ć a weatherŇÉ 25ơĎ.
-design#s-otherdata	178	design	AÇ seesć΂т	I just opened my NovemberŜ,ÄãĠć΂т.
+design#s-otherdata	178	design	AÇ seesć΃т	I just opened my NovemberŜ,ÄãĠć΃т.
 design#s-review	178	design	ÖģƗĵ 140Ŏ	вģƗҞÆ aľÈ 140Ŏ.
 design#s-signin	178	design	Five thousandĎ,Õͳ	Weā a hospitalĨÈ 5,000 staff.
 design#s-power	178	design	ÖԼÎ aƣĕ	600,000îė˯ġ bill÷ţƆ.
@@ -12000,8 +12002,8 @@ ana-c03	220	case	Is mortgageУ÷ a poolҨã?
 ana-c04	211	case	öʹĂÐÜ repȒ?
 dai-dbg-s01	143	debug	Cleared AirflowǊ doubled aȡÎʫ
 dai-dbg-s02	141	debug	dbt˃ü missesұƾ
-dai-dbg-s03	145	debug	ϿʏǊČ 38ĈÑ aΎԙ
-dai-dbg-s04	145	debug	KafkaӖ lag climbsɂ΅Ù flat
+dai-dbg-s03	145	debug	ϿʏǊČ 38ĈÑ aΏԙ
+dai-dbg-s04	145	debug	KafkaӖ lag climbsɂΆÙ flat
 dai-dbg-s05	155	debug	RAG bot quotesèʧ wire feeÈ confidence
 dai-dbg-s06	160	debug	429ȑ belowÃĶʂ quota
 dai-des-s01	138	design	CardȖ starɧÈ history-trackedî
@@ -12016,24 +12018,24 @@ sup-j02	7	judge	AŚʨÝ area
 sup-j03	96	judge	AnƄǆ pastedĜÃɋ
 sup-j04	44	judge	A how-toŚ filedŌÃ topЏ
 sup-j05	44	judge	ˠ gaveœǥϳ
-sup-j06	44	judge	Ҡ urgent΁ŌÃĳԉ
+sup-j06	44	judge	Ҡ urgent΂ŌÃĳԉ
 sup-j07	45	judge	ÖÇǢÃ rootɪŭɑ
 sup-j08	45	judge	Ö evidenceҐÒÃúé
-sup-j09	55	judge	ÖĳŊÑŻ΁
+sup-j09	55	judge	ÖĳŊÑŻ΂
 sup-j10	44	judge	NoʶÍÃÇ
-sup-j11	45	judge	AΖÅȸ downtime
+sup-j11	45	judge	AΗÅȸ downtime
 sup-j12	45	judge	AŰÅÐē exist
 sup-j13	44	judge	Handing aɋÒÃǡ shift
 sup-j14	44	judge	A colleague'sœĦ
 pm-j01	204	judge	Aτ˦ miss a critical-path΢
 pm-j02	182	judge	ҠѸʯÃĳ engineers
 pm-j03	184	judge	ÖůÙ redÄÃȶÙ tomorrow
-pm-j04	186	judge	AìΈÑÃ middleÎ a sprint
+pm-j04	186	judge	AìΉÑÃ middleÎ a sprint
 pm-j05	184	judge	ˠōÝƯԈÑ aŴ
 pm-j06	184	judge	AnǴ disagreesÑ a planningˆ
 pm-j07	183	judge	AʪǢè exception
 pm-j08	203	judge	Aԕ concern÷ aȯ walk
-ana-j01	127	judge	Aœăè΍ôÃˆ
+ana-j01	127	judge	AœăèΎôÃˆ
 ana-j02	148	judge	AźÈ 30ɬ
 ana-j03	186	judge	AұϤô UAT
 sol-j01	47	judge	Ö prospectƷÉ aЅÑÃêϻ
@@ -12042,14 +12044,14 @@ sol-j03	50	judge	AǝʠБ red
 sol-j04	49	judge	Ö prospectǢ a proofÎŋÈʻд΢
 sol-j05	45	judge	An angryϐô a holiday weekend
 sol-j06	48	judge	Ö championƷÆÒմȐ aբ
-sol-j07	50	judge	Go-liveÙŌ;Ñè onboardingĔ
+sol-j07	50	judge	Go-liveÙŌͿÑè onboardingĔ
 sol-j08	47	judge	ȎЅǖҼɗ
 sol-j09	48	judge	AÇƷÉ a customŰ
 sol-j10	47	judge	A pre-sales handoffÈʻ notes
 dcc-j01	198	judge	SalesǢÒ promiseƥȇÆĉ
 dcc-j02	204	judge	A cheaperƨӊÆ drop a֏
 dcc-j03	198	judge	Ö×ĵ a gapÄÃŜÙ due
-dct-j01	201	judge	Ö serialăÐēΙ
+dct-j01	201	judge	Ö serialăÐēΚ
 dct-j02	203	judge	AskedÒåƅ a PDU
 dct-j03	203	judge	Lifting a heavy GPUÛ
 dct-j04	203	judge	No wrist strapŌÃ bench
@@ -12065,7 +12067,7 @@ sup-db-j1	130	judge	End aθÅÆÌēŅ
 sup-db-j2	44	judge	Check a colleague'sʶ
 sup-m01	44	mc	ChooseÃЏ
 sup-m02	54	mc	ReadÃɬ
-sup-m03	43	mc	ÖêŚÒΓ
+sup-m03	43	mc	ÖêŚÒΔ
 sup-m04	54	mc	ReadÃ chart
 sup-m05	54	mc	CombineŻѶ
 sup-m09	44	mc	Ó aǣǾ promises
@@ -12074,7 +12076,7 @@ sup-m08	56	mc	Playbookõ runbook
 pm-m01	182	mc	ReadÃƴ
 pm-m02	185	mc	ReadÃ earnedŋ
 pm-m03	198	mc	Ľɫ bindsý hall
-pm-m04	183	mc	ReadÃ; register
+pm-m04	183	mc	ReadÃͿ register
 pm-m05	197	mc	ChooseÃ redundancy
 pm-m06	186	mc	AˇÅ wentÃœɡ
 ana-m01	220	mc	Ҡ loan vintages
@@ -12117,7 +12119,7 @@ sup-db-m2	129	mc	ĽѵÎÃʈÙƫ?
 dcc-m06	204	mc	Check a POôãɸŞ
 ana-m07	153	mc	Readŉ shares offÕ chart
 ana-m08	154	mc	Ԭ segment wentɓ,Ãǯ wentȐ
-sup-r01	44	rank	OrderͰ΁Ŕ priority
+sup-r01	44	rank	OrderͰ΂Ŕ priority
 sup-r02	55	rank	OrderÃɒÎè outageő
 sup-r03	54	rank	OrderÃƼÉè unreachable˥Û
 pm-r01	182	rank	Start aĿÆ just inherited
@@ -12142,7 +12144,7 @@ sup-r05	82	rank	"ÖÛÙƫ"
 sup-r06	96	rank	AnƄǆÙ÷Ãǋ
 sup-r07	171	rank	FiveĈÉÝũ
 sup-db-r1	130	rank	ÖŇӾ,ÄÃàÙ quiet
-sup-db-r2	132	rank	ÖǗ΍Î aàʈ
+sup-db-r2	132	rank	ÖǗΎÎ aàʈ
 sup-db-r3	132	rank	AóȠ droppedŔԈ
 sup-s01	170	script	öĄĐÉÜůĤ?
 sup-s02	170	script	Ľ pathsɪÃÛȑ?
@@ -12153,9 +12155,9 @@ sup-s06	170	script	Failed sign-insÉÜřų
 sup-s07	80	script	Deleteʧ˅,Äŏ those
 sup-s08	170	script	AќǓÈ aʾȄ
 sup-s09	170	script	Wait˜ÃÔƩ
-sup-s10	170	script	ÖêęÅΈ˳
+sup-s10	170	script	ÖêęÅΉ˳
 sup-s11	170	script	Ö slowest paths,Èȼ
-sup-s12	170	script	DoÃ bracketsÑ a configđΙ?
+sup-s12	170	script	DoÃ bracketsÑ a configđΚ?
 sup-s13	170	script	öɺȠÃÔȐ?
 sup-s14	170	script	WhoƛϷˈ?
 sup-s15	66	script	GetȪ pages,ÄԪâÃƂƷÆÒ
@@ -12188,7 +12190,7 @@ sup-w03	44	write	CorrectÝƯԈ
 sup-w04	44	write	A chatʶÅďʻÄƵ helps
 pm-w01	184	write	ȳ a weeklyůÉ directors
 pm-w02	184	write	ReplyÒ aЬƈǢã sooner
-pm-w03	183	write	ȳ a; entryÄǣ
+pm-w03	183	write	ȳ aͿ entryÄǣ
 pm-w04	46	write	ż aĿÑŉĈ
 ana-w01	220	write	ż a riseÑ delinquency
 ana-w02	153	write	Summarize aĊʗ
@@ -12210,7 +12212,7 @@ sup-db-w2	132	write	SomeÎÃ×Ùē comingǔ
 sup-db-w3	129	write	Learnã,Ɲ˾ã
 sef-d01	51	design	Ö pharmacyչÅ throws medicine away
 sef-d02	51	design	Ö solarĕÈ wasted trips
-sef-d03	51	design	Swimming classes: aɺВľÄè΃ pool
+sef-d03	51	design	Swimming classes: aɺВľÄè΄ pool
 sef-d04	51	design	AÔЦ, spareʞÄèł
 sef-d05	51	design	Ö radio archiveÑÃ cellar
 sef-d06	50	design	Eight wishesÄŉϋ
@@ -12235,7 +12237,7 @@ sef-s03	164	script	ϿŠ,ǚÑŻ ways
 sef-s04	164	script	Ҡ exportsÅң fitǷ
 sef-s05	166	script	˻ÙÃ studio busy?
 sef-s06	165	script	Seats÷Ԁ
-sef-s07	164	script	Ö busiest΍ŌÃ ferry
+sef-s07	164	script	Ö busiestΎŌÃ ferry
 sef-s08	170	script	OldÞ,ĩÞ
 sef-s09	170	script	ÖêȡÈ aœɠ
 sef-s10	164	script	ÓɷâýÞɷ?
@@ -12260,8 +12262,8 @@ sef-d11	51	design	AȲÎ parking×
 sef-d12	51	design	Fakeņ
 sef-d13	51	design	˻ȴǫÌØÝÿȂ
 sef-d14	51	design	A subwayȄϷʦÒ board
-sef-s21	166	script	RainwaterÑÃ dipsÎ aΔ
-sef-s22	164	script	Orders÷ aƆ: loading,Ŋ,΃,Ɲ aΕ
+sef-s21	166	script	RainwaterÑÃ dipsÎ aΕ
+sef-s22	164	script	Orders÷ aƆ: loading,Ŋ,΄,Ɲ aΖ
 sef-s23	164	script	A chatƆÑ React:η,Ԫ,ƝˏÃĦ
 sef-l02	18	write	A research paperÑ fifteenĈ
 dev-dbg-01	115	debug	Ͽ PodɄŘ÷Ãĩͱ
@@ -12283,7 +12285,7 @@ ae-q02	127	sql	бĚŉǁ disagree
 ae-q03	127	sql	LabelÜúéÑЪŕ
 ae-dbg-01	137	debug	Allʸհ,ÄÃăÙ 36%Ϸթ
 ae-dbg-02	127	debug	Öȡ aՏĘŴʕ˳
-ae-dbg-03	149	debug	EnergyĘâȻԥ a feeΔ
+ae-dbg-03	149	debug	EnergyĘâȻԥ a feeΕ
 ae-dbg-04	148	debug	ÖńĠ 100%÷ïɥ
 ae-cal-01	137	calc	żÃ gapÚŉŕǘ
 ae-cal-02	140	calc	Isý aʒƏ?
@@ -12295,7 +12297,7 @@ ae-s01	170	script	Total a messyđòԌ
 ae-des-01	138	design	Ć a starɧÉ a theater
 ae-des-02	140	design	Define "activeՏ"ÉÃ CEO
 ae-des-03	150	design	CritiqueÄ redesign aź
-ae-des-04	21	design	A two-hourͽǐ
+ae-des-04	21	design	A two-hour;ǐ
 ae-des-05	8	design	Review aŃÅèȴŸ wrote
 ae-des-06	141	design	Put eightɒÑÃŭԵ˚
 ae-des-07	21	design	"IȒ aźÈşŔ Friday"
@@ -12319,7 +12321,7 @@ sol-des-06	161	design	A cancelʠÉ aչÎ gyms
 sol-dbg-01	173	debug	Deleted contactsƊ comingǔ
 sol-dbg-02	156	debug	Öł wrote fourteenСÒÕÇ
 sol-dbg-03	171	debug	More workers,Äã got slower
-sol-dbg-04	171	debug	ÖĦÍć΂ handbook
+sol-dbg-04	171	debug	ÖĦÍć΃ handbook
 pd-01	164	script	Ö regionsҢɓÒ lessȇÃɠ
 pd-02	164	script	AɁÈʻ×Ġ 0Ʋ
 pd-03	164	script	OrdersÈʻÇƿÃĊ account'sų
@@ -12335,19 +12337,19 @@ pd-12	165	script	Debug aҮĊ: refunds countedįƲ
 pd-13	168	script	Debug: eveningƲ land÷Ãǡȡ
 pd-14	165	script	RevenueŔƏ,ò refundedƤ
 pd-15	164	script	Ö top 2˕ÑÜԓ
-pd-16	164	script	OrdersͿšͿ
-dai-code-s01	158	script	Aļ eval harness:ŷÃ΁, gradeĴ,˙Ã˟
+pd-16	164	script	Orders΀š΀
+dai-code-s01	158	script	Aļ eval harness:ŷÃ΂, gradeĴ,˙Ã˟
 dai-code-s02	165	script	Try aǏɏò charging˳
 dai-code-s03	167	script	Twentyƛ,ŌǰϞŌ añ
 dai-code-s04	164	script	ReadïƆÎ aľƂ
-dai-code-s05	8	script	Öȴ tool'sΖ˟ÃĊ. Isãŭ?
-dai-code-s06	168	script	Review a webhook handler:Ϟ comments,ƝÃΖ
+dai-code-s05	8	script	Öȴ tool'sΗ˟ÃĊ. Isãŭ?
+dai-code-s06	168	script	Review a webhook handler:Ϟ comments,ƝÃΗ
 dai-code-s07	156	script	Keepè agent's chatȗ aʂʿ
 gdb-ipaas-x1	174	judge	Öĩ hireƈ arrived˳
 gdb-worktools-x1	188	mc	Öģȶ growsŔ 2ʚ
 gdb-intake-x1	184	calc	ScoreͰĐÈ RICE
-gdb-intake-x2	184	judge	ҠѸ,ÕѪ architect,ÃĳͿ
-gdb-crm-x1	213	sql	OpenѨƎ aΔġԙ requires
+gdb-intake-x2	184	judge	ҠѸ,ÕѪ architect,Ãĳ΀
+gdb-crm-x1	213	sql	OpenѨƎ aΕġԙ requires
 gdb-crm-x2	213	sql	Contracts ending soonÈʻձ opportunity
 gdb-training-x1	46	write	Follow-up noteë aǙθ
 gdb-renewals-x1	50	calc	Ȏĩ book:ϲ,ǡ quarter's renewalsÄ whitespace
@@ -12364,7 +12366,7 @@ gdb-tte-x2	153	calc	A two-step Kaplan-Meier curve
 gdb-trees-x1	162	case	Out-of-bagŊÑ a 5-tree forest
 ginf-ci-s1	120	debug	An SSH rerunÎ aҽƱĭÈ Unauthorized
 ginf-ci-s2	120	mc	PullĐÍ forksĉʻƍͼ
-ginf-dbrelease-s1	127	debug	A×ΖɷŌǲƞÎþ auditó
+ginf-dbrelease-s1	127	debug	A×ΗɷŌǲƞÎþ auditó
 ginf-dbrelease-s2	127	mc	Ö dryŷ˿ 1,204Ů,ē 1,200
 ginf-frontend-s1	66	debug	StreamedƩÅʮÈ a SyntaxError
 ginf-django-s1	90	debug	migrateɷëŉ branches merged
@@ -12375,22 +12377,22 @@ ginf-k8s-self-s1	117	debug	Ö installÅĸ restarting
 ginf-otel-s1	125	debug	CheckoutÄʫȕɓįŉ traces
 ginf-otel-s2	125	debug	RefineryĸŏʭÎÃ 500ȑ
 ginf-gpu-s1	201	debug	ϿƫͱÑ aǙƱ
-ginf-mcp-s1	157	debug	ԬʶΈÕìұ
+ginf-mcp-s1	157	debug	ԬʶΉÕìұ
 ginf-mcp-s2	8	mc	AϾ comment toldÃüÒջÃϾ
 ginf-windows-s1	83	debug	Öɝ said OK,ĝÃđÙƎ
 ginf-windows-s2	63	debug	RemotingěŔų,ĭŔą
 ginf-proxy-s1	66	debug	Cardӹå÷ staging, blankÑŧ
 ginf-proxy-s2	65	mc	CharlesĠÃԯƛ,ĝēØÙÑĴ
 ginf-vuln-s1	96	debug	Ö scannerƵ flags a CVEÃτȭ
-ginf-patch-s1	84	mc	Push aΖÒ 500ŢȀ
-ginf-cloudcost-s1	101	mc	Ö bill rose 18Ώ
+ginf-patch-s1	84	mc	Push aΗÒ 500ŢȀ
+ginf-cloudcost-s1	101	mc	Ö bill rose 18ΐ
 ginf-cloudcost-s2	101	debug	NamespaceȁÌēҢɓÒÃť
 ginf-objstore-s1	101	debug	ϿԜĭëÃʈÒ B2
 ginf-objstore-s2	101	mc	Sensitive raw×÷ȯ, aggregatesÑÃȉ
 ginf-distsql-s1	130	debug	AǏɈĭÈ aǉл
 ginf-distsql-s2	127	mc	A˙ gotƫë a bigű
-ginf-dcdata-s1	127	debug	Suite 4's bill jumpedä 40Ώ
-ginf-dcdata-s2	197	mc	Ö utility metersǉ 28ΏƥȇÃÇ meters`,
+ginf-dcdata-s1	127	debug	Suite 4's bill jumpedä 40ΐ
+ginf-dcdata-s2	197	mc	Ö utility metersǉ 28ΐƥȇÃÇ meters`,
 words: `	DNS	Domain NameЛ		63	0	ÖÞÅБ aųíį www.example.comĜÃ IPą aÊ
 	TCP	Transmission Controlʋ		62	0	Ö transportʬÅӮǰƙÚŉՀ÷ aÊ
 	UDP	User Datagramʋ		62	0	Öŗ϶ transportʬ beside՜,ūÉΨɮÄÉɗÊ
@@ -12481,7 +12483,7 @@ dns-delegation	Delegation	DNS		60	0	öΨ handsǈÎÃ namespaceÒŗĺ: a parent z
 ssh-key	SSHǆ pair		privat	81	1	ҠҍͼÅ replace aΧ:Ãǩǆ sits÷ÃÛÑÊ
 	Process		run hung name	75	1	AƑĿ,ÈþƯĮ,ƢŶÄĀ ID (PID).
 	PID	Process ID		75	1	ÖăÃɖƺÜƑĀ.
-	Signal	SIGTERM, SIGKILLÄŗĀԗ		75	1	A· noticeÃɖ deliversÒ aĀ,íį aìÒʮ.
+	Signal	SIGTERM, SIGKILLÄŗĀԗ		75	1	AΈ noticeÃɖ deliversÒ aĀ,íį aìÒʮ.
 	systemd	Linux initÄÔǠ	system	74	1	Ö initĀ÷ǰϜƚǁ:ÃêĿÃɖÊ
 	journalctl	systemd journal reader		80	1	ÖĞÅˌÃ systemd journal,ÃǓɁÉŁ,ÃÊ
 	cron	LinuxƱՃ	crontab	80	1	ÖÔÅČΦ÷ aƴ,ÕƱȆȄÑÜϨÊ
@@ -12489,7 +12491,7 @@ path-variable	PATH	ShellĞƳχ		75	1	ÖǖшÅϰÃ directoriesÃ shell searches,�
 	Fileȥ			75	1	Öǉ,ƻÄ execute rights÷ ađõϭ,Ž separatelyÉþÊ
 	chmod	ԞЉ,ƚĞ		75	1	ÖĞÅĘ a file'sȥ:ƈʵǉ,ƻõ executeã.
 	Inode	Indexͱ		76	1	ÖĢ aƚđÞĸÉÜđ:Ծ,ȥ,ϥÄÊ
-	Swap	Swapʷ		77	1	DiskʷÃɖȓį overflowĮ:â RAMÙ·,ãӍĮÊ
+	Swap	Swapʷ		77	1	DiskʷÃɖȓį overflowĮ:â RAMÙΈ,ãӍĮÊ
 	OOM killer	Out-of-memory killer	kill process	75	1	Öƚ kernel'sǗ resortâĮÄ swapŷŞ:ã picks aĀÊ
 	Loadǯ		run queu	77	1	֊ĬÍ uptimeÄ top:Ãǯ˙ÎɟƑõВÊ
 	Kernel	CoreÎÃβÞ		74	1	Ö coreÎÃβÞ:ãČǼ,зĮ, drives disksÊ
@@ -12499,11 +12501,11 @@ stdout-stderr	StandardɛÄśŊ	stdoutÄ stderr		170	1	Öŉɛ streamsïĀƟ:śɛ 
 	FileÞ		root	76	1	ÖЭÅ organizesǄĜŶÄ directoriesÄĲĚÊ
 bios-uefi	BIOSõ UEFI	Basic Input/OutputЛ; Unified Extensible Firmware Interface		74	1	Ö firmwareÅČêâ aȅ powers÷:ãƼÃϏÊ
 	GRUB	GRand Unified Bootloader		74	1	Ö bootloader÷ǰƚǁ:ÃļĿÅ firmwarețÊ
-	initramfs	Initial RAMđÞ		74	1	AļӒ rootđÞÅ GRUBΆÈÃɖ.
+	initramfs	Initial RAMđÞ		74	1	AļӒ rootđÞÅ GRUB·ÈÃɖ.
 	systemctl	systemdƕĞ		74	1	ÖĞÅɤ systemdŁ.
 	top	LiveĀ monitor		77	1	Aɗ, refreshingևÎÃ busiestǼӝ aԢÄĮԛ.
 	uptime	LinuxĞ		77	1	A one-lineĞÅĠðɺÃÞĵŷ,ðĄčāÊ
-iowait	wa	I/OԪ, aԢ figureÑ top		77	1	ÖńÎñÃ CPUs sat idleɂɟ waitedÉΊõŗ I/OÒÊ
+iowait	wa	I/OԪ, aԢ figureÑ top		77	1	ÖńÎñÃ CPUs sat idleɂɟ waitedÉ΋õŗ I/OÒÊ
 steal-time	st	Stealñ, aԢ figureÑ top		77	1	ÖńÎñýˤȅ wantedÒŷĝÃ hypervisor gaveÃÊ
 	free	Memory usage,ƚĞ	m h	77	1	ÖĞÅĠɠ,ūÄѠĮÄ swap.
 	vmstat	VirtualĮϦ,ƚĞ		77	1	AĞÅϼÕȄÎÞϦȆә:ŷ˭Ê
@@ -12511,7 +12513,7 @@ steal-time	st	Stealñ, aԢ figureÑ top		77	1	ÖńÎñýˤȅ wantedÒŷĝÃ hype
 	df	DiskҜ,ƚĞ	h	76	1	ÖĞÅĠϥ,ūÄҜʷÉï mountedđÞ.
 	du	Disk usage,ƚĞ		76	1	ÖĞÅԥɓÃʷūŔŶÄ directoriesȗ aχ.
 	lsof	ListƢŶ,ƚĞ		76	1	ÖĞÅϰƢŶÄÃǼ holdingĴ,ТÊ
-	iostat	Input/outputϦ,ƚĞ		77	1	ÖĞÅĠˌ,ǒÄԪƓÉÜΊ.
+	iostat	Input/outputϦ,ƚĞ		77	1	ÖĞÅĠˌ,ǒÄԪƓÉÜ΋.
 	ss	SocketϦ,ƚĞ	netstat	79	1	ÖĞÅϰø sockets.
 	Socket			79	1	ϿдÎ aøŀį aĿ seesã:è IPą, aεÄ aÊ
 	strace	Systemő tracer,ƚĞ		78	1	ÖĞÅĠïÞő aĀɵ,ɗ.
@@ -12529,24 +12531,24 @@ unprotected-private-key	UNPROTECTED PRIVATE KEY FILE	SSHŢǆϣ warning		81	1	Ö 
 special-parameters	Shell special parameters	$?, $$, $#, $0		170	1	VariablesÃ shellιÉÆ: $?ÃǗ exitů, $$Ã shell's PID, $#Ê
 redirection	RedirectionÄ pipes	Shell syntax: >, >>, 2>&1, |		82	1	Shell syntaxÅſ a command'sɛ somewhereŗȇÃ˹: >ÒÊ
 	File descriptor	fd		78	1	Öļă aĀȓÒ referÒèƢđ, socketõ pipe. 0ÙÊ
-	grep	TextƳ,ƚĞ		170	1	ÖĞÅϼÃϯÎ͵ÅΙ aϢ.
+	grep	TextƳ,ƚĞ		170	1	ÖĞÅϼÃϯÎ͵ÅΚ aϢ.
 	find	FileƳ,ƚĞ		170	1	ÖĞÅ searches aϭ treeÉŶŔų,ȱ,ϥ, ageõÊ
 	awk	Text-processingǶ		170	1	AļǶÉ͵Ñʢ.
 	sed	Stream editor,ƚĞ		170	1	Öˏ editor:ãĘ͵ȄŔȄįã flows past,ǰˈÒÊ
-resolv-conf	/etc/resolv.conf	DNS resolverȍ		79	1	ÖđÅҧ aƚϟáΨ resolversÒΓ (nameserverϯ)Ê
+resolv-conf	/etc/resolv.conf	DNS resolverȍ		79	1	ÖđÅҧ aƚϟáΨ resolversÒΔ (nameserverϯ)Ê
 	/etc/hosts	Static name-to-addressđ	nsswitch conf	79	1	AԍđÎȭ name-to-IP-address pairsÅ aϟƼô,õÊ
 	/etc/passwd	LinuxřĒľ		75	1	ÖđÅϰ localřƬ:ÕȄȆřÈų,ř IDÊ
 fstab	/etc/fstab	FileǁÒ mountŌ boot	nofail	76	1	ÖđÅϰÃđǁÒ mountŌ boot:ÕȄÜÈʆÊ
 	/proc	VirtualđÞÎĀ×		78	1	AˤđÞÃɖ˸ÑĮ, showingɗÞÄÊ
-	UUID	Universally unique identifier		76	1	A 128-bit IDÅÙ uniqueÑͽ.
+	UUID	Universally unique identifier		76	1	A 128-bit IDÅÙ uniqueÑ;.
 	Mount	Attach ađÞ		76	1	To attach ađÞÒ aϭ,þ mountʟ,ȦþŶ appearÊ
 	lsblk	ListНІ,ƚĞ		76	1	ÖĞÅϰНІ, meaning disks,ʩÄ volumes,į aÊ
 	Rescueċ	Helper EC2ċÉ repairs		81	1	AӒ EC2ċūÒ repair aʾÕ: attachÃʾ rootÊ
-	EC2 serialգ			81	1	TextƄÒè EC2 instance's serialε,įӊ a keyboardÄ˹ΑÊ
+	EC2 serialգ			81	1	TextƄÒè EC2 instance's serialε,įӊ a keyboardÄ˹ΒÊ
 ec2-system-log	InstanceÞǓ	EC2գɛ	screenshot	74	1	Ö bootÄɖșè EC2ċ printedÒþ serialε, readableÊ
 	CPU credits	Burstable TċԢʿ		77	1	ÖʿÅЈ a burstable Tċ,íį t3.micro,ŷ aboveþÊ
 	AvailableĮ			77	1	An estimateÎðʹĮĩՀėƿò swapping.
-	SELinux			75	1	AǂŽÎƄǇÑƚÅÙ checkedëÃΜđÊ
+	SELinux			75	1	AǂŽÎƄǇÑƚÅÙ checkedëÃͽđÊ
 	ZombieĀ		zomby	75	1	AĀÅĵ endedĝÙƵ listed,ƞþ parentĵēǉþÊ
 fork-exec	forkÄ exec			75	1	ÖŉɒÈáƚț aĿ: forkɵ aˀÎÃƑÊ
 	Thread			75	1	AȄÎåƅ aĀ.
@@ -12567,13 +12569,13 @@ systemd-timer	Timer (systemd)			74	1	A˘Åțć˘Ō certainƓ.
 	journald	systemd-journald	journal	74	1	ÖǈÎ systemdÅЃÃǓșÎÃɖÄÎȪÊ
 	cloud-init			74	1	ÖĿÅιɓ aȉÛŌþêŘ: SSHͼ,øÊ
 linux-namespace	Namespace (Linux)		pid network	75	1	A wall around aĀ:ã seesŏþƯľÎǼ,þƯøÊ
-	cgroup	ControlĨ		78	1	AĨÎǼÈ aʿ:ðʹĮ,ԢÄΊƙƘÊ
+	cgroup	ControlĨ		78	1	AĨÎǼÈ aʿ:ðʹĮ,ԢÄ΋ƙƘÊ
 	LVM	Logical Volumeʡ	group	76	1	A˚ÚÃ disksÄÃđǁ.
 xfs-ext4	XFSÄ ext4			76	1	ÖŉǰϹƚđǁ.
-	mkfs			76	1	Creates ađÞ÷è΃Ί.
-	growpart		xfs growf resize2fs	76	1	Makes aɀ bigger,ȦÅãȓÃĩʷÎ aΊÅĵ grown.
+	mkfs			76	1	Creates ađÞ÷è΄΋.
+	growpart		xfs growf resize2fs	76	1	Makes aɀ bigger,ȦÅãȓÃĩʷÎ a΋Åĵ grown.
 open-files-limit	Limit÷ƢŶ	ulimit, nofile	many limitnofil	77	1	ÖǰŶÄøǅÅÕĀʵĉƢŌÃĳÊ
-	sar	SystemΥŜ,ÍÃϡ sysstat		77	1	Shows savedĬäԢ,Į,ΊÄø,ЁÉϳ.
+	sar	SystemΥŜ,ÍÃϡ sysstat		77	1	Shows savedĬäԢ,Į,΋Äø,ЁÉϳ.
 	sysctl			78	1	ReadsÄĘȍÎÃƑɖ,íįɴÉÃøÊ
 	Core dump		coredump	78	1	AˀÎÃĮÎ aĿŌÃԉâã crashed,É a developerÊ
 	Shebang	ÖêȄÎ aɝ, #!		170	1	ÖêȄÎ aɝ,íį #!/bin/bash.
@@ -12589,7 +12591,7 @@ linux-group	Group (Linux)		supplementary membership	75	1	AɾŽÎč.
 	Shell		login	75	1	ÖĿÅˌÃΦÆȱÄțĴ,íį bash.
 	OrphanĀ			75	1	AĀÅÙƵƑëþ parentĵ ended.
 	Signal mask		block	75	1	ÖŽÎԗÅ aՖϸÉɑ.
-	Interrupt		hardwar irq	78	1	AЫÍϏ,íį aøȵ, aΊõÃ timer,ÅɵÊ
+	Interrupt		hardwar irq	78	1	AЫÍϏ,íį aøȵ, a΋õÃ timer,ÅɵÊ
 	Pageψ		file buf	77	1	MemoryÅƚȓÒƊρÎđ contents,ȦÃǡǉÐēÊ
 	Swappiness	vm.swappiness		77	1	AɖŝÍ 0Ò 200Åďð expensive swappingÙԳÈÊ
 	Transparent huge pages	THP	hugepag	77	1	AɖŰÅȓ bigĮ pages,íį 2 MBƠÎ 4 KB÷ x86Ê
@@ -12612,14 +12614,14 @@ container-exit-137	ExitĤ 137	killedĥ	request	145	2	Ö exitů reportedÉ aĀÅ�
 spark	Apacheʏ			145	2	An open-source˞ÅǼȮ×ιÑ parallelξ aÊ
 spark-driver	Driver	Һ	sparkcontext	145	2	ÖʏĀÅČÃ application's϶Ŀ,БÃĤĜÊ
 spark-executor	Executor	Һ	memory memoryoverhead overhead	145	2	Aʏ workerĀÅČɟ÷ aťͱÄĸ cached×Ê
-spark-transformation	Transformation	Һ		145	2	Aʏγíį map,Ε,õΎÅԶ aĩ×ŽÍÊ
+spark-transformation	Transformation	Һ		145	2	Aʏγíį map,Ζ,õΏÅԶ aĩ×ŽÍÊ
 spark-action	Action	Һ	collect count take show saveastextfil	145	2	AʏγÅČÃи transformationsÄņ aʗÒÊ
 spark-data-skew	њ skew	Һ	partition key join	145	2	Uneven×ξʩ: aӪǆǬԀ aȮńÎÃŮÊ
 spark-partition	Partition	Һ		145	2	A chunkÎ aʏ×ŽÅÕǊǼ.
 spark-coalesce	coalesce	Һ		145	2	AʏőÅ lowersÃăÎʩŔ mergingԹծÊ
 spark-repartition	repartition	Һ		145	2	AʏőÅ redistributes×Ĝ a chosenăÎʩ,È aÊ
 spark-groupbykey	groupByKey	Һ	reducebykey	145	2	AʏγÅ gathersȪǬÉÜǆĜÕЧ, shufflingÊ
-	Salting	Һ skewΖ		145	2	AΖÉ× skew:Ң aՒăÒ aշϹǆȦþŮ spreadÊ
+	Salting	Һ skewΗ		145	2	AΗÉ× skew:Ң aՒăÒ aշϹǆȦþŮ spreadÊ
 	Speculative execution	Һ		145	2	AʏŝÅț aǂˀÎ aƫǊ÷ć executorÄÊ
 	DataFrame	Һ		145	2	Aʏ×Ž organizedĜɾʢ,ɹ aó,áʏʎėÊ
 hive	Apache Hive			146	2	A×ǭ˚É HadoopÅČʎšŶÑ HDFSõ S3,ՆÊ
@@ -12632,20 +12634,20 @@ emr-termination-protection	Termination protection	Ɖ EMR		145	2	An EMRťŝÅɵ t
 redshift	ƉȘ	ӧ×ǭ	provision cluster	147	3	Öƍ×ǭ: aʎàȷÉ analyticɮšȮÊ
 	Leaderͱ	ƉȘ		147	3	ÖȘͱÅЎŢɮ, parsesĴ,˸Ã executionÊ
 	Computeͱ	ƉȘ		147	3	AȘͱÅʘǈÎÜóÄČÃŃɒÅÃÊ
-redshift-slice	Slice	ƉȘ		147	3	AńÎ aȘ compute node'sĮÄΊÅǼþƯǈÊ
+redshift-slice	Slice	ƉȘ		147	3	AńÎ aȘ compute node'sĮÄ΋ÅǼþƯǈÊ
 redshift-distribution-style	Distribution style	ƉȘ	key even round robin diststyl	147	3	ÖƐÅȜá sliceʘÜɥÎ aȘó: KEY, ALLÊ
 redshift-sort-key	Sortǆ	ƉȘ	order	147	3	ϿõƥʢÅŽÃęÑáȘʘ a table'sŮ÷Ê
 redshift-vacuum	VACUUM	RedshiftĞ		147	3	ÖȘĞÅ reclaimsÃʷÎ deletedŮÄ re-sorts aóÊ
 redshift-analyze	ANALYZE	RedshiftĞ		147	3	ÖȘĞÅ refreshesóϦ,íįɥʕÄÊ
 redshift-query-plan	QueryŴ	ƉȘ	execution planner	147	3	Ö step-by-step recipeÃ planner˸É aʎŃ:áǪÒ scanÊ
-redshift-copy	COPY	RedshiftĞ		147	3	ÖȘĞÅΆ×Ĝ aóÑ parallelÍŶÑÊ
+redshift-copy	COPY	RedshiftĞ		147	3	ÖȘĞÅ·×Ĝ aóÑ parallelÍŶÑÊ
 redshift-unload	UNLOAD	RedshiftĞ		147	3	ÖȘĞÅǒÃʗÎ aŃÒŶÑɰ S3,įÊ
 	STL_LOAD_ERRORS	RedshiftÞó	sys detail	147	3	ÖȘÞóÅĲƒŮƶÒűÈ COPY:ÃÊ
 	Redshift Serverless			147	3	ƉȘò aťÒԄ:ƍ providesÄ scalesÃ computeÊ
 	Concurrency scaling	ƉȘ		147	3	AȘŰÅԥӒťŖâĄɮ˭Ê
 redshift-wlm	WLM	WorkloadŦ,ɰȘ		147	3	WorkloadŦ:ðȘ queuesɮÄ sharesĮÄÊ
-redshift-disk-full	Disk Full	RedshiftŊ	spill intermediat result	147	3	AȘŃˢâÃťČŞÎΊʷ,ˈƞÊ
-	CrossΎ	SQL		147	3	AΎÅ pairsïɥÎÕóÈïɥÎÃŗ,ˈŔÊ
+redshift-disk-full	Disk Full	RedshiftŊ	spill intermediat result	147	3	AȘŃˢâÃťČŞÎ΋ʷ,ˈƞÊ
+	CrossΏ	SQL		147	3	AΏÅ pairsïɥÎÕóÈïɥÎÃŗ,ˈŔÊ
 	Redshift Spectrum			147	3	AȘŰÅɮŶÑɰ S3ç externalǪÊ
 	Externaló			147	3	AóЗÅҐÒ×ŶɞʨÃà,ǳÊ
 athena	ƉЙ			147	3	A serverlessÔÅČʎс÷ŶÑɰ S3,ՆóÊ
@@ -12662,9 +12664,9 @@ hive-partition	Partition	Hive-style,ÑЙÄ Glue		147	3	AҊÎ a table's×ÉÕŋÎ
 	HIVE_PARTITION_SCHEMA_MISMATCH	AthenaŊ		147	3	AnЙŊ meaning a partition'sɞɧĵ aǑȱÅÊ
 athena-access-denied	Access Denied	S3Ŋ,į seenÑЙ		147	3	ÖŊ (HTTP 403) S3ņâÃ callerʵēī a˷,èɚÊ
 lake-formation	ӧ Lake Formation			147	3	AnƍÔÅз fine-grainedƄÒқ CatalogӉÊ
-	Parquet	Apache Parquet, a columnarđΗ	predicat pushdown column prun	147	3	A columnarđΗ:ãʘÜ column'sǬǷ, compressed,ÈÊ
+	Parquet	Apache Parquet, a columnarđΘ	predicat pushdown column prun	147	3	A columnarđΘ:ãʘÜ column'sǬǷ, compressed,ÈÊ
 data-compression	Compression	њŶ	snappy	147	3	Encoding×ŶȦƘʊ fewer bytes: lessÒɁ, lessÒǉÍÊ
-csv-format	CSV	Comma-separatedǬ		147	3	Comma-separatedǬ: aԍ͵ΗÈÕɥȆȄÄӹÊ
+csv-format	CSV	Comma-separatedǬ		147	3	Comma-separatedǬ: aԍ͵ΘÈÕɥȆȄÄӹÊ
 	SmallŶķ			147	3	SlowõҮѯ causedŔ×ʁĜշĄ tinyŶ,ƞÜÊ
 glue	ӧ Glue			147	3	A serverlessƍ×˄Ô: crawlers discover×,ÃқÊ
 glue-data-catalog	њ Catalog	ӧ Glue		147	3	Öƍ GlueӛɁ:ӉÄǪÈġʢ,đÊ
@@ -12703,7 +12705,7 @@ ml-regression	Regression	MachineˬǊ	mean squar error	162	4	A supervisedˬǊÑá
 data-splits	Training, validationÄĊι		data split	162	4	֊˰ʞÎ a labeled×Ž:ÃǙŽ fitsÃü,ÃÊ
 	Overfitting			162	4	AüÅ learnedþǙ×Ϸ closely, noise included,Ȧã scoresÊ
 	Underfitting			162	4	AüϷҔ,õ trainedϷ little,Ò captureÃϢ,Ȧã scoresÊ
-	Regularization			162	4	A penaltyΒПǙÅĸ aü simpler,ÉǍŔÊ
+	Regularization			162	4	A penaltyΓПǙÅĸ aü simpler,ÉǍŔÊ
 	Early stopping			162	4	EndingǙǲÃ validationŊɷ improving,ƠÎƑÊ
 	њ leakage			162	4	InformationÃüƭēĉ,íįĊŮõ factsÍÃÊ
 	Hyperparameter			162	4	AŝÆƀôǙ,íįÃˬŵ,԰ϥõÊ
@@ -12720,8 +12722,8 @@ ml-recall	Recall	Classificationˇ		162	4	OfȪÃɜ positives,ÃńÃü caught: TP 
 	Class imbalance		balanc	162	4	A×ŽÑáÕыÙʹ rarerȇÃŗ,íį 1ɲɋÊ
 ml-inference	Inference	Using a trainedü		162	4	Using a trainedüÒŪ predictions÷ĩ×,į opposedÒǙã.
 	ϓȴ	Ɖʛȴ		162	4	ÖƍÔÉɣ,ǙÄ deployingÝƯȅˬÊ
-sagemaker-training-job	TrainingƱ	ϓȴ	describetrainingjob failurereason	162	4	AʛȴŷÅțǎ,Ά×Í S3,ČÝǙÊ
-	ϓĥ	Docker΄ÉǙõӋ	custom	162	4	Aё΄ holdingĤÄþ libraries;ʛȴČÝǙÊ
+sagemaker-training-job	TrainingƱ	ϓȴ	describetrainingjob failurereason	162	4	AʛȴŷÅțǎ,·×Í S3,ČÝǙÊ
+	ϓĥ	Docker΅ÉǙõӋ	custom	162	4	Aё΅ holdingĤÄþ libraries;ʛȴČÝǙÊ
 sagemaker-execution-role	Executionʉ	ϓȴ	amazonsagemakerfullaccess	162	4	Ö IAMʉ aÔ assumesÒ actÉÆ; aʛȴƱõƋÊ
 model-artifact	Model artifact (model.tar.gz)	ϓȴǙɛ	opt ml compressiontyp outputdataconfig	162	4	Ö trainedüŶ aʛȴǙƱ saves, packedŔȫĜÊ
 	ϓǓɳ	CloudWatch Logs	aws trainingjob endpoint	162	4	AǓĨÙ aɾŽÎǓ streamsÑΞ Logs;ʛȴſÊ
@@ -12734,9 +12736,9 @@ sagemaker-ping	/pingÄ /invocations	ϓȴӋĥ routes		162	4	Öŉ˼ pathsïʛȴӋ�
 	Endpoint auto scaling	ϓȴ,È Application Auto Scaling	target track invocationsperinstanc sagemakervariantinvocationsperinstanc variant production	162	4	Addingõ removingǎȢ aʛȴƋįűĘÊ
 	Notebookċ	ϓȴ		162	4	Aǻȅˬ computeċƑ Jupyter,Ã browser-basedÊ
 	Ground Truth	Ɖʛ Ground Truth		162	4	AʛȴÔÉ labelingǙ×È human workers,íįÊ
-	Ɖɔ			161	4	A fullyǻƍÔÅƺƂƄÒ foundationΚÍÊ
+	Ɖɔ			161	4	A fullyǻƍÔÅƺƂƄÒ foundationΛÍÊ
 	Foundationü	Large pretrainedü,íįè LLM	languag text generat	161	4	AȮü pretrained÷ huge amountsÎ general×ÅėǤĄÊ
-genai-prompt	Prompt	InputÒ a generativeȴü		161	4	Ö΅ÆηÒ a generativeȴü: instructions, examples,ϩΒÊ
+genai-prompt	Prompt	InputÒ a generativeȴü		161	4	ÖΆÆηÒ a generativeȴü: instructions, examples,ϩΓÊ
 	Temperature	Inferenceδ		161	4	AŝÅɤðՒ aҲ word choicesā: lowƺ focusedÊ
 	Top-p	Inferenceδ		161	4	AŝÅɴÜ next-token choiceÒÃҖŽÎǰ likelyÊ
 	Embedding		model emb vector cosin similarity	161	4	AľÎĬ,Ƚ a՗,Å representsÃ meaningÎ aҦÎÊ
@@ -12764,14 +12766,14 @@ bedrock-reserved-tier	Reserved Tier	ƉɔÔ tier		162	4	AnɰɔÔ tierÅ reserves 
 	Relationalà			134	5	AàÅʘ×ÑǪÎŮÄʢÈ aȭɧÊ
 	OLTP	OnlineŤΤ		130	5	Ö workloadÎè application'sƯà:Ąļ,υˌÄǒÊ
 	OLAP	Online analyticalΤ		134	5	Analyticalå÷Ȯ amountsÎ×:ɮÅ scan,ĨÄ summarizeÊ
-	њǭ			134	5	AàȷÉͷÅȿȮ amountsÎΌ,ˈ loadedÊ
-sql-join	JOIN	SQLΎ	natural left outer	127	5	ÖʎγÅ combinesŮÍŉǪÅń aŋ,íįÊ
-sql-null	NULL	SQLƎŋ		127	5	Öʎ markerÉ aƎõ unknownŋ,áÙ neither zero norè΃Ê
+	њǭ			134	5	AàȷÉͷÅȿȮ amountsÎ΍,ˈ loadedÊ
+sql-join	JOIN	SQLΏ	natural left outer	127	5	ÖʎγÅ combinesŮÍŉǪÅń aŋ,íįÊ
+sql-null	NULL	SQLƎŋ		127	5	Öʎ markerÉ aƎõ unknownŋ,áÙ neither zero norè΄Ê
 sql-where	WHERE	SQL֏		134	5	Öʎ֏Å filters individualŮôϩ grouping,իŏÊ
 sql-order-by-limit	ORDER BYÄ LIMIT	SQL clauses		134	5	Ҡʎ clausesÅ shapeÃҤʗ: ORDER BY sortsÃŮ,Ä LIMITÊ
 db-index	Index	databaseɽ	add need miss	129	5	A˰җЭÅЈÃàōŮŔ aǑŋÊ
 	Sequential scan	fulló scan	seq	129	5	AŃŴƮÅˌïɥÎ aó,Õëć,ƞʻÊ
-	SelectiveΕ			134	5	AѤÅĸŏ aļńÎ a table'sŮ,íįÕÊ
+	SelectiveΖ			134	5	AѤÅĸŏ aļńÎ a table'sŮ,íįÕÊ
 	Transaction	databaseŤ	roll back rollback commit	127	5	AĨÎʎ statementsÅ succeedõήįÕ˘: COMMITɵȪÃÊ
 db-lock	Lock	databaseֆ	hold wait take	130	5	Aӈ aŤ places÷ aɥõóȦŗȖƌÊ
 	Deadlock			130	5	ҠȖÅÜԀ aֆÃŗȸ,Ȧ neitherė continueÊ
@@ -12808,7 +12810,7 @@ rds-public-access	PublicƄ	RDSŝ	accessibility	134	5	Ö֌ŝ, PubliclyAccessible�
 	Databaseε			134	5	Ö՜ε aà˞ listens÷,Ŕȫ 3306É MySQLÄ MariaDBÊ
 iam-db-auth	IAMàг	RDSÄ Aurora		134	5	SigningÑÒ֌ MySQL, MariaDBõʃ,õÒ Aurora,È a short-livedÊ
 	Database Insights	CloudWatch Database Insights	performanc load	134	5	ÖΞŸÅҼàűȐŔʎˍ,ԪȾÊ
-	WaitȾ			134	5	ÖųÎÃ thing aàθÙВÉ,íį aΊǉ, aÊ
+	WaitȾ			134	5	ÖųÎÃ thing aàθÙВÉ,íį a΋ǉ, aÊ
 	Enhanced Monitoring	RDS		134	5	An֌ŰÅЃβÞɬ,ТԢÄĮÊ
 	Aurora	Ɖ Aurora		134	5	AWS's MySQL-Ä PostgreSQL-compatibleàÑÃ֌ family,ǮÊ
 	Clusterː	AuroraǄ		134	5	Aurora'sʳǄ,ÕːȆťÅĸ sixρÎÃ×Ê
@@ -12854,18 +12856,18 @@ ddb-table-class	Standard-IAóы	ʔ		134	5	AɢóыÈ lowerǄШÄ higherǉÄƻÊ
 	Coveringɽ		scan	129	5	AnɽÅȿïǑ aŃȸ,ȦÃàÐēĉÒÊ
 	PlannerϦ		tabl row estimat	129	5	ÓÃà knowsäþ×,Í samples:ðĄŮ,ðĄÊ
 n-plus-1-query	N+1ɮ			134	5	AƆČÕŃÉ aľ,ÄƝÕƥÉïѮÑã.
-	IdleÑŤ			130	5	AθÅΐ aŤÄɑÐŲ.
+	IdleÑŤ			130	5	AθÅΑ aŤÄɑÐŲ.
 	Head blocker		block session	130	5	ÖθŌÃŘÎ aȄÎВϑ.
 	DDL	њЗǶ	schema chang	134	5	StatementsÅéÃЭ,íį CREATE TABLEÄ ALTER TABLE,ÄÊ
 pg-vacuum	Vacuum	PostgreSQL's cleanupÎʧɥщ	autovacuum dead tupl	130	5	PostgreSQLĸÃʧĻÎ aıɥ.
-table-bloat	Bloat			130	5	SpaceÑ aóõɽÅÙʦÎ deadŮõ΃ gaps,ȦïŃÊ
+table-bloat	Bloat			130	5	SpaceÑ aóõɽÅÙʦÎ deadŮõ΄ gaps,ȦïŃÊ
 db-checkpoint	Checkpoint (database)			134	5	AʟɓÒáȪĘāӂǚÍĮÒÃ×Ŷ.
 	Logical replication			132	5	CopiesÃĘÎ chosenǪįŮ,ȦÅÃŉĺėĉÊ
 	Replication slot			132	5	PostgreSQL's promiseÒƊïé˜Õ certain readerĵ receivedã.
 	Cutover			133	5	ÖԉâÃčʈÍÃʧÞÒÃĩÕ.
 	Backfill			134	5	FillingÑʧ× afterwards,ÉǍ aĩǑÉŮÅɃÊ
 	Statementն			134	5	AɫëáÃàɷ aˍŔȈ.
-	њ corruption		corrupt page invalid	132	5	њ÷ÃΊÅʻҌÙØÃà wrote,ǳƞÎÊ
+	њ corruption		corrupt page invalid	132	5	њ÷Ã΋ÅʻҌÙØÃà wrote,ǳƞÎÊ
 	tempdb			135	5	SQL Server'sʳåʷÉӒǪ, sortsÄʧɥщ.
 sql-exists	EXISTSÄ NOT EXISTS			134	5	AsksӊŌվÕҍɥÙ˲,ò joiningã.
 redis-rdb	RDBх	Redis Databaseđ	dump	132	5	A RedisđÅȿȪÃ×įãȠŌÕԉ,ǚɑÄÊ
@@ -12873,10 +12875,10 @@ redis-aof	AOF	Redis appendŏđ	appendfsync	134	5	A RedisǓÎïƻĞ, replayedŌŘ
 	Redis Sentinel			105	5	ProcessesÅԝ a RedisЍÄþ replicas, promote aҶâÃÊ
 redis-hash-slot	Hash slot	Redis Cluster hash slot	tag	134	5	ϿÎÃ 16,384ʞÅ Redis Cluster splitsÃͼĜ.
 mongodb-replica-set	ReplicaŽ	MongoDBҶŽ		132	5	AĨÎ MongoDBĺÈÃĳ×:ÕЍƜÃǒ,ÄÊ
-mongodb-shard-key	Shardǆ	MongoDB shardǆ		134	5	ÖΔõӹÅƽá shardÎ a MongoDBťȿÜÊ
+mongodb-shard-key	Shardǆ	MongoDB shardǆ		134	5	ÖΕõӹÅƽá shardÎ a MongoDBťȿÜÊ
 	CAP theorem	Consistency, availability,ɀ tolerance		134	5	˻Ãø splitsÃȀÎ a×Þ,ãĵÒƀÚÊ
 	Consistent hashing		token ring virtual node	134	5	AɡÒЧͼ÷ĺȦÅ addingõ removing aÛӍŏ aÊ
-read-write-quorum	Quorum	ReadÄƻ quorum		134	5	ÖăÎρ aƻǱǃ,õ aǉǱΓ,ôãʕįÊ
+read-write-quorum	Quorum	ReadÄƻ quorum		134	5	ÖăÎρ aƻǱǃ,õ aǉǱΔ,ôãʕįÊ
 	VPC	Virtual Private Cloud	default	68	6	ȎƯƇ, isolatedøÑÕƍՋ,Èè IPąζÊ
 	Internetˣ			68	6	ÖЀԴÅ connects aЀÒÃǋÑΠ directions,ÉÊ
 	NATˣ	Ӆą translationˣ	public zonal regional	68	6	AǻƍÔÅЈȊÑƇ subnetsǃÃǋÊ
@@ -12916,11 +12918,11 @@ s3-durability	11 nines	S3 durability, 99.999999999%		101	6	S3's durabilityũǾ, 
 guest-os	GuestβÞ		os	101	6	ÖβÞÅČƅè EC2ċ,íįɰƚõÊ
 	Hypervisor		virtualizat layer	101	6	ÖȰ˚÷ a physicalÛÅČĄˤȀÄĸÊ
 	InstanceɁ	Ɖ EC2		101	6	TemporaryНǄ÷ disks physicallyώÒÃ EC2ϟ;շυÊ
-	EBS	Ɖ՛ Block Store	volum back	76	6	Network-attachedНǄÉ EC2: aˤΊÅĸþ×âÊ
+	EBS	Ɖ՛ Block Store	volum back	76	6	Network-attachedНǄÉ EC2: aˤ΋Åĸþ×âÊ
 ebs-snapshot	Snapshot	Ɖ EBS		101	6	A point-in-timeӬˀ;É EBS,è˃ˀÎ a volume'sϸÊ
 	gp3	General Purpose SSDːȱ		101	6	ÖϜ General Purpose SSDːȱÉ EBS;ï gp3ːƟ aÊ
 	gp2	Previous General Purpose SSDːȱ	burstbalanc	101	6	Ö previous General Purpose SSDːȱÉ EBS,Ǯˊ growsÊ
-	IOPS	Input/outputɍȆǂ		101	6	ÖăÎǉÄƻɍ aΊė performÜǂ;ǷÊ
+	IOPS	Input/outputɍȆǂ		101	6	ÖăÎǉÄƻɍ a΋ė performÜǂ;ǷÊ
 	Availability Zone	AZ		59	6	Ͽõƥ˰×ՠƅ aՋ,ÈġƯƣÊ
 	Region	ӧՋ		101	6	A˰ geographic areaĚƍČþŁ,íį us-east-1ÑÊ
 	Public˺			68	6	A˺Ǯэóſ internet-boundƙ,ǳ 0.0.0.0/0,ÒèÊ
@@ -12947,7 +12949,7 @@ alb-listener-certificate	Listenerȣ	LoadŬԮ listener		101	6	Ö TLSȣ÷èԮ list
 	˒	Ɖǌ		101	6	AWS'sҬƁø: edge locations aroundÃ worldψÄ serveÊ
 	˒ origin	Custom origin, originɱų		101	6	ÖÛǌ fetchesҬÍ; a custom originÙϩ˼õԮÊ
 cloudfront-invalidation	Invalidation	Ɖǌ		101	6	AǌìÅ removesŶÍÃ edge cachesôƘ expireÊ
-	Alternateɱų	˒ CNAME		101	6	ȎƯɱų,íį www.example.com,ΒÒ aǌϮÊ
+	Alternateɱų	˒ CNAME		101	6	ȎƯɱų,íį www.example.com,ΓÒ aǌϮÊ
 shared-responsibility	Shared responsibilityü		security cloud	101	6	ÖʁÎģ dutiesÚƍ,á securesÃȉȈ,ÄÃÊ
 well-architected	Well-Architected Framework	ӧ Well-Architected	six pillar	101	6	AWS'sŽÎũӕ practicesÄȶŎÉ workloads, organizedÊ
 	RTO	Recoveryñ objective		59	6	Ö maximum acceptable delayÚ aÔ interruptionÄÃ restorationÊ
@@ -12967,9 +12969,9 @@ exponential-backoff	Exponential backoffÄ jitter		back	101	6	A retryʖ:ԪҌëÜ�
 	Scopeˍ			182	7	AǚӳÎØÃĔ˦ deliverÄØÙŞÎ scope.
 wbs	Work breakdownЭ	Work breakdownЭ (WBS)		182	7	A product-oriented hierarchyÅҼÃɠĔåĜ deliverablesÊ
 	Workϡ			182	7	Ö lowest˛ÎÃ WBS,ĚåÙиÄՁÙ measured.
-	Scope creep			182	7	WorkΒÒ aĔòӻçéƕ.
+	Scope creep			182	7	WorkΓÒ aĔòӻçéƕ.
 logic-link	Logicտ (FS, SS, FF, SF)		finish start	182	7	ÖͰ waysÕΥė constrainćÑ aƴø.
-lag	LagÄϵ			182	7	A lagÙВñΒÒ aҝÚŉ activities; aϵÙ aÊ
+lag	LagÄϵ			182	7	A lagÙВñΓÒ aҝÚŉ activities; aϵÙ aÊ
 	Criticalχ			182	7	ÖլχçÃƴø,áιÃ earliest possibleÊ
 	Total float		free	182	7	öɺèΥė slipôã delaysÃĔ finish.
 	Crashing			182	7	ShorteningèΥŔ addingȊ,Ō extraƖ.
@@ -12983,19 +12985,19 @@ pert	Three-point estimate (PERT)	Program EvaluationÄ Review Technique		182	7	An
 	Parametric estimating			182	7	EstimatingÈ a statistical relationshipÚƖõñÄÕõƥÊ
 raci	RACI chart	Responsible, Accountable, Consulted, Informed	responsibility assign matrix	182	7	AóÅĠƈÙ Responsible, Accountable, ConsultedÄ InformedÉÊ
 	њ΢			182	7	Ö cut-off΢Î aƴɈ:åôãÙ֎,åëãÙÊ
-retained-logic	Retained logicÄՁ override		sequenc	182	7	Ҡ P6ȍÉèΥÅΐôþ logicՌ:ƊÃÊ
+retained-logic	Retained logicÄՁ override		sequenc	182	7	Ҡ P6ȍÉèΥÅΑôþ logicՌ:ƊÃÊ
 	Timeԁͷ	Timeԁͷ (TIA)	fragnet	182	7	A forward-lookingʖÅԥ a modeled delayÒÃ latestƴÄÊ
 	RAIDǓ	Risks, Assumptions, Issues, Dependencies (or Decisions)		183	8	ϿʳǓÅ tracks risks, assumptions, issuesÄ dependencies (someÊ
 	Risk register			183	8	ÖóÎ identified risksÈġӳ,Ծ,ѺÊ
-	Riskˍ			183	8	A one-sentenceӳÎ a;ÅɭÃ possibleȾÄþÊ
-	RiskѺ			183	8	Ö observableӣÅ a;Ù becomingè issueõĵѲÃʟÊ
+	Riskˍ			183	8	A one-sentenceӳÎ aͿÅɭÃ possibleȾÄþÊ
+	RiskѺ			183	8	Ö observableӣÅ aͿÙ becomingè issueõĵѲÃʟÊ
 	IssueǓ		register	183	8	ÖľÎ˔ÅāɃ affectingÃĔ,ÜÈèԾÊ
-	Probability-impactʠ		matrix	183	8	A; ratingӺŔ multiplying a probability˛Ŕèԁ˛,ūÊ
-	Risk avoidance		avoid	183	8	A threatǣÅ removesÃǞÎÃ;Ŕ taking ağχ.
+	Probability-impactʠ		matrix	183	8	AͿ ratingӺŔ multiplying a probability˛Ŕèԁ˛,ūÊ
+	Risk avoidance		avoid	183	8	A threatǣÅ removesÃǞÎÃͿŔ taking ağχ.
 	Risk mitigation		plan	183	8	A threatǣÅĸÃΥĝ reducesÃ probability,ÃÊ
 	Riskч			183	8	A threatǣÅ shifts ownershipõ financialԁÎ a threatÒÊ
-	RiskΟ		accept	183	8	AǣÅƜʻѼɑĝ tracksÃ;Ä preparesÒ absorbÊ
-	ContingencyŴ		reserv	183	8	A prepared alternativeÅÃƗӮŞӊ a; occurs,ˈ fundedÊ
+	RiskΟ		accept	183	8	AǣÅƜʻѼɑĝ tracksÃͿÄ preparesÒ absorbÊ
+	ContingencyŴ		reserv	183	8	A prepared alternativeÅÃƗӮŞӊ aͿ occurs,ˈ fundedÊ
 opportunity-response	Opportunity responses		exploit	183	8	ResponsesÒԿ risks: escalate, exploit (makeãҿ),ń (partnerÊ
 	Ԟì			183	8	A documented proposalÒéèЂ baselineÎ scope,ƴ,ƖõÊ
 	Ԟƕ board	CCB	configurat	183	8	AĨÈ authorityÒ approve, rejectõ deferĘÒ aĔ baseline.
@@ -13003,7 +13005,7 @@ opportunity-response	Opportunity responses		exploit	183	8	ResponsesÒԿ risks: e
 	Lessons learned			183	8	CapturedʤÍ aĔ, recordedȦϜÄ futureåėÊ
 	։/interest grid			184	9	A 2 x 2 gridÅ places stakeholdersŔġƣšÃĔÄġÊ
 	CommunicationŴ			184	9	AŴÎƈƟáǥ,ðˈÄçá channel.
-	StatusŜ		updat	184	9	A regular,·Ɉ÷Ě aĔ stands: overallů,ØıÊ
+	StatusŜ		updat	184	9	A regular,ΈɈ÷Ě aĔ stands: overallů,ØıÊ
 	BottomȄê	AlsoȽ BLUF, bottomȄɓҥ		184	9	AҹϢÅ statesÃ purposeÄ϶ʟÑÃêҒÊ
 	DACI	Driver, Approver, Contributors, Informed		184	9	AɉɐÅɭ aՏƈČÃĀ,Õ approverƈÊ
 	DRI	Directly responsible individual	dris	184	9	ÖÕŠƈ owns aĔ,ǊõɉÄĵÃҤɦëÊ
@@ -13017,7 +13019,7 @@ cage	Cabinet, cageÄ suite		colocat	198	10	Colocationʷя: a cabinetÙÕ lockabl
 	LetterÎ˽	LOA		198	10	AȬÍÃ partyŌÃ farдÅ authorizes a crossɕÒ landÊ
 	Remote hands		smart	198	10	On-siteյŁ a colocationȌ performsÉ aÇ,íÊ
 	StatementÎå	SOW		204	11	ÖĖȬÅďØåÃτ˦Ì,Øã˦Ê
-firm-fixed-price	FirmȭƨĖ	FFP		204	11	AĖĚÃτÙјÕМƨÄӮÃ;ÎþÊ
+firm-fixed-price	FirmȭƨĖ	FFP		204	11	AĖĚÃτÙјÕМƨÄӮÃͿÎþÊ
 cost-reimbursable	Cost reimbursableĖ		reimbursement plus	204	11	AĖÅˉÃτþ allowable incurredȁ,ǳӝ a feeÊ
 time-and-materials	TimeÄ materialsĖ	T&M		204	11	AĖÅˉ laborʜŌȭ hourly rates,á include overheadÊ
 	RequestÉǥ	RFI	rfis	204	11	AìÒ vendorsÉɆ,ƨ,Ɓõ capabilityǥâÊ
@@ -13047,8 +13049,8 @@ safety-stock	SafetyԚÄ reorderʟ	bufferԚ		200	12	Ö reorderʟÙ expectedӲПÃ
 capex	CapexÄ opex	Capital expenditure (capex)Äβ expense (opex)		185	12	Capex buysõ˸è assetÅ lastsƥȇ aȲ; opexÙÃƖÎÊ
 	ԞȾ		potential order pco	185	12	AĢÎňÅʵéÃƖõñÎ aΡƱÊ
 	Predictive͸	AlsoȽ waterfall	methodology	186	13	AƁ͸ÅԎÃˑ scopeɓҥÄČ phasesÑÊ
-	Adaptive͸	AlsoȽ agile		186	13	AƁ͸ÅěÑ· timeboxes÷ aļŽÎʓÊ
-	Hybrid͸		delivery program	186	13	A blendÎ predictive planningÈ agile practicesíį· iterationsÄÊ
+	Adaptive͸	AlsoȽ agile		186	13	AƁ͸ÅěÑΈ timeboxes÷ aļŽÎʓÊ
+	Hybrid͸		delivery program	186	13	A blendÎ predictive planningÈ agile practicesíįΈ iterationsÄÊ
 	Milestone gate	AlsoȽ a milestoneȶõԙ gate		186	13	AиȶĚ aɉ makerƼ evidenceȏМ criteriaÊ
 	Product Owner			186	13	ÖÕŠÑ Scrum accountableÉ maximizingÿŋÄÉ managingÊ
 	Sprint Goal			186	13	Öҕ objectiveÉ a SprintÄÃ commitmentÉÃ Sprint Backlog.
@@ -13056,7 +13058,7 @@ capex	CapexÄ opex	Capital expenditure (capex)Äβ expense (opex)		185	12	Capex 
 	Sprint Review			186	13	Ö ScrumȾĚÃƗÄ stakeholders inspectÃ IncrementÄƽÊ
 	WIPɫ	WorkÑՁɫ		186	13	Ö maximumăÎӌϖÑ a˴ůŌÕñ.
 	Cycleñ			186	13	Ö elapsedñÍâå÷èѮțÒâã finishes.
-	Leadñ			186	13	Ö elapsedñÍâèѮÙΒÒÃ board˜ãÙ complete.
+	Leadñ			186	13	Ö elapsedñÍâèѮÙΓÒÃ board˜ãÙ complete.
 	Velocity		sprint	186	13	ÖϗÎå,ˈÑքҐ, a ScrumƗ completesȆ SprintÊ
 	ScrumÎ Scrums			186	13	A scaling techniqueĚ representativesÎŐ Scrum Teams meet regularlyÊ
 	Wafer fab		semiconductor front end manufactur	205	14	A factoryÅ˸ integrated circuits÷ silicon wafersŔ repeatingÊ
@@ -13076,10 +13078,10 @@ littles-law	Little's Law			205	14	AverageåÑĀ =Ӧ Àǯ cycleñ,É long-run ave
 	OEE	overall˂ effectiveness		205	14	Availability Àˊ ÀйÉÕȅ. 100% meansŏʒʞÊ
 	Taktñ			205	14	Availableŧñ ÂÇӲ:Ã pace aȄǱƊ.
 	COALESCE			127	15	ReturnsÃê argumentÅÙē NULL.
-	InnerΎ	SQLΎȱ		127	15	AΎÅņÕɥÉï pairÎŮÍÃŉǪÅ meetsÊ
-	LeftΎ	LEFT OUTER JOIN		127	15	AΎÅĸïɥÎÃ˶óÄ fillsÃŭ table'sʢÊ
-	One-to-manyΎ			127	15	AΎĚÕɥ÷ÕѵԆŐŮ÷Ãŗ,ȦÃÊ
-count-star	COUNT(*)		distinct	127	15	Ö aggregateÅʕ΅Ů, whateverġǬ.
+	InnerΏ	SQLΏȱ		127	15	AΏÅņÕɥÉï pairÎŮÍÃŉǪÅ meetsÊ
+	LeftΏ	LEFT OUTER JOIN		127	15	AΏÅĸïɥÎÃ˶óÄ fillsÃŭ table'sʢÊ
+	One-to-manyΏ			127	15	AΏĚÕɥ÷ÕѵԆŐŮ÷Ãŗ,ȦÃÊ
+count-star	COUNT(*)		distinct	127	15	Ö aggregateÅʕΆŮ, whateverġǬ.
 	GROUP BY	SQL֏		127	15	Ö֏ÅЃŮÈ equalǬÑÃ listedʢĜÕÊ
 	HAVING	SQL֏	versus vs	127	15	Ö֏Å filtersɳë GROUP BYÄÃ aggregatesĉ՟ computed.
 	Windowù		over	127	15	AùÅ computes aŋÍ aŽÎ relatedŮɂիïÊ
@@ -13101,7 +13103,7 @@ sql-lag-lead	LAGÄ LEAD		function	127	15	Return aŋÍ aɥô (LAG)õë (LEAD)ÃϜ
 sql-last-value	FIRST_VALUEÄ LAST_VALUE			127	15	Return aŋÍÃêõǗɥÎÃɨ frame.
 sql-qualify	QUALIFY			127	15	A֏Å filtersŮ÷ɨùͲ,Ãɡ HAVING filtersÊ
 sql-logical-order	LogicalŃΤę		evaluat	127	15	ÖęÑá SELECT clausesʊӸ,á differsÍÃęÆÊ
-sql-anti-join	Anti-join		exist	127	15	Returns˶ŮÅĉʻΙ÷Ãŭ.
+sql-anti-join	Anti-join		exist	127	15	Returns˶ŮÅĉʻΚ÷Ãŭ.
 sql-semi-join	Semi-join			127	15	ReturnsÜ˶ɥŌǰǲӊŌվÕŭɥԆ.
 	Join fan-out		fanout	127	15	Row duplicationâ aɥьÒŐŮ÷ÃĄѵ,á inflatesÊ
 	Three-valued logic		unknown	127	15	SQLѥėΫ true, falseõ unknown (NULL),Ä WHEREĸŏ true.
@@ -13110,7 +13112,7 @@ sql-null-ordering	NULL sortę		first last	127	15	ѻ NULLs landÑ ORDER BY,á dif
 	Conditional aggregation		filter claus	127	15	ComputingŐ filtered aggregatesÑÕհÈ CASEƅÃ aggregateÊ
 	GapsÄ islands		sessionizat	127	15	AϢÉ grouping consecutiveŮĜČ (islands) separatedŔ gaps.
 sql-recursive-cte	Recursive CTE	RecursiveϹóӘ		127	15	A WITHŃÅ refersÒþƯɛ,ūÉ hierarchies, graphsÄ series.
-	Full outerΎ			127	15	AΎÅĸïɥÍΠǪÄ fillsÃƎѵÈ nulls.
+	Full outerΏ			127	15	AΏÅĸïɥÍΠǪÄ fillsÃƎѵÈ nulls.
 	Compositeǆ			127	15	AǆφÎŉõƥʢǷ.
 temp-table	Temporaryó		temp	127	15	AóÅ lasts˜Ýθѕ.
 	p-value			153	16	Ö probabilityÎ aʗŌվį extremeįÃÕ observed,ӊÃ nullÊ
@@ -13135,25 +13137,25 @@ triggered-filtering	Event-triggered filtering			153	16	AnalyzingŏÃčƈѲÃǈÎ
 	Exceló			151	17	Aζ turnedĜ aó (Insert,Ɲ Table),á growsâÆҢŮÊ
 	Numbersɞį͵			151	17	CellsÅɘɹĬĝԀ͵,ˈëè import.
 	factó			148	18	AóÎƾõ measurements,ÈͼÒեÄĬÒ summarize.
-	dimensionó			148	18	Aó describingİ entities,ūÒΕÄĨ facts.
-	measure		dax	148	18	A DAX calculation evaluatedŌŃñÑÃΕӰÎÃ visual.
-	CALCULATE			148	18	Evaluates a DAXӘÑ a modifiedΕӰ.
+	dimensionó			148	18	Aó describingİ entities,ūÒΖÄĨ facts.
+	measure		dax	148	18	A DAX calculation evaluatedŌŃñÑÃΖӰÎÃ visual.
+	CALCULATE			148	18	Evaluates a DAXӘÑ a modifiedΖӰ.
 	filterӰ			148	18	ÖŽÎ filtersÍ slicers,Ů,ʢ,Ä CALCULATEÅ appliesâ aÊ
 lod	LODӘ	LevelÎ detailӘ	fix	148	18	A Tableau calculation computedŌ a˛Æų,ԃÎÃև.
 rls	row-levelģ		rls	148	18	FiltersÅ restrictáŮÜřė˯Ñ aΩ BI semanticü.
 	CalculatedǑ			148	18	AŋÅ DAXěŞÉÜɥ.
 dax-sumx	SUMX			148	18	A DAXùÅěŞ a formula÷Üɥ,ƝԥɓÃͲ.
 	RowӰ		transition	148	18	DAX knowsáɥãÙ÷,Ñ a calculatedǑõƅ aùíįÊ
-	ImportЉ			148	18	։ BIΆÃ×ĜþƯĮ.
+	ImportЉ			148	18	։ BI·Ã×ĜþƯĮ.
 	DirectQuery			148	18	։ BIſ aŃÒÃǞÜñȻΰŌÃŜ.
-	Direct Lake			148	18	AЉÑ΀ FabricÅˌ lakeǪò a scheduled import.
+	Direct Lake			148	18	AЉÑ΁ FabricÅˌ lakeǪò a scheduled import.
 	Query folding			148	18	։ QueryБÝɒĜÕŃÅÃǞàČ.
 	։ Query			148	18	ÖŸÑΩ BIÄ ExcelÉ gettingÄ cleaning×,ƮŔƮ.
 pbi-gateway	Gateway (։ BI)			148	18	AĿÅЈÃΩ BIÔǃ×ƅ aĕø.
 pbi-workspace-role	Workspaceʉ		viewer	148	18	Ó aŠʵÌÑ aΩ BI workspace: Admin, Member, Contributorõ Viewer.
 	Performance Analyzer			148	18	AΩ BIŸÅĠðɺÜ visualƜ,Äƒ.
-tableau-extract	Extract			148	18	AˀÎÃ×Å TableauʘÑþƯυΗ.
-	ContextΕ			148	18	A TableauΕÅČôÃŗ filtersÑÃև.
+tableau-extract	Extract			148	18	AˀÎÃ×Å TableauʘÑþƯυΘ.
+	ContextΖ			148	18	A TableauΖÅČôÃŗ filtersÑÃև.
 	break-even		breakeven	154	19	ÖːŌáŕ coversȁ,Ȧ profitÙ zero.
 	unit economics			154	19	RevenueÄƖÉÕ˘,íįÕĒõÕę.
 	MECE	Mutually exclusive, collectively exhaustive		154	19	A breakdownǮʞÌē overlapÄǷ coverş.
@@ -13171,15 +13173,15 @@ fico	creditʠ		fico vantagescor	220	21	Aă,ˈ 300Ò 850, summarizingð likely a 
 	rollŵ			220	21	ÖńÎ loansÑÕ delinquencyǕÅʈÒ a worseǕÃǡÊ
 	PD, LGD, EAD	ProbabilityÎȫ, lossѭȫ, exposureŌȫ	expect	220	21	Expected loss = PD x LGD x EAD.
 	CECL	Current expected˝ loss		220	21	Ö US accountingś (ASU 2016-13)Å reservesÉȪ expected˝Ê
-crt	credit;ч		crt stacr	220	21	Freddie MacՀ,íį STACRÄ ACIS,ÅհǈÎ mortgage˝Ê
-model-risk	model;Ŧ		validat	220	21	ControlsšðΚāȷ, validated,ū,Ä monitored.
+crt	creditͿч		crt stacr	220	21	Freddie MacՀ,íį STACRÄ ACIS,ÅհǈÎ mortgage˝Ê
+model-risk	modelͿŦ		validat	220	21	ControlsšðΛāȷ, validated,ū,Ä monitored.
 	Score cutoff		tier	220	21	ÖʠŌá a lenderõ aɲÞĘþɉ,íįÊ
 precision-recall	PrecisionÄ recall			220	21	Precision:Îşզ,ÃńÅϽȠɲ.
 	forecast category		best case commit	211	22	A labelíį Pipeline, Best Case, Commit, Closed,õ Omitted (leftŞÎÃÊ
 	pipeline coverage		ratio	211	22	OpenĂȃŔÃŕǾÉÃˋ.
 	winŵ			211	22	WonѨȃŔѨÅӯ, wonõ lost.
 ana-rpo	RPO	Remainingˊ obligations		211	22	Contractedŕē yet recognized.
-	survivorshipƐ		survivor record master	212	22	ÖǚƐÅȜáĢ survives aФÄáΔÊ
+	survivorshipƐ		survivor record master	212	22	ÖǚƐÅȜáĢ survives aФÄáΕÊ
 	matchingƐ		duplicat	212	22	Inǿ, aҍƐďðŉĲāԳ; aѩÊ
 	round robin		weight rout	214	22	AssigningĩĲÒ eligible repsÑ turn.
 	account hierarchy		parent ultimat operator	212	22	LinksÚƬ showingáĕ ownsá location,ç aÊ
@@ -13187,7 +13189,7 @@ ana-rpo	RPO	Remainingˊ obligations		211	22	Contractedŕē yet recognized.
 	fillŵ			215	22	In a staffing marketplace, shifts filledȃŔ shifts posted.
 	sandbox		salesforc	212	22	An isolatedˀÎ aǿ orgÉɣÄϧ.
 	liveé		small	25	22	AļéÃȤƷÆÒŪÒÝƯǐåПÊ
-golden-case	goldenĊɋ		set	215	22	An΅ǮŭĦÆʙŞŔԨ,ԩÒû aɝõèÊ
+golden-case	goldenĊɋ		set	215	22	AnΆǮŭĦÆʙŞŔԨ,ԩÒû aɝõèÊ
 ab-test	A/BĊ		split	216	22	AĊÅƺĻ AÒÕՒĨÄĻ BÒć,ƝÊ
 	GTMǴ	go-to-marketǴ	gtme	216	22	AnǴƈ˸ÃǁÅō possibleî,Ң factsäÊ
 	enrichment waterfall			216	22	Lookingɓ aĢÑÕʨ×Ǟëć,Ä stoppingŌÃÊ
@@ -13199,21 +13201,21 @@ idiq	IDIQĖ	indefinite-delivery, indefinite-quantity		218	22	AʇĖÅιɴ÷ quant
 	captureŴ		manager	218	22	Inʇ contracting, captureÙÃåÎ positioningÒ winÕÊ
 	gateȶ		decision	218	22	AɉˆÑÃ lifeÎ a pursuit: go÷ÒÃǡԙ,õʮÊ
 color-team	colorƗȶ			218	22	AŽȶÎ a proposalõþŴÑáÜ colorĵ aƱ,íįÊ
-	SAM.gov		system award manag	218	22	Ö΋ȔĚ agencies postĖ opportunities,ĚѢÊ
-	FPDS	Federal ProcurementқЛ		218	22	Ö΋ĢÎĖ awardsÄÃĘÒĴ.
-usaspending	USAspending.gov			218	22	Aǩ΋ȔÈ spending×,ТϬÄ grants,ÅÊ
+	SAM.gov		system award manag	218	22	ÖΌȔĚ agencies postĖ opportunities,ĚѢÊ
+	FPDS	Federal ProcurementқЛ		218	22	ÖΌĢÎĖ awardsÄÃĘÒĴ.
+usaspending	USAspending.gov			218	22	AǩΌȔÈ spending×,ТϬÄ grants,ÅÊ
 stage-conversion	stage˖ŵ			211	22	ÖńÎѨÅ enter aԙÄίǃÃǡÕ, counted÷Ê
 	sales velocity		pipelin	211	22	öʹŕÃĂ producesȆȡ: qualifiedѨƓǯÊ
-	weightedĂ		amount	211	22	EachƢ deal'sϗƓþ͹Î closing,Βɓ.
+	weightedĂ		amount	211	22	EachƢ deal'sϗƓþ͹Î closing,Γɓ.
 	forecastŊ		accuracy mape	211	22	Ö֎ minusÃʌ.
-	lead˖		convert	212	22	Turning a qualifiedϵĜèĒÄ aΉ,ÄЁè opportunityÊ
+	lead˖		convert	212	22	Turning a qualifiedϵĜèĒÄ aΊ,ÄЁè opportunityÊ
 	validationƐ			212	22	AƐǮ formulaԶ bad×.
-	requiredΔ		universally	212	22	AΔÅǱĉ aŋ.
+	requiredΕ		universally	212	22	AΕÅǱĉ aŋ.
 	recordԾ		ownerid account	212	22	Öřõ˭ responsibleÉ aĢ.
 	rampñ			214	22	ÖԊ aĩґȸÒǃʦ productivity.
 	quota attainment			214	22	Ó aґӯȃŔġ quota.
 territory	sales territory			214	22	AŽÎƬ, definedŔǇíįԓ,ʍõϥ,ӝÃÊ
-	speedÒϵ		response time	214	22	ÖñÍ aĩ lead's arrivalÒÃêΉŔ aґ.
+	speedÒϵ		response time	214	22	ÖñÍ aĩ lead's arrivalÒÃêΊŔ aґ.
 	SOQL	Salesforce Object Query Language		215	22	Salesforce'sƯŃǶ.
 	GTM motion	go-to-market motion		216	22	Ö repeatableɡ aĕ˿,ѳÄ winsÕ kindÎÇ:ƈÒÊ
 	idealÇԐ	idealÇԐ (ICP)		216	22	AӳÎÃѢǰ likelyÒ buyÄÌֈÈÃÿÊ
@@ -13222,22 +13224,22 @@ data-credits	њ CreditsÄ Actions (Clay)			216	22	Clay'sŉʕ.
 	operatingü			215	22	ö aƗÙŽɓÒÌþå:ÃÇ segments,ƈ ownsÜƮÊ
 gross-margin	marginÄ markup		deal gross	215	22	MarginÙ profitȃŔƨ.
 	dynamicź		run user	218	22	AǿźǮƑřÙ whoeverÙ loggedÑ,ȦÜ viewerÊ
-sf-external-id	External ID (Salesforce)			212	22	AǿΔ markedįè External IDȿÃ record's IDÑćÊ
-	userք			186	23	A·ӳÎ aȒÍ aϨև,ÈΟ criteria.
+sf-external-id	External ID (Salesforce)			212	22	AǿΕ markedįè External IDȿÃ record's IDÑćÊ
+	userք			186	23	AΈӳÎ aȒÍ aϨև,ÈΟ criteria.
 	Product Backlog			186	23	ÖԋľÎØÙ neededÒժÃÿ,ǻŔÃ ProductÊ
 	NEV	Net economicŋ		234	23	ÖԏŋÎ assets minusÃԏŋÎ liabilities,ūŔ NCUAÊ
-	ALM	Asset liabilityŦ		186	23	ManagingÃӭ sheetȦ interestŵÄ liquidity; stayҙɴ.
+	ALM	Asset liabilityŦ		186	23	ManagingÃӭ sheetȦ interestŵÄ liquidityͿ stayҙɴ.
 	Given, ˻, Then	Ö GherkinօÎèΟ criterion		186	23	AɡÒƻèΟ criterionÑŻ checkableʞ:ÃҘÊ
 	INVEST	Independent, Negotiable, Valuable, Estimable, Small, Testable		186	23	SixƼÉ aʒřք,Í Bill Wake (2003): Independent, NegotiableÊ
 	BPMN	Business Process ModelÄ Notation	swimlan diagram	186	23	AśɡÒ draw aĀ.
 as-is-to-be	As-isÄ to-be	CurrentĀÄ futureĀ	versus	186	23	Ö as-is mapĠðåħѹ;Ã to-be mapĠÃǾ.
-	TraceabilityՑ	Requirements traceabilityՑ		186	23	AóÈÕɥȆϤÄʢÉþĊ΁,ġ latestÊ
+	TraceabilityՑ	Requirements traceabilityՑ		186	23	AóÈÕɥȆϤÄʢÉþĊ΂,ġ latestÊ
 	MoSCoW	Must Have, Should Have, Could Have, Won't Haveýñ		186	23	AɡÒ sortʓĜ Must Have, Should Have, Could HaveÄ Won't HaveÊ
 	marginÎŊ		moe	228	24	HalfÃ widthÎ a confidenceә around a survey estimate.
 	ACS	American Community Survey		228	24	Ö Census Bureau's ongoing surveyÎ population, housing,Ä income.
 small-cell	small cell suppression		suppress	228	24	Hidingõ combiningʕϷļÒ publishӂ.
 	de-identification		identifi safe harbor	228	24	Removing identifiersȦ×ƌ reasonably identify aŠ.
-	Referred List			228	24	Fairfax County'sľÎÃ 10Ò 15՞ƈӕΙ a job'sÊ
+	Referred List			228	24	Fairfax County'sľÎÃ 10Ò 15՞ƈӕΚ a job'sÊ
 rate-per-population	RateȆ 1,000		resident	228	24	A˙ȃŔÃϥÎÃĨãʴÍ,š a statedˋÊ
 	Complementary suppression			228	24	HidingŌվÕƥ cellÑÜɥÄǑÅĵ a hiddenļÊ
 	StructuredǦ		panel	228	24	AnǦÑáï candidateƟÃĳŎÑÃĳęÊ
@@ -13246,7 +13248,7 @@ rate-per-population	RateȆ 1,000		resident	228	24	A˙ȃŔÃϥÎÃĨãʴÍ,š a s
 sol-five-whys	Five Whys			47	25	Asking "whyÐÅӁ?"ŐƓÑ aɥÒƿÍ aŨÊ
 	Happy ears			47	25	HearingØÆʯÒ hearÄҘÒ pitchÃÿôÆÊ
 	MEDDPICC	Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Identify (or Implicate) Pain, Champion, Competition	meddic meddicc	47	25	A checklistÎ eightљ aґǱŅÒ qualifyÄ win a complexÊ
-	MEDDPPICC	Metrics, Economic Buyer, Decision Process, Decision Criteria, Partner, Paper Process, Identify Pain, Champion, Competition		47	25	GitLab'sĻÎ MEDDPICC,ÈèΒ PÉ Partner, placedô PaperÊ
+	MEDDPPICC	Metrics, Economic Buyer, Decision Process, Decision Criteria, Partner, Paper Process, Identify Pain, Champion, Competition		47	25	GitLab'sĻÎ MEDDPICC,ÈèΓ PÉ Partner, placedô PaperÊ
 	BANT	Budget, Authority, Need, Timeline		47	25	A quick four-questionû÷Œ aϵÙҨ aˆ.
 	Metrics			47	25	Ö MÑ MEDDPICC:Ã measurable economicԁÃц˦ĉÉÃÊ
 	Economic Buyer			47	25	ÖŠǮҤ yesÙ requiredÄƈɤÃǧÉÃӞ.
@@ -13263,7 +13265,7 @@ before-and-after-scenario	BeforeÄë scenarios			47	25	Ҡ picturesÍ CommandÎÃ
 	Trap-settingŚ			47	25	AŚÅ leadsÃϫÒ discoverÕÎÝ differentiatorsâ aÊ
 	Proofʟ			49	25	Third-party evidenceÅÃÿ deliversØÆӈ,íį aÇÊ
 	Technical win		tech	47	25	ÖʟâÃúŨ stakeholders confirmÃÿ fitsÊ
-	Discovery		technical call	47	26	ÖŎÆΓ a prospectôϩЅÒ learnġ goal,ϜÊ
+	Discovery		technical call	47	26	ÖŎÆΔ a prospectôϩЅÒ learnġ goal,ϜÊ
 	Demo	Demonstration		47	26	Aɗ showingÎÃÿÅ provesã solvesÃ˔ÃÇÊ
 	Feature tour		dump	47	26	AЅÅ walksç menusÄ featuresÕŔÕò linkingĴÒÊ
 	Parking lot			47	26	A visibleľÎŎÄ topicsÆ agreeÒĦίȦÃˆÊ
@@ -13277,7 +13279,7 @@ proof-of-concept	POC	ProofÎ concept		49	26	AĊÅÃÿė technicallyÌ a specific
 	Executive sponsor		buyer approver	47	26	Ö seniorÇ leaderƈ ownsÃɉÄʿÄ agreesÅÃÊ
 	Technical champion			47	26	AŨŠŌÃÇƈǢÝцÒ winÄ advocatesÊ
 	KickoffÄ readout		kick read	47	26	ÖˆÅțèȺÄÃˆÅѕãÈ aɉ.
-	EvaluationŴ	TechnicalȺŴ	pov mutual	49	26	ÖʳǚŴÉ aŨȺ: goals,ī΁, ownersÊ
+	EvaluationŴ	TechnicalȺŴ	pov mutual	49	26	ÖʳǚŴÉ aŨȺ: goals,ī΂, ownersÊ
 	Objection handling			48	26	RespondingÒ aú concernÑ aɡÅ resolvesãõĘġÊ
 	FUD	Fear, uncertainty,Ä doubt		47	26	A tacticÎ steering aϫ awayÍ aբŔ raising fearsÄ doubtsÊ
 	ν questionnaire		trust center	47	26	AľÎģÄ complianceŎ aÇſ aτôÊ
@@ -13308,7 +13310,7 @@ handoff	Pre-salesÒ post-sales handoff		hand	18	26	Passing a wonõ nearly wonÇ�
 	RESTƂ	Representational State TransferĪ programmingʝ	apis restful	89	28	AnƂĚÜ thing (ař,è issue,èę)ĵ a URLÄÆ act÷ãÊ
 idempotent	Idempotentʖ		idempotency safe	66	28	AìÅĵÃĳ intendedӸ÷ÃÛŒÆηãÊ
 	Retry-After			175	28	AǣӿÅҧÃŢðɺÒԪô tryingɏ.
-	Content-Type		media accept header	66	28	ÖìõǣӿÅɭÃΗÎÃ body,íįÊ
+	Content-Type		media accept header	66	28	ÖìõǣӿÅɭÃΘÎÃ body,íįÊ
 	Pagination		keyset cursor link header	66	28	Returning aɺľÑ pages,ȦÃŢ fetchesãÑŐĐÊ
 	Rateɫ		throttl	175	28	A cap÷ðĄĐ aŢʵηÑ añɨ;ĐšÃÊ
 	Idempotencyǆ			66	28	A uniqueŋÃŢſÈ a POSTȦÃÛė spot a retryÎÃÊ
@@ -13338,13 +13340,13 @@ apigw-http-api	HTTPƂ (APIǟ)			92	28	Ö kindÎƂǟƂÈ fewer featuresȇ a REST�
 apigw-route	Route (APIǟ)		key	92	28	Aʖӝ aχ,íį GET /orders,ÅҧƂǟá backendÊ
 lambda-timeout	Timeout (Lambda)		function task tim	102	28	ÖլñÕőÎ aƃùʵŷôƃɷã.
 cognito-trigger	LambdaѺ (Cognito)			93	28	ȎƯƃùÅ a Cognitoř poolČŌ aƮÎ sign-upõÊ
-	SAMLӛ		idp	93	28	An XMLđÍÃ΂ǵȌÅԶã,ÈþÊ
+	SAMLӛ		idp	93	28	An XMLđÍÃ΃ǵȌÅԶã,ÈþÊ
 	Clientǆ	Called a publishableǆŌ Stripe		89	28	AǩǆÅ sitsÑÃ˥ƆõÃŇÄŏЈãűÃÊ
 	HMACǆ	Hash-basedȟгĤǆ; StripeƛãÃ webhook signing secret		173	28	Aʳ secretÅÝÛȓÒûÅ a webhook cameÍÃÊ
 authn-authz	AuthenticationÄ˽	Often shortenedÒ AuthNÄ AuthZ	versus	93	28	Authentication provesÅÆāƈÆɦÆā.
 	LDAP	LightweightК Accessʋ	bind sign	93	28	ÖʬÅՀīÒǉÄƻ aϭíį ActiveÊ
 	Groupӈ			93	28	ÖľÎ aϨɳÅÃǵȌ putsÑÃ SAML assertionÊ
-	Content negotiation		406 acceptabl	66	28	ÖÛ picks aΗÃŢėǉ,ÍÃр AcceptӿÊ
+	Content negotiation		406 acceptabl	66	28	ÖÛ picks aΘÃŢėǉ,ÍÃр AcceptӿÊ
 	Trace		distribut	124	29	AĢÎÃχÕìƜçèĪÄÃŁãÊ
 	StructuredǓ		unstructur semistructur	124	29	AǓÈ a defined,Ѧɧõ typedӹ,íįќÈÃÊ
 	OpenTelemetry		otel	124	29	AnƢǞĔÅ defines vendor-neutral APIs, SDKs, aʬ,Ä aÊ
@@ -13355,7 +13357,7 @@ otel-collector	OpenTelemetry Collector		otel	124	29	A vendor-agnosticĿÅЎ,Ǽ,�
 	Source			124	29	In Sumo Logic,Ãʐ÷ a collectorÅďĚ×ʴÍÊ
 	HTTPǞ		log metric	124	29	AǞ÷ a Hosted CollectorÅƺÆ a unique URL,ÄϩŢėÊ
 cloud-to-cloud	Cloud-to-CloudǞ		c2c	124	29	AǞ÷ a Hosted CollectorÅЃ˅ÄƾсÍ a SaaSÊ
-	Source Category		sourcecategory	124	29	A free-textӛ tagŽ÷ÜǞÄɞÑÃ searchableΔÊ
+	Source Category		sourcecategory	124	29	A free-textӛ tagŽ÷ÜǞÄɞÑÃ searchableΕÊ
 	Field Extraction Rule		fer	124	29	AƐÅ parsesӹŞÎǓșŌ ingestñ,ȦɮėīÊ
 	Partition			124	29	A˰ɽÅȿÃșҍ aԔӘ,ȦÊ
 	Scheduled View			124	29	AnɽÎ pre-aggregatedŃͲÅ Sumo LogicĸɓÒ΢,ȦÊ
@@ -13369,7 +13371,7 @@ sol-signal	Signal			124	29	In Cloud SIEM,è alertϛâ aĢԆ aƐ, tiedÒè entity
 mitre-attack	MITRE ATT&CK		attack	124	29	Aǩ knowledge baseÎ adversary tacticsÄ techniques based÷ real-worldÊ
 	Cloud SOAR	ν orchestration,џ,Äǣ		124	29	Sumo Logic'sŸÅ automatesҋǣɒÈ playbooksξ aÊ
 	Threat intelligence		intel feed threatlookup indicator	124	29	Informationä known threats,íį malicious IPs, domains,Äđ hashesÊ
-	RoleƳΕ		rbac	124	29	AŃ÷ a Sumo LogicʉÅɴáǓ×þčė˯.
+	RoleƳΖ		rbac	124	29	AŃ÷ a Sumo LogicʉÅɴáǓ×þčė˯.
 	Child org		parent organizat mssp	124	29	A˰ Sumo LogicҳϛÄǻȗ a parentÊ
 	Datadog Agent			124	29	ÖĿÅČ÷ aϟõį aĥ,Ѓɬ,˅ÄÊ
 	DogStatsD		statsd	124	29	ÖǈÎÃ Datadog AgentÅƜ customɬÍèŇš UDPÊ
@@ -13387,7 +13389,7 @@ mitre-attack	MITRE ATT&CK		attack	124	29	Aǩ knowledge baseÎ adversary tactics�
 	Maskedш			119	30	A CI/CDшǮŋՉӠÈ [MASKED]ÑƱ˅.
 	Mergeì			119	30	GitLab'sìÒФÕՍĜć,Èȶ, approvals,ÄÊ
 	MergedͲĂ			119	30	AФìĂÅʸÃǞՍ mergedÈÃ latestÊ
-	DownstreamĂ		parent child multi project	119	30	AĂΐŔ aѺƱÑćĂ, eitherÑÃĳÊ
+	DownstreamĂ		parent child multi project	119	30	AĂΑŔ aѺƱÑćĂ, eitherÑÃĳÊ
 	ReviewŇ			119	30	AӒǖÅ CI/CD deploysÉÜՍõФìȦÊ
 	Environment		deploy tier	119	30	AɾĶǾÑՉ,íį stagingõŧ,ÅĲÊ
 	Code owners		codeowner	119	30	A CODEOWNERSđÅ maps pathsÒÃčõɳ responsibleÉĴ.
@@ -13402,11 +13404,11 @@ mitre-attack	MITRE ATT&CK		attack	124	29	Aǩ knowledge baseÎ adversary tactics�
 	GitLab Dedicated			119	30	A single-tenantՉċÅՉ hostsÄČÉÕÇÑèÊ
 use-case-adoption-devsecops	Useɋ adoption		scor	119	30	GitLab Customer Success scoringÎðʹèĒȓÜīɋ: SCMÊ
 	GitLab Duo		agent platform	119	30	GitLab'sŽÎȴ features,ʁĜÃ agentic Duo Agent PlatformÄ olderÊ
-dataiku-project	Project			162	31	Ö basic˘ÎåÑҩ:ÕĥÉÃ×, logic,Κ,ÄÊ
-	Flow			162	31	Ö visual graphÎ aĔÅĠð datasets, recipes,Κ,ÄÊ
+dataiku-project	Project			162	31	Ö basic˘ÎåÑҩ:ÕĥÉÃ×, logic,Λ,ÄÊ
+	Flow			162	31	Ö visual graphÎ aĔÅĠð datasets, recipes,Λ,ÄÊ
 	Dataset		manag	162	31	A table-likeɚÑҩÅҐÒ×ɞÑèʨÞÊ
 	ϴ			162	31	AɞЗ,ŽɓŔè administrator,ÅҧҩðÒǃÊ
-	Recipe		visual code plugin	162	31	AƮÑÃ FlowÅȿΤ logicÄБ΅ datasetsĜÊ
+	Recipe		visual code plugin	162	31	AƮÑÃ FlowÅȿΤ logicÄБΆ datasetsĜÊ
 	Recipe˞		execution database push down pushdown	162	31	ÖÞÅ actuallyČ a recipe:ÃҩÛȈ,ÃǞÊ
 partition-dsml	Partition			162	31	A sliceÎ aդ,íįÕȡÎ×,ÅҩėŹ÷þƯ.
 	Schema propagation			162	31	PushingǑĘÍÕդÒïդ downstreamÎãÑÃÊ
@@ -13422,7 +13424,7 @@ partition-dsml	Partition			162	31	A sliceÎ aդ,íįÕȡÎ×,ÅҩėŹ÷þƯ.
 	Bundle			162	31	A versioned archiveÎ a project'sӛ,ūÒҽÅĔÍÊ
 	APIͱ		servic endpoint	162	31	AҩÛÅƩ real-time RESTƛÉ˓ƂŁ.
 	Deployer		project api	162	31	Ö centralҩԴÅзŧ deploymentsÎĔÊ
-	Govern	Dataiku Govern	node	162	31	An extraҩͱÅԥ a governance˚:ã tracksф,ΚÊ
+	Govern	Dataiku Govern	node	162	31	An extraҩͱÅԥ a governance˚:ã tracksф,ΛÊ
 	LLM Mesh			161	31	Öҩ˚çáȪ LLMīɸ,È admin-managedǅÊ
 	Guardrail		pii detection	162	31	AûÑÃ LLM MeshÅ inspectsɮÒè LLMõþ responsesÄÊ
 	Knowledge bank			162	31	A FlowɚÅʘ embedded͵Í datasetsõưÑ a՗Ê
@@ -13432,17 +13434,17 @@ outreach-prospect	Prospect			52	32	Inύ, aŠ a repюÒ,ɞįÕĢȆ uniqueРą.
 outreach-sequence	Sequence			52	32	Inύ,èԋ seriesÎɒ,íįС,ƛ,Äɟ,Å aÊ
 	SequenceǕ		finish repli reply paus ooto opt	52	32	ÖůÎÕ prospectƅÕύ sequence,íį Active, PausedÊ
 	Ruleset			52	32	A reusableŽÎύ sequence behaviors,íįԙĘ÷ʶÄÊ
-outreach-snippet	Snippet			52	32	Aļ reusableҦÎ͵õè΄Åèύř dropsĜèÊ
+outreach-snippet	Snippet			52	32	Aļ reusableҦÎ͵õè΅Åèύř dropsĜèÊ
 outreach-trigger	Trigger			52	32	AnύџÅČ actions,íį adding a prospectÒ a sequenceÊ
-	Mailbox sync			52	32	ÖύŀÒ aϨ Gmailõ΀ mailboxÅſÊ
+	Mailbox sync			52	32	ÖύŀÒ aϨ Gmailõ΁ mailboxÅſÊ
 	Sendingɫ		email	52	32	A cap÷ðĄСèύ mailboxʵη,ŽȆř,Ȇ org,ÄÊ
 	Integrationř			52	32	ÖǿřǮȥύȓÒǉÄƻ CRMĲ.
-	Field mapping			52	32	AҝÚèύΔÄ a CRMΔÅďáǬ syncÄÊ
+	Field mapping			52	32	AҝÚèύΕÄ a CRMΕÅďáǬ syncÄÊ
 inbound-outbound-sync	InboundÄ outbound sync		poll	52	32	Öŉ directionsÎύ CRM sync: inbound pulls CRMĲĜύÊ
 	GovernanceԐ			52	32	AnύŽÎȥÅɤØ aĨÎčė˯ÄÌ.
 	Kaia			52	32	Outreach's conversation intelligenceŰÅь meetings,ĲĴÊ
 affirm-checkout-token	Checkoutʂ			52	32	Öŋ֋ſÒÃϐëÃ shopper confirms a loan,áÊ
-	Affirm.js			52	32	Affirm'sϔ libraryÅ aϐΆÑÃƆ headÒȕÊ
+	Affirm.js			52	32	Affirm'sϔ libraryÅ aϐ·ÑÃƆ headÒȕÊ
 affirm-authorization	Authorization		authoriz window	52	32	In֋,ÃЂ loanϗ heldÉ aϐęôϩǧÊ
 affirm-capture	Capture			52	32	Ö֋őÅ completesè authorized loanȦÃϐƟјÊ
 affirm-void	Void			52	32	Ö֋őÅ permanently cancelsè authorized loanÅĵē՟Ê
@@ -13466,7 +13468,7 @@ netsuite-role	Role		ramp accountant	52	32	AмŽÎȥѭÒ ař;è˄ actsÈÃÊ
 	Rescale			52	32	AȉƔÉƑˁճȰ÷թˊÊ
 	Coretype		core type	52	32	A RescaleϏʐ,ǳÕȉċȱ, chosenÈ aÊ
 	Walltime		wall time	52	32	Ö maximumñ a RescaleƱʵŷô Rescaleɷã.
-	Job priority		demand economy reserv odp ode odr	52	32	Ö RescaleŝÅ tradesƨȏ interruption;: On-DemandÊ
+	Job priority		demand economy reserv odp ode odr	52	32	Ö RescaleŝÅ tradesƨȏ interruptionͿ: On-DemandÊ
 	BYOL	BringÝƯ license	server	52	32	A Rescale licensingüĚ aƱȓ aȰ licenseÃÇÊ
 	MPI	Message Passing Interface	mpirun	52	32	AśɡÉĄρÎÕĿÒʁ aķÄӗÊ
 	Checkpointл			52	32	Resuming aճÍ a saved intermediateǕƠÎҘš.
@@ -13481,7 +13483,7 @@ delivery-block	DeliveryНÄѡН		credit document decision	52	32	SAPӹ÷ aƲęÅ�
 condition-technique	Pricingѥ		techniqu record type procedur	52	32	ö SAPШ aƲę: a pricing procedureϰѤϊ,ÄÊ
 	Incoterms		exw fca dap dpu ddp cif cip cpt fas cfr	52	32	Eleven three-letter trade termsÍÃ ICCÅʁȁ, risks,ÄÊ
 salesforce-case	Case			52	32	AǿĢÉ incomingÇ feedbackõ aǽ issueÅȸÊ
-salesforce-queue	Queue		escalat rule	52	32	AǿľÎ΁Å aĨÎ repsěÍÄ picksɓ.
+salesforce-queue	Queue		escalat rule	52	32	AǿľÎ΂Å aĨÎ repsěÍÄ picksɓ.
 py-hash-lookup	Average O(1) membership		set dict lookup	166	33	AŽõ dictƩ xÑ sÑ O(1)ñ÷ǯ,ɂ aľȸ O(n).
 py-counter	Counter		collection object	164	33	A dict subclassÍ collectionsÅ mapsÜ hashableѮÒþ˙.
 py-defaultdict	defaultdict		default factory	164	33	A dictÍ collectionsÅƛȫ_factoryÒӱ aŋÉ aÊ
@@ -13534,8 +13536,8 @@ accumulating-snapshot-fact	AccumulatingхѬó			138	34	AѬóÈÕɥȆĀċÅÙ upd
 	Bridgeó		multivalu dimension	138	34	AóÅ resolves a many-to-many relationshipÚ aѬÄ aƹÊ
 	Slowlyͺƹ		scd type 1 3 6 2	138	34	AƹũÅȜ, attributeŔ attribute,ð aıǞÊ
 	SCDȱ 2	Slowlyͺƹȱ 2	scd2	138	34	A slowlyͺƹÅԥ aĩɥÈ aĩ surrogateǆÜÊ
-	Late-arrivingѬ		dimension	138	34	AѬɥÅΈëþեĉı,ȦÃϜÊ
-snapshot-type-2-columns	dbtх validityʢ		valid current	138	34	AԵȚÅĲȱ 2ΌÎ a mutableǞó.
+	Late-arrivingѬ		dimension	138	34	AѬɥÅΉëþեĉı,ȦÃϜÊ
+snapshot-type-2-columns	dbtх validityʢ		valid current	138	34	AԵȚÅĲȱ 2΍Î a mutableǞó.
 	SCDȱ 1	Slowlyͺƹȱ 1		137	34	OverwriteÃʧŋ.
 	SCDȱ 3	Slowlyͺƹȱ 3		138	34	KeepÃʧŋÑè extraǑǡÒÃĩÕ.
 	Half-openζ			127	34	A΢ζÅ includesÃŘÄՐŞÃд.
@@ -13553,7 +13555,7 @@ airflow-trigger-rule	TriggerƐ		success none fail min	143	35	ÖѤ÷ upstreamǊ s
 airflow-xcom	XCom	Cross-communication		143	35	Airflow'sɡÒհļǬÚɟ.
 	Airflow pool		default slot	143	35	Aɾɫ÷ðĄǊ slots aŽÎɟėīŌǲ.
 	Airflow asset		data awar schedul	143	35	A logical groupingÎ×,ɾŔ a URI,ūÒѺ DAGsâ producersÊ
-airflow-task-mapping	DynamicǊ mapping			143	35	Creating aшăÎǊρŌ runtimeÍè΅ľ.
+airflow-task-mapping	DynamicǊ mapping			143	35	Creating aшăÎǊρŌ runtimeÍèΆľ.
 airflow-deadline-alert	Deadline Alert		sla miss callback	143	35	An Airflow 3.1ŰÅČ a callbackâ a DAGŷ˟ añ threshold.
 pipe-idempotency	IdempotentǊ		idempotency	143	35	AǊÅՐÃĳʗŒãČǲõĄƓÉÃÊ
 pipe-high-watermark	High-watermark˃ű		late arriv data	143	35	LoadingŏŮ newerȇÃ newestŋɃÑÃǾ.
@@ -13574,7 +13576,7 @@ dbt-dag	DAG	directed acyclic graph		21	36	Ö dependency graphԵ˸Í ref()ÄǞ()�
 dbt-staging-layer	Staging˚		model mart intermediat	141	36	Öêü˚:ÕüȆǞóÅ cleansãÉī downstream.
 dbt-materialization	Materialization		materializ view	141	36	öԵ persists aü:և,ó,˃, ephemeral,õ materializedև.
 dbt-ephemeral	Ephemeralü		materializat	141	36	AüÅԵ inlinesį a CTEÑþ childrenƠÎɣÑÃÊ
-dbt-incremental-model	Incrementalü			141	36	AóüÅ,ëþêŹ, transformsŏÃŮÆΕÉ.
+dbt-incremental-model	Incrementalü			141	36	AóüÅ,ëþêŹ, transformsŏÃŮÆΖÉ.
 dbt-unique-key	unique_key			141	36	ÖǑõʢÅ identify aɥȦè˃ŷėɈãÊ
 dbt-incremental-strategy	IncrementalА		delete+insert insert overwrit	141	36	ÖʖԵȓÒ applyĩŮ: append,Ф, delete+insertÊ
 dbt-microbatch	Microbatch			141	36	An˃АÉȮ time-series×ÅǼȭñÊ
@@ -13585,7 +13587,7 @@ dbt-unit-test	UnitĊ			21	36	AĊÎ aҲʎ logic÷ļ static inputs,ѠÍԵ v1.8.
 dbt-contract	ModelĖ		enforc	141	36	A promiseä aҲǑɭÄ×ϊÅԵƼôÊ
 dbt-snapshot	Snapshot		dbt tabl	141	36	AԵȚÅĲðŮÑ a mutableóéšñ.
 dbt-hard-deletes	hard_deletes		dbt invalidat	141	36	Öх config,Í v1.9,ÉŮ deletedÑÃǞ.
-	dbtŹ		run test compil	141	36	ÖĞÅČΚ,ʸ, snapshots,Ä seedsǷÑ DAGę.
+	dbtŹ		run test compil	141	36	ÖĞÅČΛ,ʸ, snapshots,Ä seedsǷÑ DAGę.
 dbt-graph-operators	Graph operators		node selection select	141	36	Selection syntaxÅԥ parentsõ children: +, n-plus,Ä @.
 dbt-slim-ci	Slim CI		defer stat modifi	141	36	A CIϢÅ˸ŏı nodesÄ children, reading unchangedÊ
 dbt-jinja-macro	Jinja macro		dbt env var	141	36	A reusableҦÎ Jinjaʎ,ɹ aù, definedÑÃ macrosϭ.
@@ -13598,7 +13600,7 @@ spark-shuffle	Shuffle	Һ	read wide transformat narrow	145	37	A shuffle redistrib
 spark-stage	ҺƱ,ԙ,ÄǊ			145	37	AnѼҭ aƱ,ÃƱ splitsĜ stages,ÄÜԙČÕǊÊ
 spark-shuffle-partitions	spark.sql.shuffle.partitions			145	37	ÖăÎʩʏʎȓâ shufflingÉьõ aggregationsÊ
 	AdaptiveŃ execution	AQE	spark sql enabl	145	37	Һʎ re-optimizesÃŴП aŷՆɜ runtimeϦ;÷ŔÊ
-spark-broadcast-join	BroadcastΎ	Һ	hash autobroadcastjointhreshold hint	145	37	AΎÅſ aʦˀÎÃļóÒï executorȦÃȮÊ
+spark-broadcast-join	BroadcastΏ	Һ	hash autobroadcastjointhreshold hint	145	37	AΏÅſ aʦˀÎÃļóÒï executorȦÃȮÊ
 spark-cache	cacheÄ persist	Һ	storag level memory	145	37	Marks aդÒΫԩëãÙê computedȦί actions reuseã.
 dai-spark-coalesce	repartitionÄ coalesce			145	37	repartition reshuffles×Ĝ aĩăÎʩ; coalesce lowersÃÊ
 	Pandas UDF	pandas user-definedù	vectoriz python apach arrow	145	37	A PySpark UDFÅЎÄņԌ Seriesõ DataFrames,È×Ê
@@ -13607,7 +13609,7 @@ dai-spark-coalesce	repartitionÄ coalesce			145	37	repartition reshuffles×Ĝ a�
 streaming-output-mode	OutputЉ		append updat complet	145	37	ĽŮÎÃʗó Structured StreamingǒëÜѺÊ
 stream-watermark	Watermark		withwatermark	145	37	A moving event-time thresholdÅҧÃ˞ðұ×ėΫ,ȦãÊ
 	Streaming checkpoint		location checkpointlocat flink	145	37	SavedՁ (offsets processed)ÄǕÎ aˏƱ,ūÒՔÊ
-	Exactly-once semantics		delivery	145	37	Each΅Ģ affectsÃҤɛǲ, evenë failures.
+	Exactly-once semantics		delivery	145	37	EachΆĢ affectsÃҤɛǲ, evenë failures.
 	Kafkaɀ		topic partitioner record key	145	37	AnԋǓÅÙÕ shardÎ a Kafka topic;ęÙ guaranteedŏÊ
 kafka-offset-commit	Kafka offsetÄѽ		commitsync enabl auto reset	145	37	An offsetÙ a record's positionÑ aɀ; aѽʘð far aÊ
 kafka-consumer-group	ConsumerĨ		rebalanc	145	37	AŽÎ consumersÅń a topic'sʩ;ÜɀɸÒÊ
@@ -13621,7 +13623,7 @@ event-time	EventñÄΤñ			145	37	EventñÙâÃȾȋ,ɞÑÃĢ;ΤñÙÊ
 flink-window	Tumbling, sliding,Äθ windows		allow lateness allowedlateness	145	37	WaysÒĨ aˏŔñ:ȭÄ non-overlapping,ȭÄ overlappingÊ
 flink-savepoint	Savepoint		key stat flink	145	37	A user-triggeredхÎ a Flink job'sǕ,ūÉиɍ.
 	Kinesis shard		partition key hot	145	37	A˘ÎŖÑ aӫ×ˏ;ÃɀǆȜáÊ
-snowflake-virtual-warehouse	Virtualǭ (˵)			147	38	Anԃ computeťÑȨÅČɮÄΆ,˰Ê
+snowflake-virtual-warehouse	Virtualǭ (˵)			147	38	Anԃ computeťÑȨÅČɮÄ·,˰Ê
 snowflake-multi-cluster-warehouse	Multi-clusterǭ			147	38	AȨǭÅԥÄ removes clustersÒǤĄ concurrentÊ
 snowflake-micro-partition	Micro-partition		prun snowflak	147	38	Snowflake's˘ÎǄ: aНÎ 50 MBÒ 500 MBÎ uncompressed×Ê
 snowflake-clustering-key	Clusteringǆ (˵)		automatic	147	38	Columnsõ expressionsȨȓÒ co-locate similarŮÑÃĳÊ
@@ -13630,7 +13632,7 @@ snowflake-zero-copy-clone	Zero-copy clone		creat tabl	147	38	AȨˀÎ aó,ɧ,õà
 snowflake-result-cache	Resultψ (˵)		persist query	147	38	˵ĸŃͲÉ 24ʜÄėɶĴɏòÊ
 snowflake-stream	Stream (˵)		metadata action	147	38	AnɚÅĲ DMLĘÒ aóįé× capture,Ŕ storingÊ
 snowflake-dynamic-table	Dynamicó		target lag	147	38	AȨóÅ materializes a SELECTŃÄĸÃʗɓÒ΢.
-	Snowpipe		copy	147	38	Snowflake's continuous loadingÔÅΆŶ soonëƘ landÑ aÊ
+	Snowpipe		copy	147	38	Snowflake's continuous loadingÔÅ·Ŷ soonëƘ landÑ aÊ
 snowflake-flatten	FLATTENÄ VARIANT		lateral	147	38	FLATTENÙ aȨóùÅ explodes a VARIANT, OBJECT,õ ARRAYÊ
 	Delta Lake		tabl	147	38	AnƢǞǄ˚Åԥ aŤǓÒ ParquetŶÉÊ
 	DeltaŤǓ			147	38	Ö file-basedǓÑ _delta_logÅĲïѽÒ a Deltaó.
@@ -13643,15 +13645,15 @@ delta-schema-evolution	Schema enforcementÄ evolution (Delta)		mergeschema	147	3
 	Unity Catalog			147	38	Databricks governance˚É×Äȴ assets,È a three-level namespaceÊ
 	Auto Loader		cloudfil	147	38	A Databricks Structured StreamingǞ, cloudFiles,Å incrementallyÊ
 	Lakeflowϱ		delta live tabl spark declarativ	147	38	Databricks declarativeɐÉ԰Äӑϱ, formerlyÊ
-	Apache Iceberg			147	38	AnƢóΗÉ huge analytic datasets, readableŔĄ engines.
-avro	Apache Avro			147	38	A row-based× serializationΗÈ a compact binary encodingÄ aÊ
+	Apache Iceberg			147	38	AnƢóΘÉ huge analytic datasets, readableŔĄ engines.
+avro	Apache Avro			147	38	A row-based× serializationΘÈ a compact binary encodingÄ aÊ
 adls-hierarchical-namespace	ADLS Gen2 hierarchical namespace	Azureқ Lake Storage Gen2		147	38	AǄĒŝÅƺ˧ blob×ɜ directoriesÈ atomicÊ
 	Microsoft Fabric		onelak	147	38	A SaaSԯƔÈ workloadsíįқ Factory,қ EngineeringÊ
 	BigQuery partitionedó		partitiontim	147	38	A BigQueryóʁŔ a time-unitǑ, ingestionñ,õ integerζÊ
 	BigQuery clusteredó		column	147	38	A BigQueryóǮǄϸāҗŔɓÒͰ clusteringʢ.
 	QueryԐ		plan	147	38	ÖƆÅĠØ aŃȂ,ƮŔƮ:Ůǉ,ñ,ÄĮ.
 cost-dry-run	Dryŷ (cost)			147	38	Asking BigQueryðʹ× aŃÏǉ,òƑã.
-snowflake-nondeterministic-merge	Nondeterministic MERGE (˵)		error	147	38	A MERGEÑáŉõƥǞŮΙÃĳǾɥÉèɈÊ
+snowflake-nondeterministic-merge	Nondeterministic MERGE (˵)		error	147	38	A MERGEÑáŉõƥǞŮΚÃĳǾɥÉèɈÊ
 snowflake-load-metadata	Loadӛ (COPY INTO)		uncertain file	147	38	Snowflake'sĢ,ԩÉÜó,ÎáŶ COPY INTOĵɃÊ
 snowflake-task	Task (˵)		alter system stream data	147	38	Aʎˍõɞ procedureÅȨČ÷ aƴ,ˈÒÊ
 snowflake-future-grant	Future grant (˵)		tabl	147	38	A grantÅƺ aʉ a privilege÷ѱÅ˦ΫϛίÑ aÊ
@@ -13660,19 +13662,19 @@ llm-token	Token	UnitÎ͵É aǶü	input output count	160	39	ÖҖ˘Î͵ aǶüˌÄ�
 	Contextɨ			161	39	ÖϗÎ͵ aüėɘŌɂ generating aǣ:þɻÊ
 	Systemσ		messag	155	39	Developer-controlled instructionsҞÑÃÞʉ,˰ÍÃÊ
 	Structured Outputs		json mode	155	39	AЉÅ constrainsÃҲ completedɛÒ aќ SchemaÆӄ.
-	Prompt caching		control breakpoint	160	39	ReusingÃ processedօÎè identicalσ prefixÒ cut latencyÄ΅Ê
+	Prompt caching		control breakpoint	160	39	ReusingÃ processedօÎè identicalσ prefixÒ cut latencyÄΆÊ
 rag-chunking	Chunking		size overlap text split skill	155	39	SplittingưĜ smaller passagesô embeddingÄ indexingĴ.
 	BM25		full text search keyword	155	39	Ö ranking algorithm˧ȴ SearchȓÉ full-text (keyword)ɮ.
 	HybridƳ		query	155	39	Ͽ˧ȴ SearchìÅČ a full-textŃÄÕõƥ՗Ê
 	RRF	Reciprocal Rank Fusion		155	39	Ö algorithmÅ merges rankedϰÍ parallelɮĜÕľ.
-	Semantic ranker		rank rerankerscor	155	39	An˧ȴ SearchŰÅ reranksÃ topͲÈǶΚÄÊ
+	Semantic ranker		rank rerankerscor	155	39	An˧ȴ SearchŰÅ reranksÃ topͲÈǶΛÄÊ
 	ν trimming		filter search	155	39	FilteringƳͲȦ ařŏ retrievesưƘāϖÒ˯.
 	Toolī	AlsoȽù calling	definition	8	39	Letting aüìƛÒɼÆ define, describedŔ aų, aÊ
 	Agenticї		tool use result error	8	39	ÖїĚÝŇČ requestedǫÄſͲǔ˜ÃÊ
 	ParallelŸƛ		use disabl	156	39	SeveralŸ_useϸÑÕƧ turn.
 	IndirectσԻ		cross xpia	8	39	An attackĚ instructions hiddenÑ third-partyҬ (documents,Р,˥Ê
 	Prompt Shields		document attack user spotlight	155	39	An˧ȴ Content SafetyŰÅ detectsřσ attacksÄȬÊ
-foundry-guardrails	Guardrails (Foundry)		content filter	156	39	AɾŽÎɤÑ΀ Foundry,Ü defining a;,ÃÊ
+foundry-guardrails	Guardrails (Foundry)		content filter	156	39	AɾŽÎɤÑ΁ Foundry,Ü defining aͿ,ÃÊ
 	Humanп	HumanÑÃї	tool	8	39	PausingèłŷȦ aŠ approvesõ rejects a sensitiveѼôãÊ
 least-privilege-agent	Least privilegeÉο		principl	8	39	GivingèłŏÃǫ,×,Äȥãȸ,Ȧ a manipulatedÊ
 	MCP	Model Contextʋ	server primitiv	8	39	AnƢʬÅ standardizesðȴɯɕÒǫÄ×Ê
@@ -13681,12 +13683,12 @@ groundedness-evaluator	Groundedness		pro response completeness	155	39	A Foundry 
 	Retrieval evaluator		document ndcg	155	39	Foundry evaluatorsÉÃƳƮÎԣ.
 	ContinuousȺ		onlin monitor offlin pre production	155	39	Scoring a sampledńÎɗŧƙÉйÄԕëÊ
 	Agent tracing			156	39	RecordingÜƮÎèłŷ (modelƛ,Ÿƛ, inputs, outputsÊ
-	Microsoft Foundry	Formerly˧ȴ FoundryÄ˧ȴ Studio	resourc	155	39	Microsoft'sƔÉɣο, deployingΚ,ÄƑÊ
+	Microsoft Foundry	Formerly˧ȴ FoundryÄ˧ȴ Studio	resourc	155	39	Microsoft'sƔÉɣο, deployingΛ,ÄƑÊ
 	FoundryĔ			155	39	A childȚÎ a FoundryȚÅÙÃӴ boundaryÉ aÊ
-	Foundry Agentˡ		prompt host	156	39	AǻÔÑ΀ FoundryÉɣ, hosting,Ä scalingο.
+	Foundry Agentˡ		prompt host	156	39	AǻÔÑ΁ FoundryÉɣ, hosting,Ä scalingο.
 foundry-deployment-type	Deploymentȱ		global standard data zone ptu	155	39	ÖŝÅȜĚ a FoundryüĶǼ×ÄðÊ
 	TPM quota	TokensȆϻ	rpm request	160	39	Öʂŵ assignedÒ aüĶ,áЁιþÊ
-keyless-auth	Keylessг		defaultazurecredential	155	39	Calling FoundryΚÈ΀ Entra IDЯƠÎƂͼ.
+keyless-auth	Keylessг		defaultazurecredential	155	39	Calling FoundryΛÈ΁ Entra IDЯƠÎƂͼ.
 message-batches	BatchƂ	Claude Message BatchesƂ, OpenAI BatchƂ		160	39	AnƂÅƜĄüĐįÕƱ,ČĴÑÃЕÊ
 	ResponsesƂ	OpenAI ResponsesƂ	conversat previous id	155	39	OpenAI'sƂÉĩф.
 	Adaptive thinking		extend budget token	160	39	A Claudeŝ, "thinking": {"type": "adaptive"},Ñá ClaudeȜÉÊ
@@ -13698,10 +13700,10 @@ azure-management-group	ManagementĨ			110	40	Aĥ above subscriptionsūÒ applyƄ
 azure-resource-group	ResourceĨ			110	40	AĥÉ relatedȊÅńÃĳ life cycle.
 	Azure RBAC	Azure role-basedƄƕ	assign	110	40	Ö˽ÞÅɤƈėÌØ÷á˧Ȋ.
 	Azure Policy		assign definition	110	40	AÔÅ evaluatesȊȏǇÄė deny, audit,õéÊ
-	Managedǵ		system assign user	110	40	AnǵÑ΀ Entra IDÅ˧зÉ aȚ,ȦĤƟÊ
-entra-service-principal	՘ principal			110	40	ÖǵÎèĪõǻǵƅÕ΀ EntraÊ
+	Managedǵ		system assign user	110	40	AnǵÑ΁ Entra IDÅ˧зÉ aȚ,ȦĤƟÊ
+entra-service-principal	՘ principal			110	40	ÖǵÎèĪõǻǵƅÕ΁ EntraÊ
 	Azure Key Vault			110	40	AǻɁÉ secrets,ϝͼ,Ä TLSՎ.
-	ӅģĨ	NSG		110	40	AŽÎ allowÄ denyǇÅΕƙÒÄÍ˧ȊÑÊ
+	ӅģĨ	NSG		110	40	AŽÎ allowÄ denyǇÅΖƙÒÄÍ˧ȊÑÊ
 azure-private-endpoint	PrivateƋ		link	110	40	AøʝÈ aƇ IPÍÝˤøÅ connectsÊ
 azure-service-endpoint	՘Ƌ			110	40	A˺ŝÅſƙÒè˧ÔšÃ˧ backboneÊ
 	Log Analytics workspace		kql kusto query languag	110	40	ÖɁÉ˧ Monitor Logs, queriedÈ Kusto Query Language (KQL).
@@ -13754,7 +13756,7 @@ w-class	W classes	ASHRAE liquidѧ classes	w17 w27 w32 w40 w45 w+	197	42	ASHRAE l
 	UsableŖ	designŖÈ redundancy intact		198	43	ÓÃÞė carryɂիþ redundancyˑ.
 	ContractedŖ	committedõ reservedƣ		198	43	։Åîĉ reservedŔĖÄė drawŌϩñ.
 	Drawnƣ	actualõ meteredű		198	43	Öƣî actuallyī,į measuredŔ meters.
-	StrandedŖ		power lost	198	43	CapacityÅ ITΆƌīƞÎÃũõʐÎÃÊ
+	StrandedŖ		power lost	198	43	CapacityÅ IT·ƌīƞÎÃũõʐÎÃÊ
 	SpareŖ			198	43	ExcessŖÅėΫūŭɑÉĩ IT˂.
 	IdleŖ			198	43	ExcessŖ heldÒ meetÃ maximumƣõѧӲÅ installedÊ
 	Safetyԅ		capacity	198	43	Capacityԩ unused÷ purposeÒ cover measurementŊÄ unexpected growth.
@@ -13777,8 +13779,8 @@ nnn	Triple net lease	NNN		198	43	A leaseĚÃ tenantˉ base rentӝ property taxes
 	Weighted scorecard	weightedȺՑ	scor criteria	204	44	AóÅ scoresÜɊ÷М criteria, multipliesÜʠŔÊ
 	Purchaseę	PO		204	44	Ö buyer'sȬÅ commitsÒ buy stated goodsŌ a statedƨÊ
 	BackϘ		backcharg	204	44	AƖÃϫ chargesǔÒ aɊõЖÉåÃϫ hadÊ
-	Liquidated damages	LDs		204	44	A sumМÑÃĖÅÃɊˉȆȡõͿÎұÊ
-	Three-wayΙ		3 two	204	44	AƕÅˉèҰŏâÃ PO,Ã receiptĢ,ÄÃÊ
+	Liquidated damages	LDs		204	44	A sumМÑÃĖÅÃɊˉȆȡõ΀ÎұÊ
+	Three-wayΚ		3 two	204	44	AƕÅˉèҰŏâÃ PO,Ã receiptĢ,ÄÃÊ
 	ProcureÒҴ	P2P	purchase	204	44	ÖˑĀÍ aȒÒÃɊ beingј: requisition,пÊ
 	OFCI	owner-furnished, contractor-installed	cfci	204	44	ÖԾ buysÃ˂ÄÃЖ installsã.
 	SoleǞ		singl	204	44	BuyingÍÕɊò competition.
@@ -13798,12 +13800,12 @@ back-schedule	Back-scheduling		need date	200	45	Planning backwardsÍÃ΢ňÙ nee
 	EOQ	economicę quantity		200	45	ÖęϥÅ minimizesÃɠÎ orderingÄ holdingȁ: √(2DS Â H).
 abc	ABCͷ		classificat	200	45	SortingӌŔ annualѷõŋȦÅÃӪ AӌƿÃǰƕ.
 cycle-count	Cycle counting			200	45	Counting aǈÎÃ inventory÷ a rollingƴƠÎȪÎãǲÊ
-	FOB	free÷ board	origin destinat ship point	200	45	In US domesticƲȗÃ UCC: FOB shippingʟ puts;÷ÃϫÊ
+	FOB	free÷ board	origin destinat ship point	200	45	In US domesticƲȗÃ UCC: FOB shippingʟ putsͿ÷ÃϫÊ
 	LTL	less-than-truckload	ftl full	200	45	FreightÍŐ shippers sharesÕ trailer;ǳ 1Ò 6 pallets.
 	Freightы	NMFCы		200	45	Ö NMFCպÎ a commodityÉ LTL pricing,Í 50Ò 500.
 accessorial	Accessorial charges		liftgat	208	45	FeesÉŁ beyondś pickupÄƁ: liftgate,ƅƁÊ
 demurrage	DemurrageÄ detention			200	45	Oceanը chargesÉ holding pastҜñ: demurrageÉ aĥŌÊ
-hts	HTSĤ	Harmonized Tariff Schedule	hs system b	200	45	ÖպăÉ imported goodsÅιÃ dutyŵ.
+hts	HTSĤ	Harmonized Tariff Schedule	hs system b	200	45	ÖպăÉ imported goodsÅιÃͽ dutyŵ.
 	BillÎ lading	BOL		200	45	Ö carrier's receiptÉը, listingÃ shipper, consignee, originÊ
 	MRP	materialʓ planning		200	45	A planningʖÅěŞØÒęÄâ,ÍÃŹŴ,ÃÊ
 	NetϤ			200	45	Ó MRPƵĵÒę:Ã grossϤ minus projectedԚ÷ԨÊ
@@ -13811,7 +13813,7 @@ hts	HTSĤ	Harmonized Tariff Schedule	hs system b	200	45	ÖպăÉ imported goods�
 	ShortageŜ			200	45	Ö ERPľÎʞǮӄÐē coverӲ.
 	Expediting			200	45	PushingèęÒє sooner,ÉǍŔϺըõ a partialÊ
 	Routing guide			208	45	Ö shipper'sԋľÎ carriersÉÜ lane,Ѝ carrierê.
-	TenderΟ		primary rejection	208	45	ÖńÎÃΆ offeredÒ a carrierÅã accepts.
+	TenderΟ		primary rejection	208	45	ÖńÎÃ· offeredÒ a carrierÅã accepts.
 	Freight audit		bill	208	45	Checking carrierтȏÃМ ratesÄÃɜ shipmentsôÊ
 	Rollingʌ		delivery	200	45	Aʌ republished÷ aȭ cycleÅѓΰÃĳ distance ahead.
 	Supply gap			200	45	DemandÅӄÐē cover.
@@ -13837,7 +13839,7 @@ uid	UID LED	Unit identification LED	identify locat system id	201	47	A blue light
 	SEL	SystemȾǓ		201	48	Ö BMC'sǓÎϏƾ:Įȑ,ƣ loss, temperature alarmsÊ
 	IPMI	Intelligent Platformѝ Interface	ipmitool	201	48	Ö olderśɡÒմÒ a BMC; ipmitoolÙÃϹŢ.
 	ECC	Error-correctingĤĮ	correctabl uncorrectabl	201	48	MemoryÅ detectsȑÄ fixes single-bitծįƘҿ.
-	POST	Power-on self-test		201	48	ÖƼ firmwareČŌ power-onôãΆÃ OS.
+	POST	Power-on self-test		201	48	ÖƼ firmwareČŌ power-onôã·Ã OS.
 alarm	AlarmЏ		critical	201	48	ö serious a BMC alertÙ.
 	Firmware			201	48	Гɞ÷ aʆ: BIOSõ UEFI, BMC, RAIDϚ, NIC,ռ.
 troubleshoot	Troubleshootingʖ		methodology	201	48	Öԋɒ CompTIA teachesÉ fixing a fault.
@@ -13858,35 +13860,35 @@ degraded	Degraded array			201	50	An arrayƵ serving×ë aռˢ,ĝÈ lessõʻ redu
 	Hot spare			201	50	An idleռÃϚȓŌǲÒ rebuildâ a memberĭ.
 	RAIDϚ		card hba storcli	201	50	ÖȵÅČϏ RAIDÄ presents arraysÒÃ OS.
 smart	S.M.A.R.T.	Self-Monitoring, AnalysisÄ Reporting Technology	smart smartctl	201	50	Ö drive'sƯǝ countersÄ verdict.
-	Drive		hdd ssd hard	201	50	A hardΊ (HDD)õ solid-stateռ (SSD)Ñ a carrierÑ aҥ bay.
+	Drive		hdd ssd hard	201	50	A hard΋ (HDD)õ solid-stateռ (SSD)Ñ a carrierÑ aҥ bay.
 	NVMe	Non-Volatile Memory Express		201	50	Öʬυ SSDsīš PCIe lanes,ƠÎÃ SASõ SATA protocols.
 sas-sata	SASÄ SATA	Serial Attached SCSIÄ Serial ATA		201	50	Öŉ olderռ interfacesÑĺ.
 ab-feed	AÄ B feeds			203	51	Ҡԃƣ pathsÒÜ rack,ȦÕėήò droppingĺ.
-blanking	Blankingӎ		filler	201	51	A plateÅ closesè΃ UȦ hot exhaustÐē recirculateÒÃҥ.
+blanking	Blankingӎ		filler	201	51	A plateÅ closesè΄ UȦ hot exhaustÐē recirculateÒÃҥ.
 optic	Optic (transceiver)		sfp sfp+ sfp28 qsfp28	203	51	A plug-in moduleÅБѪԗĜ lightÉ fiber.
 fiber	Fiberϊ		singl mode multimod om3 om4	203	51	Single-mode (9 micron core, yellow)Éɺǃ; multimode (50 micron, aquaÊ
-	Patch cord		cabl	203	51	A· cableÚ aʆεÄ a patchӎõćʆ.
+	Patch cord		cabl	203	51	AΈ cableÚ aʆεÄ a patchӎõćʆ.
 	Bend radius			203	51	Ö tightest curve a cableʵʊò damageõ loss.
 iec-c13-c19	C13Ä C19 connectors	IEC 60320 appliance couplers	c14 c20	203	51	Öśƣ connectorsÚĺÄ rack PDUs: C13Ä C14ÉǰÊ
 cat6a	Cat6Ä Cat6A	Category 6Ä Category 6A twisted-pair copper cable		203	51	Copper Ethernet cable categories.
 	MPO	Multi-fiber push-on connector (MTPÙ a brandÎ MPO)		203	51	A fiber connectorÅȿ 12õ 24 fibersÑÕ connector,ūÉ parallelÊ
-entra-id	Microsoft Entra ID		azur activ directory ad	85	52	Microsoft'sȉϭ:ÃƬ,ɳÄͳȢ΀ 365.
+entra-id	Microsoft Entra ID		azur activ directory ad	85	52	Microsoft'sȉϭ:ÃƬ,ɳÄͳȢ΁ 365.
 entra-connect	Entra Connect Sync	Microsoft Entra Connect Sync	azur ad	85	52	ÖŸÅρƬÄġĘÍ ActiveКÒ Entra ID.
 	IT Glue			85	52	DocumentationȰÉ IT providers:ÕЧÉÜрǁÊ
 sspr	Self-serviceΧ reset	SSPR	writeback	85	52	ո resetġƯ forgottenΧÑÃȉ,ë provingƈƘāÊ
 	MFA	Multifactorг	multi factor	85	52	AͳÅȸ aǂ proof besidesÃΧ,íį aĤõèÊ
-	Conditional Access			85	52	Entra IDǇÅ allow aͳ,Нã,õΓÉƥ, based÷ÃÊ
+	Conditional Access			85	52	Entra IDǇÅ allow aͳ,Нã,õΔÉƥ, based÷ÃÊ
 intune	Microsoft Intune			85	52	Microsoft'sȉÔÉ managingІÄ apps:ȍ, apps,ͶÊ
-autopilot	Windows Autopilot			85	52	A΀ÔÅιɓ aĩȩ PCÍÃȉ:Ã PC enrollsÊ
+autopilot	Windows Autopilot			85	52	A΁ÔÅιɓ aĩȩ PCÍÃȉ:Ã PC enrollsÊ
 	BitLocker		recovery password	85	52	Windowsռϝ.
-	TPM	Trusted Platform Module		85	52	Aģ chip,õ firmware,ÅĸͼÄĲðÃ˩ΐ.
+	TPM	Trusted Platform Module		85	52	Aģ chip,õ firmware,ÅĸͼÄĲðÃ˩Α.
 	Account lockout		lock policy	82	52	AnĒ blockedëϷĄœ passwords,É aŽñõ˜Ê
 	OU	Organizational˘		85	52	AҊÑ ActiveКÅȿč, computersõɳ,ÄÅÊ
 ad-security-group	νĨ (ActiveК)		distribution	85	52	An ActiveКĨÅėΫѭȥÒ folders, printersÄÊ
-	՘ì			85	52	AϨìÉ aΜÔ,íįƄ, aĩĒõ aĩÊ
+	՘ì			85	52	AϨìÉ aͽÔ,íįƄ, aĩĒõ aĩÊ
 	ITIL			85	52	A widelyūɐÉ ITÔŦ:ð incidents,ĐÊ
 cab	Ԟ advisory board	CAB		85	52	AĨÅ helpsÃéǠ assess, prioritizeÄƴĘ.
-kb-article	Knowledge base article		kb tip sheet	85	52	A·ǚΖõ how-toÅÃǡյ,õÃř,ė follow.
+kb-article	Knowledge base article		kb tip sheet	85	52	AΈǚΗõ how-toÅÃǡյ,õÃř,ė follow.
 	Testǖ		instanc sandbox	86	52	AˀÎ aÞ, apartÍÃÕĎī,ĚĘā triedê.
 	OTBI	Oracle Transactional Business Intelligence		86	52	Ö reportingŸȷĜ Oracle'sȉɯ,íį Oracle HCMÊ
 	Fast Formula			86	52	Oracle HCM's formulaǶ: formulasǚÈ EnglishаÄ basic math.
@@ -13913,17 +13915,17 @@ registry	Windows registry		editor regedit hklm hkcu	85	52	ÖàĚȩÄՀƊġȍ,Ñ�
 mdstat	/proc/mdstat		mdadm	82	53	ShowsƚȰ RAID arraysÄġǕ.
 	CaseЏ	ӧɩ		44	54	Öԁ˛ aÇ choosesâ openingèƍɩɋ;ãιÃÊ
 sev-general-guidance	General guidance	SeverityĤ: low		44	54	Ö lowestƍɩɋЏ,Ĥ low: a generalӴŚõÊ
-sev-system-impaired	System impaired	SeverityĤ:Μ		44	54	ӧɩɋЏΜ: non-criticalɼÎèĪ behaveÊ
+sev-system-impaired	System impaired	SeverityĤ:ͽ		44	54	ӧɩɋЏͽ: non-criticalɼÎèĪ behaveÊ
 sev-production-impaired	ProductionÞ impaired	SeverityĤ:թ		44	54	ӧɩɋЏթ:ԺɼÎ aŧĪÊ
 sev-production-down	ProductionÞȐ	SeverityĤ: urgent		44	54	ӧɩɋЏ urgent:ÃİÙ significantly impactedƞÊ
-sev-business-critical-down	Business-criticalÞȐ	SeverityĤ:˪		44	54	ÖүƍɩɋЏ,Ĥ˪:ÃİÙŌ;Ê
+sev-business-critical-down	Business-criticalÞȐ	SeverityĤ:˪		44	54	ÖүƍɩɋЏ,Ĥ˪:ÃİÙŌͿÊ
 	First-responseǾ	ӧɩ		44	54	ö quicklyƍɩ aimsÒηþêǣÒ aĩɋ,ŽŔÃÊ
 	Supportɋ	ӧɩ		44	54	AìÉі openedÈƍɩÑÃɩ CenterգõÊ
 business-support-plus	Businessɩ+	ӧ Businessɩ+Ŵ		44	54	Ö entry-levelјƍɩŴ: 24x7Ц,˥Ä chatƄÒ CloudÊ
 	Enterpriseɩ	ӧ EnterpriseɩŴ		44	54	ÖƍɩŴÉ business-critical workloads:şÑ BusinessÊ
 	Unified Operations	ӧ Unified OperationsŴ		44	54	ÖүƍɩŴ: a designatedƗ,Т a TAMÄ a DomainÊ
 legacy-support-plans	OlderǽԎ	Developerɩ, Businessɩ, Enterprise On-Ramp		44	54	֊ olderƍɩԎ, Developerɩ, BusinessɩÄ EnterpriseÊ
-tam	Technical Accountʡ	TAM		18	54	A designatedƍΉÉ EnterpriseɩÄ Unified OperationsîÊ
+tam	Technical Accountʡ	TAM		18	54	A designatedƍΊÉ EnterpriseɩÄ Unified OperationsîÊ
 	Domain Specialist Engineer	DSE, Unified Operations		44	54	A designatedŨ expertÑÃ Unified OperationsŴƈ knowsÃÊ
 	ӧ Countdown		premium	44	54	TAM-ledƍǽÉ˪İƾ,íį launches, migrationsÊ
 security-incident-response	ӧн Incident Response			55	54	AnƍÔÅ helpsîЌÉ, respondÒ,Ä recoverÍÊ
@@ -13940,18 +13942,18 @@ five-whys	5 Whys	Rootɪ technique		44	54	A techniqueÅƷƒ aķȋ,ƝƒÅɪȋ,ÄÊ
 	Mitigation			44	54	ActionÅɷõ reducesè incident'sԁôÃ underlyingɪÙÊ
 spark-lineage	Lineage			145	55	Ö recordedչÎɒÅȷ aդ,áʏėŷɏÒÊ
 spark-deploy-mode	DeployЉ		client cluster	145	55	ÖŝÅȜĚÃʏՏČ:ÈÃŠƈ submitsÊ
-spark-sort-merge-join	SortФΎ		sortmergejoin	145	55	AΎÅ shufflesΠǪŔǆ, sortsĴ,Ä walksçĴÊ
+spark-sort-merge-join	SortФΏ		sortmergejoin	145	55	AΏÅ shufflesΠǪŔǆ, sortsĴ,Ä walksçĴÊ
 spark-memory-overhead	Memory overhead		memoryoverhead spark executor	145	55	MemoryÑè executor'sĥÅÙʨÃ JVM heap,ÉǍÉÊ
-spark-spill	Spill		disk	145	55	WritingǈÎ a task'sɻ×Ò localΊƞãÐē fitÑÊ
+spark-spill	Spill		disk	145	55	WritingǈÎ a task'sɻ×Ò local΋ƞãÐē fitÑÊ
 	Һ UI			145	55	Ö˥ pagesÅȕè application'sѯ, stages,ɟ, executors,ǄÊ
-	ҺΌÛ			145	55	AÛÅ rebuildsÃʏ UIÎ finishedɯÍġȾ˅.
+	Һ΍Û			145	55	AÛÅ rebuildsÃʏ UIÎ finishedɯÍġȾ˅.
 spark-salting	Salting		key	145	55	Adding aՒǈÒ a busyǆ,ȦÅþŮ spreadšŐʩ.
 spark-dynamic-allocation	Dynamic allocation			145	55	AŰÅԥ executorsâɟԪÄ removesĴâƘā idle.
 spark-speculation	Speculative execution		speculat spark	145	55	Starting aǂˀÎ aƫǊÄՆ whicheverˀ finishesê.
 spark-fetch-failed	FetchFailedException		fetchfail failur	145	55	AnŊÅď aǊάēƿ shuffle×Íć executor.
-	Predicate pushdown		partition prun	145	55	Using a query'sΕɂ reading,ȦÅ×ÅƌΙÙ skipped.
+	Predicate pushdown		partition prun	145	55	Using a query'sΖɂ reading,ȦÅ×ÅƌΚÙ skipped.
 	HDFSН		size	146	56	ÖҦÅ HDFS cutsŶĜ, 128 MBŔȫ.
-hdfs-secondary-namenode	Secondary NameNode			146	56	A helperÅ mergesÃ NameNode's editǓĜþ saved΄.
+hdfs-secondary-namenode	Secondary NameNode			146	56	A helperÅ mergesÃ NameNode's editǓĜþ saved΅.
 hdfs-standby-namenode	Standby NameNode		journalnod	146	56	Aǂ NameNodeÅ followsïéÎÃђÕ,ȦÅãėÊ
 hdfs-safe-mode	SafeЉ		safemod	145	56	A read-onlyǕÑáÃ NameNode waitsŌ startup˜Ã DataNodesĉÊ
 yarn-applicationmaster	ApplicationMaster			145	56	ÖĀÅƷ YARNÉʅÉÕĪÄ followsþɟ.
@@ -13965,13 +13967,13 @@ hbase-hot-spotting	Hot-spotting		hotspot	145	56	˻ǰˌõǒ goÒÕÛ,ƞ neighbori
 vpn-traffic-selector	Traffic selector		encryption domain	60	57	ÖľÎą rangesÅʵī aҡ tunnel.
 direct-connect	ӧ Direct Connect			71	57	AƇøȄÍ aúȯÒƍÅÐē crossÃÊ
 	BGP	Borderǟʋ	path	71	57	ÖʬÅуīÒƦÜŗáʼƘėǃ.
-	Longest prefixΙ		specific rout	60	57	ÖƐÅÃǰ specificэÅԆ a destination wins.
+	Longest prefixΚ		specific rout	60	57	ÖƐÅÃǰ specificэÅԆ a destination wins.
 	MTU	Maximum transmission˘		61	57	ÖϥÎÃѰ packetÅ aøҝė carry.
 	Path MTU discovery		fragmentat need	61	57	ö a sender˿ÃѰ packetϥÅ fitsÃˑχ.
 	MSS clamping			60	57	A routerŝÅ lowersÃ segmentϥÑ՜ handshakes,ȦÅկÊ
 	ARP	Address Resolutionʋ		61	57	ö aϟ˿ÃϏ (MAC)ąÅ belongsÒè IPąÑþÊ
 	CLOSE_WAIT			60	57	ÖǕÎ a՜ŀÅÃŗѵĵӯÄÃ localÊ
-	TIME_WAIT			62	57	A·ВǕë a՜ŀĵӯ,÷ÃѵÅӯÊ
+	TIME_WAIT			62	57	AΈВǕë a՜ŀĵӯ,÷ÃѵÅӯÊ
 	TCP keepalive			62	57	Smallկ÷ a quietŀÅƊã knownÒÃІ÷Ãχ.
 	NXDOMAIN			63	57	ÖΨĦÅďÃųÐē exist.
 	SERVFAIL			63	57	ÖΨĦÅďÃÛƶÒåŞ aʗ.
@@ -13988,19 +13990,19 @@ imds	InstanceӛÔ		imd imdsv2	74	57	AļƍÔÅï EC2ċėǃŌ 169.254.169.254.
 	DHCPҎŽ			61	57	ÖøȍÅ aЀ handsÒþǎ, aboveȪÃΨÛ.
 	AsymmetricԔ			60	57	ÖʶƜćɡȇÃì.
 	Blackholeэ			60	57	AэǮǾƌΫū.
-client-vpn	ӧ Clientҡ			71	57	AҡÉҕč:èŇ÷ aΘ connectsãÒ aЀ.
+client-vpn	ӧ Clientҡ			71	57	AҡÉҕč:èŇ÷ aΙ connectsãÒ aЀ.
 	Retransmission			60	57	TCPſ a packetɏ,ƞʻ confirmation cameÑñ.
 	Portą translation			62	57	NATÅЁĘÃε,ȦÅĄȀėńÕǩą.
 global-accelerator	ӧ Global Accelerator			72	57	Ҡȭǩ IPv4ʼÅϵčĜÃƍøջÒÊ
 	Gateway Loadԭ		gwlb	67	57	AűŬÅſƙç aĨÎʥȀôãÊ
 cross-zone	Cross-zoneű balancing			60	57	ÖűŬ spreadsĐšÃҸÑȪ zones,ēŏÑþÊ
 	Broadcastɱ			60	57	AllȀÅ hearÜ other'sșÒ҂.
-	HTTPì		line	66	57	Ó aŢſÒ a˥Û: aìȄ, headers,è΃ȄÄÊ
+	HTTPì		line	66	57	Ó aŢſÒ a˥Û: aìȄ, headers,è΄ȄÄÊ
 	Hostʥ		iptabl firewalld window	69	57	AʥƅÃȅȈ,íį iptables÷ƚõÃȩÊ
 	iperf3		iperf	73	57	AŸÅӚðʹ× aχė carryÚŉȀ.
 lan-wan	LANÄ WAN		local area network wide	60	57	A LANÙÃøÑÕЧ,íįèʲ.
 	Publishedε		map	62	57	AεÎÃȅÅ leadsÒ aεƅ aĥ.
-docker-bridge	Bridgeø (Docker)		mode	60	57	ÖΜёø:ÜĥƟèąÅěŏƅÊ
+docker-bridge	Bridgeø (Docker)		mode	60	57	Öͽёø:ÜĥƟèąÅěŏƅÊ
 	SOAP		api	60	57	An olderɡÒŹ APIs:ïȟÙ XMLÑ aȭ envelope.
 k8s-service	՘ (μ)		clusterip	60	57	ϿȭųÄąÑҥÎ aĨÎ pods.
 k8s-ingress	Ingress (μ)		controller	60	57	RulesÅη˥ƙÍʨÒ aˡ,ŔϟųÄχ.
@@ -14008,29 +14010,29 @@ k8s-network-policy	ӅǨ (μ)		networkpolicy	60	57	FirewallǇÉ pods.
 	Bastionϟ		jump box	60	57	AȅÈ aǩąÅÆǓÑÒê,ÒǃƇÊ
 	Subnet mask		netmask	61	57	ÖăëÃ slashÎ aζ,ǚįͰĬ: /24ÙÊ
 	Round tripñ		rtt	60	57	ÖñÅ a packetȸÒǃÃŗѵ,ӝÃñÉÃÊ
-	TimeÒê byte		ttfb	60	57	ÖñÍÃŘÎ aì˜Ãê byteÎÃĦΈ.
+	TimeÒê byte		ttfb	60	57	ÖñÍÃŘÎ aì˜Ãê byteÎÃĦΉ.
 public-ip	Public IPą		ipv4	61	57	AnąÅėΫѲÍÃǋ.
 	VirtualƇˣ		vgw	60	57	ÖдÎ a Site-to-Siteҡ÷Ãƍѵ,ώÒÕЀ.
 	Customerˣ		devic	60	57	Ö entryÑƍÅԶÃҡʆÑÃúʲ:ÃÊ
-endpoint-private-dns	PrivateΨ (interfaceƋ)		name	63	57	AŝÎèʝƋ:ÃΜųÎÃƍÔƝ leadsÊ
+endpoint-private-dns	PrivateΨ (interfaceƋ)		name	63	57	AŝÎèʝƋ:ÃͽųÎÃƍÔƝ leadsÊ
 vpc-resolver	Route 53Ѐ Resolver		amazon dns server amazonprovideddn	63	57	ÖΨÛÅïЀĵ,Ō 169.254.169.253ÄŌÃ VPC's baseÊ
 	Neighbor Discovery	Neighbor DiscoveryÉ IPv6 (NDP)	solicitat	60	57	Ö IPv6ɡÒōÃϏąÎ a neighbourÄÃ local router.
-	Split tunnel			71	57	AҡŝÅſŏÃƙÉÃ΂уçÃÊ
+	Split tunnel			71	57	AҡŝÅſŏÃƙÉÃ΃уçÃÊ
 	CI/CD		continuous integrat delivery deploy	113	58	Continuous˄Ä continuousƁ:ïéÙȷÄ testedÊ
-build-artifact	Artifact		build	113	58	ÖɛÎ aŹÅƟ˓,íį a zipđõ aĥ΄.
+build-artifact	Artifact		build	113	58	ÖɛÎ aŹÅƟ˓,íį a zipđõ aĥ΅.
 blue-green	Blue/greenĶ			103	58	RunÃĩĻ÷ aʦǂǖ,ƝʈƙÒã.
 	CanaryĶ		release	113	58	Send aļńÎɜƙÒÃĩĻê,ÄʈÃ restÊ
 	RollingĶ		updat	113	58	UpdateĺõɟÑ batches,ȦǈÎÃ fleetĸ serving.
 	ImmutableĶ		infrastructur	113	58	Neveré aƑÛ.
 	Rollback		roll back	113	58	ReturningÒÃǗĻÅʙ.
-	Rollէ		fix	113	58	Fixing a badƪŔ deploying aΖ,ƠÎӻǔ.
-	Two-phaseĶ			113	58	AӡɡÒé a×Η:êҽĤÅėǉÃĩÊ
+	Rollէ		fix	113	58	Fixing a badƪŔ deploying aΗ,ƠÎӻǔ.
+	Two-phaseĶ			113	58	AӡɡÒé a×Θ:êҽĤÅėǉÃĩÊ
 expand-contract	ExpandÄĖ			113	58	Ԟ aàɧÑɒȦʧÄĩĤΠå:ҢêÊ
 db-migration	DatabaseХ		schema	113	58	A versionedɝÅĘ aàɧõþ×,ŷįǈÎ aÊ
 	Feature flag			113	58	AŝÅБ aŰ÷õ offò aĶ.
 iac	InfrastructureįĤ		iac	113	58	DescribingȉȊÑŶÅ aŸҭÄͶ,ƠÎÊ
 config-drift	Configuration drift			113	58	˻ aɜȚʻҌԆþĤ,ǳë a manualé.
-	git revert			121	58	Undoes aѽŔ adding aĩѽÅ reversesã,ȦΌӐįãȠ.
+	git revert			121	58	Undoes aѽŔ adding aĩѽÅ reversesã,Ȧ΍ӐįãȠ.
 	git reset			121	58	MovesÃϜՍÒćѽ.
 exec-form	ExecօÄ shellօ (Dockerfile)			113	58	Execօǒ CMDõ ENTRYPOINTį aќľ,ȦÃĿČсÊ
 	Multi-stageŹ			113	58	AӔÈŐ FROM stages.
@@ -14045,7 +14047,7 @@ terraform-backend	Backend		s3 block terraform	122	59	ѻǜʘþǕ,íįè S3˷.
 	Stateֆ		forc unlock	122	59	AֆÅɷŉǜČÍͺÃĳǕŌǲ.
 	Tainted		untaint	122	59	AȚǜԎÒ destroyÄӱɏ,ƞþ creationʵÊ
 	terraformŴ		sav	122	59	ÖĞÅ comparesÃĤ,ÃǕÄÃɜѱ,ÄϰÊ
-refresh-only	Refresh-onlyЉ			122	59	AŴõ applyÅŏͶÃǕÒΙÃɜѱ,ÄÊ
+refresh-only	Refresh-onlyЉ			122	59	AŴõ applyÅŏͶÃǕÒΚÃɜѱ,ÄÊ
 	terraform import		block	122	59	BringsèԹɚȗ Terraform'sƕŔ recordingãÑǕ.
 terraform-module	Module			122	59	A reusableĨÎǜȊÅÆőÈ inputs.
 terraform-workspace	Workspace			122	59	A˰ǕÉÃĳʐ,ÑÃĳ backend.
@@ -14083,14 +14085,14 @@ platform-branch	PlatformՍ (Elasticћ)		retir	108	60	AȄÎћƔщÉÕǶĻ÷ÕβÊ
 	Taskʉ			118	61	Ö IAMʉÃŇƅè ECSǊȓÒőƍ.
 	Fargate			118	61	AɡÒŷʅ÷ ECSõ EKSò managingĺ.
 ecs-circuit-breaker	Deployment circuit breaker			118	61	An ECSŝÅɷ a rollingĶâĩɟƊҮ,ÄÊ
-cannot-pull	CannotPullContainerError			118	61	Ö ECSŊâ aǊƌ downloadþ΄.
-	ECR		elastic container registry	118	61	Amazon'sĥ΄ registry.
-	Container΄		docker tag digest	118	61	A packagedŇÈşãȸÒŷ,ɞÑ a registryÄɾŔÊ
+cannot-pull	CannotPullContainerError			118	61	Ö ECSŊâ aǊƌ downloadþ΅.
+	ECR		elastic container registry	118	61	Amazon'sĥ΅ registry.
+	Container΅		docker tag digest	118	61	A packagedŇÈşãȸÒŷ,ɞÑ a registryÄɾŔÊ
 	EKS		amazon	118	61	AWS'sǻĹ.
 	Pod			113	61	ÖҖ˘ĹČ:ÕõƥʅÅń aøÊ
 k8s-deployment	μ՚		kubectl rollout undo	118	61	ÖĹɚÅČ aŽÎ identical podsÄ rollsĴÒ aĩÊ
 	CrashLoopBackOff			116	61	A podǮĥĸ crashing,ȦĹ waitsҌÄҌÊ
-	ImagePullBackOff		errimagepull	116	61	A podÅƌ pullþ΄,ȦĹ waitsҌÄҌÚÊ
+	ImagePullBackOff		errimagepull	116	61	A podÅƌ pullþ΅,ȦĹ waitsҌÄҌÚÊ
 	Readiness probe		liveness	118	61	AûĹČ÷ aĥ.
 irsa	IAM rolesÉÔƬ		irsa	118	61	An EKSŰÅƺ podsġƯ IAMʉ,çġĹÊ
 pod-identity	EKS Pod Identity			118	61	An EKSŰÅտè IAMʉÒ aÔĒçèÊ
@@ -14113,7 +14115,7 @@ passrole	iam:PassRole			106	63	ÖϣÒԨè IAMʉÒèƍÔ.
 	TrustǨ			106	63	ÖǈÎè IAMʉÅďƈʵ assumeã.
 	՘ʉ			106	63	An IAMʉÅèƍÔ assumesÒ actÉÆ.
 	InstanceԐ			108	63	ÖĥÅ attachesè IAMʉÒè EC2ċ.
-	IAM eventual consistency		eventually consistent	106	63	Aĩõı IAMʉõǨėʊ a·ñÒå everywhere.
+	IAM eventual consistency		eventually consistent	106	63	Aĩõı IAMʉõǨėʊ aΈñÒå everywhere.
 	Systemsʡ		ssm agent manag node	108	63	AWS'sŽÎǫÒԄĺ:ŷΦ,Ƣ shells, patch,ÄɁÊ
 	Sessionʡ			108	63	A SystemsʡŸÅЊ a shell÷ aǻͱ,Èʻ inboundÊ
 	Run Command		error threshold	108	63	A SystemsʡŸÅČ aĞ÷Ąǻ nodes,ÈŵÊ
@@ -14123,7 +14125,7 @@ asg	Auto ScalingĨ		asg	108	63	AĨÅĸ aăÎ EC2ǎƑÍ aʱӥ,ÄÊ
 	Launchӥ			108	63	Ö savedȍÉҘ EC2ǎ: AMI,ċȱ,ø,ʉÊ
 	Healthû graceˋ			67	63	öɺë aĩċ entersÔ,õ aĩǊț,ôƶÊ
 	Instance refresh			108	63	An Auto ScalingŰÅӠǎÑ a rollingɡ,ÉǍÒÊ
-	AMI		amis amazon machin imag golden	108	63	ÖΊ΄è EC2ċțÍ.
+	AMI		amis amazon machin imag golden	108	63	Ö΋΅è EC2ċțÍ.
 	User×			108	63	Commandsè EC2ċČŌþê boot.
 logs-insights	CloudWatch Logs Insights			107	63	AŃŸÉ searchingÄ countingǓƾÑΞ Logs.
 decode-auth-message	Encoded˽ȟ		decod	108	63	An encodedȟʭƍȑ include,È detailsÎƒ aìȠÊ
@@ -14131,7 +14133,7 @@ fail-open	FailƢ (loadŬ)			67	63	˻ïѴǾÙ unhealthy,è Application LoadԭſÊ
 	Deregistration delay		connection drain	67	63	öɺ aűŬЈƢĐ finish÷ aǾÅÙ beingÊ
 state-manager	Stateʡ (Systemsʡ)			108	63	A SystemsʡŸÅĸǻ nodesÑ aǕÆ define:èÊ
 	ӧ Health Dashboard			108	63	ÖգƆÅĠƍƾÅė affectÝŁÄÊ
-	StoppedЩ		stoppedreason	113	64	Ö ECSΔÅďƒ aǊˎ.
+	StoppedЩ		stoppedreason	113	64	Ö ECSΕÅďƒ aǊˎ.
 progress-deadline	ProgressDeadlineExceeded			113	64	ÖЩĹƺâ a Deployment's rolloutĵēφՁÑÊ
 	Origin (web)		another	87	65	Ö scheme,ϟÄεÎ aƆǷ,íį https://app.example.com.
 	CORS		cross origin resourc shar	87	65	Reply headersÅƦ aƸáŗ sitesʵǉýʶ.
@@ -14140,15 +14142,15 @@ progress-deadline	ProgressDeadlineExceeded			113	64	ÖЩĹƺâ a Deployment's ro
 	SameSite			100	65	A cookieŝÅďŒÃ cookieÙҞâÃìț÷Ê
 	Session (web)		stor id	87	65	Ö server'sĮÎ a signed-inř.
 	Claim			100	65	ϿѬƅ aʂ,íį exp (whenãѕ)õ aud (who it'sÉ).
-	PKCE			100	65	A one-time secretÅ provesÃŇ finishing aͳÙÃÕÅΐÊ
+	PKCE			100	65	A one-time secretÅ provesÃŇ finishing aͳÙÃÕÅΑÊ
 token-scope	Scope (token)			93	65	ϿɾϣÑèƄʂ,íįƤ.read.
 access-token	AccessʂÄ IDʂ			18	65	ÖƄʂďØÃřʵÌ.
 	Cache-Control			72	65	ÖʶӿÅďƈʵƊ aˀÄÉðɺ.
 	ETag			100	65	AĻ tagÉ ađ.
 	CDN			72	65	ContentƁø:ĺÑĄ placesÅƊρÎÝŶÊ
-	GraphQL			100	65	AɡÒΓèƂÉѫÃӹÆȒ,ÈÕąÉÊ
+	GraphQL			100	65	AɡÒΔèƂÉѫÃӹÆȒ,ÈÕąÉÊ
 	WebSocket			92	65	AŀÅӐƢȦÃŇÄÃÛėΠηŌϩñ.
-spa	Single-pageŇ (SPA)			87	65	AȯÅΆÕ HTMLƆÄЈϔ drawï˹ëÅ.
+spa	Single-pageŇ (SPA)			87	65	AȯÅ·Õ HTMLƆÄЈϔ drawï˹ëÅ.
 ssr	Server-side rendering (SSR)			100	65	ÖÛ˸Ã HTMLÉÜƆô sendingã.
 har	HARđ			100	65	A savedˀÎÃ browser's Ӆľ.
 api-stage	Stage (APIǟ)		name	92	65	Aɾ,˓ˀÎèƂ,íį devõ prod.
@@ -14184,21 +14186,21 @@ p99	p95Ä p99			100	65	ÖñÅ 95õ 99Î 100ƛ beat.
 aws-x-ray	X-Ray			107	65	AWS's tracingÔ.
 rum-canary	RUMÄ canary			107	65	RUMЃűƓÄȑÍɜč.
 soap-web	SOAP			100	65	An olderÄ strictɡÒő aÔ.
-	Stack trace		traceback	168	65	ÖľÎɼÅΑƑâÃĤƶ,ÈđɭÄÊ
+	Stack trace		traceback	168	65	ÖľÎɼÅΒƑâÃĤƶ,ÈđɭÄÊ
 	Memory leak			77	65	MemoryÅ aĿĸ althoughãʑȒãϩƥ.
 	Eventї			100	65	Öɡϔěçþѯ,ÕëÃŗ.
 hash-web	Hash (of aΧõđ)		stor	96	65	A fixed-length fingerprintÎʭ×.
 	Digital signature			100	65	ProofÅ aȟʴÍÃ holderÎ aƇǆÄ wasn'tı.
 	њǆ			100	65	AǆÅ encryptsÕđ.
-idp-web	IdentityȌ (IdP)			100	65	ÖÞÅƼƈÆāÄҧŗ apps,íį a΂Ê
+idp-web	IdentityȌ (IdP)			100	65	ÖÞÅƼƈÆāÄҧŗ apps,íį a΃Ê
 redrive-sfn	Redrive			100	65	To continueƶåëÃɪÙȭ.
 	Function URL			102	65	A˥ąÅƛÕƃùс,òƂǟ.
-event-rule	EventBridgeƐ			104	65	AΕÅ watchesƾÄſÃծÅΙÒ aǾ,íį aÊ
+event-rule	EventBridgeƐ			104	65	AΖÅ watchesƾÄſÃծÅΚÒ aǾ,íį aÊ
 	Cache-aside			72	65	ÖŇΰÑÃψê.
 	Cache stampede			72	65	ManyĐ missÃψÑÃĳԉ,ÄȪÎĴ hitÃàÊ
 	SES sandbox			100	65	ÖĊЉÎ aĩРĒ÷ƍ.
 bounce-email	BounceÄ complaint		rate	100	65	A bounceÙèРÅ couldn'tΫ˫.
-app-link	UniversalҝÄŇҝ			100	65	AΜ˥ąÅЊÃŇâ it's installed.
+app-link	UniversalҝÄŇҝ			100	65	Aͽ˥ąÅЊÃŇâ it's installed.
 cert-pinning	Ө pinning			65	65	AnŇ acceptsŏÕ exactȣõǆ.
 	MQTT			100	65	A lightɡÉІÒηÄ receiveșšÕƢŀ.
 xss	XSS (cross-site scripting)			96	65	TextÍÕŠČįĤÑćӜƆ,ƞÃȯÊ
@@ -14206,7 +14208,7 @@ csrf	CSRF (cross-siteì forgery)			96	65	AnotherȔɵÝƸη aìÒ aȯĚ you'reғ�
 	SQLԻ			96	65	TextÍ aօѕɓƅ aàĞÄĘØÃĞÊ
 idor	IDOR (insecure directɚ reference)			100	65	ˠéÃ IDÑèąÄ˯Ȼ else's×,ƞÃÛÊ
 	DDoS			96	65	Many computersηƙÒÕȯŌÃĳñ,˜ɜčɄÊ
-	Rate-basedƐ			96	65	AƐÑƍ WAFÅϸ a senderÈϷĄĐÑ a·ñ.
+	Rate-basedƐ			96	65	AƐÑƍ WAFÅϸ a senderÈϷĄĐÑ aΈñ.
 	ӧ Shield		standard advanc	96	65	Protectionȏ floodsÎƙ.
 	Incidentϵ			55	66	ÖÕŠƈȜ, handsŞɟÄĸ҂ informedПèÊ
 health-dashboard	ӧ Health Dashboard			44	66	ÖƆÅĠ AWS'sƯ˔.
@@ -14221,7 +14223,7 @@ health-dashboard	ӧ Health Dashboard			44	66	ÖƆÅĠ AWS'sƯ˔.
 	Failback			44	66	MovingǔÒÃ϶Чë aЮÒÃǂÕ.
 ops-agent	ӧ Ops Agent		devop	44	66	AnȴłÍƍÅΰĜ incidentsŔȈÄ suggests aɪÄÊ
 	HSTS	HTTP Strict Transportн		60	67	AӿÅҧÃƸÒīŏԮÉýȯ,É aѭñ.
-	MixedҬ			60	67	AƆÅ camešԮΆňšԍ˼.
+	MixedҬ			60	67	AƆÅ camešԮ·ňšԍ˼.
 http2	HTTP/2Ä˼/3			60	67	NewerщÎ˼.
 http-redirect	Redirect		http 301 302	66	67	AnĦÅſÃƸÒćą,È a 3xxůÄ aÊ
 	Privateɨ		incognito	60	67	AƸɨÅțòÃʧ cookiesÄòÃ saved×Ê
@@ -14238,15 +14240,15 @@ vary-header	Vary		header accept	66	67	AʶӿÅɭÃì headersÅıÃʶ,ȦÅ aÊ
 pipefail	set -o pipefail			170	68	AŝÉ bashղ.
 sort-uniq	sort | uniq -c		rn	170	68	ÖśɡÒ˙ equalϯ÷ÃĞȄ: sortĴ,˙Ê
 	jq			170	68	A command-lineŸÅˌ, filtersÄ reshapesќ.
-	JSON Lines		jsonl	170	68	AǓΗÈÕќɚ÷ÜȄ.
+	JSON Lines		jsonl	170	68	AǓΘÈÕќɚ÷ÜȄ.
 regular-expression	RegularӘ (regex)			170	68	AϢÅԶ͵,ÉǍ "three digitsëů=".
 shell-quoting	QuotesÑÃ shell			170	68	Without quotes,Ã shell splits aŋŌ spacesÄӠ *Èđɭ.
 tail-follow	tail -fÄ tail -F			170	68	BothȕĩϯÎ aǓįƘє. -FЁ noticesâÃđÙÊ
 	zgrep		zcat	170	68	grepÉ compressedŶ.
 	Dryŷ			170	68	AŷÅĠØÏҿÄĘŲ.
-set-lookup	Setõľ		lookup	170	68	ToΓ "isýŋÑ˲?"ĄƓ,ƊÃǬÑ aŽõ aÊ
-	Big O		n	166	68	A·ɡÒɦðÃå growsâÃ΅ grows.
-	Edgeɋ			21	68	An unusual΅ÅҼҔĤ:è΃đ, aȄÅÙ cut offÊ
+set-lookup	Setõľ		lookup	170	68	ToΔ "isýŋÑ˲?"ĄƓ,ƊÃǬÑ aŽõ aÊ
+	Big O		n	166	68	AΈɡÒɦðÃå growsâÃΆ grows.
+	Edgeɋ			21	68	An unusualΆÅҼҔĤ:è΄đ, aȄÅÙ cut offÊ
 	Log˛			170	68	ö serious aǓȄÙ: DEBUG, INFO, WARN, ERRORÄȦ÷.
 	Unixñ		epoch	170	68	SecondsɅ January 1, 1970, UTC.
 	UTC	Coordinated Universal Time		170	68	ÖϹñò añ zoneõ summerñ.
@@ -14278,19 +14280,19 @@ tool-annotation	Tool annotations (MCP)		readonlyhint	8	70	HintsÅè MCPÛƺäþ�
 	Credential stuffing			96	71	Trying pairsÎɭÄ passwordsÅ leakedÍćȔ.
 ssrf	Server-sideì forgery	SSRF		96	71	An attackerɵ aÛ fetchèąÎġ choice,ˈè internalÕ.
 	BrokenƄƕ			96	71	ÖŇʑûŒýřʵ˯õéý thing.
-	Triage			43	72	Sortingĩ΁ quickly:ð bad,ÉðĄĎ,ƈƭʊã,ÄÊ
+	Triage			43	72	Sortingĩ΂ quickly:ð bad,ÉðĄĎ,ƈƭʊã,ÄÊ
 	Workaround			43	72	AɡÒƊɻ althoughÃķÙƵ˲.
 repro-steps	Reproductionɒ	OftenȽ a repro	reproduc	43	72	Ö shortestľÎɒÅɵÃķҿɏ,÷ćÊ
 	Known issue			43	72	AķÅÙɃǚȐ,È a workaroundӊ˲ÙÕ.
 	Blast radius			43	72	öʹÙ hitâňɸœ:Õř,ÕÇ,Õԓ,õÊ
 	First meaningfulǣ	TimeÒê meaningfulǣ, TTFMR		43	72	ÖêʶÅӍ aɋէ: aƮÒ try, aŚÅÙÊ
 	TimeÒ resolution	TTR,õ MTTRÉÃǯ		43	72	öɺãƜÍÃúêȟ˜ÃķÙ solved.
-	CSAT	Customer satisfactionʠ		43	72	ÓîĦâƘā askedð happyƘΑÈÃіÊ
+	CSAT	Customer satisfactionʠ		43	72	ÓîĦâƘā askedð happyƘΒÈÃіÊ
 	Swarming			43	72	SeveralĎɘŌ a hardɋǷÍÃŘ,ƠÎ passingãÊ
 	FollowÃ sun			43	72	TeamsÑğñ zonesʊšÍÜŗ,ȦÅ aɋÙʙÊ
-	Onő			43	72	BeingÃŠƈÙ contactedŌΛõ÷ weekendsâň urgentÊ
+	Onő			43	72	BeingÃŠƈÙ contactedŌΜõ÷ weekendsâň urgentÊ
 	WorkӃ	Also:ǐ exercise, skillsĊ		43	72	AļҦÎÃɜå,ЇįǈÎÃǦ:Ħ aϾÊ
-	Role play	Also: mockő		21	72	ÖȤ plays aÇ,ÄÆĦįӊãΑɜ.
+	Role play	Also: mockő		21	72	ÖȤ plays aÇ,ÄÆĦįӊãΒɜ.
 	PanelǦ			43	72	Several interviewersŌǲ,õŐ˗÷Õȡ,ÜÈþƯÊ
 	Interviewї			16	72	Amazon'sҤʀ:ͰÒ six˗Î 45Ò 60ĈÜ,÷ÕõÊ
 	STARʖ	Situation, Task, Action, Result	format	3	72	ÖęÎ aքÑ a behavioralǦ:Ãӏ,ÝǊ,ØÊ
@@ -14305,7 +14307,7 @@ repro-steps	Reproductionɒ	OftenȽ a repro	reproduc	43	72	Ö shortestľÎɒÅɵ�
 	Forward˓Ǵ	FDE		18	73	AnǴƈěƅÕúƗÄǁ,Ä˸ØÊ
 	Deployment strategist			18	73	ÖʪÎÃէ˓Ǵ.
 	Recruiter˹		call	18	73	Öêő, mostlyä 30Ĉ.
-mock-discovery	Mock discoveryő	role-play		18	73	AͽőÑÃǦ.
+mock-discovery	Mock discoveryő	role-play		18	73	A;őÑÃǦ.
 	MockЅ		round	18	73	AÿЅÒ interviewersƈ playÃÇ.
 take-home	Take-homeĔ			18	73	AļǊÅÆÌÑÝƯñÄƝ˾Ñ aő.
 	Bar raiser			18	73	Atɰ, a trainedȤÍćƗƈьÃҤʀÄÊ
@@ -14325,13 +14327,13 @@ starting-value	Baseline	valueôÃé	start	51	74	ÖăôÆéо.
 	Riskiest assumption		risky	51	74	Ö thingÅÆāվҟÎ,ÄÅÏӇÃŴӊãÙœ.
 	ComparisonĨ	alsoȽ aƕĨ		51	74	A similarĨĚŲĘ,ȦÅÆė˯ØÏĉÊ
 	Trade-off		off tradeof	21	74	ˠƿƥÎÕʒ thing,ÄҴÈć.
-	Liveϙ		round	21	75	ˠƻõΖĤɂèȤ watches, mostlyÉ 45Ò 60Ĉ.
+	Liveϙ		round	21	75	ˠƻõΗĤɂèȤ watches, mostlyÉ 45Ò 60Ĉ.
 	ClarifyingŚ			21	75	AŚǮĦĘØÆŹ.
-	Happyχ			164	75	ÖΜɋ,ĚÃ΅ÙԲÄŲɸœ.
-	UnitĊ			164	75	AļûÑĤ:Éý΅,ýùǱеÅʗ.
-	Reproduce a bug			168	75	MakeÃԈҿɏ,÷ purpose,ÈÃҖ΅ÅƵÊ
+	Happyχ			164	75	Öͽɋ,ĚÃΆÙԲÄŲɸœ.
+	UnitĊ			164	75	AļûÑĤ:ÉýΆ,ýùǱеÅʗ.
+	Reproduce a bug			168	75	MakeÃԈҿɏ,÷ purpose,ÈÃҖΆÅƵÊ
 off-by-one	Off-by-oneŊ			164	75	Aїõ aζÅѕÕƮϷ earlyõϷұ.
-	TraceŔԨ			21	75	GoçÃĤȄŔȄÈ a tiny΅,ÄƻȐÃǬ.
+	TraceŔԨ			21	75	GoçÃĤȄŔȄÈ a tinyΆ,ÄƻȐÃǬ.
 	Slidingɨ			166	75	A stretchÎ aľÅӍէ:ĩӌԦÑ÷Ãŭ,ʧծÊ
 	BinaryƳ			166	75	Finding aЧÑ aҗľŔ lookingŌÃ middleÄ droppingÕӼÊ
 	Breadth-firstƳ	BFS		166	75	Walkingç aø˛Ŕ˛:êȪ direct neighbors,ƝġÊ
@@ -14350,13 +14352,13 @@ tpr-tnr	TrueԿŵÄ true negativeŵ	of a judgeÅΰÉ failures		158	76	For a judge
 	RecallŌ k	for aƳÅ feeds aü	5	158	76	OfÃ passagesÅĦ aŚ,ÃńÅÝƳ putsÑþÊ
 	Mean reciprocal rank			158	76	Öǯ,šÝĊŎ,Î 1ȃŔÃ rankÎÃêÊ
 	Eval harness	theɝÅČÝ evals	evaluat	158	76	AɝÅſÜĊɋçÝȴÞ, gradesïĦÊ
-	Dockerfile			114	77	Ö͵đÈÃɒÒŹè΄:ŘÍý,ˀÅ,ŷÊ
-	Image˚			114	77	ÖŶÅÕƮÎ aӔΒõı.
+	Dockerfile			114	77	Ö͵đÈÃɒÒŹè΅:ŘÍý,ˀÅ,ŷÊ
+	Image˚			114	77	ÖŶÅÕƮÎ aӔΓõı.
 	ʺψ		docker	114	77	ResultsÎ earlierŹɒÅёȓɏ,ɓÒÃêƮÅÊ
 	Dockerː		nam anonymous	114	77	StorageÅёĸʨÃĥ,ȦÃ× survivesâÃÊ
 	Bind mount			114	77	AҊÎÃȅÅÙ shownƅ aĥ.
-	Image digest			114	77	Ö exact fingerprintÎè΄,íį sha256:9f2cÊ
-	Docker Compose		file	114	77	AŸÄ ađΗÒŘŐʅǷ,ÈġÊ
+	Image digest			114	77	Ö exact fingerprintÎè΅,íį sha256:9f2cÊ
+	Docker Compose		file	114	77	AŸÄ ađΘÒŘŐʅǷ,ÈġÊ
 	RestartǨ			114	77	ÖƐÉØёÐâ aĥɷ:ʻ, on-failure,ѓõÊ
 k8s-control-plane	Control plane (μ)		api server	115	78	ÖǈÎ aťÅȜ:ÃƂÛ,ÃՃ,ÃÊ
 	Kubelet			115	78	ÖĿ÷ïͱÅțÃʅ,ČÃ probes,ÄÊ
@@ -14364,16 +14366,16 @@ k8s-namespace	Namespace (μ)			115	78	AɾǈÎ ať,íįҷõĊ,ÈþƯѱ,ƄÊ
 label-selector	LabelÄ selector			115	78	Labelsāļ tags÷ Pods,íįŇ=shop.
 	EndpointSlice			115	78	ÖľÎ PodʼȢ aˡ.
 	DaemonSet			115	78	RunsÕˀÎ a Pod÷ïͱ,ÉǍÒ collect˅.
-	StatefulSet			115	78	Runs PodsÈ aȭųÄ aΊÎġƯ,íį postgres-0.
+	StatefulSet			115	78	Runs PodsÈ aȭųÄ a΋ÎġƯ,íį postgres-0.
 k8s-job	JobÄ CronJob		kubernet	115	78	A JobČ a Pod˜ãĵ finished.
-	ConfigMap			115	78	SettingsÅāԩʨÃ΄,įɭÄǬ,õįŶ.
+	ConfigMap			115	78	SettingsÅāԩʨÃ΅,įɭÄǬ,õįŶ.
 k8s-secret	Secret (μ)		createcontainerconfigerror	115	78	AnɚÉ passwordsÄͼ.
 	Liveness probe			115	78	AûÅƷӊÃŇƵě.
 	Startup probe			115	78	AûÉƫț.
 resource-requests	RequestsÄɴ		cpu memory	115	78	AìÙØ aĥÙ promised.
 	OOMKilled		oom kill	116	78	ÖĥūƥĮȇþɫ,ÄÃɖ killedã.
-	Pending (Pod)			116	78	Ö Podĵʻͱ yet,õþ΄ÙƵ÷Ãɡ.
-	Eviction		evict node pressur	116	78	μ removes PodsÍ aͱÅČ low÷ĮõΊ.
+	Pending (Pod)			116	78	Ö Podĵʻͱ yet,õþ΅ÙƵ÷Ãɡ.
+	Eviction		evict node pressur	116	78	μ removes PodsÍ aͱÅČ low÷Įõ΋.
 hpa	Horizontal Pod Autoscaler (HPA)			115	78	ChangesÃăÎ PodsŔ a measuredŋ,íįԢ.
 vpa	Vertical Pod Autoscaler (VPA)			115	78	ChangesðʹԢÄĮÜ PodƷÉ.
 taint	TaintÄ toleration		untolerat	113	78	A taint÷ aͱĸ Pods away.
@@ -14381,14 +14383,14 @@ node-drain	CordonÄ drain		kubectl node	115	78	Cordonɷĩ PodsÍӻÒ aͱ.
 	Sidecar		container	115	78	A helperĥÑÃĳ Pod,ÉǍÕÅ shipsÃ˅.
 	Initĥ		crashloopbackof	116	78	AĥÅĵÒ finishôÃŇț,ÉǍÒԪÉ aÊ
 k8s-rbac	RBAC (μ)		rolebind clusterrol	115	78	ÖǇÉƈʵÌØÑ ať.
-persistent-volume-claim	PersistentVolumeClaim (PVC)			115	78	A Pod'sìÉ aΊ.
+persistent-volume-claim	PersistentVolumeClaim (PVC)			115	78	A Pod'sìÉ a΋.
 	Helm chart			115	78	AϡÎĹŶÈ blanksÅā filledÍ aľÎǬ.
-	Helmƪ		rollback	113	78	Ͽ installedˀÎ a chartÑ ať,È a numberedΌ.
+	Helmƪ		rollback	113	78	Ͽ installedˀÎ a chartÑ ať,È a numbered΍.
 	GitOps		argo cd	115	78	GitďðÃťƭɘ,Ä aĿÑÃť pullsÃÊ
 	kube-proxy			115	78	ÖĿ÷ÜͱÅɵ a Service'sť IPå,Ŕ sendingÊ
 k8s-operator	Operator	μ operator	pattern	115	78	AĿÑÃťÅзèŇç a customȚ, doingÃÊ
 	GitHub Actions			119	79	GitHub'sƯϱ.
-github-oidc	OIDCÉϱ		assumerolewithwebidentity	119	79	AĂ provesƈãÙÈ a short-livedʂ,ÄƟƄÉ a·Ê
+github-oidc	OIDCÉϱ		assumerolewithwebidentity	119	79	AĂ provesƈãÙÈ a short-livedʂ,ÄƟƄÉ aΈÊ
 	MatrixŹ		job	119	79	ϿƱÅČŐƓÈŗȍ,íįŻщÎÊ
 	ConcurrencyĨ			119	79	AֆÉ workflows÷ GitHub:ŏÕŷÎÃĨěŌ añ.
 lock-file	Lockđ (dependencies)		packag json uv	119	79	AđÑ GitÈÃ exactĻÎïϡ,ЁÎÃծÝÊ
@@ -14399,7 +14401,7 @@ lock-file	Lockđ (dependencies)		packag json uv	119	79	AđÑ GitÈÃ exactĻÎï
 jenkins-agent	JenkinsϚÄł		executor	119	79	ÖϚԎÃåÄĠÃƆ.
 	Ansible			119	79	AŸÅιɓĺš SSH,Í aľÎɟȽ a playbook.
 golden-signals	Four goldenԗ			124	80	Latency,ƙ,ȑÄ saturation:ÃͰљÒȞêÑϩÊ
-	Saturation			124	80	öʦ aÔÙ,ÑÃǈÅČŞê:ǅ,Į,ΊÊ
+	Saturation			124	80	öʦ aÔÙ,ÑÃǈÅČŞê:ǅ,Į,΋Ê
 sli	SLI (service˛ indicator)			124	80	AăÅďðʒÃÔÙÉč:ʒĐȃŔÊ
 slo	SLO (service˛ objective)			124	80	ÖǾÉè SLI,È añɨ: 99.9%ÎĐ succeedš 28ʚ.
 	Errorʿ			124	80	Öǈ that'sϖÒή: 100% minusÃ SLO.
@@ -14416,16 +14418,16 @@ label-cardinality	Cardinality		label	124	80	öĄğǬ a labelĵ.
 cut-off-rule	Cut-off		off cutof	137	81	ÖƐÅȜáȡõƏň belongsÒ.
 gross-net-amount	GrossÄ net		refund amount	137	81	BeforeÄëňÙ taken off: refunds, discounts, taxõը.
 as-reported-restated	As reportedÄį restated			137	81	ÖăĎ sawŌÃñ,ÄÃăëί corrections.
-	Variance bridge			137	81	A·óÅ walksÍÕăÒÃŗ,ÕɪȆȄ.
+	Variance bridge			137	81	AΈóÅ walksÍÕăÒÃŗ,ÕɪȆȄ.
 reconcile-tolerance	Tolerance			137	81	öȮ a gapÆ agreeÒ leave unexplained.
 	MetricЗ			140	82	Ó aăʕ,ØãՐŞ,šØñ,ÄƈȜ.
 	Semantic˚		model	8	82	AЧĚɬÄьā definedǲÄ reusedŔïŸ.
-	Ratioˇ			140	82	ϿɠȃŔć,ʙŞÉ whateverĨÆΓÉ.
+	Ratioˇ			140	82	ϿɠȃŔć,ʙŞÉ whateverĨÆΔÉ.
 	Distinct˙			140	82	öĄğљ˲ā,íįӷ, howeverˈÜÕÊ
 	MetricFlow			140	82	ÖǈÎԵÅБˇ definitionsĜʎ.
 metric-grain-date	Aggregationñƹ		agg	140	82	Ö΢ aˇÙ countedŔâÆĨãŔȡõƏ.
 	Funnel˖		step open closed	140	82	ÖńÎčƈ goÍÕƮÎ aĀÒÃǡ (stepÊ
-	Cohortϲ		rate	140	82	ÖńÎ aĨÅΐǷ,íį҂ƈғɓÑÊ
+	Cohortϲ		rate	140	82	ÖńÎ aĨÅΑǷ,íį҂ƈғɓÑÊ
 	Separations	Quits, layoffsÄ discharges,Äŗ separations		140	82	Ԭ exitÍèʣ.
 	Turnoverŵ		headcount	140	82	SeparationsÑ aˋȃŔ employment,Ɠ 100.
 	Visual hierarchy			150	83	Size, positionÄ colorÅȕØ mattersǰ.
@@ -14434,7 +14436,7 @@ dashboard-context	ContextÉ aă		bare	150	83	Ó aăÙԳÈ: aǾ,ǗƏ,õ a similar
 	Bullet chart			150	83	A barÈ aȄÉÃǾ,Ä shadesÉ poor, fairÄʒ.
 	Filled map		area	150	83	A mapÅ colorsÜ areaŔ aŋ.
 	ContrastՂ			150	83	ö far͵ standsŞÍþЕ,į aăÍ 1Ò 21.
-	Project walkthrough			21	84	ˠ˾Õ pastĔɂƘΓ "why?"ŌÜƮ.
+	Project walkthrough			21	84	ˠ˾Õ pastĔɂƘΔ "why?"ŌÜƮ.
 	Stakeholderʀ			21	84	AnǦÅρ aˆÈȻƈȸĬÍÆ.
 take-home-debrief	Debrief			21	84	Öˆë aǐ,ĚÆ˾ÝåÄĦŎ.
 	AssumptionǓ			21	84	AľÎØȠ unclear,ØÆ chose,ÄØãĘ.
@@ -14446,30 +14448,30 @@ expansion-mrr	Expansion			140	85	Extra MRRÍîÆɃĉ,íį upgradesõƥ seats.
 customer-ltv	Lifetimeŋ	Customer lifetimeŋ,Ёǚ LTV		140	85	A rough estimateÎØ aÇÙҨšÃˑñƘ stay.
 bookings-billings-revenue	Bookings, billingsÄŕ			140	85	Óîғ,ØÆ invoiced,ÄØÆ earnedŔ delivering.
 	Deferredŕ			140	85	MoneyÆĉ՟јÉÔÆƵ owe.
-customer-cohort	Cohort			140	85	AĨÎîƈΐÑÃĳˋ.
+customer-cohort	Cohort			140	85	AĨÎîƈΑÑÃĳˋ.
 	General ledger	Oftenǚ GL		137	85	Ö accounting system'sʦĢÎï entry.
 	Periodջ		month end	137	85	Öʟëá financeɷͺ a month'sĬ.
 	LookML			149	86	Looker'sǶÉ describingǪ,ьÄ calculations.
 looker-view	View (Looker)		lookml file	149	86	A LookMLđÅϰÃӹÎÕó.
 looker-explore	Explore			149	86	ÖҘʟÉ aŚÑ Looker:Õ϶և,ӝÃьÆÊ
-	Symmetric aggregates			149	86	Looker'sɡÒ˙Üɥǲ, evenâ aΎ repeatsã.
+	Symmetric aggregates			149	86	Looker'sɡÒ˙Üɥǲ, evenâ aΏ repeatsã.
 looker-pdt	PDT	Persistent derivedó		149	86	AŃʗÅ Looker savesÑÝàÄ rebuildsâÆɦȦ.
-looker-access-filter	AccessΕ			149	86	AƐÅɴáŮ ař seesÑÕ Explore.
+looker-access-filter	AccessΖ			149	86	AƐÅɴáŮ ař seesÑÕ Explore.
 looker-datagroup	Datagroup			149	86	AƐÅҧ Lookerâĩ×ĵ arrived.
 	Aggregate awareness			149	86	Lookerſ aŚÒÃҖԛóÅėĦã.
 	Text-to-SQL			8	87	AnȴŸǒ aŃÍ aŚÑԍа.
 	Mixed grain			8	87	ϿóÅȿŮÎğ sizes,íįʚÄԊ.
 table-metadata	Metadata			8	87	Descriptions,яÄտɞǡÒÃǪ.
 	VerifiedŃ			8	87	AŚÈèЂʎĦ,ԩįèǍÉÃȴŸ.
-ai-test-questions	TestŎ (AI)			8	87	AȭľÎŎÈ knownƩÅÆΓɏëïé.
+ai-test-questions	TestŎ (AI)			8	87	AȭľÎŎÈ knownƩÅÆΔɏëïé.
 	Semanticև			8	87	Snowflake'sɡÒɁɬ,եÄьƅÃà.
-field-owner	SystemÎĢÉ aΔ		sourc truth	171	88	ÖÕÞÅÙŭâŉǁ disagreeä aŋ.
-system-comparison	ReconciliationÚŉǁ		reconcil	173	88	Comparingŉǁ÷ aƴÒ proveÅƘΙ,Ä listingØÊ
+field-owner	SystemÎĢÉ aΕ		sourc truth	171	88	ÖÕÞÅÙŭâŉǁ disagreeä aŋ.
+system-comparison	ReconciliationÚŉǁ		reconcil	173	88	Comparingŉǁ÷ aƴÒ proveÅƘΚ,Ä listingØÊ
 	Recordҍ		entity resolution	171	88	FindingŞáĲÑŉǁāÃĳŠõĕâÊ
 	Linkó		id map	171	88	AļóÅʘá IDÑÕÞ belongsÒá IDÑÃŗ.
-at-least-once	At-least-onceƁ			171	88	A promiseÅ aȟΈ,ĝ maybeƥȇǲ.
+at-least-once	At-least-onceƁ			171	88	A promiseÅ aȟΉ,ĝ maybeƥȇǲ.
 	Poisonȟ			171	88	AȟÅĭïñ, whoever triesã.
-queue-backlog	Backlog		queu	175	88	ÖșÅԪÑ a˭ƞƘ cameϺȇƘΑЇ.
+queue-backlog	Backlog		queu	175	88	ÖșÅԪÑ a˭ƞƘ cameϺȇƘΒЇ.
 	Backpressure		back pressur	171	88	TellingÃ senderÒƫȐâÃ receiverɄƊɓ.
 transactional-outbox	Outbox		transactional tabl	171	88	AóÑáÆ save "thisǱΫҞ"ÑÃĳŤįÃÊ
 	Token˷			160	88	AɡÒɫƛ: a˷ fillsŌ a steadyŵ,ÄÜőƜÕÊ
@@ -14478,36 +14480,36 @@ transactional-outbox	Outbox		transactional tabl	171	88	AóÑáÆ save "thisǱΫ�
 	њ residency			171	88	AƐäÃ countryõԓÑá×ǱΫɞ.
 	Business associateΪ		baa	171	88	ÖĖÅ HIPAAƷÉÚ aǝҳÄ aĕÅÊ
 	SOC 2Ŝ		soc2	178	88	AŜŔèʨ auditoräð aĕ protectsþ customers'×.
-	FedRAMP			171	88	Ö US government'sĿÉ checkingȉŁô΋ agenciesÊ
+	FedRAMP			171	88	Ö US government'sĿÉ checkingȉŁôΌ agenciesÊ
 	Parallelŷ			171	88	UsingÃʧÄÃĩÞŌÃĳñÉ aɂ,Ä comparingÃÊ
-	Shadowŷ			171	88	ÖĩÞƟÃɜ΅,ĝɇȓþʗ yet.
+	Shadowŷ			171	88	ÖĩÞƟÃɜΆ,ĝɇȓþʗ yet.
 strangler-fig	Strangler figϢ			171	88	ReplacingèʧÞҦŔҦ,È aЮÑҥÅſÜÊ
 managed-file-transfer	Fileч (SFTP)		flat	171	88	Exchanging×įŶ÷ aƴ,ǳç aÛÈ secuređÊ
 	StatelessŇ			179	88	AnŇǮĺƊŲÅÆÏ missӊÕÎĴ died.
 	Soft delete			171	88	Marking aĢį deletedÄē removingã.
-	Long-runningγ			171	88	AnƂőÅƩ "Iĉΐ"ÄƺÆ aăÒΓÉÃÊ
+	Long-runningγ			171	88	AnƂőÅƩ "IĉΑ"ÄƺÆ aăÒΔÉÃÊ
 	API versioning			171	88	ChangingèƂò breakingÃĎƈɃīã.
 	Non-functionalϤ			171	88	öֈ aÞĵÒÌþƱ:ðυ,ðӡ,ðˈãʵήÊ
 	Message˭			175	88	AВȄÚŉՀ.
-	Peakű		busiest hour busy	171	88	ÖǰåÅʴÑ a·ñ,ԳÈÃǯ.
+	Peakű		busiest hour busy	171	88	ÖǰåÅʴÑ aΈñ,ԳÈÃǯ.
 	LatencyÄӦ			171	88	LatencyÙðɺÕìƜ.
 	Batchő		api bulk	160	88	ϿƂőÅӮĄĲ.
-	Field map			171	88	AóÅďáΔÑÕÞ becomesáΔÑÃŗ.
-	Syncї			173	88	AéɸÍ AÒ B,ÄƝʴǔÒ AįӊãΑĩ.
-	AuditǓ		trail	178	88	AĢÎƈȂØ,Äâ,ÅΜčɄé.
-encryption-at-rest	EncryptionŌ restÄÑ transit		encrypt	178	88	њɄΫǉò aǆ,÷ÃΊ (at rest)Ä÷þɡÚÊ
+	Field map			171	88	AóÅďáΕÑÕÞ becomesáΕÑÃŗ.
+	Syncї			173	88	AéɸÍ AÒ B,ÄƝʴǔÒ AįӊãΒĩ.
+	AuditǓ		trail	178	88	AĢÎƈȂØ,Äâ,ÅͽčɄé.
+encryption-at-rest	EncryptionŌ restÄÑ transit		encrypt	178	88	њɄΫǉò aǆ,÷Ã΋ (at rest)Ä÷þɡÚÊ
 	Role-basedƄ		rbac	171	88	Rights belongÒ aʉ,ÄĎƿ aʉ.
 customer-cloud	RunningÑÃúȉ		account bring byoc	179	88	ȎÿČÑ aȉĒÅ belongsÒÃÇ.
-permission-filter	ՇΕÑ aƳ		security trim	178	88	ÖƳņŏØýŠʵƢ.
+permission-filter	ՇΖÑ aƳ		security trim	178	88	ÖƳņŏØýŠʵƢ.
 	Workflowõł		fix step	156	88	In a˴,ÝĤȜÃǡƮ.
 	ModelԔ		smaller easy case	160	88	EasyĐ goÒ aļ, cheapü,Ä hardծÒ a strongerÕ.
 customer-pilot	Pilot		group site user	171	88	AļɜĨěÈÃĩÞÉ aӪϋô҂ƟÊ
 user-acceptance-test	UserΟĊ (UAT)			171	88	ÖúƯĎ tryÃÞÈġɜɟôãɸÊ
 	Hypercare			171	88	Öêϋëӻɗ,âÃĔƗƵ helpsïȡ.
-external-id	External IDÉƄ		confus deputy	171	88	Inƍ: aŋÅĠÉáÇÆΓÒ enterèĒ.
+external-id	External IDÉƄ		confus deputy	171	88	Inƍ: aŋÅĠÉáÇÆΔÒ enterèĒ.
 	Claimû			171	88	Putting aȮđÑǄÄ sendingŏþąçÃ˭.
 step-limit	LimitsÉèłŷ		step	156	88	A maximumăÎɒ,ĈÄ dollarsÉÕŷÎèȴł.
-tool-allowlist	ToolľÎèł			156	88	Ö·ľÎљÅèȴłÙ ableÒÌ.
+tool-allowlist	ToolľÎèł			156	88	ÖΈľÎљÅèȴłÙ ableÒÌ.
 	KnockoutŚ			28	89	A yesõʻŚ÷èĪõÑ aêőÅѕÃĀÊ
 	W2Ė	also W-2	contractor	29	89	AĖƱÑáÆāÃ staffing agency'sҀÉÃ lengthÎÊ
 contract-1099	1099Ė	independentЖ		29	89	WorkįèԃЖÑÝƯų.
@@ -14516,19 +14518,19 @@ contract-1099	1099Ė	independentЖ		29	89	WorkįèԃЖÑÝƯų.
 	RightÒ represent	RTR		30	89	Ȏǚ yesÅÕһʵ submitÆÒÕŢÉÕƱ,ŌÕÊ
 	Duplicate submission		doubl	30	89	Ҡ agencies submitÆÒÃĳƱ.
 	VendorŦÞ	VMS		29	89	ГÑá aȮŢЎ candidatesÍĄ staffing agenciesÊ
-bill-rate	BillŵÄҴŵ	markup, spread		29	89	Ö billŵÙØÃŢˉÃһÉÜ΍Æå.
+bill-rate	BillŵÄҴŵ	markup, spread		29	89	Ö billŵÙØÃŢˉÃһÉÜΎÆå.
 	USŠ	underÃͻƕǇ ITARÄ EAR	u s	28	89	UnderÃ USͻƕǇ, a US citizen, a lawful permanent residentÊ
-	Form I-9	Employment Eligibility Verification		33	89	Ö΋օÅï USʣ fillsÑÉÜĩ hire,ÒûƈÊ
+	Form I-9	Employment Eligibility Verification		33	89	ÖΌօÅï USʣ fillsÑÉÜĩ hire,ÒûƈÊ
 	E-Verify			33	89	ÖҜʇ˥ÔÑáèʣ comparesÃ×ÎÝÊ
 	Contingentω	conditionalω		33	89	AnωÅ becomesҤŏëƼíį references, aЕÊ
-	Explodingω			33	89	AnωÈ aշ· deadline,íį aȡõŉ,ȦÅÆɄԪÊ
+	Explodingω			33	89	AnωÈ aշΈ deadline,íį aȡõŉ,ȦÅÆɄԪÊ
 sign-on-clawback	Sign-on bonus clawback	repaymentΪ		32	89	AƐÅÆҴǔȪõǈÎ a sign-on bonusӊÆ leaveô aŽÊ
 vesting-cliff	VestingÄÃ cliff		year	32	89	Equity becomes yoursšñ.
 strike-price	StrikeƨÄ 409A	exerciseƨ		32	89	ÖƨÆҴÒ buyÕńÈ aԚҎ.
 adverse-action	AdverseѼ notice	underÃ Fair Credit Reporting Act	pre	33	89	BeforeèʣБÆȐƞÎ aЕû,ãǱηÆÊ
 pay-transparency	Pay transparency law			31	89	A lawÅɵ employers print aҴζÑ aƱҵ,õеãÒ aÊ
-	SalaryΌ ban			31	89	A lawÅɷèʣÍ askingØÆ earnedô,õÍՆãÊ
-	HIPAA	Health Insurance PortabilityÄ Accountability Act		223	90	Ö US΋ lawǮ Privacy,нÄ Breach Notification RulesԑÊ
+	Salary΍ ban			31	89	A lawÅɷèʣÍ askingØÆ earnedô,õÍՆãÊ
+	HIPAA	Health Insurance PortabilityÄ Accountability Act		223	90	Ö USΌ lawǮ Privacy,нÄ Breach Notification RulesԑÊ
 	PHI	protectedǝǥ		223	90	Health, careõǏǥ,Ñϩօ,Å identifies aŠõÊ
 	FHIR	Fast ӓ Interoperability Resources		223	90	Ö HL7śÅ servesǝ×įȊ,íį PatientõÊ
 	HL7 v2	Health Level Seven,Ļ 2	hl7v2	223	90	Ö olderśÉșÚ hospitalǁ,íįè admissionõÊ
@@ -14540,14 +14542,14 @@ pay-transparency	Pay transparency law			31	89	A lawÅɵ employers print aҴζÑ 
 	Onlineў		test	35	91	AĊÆʊ÷ÝƯ˩įè early hiring˹,íį aϙÊ
 	Proctoring			41	91	AĊ platform'sƯԝÉ cheating: webcam pictures,˹ capture, aÊ
 	Suspicion Score			36	91	CodeSignal's ratingÎð suspicious aĊθΰ,ȷÍԗÊ
-	HiddenĊɋ			36	91	An΅ÅÃƔČÝĤ÷Ò gradeã,ĚÆž˯ÃÊ
-	Partial˝			36	91	PointsÉǈÎèĦ,íįʭĊ΁ passedõʭŭÊ
+	HiddenĊɋ			36	91	AnΆÅÃƔČÝĤ÷Ò gradeã,ĚÆž˯ÃÊ
+	Partial˝			36	91	PointsÉǈÎèĦ,íįʭĊ΂ passedõʭŭÊ
 	Percentileʠ		benchmark	38	91	ÖńÎ a comparisonĨÅ scored belowÆ,ȦÃ 84th percentileÊ
 	NormĨ			38	91	ÖȮĨÎ earlierĊ takersÅÝʠÙԳÈ.
 	AdaptiveĊ			38	91	AĊÅ picksÜǡѮÍÝƩȦ far,ȦğĎÊ
-	Cognitive aptitudeĊ		ability speed reason ccat	38	91	A· timedĊÎ reasoning,È verbal, math, logicÄ spatialӌ,íÊ
-	Forced choice			39	91	A questionnaireΗĚÆ rankõ pick among statementsÅȪ soundÊ
-	Game-basedў		gamifi	39	91	A hiringĊφÎ·Ƹ gamesÅȞ traitsÄʭ reasoningÊ
+	Cognitive aptitudeĊ		ability speed reason ccat	38	91	AΈ timedĊÎ reasoning,È verbal, math, logicÄ spatialӌ,íÊ
+	Forced choice			39	91	A questionnaireΘĚÆ rankõ pick among statementsÅȪ soundÊ
+	Game-basedў		gamifi	39	91	A hiringĊφÎΈƸ gamesÅȞ traitsÄʭ reasoningÊ
 	One-wayλǦ		record	40	91	AnǦĚÆĢƩÒŽŎ÷ÝƯ,ÈɇÊ
 	AIȤ			40	91	ГÅČèǦŔ voice,λõ chat,Ʒ follow-upÊ
 	Bias audit		four fifth rule adverse impact	40	91	AûÎŒ a hiringŸ˟ÕĨÎĎŌ a lowerŵȇÊ
@@ -14564,7 +14566,7 @@ synthetic-identity	syntheticǵɲ			234	92	FraudÈèǵǮʞÌēȪ belongÒÕɜŠ.
 	payment stablecoin		usdc reserv incom	234	92	AʂÅėΫ redeemed 1É 1Ñ dollars, backedŔ cashÄ short-termÊ
 	combinedՂ			234	92	An insurer's lossesÄ claim-handlingȁȃŔ earned premium,ӝþÊ
 hbm	HBM (high bandwidthĮ)		hbm3e hbm4	235	93	DRAM chips stacked÷ topÎÜŗÄ joinedŔ verticalǅÊ
-	neocloud		gpu cloud	235	93	AȉĕÅ specializesÑ renting GPUsÉȴ,ŔÃ΍õ÷Ê
+	neocloud		gpu cloud	235	93	AȉĕÅ specializesÑ renting GPUsÉȴ,ŔÃΎõ÷Ê
 take-or-pay	take-or-payΪ			235	93	AӄĖÑáÃϫ commitsÒèϗÄˉÉã evenӊÊ
 capacity-auction	capacity auction (PJM)		base residual mw day	235	93	PJM's auctionÅ buysҁƣ plantŖÉÕ futureƁȲÊ
 minimum-demand-charge	minimumӲϘ (Dominion GS-5)		rate schedul	235	93	A utilityϘÅ bills aȮÇÉÃ higherÎþ֎ӲÊ
@@ -14581,15 +14583,15 @@ saas-gross-margin	grossԅ		profit cost revenu	237	95	ÖńÎŕ˶ëÃ directƖÎ d
 data-processing-agreement	dataΤΪ (DPA)		addendum subprocessor sub processor	237	95	ÖĖÅďð aτʵǤ aúЋ×ȗÊ
 	seat compression		fewer	237	95	ө buying fewerř licenses,Ƚ seats,ƞȴοɑÌǈÊ
 fiscal-year	fiscalȲ (FY)			238	96	Ö 12-monthˋÅ aʇõĕ budgetsÄǘÉ,áÊ
-continuing-resolution	continuing resolution (CR)		stopgap fund	238	96	AӒ lawÅĸ΋ agencies fundedŌäǗ year's˛Ê
+continuing-resolution	continuing resolution (CR)		stopgap fund	238	96	AӒ lawÅĸΌ agencies fundedŌäǗ year's˛Ê
 book-to-bill	book-to-billՂ		fund backlog contract	238	96	NewĖŋ bookedÑ aˋȃŔŕÑÃĳˋÊ
 	outcomeȞ		output performanc track	238	96	AăÅĠŒ aĿıňÉÃĎã servesÊ
 public-grant	grant (government funding)		report requir metric funder	238	96	MoneyѭÉ a stated purpose,ÈǇ÷ðãÙ spentÄØǱΫÊ
 cve	CVE (Common VulnerabilitiesÄ Exposures)		id ids	239	97	Öǩ IDÎÕ knownģ flaw,ǚį CVE,ÃȲÄ aăÊ
 kev	KEV catalog (Known Exploited Vulnerabilities)			239	97	CISA'sľÎ CVEsÅ attackersā knownÒΫՆ,ÜÈ a΢ŔÊ
-	remediation SLA		deadlin	239	97	Ö promisedñÒΖ aģ finding,ǳŽŔð seriousÃÊ
+	remediation SLA		deadlin	239	97	Ö promisedñÒΗ aģ finding,ǳŽŔð seriousÃÊ
 cmmc	CMMC (Cybersecurity Maturity Model Certification)		2 0 c3pao	238	97	Ö Pentagon'sĿÅƼŒ defense contractorsԑ sensitiveÊ
-third-party-risk	third-party;Ŧ (TPRM)		supplier	210	97	CheckingÄ watchingÃ suppliersÄ vendors aĕ depends÷,ÉÊ
+third-party-risk	third-partyͿŦ (TPRM)		supplier	210	97	CheckingÄ watchingÃ suppliersÄ vendors aĕ depends÷,ÉÊ
 ping-identity	Ping Identity (theĕ)			239	97	A USĕÅюǵģ:ҕ sign-on, multi-factorͳÊ
 alarm-com	Alarm.com (theĕ)			239	97	A USĕǮȉȰČģǁ,λ,ƄƕÊ
 ssp	supply-sideƔ (SSP)			240	98	ГÅю a publisher's adʷÒĄ buyersŌǲ,çèÊ
@@ -14606,7 +14608,7 @@ guaranteed-maximum-price	guaranteed maximumƨ (GMP)			241	99	AΡĖÅˉÃ builder
 construction-backlog	backlog (signedåē yetЇ)		construction indicator month rpo remain performanc obligat	241	99	SignedåõŕÅÙē˫ yet.
 	recoveryƴ			241	99	A revisedƴÅĠð aұĔƟǔÒþ finish΢Ê
 construction-rfi	RFIÑΡ (requestÉǥ)		rfis	241	99	On aɣĔ,Ã builder's formalǚŚÒÃ designerõÊ
-	Alternative×			253	100	InformationÍʨ a΂Ư filingsÄ press releases,íįȵÊ
+	Alternative×			253	100	InformationÍʨ a΃Ư filingsÄ press releases,íįȵÊ
 	Consumerӎ		receipt	253	100	A steadyĨÎ consumersǮ purchases a×τė˯,çȵÊ
 	Backtest			253	100	AûÎðֈ past estimates matchedØίȋ,íį a panel'sÊ
 	MNPI	Material non-publicǥ		253	100	AѬä aĕÅ a reasonable investorÏōԺÄÅÊ
@@ -14639,7 +14641,7 @@ market-by-order	MBO (marketŔę)	MarketŔę		258	100	Order book×ÈïęȾ,ęŔę
 	SGP.32	GSMA eSIM IoTŨ specification		260	100	Ö GSMAśÉ managing eSIM profiles÷ IoTІÈʻ˹õÊ
 lte-m-nb-iot	LTE-MÄ NB-IoT		cat m1	260	100	Ҡ low-power cellular technologiesφÉ IoT: LTE-MӍÚ towersÄÊ
 	NGC2	Next Generation CommandÄ Control		261	100	Ö Army's effortÒе commandersÕʳ×˚Ä aŽÎ appsÊ
-	Other Transaction	Other TransactionΪ (OTA)		261	100	A defenseΪÉ prototypesÅ sitsʨÃΜ΋ buyingÊ
+	Other Transaction	Other TransactionΪ (OTA)		261	100	A defenseΪÉ prototypesÅ sitsʨÃͽΌ buyingÊ
 	Commercial Solutions Opening	Commercial Solutions Opening (CSO)		261	100	AnƢő,ȗ 10 U.S.C. 3458,ÑáÃ defense department invitesÊ
 siprnet	SIPR	SIPRNet,Ã Secret Internetʋ Router Ӆ		261	100	Ö defenseøÉǥ classifiedɓÒ Secret,ԩ apartÍÃÊ
 	Technical violation			262	100	Breaking aƐÎ probationõ parole,íįƎ aˆõҮ aÊ
@@ -14648,10 +14650,10 @@ siprnet	SIPR	SIPRNet,Ã Secret Internetʋ Router Ӆ		261	100	Ö defenseøÉǥ cl
 	OffenderŦÞ			262	100	A corrections agency's϶ĢÞ:ÜӜҒ, locationÊ
 	Lidar	Light detectionÄ ranging		263	100	Laser pulses,ǳ firedÍè aircraft,ÅȞÃ groundÄÊ
 	Map˚			263	100	ϿդÎÕ kindÎŰ,íį parcels, roads, flood zonesõ aerialÊ
-qualifications-based-selection	Qualifications-based selection (QBS)	Qualifications-based selectionȗÃ Brooks Act		263	100	Ö΋ɡÒ hire architects, engineers, surveyorsÄ mappers: rank firmsÊ
+qualifications-based-selection	Qualifications-based selection (QBS)	Qualifications-based selectionȗÃ Brooks Act		263	100	ÖΌɡÒ hire architects, engineers, surveyorsÄ mappers: rank firmsÊ
 	Net multiplier			263	100	At aũ firm, netŕȃŔÃ direct laborƖȢã:ðÊ
 	PTASP	Public Transportation Agency Safety Plan		264	100	ÖԕŴ a US transitһÈ FTA urbanǧǱƊ,ŷį aÊ
-	SafetyѝЛ	SafetyѝЛ (SMS)		264	100	An agency-wideɡÒԄԕ;,ÑͰʞ:ԕǨ,ԕÊ
+	SafetyѝЛ	SafetyѝЛ (SMS)		264	100	An agency-wideɡÒԄԕͿ,ÑͰʞ:ԕǨ,ԕÊ
 ntd	National Transit Database	National Transit Database (NTD)		264	100	FTA's nationalàÎ transit agencies'ǧ,Ô, assetsÄԕÊ
 	Safety-sensitiveù			264	100	Under FTA's drugÄ alcoholƐ: drivingõ dispatching aŕ vehicleÊ
 	Secondary screening		screener search	265	100	Ö closerǂû,ŔԨ wand, pat-downõ bagƳ,É aŠõÊ
@@ -14661,7 +14663,7 @@ competent-reliable-evidence	CompetentÄ reliable evidence			265	100	Ö FTC order
 	Reliefå	reliefÄ locum shifts		266	100	Short-term coverŌè animal hospitalŔ a vetõյƈÙē÷þÊ
 	Placement fee			266	100	A one-time feeÅèʣˉÃ firmÅӺÃŠã hired.
 	Takeŵ			266	100	ÖńÎØÃϫˉÅÃ marketplaceĸįþ fee.
-	Marketplace liquidity			266	100	öυÜѵÎ a marketplace˿ aΙÑÕЧÄñ: a postedÊ
+	Marketplace liquidity			266	100	öυÜѵÎ a marketplace˿ aΚÑÕЧÄñ: a postedÊ
 	Lead retrieval		scanner	267	100	Scanning attendees' badgesŌ a boothõθÒ captureĴįƲ leadsÊ
 	Attendeeȱ		registrat path	267	100	AыÎ registrant,íįÇ,ʪ,Ҁõ press,ÈþƯÊ
 	Session catalog			267	100	Ö searchableľÎè event'sϑ,Ě attendees browse, saveÄ bookÊ
@@ -14699,8 +14701,8 @@ advertising-value-equivalent	AVE	Advertisingŋ equivalent		274	100	ÓÃʷ aҦÎ 
 	Dunning	dunning (remindersÉ past-dueт)	email	174	101	RemindersҞÒ aÇä unpaidт,ǳ firmerįÃҰÊ
 	API-led connectivity	API-led connectivity (MuleSoft)		174	101	MuleSoft'sɡÎ organizing integrationsį reusable APIsÑŻ layersÊ
 	Jira Plans	plansÑ Jira PremiumÄ Enterprise,ʧų Advanced Roadmaps		188	101	Jira's planningև÷Ã PremiumÄ EnterpriseԎ:ã pullsåÍÊ
-linked-record	LinkedĢΔ (Airtable)		another	188	101	An AirtableΔÅտÕĢÒĲÑćó,ɹ aÊ
-airtable-rollup	LookupÄ rollupӹ (Airtable)			188	101	FieldsÅǉç a linkedĢΔ: a lookupĠÜ linkedŋÊ
+linked-record	LinkedĢΕ (Airtable)		another	188	101	An AirtableΕÅտÕĢÒĲÑćó,ɹ aÊ
+airtable-rollup	LookupÄ rollupӹ (Airtable)			188	101	FieldsÅǉç a linkedĢΕ: a lookupĠÜ linkedŋÊ
 manually-scheduled	Manually scheduledǊ (MS Project)		manual	188	101	AǊÅ MS ProjectÐēʈâþ predecessorĘ.
 summary-task	SummaryǊ (MS Project)			188	101	AɥÅɳÃɟ indentedȗã.
 	Asanaȴ Studio			188	101	Asana's no-code builderÉȴɒÑ a˴:÷ aѺ,íį aօÊ
@@ -14709,15 +14711,15 @@ rice	RICEʠ	reach,ԁ, confidence, effort		184	101	AʠÉ comparing ideas:ǃƓԁƓ
 service-level-expectation	՘˛ expectation (SLE)			184	101	Ö Kanban Guide'sʌÎðɺèѮƭʊÍŘÒ finishÊ
 record-type	Recordȱ (Salesforce)			213	101	A variantÎÕǿɚÈþƯ stages, picklistǬÄƆÊ
 	Reportȱ		custom	213	101	Inǿ,ÃӥÅιáѱÄӹ aŜėī.
-	ՇŽ		group	213	101	A bundleÎǿȥΒÒč÷ topÎġԐ.
+	ՇŽ		group	213	101	A bundleÎǿȥΓÒč÷ topÎġԐ.
 	Salesforce Flow		builder record trigger schedul screen	213	101	Salesforce's point-and-clickџŸ,á replaced Workflow RulesÄÊ
 sf-change-set	ԞŽ (Salesforce)		outbound inbound	213	101	Salesforce's built-inɡÒʈ setupĘÍ a sandboxÒþŧÊ
-	Customɚ			213	101	AóΒÒǿÉňÃİ tracksÅʻśÊ
+	Customɚ			213	101	AóΓÒǿÉňÃİ tracksÅʻśÊ
 deal-pipeline	DealĂ (HubSpot)			213	101	AnԋŽÎ stagesÉÕ kindÎ HubSpotЄ, shownį a board.
 	Conditionalԙ property			213	101	A HubSpot property shown,Ä optionally required,â ař puts aЄõÊ
 	Association label			213	101	A HubSpotųÉÃʉÎ aҝÚŉĲ.
 hubspot-segment	Segment (HubSpot)		activ static	213	101	HubSpot'sų,Ʌ 2025,ÉØãūÒő aľ: aĨÎĲÊ
-	Openŵ			213	101	ÖńÎ˫СÅΑ opened; HubSpotʕèƢâÊ
+	Openŵ			213	101	ÖńÎ˫СÅΒ opened; HubSpotʕèƢâÊ
 	Click-to-openŵ	CTOR; HubSpotƛãÃ click-throughŵ		213	101	ClicksŞÎЊ:ðĄĎƈ openedèР went÷Ò click.
 	Hard bounce		soft	213	101	AnРÅάēΫ˫,ǳÉ a permanentЩíįèÊ
 	Mail Privacy Protection	Apple Mail Privacy Protection		213	101	An Apple Mailŝ, announcedÑ June 2021,Å hidesÍ sendersŒèÊ
@@ -14732,7 +14734,7 @@ hubspot-segment	Segment (HubSpot)		activ static	213	101	HubSpot'sų,Ʌ 2025,ÉØ
 	LMS	learningŦÞ		46	101	AȯÅ hosts courses, assignsĴÒĎ,ÄĲƈ finishedÄÊ
 	BookÎİ		account	50	101	ÖŽÎÇƬÕŠ owns,ÈġĖǬÄÊ
 multi-threading	Multi-threading (accounts)	multi-threaded relationships	multithread	50	101	Havingɻ relationshipsÈŐĎŌ aÇ,ȦÅÃÊ
-	Whitespaceͷ		whit spac tabl map	50	101	AóÎÝƬȏÃ˕õՀÆӢ;Ü΃Ê
+	Whitespaceͷ		whit spac tabl map	50	101	AóÎÝƬȏÃ˕õՀÆӢ;Ü΄Ê
 	CSQL	customerʹ qualifiedϵ		50	101	A͹ÒӢƥÅÇʹӺÑèԹĒÄÊ
 	MLS	multiple listingÔ	mlss	50	101	AʳàÑáÃɜ estate brokersÎè areańġÊ
 	MutualѼŴ	mutualѼŴ (MAP)	close	50	101	AʳľÎÃɒÒ aɉ,íį aձ signature,ÜÈÊ
@@ -14742,9 +14744,9 @@ packed-decimal	Packed decimal (COMP-3)			144	101	Aăɞŉ digitsȆ byte,ÈÃӣÑ�
 	Patientҍ		deterministic probabilistic	144	101	DecidingŒŉĲ describeÃĳŠ,Ŕ exactǇõŔ aÊ
 	EMPI	enterprise master patientɽ		144	101	ÖÞÅĸÕǵÉÜ patientÄտÃĢĬÊ
 patient-overlay	Overlay (patientĢ)			144	101	ϿӜǥǚĜć,ğӜĢ,ƞÊ
-	њ profiling			144	101	MeasuringØÜǑϽȿôÆ mapõűã:ʕ,΃Ê
+	њ profiling			144	101	MeasuringØÜǑϽȿôÆ mapõűã:ʕ,΄Ê
 	TrackingŴ		specificat spec	142	101	Öǚ specÉԯƾ:Ü event'sų,þ propertiesÄÊ
-	TagǠ		googl manag system	142	101	AŸÅΆԯÄ ad tags÷ aȯÍÕЧ,Ȧ tagsėÊ
+	TagǠ		googl manag system	142	101	AŸÅ·ԯÄ ad tags÷ aȯÍÕЧ,Ȧ tagsėÊ
 	Server-sideՅ		client event	142	101	SendingԯƾÍÝƯÛ,ēÍÃϨƸõŇ.
 debugview	DebugView (GA4)			142	101	GA4'sɗևÎÃƾ comingÍІÑ debugЉ.
 	Segment Protocols			142	101	Segment's add-onÅʘÃՅŴ, flagsƾÅӇã,ÄÊ
@@ -14758,7 +14760,7 @@ consent-mode	ConsentЉ (Google)		v2	142	101	Google'sɡÉ aȯÒհÃϨ consent cho
 campaign-influence	Campaign Influence (Salesforce)		customizabl primary sourc	217	101	ÖǿŰÅտ campaignsÒÃ opportunitiesƘ influencedÊ
 	IncrementalityĊ	liftĊ	conversion iroa	217	101	AĊÅȿ a channelǔÍǈÎÃ audienceÒȞÃƲÊ
 	Conversionɨ		click through view attribution	217	101	öɺë a clickõè adև a˖ėƵΫ creditedÒã.
-	UTM parameters		tag sourc medium campaign	217	101	TagsΒÒ aҝ,íį utm_source=linkedin,ÅƦԯáÊ
+	UTM parameters		tag sourc medium campaign	217	101	TagsΓÒ aҝ,íį utm_source=linkedin,ÅƦԯáÊ
 	Cortexȴӆ	˵ Cortexȴӆ	aisql	147	101	˵ʎɼ,íįȴ_COMPLETE,ȴ_CLASSIFYÄȴ_FILTER,ÅÊ
 	Cortex Search			147	101	Snowflake'sǻƳÔš a͵Ǒ, mixing՗ƳÊ
 	StreamlitÑȨ			147	101	Smallȼ× apps,ȷÈÃ Streamlit library,ÅāɞÄŷÊ
@@ -14767,16 +14769,16 @@ campaign-influence	Campaign Influence (Salesforce)		customizabl primary sourc	21
 snowflake-listing	Listing (˵)		marketplac cross cloud auto fulfill	147	101	Ań wrappedÈ aӳÄ terms, offered privatelyÒ chosenÊ
 	BigQueryԖ	formerly Analytics Hub	link dataset	147	101	Google Cloud'sɡÒ publish BigQuery datasetsÑ× exchanges,ȦÅÊ
 opensharing	OpenSharing (Delta Sharing)			147	101	Databricks'ƢʬÉԖɗǪÈć DatabricksÊ
-	Job-changeЫ		past champion	216	101	An alertÅ a knownΉıѯ: a pastϫõř joined aĩÊ
+	Job-changeЫ		past champion	216	101	An alertÅ a knownΊıѯ: a pastϫõř joined aĩÊ
 	Reverse IP lookup			216	101	Matching aȔ visitor's IPąÒÃĕÅ ownsõȓã.
 	First-party intent		data	216	101	SignsÎ interest seenÑÝƯ channels:ÝȔ,ÝСÄÝÊ
 	Third-party intent		research	216	101	SignsÅ aĕÙ researching a topic÷ websitesÆÌēƯ, collectedÊ
 abm	Account-based marketing	ABM		216	101	SalesÄ marketingɻÕМľÎǾƬ,ÈԎÊ
 pql	Product-qualifiedϵ	PQL		216	101	AnĒõřǮīÎ aҜõ trialÿ crossed aȄÅÊ
-	Beast Mode			149	101	Domo's calculatedΔ,ǚį a SQL-like formulaƅ aȵ.
-	Magic ETL			149	101	Domo's drag-and-dropŸÅБ΅ DataSetsĜĩɛ DataSets.
+	Beast Mode			149	101	Domo's calculatedΕ,ǚį a SQL-like formulaƅ aȵ.
+	Magic ETL			149	101	Domo's drag-and-dropŸÅБΆ DataSetsĜĩɛ DataSets.
 personalized-data-permissions	PDP	Personalizedқ Permissions		149	101	Domo'sǇÅɫáŮÎ a DataSetÜŠ sees.
-	Hex Threads			149	101	Hex's chatÉİč:Γ aŚÄƿèĦȷ÷ÃÊ
+	Hex Threads			149	101	Hex's chatÉİč:Δ aŚÄƿèĦȷ÷ÃÊ
 	Notebook Agent			149	101	Hex'sȴłÅǒʎ,ȼ, chartsÄ notesÑ a notebook.
 	Spotter			149	101	ThoughtSpot'sȴ՝:ȱ aŚÄãƩÍÝ×.
 	Liveboard			149	101	ThoughtSpot's interactiveź.
@@ -14794,7 +14796,7 @@ personalized-data-permissions	PDP	Personalizedқ Permissions		149	101	Domo'sǇÅ
 kaplan-meier	Kaplan-Meier curve	Kaplan-Meier (product-limit) estimator		153	101	A survival curve:ŌÜȾñ,ÃńƵ event-free amongÃĎÊ
 	Follow-upɨ	follow-upˋ		153	101	ÖȭñëÜŘ,íį 12Ԋëƪ,ƅáÊ
 	Staggered rollout	staggered adoption		153	101	AʱÅѳğɳŌğƓ.
-	Decision tree			162	101	AüÅƷ yesõʻŎäÕ΅Ō añÄƺÜÊ
+	Decision tree			162	101	AüÅƷ yesõʻŎäÕΆŌ añÄƺÜÊ
 	Gini impurity			162	101	ö mixed aĨÙ: 1 minusÃ sumÎÜ class'sń squared,Ȧ 0É aÊ
 	Bagging	bootstrap aggregating	sampl	162	101	TrainingĄρÎ aü,Ü÷ a bootstrapӃÎÃŮ,ÄÊ
 	Random forest		randomforestclassifier randomforestregressor	162	101	Many deepɉ trees,Ü grown÷ a bootstrapӃÄ choosingÍ aÊ
@@ -14802,9 +14804,9 @@ out-of-bag	Out-of-bagŊ	OOBŊ	scor	162	101	A forest'sŊ measured÷ÜɥÈŏÃ tre
 	Gradient boosting		tree gradientboostingclassifier histgradientboostingclassifier	162	101	Buildingļ treesÕëć,Ü fittedÒØÃ treesȦ farÊ
 	XGBoost			162	101	An open-source libraryÉ gradient boosted trees,È penaltiesȏÊ
 	scale_pos_weight			162	101	An XGBoostŝÅ multipliesÃ weightÎÃԿŮ,íįÊ
-	Feature importance		impurity bas	162	101	AʠÉðʹ aü relies÷Ü΅;É trees,Ã built-inʠÊ
-	Permutation importance		featur	162	101	öʹ aҲʠ drops÷ held-outŮâÃǬÎÕ΅āÊ
-	SHAPǬ	Shapley additive explanations		162	101	AʁÎÕ predictionĜ ańÉÜ΅,ȦÅÃ sharesÄ aÊ
+	Feature importance		impurity bas	162	101	AʠÉðʹ aü relies÷ÜΆ;É trees,Ã built-inʠÊ
+	Permutation importance		featur	162	101	öʹ aҲʠ drops÷ held-outŮâÃǬÎÕΆāÊ
+	SHAPǬ	Shapley additive explanations		162	101	AʁÎÕ predictionĜ ańÉÜΆ,ȦÅÃ sharesÄ aÊ
 circleci-orb	Orb (CircleCI)			120	102	A shareableϡÎ CircleCI config:ѯ,ΦÄ executorsÅ aÊ
 circleci-executor	Executor (CircleCI)		docker machin maco window	120	102	Ö kindÎȅ a CircleCIƱČ÷: aёĥ, aƚ VM, a MacÊ
 resource-class	Resourceы (CircleCI)			120	102	ÖϥÎÃȅ a CircleCIƱƟ,ŽÈȚ_class.
@@ -14825,8 +14827,8 @@ readable-stream	ReadableStream (aǣ body)		textdecoderstream getreader	88	102	Ö
 	AbortController		abortsignal aborterror	88	102	AnɚÑ browsersÄ Node.jsÅ cancels a fetchõŗ asyncåÊ
 angular-signal	Signal (Angular)		comput writabl	88	102	Aŋ wrapperÑ AngularÅҧÃɐâÃŋĘ,ȦÊ
 dependency-injection	DependencyԻ (DI)	DependencyԻ	injector	88	102	AũÑáÃɐҭÃѱ aыȸÄ handsĴÊ
-	npmղ		run node	88	102	NamedΦ savedÑÃղΔÎϡ.jsonÄŷÈ npmŷÊ
-es-module	ES module (ESM)	ECMAScript module	commonj	88	102	JavaScript'sś moduleΗ,áȓ importÄͻ.
+	npmղ		run node	88	102	NamedΦ savedÑÃղΕÎϡ.jsonÄŷÈ npmŷÊ
+es-module	ES module (ESM)	ECMAScript module	commonj	88	102	JavaScript'sś moduleΘ,áȓ importÄͻ.
 	URLconf	URLʐ	urlpattern root	90	102	Öȼ moduleÅ maps URL pathsÒ viewsÑ Django,çþ urlpatternsÊ
 	Middleware			90	102	CodeÅ a˥ɐČ aroundïì:ôÃև÷ÃɡÊ
 	QuerySet			90	102	A DjangoŃȷÑȼ,íį Order.objects.filter(status="open")Ê
@@ -14834,7 +14836,7 @@ select-related	select_relatedÄ prefetch_related			90	102	Ҡ Django QuerySet met
 	њХ		runpython	90	102	AХÅĘŮƠÎÃɧ,íį filling aĩǑÊ
 drf-serializer	Serializer (Django RESTɐ)		modelserializer	90	102	A DRFыÅБüǎĜќÄƼ incomingќôÊ
 	Celery		beat worker ack late	90	102	AȼǊ˭:ÃŇſǊșÒ a broker,Ä˰ workerÊ
-	OpenAPI	OpenAPI Specification	schema spec drf spectacular typescript	90	102	AśΗ,Ñ YAMLõќ,ÅԶè˼Ƃ:þ pathsÊ
+	OpenAPI	OpenAPI Specification	schema spec drf spectacular typescript	90	102	AśΘ,Ñ YAMLõќ,ÅԶè˼Ƃ:þ pathsÊ
 	Joiner, mover, leaver	JML		95	102	ÖŻƾÅé aӜƄ: joining, movingÒćƱÊ
 	HR-driven provisioning		inbound	95	102	Accountsϛ,ıÄ disabledÍÃ HR system'sĲƠÎŔÊ
 	BirthrightƄ			95	102	ÖƄ҂Ñ aƱ, departmentõ locationƟ automatically÷ȡÕ.
@@ -14894,24 +14896,24 @@ cvss	CVSS (Common Vulnerability ScoringЛ)	Common Vulnerability ScoringЛ	v4 0 b
 vex	VEX (Vulnerability Exploitability eXchange)	Vulnerability Exploitability eXchange	statement file document openvex csaf	96	102	A supplier's machine-readableˍÎŒþÿÙ affectedŔ aÊ
 aspm	ASPM (applicationģ postureŦ)	applicationģ postureŦ		96	102	AƔÅ gathersÃ findingsÎĄģ scannersĜÕľÊ
 cspm	CSPM (cloudģ postureŦ)	cloudģ postureŦ	hub	97	102	AŸÅƼȉĒȍȏģ standards,íįÊ
-backporting	Backporting (aģΖ)			96	102	Copying aģΖÍ a newerƪÎ aϡĜÃ olderĻ aÊ
+backporting	Backporting (aģΗ)			96	102	Copying aģΗÍ a newerƪÎ aϡĜÃ olderĻ aÊ
 purl	purl (package URL)	package URL		96	102	Aś stringÅɭÕϡĻ,íį pkg:pypi/django@1.11.1.
 update-ring	Update ring (deployment ring)			84	102	AĨÎІÅƟèɈŌþƯñ,Ȧ a badɈѳ aÊ
-	Patch Tuesday			84	102	Öǂ TuesdayÎÜƏ,â΀ releasesþαģÊ
-	Windows Autopatch			84	102	A΀ȉÔÅČɈ ringsÉȩ,΀ 365 AppsÊ
+	Patch Tuesday			84	102	Öǂ TuesdayÎÜƏ,â΁ releasesþαģÊ
+	Windows Autopatch			84	102	A΁ȉÔÅČɈ ringsÉȩ,΁ 365 AppsÊ
 hotpatch	Hotpatch (Windows)			84	102	AȩģɈÅ patchesĤÑĮ,ȦÃʆÐēÊ
-kernel-live-patching	Kernelɗ patching (kpatch, Livepatch)			74	102	Applying aΖÒÃƑƚɖò aл; Red Hat'sŸÙÊ
+kernel-live-patching	Kernelɗ patching (kpatch, Livepatch)			74	102	Applying aΗÒÃƑƚɖò aл; Red Hat'sŸÙÊ
 patch-baseline	Patch baseline (ӧ Systemsʡ)			84	102	ÖǇÑƍ Systemsʡ PatchʡÅƽá patchesāÊ
-wsus	WSUS (Windowsϕ Update Services)	Windowsϕ Update Services		84	102	AȩϕʉÅ downloads΀ͶǲÄЈ adminsÊ
+wsus	WSUS (Windowsϕ Update Services)	Windowsϕ Update Services		84	102	AȩϕʉÅ downloads΁ͶǲÄЈ adminsÊ
 	Maintenanceɨ		chang	84	102	AnМñ slotâ aÞʵΫ patchedõ restarted,ȦиåÊ
 	Showback			101	102	AŜÅĠÜƗ,ÿõÇÃȉƖ assignedÒãÊ
 chargeback	Chargeback (cloudƖ)			101	102	BillingÃ allocatedȉƖǔÒÜ team'sʿõƖʄÊ
 	AmortizedƖ		view net	101	102	CostÈ upfrontÄЪ commitment fees spreadšÃʜƘ coverÊ
-savings-plan	Savings Plan (ӧ)		comput ec2 instanc	101	102	Anƍ commitmentÒѷ aŽϗȆ΍É 1õ 3ό,ÑɶÉÊ
+savings-plan	Savings Plan (ӧ)		comput ec2 instanc	101	102	Anƍ commitmentÒѷ aŽϗȆΎÉ 1õ 3ό,ÑɶÉÊ
 	Reserved Instance	RI	standard convertibl	101	102	A 1õ 3Ȳ EC2ѡѿÉ aѭċ setup, StandardõÊ
 	Cost allocation tag		coverag untag	101	102	AȚ tagǆÅÙ activatedÉѡ,ȦƖǘėĨÊ
 	SplitƖ allocation×		idle cluster	101	102	ӧȄӌÅʁ aʳ resource'sƖ amongþč,íį EKSÊ
-focus-spec	FOCUS	FinOps Open CostÄ Usage Specification	data	101	102	AϹΗÉȉÄ SaaSѡ×, publishedŔÃ FinOps Foundation.
+focus-spec	FOCUS	FinOps Open CostÄ Usage Specification	data	101	102	AϹΘÉȉÄ SaaSѡ×, publishedŔÃ FinOps Foundation.
 s3-compatible	S3-compatibleǄ		api	101	102	AnɚɁÅ acceptsÃɰ S3ƂŌþƯą,Ȧ S3ǫÊ
 s3-endpoint-url	Endpoint URL (custom S3Ƌ)		aws	101	102	ÖŝÅſèƍ SDKõÃ CLIÒćąƠÎÃÊ
 s3-addressing-style	Path-styleÄ virtual-hosted-style URLs		address	101	102	Ҡ waysÒųÃ˷Ñè S3ì:ÑÃϟų (virtual-hosted)Ê
@@ -14922,7 +14924,7 @@ s3-default-checksums	Default S3 checksums (ӧ SDKs)		request calculat response v
 	Erasureϙ		set parity shard	101	102	SplittingÜɚĜ× shardsÄ parity shards÷ğ drives,ȦÊ
 yb-tablet	Tablet (YugabyteDB)		peer leader	136	102	ϿҦÎ a YugabyteDBó: aζÎ hashǬõÎͼ,ɞįÊ
 raft-consensus	Raft	Raft consensus algorithm	group log	136	102	AɡÉ aĨÎĺÒ agree÷ÕԋǓÎĘ: a leaderÊ
-	Leader lease			136	102	A·ˋ, 2ǀŔȫÑ YugabyteDB,ПáŏÃϜÊ
+	Leader lease			136	102	AΈˋ, 2ǀŔȫÑ YugabyteDB,ПáŏÃϜÊ
 	Hybrid logical clock	HLC	timestamp	136	102	A timestampφÎÃ physicalñÄ a counter,á YugabyteDBȓÒÊ
 	Clock skew		max usec restart read requir	74	102	ö farŉ servers' clocksǸ.
 	xCluster	xCluster replication		136	102	YugabyteDB's asynchronousˀÎ×ÍÕťÒć,ÑÕÊ
@@ -14930,7 +14932,7 @@ raft-consensus	Raft	Raft consensus algorithm	group log	136	102	AɡÉ aĨÎĺÒ a
 singlestore-aggregator	AggregatorÄ leaf (SingleStore)		master child node	136	102	SingleStore'sŉ kindsÎͱ: aggregatorsʊɮÄ combineͲÊ
 	BMS	BuildingŦÞ	automat	197	102	ÖÞÅɤÄĲ a building's HVAC, fire,ѪÊ
 	EPMS	ElectricalƣϠÞ		197	102	ГÄ metersÅ monitor a site'sѪϮ:ӤÊ
-	SCADA	SupervisoryƕÄ× acquisition		197	102	ГÅ gathers×ÍĄΔІÄ appliesƕÍ aÊ
+	SCADA	SupervisoryƕÄ× acquisition		197	102	ГÅ gathers×ÍĄΕІÄ appliesƕÍ aÊ
 	Historian	њ historian	tag	127	102	A time-seriesàÅʘǬÍƕǁšñ.
 interval-data	Interval meter×		read	127	102	Energy readingsÉȭñ windows,íįÜ 15Ĉ,Í a meter.
 	BillingӲ		interval ratchet peak	197	102	Ö kW a utility billsÉӲ,ŽŔÃүǯ kWÑÃ tariff'sÊ
@@ -14947,7 +14949,7 @@ timely-filing	Timely filingɫ			224	103	Ö deadlineÉ a payerÒ receive aӈ, cou
 cwf	Common Working File (CWF)			225	103	CMS's national prepaymentûÉ original Medicare.
 medicare-mac	Medicare Administrative Contractor (MAC)		b dme	225	103	AƇ insurerÅ CMSϬÒŷ original MedicareπÉ aÊ
 medicare-shared-systems	Medicareʳǁ (FISS, MCS, VMS)		fiscal intermediary multi carrier vip	225	103	ÖŻπΤǁÅȪ MACsī: FISSÉ hospitalsÄÊ
-medicare-secondary-payer	Medicare Secondary Payer (MSP)			225	103	ÖǇÅŪćŴҴô MedicareÑŽ΁,íį aÊ
+medicare-secondary-payer	Medicare Secondary Payer (MSP)			225	103	ÖǇÅŪćŴҴô MedicareÑŽ΂,íį aÊ
 	NDC	National Drug Code		225	103	FDA's 10-digit, three-segmentĤÉ a drugÿÄϡ: labelerÊ
 hcpcs	HCPCS Level IIĤ	ӓ Common Procedure CodingЛ		225	103	ÖĤŽÉ medicalπ.
 	JĤ			225	103	A HCPCS Level IIĤҘÈ JÅ bills a drug a clinicianƺ,íÊ
@@ -14969,7 +14971,7 @@ carc-rarc	CARCÄ RARC	claim adjustmentЩĤÄ remittance advice remarkĤ		225	103
 administrative-services-only	ASO	administrativeŁŏ	contract	226	103	AĖÑáè insurerČ a self-funded employer'sŴ,ΤÊ
 third-party-administrator	TPA	third-party administrator		226	103	AĕÅÙēè insurerÄČ a self-fundedŴ:ãˉπÍÊ
 	Plan sponsor		rule	226	103	Öʣ, unionõŗĨÅιɓ aĨǝŴ.
-	Summaryǝǥ			226	103	ClaimsΌ,πȁõϊÎπÉĎÑ aĨǝÊ
+	Summaryǝǥ			226	103	Claims΍,πȁõϊÎπÉĎÑ aĨǝÊ
 	Drugѿȵ		prescription	226	103	AҜȵõŇĤÅƺ a negotiated cashƨŌÃ pharmacyÊ
 	Ӆ adequacy		time distanc standard	226	103	RulesÅ aǝŴĵҁ providersջҁÒþ members;ÑÊ
 	Providerϭ			226	103	Aǝ plan's searchableľÎ in-network providers,Èų,ąÊ
@@ -14978,7 +14980,7 @@ third-party-administrator	TPA	third-party administrator		226	103	AĕÅÙēè ins
 	TaxonomyĤ		provider nucc health care	226	103	A 10-characterĤÍÃ NUCCľÅɭ a provider'sȱÊ
 high-deductible-health-plan	HDHP	high deductibleǝŴ		226	103	AǝŴǮ deductibleÄ out-of-pocketɴ meet IRSǇ, neededÊ
 health-savings-account	HSA	health savingsĒ		226	103	A savingsĒÃŠ ownsÉ medicalȁ,ƢÒĎ coveredŔèÊ
-minimum-data-set	MDS 3.0	Minimumқ Set,Ļ 3.0	assess	226	103	Ö΋ residentўÉ nursing homes: clinical, functionalÄÊ
+minimum-data-set	MDS 3.0	Minimumқ Set,Ļ 3.0	assess	226	103	ÖΌ residentўÉ nursing homes: clinical, functionalÄÊ
 	PDPM	Patient Driven Payment Model		226	103	ö Medicare Part Aĵј skilled nursingʚɅ October 1, 2019:ÃÊ
 	HIPPSĤ	Health Insurance Prospective PaymentЛĤ		226	103	Ö five-characterĤ÷ a skilled nursingӈ:Ã PT/OT, SLP, nursingÄÊ
 nursing-home-census	Census (nursing home)		daily resident mds	226	103	ÖăÎ residentsÑ a facility÷ aѭȡ.
@@ -15008,7 +15010,7 @@ gini-score	Gini coefficient (of aʠ)		accuracy ratio	222	103	A score's rankingƣ
 retro-study	Retro study (retrostudy)			222	103	AĊÎ aɲõ˝ʠ÷ aрƯ pastɯ:ÜÙÊ
 outcome-seasoning	Seasoning (of outcomes)		account month book	222	103	öɺèĒĵ՟Ƣôþ outcomeÙ trusted.
 	RejectӋ			222	103	MethodsÅ estimateð declined՞Ïĉ performed,ȦƘėÊ
-basis-point	Basisʟ (bps)			222	103	Ͽ hundredthÎ aΏ: 0.01Ώ,õ 1Ñ 10,000.
+basis-point	Basisʟ (bps)			222	103	Ͽ hundredthÎ aΐ: 0.01ΐ,õ 1Ñ 10,000.
 it-general-controls	IT generalɤ (ITGCs)			229	103	ControlsšÃ ITǖį aˑ (changes,Ƅ, separationÎÊ
 	PrivilegedƄ		account user	229	103	AccessÅėéǁ,×õŗ people'sƄ,íįèÊ
 	SOC 1Ŝ		soc1	246	103	A CPA firm'sŜ÷ aÔ organization'sɤÅӁÒþÊ
@@ -15018,12 +15020,12 @@ complementary-user-entity-controls	Complementaryř entityɤ (CUECs)			229	103	Co
 bridge-letter	Bridge letter (gap letter)			229	103	A letterÍ aÔ organization'sŦ sayingŒþɤÊ
 	Trialӭ			229	103	AľÎï general ledgerĒÈþӭŌÕ΢.
 	ChartÎƬ mapping			229	103	AssigningÜĒÑ aр chartÎƬ (itsľÎƬ)ÒÊ
-	RiskÄƕՑ		matric	229	103	Öóè auditČ÷:Ü;,ÃƕÅ coversã,Ã control'sÊ
+	RiskÄƕՑ		matric	229	103	Öóè auditČ÷:ÜͿ,ÃƕÅ coversã,Ã control'sÊ
 	PBCľ	PreparedŔŢľ	request	229	103	Ö auditor'sìľ:ïȬ,ŜÄÞͻÃŢÊ
 	Material weakness			229	103	A deficiency,õ a combinationÎ deficiencies,Ñ internalƕšÊ
 	Significant deficiency			229	103	Aƕ deficiency,õ a combination,ÅÙ less severeȇ a materialÊ
 	SEC Rule 17a-4			230	103	Ö SECƐ÷ðɺ broker-dealersƊĲÄÑØօ.
-	WORMǄ	ȳǲ,ǉĄ	non rewriteabl erasabl	230	103	StorageÅĸ aĢÑ a non-rewriteable, non-erasableΗ˜þÊ
+	WORMǄ	ȳǲ,ǉĄ	non rewriteabl erasabl	230	103	StorageÅĸ aĢÑ a non-rewriteable, non-erasableΘ˜þÊ
 	FINRA Rule 3110			230	103	FINRA's supervisionƐ.
 	CFTC Rule 1.35			230	103	Ö CFTCƐ÷ŤĲÉ futuresÄ swaps.
 legal-hold	LegalԀ (litigationԀ)			230	103	An instruction,ǳÍÃ legalƗ,Òʮ deleting aŽÎĲÊ
@@ -15041,7 +15043,7 @@ hitrust-r2	HITRUST r2ў		certificat	231	103	HITRUST's risk-based, two-year certi
 poam	POA&M	planÎѼÄ milestones	ms	231	103	A datedľÎģ gapsÅāƵƢ,Èƈ fixesÜÕÄŔÊ
 	CUI	Controlled Unclassified Information		231	103	GovernmentǥÅ a law, regulationõ government-wideǨďǱÊ
 	Authorization boundary	in FedRAMP's 2026Ǉ,Ã Minimum Assessment Scope		231	103	ÖŽÎȊ a FedRAMP certification covers:ş likelyÒǤÊ
-	FedRAMP 20x		path pilot certificat	231	103	FedRAMP's newerχ,ΐÑ March 2025,ÅƼģÈ automatedÊ
+	FedRAMP 20x		path pilot certificat	231	103	FedRAMP's newerχ,ΑÑ March 2025,ÅƼģÈ automatedÊ
 audit-population-sample	PopulationÄӃ (audit evidence)		full	231	103	Ö populationÙÃ completeľÎƓ aƕ ranÑÃˋ, pulledÊ
 	GDPR	Generalқ Protection Regulation		232	103	Ö EU's× protection law, appliedɅ May 25, 2018.
 	CCPA	California Consumer Privacy Act	cpra right	232	103	California's privacy law, amendedŔÃ CPRA (California Privacy Rights Act).
@@ -15053,15 +15055,15 @@ data-subject-access-request	њ subjectƄì (DSAR)			232	103	AӜìÒ˯ÃЋ× aĕ�
 	Consumerǝ×			232	103	In Washington's My Health Myқ Act,Ћǥ linkedõ reasonablyÊ
 my-health-my-data-act	My Health Myқ Act (MHMDA)			232	103	Washington'sӖǝ privacy law (chapter 19.373 RCW).
 health-breach-notification-rule	Health Breach Notification Rule (HBNR)			232	103	An FTCƐ (16 CFRǈ 318)Åɵ vendorsÎЋǝĲÊ
-	Tracking pixel		meta web beacon	232	103	AļҦÎĤ,ǲ a tiny invisible΄,Åè adõԯÊ
+	Tracking pixel		meta web beacon	232	103	AļҦÎĤ,ǲ a tiny invisible΅,Åè adõԯÊ
 	Server-side tagging		container	232	103	SendingՅƾêÒ aÛÃȯɤ,íį aՊ TagÊ
 	SensitiveЋǥ			232	103	UnderÃ CCPA, aľÎƥ sensitive×: Socialн, driver's licenseÊ
 	IVR	interactive voiceǣ		242	104	Ö automatedҥ doorÎ aЦȄ:ã greets callers,ƼƈƘāÊ
-	ACD	automaticő distributor	distribution	242	104	ÖǈÎ aΉʄƔÅЎ contacts, putsĴÑ queuesÊ
-	CCaaS	contactʄį aÔ	centr	242	104	AΉʄƔÅ aτČÑÃȉ:Цϯ, IVRÊ
-	Skills-basedԔ			242	104	RoutingÅſÜΉÒèłÈÃ skillsãȸ (aǶÊ
-average-handle-time	AverageǤñ (AHT)			242	104	Öǯñèł spends÷ÕΉÍŘÒ finish:մñÊ
-first-contact-resolution	FirstΉ resolution (FCR)		call	242	104	ÖńÎ issues solved÷ÃêΉ,Èʻ furtherΉÉÃÊ
+	ACD	automaticő distributor	distribution	242	104	ÖǈÎ aΊʄƔÅЎ contacts, putsĴÑ queuesÊ
+	CCaaS	contactʄį aÔ	centr	242	104	AΊʄƔÅ aτČÑÃȉ:Цϯ, IVRÊ
+	Skills-basedԔ			242	104	RoutingÅſÜΊÒèłÈÃ skillsãȸ (aǶÊ
+average-handle-time	AverageǤñ (AHT)			242	104	Öǯñèł spends÷ÕΊÍŘÒ finish:մñÊ
+first-contact-resolution	FirstΊ resolution (FCR)		call	242	104	ÖńÎ issues solved÷ÃêΊ,Èʻ furtherΊÉÃÊ
 	Containmentŵ		ai self servic	242	104	ÖńÎ contactsè IVRõȴł finishesò aŠ.
 contact-center-service-level	՘˛ (contactʄ)			242	104	ÖńÎ contacts answered,õ otherwiseŞÎÃ˭,ҙ aǾÊ
 workforce-management	WorkforceŦ (WFM)		engag wem	242	104	ForecastingðĄ contactsєÑÜә,ɻŞðĄÊ
@@ -15074,7 +15076,7 @@ word-error-rate	WordŊŵ (WER)			242	104	ÖńÎаÅ speechÒ͵Ɵœ: substitution
 	Warmч		cold blind	242	104	Handing aɗőÒ aŠë briefingĴ:ÃŠ hears aԛÊ
 	NLU	naturalǶ understanding		242	104	ÖǈÎ a botÅ mapsØ aŠ saidÒè intent (whatƘʯ)ÄÊ
 	SIP	Session Initiationʋ		242	104	Ö signalingʬ (RFC 3261)Åιɓ,ĘÄѕƛÚÊ
-	SIP trunk		elastic	242	104	A provider'sŀÚÝ SIP˂ (aЦÞ, SBC,ΉÊ
+	SIP trunk		elastic	242	104	A provider'sŀÚÝ SIP˂ (aЦÞ, SBC,ΊÊ
 	RTP	Real-time Transportʋ		242	104	ÖʬÅӮÃ audioÄλÎ aőÑļ timedկÊ
 session-border-controller	Session borderϚ (SBC)			242	104	AʆõÔŌÃ edgeÎ a voiceøÅ handlesï SIPőÊ
 	SIPREC			242	104	Ö IETFś (RFC 7866, 2016)É sending aɗˀÎ aőÒ aÊ
@@ -15087,9 +15089,9 @@ ai-handover	HandoverÒ aŠ	Handover (handoff)ÍèȴłÒ aŠ	hand rate	242	104	Mo
 	LDSS	local departmentÎ socialŁ		243	104	A city'sõ county's socialŁʲ.
 child-protective-services	CPS	child protectiveŁ		243	104	ÖÔÅƜǘÎ child abuseõ neglect,ƼÃ child'sÊ
 adult-protective-services	APS	adult protectiveŁ		243	104	ÖÔÅ investigates abuse, neglectõ exploitationÎ adults 60õÊ
-	CCWIS	Comprehensive Child Welfare InformationЛ		243	104	AǕ child welfareɋÞȷÒÃ΋ƐÑ 45 CFR 1355.52.
+	CCWIS	Comprehensive Child Welfare InformationЛ		243	104	AǕ child welfareɋÞȷÒÃΌƐÑ 45 CFR 1355.52.
 community-services-board	CSB	Community Services Board		243	104	A Virginia local bodyÉ mentalǝ, substanceīÄ developmentalŁ.
-	Uniform Guidance	2 CFR 200,Ã΋ grantsƐ	part	244	104	Ö΋ƐÉ grantsÄ cooperative agreements: allowableȁ,ǘÊ
+	Uniform Guidance	2 CFR 200,ÃΌ grantsƐ	part	244	104	ÖΌƐÉ grantsÄ cooperative agreements: allowableȁ,ǘÊ
 	CostԖ		match fund contribution	244	104	ÖǈÎ a project'sƖÅÃ granteeõ aʪˉ,ˈ requiredÊ
 	Logicü			244	104	A one-page pictureÎð aĿƭå: inputs, activities, outputsÊ
 	ProcessȺ		implementat	244	104	AnȺÎðֈ aĿÙ˫įи: whomãѳ,ðÊ
@@ -15097,11 +15099,11 @@ community-services-board	CSB	Community Services Board		243	104	A Virginia local 
 	CQI	continuousй improvement		244	104	A standingɡÎɻÑá aƗĸ measuringþÔ,ʸÊ
 	Contract vehicle		acquisition	245	104	AnԹĖ,íį a GSAƴ, a GWACõèһ IDIQ,ÅÊ
 	GSAƴ	Multiple Award Schedule (MAS),ЁȽÃ Federal Supply Schedule		245	104	GSA's long-termϬÉ commercial˕ÄŁ,ÈШ GSAÊ
-	GWAC	governmentwide acquisitionĖ	govern wide	245	104	A pre-competed, multiple-award IDIQÉ ITÅϩ΋һėęÍ.
+	GWAC	governmentwide acquisitionĖ	govern wide	245	104	A pre-competed, multiple-award IDIQÉ ITÅϩΌһėęÍ.
 	BPA	blanketӞΪ		245	104	AnΪÅιШÄ termsÉ repeat purchases,ˈȗ a GSAÊ
 	SBIR Phase III	Small Business Innovation Research, third phase	award	245	104	WorkÅ derivesÍ, extendsõ completes earlier SBIR research,јÈÊ
 	Taskę		delivery	245	104	Anę placedȗè IDIQ, a GWACõć vehicle: aǊę buysÊ
-	Year-end spending		buy september rush	245	104	Ö bunchingÎ΋ obligationsŌÃдÎÃ fiscalȲ:Ñ FY2025Ê
+	Year-end spending		buy september rush	245	104	Ö bunchingÎΌ obligationsŌÃдÎÃ fiscalȲ:Ñ FY2025Ê
 	Optionˋ		year	245	104	An extraˋÎ aĖ, pricedɓҥ,ÅÃʇʵƀÒÊ
 	Obligatedϗ		fund valu	245	104	Moneyèһĵ legally committed÷è awardŔ signingãõ adding funds.
 	PeriodÎˊ			245	104	Ö datesҙá a grant'sõ a contract'såÄ spendingǱ fall.
@@ -15120,16 +15122,16 @@ public-professional-services	ProfessionalŁ (public buying)		nonprofessional	243
 	DispatchА	and autodispatch	auto	209	104	AƁ platform's reusableǇÅƀáȌƟ aƱÊ
 	Sub-tierɊ	a tier 2Ò n-tierɊ	lower	210	104	AɊÎÝɊ (tier 2)õ furtherȐ (tier 3ÒÃ nth tier)Ê
 	UFLPA	Uyghur Forced Labor Prevention Act	entity list	210	104	A 2021 US law: goodsφ whollyõÑǈÑ Xinjiang,õŔè entity÷ÃÊ
-	Withholdƪę	WRO		210	104	A CBPęÒԀ importsÎ goodsãĵЩÒ believeΑφÈÊ
+	Withholdƪę	WRO		210	104	A CBPęÒԀ importsÎ goodsãĵЩÒ believeΒφÈÊ
 cbp-detention	NoticeÎ detention	a CBPԀ÷ imported goods		210	104	CBP's noticeÅãÙ holdingè importɂãȜŒÃ goodsʵÊ
 	SDN List	Specially Designated NationalsÄ Blocked Persons List	ofac	210	104	OFAC'sľÎĎÄѢǮ propertyÙ blocked.
-fifty-percent-rule	50 Percent Rule	OFAC's ownershipƐ,Ä BIS's AffiliatesƐ		210	104	OFAC'sƐÅ aĕ owned 50ΏõƥÑɠ,сõÊ
+fifty-percent-rule	50 Percent Rule	OFAC's ownershipƐ,Ä BIS's AffiliatesƐ		210	104	OFAC'sƐÅ aĕ owned 50ΐõƥÑɠ,сõÊ
 	Entity List	the BIS Entity List, supplementʻ. 4Ò EARǈ 744		210	104	A Commerce Department (BIS)ľÎ foreignѢ,ĎÄɳÅÊ
 	Consolidated Screening List	CSL,Ō trade.gov	restrict party deni	210	104	A USʇƳ÷ trade.govÅь 13ͻ screeningϰÍÊ
 	EAR	Export Administration Regulations		210	104	Ö Commerce Department'sͻǇ,ŷŔ BIS,É commercialÄ dual-useÊ
 	ECCN	Export Control Classification Number	3a090 4a090	210	104	Ö five-characterĤÎèѮ÷Ã Commerce Control List.
 	Deemedͻ		reexport	210	104	Releasing controlled technologyõǞĤÒ a foreignŠƅÃ US.
-	CountryÎ origin		substantial transformat	210	104	For US customs,Ã countryĚ goodsΑφ.
+	CountryÎ origin		substantial transformat	210	104	For US customs,Ã countryĚ goodsΒφ.
 section-301	Section 301 tariffs	dutiesȗ Section 301ÎÃ Trade ActÎ 1974		210	104	Extra US import dutiesÅ USTR (the US Trade Representative)ιëÊ
 truck-detention	Detention (trucking)		charg	208	104	AϘÉի a truckÄՏВ pastÃҜñŌ a pickupõÊ
 supply-lead-time	Leadñ (buying)			210	104	ÖñÍ placingèęÈ aɊÒ havingÃ goods÷ȯÊ
@@ -15153,7 +15155,7 @@ admin-graphql-api	GraphQL AdminƂ	Shopify's϶ƂÉ apps		250	104	Shopify's϶ƂÉ 
 	Shopify Markets			250	104	Shopify'süÉ sellingÒɳÎ buyers, pickedŔѥíįÊ
 merchant-center	Google Merchant Center			250	104	ѻ sellersƊÿ×ÉՊ Shopping ads,Ҝ listingsÄŗÊ
 	MerchantƂ		content shop	250	104	Google'sƂÉ Merchant Center,ʁĜ sub-APIsÉƬ,×ѶÊ
-	PIM	productǥŦ		250	104	ÖÞÅȿ a΂ÿҬÑÕЧ:ɭÊ
+	PIM	productǥŦ		250	104	ÖÞÅȿ a΃ÿҬÑÕЧ:ɭÊ
 	XSLT	Extensible Stylesheet Language Transformations	xsl templat	251	104	AǶÉ turningÕ XMLȬĜćȬ: XML, HTMLõԍÊ
 	XPath	XML Path Language		251	104	ÖǶÅ picks nodesÑè XMLȬÄ computesǬÍĴ.
 template-rule	TemplateƐ (XSLT)			251	104	ÖɣНÎè XSLT stylesheet: aϢÅďá nodesãÙÊ
@@ -15162,11 +15164,11 @@ template-rule	TemplateƐ (XSLT)			251	104	ÖɣНÎè XSLT stylesheet: aϢÅďá 
 current-node	Currentͱ (XSLT)		context	251	104	ÖͱÅÃ stylesheetÙɻ÷.
 xpath-predicate	Predicate (XPath)			251	104	AѤÑ square bracketsë aƮÎ aχ.
 	XSLT˞		saxon libxslt xsltproc	251	104	ÖĿÅČ a stylesheet.
-	ERP	enterpriseȚ planning		250	104	ÖÞÅČ a΂ɍÄ books:Ƥ, purchasing,ԚÊ
+	ERP	enterpriseȚ planning		250	104	ÖÞÅČ a΃ɍÄ books:Ƥ, purchasing,ԚÊ
 	GDSN	Globalқ Synchronization Ӆ	pool	250	104	A GS1-standardøÎ× poolsĚ suppliers publishÿ×ǲÊ
 	UCP	Universal Commerceʋ		250	104	AnƢś, launchedŔՊ÷ 2026-01-11È Shopify, Etsy, WayfairÊ
 	ACP	Agentic Commerceʋ		250	104	An open-source˨śÍ OpenAIÄ Stripe, launchedÈ ChatGPT'sÊ
-	AP2	Agent Paymentsʋ	checkout mandat	250	104	AnƢʬ,ΐŔՊÑ 2025ÄѭÒÃ FIDO AllianceÑÊ
+	AP2	Agent Paymentsʋ	checkout mandat	250	104	AnƢʬ,ΑŔՊÑ 2025ÄѭÒÃ FIDO AllianceÑÊ
 	Shopify Catalog		global storefront api	250	104	Shopify's structuredɽÎ merchants'˕Å feedsȴ channels;οÊ
 	Checkout MCP		cart order shop	250	104	Shopify's MCPĺÉο: Cart MCP˸ carts, Checkout MCPБĴÊ
 	Agentic Storefronts		plan checkout	250	104	Shopify'sŰ, announcedÑÃ Winter '26 Edition (2025-12-10),Åϰ aÊ
@@ -15175,7 +15177,7 @@ sales-tax-nexus	Nexus	sales tax nexus	economic physical	248	104	ÖҝÚ aґÄ aǕ
 	Marketplace facilitator		provider	248	104	AƔÅǼƲÉŗ sellersÄǱ,ŔǕ law, collectÊ
 	Exemptionȣ		resal	248	104	Aօ aϫƺÃґÒ buyòƲ tax,ÉǍƞãÊ
 	Use tax			248	104	Ö twinÎƲ tax: owedŔÃϫÒþƯǕâÃґȂēÊ
-	VAT	valueΒ tax		248	104	A tax÷ consumption chargedŌïƮÎÃչ;Üİ deductsÊ
+	VAT	valueΓ tax		248	104	A tax÷ consumption chargedŌïƮÎÃչ;Üİ deductsÊ
 	ReverseϘ			248	104	Ö EUƐÅɵ aİϫ,ēÃґ, declareÃ VAT÷Ê
 vat-one-stop-shop	OSSÄ IOSS	Ͽ Stop ShopÄ Import Ͽ Stop Shop		248	104	EU portalsÅ let aґ declare VAT÷ cross-borderƲÒ consumersÑÊ
 	MerchantÎĢ			248	104	ÖĕɾįÃґ÷ a sale:ãƜÃǏ, chargesÄÊ
@@ -15183,7 +15185,7 @@ vat-one-stop-shop	OSSÄ IOSS	Ͽ Stop ShopÄ Import Ͽ Stop Shop		248	104	EU port
 de-minimis	De minimis (customs)			248	104	Aŋ belowá imports enterò dutyõ tax.
 	LandedƖ			248	104	ÖʦƖÎ getting goodsÒÃϫ:Ãƨӝ shipping,УÊ
 	Fiscalization		fiscalisat fiskalizacija	248	104	AƐÅÜ sale,ˈÜҷ receipt,ÙѴÈÃ taxʲÊ
-	E-invoice	electronicҰ	structur	248	104	AnҰ issued,ҞÄ receivedÑ a structuredΗ,ǳ XML,ÅÊ
+	E-invoice	electronicҰ	structur	248	104	AnҰ issued,ҞÄ receivedÑ a structuredΘ,ǳ XML,ÅÊ
 	EN 16931	Europeanś÷ electronic invoicing	en16931	248	104	Ö EuropeanśÉÃҬÎè e-invoice: aľÎİ termsÊ
 	UBL	Universal Business Language		248	104	An OASIS XMLśÉİư,Ё ISO/IEC 19845;ÕÎÃŉÊ
 	CII	Cross Industry Invoice		248	104	Ö UN/CEFACT XML syntaxÉт:Ãǂ syntaxϖÉ EN 16931Ê
@@ -15225,18 +15227,18 @@ internal-transaction	InternalŤ (trace)			246	104	Aőφƅ aŤ,íįÕĖ callingć
 curated-table	Curatedó (Dune)			246	104	A DuneóȷÍ decoded×ξĄ chainsÄ protocols,ÈÊ
 	Limitę		rest	247	104	AnęÒ buyõӢŌ aŽƨõʽ;ØÐē fillŌǲėÊ
 	Marketę			247	104	AnęÒ buyõӢŌǲŌÃӕƨѠ;ã fillsυ,ĝÊ
-best-bid-offer	BBO	best bidÄω	top book	247	104	Öү bidÄÃ lowestΓÑÃ bookŌÕԉ; Databento's BBOÊ
-	Bid-ask spread		quot	247	104	Ö gapÚÃӕΓÄÃӕ bid; aɆęˉãÒ tradeŌÊ
+best-bid-offer	BBO	best bidÄω	top book	247	104	Öү bidÄÃ lowestΔÑÃ bookŌÕԉ; Databento's BBOÊ
+	Bid-ask spread		quot	247	104	Ö gapÚÃӕΔÄÃӕ bid; aɆęˉãÒ tradeŌÊ
 	Price-time priority		pro rata match	247	104	ÖҍƐÅ fillsʽШêÄ,ŌÕƨ, olderƤÊ
 maker-taker	MakerÄ taker		order fee aggressor	247	104	Ö maker'sęȠ restingÑÃ book;Ã taker's,Ã aggressor's, arrivedÊ
-	MBP	marketŔƨ	1 10	247	104	Order book×ΒɓŔƨ˛: MBP-10ĵÃ top 10 levels (L2),ÄÊ
+	MBP	marketŔƨ	1 10	247	104	Order book×ΓɓŔƨ˛: MBP-10ĵÃ top 10 levels (L2),ÄÊ
 	TBBO	tradesÈÃӕ bidÄω		247	104	Databento'sɧÎï tradeÈÃӕ bidÄω justôã; aÊ
-	OHLCV bar	open,թ, low,ջÄː	1d	247	104	AԛÎ tradesšÕǂ,ϻ,΍õȡ:ÃƢ,թ, lowÄÊ
+	OHLCV bar	open,թ, low,ջÄː	1d	247	104	AԛÎ tradesšÕǂ,ϻ,Ύõȡ:ÃƢ,թ, lowÄÊ
 	FuturesĖ		month front	247	104	AnΪÒ buyõӢňŌ aŽί΢;ÜÿϰÕÊ
 	OptionsĖ		call put	247	104	AĖÅƺÃŭ,ēÃ duty,Ò buy (aő)õӢ (a put)ŌÊ
 continuous-contract	ContinuousĖ symbol			247	104	A Databento symbol,íį ES.c.0,Å picksÕĖÜȡŔ aƐÊ
 	Open interest			247	104	ÖăÎ futuresõ optionsϬƵƢ:ē yetӯŞõÊ
-	stype_in	input symbolȱ	raw	247	104	ÖìΔÅďØ kindÎ symbolsÆҞ: raw_symbolÊ
+	stype_in	input symbolȱ	raw	247	104	ÖìΕÅďØ kindÎ symbolsÆҞ: raw_symbolÊ
 ts-event-recv	ts_eventÄ ts_recv		delta	247	104	Databento'sŉ϶ timestamps: ts_event,âÃ venue'sҍ˞ gotÊ
 crypto-private-key	Privateǆ (crypto)			246	104	Ö secretăÅɤ a cryptoą.
 evm-event-log	EventǓ (Ethereum)			246	104	An entryÅ a smartĖǒâňħ,íį aʂÊ
@@ -15248,7 +15250,7 @@ open-measurement	Open Measurement (OM SDK)		omid	252	104	IAB Tech Lab'sȰ kitÅ 
 	VMAP	Video Multiple Ad Playlist		252	104	An IAB XML playlistÎÃ adҼÑÕλ:âÜӇț (startÊ
 	Ad pod		bid	252	104	AĨÎ ads playedÕëćÑÕӇ,ɹ a TV commercialӇ.
 	SSAI	server-side ad insertion	stitch csai	252	104	AÛ stitchesÃ adsĜÃλˏȈ,ȦÃʆ playsÕÊ
-quartile-events	Quartileƾ (VAST)		beacon firstquartil thirdquartil	252	104	Ö VASTՅƛŌ 25, 50Ä 75ΏÎè ad played continuouslyŌÊ
+quartile-events	Quartileƾ (VAST)		beacon firstquartil thirdquartil	252	104	Ö VASTՅƛŌ 25, 50Ä 75ΐÎè ad played continuouslyŌÊ
 device-ad-id	Device advertising ID		ids ifa rida afai idfa identifier	252	104	A resettable IDÅ a device'sÞƺ appsÉ ads,íį Roku's RIDAÊ
 	Mezzanineđ			252	104	Ö high-qualityǞλÎè ad, listedÑ VAST 4Äί,Å aÊ
 	app-ads.txt			252	104	Ađ÷èŇ developer'sȔ listingÃ ad sellersϖÒӢÃÊ

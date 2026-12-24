@@ -257,7 +257,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [2],
     "e": "AI chips use HBM, memory stacked in layers. Micron said in December 2026 that it takes about three times the wafers (silicon discs) of standard memory for the same number of bits, nearing four with newer kinds, and that this holds back the growth of memory supply in 2027 and 2028. So order early.",
     "w": [
-      "That tariff, of January 2026, leaves out chips for US data centers.",
+      "That tariff, of January 2026, covers only chips in two narrow performance ranges, and chips for large AI data centers are exempt.",
       "AI chips use HBM, a special stacked memory, and making it uses up the silicon that ordinary memory needs.",
       "",
       "Micron is building new factories, but HBM takes so much of the output that ordinary memory stays short."

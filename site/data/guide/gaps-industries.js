@@ -3111,7 +3111,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Screening the supplier's name only. Screen its owners, plants and addresses too.",
           "Taking a supplier's signed statement as UFLPA proof. CBP asks for documents that trace the goods back to raw materials, not a statement.",
           "Clearing a hit without writing down why. An auditor or a regulator will ask.",
-          "Thinking forced labor bans are only American. USTR's July 28, 2026 notice found that Canada, Ecuador, the European Union, Indonesia, Mexico and Pakistan have such import bans but do not enforce them well (the EU's applies only from December 14, 2027), and since July 24, 2026 the US has charged Section 301 tariffs on most goods from all 60 economies it investigated, none of which both has and enforces such a ban."
+          "Thinking forced labor bans are only American. USTR's July 28, 2026 notice found that Canada, Ecuador, the European Union, Indonesia, Mexico and Pakistan have such import bans but do not enforce them well (the EU's applies only from December 14, 2027), and that Cambodia, Guatemala, Honduras, India, Sri Lanka, and Trinidad and Tobago had also passed such bans. Since July 24, 2026 the US has charged Section 301 tariffs on most goods from all 60 economies it investigated, none of which both has and enforces such a ban."
         ]
       },
       {
@@ -3451,14 +3451,29 @@ window.GUIDE = (window.GUIDE || []).concat([
               "Expired"
             ],
             [
+              "Section 232 duties on steel, aluminum and copper goods",
+              "On the full value since April 6, 2026; lists changed on June 8, 2026",
+              "In force: 50% on the metals; 25% on many goods made of them, such as smaller transformers (liquid-filled up to 10,000 kVA, dry up to 500 kVA), power cable, gas generator sets and steel storage racks; 15% in all through 2027 on larger transformers. Not listed: switchgear, diesel generator sets, UPS, batteries, servers and empty server cabinets"
+            ],
+            [
               "Section 232 duty of 25% on certain advanced chips",
               "Since January 15, 2026",
               "In force; only for chips in narrow performance ranges (such as H200), and not for US data centers with over 100 MW of new AI load or other listed uses"
             ],
             [
+              "Older Section 301 duties on goods from China",
+              "Since 2018; USTR confirmed them on October 7, 2026",
+              "In force; some exclusions run through January 9, 2027"
+            ],
+            [
               "Section 301 forced labor tariffs: 10% or 12.5%, with Taiwan and the EU topped up to 10% including the normal duty",
               "Since July 24, 2026",
               "In force; servers (HTS 8471.50) and their parts (8473.30) are on the exempt list"
+            ],
+            [
+              "Section 338 duty of 50% on listed goods from Canada",
+              "Since August 22, 2026; list changed on October 30, 2026",
+              "In force; the list has network gear, electrical panels, fiber cable and steel structures, but no servers and no transformers"
             ],
             [
               "Section 301 actions on \"structural excess capacity\" in manufacturing: additional duties on all products, with exceptions, of Bangladesh, Cambodia, China, the European Union, India, Indonesia, Japan, Malaysia, Singapore, South Korea, Switzerland, Taiwan, Thailand and Vietnam",
@@ -3558,6 +3573,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "CBP: guidance on the Section 232 duty on advanced chips",
         "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4047318",
         "why": "The two performance ranges the duty covers, and the 100 MW test for a US data center (read 2026-12-23)."
+      },
+      {
+        "title": "CBP: guidance and lists for the steel, aluminum and copper duties (2026-06-05)",
+        "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d",
+        "why": "Which transformers, cable, generator sets and racks are on the 25 and 15 percent lists, and what is on none (read 2026-12-24)."
+      },
+      {
+        "title": "Federal Register: Continuation of Actions, China, 91 FR 64212, October 7, 2026",
+        "url": "https://www.federalregister.gov/documents/2026/10/07/2026-20510/continuation-of-actions-chinas-acts-policies-and-practices-related-to-technology-transfer",
+        "why": "The two Section 301 actions of 2018 on goods from China stay in effect (read 2026-12-24)."
+      },
+      {
+        "title": "Federal Register: Product Exclusion Extensions, China, 91 FR 72610, November 10, 2026",
+        "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22925/notice-of-product-exclusion-extensions-chinas-acts-policies-and-practices-related-to-technology",
+        "why": "Some exclusions from the China duties run through January 9, 2027 (read 2026-12-24)."
+      },
+      {
+        "title": "Federal Register: Proclamation 11076 on products of Canada, 91 FR 68861, October 30, 2026",
+        "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22292/further-modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
+        "why": "The list of goods from Canada that pay the additional duty of 50 percent (read 2026-12-24)."
       }
     ]
   },
@@ -5994,7 +6029,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Who is the importer of record in Managed Markets?** Global-e's terms make Global-e the legal seller, merchant of record and exporter of record, and the shopper the importer of record, the party that answers to customs.",
           "**What does the merchant still own with a merchant of record?** Correct HS codes and countries of origin, EU returns, chargeback costs, and B2B orders, where Managed Markets does not apply and the merchant is its own merchant of record.",
           "**Why are duties at checkout only estimates?** Customs fixes the final amount at entry; Shopify calls them estimates, and adjusts DDP label costs afterwards. In Managed Markets, Global-e guarantees the amount.",
-          "**What changed for parcels into the US in 2026?** The $800 exemption stayed suspended after the Supreme Court's 2026-02-20 tariff ruling; a customs (CBP) rule made it indefinite from 2026-06-24, and a 2025 law ends the exemption on 2027-07-01.",
+          "**What changed for parcels into the US in 2026?** The $800 exemption stayed suspended after the Supreme Court's 2026-02-20 tariff ruling; two customs (CBP) rules made it indefinite, from 2026-06-24 and, for international mail, from 2026-07-24, and a 2025 law ends the exemption on 2027-07-01.",
           "**What is fiscalization?** Registering each sale, often each shop receipt, with the tax office as it happens; in Croatia the office returns a code (the JIR) printed on the receipt."
         ]
       },
@@ -6112,7 +6147,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "US",
               "$800 de minimis",
-              "Suspended for all countries since 2025-08-29; a CBP rule of 2026-06-24 keeps it suspended",
+              "Suspended for all countries since 2025-08-29; two CBP rules keep it suspended, from 2026-06-24 and, for international mail, from 2026-07-24",
               "Ends by law on 2027-07-01"
             ],
             [
@@ -6186,6 +6221,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "CBP Dec. 26-12, interim final rule on the de minimis suspension, Federal Register 91 FR 37789 (2026-06-24)",
         "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm",
         "why": "Suspension dates, the 2026-02-20 ruling and Executive Order 14388, the rule's indefinite suspension for non-postal imports, and the 2027-07-01 end in law (read 2026-12-23)."
+      },
+      {
+        "title": "CBP rule on the de minimis suspension for mail shipments, Federal Register 91 FR 37801 (2026-06-24)",
+        "url": "https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry",
+        "why": "The indefinite suspension for international mail, in effect 2026-07-24 (read 2026-12-24)."
       },
       {
         "title": "Government backs high street with acceleration of cheap import reforms, GOV.UK (2026-06-23)",

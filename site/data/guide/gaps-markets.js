@@ -4268,7 +4268,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Why us?** Launchmetrics holds data built for fashion, from samples and shows to MIV; this job turns it into decisions a PR team can defend.",
           "**Who are our competitors?** Lefty, CreatorIQ, Traackr, Meltwater, and Cision with Brandwatch; the pitch is one platform from pre-launch to measurement.",
           "**What would you improve?** From the outside: a one-line note on each report saying what MIV counts, so clients stop comparing it with EMV.",
-          "**MIV fell 30% after Paris. Why?** Split it by voice, market and channel, check the tracked dates, then compare rivals in the same week, as in Business cases"
+          "**MIV fell 30% after Paris. Why?** Split it by voice, market and channel, check the tracked dates, then compare rivals in the same week."
         ],
         "tier": "more",
         "part": "followups"

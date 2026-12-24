@@ -13,7 +13,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "static"
     ],
     "short": "A sudden flow of static charge that can damage chips.",
-    "more": "ESDA: many parts are damaged below 100 V; people feel a discharge only at a few thousand volts. Damage is catastrophic (dead) or latent (weakened, fails later).",
+    "more": "ESDA: many parts are damaged below 100 V. People feel a discharge only from about 2,000 V. Damage is catastrophic (dead) or latent (weakened, fails later).",
     "ex": "Ground yourself with a tested wrist strap and keep parts in their bags until needed.",
     "vs": "Electrical shock is a hazard to you; ESD is mainly a hazard to the part.",
     "test": "\"I felt nothing\" does not mean no damage.",
@@ -79,7 +79,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "OSHA 1910.147 sets the program: preparation, shutdown, isolation, apply locks or tags, release stored energy, verify. Only authorized employees apply locks.",
     "ex": "Facilities lock out a breaker before work on a PDU feed.",
     "vs": "Unplugging a cord-and-plug server falls outside the standard when the plug stays under your exclusive control while you work.",
-    "test": "Never remove or work around someone else's lock or tag.",
+    "test": "Never remove or work around someone else's lock or tag. If the person has gone home, only the employer can have it removed, by a written procedure.",
     "see": [
       "qualified"
     ],
@@ -158,7 +158,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Making data on a drive unrecoverable before it leaves control.",
     "more": "NIST SP 800-88 Rev. 2 (Sept 2025): clear (logical overwrite), purge (lab recovery infeasible; degaussing, crypto erase) and destroy (purge plus the media cannot store data). Degaussing works only on magnetic media, never on an SSD. Rev. 2 also says multi-pass overwrites are not needed.",
-    "ex": "A failed drive is tagged and locked in a cage until it is purged or shredded.",
+    "ex": "A failed drive is tagged and locked in a cage until it is purged, or destroyed by a method that the site's standard allows.",
     "vs": "Deleting files or formatting is not sanitization.",
     "test": "Degaussing is purge, not destroy, and only for magnetic media.",
     "see": [

@@ -2523,7 +2523,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "Section 301"
     ],
-    "short": "Extra US import duties that USTR (the US Trade Representative) sets after investigating another economy's practices; since July 24, 2026 they cover most goods from 60 economies that lack an enforced ban on imports made with forced labor.",
+    "short": "Extra US import duties that USTR (the US Trade Representative) sets after investigating another economy's practices. Two sets are in force: on goods from China since 2018, and since July 24, 2026 on most goods from 60 economies that lack an enforced ban on imports made with forced labor.",
     "ex": "Since July 24, 2026 goods from Taiwan pay their normal duty plus a Section 301 duty that brings a lower total up to 10 percent. The exemption list includes servers (HTS 8471.50).",
     "vs": "A Section 232 duty is set by product for national security, such as the 25 percent on certain advanced chips since January 15, 2026 (chips for large US AI data centers are exempt); a Section 301 duty answers another economy's practices and is set by country.",
     "test": "Does a Section 301 duty depend on the HTS code or on the country of origin? Both: the country decides whether it applies and at what rate, and the HTS code decides whether an annex exempts the product.",
@@ -4155,7 +4155,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A value below which imports enter without duty or tax. The US $800 limit has been suspended for all countries since 2025-08-29 and ends by law on 2027-07-01.",
     "ex": "Since 2025-08-29 a $40 parcel from Canada to the US no longer enters free on its value alone: it needs a customs entry and pays any duty its goods owe, and Canada Post labels bought in Shopify for it must be DDP.",
     "vs": "The US limit was $800; the EU's were €22 for VAT (gone since 2021-07-01) and €150 for duty (a flat €3 per item category since 2026-07-01); the UK's is £135 until October 2028.",
-    "test": "Did the Supreme Court's 2026-02-20 tariff ruling bring back the $800 exemption? No: an executive order the same day kept the suspension, and a CBP rule made it indefinite from 2026-06-24.",
+    "test": "Did the Supreme Court's 2026-02-20 tariff ruling bring back the $800 exemption? No: an executive order the same day kept the suspension, and two CBP rules made it indefinite, from 2026-06-24 and, for international mail, from 2026-07-24.",
     "see": [
       "landed-cost",
       "incoterms",

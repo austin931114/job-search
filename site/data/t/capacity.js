@@ -566,7 +566,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "MMR"
     ],
     "short": "A physical or virtual link from a customer's equipment to another party in the facility: a carrier, a cloud on-ramp, or a partner.",
-    "more": "Usually billed with a one-time installation fee and a monthly fee. A strong revenue line for interconnection-heavy operators: at Equinix, interconnection was 19% of recurring revenue in 2024.",
+    "more": "Usually billed with a one-time installation fee and a monthly fee. A strong revenue line for interconnection-heavy operators: at Equinix, interconnection was 19% of recurring revenue in 2025.",
     "ex": "A customer orders a fiber cross connect to a cloud provider's cage.",
     "vs": "Cabling inside the customer's own rack is not a cross connect.",
     "test": "Mention it as part of colocation revenue and inventory.",

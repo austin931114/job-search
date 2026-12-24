@@ -228,14 +228,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A cross connect links a customer to another network or company inside the facility. Operators usually charge a one-time installation fee and a monthly fee for each. At Equinix, interconnection was 19% of recurring revenue in 2024.",
+    "e": "A cross connect links a customer to another network or company inside the facility. Operators usually charge a one-time installation fee and a monthly fee for each. At Equinix, interconnection was 19% of recurring revenue in 2025.",
     "w": [
       "Cabling inside the customer's own rack is the customer's business; it is not a cross connect.",
       "",
       "Busway carries power, not network connections.",
       "That is a static or automatic transfer switch, which is power equipment."
     ],
-    "s": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001628280-25-005122/eqix-123124xpr.htm",
+    "s": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-26-000030/february112026pressrelease-.htm",
     "from": [
       "datacenter-ops-prep:cp-07"
     ]

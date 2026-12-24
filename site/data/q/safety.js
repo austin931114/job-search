@@ -461,17 +461,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Degaussing",
       "The drive's own sanitize command",
       "Cryptographic erase",
-      "Physical destruction, such as shredding"
+      "Physical destruction, such as melting"
     ],
     "a": [
       0
     ],
-    "e": "Degaussing erases magnetic media with a strong magnetic field, so NIST counts it as purge only for magnetic drives. It does nothing to the flash memory in an SSD. For an SSD, purge uses the drive's own sanitize commands, such as a block erase or a cryptographic erase, and destroy means shredding, disintegrating or a similar method. Rev. 2 also says that multi-pass overwrites are not needed.",
+    "e": "Degaussing erases magnetic media with a strong magnetic field, so NIST counts it as purge only for magnetic drives. It does nothing to the flash memory in an SSD. For an SSD, purge uses the drive's own sanitize commands, such as a block erase or a cryptographic erase, and destroy means a method such as melting or burning. NIST advises against shredding for all but the least sensitive data, because a small piece of a modern chip can still hold data. Rev. 2 also says that multi-pass overwrites are not needed.",
     "w": [
       "",
       "The drive's sanitize command is a purge method for SSDs.",
       "Cryptographic erase is a purge method when the drive encrypts all its data and the key is destroyed.",
-      "Destroy works when it breaks the memory chips themselves, though it also ends the drive's life."
+      "Destroy works when it ruins the memory chips themselves, as melting does, though it also ends the drive's life."
     ],
     "s": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf",
     "from": [

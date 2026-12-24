@@ -559,7 +559,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "part": "deep",
         "h": "Submittals, change orders and acceptance",
-        "p": "Submittals such as shop drawings show how the contractor plans to meet the contract. The contractor must check and coordinate them before submitting and must describe any deviation in writing, separately from the drawings. Your approval does not relieve the contractor of errors it did not disclose. A change order is a written change to scope, method, schedule or price. Under the federal construction changes clause, an informal order from the contracting officer counts as a change only if the contractor gives written notice, and costs incurred more than 20 days before that notice are not covered. Acceptance is the formal acknowledgment that the work conforms to the contract's quality and quantity requirements, so check it against the acceptance criteria before you sign.",
+        "p": "Submittals such as shop drawings show how the contractor plans to meet the contract. The contractor must check and coordinate them before submitting and must describe any deviation in writing, separately from the drawings. Your approval does not relieve the contractor of errors it did not disclose. A change order is a written change to scope, method, schedule or price. Under the federal construction changes clause, an informal order from the contracting officer counts as a change only if the contractor gives written notice, and costs incurred more than 20 days before that notice are not covered, except where the government's own specifications were defective. Acceptance is the formal acknowledgment that the work conforms to the contract's quality and quantity requirements, so check it against the acceptance criteria before you sign.",
         "tier": "less"
       },
       {
@@ -5000,7 +5000,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**The rule**: OSHA's rule for general industry, 29 CFR 1910.333, says live parts must be deenergized before anyone works on or near them, unless the employer can show that deenergizing adds or increases hazards, or is infeasible because of the equipment's design or operational limits. Construction work falls under 29 CFR 1926.416, which requires deenergizing and grounding a circuit, or guarding it, before work near it.",
           "**What counts**: OSHA's examples of added hazards are cutting off life support equipment, emergency alarm systems, ventilation of hazardous locations, or the lighting of an area. Its examples of infeasibility are testing that can only be done with the circuit energized, and work on circuits that are an integral part of a continuous industrial process in a chemical plant that would otherwise have to shut down completely. OSHA has written that a shutdown that would only interrupt production does not make deenergizing infeasible.",
           "**In a data center**, redundancy is the way out: move the load to the other path and deenergize the one you work on, with lockout and tagout, under a written method of procedure.",
-          "**If work truly must be done live**: OSHA requires qualified persons, other safe work practices and suitable protective equipment. The site's energized work procedure, usually built on the NFPA 70E standard, adds a written justification approved by the person with authority and the protective equipment named on the arc flash label.",
+          "**If work truly must be done live**: OSHA requires qualified persons, other safe work practices and suitable protective equipment. The site's energized work procedure, usually built on the NFPA 70E standard, adds a written justification approved by the person with authority and the protective equipment named on the arc flash label. The 2027 edition, published in 2026, also asks for one more person, trained for an emergency, to be present when the permit calls for protective equipment against shock or arc flash.",
           "**In an emergency**: make the area safe and call the qualified electrical staff and the site's emergency procedure. The program manager's part is to keep people out, inform the customer, and record what happened; never to direct live work. The technician side is in Safety and procedure."
         ]
       },
@@ -5117,6 +5117,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "OSHA 29 CFR 1926.416, General requirements (construction electrical safety)",
         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.416",
         "why": "On construction work, deenergize and ground a circuit, or guard it, before work near it"
+      },
+      {
+        "title": "NFPA: Understanding the New 'Two-Person' Requirement for Justified Energized Work in NFPA 70E, June 11, 2026",
+        "url": "https://community.nfpa.org/news/11532318",
+        "why": "The 2027 edition asks for one more person, trained for an emergency, during justified energized work"
       }
     ]
   }

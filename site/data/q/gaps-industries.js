@@ -1884,7 +1884,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "With DDP (delivered duty paid) the seller's side pays the duty and import tax, so the label carries them; with DAP the receiver pays at delivery. If duty was already collected at checkout and the parcel ships DAP, the carrier asks the shopper to pay again.",
     "w": [
       "",
-      "Every carrier moves goods with HS codes; the code sets the duty, not the carrier.",
+      "Every carrier moves goods with HS codes; the code and the country of origin set the duty, not the carrier.",
       "DDP labels include the duty, so they cost more; differences are billed or credited afterwards.",
       "Customs assesses the duty at entry either way; the checkout amount is the seller's estimate of it."
     ],

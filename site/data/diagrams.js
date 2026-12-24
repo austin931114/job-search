@@ -707,11 +707,11 @@
 
   D['capacity-limits'] = {
     title: 'The limit that binds first sets the capacity',
-    caption: 'A data hall runs out of power, cooling, or space, and rarely all three together. Here cooling is nearly full, so the free floor space and the free power cannot be used: that is stranded capacity. A forecast has to track each limit, and the date the first one is reached is the date new capacity is needed.',
+    caption: 'A data hall runs out of power, cooling, or space, and rarely all three together. Here cooling is nearly full, so most of the free floor space and most of the free power cannot be used: that is stranded capacity. A forecast has to track each limit, and the date the first one is reached is the date new capacity is needed.',
     w: 760, h: 226,
     qs: ['cp-01', 'cp-12'],
     body: function () {
-      var s = '', rows = [['Power', 0.72, 'blue', '720 of 1,000 kW', ''], ['Cooling', 0.94, 'red', '940 of 1,000 kW of heat rejection', '!binds first'], ['Space', 0.6, 'green', '120 of 200 cabinet positions', '']];
+      var s = '', rows = [['Power', 0.72, 'blue', '720 of 1,000 kW', ''], ['Cooling', 0.94, 'red', '720 of 766 kW of heat rejection', '!binds first'], ['Space', 0.6, 'green', '120 of 200 cabinet positions', '']];
       rows.forEach(function (r, i) {
         var y = 14 + i * 62;
         s += txt(10, y + 28, '*' + r[0]);
@@ -719,7 +719,7 @@
         s += txt(90 + 480 * r[1] - 8, y + 27, '*' + Math.round(r[1] * 100) + '%', 'te');
         s += txt(582, y + 20, '~' + r[3]) + (r[4] ? txt(582, y + 38, r[4]) : '');
       });
-      s += txt(10, 212, '*Stranded here: 280 kW of power and 80 cabinet positions that cannot be used until cooling is added.');
+      s += txt(10, 212, '*Stranded until cooling is added: 234 of the 280 kW and 73 of the 80 positions that are free.');
       return s;
     }
   };
@@ -1099,7 +1099,7 @@
   // ---------------------------------------------------------------- storage
   D['raid-levels'] = {
     title: 'RAID levels: how many drives can fail',
-    caption: 'RAID 0 has no protection. RAID 1 and RAID 10 keep a copy of everything. RAID 5 keeps one drive of parity and RAID 6 keeps two. An array that has lost as many drives as it can survive is degraded: it still works, but one more failure, or pulling the wrong drive, loses the data.',
+    caption: 'RAID 0 has no protection. RAID 1 and RAID 10 keep a copy of everything. RAID 5 keeps one drive of parity and RAID 6 keeps two. An array is degraded as soon as one drive has failed. It still works, but RAID 5 is then one more failure, or one wrong pull, away from losing the data, while RAID 6 survives one more.',
     w: 760, h: 250,
     qs: ['dct-st-01','dct-st-02','dct-st-03','dct-st-04'],
     body: function () {
