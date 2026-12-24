@@ -67,7 +67,7 @@ const checking = new Promise((done) => {
 // The same against the engine as it was before plans had parts: the scripts of the commit BEFORE, with the data of today. When the order
 // or the time of the standard plans is changed on purpose, set BEFORE to the commit of that change. Without git or the commit this says so.
 {
-  const BEFORE = 'a16aa1f2dc146fe2cd7a16669d85dabc0aebcfba', ENGINE = ['common.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'concepts.js'];
+  const BEFORE = '505a38a66b87d307b90a40c9444df36d388b45f9', ENGINE = ['common.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'concepts.js'];
   let old = null;
   try { old = Object.fromEntries(ENGINE.map((f) => [f, require('child_process').execFileSync('git', ['show', BEFORE + ':site/' + f], { cwd: path.join(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })])); } catch (e) { console.log('note  the engine from before is not in this copy of the repository, so it was not compared'); }
   if (old) {
