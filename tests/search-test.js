@@ -113,7 +113,7 @@ SAME.forEach(([x, y]) => {
     const ok = r.kind === 'questions' ? page === 'learn.html' && W.StudyMap.subject(q.get('topic')) && (r.more || W.Ask.topicOf(q.get('q')) === q.get('topic')) : r.kind === 'topics' ? page === 'learn.html' && W.StudyMap.subject(q.get('topic'))
       : r.kind === 'jobs' ? page === 'plan.html' && (q.get('card') ? W.StudyPlan.card(q.get('card')) : W.StudyMap.job(q.get('job'))) && W.StudyPlan.kind(q.get('kind')) && W.StudyPlan.time(q.get('time'))
       : r.kind === 'words' ? page === 'terms.html' && W.GLOSSARY.some((g) => g.id === r.word) : page === 'case.html' ? W.Ask['case'](q.get('id')) : W.SCEN.some((x) => x.id === q.get('ids'));
-    if (!ok || !r.title || /undefined|\[object|`|\*\*|<\w/.test(r.title + r.line + (r.also || ''))) bad.push(r.kind + ' ' + r.id + ' ' + r.href);
+    if (!ok || !r.title || /undefined|\[object|`|\*\*|<\w|[.?!]\./.test((r.title + ' ' + r.line + ' ' + (r.also || '')).replace(/\.\.\./g, ''))) bad.push(r.kind + ' ' + r.id + ' ' + r.href);
   }));
   check('every result has a title, and leads to a page that knows it', !bad.length, bad.slice(0, 4).join(' | '));
   check('the searches bring results of all 5 kinds', Object.keys(seen).length === 5, Object.keys(seen).join(', '));

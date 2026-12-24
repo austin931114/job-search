@@ -271,7 +271,7 @@ header.top { position: sticky; }
     take(/<table[\s\S]*?<\/table>/g, function (x) {
       return (x.match(/<tr[\s\S]*?<\/tr>/g) || []).reduce(function (sum, tr) {
         var c = tr.match(/<t[hd]\b[\s\S]*?<\/t[hd]>/g) || [];
-        return sum + 0.65 + 0.92 * Math.max.apply(null, [1].concat(c.map(function (y) { return wrap(y, 84 / c.length); })));
+        return sum + 0.65 + 0.92 * Math.max.apply(null, [1].concat(c.map(function (y) { return wrap(y, (c.length > 2 ? 62 : 76) / c.length); })));
       }, 0.8);
     });
     take(/<figure[\s\S]*?<\/figure>|<div data-diagram[^>]*><\/div>/g, function () { return 14; });
@@ -348,7 +348,7 @@ header.top { position: sticky; }
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   // answer(q, depth): the answer, and what its closed parts hold when they are opened.
   function answer(q, depth) {
-    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), l = layout(d.parts, deep ? 60 : 24), name = q.trapName || 'Common mistake', fill = {}, some = deep ? q.points.length : few(q, t[0], 1 + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
+    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), l = layout(d.parts, deep ? 57 : 24), name = q.trapName || 'Common mistake', fill = {}, some = deep ? q.points.length : few(q, t[0], 1 + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
     fill.next = asks(q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }));
     function list(name, l) { return l.length ? '<h2>' + name + '</h2><ul class="pts">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }

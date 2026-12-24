@@ -184,9 +184,10 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (x.again) return rated('again').sort(function (a, b) { return A.last(a).at - A.last(b).at; }).slice(0, x.n);
     return byState(turns(A.cases({ kind: x.kind }), X.offers(X.plan(), 999))).slice(0, x.n);
   }
+  // "id in {}": a name that every object has, such as "constructor", is no topic.
   function read(q) {
     function get(k) { return q.get(k) || ''; }
-    var topics = get('topic') ? X.uniq(get('topic').split(',').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean)) : null;
+    var topics = get('topic') ? X.uniq(get('topic').split(',').map(function (id) { return id in {} ? '' : (A.topic(id) || {}).id; }).filter(Boolean)) : null;
     return { id: get('id'), set: Math.max(0, Math.floor(Number(get('set')))) || 0, topics: topics, again: get('again') === '1', kind: Object.keys(A.KINDS).indexOf(get('kind')) >= 0 ? get('kind') : '', n: Math.min(10, Math.max(1, Math.floor(Number(get('n'))) || 5)) };
   }
 

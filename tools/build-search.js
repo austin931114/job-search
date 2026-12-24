@@ -290,13 +290,15 @@ function build(w) {
   const words = w.GLOSSARY.map((g) => {
     const f = path.basename(w.termFile[g.id], '.js'), term = plain(g.term), full = plain(g.full);
     if (files.indexOf(f) < 0) files.push(f);
-    const have = new Set(S.stems(term + ' ' + full)), also = (g.match || []).filter((m) => S.stems(m).some((x) => !have.has(x))).map(plain);
-    return [g.id, term, full === term ? '' : full, also.join(' '), g.id in wordTopic ? topicAt[wordTopic[g.id]] : '', files.indexOf(f), cut(g.short, MEANING)];
+    // The words of its other forms that the name does not hold, and no id where the name gives it.
+    const have = new Set(S.stems(term + ' ' + full)), also = [];
+    (g.match || []).forEach((m) => S.words(plain(m)).forEach((x) => { const y = S.stem(x); if (S.stems(x).length && !have.has(y)) { have.add(y); also.push(S.stem(y) === y ? y : x); } }));
+    return [S.slug(term) === g.id ? '' : g.id, term, full === term ? '' : full, also.join(' '), g.id in wordTopic ? topicAt[wordTopic[g.id]] : '', files.indexOf(f), cut(g.short, MEANING)];
   });
 
   // Texts that hold many of the same words get shorter: the most useful words become one letter each (encode).
   const also = questions.map((q, i) => [i].concat((q.also || []).map(plain))).filter((x) => x.length > 1);
-  const texts = [topics.map((t) => t.name), questions.map((q) => q.ask), [].concat(...also.map((x) => x.slice(1))), more.map((x) => x[2]), more.map((x) => x[3]), words.map((x) => x[2]), words.map((x) => x[6]), tasks.map((x) => x[3]), tasks.map((x) => x[4])];
+  const texts = [topics.map((t) => t.name), questions.map((q) => q.ask), [].concat(...also.map((x) => x.slice(1))), more.map((x) => x[2]), more.map((x) => x[3]), words.map((x) => x[1]), words.map((x) => x[2]), words.map((x) => x[6]), tasks.map((x) => x[3]), tasks.map((x) => x[4])];
   const D = dictionary([].concat(...texts)), code = D.code;
   out.dict = [D.list.join('|')];
   out.same = lines(SAME).map((l) => l.split(/ = /).join('|'));
@@ -311,7 +313,7 @@ function build(w) {
   out.jobs = w.PATHS.jobs.map((j) => [j.id, j.name, j.short, j.also.join(', '), j.role, j.match].join('\t'));
   out.cards = w.CARDS.map((c) => [c.id, c.employer, c.title, c.job].join('\t'));
   out.tasks = tasks.map((x) => [x[0], x[1], x[2], code(x[3]), code(x[4])].join('\t').trimEnd());
-  out.words = words.map((x) => [x[0], x[1], code(x[2]), x[3], x[4], x[5], code(x[6])].join('\t'));
+  out.words = words.map((x) => [x[0], code(x[1]), code(x[2]), x[3], x[4], x[5], code(x[6])].join('\t'));
   const lit = (l) => '`' + l.join('\n').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${') + '`';
   const ORDER = ['dict', 'same', 'rounds', 'groups', 'files', 'meant', 'topics', 'questions', 'also', 'deepTitle', 'deepPoint', 'deepShort', 'more', 'jobs', 'cards', 'tasks', 'words'];
   return { w, out, lost, text: '// Written by tools/build-search.js from the data of the site. Do not edit by hand.\nwindow.SEARCH = {\n' + ORDER.map((k) => k + ': ' + lit(out[k])).join(',\n') + '\n};\n' };

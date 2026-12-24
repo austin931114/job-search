@@ -65,6 +65,7 @@
     while (i < s.length) { a = CODES.indexOf(s.charAt(i++)); out.push(a < 63 ? a : 63 + (a - 63) * 91 + CODES.indexOf(s.charAt(i++))); }
     return out;
   }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function index() {
     if (IX && IX.from === window.SEARCH) return IX;
     var S = window.SEARCH, dict = S.dict.split('|'), docs = [], post = Object.create(null), at = {};
@@ -90,7 +91,7 @@
     typed(true);
     rows(S.jobs).forEach(function (r) { jobs[r[0]] = r; doc('jobs', r[1], { id: r[0], job: r[0], role: r[4], also: r[2] + ', ' + r[3], line: r[3], rx: new RegExp(r[5], 'i'), n: 0 }); add(r[2] + ' ' + r[3] + ' ' + r[0], ALSO); });
     rows(S.cards).forEach(function (r) { var j = jobs[r[3]] || []; doc('jobs', r[1] + ': ' + r[2], { id: r[0], card: r[0], job: r[3], role: j[4], employer: r[1], also: r[1], line: j[1] || '', n: 0 }); add(j[1] || '', TOPIC); });
-    rows(S.words).forEach(function (r) { doc('words', r[1], { id: r[0], full: text(r[2]), t: topics[r[4]], file: files[r[5]], mean: r[6], text: text, n: 0 }); add(text(r[2]) + ' ' + r[3], ALSO); });
+    rows(S.words).forEach(function (r) { r[1] = text(r[1]); doc('words', r[1], { id: r[0] || slug(r[1]), full: text(r[2]), t: topics[r[4]], file: files[r[5]], mean: r[6], text: text, n: 0 }); add(text(r[2]) + ' ' + r[3], ALSO); });
     rows(S.tasks).forEach(function (r) { var t = topics[r[1]]; doc('tasks', text(r[3]), { id: r[0], t: t, type: r[2], says: text(r[4] || ''), n: 0 }); if (r[4]) add(text(r[4]), TITLE); if (t) add(t.name + ' ' + t.typed.join(' '), TOPIC - 1); });
     // Words that mean the same: each way to say it finds the others. A way is a list of word stems.
     function same(l) {
@@ -307,18 +308,20 @@
     (x.also || []).forEach(function (a) { var n = holds(a); if (n > most) { most = n; best = a; } });
     return best;
   }
+  // Two short texts as sentences.
+  function join(a, b) { return !b ? a : a + (/[.?!]$/.test(a) ? ' ' : '. ') + b; }
   function result(x, seen) {
     var H = P() ? P().href : function (page, q) { return page + '?' + q; }, r = { kind: x.kind, id: x.id, title: x.own, line: '', href: '' }, t = x.t;
     if (x.kind === 'questions') {
       r.topic = t.id;
       if (x.more) {
-        r.line = t.name + (x.more === 'see' ? '. If you see this' : '. Short question'); r.more = x.more;
+        r.line = join(t.name, x.more === 'see' ? 'If you see this' : 'Short question'); r.more = x.more;
         r.href = H('learn.html', 'topic=' + t.id + '&more=' + x.more + '&find=' + encodeURIComponent(x.own.split(' ').slice(0, 8).join(' ')));
-      } else { r.ref = x.ref; r.n = x.n; r.also = seen ? wording(x, seen) : ''; r.line = t.name + (x.freq ? '. ' + FREQ[x.freq] : ''); r.href = H('learn.html', 'topic=' + t.id + '&q=' + encodeURIComponent(x.ref)); }
+      } else { r.ref = x.ref; r.n = x.n; r.also = seen ? wording(x, seen) : ''; r.line = join(t.name, FREQ[x.freq]); r.href = H('learn.html', 'topic=' + t.id + '&q=' + encodeURIComponent(x.ref)); }
     } else if (x.kind === 'topics') { r.topic = x.id; r.line = t.n + (t.n === 1 ? ' question' : ' questions'); r.href = H('learn.html', 'topic=' + x.id); }
     else if (x.kind === 'jobs') { if (x.card) r.card = x.card; r.job = x.job; r.role = x.role; r.line = x.line; r.href = plan(r, ''); }
     else if (x.kind === 'words') { r.word = x.id; r.full = x.full; r.file = x.file; r.topic = t ? t.id : ''; r.topicName = t ? t.name : ''; r.line = x.text(x.mean); r.href = H('terms.html#g-' + x.id, 'scope=all'); }
-    else { r.task = x.id; r.topic = t ? t.id : ''; r.line = TASK[x.type] + (t ? '. ' + t.name : ''); r.href = /#/.test(x.id) ? H('case.html', 'id=' + encodeURIComponent(x.id)) : H('scenarios.html', 'ids=' + x.id + '&subjects=' + r.topic + '&start=1'); }
+    else { r.task = x.id; r.topic = t ? t.id : ''; r.line = join(TASK[x.type], t ? t.name : ''); r.href = /#/.test(x.id) ? H('case.html', 'id=' + encodeURIComponent(x.id)) : H('scenarios.html', 'ids=' + x.id + '&subjects=' + r.topic + '&start=1'); }
     return r;
   }
   // The plan for an employer or a job family in one round (kind), with the time left of the last plan.
@@ -500,5 +503,5 @@
     e.preventDefault(); f.focus();
   });
 
-  window.SiteSearch = { mount: mount, bar: bar, find: find, load: load, words: words, stem: stem, stems: stems, pack: pack, plan: plan, KINDS: KINDS };
+  window.SiteSearch = { mount: mount, bar: bar, find: find, load: load, words: words, stem: stem, stems: stems, slug: slug, pack: pack, plan: plan, KINDS: KINDS };
 })();

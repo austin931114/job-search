@@ -30,7 +30,7 @@ class El {
   set innerHTML(html) { this.kids = parse(html).kids; this.kids.forEach((k) => { if (typeof k !== 'string') k.parentNode = this; }); }
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
   setAttribute(k, v) { this.attrs[k] = String(v); }
-  // One tag, id, class or attribute, or several of them joined. No spaces: "body > header" fits nothing here.
+  // One tag, id, class or attribute, or several of them joined, without spaces.
   is(sel) {
     return sel.split(',').some((s) => /^[\w.#[\]="-]+$/.test(s.trim()) && s.trim().match(/[#.]?[\w-]+|\[[^\]]+\]/g).every((p) => {
       const [k, v] = p.replace(/[[\]"]/g, '').split('=');
@@ -42,6 +42,7 @@ class El {
   closest(sel) { return this.is(sel) ? this : this.parentNode && this.parentNode.closest(sel); }
   removeChild(k) { this.kids = this.kids.filter((x) => x !== k); }
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
+  getBoundingClientRect() { return { top: 0, bottom: 0 }; }
   focus() { El.active = this; }
 }
 function parse(html) {
@@ -67,6 +68,8 @@ function seen(e) {
   return kids.map(seen).join(e.tag === 'pre' || e.tag === 'code' ? '' : ' ');
 }
 const text = (e) => (e ? seen(e).replace(/\s+/g, ' ').trim() : '');
+// All letters of a piece of HTML without the spaces, to look for one text in another.
+const bare = (html) => (html instanceof El ? html : parse(html)).textContent.replace(/\s+/g, '');
 const controls = (e) => e.querySelectorAll('a, button, input, textarea, summary').filter((x) => { const d = x.parentNode.closest('details'); return !d || (x.tag === 'summary' && x.parentNode === d); });
 const primary = (e) => e.querySelectorAll('.primary');
 
@@ -89,7 +92,7 @@ class Tab {
   }
   load(type) {
     const tab = this, step = () => this.steps[this.now], u = new URL('file:///site/' + step().address), store = (box) => ({ getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); }, removeItem: (k) => { delete box[k]; } });
-    const main = this.main = new El('main', { id: 'main' }), body = new El('body');
+    const main = this.main = new El('main', { id: 'main' }), body = new El('body'), header = new El('header');
     this.onWindow = {}; this.onDocument = {}; this.files = []; El.active = body; main.parentNode = body;
     const listen = (on) => (t, fn) => { (on[t] = on[t] || []).push(fn); };
     const w = this.w = { console, URLSearchParams, setTimeout, clearTimeout, setInterval: (fn) => { tab.tick = fn; return 1; }, clearInterval: () => { tab.tick = null; }, navigator: {}, scrollTo() {}, scrollBy() {}, addEventListener: listen(this.onWindow),
@@ -98,7 +101,7 @@ class Tab {
       history: { get state() { return step().state; }, replaceState(s) { step().state = JSON.parse(JSON.stringify(s)); }, pushState(s) { tab.steps = tab.steps.slice(0, tab.now + 1).concat({ address: step().address, state: JSON.parse(JSON.stringify(s)), doc: step().doc }); tab.now++; } },
       document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => new El(t), addEventListener: listen(this.onDocument),
         head: { appendChild: (s) => { if (s.tag !== 'script') return; this.files.push(s.src); if (fs.existsSync(path.join(SITE, s.src))) { w.run(s.src); s.onload(); } else s.onerror(); } },
-        getElementById: (id) => (id === 'main' ? main : main.querySelector('#' + id)), querySelector: (s) => (s === 'main' ? main : main.querySelector(s)), querySelectorAll: (s) => main.querySelectorAll(s) } };
+        getElementById: (id) => (id === 'main' ? main : main.querySelector('#' + id)), querySelector: (s) => ({ main, 'body > header': header }[s] || main.querySelector(s)), querySelectorAll: (s) => main.querySelectorAll(s) } };
     w.window = w;
     vm.createContext(w);
     w.run = (f) => code(f).runInContext(w);
@@ -122,7 +125,7 @@ class Tab {
   type(sel, value) { const f = this.main.querySelector(sel); f.value = value; this.event('input', f); return this; }
   at(sel) { return text(this.main.querySelector(sel)); }
   get dock() { return this.main.querySelectorAll('#dock').reduce((l, d) => l.concat(d.querySelectorAll('button').map(text)), []).join('|'); }
-  get steps_() { return this.main.querySelectorAll('.steps').reduce((n, l) => n + l.querySelectorAll('li').length, 0); }
+  get shown() { return this.main.querySelectorAll('.steps').reduce((n, l) => n + l.querySelectorAll('li').length, 0); }
   get log() { return this.w.Prep.load().log || []; }
   get segs() { return this.main.querySelectorAll('i').filter((i) => i.parentNode.is('.segs')).map((i) => i.className || '-').join(' '); }
 }
@@ -136,9 +139,9 @@ const stated = [].concat(...Object.keys(G).map((g) => (G[g].scenarios || []).map
 none('each task of the data belongs to a topic', stated.filter((r) => all.indexOf(r) < 0));
 check('and the page knows no other ones', all.length === stated.length && new Set(all).size === all.length, all.length + ' of ' + stated.length);
 {
-  const bad = { draw: [], problem: [], steps: [], topic: [], early: [], first: [], one: [], heads: [], words: [] };
+  const bad = { draw: [], problem: [], steps: [], topic: [], early: [], whole: [], one: [], heads: [] };
   all.forEach((ref) => {
-    const t = A['case'](ref), n = t.steps.length, words = (h) => text(parse(h));
+    const t = A['case'](ref), n = t.steps.length, words = (h) => text(parse(h)), parts = [t.first, t.fix, t.tell, t.example, t.sources].concat(...t.steps.map((s) => [s['do'], s.cmd, s.code, s.tells])).filter(Boolean).map(bare);
     if (!A.topic(t.topic) || !KINDS.includes(t.kind) || !t.loaded) bad.topic.push(ref);
     if (words(t.says).length < 10) bad.problem.push(ref);
     if (!n || t.steps.some((s) => !words(s['do']))) bad.steps.push(ref);
@@ -148,14 +151,14 @@ check('and the page knows no other ones', all.length === stated.length && new Se
       const y = { ref, open, from: open === 1 ? 0 : Math.max(0, open - 1) };
       let e;
       try { e = parse(C.problem(t, y) + C.answer(t, y) + C.dock(t, y)); } catch (err) { bad.draw.push(ref + ' ' + err.message); return; }
-      const said = e.textContent;
+      const said = e.textContent, inside = bare(e);
       if (/undefined|NaN|\[object|\[\[|\*\*|&(amp|lt|gt|quot|#39);/.test(said)) bad.draw.push(ref + ' ' + /.{0,20}(undefined|NaN|\[object|\[\[|\*\*|&\w+;)/.exec(said)[0]);
       if (primary(e).length !== 1) bad.one.push(ref + ' ' + open);
       if (!open && controls(e).length > 9) bad.one.push(ref + ' ' + controls(e).length + ' links and buttons');
-      if (!open && (e.querySelector('.steps') || t.steps.some((s) => s.tells && said.includes(words(s.tells))) || (t.fix && said.includes(words(t.fix))))) bad.early.push(ref);
-      if (!open && t.example && said.includes(words(t.example).slice(-40)) !== C.early(t)) bad.early.push(ref + ' example');
+      if (!open && (e.querySelector('.steps') || t.steps.some((s) => s.tells && inside.includes(bare(s.tells))) || (t.fix && inside.includes(bare(t.fix))))) bad.early.push(ref);
+      if (!open && t.example && inside.includes(bare(t.example)) !== C.early(t)) bad.early.push(ref + ' example');
       if (open && e.querySelectorAll('h2').some((h) => !text(h))) bad.heads.push(ref);
-      if (open === n && [t.first, t.fix, t.tell, t.example, t.sources].concat(...t.steps.map((s) => [s['do'], s.cmd, s.code, s.tells])).some((h) => h && !said.includes(parse(h).textContent.trim()))) bad.first.push(ref);
+      if (open === n && parts.some((x) => !inside.includes(x))) bad.whole.push(ref);
     });
   });
   none('each one has a problem', bad.problem);
@@ -163,7 +166,7 @@ check('and the page knows no other ones', all.length === stated.length && new Se
   none('each one has a topic and a kind, and its texts load', bad.topic);
   none('each one draws, closed, with one step and with all, with every tag closed', bad.draw);
   none('the first screen shows no part of the answer', bad.early);
-  none('the open answer holds every text of the task', bad.first);
+  none('the open answer holds every text of the task', bad.whole);
   none('one main button at a time, and few others before the answer', bad.one);
   none('each part of an answer has its title', bad.heads);
 }
@@ -210,16 +213,16 @@ KINDS.forEach((k) => {
 // ---------------------------------------------------------------- a topic from the first task to the last screen
 {
   const t = goto('case.html?topic=dns'), n = t.w.Ask.topic('dns').cases.length;
-  same('it starts with the first task', [t.at('.where'), t.dock, t.steps_, t.menu], ['Task 1 of ' + n, 'Show the checks', 0, 'case.html']);
+  same('it starts with the first task', [t.at('.where'), t.dock, t.shown, t.menu], ['Task 1 of ' + n, 'Show the checks', 0, 'case.html']);
   check('the way back is the topic', /^learn\.html\?topic=dns/.test(t.main.querySelector('.back').getAttribute('href')));
   const ref = t.w.Ask.topic('dns').cases[0], steps = t.w.Ask['case'](ref).steps.length;
   t.key(' ');
-  same('Space opens the answer', [t.dock, t.steps_], ['Not yet|Got it', steps]);
+  same('Space opens the answer', [t.dock, t.shown], ['Not yet|Got it', steps]);
   t.key('2');
   const e = t.log[0];
   same('2 is Got it: saved as the old pages do, then the next task', [e.kind, e.id, e.type, e.topic, e.got, e.max, e.rate, t.at('.where')], ['scen', ref, 'fault', 'dns', 1, 1, 'got', 'Task 2 of ' + n]);
   check('the server takes this answer', !!clean(e), JSON.stringify(e));
-  same('the next task is closed again', [t.steps_, t.segs.slice(0, 6)], [0, 'on now']);
+  same('the next task is closed again', [t.shown, t.segs.slice(0, 6)], [0, 'on now']);
   t.key('Enter').key('1');
   same('1 is Not yet', [t.log.length, t.log[1].rate, t.segs.slice(0, 12)], [2, 'missed', 'on again now']);
   t.go(-1);
@@ -253,12 +256,12 @@ KINDS.forEach((k) => {
   const t = goto('case.html?id=devops%23round-1'), n = t.w.Ask['case']('devops#round-1').steps.length, old = () => t.main.querySelectorAll('.old').filter((e) => e.tag === 'li').length;
   same('one task has no count', [t.at('.where'), t.segs, t.dock, t.at('.prompt')], ['Find the cause', '', 'Show the first check', 'What do you check first? Say it out loud.']);
   t.key('Enter');
-  same('each tap shows one check', [t.steps_, old(), t.dock, t.at('.prompt')], [1, 0, 'Show the next check', 'What does that tell you, and what is next?']);
+  same('each tap shows one check', [t.shown, old(), t.dock, t.at('.prompt')], [1, 0, 'Show the next check', 'What does that tell you, and what is next?']);
   check('and the new check has the focus', El.active.tag === 'li');
   t.key('Enter').key('2');
-  same('the ones before it get quiet, and no rating before the end', [t.steps_, old(), t.log.length], [2, 1, 0]);
+  same('the ones before it get quiet, and no rating before the end', [t.shown, old(), t.log.length], [2, 1, 0]);
   t.click('[data-do=all]');
-  same('Show everything opens the rest', [t.steps_, t.dock, !!t.main.querySelector('.words')], [n, 'Not yet|Got it', !!t.w.Ask['case']('devops#round-1').tell]);
+  same('Show everything opens the rest', [t.shown, t.dock, !!t.main.querySelector('.words')], [n, 'Not yet|Got it', !!t.w.Ask['case']('devops#round-1').tell]);
   t.click('[data-do=again]');
   same('the last screen of one task', [t.at('h1'), primary(t.main).length], ['Not yet', 1]);
 }
@@ -277,7 +280,7 @@ KINDS.forEach((k) => {
   check('the clock runs', /^0:0\d Stop$/.test(t.at('#clock')) && !!t.tick, t.at('#clock'));
   const b = t.main.querySelector('#clock');
   t.key(' ', b);
-  same('Space on a button belongs to the button', t.steps_, 0);
+  same('Space on a button belongs to the button', t.shown, 0);
   t.click('[data-do=open]');
   check('it stops with the answer', /^You took 0:0\d\.$/.test(t.at('.answer .old') || text(t.main.querySelectorAll('.old')[0])) && !t.tick);
   t.click('[data-do=got]');
@@ -306,11 +309,11 @@ KINDS.forEach((k) => {
   t.type('#draft', 'FROM python');
   const field = t.main.querySelector('#draft');
   t.key('1', field).key(' ', field);
-  same('keys in the field are text', [t.log.length, t.steps_], [0, 0]);
+  same('keys in the field are text', [t.log.length, t.shown], [0, 0]);
   t.click('[data-do=open]').reload();
   same('what you wrote stays next to the answer', [t.at('#draft'), t.dock], ['FROM python', 'Not yet|Got it']);
 }
-[['id=x%23y', 'This task is not here'], ['id=network', 'This task is not here'], ['id=%23', 'This task is not here'], ['id=__proto__%23constructor', 'This task is not here'], ['topic=nope', 'No tasks here'], ['topic=__proto__', 'No tasks here'], ['set=1', 'No tasks here'], ['set=99&job=aws-support&kind=tech&time=1d', 'No tasks here'],
+[['id=x%23y', 'This task is not here'], ['id=network', 'This task is not here'], ['id=%23', 'This task is not here'], ['id=__proto__%23constructor', 'This task is not here'], ['topic=nope', 'No tasks here'], ['topic=constructor', 'No tasks here'], ['set=1', 'No tasks here'], ['set=99&job=aws-support&kind=tech&time=1d', 'No tasks here'],
   ['again=1', 'Nothing to repeat'], ['kind=nope', 'Tasks'], ['', 'Tasks']].forEach(([q, h1]) => {
   let t = null, why = '';
   try { t = goto('case.html?' + q); } catch (e) { why = e.message; }
