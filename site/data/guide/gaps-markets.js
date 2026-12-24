@@ -3661,7 +3661,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**iManage in 2026:** more than 4,000 customers and one million users (2026-12-22); 79% of the Am Law 100, the 100 largest US firms, and 78% of customers on its cloud (2026-05-20). Private, so revenue is not public; Bain Capital has held a minority stake since 2023-04-11.",
           "**Law firms are spending:** in 2025 demand (hours billed) had its third best growth year since the 2008 crisis, rates rose 7.3% and technology spending 9.7% (Thomson Reuters Institute, 2026-01-07).",
           "**Competitors:** NetDocuments for documents, Intapp for ethical walls, Litera Transact and Thomson Reuters HighQ with DealCloser for closings, and plain email with a spreadsheet.",
-          "**What changed, AI:** on 2026-08-24 iManage set October 2026 for the general release of its AI platform. Its MCP server (a standard link) lets tools such as Claude use iManage content within each user's rights. Closing Folders added AI checklist import and signature detection, and claims 16,000 transactions a month, against 4,000 in 2020 (vendor claims)."
+          "**What changed, AI:** on 2026-08-24 iManage set October 2026 for the general release of its AI platform. Its MCP server (a standard link) lets tools such as Claude use iManage content within each user's rights. Closing Folders added AI checklist import and signature detection."
         ],
         "tier": "more",
         "part": "points"

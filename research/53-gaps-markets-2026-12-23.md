@@ -22,7 +22,7 @@ Every primer has the same parts in the same order, so that a quick review mode a
 4. **Traps** (part `trap`, More important): one callout per trap, the mistakes that make an answer sound unprepared.
 5. **Deep dive** (part `deep`, Less important): how the market works, the customers and buyers, the words to know, the numbers to know with their dates, and where the job sits.
 
-Then "Check yourself" (2 or 3 questions to answer out loud), the quiz button and the sources. The parts are marked the same way as the sections of `site/data/guide/gaps-industries.js` (a `part` field on each block), so one quick review mode can read both. "Only More important" hides every deep dive and keeps the first four parts. Each section also names the employer cards it is for (`cards`, ids from `site/data/cards.js`), so a short plan for one card can show only its own primer.
+Then "Check yourself" (3 questions to answer out loud), the quiz button and the sources. The parts are marked the same way as the sections of `site/data/guide/gaps-industries.js` (a `part` field on each block), so one quick review mode can read both. "Only More important" hides every deep dive and keeps the first four parts. Each section also names the employer cards it is for (`cards`, ids from `site/data/cards.js`), so a short plan for one card can show only its own primer.
 
 ## 2. How the facts were checked
 
@@ -36,7 +36,7 @@ Then "Check yourself" (2 or 3 questions to answer out loud), the quiz button and
 
 ## 3. How it sits on the site
 
-- **One subject per employer.** The group "The employer's market" (id `market`) is the last group of `site/data/subjects.js`. Each employer has one subject, `market-<employer>`, named "Employer market: <employer>", in tracker score order. Its `read` and `all` hold only its own primer, so the subject page shows that primer, a quiz button with only that employer's questions, and its terms. The subject page counts about 3 minutes for the important parts and 5 to 6 minutes in all.
+- **One subject per employer.** The group "The employer's market" (id `market`) is the last group of `site/data/subjects.js`. Each employer has one subject, `market-<employer>`, named "Employer market: <employer>", in tracker score order. Its `read` and `all` hold only its own primer, so the subject page shows that primer, a quiz button with only that employer's questions, and its terms. The subject page counts about 3 minutes for the important parts and 4 to 6 minutes in all.
 - **Not on the family study sheets.** A family sheet serves every employer in its family, so Torc's primer would show while the owner prepares for another employer (the starting session's decision, 2026-12-23). `check-data.js` lists the 22 subjects under "On no sheet", as expected. They are reachable from the subjects page and from a plan for one job.
 - **Which card a primer is for.** Each primer section has a field `cards` with its card file names in `career-data/interview-prep/` (the ids of `site/data/cards.js` plus `.md`). It is on the section and not on the subject because `check-data.js` allows only a fixed list of subject fields. The session that builds the short plans ("fast-prep") was sent the field name and the list, so a plan for one job can add only that employer's primer.
 - **Tags.** Each primer carries the roles of its employer's job: YipitData `solutions` and `analyst`; Micron `data-ai` and `dc-capacity`; Freestar `support` and `analyst`; Kin, Roo and Recidiviz `analyst`; Databento and RainFocus `support`; Onebrief `bi-ae` and `analyst`; Woolpert `bi-ae`; Sereact `solutions` and `dc-capacity`; RFA `devops` and `data-ai`; Torc, MeridianLink, Hologram, Solen, Evolv, Appfire, iManage, Lone Wolf, Penn Foster and Launchmetrics `solutions`. For those roles the quick parts, the questions and the terms are More important; the deep dive is Less important.
@@ -81,27 +81,29 @@ Left out on purpose: Coinbase, whose card names its market among the missing ite
 
 The card items each primer leaves out (they are skills or tools, not market items) are listed under each employer in section 7.
 
-## 6. Differences from the cards, and problems in other files
+## 6. Differences from the cards, decided on 2026-12-23
 
-The working notes list, for each employer, what the research found that differs from or is newer than the card. None found a wrong fact that changes an answer, except Launchmetrics' ownership. Worth copying to the cards:
+Each difference was settled from a primary source. The cards were read again on 2026-12-23, after their own review. This session did not edit them. "Card to change" means that the card's owner has been given the change.
 
-- **Launchmetrics:** Lectra held 76.0% after June 2026, with the rest still to buy (Lectra's report of 2026-10-28; the card treats full ownership as possible). AI Visibility launched 2026-09-09, not in October.
-- **Appfire:** Appfire's two newest releases (2026-10-05 and 2026-11-18) say 25,000+ companies, not 27,000+. Atlassian's new revenue share from 2026-10-01 (83% to the vendor on Forge apps, 75% on Connect and Data Center apps) is not on the card.
-- **MeridianLink:** the card's "1,800+ community institutions" (August 2026) and the 10-K's "about 2,000" (end of 2024) count different things; the 2,000 includes mortgage lenders and consumer reporting agencies.
-- **Hologram:** over 8,000 customers on its about page, not 6,000; Digi International bought Particle on 2026-01-27.
-- **Lone Wolf:** its own pages give 1 million agents (the new CEO's quote) and 1.5 million (home page). The Foundation page no longer names Relationships or Deal Tracker.
-- **Penn Foster:** the 78,000 completions come from its 2025 impact figures, and only the pay gains are self-reported. Illinois approved its technician title law on 2025-08-15 (state site), not 2025-08-18.
-- **RFA:** Abacus Group and Medicus IT merged in 2025 and use the name Abacus. General Catalyst says only that Titan's model "has the potential" for 3x net margins, so the primer leaves that figure out. RFA's pages give 700+ firms and, in January 2026, over 800.
-- **Recidiviz:** 19 states (about page and 2025 review), "over 20" (posting) and twenty (2026-07-09); the card's "about 20" holds.
-- **Roo:** 4 million hours in the mid-2026 releases and 5 million in the December posting. Its hospital page says it handles payroll taxes, while its FAQ calls relief workers independent contractors.
-- **Earlier batch:** Evolv's 1,350+ customers and 10,000+ systems (2026-09-30 and 2026-12-10); Sereact's 300+ live systems and 2 billion picks; Trackit's 22 modules, not 14; iManage's own "more than 4,000 customers" (the 4,500 figure appears only in a LawSites copy); Databento's 23/5 trading start on 2026-12-06; Kin's more than 250,000 home policies in force (2026-06-03).
+- **Launchmetrics:** the primer is right, and the card now agrees: Lectra held 76.0% after June 2026, and AI Visibility launched on 2026-09-09. New for the card: its yearly recurring revenue was EUR 45 million at the end of 2025 (Lectra's 2025 annual report).
+- **Appfire:** 25,000+ companies and the revenue share from 2026-10-01 are now on the card. Card to change: Bamboo Data Center is exempt from the end of life too, not only Bitbucket.
+- **MeridianLink:** both counts are right. The 10-K's "about 2,000" (end of 2024) counts all customers, and "more than 1,800" (August 2026) counts community financial institutions. The primer and the card use the newer one.
+- **Hologram:** the card now gives 8,000 customers. Card to change: the 99.95% uptime guarantee comes with Outage Protection, and the product page offers Conductor for early access, while the older guide page still says alpha.
+- **Lone Wolf:** both agent counts are its own claims (1 million by the CEO, 1.5 million on the home page). The Foundation page no longer names Relationships or Deal Tracker, so the card's list is right only for the California deal of October 2025.
+- **Penn Foster:** the 78,000 completions are its 2025 figure, and only the pay gains are self-reported. Illinois approved its technician title law on 2025-08-15 (state site). The card gives no date, so nothing changes there.
+- **RFA:** the rival's name is Abacus. General Catalyst writes that Titan's model has the potential to triple net margins, so the primer leaves the figure out and the card's "could" holds.
+- **Recidiviz:** 19 states (its 2025 review) and "over 20" (posting) count different things. "About 20" holds in both places.
+- **Roo:** 5 million hours (posting, 2026-12-22) is the newest figure, and the card has it. Its FAQ calls relief workers independent contractors, so the primer uses that.
+- **Evolv, card to change:** 1,350+ customers (2026-09-30) and 10,000+ systems (2026-12-10) replace 1,200 and 8,000.
+- **Sereact, card to change:** 300+ live systems and 2 billion picks replace the April figures, and the Series B is $116 million with Zalando.
+- **iManage, card to change:** about 4,000 customer organizations (its release of 2026-08-24), not 4,500.
+- **Micron, card to change:** the payback of more than 10 times on AI came mainly from manufacturing yield and output.
+- **Torc, card to change:** Texas has required an authorization since 2026-05-28, and lists Torc with 32 vehicles (state report, 2026-12-14).
+- **Trackit, Databento and Kin:** the primers use the newest figures (22 modules, 23/5 trading from 2026-12-06, more than 250,000 home policies). Their cards state nothing that conflicts.
+
+In a file of another session: `site/data/interview/industry-fin.js` calls MeridianLink's software "for about 2,000 lenders". "More than 1,800 community financial institutions (August 2026)" is right.
 
 The notes for Onebrief, Roo and Torc are short, because their agent stopped before writing them.
-
-Problems found in files of other sessions, not changed here:
-
-- `site/data/plans.js`: commit 95948856 (18:31 ET) added a fifth plan time, `all`, but `check-data.js` still requires exactly 1h, 4h, 1d and 2d, so `check-data.js` now reports one problem.
-- `site/data/interview/industry-fin.js` calls MeridianLink software "for about 2,000 lenders". The 10-K's 2,000 customers include mortgage lenders and consumer reporting agencies, so "about 2,000 customers" is closer.
 
 ## 7. Per employer: card items and sources
 
@@ -144,6 +146,7 @@ Problems found in files of other sessions, not changed here:
   - [TrendForce: top five NAND flash suppliers' revenue rose 25.2% in 3Q26, December 2, 2026](https://www.trendforce.com/presscenter/news/20261202-13336.html): NAND revenue shares by maker (analyst estimate)
   - [TrendForce: risk of DRAM contract price declines in 2028, November 27, 2026](https://trendforce.com/presscenter/news/20261127-13327.html): Contract price outlook for 2027 and 2028 (analyst estimate)
   - [Counterpoint Research: HBM shipment shares for 2026 and 2027, December 21, 2026](https://counterpointresearch.com/en/insights/hbm-2027-samsung-shipment-share-lead): HBM shipment shares by maker (analyst estimate)
+  - [TrendForce: NAND flash prices set to decline in 2027, November 19, 2026](https://www.trendforce.com/presscenter/news/20261119-13314.html): Analyst view: NAND contract prices fall from early 2027
 
 ### Freestar: managed ad revenue for publishers
 
@@ -182,8 +185,9 @@ Problems found in files of other sessions, not changed here:
   - [Guy Carpenter, Legal reforms, improved loss performance, and disciplined underwriting drive better June 1 reinsurance renewal outcomes for cedents, May 28, 2026](https://www.guycarp.com/company/news-and-events/news/press-releases/June-1-reinsurance-renewal-outcomes-for-cedents.html): Broker report: Florida risk-adjusted catastrophe reinsurance pricing down 15% to 20% at June 1, 2026.
   - [Insurance Business, Property-cat rates fall up to 25% as reinsurance capital hits record high, June 26, 2026 (press report)](https://www.insurancebusinessmag.com/reinsurance/news/breaking-news/propertycat-rates-fall-up-to-25-as-reinsurance-capital-hits-record-high-580411.aspx): Citizens Property Insurance's net rate on line: 11.95% in 2025 and 8.46% in 2026.
   - [Citizens Property Insurance Corporation, Policies in Force, read December 23, 2026](https://www.citizensfla.com/policies-in-force): Monthly policy counts: 1,036,913 at October 31, 2024 and 196,179 at November 30, 2026.
-  - [Slide Insurance Holdings, Form 10-Q for the quarter ended September 30, 2026 (SEC)](https://www.sec.gov/Archives/edgar/data/1886428/000119312526437802/slde-20260930.htm): A competitor: $506.6 million of gross premiums written in Q3 2026, the Citizens takeout program, and 47,718 policies assumed in 2026.
+  - [Slide Insurance Holdings, Form 10-Q for the quarter ended September 30, 2026 (SEC)](https://www.sec.gov/Archives/edgar/data/1886428/000119312526437802/slde-20260930.htm): A competitor: $506.6 million of gross premiums written in Q3 2026, the Citizens takeout program,.
   - [SEC EDGAR, filing list for Kin Insurance, Inc. (CIK 0001708354), read December 23, 2026](https://data.sec.gov/submissions/CIK0001708354.json): Only private offering notices (Form D), the newest dated January 31, 2024; no IPO registration.
+  - [Kin Insurance: Kin Lowers South Florida Home Insurance Rates by More Than 20%, September 14, 2026](https://www.kin.com/news/kin-lowers-south-florida-home-insurance-rates/): The cut of more than 20%, and its stated reason: legal reforms and fewer lawsuits
 
 ### Torc Robotics: self-driving trucks for long-haul freight
 
@@ -196,14 +200,18 @@ Problems found in files of other sessions, not changed here:
 - Sources:
   - [Torc Robotics: Torc opens its first autonomous hub in Fort Worth, May 15, 2025 (ribbon cutting May 13, 2025)](https://torc.ai/torc-opens-first-autonomous-hub-fort-worth-celebrates-commercialization-era/): The hub on Interstate 35, the Dallas to Laredo freight route, control centers
   - [Daimler Truck: Capital Market Day 2023 press release, July 11, 2023](https://www.daimlertruck.com/en/newsroom/pressrelease/capital-market-day-2023-transforming-for-sustainable-growth-increased-guidance-2023-share-buyback-program-and-updated-dividend-payout-ratio-of-40-60-technology-outlook-and-ambition-of-over-12-return-on-sales-by-2030-52295383): Over 3 billion euros of revenue and over 1 billion euros of EBIT from autonomous driving in 2030
-  - [Aurora: 2030 vision at Analyst and Investor Day, September 23, 2026](https://ir.aurora.tech/news-events/press-releases/detail/152/aurora-outlines-2030-vision-to-scale-to-30000-driverless-trucks-at-analyst-and-investor-day): Over 500,000 driverless miles, over 225,000 miles a year per truck, driver as a service
-  - [Aurora: third quarter 2026 results, October 28, 2026](https://ir.aurora.tech/news-events/press-releases/detail/155/aurora-announces-third-quarter-2026-results): FMCSA's five-year exemption for cab-mounted warning beacons, partners, fleet plans
+  - [Aurora: 2030 vision at Analyst and Investor Day, September 23, 2026](https://ir.aurora.tech/news-events/press-releases/detail/152/aurora-outlines-2030-vision-to-scale-to-30000-driverless-trucks-at-analyst-and-investor-day): Over 500,000 driverless miles, an annual rate of over 225,000 miles for some customers' trucks, driver as a service from 2027
+  - [Aurora: third quarter 2026 results, October 28, 2026](https://ir.aurora.tech/news-events/press-releases/detail/155/aurora-announces-third-quarter-2026-results): Partners, fleet plans
   - [Texas Legislature: SB 2807, enrolled text (automated motor vehicles), signed June 20, 2025](https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02807F.htm): State authorization and a first responder plan for driverless commercial vehicles
   - [49 CFR 395.3, maximum driving time for property-carrying vehicles (Cornell Legal Information Institute copy)](https://www.law.cornell.edu/cfr/text/49/395.3): The 11-hour and 14-hour limits for human drivers
   - [American Trucking Associations: economics and industry data (read December 23, 2026)](https://www.trucking.org/economics-and-industry-data): Trucks moved 72.7% of freight by weight in 2024, 3.58 million drivers (industry body)
   - [ATRI: operational costs of trucking, 2026 update (release of July 15, 2026)](https://truckingresearch.org/atri-research/operational-costs-of-trucking/): Average cost of $2.336 a mile in 2025 (industry body)
   - [FreightWaves: Daimler Truck's bet on owning the entire autonomous truck system, September 30, 2026](https://www.freightwaves.com/news/daimler-truck-torc-autonomous-system): Driver-out before the end of 2026, first freight in 2027, scale from 2028 (press report)
   - [Heavy Duty Trucking: how autonomous trucking advanced in 2026, December 14, 2026](https://www.truckinginfo.com/articles/how-autonomous-trucking-advanced-in-2026): Status of each developer, California's rules, Torc still testing with a safety driver (press report)
+  - [Texas Department of Motor Vehicles: automated vehicle program report, December 14, 2026](https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf): Companies authorized to run without a driver, Torc with 32 vehicles
+  - [FreightWaves: Aurora races toward scale with new driverless hardware, July 23, 2026 (press report)](https://www.freightwaves.com/news/aurora-autonomous-truck-production): The observer's seat is empty from July 22, 2026
+  - [FreightWaves: Gatik launches fully driverless commercial trucking operations, January 27, 2026 (press report)](https://www.freightwaves.com/news/gatik-fully-driverless-trucks): Medium-duty trucks with no one in the driver's seat
+  - [FleetOwner: Torc Robotics, Daimler Trucks launch first autonomous trucking hub, May 20, 2025 (press report)](https://www.fleetowner.com/technology/article/55290644/torc-robotics-daimler-trucks-launch-first-autonomous-trucking-hub): Fleets will buy or lease the trucks; Torc and Daimler will not run them
 
 ### Databento: exchange market data sold through an API
 
@@ -214,16 +222,17 @@ Problems found in files of other sessions, not changed here:
 - Questions: `mkt-databento-1`, `mkt-databento-2`, `mkt-databento-3`, `mkt-databento-4`. Terms: `order-book`, `market-by-order`, `non-display-use`, `symbology`.
 - Working notes: `research_notes/Employer market primers/databento.md`.
 - Sources:
-  - [Databento: Pricing](https://databento.com/pricing): Usage pricing per gigabyte of uncompressed binary data, the plans and their prices, the $125 credit, license fees passed through with no upcharge (read 2026-12-23)
+  - [Databento: Pricing](https://databento.com/pricing): Usage pricing per gigabyte of uncompressed binary data, the plans and their prices, the $125 credit, license fees passed through without markup (read 2026-12-23)
   - [Databento: Series C announcement, 2026-11-12](https://databento.com/blog/series-c): $100 million at a $1.1 billion valuation, just under 40 employees, five of the six largest frontier AI labs, nine data center buildouts
   - [Databento: Careers](https://databento.com/careers): $235 million raised, revenue up 6.65 times in a year, 140,000+ users, 70+ venues (read 2026-12-23)
   - [Databento docs: Schemas and data formats](https://databento.com/docs/schemas-and-data-formats): What each schema holds, and its level from L0 to L3
   - [Databento docs: Symbology](https://databento.com/docs/standards-and-conventions/symbology): Raw symbols, instrument IDs, parent and continuous symbols, and the ES.c.0 roll example
   - [Databento docs: Common fields, enums and types](https://databento.com/docs/conventions/common-fields-enums-types): ts_event and ts_recv, nanosecond Unix time, and what a dataset, a venue and a publisher are
-  - [Databento docs: Live data guide](https://databento.com/docs/portal/live-data): How live data is licensed, non-display use, and the 2026 license fee table (CME $973 a month per exchange)
+  - [Databento docs: Live data guide](https://databento.com/docs/portal/live-data): How live data is licensed, non-display use, and the 2026 license fee table (CME $973 a month per exchange for commercial use; a 2.9% processing fee is added)
   - [Databento blog: 23/5 trading in US equities, 2026-11-16](https://databento.com/blog/us-equities-overnight-trading): Five exchanges on 23/5 trading from 2026-12-06, the session hours and the 9 PM ET trade date rollover
   - [SEC: Order granting temporary exemptive relief from Rule 600(b)(69)(ii), Release 34-104612, 2026-01-15](https://sec.gov/files/rules/exorders/2026/34-104612.pdf): Odd-lot information from the 2024 amendments to the market data infrastructure rule: the best odd-lot order from May 2026, the rest delayed to May 2028
   - [Burton-Taylor (TP ICAP), republished by Mondo Visione, 2026-03-26](https://mondovisione.com/media-and-resources/news/realtime-analytics-drive-record-growth-across-the-financial-market-data-landsca-2026326): Analyst estimate: $49.2 billion spent on financial market data and analysis in 2025, up 6.5%
+  - [Federal Register: SEC order 2026-13215, June 2026](https://public-inspection.federalregister.gov/2026-13215.pdf): Competing consolidators still have no start date
 
 ### MeridianLink: lending and account-opening software for banks and credit unions
 
@@ -242,7 +251,7 @@ Problems found in files of other sessions, not changed here:
   - [OCC, Comptroller's Handbook, Installment Lending, version 1.3, May 23, 2018](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/installment-lending/pub-ch-installment-lending.pdf): How indirect loans work: rate sheets with a buy rate and a maximum customer rate, dealer reserve accounts, and funding after document checks.
   - [FDIC, Quarterly Banking Profile for Q3 2026, press release, November 24, 2026](https://www.fdic.gov/news/press-releases/2026/fdic-insured-institutions-reported-return-assets-128-percent-and-net): 4,205 insured commercial banks and savings institutions reporting.
   - [NCUA, Quarterly Credit Union Data Summary, 2026 Q3](https://ncua.gov/files/publications/analysis/quarterly-data-summary-2026-Q3.pdf): 4,186 federally insured credit unions at September 30, 2026, down from 4,331; auto loans of $495.4 billion, up 2.7%.
-  - [MeridianLink, Meet Millie: MeridianLink Intelligence Agents Embed AI Within MeridianLink One Platform, May 12, 2026](https://www.meridianlink.com/press-release/meet-millie-meridianlink-intelligence-agents-embed-ai-within-meridianlink-one-platform/): The AI agents, starting with Doc Agent for mortgage and consumer lending.
+  - [MeridianLink, Meet Millie: MeridianLink Intelligence Agents Embed AI Within MeridianLink One Platform, May 12, 2026](https://www.meridianlink.com/press-release/meet-millie-meridianlink-intelligence-agents-embed-ai-within-meridianlink-one-platform/): The AI agents: Doc Agent for mortgages planned for Q4 2026, for consumer loans in early 2027.
   - [MeridianLink Acquires Credit Mountain, August 3, 2026 (PDF)](https://www.meridianlink.com/wp-content/uploads/2026/08/MeridianLink-to-Acquire-Credit-Mountain-FINAL-08012026.pdf): The deal closed July 31, 2026; Pathway for declined borrowers; more than 1,800 community financial institutions served.
 
 ### Hologram: cellular connectivity for IoT devices
@@ -255,15 +264,18 @@ Problems found in files of other sessions, not changed here:
 - Working notes: `research_notes/Employer market primers/hologram.md`.
 - Sources:
   - [Hologram: Pricing (read December 23, 2026)](https://www.hologram.io/pricing/): Self-service prices, custom plans with data pools, 550+ networks in 190+ countries
-  - [Hologram: About (read December 23, 2026)](https://www.hologram.io/about/): Over 8,000 customers, more than 3 TB a day, 99.95% uptime guarantee
+  - [Hologram: About (read December 23, 2026)](https://www.hologram.io/about/): Over 8,000 customers, more than 3 TB a day, and the 99.95% uptime guarantee that comes with Outage Protection
   - [Hologram Docs: SIM connectivity overview (undated, read December 23, 2026)](https://docs.hologram.io/guides/get-started/sim-connectivity-overview): ICCID, IMSI, IMEI and EID, the APN, profiles and Outage Protection
-  - [Hologram Docs: Conductor (undated, read December 23, 2026)](https://docs.hologram.io/guides/sims/conductor): Conductor in alpha, rule-based failover, SGP.32 SIMs in limited supply
+  - [Hologram: Conductor product page (undated, read December 23, 2026)](https://www.hologram.io/products/conductor/): Conductor with Hyper SIMs, early access, rule-based failover, SGP.02 and SGP.32 support
   - [Hologram: MNO vs MVNO vs MVNA, December 2, 2026](https://www.hologram.io/blog/mobile-network-operator/): Hologram as an IoT-focused MVNO; carrier agreements and permanent roaming
   - [Hologram: Why SGP.32 could become the new standard for IoT deployments in 2027, December 21, 2026](https://www.hologram.io/blog/sgp-32-new-standard-iot-deployments/): SGP.32 versions to v1.3 (May 22, 2026); device certification not yet available, citing GSMA
   - [Hologram: 3G sunset planning guide, February 24, 2022](https://www.hologram.io/blog/3g-sunset-att-rogers-telstra-vodafone-orange-iot/): US 3G closures in 2022; LTE Cat-1, LTE-M and NB-IoT as replacements
   - [Ericsson Mobility Report: IoT connections outlook, November 2026](https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/iot-connections-outlook): 5 billion cellular IoT connections in 2026, 8.4 billion by 2032; 2G and 3G shutdown counts
   - [Digi International: press releases (Particle acquisition, January 27, 2026)](https://www.digi.com/company/press-releases): Digi bought Particle
-  - [KORE: Super SIM (twilio.com's IoT page redirects here, checked December 23, 2026)](https://www.korewireless.com/super-sim-card): Twilio's former IoT SIM is now sold by KORE
+  - [Twilio: KORE to buy Twilio IoT, March 27, 2023, updated June 1, 2023 (closed)](https://www.twilio.com/en-us/blog/company/news/kore-twilio-iot): KORE bought Twilio's IoT business; the deal closed on June 1, 2023
+  - [Hologram: Outage Protection product page, read December 23, 2026](https://www.hologram.io/products/outage-protection/): The 99.95% uptime guarantee, two independent cores and automatic fallback
+  - [Verizon: 3G network shutdown, support page](https://www.verizon.com/support/knowledge-base-218813/): Verizon closed its 3G network in January 2023
+  - [Searchlight Capital: KORE Begins New Chapter as Private Company, July 2026](https://searchlightcap.com/news/kore-begins-new-chapter-as-private-company-backed-by-searchlight-capital-partners-and-abry-partners/): KORE went private on July 21, 2026
 
 ### Onebrief: planning software for military staffs
 
@@ -284,6 +296,7 @@ Problems found in files of other sessions, not changed here:
   - [Defense Innovation Unit: DIU's Thunderforge project to integrate commercial AI-powered decision-making, 2025-03-05](https://www.diu.mil/latest/dius-thunderforge-project-to-integrate-commercial-ai-powered-decision-making): Scale AI's AI planning prototype for Indo-Pacific and European Commands
   - [Federal Register: Executive Order 14347, Restoring the United States Department of War, 2025-09-10 (signed 2025-09-05)](https://www.govinfo.gov/content/pkg/FR-2025-09-10/pdf/2025-17508.pdf): Department of War as a secondary title; statutory references stay controlling until the law changes
   - [ABC News: Congress rejects Trump's Department of War name change, 2026-12-09](https://abcnews.com/Politics/congress-rejects-trumps-department-war-change/story?id=138799969): Press report: neither chamber's defense bill draft includes the rename
+  - [CNBC: the defense bill fails in the Senate, 2026-12-20](https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html): Press report: a 56 to 42 vote, short of the 60 needed
 
 ### Recidiviz: software and data for corrections agencies
 
@@ -304,6 +317,7 @@ Problems found in files of other sessions, not changed here:
   - [Bureau of Justice Statistics: Probation and Parole in the United States, 2024 (PDF), 2026-04-29](https://bjs.ojp.gov/document/ppus24.pdf): Parole population, entries and exits, and exit types with the unknown share
   - [CSG Justice Center: Supervision Violations and Their Impact on Incarceration, 2023 data, read 2026-12-23](https://projects.csgjusticecenter.org/supervision-violations-impact-on-incarceration/): Nearly 200,000 violation admissions, over 110,000 of them technical, about $10 billion a year
   - [Equivant: home page, read 2026-12-23](https://www.equivant.com/): A vendor of corrections and supervision software for classification and case plans
+  - [Recidiviz: 2026, A Year of Milestones, 2026-12-17](https://www.recidiviz.org/updates/2026-a-year-of-milestones): New York City's jails and the Federal Bureau of Prisons as new partners in 2026
 
 ### Woolpert: design and mapping services sold by contract
 
@@ -318,12 +332,13 @@ Problems found in files of other sessions, not changed here:
   - [Woolpert: ranked No. 36 on ENR Top 500 Design Firms, 2026-04-24](https://woolpert.com/news/woolpert-ranks-no-36-on-enr-top-500-design-firms-list/): 2025 revenue over $750 million, about $650 million in 2024, staff from about 2,700 to over 3,200
   - [Woolpert: News, page 2](https://woolpert.com/news/page/2/): Army Corps I-ATLAS contract, $49.9 million (2026-03-26); NOAA shoreline mapping IDIQ, $250 million ceiling (2025-06-19); Bluesky and Dawood acquisitions (2025)
   - [40 U.S.C. 1103, selection of architects and engineers (Brooks Act)](https://www.law.cornell.edu/uscode/text/40/1103): Ranking at least three most highly qualified firms; with 1102 (surveying and mapping are covered) and 1104 (negotiate a fair fee with the top firm first)
-  - [FAR subpart 36.6, Architect-Engineer Services (FAC 2026-01, effective 2026-03-13)](https://www.acquisition.gov/far/subpart-36.6): SF 330, evaluation boards, negotiation in order, and surveying as an architect-engineer service
+  - [FAR Part 36, overhauled text (in defense use since 2026-02-01; page updated 2026-07-28)](https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-36): SF 330, evaluation boards, negotiation in order, and surveying as an architect-engineer service
   - [USGS: 3D Elevation Program](https://www.usgs.gov/3d-elevation-program): First national baseline of high-resolution elevation data as of 2026-09-30; NV5 as a prime contractor; the Data Collaboration Announcement
   - [USGS: Topographic data quality levels](https://www.usgs.gov/core-science-systems/ngp/3dep/topographic-data-quality-levels-qls): Lidar quality levels QL0 to QL3, with point density and vertical accuracy
   - [NOAA: What is lidar?](https://oceanservice.noaa.gov/facts/lidar.html): How lidar works, point clouds, topographic and bathymetric lidar (updated 2026-09-23)
   - [TiC Solutions: home page](https://ticsolutions.com/): Parent company of Acuren and NV5, with geospatial among its services (read 2026-12-23)
-  - [Deltek: 47th Annual Clarity Architecture and Engineering Industry Study](https://info.deltek.com/Clarity-AE): Industry survey: median operating profit of 16.7% of net revenue at A&E firms
+  - [Deltek: 47th Annual Clarity Architecture and Engineering Industry Study](https://info.deltek.com/Clarity-AE): Industry survey: median operating profit of 16.7% of net revenue at A&E firms, and a median net multiplier of 3.11
+  - [Woolpert: expands U.K. architecture capabilities with acquisition of UMC Architects, 2026-04-21](https://woolpert.com/news/woolpert-expands-u-k-architecture-capabilities-with-acquisition-of-umc-architects/): The UK architecture firm that joined in 2026
 
 ### Solen (Trackit): safety and records software for transit agencies
 
@@ -337,7 +352,7 @@ Problems found in files of other sessions, not changed here:
   - [Federal Register: Public Transportation Agency Safety Plans, final rule, April 11, 2024](https://www.govinfo.gov/content/pkg/FR-2024-04-11/html/2024-07514.htm): Effective date May 13, 2024, no fixed new deadline, safety committees and risk reduction programs for large agencies, triennial reviews
   - [eCFR: 49 CFR Part 655, Prevention of Alcohol Misuse and Prohibited Drug Use in Transit Operations, current text](https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=655): Who is covered (Sections 5307, 5309, 5311), safety-sensitive functions, test types, record retention
   - [FTA: Notice of calendar year 2027 random drug and alcohol testing rates, scheduled for December 21, 2026](https://public-inspection.federalregister.gov/2026-25886.pdf): Random drug rate stays 50% and alcohol 10%; positive rates 1.25% for 2025 and 1.24% for 2024
-  - [FTA: Safety Bulletin 25-01 on NTD reporting deadlines, September 25, 2025](https://content.govdelivery.com/accounts/USDOTFTA/bulletins/3f402b1): Major event report within 30 days; non-major monthly summary by month end
+  - [FTA: Safety Bulletin 25-01 on NTD reporting deadlines, September 25, 2025](https://content.govdelivery.com/accounts/USDOTFTA/bulletins/3f402b1): For full reporters, mostly larger agencies: major event report within 30 days; non-major monthly summary by month end
   - [Federal Register: National Transit Database information collection, March 26, 2026](https://www.govinfo.gov/content/pkg/FR-2026-03-26/pdf/2026-05922.pdf): FTA estimates 2,914 respondents a year
   - [APTA: Policy brief on transit ridership, April 8, 2026 (seen in search results)](https://www.apta.com/wp-content/uploads/2026/04/APTA-POLICY-BRIEF-Transit-Ridership-04-08-2026.pdf): 8.1 billion trips in 2025, up 6.0%; December 2025 at 83% of 2019
   - [Solen Software Group: Trackit profile, read December 23, 2026](https://www.solensoftwaregroup.com/companies/trackit): What Trackit does, over 100 transit locations, joined Solen in February 2026, a permanent home
@@ -361,9 +376,10 @@ Problems found in files of other sessions, not changed here:
   - [Evolv Announces Express 11.0, Advancing Firearm Detection While Reducing Alerts, December 17, 2026](https://ir.evolvtechnology.com/news/press-releases/detail/302/evolv-announces-express-11-0-advancing-firearm-detection-while-reducing-alerts): Alert reductions at beta sites, the 1 to 100 slider, how claims are worded
   - [Evolv Surpasses 10,000 Systems Deployed Globally, December 10, 2026](https://ir.evolvtechnology.com/news/press-releases/detail/301/evolv-surpasses-10000-systems-deployed-globally-demonstrating-scale-of-ai-powered-weapons-detection): Systems, customers, SAFETY Act Designation for Express and eXpedite
   - [Hollywood Park Renews Partnership with Gen2 Upgrade, November 24, 2026](https://ir.evolvtechnology.com/news/press-releases/detail/300/hollywood-park-renews-partnership-with-gen2-upgrade): A sports renewal with Gen2 and eXpedite; 100+ sports and entertainment venues
-  - [Evolv: Unified Screening with Evolv Express and Evolv eXpedite, solution brief, no date shown (data through 2025)](https://learn.evolvtechnology.com/hubfs/Active%20DoCenter%20Content/Continuously%20Synching%20Content/LIVE%20Seismic%20Content%20-%20DO%20NOT%20EDIT/Public%20(Website)%20Content%20ONLY/Product%20Brochures/Solution%20Briefs/Unified%20Screening_with_Evolv%20Express_Evolv%20eXpedite_Solution_Brief.pdf): One school's alert rates by sensitivity level, with and without eXpedite
+  - [Evolv: Unified Screening with Evolv Express and Evolv eXpedite, solution brief, copyright 2026 (data through 2025)](https://learn.evolvtechnology.com/hubfs/Active%20DoCenter%20Content/Continuously%20Synching%20Content/LIVE%20Seismic%20Content%20-%20DO%20NOT%20EDIT/Public%20(Website)%20Content%20ONLY/Product%20Brochures/Solution%20Briefs/Unified%20Screening_with_Evolv%20Express_Evolv%20eXpedite_Solution_Brief.pdf): One school's alert rates by sensitivity level, with and without eXpedite
   - [NCS4, University of Southern Mississippi: Venue Managers Guide for Evaluating Patron Screening (Metal Detectors) Solutions, 2022](https://Ncs4.Usm.edu/wp-content/uploads/2022/05/Venue-Manager-Guide-for-Evaluating-Patron-Screening-Solutions.pdf): Lane roles, what high-throughput systems detect, bags and X-ray, how to test claims
   - [CEIA USA: news, including the Cleveland Browns partnership, June 30, 2026](https://ceia.net/news.aspx?sede=usa): A competitor's 2026 stadium win and its OPENGATE 2.0 launch
+  - [Motley Fool: Evolv Q3 2026 earnings call transcript, November 10, 2026 (publisher's copy)](https://www.webull.com/news/15902971444708352): 60% of the quarter's business came from existing customers; what drove ARR growth
 
 ### Roo: a marketplace for veterinary shifts and hires
 
@@ -424,6 +440,7 @@ Problems found in files of other sessions, not changed here:
   - [General Catalyst: Our investment in Titan, August 12, 2025](https://www.generalcatalyst.com/stories/our-investment-in-titan): The investor's case: labor is an MSP's largest cost
   - [Grand View Research: Managed Services Market Size and Share Report, 2026-2033, June 2026](https://www.grandviewresearch.com/industry-analysis/managed-services-market): Analyst estimate: $401.2 billion of global managed services in 2025
   - [Abacus: About (abacustechnology.com), read December 23, 2026](https://abacustechnology.com/about/): Abacus Group and Medicus IT merged in 2025
+  - [Wind Point Partners: Wind Point Partners to acquire ECI, August 4, 2026](https://www.wppartners.com/wind-point-partners-to-acquire-eci/): A rival MSP's sale to private equity
 
 ### Sereact: AI robots that pick single items in warehouses
 
@@ -441,7 +458,7 @@ Problems found in files of other sessions, not changed here:
   - [Universal Robots: Teradyne Robotics and Sereact partner to scale physical AI for retail and logistics, October 21, 2026](https://universal-robots.com/news-and-media/news-center/teradyne-robotics-and-sereact-partner-to-scale-physical-ai-solutions-for-retail-and-logistics/): Partnership, use cases, Zalando and CEVA returns, Boston office
   - [International Federation of Robotics: Global Sales of Professional Service Robots Surge 24%, September 30, 2026](https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent): Transport and logistics robot sales in 2025; RaaS growth and US dominance
   - [AutoStore: Q3 2026 financial results, November 5, 2026](https://www.autostoresystem.com/hubfs/02%20Website/Investor%20relations/2026%20Documents/Q3%202026/Q3%202026%20Quarterly%20Press%20Release.pdf?hsLang=en): Revenue, order intake and installed systems of the main goods-to-person grid
-  - [Amazon: An update on how we're accelerating the use of AI in robotics at scale, August 30, 2024](https://www.aboutamazon.com/news/company-news/amazon-covariant-ai-robots): Covariant's founders and about a quarter of its staff join Amazon; non-exclusive license
+  - [Amazon: An update on how we're accelerating the use of AI in robotics at scale, August 30, 2024](https://www.aboutamazon.com/news/company-news/amazon-covariant-ai-robots): Three Covariant founders and about a quarter of its staff join Amazon; non-exclusive license
   - [SiliconANGLE: Sereact raises $110M to scale its AI robotic brain and expand into the US, April 27, 2026 (press report)](https://siliconangle.com/2026/04/27/sereact-raises-110m-scale-ai-robotic-brain-expand-us/): Series B, total raised, Cortex 2.0, systems and picks in April 2026, rivals named
   - [MassRobotics: Sereact opens Massachusetts headquarters in US expansion, June 12, 2026](https://www.massrobotics.org/sereact-opens-massachusetts-headquarters-in-u-s-expansion/): Boston office, first-grasp claim, remote help rate, customers' pilot to production time
 
@@ -457,13 +474,15 @@ Problems found in files of other sessions, not changed here:
   - [Atlassian developer blog: From Data Center to Cloud, the next chapter for Marketplace apps (2025-09-08)](https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps): Data Center dates for apps and customers, the Bitbucket exception, and 100% of the first $1 million of Forge revenue from 2026-01-01
   - [Atlassian developer docs: Pricing, payment and billing](https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/): Revenue share by hosting type, effective 2026-04-01 and changed on 2026-10-01, and payment models (read 2026-12-23)
   - [Atlassian Corp: annual report on Form 10-K for the year ended 2026-06-30 (filed 2026-08-14)](https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm): Revenue by deployment, Marketplace fees booked net, 6,000+ apps, the Data Center end-of-life plan and extended maintenance
-  - [Atlassian developer blog: Connect end-of-support timeline and next steps (2025-03-17)](https://www.atlassian.com/blog/developer/announcing-connect-end-of-support-timeline-and-next-steps): Only Forge apps from 2025-09-17; Connect end of support from the fourth quarter of 2026
+  - [Atlassian developer blog: Getting ready for Connect end of support (2026-08-03)](https://www.atlassian.com/blog/developer/getting-ready-for-connect-end-of-support): No new Connect apps since September 2025; Connect end of support moved to 2027-01-31; links to the 2025 timeline
   - [Atlassian Support: What gets migrated with the Jira Cloud Migration Assistant](https://support.atlassian.com/migration/docs/what-gets-migrated-with-the-jira-cloud-migration-assistant/): What the assistant moves and leaves behind; app data needs the vendor's migration path
   - [Atlassian developer docs: Marketplace](https://developer.atlassian.com/platform/marketplace/): More than $6 billion in lifetime sales and more than 2,000 vendors (read 2026-12-23)
   - [Appfire release: fifth Deloitte Technology Fast 500 listing (2026-11-18)](https://www.prnewswire.com/news-releases/appfires-continued-growth-earns-fifth-consecutive-deloitte-technology-fast-500-recognition-302943094.html): More than 25,000 customers; 2026 products; Atlassian, Salesforce and Microsoft as platforms
   - [Appfire release: Cloud Advantage Alliance (2025-04-07)](https://www.prnewswire.com/news-releases/appfire-launches-cloud-advantage-alliance-to-optimize-atlassian-ecosystem-transitions-and-drive-customers-sustained-success-in-the-cloud-302421328.html): Invitation-only solution partner group for moves to Cloud, its two migration tools, and Appfire on the Marketplace since 2012
   - [TA Associates: Appfire portfolio page](https://www.ta.com/portfolio/investments/appfire/): A current investment since 2021, with more than 200,000 active installations (read 2026-12-23)
   - [Appfire: Customer Success Manager posting](https://job-boards.greenhouse.io/appfire/jobs/4766281005): The job: a mid-market portfolio, renewals, GRR, NRR and ARR in Salesforce and Sigma; 700+ staff in 28 countries
+  - [Atlassian: Data Center end of life, read 2026-12-23](https://www.atlassian.com/licensing/data-center-end-of-life): The end date, and the exceptions for Bitbucket and Bamboo Data Center
+  - [Atlassian Marketplace: Configuration Manager Cloud Migration Tool, read 2026-12-23](https://marketplace.atlassian.com/apps/1224900/configuration-manager-cloud-migration-tool?tab=overview): Appfire retires this tool on 2027-01-27 and recommends Atlassian's assistant
 
 ### iManage: document and deal closing software for law firms
 
@@ -484,6 +503,7 @@ Problems found in files of other sessions, not changed here:
   - [iManage Work help: Containers and Documents, read 2026-12-23](https://docs.imanage.com/cloud/cc-help/en-US/Containers_and_Documents.html): Workspaces, folders, numbered versions and profiles with client and matter
   - [Thomson Reuters Institute: 2026 Report on the State of the US Legal Market (PDF), 2026-01-07](https://www.thomsonreuters.com/en-us/posts/wp-content/uploads/sites/20/2026/01/2026-State-of-the-US-Legal-Market.pdf): 2025 demand, rates up 7.3%, technology spending up 9.7%, M&A demand up 3.3%, 90% of legal dollars billed hourly
   - [Thomson Reuters Institute: Law Firm Financial Index Q3 2026, 2026-11-03](https://www.thomsonreuters.com/en/institute/reports/lffi-q3-2026-expense-pressure): Q3 2026 demand up 3.2% and direct expenses up 8.9%
+  - [iManage: general availability of the next generation platform, 2026-08-24](https://imanage.com/resources/resource-center/news/imanage-announces-general-availability-next-generation-platform/): General release planned for October 2026; about 4,000 customer organizations
 
 ### Lone Wolf: home sale software bought by REALTOR associations and MLSs
 
@@ -538,8 +558,33 @@ Problems found in files of other sessions, not changed here:
   - [Launchmetrics: Launchmetrics introduces AI Visibility (AIV), September 9, 2026](https://www.launchmetrics.com/newsroom/launchmetrics-ai-visibility): The 0 to 100 AI visibility score and the engines it tracks
   - [Launchmetrics: US Open 2026, the brands that won $960.5M in Media Impact Value, edited November 30, 2026](https://www.launchmetrics.com/resources/blog/us-open-2026): Event total, top brand and the split by voice
   - [Lectra: Quarterly financial report as of September 30, 2026, published October 28, 2026](https://www.lectra.com/sites/default/files/investors_files/Lectra_Q39M2026_Financial%20Report_EN.pdf): Lectra's stake in Launchmetrics (63.2% in June 2025, 76.0% in June 2026) and its SaaS ARR
-  - [AMEC: Barcelona Principles 3.0, July 2020](https://amecorg.com/barcelona-principles-3-0-translations/): Principle 5: AVEs are not the value of communication
+  - [AMEC: Barcelona Principles 4.0, 2025](https://amecorg.com/amec-resources-centre-communication-measurement-evaluation-tools/barcelona-principles-4-0/): Principle 5: AVEs are invalid measures and should not be used
   - [FHCM: Paris Fashion Week next dates, read December 23, 2026](https://fhcm.paris/en/next-dates): Paris men's, women's and haute couture dates and seasons
   - [Camera Nazionale della Moda Italiana: Milano Fashion Week calendar, read December 23, 2026](https://www.cameramoda.it/en/): Milan men's and women's dates and seasons
   - [CFDA: Fashion Calendar, read December 23, 2026](https://fashioncalendar.com/fashion-calendar): New York Fashion Week dates; CFDA runs the official schedule
+  - [Lectra: annual financial report 2025 (PDF)](https://www.lectra.com/sites/default/files/investors_files/LECTRA_Rapport-financier-annuel_2025_EN.pdf): Launchmetrics' ARR of EUR 45 million at the end of 2025, up 8.7%
 
+## 8. Review (2026-12-23)
+
+Every claim in the 22 primers, their questions and their term cards was checked again on 2026-12-23. Six checkers each read a part against the sources. A second reader confirmed each fix before it was applied, and 32 more fixes came from that second reading.
+
+| Count | Number |
+| --- | --- |
+| Claims checked | 932 |
+| Wrong | 35 |
+| Outdated | 29 |
+| Not supported by the source given | 41 |
+| Not confirmed at the first check | 41 |
+| Fixes applied to the site files | 291 |
+| More edits: facts in other words, labels, shorter points and sources | @@ |
+
+What changed most:
+
+- YipitData owns its receipt and business panels, but it licenses data such as card transactions.
+- Kin gave legal reforms and fewer lawsuits as the reason for its South Florida rate cut, not cheaper reinsurance.
+- Aurora ran with an observer in the driver's seat until July 2026. It runs its own trucks today, and plans driver as a service from 2027.
+- Atlassian's migration assistant does move dashboards, filters and webhooks. Support for Connect apps ends on 2027-01-31.
+- Micron's payback on AI came mainly from manufacturing, and TrendForce expects NAND contract prices to fall from early 2027.
+- The safety committees at transit agencies come from the 2021 infrastructure law. The 2024 rule put them into the regulation.
+
+What stays unconfirmed is marked in the text: competitors that the employer does not name (Freestar, Kin), buying steps that are not published (YipitData, iManage, Penn Foster), and the transit ridership figure, which was read in a search result and not on the page. The full list of fixes with their sources is in `research_notes/Employer market primers review/findings.md`.

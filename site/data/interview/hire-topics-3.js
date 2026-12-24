@@ -49,6 +49,8 @@
       ],
       q: "\"Before we go further, what are your salary expectations?\"",
       a: "Thanks for asking early, it saves us both time. I saw the posted range of [the posted range], and from what I know about the role so far, I'd expect to land in the [middle or upper part] of it, given my experience with [the skill the posting names first]. Could you tell me how the level is set for this role, and where people at that level usually start? Base pay matters most to me, but I'm also interested in the bonus, the 401(k) match and the benefits, so I'm open to talking about the full package once we both know the fit is right. Is that range still current for this opening?",
+      short: "Thanks for asking early: it saves us both time. I saw the posted range of [the posted range], and given my experience with [the skill the posting names first], I'd expect to land in the [middle or upper part] of it. How is the level set for this role, and where do people at that level usually start? I'm also interested in the bonus, the 401(k) match and the benefits.",
+      points: ["**Anchor on their range.** The posted range, and where in it you expect to land.", "**A reason.** Tie your place in the range to a skill the posting names.", "**Pin down the level.** How the level is set, and where people at that level start.", "**The whole package.** Base first, then the bonus, the 401(k) match and the benefits.", "**No range posted?** Ask for the budgeted range before you give a number."],
       basis: "frame",
       own: "If no range is posted, ask for it first. Your own numbers are kept outside this public site.",
       s: "rgtrends indeed_salary va_payrange kalzumeus agan fairfax_faq"
@@ -58,6 +60,7 @@
       group: "pay",
       imp: "more",
       title: "Virginia's pay rules: posted ranges and no salary history",
+      why: "Since July 1, 2026, Virginia Code section 40.1-28.7:12 requires employers to put the pay, or a good-faith pay range, in every public and internal posting, and bars them from asking about or relying on your pay history. [[va_payrange]] So the pay talk for a Virginia job can start from the posted range, and asking for it is protected.",
       terms: ["pay-transparency", "salary-history-ban"],
       what: "Since July 1, 2026, Virginia Code section 40.1-28.7:12 requires employers to put the pay, or a good-faith pay range, in every public and internal posting, including promotions and transfers. It bars them from asking about or relying on your pay history, and from retaliating if you decline to share it or ask for the range. [[va_payrange]] The law came from SB 215 and HB 636, signed by Governor Spanberger on April 22, 2026. [[va_law ebg]]",
       table: {
@@ -91,6 +94,8 @@
       ],
       q: "\"What are you making in your current or last role?\" (a Virginia job)",
       a: "I'd rather keep the focus on this role and what it's worth. I saw the posted range of [the posted range], and it works for me. Based on my experience with [the skills the posting lists first], I'd expect to land in the [middle or upper half] of it. If it helps, I can tell you what matters most to me in the package: the base first, then the bonus and the 401(k) match. Could you tell me how the level is set for this role, and where in the range a person with [your years] years of experience usually starts?",
+      short: "I'd rather keep the focus on this role and what it's worth. I saw the posted range of [the posted range], and it works for me. With my experience in [the skills the posting lists first], I'd expect to land in the [middle or upper half] of it. Could you tell me how the level is set, and where someone with [your years] years of experience usually starts?",
+      points: ["**Turn to this role.** You'd rather focus on this role and what it's worth.", "**No old number.** Don't volunteer a past salary, least of all one below the range.", "**Use the range.** The posted range works, and where in it you'd land.", "**Ask about the level.** How it is set, and where someone with your years starts."],
       basis: "frame",
       s: "va_payrange doli_pay va_public va_law ebg williamsmullen ny_dol cooley md_faq dc_oag"
     },
@@ -99,6 +104,7 @@
       group: "pay",
       imp: "less",
       title: "Market pay for your job families",
+      why: "It matters mainly when no range is posted, or when a recruiter asks how you got your number. In the Washington metro area, median pay for these jobs runs about 10% to 43% above the US median [[bls_oews]], so a national figure undersells a Northern Virginia job.",
       what: "The newest federal pay data are BLS figures for May 2025, released May 15, 2026. In the Washington metro area, median pay for these computer and business jobs runs about 10% to 43% above the US median. [[bls_oews]] For a mid-level candidate the realistic zone is the metro 25th percentile to the median; the 75th percentile is a stretch. The data count base pay and commissions, but not stock or most bonuses, so total pay at big tech firms runs higher. [[bls_oews]] Many newer titles have no BLS code, so use the closest code as the floor and a printed range from a similar posting as the ceiling.",
       table: {
         head: ["Job family", "Closest BLS occupation", "DC metro, 25th percentile to median", "A printed range, December 2026"],

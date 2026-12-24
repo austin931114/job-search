@@ -103,6 +103,7 @@ In order of importance:
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ.
 - More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the posting requires ad tech experience and staying current with malvertising and industry trends; this subject gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: DevTools and HAR analysis are required, and both are gaps.
+- More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: reading ad tags and iframes in DevTools, and in-app SDK ad debugging with Charles, a nice to have in the posting.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: redirects are status codes and headers.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducing a report step by step.
 - More important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: cloaked ads show up only for some users and places.
@@ -124,8 +125,7 @@ In order of importance:
 
 Missing from the site (`adtech` covers the auction, header bidding with Prebid.js, Google Ad Manager line items, VAST, ads.txt, sellers.json and impression counts, and `ind-ad` the industry; checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
 - Malvertising and ad security, narrowed on 2026-12-23: `ind-ad` now gives Confiant's malvertising rate for 2025, the sessions that forced redirects hijacked that year, and one practice answer on handling a forced redirect. Still missing: how forced redirects, scareware, scam and prohibited creatives and cloaking work, and reproducing a report across device, browser, location and network: no subject teaches it; no match for cloaking or scareware (`websec` covers attacks on web apps).
-- Reading ad markup: ad tags, iframes and creative JavaScript, and tracing a redirect chain through them: no match for iframe or ad markup (`browser` covers developer tools in general).
-- In-app ad SDK debugging, named as a nice to have: no match for in-app SDK.
+- Tracing a redirect chain through ad tags and creative JavaScript to the creative, narrowed on 2026-12-23: Proxy and SDK debugging on web and mobile (`proxy-debug`) now covers iframes and their frame context in DevTools, reading an ad tag in Elements, DOM change breakpoints and the Network Initiator column, and `ind-ad`'s practice answer names the step, but no subject shows how to follow the chain from the ad markup to the creative.
 - Creative review as trust and safety work: blocking rules, false-positive and false-negative disputes with platforms, consistent decisions: no match (`ml` covers precision and recall only as model metrics).
 - Buy-side transparency: buyers.json and the DemandChain object that Confiant asks DSPs to adopt: no match for either (`adtech` covers sellers.json only).
 

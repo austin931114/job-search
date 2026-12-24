@@ -145,6 +145,7 @@ In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: take-homes of 24 to 48 hours are reported, and they are presented ([12] [28]) [candidate reports only].
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: covers this posting's tiered fraud cutoffs and what a cutoff trades away.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting names fraud, identity and payment processing; this explains synthetic identity and account takeover, why much synthetic fraud is booked as credit loss, how a pay-over-time lender earns, and score cutoffs with precision and recall.
+- More important: [Identity fraud and verification checks](../../site/subject.html?id=id-fraud) `id-fraud`: the posting names fraud and identity conversion, and the hiring manager may ask about step-up verification; it places each identity check in a lender's application with its step-up rules, and shows how a lender confirms fraud and counts the loss.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: a 2025 loop had an online test of mostly SQL, platform not named ([12]) [candidate reports only]; its part on SQL in a timed test, where the output must match exactly, applies to any platform.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the 2025 online test is reported without its platform or length ([12]) [candidate reports only]; ask which test it is and its rules before you start.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: precision and recall for fraud model cutoffs, and what to monitor while fraud labels are still arriving.
@@ -161,9 +162,7 @@ In order of importance:
 
 Changed on 2026-12-23 (review): Statistics and experiments moved up to fourth, after the July 2025 hiring manager round on experimentation; the two online test subjects moved below the posting's fraud topics, since only one loop reports a test; and Why this job, and why them? was added for the 2024 HR screens ([12] [29]).
 
-Missing from the site:
-- Step-up verification, and the identity check as a step in the application funnel: ind-fin and credit cover synthetic identity, account takeover, identity checks and score cutoffs, and bizcase covers the other funnel steps, but nothing covers step-up checks or where the identity check sits in a lender's funnel.
-- How a lender confirms fraud and counts the loss: ind-fin explains why much synthetic fraud is booked as credit loss and the fraud and dispute ratio that card networks watch, ml covers labels that arrive months late, stats prices a missed fraud loss, and products explains a dispute from the merchant's side, but nothing walks through how a lender labels confirmed fraud and counts its loss.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 
