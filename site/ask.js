@@ -1,7 +1,8 @@
 // The question engine: window.Ask. The unit is one interview question with its answer. learn.html, mock.html, plan.html,
 // practice.html and topics.html draw their pages from it. It holds no texts of its own:
 //   the answers    the topics and patterns of data/interview/ and the sections of data/guide/, found through data/subjects.js
-//   how often      data/asked.js (tools/build-asked.mjs makes it from the reports in research_notes/Asked questions by job)
+//   how often      data/asked.js, and where in data/asked-src.js (tools/build-asked.mjs makes both from the reports in
+//                  research_notes/Asked questions by job)
 //   the plan       plan.js: job families, rounds, employer cards, mixes, the clock and the ticks
 //   the ratings    the answer log of common.js, with the kind and the keys of interview.js ("say", "network#t-dns", "sec:dai-sql")
 // A ref names one question, as in read and deeper of data/subjects.js: "network#dns", "network#p-partial" or "dai-sql".
@@ -58,13 +59,20 @@
     });
     var q = (window.ASKED || {}).q || {};
     Object.keys(q).forEach(function (r) {
-      var to = moved(r), x = q[r], o = IX.asked[to], src = (x.src || []).map(function (i) { return window.ASKED.src[i]; });
-      IX.asked[to] = !o ? { ask: x.ask || '', also: x.also || [], n: x.n || 0, src: src }
-        : { ask: (o.n >= (x.n || 0) ? o.ask : x.ask) || o.ask || x.ask || '', also: uniq(o.also.concat(x.also || [])), n: o.n + (x.n || 0), src: o.src.concat(src).slice(0, 3) };
+      var to = moved(r), x = q[r], o = IX.asked[to];
+      IX.asked[to] = !o ? { ask: x.ask || '', also: x.also || [], n: x.n || 0 }
+        : { ask: (o.n >= (x.n || 0) ? o.ask : x.ask) || o.ask || x.ask || '', also: uniq(o.also.concat(x.also || [])), n: o.n + (x.n || 0) };
     });
     return IX;
   }
-  function asked(ref) { return index().asked[ref] || { ask: '', also: [], n: 0, src: [] }; }
+  function asked(ref) { return index().asked[ref] || { ask: '', also: [], n: 0 }; }
+  // Where a question was asked: at most 3 pages, as [label, address]. None before load() has brought data/asked-src.js.
+  function askedAt(ref) {
+    var I = index(), S = window.ASKED_SRC;
+    if (!S) return [];
+    if (I.from !== S) { I.from = S; I.at = table(); Object.keys(S.q).forEach(function (r) { var to = moved(r); I.at[to] = (I.at[to] || []).concat(S.q[r].map(function (i) { return S.src[i]; })).slice(0, 3); }); }
+    return I.at[ref] || [];
+  }
   // The topic of a question or of a task.
   function topicOf(ref) { ref = moved(ref); return index().topicOf[ref] || index().caseOf[ref] || ''; }
   function isTask(ref) { return own(index().caseOf, ref); }
@@ -101,10 +109,11 @@
     var texts = Object.keys(want).sort(function (a, b) { return nr[a] - nr[b]; });
     return texts.concat(P().kinds(['terms', 'diagrams', 'media']), uniq([].concat(refs || []).map(function (r) { return at(window.CHART_FILES, chartKey(r)); }).filter(Boolean)), window.Sections ? [] : ['sections.js'], window.InterviewGuide ? [] : ['interview.js']);
   }
-  // load(refs, cb), for questions and tasks: one load at a time, so that no file runs twice. fetchFiles skips the files that
-  // are there already.
+  // load(refs, cb, opts), for questions and tasks: one load at a time, so that no file runs twice. fetchFiles skips the files that
+  // are there already. opts.src false: the page does not say where a question was asked, so that file stays away. Tasks have none.
   var waiting = [], busy = false;
-  function load(refs, cb) { queue(files(refs), cb); }
+  function load(refs, cb, opts) { queue(files(refs).concat((opts && opts.src === false) || ![].concat(refs || []).some(isQuestion) ? [] : ['data/asked-src.js']), cb); }
+  function isQuestion(ref) { return topicOf(ref) && !isTask(ref); }
   function queue(list, cb) { waiting.push([list, cb]); if (!busy) nextLoad(); }
   function nextLoad() {
     var x = waiting.shift();
@@ -288,11 +297,12 @@
     ref = moved(ref);
     var id = isTask(ref) ? '' : topicOf(ref), s = id && subject(id), p = place(ref), a = asked(ref), x = null, c = null;
     if (!s) return null;
-    var out = { ref: ref, topic: id, topicName: s.name, title: plain(p ? p[0] : ref).replace(/^Follow-up chains?: /, '').split(': ')[0], also: a.also, src: a.src, imp: impOf(ref) };
+    var out = { ref: ref, topic: id, topicName: s.name, title: plain(p ? p[0] : ref).replace(/^Follow-up chains?: /, '').split(': ')[0], also: a.also, imp: impOf(ref) };
     function get(k, f) { Object.defineProperty(out, k, { enumerable: true, get: f }); }
     ['n', 'freq'].forEach(function (k) { get(k, function () { c = c || count(ref, o); return c[k]; }); });
     get('freqText', function () { return FREQ[out.freq]; });
     get('loaded', function () { return !!part(ref); });
+    get('src', function () { return askedAt(ref); });
     get('ask', function () { return a.ask || ownAsk(ref) || out.title; });
     get('chart', function () { return chartOf(ref); });
     Object.keys(EMPTY).forEach(function (k) { get(k, function () { x = x || draw(ref); return (x && x[k]) || EMPTY[k]; }); });

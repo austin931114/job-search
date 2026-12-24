@@ -226,7 +226,7 @@
           box.innerHTML = body(o, P().load().beh);
           A().fix(box);
           wire(box);
-        });
+        }, { src: false });
       });
     }, { need: ['terms'] });
   }

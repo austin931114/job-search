@@ -344,6 +344,12 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   });
   check('a page that loads its files one topic after the other shows the same answers', calls === order.length && !wrong.length, some(wrong));
   check('no file runs twice', new Set(w.ran).size === w.ran.length, w.ran.filter((f, i) => w.ran.indexOf(f) !== i).join());
+  // Where a question was asked (data/asked-src.js) comes with the answers, and only then.
+  const src = 'data/asked-src.js', s1 = open(''), ref = Object.keys(W.ASKED_SRC.q).filter((r) => A.moved(r) === r && W.ASKED_SRC.q[r].length === 3)[0], q1 = s1.Ask.q(ref, null), none = q1.src.length;
+  s1.Ask.load([].concat(...topics.map((id) => A.topic(id).cases)).slice(0, 3), () => {}); s1.Ask.load([ref], () => {}, { src: false });
+  const off = s1.ran.indexOf(src);
+  s1.Ask.load([ref], () => {});
+  check('where a question was asked is loaded with its answer, not before, not for tasks, and not when the page does not show it', none === 0 && off < 0 && s1.ran.indexOf(src) > 0 && q1.src.length === 3 && q1.src.every((x) => x.length === 2 && x[0] && /^https?:/.test(x[1])) && JSON.stringify(q1.src) === JSON.stringify(A.q(ref, null).src), none + ' ' + off + ' ' + JSON.stringify(q1.src));
   const one = open(''), t = one.Ask.topic('dns'), n = one.ran.length;
   one.Ask.load(t.core, () => {});
   const text = one.ran.slice(n).filter((f) => /data\/(interview|guide)/.test(f)), size = text.reduce((s, f) => s + fs.statSync(path.join(SITE, f)).size, 0);
@@ -429,13 +435,20 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('until they are taken away, also under the old name', Object.keys(w.Prep.load().planDone['job:aws-support:tech']).join() === 'b3', Object.keys(w.Prep.load().planDone['job:aws-support:tech']).join());
 }
 
-// ---------------------------------------------------------------- the reports (data/asked.js)
+// ---------------------------------------------------------------- the reports (data/asked.js and data/asked-src.js)
 {
-  const X = W.ASKED, bad = [];
-  Object.keys(X.q).forEach((r) => { const x = X.q[r]; if (!A.topicOf(r) || A.case(r)) bad.push(r); (x.src || []).forEach((i) => { const s = X.src[i]; if (!s || !s[0] || !/^https?:\/\//.test(s[1])) bad.push(r + ' source'); }); if ((x.src || []).length > 3) bad.push(r + ' has too many sources'); });
+  const X = W.ASKED, Y = W.ASKED_SRC, bad = [];
+  Object.keys(X.q).forEach((r) => { if (!A.topicOf(r) || A.case(r)) bad.push(r); });
+  Object.keys(Y.q).forEach((r) => { if (!X.q[r] || !X.q[r].n) bad.push(r + ' has a source and no report'); Y.q[r].forEach((i) => { const s = Y.src[i]; if (!s || !s[0] || !/^https?:\/\//.test(s[1])) bad.push(r + ' source'); }); if (Y.q[r].length > 3) bad.push(r + ' has too many sources'); });
   Object.keys(X.jobs).forEach((f) => { if (jobs.indexOf(f) < 0) bad.push(f); KINDS.forEach((k) => (X.jobs[f][k] || []).forEach((x) => { if (!A.topicOf(x[0])) bad.push(f + ' ' + x[0]); })); });
   check('the reports name questions that exist', !bad.length, some(bad));
-  check('asked.js stays small', fs.statSync(path.join(SITE, 'data', 'asked.js')).size < 500 * 1024);
+  const file = (f) => fs.readFileSync(path.join(SITE, 'data', f), 'utf8');
+  check('asked.js stays small, because every page loads it', file('asked.js').length < 500 * 1024 && !X.src && !Object.keys(X.q).some((r) => X.q[r].src), Math.round(file('asked.js').length / 1024) + ' KB');
+  // The builder has a stand-in for the browser too, and nobody runs it for days. So it runs here, into a folder of its own.
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'asked-')), out = require('child_process').spawnSync(process.execPath, [path.join(__dirname, '..', 'tools', 'build-asked.mjs'), '', path.join(dir, 'asked.js')], { encoding: 'utf8' });
+  const old = ['asked.js', 'asked-src.js'].filter((f) => !fs.existsSync(path.join(dir, f)) || fs.readFileSync(path.join(dir, f), 'utf8') !== file(f));
+  fs.rmSync(dir, { recursive: true });
+  check('asked.js and asked-src.js are what tools/build-asked.mjs makes of the reports today. If not, run it', out.status === 0 && !old.length, old.join(' and ') + ' ' + out.stderr.split('\n').filter((l) => /Error/.test(l)).join());
 }
 
 console.log('\n' + pass + ' passed' + (fail ? ', ' + fail + ' FAILED' : ''));

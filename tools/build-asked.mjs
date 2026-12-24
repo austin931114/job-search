@@ -1,4 +1,5 @@
-// Makes site/data/asked.js: how often each question of the site was asked in reported interviews, by job family and round.
+// Makes site/data/asked.js: how often each question of the site was asked in reported interviews, by job family and round. And next to
+// it asked-src.js: where it was asked. Every page loads the first one, and the second one comes with the answers that show it.
 //   node tools/build-asked.mjs ["folder with the question banks"] ["file to write", for a trial]
 // Without a folder it reads research_notes/Asked questions by job. The same input gives the same file. Run it again after a
 // change to the banks, to data/subjects.js or data/moved.js, or to the fields "at" and "same" of the short items in data/interview/.
@@ -6,17 +7,19 @@
 // question, and refs { ref: { ask, also } } with its wording. jobs: job families, or ["*"] for every family. Every .json file of the
 // folder that has rows is read, so a new bank needs no change here. A report is a page and its year: a question that one report names
 // twice, or that two banks took from the same report, counts once.
-// What it writes:
-//   src    the pages that questions were reported on: [label, url]
-//   q      every question: ask (the question as an interviewer says it), also (other wordings), n (reports) and src (at most 3, by
-//          their place in the list src)
+// What it writes to asked.js:
+//   q      every question: ask (the question as an interviewer says it), also (other wordings) and n (reports)
 //   jobs   by family and round, most asked first: [ref, reports for this round], then [ref, 0, reports for the family's other
 //          rounds] when the study sheets of this round cover its topic, then for a first call [ref, 0, 0], what recruiters ask in
 //          other families. ask.js puts what no report names behind them
 //   of     by family and round, the number of interviews reported, so that ask.js can say how often a question comes
 //   more   by topic, the files of data/interview/ with its short items (Ask.loadMore)
+// And to asked-src.js:
+//   src    the pages that questions were reported on: [label, url]
+//   q      by question, at most 3 of these pages, by their place in the list src
+// It also keeps both files in the list of site/data/files.js.
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = path.join(ROOT, 'site'), OUT = process.argv[3] || path.join(SITE, 'data', 'asked.js');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = path.join(ROOT, 'site'), OUT = process.argv[3] || path.join(SITE, 'data', 'asked.js'), OUT2 = OUT.replace(/\.js$/, '') + '-src.js';
 const DIR = process.argv[2] || path.join(ROOT, 'research_notes', 'Asked questions by job'), KINDS = ['recruiter', 'test', 'tech', 'final'];
 
 // Questions for the texts that have none of their own.
@@ -113,14 +116,14 @@ function sources(list) {
   [true, false].forEach((other) => good.forEach((r) => { if (out.length < 3 && !out.some((x) => x.url === r.url || (other && host(x.url) === host(r.url)))) out.push(r); }));
   return out.map((r) => [r.label, r.url]);
 }
-const q = {}, all = {};
+const q = {}, q2 = {}, all = {};
 refs.forEach((ref) => {
   const words = (said[ref] || []).slice().sort((a, b) => b.n - a.n), best = words.find((x) => x.ask), mine = byRef[ref] || [];
   const title = ((w.PLACES || {})[ref] || [''])[0], o = { ask: bare(ownAsk(ref) || (best && best.ask) || marketAsk(ref, title) || Ask.q(ref, null).ask) };
   const also = [...new Map(words.flatMap((x) => (x === best ? [] : [x.ask]).concat(x.also)).filter((x) => x && !INVITE.test(x) && same(x) !== same(o.ask)).map((x) => [same(x), x])).values()].slice(0, 3);
   all[ref] = distinct(mine);
   if (also.length) o.also = also;
-  if (mine.length) { o.n = all[ref]; const src = sources(mine); if (src.length) o.src = src; }
+  if (mine.length) { o.n = all[ref]; const src = sources(mine); if (src.length) q2[ref] = src; }
   q[ref] = o;
 });
 
@@ -162,14 +165,22 @@ Object.keys(more).forEach((id) => {
   more[id] = w.DATA_FILES.interview.filter((f) => more[id].has(f) || guides.some((g) => f === 'data/interview/' + g + '-sources.js')).map((f) => f.slice('data/interview/'.length, -3)).join(' ');
 });
 
-// ---------------------------------------------------------------- the file
+// ---------------------------------------------------------------- the files
 // Many questions name the same page: each page is written once.
 const src = [], placed = {};
-Object.keys(q).sort().forEach((r) => { if (q[r].src) q[r].src = q[r].src.map((x) => { const k = x.join(' '); if (!(k in placed)) { placed[k] = src.length; src.push(x); } return placed[k]; }); });
+Object.keys(q2).sort().forEach((r) => { q2[r] = q2[r].map((x) => { const k = x.join(' '); if (!(k in placed)) { placed[k] = src.length; src.push(x); } return placed[k]; }); });
 const lines = (o) => Object.keys(o).sort().map((k) => JSON.stringify(k) + ': ' + JSON.stringify(o[k])).join(',\n');
 const made = banks.map((b) => b.made || b.date || '').concat('2026-12-23').sort().pop();
-fs.writeFileSync(OUT, '// Written by tools/build-asked.mjs from ' + distinct(every) + ' reports in ' + banks.length + ' question banks. Do not edit it by hand.\n' +
-  'window.ASKED = { made: ' + JSON.stringify(made) + ', src: [\n' + src.map((x) => JSON.stringify(x)).join(',\n') + '\n], q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ' };\n');
-console.log(refs.length + ' questions, ' + Object.keys(byRef).length + ' of them reported, ' + distinct(every) + ' reports with ' + every.length + ' rows in ' + banks.length + ' banks, ' + Math.round(fs.statSync(OUT).size / 1024) + ' KB');
+const top = '// Written by tools/build-asked.mjs from ' + distinct(every) + ' reports in ' + banks.length + ' question banks. Do not edit it by hand.\n', size = (f) => Math.round(fs.statSync(f).size / 1024) + ' KB';
+// In one step each, because a page may read them at any time.
+const write = (f, text) => { fs.writeFileSync(f + '.new', text); fs.renameSync(f + '.new', f); };
+write(OUT2, top + 'window.ASKED_SRC = { src: [\n' + src.map((x) => JSON.stringify(x)).join(',\n') + '\n], q: {\n' + lines(q2) + '\n} };\n');
+write(OUT, top +
+  'window.ASKED = { made: ' + JSON.stringify(made) + ', q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ' };\n');
+console.log(refs.length + ' questions, ' + Object.keys(byRef).length + ' of them reported, ' + distinct(every) + ' reports with ' + every.length + ' rows in ' + banks.length + ' banks, ' + size(OUT) + ' and ' + size(OUT2) + ' for the sources');
+if (!process.argv[3]) {
+  const F = path.join(SITE, 'data', 'files.js'), old = fs.readFileSync(F, 'utf8'), now = old.replace(/"asked": \[[^\]]*\]/, '"asked": [\n    "data/asked.js",\n    "data/asked-src.js"\n  ]');
+  if (now !== old) write(F, now);
+}
 if (banks.length < before) console.log('Look out: the file before this run came from ' + before + ' banks. Is a bank missing in ' + DIR + '?');
 if (problems.length) console.log(problems.length + ' problems:\n' + problems.slice(0, 40).join('\n'));

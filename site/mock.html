@@ -72,13 +72,13 @@
     // The second step of a set for an online test is a quick quiz.
     if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
     if (!plan && !x.set && !x.topics && !x.refs && !x.again && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }
-    if (resume()) { A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }); return; }
+    if (resume()) { A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }, { src: false }); return; }
     var c = X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }
     // The questions of the set first, then the earlier ones that are due again.
     var own = c.refs.length - (c.older || 0);
     S = { at: Date.now(), set: c.set || 0, i: 0, done: false, list: P.shuffle(c.refs.slice(0, own)).map(function (r) { return { ref: r }; }).concat(P.shuffle(c.refs.slice(own)).map(function (r) { return { ref: r, old: true }; })) };
-    A.load(c.refs, show);
+    A.load(c.refs, show, { src: false });
   }, { more: function () { return SP.cardFiles(X.plan()); } });
 
   // ------------------------------------------------------------ the session in this tab

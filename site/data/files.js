@@ -465,7 +465,8 @@ window.DATA_FILES = {
     "data/workstyles.js"
   ],
   "asked": [
-    "data/asked.js"
+    "data/asked.js",
+    "data/asked-src.js"
   ],
   "search": [
     "data/search.js"

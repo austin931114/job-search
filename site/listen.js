@@ -111,7 +111,7 @@
     A.load(c.refs, function () {
       S = { refs: c.refs, set: c.set || 0, i: 0, j: 0, on: false, rated: {}, steps: null, left: 0 };
       start();
-    });
+    }, { src: false });
   }, { more: function () { return SP.cardFiles(X.plan()); } });
 
   function back() { return plan ? '<a class="back" href="' + esc(A.href.plan(plan)) + '">My plan</a>' : '<a class="back" href="' + esc(P.href('practice.html')) + '">Practice</a>'; }
