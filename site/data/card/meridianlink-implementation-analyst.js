@@ -237,7 +237,7 @@ window.CARD["meridianlink-implementation-analyst"] = {
   }
  ],
  "missing": [
-  "Billable professional services: utilization targets and tracking time on client projects."
+  "Billable professional services: utilization targets and tracking time on client projects. The Woolpert market primer only defines utilization and billable hours."
  ],
  "market": "market-meridianlink"
 };

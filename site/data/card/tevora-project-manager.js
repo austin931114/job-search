@@ -181,7 +181,7 @@ window.CARD["tevora-project-manager"] = {
   }
  ],
  "missing": [
-  "Consulting engagement basics: running the kickoff meeting, utilization and billable hours.",
+  "Consulting engagement basics: running the kickoff meeting, utilization targets and tracking time on client projects. The Woolpert market primer only defines utilization and billable hours.",
   "CAPM basics: a desirable certificate."
  ]
 };

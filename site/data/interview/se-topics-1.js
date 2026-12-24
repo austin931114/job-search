@@ -576,7 +576,7 @@
       checks: [
         "Ask who will be in the room, and what their jobs are.",
         "Prepare two openings: one for engineers, one for executives.",
-        "Plan 18 minutes of talk for a slot of 20. Keep a few extra slides for questions. [[dg_sa]]",
+        "Plan 18 minutes of talk for a slot of 20. Keep three to five extra slides for detailed questions. [[dg_pres]]",
         "Write down the five questions that you hope nobody asks. Answer them out loud.",
         "Leave out names and numbers that belong to an employer, and say that you did."
       ],

@@ -133,7 +133,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Billable professional services: utilization targets and tracking time on client projects.
+- Billable professional services: utilization targets and tracking time on client projects. The Woolpert market primer only defines utilization and billable hours.
 
 ## Gaps and how to answer them (Less important)
 

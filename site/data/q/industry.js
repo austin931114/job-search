@@ -79,7 +79,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["analyst", "support", "solutions", "data-ai"],
     "imp": { "analyst": "more", "support": "less", "solutions": "less", "data-ai": "less" },
-    "q": "A buy now, pay later lender grows its purchase volume by 30%. Its loan losses and funding costs grow much faster. Which number shows the problem first?",
+    "q": "A buy now, pay later lender grows its purchase volume by 30%. Its loan losses and funding costs grow much faster. Which of these numbers shows the problem first?",
     "o": [
       "Gross merchandise volume, the value of all the purchases",
       "Revenue less transaction costs, as a share of the volume",
@@ -251,14 +251,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "The 25% tariff on advanced chips covers servers in US data centers",
       "AI chips run on the same memory as other servers, so it sells out",
-      "AI memory needs about three times the silicon for each bit",
+      "AI memory takes several times the silicon per bit, so less is left",
       "Memory makers closed factories before the boom, and can't reopen them"
     ],
     "a": [2],
-    "e": "AI chips use HBM, memory stacked in layers, and the same factories make it. Micron said in December 2026 that each bit of HBM3E takes about three times the wafer area (silicon) of a standard bit, which slows the supply of ordinary memory in 2027 and 2028. So order early.",
+    "e": "AI chips use HBM, memory stacked in layers. Micron said in December 2026 that it takes about three times the wafers (silicon discs) of standard memory for the same number of bits, nearing four with newer kinds, and that this holds back the growth of memory supply in 2027 and 2028. So order early.",
     "w": [
       "That tariff, of January 2026, leaves out chips for US data centers.",
-      "AI chips use HBM, a special stacked memory, and it is the making of HBM that takes up the factories.",
+      "AI chips use HBM, a special stacked memory, and making it uses up the silicon that ordinary memory needs.",
       "",
       "Micron is building new factories, but HBM takes so much of the output that ordinary memory stays short."
     ],
@@ -567,7 +567,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Nobody yet, since a fix may be ready within a few hours"
     ],
     "a": [1],
-    "e": "The dealer is your customer: it sells the system, installs it and answers the homeowner's call. Alarm.com works this way, only through thousands of service providers. Most of its revenue comes through them: software and license fees were $191.2 million of $279.4 million in the third quarter of 2026.",
+    "e": "The dealer is your customer: it sells the system, installs it and answers the homeowner's call. Alarm.com works this way, only through thousands of service providers. About two thirds of its revenue in the third quarter of 2026 was software and license fees, so a bad release reaches every dealer's customers.",
     "w": [
       "They call the dealer, and a message that goes past the dealer confuses both.",
       "",
@@ -609,7 +609,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "solutions": "less", "support": "less" },
     "q": "On July 13, 2026 the Pentagon paused the next phase of CMMC, its security check for suppliers. A small supplier asks you: \"So we can stop, right?\" What do you say?",
     "o": [
-      "\"No, only that phase waits. The controls and self-checks still apply.\"",
+      "\"No, only that phase waits. Controls and self-checks still apply.\"",
       "\"Yes, the program is over, and your old contracts are now enough.\"",
       "\"Yes, until a customer asks for it, and then there is time enough.\"",
       "\"No, the outside audits start again on January 1, 2027, as planned.\""
@@ -775,9 +775,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "less", "analyst": "less" },
-    "q": "A visitor from California opens your site. The browser sends Global Privacy Control, a signal that says \"do not sell or share my data\". The visitor clicks nothing. What should the site do?",
+    "q": "A visitor from California opens your company's site, which shares data with ad partners. The browser sends Global Privacy Control, a signal that says \"do not sell or share my data\". The visitor clicks nothing. What should the site do?",
     "o": [
-      "Treat the signal as an opt-out, and stop selling their data",
+      "Treat the signal as an opt-out, and stop sharing their data",
       "Ignore the signal until the visitor picks an option on the page",
       "Block the visitor from the page until they accept the cookies",
       "Follow the signal only after the visitor confirms it by email"

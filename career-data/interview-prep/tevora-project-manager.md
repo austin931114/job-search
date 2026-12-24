@@ -95,7 +95,7 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - Can skip: none. No source shows a round that leaves a topic out. The rest of Primavera P6, Procore, capital projects and coding subjects are left off because the posting does not ask for them (no reports either way).
 
 Missing from the site:
-- Consulting engagement basics: running the kickoff meeting, utilization and billable hours.
+- Consulting engagement basics: running the kickoff meeting, utilization targets and tracking time on client projects. The Woolpert market primer only defines utilization and billable hours.
 - CAPM basics: a desirable certificate.
 
 ## Gaps and how to answer them (Less important)
