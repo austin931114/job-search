@@ -1,8 +1,0 @@
-flowchart TD
-  accTitle: Database is back, but the app is still down
-  accDescr: The database was ready after a minute, so read the app's errors. Connection closed means it kept dead connections. A connect timeout means it still has the old IP address.
-  a([Database ready, app down]) --> q{{App log says<br/>what?}}:::key
-  q -->|connection closed| d[Dead connections]
-  q -->|connect timeout| o[Old IP address]
-  d --> p[Pool tests them]
-  o --> s[Short DNS cache]
