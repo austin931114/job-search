@@ -64,7 +64,7 @@ The coordinator's rows check what the audit left and where it sits on the site, 
 | Meta's data engineer screen: "5 questions in about 25 minutes" | research_notes/Data AI interview question bank/sql.md:245 | https://www.aced.io/guides/meta-data-engineer-interview ("60 minutes in CoderPad", five questions in each half, three correct in each half) | Imprecise, fixed | Two halves of 5 SQL and 5 Python questions, about 25 minutes each, as research/46:300 already says |
 | Dataeng reviewer facts re-checked by the coordinator: ZooKeeper gone in Kafka 4.0; share groups production ready in 4.2; KIP-848 GA with consumer opt-in; Snowflake Kafka connector v4 uses only Snowpipe Streaming and is the one recommended | dataeng#kafka next 5, dataeng#sfchange more 5 (dataeng-topics-3.js:71) | Apache Kafka 4.0.0 post (2025-03-18) and 4.2.0 post (2026-02-17); docs.snowflake.com user-guide/kafka-connector/migrate-v3-to-v4 ("Snowpipe Streaming only") and kafka-connector-overview ("Use ... (v4) for all new implementations") | Correct | |
 | Drill numbers: the coordinator's brief told reviewers to count drills from p0, but the page numbers them from 1 (site/interview.js:219), so pointers the reviewers wrote into notes were one too low, and pointers written earlier in the day were already stale | research/46 and the coverage notes (about 139 pointers) | node load of each guide's G.practice; for example DE-004 pointed at "three days in a row" instead of drill 41 on cumulative snapshots | Wrong, fixed | A helper rechecked every pointer against the drill each line means; see "Drill pointers" below. In the reviewers' tables below, drill numbers still count from p0 |
-| "Exponent" still names the prep site in the data engineering bank | research_notes/Data AI interview question bank/data-engineering.md:125, 131, 139 | site/data/sites.js:12 ("Aced, formerly Exponent"); the links already go to aced.io | Left open | Old name of the same vendor; the links are right |
+| "Exponent" still names the prep site in the data engineering bank | research_notes/Data AI interview question bank/data-engineering.md:125, 131, 139 | site/data/sites.js:12 ("Aced, formerly Exponent"); the links already go to aced.io | Imprecise, fixed after the review | Old name of the same vendor. All 15 mentions now say Aced, and the first one says it was formerly called Exponent; the links are unchanged. See "Fixes after the review" |
 | AI reviewer's Claude sampling fix: API version 2026-10-21 takes no temperature, top_p or top_k; on 2023-06-01, Claude 4.7 and later take only temperature 1 and top_p 0.99, and never both | aieng#b-sampling; the same rule in follow-ups of aieng#e-halluc and aieng#d-stream and in drill 11 on the page | https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration (Sampling parameters table) and https://platform.claude.com/docs/en/api/migration-2026-10-21 ("returns a 400 error, even at the parameter's default value") | Correct | |
 | AI reviewer's additions: the EEOC vote of 2026-12-08 to rescind the four-fifths rule, effective 30 days after publication; NIST's draft SI RMF 2.0 of 2026-12-09, comments until 2027-02-08 | aieng#ps-govern, aieng drill 40 on the page, aieng-sources.js eeoc_ugesp and nist_page | eeoc.gov press release 12-08-2026 ("voted 2-1 to approve a final rule rescinding the selection standards"; recordkeeping kept); nist.gov/itl/ai-risk-management-framework | Correct | The rule rescinds the selection standards, not the recordkeeping parts |
 | AI reviewer's MCP facts: 2026-07-28 is the current version; no initialize handshake or sessions; version and capabilities in each request; `server/discover`; roots, sampling and logging deprecated, removal no earlier than 2027-07-28 | aieng#a-frame more 3 and 4 (aieng-topics-1.js:112-113) | modelcontextprotocol.io specification/versioning ("The current protocol version is 2026-07-28"), 2026-07-28/changelog and 2026-07-28/deprecated ("Earliest removal") | Correct | |
@@ -1074,7 +1074,7 @@ Reviewer: analytics. Date: 2026-12-23. The scripts and outputs (recompute.py, ne
 | Coverage DE-056 (what is a dbt incremental model) Covered | dataeng-topics-3.js dataeng#dbtinc | DE-056; dbt run in dbt-core 1.12.8 with dbt-duckdb (earlier row) | Correct | |
 | Coverage DE-057 (your experience with dbt incremental models) Covered | dataeng#dbtinc q, next 3 | DE-057 | Correct | The story itself must be the owner's own |
 | Coverage DE-070 (real time ad clicks: batch against streaming, idempotency, late data) Covered | dataeng-topics-4.js dataeng#clicks more 2, next 2 | DE-070 | Correct | |
-| Vendor called "Exponent" in the DE bank (15 mentions) | research_notes/Data AI interview question bank/data-engineering.md:125-235 | https://www.aced.io/blog/top-data-engineering-interview-questions | Left open | Naming only: the site is now Aced (formerly Exponent); links are right. Not edited, to keep the bank as collected |
+| Vendor called "Exponent" in the DE bank (15 mentions) | research_notes/Data AI interview question bank/data-engineering.md:125-235 | https://www.aced.io/blog/top-data-engineering-interview-questions | Imprecise, fixed after the review | Naming only: the site is now Aced (formerly Exponent). Renamed at the coordinator's request; the 10 aced.io links are unchanged |
 
 ### Counts
 
@@ -1119,8 +1119,8 @@ Paths are repo-relative; a bare aieng-*.js name means site/data/interview/aieng-
 | "Some current models do not accept a temperature setting at all" | aieng-topics-2.js:433 e-halluc next 1 | thinking configuration page | Imprecise, fixed | Now: newest API version takes none, the older one only the default of 1 |
 | "Some current models no longer accept the setting at all" | aieng-practice.js:30 p10 | thinking configuration page | Imprecise, fixed | Same wording fix |
 | "some current models reject temperature outright" (playground) | aieng-topics-3.js:48 d-stream next 4 | thinking configuration page | Imprecise, fixed | Same fix; also fixed the copy in research_notes/Data AI interview question bank/coverage-ai-llm.md:600 |
-| Same wording in the temperature term card, also[0].ex: "some newer models do not accept a temperature at all" | site/data/t/aiml.js:1271 | thinking configuration page | Left open | Term card: not mine to edit; listed for the owner |
-| Temperature card ex: a policy bot "runs at a low temperature, such as 0 to 0.2" | site/data/t/aiml.js:1243 | thinking configuration page | Left open | Not settable on current Claude models (the card's own test field says so); term card, listed only |
+| Same wording in the temperature term card, also[0].ex: "some newer models do not accept a temperature at all" | site/data/t/aiml.js:1271 | thinking configuration page | Left open | Term card: not mine to edit; listed for the owner. Left after the review too: a merged card shows its main wording only, so the site never shows this one |
+| Temperature card ex: a policy bot "runs at a low temperature, such as 0 to 0.2" | site/data/t/aiml.js:1243 | thinking configuration page | Imprecise, fixed after the review | Not settable on current Claude models (the card's own test field says so). The example now starts "On a model that accepts a temperature" and adds that some newer models, such as Claude models from Opus 4.7 on, take only the default, so the request leaves temperature out |
 | Temperature and top-p cards: test and vs fields (only default on 4.7+, none on 2026-10-21, both together a 400) | site/data/t/aiml.js:1244-1245, 1292 | thinking configuration page | Correct | |
 | ml-24: lower the temperature; caveat that Claude models from Opus 4.7 on take only the default | site/data/q/aiml.js:642 ml-24 | thinking configuration page | Correct | No edit needed |
 | dai-llm temperature row and 60-second answer (only default from Opus 4.7, 400 on 2026-10-21, Sonnet 4.6 still takes lower values, both together a 400) | site/data/guide/data-ai.js:147 dai-llm | thinking configuration page | Correct | Not mine to edit; nothing to list |
@@ -1325,7 +1325,7 @@ Each row is one claim or one group of like claims (some rows group several drill
 
 ## Words that open the wrong term card
 
-For the industry review, which owns the term card spellings. Nothing here was changed.
+Found in the review, when nothing here was changed. After the other reviews had finished, the coordinator asked for them to be fixed in the term data (`site/data/t`); "Fixes after the review" below says what changed. One word, "glue", needs `site/gloss.js` and went to the fast-prep session.
 
 - Analytics guide (role analyst) and coding guide: "DuckDB" opens `athena-duckdb`, the Athena engine card. The text means the local DuckDB database used to test SQL.
 - Credit and fraud risk subject: "lagging indicators" opens `leading-indicator`, which defines leading indicators as "the preventive work that drives results", with a program example. In a card portfolio case they are early signs of losses, such as early delinquency.
@@ -1353,3 +1353,47 @@ For the industry review, which owns the term card spellings. Nothing here was ch
   - "prompt injection" opens `indirect-prompt-injection`.
 - BI guide (role bi-ae), confirmed from the BI reviewer's list: "Tableau" and "DAX" open `power-bi`; "semantic model" opens `semantic-layer`.
 - No longer wrong: "static" no longer opens the ESD card on the BI pages, so "static RLS" is safe to write. "operator" no longer opens `account-hierarchy` on the coding guide. "dashboard" no longer opens `power-bi`, and "leading indicator" opens no card on the analytics guide.
+
+## Fixes after the review
+
+Made on 2026-12-23, at the coordinator's request, after the other reviews of these files had finished. Before each card change went in, a copy of the card choice in `site/gloss.js` ran over every interview guide, study guide section, quiz question and subject page, to list every place where a word would open a different card. The pages were then checked in the browser (interview guides for the analyst, data and AI, and BI roles; the study guides for support and data and AI; the credit subject). `node tools/subject-picks.js`, `node check-data.js` (no problems) and `node tests/serve-test.js` (51 passed) ran after the changes.
+
+| Item | File | Change |
+|---|---|---|
+| Temperature card example | site/data/t/aiml.js (temperature, ex) | Now starts "On a model that accepts a temperature", keeps 0 to 0.2 for a policy bot, and adds that some newer models, such as Claude models from Opus 4.7 on, take only the default, so the request leaves temperature out. The merged wording under also is not shown on the site and was left. |
+| Prep site name | research_notes/Data AI interview question bank/data-engineering.md | All 15 mentions of Exponent now say Aced, and the first says "Aced was formerly called Exponent". The 10 aced.io links are unchanged. |
+| Words that open the wrong card | site/data/t (13 files) | The card changes below. |
+
+Card changes (spellings are what a card's match list catches):
+
+- `athena-duckdb` (analytics.js): made local, so "DuckDB" opens it only on pages about Athena and analytics on AWS.
+- `cross-join` (analytics.js): "join condition" removed.
+- `exactly-once-semantics` (streaming.js): "at-least-once" removed, so it opens the `at-least-once` card, as "at least once" did.
+- `flink-window` (streaming.js): "sliding window" and "sliding windows" removed. On the coding guide they now open `sliding-window`, the array pattern.
+- `dbt-unit-test` (dbt.js): made local, with the BI rounds topic added. "Unit test" opens it on dbt pages and the BI guide; on the coding guide it opens the general `unit-test` card, and on the AI, AI tools, DevOps and online test pages it opens no card.
+- `dbt-dag` (dbt.js): BI rounds topic added, so the BI guide's "DAG" line keeps the dbt card.
+- `dbt-data-test` (dbt.js): "dbt tests" added; it opened `dbt-build`.
+- `airflow-dag` (pipelines.js): "DAG" and "directed acyclic graph" added, so the Airflow passages of the data engineering and data and AI pages open the Airflow card. dbt passages still open `dbt-dag`.
+- `tpm-quota` (llm.js): "429" removed. Subject pages now open the `http-429` card; the coding and AI guides open no card for it.
+- `foundry-guardrails` (llm.js): "guardrails" replaced by "Foundry guardrails", so the general idea opens no Azure card.
+- `left-join` (sql.js): "outer join" removed.
+- `delta-merge` (cloud.js): "upsert" removed; "upsert" now opens the general `upsert` card.
+- `microsoft-fabric` (cloud.js): "Azure Data Factory" and "Azure Synapse" removed. They are separate Azure services, and one of the places was the owner's own work history.
+- `snowflake-flatten` (cloud.js): "VARIANT" removed, so the Databricks and Delta Lake VARIANT type no longer opens the Snowflake FLATTEN card. In the 5 Snowflake passages that lost a link, "FLATTEN" still opens the same card.
+- `emr-step` (bigdata.js): made local, so "step log" and "action on failure" open it only on Hadoop and EMR pages.
+- `db-snapshot` (databases.js): made local, so "snapshot" opens it only on database pages. Elsewhere it had opened for dbt snapshots, Lambda SnapStart, virtual machine and etcd snapshots, Entra access reviews and memory snapshots.
+- `parallel-run` (design.js): "side by side" removed.
+- `power-bi` (analysis.js): "Tableau" and "DAX" removed. Its short text still says that DAX is its formula language and that Tableau is a similar tool.
+- `semantic-layer` (metrics.js): keeps "semantic model". Its more text now ends with what a Power BI semantic model is: called a dataset until 2023, it holds the tables, relationships and DAX measures that its reports read (Microsoft Learn, "New name for Power BI datasets").
+- `leading-indicator` (cost.js): the short text and the example now cover lending too: the share of accounts 30 or more days late at month 3 (leading) against the loss at month 12 (lagging), next to the program example. The credit case uses that pair.
+
+Left as they were:
+
+- "prompt injection" keeps `indirect-prompt-injection`. Its comparison field already explains direct injection, and most passages mean instructions hidden in content.
+- "glue" in "glue code" (AI guide) and "Shell to glue commands together" (support scripts) still opens the AWS Glue card. `site/gloss.js` lets every spelling that is not all capitals start with either case, so "Glue" also catches "glue", and the card needs "Glue" on many support pages. Sent to the fast-prep session, which is editing `site/*.js`.
+- "IT Glue", an IT documentation product named on an employer card shown on the data and AI pages, opens the AWS Glue card. It needs its own card or spelling.
+
+Costs of the changes:
+
+- On the data engineering guide, "unit test" in the dbt incremental model topic and "unit tests" in "The topic dbt tests, unit tests and contracts" no longer open a card, because the dbt card is now local.
+- The BI rounds topic on `dbt-dag` and `dbt-unit-test` also lists both cards among the terms of the subject "Analytics and BI interviews, round by round" (`rounds-data` in site/data/picks.js). Ten other cards carry that topic for the same reason, so they can open on the BI guide.
