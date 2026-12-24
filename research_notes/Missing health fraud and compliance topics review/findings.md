@@ -305,4 +305,4 @@ Each line gives the section, question or term, the place, the reason and the sou
 
 ## Checks
 
-CHECKS
+Run on 2026-12-23, after the last edit: `node tools/study-modes.js` lists none of the 28 sections, `node check-data.js` found no problems, and `tests/serve-test.js` (58), `tests/plan-test.js` (46) and `tests/learn-test.js` (7) all passed. A script also checked the word limits, and that no right quiz option is longer than every wrong one.
