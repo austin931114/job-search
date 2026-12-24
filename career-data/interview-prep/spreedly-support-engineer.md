@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: no report for the Support Engineer title; one 2020 Technical Support report (not re-read) had an introductory call and a challenge of up to about 10 hours; the other steps come from 2019 to 2025 reports for engineering, account and analyst roles, Spreedly's older careers text and the posting.
 **Process in one line:** introductory call, a work sample, an hour with a manager and an engineer, a culture-fit talk or a block of back-to-back interviews, a final hour with a director, then reference and background checks; 2 to 3 weeks in 2023 and 2025 reports [candidate reports only].
 **Study first:** [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault), [Payment networks](../../site/subject.html?id=payments), [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug)
-**Biggest risk:** payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little payments operations material (in `ind-fin`, the `payments` quiz, and the Spreedly card form and gateway transcript parts of "Proxy and SDK debugging on web and mobile").
+**Biggest risk:** payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little on running payments day to day (in `ind-fin`, `payments`, and the Spreedly card form and gateway transcript parts of `proxy-debug`).
 
 ## The 15-minute version (More important)
 

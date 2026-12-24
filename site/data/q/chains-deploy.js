@@ -257,7 +257,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Deploy again with the overwrite option, or delete the file in a BeforeInstall script.",
       "Restart the CodeDeploy agent on the instance, and deploy the same revision again.",
       "Give the instance profile s3:PutObject.",
-      "Move the delete step to an ApplicationStop script in the new revision, then redeploy."
+      "Delete the file in an ApplicationStop script in the new revision, then deploy that one."
     ],
     "a": [
       0

@@ -58,7 +58,7 @@ Typical: not reported for this role. Of the two Dune reports with steps, the 202
 - Likely topics [inferred from JD]: how you split a deal with an Account Executive, how you close the loop on a data issue with Engineering, how you bring feedback to Product, and what you do when a customer asks for more than a trial covers.
 - Follow-up depth: not reported.
 - An earlier Dune solutions role (Solutions Architect, Sim IDX, removed 2025-07-21) listed technical discovery calls, quick prototypes, security and architecture reviews with customer engineers, and tracking engagements in HubSpot [14].
-- A strong answer: one piece of feedback you took to a product team, with the evidence behind it and what changed; the subject Consulting, scope, and feedback to the product team covers the method.
+- A strong answer: one piece of feedback you took to a product team, with the evidence behind it and what changed; the subject "Saying no, and feedback to the product team" covers the method.
 
 ### Founder call (More important)
 - Both Dune reports with steps end with leadership: the founders in the 2024 engineering loop [12], and the CEO or CTO in the French-language review [16] ([candidate reports only, 2 of 2]). Changed on 2026-12-23 from Less important, because a second report now shows this round. Checked on 2026-12-23 (review): the CTO is co-founder Mats Olsen, so both reports end with a founder [21]. Prepare a short "why onchain finance" answer tied to the institutional customers: banks, asset managers, regulators and government agencies (as of 2026-12-21; [1]).

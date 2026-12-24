@@ -73,7 +73,7 @@ Before any call, AI tools help review applications (for some roles, features of 
   - A light talk about your background, then a small case (2024 forum posts).
   - A technical round on product engagement and in-app metrics: name five metrics you would track to judge whether a new in-app feature succeeds (2025).
   - SQL questions (Analyst, October 2025). One fraud-titled report from 2022 said the manager's questions had little to do with the posting, so treat it as an outlier.
-- Corrected on 2026-12-23 (review): the pandas, probability, experimentation and small case items are new. The experimentation round matches this posting's first duty, online experiments ([1]), so Statistics and experiments moved up the study list.
+- Corrected on 2026-12-23 (review): the pandas, probability, experimentation and small case items are new. The experimentation round matches this posting's first duty, online experiments ([1]), so "A/B tests: design, pitfalls and the readout" moved up the study list.
 - Likely questions [inferred from JD]: fraud and identity terms (synthetic identity, account takeover, first-party fraud against credit loss, chargebacks, step-up verification); how you would turn an analysis into business logic that raises identity and fraud conversion ([1]).
 - Context to use: an Affirm investor letter says fraud risk is assessed alongside the credit decision and the models keep learning from past decisions (March 2025, search summary; [17]). An Affirm fraud ML manager posting describes representation learning and transformer methods alongside gradient-boosted trees (date not seen; [14]). Sibling postings describe Trust and Safety analytics experiments that balance fraud prevention against user experience, and frameworks for tiered cutoffs on fraud ML models (dates not seen, some removed; [25]). In 2019 Affirm described checking date of birth, email, name, phone and the last four Social Security digits against one identity, and sometimes asking for ID documents (2019 source; the method may have changed; [15]).
 - Follow-up depth: the manager asked for code on the spot (a SQL problem at about LeetCode medium, one SQL and one Python problem, or pandas tasks), and the metrics questions came as a set of five ([12] [19] [28]) [candidate reports only]. Not reported: how far the manager pushed after an answer.
@@ -161,7 +161,7 @@ In order of importance:
 - Less important: [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: the site's own notes on analyst loops, Affirm included.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: fraud counts that differ between sources.
 
-Changed on 2026-12-23 (review): Statistics and experiments moved up to fourth, after the July 2025 hiring manager round on experimentation; the two online test subjects moved below the posting's fraud topics, since only one loop reports a test; and Why this job, and why them? was added for the 2024 HR screens ([12] [29]).
+Changed on 2026-12-23 (review): "A/B tests: design, pitfalls and the readout" moved up to fourth, after the July 2025 hiring manager round on experimentation; the two online test subjects moved below the posting's fraud topics, since only one loop reports a test; and Why this job, and why them? was added for the 2024 HR screens ([12] [29]).
 
 Missing from the site: none.
 

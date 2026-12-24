@@ -237,6 +237,21 @@ Only 6 of 32 postings name a certification, all as preferred.
 
 No posting names CompTIA A+, Network+, Linux+ or Security+, CKAD, Terraform Associate, Google Associate Cloud Engineer, AZ-900, MS-900, Datadog, SnowPro, MongoDB or Elastic certifications.
 
+#### 1.7 Counts behind the tags of the support guide (added 2026-12-23)
+
+The support guide tags a topic More important when more than half of the 17 TSE postings ask for it. Each count was made from the sentences in the postings, not from the tags in 1.3 alone.
+
+| What the posting asks for | Postings of 17 | IDs | Topic in the support guide |
+|---|---|---|---|
+| Knowledge of their own product, or work that needs it | 13 | 007 014 045 048 056 073 074 085 101 161 183 190 204 | Homework on the product |
+| Reproducing a problem, or giving engineers evidence they can act on | 13 | 007 014 022 036 048 056 073 074 085 101 161 192 204 | Proof that someone else can read |
+| Hand-offs between people, shifts or teams | 5 | 007 014 022 085 190 | Handing over without losing the customer |
+| No hand-off named, but escalating cases to another team | 8 more | 036 056 074 101 161 183 192 204 | Handing over without losing the customer |
+| Scripting, or reading code | 12, and 8 of them also SQL | 007 014 022 045 048 056 073 101 161 183 190 204 | A small script or a few SQL queries |
+| Logs | 10 | 007 014 022 048 056 074 085 101 161 192 | Counting things in a log |
+| Writing runbooks, help pages or knowledge base articles | 12, and 3 of them name runbooks | 007 014 022 036 048 074 085 101 174 183 190 204 | Runbooks and playbooks (guide Incidents), still Less important: it is about runbooks |
+| Calls with customers | 6 or 7 | 007 014 048 174 183 190, and perhaps 204 | The live call or screen share, still Less important |
+
 ### Inferences
 
 - The most frequent tags are craft tags (ts-method 28, itil-ticket 21, cust-priority 14, cust-explain 13, cust-roleplay 11) plus obs (20), code-script (20) and incident (15). For a TSE, the study site should treat these as More important regardless of how deep the technical rows go.

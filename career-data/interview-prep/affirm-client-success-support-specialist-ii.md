@@ -134,7 +134,7 @@ In order of importance:
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: a merchant performance dashboard.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: no reports either way; the posting names no API or coding work, the evaluation report expects no coding test ([2]), and products already covers the checkout calls merchants ask about.
 
-Changed on 2026-12-23 (review): "Technical account manager rounds: accounts, reviews and presentations", "Angry customers, and saying no" and "Take-home work and trial days" moved to the top, because the prepared exercise (reported in 2019, 2024 and 2025) and the difficult client questions have the most evidence, and the posting asks for merchant business reviews; "Business cases: why did this number move?" moved up for the same review ([1] [11]).
+Changed on 2026-12-23 (review): "Keeping a customer: account interviews", "Angry customers, and saying no" and "Take-home work and trial days" moved to the top, because the prepared exercise (reported in 2019, 2024 and 2025) and the difficult client questions have the most evidence, and the posting asks for merchant business reviews; "Business cases: why did this number move?" moved up for the same review ([1] [11]).
 
 Missing from the site:
 - A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales. The site teaches the business review, checkout conversion and approval rates separately.

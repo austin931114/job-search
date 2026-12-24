@@ -55,7 +55,7 @@ The job title can mislead. Amazon uses "Support Engineer" for AWS Support, and a
 | Four accounts from college programs in India, 2019 to 2022 | One to three short coding tasks |
 | Outside AWS ([note 29](29-support-interview-experiences-2026-12-22.md)) | 4 of 15 had a small coding task, and 2 say that there was none |
 
-**So:** reading a log and nine shell exercises are More important. Python and short coding tasks are Less important. The recruiter says in advance if a team uses a special exercise ([Amazon][phone]).
+**So:** reading a log and nine shell exercises are More important. Python and short coding tasks are Less important for AWS support. For support jobs in general they are More important since 2026-12-23, because 12 of 17 saved support postings ask for scripting or reading code ([the count](<../research_notes/Support infra question bank/depth-certs-and-postings.md>), section 1.7). The recruiter says in advance if a team uses a special exercise ([Amazon][phone]).
 
 ## What 13 detailed postings ask for
 
@@ -85,7 +85,7 @@ Counts from 47 employers are in [note 24](24-web-fundamentals-interviews-2026-12
 | Sign-in: OAuth, OpenID Connect, SAML | 16 of 47 employers, and the posting under "preferred" | More | `guide.html#sup-auth` |
 | Reading logs | 27 of 47 employers, and two reports above | More | `guide.html#sup-scripts` |
 | Shell commands and scripts | See above | More | `scenarios.html?types=script`, exercises 1 to 9 |
-| Python and short coding tasks | See above | Less | Exercises 10 to 16, and the last card of `#sup-scripts` |
+| Python and short coding tasks | See above | Less for AWS support, More for support jobs in general | Exercises 10 to 16, and the last card of `#sup-scripts` |
 | Operating systems | 8 of 13 detailed postings, every account from a college program, and Amazon's topic list for developers | More, theory Less | `guide.html#sup-osbasics`, and the Linux guide |
 | Customers, in words and in writing | 10 and 9 of 13 detailed postings. The interviewer played the customer in 4 of 15 accounts outside AWS | More | Topic "Working with customers", and `interview.html?guide=support` |
 | Incidents, risk, trade-offs | Basic qualification in the posting | More | `interview.html?guide=incident` |

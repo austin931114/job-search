@@ -500,10 +500,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "In a screen for a forward deployed job, you are asked why you want it, and not a software engineer job on a product team. Which answer shows best that you know the difference?",
     "o": [
-      "\"Both jobs write code for customers, so I want the one with more customer contact.\"",
+      "\"Both jobs write code for customers, so I want the one with more customer contact. That is what I liked most in my last job.\"",
       "\"A product engineer builds one product for many users. Here I'd solve one customer's problem in their systems, in short cycles, and be judged by whether they use it. That is what I liked most in my last job.\"",
       "\"A forward deployed engineer is a solutions engineer who also codes. Here I'd bring my demos and my deals, show customers what the product can do, and write less code than before. That is what I liked most in my last job.\"",
-      "\"A forward deployed engineer builds the core features of the product, faster than the product team can.\""
+      "\"A forward deployed engineer builds the core features of the product, faster than the product team can. That is what I liked most in my last job.\""
     ],
     "a": [
       1

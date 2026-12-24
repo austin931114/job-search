@@ -321,7 +321,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "Two tickets arrive at the same time: the payment card reader at a busy front desk has stopped working, and one person asks for a second monitor. Which comes first, and why?",
+    "q": "Two tickets arrive within a minute: the payment card reader at a busy front desk has stopped working, and one person asks for a second monitor. Which comes first, and why?",
     "o": [
       "The card reader, because it affects more people and can't wait",
       "The monitor, because its ticket came in a second before the other",

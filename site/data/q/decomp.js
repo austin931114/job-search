@@ -490,12 +490,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "orders   (id, store_id, placed_at, delivered_at)\ndrivers  (id, name, zone)\nshifts   (driver_id, day, start, end)",
     "o": [
       "Which drivers have the most late orders",
-      "How the share of late orders changes by store and hour",
+      "How the delivery time changes by store and by hour",
       "Whether the late orders come from drivers with short shifts",
       "Which zones have too few drivers"
     ],
     "a": [1],
-    "e": "Start with the table that holds the problem itself. Late is delivered_at minus placed_at, above the time that was promised, and the store and the hour are already in orders. The promised time is not in orders, so ask for it. Every other question needs a link from an order to a driver, and orders has none here. So your next question to the customer is where that link is kept.",
+    "e": "Start with the table that holds the problem itself. The delivery time is delivered_at minus placed_at, and the store and the hour are already in orders. The time that was promised is not in orders, so ask for it before you count late orders. Every other question needs a link from an order to a driver, and orders has none here. So your next question to the customer is where that link is kept.",
     "w": [
       "orders has no driver_id, so nothing links an order to a driver yet.",
       "",

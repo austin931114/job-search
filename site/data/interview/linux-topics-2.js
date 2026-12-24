@@ -91,7 +91,10 @@
       basis: "work", s: "m-ip7 m-ss m-connect kc-sshconn" },
 
     { id: "tcpdump", group: "net", imp: "less", title: "tcpdump: see the packets",
+      why: "Less important: `ss` and `curl` come first, and `tcpdump` is the last word when two teams still disagree. An undated question page for Amazon's Cloud Support Engineer II and a Facebook production engineer report (2019 to 2020) name it, and 3 of 32 saved postings name it or packet analysis. Learn the table: it shows where to look next.",
       what: "`tcpdump` shows the network packets that really arrive at the server and leave it. It answers the question if the problem is in the network or in the app. [[n-tcpdump]]",
+      short: "I look at the packets on the server itself with `tcpdump`, filtered by port, while somebody sends one request. If I see nothing, it never arrived: a security group, a network ACL, a route or a wrong address. Only SYN again and again points to the firewall on the server, and a SYN followed by a reset means nothing listens there. If the connection opens normally, I look at the app.",
+      points: ["Look at the packets on the server with `tcpdump`, filtered by port, while somebody sends one request.", "Nothing at all means it never arrived: a security group, a network ACL, a route or a wrong address.", "Only the SYN, again and again, points to the firewall on the server.", "The server's answer again and again means that the answer gets lost on the way back.", "A reset means nothing listens on the port, and a normal connection means you look at the app."],
       table: { head: ["What you see", "What it means", "Where to look next"], rows: [
         ["nothing at all", "The packet does not reach this server.", "security group, network ACL, route, wrong address"],
         ["only `[S]`, again and again", "The request is there, but the server does not answer.", "the firewall on the server"],
@@ -121,7 +124,10 @@
       basis: "work", s: "n-tcpdump vpc-sg f-xff" },
 
     { id: "firewall", group: "net", imp: "less", title: "The local firewall",
+      why: "Less important: 9 of 24 AWS postings and 2 of 20 interview reports name firewalls, but the standard Amazon Linux 2023 image has no local one, and many teams on EC2 use only security groups. So it's easy to forget: check it when a timeout stays after the security group, the network ACL and the route are right.",
       what: "A local firewall filters traffic on the server itself, in addition to the security group. `nftables` and `iptables` write the rules into the kernel, and `firewalld` (Red Hat type systems) and `ufw` (Ubuntu) are easier tools on top. [[x-fwbackend x-nftman m-iptables u-ufw]]",
+      short: "The local firewall: a timeout means that something drops the packets, while a missing program would give \"refused\". First I check the network ACL and the route, because they cause timeouts too. Then I list the rules, with `ufw` on Ubuntu, `firewalld` on Red Hat, or `iptables` or `nftables` below them. If the counter of a drop rule grows while the client tries, I've found it.",
+      points: ["A timeout means that something drops the packets, while a missing program would give \"refused\".", "Check the network ACL and the route first, because they cause timeouts too.", "The tool depends on the system: `ufw` on Ubuntu, `firewalld` on Red Hat, and `iptables` or `nftables` below them.", "A counter that grows on a drop rule while the client tries is the proof.", "Add a rule for 443 and make it permanent, because with firewalld a normal change is gone after a reload."],
       breaks: [
         "The security group is open, but a `DROP` rule on the server throws the packets away. The client sees a timeout. [[m-iptables]]",
         "`firewall-cmd` without `--permanent` changes only the running rules. After a reload or a reboot they are gone. [[x-fwrun]]",
@@ -136,6 +142,11 @@
       ],
       q: "The security group allows port 443, but clients still time out. What can block the traffic on the server itself?",
       a: "A timeout tells me that something drops the packets. If only the program were missing, the client would see \"refused\". So first I check the outside again, the network ACL and the route, because they cause timeouts too. If that is fine, I look at the local firewall. The tool depends on the system: ufw on Ubuntu, firewalld on Red Hat, and iptables or nftables below them. The standard Amazon Linux 2023 image has none of them, so there a local firewall exists only if somebody installed one. The list of rules shows packet counters. If the counter of a drop rule grows while the client tries, I have found it. Then I add a rule for 443 and make it permanent, because with firewalld a normal change is gone after a reload. On EC2, many teams use only security groups, so a local firewall is easy to forget. I have not managed firewall rules on a server at work. So I would change one rule at a time and keep a second session open, so that I don't lock myself out.",
+      next: [
+        { q: "You add a rule with `firewall-cmd`, and after a reboot it is gone. Why?", a: "Without `--permanent`, it changes only the running rules. A reload or a reboot removes them. [[x-fwrun]]" },
+        { q: "How do you switch on `ufw` without locking yourself out?", a: "Allow SSH first, then switch it on. Change one rule at a time and keep a second session open. [[u-ufw]]" },
+        { q: "`ufw` has no rule for a port, but a Docker container still answers on it. Why?", a: "Ports that Docker publishes go around the `ufw` rules. [[d-runcli]]" }
+      ],
       basis: "bridge", s: "m-iptables x-fwrun u-ufw m-ss" },
 
     // ------------------------------------------------------------ logs and scheduled jobs
@@ -208,7 +219,10 @@
       basis: "work", s: "m-grep n-gawk v-sort n-uniq n-ngxlog" },
 
     { id: "rotate", group: "logs", imp: "less", title: "Log rotation",
+      why: "Less important: rotation is one part of a full disk, which 5 of 16 AWS support interview reports name, so read the topic \"Disk full and inodes full\" first. The method here, comparing the clocks, works for every failure at a fixed time.",
       what: "Log rotation renames an old log, starts a new one, and deletes the oldest ones, so that logs do not fill the disk. The program `logrotate` normally does this once a day, started by cron or by a systemd timer. [[m-logrotate]]",
+      short: "Log rotation renames the old log and starts a new one, and the program has to notice, so the rotation job signals, reloads or restarts it. A full restart takes the service away for some seconds. I'd compare the times: `systemctl list-timers` shows when logrotate ran, and the journal shows if the service restarted then. The fix is a reload in `postrotate`, so the service opens the new file without stopping.",
+      points: ["Rotation renames the old log and starts a new one, and the program must notice this.", "If the rule does a full restart, the service is away for some seconds every night.", "Prove it by comparing the times: `systemctl list-timers` for logrotate, and the journal of the service.", "Read the rule in `/etc/logrotate.d`, and prefer a reload to a restart in `postrotate`.", "If the times don't match, look at the other night jobs: backups, cron and automatic updates."],
       breaks: [
         "The app keeps writing to the old, renamed file, and the new log stays empty. The app needs a signal to open the new file. [[m-logrotate]]",
         "The rotation restarts the service, so users see a short failure every night. [[m-logrotate]]",
@@ -222,6 +236,11 @@
       ],
       q: "A web service fails for a few seconds every night at the same time. How can log rotation be the reason?",
       a: "Log rotation renames the old log file and starts a new one. The program must notice this. So the rotation job often sends the service a signal, or it reloads or restarts it. If it does a full restart, the service is away for some seconds, every night at the same time. To prove it, I compare the times. Systemctl list-timers shows when logrotate ran, and the journal of the service shows if it restarted at that moment. Then I read the rule of the service in /etc/logrotate.d and look at the part called postrotate. A reload is better than a restart, because the service opens the new file without stopping. If the times don't match, I look at the other night jobs: backups, cron and automatic updates. I have not had this case at work. But the method is the same for every failure at a fixed time: list what is scheduled, and compare the clocks.",
+      next: [
+        { q: "After the rotation, the new log stays empty. What happened?", a: "The app still writes to the old, renamed file. It needs a signal to open the new one, which `postrotate` can send. [[m-logrotate]]" },
+        { q: "How do you test a rotation rule without changing anything?", a: "`sudo logrotate -d /etc/logrotate.conf` is a dry run: it shows what would happen and changes nothing. [[m-logrotate]]" },
+        { q: "Container logs fill the disk of a Docker host. What do you set?", a: "`max-size` and `max-file`, because Docker's default log files have no size limit. [[d-jsonfile]]" }
+      ],
       basis: "bridge", s: "m-logrotate m-systemctl m-journalctl" },
 
     { id: "cron", group: "logs", imp: "more", title: "Scheduled jobs: cron and systemd timers",
@@ -254,8 +273,11 @@
       a: "When I run it myself, my login shell has loaded my settings: the PATH, the variables, maybe a Python environment. Cron loads none of that. It starts the script with /bin/sh and its own PATH. So I check five things. One: did cron start it at all? The journal of crond tells me. Two: which user owns the job? Three: are all commands and files written with their full path? Four: where does the output go? I send it to a log file, with the errors too. Five: special characters, because a percent sign means a new line in a crontab. Then I repeat the problem by hand with an empty environment: env minus i, and then the command. I work with Python every day, so I would also look at the virtual environment. In cron I call the Python inside that environment with its full path.",
       basis: "work", s: "m-crontab5 m-cron t-env m-journalctl" },
 
-    { id: "script", group: "logs", imp: "less", title: "A small shell script that fails safely",
+    { id: "script", group: "logs", imp: "more", title: "A small shell script that fails safely",
+      why: "More important: 15 of 32 saved postings name scripting, and 9 name Bash or another shell. An Amazon support engineer loop (2020) had two small shell scripts, one to list the largest folders, and a junior DevOps interview (2025) had one that restarts a service. An undated Amazon cloud support question (a search snippet) is about a script's first line.",
       what: "A shell script is a text file with commands that run from top to bottom. The first line, for example `#!/bin/bash`, says which program reads it. [[m-execve m-bash]]",
+      short: "I'd loop over the lines of `df -P`, which gives one line for each file system, and compare the percentage with a limit such as 80. Above it, the script prints a clear message with the folder and the number, and the exit code says there was a problem. I'd stop at the first error, put quotes around every variable, and test with limits of 1 and 100.",
+      points: ["Read `df -P`, which gives one line for each file system, and compare the percentage with a limit such as 80.", "Print a clear message with the folder and the number, and set the exit code so that another program can react.", "Stop at the first error with `set -e`, and put quotes around every variable.", "Test it: with a limit of 1 percent it must warn, and with 100 it must be silent.", "Run it with cron or a systemd timer, or use the CloudWatch agent with an alarm instead."],
       ex: { label: "Warn when a file system is more than 80 percent full", code: "#!/bin/bash\nset -euo pipefail\nlimit=80\nstatus=0\nlist=$(df -P -x tmpfs -x devtmpfs -x squashfs | tail -n +2)\nwhile read -r fs blocks used avail pct mount; do\n  if [ \"${pct%\\%}\" -gt \"$limit\" ]; then\n    echo \"WARNING: $mount is $pct full\"\n    status=1\n  fi\ndone <<< \"$list\"\nexit \"$status\"",
         note: "`set -euo pipefail` stops at an error, at a name that is not set, and at an error inside a pipe. `${pct%\\%}` cuts off the percent sign. [[m-bash]]" },
       breaks: [

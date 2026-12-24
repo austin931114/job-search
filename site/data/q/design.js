@@ -744,7 +744,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That is four layers of tries. There are three.",
       "That is two layers.",
       "",
-      "Tries multiply. They do not add up."
+      "That adds 3 and 3, for two layers. Tries multiply, and there are three layers."
     ],
     "s": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
     "from": [
@@ -1877,7 +1877,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Nothing changes, because only the output tokens take time",
       "The time to the first token, because the model reads the prompt first",
-      "The length of the answers, because the model repeats parts of the long prompt",
+      "The output cost, because the model first writes out the long prompt again",
       "Only the accuracy, because a long prompt confuses the model"
     ],
     "a": [
@@ -1887,7 +1887,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Reading the prompt takes time too. The first token waits for it.",
       "",
-      "The answer length comes from the task and the limits you set, not from the length of the prompt.",
+      "The model does not write the prompt out again, and the answers are as short as before. Only the input costs more.",
       "A long prompt can hurt quality, but the change you can count on here is the wait for the first word."
     ],
     "s": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",

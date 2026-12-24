@@ -809,7 +809,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "",
    "Leaders can't tell which number matters. Pick a few and say what each means.",
-   "They know about the bad month. Hiding it costs trust.",
+   "They know what went wrong. Hiding it costs trust.",
    "A demo may fit a different round. A review starts from their goals."
   ],
   "s": "https://csinsider.gitbook.io/csm-job-hunter-survival-guide/applying-and-interviewing/mastering-presentation-style-interviews",

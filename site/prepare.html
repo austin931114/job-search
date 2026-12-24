@@ -142,7 +142,8 @@ Prep.ready(function (R) {
     }
     // The employer card: its process, risk, 15-minute version, steps and questions. For a job family: the first round of the kind.
     // In a plan for two interviews each has its own (b.also), and only the first one is the place for "Your questions to ask".
-    var two = plan.also.length > 0;
+    // nInt: how many interviews the plan prepares. A mix that started empty has only those added to it.
+    var two = plan.also.length > 0, nInt = plan.also.length + (J && K ? 1 : 0);
     function cardBody(b) {
       var text = b.also ? b.also.text : plan.text, K = b.also ? b.also.kind : plan.kind, st = text.steps || {}, rows = st.rows || [];
       return '<details' + (SP.done(o, b.key) ? '' : ' open') + '><summary>The card</summary>' +
@@ -217,9 +218,12 @@ Prep.ready(function (R) {
     // Two interviews close together: the second job joins the plan, and the plan takes turns between them.
     function alsoBox() {
       var on = plan.also.map(function (a) { return '<button type="button" data-drop-also="' + a.at + '" aria-label="Take out: ' + esc(alsoName(a)) + '">' + esc(alsoName(a)) + '<span class="x" aria-hidden="true">×</span></button>'; }).join('');
-      return '<h3>' + (on ? 'It also prepares' : 'Another interview close to this one?') + '</h3>' + (on ? '<div class="chips">' + on + '</div>' : '') +
-        '<p class="small muted">' + (on ? 'The plan takes turns between the interviews. The quizzes and reviews cover all of them.' : 'Add it here. The plan then takes turns between the two, and the quizzes and reviews cover both.') + '</p>' +
-        '<div class="row"><label class="sr-only" for="alsoJob">The other job</label><select id="alsoJob"><option value="">The other job</option>' + SP.jobOptions() + '</select>' +
+      // own: the plan has an interview of its own. A mix that started empty has none, so its first one is not "another".
+      var own = !!(J && K), job = nInt ? 'The other job' : 'The job';
+      return '<h3>' + (on ? (own ? 'It also prepares' : 'It prepares') : own ? 'Another interview close to this one?' : 'Add an interview') + '</h3>' + (on ? '<div class="chips">' + on + '</div>' : '') +
+        '<p class="small muted">' + (nInt > 1 ? 'The plan takes turns between the interviews. The quizzes and reviews cover all of them.' : own ? 'Add it here. The plan then takes turns between the two, and the quizzes and reviews cover both.' :
+          'With two or more, the plan takes turns between them, and the quizzes and reviews cover all of them.') + '</p>' +
+        '<div class="row"><label class="sr-only" for="alsoJob">' + job + '</label><select id="alsoJob"><option value="">' + job + '</option>' + SP.jobOptions() + '</select>' +
         '<label class="sr-only" for="alsoKind">Its round</label><select id="alsoKind">' + window.PLANS.kinds.map(function (k) { return '<option value="' + esc(k.id) + '"' + (k.id === (K || {}).id ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '</select>' +
         '<button type="button" class="btn" data-add-also>Add this interview</button></div>';
     }
@@ -257,10 +261,10 @@ Prep.ready(function (R) {
       '<div class="row"><button type="button" class="btn" data-make-mix>Change the subjects</button></div>' + alsoBox() + '</div>';
     var head = '<p class="crumb">' + (J ? '<a href="' + esc(M.sheetHref(J.id)) + '">' + esc(J.name) + ': all rounds</a>' : '<a href="index.html">The start page</a>') + '</p>' +
       '<h1>' + esc(X ? X.name : c ? c.employer : J.name) + '</h1>' + (c ? '<p class="muted when">' + esc(c.title) + '</p>' : '') +
-      '<p class="lead">' + (two ? 'Your plan for ' + (plan.also.length + (J && K ? 1 : 0)) + ' interviews' : X ? 'Your mix' + (K ? ', for the ' + esc(K.name.toLowerCase()) : '') : 'Your plan for the ' + esc(K.name.toLowerCase())) + (T.all ? ', with no time limit.' : ', with ' + esc(T.name) + ' left.') + '</p>' +
+      '<p class="lead">' + (nInt > 1 ? 'Your plan for ' + nInt + ' interviews' : X ? 'Your mix' + (nInt ? ', for the ' + esc((K || plan.also[0].kind).name.toLowerCase()) : '') : 'Your plan for the ' + esc(K.name.toLowerCase())) + (T.all ? ', with no time limit.' : ', with ' + esc(T.name) + ' left.') + '</p>' +
       '<div class="card plan-pick">' + (X ? '' : '<span class="eyebrow">The round</span>' + chips(window.PLANS.kinds, K.id, 'kind')) + '<span class="eyebrow">Time left</span>' + chips(window.PLANS.times, T.id, 'time') + whenLine() + '</div>';
     if (!inPlan.length) {
-      main.innerHTML = head + '<div class="card goal"><span class="eyebrow">Start here</span><p class="what">Add the subjects you want to prepare. Search for one, or add a whole group. The plan appears as soon as there is one.</p></div>' + (X ? mixCard() : makeMix);
+      main.innerHTML = head + '<div class="card goal"><span class="eyebrow">Start here</span><p class="what">Add an interview, a subject or a whole group. The plan appears as soon as there is something to learn.</p></div>' + (X ? mixCard() : makeMix);
       wireMix();
       return;
     }
@@ -272,7 +276,7 @@ Prep.ready(function (R) {
     }).join('');
     var summary = 'About ' + P.mins(plan.study) + ' of study' + (plan.breaks ? ' and ' + P.mins(plan.breaks) + ' of breaks' : '') + '. ' +
       (T.all ? 'It covers every important subject' + (plan.usedLess.length ? ', then ' + M.plural(plan.usedLess.length, 'less important one') : '') + ', the most asked first.'
-        : 'It covers ' + plan.used.length + ' of ' + plan.more.length + ' important subjects' + (plan.part.length ? ' (' + plan.part.length + ' of them in part)' : '') + ', the most asked first' + (two ? ', in turn for each interview' : '') + '.' + (plan.left.length ? ' ' + M.plural(plan.left.length, 'subject') + ' did not fit: they are listed at the end.' : ''));
+        : 'It covers ' + plan.used.length + ' of ' + plan.more.length + ' important subjects' + (plan.part.length ? ' (' + plan.part.length + ' of them in part)' : '') + ', the most asked first' + (nInt > 1 ? ', in turn for each interview' : '') + '.' + (plan.left.length ? ' ' + M.plural(plan.left.length, 'subject') + ' did not fit: they are listed at the end.' : ''));
     // Quick review or deep dive for all subjects at once, or by the answers.
     var over = (P.load().planMode || {})[SP.key(o)] || {}, nOver = inPlan.filter(function (id) { return over[id]; }).length;
     var allQ = nOver === inPlan.length && inPlan.every(function (id) { return over[id] === 'quick'; }), allD = nOver === inPlan.length && inPlan.every(function (id) { return over[id] === 'deep'; });
@@ -296,7 +300,7 @@ Prep.ready(function (R) {
       '<li><b>Quick review or deep dive.</b> A quick review is the question, the short answer, the follow-ups and the traps. A deep dive teaches the subject first: what it is, why it is asked, how it works, then the test.</li>' +
       '<li><b>Test yourself right away.</b> Each block ends with a quiz, then the follow-ups said out loud.</li>' +
       '<li><b>A miss comes back.</b> A question you miss comes back in the same quiz, in the quizzes of the next blocks, and in the review, until you have it right 3 times in a row. A guess counts as a miss.</li>' +
-      '<li><b>More time only adds blocks at the end.</b> The first hour is the same for any time left, and your ticks stay when you change it.</li>' +
+      '<li><b>More time adds subjects at the end.</b> The order is the same for any time left, so the first hour always holds what they ask most. Your ticks stay when you change it.</li>' +
       '<li><b>The times are design choices,</b> not research results: ' + S.topic + ' min a topic, ' + S.section + ' min a section, ' + S.quiz + ' min a quiz question, at most ' + S.block + ' min a block. A deep dive takes the full reading time of the subject. They are in <code>site/data/plans.js</code>.</li></ul>' +
       (plan.empty.length ? '<p class="small muted">Nothing to learn on this site yet for: ' + esc(plan.empty.map(name).join(', ')) + '.</p>' : '') + '</div>';
     P.roleLinks(main);

@@ -246,7 +246,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A REST API uses a non-proxy (custom) Lambda integration. When an order isn't found, the function raises an error. The client gets status 200, with a body that contains errorMessage. Why?",
     "o": [
       "A non-proxy integration returns 200 unless it maps the Lambda error",
-      "API Gateway always hides backend error codes from clients for security",
+      "API Gateway hides the backend's error codes from clients, for security",
       "The method's request validator is turned off",
       "Lambda turns raised errors into successful results"
     ],
