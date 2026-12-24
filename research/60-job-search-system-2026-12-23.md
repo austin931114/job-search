@@ -62,15 +62,17 @@ The 90 came from employers that the rules had never seen, and a separate reader 
 
 ## 5. The plan
 
+**An open assessment or interview comes before all of this.** At about 3% each, one costs 33 cold applications.
+
 **The next two weeks**
 
 | Days | What |
 |---|---|
 | Thu, Dec 24 | 10 applications from the top of the list. 30 minutes: write down 20 people you worked or studied with. |
 | Fri, Dec 25 and Fri, Jan 1 | Free |
-| Mon, Dec 28 to Thu, Dec 31 | 10 applications a day, one of them with an hour of work. Few others apply now. |
+| Mon, Dec 28 to Thu, Dec 31 | 10 applications a day, one of them with an hour of work. Fewer people apply now. |
 | Weekends | Interview practice, and the letters for the one-hour jobs. Send them on Monday. |
-| From Mon, Jan 4 | The full week below. Send the first messages now, when people are back at work. |
+| From Mon, Jan 4 | The full week below. The first messages go out then, when people are back at work. |
 | Wed, Jan 6 | First count: `node tools/results.mjs` |
 
 **A normal week**
@@ -86,7 +88,7 @@ The 90 came from employers that the rules had never seen, and a separate reader 
 | 1 | **Sites by hand,** 10 minutes a day |
 | ½ | **The weekly count** |
 
-That is 16½ hours. Interview practice gets the rest: at about 3% each, one interview costs 33 cold applications. The split of the people hours is judgment, because no study compares them.
+That is 16½ hours. Interview practice gets the rest. The split of the people hours is judgment, because no study compares them.
 
 **An hour, if all three are true:**
 
