@@ -5,7 +5,7 @@ window.CONCEPTS.add('web', {
     frontend: 'wb-semantic event-loop wb-closure wb-react wb-web-storage server-sent-events readable-stream abortcontroller angular-signal dependency-injection npm-scripts es-module',
     api: 'wb-api rest-api pagination wb-rate-limit wb-retry idempotent idempotency-key webhook webhook-signature polling graphql soap-web',
     django: 'wb-django middleware urlconf queryset select-related wb-migration data-migration drf-serializer celery openapi',
-    'api-fault': 'http-status-code wb-compare-calls http-401 http-403 wb-slow-api integration-latency wb-gateway-codes curl-verbose p99 access-log request-id',
+    'api-fault': 'http-status-code wb-compare-calls http-401 http-403 wb-slow-api integration-latency wb-gateway-codes curl-verbose p99 access-log request-id wb-ai-slow',
     apigw: 'api-gateway apigw-route api-stage proxy-integration apigw-http-api api-authorizer usage-plan wb-apigw-throttle wb-apigw-timeout wb-apigw-cors wb-binary websocket',
     signin: 'authn-authz idp-web oauth-2 oidc jwt access-token refresh-token saml authorization-code-grant pkce scope api-key',
     cognito: 'cognito-pools managed-login wb-cognito-tokens callback-url jwks cognito-trigger',
@@ -73,6 +73,7 @@ window.CONCEPTS.add('web', {
     p99: 'Time that 95 or 99 of 100 calls beat',
     'access-log': 'One line per request',
     'request-id': 'One per request; API Gateway and Lambda each make one',
+    'wb-ai-slow': 'Wait for the first word grows with input, writing with answer',
     'api-gateway': 'Receives client calls, checks authorization and throttling, forwards to backends',
     'apigw-route': 'Method plus path that tells which backend gets the call',
     'api-stage': 'Named, deployed copy of an API, such as `prod`',
@@ -225,6 +226,7 @@ window.CONCEPTS.add('web', {
     p99: { what: 'short:1', how: 'short:2', ex: 'web#api-slow.breaks:1/1', vs: '-' },
     'access-log': { what: 'vs:2', how: '1', ex: '1', vs: '1', not: 'an execution log' },
     'request-id': { what: 'short:1', how: 'short:2', ex: '-', vs: '-' },
+    'wb-ai-slow': { name: 'Slow answer from an AI API', what: 'web#ai-slow.what:1', how: 'web#ai-slow.what:3', ex: 'web#ai-slow.breaks:2', vs: '-', texts: 'web#ai-slow' },
 
     // apigw
     'api-gateway': { how: '1', ex: '1-2', vs: '1', not: 'a sign-in error', texts: 'chg-apigw' },

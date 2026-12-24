@@ -604,7 +604,9 @@
         { q: "Standard or FIFO?",
           a: "Standard is faster and may repeat or mix up messages. FIFO keeps the order within a group and removes copies sent within 5 minutes. [[q_std q_fifo]]" },
         { q: "The backlog grows. How do you tell if it's too much work or a stuck worker?",
-          a: "Look at the age of the oldest message and at the deletes. Many deletes: too much work. None: the worker is stuck. [[q_metrics]]" }
+          a: "Look at the age of the oldest message and at the deletes. Many deletes: too much work. None: the worker is stuck. [[q_metrics]]" },
+        { q: "When do you take a stream, such as Kinesis or Kafka, instead of a queue?",
+          a: "When several apps need the same events, or when I want to read old ones again. A queue hands out work: one worker takes a message and deletes it when the work is done. A stream is a log: the records stay, in Kinesis for 24 hours by default and for up to 365 days, and each app reads them at its own speed. [[kds_faq kds_ret kafka_intro]] The order holds inside one shard, which Kafka calls a partition. Order alone is no reason for a stream, because a FIFO queue keeps it too. On a stream I watch how far a reader is behind. In Kinesis, that is `GetRecords.IteratorAgeMilliseconds`. [[kds_slow]] New since November 2026: a Kinesis stream in on-demand mode can also hand out its records through a queue, without a fixed order. [[kds_queue]] Sprinklr asked a cloud engineer about SQS and Kafka in 2025. [[x_rsprk]]" }
       ] },
     { id: "sns", group: "data", imp: "less", title: "SNS: one message, many receivers",
       what: "SNS sends each message to everyone subscribed to a topic: queues, functions, web addresses, email, text messages or phones. SQS keeps messages for one worker, while SNS pushes copies out at once. [[n_what]]",

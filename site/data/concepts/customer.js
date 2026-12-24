@@ -3,7 +3,7 @@ window.CONCEPTS.add('customer', {
   topics: {
     roleplay: 'cu-complaint-answer cu-testable triage blast-radius repro-steps workaround known-issue cu-outside-in cu-live-call swarming follow-the-sun on-call',
     reply: 'cu-first-reply first-meaningful-response cu-queue cu-severity cu-status-update cu-dont-know cu-handover cu-written-reply case-severity service-level-agreement time-to-resolution csat',
-    angry: 'cu-calming cu-refusal escalation cu-correction cu-change-request cu-feature-feedback cu-own-theory cu-data-loss',
+    angry: 'cu-calming cu-refusal escalation cu-correction cu-change-request cu-feature-feedback cu-own-theory cu-data-loss cu-identity',
     explain: 'cu-plain cu-training learning-objective cu-adoption kirkpatrick-model train-the-trainer lms parking-lot cu-new-tool',
     discovery: 'discovery-call open-ended-question sol-five-whys positive-business-outcome bant meddpicc economic-buyer champion demo cu-demo-backup feature-tour happy-ears',
     objections: 'objection-handling account-executive battle-card proof-point trap-setting-question fud',
@@ -41,6 +41,7 @@ window.CONCEPTS.add('customer', {
     'cu-feature-feedback': 'Problem in the customer\'s words, workaround, how many accounts, evidence',
     'cu-own-theory': 'Idea taken seriously: one test that would prove them right',
     'cu-data-loss': 'Save what\'s left: nobody deletes, restarts or cleans up anything',
+    'cu-identity': 'First the proof, then the change; without proof, nothing changes',
     'cu-plain': 'What it\'s for, then one picture from daily life',
     'cu-training': 'Teaches staff to do their own work in your product',
     'learning-objective': 'Task the learner can do after training; someone can check it',
@@ -134,6 +135,7 @@ window.CONCEPTS.add('customer', {
     'cu-feature-feedback': { name: 'Feedback to the product team', what: 'psk-advise.next:3', how: 'psk-advise.next:4/2-3 psk-advise.trap:3/3', ex: '-', vs: '-' },
     'cu-own-theory': { name: 'Customer who is sure of the cause', what: 'support#u-idea.what:1', how: 'support#u-idea.what:2 support#u-idea.checks:2', ex: 'support#u-idea.next:1', vs: '-', texts: 'support#u-idea' },
     'cu-data-loss': { name: 'First ten minutes after data loss', what: 'support#u-lost.what:2', how: 'support#u-lost.checks:1 support#u-lost.checks:2', ex: 'support#u-lost.points:3', vs: '-', texts: 'support#u-lost' },
+    'cu-identity': { name: 'Caller without proof of identity', what: 'support#u-identity.what:1', how: 'support#u-identity.what:3 support#u-identity.checks:2/2 support#u-identity.what:4', ex: 'support#u-identity.breaks:1', vs: '-', texts: 'support#u-identity' },
     // explain
     'cu-plain': { name: 'Plain-words explanation', what: 'se#teach.what:1', how: 'support#p-plain.frame:2 support#p-plain.frame:3', ex: 'support#p-plain.short:1-3', vs: '-', texts: 'support#p-plain se#teach' },
     'cu-training': { only: 'it-gov support solutions fde implementation', name: 'Customer training', what: 'gdb-training.deep:1/1', how: 'gdb-training.points:2', ex: 'gdb-training.deep:7/1', vs: 'gdb-training.deep:1/4', not: 'enablement', texts: 'gdb-training' },

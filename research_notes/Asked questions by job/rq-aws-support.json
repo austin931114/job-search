@@ -5020,6 +5020,219 @@
     "https://clear.glassdoor.nl/Interview/senior-support-engineer-interview-questions-SRCH_KO0,23_IP86.htm"
    ],
    "year": 0
+  },
+  {
+   "id": "rq-aws-support-346",
+   "ref": "support#u-identity",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "You have to confirm who the customer is before you help them. How do you handle the call?",
+   "src": [
+    "PracHub, technical support engineer, 2024",
+    "https://prachub.com/interview-experiences/exl-technical-support-engineer-interview-on-verifying-a-customer-s-identity-15900"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "rq-aws-support-347",
+   "ref": "network#switch",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How do VLANs work?",
+   "src": [
+    "Glassdoor, technical support engineer intern, no date",
+    "https://www.glassdoor.com/Interview/Verkada-Technical-Support-Engineer-Intern-Interview-Questions-EI_IE2153775.0,7_KO8,41.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "rq-aws-support-348",
+   "ref": "network#switch",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "Two computers can't ping each other. What do you check, from VLANs to spanning tree?",
+   "src": [
+    "Glassdoor, solutions engineer, no date",
+    "https://www.glassdoor.ie/Interview/1-Explain-DNS-2-DHCP-Working-DORA-Process-3-TCP-IP-Questions-TCP-Three-way-handshake-4-How-does-HTTPS-work-Mainly-QTN_6131157.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "rq-aws-support-349",
+   "ref": "network#switch",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Two hosts have the same IP range and the same switch, but different VLANs. Can they talk?",
+   "src": [
+    "PracHub, network engineer, 2026",
+    "https://prachub.com/interview-experiences/google-network-engineer-interview-on-vlans-and-traceroute-37359"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "rq-aws-support-350",
+   "ref": "network#switch",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A PC reaches neither the local network nor the internet. Check spanning tree, access ports and trunk ports.",
+   "src": [
+    "PracHub, network engineer, 2025",
+    "https://prachub.com/interview-experiences/cisco-network-engineer-interview-on-vlan-and-dhcp-troubleshooting-37439"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "rq-aws-support-351",
+   "ref": "support#r-tickets",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "Use our API documentation and sample data, and answer four made-up support requests.",
+   "src": [
+    "PracHub, technical support engineer, 2024",
+    "https://prachub.com/interview-experiences/plaid-technical-support-engineer-interview-with-an-api-documentation-take-home-18417"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "rq-aws-support-352",
+   "ref": "support#r-tickets",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "Connect to our test environment, and answer the emails of made-up customers.",
+   "src": [
+    "PracHub, technical support engineer, 2026",
+    "https://prachub.com/interview-experiences/plaid-technical-support-engineer-interview-with-an-api-sandbox-take-home-and-a-rescheduled-manager-interview-28512"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "rq-aws-support-353",
+   "ref": "support#r-tickets",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "test",
+   "words": "Run our quickstart, and write emails to made-up customers with a problem.",
+   "src": [
+    "PracHub, customer success engineer, 2026",
+    "https://prachub.com/interview-experiences/plaid-customer-success-engineer-interview-with-quickstart-homework-and-technical-questions-b0c8174c35"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "rq-aws-support-354",
+   "ref": "support#r-tickets",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "test",
+   "words": "Answer the technical problems of made-up clients in writing.",
+   "src": [
+    "PracHub, customer success engineer, 2026",
+    "https://prachub.com/interview-experiences/plaid-customer-success-engineer-take-home-with-client-style-scenarios-002c478a55"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "rq-aws-support-355",
+   "ref": "support#r-tickets",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "Answer a support case in writing, and analyze a small set of data.",
+   "src": [
+    "PracHub, product support specialist, 2024",
+    "https://prachub.com/interview-experiences/stripe-product-support-specialist-interview-with-a-support-and-data-analysis-assignment-27347"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "rq-aws-support-356",
+   "ref": "support#r-tickets",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "Do a take-home in two parts: a customer support case and a small data project.",
+   "src": [
+    "PracHub, product support specialist, 2024",
+    "https://prachub.com/interview-experiences/stripe-product-support-specialist-interview-with-api-troubleshooting-and-a-two-part-take-home-27853"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "rq-aws-support-357",
+   "ref": "incident#inc-lead",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "A whole round on incident and problem management",
+   "src": [
+    "PracHub, trading support analyst, 2026",
+    "https://prachub.com/interview-experiences/ubs-trading-support-analyst-interviews-on-linux-and-sql-34061"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "rq-aws-support-358",
+   "ref": "incident#inc-lead",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How does an incident become a problem?",
+   "src": [
+    "PracHub, incident manager, 2026",
+    "https://prachub.com/interview-experiences/cognizant-incident-manager-interview-service-operations-and-technical-delivery-4774"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "rq-aws-support-359",
+   "ref": "incident#inc-lead",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "What is a change board?",
+   "src": [
+    "PracHub, support account manager, 2025",
+    "https://prachub.com/interview-experiences/servicenow-support-account-manager-interview-with-slow-communication-2148"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "rq-aws-support-360",
+   "ref": "web#sqs",
+   "jobs": [
+    "devops",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "SQS or Kafka?",
+   "src": [
+    "PracHub, cloud engineer, 2025",
+    "https://prachub.com/interview-experiences/sprinklr-senior-cloud-engineer-interview-with-kubernetes-and-aws-design-2529"
+   ],
+   "year": 2025
   }
  ],
  "refs": {
@@ -6105,6 +6318,12 @@
    "also": [
     "A Java application runs slowly on a Linux server. How do you find the cause?",
     "What do a thread dump and a heap dump show you?"
+   ]
+  },
+  "support#u-identity": {
+   "ask": "A customer calls. They lost their phone, and you should turn off the second factor for their account right now. What do you do?",
+   "also": [
+    "How do you confirm who a customer is before you help them?"
    ]
   }
  },

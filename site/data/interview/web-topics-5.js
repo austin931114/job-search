@@ -316,6 +316,51 @@
         "**Is the search different with Nginx instead of Apache?** Hardly. On Amazon Linux 2023, both of them pass PHP to the same pool of workers, PHP-FPM. [[x_alamp]]",
         "**How do you read PHP's slow log?** Each entry has the script, and under it the functions, the innermost first. `execute() order.php:4` above `find_order() order.php:8` means that the page waits for a query, and that line 8 asked for it. [[x_fpmconf]]"
       ] },
+    { id: "ai-slow", group: "web", imp: "less", title: "An AI API gets slow: long input, long answer or a limit",
+      terms: ["llm-token", "prompt-caching", "rate-limit", "retry-after", "request-id"],
+      what: "A language model first reads the whole input, and then it writes the answer token by token. A token is a word or a part of one. So the wait for the first word grows with the input, and the writing grows with the length of the answer. [[ai_otps]]",
+      why: "Less important: no interview report names it yet. But 13 of 139 support postings read for this site, from 11 companies, ask for knowledge of an AI product. Crusoe's posting for a senior cloud support engineer names the time to the first token and tokens per second. [[ai_crusoe]]",
+      table: { head: ["What you see", "What it means", "What to do next"],
+        rows: [
+          ["The first word comes late, then it flows", "A long input, or a model that thinks before it answers [[ai_otps ai_oalat]]", "Shorten the input, or cache the part that never changes [[ai_brcache]]"],
+          ["The first word comes later, but the input is the same", "The cache may not be used any more, for example because the start of the input changed [[ai_oalat ai_brcache]]", "Compare the cached tokens of a fast and a slow call"],
+          ["It starts soon and ends late", "A long answer [[ai_otps]]", "Ask for a shorter answer"],
+          ["Same input and answer, but fewer tokens per second", "The model's side got slower [[ai_otps]]", "Pass it on, with request IDs and times"],
+          ["A few calls take much longer, without an error", "The client library got a 429 or a 503 and tried again by itself [[ai_clerr]]", "Count both codes, and look at the customer's limits"],
+          ["Nothing for seconds, then the whole answer at once", "The answer isn't streamed", "Stream it: the total stays the same, but the first words come sooner [[ai_cllat]]"]
+        ] },
+      ex: { label: "The same API last week and today, with made-up numbers",
+        code: "             last week    today\ntokens in        2,100   14,800\nfirst token      0.6 s    2.9 s\ntokens out         310      320\ntotal            5.0 s    7.5 s\ntokens/second       70       70",
+        note: "Tokens per second are the tokens out, divided by the total minus the first wait: 320 / (7.5 - 2.9) = 70. So the model writes as fast as before. The input is seven times as long, and nearly all of the extra time is the wait for the first token. [[ai_otps]]" },
+      breaks: [
+        "**The retries hide the limit.** After a 429 or a 503, the client library waits and tries again by itself. The customer sees a slow call and no error. [[ai_clerr]]",
+        "**The chat gets longer with each question.** Many apps send the whole conversation again every time, so the wait for the first word grows from question to question. [[ai_clmsgs]]",
+        "**A very high `max_tokens` on Bedrock.** The full value counts against the limit when a request starts, so a customer can get a 429 although the answers are short. [[ai_brburn]]"
+      ],
+      checks: [
+        "Tokens in and tokens out of a slow call, and of one from last week. Each answer reports both, on Bedrock as `inputTokens` and `outputTokens`. [[ai_brconv]]",
+        "On Bedrock, CloudWatch has `TimeToFirstToken` (only for calls that stream), `InvocationLatency`, `OutputTokenCount` and `InvocationThrottles`. [[ai_brmet ai_otps]]",
+        "The request ID of a slow call, because support finds the call by it. Anthropic sends it in the header `request-id`. [[ai_clerr]]"
+      ],
+      q: "A customer says that the answers from your AI API have become slow. What do you check?",
+      a: "First I ask since when, and for the request IDs of a few slow calls. Then I split the time into two parts. The first is the wait for the first word. It grows with the length of the input, because the model reads all of it before it answers. A model that thinks first takes longer too. The second part is the writing, and it grows with the length of the answer. So I compare four numbers with last week: tokens in, tokens out, the time to the first token, and tokens per second. If the input or the answer got longer, the customer's requests have changed. A common case is a chat that sends its whole history again with each question. If the requests are the same and fewer tokens come per second, it's on our side, and I pass it on with the request IDs. I also look for errors that nobody sees. After a 429 or a 503, the client library tries again by itself, so the customer only notices a slow call. The fix depends on the part: a shorter input, a cache for the part that never changes, or a shorter answer. If the answer isn't streamed yet, I suggest that, because then the first words come sooner.",
+      basis: "know",
+      short: "I split the time into two parts. The wait for the first word grows with the input, because the model reads all of it first. The writing grows with the length of the answer. So I compare tokens in, tokens out, the time to the first token and tokens per second with last week. A longer input or answer: the requests changed. Fewer tokens per second: our side. I also count 429 and 503, because the client library tries again by itself.",
+      points: [
+        "The wait for the first word grows with the input, and the writing with the length of the answer.",
+        "Compare four numbers with last week: tokens in, tokens out, time to the first token, tokens per second.",
+        "A longer input or answer means that the customer's requests changed.",
+        "The same requests with fewer tokens per second means that it's the provider's side.",
+        "Count 429 and 503: the client library tries again by itself, so the customer only sees a slow call."
+      ],
+      next: [
+        { q: "What is the difference between a 429 and a 503 from an AI API?", a: "A 429 is about this customer: they went over a limit, such as tokens per minute. If the answer has the header `retry-after`, they wait that many seconds. If it happens often, they send less or ask for a higher limit. Read the text of the error too, because a 429 can also mean that the budget is used up, and then waiting doesn't help. A 503 is about the service: it has too little capacity for everybody at the moment. A higher limit doesn't change that, so try again, with a longer pause each time. Anthropic has its own number for it, 529. [[ai_brerr ai_clrate ai_clerr ai_oaerr]]" },
+        { q: "The answer stops in the middle of a sentence. Why?", a: "Most likely it reached `max_tokens`, the longest answer that the request allows. The answer itself says why it ended: `max_tokens` then stands in the field `stop_reason` at Anthropic, and in `stopReason` on Bedrock. Raise the value, or ask for a shorter answer. [[ai_clstop ai_brconv]] If the connection broke instead, that field never arrives, and you look for a timeout on the way." }
+      ],
+      deep: [
+        "**How to build an app that answers fast** is a question of its own on this site: \"Cost and latency: time to first token, caching, batching, a smaller model, and checks under load\"."
+      ]
+    },
     { id: "api-files", group: "api", imp: "more", title: "Files through API Gateway: the upload arrives broken",
       terms: ["content-type", "presigned-url", "lambda"],
       what: "A REST API in API Gateway treats a body as text unless you tell it which content types are binary. Without that setting, a PDF or an image gets damaged on the way to Lambda. With it, the file arrives as base64, which is a way to write bytes as text, and the function has to decode it. [[a_binary x_binflow]]",

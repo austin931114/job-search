@@ -77,6 +77,37 @@
       ],
       basis: "know" },
 
+    { id: "u-identity", group: "customer", imp: "less", title: "A caller who can't prove who they are", terms: ["mfa", "phishing", "escalation"],
+      why: "Less important by numbers: one report. In a story from November 2024, a technical support candidate at EXL had it in the last round and got the offer: you have to confirm the customer's identity before you help. The candidate's tip is to balance the check with a good relationship. The lost phone is this site's own example. [[c_exl]]",
+      what: "Attackers call support and pretend to be a user, because support can reset a password or move the second factor of a sign-in to another device. [[d_cisa]] The name for this trick is social engineering. So the order is always the same: first the proof, then the change. Without proof nothing changes, and the caller gets the official way for lost access.",
+      short: "I stay friendly, and I change nothing yet. It can be an honest customer, or somebody who wants the account. A name or a birthday proves nothing, so I ask for what a stranger can't give: another admin of theirs confirms it, or I call back the number on file. If neither works, I open the official way for lost access and say how long it takes. A hurry doesn't change the rule.",
+      points: ["I stay friendly, and I change nothing before I know who it is.", "A name, an address or a birthday proves nothing, because strangers can find them.", "I ask for what a stranger can't give: another admin confirms it, or I call back the number on file.", "No proof: I open the official way for lost access, and say how long it takes.", "I write down who asked and how I checked, and the owner of the account gets a message."],
+      breaks: [
+        "**An exception for a hurry, for anger or for a big title.** Attackers play on exactly that: they say that it's urgent, name the boss, or ask for pity. [[d_ncsc]]",
+        "**Calling back the number that the caller gives you.** Use the one on file. [[d_unc]]",
+        "**Telling the caller what the check asks for.** One group of attackers first called help desks only to learn the steps of a reset, and then called again. [[d_cisa]]",
+        "**Treating an honest customer like a thief.** Say what the check is for, and that it's the same for everybody."
+      ],
+      checks: [
+        "Who may ask for this change? Look it up in the account, and don't rely on what the caller says.",
+        "Which proof does the procedure accept? For example, another admin confirms it from their own login, or you call back the number on file. [[d_unc]]",
+        "No proof: name the official way for lost access, and how long it takes.",
+        "Write down who asked, how it was checked and what was changed. The owner of the account gets a message each time. [[d_nistrec]]"
+      ],
+      q: "A customer calls. They lost their phone, and you should turn off the second factor for their account right now. What do you do?",
+      a: "I stay friendly, and I change nothing yet. This can be an honest customer with a bad day, or somebody who wants to take over the account, and on the phone they sound the same. I say: \"I want to get you back in today, but first I have to be sure that it's you, because that protects your account.\" A name, an address or a birthday proves nothing, since strangers can find them. So I follow our procedure for lost access and ask for something that a stranger can't give. Another admin of the same customer can confirm it from their own login. Or I call back the number that we have on file, not the one they give me now. If neither works, I open the official way for lost access and say how long it takes. A hurry doesn't change the rule, because attackers make one up on purpose. But I help with the goal behind it: maybe a second admin can do the urgent part today. At the end I write down who asked, how I checked and what I changed, and the owner of the account gets a message about it.",
+      next: [
+        { q: "They get angry and want your manager. What now?", a: "\"Of course, I'll get my manager. They'll need the same proof, so let's start it now.\" Then I tell my manager what is missing before they take the call, so that nobody gets a yes for being loud. If it really is the customer, the rule protects their account, and I say that once." },
+        { q: "A support call wakes you at 2 a.m. What do you do first?", a: "First I find out who is calling and for which customer, with the same check as by day. Then I ask what doesn't work, for how many people and since when, and I write down the time. After that I decide by the rules for on-call whether it can wait until the morning. A candidate for a manager job at BP was asked this in 2023, and thought that the interviewer wanted to hear the caller's identity first. [[c_bp]]" },
+        { q: "How does AWS handle a lost device for the second factor?", a: "It depends on who lost it. A user can have up to eight devices, and any of them is enough to sign in, so a second one solves it. If an IAM user has no other device, an administrator of the account turns off the lost one. For the root user, AWS checks the account's email address and calls its phone number. Only if that fails does AWS Support step in. So keep that phone number up to date before anything is lost. [[d_awsmfa]]" }
+      ],
+      deep: [
+        "**Why personal facts don't count.** Attackers find them on social media and in data leaks before they call. [[d_cisa]] Microsoft says too that security questions no longer stop them. [[d_msid]]",
+        "**A call back is good, but not perfect.** Attackers have also talked phone companies into moving a number to their own SIM card. [[d_cisa]]",
+        "**Why the owner always gets a message.** NIST's rules for sign-ins ask for it each time somebody gets an account back, because it helps to notice when it was the wrong person. [[d_nistrec]]"
+      ],
+      basis: "know" },
+
     { id: "u-hand", group: "customer", imp: "more", title: "Handing over without losing the customer",
       why: "More important: 5 of 17 saved support engineer postings name hand-offs between people, shifts or teams, and 8 more ask you to escalate cases to another team (our count). Questions from 2025 come close: keep the customer and internal teams informed (Zendesk), a customer annoyed by slow progress (New Relic), and speaking up for the customer (Snowflake). [[r_depth r_qtsea r_qtam r_qtsed]]",
       what: "What goes into the note for the next engineer is in the guide Incidents on this site. This is the other half: the customer. A handover can be silent, with an introduction in the ticket, or in a short call for all three of you. The harder the case, the warmer the handover. [[j_handoff]]",
