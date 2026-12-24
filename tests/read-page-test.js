@@ -40,7 +40,7 @@ async function run(browser, base, name, size, check) {
   // What the page draws after a change of the filters: wait until no area says "Loading".
   const settled = () => p.waitForFunction(() => { const s = document.querySelector('[data-sum]'); return s && s.textContent && !/Loading/.test(document.querySelector('[data-list]').textContent); });
   const filter = async (k, v) => { if (!(await visible('[data-f="' + k + '"]'))) await p.tap('[data-filters]'); await p.selectOption('[data-f="' + k + '"]', v); await p.waitForTimeout(50); await settled(); };
-  const type = async (s) => { await p.fill('[data-q]', s); await p.waitForTimeout(260); await settled(); };
+  const type = async (s) => { if (!(await visible('[data-q]'))) await p.tap('[data-filters]'); await p.fill('[data-q]', s); await p.waitForTimeout(260); await settled(); };
   // The choices that are too long for their list, also those that are not chosen now.
   const cut = () => p.$$eval('select', (l) => { const c = document.createElement('canvas').getContext('2d'); return [...new Set(l.filter((s) => s.offsetWidth).flatMap((s) => { const f = getComputedStyle(s); c.font = f.fontWeight + ' ' + f.fontSize + ' ' + f.fontFamily; return Array.from(s.options).map((o) => o.text).filter((x) => c.measureText(x).width > s.clientWidth - parseFloat(f.paddingLeft) - parseFloat(f.paddingRight) + 1); }))]; });
   const low = () => p.$$eval('main button, main select, main input:not([type="checkbox"]), main .pq, main [data-t]', (l) => l.filter((b) => b.offsetHeight && b.offsetHeight < 44).map((b) => (b.textContent || b.type).slice(0, 30) + ' ' + b.offsetHeight));
@@ -62,7 +62,7 @@ async function run(browser, base, name, size, check) {
   await area('net');
   check(say('a tap shows another area, with its count'), (await onNow()).join() === 'net' && await p.$eval('[data-area="net"]', (e) => e.getAttribute('aria-pressed')) === 'true' && await p.inputValue('[data-at]') === 'net' && await p.$$eval('#in-net .c', (l) => l.length) === parseInt(await p.textContent('[data-of="net"] h2 span'), 10));
   check(say('... each concept is a name and one short line, without a tag and without a link to questions'), await p.$$eval('#in-net .c', (l) => l.every((e) => e.querySelectorAll('.pt').length === 1 && !e.querySelector('.lv, .k'))) && !(await visible('.pq')) && !(await visible('.topic')));
-  if (name !== 'phone') check(say('... in columns, because there is room'), await p.$$eval('#in-net .c', (l) => new Set(l.map((e) => Math.round(e.getBoundingClientRect().left))).size) >= 2);
+  if (name === 'computer') check(say('... in columns, because there is room'), await p.$$eval('#in-net .c', (l) => new Set(l.map((e) => Math.round(e.getBoundingClientRect().left))).size) >= 2);
   await shot('15');
   check(say('15 min can be printed'), await print());
   await area('*'); await p.waitForFunction(() => Array.from(document.querySelectorAll('.area .in')).every((e) => e.querySelector('.c, tr')));
@@ -138,7 +138,7 @@ async function run(browser, base, name, size, check) {
 
   // The filters.
   await p.tap('[data-v="60"]'); await settled(); await p.evaluate(() => window.scrollTo(0, 0));
-  check(say(name === 'phone' ? 'the filters wait behind a button' : 'the filters are in view'), await visible('[data-f="kind"]') === (name !== 'phone') && await visible('[data-filters]') === (name === 'phone'));
+  check(say(name === 'computer' ? 'the filters are in view' : 'the filters wait behind a button'), await visible('[data-f="kind"]') === (name === 'computer') && await visible('[data-filters]') === (name !== 'computer') && await visible('[data-q]') === (name !== 'phone'));
   await filter('kind', 'commands');
   check(say('only the commands: the tables of commands and nothing else, with a count'), !(await ids()).length && await visible('.commands') && !(await visible('.facts')) && !(await visible('.pairs')) && /^\d+ commands in \d+ areas\./.test(await sum()), await sum());
   if (name === 'phone') check(say('... and the button says how many filters are on'), await p.textContent('[data-filters]') === 'Filters (1)', await p.textContent('[data-filters]'));
@@ -174,6 +174,7 @@ async function run(browser, base, name, size, check) {
   check(say('... and every table is from A to Z, also after a reload'), !mixed.length, mixed.slice(0, 3).join(' | '));
   await p.tap('[data-clear]'); await settled(); await area('net');
   // Typing, and then a tap before the page has looked for the words.
+  if (!(await visible('[data-q]'))) await p.tap('[data-filters]');
   await p.fill('[data-q]', 'certificate'); await p.tap('[data-tab="custom"]'); await p.waitForTimeout(400);
   check(say('a tap right after typing does not get in the way'), await visible('.set') && !errors.length, errors.join(' | '));
   await p.tap('[data-tab="read"]'); await settled(); await type('');
@@ -208,9 +209,9 @@ async function run(browser, base, name, size, check) {
   let now = await ids();
   const labels = () => p.$$eval('[data-list] .k', (l) => [...new Set(l.map((e) => e.textContent))].join(' '));
   check(say('... and leaves the sheet, and a concept can be made Must know'), !now.includes('dns') && now.includes('bgp'), now.join(' '));
-  check(say('... and 15 min can have the examples too'), await labels() === 'What it is: Example:', await labels());
+  check(say('... and 15 min can have the examples too'), await labels() === 'Example:', await labels());
   await open(PLAN, '.k'); await settled(); now = await ids();
-  check(say('... also after a reload'), !now.includes('dns') && now.includes('bgp') && await labels() === 'What it is: Example:');
+  check(say('... also after a reload'), !now.includes('dns') && now.includes('bgp') && await labels() === 'Example:');
   await open(OTHER, '.c'); await settled(); now = await ids();
   check(say('... but only for this plan'), !now.includes('bgp') && now.length > 0 && await labels() === '', now.join(' ') + ' ' + await labels());
   await open(PLAN + '&tab=custom', '.set');
@@ -225,7 +226,7 @@ async function run(browser, base, name, size, check) {
   await p.emulateMedia({ media: 'print' });
   check(say('... also 60 min, without the links to questions'), await visible('#in-net .c') && !(await visible('.pq')));
   await p.emulateMedia({ media: 'screen' });
-  if (name === 'phone') await p.tap('[data-filters]');
+  if (await visible('[data-filters]') && !(await visible('[data-f="sort"]'))) await p.tap('[data-filters]');
   const small = await low();
   check(say('every button, field and link to questions is at least 44 px high'), await visible('.pq') && await visible('[data-f="sort"]') && !small.length, small.slice(0, 6).join(', '));
   const topic = await p.$eval('.topic', (e) => e.id.slice(2)); await p.tap('#t-' + topic + ' .pq'); await p.waitForSelector('#learn h1');

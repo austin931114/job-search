@@ -11,29 +11,41 @@
 /* This page only. The list is made to scan: a bold name, short lines, and one area at a time. */
 .cheat h1 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.8rem); line-height: 1.15; margin: 0; }
 .cheat h1 .fn { display: block; margin-top: 0.2rem; }
-.cheat .head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; min-height: 44px; }
-.cheat .one-line { margin: 0.15rem 0 0.75rem; color: var(--muted); line-height: 1.4; }
+.cheat .head { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.cheat .head h1 { flex: 1; min-width: 0; }
+.cheat .one-line { max-width: none; margin: 0 0 0.6rem; color: var(--muted); line-height: 1.4; }
 .cheat .pick { gap: 0.4rem; margin: 0 0 0.75rem; }
-.cheat .tabs { gap: 0; border-bottom: 1px solid var(--hair-strong); }
-.cheat .tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 0.5rem 0.25rem; margin-right: 1.25rem; color: var(--muted); }
-.cheat .tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: none; }
 .linkish { min-height: 44px; padding: 0 0.25rem; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
 .cheat.single > [data-list] { display: none; }
 .cheat .btn.ghost { min-height: 44px; }
 
-/* The controls: the length, typed words, and the other filters behind a button. A wide screen has room for all of them. */
-.switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; }
-.cheat .switch .pick { margin: 0; }
-.switch input { flex: 1 1 9rem; min-width: 0; min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--hair-strong); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
-.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0 0 0.75rem; }
+/* The controls. On a phone the words and the filters wait behind a button, on an iPad only the filters, and a computer has all in one row. */
+.switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; }
+.cheat .switch .pick { flex-wrap: nowrap; margin: 0; }
+.cheat .switch .pick button { padding-left: 0.85rem; padding-right: 0.85rem; white-space: nowrap; }
+.switch input { flex: 1 1 9rem; min-width: 0; min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--field); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
+.switch [data-filters] { margin-left: auto; padding: 0 0.85rem; white-space: nowrap; }
+.filters { order: 2; flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.filters label:first-child { grid-column: 1 / -1; }
 .filters:not(.open) { display: none; }
 .filters label, .myarea { display: block; }
 .filters label span, .myarea span { display: block; margin-bottom: 0.2rem; font-size: 0.86rem; color: var(--muted); }
 .filters select, .myarea select { width: 100%; min-height: 44px; padding-right: 2rem; font-size: 1rem; }
 .myarea { margin: 0 0 0.75rem; }
+@media (max-width: 47.99rem) {
+  .switch input { order: 1; flex-basis: 100%; }
+  .switch:not(:has(.filters.open)) input { display: none; }
+}
 @media (min-width: 48rem) {
-  .cheat .filters { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .filters { grid-template-columns: repeat(3, 1fr); }
+  .filters label:first-child { grid-column: auto; }
+}
+@media (min-width: 66rem) {
+  .cheat .switch { flex-wrap: nowrap; }
+  .cheat .filters { order: 0; flex: 0 0 34rem; display: grid; }
   .cheat [data-filters] { display: none; }
+  /* The chosen value says what the field is for. A screen reader has its name. */
+  .filters label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* One area is shown, chosen in the list beside it, or in a field above it on a phone. Print shows all. */
@@ -42,9 +54,19 @@
 .area h2:focus { outline: none; }
 .area h2 span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; white-space: nowrap; }
 @media screen { .area:not(.on) { display: none; } }
-[data-areas] { scroll-margin-top: 4.75rem; }
+[data-areas], .full { scroll-margin-top: 4.75rem; }
 .side { display: none; }
-.which { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; }
+.which { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
+.which > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* On a phone the menu of the site scrolls away, and the field with the area stays, so that only one bar is fixed. The field has the name and
+   the count, so the title of the area is only for a screen reader. */
+@media screen and (max-width: 47.99rem) {
+  body:has(> .cheat) > header { position: static; }
+  [data-choose]:not(:empty) { position: sticky; top: 0; z-index: 5; margin: 0 -1rem 0.25rem; padding: 0.35rem 1rem; background: var(--bg); }
+  [data-areas] { scroll-margin-top: 4.25rem; }
+  .cheat .sum { font-size: 0.92rem; }
+  .by:has(.which):not(.all) .area h2 { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); }
+}
 .which select { flex: 1; min-width: 0; min-height: 48px; padding-right: 2rem; font-size: 1rem; font-weight: 600; }
 .after:empty { display: none; }
 @media screen and (min-width: 48rem) {
@@ -58,7 +80,7 @@
   .which { display: none; }
 }
 .area > .in { padding-bottom: 1rem; }
-.in > .topic:first-child > h3 { margin-top: -0.5rem; }
+.in > .topic:first-child > h3 { margin-top: 0; }
 
 /* A topic in the list of Full */
 .tl { list-style: none; margin: 0; padding: 0; }
@@ -69,12 +91,13 @@
 @media (hover: hover) { .tl a:hover { background: var(--hover); } }
 
 /* One concept in the list. A tap anywhere on it opens it in full. */
-.topic > h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.35rem 0 0; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.topic > h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 44px; margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
 .pq { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.86rem; font-weight: 400; white-space: nowrap; }
 .cs { list-style: none; margin: 0; padding: 0; }
-.c { position: relative; max-width: none; margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--hair); line-height: 1.42; }
+.c { position: relative; max-width: none; margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--hair); line-height: 1.5; text-wrap: pretty; }
+.cheat[data-len="15"] .c { padding: 0.55rem 0; line-height: 1.45; }
 .c p { margin: 0; max-width: none; }
-.cn { color: var(--text); font-weight: 700; text-decoration: none; }
+.cn { color: var(--text); font-size: 1.04em; font-weight: 700; text-decoration: none; }
 .cn::after { content: ""; position: absolute; inset: 0 -0.5rem; border-radius: var(--radius-sm); }
 @media (hover: hover) { .cn:hover { color: var(--accent); } .cn:hover::after { background: var(--hover); } }
 .cn code, .full h4 code, [data-one] h1 code { background: none; padding: 0; font-size: 0.95em; }
@@ -82,10 +105,10 @@
 .ch > span:first-child { flex: 1; min-width: 0; }
 .fn { color: var(--muted); font-size: 0.86rem; font-weight: 400; }
 .k { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
-.pt + .pt { margin-top: 0.3rem !important; }
+.pt + .pt { margin-top: 0.4rem !important; }
 .c code { overflow-wrap: anywhere; white-space: normal; }
-.lv { display: inline-block; flex: none; padding: 0 0.45rem; border-radius: 99px; background: var(--hover); color: var(--muted); font-size: 0.76rem; font-weight: 600; white-space: nowrap; vertical-align: 0.08em; }
-.lv.top { background: var(--accent-soft); color: var(--accent); }
+.lv { flex: none; color: var(--muted); font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.lv.top { color: var(--accent); }
 
 /* The small tables */
 .tb h3 { margin: 1.25rem 0 0.35rem; font-size: 1rem; }
@@ -105,12 +128,14 @@
 [data-one] h1:focus { outline: none; }
 [data-one] .stepline { margin: 0 0 0.25rem; }
 [data-one] > h1 { margin: 0; }
-[data-one] .full, [data-one] > .tb { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 0 0.75rem; padding: 1.25rem; }
-[data-one] > .tb h3 { margin-top: 0; }
+[data-one] .full, .body > .tb { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); margin: 0 0 0.75rem; padding: 1.25rem; }
+.body > .tb h3 { margin-top: 0; }
 .full h4 { margin: 0 0 0.35rem; font-size: 1.12rem; }
 .full h5 { margin: 1.5rem 0 0.4rem; font-size: 1.02rem; }
 .full h6 { margin: 1rem 0 0.3rem; font-size: 0.95rem; }
-.full p { max-width: none; margin: 0 0 0.6rem; }
+.full p { max-width: 37rem; margin: 0 0 0.6rem; }
+.full li, .full .tw { max-width: 37rem; }
+.toc { display: none; }
 .full .chart, .fig .chart { margin: 0.75rem 0 1rem; }
 .full .chart figcaption, .fig .chart figcaption { font-weight: 600; margin-bottom: 0.4rem; }
 .full .chart svg, .fig .chart svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 70vh; margin: 0 auto; }
@@ -141,36 +166,53 @@
 @media (max-width: 40rem) {
   .area { padding: 0 0.9rem; }
   .c, .tb table { font-size: 0.96rem; }
-  [data-one] .full, [data-one] > .tb { padding: 1rem; }
+  [data-one] .full, .body > .tb { padding: 1rem; }
 }
-/* A larger screen is used: short lines stand in columns, and the tables beside each other. A page to read keeps one column, because long lines are
-   hard to read. */
+/* A larger screen is used. The width decides how many columns there are, and the reader goes row by row: a column that is taller than the screen
+   would send them down and up again. A chart stands beside the text that it belongs to, and running text has 37rem at most. */
 @media screen and (min-width: 48rem) {
-  .cheat[data-len="15"] .cs { columns: 2; column-gap: 2rem; }
-  .c { break-inside: avoid; }
-  .tbs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
-  .tbs .pairs, .tbs > .tb:only-child { grid-column: 1 / -1; }
+  main.one.cheat { max-width: none; }
+  .cs, .tl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 0 2.5rem; }
+  .cheat[data-len="15"] .cs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 2rem; }
+  .tbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 0 2rem; }
+  .full .pt:has(.k) { display: grid; grid-template-columns: 8.5rem minmax(0, 37rem); max-width: 45.5rem; }
+  .full .pt > .k { line-height: 1.75; }
+  .full .also dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 2rem; }
 }
 @media screen and (min-width: 66rem) {
+  main.one.cheat { max-width: 92rem; }
   .by:has(.side) { grid-template-columns: 17rem minmax(0, 1fr); gap: 0 2rem; }
-  .cheat[data-len="15"] .cs { columns: 3; }
-  .cheat[data-len="60"] .cs { columns: 2; column-gap: 2.5rem; }
-  .tl { columns: 2; column-gap: 2.5rem; }
-  .tl li { break-inside: avoid; }
-  .cheat > [data-one] { max-width: 50rem; margin: 0 auto; }
+  .cheat[data-len="60"] .in { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 0 2.5rem; align-items: start; }
+  .cheat[data-len="60"] .in > :not(.topic) { grid-column: 1 / -1; }
+  .two { display: grid; grid-template-columns: minmax(0, 37rem) minmax(0, 1fr); gap: 0 2rem; align-items: start; }
+  .two:not(.pic) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .two > div > h6:first-child { margin-top: 0; }
+  .two.pic > .chart { grid-column: 2; grid-row: 1; position: sticky; top: 4.75rem; margin-top: 0; }
+  .two.pic > .chart svg { max-height: calc(100dvh - 9rem); }
+  .two.pic > div { grid-column: 1; grid-row: 1; }
   .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 2.5rem; align-items: start; }
+}
+@media screen and (min-width: 84rem) {
+  .read { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 2rem; align-items: start; }
+  .toc { display: block; position: sticky; top: 4.75rem; max-height: calc(100dvh - 6rem); overflow: auto; }
+  .toc p { margin: 0.5rem 0; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+  .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc li { max-width: none; margin: 0; }
+  .toc button { display: block; border-radius: 0; width: 100%; min-height: 44px; padding: 0.35rem 0.75rem; border: 0; border-left: 3px solid var(--hair-strong); background: none; color: var(--text); font: inherit; font-size: 0.95rem; line-height: 1.25; text-align: left; cursor: pointer; }
+  .toc button:hover { background: var(--hover); }
+  .toc button[aria-current] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 }
 @media print {
   @page { margin: 11mm; }
   :root, body { background: #fff !important; }
   body * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
-  body > header, body > nav, .cheat .pick, .switch, .cheat .filters, .cheat .sum, .cheat [data-print], .pq, [data-choose], .after { display: none !important; }
+  body > header, body > nav, .cheat .pick, .switch, .cheat .filters, .cheat .sum, .cheat .head .btn, .pq, [data-choose], .after { display: none !important; }
   body { font-size: 9pt; margin: 0; }
   main.one.cheat { max-width: none; padding: 0; margin: 0; }
   .area { padding: 0; border-radius: 0; }
   .area h2 { min-height: 0; padding: 4pt 0 2pt; font-size: 12pt; }
   .area > .in { columns: 2; column-gap: 7mm; }
-  .topic > h3, .in > .topic:first-child > h3 { margin: 4pt 0 1pt; break-after: avoid; }
+  .topic > h3, .in > .topic:first-child > h3 { min-height: 0; margin: 5pt 0 2pt; break-after: avoid; }
   .c { padding: 2pt 0; break-inside: avoid; font-size: 9pt; line-height: 1.25; }
   .cn::after { display: none; }
   .fn, .k, .lv { font-size: 8.5pt; }

@@ -56,8 +56,9 @@
   // ------------------------------------------------------------ one concept
   // say: explains each short form once, for all that is drawn with it (Concepts.speller).
   function pieces(p, say) { return p.pieces.map(function (x) { return '<span data-from="' + esc(x.from) + '">' + text(say(x.text)) + '</span>'; }).join(' '); }
+  // What a thing is stands right under its name, so only the other parts have a label.
   function lines(x, labels, say) {
-    return x.parts.filter(function (p) { return p.pieces; }).map(function (p) { return '<p class="pt">' + (labels ? '<span class="k">' + text(p.name) + ':</span> ' : '') + pieces(p, say) + '</p>'; }).join('');
+    return x.parts.filter(function (p) { return p.pieces; }).map(function (p) { return '<p class="pt">' + (labels && p.id !== 'what' ? '<span class="k">' + text(p.name) + ':</span> <span class="d">' + pieces(p, say) + '</span>' : pieces(p, say)) + '</p>'; }).join('');
   }
   // "Must know": the tag of a concept of the sheet.
   function tag(c) { return ' <span class="lv' + (c.tag === C().VERSIONS[0].id ? ' top' : '') + '">' + versionOf(c.tag).tag + '</span>'; }
@@ -78,6 +79,13 @@
     var x = brief ? C().card(c.id, C().VERSIONS[0].id) : C().view(c, ctx.v.id, filters(ctx).kind, ctx.parts), labels = x.parts.length > 1 || (x.parts[0] || {}).id !== 'what';
     return '<li class="c" id="c-' + esc(c.id) + '"><p class="ch"><span>' + named(x, link(c.id, ctx, x.name), say) + '</span>' + (ctx.v.line ? '' : tag(c)) + '</p>' + lines(x, labels, say) + '</li>';
   }
+  // A text on a wide screen: its chart beside it. Without a chart, the parts under its headings (faults, commands) stand beside the first part.
+  function beside2(chart, html) {
+    var i = chart ? -1 : html.indexOf('<h6'), a = i > 0 ? html.slice(0, i) : html;
+    // Only between two parts, never inside of one.
+    if (i > 0 && (a.match(/<[a-z]/g) || []).length - (a.match(/<(br|img|hr)\b/g) || []).length !== (a.match(/<\//g) || []).length) i = -1;
+    return chart ? '<div class="two pic">' + chart + '<div>' + html + '</div></div>' : i > 0 ? '<div class="two"><div>' + a + '</div><div>' + html.slice(i) + '</div></div>' : html;
+  }
   // In full: the same lines, then the checked texts with their charts, tables, faults and commands, the smaller words and the sources.
   // seen: the texts that stand on the page already, each with the concept that shows it. all: a list that collects the sources, for a page with
   // one list at its end.
@@ -91,7 +99,7 @@
         seen[ref] = id;
         t = A().read(ref, C().rest(ref, done));
         if (!t) return;
-        html += '<div class="txt" data-from="' + esc(ref) + '"><h5>' + name + '</h5>' + A().q(ref, null).chart + t.html.replace(/<(\/?)h[34]\b/g, '<$1h6') + '</div>';
+        html += '<div class="txt" data-from="' + esc(ref) + '"><h5>' + name + '</h5>' + beside2(A().q(ref, null).chart, t.html.replace(/<(\/?)h[34]\b/g, '<$1h6')) + '</div>';
         t.sources.forEach(function (s) { if (!sources.some(function (y) { return y.u === s.u; })) sources.push(s); });
       });
       if (p.id === 'also') html += '<div class="also"><h5>' + p.name + '</h5><dl>' + p.list.map(function (w) {
@@ -167,30 +175,31 @@
   }
   // Print is for a sheet with a word limit. All of Full would be a book.
   function head(ctx, tab) {
-    return '<div class="head"><h1>Cheat sheet</h1>' + (tab === 'read' && ctx.v.words ? '<button type="button" class="btn ghost" data-print>Print</button>' : '') + '</div><p class="one-line">' + esc(planName(ctx.o)) + '</p>' +
-      group('View', [['read', 'Read'], ['custom', 'Customize']], tab, 'tab').replace('class="pick"', 'class="pick tabs"');
+    function go(id, name) { return '<button type="button" class="btn ghost" data-tab="' + id + '">' + name + '</button>'; }
+    return '<div class="head"><h1>Cheat sheet</h1>' + (tab === 'custom' ? go('read', 'Back to the sheet') : (ctx.v.words ? '<button type="button" class="btn ghost" data-print>Print</button>' : '') + go('custom', 'Customize')) + '</div><p class="one-line">' + esc(planName(ctx.o)) + '</p>';
   }
   function select(attr, id, name, items, now) {
     return '<select ' + attr + '="' + esc(id) + '" aria-label="' + esc(name.replace(/`/g, '')) + '">' + items.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(x[0]) === String(now || '') ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>';
   }
   // The short name of an area, because a list on a phone is narrow.
   function brief(area) { return A().capital(A().areaName(area)); }
-  // How many filters are on, without the typed words, which can be seen in their box.
-  function chosen(f) { return ['all', 'kind', 'sort'].filter(function (k) { return f[k]; }).length; }
+  // How many filters are on.
+  function chosen(f) { return ['all', 'kind', 'sort', 'q'].filter(function (k) { return f[k]; }).length; }
+  function filtersName(f) { var n = chosen(f); return 'Filters' + (n ? ' (' + n + ')' : ''); }
   function controls(ctx, open) {
-    var f = filters(ctx), n = chosen(f);
+    var f = filters(ctx);
     return '<div class="switch">' + group('Length', C().VERSIONS.map(function (v) { return [v.id, v.name]; }), ctx.v.id, 'v') +
       '<input type="search" data-q placeholder="Filter by words" aria-label="Filter by words" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(f.q || '') + '">' +
-      '<button type="button" class="btn ghost" data-filters aria-expanded="' + !!open + '" aria-controls="filters">Filters' + (n ? ' (' + n + ')' : '') + '</button></div>' +
+      '<button type="button" class="btn ghost" data-filters aria-expanded="' + !!open + '" aria-controls="filters">' + filtersName(f) + '</button>' +
       '<div id="filters" class="filters' + (open ? ' open' : '') + '">' + [
         ['all', 'Show', [['', 'My plan'], ['1', 'All areas']], f.all ? '1' : ''],
         ['kind', 'Kind', C().KINDS.map(function (k) { return [k.id, k.name]; }), f.kind],
         ['sort', 'Order', SORTS, f.sort]
-      ].map(function (x) { return '<label><span>' + x[1] + '</span>' + select('data-f', x[0], x[1], x[2], x[3]) + '</label>'; }).join('') + '</div>';
+      ].map(function (x) { return '<label><span>' + x[1] + '</span>' + select('data-f', x[0], x[1], x[2], x[3]) + '</label>'; }).join('') + '</div></div>';
   }
   // What stands between the controls and the areas l: how much it is, or that there is nothing.
   function summary(ctx, l) {
-    var f = filters(ctx), on = !!f.q || chosen(f) > 0, clear = '<button type="button" class="linkish" data-clear>Clear filters</button>';
+    var f = filters(ctx), on = chosen(f) > 0, clear = '<button type="button" class="linkish" data-clear>Clear filters</button>';
     if (l.length) return '<p class="one-line sum">' + sum(ctx, l) + (on ? ' ' + clear : '') + '</p>';
     return '<div class="nextup"><h2>' + (on ? 'Nothing found' : 'No cheat sheet for this round yet') + '</h2><p>' + (!on ? 'You can add topics by hand under Customize.' : (f.q ? 'Nothing on this sheet has these words.' : 'This sheet has nothing of that kind.') + (ctx.v.words ? ' Full has more.' : '')) + '</p>' +
       (on && !f.all ? '<button type="button" class="btn big" data-wide>Look in all areas</button> ' : '') + (on ? clear : '') + '</div>';
@@ -225,8 +234,9 @@
 
   // ------------------------------------------------------------ the page
   // now: the areas on the page. turn: counts the drawings, so that a text that arrives late is not put into a newer one. tapped: the link that
-  // opened a page over the list. panel: the filters are open. typing: the timer that waits until the reader stops typing.
-  var box, ctx, tab = 'read', now = [], turn = 0, tapped = '', panel = false, typing = 0;
+  // opened a page over the list. panel: the filters are open. typing: the timer that waits until the reader stops typing. seen: how far down
+  // the page was at the last scroll, because a page that is closing can report another number (seen in WebKit).
+  var box, ctx, tab = 'read', now = [], turn = 0, tapped = '', panel = false, typing = 0, seen = 0;
   function saved() { var r = P().load().read; return r && typeof r === 'object' ? r : {}; }
   function keep(fn) { P().update(function (s) { s.read = s.read && typeof s.read === 'object' ? s.read : {}; fn(s.read); }); }
   function mineOf(o) { var m = (saved().mine || {})[SP().key(o)] || {}; return { topics: m.topics || {}, concepts: m.concepts || {}, parts: m.parts || {} }; }
@@ -249,7 +259,7 @@
   // Loads the texts that these concepts and rows show, then goes on.
   function load(concepts, rows, v, then) { A().load(C().needs(concepts, rows, v, C().partsFor(filters(ctx).kind, ctx.parts)), then, { src: false }); }
   // The page itself never moves the reader: it goes back to where it was.
-  function goTo(y) { window.scrollTo(0, y || 0); }
+  function goTo(y) { window.scrollTo(0, y || 0); seen = at(); }
   function put(el, html) { el.innerHTML = html; A().fix(el); P().mount(el); }
 
   // The tab Customize, or the list with its controls. then: what to do once the text of the shown areas stands.
@@ -270,6 +280,7 @@
       now = areas(ctx); at = shown();
       part('sum').innerHTML = summary(ctx, now);
       part('choose').innerHTML = now.length > 1 && !f.q ? chooser(now, at) : '';
+      box.querySelector('.by').classList.toggle('all', at === ALL);
       part('areas').innerHTML = now.map(function (a) { return section(a, ctx, on(a), ''); }).join('');
       after(at);
       inTurn(now.filter(on), 0, function () {
@@ -293,7 +304,7 @@
     keep(function (r) { r.at = r.at && typeof r.at === 'object' ? r.at : {}; r.at[SP().key(ctx.o)] = id; });
     each(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
     each(box.querySelectorAll('.area'), function (el) { el.classList.toggle('on', id === ALL || el.getAttribute('data-of') === id); });
-    box.querySelector('[data-at]').value = id;
+    box.querySelector('[data-at]').value = id; box.querySelector('.by').classList.toggle('all', id === ALL);
     after(id);
     inTurn(now.filter(function (a) { return id === ALL || a.id === id; }), 0);
     if (to || top.getBoundingClientRect().top < 0) top.scrollIntoView();
@@ -335,8 +346,18 @@
     var p = topics().filter(function (y) { return y.topic.concepts.some(function (c) { return c.id === id; }); })[0];
     load([id], [], last().id, function () {
       var x = single(id, ctx);
-      show(x.title, x.name, p ? esc(p.area.name + ', ' + p.topic.name) + tag(p.topic.concepts.filter(function (c) { return c.id === id; })[0]) : '', '<article class="full">' + x.html + '</article>' + (p ? '<p>' + questions(p.topic) + '</p>' : ''));
+      show(x.title, x.name, p ? esc(p.area.name + ', ' + p.topic.name) + tag(p.topic.concepts.filter(function (c) { return c.id === id; })[0]) : '', '<div class="body"><article class="full">' + x.html + '</article></div>' + (p ? '<p>' + questions(p.topic) + '</p>' : ''));
     });
+  }
+  // The concepts of the topic, beside it on a wide screen. spot: marks the one that is being read.
+  function contents(t) {
+    return '<nav class="toc" aria-label="On this page"><p>On this page</p><ul>' + t.concepts.map(function (c) { return '<li><button type="button" data-jump="' + esc(c.id) + '">' + text(C().nameOf(c.id)) + '</button></li>'; }).join('') + '</ul></nav>';
+  }
+  function spot() {
+    var l = Array.prototype.slice.call(box.querySelectorAll('.toc [data-jump]')), at = l[0], end = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
+    if (!l.length || !l[0].offsetHeight) return;
+    l.forEach(function (b) { var el = document.getElementById('c-' + b.getAttribute('data-jump')); if (el && box.querySelector('.body').contains(el) && (el.getBoundingClientRect().top < 160 || end && el.getBoundingClientRect().top < window.innerHeight / 2)) at = b; });
+    l.forEach(function (b) { if (b === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
   function reading(id, show) {
     var l = topics(), i = l.findIndex(function (x) { return x.topic.id === id; }), p = l[i], next = l[i + 1];
@@ -344,8 +365,9 @@
     if (!p) { window.history.replaceState(null, '', address(ctx)); route(); return; }
     load(p.topic.concepts.map(function (c) { return c.id; }), [], last().id, function () {
       A().loadMore(id, function () {
-        show(esc(p.topic.name), esc(p.topic.name), esc(p.area.name) + ', ' + many(p.topic.concepts.length, 'concept') + ' ' + questions(p.topic), topic(p.topic, ctx, {}) +
-          (next ? '<p class="after"><a class="btn big" href="' + esc(address(ctx, { t: next.topic.id })) + '" data-t="' + esc(next.topic.id) + '">Next: ' + esc(next.topic.name + (next.area === p.area ? '' : ' (' + next.area.name + ')')) + '</a></p>' : ''));
+        show(esc(p.topic.name), esc(p.topic.name), esc(p.area.name) + ', ' + many(p.topic.concepts.length, 'concept') + ' ' + questions(p.topic), '<div class="read">' + contents(p.topic) + '<div class="body">' + topic(p.topic, ctx, {}) +
+          (next ? '<p class="after"><a class="btn big" href="' + esc(address(ctx, { t: next.topic.id })) + '" data-t="' + esc(next.topic.id) + '">Next: ' + esc(next.topic.name + (next.area === p.area ? '' : ' (' + next.area.name + ')')) + '</a></p>' : '') + '</div></div>');
+        spot();
       });
     });
   }
@@ -383,7 +405,7 @@
     });
     renew();
   }
-  function stay() { if (!box.hasAttribute('data-c')) keep(function (r) { var k = SP().key(ctx.o); r.y = r.y || {}; r.y[k] = r.y[k] || {}; r.y[k][place()] = Math.round(at()); }); }
+  function stay(y) { if (!box.hasAttribute('data-c')) keep(function (r) { var k = SP().key(ctx.o); r.y = r.y || {}; r.y[k] = r.y[k] || {}; r.y[k][place()] = Math.round(typeof y === 'number' ? y : at()); }); }
   // Draws the page anew, with the focus on this control.
   function redraw(sel) { draw(function () { focusOn(sel); }); }
   // Goes to a concept or a topic. Each step of the history knows how far down the page was, and how many steps ago the list was (back).
@@ -413,10 +435,11 @@
       window.history.replaceState(null, '', address(ctx, tab === 'custom' ? { tab: tab } : {}));
       draw(function () { goTo(depth()); focusOn('[data-tab="' + tab + '"]'); });
     } else if (t.hasAttribute('data-filters')) {
-      panel = !panel; t.setAttribute('aria-expanded', String(panel)); document.getElementById('filters').classList.toggle('open', panel);
+      panel = !panel; t.textContent = filtersName(filters(ctx)); t.setAttribute('aria-expanded', String(panel)); document.getElementById('filters').classList.toggle('open', panel);
     } else if (t.hasAttribute('data-clear')) { setFilter({ all: '', kind: '', sort: '', q: '' }); redraw('[data-v="' + ctx.v.id + '"]'); }
     else if (t.hasAttribute('data-wide')) { setFilter({ all: '1' }); redraw('[data-v="' + ctx.v.id + '"]'); }
     else if (t.hasAttribute('data-area')) choose(t.getAttribute('data-area'));
+    else if (t.hasAttribute('data-jump')) box.querySelector('.body #c-' + t.getAttribute('data-jump')).scrollIntoView();
     else if (t.hasAttribute('data-next')) choose(t.getAttribute('data-next'), true);
     else if (t.hasAttribute('data-mine')) {
       id = t.getAttribute('data-mine'); y = choice(ctx, id); y.inside = box;
@@ -448,13 +471,14 @@
         var r = saved(), wait = 0;
         tab = param('tab') === 'custom' ? 'custom' : 'read';
         ctx = context(o, versionOf(param('v')) || versionOf(r.v) || C().VERSIONS[0], mineOf(o), filtersOf(o));
+        panel = !!filters(ctx).q;
         if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
         box.innerHTML = '<div data-list><div data-head></div><div data-body><p class="muted">Loading.</p></div></div><div data-one></div>';
         box.addEventListener('click', click); box.addEventListener('change', change);
         box.addEventListener('input', function (e) { if (!e.target.hasAttribute('data-q')) return; clearTimeout(typing); typing = setTimeout(function () { setFilter({ q: e.target.value.trim() }); fill(); }, 200); });
         window.addEventListener('popstate', route);
-        window.addEventListener('pagehide', stay);
-        window.addEventListener('scroll', function () { clearTimeout(wait); wait = setTimeout(stay, 250); }, { passive: true });
+        window.addEventListener('pagehide', function () { stay(seen); });
+        window.addEventListener('scroll', function () { seen = at(); clearTimeout(wait); wait = setTimeout(stay, 250); spot(); }, { passive: true });
         draw(function () { goTo(depth()); route(); });
       });
     }, { need: ['terms', 'concepts', 'workstyles'], more: function () { return ['concepts.js']; } });
