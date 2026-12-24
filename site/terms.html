@@ -42,6 +42,7 @@ main h1:focus, main h2:focus { outline: none; }
 .words .body { padding: 0 1.1rem 1.1rem 2.4rem; }
 .body p { margin: 0 0 0.7rem; max-width: none; }
 .body h3 { margin: 0 0 0.05rem; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+#unsure { margin-top: 1.25rem; }
 #all { scroll-margin-top: 6.5rem; padding-top: 1rem; }
 #word article { scroll-margin-top: 14rem; }
 .near { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.9rem; }
@@ -194,7 +195,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (plan) mine = W.ofTopics(planTopics(), 5);
     mine.forEach(function (id) { near[id] = true; });
     marks = window.TermMarks.wire($('main'), { log: log, changed: count });
-    field.value = P.params.get('find') || '';
+    field.value = field.value || P.params.get('find') || '';
     field.addEventListener('input', typed);
     field.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;

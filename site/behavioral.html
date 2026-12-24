@@ -356,6 +356,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     // The name of a story without a title: its first sentence, or the first words of a long one.
     function short(t) {
       var x = str(t).trim().replace(/^S(ituation)?:\s*/i, '').split(/(?:[.!?](?=\s|$)|\n)/)[0].replace(/\s+/g, ' ');
+      x = x.charAt(0).toUpperCase() + x.slice(1);
       return x.length > 64 ? x.slice(0, 60).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '...' : x;
     }
     function list(b) {

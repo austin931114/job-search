@@ -177,8 +177,8 @@
   var TYPES = [
     { id: 'sql', name: 'Write SQL' },
     { id: 'script', name: 'Write a script or a command' },
-    { id: 'design', name: 'Write a design' },
-    { id: 'write', name: 'Write a reply' },
+    { id: 'design', name: 'Design it in writing' },
+    { id: 'write', name: 'Write an email or ticket reply' },
     { id: 'mc,debug', name: 'Read and decide' },
     { id: 'judge', name: 'Pick the best answer' },
     { id: 'case', name: 'Business case' },

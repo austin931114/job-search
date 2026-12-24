@@ -17,7 +17,7 @@
   // The groups in their usual order: the key, the name on screen, one and many of them.
   var KINDS = [['questions', 'Questions', 'question', 'questions'], ['topics', 'Topics', 'topic', 'topics'], ['jobs', 'Employers and jobs', 'job', 'employers and jobs'], ['words', 'Words', 'word', 'words'], ['tasks', 'Tasks', 'task', 'tasks']];
   // The kinds of tasks, with the names of practice.html (practice.js KINDS) and case.html (Ask.KINDS).
-  var TASK = { fault: 'Find the cause', role: 'Answer the customer', design: 'Design a solution', self: 'Write it yourself', script: 'Write a script or a command', sql: 'Write SQL', mc: 'Read and decide', debug: 'Read and decide', write: 'Write a reply', judge: 'Pick the best answer', 'case': 'Business case', calc: 'Work out the numbers', rank: 'Put the steps in order' };
+  var TASK = { fault: 'Find the cause', role: 'Answer the customer', design: 'Design a solution', self: 'Write it yourself', script: 'Write a script or a command', sql: 'Write SQL', mc: 'Read and decide', debug: 'Read and decide', write: 'Write an email or ticket reply', judge: 'Pick the best answer', 'case': 'Business case', calc: 'Work out the numbers', rank: 'Put the steps in order' };
   var FREQ = ['', 'Asked sometimes', 'Asked often', 'Asked very often'];
   function P() { return window.Prep; }
   function split(s) { return (s || '').split(/\s+/).filter(Boolean); }
