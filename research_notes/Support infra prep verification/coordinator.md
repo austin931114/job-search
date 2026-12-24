@@ -12,7 +12,7 @@ These are the changes the coordinator made after the slices reported. Each came 
 | site/data/subjects.js | subject `tests`: term `work-style-assessment work-sample-simulation` | support process slice | New term cards on a fitting subject |
 | site/data/subjects.js | subject `rounds-support`: term `interview-loop` | support process slice | New term card on a fitting subject |
 | site/data/subjects.js | subject `dns`: link to the new Less important topic "DNS at a company that runs DNS: zone transfers, DNSSEC, anycast" in sup-net | networking slice | Makes the new topic findable from the DNS page |
-| site/data/subjects.js | subject `stream`: sup-hadoop moved from deeper to read | AWS core and data slice | The owner's assessment asked detailed Hadoop questions |
+| site/data/subjects.js | subject `stream`: sup-hadoop moved from deeper to read | AWS core and data slice | Candidates report HDFS and YARN questions |
 | site/data/subjects.js | subject `cdn`: term `url-rewrite`; subject `browser`: term `source-map` | web and DB key terms editor | New cards had landed on unrelated subjects through the fallback |
 | site/data/subjects.js | new subjects `rounds-it`, `it-desk`, `it-analyst` | data center and IT slice | The 6 new IT sections needed subjects |
 | site/data/topics.js | new topic `itsupport` ("Windows, Active Directory and the IT service desk") | data center and IT slice | Topic of the new IT sections and quiz |

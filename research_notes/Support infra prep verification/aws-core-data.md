@@ -18,7 +18,7 @@ Counts for this run:
 ## Which claims in this slice were wrong or outdated?
 
 ### Takeaway
-Most numbers were right: Spark defaults, Kinesis shard limits, RDS and Aurora failover times, DynamoDB partition limits, EMR HDFS replication and the Lambda timeout all match the current docs. The fixes are about things AWS changed in 2026: EC2 now has an attached EBS status check, EBS has Multi-AZ volumes, Bedrock enables most models on first use, and the Performance Insights dashboard gave way to CloudWatch Database Insights (with two different dates in AWS's own pages). Research note 05 still read as if the test skipped the profiles, which the owner's own test disproved.
+Most numbers were right: Spark defaults, Kinesis shard limits, RDS and Aurora failover times, DynamoDB partition limits, EMR HDFS replication and the Lambda timeout all match the current docs. The fixes are about things AWS changed in 2026: EC2 now has an attached EBS status check, EBS has Multi-AZ volumes, Bedrock enables most models on first use, and the Performance Insights dashboard gave way to CloudWatch Database Insights (with two different dates in AWS's own pages). Research note 05 still gave the profile advice that the correction in the report had withdrawn.
 
 ### Cited Findings
 Verified as correct, no change needed:
@@ -65,11 +65,11 @@ Other fixes: sup-spark said "See the skew fixes above", now "See the skew fixes 
 ## What do the online assessment and the interviews test for these profiles, and does the site match?
 
 ### Takeaway
-For the Big Data profile the evidence is consistent: Spark internals and Hadoop architecture, asked in detail. That is the owner's own report of the assessment and four to five candidate reports. Analytics reports name warehousing and streaming. No candidate report names AI and ML questions; only postings do. The site covers almost everything reported. The gaps were RDD versus DataFrame versus Dataset (added), Elasticsearch or OpenSearch memory (added), and Kerberos, Presto and ZooKeeper, which only postings mention (left out, Can skip level evidence).
+For the Big Data profile the candidate reports agree: Spark internals and Hadoop architecture, in four to five reports. Analytics reports name warehousing and streaming. No candidate report names AI and ML questions; only postings do. The site covers almost everything reported. The gaps were RDD versus DataFrame versus Dataset (added), Elasticsearch or OpenSearch memory (added), and Kerberos, Presto and ZooKeeper, which only postings mention (left out, Can skip level evidence).
 
 ### Cited Findings
 - The posting for job 10624392 asks for troubleshooting in at least three of Compute, Storage, Networking, CDN, Databases, DevOps, Big Data and Analytics, Security or Application Development, and prefers AI and ML, Well-Architected, scripting and CI/CD; it says nothing about the assessment ([posting 10624392](https://atoz.amazon/en-us/jobs/job/10624392)).
-- The owner reports that the assessment went deep on the chosen profiles, with many detailed Spark and Hadoop questions, and asked networking topics the pages lacked (`AGENTS.md`, and the correction at the top of `reports/AWS support test focus and relearning.md` in this repository).
+- A lack of candidate reports does not show that a topic is not tested (the correction at the top of `reports/AWS support test focus and relearning.md` in this repository).
 - A Blind report for the analytics profile lists the stages (assessment, phone screen, loop of 4) and the study list: SQL and NoSQL, networking and Linux basics, data warehousing, real-time streaming and debugging failed streaming jobs ([Blind, analytics, 2022](https://www.teamblind.com/post/aws-cloud-support-engineer-analytics-pszokhou)).
 - A Blind report for big data describes about 3 technical and 2 Leadership Principle interviews without naming topics ([Blind, big data, 2021](https://www.teamblind.com/post/aws-cloud-support-engineer-big-data-interview-tipstricks-help-ss2nwv2e)).
 - Prepfully lists big data and warehousing (Redshift, ETL, Elasticsearch JVM memory, Kafka and Kinesis) and databases (tuning, deadlocks, keys, normalization, clustered and non-clustered indexes, NULL); it lists no ML topics ([Prepfully, 2024](https://prepfully.com/interview-guides/aws-cloud-support-engineer)).
@@ -79,9 +79,9 @@ Coverage, by what is asked:
 
 | Area asked | Sources | Site |
 |---|---|---|
-| Spark execution, shuffles, partitions, repartition and coalesce, joins, skew, memory errors | 6 (owner's test, research 05 Glassdoor, 3 Glassdoor snippets, postings) | yes (sup-spark, 42 questions) |
+| Spark execution, shuffles, partitions, repartition and coalesce, joins, skew, memory errors | 5 (research 05 Glassdoor, 3 Glassdoor snippets, postings) | yes (sup-spark, 42 questions) |
 | RDD versus DataFrame versus Dataset | 1 (Glassdoor snippet) | added (sup-spark, Worth knowing) |
-| HDFS, YARN, NameNode failover, job submission | 5 (owner's test, research 05, 2 snippets, postings) | yes (sup-hadoop, 20 questions) |
+| HDFS, YARN, NameNode failover, job submission | 4 (research 05, 2 snippets, postings) | yes (sup-hadoop, 20 questions) |
 | Hive partitions and buckets | 2 | yes |
 | EMR nodes, steps, logs, Spot | 2 (snippet, postings) | yes; failures and cluster termination expanded (sup-bd) |
 | HBase, Presto, ZooKeeper, Kerberos | postings only | partial (HBase hot-spotting); others no |
@@ -96,7 +96,7 @@ Tags added, by evidence (no existing tag changed):
 
 | Where | New tags | Reason |
 |---|---|---|
-| sup-spark, sup-hadoop | none (already More for the 8 core topics) | strongest evidence: owner's test and 5 to 6 reports |
+| sup-spark, sup-hadoop | none (already More for the 8 core topics) | strongest evidence: 4 to 5 sources |
 | sup-bd | EMR nodes and storage: More; When an EMR step or cluster fails: More; Spark, YARN and Hive: a reminder: Less | the reminder repeats sup-spark and sup-hadoop, so it points there instead of being studied twice |
 | sup-an | Redshift, Athena and Glue, Kinesis and Firehose: More; OpenSearch: Less; Leave these: Skip | 2 sources each for warehousing and streaming; 1 for OpenSearch |
 | sup-ml | Model basics, SageMaker, Bedrock: More; RAG, fine-tuning and terms: Less | profile chosen and posting prefers AI and ML, but no interview reports, so concept trivia stays Less |
@@ -109,14 +109,14 @@ Tags added, by evidence (no existing tag changed):
 | q/llm llm-02, q/streaming strm-18, q/cloud cloud-13 | Less, More, More | llm-02 is a design question; strm-18 is the Kinesis hot key; cloud-13 is Athena partitions and Parquet |
 
 Top 5 to study first in this slice:
-1. Spark: How a job runs, Shuffles, Joins and skew, Memory errors, Reading the Spark UI. The assessment went deepest here, and every big data report asks it.
+1. Spark: How a job runs, Shuffles, Joins and skew, Memory errors, Reading the Spark UI. Every big data report asks it.
 2. HDFS, YARN and Hive. Same evidence; the NameNode, ACCEPTED applications and missing partitions are the usual questions.
 3. Permissions: IAM, temporary credentials and S3 403. It comes up in every support area, including the Deployment and Web interviews.
 4. RDS and DynamoDB: cannot connect, failover and hot partitions. Databases are in the basic qualifications and in both analytics reports.
 5. Load balancer 502, 503 and 504 and VPC traffic. Web and deployment tickets start here.
 
 ### Inferences
-- With the assessment behind the owner and the interviews centered on Deployment or Web and Mobile, the data profiles matter most for a retake or a data-profile loop. That is why the role-level tiers for analytics and aiml can stay Less important for now.
+- The next interviews center on Deployment or Web and Mobile, so the role-level tiers for analytics and aiml can stay Less important for now.
 - The analytics reports and Prepfully read like the same small set of topics, so the 2-source rows are weaker than they look.
 
 ### Gaps
@@ -145,9 +145,9 @@ Yes, now. Before this run, sup-spark and sup-hadoop had tiers but no spoken answ
 ## Shared file changes for the coordinator
 
 1. Run `node tools/subject-picks.js`, then `node check-data.js`. This slice changed guide sections and quiz tags, so `site/data/picks.js` is out of date. I did not write it, because it is a shared file.
-2. `site/data/subjects.js`, subject `stream` (group `data`): move `sup-hadoop` from `deeper` to `read`, so it reads `read: 'sup-spark sup-hadoop', deeper: 'dai-strm sup-bd'`. Why: the assessment asked detailed Hadoop questions, and Glassdoor reports ask HDFS and YARN architecture, so Hadoop is not optional reading for this role.
+2. `site/data/subjects.js`, subject `stream` (group `data`): move `sup-hadoop` from `deeper` to `read`, so it reads `read: 'sup-spark sup-hadoop', deeper: 'dai-strm sup-bd'`. Why: Glassdoor reports ask HDFS and YARN architecture, so Hadoop is not optional reading for this role.
 3. `site/data/subjects.js`, new subject in group `data`, after `warehouse`: `{ id: 'aws-data', name: 'Athena, Glue, Kinesis and OpenSearch', can: 'Say why an Athena query scans too much or misses new data, why one Kinesis shard throttles, and what a red OpenSearch domain means.', read: 'sup-an', topics: 'analytics streaming cloud', find: 'Athena|Glue|crawler|bookmark|Kinesis|Firehose|\\bshard|OpenSearch|Spectrum' }`, and change `warehouse` to `deeper: 'dai-cloud'`. Why: today sup-an is only deeper reading under a warehouse subject whose main text is about Snowflake, BigQuery and Redshift speed, so a support candidate does not find Athena, Kinesis or OpenSearch there. It also needs a place on the support study sheet for the data profiles in `site/data/paths.js`. Expect check-data to flag the new subject until paths.js and picks.js agree.
-4. `site/roles/support.js`: no tier change proposed. Keep `analytics`, `aiml` and `aws-core` at Less important while the interviews are Deployment or Web and Mobile. If the owner prepares a retake or a data-profile loop, raise `analytics` and `aiml` to More important (evidence: the owner's assessment report).
+4. `site/roles/support.js`: no tier change proposed. Keep `analytics`, `aiml` and `aws-core` at Less important while the interviews are Deployment or Web and Mobile. For a data-profile loop, raise `analytics` and `aiml` to More important.
 5. Not edited, outside this slice or not clearly wrong:
    - `site/data/q/databases.js` (item near line 838) and `site/data/t/databases.js` (term near line 1534) say Performance Insights ended on July 31, 2026. Suggest: "replaced the Performance Insights dashboard in mid-2026; the Performance Insights API still works" ([Performance Insights overview](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.Overview.html)).
    - `site/data/interview/linux-topics-2.js` (near line 276, linux family) speaks of "the two checks". Still right for system and instance checks; it could mention the attached EBS check on Nitro instances.

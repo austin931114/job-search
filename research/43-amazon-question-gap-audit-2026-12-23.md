@@ -1,11 +1,11 @@
 # 43. Amazon question gap audit, 2026-12-23
 
-Why the study site missed many of the questions in Amazon's online assessment and recruiter call for Support Engineer II (AWS Support Engineering, job 10624392), how coverage was measured question by question, and what was added for the next round: the technical phone interview and the loop, in the Deployment or the Web and Mobile Development area. What the owner remembers of the assessment and the call is private and is not in this note. It is in a private report outside the repository, because Amazon's assessment terms may forbid sharing it. Every practice question on the site is original.
+How well the study site covers the questions that candidates report for Support Engineer II (AWS Support Engineering, job 10624392), how coverage was measured question by question, and what was added for the next round: the technical phone interview and the loop, in the Deployment or the Web and Mobile Development area. The owner's own notes are private and are not in this note. Every practice question on the site is original.
 
 ## The short version
 
 - **The site was built top-down and one level deep.** The research of 2026-12-15 started from topic lists, read 21 assessment reports (mostly 2019 to 2023 campus tests for the junior Cloud Support Associate job, many only as search snippets), and cut product detail that no report named. Two later notes recorded "topics only" on purpose and never collected question lists. So nobody could check coverage question by question.
-- **It treated silence as proof.** This audit found that public reports are thin for every profile: no report of any year names a CloudFormation, CodeDeploy, CodePipeline, ECS or EKS question for this job. Silence is the normal state, so it says nothing about what is asked. The assessment went deep on the chosen profiles, and the recruiter call was more technical than the prep expected.
+- **It treated silence as proof.** This audit found that public reports are thin for every profile: no report of any year names a CloudFormation, CodeDeploy, CodePipeline, ECS or EKS question for this job. Silence is the normal state, so it says nothing about what is asked.
 - **Measured bottom-up, the gap was large when it mattered.** A bank of 204 reported questions and question shapes was scored against the site at four points in time:
 
 | State of the site | Covered | Shallow | Missing |
@@ -20,12 +20,12 @@ Why the study site missed many of the questions in Amazon's online assessment an
 - **This audit added follow-up chains:** an opening question, a spoken answer of 60 to 90 seconds, then 2 or 3 follow-ups that go deeper, each with a short answer. In all: 29 study guide sections with 103 chains and 260 follow-ups, and 67 quiz questions. Afterwards 196 of the 204 rows were Covered. Every Deployment, Web and Mobile, Data, Databases and AI and ML row is now Covered. The 8 rows left are Linux, Windows and networking items, and 5 of them are tagged Can skip.
 - **Study these 15 topics first:** see [The 15 topics to study first](#the-15-topics-to-study-first).
 
-## Why the earlier research missed the questions
+## Why the earlier research had gaps
 
-1. **The wrong job's reports.** The 21 reports used on 2026-12-15 were mostly for the Cloud Support Associate job, often campus drives in India, whose test is generic networking and Linux. Support Engineer II lets the candidate choose profiles, and the test followed the choice.
+1. **The wrong job's reports.** The 21 reports used on 2026-12-15 were mostly for the Cloud Support Associate job, often campus drives in India, whose test is generic networking and Linux. Support Engineer II lets the candidate choose profiles, so reports about the other job's test say little about it.
 2. **Absence read as evidence.** "No report names it" became "cut it". The correction of 2026-12-17 at the top of [note 05](05-test-focus-and-relearning.md) records that this was wrong.
 3. **Topics, not questions.** The notes behind the 2026-12-21 strategy say in their first lines that no question text was recorded and no question lists were looked for. Keeping leaked test items out is right. Not collecting interview questions that candidates report was a step too far: without a list of questions, coverage cannot be measured.
-4. **A guess about the recruiter call.** The prep expected a call about fit and logistics, from one 2021 report, so the time before it went to the assessment's gaps (Spark, networking) rather than to the two areas ranked highest and later named for the next round.
+4. **One report is not a forecast.** The prep for the recruiter call rested on one 2021 report, which is too little to plan by.
 5. **One level deep.** Even after the large additions of 2026-12-21 and 22, every answer stopped after one follow-up.
 6. **No depth yardstick.** Nothing compared the material with AWS's own exam guides, which list the failures an engineer is expected to diagnose.
 
@@ -80,7 +80,7 @@ Where they show:
 
 - **On the subject pages.** Each section is in the `deeper` list of its subject in `site/data/subjects.js`, for example `terraform`, `cfn`, `pipeline`, `lambda`, `api-fault`, `vpc` and `boot`, and carries `drill: true`. For the support role (the Cloud support and Software support study sheets), a section with at least one More important chain is shown open, in its own part "Say it out loud: follow-up chains" after Read, and its minutes count as study time on the sheets. Less important and Can skip chains stay optional there, and "Only More important" hides them. Other roles see the sections closed under "More, if there is time", as before. The quiz questions are picked by each subject's patterns, or by its `q` list.
 - **In the study guide for the support role.** Each section is placed under its topic in `site/roles/support.js`, so it follows the main section of that topic.
-- **Tags.** Every chain and quiz question has an importance tag. Of the 103 chains, 75 are More important, 27 Less important and 1 Can skip. Deployment has 35 of 38 More important and Web and Mobile 26 of 33, because the next round is in one of those two areas. The data chains are mostly Less important (12 of 15), because those profiles were already tested in the assessment.
+- **Tags.** Every chain and quiz question has an importance tag. Of the 103 chains, 75 are More important, 27 Less important and 1 Can skip. Deployment has 35 of 38 More important and Web and Mobile 26 of 33, because the next round is in one of those two areas. The data chains are mostly Less important (12 of 15), because the next round is not in those areas.
 - **Recent facts.** The chains use facts checked against AWS and HashiCorp in December 2026. Among them: `use_lockfile` replaces DynamoDB locking for the Terraform S3 backend. EKS access entries now sit next to the older `aws-auth` ConfigMap. Regional and private REST APIs can ask for an integration timeout above 29 seconds.
 
 How each chain was checked, and which bank rows it answers, is in the four writer notes: [writer_deploy.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_deploy.md), [writer_web.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_web.md), [writer_base.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_base.md) and [writer_data.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_data.md).

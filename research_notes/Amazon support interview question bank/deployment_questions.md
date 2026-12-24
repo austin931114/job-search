@@ -90,7 +90,7 @@ Report F1 (older, December 2020, Bangalore). GeeksforGeeks, Amazon "Support Engi
 - In the reports found, the Deployment profile adds a layer on top of the common Linux and networking core rather than replacing it. G1, G2, G3, G4 and G10 all pair container or DevOps questions with Linux internals and networking.
 - The container questions reported are about how containers work underneath (networking modes, kernel isolation, containers versus VMs), not about naming AWS service features. That fits the former deployment-team engineer's list of valued skills (container and virtualization features, container networking).
 - The phone screen goes into the chosen profile (G8 for Big Data; G7 says "questions about your domain"). For a Deployment profile, expect at least some container, deployment or infrastructure-as-code questions in the phone screen, but no public report confirms which ones.
-- Because CloudFormation, Terraform state and Kubernetes pod states never appear by name in the reports found, their absence here is a gap in public reporting, not evidence that they are not asked. The owner's own assessment experience (a profile tested in depth) points the same way.
+- Because CloudFormation, Terraform state and Kubernetes pod states never appear by name in the reports found, their absence here is a gap in public reporting, not evidence that they are not asked.
 
 ### Gaps
 

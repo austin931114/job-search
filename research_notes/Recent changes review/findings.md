@@ -543,7 +543,7 @@ Two things that look like findings come from older work, not from this sweep. Th
 | E11 | Glue 5.x runs Spark 3.5, Glue 6.x Spark 4.1 | q/spark.js `spk-09`, `spk-10`, `spk-33`; t/sql.js `sql-qualify`; research/13 line 62 | Glue migration page appendix | Correct | None |
 | E12 | Spark 3.5 still gets fixes (3.5.10, November 2026) | q/spark.js `spk-09`, `spk-10` | https://spark.apache.org/news/ | Correct | None |
 | E13 | `spk-33`: bad cast fails under ANSI; `try_cast`; `spark.sql.ansi.enabled=false` restores | q/spark.js `spk-33` | https://spark.apache.org/docs/latest/sql-migration-guide.html#upgrading-from-spark-sql-35-to-40 | Correct (anchor exists) | None |
-| E14 | `spk-33` tagged Less important for support | q/spark.js `spk-33` imp | research/40 rank 5; the owner's test went deep on Spark | Tag | Raised to More important |
+| E14 | `spk-33` tagged Less important for support | q/spark.js `spk-33` imp | research/40 rank 5; the owner's private notes | Tag | Raised to More important |
 | E15 | `sup-spark`: Spark 4.0 ANSI line says nothing about Glue | guide/support.js `sup-spark` | Glue 6.0 migration page | Imprecise | Added "AWS Glue 6.0 (August 2026) runs Spark 4.1, so Glue jobs moved to it get this too" |
 | E16 | Airflow 3.0.0 came out 2025-04-22 | research/40 rank 14 | https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html | Correct | None |
 | E17 | Airflow 3 removed SubDAGs (use TaskGroups), SLAs, `execution_date` and the other old context keys | `chg-pipes` | https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html | Correct | None |

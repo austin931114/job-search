@@ -154,7 +154,7 @@ The owner has taken the online assessment, and the technical interviews come nex
 | What is tested | Evidence | Site | Where |
 |---|---|---|---|
 | Online tests: a work style assessment (10 to 20 minutes) and a work sample simulation (20 to 60) | [AWS hiring page][aws-hire] | added | `sup-lp`, term cards `work-style-assessment` and `work-sample-simulation`, workstyles.html |
-| The assessment on the chosen profiles, with detailed Spark and Hadoop | The owner's own report; 6 sources for Spark, 5 for HDFS and YARN | yes | `sup-spark` (42 questions), `sup-hadoop` (20); Hadoop is now main reading of the subject `stream` |
+| Spark, HDFS and YARN | 5 sources for Spark, 4 for HDFS and YARN | yes | `sup-spark` (42 questions), `sup-hadoop` (20); Hadoop is now main reading of the subject `stream` |
 | Phone screen | Amazon's guide: 30 to 45 minutes; support candidates report about an hour of technical questions | yes, made precise | `sup-lp`, `support#t-r-path` |
 | Loop with a Bar Raiser | [Amazon's guide][amzguide]: 4 to 6 interviews of 45 to 60 minutes, a Bar Raiser from outside the hiring team; 6 of 9 AWS rows in note 28; support candidates mostly report 4 | yes, made precise | `sup-lp`, term card `interview-loop` |
 | Leadership Principle stories in STAR form | Amazon's guide; 9 of 16 AWS accounts | yes | `sup-lp`, `sup-dep-lp`, `support#t-y-stories` |
@@ -446,7 +446,7 @@ Also new: the heading "Boot, step by step" in `sup-linux`, made from existing te
 | 47 | Role dc-tech, topic `linuxnet` | Less | More | The same |
 | 48 | Role dc-tech, plan step `cli` | Less | More | The same |
 
-Not a tag, but a priority change: the subject `stream` now reads `sup-hadoop` as main reading instead of deeper reading, because the assessment asked detailed Hadoop questions. Kept after checking: `nd-12` stays Can skip; `incident#t-adv-review` and `incident#t-pre-game` stay More (the posting names Well-Architected reviews and game days); Terraform keeps its 7 More topics; `net-06` stays Less for devops; Lambda (5 of 5 More) and Systems Manager (4 of 5) stay More because cases 31 to 37 rely on them, but they are the first to treat as Less if time is short. After the changes, More important is 26 of 48 cases (was 32 of 46), 20 of 32 pattern questions (was 22) and 46 of 69 practice questions (was 55).
+Not a tag, but a priority change: the subject `stream` now reads `sup-hadoop` as main reading instead of deeper reading, because candidates report questions on HDFS and YARN. Kept after checking: `nd-12` stays Can skip; `incident#t-adv-review` and `incident#t-pre-game` stay More (the posting names Well-Architected reviews and game days); Terraform keeps its 7 More topics; `net-06` stays Less for devops; Lambda (5 of 5 More) and Systems Manager (4 of 5) stay More because cases 31 to 37 rely on them, but they are the first to treat as Less if time is short. After the changes, More important is 26 of 48 cases (was 32 of 46), 20 of 32 pattern questions (was 22) and 46 of 69 practice questions (was 55).
 
 ### Study map changes
 

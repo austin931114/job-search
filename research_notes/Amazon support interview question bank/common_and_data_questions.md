@@ -123,7 +123,7 @@ TCP (handshake, TCP against UDP) and DNS resolution are the most reported networ
 
 ### Inferences
 - TCP and DNS are the core. Ten reports name DNS and five name the TCP handshake; four more ask TCP against UDP (see section 5). This matches the counts in repository note 25.
-- MTU and MSS, subnetting, VPC, NAT and the firewall question appear in older or undated reports only, and security groups against network ACLs never appear by name. Low counts here do not mean the topic is safe to skip: the owner's assessment went deeper than these reports, and the reports are short summaries.
+- MTU and MSS, subnetting, VPC, NAT and the firewall question appear in older or undated reports only, and security groups against network ACLs never appear by name. Low counts here do not mean the topic is safe to skip: the reports are short summaries.
 - On Linux, the most reported shapes are "explain the boot process" and "the server is slow or out of disk, which commands do you run". No report names load average by name, but every slow-server question invites it.
 - Interviewers expect real commands, not only concepts: R44's author says so, R35 had a whole round of commands, and R24 lists du, systemctl and lsof.
 
@@ -287,7 +287,7 @@ Spark and Hadoop questions in reports are conceptual and internal (driver agains
 - The Support Engineer II posting sits in AWS Applied AI Solutions and lists AI/ML among the preferred areas and AI agents among the basic qualifications ([posting](https://atoz.amazon/en-us/jobs/job/10624392)).
 
 ### Inferences
-- The Spark questions that reports show stop at "explain the concept": architecture, deploy modes, partitions, broadcast, APIs. The owner's assessment reportedly went much deeper on Spark and Hadoop, so the interview may too if the loop has a data round; these reports should be read as the floor, not the ceiling.
+- The Spark questions that reports show stop at "explain the concept": architecture, deploy modes, partitions, broadcast, APIs. Short reports show the floor, not the ceiling, so prepare for more depth if the loop has a data round.
 - Merge on Read against Copy on Write are the two table types of Apache Hudi (Iceberg and Delta use the same ideas), which EMR supports. That one 2020 question suggests that the table formats EMR supports can be asked. This is an inference from the question wording.
 - The database questions cluster around how the engine behaves (isolation, vacuum, indexes, deadlocks) and migration troubleshooting, not around RDS console features.
 
