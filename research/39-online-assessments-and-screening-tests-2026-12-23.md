@@ -393,3 +393,58 @@ Still open: CodeSignal's monthly update pages refused automated reading, so its 
 Added after the review, the same day: the section "A phone as a second camera" in this note and a topic of that name in the guide, because both BJAK cards listed it as missing. Its facts come from the setup pages of Talview, Mercer Mettl and Testlify and from TestGorilla's guide for candidates, all opened directly. The guide's line that a December 2026 Sovos report mentions "a webcam and a phone" was removed, because the Sovos card dropped that report at 17:02.
 
 Two later fixes the same day, passed on from other reviews. The four-fifths rule now carries its status wherever it appears: the EEOC voted on 2026-12-08 to rescind the federal selection standards that hold it, from 30 days after the change appears in the Federal Register, which had not happened by 2026-12-23 (a row in the section "Laws on AI in hiring"). And the dead Vervoe link, its technical hiring FAQs page (404), had already been removed during the review, and nothing cited it; the 12 other Vervoe links in the guide, quiz and notes all open.
+
+## Added 2026-12-24: a task in an AI interview, AI skills tests, situational judgment tests, the take-home video
+
+Four of the ten useful gaps of report 67 (`67-check-interviews-employers.md`, gaps 4, 5, 11 and 13) came into this area, as new questions in `site/data/interview/oa-topics-4.js`: `oa#aitask`, `oa#aiskills`, `oa#sjt` and `oa#thvideo`. Every task in them is made up. Each statement was compared with its page on 2026-12-24.
+
+**A task inside an AI interview (`oa#aitask`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Three rounds in one, says HackerRank's chief | [TechCrunch, October 5, 2026](https://techcrunch.com/2026/10/05/hackerranks-ai-interviewer-offers-a-glimpse-into-what-job-interviews-could-become/): "comprising a recruiter screen, take-home assessment, and follow-up interview with an engineer" |
+| A coding question: no AI help, the clock starts with the click, and no change after you submit | [Coding question](https://candidatesupport.hackerrank.com/articles/1957896999-attempt-a-coding-question-in-chakra): "without AI assistance", "Click Start Solving to open the code editor and start the timer", "You cannot change your code after submission", "It focuses on your intended approach and how you plan to validate your solution" |
+| A question in a project: a plan first, then one part at a time | [Code repository question](https://candidatesupport.hackerrank.com/articles/1747930083-attempt-a-code-repository-question-in-chakra): "Plan Mode does not modify code", "implement one part of the plan at a time" |
+| The microphone goes off, and silence costs nothing | [Questions of candidates](https://candidatesupport.hackerrank.com/articles/1458381865-frequently-asked-questions): "automatically mutes your microphone when the code editor", "does not penalize you for remaining silent", "until you restore required interview conditions, such as screen sharing or full-screen mode" |
+| What gets a score | [Evaluation](https://candidatesupport.hackerrank.com/articles/3077231667-evaluation-in-chakra): "also considers the number of test cases that pass", "Failed test runs and earlier attempts do not lower this score", "does not compensate for a weaker response in another area" |
+| The setup | [The interview](https://candidatesupport.hackerrank.com/articles/4278399240-interview-with-chakra): "Disconnect any extra monitors if detected", "You can exit full-screen mode only after you complete the interview" |
+| Trial interviews, and the example of a report | [Product page](https://www.hackerrank.com/chakra): "Try a Chakra interview", "they leaned on "i trusted the AI" and could not explain the trade-offs when pressed" |
+| One candidate: about 60 minutes, two coding questions | [Eightfold, January 2026](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/05-trends.md), in a collection of reports: "~60 min, 2 coding questions", "edge cases, alternative approaches, complexity analysis" |
+
+This is one report, from an engineer. That is why the question stands with the coding tests (topic "CodeSignal and HackerRank"), which only the plans of coding and data jobs have, and why "Recorded video and AI interviewers" only links to it.
+
+**A test of how you work with AI (`oa#aiskills`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Codility: jobs, length, planted errors, and who gives the score | [Business roles](https://www.codility.com/platform/business/screen/): "sales, marketing, finance, customer success, support, product, data analysis, consulting and operations", "Each takes 5 to 60 minutes", "the task arrives as an email from a manager, with the files attached", "Some tasks plant errors to catch", "No AI model grades the response", "Every prompt stays available for human review" |
+| Codility's own examples: a missing fee, an old price, accounts left out | The same page: "the summary missed the $60,000 onboarding fee", "the draft used last year's $48 price", "the dashboard left out paused accounts" |
+| CodeSignal: timed tasks, 20 to 30 minutes, and when not to use AI | [July 14, 2026](https://codesignal.com/newsroom/press-releases/codesignals-ai-literacy-assessments-measure-effectiveness-of-ai-skills-across-the-workforce/): "timed, scenario-based tasks using embedded AI tools", "Knowing when not to use AI"; [length](https://codesignal.com/agentic-assessments/): "AI literacy assessments typically take 20-30 minutes" |
+| Zapier, for its own jobs | [March 31, 2026](https://zapier.com/blog/raising-ai-fluency-bar-in-hiring/): "we observe candidates working with AI in real time", "A rough result with strong reasoning and real iteration is a better signal than a polished one with no visible process behind it" |
+| SHL has a free practice test | [Practice tests](https://www.shl.com/shldirect/en/practice-tests/): "AI Collaboration Work Simulation", "please allow up to 1 hour to complete" |
+
+No candidate report of such a test was found, and the text says so.
+
+**Situational judgment tests (`oa#sjt`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Five ways to ask, tests that branch, and who sets the key | [U.S. Office of Personnel Management](https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/situational-judgment-tests/): "most and least likely to do in the situation", "what response is the best and second-best among several options", "structured according to a branching process", "subject matter experts' judgments of the best and worst alternatives" |
+| Its one example, without a solution | [The example (PDF)](https://www.opm.gov/policy-data-oversight/assessment-and-selection/examples/situational-judgement-test-example.pdf) |
+| HireVue: you explain it in a situational judgment question, and act it out in a simulation | [For candidates](https://www.hirevue.com/candidates/faq): "you'll act out your response, rather than explain it" |
+| Codility has this kind too, with the AI off | [Business roles](https://www.codility.com/platform/business/screen/): "choose the most effective response, with the AI Assistant off" |
+| At AWS, some decisions can be about the Leadership Principles | [How we hire](https://aws.amazon.com/careers/how-we-hire/) |
+
+No candidate report uses the name. The task on the site and its solution are our own.
+
+**The video about a take-home (`oa#thvideo`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Rootly wants less than five minutes, and names what to show | [Rootly, February 24, 2026](https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code): "Loom Demo (under 5 minutes): Walk us through what you built" |
+| Coframe wants the code and a recorded video | [Its take-home](https://github.com/Coframe/fde-take-home): "Submit a **recorded video** and the **code**" |
+| Composio: right after handing in, one take, no AI, about a minute and a half | [A candidate, August 2026](https://prachub.com/interview-experiences/composio-new-grad-fullstack-engineer-interview-experience-ai-assisted-take-home-plus-a-one-take-code-walkthrough-video): "roughly 1.5 minutes per question", "one continuous take with no re-recording", "explain the code logic and design to a coworker", "what difficulties did you run into" |
+| Luma AI: about nine hours, and nobody reached the speech server | [A candidate, June 2026](https://prachub.com/interview-experiences/luma-ai-ai-engineer-interview-with-a-day-long-text-to-speech-take-home-13214): "a five-minute video walkthrough", "after about nine hours of intense work", "They never even tried to access the speech server" |
+| xAI: code and video within 24 hours, for a task of four hours | [A candidate, 2025](https://www.aced.io/experiences/x-ai-software-engineer-interview-7fbd12): "send over a GitHub repo and a Loom within 24 hours" |
+
+**Our own advice, without a source:** the plan for the five minutes, five key words instead of a script, the private window, and what to do with each of the five ways to ask. Three reports in the bank now lead to `oa#thvideo`, and one to `oa#aitask`. The other two questions stand behind the reported ones.

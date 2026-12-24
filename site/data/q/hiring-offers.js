@@ -720,5 +720,125 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends?view=full",
     "from": ["quiz-2026-12-24:hro-30"]
+  },
+  {
+    "id": "hro-31",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
+    "q": "A government contractor sends you an offer that is \"contingent on award\". What does that mean?",
+    "o": [
+      "You get the job after you pass a background check",
+      "The job exists only if the company wins the contract",
+      "You get a bonus as soon as the contract is signed",
+      "The job is yours, and only the first day is still open"
+    ],
+    "a": [1],
+    "e": "The company has bid for the work, or is about to. If another company wins, there is no job. You can sign, but give notice only when you have a firm offer with a start date, and go on with your other applications until then.",
+    "w": [
+      "That would be contingent on a background check. The risk is smaller there, because the job exists already.",
+      "",
+      "The award is the decision about who gets the contract, and not a payment to you.",
+      "The job itself is open, and not only its first day."
+    ],
+    "s": "https://blogs.usfcr.com/contingent-job-offers-government-contracting",
+    "from": ["quiz-2026-12-24:hro-31"]
+  },
+  {
+    "id": "hro-32",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
+    "q": "A remote job shows a pay range from $110,000 to $190,000 (made-up numbers). They ask what you expect. What do you ask first?",
+    "o": [
+      "\"Which part of the range applies to where I live?\"",
+      "\"Can I have the top of it, since you've printed it?\"",
+      "\"What did the last person in this job earn?\"",
+      "\"Could I get the pay for San Francisco?\""
+    ],
+    "a": [0],
+    "e": "Some employers pay by place, so one posting can show the ranges of several places at once. At Toast, for a remote job, the zip code of your home decides. In Virginia, a posting for several places has to show a range for each of them.",
+    "w": [
+      "",
+      "The top may belong to another city, and then your first number is wrong.",
+      "That's another person's pay, with another history. You need the range that applies to you.",
+      "The place decides, and not the wish. First find out what applies to yours."
+    ],
+    "s": "https://careers.toasttab.com/us-pay-zones",
+    "from": ["quiz-2026-12-24:hro-32"]
+  },
+  {
+    "id": "hro-33",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "less", "devops": "less", "pm": "less", "analyst": "less", "solutions": "less", "data-ai": "less", "dc-capacity": "less", "dc-tech": "less", "bi-ae": "less" },
+    "q": "At the end of an online application, a page asks for your race, your gender, and whether you're a veteran. What happens if you choose \"I don't wish to answer\"?",
+    "o": [
+      "The system takes your application out at once",
+      "The recruiter has to ask you about it in the first call",
+      "Nothing: it's voluntary, and isn't part of the decision",
+      "You can't complain about discrimination later on"
+    ],
+    "a": [2],
+    "e": "These questions are voluntary. Government contractors have to say so when they ask about veterans, and also that a no has no bad effect. The answers are for statistics. We read the public forms of 28 employers on December 24, 2026, and every question of this kind had a choice not to answer.",
+    "w": [
+      "The choice stands in the form because you may use it.",
+      "Nobody has to ask. The answers are meant to be kept apart from the ones that they judge you by.",
+      "",
+      "The law protects you whether you answer or not."
+    ],
+    "s": "https://www.law.cornell.edu/cfr/text/41/60-300.42",
+    "from": ["quiz-2026-12-24:hro-33"]
+  },
+  {
+    "id": "hro-34",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "less", "devops": "less", "pm": "less", "analyst": "less", "solutions": "less", "data-ai": "less", "dc-capacity": "less", "dc-tech": "less", "bi-ae": "less" },
+    "q": "An employer collects references with an online form, and wants three people by tomorrow. What do you do first?",
+    "o": [
+      "Enter three names, and wait until they've all answered",
+      "Call all three, and ask which email they read every day",
+      "Fill in the forms for them, because the time is short",
+      "Write to the recruiter that one day isn't enough time"
+    ],
+    "a": [1],
+    "e": "The form reaches your people by email, and that email can land in the spam folder: Wisconsin's state government and the reference tool Crosschq both warn about it. So they have to know that it's coming, and at which address. Then look every day who has answered.",
+    "w": [
+      "If one email lands in the spam folder, nobody notices it until the time is up.",
+      "",
+      "That's a false reference. And one of these tools marks answers from the same internet address as yours.",
+      "Try it first. Three short calls are often enough. Ask for more time if one of them can't be reached."
+    ],
+    "s": "https://dpm.wi.gov/Documents/BMRS/Selection%20Tools/SkillSurvey%20-%20Candidate%20Instructions%20Page.pdf",
+    "from": ["quiz-2026-12-24:hro-34"]
+  },
+  {
+    "id": "hro-35",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "less", "devops": "less", "pm": "less", "analyst": "less", "solutions": "less", "data-ai": "less", "dc-capacity": "less", "dc-tech": "less", "bi-ae": "less" },
+    "q": "The recruiter says: \"All your interviews were good. Now we're looking for a team for you.\" What do you do with your other applications?",
+    "o": [
+      "Take them back, because the offer is only a formality",
+      "Go on with all of them, until you have a written offer",
+      "Stop them for two weeks, to show that you're serious",
+      "Drop them, and tell the recruiter that you can wait"
+    ],
+    "a": [1],
+    "e": "A good last round isn't an offer yet. At Google, says a prep guide, finding a team often takes four to six weeks, and sometimes months. And a former Meta manager says that your candidacy ends at some point if no manager takes you.",
+    "w": [
+      "At some companies there's no offer without a team, even after good interviews.",
+      "",
+      "Nobody asks for that, and you lose two weeks.",
+      "Then you have no second choice. Ask how long it usually takes, and when it ends."
+    ],
+    "s": "https://thebehavioral.substack.com/p/metas-interview-loop-structure-team",
+    "from": ["quiz-2026-12-24:hro-35"]
   }
 ]);

@@ -1796,7 +1796,7 @@
   },
   {
    "id": "rq-ai-engineer-0128",
-   "ref": "se#present",
+   "ref": "oa#thvideo",
    "jobs": [
     "swe",
     "ai-eng"
@@ -3058,7 +3058,7 @@
   },
   {
    "id": "rq-ai-engineer-0217",
-   "ref": "se#assessment",
+   "ref": "oa#aitask",
    "jobs": [
     "ai-eng"
    ],
@@ -8071,7 +8071,7 @@
   },
   {
    "id": "rq-ai-engineer-0574",
-   "ref": "aieng#ps-project",
+   "ref": "oa#thvideo",
    "jobs": [
     "ai-eng"
    ],
@@ -25284,7 +25284,7 @@
   },
   {
    "id": "rq-ai-engineer-1769",
-   "ref": "se#present",
+   "ref": "oa#thvideo",
    "jobs": [
     "swe",
     "ai-eng"
@@ -30179,6 +30179,16 @@
   "coding#stages": {
    "ask": "Build an in-memory store in four levels. Each level adds a requirement.",
    "also": []
+  },
+  "oa#aitask": {
+   "ask": "An AI interviewer gives you a coding task, and then asks about your solution. How do you start?",
+   "also": []
+  },
+  "oa#thvideo": {
+   "ask": "Send us the code, and a video of five minutes that explains what you built.",
+   "also": [
+    "One take, no AI: explain the logic of your code to a coworker."
+   ]
   },
   "se#present": {
    "ask": "Present a system that you built, and defend your choices.",

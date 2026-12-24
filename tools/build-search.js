@@ -169,6 +169,16 @@ gap in resume, employment gap, laid off, layoff, why did you leave, why are you 
 overqualified, career change, change of career = why
 start date, when can you start, notice period, two weeks notice, background check, drug test, drug screen, reference check, references = hire-checks
 thank you email, thank you note, thank you letter, follow up email, follow up after the interview, after the interview = questions
+apply again, reapply, applied before, have you applied before, have you interviewed with us before, several applications = hire#again questions
+hiring committee, team matching, team match, downlevel, downleveled, one level lower = hire#decide hire-checks
+contingent on award, contingent upon award, contract award, letter of intent = hire#award hire-checks
+pay zone, pay zones, location based pay, geographic pay, pay by location = hire#payzone hire-pay
+self identification, voluntary self identification, veteran status, race and gender, demographic questions = hire#illegal hire-auth
+online reference check, reference form, skillsurvey, crosschq = hire#checks hire-checks
+situational judgment, situational judgement, situational judgment test, sjt, most and least likely = oa#sjt oa-self
+ai literacy, ai literacy test, ai skills test = oa#aiskills oa-self
+chakra, ai coding interview, ai interviewer task = oa#aitask oa#aiint oa-video oa-code
+loom, loom video, demo video, video walkthrough, record a video = oa#thvideo takehome
 in person interview, interview in person, onsite interview, on site interview, office interview, whiteboard interview, what to wear, dress code, what to bring, travel expenses = hire#inperson interview-day
 id check, photo id, show my id, show your id, identity check, identity verification, camera on, blurred background, wave your hand = hire#idcheck interview-day
 ai session, session log, ai transcript, prompt log, show your setup, ai fluency = coding#aisession code-ai

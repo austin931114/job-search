@@ -792,5 +792,29 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://careers.equinix.com/how-we-hire",
     "from": ["quiz-2026-12-24:hrc-33"]
+  },
+  {
+    "id": "hrc-34",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
+    "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
+    "q": "\"Have you applied here before?\" You did, this spring, and you got a no after the technical round. What do you say?",
+    "o": [
+      "\"No, I don't think so. Is there something in your system?\"",
+      "\"Yes, but the interviewer that day wasn't well prepared.\"",
+      "\"Yes, up to the technical round. Since then I've used SQL daily.\"",
+      "\"Yes. Can we leave out the technical round this time?\""
+    ],
+    "a": [2],
+    "e": "Say yes, how far you got, and what has changed since. A no isn't forever. GitLab lets you apply for the same job again after six months, or as soon as you have the skill that was missing, and Google after 90 days.",
+    "w": [
+      "Assume that they can look it up. Then the old no isn't the problem any more, but this answer is.",
+      "Blaming somebody says more about you than about that day.",
+      "",
+      "It sounds as if you were afraid of it. Say what has changed since, and let the round show it."
+    ],
+    "s": "https://handbook.gitlab.com/handbook/hiring/candidate-faq/",
+    "from": ["quiz-2026-12-24:hrc-34"]
   }
 ]);

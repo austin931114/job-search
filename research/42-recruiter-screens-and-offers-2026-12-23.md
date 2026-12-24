@@ -387,3 +387,78 @@ Two questions came in after report 67 (`67-check-interviews-employers.md`, gaps 
 | A staffing firm's checklist: the hand, the window, the ID beside the face, a name spelled in two ways | [KORE1, November 2026 (PDF)](https://www.kore1.com/wp-content/uploads/2026/11/contractor-identity-verification-checklist-kore1.pdf) |
 
 **Our own advice, without a source:** name two days, practice standing at a board, keep a card on the desk to cover the ID, turn the camera around once beforehand, and send the receipts that week. No question in the bank names an interview in person or an ID check as such, so the plans show both questions behind the reported ones: in most plans for a recruiter call in sets 7 to 13.
+
+## Added 2026-12-24: applying again, after the last round, contract awards, pay zones, forms
+
+Six of the ten useful gaps of report 67 (`67-check-interviews-employers.md`, gaps 6 to 10 and 12) came into this area. Four are new questions in `site/data/interview/hire-topics-8.js`: `hire#again`, `hire#decide`, `hire#award` and `hire#payzone`. Two are additions at the end of `hire#illegal` and `hire#checks`. Each statement was compared with its page on 2026-12-24.
+
+**Applying again (`hire#again`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Google: 90 days for the same job, more experience first, three applications in any 30 days | [Google Careers help](https://support.google.com/googlecareers/answer/6095391?hl=en): "You must wait 90 days before re-applying for the same job", "12 - 18 months more experience", "up to three jobs within a rolling 30 day window" |
+| GitLab: six months for the same job, or as soon as you have the skill that was missing | [Questions of candidates](https://handbook.gitlab.com/handbook/hiring/candidate-faq/): "welcome to reapply to the same position once 6 months have passed", "cooldown period of 6 months or more" |
+| Capital One: five open applications, and don't withdraw one because of a newer resume | [Careers FAQ](https://www.capitalonecareers.com/faq/): "up to 5 active U.S. applications at a time", "please do NOT withdraw your application", "you'll no longer be eligible for that role" |
+| Amazon, business intelligence engineer: six months after an online test | [Interview prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer): "you're encouraged to practice and reapply in six months" |
+
+Not one of the 28 public application forms that we read on 2026-12-24 asks about an earlier application. Many ask if you have worked there. So the question comes from people, and no report counts how often. For Meta and Microsoft we found only forum posts.
+
+**After the last round (`hire#decide`)**
+
+No page of Google or Meta on this could be read. The text says so, and names a prep guide or a candidate each time.
+
+| What the site says | Words on the page |
+|---|---|
+| Google: four or five senior people from other teams read the ratings, then comes the team | [Prepfully](https://prepfully.com/interview-guides/google-site-reliability-engineer.md): "4-5 seniors pooled from unrelated teams", "every interviewer's rating of your performance", "it takes 4-6 weeks, sometimes even slipping into months" |
+| Meta: a group makes the final call and decides on the level, then short talks with managers | [Prepfully](https://prepfully.com/interview-guides/meta-production-engineer.md): "make the final call and decide your level", "30-minute informal chats" |
+| Meta: the team comes before the offer, and both sides have to agree | [interviewing.io](https://interviewing.io/guides/hiring-process/meta-facebook): "Team matching now happens BEFORE you get an offer", "both you and the hiring manager have to opt in" |
+| A yes can run out, and how to prepare for the talk | [A former Meta manager, 2025](https://thebehavioral.substack.com/p/metas-interview-loop-structure-team): "very likely to be hired", "your candidacy will eventually expire" |
+| One candidate was moved down a level, and got the offer in the middle of January | [Meta, 2025](https://reliabilitywhisperer.substack.com/p/2025-meta-from-prep-to-offer-my-meta): "downleveled to E4 after the phone screen", "Mid-Jan: Formal offer process and team matching" |
+| One candidate at Google warns of the wait | [Aced](https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4): "team matching can still take a very long time depending on headcount and fit" |
+
+**An offer that depends on a contract (`hire#award`, word `contingent-offer`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Three kinds, from the highest risk to the lowest | [USFCR, August 3, 2026](https://blogs.usfcr.com/contingent-job-offers-government-contracting): "This is the highest-risk version", "usually the safest of the three", "It's also the slowest" |
+| No notice before there is a firm offer with a start date | The same page: "Do not give notice at your current job until you have a firm offer with a confirmed start date" |
+| Ask for a status every two to three weeks, dates move, and winning is no promise | The same page: "Check in every two to three weeks", "Award dates move", "Winning the work doesn't obligate them to hire you at the price you agreed to", "Incumbents lose recompetes regularly" |
+| Other words in a posting | [CyberSecJobs, October 26, 2026](https://cybersecjobs.com/spotting-contingent-and-funded-roles-in-cyber-job-ads/): "anticipated award", "pending funding", "proposal position" |
+| The clause that keeps you out of other bids, and SAM.gov | [Military Transition Toolkit, September 10, 2026](https://www.militarytransitiontoolkit.com/blog/contingent-offers-government-contracting-guide): "a real offer has a start date", "public on SAM.gov", and one case of 90 days |
+| An employer that writes it into a posting | [Leidos, December 21, 2026](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Missile-Systems-Engineer-Intern_R-00199701): "contingent upon award" (an internship) |
+
+**A pay range that depends on the place (`hire#payzone`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Toast: the office, or the home address for a remote job; Washington, D.C. is in the middle zone | [Its pay zones](https://careers.toasttab.com/us-pay-zones): "office location or, for remote roles, home address (zip code)", "Zone B: Example cities including Boston, Los Angeles, Austin, Chicago, and Washington, D.C." |
+| Databricks: Virginia and D.C. in zone 2 of 4, Maryland in zone 3 | [Its list (PDF, 2024)](https://www.databricks.com/sites/default/files/2024-08/us-pay-zone-mapping.pdf), read as a picture |
+| Cloudflare: three ranges in one posting | [The posting](https://boards.greenhouse.io/cloudflare/jobs/8495039?gh_jid=8495039): "For Seattle, Washington D.C., and New York City based hires", $178,000 to $245,000; Bay Area $186,000 to $256,000; Denver $162,000 to $223,000 |
+| Dropbox: a posting that is closed to zone 1 | [The posting](https://jobs.dropbox.com/listing/8487913?gh_jid=8487913): "This role is not available in Zone 1" |
+| Samsara: your range can be narrower | [The posting](https://www.samsara.com/company/careers/roles/8162034?gh_jid=8162034): "narrower than the full range displayed" |
+| Virginia: a range for each place, and remote jobs that are regularly done there | [Fact sheet](https://doli.virginia.gov/fact-sheet-pay-transparency-salary-history-ban/): "must provide a separate wage or pay ranges for each location", "customarily and regularly work in Virginia" |
+
+Our own count on 2026-12-24: 5 of 12 public job boards tie the pay to the place. That is no fair sample, and the text says so.
+
+**The voluntary questions of an application form (end of `hire#illegal`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Government contractors must say that the question about veterans is voluntary, and that a no has no bad effect | [41 CFR 60-300.42](https://www.law.cornell.edu/cfr/text/41/60-300.42): "requested on a voluntary basis", "refusal to provide it will not subject the applicant to any adverse treatment" |
+| How an employer can keep the answers on race apart | [EEOC](https://www.eeoc.gov/pre-employment-inquiries-and-race): "separate the race-related information from the information used to determine if a person is qualified for the job" |
+| The government's own form about disability has ended | [Labor Department](https://www.dol.gov/agencies/ofccp/self-id-forms): "the self-identification form is discontinued, effective September 21, 2026" |
+
+Our own count on 2026-12-24, on the public forms of 28 employers: 26 ask about race or gender, 25 about veteran status, 6 about a disability, and all 164 questions have a choice not to answer. That is no random sample, so the text gives a count, and not a share of all employers.
+
+**References by online form (end of `hire#checks`)**
+
+| What the site says | Words on the page |
+|---|---|
+| Wisconsin: three people, two of them managers, and the spam folder | [For candidates (PDF, July 20, 2023)](https://dpm.wi.gov/Documents/BMRS/Selection%20Tools/SkillSurvey%20-%20Candidate%20Instructions%20Page.pdf): "Provide 3 professional references", "2 of the 3 references are current or recent past managers/supervisors", "spam filters may put the email in the reference's junk folder", "made other arrangements" |
+| One of these tools marks answers from the same internet address | [For recruiters (PDF)](https://dpm.wi.gov/Documents/BMRS/Selection%20Tools/SkillSurvey%20-%20Recruiter%20FAQs.pdf): "it matches one or more of the references IP address" |
+| University of Missouri-St. Louis: five people, two managers, one report with all answers together | [Reference checks](https://www.umsl.edu/services/hrs/managers/reference-checking.html): "prompt candidates to enter five (5) references", "two must be previous or current managers or supervisors", "will not identify any individual survey results" |
+| Crosschq: about 10 minutes for a reference, and the spam folder | [For references](https://support.crosschq.com/knowledge/responding-to-a-crosschq-reference-request): "The survey should take about 10 minutes to complete"; [for candidates](https://support.crosschq.com/knowledge/getting-started-with-a-crosschq-request): "Sometimes, a Crosschq email may go to the spam folder" |
+
+No page says how many employers do this.
+
+**Our own advice, without a source:** the order of the sample answers, the list of your applications, three questions for a manager, one message a week during a long team match, the day on which you stop waiting, and one call to each reference before you enter the names. No interview report asks any of the four new questions, so the plans show them behind the reported ones, and never in the first five sets.

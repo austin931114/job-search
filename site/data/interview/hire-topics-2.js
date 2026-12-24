@@ -339,7 +339,9 @@
         "**If they mean work authorization, give the two answers and stop.** \"Work authorization: the two questions\" has them.",
         "**Answer the job concern, briefly and truthfully.** Share personal facts only if you want to, ask without accusing how the question relates to the job, and note it for later, when you decide whether you want that employer. Never give a false answer.",
         "**Language is fair game for a bilingual role.** If the job needs Mandarin, questions about your languages are about the job, so answer them fully.",
-        "**Salary history is the one you will hear most.** \"Virginia's pay rules: posted ranges and no salary history\" covers it."
+        "**Salary history is the one you will hear most.** \"Virginia's pay rules: posted ranges and no salary history\" covers it.",
+        "**The page with voluntary questions is something else.** At the end of many application forms you're asked about race, gender and veteran status, and sometimes about a disability. You may answer or decline. Government contractors must tell you so when they ask about veterans, and also that a no has no bad effect. [[cfr_vets]] The EEOC, the federal agency for equal treatment at work, describes how an employer can keep the answers on race apart from what it judges you by. [[eeoc_race]] We read the public forms of 28 employers on December 24, 2026: 26 ask about race or gender, 25 about veterans and 6 about a disability, and every one of these questions had a choice not to answer.",
+        "**The government's own form about disability has ended.** The Labor Department discontinued it on September 21, 2026. [[ofccp_form]] If an employer still asks, you may still decline."
       ],
       breaks: [
         "A lecture on the law.",
@@ -349,14 +351,15 @@
         "Prepare one neutral sentence about where you are from."
       ],
       next: [
-        { q: "\"Is English your first language?\"", a: "The true answer, then the fact that matters for the job: \"I've studied and worked in English for [N] years.\" If the role is bilingual, your other language is a strength, so say so." }
+        { q: "\"Is English your first language?\"", a: "The true answer, then the fact that matters for the job: \"I've studied and worked in English for [N] years.\" If the role is bilingual, your other language is a strength, so say so." },
+        { q: "The application form asks about a disability, and you need more time in the online test. Is that the place to say it?", a: "No. Those answers are meant to be kept apart from your application, so the people who plan the test may never see them. Write to the recruiter: \"I need [30 more minutes] for the test because of a disability. Who can arrange that?\"" }
       ],
       q: "\"So where are you originally from? Is your family here with you?\"",
       a: "I grew up in [place, only if you are comfortable saying], and I've worked in the US for [N] years. [If they mean work authorization: your two answers, in one sentence.] As for family, nothing in my personal life gets in the way of the hours or the travel this role needs. Is there a particular schedule, on-call rotation or travel pattern I should know about? I'd like to make sure I understand what the job asks for day to day, so I can tell you honestly whether it fits.",
       short: "I grew up in [place, only if you're comfortable saying], and I've worked in the US for [N] years. [If they mean work authorization: your two answers.] As for family, nothing in my personal life gets in the way of the hours or travel this role needs. Is there a schedule, on-call rotation or travel pattern I should know about?",
       points: ["**Answer the job concern.** Address what's behind it, such as your schedule, briefly and truthfully.", "**Your choice.** Share personal facts only if you want to, but never give a false answer.", "**No lecture.** Don't argue the law; turn calmly back to the job.", "**Ask back.** The schedule, on-call or travel the role really needs."],
       basis: "frame",
-      s: "eeoc_prohib eeoc_marital crowell va_2905"
+      s: "eeoc_prohib eeoc_marital crowell va_2905 cfr_vets eeoc_race ofccp_form"
     },
     // ------------------------------------------------------------ the offer and the final checks
     {
@@ -479,7 +482,9 @@
         "**Virginia's Clean Slate rule.** Since July 1, 2026, public employers, and private employers that no federal law or rule governs in hiring, may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
         "**From $75,000 on, the seven-year limit doesn't apply.** For a job paying $75,000 or more, a background check may report items older than seven years, and convictions are never time-limited. [[fcra_c]]",
         "**Who to pick as references.** A recent direct manager first, then a senior peer or partner team, then someone you supported, such as a client. For a manager abroad, say which time zone they are in.",
-        "**References can come before the offer.** Databricks asks for them after the presentation, before the offer. [[dbx_pdf]] OpenAI may ask after the final interviews. [[openai]] Anthropic may ask early, says a prep guide. [[ac_anth]] In a survey of presales managers published in 2023, about 67% asked people they knew about a candidate, and about 60% took formal references. [[survey]]"
+        "**References can come before the offer.** Databricks asks for them after the presentation, before the offer. [[dbx_pdf]] OpenAI may ask after the final interviews. [[openai]] Anthropic may ask early, says a prep guide. [[ac_anth]] In a survey of presales managers published in 2023, about 67% asked people they knew about a candidate, and about 60% took formal references. [[survey]]",
+        "**References by online form.** Some employers don't call. You enter names and email addresses, and each person gets a form by email. Wisconsin's state government wants three people, and the University of Missouri-St. Louis wants five. At both, two of them have to be managers, and the employer gets one report with all the answers together. [[wi_refs umsl_refs]] On the tool Crosschq, the form takes about 10 minutes. [[cq_refs]] We found no number on how many employers do this.",
+        "**The references are checked too.** One of these tools marks answers that come from the same internet address as yours. [[wi_refsfaq]] So nobody should fill in the form on your computer."
       ],
       breaks: [
         "A date on the resume that doesn't match the employer's records.",
@@ -489,18 +494,20 @@
       checks: [
         "Make the list of employers with exact dates now.",
         "Ask your three people now, not on the day you need them: a manager, a close colleague, and somebody from the customer's side. A salesperson who worked with you is a good choice as well. [[psc_inside]] Send each of them the posting and two things that they saw you do.",
-        "If you worked abroad, start any record requests early."
+        "If you worked abroad, start any record requests early.",
+        "For an online form, call each person first. Ask which email address they read every day, and tell them to look in the spam folder. [[wi_refs]] Then look every day who has answered, and remind the others."
       ],
       next: [
         { q: "\"Can we contact your current employer?\"", a: "\"Yes, after an offer. Before that, I'd rather you didn't; here are two other people who know my work.\"" },
-        { q: "The check shows a date that doesn't match.", a: "Answer the pre-adverse action notice at once, with documents: an offer letter, a pay stub or a tax form." }
+        { q: "The check shows a date that doesn't match.", a: "Answer the pre-adverse action notice at once, with documents: an offer letter, a pay stub or a tax form." },
+        { q: "The online form wants your current manager as a reference.", a: "Call the recruiter before you enter the name: \"My manager doesn't know that I'm looking. Can I name a former manager now, and this one after the offer?\" Wisconsin's state government, for example, wants the current one, unless you've agreed on something else with its HR office. [[wi_refs]]" }
       ],
       q: "\"We'll need three references. Who would you give us?\"",
       a: "Sure. First, [name], who was my direct manager at [employer] for [time], and can speak to [the work most like this job]. Second, [name], a senior engineer on [a partner team], who worked with me on [a project] and can speak to how I handle problems in production. Third, [name], [a client or stakeholder] from my contract work, who can speak to how I scope work and keep a customer informed. [One of them] is in [time zone], so email works best to set up a time. I'll let each of them know you may call this week, and I'll send them the job description so the conversation is useful for you.",
       short: "First, [name], my direct manager at [employer], who can speak to [the work most like this job]. Second, [name], a senior engineer on [a partner team], who saw how I handle problems in production. Third, [name], [a client] from my contract work, who can speak to how I scope work and keep a customer informed. I'll let each of them know you may call, and send them the job description.",
       points: ["**Manager first.** A recent direct manager who knows the work most like this job.", "**Peer and client.** A senior peer or partner team, then someone you supported, such as a client.", "**One strength each.** Say what each person can speak to.", "**Brief them.** Tell each one a call may come, and send the job description.", "**Time zones.** For a reference abroad, say which time zone, and how to reach them."],
       basis: "frame",
-      s: "ftc_bg fcra_b fcra_m fcra_c polisen cpa_backdoor va_ref va_seal"
+      s: "ftc_bg fcra_b fcra_m fcra_c polisen cpa_backdoor va_ref va_seal wi_refs wi_refsfaq umsl_refs cq_refs"
     },
     {
       id: "compare",

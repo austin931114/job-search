@@ -2,12 +2,12 @@
 window.CONCEPTS.add('hire', {
   topics: {
     'hire-leaving': 'hr-reason hr-layoff hr-gap hr-freelance hr-proof',
-    'hire-auth': 'hr-auth-two us-person knockout-question hr-citizen-jobs hr-personal hr-citizen-protect hr-va-rights hr-h1b-fee',
+    'hire-auth': 'hr-auth-two us-person knockout-question hr-citizen-jobs hr-personal hr-citizen-protect hr-va-rights hr-h1b-fee hr-self-id',
     'hire-agency': 'w2-contract contract-1099 corp-to-corp hr-agency-call bill-rate hr-rate vendor-management-system contract-to-hire hr-conversion-fee hr-misclass',
     'hire-rtr': 'right-to-represent duplicate-submission hr-rtr-time hr-pii hr-fake hr-parking',
-    'hire-pay': 'hr-range-first hr-va-pay pay-transparency salary-history-ban on-target-earnings hr-level hr-bls sales-quota',
+    'hire-pay': 'hr-range-first hr-va-pay pay-transparency salary-history-ban on-target-earnings hr-level hr-bls sales-quota hr-pay-zone',
     'hire-offer': 'hr-negotiate hr-compare hr-sign-on sign-on-clawback hr-option strike-price vesting-cliff hr-window',
-    'hire-checks': 'contingent-offer hr-written hr-extension hr-background adverse-action hr-references form-i-9 e-verify exploding-offer hr-clauses hr-noncompete',
+    'hire-checks': 'contingent-offer hr-written hr-extension hr-background adverse-action hr-references form-i-9 e-verify exploding-offer hr-clauses hr-noncompete hr-decide',
     'hire-mandarin': 'hr-lang-check hr-levels hr-tw-words hr-english-terms hr-firms'
   },
   lines: {
@@ -24,6 +24,7 @@ window.CONCEPTS.add('hire', {
     'hr-citizen-protect': 'Barred against US citizens, most permanent residents, refugees, people granted asylum',
     'hr-va-rights': 'Protects age, pregnancy and more at employers with 5 or more employees',
     'hr-h1b-fee': 'New petitions for workers outside the US; blocked since mid-2026, under appeal',
+    'hr-self-id': 'Race, gender, veteran status: you may answer or decline',
     'w2-contract': 'You are the staffing agency\'s employee; it withholds income tax',
     'contract-1099': 'Own name; you pay both halves of Social Security, Medicare',
     'corp-to-corp': 'Agency or client pays your own company, not you',
@@ -48,6 +49,7 @@ window.CONCEPTS.add('hire', {
     'hr-level': 'Level drives pay more than the title word',
     'hr-bls': 'May 2025: base pay and commissions, no stock or year-end bonuses',
     'sales-quota': 'Amount to sell in a quarter or a year',
+    'hr-pay-zone': 'Office decides the zone; for a remote job, your home does',
     'hr-negotiate': 'Asking once, for one number, with a reason',
     'hr-compare': 'Base, expected bonus, sign-on, retirement match, HSA; subtract differing costs',
     'hr-sign-on': 'Paid first, and may have to be paid back',
@@ -67,6 +69,7 @@ window.CONCEPTS.add('hire', {
     'exploding-offer': 'Very short deadline, such as a day or two',
     'hr-clauses': 'Often non-compete, non-solicitation, confidentiality, invention assignment, sometimes arbitration',
     'hr-noncompete': 'Banned for low-wage or overtime-entitled employees; others can be bound, with limits',
+    'hr-decide': 'Open after the last interview: the final yes, the team, the level',
     'hr-lang-check': 'Most are informal: the recruiter or manager switches to Mandarin',
     'hr-levels': 'LinkedIn: Elementary, Limited working, Professional working, Full professional, Native or bilingual',
     'hr-tw-words': 'Most core software, data and AI words differ',
@@ -88,6 +91,7 @@ window.CONCEPTS.add('hire', {
     'hr-citizen-protect': { name: 'Citizenship status discrimination', what: 'hire#auth.more:4/2', how: 'hire#auth.more:1/2 hire#citizen.more:5/2', ex: '-', vs: 'hire#auth.more:4/3', not: 'national origin discrimination' },
     'hr-va-rights': { name: 'Virginia Human Rights Act', what: 'hire#illegal.more:1/2', how: 'hire#illegal.more:1/3', ex: '-', vs: '-' },
     'hr-h1b-fee': { name: 'H-1B payment of $100,000', what: 'hire#auth.more:2/2', how: 'hire#auth.more:2/3-4', ex: '-', vs: '-' },
+    'hr-self-id': { name: 'Voluntary questions on an application form', what: 'hire#illegal.more:6/2-3', how: 'hire#illegal.more:6/4', ex: '-', vs: '-' },
 
     'w2-contract': { how: '1-2', vs: '1', not: 'a 1099 contract', texts: 'hire#contracts' },
     'contract-1099': { what: '1', vs: '1-2', not: 'W2 or corp-to-corp' },
@@ -115,6 +119,7 @@ window.CONCEPTS.add('hire', {
     'hr-level': { name: 'Job level and pay', what: 'hire#market.more:2/1', how: 'hire#expect.more:4/2', ex: 'hire#market.more:2/2', vs: '-' },
     'hr-bls': { name: 'Federal pay data', what: 'hire#market.what:1', how: 'hire#market.what:4 hire#market.more:1/2', ex: 'hire#expect.more:9/1-2', vs: '-', texts: 'hire#market' },
     'sales-quota': { how: '1', vs: '1-2', not: 'the pipeline' },
+    'hr-pay-zone': { name: 'Pay zone', what: 'hire#payzone.what:1', how: 'hire#payzone.what:2', ex: 'hire#payzone.more:1/2', vs: '-', texts: 'hire#payzone' },
 
     'hr-negotiate': { name: 'Offer negotiation', what: 'hire#negotiate.what:1', how: 'hire#negotiate.points:2 hire#negotiate.points:3', ex: 'hire#negotiate.next:2', vs: '-', texts: 'hire#negotiate' },
     'hr-compare': { name: 'One-year cash comparison', what: 'hire#compare.what:1', how: 'hire#compare.what:2-3 +hire#compare.more:2', ex: '-', vs: '-', texts: 'hire#compare' },
@@ -125,7 +130,7 @@ window.CONCEPTS.add('hire', {
     'vesting-cliff': { ex: '1', vs: '-' },
     'hr-window': { name: 'Stock options when you leave', what: 'hire#equity.more:1/2', how: 'hire#equity.more:1/3', ex: 'hire#equity.more:4/2', vs: '-' },
 
-    'contingent-offer': { vs: '1-2', not: 'a verbal offer' },
+    'contingent-offer': { how: '1-2', vs: '1-2', not: 'a verbal offer', texts: 'hire#award' },
     'hr-written': { name: 'Written offer', what: 'hire#timeline.points:2', how: 'hire#timeline.what:1-2', ex: 'hire#timeline.checks:1', vs: '-', texts: 'hire#timeline' },
     'hr-extension': { name: 'Asking for time to decide', what: 'hire#timeline.points:3', how: 'hire#timeline.more:1', ex: 'hire#timeline.more:2', vs: '-' },
     'hr-background': { name: 'Background check', what: 'hire#checks.more:2/2', how: 'hire#checks.what:1-2', ex: 'hire#checks.more:6/2', vs: 'form-i-9.vs:1-2', not: 'Form I-9', texts: 'hire#checks' },
@@ -136,6 +141,7 @@ window.CONCEPTS.add('hire', {
     'exploding-offer': { ex: '1', vs: '-' },
     'hr-clauses': { name: 'Clauses in offer papers', what: 'hire#sign.what:1', how: 'hire#sign.points:4 hire#sign.points:5', ex: '-', vs: '-', texts: 'hire#sign' },
     'hr-noncompete': { name: 'Non-compete in Virginia', what: 'hire#sign.what:2', how: 'hire#sign.what:3', ex: 'hire#sign.more:2/2', vs: '-' },
+    'hr-decide': { name: 'Decision, team and level after the last round', what: 'hire#decide.what:1', how: 'hire#decide.more:1/2-3', ex: 'hire#decide.more:3/2', vs: '-', texts: 'hire#decide' },
 
     'hr-lang-check': { name: 'Mandarin language check', what: 'hire#langcheck.what:1', how: 'hire#langcheck.what:2 hire#langcheck.what:3', ex: '-', vs: '-', texts: 'hire#langcheck' },
     'hr-levels': { name: 'Language proficiency levels', what: 'hire#langcheck.more:4/2', how: 'hire#langcheck.more:1/2-3', ex: 'hire#langcheck.more:4/3', vs: '-' },

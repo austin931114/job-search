@@ -13,10 +13,10 @@ window.CONCEPTS.add('talk', {
     'code-ai': 'tk-ai-round tk-plan-first tk-small-asks tk-read-run tk-explain-diff tk-ai-log tk-shape-first',
     'interview-day': 'dy-inperson dy-plan dy-idcheck dy-whiteboard dy-pack dy-trip dy-camera dy-clear dy-real',
     worktools: 'tk-unused-tool tk-tool-resume tk-sla-views tk-delegation-limit',
-    takehome: 'take-home tk-th-hours tk-th-rules tk-th-readme tk-th-walkthrough tk-th-grading tk-ai-statement work-sample tk-trial-day',
+    takehome: 'take-home tk-th-hours tk-th-rules tk-th-readme tk-th-walkthrough tk-th-grading tk-ai-statement work-sample tk-trial-day tk-th-video',
     'takehome-data': 'tk-pipeline-layout tk-safe-load tk-rejects tk-th-answer tk-scale-question',
     tests: 'online-assessment tk-test-rules hidden-test-case cognitive-aptitude-test one-way-video-interview work-sample-simulation work-style-assessment tk-situation-answers',
-    questions: 'tk-end-questions tk-round-questions tk-next-steps tk-thank-you tk-follow-timing',
+    questions: 'tk-end-questions tk-round-questions tk-next-steps tk-thank-you tk-follow-timing tk-apply-again',
     practice: 'tk-practice-aloud tk-break-server tk-after-notes tk-naming-gap tk-log-drill tk-support-day'
   },
   lines: {
@@ -110,6 +110,7 @@ window.CONCEPTS.add('talk', {
     'tk-ai-statement': 'Which tools, what they did, what you did, your checks',
     'work-sample': 'Small piece of real work, such as answering a ticket',
     'tk-trial-day': 'Half a day to two days, before they decide',
+    'tk-th-video': 'Two things to show: that it runs, and that you understand it',
     'tk-pipeline-layout': 'Extract, transform, load: plain functions, run by one command',
     'tk-safe-load': 'Real parser, check each row, keep rejects, one transaction, upsert',
     'tk-rejects': 'File, line number, reason and raw row of each reject',
@@ -122,6 +123,7 @@ window.CONCEPTS.add('talk', {
     'tk-next-steps': 'Ends every round, and asks when you should expect to hear',
     'tk-thank-you': 'Short email the same day, naming something the interviewer said',
     'tk-follow-timing': 'Normal: US jobs average about 62 days to fill (Greenhouse customers)',
+    'tk-apply-again': 'How far you got last time, and what has changed since',
     'tk-practice-aloud': 'One person asks questions, half an hour, twice a week',
     'tk-break-server': 'Stop it, change its port, fill the disk, repair it',
     'tk-after-notes': 'Within ten minutes: every question and where you stopped',
@@ -246,6 +248,7 @@ window.CONCEPTS.add('talk', {
     'tk-ai-statement': { name: 'Note on AI use', what: 'oa#worktask.points:1-2', how: 'oa#worktask.points:3-5', ex: '-', vs: '-' },
     'work-sample': { how: '1-2', ex: '1-2', vs: '1-2', not: 'a quiz' },
     'tk-trial-day': { name: 'Trial day', what: 'se#trial.what:1-2', how: 'se#trial.points:3-5', ex: 'se#trial.more:4/2', vs: '-', texts: 'se#trial' },
+    'tk-th-video': { name: 'Video about a take-home', what: 'oa#thvideo.what:1', how: 'oa#thvideo.what:2 oa#thvideo.points:2-3', ex: 'oa#thvideo.more:3/2', vs: '-', texts: 'oa#thvideo' },
 
     // takehome-data
     'tk-pipeline-layout': { name: 'Layout of a data take-home', what: 'dataeng#thlayout.points:1', how: 'dataeng#thlayout.points:2 dataeng#thlayout.points:4', ex: 'dataeng#thlayout.points:5', vs: '-', texts: 'dataeng#thlayout' },
@@ -264,6 +267,7 @@ window.CONCEPTS.add('talk', {
     'tk-next-steps': { name: 'Question about next steps', what: 'hire#ask.checks:2', how: 'hire#ask.checks:3', ex: '-', vs: '-' },
     'tk-thank-you': { name: 'Thank-you note', what: 'hire#follow.what:1', how: 'hire#follow.points:2-3 hire#follow.points:5', ex: 'hire#follow.next:1', vs: '-', texts: 'hire#follow' },
     'tk-follow-timing': { name: 'Silence after an interview', what: 'hire#follow.what:3', how: 'hire#follow.what:2 hire#follow.more:1/2', ex: '-', vs: '-' },
+    'tk-apply-again': { name: 'Applying to the same employer again', what: 'hire#again.what:1', how: 'hire#again.what:3', ex: 'hire#again.why:2', vs: '-', texts: 'hire#again' },
 
     // practice
     'tk-practice-aloud': { name: 'Practice out loud', what: 'support#g-how.checks:1/1', how: 'support#g-labs.what:1-2 support#g-how.checks:1/2', ex: 'support#g-how.checks:4/1', vs: '-', texts: 'support#g-how' },

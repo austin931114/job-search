@@ -175,7 +175,7 @@ window.PATHS = {
           'disk',
           'load',
           'sql'
-        ], less: ['os', 'db-choose', 'sql-more'] },
+        ], less: ['os', 'db-choose', 'sql-more', ['oa-self', 'If the invitation names a test of work situations, or of how you work with an AI assistant.']] },
         { id: 'tech', name: 'Technical interview', time: '45 to 90 minutes', what: 'Networks came up in 11 of 15 reports, Linux or operating systems in 10, a broken system to talk through in 8, and databases or SQL in 6. The questions are about basics, and they get deeper.',
           more: [
             'patterns',
@@ -383,7 +383,7 @@ window.PATHS = {
         { id: 'build', name: 'API build, for integration engineers', short: 'API build', time: 'often a take-home', what: '5 of 7 integration engineer employers have you build against an API, often as a take-home: read the docs, call it, handle errors, and explain your choices.',
           more: [['rounds-similar', 'Start with the topic "Integration engineer".'], 'api', 'code-data', 'code-build', 'design-connect', 'api-fault'], less: ['signin', 'takehome', 'scripts', 'ai-tools', 'code-ai', ['code-puzzle', 'Some implementation loops are full software engineer loops: Tennr asked algorithm problems and a rate limiter design, and Govini used a HackerRank test.'], ['ipaas', 'Build rounds use code; knowing what a platform would do instead helps explain your design choices.']], review: ['design'] },
         { id: 'test', name: 'SQL and Excel test, for implementation analysts', short: 'SQL and Excel test', time: '15 to 60 minutes', what: 'For implementation analysts, timed tests are most of the evidence: SQL at 6 of 8 employers and Excel at 4 of 8. In the 2026 question bank, both dated reports for implementation analysts are Excel tests: pivot tables, text and date formulas, conditional formatting and lookups.',
-          more: ['sql', 'excel', 'tests'], less: ['reconcile', 'quality', 'sql-more', ['ind-retail', 'First, for retail software: an Excel exercise is likely a supplier item file with UPCs, packs and prices.']] },
+          more: ['sql', 'excel', 'tests'], less: ['reconcile', 'quality', 'sql-more', ['ind-retail', 'First, for retail software: an Excel exercise is likely a supplier item file with UPCs, packs and prices.'], ['oa-self', 'If the invitation names a test of work situations, or of how you work with an AI assistant.']] },
         { id: 'aws', name: 'AWS Professional Services: Leadership Principles and cloud basics', short: 'AWS Professional Services', time: 'about 1 hour each',
           what: 'For delivery consultants at AWS Professional Services, 7 of 9 reports describe Leadership Principle questions and 6 of 9 a phone screen, which in 4 of them mixed technical questions with the principles. AWS also prints work style and work sample tests.',
           more: [
@@ -464,7 +464,7 @@ window.PATHS = {
             'excel',
             ['code-data', 'Recidiviz and Affirm ask for Python with pandas.'],
             ['db-change', 'PointClickCare: every Database Analyst report found has a SQL test, and the job centers on data fixes.']
-          ], less: ['reconcile', ['oa-code', 'If the test runs on HackerRank or CodeSignal, where SQL output must match exactly.'], ['stats-basics', 'The SQL exercise suits a timed test, but no data analyst test is known to ask about follow-up windows.'], ['hr-data', 'Hilton requires Excel and names SQL, but no candidate has reported a timed test there.'], ['hc-plans', 'More important for PointClickCare: its SQL test is written from database diagrams, so know what a resident, a stay, a census day and an MDS assessment are.']] },
+          ], less: ['reconcile', ['oa-code', 'If the test runs on HackerRank or CodeSignal, where SQL output must match exactly.'], ['oa-self', 'If the invitation names a test of work situations, or of how you work with an AI assistant.'], ['stats-basics', 'The SQL exercise suits a timed test, but no data analyst test is known to ask about follow-up windows.'], ['hr-data', 'Hilton requires Excel and names SQL, but no candidate has reported a timed test there.'], ['hc-plans', 'More important for PointClickCare: its SQL test is written from database diagrams, so know what a resident, a stay, a census day and an MDS assessment are.']] },
         { id: 'tech', name: 'Numbers and tools', what: 'How you check a number, build a report and read a test.', more: [
           'reconcile',
           'dash',

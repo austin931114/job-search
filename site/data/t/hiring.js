@@ -205,7 +205,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "local": true,
     "match": ["contingent offer", "conditional offer", "contingent offers"],
     "short": "An offer that becomes final only after checks such as references, a background check or a drug test.",
-    "more": "Don't resign from another job or turn down other offers until the conditions are met and the start date is confirmed in writing.",
+    "more": "Don't resign from another job or turn down other offers until the conditions are met and the start date is confirmed in writing. At a government contractor, an offer can also be contingent on award: the job exists only if the company wins the contract.",
     "ex": "\"This offer is contingent on the satisfactory completion of a background check.\"",
     "vs": "A verbal offer is a promise on the phone. Wait for the written one, then for the checks.",
     "test": "Ask which checks are left, and how long they usually take.",

@@ -240,7 +240,7 @@
       imp: "more",
       title: "Online tests",
       terms: ["edge-case", "big-o"],
-      see: "web#t-code-cs oa#t-likely oa#t-hackerrank oa#t-ccat oa#t-amazon",
+      see: "web#t-code-cs oa#t-likely oa#t-hackerrank oa#t-ccat oa#t-amazon oa#t-sjt",
       what: "This is a test that you take alone, before or after the first call. It can be a personality test, work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
       why: "Where a test is required, it comes before every interview and can end the process, so ask the recruiter early whether your job has one. 19 of the 76 reports have a test, 8 of them at Amazon or AWS [[tally]]. ElevenLabs, Palantir and Salesforce use a timed coding test for forward deployed jobs [[tally_fde]], and Veeva a personality test for presales consultants [[veeva]].",
       table: {
@@ -248,7 +248,7 @@
         rows: [
           ["Personality", "How you like to work. About 30 minutes, done within 3 days of getting the link, before any interview", "Veeva, required [[veeva]]"],
           ["Work style", "Which of two statements fits you. 10 to 20 minutes", "AWS [[aws_hire]]"],
-          ["Work situations", "Decisions with a chart, a customer or a queue of tasks. 20 to 60 minutes", "AWS [[aws_hire]]"],
+          ["Work situations", "Decisions with a chart, a customer or a queue of tasks. 20 to 60 minutes. One that only asks for the best reaction is called a situational judgment test", "AWS [[aws_hire]]"],
           ["Cloud knowledge", "Short cases on computing, networks, storage and security. Harder than the Associate exam, easier than the Professional one", "AWS [[aws_hire26 ac_aws]]"],
           ["Timed code", "Algorithm tasks, sometimes with SQL or an API call", "Scale AI, Palantir [[c_scale ac_pal]]. ElevenLabs, 60 minutes on CodeSignal [[ac_eleven]]. Salesforce, on HackerRank in one report [[sc_sf]]"],
           ["An online assessment, then a craft assessment", "The posting does not describe the online test. The craft assessment looks at your path toward mastery of your craft, and how you could grow broader and deeper", "Shopify, for partner solutions architects [[shopify_psa]]"],
@@ -258,7 +258,7 @@
         ]
       },
       more: [
-        "**Each test in more depth.** The guide Online tests and screens takes the platforms one at a time. Start with The five tests most likely to reach you. For timed code, read HackerRank: credit per hidden test case, and CodeSignal: the general coding test and the data tests. For a speed test, read Criteria CCAT and its shorter forms. For AWS, read Amazon's work style survey and work simulation."
+        "**Each test in more depth.** The guide Online tests and screens takes the platforms one at a time. Start with The five tests most likely to reach you. For timed code, read HackerRank: credit per hidden test case, and CodeSignal: the general coding test and the data tests. For a speed test, read Criteria CCAT and its shorter forms. For AWS, read Amazon's work style survey and work simulation. For a task with an AI assistant and no code, read A test of how you work with AI, for jobs without code. And for work situations, read Situational judgment tests: what would you do?"
       ],
       breaks: [
         "Starting it in the evening, tired, because it looked short.",

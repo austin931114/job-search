@@ -2,10 +2,10 @@
 window.CONCEPTS.add('screens', {
   topics: {
     'oa-start': 'online-assessment sc-invitation sc-pace sc-station retake-cooldown accommodation-request second-camera',
-    'oa-code': 'sc-codesignal sc-hackerrank hidden-test-case partial-credit sc-exact-sql sc-cs-data suspicion-score',
+    'oa-code': 'sc-codesignal sc-hackerrank hidden-test-case partial-credit sc-exact-sql sc-cs-data suspicion-score sc-ai-task',
     'oa-code-other': 'sc-karat sc-codility sc-testgorilla sc-cp-screen sc-cp-live',
     'oa-speed': 'cognitive-aptitude-test sc-ccat sc-pi sc-wonderlic sc-shl adaptive-test norm-group percentile-score',
-    'oa-self': 'sc-personality work-style-assessment work-sample-simulation forced-choice sc-pi-behavior game-based-assessment',
+    'oa-self': 'sc-personality work-style-assessment work-sample-simulation forced-choice sc-pi-behavior game-based-assessment sc-sjt sc-ai-skills',
     'oa-video': 'one-way-video-interview sc-hirevue ai-interviewer skills-assessment bias-audit',
     'oa-ai': 'interview-ai-policy proctoring similarity-check sc-detect sc-disclose',
     'oa-gov': 'sc-county-test minimum-qualifications supplemental-questions structured-interview sc-exercise'
@@ -25,6 +25,7 @@ window.CONCEPTS.add('screens', {
     'sc-exact-sql': 'Values and columns compared exactly; 9.0 does not match 9',
     'sc-cs-data': '4 tasks: SQL 60 minutes, Data Science and Engineering 90',
     'suspicion-score': 'CodeSignal\'s session rating from signals such as pastes and code similarity',
+    'sc-ai-task': 'Task with a clock, then questions; coding question: no AI help',
     'sc-karat': 'Video interview with a Karat engineer: 45 to 60 minutes',
     'sc-codility': 'No pause; its full tests run only after you finish',
     'sc-testgorilla': 'Up to 5 short tests; you can\'t go back',
@@ -44,6 +45,8 @@ window.CONCEPTS.add('screens', {
     'forced-choice': 'You rank or pick among statements that all sound good',
     'sc-pi-behavior': '86 adjectives, twice: how others expect you to act, how you are',
     'game-based-assessment': 'Short browser games that measure traits and some reasoning',
+    'sc-sjt': 'Choose between reactions; experts have decided the best and the worst',
+    'sc-ai-skills': 'Task, files and an AI assistant; you hand in the reply',
     'one-way-video-interview': 'Recorded answers to set questions, with nobody on the call',
     'sc-hirevue': '5 to 8 questions; where AI scores, it scores the transcript',
     'ai-interviewer': 'Software that asks follow-ups and scores you on a rubric',
@@ -76,6 +79,7 @@ window.CONCEPTS.add('screens', {
     'sc-exact-sql': { name: 'Exact SQL output on HackerRank', what: 'oa#exactsql.what:1', how: 'oa#exactsql.what:2-3', ex: 'oa#exactsql.points:4', vs: '-', texts: 'oa#exactsql' },
     'sc-cs-data': { name: 'CodeSignal data tests', what: 'oa#codesignal.more:1/2-3', how: 'oa#codesignal.more:1/4', ex: 'oa#codesignal.more:1/5', vs: '-' },
     'suspicion-score': { how: '1 +3', ex: '1', vs: '1-2', not: 'a similarity check' },
+    'sc-ai-task': { name: 'Task in an AI interview', what: 'oa#aitask.what:1', how: 'oa#aitask.what:3-4 oa#aitask.more:2/2', ex: '-', vs: '-', texts: 'oa#aitask' },
 
     'sc-karat': { name: 'Karat', what: 'oa#karat.what:1-2', how: 'oa#karat.what:3', ex: 'oa#karat.checks:4', vs: '-', texts: 'oa#karat' },
     'sc-codility': { name: 'Codility', what: 'oa#codility.what:1', how: 'oa#codility.what:2-3', ex: 'oa#codility.checks:6', vs: '-', texts: 'oa#codility' },
@@ -98,6 +102,8 @@ window.CONCEPTS.add('screens', {
     'forced-choice': { how: '1-2', ex: '1', vs: '1-2', not: 'a rating scale' },
     'sc-pi-behavior': { name: 'PI Behavioral Assessment', what: 'oa#picog.more:1/2', how: 'oa#personality.checks:4', ex: '-', vs: '-' },
     'game-based-assessment': { how: 'oa#games.what:2-3', ex: '1', vs: '1-2', not: 'a cognitive aptitude test', texts: 'oa#games' },
+    'sc-sjt': { name: 'Situational judgment test', what: 'oa#sjt.what:1-2', how: 'oa#sjt.what:3', ex: '-', vs: 'oa#sjt.more:3/2-3', not: 'a simulation', texts: 'oa#sjt' },
+    'sc-ai-skills': { name: 'AI skills test without code', what: 'oa#aiskills.what:1', how: 'oa#aiskills.what:2 oa#aiskills.points:1-4', ex: 'oa#aiskills.more:1/2', vs: '-', texts: 'oa#aiskills' },
 
     'one-way-video-interview': { how: '1', ex: '-', vs: '1-2', not: 'an AI interviewer' },
     'sc-hirevue': { name: 'HireVue', what: 'oa#hirevue.what:1', how: 'oa#hirevue.what:2-3', ex: 'oa#hirevue.checks:1', vs: '-', texts: 'oa#hirevue' },
@@ -116,6 +122,9 @@ window.CONCEPTS.add('screens', {
     'supplemental-questions': { how: '1', ex: '1', vs: '1-2', not: 'a knockout question' },
     'structured-interview': { how: 'it-hire.trap:1/2', ex: '1', vs: '1-2', not: 'a conversational interview', texts: 'it-hire' },
     'sc-exercise': { name: 'Practical exercise of a panel', what: 'oa#countytest.what:2', how: 'oa#countytest.checks:1-2', ex: '-', vs: '-', texts: 'oa#countytest' }
+  },
+  titles: {
+    'oa#sjt': 'Situational judgment tests'
   },
   drop: 'online-assessment.test:1 retake-cooldown.test:1 accommodation-request.test:1 second-camera.test:1 hidden-test-case.test:1 partial-credit.test:1 suspicion-score.test:1 cognitive-aptitude-test.test:1 adaptive-test.test:1 norm-group.test:1 percentile-score.test:1 forced-choice.test:1 game-based-assessment.test:1 one-way-video-interview.test:1 ai-interviewer.test:1 skills-assessment.test:1 proctoring.test:1 similarity-check.test:1 minimum-qualifications.test:1 supplemental-questions.test:1 structured-interview.test:1 bias-audit.test:1-2 oa#pace.what:1-2 oa#pace.points:1 oa#pace.points:2 oa#pace.points:4 oa#pace.points:5 oa#station.what:1 oa#station.what:3 oa#station.points:1 oa#station.points:2 oa#station.points:3 oa#station.points:4 oa#station.points:5 oa#station.checks:2/1 oa#phonecam.more:1 oa#codesignal.what:2 oa#codesignal.points:1 oa#codesignal.points:2 oa#codesignal.points:4 oa#codesignal.breaks:6 oa#codesignal.more:1/1 oa#codesignal.more:3 oa#codesignal.more:4 oa#hackerrank.more:4 oa#hackerrank.checks:5 oa#exactsql.points:1 oa#karat.points:1 oa#karat.points:4 oa#codility.points:1 oa#codility.points:2 oa#codility.points:3 oa#codility.points:4 oa#ccat.points:1 oa#ccat.points:2 oa#ccat.points:3 oa#ccat.points:4 oa#ccat.points:5 oa#ccat.checks:4/2 oa#ccat.more:5/4 oa#picog.points:1 oa#picog.points:3 oa#picog.checks:3 oa#picog.more:2 oa#wonderlic.points:1 oa#wonderlic.points:2 oa#wonderlic.points:3 oa#wonderlic.points:4 oa#wonderlic.points:5 oa#shl.points:1 oa#shl.points:2 oa#shl.points:3 oa#shl.points:4 oa#shl.points:5 oa#personality.points:4 oa#amazon.what:3 oa#amazon.points:1 oa#amazon.points:3 oa#amazon.points:5 oa#amazon.checks:1 game-based-assessment.more:2 oa#games.points:1 oa#games.points:2 oa#games.points:3 oa#games.points:4 oa#games.checks:3 oa#games.more:1/3 one-way-video-interview.ex:1 oa#hirevue.points:1 oa#hirevue.points:2 oa#hirevue.points:3 oa#hirevue.points:4 oa#hirevue.points:5 oa#hirevue.more:7/2 oa#hirevue.more:8 oa#aiint.points:1 oa#aiint.points:2 oa#aiint.points:3 oa#aiint.points:4 oa#aiint.points:5 oa#aiint.checks:4 oa#aiint.more:2 oa#vervoe.points:1 oa#vervoe.points:2 oa#vervoe.points:3 oa#vervoe.points:4 oa#vervoe.points:5 oa#vervoe.checks:2 oa#airules.more:1/1 oa#airules.more:3 oa#airules.more:5/6 oa#detect.points:1 oa#detect.points:2 oa#detect.points:3 oa#detect.points:4 oa#detect.points:5 oa#county.points:1 oa#countytest.what:3 oa#countytest.points:1 oa#countytest.points:2 oa#countytest.points:3 oa#countytest.points:4 oa#countytest.points:5 oa#countytest.checks:4 it-hire.points:1 it-hire.points:2 it-hire.points:3 it-hire.points:4 it-hire.points:5',
   rows: {

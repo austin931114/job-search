@@ -2,7 +2,7 @@
 
 This report covers the areas talk, hire and screens, the interview rounds of all 22 jobs, and the 125 employer cards. Part 1 lists what is wrong. Part 2 lists what is missing. The texts were read at commit `1059107c`, and the line numbers were checked again at `3e676efe`. Paths start at `site/data/` unless they name another folder.
 
-**Status:** the three must-have topics of Part 2 were added to the site on the same day. The line "Done" at each gap says where. "On the site now" and "missing" show the state from before.
+**Status, December 24, 2026:** the 33 errors of Part 1 are corrected (commit `6c58e64a`), and all 13 topics of Part 2 are on the site. The line "Done" at each gap says where. Still open: the five small additions near the end. "Now", "On the site now" and "missing" show the state from before.
 
 ## Result
 
@@ -304,60 +304,70 @@ How I looked: the plans of all 22 jobs were read against interview reports and p
 
 **Gap 4. An AI interviewer that also gives you a task** (area screens, `oa#aiint`)
 
+- **Done:** the new question `oa#aitask`, with one quiz question. It is in the topic "CodeSignal and HackerRank" and not beside `oa#aiint`: one report would have pulled it into the short plans of jobs without code. "Recorded video and AI interviewers" links to it. The evidence is in note 39.
 - **On the site now:** `oa#aiint` covers the talk with HackerRank's Chakra, and no task.
 - **Text:** "Chakra can ask about your experience, give you a task, and then talk with you about your solution. In a coding question you get no AI help. Ask first about anything unclear, because Start Solving starts the clock, and after you submit you can't change the code. In a repository question you work in a small project with an AI assistant: ask for a plan, check it, then change one part at a time. Your microphone is off while the editor is open, so switch it on to ask."
 - **Sources:** [TechCrunch](https://techcrunch.com/2026/10/05/hackerranks-ai-interviewer-offers-a-glimpse-into-what-job-interviews-could-become/) (2026-10-05), HackerRank on [coding](https://candidatesupport.hackerrank.com/articles/1957896999-attempt-a-coding-question-in-chakra), [repository questions](https://candidatesupport.hackerrank.com/articles/1747930083-attempt-a-code-repository-question-in-chakra) and [the microphone](https://candidatesupport.hackerrank.com/articles/1458381865-frequently-asked-questions). It offers [practice interviews](https://www.hackerrank.com/chakra). Candidate reports: 1 with a task, on another platform (2026).
 
 **Gap 5. AI skills tests for jobs without code** (area screens, `oa#airules` or `support#y-ai`)
 
+- **Done:** the new question `oa#aiskills`, in the topic "Work style surveys, simulations and games", with one quiz question. The evidence is in note 39.
 - **On the site now:** the spoken question "How do you use AI?" is covered. A timed task with a built-in assistant is not. Searched: AI literacy, AI fluency, AI skills test.
 - **Text:** "Some tests check how you work with an AI assistant, also for sales, customer success, support and operations. You get a work task, files with the facts, and an assistant. They look at the result and at how you got there. Read the files yourself first. Write down what the answer must contain, ask for a draft, then compare every number, name and promise with the files. CodeSignal's tests take 20 to 30 minutes. SHL has a free one to practice with, up to an hour."
 - **Sources:** [CodeSignal](https://codesignal.com/newsroom/press-releases/codesignals-ai-literacy-assessments-measure-effectiveness-of-ai-skills-across-the-workforce/) (2026-07-14) and its [test lengths](https://codesignal.com/agentic-assessments/), [Codility](https://www.codility.com/platform/business/screen/), [Zapier](https://zapier.com/blog/raising-ai-fluency-bar-in-hiring/) (measures it at four points of its process), [SHL's practice test](https://www.shl.com/shldirect/en/practice-tests/). No report from a candidate for such a job was found.
 
 **Gap 6. Applying again, and to several jobs at one employer** (area hire, `hire#follow`)
 
+- **Done:** the new question `hire#again`, in the topic "Your questions at the end, and the follow-up", with one quiz question. Amazon's six months are new there. The evidence is in note 42.
 - **On the site now:** only the waiting times of test vendors.
 - **Text:** "Rules differ, and some employers print them. Google takes up to three applications in any 30 days, and you wait 90 days before you apply for the same job again. Capital One takes up to 5 active applications in the US. GitLab waits six months for the same position, or less if you have gained the skill that was missing. So choose your best two or three matches first. After a no, ask the recruiter when you may apply again, and whether that holds for other teams. When you come back, say in one sentence what has changed."
 - **Sources:** [Google](https://support.google.com/googlecareers/answer/6095391?hl=en), [Capital One](https://www.capitalonecareers.com/faq/), [GitLab](https://handbook.gitlab.com/handbook/hiring/candidate-faq/). For Meta and Microsoft I found only forum posts.
 
 **Gap 7. After the last round: who decides, which team, which level** (area hire, `hire#timeline`)
 
+- **Done:** the new question `hire#decide`, in the topic "From the offer to your first day", with one quiz question. The evidence is in note 42.
 - **On the site now:** nothing on a hiring committee. Team matching stands on one employer card, and a lower level in one deep note (`interview/support-topics-3.js:428`).
 - **Text:** "At some large employers, a yes in the interviews is not yet an offer. At Google, prep guides say, senior people from other teams read the ratings, and then you are matched with a team. That often takes four to six weeks. At Meta the match comes before the offer: short talks with managers, and both sides must agree. The level can change too. Ask the recruiter who decides, whether the job is tied to one team, and which level you are considered for. Keep your other applications going until you have the offer in writing."
 - **Sources:** prep guides and candidate reports only. [Prepfully on Google](https://prepfully.com/interview-guides/google-site-reliability-engineer.md), [interviewing.io on Meta](https://interviewing.io/guides/hiring-process/meta-facebook), and 2 reports of 2025: [Google](https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4), and [Meta](https://reliabilitywhisperer.substack.com/p/2025-meta-from-prep-to-offer-my-meta), where the level dropped by one after the phone screen. No page of Google or Meta on this could be read.
 
 **Gap 8. An offer that depends on a contract award** (area hire, `hire#timeline`, word `contingent-offer`)
 
+- **Done:** the new question `hire#award`, in the same topic, with one quiz question and a sentence at the word "Contingent offer". The evidence is in note 42.
 - **On the site now:** "contingent" always means a background check or a clearance.
 - **Text:** "At federal contractors an offer can also depend on a contract. Contingent on award means that the company has bid for the work, and the job exists only if it wins. Ask in writing what makes the offer firm, whether the contract is already held and funded, and what happens if the date moves. If they want your name in a proposal, look for a clause that keeps you out of a competitor's bid. Keep applying, and resign only when you have a firm offer with a start date."
 - **Sources:** a [Leidos posting](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Missile-Systems-Engineer-Intern_R-00199701) of 2026-12-21 ("contingent upon award"), [USFCR](https://blogs.usfcr.com/contingent-job-offers-government-contracting) (2026-08-03: "Do not resign on a contingent offer alone"), [CyberSecJobs](https://cybersecjobs.com/spotting-contingent-and-funded-roles-in-cyber-job-ads/) (2026-10-26), [Military Transition Toolkit](https://www.militarytransitiontoolkit.com/blog/contingent-offers-government-contracting-guide) (2026-09-10).
 
 **Gap 9. A pay range that depends on where you live** (area hire, `hire#expect` or `hire#paylaw`)
 
+- **Done:** the new question `hire#payzone`, in the topic "The pay question, Virginia's pay law and market pay", with one quiz question. The evidence is in note 42.
 - **On the site now:** nothing. Searched: pay zone, geographic pay, location-based pay, cost of living, where you live.
 - **Text:** "A remote job can print one wide range, or one range for each zone. Your home address decides which one is yours, so the top may belong to San Francisco or New York. Databricks puts Virginia in the second of its four zones. Toast goes by your zip code. Before you name a number, ask: 'Which range applies to where I live?' Ask also what happens to your pay if you move. In Virginia, a posting for several places must show the range for each of them. And look for a line that the job is not open in some zones."
 - **Sources:** [Databricks' map](https://www.databricks.com/sites/default/files/2024-08/us-pay-zone-mapping.pdf) (2024), [Toast](https://careers.toasttab.com/us-pay-zones), [Samsara](https://www.samsara.com/company/careers/roles/8162034?gh_jid=8162034) ("may be narrower than the full range displayed"), [Dropbox](https://jobs.dropbox.com/listing/8487913?gh_jid=8487913) ("This role is not available in Zone 1"), [Virginia's fact sheet](https://doli.virginia.gov/fact-sheet-pay-transparency-salary-history-ban/). I counted 12 public job boards on 2026-12-24: 5 of them tie pay to the place. They are not a fair sample.
 
 **Gap 10. The voluntary questions at the end of an application** (area hire, `hire#illegal`)
 
+- **Done:** two paragraphs and a follow-up question at the end of `hire#illegal`, with one quiz question. The evidence is in note 42.
 - **On the site now:** nothing for candidates. Searched: self-identification, veteran, disability form, race, voluntary question.
 - **Text:** "Many applications end with questions about race, gender, veteran status and sometimes disability. They are voluntary, and one of the choices is not to answer. The federal rule for government contractors says that refusing must not lead to worse treatment. The government's own disability form ended on September 21, 2026, but some employers still ask in a survey of their own. If you need an accommodation, this is not the place for it: write to the recruiter."
 - **Sources:** [Labor Department](https://www.dol.gov/agencies/ofccp/self-id-forms) ("the self-identification form is discontinued, effective September 21, 2026"), [41 CFR 60-300.42](https://www.law.cornell.edu/cfr/text/41/60-300.42), [EEOC](https://www.eeoc.gov/pre-employment-inquiries-and-race). I counted the forms of 28 employers on 2026-12-24: 26 ask about race or gender, 25 about veteran status and 6 about a disability. All 164 questions offer a choice not to answer.
 
 **Gap 11. Situational judgment tests, by their name** (area screens, `se#assessment` or `oa#hirevue`)
 
+- **Done:** the new question `oa#sjt`, in the topic "Work style surveys, simulations and games", with two quiz questions, and a row in `se#assessment`. The evidence is in note 39.
 - **On the site now:** the kind of task is there, the name is not. "Situational judgment" and "SJT": no hits.
 - **Text:** "A situational judgment test shows you a moment at work and a list of reactions. Read the question before the story, because it changes: what you would do, which reaction is best, or which you are most and least likely to choose. Job experts have rated the reactions. Look for the one that solves the problem and keeps the right people informed. In HireVue's simulations you act the answer out. Don't say 'I would tell her that I understand.' Say the words themselves."
 - **Sources:** [OPM](https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/situational-judgment-tests/), [HireVue](https://www.hirevue.com/candidates/faq) ("you'll act out your response, rather than explain it"), [SHL's practice test](https://www.shl.com/shldirect/en/practice-tests/). No candidate report uses the name.
 
 **Gap 12. References by online survey** (area hire, `hire#checks`)
 
+- **Done:** two paragraphs, a step and a follow-up question at the end of `hire#checks`, with one quiz question. The evidence is in note 42.
 - **On the site now:** references are people who get a call. SkillSurvey and Crosschq: no hits.
 - **Text:** "Some employers send your references an online form instead of calling. You enter three to five people with their email addresses, among them one or two former managers. The employer sees a summary and not each person's answers. Tell your references that an email from SkillSurvey or Crosschq is coming, and ask them to look in the spam folder."
 - **Sources:** [State of Wisconsin](https://dpm.wi.gov/Documents/BMRS/Selection%20Tools/SkillSurvey%20-%20Recruiter%20FAQs.pdf) (three references, two of them supervisors), [University of Missouri-St. Louis](https://www.umsl.edu/services/hrs/managers/reference-checking.html) (five), [Crosschq](https://www.crosschq.com/press/advanced-fraud-prevention-ai-fluency-modules-in-360-reference-checking) (2026-04-22). No page says how common it is.
 
 **Gap 13. A short video about your take-home** (area screens, `se#takehome`)
 
+- **Done:** the new question `oa#thvideo`, in the topic "Take-home work and trial days", with one quiz question. Three reported questions lead to it. The evidence is in note 39.
 - **On the site now:** Loom is named for one job, and nothing says how to make such a video.
 - **Text:** "Some take-homes end with a video of about 5 minutes. Show the app working in the first half minute. Then open the one or two files that matter, and explain one choice in each. Name one thing that is still missing. Write down five points and not a script. Before you record, close other windows and check that no key and no customer name is on the screen."
 - **Sources:** [Rootly](https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code) (under 5 minutes), and 2 candidate reports of 2026.
@@ -431,6 +441,8 @@ Two sentences have no source. `interview/hire-topics-1.js:147`: "by recruiters' 
 
 ## The 10 most important fixes
 
+All ten are done since December 24, 2026. Numbers 1, 3 to 5 and 7 to 9 are in commit `6c58e64a`.
+
 1. **`interview/hire-topics-4.js:249` and `:258`, `interview/hire-practice.js:75`:** allow a photo ID on camera, and keep the rule against sending copies. Done: the text on identity and camera checks (gap 2).
 2. Done: **new text in the area hire: the interview in person** (gap 1).
 3. **`interview/oa-topics-1.js:453` and `:473`:** on HackerRank, submit again after each improvement.
@@ -440,4 +452,4 @@ Two sentences have no source. `interview/hire-topics-1.js:147`: "by recruiters' 
 7. **`guide/ai-rounds.js:12`:** Meta's AI assistant is standard, and design interviews use typed diagrams.
 8. **`interview/incident-topics.js:604` and `t/aitools.js:108` and `:110`:** the corrected command and search words for secrets in a log.
 9. **`interview/dataeng-topics-4.js:342`, `:344` and `:347`:** the reader's line number, and a check for "nan" and "inf".
-10. **Three short texts at `hire#follow` and `hire#timeline`:** applying again, team and level after the last round, and an offer that depends on a contract (gaps 6 to 8).
+10. Done: **three new texts in the area hire:** applying again, team and level after the last round, and an offer that depends on a contract (gaps 6 to 8).

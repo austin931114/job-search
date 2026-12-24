@@ -2058,5 +2058,255 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "oa-2026-12-23:oat-42"
   ]
+ },
+ {
+  "id": "oat-43",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "q": "HackerRank's AI interviewer shows you a coding task, with a button \"Start Solving\". What do you do before you click it?",
+  "o": [
+   "Nothing: click at once, so that you lose no time on reading",
+   "Ask the platform's AI assistant for a first draft of the code",
+   "Read the examples, and ask about anything that isn't clear",
+   "Look for the solution in a second window, while no clock runs"
+  ],
+  "a": [
+   2
+  ],
+  "e": "The clock for the code starts with the click. HackerRank's own page advises you to read the whole task and its examples before that, and to ask the AI interviewer about unclear requirements. After you submit, you can't change the code.",
+  "w": [
+   "The clock for the code starts with the click, so what you read before it costs you none of that time.",
+   "In a coding question of this AI interviewer there's no AI help. Only a question in a whole project comes with an assistant.",
+   "",
+   "Your screen is shared, and the interview runs in full screen from the start."
+  ],
+  "s": "https://candidatesupport.hackerrank.com/articles/1957896999-attempt-a-coding-question-in-chakra",
+  "from": [
+   "quiz-2026-12-24:oat-43"
+  ]
+ },
+ {
+  "id": "oat-44",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "q": "In a test, an AI assistant drafts this reply to a customer (made up): \"Our prices went up by 25%, so your bill is now $1,500 instead of $1,200.\" The contract says $100 for each user. The invoices show 12 users in April and 15 in May. What do you do with the draft?",
+  "o": [
+   "Send it, because $1,500 really is 25% more than $1,200",
+   "Correct the reason: three more users, at the same price",
+   "Ask the assistant to make the text sound friendlier",
+   "Add a credit of $300, so that the customer is satisfied"
+  ],
+  "a": [
+   1
+  ],
+  "e": "The sum is right, but the reason is wrong: there are three more users, and each still costs $100. Tests like this look at whether you check a draft against the files. In some of Codility's business tasks, errors are put there on purpose.",
+  "w": [
+   "The total is right, but the reason isn't. The price for each user hasn't changed.",
+   "",
+   "Then it gives the wrong reason in a friendlier way.",
+   "None of the files allows a credit. That would be a new mistake, and one that costs money."
+  ],
+  "s": "https://www.codility.com/platform/business/screen/",
+  "from": [
+   "quiz-2026-12-24:oat-44"
+  ]
+ },
+ {
+  "id": "oat-45",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "q": "A situational judgment question (made up): \"A customer calls about a wrong invoice. You aren't allowed to change invoices, and the billing team is in a meeting until 3 pm.\" Which reaction is the best?",
+  "o": [
+   "Note the details, say when you'll call back, and ask billing at 3 pm",
+   "Correct the invoice yourself, because the customer is clearly right",
+   "Give the customer the direct number of the billing team",
+   "Tell the customer politely to call again after 3 pm"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The best reaction usually solves the problem and tells people, within what you're allowed to do. Here the customer has one person who takes care of it, and a time. In a real test, experts for that job have decided which reaction is the best. This one is our own.",
+  "w": [
+   "",
+   "You aren't allowed to. A reaction that breaks a rule is usually among the worst.",
+   "Then the customer calls a team that is in a meeting, and nobody takes care of the problem.",
+   "Polite, but the work stays with the customer, and you've solved nothing."
+  ],
+  "s": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/situational-judgment-tests/",
+  "from": [
+   "quiz-2026-12-24:oat-45"
+  ]
+ },
+ {
+  "id": "oat-46",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "q": "A simulation on video shows an angry customer, and then the words: \"Respond to this customer now.\" Which first sentence fits?",
+  "o": [
+   "\"I would stay calm, and show the customer that I understand.\"",
+   "\"I'm sorry. You'll have the report by five, and I'll call you at four.\"",
+   "\"In cases like this, our team follows a process with three steps.\"",
+   "\"I once had a customer like that, and here's how I solved it.\""
+  ],
+  "a": [
+   1
+  ],
+  "e": "In a simulation you play the scene. HireVue says that you act out your response there, and don't explain it. So speak to the customer: an apology, what happens, and when.",
+  "w": [
+   "That explains what you'd do. In a simulation you do it, with the words themselves.",
+   "",
+   "An angry customer needs an answer, and not a description of your process.",
+   "That's an answer to \"Tell me about a time\". Here somebody is waiting for your reply."
+  ],
+  "s": "https://www.hirevue.com/candidates/faq",
+  "from": [
+   "quiz-2026-12-24:oat-46"
+  ]
+ },
+ {
+  "id": "oat-47",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "q": "You record a video of five minutes about your take-home. What comes in the first half minute?",
+  "o": [
+   "Who you are, and what you did in your last two jobs",
+   "The folders of the project, and the tools you used",
+   "The finished thing, running, and what it's good for",
+   "What's missing, and why the time was too short"
+  ],
+  "a": [
+   2
+  ],
+  "e": "Show first that it runs. Rootly, for example, wants to see the product from start to end, and then the important code and your decisions. One candidate at Luma AI says that nobody even tried to reach the project's server. So the video may be the only time that they see it run.",
+  "w": [
+   "They have your resume already. These five minutes are for the work.",
+   "Folders say something only to people who know what the project does.",
+   "",
+   "Say it honestly, but at the end. First they have to see what works."
+  ],
+  "s": "https://rootly.com/blog/re-thinking-candidates-take-homes-in-the-ai-era-transcripts-over-code",
+  "from": [
+   "quiz-2026-12-24:oat-47"
+  ]
  }
 ]);
