@@ -10,8 +10,8 @@
       group: "hard",
       imp: "more",
       title: "Why did you leave, and what have you done since?",
-      why: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. Layoffs were common, as US employers announced 1.2 million job cuts in 2025 [[challenger25]], yet in a 2026 poll 63% of hiring managers said a gap raises questions that deserve an explanation. [[rgtrends]]",
-      what: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. Layoffs were common: US employers announced 1.2 million job cuts in 2025, and tech cuts from January to November 2026 were 16% above the same months of 2025. [[challenger25 challenger26]] In November 2026, 28% of unemployed people had been looking for 27 weeks or more. [[bls_ted]] So a long search is not unusual, but it still needs a short, true answer: in a 2026 online poll by Resume Genius, a career-tools company, 63% of hiring managers said a gap raises questions that deserve an explanation, and only 12% treated it as a big negative. [[rgtrends]]",
+      why: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. In a 2026 online poll by Resume Genius, a career-tools company, 63% of hiring managers said a gap raises questions that deserve an explanation, and only 12% treated it as a big negative. [[rgtrends]]",
+      what: "The interviewer wants a short, true answer: why your last job ended, and what you have done since. Layoffs were common: US employers announced 1.2 million job cuts in 2025, and tech cuts from January to November 2026 were 16% above the same months of 2025. [[challenger25 challenger26]] In November 2026, 28% of unemployed people had been looking for 27 weeks or more, so a long search is not unusual. [[bls_ted]]",
       table: {
         head: ["They ask", "Say", "Don't say"],
         rows: [
@@ -24,7 +24,7 @@
       more: [
         "**Two or three sentences, then turn to the job.** A university career office advises an answer that is honest, brief and about what comes next, and says a gap of a few months usually needs no explanation. If you are asked whether it was about performance, answer calmly and directly, and if it is true, say it was not. [[wgu]]",
         "**Show what filled the time.** In an experiment with 294 recruiters in Belgium (run in 2025, published in 2026), the penalty for a break faded as the break lay further back, and breaks for burnout or mental health were penalized most. The authors also cite an earlier study that found productive activity, such as training, can cancel the penalty for a long time out of work. [[iza]]",
-        "**Never say you resigned when you were laid off.** In a 2026 online survey of 1,000 laid-off workers by the same company, half had told someone they resigned. [[rg_layoffs]] A reference call or an employment check can show the truth, and a false answer can cost the offer.",
+        "**Never say you resigned when you were laid off.** In a 2026 online survey of 1,000 laid-off workers by Resume Genius, half had told someone they resigned. [[rg_layoffs]] A reference call or an employment check can show the truth, and a false answer can cost the offer.",
         "**Contract work changes the story.** If you kept working on contract after a full-time role ended, the gap is in full-time employment, not in work. Claim only the real hours, clients and dates. \"Tell me about your freelance work\" explains how that work gets checked.",
         "**The numbers are for you, not for them.** Use one short phrase at most, such as \"there were wide cuts in tech this year\". More than that sounds like an excuse."
       ],
@@ -59,9 +59,9 @@
       group: "hard",
       imp: "more",
       title: "Why this kind of job, after a different one?",
-      why: "Every application in a new job family invites it, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 Harris Poll for a staffing firm, 74% of hiring decision makers worried that a person who looks like a step down will leave. [[express]]",
+      why: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]]",
       see: "se#t-why support#t-y-why",
-      what: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 Harris Poll of 1,000 hiring decision makers for Express Employment Professionals, a staffing firm, 74% worried that a person who looks like a step down will leave when something better comes along. [[express]] The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay.",
+      what: "The question asks why you want a different kind of job. The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay. The last part matters: in a 2025 Harris Poll of 1,000 hiring decision makers for Express Employment Professionals, a staffing firm, 74% worried that an overqualified hire will leave when something better comes along. [[express]]",
       table: {
         head: ["Part", "What it sounds like", "Why it works"],
         rows: [

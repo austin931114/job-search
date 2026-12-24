@@ -170,7 +170,7 @@
       group: "calls",
       imp: "more",
       title: "The hiring manager screen",
-      why: "It is in almost every process, and by recruiters' accounts the manager's view often carries the most weight. The recruiter checks the limits; the manager checks whether you can do this team's work, and whether you want to.",
+      why: "It is in almost every process, and by recruiters' accounts the manager's view often carries the most weight. The recruiter checks hard limits such as pay and place; the manager checks whether you can do this team's work, and whether you want to.",
       see: "se#t-manager support#t-y-resume",
       what: "In the hiring manager screen, expect a walkthrough of one project, why this team, and how you work. Capital One calls it a 30-minute pre-screen about the role and your background, to judge fit. [[c1]]",
       table: {
