@@ -45,13 +45,14 @@ header.top { position: sticky; }
 .answer li, .answer p { max-width: none; }
 #learn pre, .answer .tw { overflow-x: auto; }
 @media (max-width: 40rem) {
+  #learn pre { font-size: 0.75rem; }
   #learn pre .gap { display: none; }
   .answer.iv .stack tr:first-child { padding-top: 0; }
   .answer.iv .stack td:first-child { font-weight: 600; }
   .answer.iv .stack td + td::before { content: attr(data-l) " "; font-size: inherit; }
 }
 /* A line of code that is too long for the screen goes on under its own beginning (LearnPage.hang). */
-#learn pre { font-size: 0.75rem; }
+#learn pre { font-size: 0.8125rem; }
 #learn pre code { font-size: inherit; }
 #learn pre .ln { display: block; padding-left: var(--n); text-indent: calc(-1 * var(--n)); white-space: pre-wrap; overflow-wrap: anywhere; }
 #learn pre .row { padding: 0; text-indent: 0; white-space: pre; }
