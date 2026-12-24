@@ -104,6 +104,10 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the weekly scorecard, and what fixing each stalled step is worth.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: its HubSpot card gives the CRM words ([15]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`: a values-heavy panel.
+- More important: [Time to event: return within a window, and cohorts still in progress](../../site/subject.html?id=time-to-event) `time-to-event`: the likely case is a new cohort with a lower placement rate; mark young cohorts as in progress and draw a time-to-placement curve.
+- More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: hands-on CRM administration is required; a HubSpot pipeline with required properties per stage, and one deal linked to the clinic and the vet.
+- More important: [Attribution: who gets credit for pipeline and revenue](../../site/subject.html?id=attribution) `attribution`: placement revenue must be credited correctly across the business units that share it, without double counting.
+- More important: [Employer market: Roo](../../site/subject.html?id=market-roo) `market-roo`: how Roo earns from shifts and placement fees, the match from interest on both sides to a hire, who works in a clinic, and the rivals.
 - Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: invoicing requirements and clear, concise writing.
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Data quality](../../site/subject.html?id=quality) `quality`, [Data modeling](../../site/subject.html?id=model) `model` and [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: invoicing automation with Platform and Finance, and clean records.
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` or [Power BI](../../site/subject.html?id=powerbi) `powerbi`: experience with a BI tool.
@@ -112,10 +116,7 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - Can skip: none. No report shows that a Roo round leaves any of these out.
 
 Missing from the site (site search, 2026-12-23; [16]):
-- Cohorts too young to read: the site says to compare cohorts at the same age, but nothing covers marking young cohorts or a time-to-placement curve.
-- Two-sided marketplaces and placement funnels: matching, mutual interest, placement fees, attribution across business units; only a few fill rate lines mention a staffing marketplace.
-- HubSpot deal pipeline setup: required properties per stage, one deal linked to two records.
-- Veterinary industry basics: relief and locum work, technicians, practice managers, and supply and demand of technicians by city.
+- Veterinary industry: supply and demand of technicians city by city; Employer market: Roo gives national numbers only.
 
 ## Gaps and how to answer them (Less important)
 

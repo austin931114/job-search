@@ -110,15 +110,14 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an engineer moving into a commercial seat.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder at the on-site.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [Employer market: Sereact](../../site/subject.html?id=market-sereact) `market-sereact`: what Sereact sells and how customers pay for it, warehouse basics such as goods-to-person ports, WCS and induction, the station numbers, and how a second site is sold.
+- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool.
 - Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (HubSpot or Salesforce), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Machine learning basics](../../site/subject.html?id=ml) `ml` (Cortex in plain words), [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way), [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (silences are reported).
 - Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the form asks for your work authorization status (as of 2026-12-23; [3]).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sereact's plans for its customer-facing jobs describe a role-relevant take-home and a technical fit interview about skills for the role, with no coding step ([5]); coding and design take-homes are reported only for engineering ([9]) [candidate reports only].
 
 Missing from the site:
-- Warehouse fulfillment basics: piece picking, goods-to-person systems such as AutoStore, WCS, induction, sortation, returns. The site now has a warehouse flow from receiving to shipping, a WMS and peak sizing (practice cases 1 and 2 in "Supply chain cases out loud", `sc-case`) and "Choosing or renewing a 3PL" (in "Freight cost analysis", `freight`); a site search finds no "AutoStore" (2026-12-23).
-- Robot picking station metrics: picks per hour, first-grasp success, mispicks, interventions and remote help rate, uptime, mean time to repair. The site has a pick rate and pick accuracy only for human pickers (practice case 2 in "Supply chain cases out loud").
-- Robotics business models: Robotics-as-a-Service versus purchase or lease, what renews, how a second site is sold.
-- Change management on a warehouse floor: shift leads, operators, training, safety.
+- Change management on a warehouse floor: the safety part. Training shift leads and operators is in the subject "Customer training: run a session, build a program, prove adoption" (`training`).
 
 ## Gaps and how to answer them (Less important)
 

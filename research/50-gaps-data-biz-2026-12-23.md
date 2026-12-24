@@ -465,7 +465,7 @@ The main corrections:
 - **Snowflake:** AI_CLASSIFY has one published rate, so the cost example now gives a real figure (about 1,636 AI credits, about $3,300). AI_CLASSIFY has no limit of 500 labels.
 - **Staggered rollouts:** in the last launch year no comparison group is left, unless some places never launched.
 - **The 834 file:** health plans must accept it, but employers need not use it.
-- **Worked examples:** the CRM reconciliation table contradicted its own explanation (now 308 open and 644 won deals), and two dates and a sum were corrected.
+- **Worked examples:** the CRM reconciliation table contradicted its own explanation (now 308 open and 644 won deals), and the dates of a sample action plan and one sum were corrected.
 
 Confirmed during the fixes from one more source: a page layout requirement does not apply to API saves (Salesforce Help, 2026-11-09), the Data Import Wizard's 50,000 record and 50 field guidance, the Enterprise Edition API allowance, and TechnoMile's Growth CRM.
 

@@ -126,6 +126,7 @@ In order of importance (reordered on 2026-12-23 in the review, so that what the 
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting names KYC, risk review and payments for a neobank app; it covers what KYC and anti-money laundering rules ask of a bank, what identity and document checks cost, and an audit trail for each decision. Its sample answer has a sentence for BJAK with the same figure as BJAK's own pages, more than 9 million users (checked 2026-12-23).
+- More important: [Identity fraud and verification checks](../../site/subject.html?id=id-fraud) `id-fraud`: the posting names KYC and risk review, and the technical interview may ask you to design a KYC review agent; it covers sanctions screening and which checks an agent may clear on its own and which go to a person.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named in the posting, and cv.md lists Next.js and React but not the languages; answer at your true level.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
@@ -139,9 +140,7 @@ In order of importance (reordered on 2026-12-23 in the review, so that what the 
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a US product designer's verbal offer was withdrawn a day later when the job was canceled (October 2025) [candidate reports only]; get any offer in writing (added 2026-12-23 in the review).
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review).
 
-Missing from the site:
-- Sanctions screening, and how a KYC review agent splits the work between automatic checks and a person: the posting names KYC and risk review; `ind-fin` now covers customer identification, anti-money laundering reports, the cost of identity and document checks, and an audit trail for each decision, but no subject covers sanctions screening or the review flow itself. (Narrowed on 2026-12-23.)
-- A test that uses your phone as a second camera on your keyboard and monitor while you share your screen (how to set it up, since the site's test station advice keeps the phone off the desk): candidates describe this setup for BJAK, and `oa-ai` and `oa-start` cover webcams, one monitor and closed apps but not a phone camera. (Narrowed on 2026-12-23; the weighted shortest path item was removed, since `code-puzzle` now covers it.)
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

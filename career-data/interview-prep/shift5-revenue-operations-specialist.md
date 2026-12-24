@@ -99,6 +99,8 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce administration, Monday.com, GovWin, TechnoMile, Usul and Belisar.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: mission fit is a reported theme.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: influence, presenting to leaders, and the take-home or case reported for other roles ([15]).
+- More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: the Monday.com to Salesforce move, and an org with a contract vehicle object, permission sets and TechnoMile's WinIt.
+- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: sales training and battle cards, part of the sales enablement the posting asks for.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`, [Data quality](../../site/subject.html?id=quality) `quality` and [Data modeling](../../site/subject.html?id=model) `model`: 100% data integrity and revenue numbers.
 - Less important: [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: handoff SLAs and the GTM stack integration.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people` and [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: rolling out playbooks and training.
@@ -108,9 +110,9 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - Can skip: none; no Shift5 report shows a round that leaves a topic out.
 
 Missing from the site (site search, 2026-12-23; [22]):
-- Sales enablement: playbooks, internal SLAs such as the marketing-to-sales handoff, sales training.
-- A CRM move from Monday.com to Salesforce (field mapping, history, cutover, adoption), and building a Salesforce org from nothing (custom objects for contract vehicles, permission sets, the Administrator certification).
-- Federal sales tools other than GovWin (TechnoMile, Usul, Belisar), contract vehicles and federal year-end buying.
+- Sales enablement: playbooks, and internal SLAs such as the marketing-to-sales handoff.
+- The Salesforce Administrator certification.
+- Federal sales tools Usul and Belisar, and federal year-end buying.
 - Operational technology basics: what a vehicle data bus such as MIL-STD-1553 or CAN is, and why passive capture matters.
 
 ## Gaps and how to answer them (Less important)

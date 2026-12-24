@@ -116,11 +116,11 @@ In order of importance:
 - Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: it has a sentence for Kin, the combined ratio and the NAIC bulletin on AI.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 0 to 2 years, so expect "why this level?"
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: measuring an AI rollout, for the agent health numbers.
+- Less important: [Employer market: Kin Insurance](../../site/subject.html?id=market-kin) `market-kin`: the quote, bind, renewal and cross-sell funnel that the sales and cross-sell agents work in, with Kin's figures.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
 - QA of voice AI agents in a contact center: call scoring, transfer and handle-time metrics, listening to recordings at scale. No subject covers voice agents or contact-center numbers.
-- The home insurance sales funnel: quote, bind, renewal and cross-sell to auto and home financing.
 
 ## Gaps and how to answer them (Less important)
 

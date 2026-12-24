@@ -119,6 +119,7 @@ In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the London CSM report and other US roles have a take-home task.
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio of accounts, early risk and evidence ahead of renewals and expansions, and the London report says the loop tested commercial thinking; it covers an account that may not renew and a mock business review.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the London report says the loop tested implementation logic, and the posting names launches; it covers an onboarding plan, hypercare and users who resist.
+- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the posting names training among the levers for frontline staff; it plans a session on the learners' own cases for staff who never asked for the tool, with a follow-up visit and usage numbers that prove adoption.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: other US roles have a role-play, and a steering call is a likely one.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting names steering calls with operational leaders, and the London report says the loop tested stakeholder communication.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting names KPIs, adoption, renewals and expansion.
@@ -143,7 +144,6 @@ In order of importance:
 
 Missing from the site:
 - How US county human services work day to day (child protective and adult services, what caseworkers record in case notes, and who in a county signs off on a new tool): the posting calls US public sector or human services experience a big plus; `ind-gov` now covers county money, budget years, contracts and grants, and AI drafting case notes with a person approving, and `gov` covers data privacy, but no subject covers the services themselves. (Narrowed on 2026-12-23.)
-- How to run one training session for frontline staff who did not ask for a tool (an agenda, practice on their own cases, a follow-up visit): training is one of the named levers; `pm-implement` now covers a train-the-trainers phase and users who resist, and `advise` covers workshops where a customer decides something, but no subject covers the session itself. (Narrowed on 2026-12-23.)
 
 ## Gaps and how to answer them (Less important)
 

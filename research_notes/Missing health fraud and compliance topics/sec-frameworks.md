@@ -106,7 +106,7 @@ Nothing is tagged Can skip: no source shows a round that leaves these topics out
 - `ind-sec` next question "Is CMMC in force?" and the `cmmc` term ("as of November 10, 2026, Phase 2 was still paused"): still true on 2026-12-23.
 - `ind-sec` FedRAMP row (92 new certifications in fiscal 2026, 26 on 20x, 570+ offerings): matches FedRAMP at 15 (2026-12-09).
 - `ind-health`, industry#hc-rules, the proposed Security Rule: matches the HHS fact sheet and the agenda (final action planned for July 2027). Two small nuances, not errors: the agenda lists the rule under Long-Term Actions; and the proposal asks for written procedures to restore certain systems and data within 72 hours, which the site words as "restoring critical systems within 72 hours".
-- `fedramp` term, field `more`: "Class A, can take under two months and under $10,000 if you already have a SOC 2 Type 2 report. Classes B and C take 3 to 12 months and about $100,000 to $200,000." I did not find these times and costs in the FedRAMP pages I read (definitions, certification rules, path, designations, FedRAMP at 15). Not marked wrong; worth checking against its own source.
+- `fedramp` term, field `more`: "Class A, can take under two months and under $10,000 if you already have a SOC 2 Type 2 report. Classes B and C take 3 to 12 months and about $100,000 to $200,000." I did not find these times and costs in the FedRAMP pages I read (definitions, certification rules, path, designations, FedRAMP at 15). Not marked wrong; worth checking against its own source. (Checked on 2026-12-24: https://www.fedramp.gov/20x/ gives all of them. The card now names that page.)
 - No errors found in the texts I read.
 
 ## Numbers checked with node

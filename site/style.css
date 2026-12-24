@@ -356,8 +356,6 @@ pre { padding: 0.8rem 1rem; overflow-x: auto; white-space: pre-wrap; line-height
 details.term-help { margin: 0.85rem 0 0; }
 details.term-help > summary { font-size: 0.875rem; font-weight: 600; color: var(--accent); }
 details.term-help .term-chips { margin-top: 0.5rem; }
-label.check.guess { padding: 0; align-items: center; font-size: 0.9375rem; color: var(--muted); }
-label.check.guess input { margin-top: 0; }
 
 .bar { height: 8px; background: var(--hair-strong); border-radius: 999px; overflow: hidden; }
 .bar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 300ms var(--ease-out); }
@@ -1029,6 +1027,22 @@ ul.points li.missed-last label.check span::after { content: " (missed last time)
 .test-after { margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
 .whyjob { margin: 0.5rem 0 0.8rem; }
 ol.rows.follow details.model > summary { min-height: 2.75rem; }
+/* The tick with its check, the lines that "Read again" opened, and a part that the filter emptied. */
+.tick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.1rem; }
+.tick-row .btn.small { min-height: 2.75rem; padding: 0 1rem; font-size: 0.9375rem; }
+.fits { background: var(--accent-soft); outline: 0.4rem solid var(--accent-soft); }
+.only-note { display: none; margin: 0.6rem 0; }
+.only-more .only-note { display: block; }
+/* Terms to test yourself on (learn/terms.js). */
+.terms td { vertical-align: middle; }
+.terms td:nth-child(1) { width: 26%; }
+.terms td:nth-child(3) { width: 7rem; text-align: right; }
+.show-def { display: none; }
+.defs-hidden [data-term]:not(.open) .def { display: none; }
+.defs-hidden [data-term]:not(.open) .show-def { display: inline-flex; }
+[data-unsure], [data-hide-defs] { min-height: 2.75rem; white-space: nowrap; }
+[data-unsure][aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+[data-hide-defs][aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 /* Plan page: the mode of each subject, one tap to change. */
 .mode-list { list-style: none; padding: 0; margin: 0.6rem 0 0; grid-column: 2 / 4; }
 .mode-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; padding: 0.25rem 0 !important; border-top: 0 !important; counter-increment: none; }

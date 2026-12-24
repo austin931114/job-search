@@ -125,6 +125,7 @@ In order of importance:
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Walk me through your project](../../site/subject.html?id=project) `project` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: roadmaps, priorities and alignment.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names choosing use cases by business impact and defining success measures.
 - More important: [Staffing agency calls, contracts and rates](../../site/subject.html?id=hire-agency) `hire-agency`: a six-month contract at $68 to $75 an hour that may convert: the hourly rate and the conversion.
+- More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: Salesforce objects, reports, Flow and APIs, Gong call data, and automating the forecast call and the executive business review; hands-on Salesforce is required.
 - Less important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the sheet's core topic, but the posting names none of it; no reports either way.
 - Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: territory and rep performance insights are named.
 - Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Queues, events and workflows](../../site/subject.html?id=messages) `messages` (orchestration).
@@ -134,9 +135,8 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Salesforce for builders: the main objects (Lead, Account, Opportunity and its history), reports, Flows and the APIs you would read from. A word search of the site finds no "Salesforce Flow".
-- The weekly forecast call and the executive business review as workflows to automate: who attends, which numbers they use, what a slipped deal looks like.
-- Call recordings (Gong) as data: what deal-risk signals they give and how to use them with care.
+- Salesforce's own opportunity history: the stage, amount and close date changes it records, and how to read them through the API.
+- Who attends the weekly forecast call, and what each person brings to it.
 
 ## Gaps and how to answer them (Less important)
 

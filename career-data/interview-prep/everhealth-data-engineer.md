@@ -116,6 +116,7 @@ In order of importance:
 - More important: [Data quality](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: validation, monitoring, and checking a load against its source.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: star schema and normalization are required.
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migrations are named.
+- More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: the likely design question: a new practice's export from its old EHR, two patients who share a name and a date of birth, and an import that cannot be undone.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: designing intake from EHRs and third-party APIs.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: take-homes and live coding are reported for DrChrono engineers.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, FHIR resources and EHR data are named.
@@ -133,8 +134,7 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the first screen covers pay; give the number from the form.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site:
-- Moving a clinic's records from one EHR to another: matching patients on name and date of birth, and loads that cannot be undone. `health` explains HIPAA, HL7 and FHIR, but no site text covers EHR-to-EHR data transfer. Now on the site: what a C-CDA document is, in [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

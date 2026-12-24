@@ -110,6 +110,7 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: AI Teammates, and keeping risky actions behind a person.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its longer text covers no-code automation (Zapier, Make and n8n: triggers, actions, failed steps, and no-code versus code), the required skill you lack.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Asana AI Studio and Power BI; its longer text covers Power Automate flows (triggers, actions, connectors).
+- More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: advanced Asana is preferred: automations (trigger, conditions, actions), custom fields, portfolios, AI Studio and AI Teammates, and a project intake flow built from them.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: monitoring the accuracy of AI workflows.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards and scorecards for operational and executive leaders.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: baselines and success criteria that two people compute the same way.
@@ -130,16 +131,16 @@ In order of importance:
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how project office interviews run at other employers.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why a project office role, and why healthcare data.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: one candidate said the recruiter stopped replying, and 884 people had applied by 2026-12-23.
+- Less important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: context for the archive and decommission side of ELLKAY's portfolio: how an old system's data is moved, checked and kept read-only until the system is turned off; no round is known to test it.
 
 Missing from the site:
-- Asana itself: its rules (trigger, condition, action), custom fields, portfolios, reporting, AI Studio and AI Teammates. No site file mentions Asana. No-code automation in general is now covered: Connect two systems has a section on Zapier, Make and n8n, and Tools in the posting that you have not used has one on Power Automate.
-- Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: `ind-health` now explains TEFCA and QHINs and names CommonWell, but mentions moving old systems' data only in passing, in its ELLKAY row; Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR.
+- Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: Moving data off a legacy system (`legacy-move`) now covers the migration side (the inventory, the field map, patient matching, reconciliation, and keeping the old system read-only until it is turned off), but not an archive that keeps old records viewable after the system is gone; `ind-health` explains TEFCA and QHINs and names CommonWell, and Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR.
 
 ## Gaps and how to answer them (Less important)
 
 From the evaluation report (as of 2026-12-21; [2]):
 - Workflows on a no-code or low-code platform (required, missing): "I build workflows in code, Python and LangGraph, with a person approving the risky steps. I have not used a no-code platform at work yet." Then show how the same logic maps to rules: a trigger, a condition, an action and a review task. The no-code section of Connect two systems gives the words.
-- Asana: rules, custom fields, portfolios, reporting, AI Studio, AI Teammates (preferred, missing): say so, and learn the vocabulary before the hiring manager round (see Missing from the site). Tools in the posting that you have not used gives the method for the honest answer.
+- Asana: rules, custom fields, portfolios, reporting, AI Studio, AI Teammates (preferred, missing): say so, and learn the vocabulary before the hiring manager round from Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project. Tools in the posting that you have not used gives the method for the honest answer.
 - Power BI and Excel (preferred, partial): Tableau and BI dashboards for KPI tracking at Aden, and a formula-driven Excel export; no Power BI.
 - PMO, program management or healthcare experience (preferred, partial): you led a 4-engineer team as technical lead and product owner, but have no PMO or healthcare job. The nearest healthcare work is a cancer-detection model deployed as an API on AWS; say it was a model, not hospital operations. Healthcare data and privacy rules gives the basics to show you know the setting.
 - PMP, PMI-PBA or Lean Six Sigma (a plus, missing): none. Say how you measure a process change anyway: a baseline from the current process, then the same measure after the change.

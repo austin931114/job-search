@@ -1114,7 +1114,7 @@ The page itself, title, URL and publication date are given for each source. Ever
 
 ### Wrong or unsourced
 - **FedRAMP card (`t/design.js`).**
-  - The times and costs it gives (under two months and under $10,000 for Class A; 3 to 12 months and $100,000 to $200,000 for Classes B and C) do not appear on fedramp.gov, and the card cites no source for them.
+  - The times and costs it gives (under two months and under $10,000 for Class A; 3 to 12 months and $100,000 to $200,000 for Classes B and C) do not appear on fedramp.gov, and the card cites no source for them. (Corrected on 2026-12-24: they do appear, on https://www.fedramp.gov/20x/. The card now names that page and gives Class B and Class C their own numbers.)
   - It also leaves out:
     - that Class A also accepts a FedRAMP readiness assessment or a GovRAMP certification, not only SOC 2;
     - the 12-month limit for moving up from Class A;
