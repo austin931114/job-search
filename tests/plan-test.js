@@ -114,5 +114,15 @@ SP.dropMix('Own');
 check('deleting a mix removes it', !SP.mixOf('Own'));
 check('a mix that is not saved makes no plan', SP.build({ mix: 'Nothing here', time: '1h' }) === null);
 
+// ---------------------------------------------------------------- the employer's market, through the card
+const cardId = 'yipitdata-solutions-engineering-analyst';
+run('data/card/' + cardId + '.js');
+const mk = (W.CARD[cardId] || {}).market;
+check('the card digest gives the card its market subject', mk === 'market-yipitdata', mk);
+const firstIds = (k) => { const p = SP.build({ card: cardId, kind: k, time: '1h' }); return p ? p.used : []; };
+check('the recruiter call plan teaches the market in its first hour', firstIds('recruiter').indexOf(mk) >= 0, firstIds('recruiter').join(' '));
+check('so does the final loop', SP.build({ card: cardId, kind: 'final', time: '2d' }).used.indexOf(mk) >= 0);
+check('the online test leaves it out', SP.build({ card: cardId, kind: 'test', time: '2d' }).more.indexOf(mk) < 0);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

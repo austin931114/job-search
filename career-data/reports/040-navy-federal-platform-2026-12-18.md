@@ -33,7 +33,7 @@
 | TL;DR | Hands-on Kubernetes administration for a large financial institution, on Azure. Good tool match; the stretch is depth in day-to-day cluster operations |
 | Profile caps applied | Location: Vienna is borderline (small penalty, flagged "borderline commute"). Low pay: the range floor ($79,200) sits $800 under the owner's $80,000 floor, but the top ($124,500) and midpoint are above it, so no "below your floor" flag. No hard limit hit |
 
-**Work authorization:** ➖ Not needed. The role is in the US (`authorized_in: ["United States"]`) and `needs_sponsorship` is false. The posting has no sponsorship sentence.
+**Work authorization:** Passes. The posting has no sponsorship sentence.
 
 **Dealbreaker gate:** no hit.
 1. Location: hybrid in Vienna, VA, a borderline city that the owner's rules include with a flag. (Pensacola, FL is an alternative location, not a requirement.)
@@ -105,8 +105,6 @@ Importance was set from the JD alone before cv.md was read. article-digest.md do
 - **Non-cash benefits:** not listed in the posting; it points to the Benefits page of the Navy Federal Career Site (not opened).
 
 **Read:** the midpoint ($101,850) matches the owner's target (about $100,000), and the top sits inside the acceptable range. Market median for a mid-level Kubernetes and Azure platform engineer in Northern Virginia is likely higher at tech firms, but this is a stable financial employer. Long-term potential is good (a core infrastructure skill set at a large employer), so an $80,000 to $90,000 offer would still be within the owner's rule, though below target. Comp scores 3.0/5.
-
-**Form-range note:** the profile answer ($110,000 to $130,000) overlaps the posted range's upper part; $130,000 is above the posted top of $124,500.
 
 **HR verification questions:**
 1. Which grade is this seat, and where in the $79,200 to $124,500 range would someone with about 3 years full-time plus freelance work land?

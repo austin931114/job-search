@@ -193,7 +193,7 @@ LinkedIn: headline "Machine Learning and Data Engineer | Python, SQL, Spark | B.
 |---|---|---|---|---|
 | CV match | 4.0/5 | supported | Block B against cv.md: both critical stated requirements met; model building end to end strong; Python, SQL, Spark strong; Databricks, PySpark by name, clustering, sentiment and card domain missing | Were the Stampin' Up! Spark pipelines written in PySpark? |
 | North Star alignment | 3.0/5 | partial | "Data Scientist" is not on your target title list; the work sits between rank 2 (data) and rank 4 (applied AI); not customer-facing; strong long-term employer in your area | Do you want a modeling career path? |
-| Compensation | 4.5/5 | supported | JD: McLean $116,600 - $133,100 base plus incentive pay; above your $100,000 target, contains your form range | Incentive target |
+| Compensation | 4.5/5 | supported | JD: McLean $116,600 - $133,100 base plus incentive pay; above your $100,000 target | Incentive target |
 | Cultural signals | 3.0/5 | partial | Borderline commute; hybrid three days per careers site but not stated in this posting; Power Day reportedly mixes case rounds (good fit) with a coding round (flag) | Office days; team's coding round format |
 | Red flags | -0.3 | partial | Likely coding test (flag); entry level may draw many new-grad applicants; no hard limit hit | None material |
 | **Global** | **3.7/5** | | | |
@@ -205,7 +205,7 @@ Verification priorities:
 2. The Power Day format for this team (coding language, take-home or not).
 3. Whether your Stampin' Up! Spark work was PySpark, before you say so on a form.
 
-**Positioning band:** target - the only basic qualification is a quantitative Bachelor's, which you exceed, the scope is an individual-contributor entry modeling seat, and the pay sits on your form range; Associate is the highest Capital One data science rung your no-Senior rule allows.
+**Positioning band:** target - the only basic qualification is a quantitative Bachelor's, which you exceed, and the scope is an individual-contributor entry modeling seat; Associate is the highest Capital One data science rung your no-Senior rule allows.
 
 ## Extracted Keywords
 
@@ -351,7 +351,7 @@ confidence_gaps:
   - "Power Day format for this team"
   - "Whether the Stampin' Up! Spark work was PySpark"
 positioning_band: "target"
-positioning_band_reason: "The only basic qualification is a quantitative Bachelor's, which the candidate exceeds, and the scope is an individual-contributor entry modeling seat paying inside the form range."
+positioning_band_reason: "The only basic qualification is a quantitative Bachelor's, which the candidate exceeds, and the scope is an individual-contributor entry modeling seat."
 positioning_band_evidence:
   role_family: "partial"
   seniority: "supported"
