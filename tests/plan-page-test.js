@@ -50,7 +50,7 @@ function visible(html) {
   });
   return out;
 }
-const plain = (h) => h.replace(/<\/(li|p|h\d|summary|ul|ol|div|section|button|a|b|small|span)>/g, '$& ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const plain = (h) => h.replace(/<small>|<\/(li|p|h\d|summary|ul|ol|div|section|button|a|b|small|span)>/g, '$& ').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const count = (h, re) => (h.match(re) || []).length;
 const controls = (h) => count(visible(h), /<(a|button|input|select|summary)\b/g);
 const hrefs = (h) => (h.match(/href="[^"]*"/g) || []).map((x) => x.slice(6, -1).replace(/&amp;/g, '&'));
@@ -141,7 +141,7 @@ check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&
 check('"Practice this set" starts it at once', /^practice\.html\?set=2&go=1&/.test(hrefs(X.foot(p, p.sets[1])).filter((x) => /^practice/.test(x)).join()), hrefs(X.inside(p, p.sets[1])).join(' '));
 A.mark(tech, 1, 'learned'); p = plan(tech);
 check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You learned it\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
-check('a learned set says so in the list, and has 10 minutes left on both pages', /^(Today )?1 Set 1: [^:]* Learned 2 Set 2:/.test(plain(sets(list(p)))) && p.sets[0].left === 10 && /Now a mock interview, about 10 min\./.test(plain(X.next(p))) && /Now a mock interview, about 10 min\./.test(plain(H.next(p, 0))), plain(sets(list(p))).slice(0, 200) + ' ' + p.sets[0].left);
+check('a learned set says so in the list, and has 10 minutes left on both pages', /^(Today )?1 Set 1: [^:]* Learned Now 2 Set 2:/.test(plain(sets(list(p)))) && p.sets[0].left === 10 && /Now a mock interview, about 10 min\./.test(plain(X.next(p))) && /Now a mock interview, about 10 min\./.test(plain(H.next(p, 0))), plain(sets(list(p))).slice(0, 200) + ' ' + p.sets[0].left);
 A.mark(tech, 1, 'mocked'); p = plan(tech);
 check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 5 sets done\. About 2 h 35 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
 {

@@ -125,8 +125,8 @@ main.one > .segs { margin: 0 0 1.1rem; }
 (function () {
   'use strict';
   var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, F = window.Focus, esc = P.esc, plural = M.plural;
-  // A plan of up to ALL sets shows them all. A longer one shows AHEAD sets, from the one before the next, until a tap on "Show all". A list of up
-  // to ROWS rows has all its times. In a longer one, the days after today have only those of their sets until then.
+  // A plan of up to ALL sets shows them all. A longer one shows AHEAD sets, from the one before the next, until a tap on "Show all". Until then
+  // the list has at most about ROWS rows: today has all its times, then one day after another, and the days left over only those of their sets.
   var ALL = 12, AHEAD = 10, ROWS = 28, LEFT = 15, MORE = 30;
 
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
@@ -239,11 +239,11 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // How many questions of a set are rated Not yet. A set that was gone through has the green tick when there are none.
   function missed(s) { return s.refs.filter(function (r) { return A.state(r) === 'again'; }).length; }
-  // at: when it begins, or 0.
+  // at: when it begins, or 0. Under its title stands how far it is.
   function row(p, s, sel, off, at) {
-    var n = s.done ? missed(s) : 0, go = !s.done && window.Practice.goingOn(p.o, s);
+    var n = s.done ? missed(s) : 0, go = !s.done && window.Practice.goingOn(p.o, s), far = go ? window.Practice.progress(go.f).count : !s.done && s.learned ? 'Learned' : '';
     return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && !p.roundDone && p.next.set === s.num ? 'now' : '') + '"' + (off ? ' hidden' : '') + '><a href="#set-' + s.num + '"' + data('show', s.num) + (sel === s.num ? ' aria-current="true"' : '') + '><span class="tick" aria-hidden="true">' + s.num + '</span>' +
-      '<span class="t"><span class="sr-only">Set ' + s.num + ': </span>' + esc(s.title) + '</span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : go ? '<span class="m act">' + window.Practice.progress(go.f).count.replace(' answered', '<span class="sr-only"> answered</span>') + '</span>' : s.learned ? '<span class="m">Learned</span>' : at ? '<span class="m at' + (at === 'Now' ? ' act' : '') + '">' + at + '</span>' : '') + '</a></li>';
+      '<span class="t"><span class="sr-only">Set ' + s.num + ': </span>' + esc(s.title) + (far ? '<small>' + far + '</small>' : '') + '</span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : at ? '<span class="m at' + (at === 'Now' ? ' act' : '') + '">' + at + '</span>' : '') + '</a></li>';
   }
   // The steps that are left, with their times (day.js). None when the interview is over.
   function steps(p, now) {
@@ -266,8 +266,12 @@ main.one > .segs { margin: 0 0 1.1rem; }
   // today has times.
   function list(p, st, now) {
     st = st || {}; now = now || Date.now();
-    var y = own(p), next = p.next ? p.next.set : 0, extra = next > y.sets.length, n = p.sets.length, long = y.sets.length > ALL, from = extra ? next - 1 : long ? Math.max(0, next - 2) : 0, to = extra || long ? from + AHEAD : y.sets.length, h = '', rest = y.left.length, shown = 0, on = true, S = steps(p, now), short = !st.all && !!p.at && S.length > ROWS, days = [], begins = [], had = {}, named;
+    var y = own(p), next = p.next ? p.next.set : 0, extra = next > y.sets.length, n = p.sets.length, long = y.sets.length > ALL, from = extra ? next - 1 : long ? Math.max(0, next - 2) : 0, to = extra || long ? from + AHEAD : y.sets.length, h = '', rest = y.left.length, shown = 0, on = true, S = steps(p, now), last = S.length ? S[S.length - 1].day : 0, full = p.at ? last : 0, days = [], begins = [], had = {}, named, short;
     if (!extra) to = Math.min(to, y.sets.length);
+    // full: the last day that has all its times.
+    function rowsTo(k) { return S.filter(function (s) { return s.day <= k || s.kind === 'set'; }).length; }
+    while (!st.all && full && rowsTo(full) > ROWS) full--;
+    short = !!p.at && full < last;
     function seen(num) { return !!st.all || (num > from && num <= to); }
     function set(s, at) { var yes = seen(s.num); had[s.num] = true; if (yes) shown++; return row(p, s, st.sel, !yes, at); }
     function put(name, rows) { if (rows.length) h += (name ? '<li class="hd"' + (rows.every(function (r) { return /^<li [^>]* hidden>/.test(r); }) ? ' hidden' : '') + '><h3>' + esc(name) + '</h3></li>' : '') + rows.join(''); }
@@ -275,10 +279,10 @@ main.one > .segs { margin: 0 0 1.1rem; }
     S.forEach(function (s, i) {
       var d = days[s.day] = days[s.day] || [];
       if (!d.length) begins[s.day] = s.at;
-      if (s.day && (!p.at || short) && s.kind !== 'set') return;
+      if (s.day > full && s.kind !== 'set') return;
       if (s.kind === 'set') { on = seen(s.set); d.push(set(p.sets[s.set - 1], s.day && !p.at ? 0 : i || s.day ? clock(s.at) : 'Now')); } else d.push(between(s, !i && !s.day, !on));
     });
-    if (p.at && S.length) days[days.length - 1].push('<li class="gap end"' + (on ? '' : ' hidden') + '><span><span class="t">' + (p.test ? 'Online test' : 'Interview') + '</span><span class="m at">' + clock(Math.floor(p.at / 300000) * 300000) + '</span></span></li>');
+    if (p.at && S.length) days[days.length - 1].push('<li class="gap end"' + (on ? '' : ' hidden') + '><span><span class="t">' + (p.test ? 'Online test' : 'Interview') + '</span><span class="m at">' + ((SP.clockOf(p.o, now) || {}).set ? '' : 'about ') + clock(Math.floor(p.at / 300000) * 300000) + '</span></span></li>');
     days = days.map(function (d) { return d.length ? d : null; });
     named = days.filter(Boolean).length > 1 || !!(days.length && !days[0]);
     put(named ? 'Done' : '', left(y.sets.filter(isDone)).map(function (s) { return set(s); }));

@@ -255,7 +255,7 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
 
 // ---------------------------------------------------------------- what My plan shows of it
 {
-  const plain = (h) => h.replace(/<li [^>]* hidden>[\s\S]*?<\/li>/g, '').replace(/<\/(li|h3|span|i|a|p)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, '\'').replace(/\s+/g, ' ').replace(/ ,/g, ',').trim();
+  const plain = (h) => h.replace(/<li [^>]* hidden>[\s\S]*?<\/li>/g, '').replace(/<small>|<\/(li|h3|span|small|i|a|p)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, '\'').replace(/\s+/g, ' ').replace(/ ,/g, ',').trim();
   const draw = (r, st) => { const X = r.w.PlanPage || (r.w.draws('plan.html'), r.w.PlanPage); return { list: X.list(r.plan(), st || {}, r.now), top: X.top(r.plan(), r.now) }; };
   const r = reader({}), l = r.list(), h = draw(r), text = plain(h.list), time = (s) => new Date(s.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   check('each step has its time in the list, and the first one says Now', /^Today 1 Set 1: [^:]* Now /.test(text) && l.slice(1).every((s) => text.includes(time(s))), text.slice(0, 200));
@@ -264,7 +264,10 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   check('the line at the top counts all of it, without the breaks', plain(h.top).includes('About ' + r.w.Prep.mins(l.work) + ' with repeats and your stories.'), plain(h.top));
   check('a repeat is a link when it is its turn, and not before', !/mock\.html/.test(h.list));
   const guess = reader({}); guess.w.StudyPlan.setInterview(guess.o, 0); guess.w.StudyPlan.startClock(guess.o, MORNING);
-  check('a time that is only a guess can be set', /in about 24 hours\. Set the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)), plain(draw(guess).top));
+  check('a time that is only a guess can be set, and the list says that it is one', /in about 24 hours\. Set the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)) && /Interview about 9:00 AM/.test(plain(draw(guess).list)) && !/about/.test(text), plain(draw(guess).top));
+  const some2 = reader({}), third = some2.plan().sets[2];
+  third.refs.forEach((ref) => some2.rate(ref, true, MORNING)); some2.wait(MORNING);
+  check('a set that was learned before its turn has its time, and says so', new RegExp('3 Set 3: ' + third.title + ' Learned 1?\\d:\\d\\d [AP]M').test(plain(draw(some2).list)), plain(draw(some2).list).slice(0, 400));
   const some = reader({ hours: 3 }), late = draw(some), lead = (x) => plain(/<p class="lead">([\s\S]*?)<\/p>/.exec(draw(x).top)[1]);
   check('sets without time have their own heading', /No time left for these \d Set \d: /.test(plain(late.list)), plain(late.list));
   check('... and the line at the top says how many still have time', /^25 questions in 5 sets, the most asked first\. You have time for the first 2, about 2 h \d+ min with repeats and your stories\.$/.test(lead(some)), lead(some));
@@ -278,8 +281,8 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   check('after midnight, the morning that comes is today, at the top and in the list', /Interview: today, 1:10 PM/.test(plain(dark.top)) && /^Today 1 Set 1: [^:]* 9:00 AM /.test(plain(dark.list)), plain(dark.top).slice(-60) + ' / ' + plain(dark.list).slice(0, 80));
   const open = plain(draw(reader({ time: 'all', start: day(1, '22:10') })).list);
   check('a plan without an interview time, begun late in the evening, starts tomorrow', /^Tomorrow 1 Set 1: /.test(open) && / Day 3 /.test(open), open.slice(0, 200));
-  const long = reader({ time: '2d' }), few = draw(long).list, many = draw(long, { all: true }).list, rows = (x) => plain(x.replace(/<li /g, '#<li ')).split('#').length - 1;
-  check('a list of two days shows the sets of the later days, and all the rest after a tap', /Show all 1\d sets and all times/.test(few) && !/Repeat yesterday/.test(plain(few)) && /Tomorrow Repeat yesterday's questions/.test(plain(many)) && rows(few) <= 30 && rows(many) > rows(few) + 8, rows(few) + ' and ' + rows(many));
+  const long = reader({ time: '2d' }), few = draw(long).list, many = draw(long, { all: true }).list, rows = (x) => x.replace(/<li [^>]* hidden>[\s\S]*?<\/li>/g, '').split('<li ').length - 1;
+  check('a list of two days shows all times of today and tomorrow, and those of the last morning after a tap', /Show all 1\d sets and all times/.test(few) && /Tomorrow Repeat yesterday's questions/.test(plain(few)) && !/Last 10 minutes/.test(plain(few)) && /Last 10 minutes/.test(plain(many)) && rows(few) <= 32 && rows(many) > rows(few) + 8, rows(few) + ' and ' + rows(many));
   r.wait(r.end + HOUR);
   check('after the interview there are no times', !/class="gap|class="m at/.test(draw(r).list) && /has passed/.test(plain(draw(r).top)), plain(draw(r).list).slice(0, 200));
 }
