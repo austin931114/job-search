@@ -184,14 +184,16 @@ Two closed postings also had items here: Fairfax County (grant reports for victi
 ## Not confirmed on a primary source
 
 - Germany's FAQ on e-invoices could not be opened by our tools. The dates were checked in the VAT act itself (section 27(38)), and the profile rule on the page of the format's publisher.
-- Whether servers and chips are on the exemption lists of the July 2026 Section 301 action. The text says to check the HTS code with the customs broker.
+- Whether the July 2026 Section 301 tariffs were still in force on 2026-12-23. Servers and chips are exempt from them, per CBP's list.
 - Whether the FCC adopted its May and July 2026 proposals on robocalls. The text calls them proposals.
+- Interview rounds at ElevenLabs, Talkdesk, Telnyx, Exiger and NICE. The text calls them candidate reports or a guess from the posting.
+- Details read once in Coinbase's Help Center, such as batches of two to three hours. The pages refuse our tools.
 - The state of ChatGPT's Instant Checkout in December 2026. OpenAI's commerce pages no longer mention it, so the text says only that.
 - A definition of "MEP manifest billing", and Holder's own HELIX features.
 - The text of the SEC's custody proposal of 2026-10-01. Only its summary pages were read, so the sections say it is a proposal and no more.
 - Fire TV proxy settings, and whether a Roku can be pointed at a proxy. The text follows Roku's own capture guide.
 
-The full lists, with every source read, are in the seven working notes.
+The full lists, with every source read, are in the seven working notes and in the review's findings.
 
 ## Changes that existing texts need
 
@@ -239,7 +241,26 @@ The page tests ran in a headless Chromium browser with a scratch answer log.
 - The same 15 pages at both iPad sizes, in Quick review and in Deep dive (60 views): no errors, no sideways scrolling, and every section follows the chosen mode. This ran on a copy with the same content.
 - The 33 changed study sheets, on the real site: no console errors, and all 91 links that name a new subject open. On the copy, all 1,646 links of those sheets were opened. Two timed out while the computer was busy, and both opened at once on the real site.
 - The 367 outside links: none was a 404. 325 answered a plain request, and 9 are example addresses inside sample code. Of the 33 that refused scripts, 8 opened in an automated browser. The other 25 show a bot check to automated tools: help.shopify.com (12), help.coinbase.com (7), dfs.ny.gov (2), coinbase.com, tax.utah.gov, economie.gouv.fr and bundesfinanzministerium.de (1 each). Open those by hand if a fact matters.
-- Quiz options: the right option is the longest in 17 of 76 questions, which is about chance.
+- Quiz options: the right option was the longest in 17 of 76 questions, which is about chance. After the review it is the longest in none.
 - Every quick review was read in full, and its sums and dates were worked through again.
 
 Some web pages read for this work carried text addressed to AI tools. ElevenLabs pages asked them to run a feedback command, and Nash's documentation gave them directions. It was ignored.
+
+## Review
+
+Reviewed on 2026-12-23. Eight checkers opened the source behind each claim, and someone other than the finder confirmed each correction. The full list is in `research_notes/Missing industry topics review/findings.md`.
+
+- **Counts.** About 1,827 claims checked. 201 places were marked: 75 wrong, 46 outdated, 56 unsupported and 24 for wording. 196 were fixed and 5 kept. The last pass made 39 more small edits and added 10 sources.
+- **Still unconfirmed.** 12 points, listed in the findings. The text says so where it matters.
+
+The facts that changed most:
+
+- **GPU servers and tariffs.** Servers (HTS 8471.50) and their parts are exempt from the July 2026 Section 301 forced labor tariff. That tariff brings a lower duty up to 10 percent.
+- **UFLPA.** An applicability review shows that the law does not cover the goods. An exception is for goods it does cover, and needs clear and convincing evidence.
+- **E-invoicing.** Belgium's e-reporting is law and starts on 2028-01-01. Poland's penalties start on 2028-01-01, not in 2027.
+- **EU parcels.** Since 2026-11-01 a €2 handling fee per item applies, so the €100 example costs €126.
+- **Market data.** Databento's ts_recv never goes backwards for a symbol, but records can share one. Continuous contracts rank by the previous day's open interest or volume.
+- **Staking.** ETH can keep earning in the exit queue. Ethereum's first slashing penalty is 1/4096 of the balance.
+- **Agentic commerce.** ACP now covers carts, product feeds and orders too, not only checkout.
+- **Voice.** ElevenLabs' warm transfer works on Twilio and Exotel, not on SIP trunks. Teams call queues are recorded through a separate template.
+- **Caller ID rules.** The first yearly recertification in the FCC's robocall database was due on 2026-03-01.

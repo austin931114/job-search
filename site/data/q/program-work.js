@@ -1,0 +1,676 @@
+// Quiz questions, primary topics Scope, schedule and critical path, Budget, earned value and KPIs, Agile, Scrum and hybrid delivery, and Hiring process. Original practice questions written from the source in s. None is an employer's test question.
+// Fields: as in the other question files.
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {
+    "id": "prog-01",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "The brief is one line: \"Modernize patient check-in at our 12 clinics.\" You draft four goals for the sponsor. Which one gives the program the best start?",
+    "o": [
+      "New kiosks live in all 12 clinics by the end of next June, inside the approved budget",
+      "90 percent of patients checked in within 5 minutes by next June, inside the budget",
+      "The best check-in experience of any clinic group in the region within two years",
+      "A steering group, a program office and a weekly status report, all in place by the end of March"
+    ],
+    "a": [1],
+    "e": "It names a result for patients, a number and a date, so anybody can see whether the program worked. Washington State's charter guide asks for the same: measurable business outcomes and customer value, not technology alone.",
+    "w": [
+      "Kiosks can be live while patients still wait, so this dates the equipment and not the result.",
+      "",
+      "Nobody can measure \"best\", so nobody can say when the program is done.",
+      "This sets up the work, but it says nothing about what changes for patients."
+    ],
+    "s": "https://watech.wa.gov/node/2925",
+    "from": ["quiz-2026-12-24:prog-01"]
+  },
+  {
+    "id": "prog-02",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "A program wants patients checked in within 5 minutes. It tracks four numbers. Which one is the guardrail, the number that must not get worse while you chase the goal?",
+    "o": [
+      "The share of patients checked in within 5 minutes",
+      "The share of patients who start check-in on their own phone",
+      "The number of clinics that have moved to the new check-in",
+      "The share of check-ins with wrong or missing details"
+    ],
+    "a": [3],
+    "e": "A fast check-in is no win if the records get worse, and only this number would show that harm. A guardrail does not prove that the program works; it shows that you are not paying for speed somewhere else.",
+    "w": [
+      "This is the outcome itself, the number that the program exists to move.",
+      "This is a leading number: it moves early and hints that the outcome will follow.",
+      "This shows progress against the plan, not harm done on the way.",
+      ""
+    ],
+    "s": "https://www.microsoft.com/en-us/research/wp-content/uploads/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
+    "from": ["quiz-2026-12-24:prog-02"]
+  },
+  {
+    "id": "prog-03",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "A phone bot costs $300,000 to build and $10,000 a month to run. It saves $5 per call. At 8,000 calls a month it pays back in 10 months. The interviewer says: \"Make it 5,000 calls.\" What is the new payback?",
+    "o": [
+      "20 months, because $15,000 a month is left",
+      "16 months, because the calls fell by three eighths",
+      "12 months, because it saves $25,000 a month",
+      "10 months, because the build cost is the same"
+    ],
+    "a": [0],
+    "e": "5,000 calls save $25,000 a month, and after the $10,000 to run the bot, $15,000 is left: $300,000 divided by $15,000 is 20 months. Calls fell by 37.5 percent, yet the payback doubled, because the running cost stays.",
+    "w": [
+      "",
+      "This stretches the 10 months in step with the calls, as if the running cost shrank too.",
+      "This divides by the whole saving and forgets the $10,000 a month to run it.",
+      "The build cost is the same, but less money comes back each month to repay it."
+    ],
+    "s": "https://openstax.org/books/principles-finance/pages/16-1-payback-period-method",
+    "from": ["quiz-2026-12-24:prog-03"]
+  },
+  {
+    "id": "prog-04",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "You built a roadmap of twelve items to win new customers. Halfway through the year, leadership changes the goal: keep the customers we have. What do you do with the roadmap?",
+    "o": [
+      "Finish all twelve items first, because stopping halfway wastes the money already spent",
+      "Keep the agreed order, and put items for the new goal at the end of the list",
+      "Score every item again for the new goal, and show the sponsor what drops",
+      "Cancel all twelve items today, and start again next week with an empty page"
+    ],
+    "a": [2],
+    "e": "Each item earned its place by what it did for the old goal, so a new goal needs new scores. Show what moves up, what drops and what stopping costs, let the sponsor decide, and protect the dates that you promised to customers.",
+    "w": [
+      "Money already spent does not come back, and some items no longer help the goal.",
+      "The new goal would wait behind work that no longer serves it.",
+      "",
+      "Some of the twelve may also help to keep customers, and some may be promised already."
+    ],
+    "s": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/",
+    "from": ["quiz-2026-12-24:prog-04"]
+  },
+  {
+    "id": "prog-05",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "A new device is in its production validation build (PVT), which tests the factory line. An engineer wants to change the molded case to stop a rattle. What does that mean for the plan?",
+    "o": [
+      "Nothing: this build is the place for the last design changes",
+      "Little, as long as the line keeps its planned speed and daily output",
+      "Only a new quote from the mold maker, because testing is done",
+      "Back to design validation, because the design should be frozen"
+    ],
+    "a": [3],
+    "e": "At this stage neither the product nor its molds should change, because the build has to prove the line, not the design. A new case needs a changed mold and fresh design tests, which belong to the stage before, design validation (DVT).",
+    "w": [
+      "The last engineering changes belong in design validation, the stage before this one.",
+      "Speed is not the point: a changed mold makes parts that nobody has tested.",
+      "The old case passed its tests; the new one has not been tested at all.",
+      ""
+    ],
+    "s": "https://formlabs.com/global/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/",
+    "from": ["quiz-2026-12-24:prog-05"]
+  },
+  {
+    "id": "prog-06",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm", "solutions"],
+    "imp": { "pm": "less", "solutions": "less" },
+    "q": "Business users start acceptance testing in three days. The agreed entry rule: no open blocker (a defect that stops the work) in a process under test. 40 defects are open. Two are blockers, both in returns. What do you propose to the sponsor?",
+    "o": [
+      "Move all testing by a week, because 40 open defects are too many to start user testing",
+      "Start everything on time, and tell the testers about the two blockers in returns",
+      "Start the other processes on time, and returns once its two blockers are fixed",
+      "Rate the two blockers one level lower, so that every process can start on time"
+    ],
+    "a": [2],
+    "e": "Sorted by severity and by process, only returns fails the entry rule, so only returns has to wait. Tell the sponsor which date is now at risk, and find out why two blockers got this far.",
+    "w": [
+      "The total says little: 38 of the 40 are not blockers, and the other processes are ready.",
+      "This drops the entry rule on the first day it matters, and the returns testers would be stuck.",
+      "",
+      "A new label does not remove the block; it hides it from the people who sign."
+    ],
+    "s": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/testing-strategy",
+    "from": ["quiz-2026-12-24:prog-06"]
+  },
+  {
+    "id": "prog-07",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm", "solutions"],
+    "imp": { "pm": "less", "solutions": "less" },
+    "q": "Your go-live has to fit into a 48-hour weekend. The rehearsal, called a mock cutover, took 60 hours, and two steps had no owner. Go-live is three weeks away. What comes next?",
+    "o": [
+      "Fix the plan, name the owners, and rehearse again until it fits",
+      "Keep the plan, because more people will be on call on the real weekend",
+      "Take the data checks out of the plan, since they need the most hours",
+      "Go live as planned, and finish the open steps on Monday morning"
+    ],
+    "a": [0],
+    "e": "A rehearsal is there to find this, and Microsoft's guide says to practice several times, until you are confident that everything goes smoothly. Give each task an owner and a backup, move work out of the weekend where you can, and time it all again.",
+    "w": [
+      "",
+      "The rehearsal should use the same people as the real weekend, so more hands are only a hope.",
+      "Without the checks, nobody can say that the data arrived complete.",
+      "Users would start real work in a system that is not finished."
+    ],
+    "s": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy",
+    "from": ["quiz-2026-12-24:prog-07"]
+  },
+  {
+    "id": "prog-08",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm", "solutions"],
+    "imp": { "pm": "less", "solutions": "less" },
+    "q": "A new order system goes live on Monday. A manager says: \"If something goes wrong, we can still roll back later in the week.\" What do you answer?",
+    "o": [
+      "Only until the first real orders come in; after that, going back loses work",
+      "Yes, because every step of the rollback worked in the rehearsal last weekend",
+      "Yes, as long as the old system stays switched on for the whole week",
+      "No, because the decision is final once the sponsor has said go on Sunday"
+    ],
+    "a": [0],
+    "e": "Once people enter real orders, going back means losing them or typing them in again: that is the point of no return. Name it in the plan, finish the big checks before it, and agree when you will fix the new system instead, as AWS advises for changes that alter stored data.",
+    "w": [
+      "",
+      "The rehearsal had no new orders in it, so it does not show what happens to them.",
+      "The old system may run, but it does not know the orders that were entered in the new one.",
+      "Before real work starts, going back is still possible; that is what the rollback plan is for."
+    ],
+    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp02.html",
+    "from": ["quiz-2026-12-24:prog-08"]
+  },
+  {
+    "id": "prog-09",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm", "solutions"],
+    "imp": { "pm": "less", "solutions": "less" },
+    "q": "Two weeks after go-live, the number of tickets has halved. The project team wants to end hypercare, the period of extra support, on Friday. What do you check first?",
+    "o": [
+      "Whether the number of tickets keeps falling for one more week",
+      "Whether the project team is already needed on its next project",
+      "Whether most users say in a survey that they like the new system",
+      "Whether the exit criteria agreed before go-live are met"
+    ],
+    "a": [3],
+    "e": "Hypercare ends on criteria agreed in advance, such as no critical issues, key processes running well, or a support team that solves most issues without extra help. Falling tickets are a good sign, but the project team may still be the one solving them.",
+    "w": [
+      "Fewer tickets do not show who solves them, or how serious the open ones are.",
+      "That is a staffing matter; leaving too early hands the problems to a support team that is not ready.",
+      "Liking the system is not the same as running the business on it without extra help.",
+      ""
+    ],
+    "s": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/transition-to-support-operations",
+    "from": ["quiz-2026-12-24:prog-09"]
+  },
+  {
+    "id": "prog-10",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm", "solutions"],
+    "imp": { "pm": "less", "solutions": "less" },
+    "q": "A month after go-live, 95 percent of users sign in every day. But half of the orders still come from the old spreadsheet. What do you do first?",
+    "o": [
+      "Report success, because nearly everybody now uses the new system",
+      "Ask a few of those users why, and fix what gets in their way",
+      "Lock the old spreadsheet today, so that everybody has to switch",
+      "Repeat the full training for all users, with the same content"
+    ],
+    "a": [1],
+    "e": "Sign-ins show that people open the system, not that they work in it, so count transactions as well. Then find the reason, such as an extra step, a missing field or a habit, fix it, and set a date to retire the spreadsheet.",
+    "w": [
+      "A sign-in is not an order: half of the work still happens somewhere else.",
+      "",
+      "You may stop orders that the new system cannot take yet, so learn the reason first and then set a date.",
+      "Training helps only when people do not know how, and you have not asked them yet."
+    ],
+    "s": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/change-management-transition-handover",
+    "from": ["quiz-2026-12-24:prog-10"]
+  },
+  {
+    "id": "prog-11",
+    "t": "cost",
+    "topics": ["cost"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "The contractor's monthly bill shows the $200,000 drywall line at 60 percent. On your site walk, 40 percent is up. Another $20,000 of board is stored on site, and the contract pays for stored material. What should the line show?",
+    "o": [
+      "$120,000, the amount that was billed",
+      "$80,000, the work in place alone",
+      "$100,000, the work in place plus the stored board",
+      "$140,000, what was billed plus the stored board on site"
+    ],
+    "a": [2],
+    "e": "40 percent of $200,000 is $80,000 of work in place, and the stored board adds $20,000, so the line should show $100,000, or 50 percent. The architects' standard payment form (AIA) counts it the same way, so ask for a corrected line before the architect certifies the payment.",
+    "w": [
+      "The bill is a claim; your site walk shows less work than that.",
+      "This leaves out the stored board, which this contract pays for.",
+      "",
+      "This adds the board to a number that is already too high."
+    ],
+    "s": "https://help.aiacontracts.com/hc/en-us/articles/1500009308302",
+    "from": ["quiz-2026-12-24:prog-11"]
+  },
+  {
+    "id": "prog-12",
+    "t": "cost",
+    "topics": ["cost"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "A hospital wants the corridor next to its burn unit sanded and repainted. The contractor can start on Monday. What has to come first?",
+    "o": [
+      "A notice to patients and visitors, with the dates and the noisy hours",
+      "An infection control risk assessment for this work near these patients",
+      "A certificate of occupancy for the corridor from the local officials",
+      "A night schedule, so that all the dust has settled before the morning rounds"
+    ],
+    "a": [1],
+    "e": "Sanding makes dust and burn patients are at high risk, so a team rates the work against the patients nearby and sets precautions, such as negative air pressure and HEPA filters. Put those into the contract, so that the price includes them.",
+    "w": [
+      "Worth doing, but a notice keeps no dust away from patients.",
+      "",
+      "That paper lets people use a finished space; it sets no rules for dust during the work.",
+      "Night work alone does not keep dust out of the air that patients breathe."
+    ],
+    "s": "https://www.ashe.org/sites/default/files/ashe/QuickGuideInfectionPreventionRiskAssessments.pdf",
+    "from": ["quiz-2026-12-24:prog-12"]
+  },
+  {
+    "id": "prog-13",
+    "t": "cost",
+    "topics": ["cost"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "You are planning a building that will be handed over in July. Its boilers cannot be tested at full load in summer. What do you do?",
+    "o": [
+      "Accept the boilers in July, on the strength of the maker's factory test",
+      "Hold back the handover of the whole building until the first cold week",
+      "Write a winter test into the contract, and hold some money for it",
+      "Have the building's own staff test the boilers when winter comes"
+    ],
+    "a": [2],
+    "e": "Some systems can only be tested in the right season, and GSA, which runs federal buildings, says to define such tests clearly in the construction documents, because some of the contractor's people must come back. Money may have to be withheld for them, and the test stays in the issues log until it passes.",
+    "w": [
+      "A factory test does not show that the boilers work in this building, with its pipes and controls.",
+      "One seasonal test is no reason to keep a finished building empty for months.",
+      "",
+      "The contractor owes you a working system, so your staff should watch the test, not take it over."
+    ],
+    "s": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
+    "from": ["quiz-2026-12-24:prog-13"]
+  },
+  {
+    "id": "prog-14",
+    "t": "cost",
+    "topics": ["cost"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "The contractor plans to train the building staff and hand over the test records in the month after opening. What do you answer?",
+    "o": [
+      "Good: people learn best when the building is already in use",
+      "Good, if the sessions are recorded and the files are sent to us",
+      "Too early: wait until the first year's warranty has run out",
+      "Too late: most of it belongs before substantial completion"
+    ],
+    "a": [3],
+    "e": "Substantial completion is the point at which the owner can use the building, and from then on the staff must run it. GSA's guide puts most training and the commissioning records before it, with some training afterward.",
+    "w": [
+      "Follow-up training helps, but somebody has to run the building on the first day.",
+      "Recording the sessions is good practice, but it does not cure the late date.",
+      "By then the staff have run the building for a year without training or records.",
+      ""
+    ],
+    "s": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
+    "from": ["quiz-2026-12-24:prog-14"]
+  },
+  {
+    "id": "prog-15",
+    "t": "cost",
+    "topics": ["cost"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "A federal building is substantially complete. A colleague wants to keep all the retainage, money held back from earlier payments, until the last warranty paper arrives. What does the federal payment clause allow?",
+    "o": [
+      "Keep only what protects the government, and release the rest",
+      "Keep all of it until every single document has been handed over",
+      "Keep nothing, because the building can already be used",
+      "Keep all of it, but pay the contractor interest each month"
+    ],
+    "a": [0],
+    "e": "At substantial completion, the contracting officer may keep an amount that is adequate to protect the government, and releases the other money withheld. The final payment comes after all work is accepted, with a voucher and a release of claims; private contracts set their own terms.",
+    "w": [
+      "",
+      "The clause limits what is kept to what protection needs, and one paper does not need all of it.",
+      "Open items still need some cover, and the clause allows a reasonable amount.",
+      "The clause says how much may be kept; interest does not make it right to hold the rest."
+    ],
+    "s": "https://www.acquisition.gov/far/52.232-5",
+    "from": ["quiz-2026-12-24:prog-15"]
+  },
+  {
+    "id": "prog-16",
+    "t": "delivery",
+    "topics": ["delivery"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "An AC load has 6 ohms of resistance in series with 8 ohms of reactance, the opposition from coils and capacitors. The supply is 120 volts. What current flows?",
+    "o": [
+      "About 8.6 amps, because 6 and 8 make 14 ohms",
+      "12 amps, because together they make 10 ohms",
+      "15 amps, because only reactance counts in AC",
+      "20 amps, because only resistance limits current"
+    ],
+    "a": [1],
+    "e": "Resistance and reactance are 90 degrees apart, so they add like the short sides of a right triangle: the square root of 36 plus 64 is 10 ohms, the impedance (Z). Ohm's law then works as usual: 120 divided by 10 is 12 amps.",
+    "w": [
+      "Plain addition ignores that the two are 90 degrees out of step.",
+      "",
+      "The resistance is still in the circuit and limits the current too.",
+      "That holds for a pure resistor, where impedance and resistance are the same."
+    ],
+    "s": "https://hyperphysics.gsu.edu/hbase/electric/imped.html",
+    "from": ["quiz-2026-12-24:prog-16"]
+  },
+  {
+    "id": "prog-17",
+    "t": "delivery",
+    "topics": ["delivery"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "The same customer is \"Acme Inc\" in sales, \"ACME\" in billing and \"Acme, Inc.\" in support. A director wants one customer list that stays right. What do you propose?",
+    "o": [
+      "Match the copies, merge them into one trusted record, and feed it back to each system",
+      "Export all three lists every month, and remove the duplicates by hand in a spreadsheet",
+      "Make the billing system's spelling the standard, and ask the other two teams to use it",
+      "Add a search that ignores capitals and commas, so that each team finds the customer"
+    ],
+    "a": [0],
+    "e": "This is master data management: the trusted version is called the golden record, rules say which system wins for each field, and sending it back keeps the systems in step. The program manager settles who owns customer data and who reviews matches that are unsure.",
+    "w": [
+      "",
+      "The list is clean on one day, and then the three systems drift apart again.",
+      "A spelling rule does not merge the records that exist or stop new copies.",
+      "People find the customer faster, but three versions of the record are still there."
+    ],
+    "s": "https://learn.microsoft.com/en-us/purview/data-governance-master-data-management",
+    "from": ["quiz-2026-12-24:prog-17"]
+  },
+  {
+    "id": "prog-18",
+    "t": "delivery",
+    "topics": ["delivery"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "An engineer needs code inside PostgreSQL that archives old orders in batches and commits (makes the changes final) after each batch. Should it be a function or a stored procedure, and why?",
+    "o": [
+      "A function, because it can run inside any query",
+      "A function, because it can return a row count",
+      "A procedure, because it can commit while it runs",
+      "A procedure, because it runs faster than a function"
+    ],
+    "a": [2],
+    "e": "In PostgreSQL a procedure runs on its own with CALL, and it may commit or roll back as it goes, as long as the CALL is not inside a larger transaction block. A function runs as part of a query and cannot do that.",
+    "w": [
+      "Being part of a query is exactly why a function cannot commit on the way.",
+      "Functions do return values, but this job needs commits, and a procedure can hand back a number too.",
+      "",
+      "Speed is not the difference; control over the transaction is."
+    ],
+    "s": "https://www.postgresql.org/docs/current/xproc.html",
+    "from": ["quiz-2026-12-24:prog-18"]
+  },
+  {
+    "id": "prog-19",
+    "t": "delivery",
+    "topics": ["delivery"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "Your team's app runs on virtual machines that you rent in the cloud. A serious flaw in the operating system is announced. Who has to patch it?",
+    "o": [
+      "Your team, because in this model you control the operating system",
+      "The cloud provider, because it owns the hardware underneath",
+      "The cloud provider, because the flaw is not in your own code",
+      "Nobody, because the machines are rebuilt from a clean copy every night"
+    ],
+    "a": [0],
+    "e": "Rented machines are infrastructure as a service (IaaS): the provider runs the hardware, and you control the operating system and what runs on it. On a platform service (PaaS), the provider would look after the operating system, so choosing a model also means choosing who does this work.",
+    "w": [
+      "",
+      "It looks after the hardware and the layer that runs the machines, not the system inside them.",
+      "That split belongs to a platform service, where the provider runs the operating system for you.",
+      "A clean copy has the same flaw until somebody patches the copy."
+    ],
+    "s": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+    "from": ["quiz-2026-12-24:prog-19"]
+  },
+  {
+    "id": "prog-20",
+    "t": "delivery",
+    "topics": ["delivery"],
+    "roles": ["pm"],
+    "imp": { "pm": "less" },
+    "q": "A new customer API goes to design review next week. Security asks your team for a threat model. What do you bring?",
+    "o": [
+      "A list of last year's security incidents, with the cost of each one",
+      "The penetration test report that an outside firm wrote on the old API",
+      "A signed form which says that the team has followed the security policy",
+      "A drawing of the data flows, with what can go wrong and your response"
+    ],
+    "a": [3],
+    "e": "A threat model asks four questions about a drawing of the system: what are we building, what can go wrong, what will we do about it, and did we do well enough? Start where data crosses a trust boundary, such as from the internet to the API.",
+    "w": [
+      "This looks back at other systems; a threat model looks at the design in front of you.",
+      "A test of the old API says little about a new design that is not built yet.",
+      "A signature shows that somebody read the rules, not where this design can be attacked.",
+      ""
+    ],
+    "s": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    "from": ["quiz-2026-12-24:prog-20"]
+  },
+  {
+    "id": "prog-21",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "A fitness app gives a badge for 300,000 steps in March. A walker had no signal on March 31, so the phone sent that day's steps on April 2. For which month do they count?",
+    "o": [
+      "April, because the server should trust only its own clock",
+      "March, because that is when the steps were walked",
+      "April, because the March badges were already given out",
+      "Neither, because data that arrives late should be dropped"
+    ],
+    "a": [1],
+    "e": "Count by event time, the moment something happened, not by arrival time, because phones go offline and send late. The design needs a place for late events, such as a nightly recount from the stored raw events, and a clear word on which number is final.",
+    "w": [
+      "Arrival time depends on the network, so the same steps could land in either month.",
+      "",
+      "A badge can be added later; announce the final list once late data has had time to arrive.",
+      "Dropping them punishes walkers for having no signal."
+    ],
+    "s": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+    "from": ["quiz-2026-12-24:prog-21"]
+  },
+  {
+    "id": "prog-22",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "Two families book the last campsite for the same night, and both get a confirmation. The code reads that the site is free, then writes the booking. What is the fix?",
+    "o": [
+      "Refresh the map of free sites on the page every second, so that both see the change",
+      "Take both payments, and refund the family whose booking was written later",
+      "Lock the row for that site and night, and check and book in one transaction",
+      "Run the check twice, with a short pause before the booking is written"
+    ],
+    "a": [2],
+    "e": "Between the read and the write, the other family slips in; with a row lock, the second request waits until the first one is finished, and then sees that the site is taken. A transaction is a group of steps that the database treats as one.",
+    "w": [
+      "A fresher page makes the gap shorter but does not close it.",
+      "This turns a fault that you can prevent into refunds and an angry family at the gate.",
+      "",
+      "Both families can pass the second check as well."
+    ],
+    "s": "https://www.postgresql.org/docs/current/explicit-locking.html",
+    "from": ["quiz-2026-12-24:prog-22"]
+  },
+  {
+    "id": "prog-23",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "Your new hardware monitoring pages the on-call engineer 60 times a night about disk and memory readings. Users notice nothing. What do you change?",
+    "o": [
+      "Page for what users feel, and send the rest to a ticket queue",
+      "Put a second engineer on the night shift to share the pages",
+      "Raise every limit by half, so that fewer readings cause a page",
+      "Turn the pages off at night, and read the alerts in the morning"
+    ],
+    "a": [0],
+    "e": "Google's advice is to page a person for urgent problems that users feel or soon will, because too many pages teach people to ignore the real one. A failing disk still needs work, so it becomes a ticket with the part and the slot.",
+    "w": [
+      "",
+      "Now two people learn to ignore the same noise.",
+      "A blunt change can hide real faults, and it still pages people about things that users do not feel.",
+      "A real outage at 2 a.m. would wait until the morning."
+    ],
+    "s": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "from": ["quiz-2026-12-24:prog-23"]
+  },
+  {
+    "id": "prog-24",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "A live quiz gives viewers 10 seconds to answer each question. The draft design uses standard live video (HLS), cut into 6-second segments. What do you say in the review?",
+    "o": [
+      "It works: one segment is 6 seconds, so viewers are only about 6 seconds behind",
+      "It works, once the segments are cached on servers close to the viewers",
+      "It misses: players start about three segments back, so 18 seconds or more",
+      "It misses: a server needs about a minute to encode each 6-second segment"
+    ],
+    "a": [2],
+    "e": "The HLS standard says that a player should not start less than three segment lengths from the end of a live playlist: 3 times 6 is 18 seconds, before any time for encoding and delivery. A concert can live with that, but this quiz cannot, so ask for a low-latency option and its cost.",
+    "w": [
+      "The player keeps about three segments between itself and the live edge, not one.",
+      "A cache speeds up delivery, but the player still starts three segments back.",
+      "",
+      "Live encoding has to keep up with the stream, so it adds seconds and not a minute."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc8216",
+    "from": ["quiz-2026-12-24:prog-24"]
+  },
+  {
+    "id": "prog-25",
+    "t": "planning",
+    "topics": ["planning"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "In a design round, your diagram is done and ten minutes are left. The interviewer asks: \"How would you launch this?\" What do you say?",
+    "o": [
+      "To everybody on a quiet Sunday night, with the whole team on call until the morning",
+      "To all users on one day, when every test has passed, because tests find the faults first",
+      "To our own staff for a month, and then to all users at once if nobody complains",
+      "To 1 percent of users first, with a number to watch, a way back and an owner"
+    ],
+    "a": [3],
+    "e": "Tests do not find every fault, so let a small share of real users meet the new version first, compare it with the old one, and switch back if it is worse. Do not stop at the diagram: the launch is the program manager's part of the answer.",
+    "w": [
+      "If the new version has a fault, every user meets it in the same minute.",
+      "Google's guide notes that tests do not cover every case, so some faults show up only with real traffic.",
+      "Your own staff are few and use the product differently, and the last step is still everybody at once.",
+      ""
+    ],
+    "s": "https://sre.google/workbook/canarying-releases/",
+    "from": ["quiz-2026-12-24:prog-25"]
+  },
+  {
+    "id": "prog-26",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "You take over a running project. The schedule says that it finishes on time. But nobody has updated it for ten weeks, and last month's tasks show no start or finish. What do you tell the sponsor this week?",
+    "o": [
+      "The project is on time, because the approved schedule still shows the same finish date",
+      "I can't confirm the finish date until the real progress is in the schedule",
+      "The project is about ten weeks late, because nothing has been recorded since then",
+      "I'm throwing this schedule away, and will build a new one in the next two months"
+    ],
+    "a": [1],
+    "e": "A schedule without current progress cannot tell done work from work that is left, so its finish date means little; the schedule guide of the GAO, the federal audit office, says the same. Ask each lead what has started, what is finished and what is left, check the critical path, and say when you will have a date.",
+    "w": [
+      "The date was worked out ten weeks ago, and nobody has checked it against the facts since.",
+      "",
+      "No record does not mean no work; nobody knows yet how far the teams are.",
+      "The plan may be sound once it is updated, and the sponsor would wait two months for a date."
+    ],
+    "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
+    "from": ["quiz-2026-12-24:prog-26"]
+  },
+  {
+    "id": "prog-27",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "An interviewer asks: \"Imagine that your main supplier closes in the middle of the project. What would you do?\" It has never happened to you. What is the best way to answer?",
+    "o": [
+      "Say honestly that it has not happened to you, and offer a story about another risk",
+      "Name the textbook responses to a risk, and explain what each one of them means",
+      "Give the one right fix straight away, so that you sound sure of yourself",
+      "Ask one or two questions, state your assumptions, then walk through your steps"
+    ],
+    "a": [3],
+    "e": "A \"what would you do\" question tests how you think through something new, and Google's hiring guide notes that interviewers may not look for one correct answer but judge how you reach a solution. End with a decision and your first step.",
+    "w": [
+      "That answers a \"tell me about a time\" question, which is not what was asked.",
+      "Definitions show that you have read about risk, not how you would act here.",
+      "A fix without questions or assumptions hides the thinking that they want to judge.",
+      ""
+    ],
+    "s": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices",
+    "from": ["quiz-2026-12-24:prog-27"]
+  },
+  {
+    "id": "prog-28",
+    "t": "hiring",
+    "topics": ["hiring"],
+    "roles": ["pm"],
+    "imp": { "pm": "more" },
+    "q": "In an Amazon program manager interview you say: \"We launched the new billing system on time, and the customer was happy.\" The interviewer waits. What should you add?",
+    "o": [
+      "What the company gained in its market from the new system",
+      "What you decided yourself, why, and the result in numbers",
+      "How well the whole team worked together under time pressure",
+      "Which tools, meetings and methods the project used every week"
+    ],
+    "a": [1],
+    "e": "Amazon's page tells candidates to focus on what they owned, not on what the team did, and to bring metrics. Name the decision that was yours, why you made it, and a number that shows the result, because \"we\" and \"happy\" give the interviewer little to score.",
+    "w": [
+      "Useful context, but it says nothing about your own part.",
+      "",
+      "Praise for the team still hides what you did.",
+      "A list of tools is neither a decision nor a result."
+    ],
+    "s": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager",
+    "from": ["quiz-2026-12-24:prog-28"]
+  }
+]);

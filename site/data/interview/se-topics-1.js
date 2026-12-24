@@ -241,7 +241,7 @@
       group: "process",
       imp: "more",
       title: "Why this job, why us, why now",
-      why: "In a survey published in 2023, pre-sales managers gave motivation 9.3 out of 10 for importance, demos 9.1, and technical skills that a person already has on the first day 6.1. [[survey]] Baseten's lead looks for people who choose this job on purpose, over another technical one. [[baseten]] A staffing firm says that former software engineers are among the best and the worst people it places in this job, and the difference is whether they enjoy the customer's problem more than the code. [[kore1]]",
+      why: "In a survey published in 2023, managers of presales teams rated motivation 9.3 out of 10, and the technical skills that a person already has on the first day 6.1 [[survey]]. Baseten's lead looks for people who choose this job on purpose, over another technical one [[baseten]]. A staffing firm says that the best former software engineers enjoy the customer's problem more than the code [[kore1]].",
       terms: ["solutions-engineer", "forward-deployed-engineer"],
       see: "support#t-y-why support#t-y-product hire#t-switch hire#t-citizen",
       what: "These are three questions, and each needs its own answer: why this kind of job, why this company, and why now. Good answers here do not make technical skill optional.",
@@ -421,7 +421,7 @@
       group: "customer",
       imp: "more",
       title: "The discovery round",
-      why: "Discovery is named in 59% of solutions engineer postings and in 19% of forward deployed ones, and 75% of managers in the survey published in 2023 rated the skill 8 or more out of 10. [[tally survey]] It shows whether you find the problem before you offer a solution: offering one too early is the most common reason for failing the round, says one open guide. [[dg_sa]]",
+      why: "59% of solutions engineer postings name discovery, and 19% of forward deployed ones [[tally]]. In a survey published in 2023, 75% of managers rated the skill 8 or more out of 10 [[survey]]. One open guide says that offering a solution too early is the most common reason for failing this round [[dg_sa]].",
       terms: ["discovery-call", "open-ended-question", "identify-pain", "happy-ears", "champion", "success-criteria"],
       see: "design#t-clarify support#t-u-call",
       what: "The interviewer plays a customer. You ask questions until you know what the problem costs, who decides, and what a good result would be. Sometimes it is a round of its own. At other companies it is the first part of the demo round, and GitLab gives it 10 to 15 minutes. [[gl_panel]]",
@@ -545,7 +545,7 @@
       group: "customer",
       imp: "more",
       title: "Presenting your own work",
-      why: "14 of the 76 reports have a prepared talk, a demo or a defense of own work, and eight of them are for forward deployed jobs. [[tally]] The two-minute version tests whether you lead with the business problem: a former AWS solutions architect calls too much architecture the usual mistake in the AWS presentation, where the business problem should lead. [[raj]]",
+      why: "14 of the 76 reports have a prepared talk, a demo or a defense of your own work, 8 of them for forward deployed jobs [[tally]]. It tests whether you lead with the business problem: a former AWS solutions architect calls too much architecture the usual mistake [[raj]].",
       terms: ["payback-period", "trade-off", "parking-lot"],
       see: "design#t-defense bi#t-dashboard",
       what: "You get 20 to 45 minutes to present a project or your take-home, and then questions. In forward deployed loops this is more common than a product demo.",
@@ -602,7 +602,7 @@
       group: "customer",
       imp: "more",
       title: "Objections and competitors",
-      why: "Managers in a survey published in 2023 rated handling objections 8.6 out of 10, close to demos at 9.1, and Salesforce's recruiters for sales jobs want to see how you handle them. [[survey sf_tips]] Competitors come up in 24% of solutions engineer postings and in 2% of forward deployed ones, so this matters more for solutions engineers. [[tally]]",
+      why: "In a survey published in 2023, managers rated handling objections 8.6 out of 10, close to demos at 9.1 [[survey]]. Salesforce's recruiters for sales jobs want to see how you do it [[sf_tips]]. Competitors come up in 24% of solutions engineer postings and in 2% of forward deployed ones [[tally]].",
       terms: ["objection-handling", "fud", "proof-point", "trap-setting-question"],
       see: "design#t-pushback incident#t-adv-hard support#t-u-idea",
       what: "An objection is a reason not to go on, such as the price, security, a competitor, or \"we tried that before\". It usually comes in the middle of a demo or a role-play, and often it is not the real reason.",
@@ -655,7 +655,7 @@
       terms: ["proof-of-concept", "proof-of-value", "success-criteria", "time-box", "evaluation-plan", "scope-creep"],
       see: "design#t-golive",
       what: "A proof of concept (POC) is a short test, best done with the customer's own data. Many people also say proof of value or pilot, but ask what the company means. At GitLab, a pilot is a test with a small group of real users. [[gl_pov]] The test exists to settle one decision. Interviewers ask how you would plan one, and about one that you ran.",
-      why: "2 of the 20 solutions engineer loops that print their steps ask about a proof of concept or a technical win of yours. Backblaze wants one whose result the customer did not hope for, and Deepgram a past win with its success criteria and trade-offs. [[tally_se backblaze deepgram]] Our count of 10 named forward deployed employers and 24 implementation employers found no such question. [[tally_fde]] The work itself is common: proofs of concept are named in 60% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Treat it as More important for Backblaze, and for deployment jobs that ask you to defend a pilot's result, as Cursor does for its deployment managers. [[ac_cursor]]",
+      why: "60% of solutions engineer postings name proofs of concept, and 19% of forward deployed ones [[tally]]. Interviews ask about them less: 2 of the 20 solutions engineer loops that print their steps do, at Backblaze and Deepgram [[tally_se backblaze deepgram]]. Treat it as More important there, and for deployment jobs where you defend a pilot's result, as at Cursor [[ac_cursor]].",
       table: {
         head: ["On one page", "Example with a made-up clinic group"],
         rows: [
@@ -799,7 +799,7 @@
       terms: ["workshop"],
       see: "support#t-r-learn design#t-agents design#t-llmwork",
       what: "You explain one technical idea to someone who does not know it. It is short, but it shows the daily work: finding the right level, and noticing when the other person is lost.",
-      why: "Asked in 15 of 417 rows of the 2026-12-23 question bank (research note 45): 10 ask you to explain a technical idea simply, and 5 ask for a teaching or training session. [[qb1_tally]] Some name the idea: the difference between AI and machine learning at Elastic, what generative AI is at Snowflake, and AI agents for two audiences at MongoDB. Each comes from a search summary of one review. [[qb1_elastic qb1_snow_gen qb1_mongo]] And 6 of the 10 solutions and presales postings that we read in depth name AI, most of them for someone who can explain the ideas. [[qb1_jd]] As a round of its own it is still rare: none of the 20 solutions engineer loops that print their steps has one. [[tally_se]] One hiring guide has it as a standard question and calls it a small version of the whole job. [[quota]] GitLab says it may ask you to explain technical ideas at different levels. [[gl_peer]] Sauna has it in the first call for forward deployed engineers. [[sauna]] For enablement jobs, a teaching session is in 4 of 12 sources. [[tally_fde]] See Product enablement engineer.",
+      why: "One hiring guide makes it a standard question, and calls it a small version of the whole job [[quota]]. 10 of 417 reported questions ask you to explain a technical idea simply, and 5 ask for a training session [[qb1_tally]]. Elastic, Snowflake and MongoDB asked it about AI ideas [[qb1_elastic qb1_snow_gen qb1_mongo]].",
       table: {
         head: ["Listener", "What a database index is"],
         rows: [
@@ -808,6 +808,9 @@
           ["An engineer", "A sorted copy of one or more columns that points to the rows. Reads that start with the first column get fast. Every new row has to go into it too, and so does every change to an indexed column"]
         ]
       },
+      more: [
+        "**As a round of its own it is still rare.** Sauna has it in the first call for forward deployed engineers [[sauna]], and GitLab says that it may ask you to explain technical ideas at different levels [[gl_peer]]. For enablement jobs, a teaching session is in 4 of 12 sources [[tally_fde]]: see Product enablement engineer."
+      ],
       breaks: [
         "Starting with a definition.",
         "Three new words in one sentence.",
@@ -845,11 +848,14 @@
       terms: ["account-escalation", "service-level-agreement", "root-cause"],
       see: "support#t-u-angry incident#t-inc-update incident#t-adv-hard",
       what: "Someone plays a customer whose system is down, or who was promised something that did not come. We found it in a guide, an exercise and a posting: at Stripe and Ethyca for forward deployed jobs, and at Sira for customer success. [[ac_stripe ethyca sira]] An Ashby posting for a manager of implementations has one too, as a 45-minute mock customer escalation call. [[qb1_ashby_esc]]",
-      why: "Asked in 7 of 417 rows of the 2026-12-23 question bank (research note 45): a difficult, stubborn or unhappy customer, or an escalation. Examples are Adyen for implementation engineers, Google for customer engineers and Stripe for forward deployed engineers. [[qb1_tally qb1_adyen qb1_gce_gd qb1_stripe_cl]] Most are behavioral questions, and Behavioral questions has the frame for them. One open implementation posting acts it out: Ashby's 45-minute escalation call. [[qb1_ashby_esc]] So this is tested, and it is not Can skip. It stays below More important for solutions engineers, because none of the 20 solutions engineer loops that print their steps has an upset customer. No implementation or integration report in our second count has a played angry customer either. [[tally_se tally_fde]] It comes from forward deployed and customer success sources. Acting with a customer is in at least 4 of the 76 reports, and in 9 of the 54 jobs that print their steps. [[tally]] Stripe mixes a customer support simulation into a design round, says a prep guide. [[ac_stripe]] Ethyca's published exercise asks for the reply to the customer as well as the technical finding. [[ethyca]] Treat it as More important for customer success jobs, and for the role plays that 3 of 24 implementation employers run. [[tally_fde]]",
+      why: "7 of 417 reported questions are about a difficult or unhappy customer, for example at Adyen, Google and Stripe [[qb1_tally qb1_adyen qb1_gce_gd qb1_stripe_cl]]. Most ask for a true story, so prepare one. For solutions engineers a played customer is rare, so it is Less important there. Treat it as More important for customer success jobs [[tally_se tally_fde]].",
       ex: {
         label: "An update in five lines, for a made-up fault",
         code: "What you see: orders placed since 9:10 are missing from your dashboard.\nWhat we know: the orders are safe. The copy to the dashboard has stopped.\nWhat we are doing: two people are on it. They are testing a restart now.\nWhat you can do: use the order list in the shop system until then.\nNext update: 10:30, even if nothing has changed."
       },
+      more: [
+        "**In loops that print their steps.** You act with a customer in 9 of the 54 jobs that print their steps [[tally]], and 3 of 24 implementation employers run a role play [[tally_fde]]. Stripe mixes a customer support simulation into a design round, says a prep guide [[ac_stripe]]. Ethyca's published exercise asks for the reply to the customer as well as the technical finding [[ethyca]]."
+      ],
       breaks: [
         "Explaining the cause before you show that you understand the damage.",
         "Saying when it will be fixed, without knowing.",
@@ -881,7 +887,7 @@
       terms: ["request-for-proposal", "security-questionnaire", "soc-2-report", "data-residency"],
       see: "design#t-security",
       what: "A request for proposal (RFP) is a long list of questions that a buyer sends to several sellers. A security questionnaire is the same idea for security. Both are part of the work at larger companies, and seldom a round of their own.",
-      why: "Named in 3 of the 10 solutions and presales postings that we read in depth: Appspace, SAI360 and NICE ask you to answer requests for proposal or for information. [[qb1_jd]] No source says that interviews leave it out, so it is not Can skip. As a round it is rare. None of the 20 solutions engineer loops that print their steps has a round on it. It shows up only as one essay on an application form and as a duty in one posting. [[tally_se]] Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers in a survey published in 2023 rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] It is More important when the posting names requests for proposal or for information, as Appspace's junior sales engineer posting and NICE's product solution consultant posting do in December 2026. Then be ready to say how you would answer one, and to say honestly if you have not done it yet.",
+      why: "3 of the 10 solutions and presales postings that we read in depth ask you to answer requests for proposal or for information: Appspace, SAI360 and NICE [[qb1_jd]]. As an interview round it is rare [[tally_se]]. If your posting names it, treat it as More important, and say honestly if you have not answered one yet.",
       table: {
         head: ["Security area", "What buyers want to know"],
         rows: [
@@ -893,7 +899,7 @@
           ["AI", "Is our data used to train a model? How long is it kept, and where does the model run? [[kore1]]"]
         ]
       },
-      more: ["**Where the table comes from.** The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]"],
+      more: ["**Where the table comes from.** The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]", "**How much it counts.** In a survey published in 2023, managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10 [[survey]]. 2% of solutions engineer postings name such requests, and 3% name security reviews [[tally]]."],
       breaks: [
         "Guessing an answer about security. It ends up in a contract.",
         "Answering every request, also the ones that you cannot win.",

@@ -39,7 +39,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Whether the old DNS answers have expired, because a second run depends on it"
     ],
     "a": [1],
-    "e": "After an error, the code may have run completely, partly or not at all. A plain create fails when the record is already there. An upsert (create or update) gives the same result each time, so it is safe to repeat. The word for that is idempotent.",
+    "e": "A function that stops early may have done all of its work, a part of it, or nothing. A plain create fails when the record is already there. An upsert (create or update) gives the same result each time, so it is safe to repeat. The word for that is idempotent.",
     "w": [
       "AWS takes nothing back: a single batch of changes is all or nothing, but the whole job is not.",
       "",
@@ -151,7 +151,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["k8s"],
     "roles": ["devops", "support"],
     "imp": { "devops": "more", "support": "less" },
-    "q": "A service gets 500 requests a second on average, three times that at its peak. A load test shows 250 a second per server. It runs in three zones and must carry the peak even without one zone. How many servers at least?",
+    "q": "A service gets 500 requests a second on average, three times that at its peak. One server handles 250. It runs in three zones (separate data centers) and must carry the peak when one fails. What is the smallest number of servers?",
     "o": [
       "6, two in each zone",
       "7, so that one is a spare",
@@ -303,7 +303,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"We have run Kubernetes for years and know it well.\""
     ],
     "a": [3],
-    "e": "A tool that the team knows well can be the easier one, even if it has more parts. The other question is if they need something from the Kubernetes world. AWS names the skills and the size of a team among the main factors for this choice.",
+    "e": "A tool that the team knows well can be the easier one, even if it has more parts. The other question is whether they need something from the Kubernetes world. AWS names the skills and the size of an organization among the main factors for this choice.",
     "w": [
       "That speaks for ECS, because Kubernetes has about three releases a year to keep up with.",
       "Both services can run more copies, so growth alone doesn't decide it.",
@@ -423,7 +423,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Say what you're sure of, call the rest a guess, and say how you'd check it"
     ],
     "a": [3],
-    "e": "Such questions often go deeper until you stop, so reaching the end is no failure. Somebody who passed an AWS phone interview in 2025 gives the same advice: admit the gap, and explain how you'd look for the answer, because a wrong answer is worse.",
+    "e": "Such questions often go deeper until you stop, so reaching the end is no failure. Somebody who passed an AWS phone interview gave the same advice in 2025: admit the gap and explain how you'd look for the answer, because a wrong answer is worse.",
     "w": [
       "If it is wrong, a guess that you sold as a fact costs more trust than a gap.",
       "It is honest, but they don't see the half that you do know, or how you'd find the rest.",
@@ -463,7 +463,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["customers"],
     "roles": ["support", "devops"],
     "imp": { "support": "more", "devops": "less" },
-    "q": "You count the lines of a web log by status code. The log has 10,000 lines, but your counts add up to 9,400. What do you do before you report them?",
+    "q": "In a coding round you use `awk` to count the lines of a sign-in log by country. The log has 10,000 lines, but your counts add up to 9,400. What do you do before you report them?",
     "o": [
       "Add the 600 lines to the largest group, because most of them belong there",
       "Report the counts, because 94 percent of the lines are enough for a trend",
@@ -471,14 +471,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Count again with another tool, and report the numbers if they are the same"
     ],
     "a": [2],
-    "e": "The groups must add up to the total. Lines that don't fit your pattern can be the rest of a long error message, or requests that were cut off. Read a few of them, then correct the pattern, or say how many lines you left out and why.",
+    "e": "The groups must add up to the total. `awk` skips a line that doesn't fit your pattern without a word, and `!~` prints exactly those lines. They may be cut off, or the rest of a long error message. Then correct the pattern, or say how many lines you left out and why.",
     "w": [
-      "That is a guess, and errors may hide in exactly these lines.",
-      "The missing lines may be of one kind, for example all errors, so the trend can be wrong.",
+      "That is a guess, and the missing lines may be the ones that matter, such as failed sign-ins.",
+      "The missing lines may be of one kind, for example all from one country, so the trend can be wrong.",
       "",
       "If the pattern is the same, the second tool skips the same lines."
     ],
-    "s": "https://beops.substack.com/p/mastering-console-and-troubleshooting",
+    "s": "https://www.gnu.org/software/gawk/manual/html_node/Regexp-Usage.html",
     "from": ["quiz-2026-12-24:fix-20"]
   },
   {
@@ -487,19 +487,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["k8s"],
     "roles": ["devops", "support"],
     "imp": { "devops": "more", "support": "less" },
-    "q": "An interviewer says: \"I have many short questions.\" The first one asks which tool you would use for a job. You know four, each with a catch. How do you answer?",
+    "q": "An interviewer says: \"I have many short questions for you.\" The first has a one-line answer, but you know three exceptions to it. How do you answer?",
     "o": [
-      "Name all four with the catch of each, so that they see how much you know",
-      "Ask for the exact situation first, because the right tool depends on it",
-      "Give the name of one tool, and then wait for the next question",
-      "Give one tool and the reason in a sentence, and offer to say more"
+      "Give the line and all three exceptions, so that they see how much you know",
+      "Ask which situation they have in mind, because the answer depends on it",
+      "Give the line, and don't mention that there are exceptions to it",
+      "Give the line, say that there are exceptions, and offer to explain them"
     ],
     "a": [3],
-    "e": "Match the format. In a public account from January 2025, somebody answered a short question with all the options and risks, and the rejection called the answer overcomplicated. One line with a reason shows that you know it, and your offer lets them choose.",
+    "e": "Match the format. In a public account from January 2025, somebody answered a short question with all the options and risks, and the rejection called the answer overcomplicated. One line shows that you know it, and your offer lets them choose.",
     "w": [
       "That fits a design talk, but here it uses up the time and can sound too complicated.",
       "That is right in a design round, but a short question wants a short answer first.",
-      "It is short enough, but they don't learn why you chose it.",
+      "It is short enough, but they can't know that you see where the rule ends.",
       ""
     ],
     "s": "https://news.ycombinator.com/item?id=42821103",
@@ -567,7 +567,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A web app with a database that you can show at the end of the round"
     ],
     "a": [2],
-    "e": "Of 57 reported coding tasks for such jobs (December 2026), the puzzles came mostly from Google, Meta, Apple and Bloomberg. Elsewhere most tasks were scripts. Learn a few puzzle patterns as well, because you don't get to choose.",
+    "e": "Of 57 reported coding tasks for such jobs (December 2026), the puzzles came mostly from Google, Meta, Apple and Bloomberg. Elsewhere most were scripts, as in the linked account from 2025. Learn a few puzzle patterns as well, because you don't get to choose.",
     "w": [
       "In the reports behind this site, puzzles come mostly from a few very large companies.",
       "That helps in a Kubernetes round, but a coding round asks for a program that runs.",
@@ -631,20 +631,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "A week after your panel interview, Fairfax County calls your references. You have heard nothing else. What does this tell you?",
+    "q": "A candidate had a panel interview with Fairfax County last week. Now the county calls the references, and that is the only news. What does this tell the candidate?",
     "o": [
-      "You are still in the running: the county checks references before an offer",
-      "You have the job: references are called after the offer has been signed",
+      "Still in the running: the county checks references before it makes an offer",
+      "The job is won: references are called after the offer has been signed",
       "The panel has doubts: references are called when the scores are close",
       "Nothing yet: the references of all applicants are called after the closing date"
     ],
     "a": [0],
-    "e": "The county's own list of steps puts reference checks before the offer, and the background check after it, before the first day (page read in December 2026). So warn your references early, and tell them what the job is about. Keep applying until you have an offer.",
+    "e": "The county's own list of steps puts reference checks before the offer, and the background check after it, before the first day (page read in December 2026). So tell references early that a call may come, and what the job is about. Keep applying until there is an offer.",
     "w": [
       "",
       "It is the other way round, so the offer may still go to somebody else.",
       "The check is a normal step before an offer and says nothing about doubts.",
-      "The check comes after the interviews, and most applicants don't get that far."
+      "The check comes after the interviews, so it covers only people who got that far."
     ],
     "s": "https://www.fairfaxcounty.gov/hr/hiring-process-overview",
     "from": ["quiz-2026-12-24:fix-27"]
@@ -655,15 +655,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "A Prince William County job closed two weeks ago, and you have heard nothing. How do you read this, and what do you do?",
+    "q": "A job at Prince William County closed two weeks ago, and an applicant has heard nothing. What does the silence mean, and what comes next?",
     "o": [
-      "It is over: the county calls people within three days, so you can stop waiting",
+      "It is over: the county calls people within three days, so there is no need to wait",
       "It was lost: send the application again before the job is filled",
       "It is normal: check the status online, and go on with other applications",
       "It needs a push: call the department every day until somebody answers"
     ],
     "a": [2],
-    "e": "The county says that it typically takes one to three weeks after the closing date to hear from the hiring department (page read in December 2026). Your online account shows the status. In Fairfax County, people who aren't interviewed hear at the end, after 6 to 8 weeks.",
+    "e": "The county says that it typically takes one to three weeks after the closing date to hear from the hiring department (page read in December 2026). The online account shows the status. In Fairfax County, people who aren't interviewed hear at the end, after 6 to 8 weeks.",
     "w": [
       "The county's own page says one to three weeks, so two weeks of silence is no answer yet.",
       "After the closing date, the county accepts no more applications for the job.",
@@ -705,13 +705,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "dc-capacity": "more", "dc-tech": "more" },
     "q": "In an Amazon interview loop, one interviewer comes from another department and doesn't know the team's work. Why are they there, and how do you prepare?",
     "o": [
-      "To keep the hiring standard equal across teams: bring the same true stories",
-      "To look at you for a second job: read about that person's department",
+      "To keep the hiring standard equal: bring the same true stories as for the others",
+      "To look at you for a second job: read up on the work of that person's department",
       "To watch the other interviewers: keep it short, since this round doesn't count",
       "To talk about pay and the start date: have your numbers ready"
     ],
     "a": [0],
-    "e": "Amazon calls this person the Bar Raiser: a specially trained interviewer from outside the hiring team, who keeps the standard the same in all teams. Amazon doesn't say that the questions differ, so prepare the same stories, with your own part and the result.",
+    "e": "Amazon calls this person the Bar Raiser: an interviewer with special training, from outside the hiring team, who keeps the standard the same in all teams. Amazon doesn't say that the questions differ, so prepare the same stories, with your own part and the result.",
     "w": [
       "",
       "Amazon describes this person as a check on the standard, not as a way into another job.",
@@ -727,18 +727,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["dc-capacity", "dc-tech"],
     "imp": { "dc-capacity": "more", "dc-tech": "more" },
-    "q": "A data center posting says: \"A+, Network+ or Server+ preferred.\" You have none of them, but the work fits you. What do you do?",
+    "q": "A friend likes a data center posting that says: \"A+, Network+ or Server+ preferred.\" The friend has none of these certificates, but could do the work. What do you advise?",
     "o": [
       "Skip it, because applications without one are sorted out first",
-      "Apply, and list the one you are studying for as if you had it",
-      "Apply, be open that you have none, and study the public exam topics",
-      "Pass all three exams first, and apply once you have the certificates"
+      "Apply, and list the certificate that is planned next as if it were passed",
+      "Apply, be open about having none, and study the public exam topics",
+      "Pass all three exams first, and apply once the certificates are there"
     ],
     "a": [2],
-    "e": "In such postings the certificates are a plus and not a condition. CompTIA publishes the topics of each exam: for Server+, racking, cabling, RAID and troubleshooting, for example. That is a free map of the work, and in the interview you can say which parts you have studied.",
+    "e": "In such postings the certificates are a plus and not a condition. CompTIA publishes the topics of each exam: for Server+, racking, cabling, RAID and troubleshooting, for example. That is a free map of the work, and in the interview your friend can say which parts are already studied.",
     "w": [
-      "Preferred doesn't mean required, so you would turn yourself down.",
-      "A false entry is easy to check, and it can cost you the job later.",
+      "Preferred doesn't mean required, so this gives up a real chance.",
+      "A false entry is easy to check, and it can cost the job later.",
       "",
       "That takes months, and by then the job is gone."
     ],

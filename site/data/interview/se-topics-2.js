@@ -125,7 +125,7 @@
       terms: ["big-o", "sliding-window", "binary-search", "breadth-first-search", "stack-and-queue", "set-lookup"],
       see: "web#t-code-cs",
       what: "Some forward deployed loops have a classic problem: a list, a text or a small network, and 30 to 45 minutes. They want to hear how you get from a slow idea to a better one. A few patterns solve many of these problems.",
-      why: "Less important in general. More important for forward deployed jobs at Palantir and Scale AI, for AI engineers at Decagon, and for timed online tests such as the one at ElevenLabs. In the question bank of 2026-12-23 (research note 45), 8 of 417 rows ask for an algorithm problem, and 4 more are online tests that include one. [[qb2_bank]] At Palantir it was the first technical screen in one report, and two more had grid problems, one of them hard and in 30 minutes. [[c_palinf qb2_pal_grid qb2_pal_grid2]] Another Palantir loop had \"medium-hard\" problems, and an online test had three problems that hidden tests decided. [[qb2_pal_mh qb2_pal_hr]] Scale AI's online test was one hard problem. [[c_scale]] Decagon's screen had a medium one, and ElevenLabs starts with an algorithm test online. [[qb2_decagon qb2_eleven]] Earlier counts found an easy one at OpenAI and a medium one at Cresta, where the candidate did not get through and says that more practice was needed. [[tally c_openai c_cresta]] Collected reports add one person with two hard ones at Databricks, and a medium one at Google in July 2026. [[fastprep fdeprep]] Other jobs have them too. A TikTok solutions engineer loop had two LeetCode interviews (one search summary). [[qb2_tiktok]] One implementation employer, Tennr, runs what is close to a full software engineer loop. In a 2025 report, its implementation engineers had two algorithm rounds, with words that use the same letters and a binary search, and a rate limiter design. In 2026, another had the same word puzzle with a peer. [[qb2_tennr qb2_tennr2]] An AWS Professional Services associate had a medium problem in the phone screen. [[qb2_pro_blind]] Many loops print no puzzle, and GrowthBook promises none. [[tally_se growthbook]] That tells you nothing about your own loop, so ask the recruiter.",
+      why: "More important for forward deployed jobs at Palantir and Scale AI, for AI engineers at Decagon, and for timed online tests such as the one at ElevenLabs. Elsewhere it is rare: 8 of 417 reported questions ask for such a problem, and 4 more are online tests with one [[qb2_bank]]. GrowthBook promises none [[growthbook]]. So ask the recruiter.",
       table: {
         head: ["What the task says", "What to try first", "In Python"],
         rows: [
@@ -140,7 +140,9 @@
         ]
       },
       more: [
-        "**How much is enough.** Two or three problems for each row of this table, and each one again a few days later from an empty page. That is about 20 problems, not 300."
+        "**How much is enough.** Two or three problems for each row of this table, and each one again a few days later from an empty page. That is about 20 problems, not 300.",
+        "**How hard they were.** One Palantir report had a hard grid problem in 30 minutes, another loop had \"medium-hard\" ones, and in an online test with three problems hidden tests decided [[c_palinf qb2_pal_grid qb2_pal_grid2 qb2_pal_mh qb2_pal_hr]]. Scale AI's online test was one hard problem [[c_scale]], and one person had two hard ones at Databricks [[fastprep]]. Decagon, Cresta, Google and an AWS Professional Services phone screen had medium ones, and OpenAI an easy one [[qb2_decagon c_cresta fdeprep qb2_pro_blind c_openai]].",
+        "**Other jobs have them, too.** Tennr's implementation engineers had algorithm rounds in 2025 and 2026 [[qb2_tennr qb2_tennr2]], and a TikTok solutions engineer loop had two LeetCode interviews [[qb2_tiktok]]. ElevenLabs starts with an algorithm test online [[qb2_eleven]]."
       ],
       breaks: [
         "Typing in the first minute. Say the problem back, and do one small example by hand first.",
@@ -186,7 +188,7 @@
       terms: ["unit-test", "agentic-loop", "edge-case"],
       see: "design#t-verify devops#t-ai support#t-y-ai",
       what: "Some employers now let you use an AI coding tool in the interview, or even expect it. Then they watch how you split the work, check the result and explain it.",
-      why: "More important. In the question bank of 2026-12-23 (research note 45), 8 of 417 rows are rounds where AI tools were allowed, expected or asked about. [[qb2_bank]] OpenAI's screen allowed them on an easy problem, then asked for time and memory. [[c_openai]] At Mistral, four reports from August to October 2026 describe a small app built with AI tools, then questions on every choice. [[qb2_mis_vibe qb2_mis_vibe2]] At Stripe, the candidate was judged on breaking the work down, catching the model when it went wrong and reviewing its output. [[c_stripe]] Sierra's engineering loops ask how you used AI when you walk through your own work, and a prep guide for Google describes a round with a loose task that changes midway. [[sierra qb1_ac_goog]] The rules change from round to round, even at one employer: a Mistral code review round allowed no AI at all. [[qb2_mis_rev]] So ask before each round what it allows.",
+      why: "The rules change from round to round, so ask before each one what it allows. OpenAI's screen allowed AI tools on an easy problem [[c_openai]]. Four Mistral reports describe a small app built with them [[qb2_mis_vibe qb2_mis_vibe2]], and another Mistral round allowed none [[qb2_mis_rev]]. Stripe judged how the candidate split the work and caught the model's mistakes [[c_stripe]].",
       table: {
         head: ["The rule", "Who"],
         rows: [
@@ -199,7 +201,9 @@
         ]
       },
       more: ["**In our first count.** Three of the 76 reports mention AI tools, and in one of them the use was judged. [[tally c_stripe]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]",
-        "**Recorded interviews and AI notetakers: Less important.** Some employers record the interview themselves. Talkdesk's application form asks if you agree that it records and transcribes interviews with a tool called BrightHire, and says that saying no will not affect your candidacy. [[talkdesk_job]] Others forbid your own tools. Lumana asks you to answer on your own, without real-time AI help, transcription or answer prompts, unless it has allowed them first. [[lumana]] So do not run a notetaker of your own unless the employer has said yes."],
+        "**Recorded interviews and AI notetakers: Less important.** Some employers record the interview themselves. Talkdesk's application form asks if you agree that it records and transcribes interviews with a tool called BrightHire, and says that saying no will not affect your candidacy. [[talkdesk_job]] Others forbid your own tools. Lumana asks you to answer on your own, without real-time AI help, transcription or answer prompts, unless it has allowed them first. [[lumana]] So do not run a notetaker of your own unless the employer has said yes.",
+        "**Two more shapes.** Sierra asks how you used AI when you walk through your own work [[sierra]]. A prep guide for Google describes a loose task that changes midway [[qb1_ac_goog]]."
+      ],
       breaks: [
         "Keeping code that you cannot explain.",
         "One huge request for the whole program.",
@@ -299,7 +303,7 @@
       terms: ["reproduce-a-bug", "stack-trace", "trace-by-hand", "off-by-one"],
       see: "design#t-debug web#t-code-read",
       what: "You get someone else's code with something wrong in it, and about an hour. They watch your method: how you read, how you guess, and how you prove that the fix is right.",
-      why: "Debugging is in the loops of 5 of 10 named forward deployed employers, and at 3 of them it is in code that somebody else wrote. [[tally_fde]] Palantir gives several hundred lines with faults in them, says a prep guide. [[ac_pal]] A Scale AI candidate debugged a very large code base. [[c_scale]] Honeycomb described a take-home in existing code, then a talk about your pull request, in a 2018 blog post that is no longer online. [[honeycomb]] Ramp checks debugging as a bar to pass. [[ramp]] Anthropic checks debugging inside its coding round, in code that you write as the task grows, says a prep guide. [[ac_anth]] It is also in at least 6 of 45 forward deployed reports. [[tally]] In the question bank of 2026-12-23 (research note 45), 8 of 417 rows are this round. [[qb2_bank]] Solutions engineer loops name it less often: none of the 20 loops that print their steps has it, and none of the 24 solutions architect reports. [[tally_se]] That is a lack of reports, not proof. Four reports from Mistral's applied AI engineers describe a review of a messy pull request, where speed counted more than difficulty. In one of them, no AI tools were allowed. [[qb2_mis_rev qb2_mis_rev2]]",
+      why: "Debugging is in the loops of 5 of 10 named forward deployed employers, and at 3 of them it is in code that somebody else wrote [[tally_fde]]. Palantir gives several hundred lines with faults in them, says a prep guide [[ac_pal]]. Solutions engineer loops name it less often [[tally_se]].",
       table: {
         head: ["Step", "Say it like this"],
         rows: [
@@ -313,7 +317,9 @@
       more: ["**Why it matters in the job.** Palantir says that its people spend far more time on existing code than on new code. [[pal_exist]] The five steps follow an open guide. [[dg_fde]]",
         "**Three more shapes.** A very large code base, where you have to find your way before you can fix anything. [[c_scale]] A fix, and then a feature to add and its output to show. [[qb2_pal_debug]] A review or a refactoring of someone else's Python, where one interviewer asked a candidate whether they knew what async was. [[qb2_mis_ref]] For reviews in general, read Code review: giving it, taking it, and AI-written code, in the posting skills study guide.",
         "**Faults that search code often has.** In one Palantir report, code that searched a graph gave a wrong answer. [[qb2_pal_graph]] Look first for a stack where a queue is needed, so that the first path found is not the shortest. Then a cell marked as seen only when it is taken out, so that it is added twice. Then no check for loops, and a step count that is off by one.",
-        "**Async faults in a review.** A coroutine that is called without `await` never runs, and Python warns that it was never awaited. A blocking call inside async code, such as `time.sleep`, stops every other task. Python's guide to asyncio describes both, and how to fix them. [[qb2_py_async]]"],
+        "**Async faults in a review.** A coroutine that is called without `await` never runs, and Python warns that it was never awaited. A blocking call inside async code, such as `time.sleep`, stops every other task. Python's guide to asyncio describes both, and how to fix them. [[qb2_py_async]]",
+        "**More places where it came up.** Ramp checks debugging as a bar to pass [[ramp]], and Anthropic inside its coding round, says a prep guide [[ac_anth]]. Four reports from Mistral's applied AI engineers describe a review of a messy pull request, where speed counted more than difficulty [[qb2_mis_rev qb2_mis_rev2]]. Honeycomb described a take-home in existing code in 2018, in a post that is no longer online [[honeycomb]]."
+      ],
       breaks: [
         "Reading everything from the first line to the last.",
         "Changing three things at once.",
@@ -404,7 +410,7 @@
       terms: ["edge-case", "big-o"],
       see: "web#t-code-cs oa#t-likely oa#t-hackerrank oa#t-ccat oa#t-amazon",
       what: "This is a test that you take alone, before or after the first call. It can be a personality test, work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
-      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one. But Veeva requires a personality test in every one of its presales consultant postings that print their steps, 19 of its 32 on 2026-12-23. [[tally_se veeva]] The question bank of 2026-12-23 (research note 45) has 12 of 417 rows on these tests, at AWS, Shopify, ElevenLabs, Palantir, Scale AI, Epic, Ramp and Govini. [[qb2_bank]] Where one is required, it comes before every interview and can end the process. So it is More important: ask the recruiter early whether your job has one, and which kind.",
+      why: "Where a test is required, it comes before every interview and can end the process, so ask the recruiter early whether your job has one. 19 of the 76 reports have a test, 8 of them at Amazon or AWS [[tally]]. ElevenLabs, Palantir and Salesforce use a timed coding test for forward deployed jobs [[tally_fde]], and Veeva a personality test for presales consultants [[veeva]].",
       table: {
         head: ["Kind", "What it checks", "Where we saw it"],
         rows: [
@@ -457,7 +463,7 @@
       terms: ["eval-set", "grader", "rubric", "outcome-check", "pass-at-k", "regression-set"],
       see: "design#t-aieval design#t-guardrails bi#t-ai",
       what: "This is how you know that an AI feature works before a customer relies on it. You need real cases, a way to score the answers, and a number that must not fall. People call these tests **evals**. At AI companies, treat this topic as More important.",
-      why: "Evals are named in 23% of forward deployed postings, by 12 employers. In solutions engineer postings it is 11%, and most of those are at Anthropic and OpenAI. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]] None of the 20 solutions engineer loops that print their steps tests it. [[tally_se]] That is a lack of reports, not proof. So for a solutions engineer job it can come after the other topics, unless the employer sells AI.",
+      why: "23% of forward deployed postings name evals, from 12 employers. For solutions engineers it is 11%, mostly at Anthropic and OpenAI. Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model [[tally]]. For a solutions engineer job it can come after the other topics, unless the employer sells AI.",
       table: {
         head: ["Step", "Example: an assistant for refund questions"],
         rows: [
@@ -566,7 +572,7 @@
       terms: ["scope-creep", "first-version"],
       see: "design#t-productize design#t-golive",
       what: "You get a list of wishes that is too long, and a short, fixed time. They watch what you cut, how you explain it, and how you say it to the customer.",
-      why: "Less important. A prep guide describes it at Stripe: you get a list of requests and choose what a team can deliver in two weeks. [[ac_stripe]] That is 1 of 10 named forward deployed employers. [[tally_fde]] The question bank of 2026-12-23 (research note 45) adds two more reports: a Databricks delivery architect was asked for their own way to run a project, from the plan and the people to what they hand over, and a Palantir case asked for something that could ship within a week. [[qb2_bank qb2_dbx_dsa qb2_pal_taxi]] Nothing in the solutions engineer, partner, presales or GTM sources has it. [[tally_se]] That is a lack of reports, not proof that it is never asked. The skill still matters. Scoping the work, or breaking a problem down, is named in 48% of forward deployed postings and 18% of solutions engineer ones. [[tally]] Breaking down a vague problem covers it, so practice it there.",
+      why: "A prep guide describes it at Stripe [[ac_stripe]], and a Palantir case asked for something that could ship within a week [[qb2_pal_taxi]]. The round is rare, but the skill is not: 48% of forward deployed postings and 18% of solutions engineer ones name scoping or breaking a problem down [[tally]]. Practice it in Breaking down a vague problem.",
       table: {
         head: ["Ask about each wish", "Then"],
         rows: [
@@ -576,6 +582,9 @@
           ["Do we know how it works?", "No: try it for one day first, before promising it"]
         ]
       },
+      more: [
+        "**A question close to it.** A Databricks delivery architect was asked for their own way to run a project, from the plan and the people to what they hand over [[qb2_dbx_dsa]]."
+      ],
       breaks: [
         "Saying yes to everything, a bit of each.",
         "Cutting the tests and the access rules first.",
@@ -606,7 +615,7 @@
       terms: ["riskiest-assumption", "trade-off"],
       see: "design#t-pushback",
       what: "In the middle of your answer, the interviewer adds a fact. The data is wrong, the budget is half, or the user is somebody else. This is planned. They want to see you change the plan without starting again.",
-      why: "Less important. In our first count it was rare. 3 of the 76 reports show a change in the middle: 2 for solutions architects and 1 of the 45 forward deployed ones. Others mention follow-up questions. [[tally]] None of the 20 solutions engineer loops and none of the 8 GTM engineer loops that print their steps has it. [[tally_se]] A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one. [[exaws]] The question bank of 2026-12-23 (research note 45) has 6 of 417 rows where a rule or a part is added midway: in Palantir's learning and decomposition rounds, a wild card at Scale AI, an extra part at Rippling, and a changed requirement in a prep guide for Google. [[qb2_bank c_palinf qb2_pal_fold qb2_scale_poker qb2_rippling qb1_ac_goog]] So it is not one to skip. Treat it as one more question inside The design round and the coding rounds, not as a round of its own.",
+      why: "It is rare: 3 of the 76 reports show it [[tally]], and 6 of 417 reported questions add a rule or a part midway, for example at Palantir, Scale AI and Rippling [[qb2_bank c_palinf qb2_pal_fold qb2_scale_poker qb2_rippling]]. A former AWS hiring manager changed the problem on purpose, and good candidates adapted their design [[exaws]]. Practice it inside The design round.",
       table: {
         head: ["Say these four things", "Example"],
         rows: [
@@ -644,7 +653,7 @@
       terms: ["first-version"],
       see: "support#t-r-learn support#t-g-labs se#t-evals",
       what: "You get a tool, a document or a small language that you have never seen, and then tasks that use it. The point is how fast and how carefully you learn. It may be a real library, one of the company's own products, or an invented language that works like SQL. Then you change or extend something with it, step by step.",
-      why: "As a round it is known mostly from Palantir, 1 of 10 named forward deployed employers. [[tally_fde]] Palantir's timeline for students names it next to decomposition. [[pal_students]] One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] No solutions engineer source names it, but GTM engineer hiring measures it. Clay's guide for hiring GTM engineers looks for people who learn by tinkering, and a Clay posting expects candidates who have not used Clay to show growing skill with it during the interviews. [[clay_hire clay_job]] The question bank of 2026-12-23 (research note 45) has 6 of 417 rows on learning fast. 4 of them are Palantir learning rounds, with 8 reports from January 2025 to December 2026: an invented query language from its documentation, a library or a database format from its documentation, and one of its own products, with rules added after each answer. [[qb2_bank qb2_pal_lr1 qb2_pal_lr2 qb2_pal_lr3 qb2_pal_lr4 qb2_pal_lib qb2_pal_lib2]] One candidate says that you can't really prepare for it. [[qb2_pal_lr5]] That is one opinion: the steps below can be practiced. So it is More important for forward deployed jobs, and for any loop that names a learning round.",
+      why: "It is More important for forward deployed jobs, and for any loop that names a learning round. Most of what we know is from Palantir, with 8 reports from January 2025 to December 2026 [[qb2_pal_lr1 qb2_pal_lr2 qb2_pal_lr3 qb2_pal_lr4 qb2_pal_lib qb2_pal_lib2]]. One candidate says that you can't really prepare for it [[qb2_pal_lr5]], but you can practice the steps below.",
       table: {
         head: ["Minutes", "What you do"],
         rows: [
@@ -656,7 +665,9 @@
       },
       more: [
         "**Where the plan comes from.** The first ten minutes above follow an open guide. [[dg_fde]]",
-        "**A research paper round.** Less important, unless a loop names it. One Scale AI applied AI loop in the question bank of 2026-12-23 had a round where you read a research paper and then answer questions about it. [[qb2_scale_paper]] Read in passes: about ten minutes for the title, the abstract, the introduction, the headings and the conclusion, then up to an hour for the figures and the method, with an eye on the axes and the error bars. [[qb5_keshav]] The questions such a round asks are under What they ask next, in this topic, from \"Here is a research paper\" on. On the Scenarios page, \"A research paper in fifteen minutes\" is a made-up paper to practice with."
+        "**A research paper round.** Less important, unless a loop names it. One Scale AI applied AI loop in the question bank of 2026-12-23 had a round where you read a research paper and then answer questions about it. [[qb2_scale_paper]] Read in passes: about ten minutes for the title, the abstract, the introduction, the headings and the conclusion, then up to an hour for the figures and the method, with an eye on the axes and the error bars. [[qb5_keshav]] The questions such a round asks are under What they ask next, in this topic, from \"Here is a research paper\" on. On the Scenarios page, \"A research paper in fifteen minutes\" is a made-up paper to practice with.",
+        "**What Palantir's rounds used.** An invented query language, a library or a database format, each from its documentation, or one of its own products, with rules added after each answer. A prep site says to be quick in normal SQL first [[pf_pal]]. One infrastructure candidate had this round next to a vague problem and a debugging round [[c_palinf]].",
+        "**GTM engineer jobs measure it, too.** Clay's hiring guide looks for people who learn by tinkering, and a Clay posting expects growing skill with the product during the interviews [[clay_hire clay_job]]."
       ],
       breaks: [
         "Typing after one minute of reading.",
@@ -698,7 +709,7 @@
       terms: ["clarifying-question", "first-version"],
       see: "support#t-r-trial",
       what: "Some startups want to work with you before they decide. It can be half a day, a full day or two days, in their office or at a customer. You get a real task, or one that is close to it. 4 of the 10 postings with a trial say that it is paid. If yours does not say, ask.",
-      why: "8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] None of the 10 named forward deployed employers, which are larger, has one. [[tally_fde]] GTM engineer loops use it more: 3 of the 8 that print their steps have a work trial. HUD's lasts 5 days, Weave's 3 to 5 paid days, and Reason's (listed before as Folsom AI) 1 to 3 paid days in person. [[tally_se hud weave folsom]] Among 24 implementation employers, 2 have a paid day or a day of shadowing the team. [[tally_fde]] So it stays Less important. If the posting prints a trial, treat it as More important.",
+      why: "8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs, all at small companies [[tally]]. Larger forward deployed employers have none [[tally_fde]]. For GTM engineers it is more common, at 3 of the 8 that print their steps [[tally_se]]. If the posting prints a trial, treat it as More important.",
       table: {
         head: ["When", "What you do", "What you say"],
         rows: [
@@ -710,7 +721,7 @@
       },
       more: [
         "**This plan is ours, for one day.**",
-        "**What small companies print.** Zymbly's is paid and takes place at a customer, where you speak to the users. [[zymbly]] Arini's is two days on one project. [[arini]] The Prompting Company pays for a short real task. [[prompting]] PostHog has a paid day for its sales and customer success jobs. In customer success you do not work with real customers that day, because it calls that risky. [[posthog]]"
+        "**What small companies print.** Zymbly's is paid and takes place at a customer, where you speak to the users. [[zymbly]] Arini's is two days on one project. [[arini]] The Prompting Company pays for a short real task. [[prompting]] PostHog has a paid day for its sales and customer success jobs. In customer success you do not work with real customers that day, because it calls that risky. [[posthog]] HUD's trial lasts 5 days, Weave's 3 to 5 paid days, and Reason's (listed before as Folsom AI) 1 to 3 paid days in person. [[hud weave folsom]]"
       ],
       breaks: [
         "Working in silence all day, and showing everything at five o'clock.",
@@ -845,7 +856,7 @@
       terms: ["field-map", "data-migration-validation", "user-acceptance-test", "cutover", "hypercare", "pivot", "xlookup"],
       see: "design#t-crm design#t-golive design#t-migrate bi#t-sql",
       what: "You take a customer from the signed contract to daily use: plan, data, connections, training, going live. The titles are implementation analyst, consultant, specialist or engineer. The work is close to forward deployed work, with more planning and less new code.",
-      why: "For implementation engineers, consultants and specialists, a case study, take-home or work sample is in the interviews of 12 of 24 employers, and 7 of the 24 have you present a case or a topic. A mock customer call is rarer, at 3 of 24. For implementation analysts, a SQL test is in the interviews of 6 of 8 employers, and an Excel test in 4 of 8. [[tally_fde]] Most of this comes from short excerpts of reviews, many of them old, so read each number as a lower limit.",
+      why: "For implementation engineers, consultants and specialists, 12 of 24 employers use a case study, a take-home or a work sample, and 7 have you present a case or a topic. For implementation analysts, 6 of 8 employers give a SQL test, and 4 an Excel test [[tally_fde]]. Most of this comes from short excerpts of reviews, so read each number as a lower limit.",
       table: {
         head: ["Stage", "What they ask about it"],
         rows: [
@@ -910,7 +921,7 @@
       terms: ["deployment-strategist", "problem-statement", "work-and-waiting-time"],
       see: "design#t-kinds design#t-agents",
       what: "You find out where a customer should use the product, prove that it pays, and get people to use it. There is less code than in a forward deployed job, and more presenting to leaders.",
-      why: "The job is newer and rarer. Mistral prints its steps. [[mistral_jobs]] Palantir prints none for its deployment strategists, only an engineering timeline for students and new graduates, so most of what we know rests on candidate reports and prep sites. [[pal_students tally_fde]] The rounds are close to those for forward deployed engineers: a vague problem, a talk and a customer. If you apply to Palantir or to one of its partner firms, treat it as More important.",
+      why: "The rounds are close to those for forward deployed engineers: a vague problem, a talk and a customer. Mistral prints its steps [[mistral_jobs]]. Palantir prints none for this title, so most of what we know rests on candidate reports and prep sites [[pal_students tally_fde]]. If you apply to Palantir or to one of its partner firms, treat it as More important.",
       table: {
         head: ["Employer", "What is printed or reported"],
         rows: [
@@ -957,7 +968,7 @@
       terms: ["mock-demo", "coachability", "recruiter-screen", "panel-interview"],
       see: "support#t-r-learn support#t-g-fail",
       what: "An entry-level job on a solutions engineering team. In Talkdesk's associate posting, you support the team and work with account executives on discovery, demos and technical documents. [[talkdesk_job]] The loop is lighter on technical depth, but the demo to a panel stays.",
-      why: "None of the 5 junior employers whose postings we read prints its steps. Reports exist for 2 employers, Talkdesk and Salesforce. Both had a recruiter, a hiring manager, and a demo or case for a panel, with a current solutions engineer to help you prepare. Neither had a coding or design round. [[tally_se]] Talkdesk's own page gives the general order for many roles: a recruiter, the manager and the team, then a challenge or a panel. [[talkdesk]] The evidence is thin, and part of the Salesforce reports is from 2017 and 2018, so it stays Less important. The rounds are those of a solutions engineer loop, only lighter.",
+      why: "The rounds are those of a solutions engineer loop, only lighter. The evidence is thin: reports exist for 2 employers, Talkdesk and Salesforce, and some are from 2017 and 2018. Both had a recruiter, a hiring manager, and a demo or case for a panel, with a current solutions engineer to help you prepare [[tally_se]].",
       table: {
         head: ["Step", "What reports show", "Employers, of 2"],
         rows: [
@@ -1004,7 +1015,7 @@
       terms: ["partner-solutions-architect", "interview-loop", "star-method"],
       see: "design#t-apidesign design#t-clouds support#t-y-stories",
       what: "You work with partner companies, such as consulting firms and software makers that build on the product, more than with buyers. You advise their engineers on how to build, and help them sell it. At AWS, partner teams own the strategy, recruiting, development and growth of partners. [[aws_psa]] Shopify's partner architect advises tax and cross-border partners during their builds, without necessarily doing the build, and keeps them on a timeline to adoption. [[shopify_psa]]",
-      why: "Only 2 of the 24 partner employers in our pull of job boards print their steps: Databricks, in 1 of its 4 partner postings, and Glean, which prints one step. Shopify, outside that pull, prints its steps on its own site. None of these partner sources has a mock discovery call or a demo to a buyer. [[tally_se]] The split at AWS rests on one reply from 2022. [[c_awspsa]] So it stays Less important. When you apply for this title, treat it as More important.",
+      why: "When you apply for this title, treat it as More important. Only 2 of the 24 partner employers in our pull of job boards print their steps, Databricks and Glean. Shopify prints its own. None of these sources has a mock discovery call or a demo to a buyer [[tally_se]]. The split at AWS rests on one reply from 2022 [[c_awspsa]].",
       table: {
         head: ["Employer", "What is printed or reported"],
         rows: [
@@ -1105,7 +1116,7 @@
       terms: ["professional-services", "statement-of-work", "star-method", "bar-raiser", "interview-loop", "work-style-assessment"],
       see: "support#t-y-stories design#t-clouds design#t-basics design#t-mlsystem",
       what: "You deliver paid projects for customers, such as migrations, builds and training, under a statement of work. At AWS the team is called Professional Services, or ProServe, and its interviews follow Amazon's steps. At software companies the job is close to implementation.",
-      why: "Of 9 ProServe reports with a link, 7 had Leadership Principle questions, and 6 a phone screen, which in 4 of them mixed technical questions with the principles. 4 describe the loop, and 3 had some coding. Only 2 of the 9 are from 2024 to 2026. [[tally_fde]] AWS itself prints the assessments, the phone interview and the loop, and tells every candidate to prepare stories for the principles. [[aws_hire]] At software companies, 3 of 4 similar delivery jobs have a case study that you present. [[tally_fde]]",
+      why: "Of 9 ProServe reports with a link, 7 had Leadership Principle questions, 6 a phone screen, and 3 some coding. Only 2 of the 9 are from 2024 to 2026 [[tally_fde]]. AWS itself prints the assessments, the phone interview and the loop [[aws_hire]]. At software companies, 3 of 4 similar delivery jobs have a case study that you present [[tally_fde]].",
       table: {
         head: ["Step at AWS", "What it is", "How common"],
         rows: [
@@ -1157,7 +1168,7 @@
       terms: ["workshop", "demo-environment", "workflow-or-agent", "ai-agent"],
       see: "design#t-agents support#t-r-learn devops#t-ai",
       what: "You teach sales and support teams how the product works, and build what helps them learn it: training, demos, quizzes and small tools. One posting for this title includes building quizzes and practical exercises to check that salespeople are ready. [[ovh]] AI enablement titles add building AI tools and flows for other teams. Of 8 AI and automation enablement postings open in December 2026, 7 include this, and 2 name low-code tools such as Power Automate or Zapier. [[enable_jobs patreon_aie conagra_aae]]",
-      why: "We found no report for the two enablement postings that we looked at. In 12 reports and sources for similar enablement jobs, a teaching session is in 4, and building an AI or low-code flow and then explaining it is in 4. [[tally_fde]] Nearly all of these are short excerpts of reviews, so the counts are rough. None of 11 enablement postings open in December 2026 prints its interview steps, but 8 include training other people: sessions, workshops, office hours or training materials. [[enable_jobs]] These interviews look more like teaching and small builds than like forward deployed rounds.",
+      why: "These interviews look more like teaching and small builds than like forward deployed rounds. In 12 reports and sources for similar jobs, 4 have a teaching session, and 4 have you build an AI or low-code flow and then explain it [[tally_fde]]. None of 11 postings open in December 2026 prints its steps, but 8 include training other people [[enable_jobs]].",
       table: {
         head: ["What they ask you to do", "Sources, of 12", "What it looks like"],
         rows: [
@@ -1206,7 +1217,7 @@
       terms: ["soql", "unit-test", "webhook", "rest-api", "ai-agent"],
       see: "design#t-crm design#t-apidesign design#t-agents",
       what: "Salesforce runs on its own platform: records, its own programming language called Apex, page components, automation with Flow, permissions and a sharing model that decide who sees what, and events for other systems. Consultant and architect interviews at Salesforce ask how these work and where they break. Forward deployed interviews add its AI agent product, Agentforce.",
-      why: "Less important in general. More important if you apply to a Salesforce partner firm, a Salesforce consultant job or an Agentforce job. In the question bank of 2026-12-23 (research note 45), 12 of 417 rows ask about the Salesforce platform or its AI work: 7 for technical consultants and architects, 3 for forward deployed engineers, 1 for an AI engineer, and 1 on a prep site's list. [[qb2_bank qb2_sf_tc qb2_sf_ta qb2_pf_sa]] Most of them rest on search summaries of Glassdoor reviews, so read them as topics, not as a script. [[qb2_sf_fde]]",
+      why: "More important if you apply to a Salesforce partner firm, or for a Salesforce consultant or Agentforce job. 12 of 417 reported questions are about the platform or its AI work, 7 of them for technical consultants and architects [[qb2_bank qb2_sf_tc qb2_sf_ta qb2_pf_sa]]. Most rest on search summaries of reviews, so read them as topics, not as a script [[qb2_sf_fde]].",
       table: {
         head: ["Part", "What it is", "What they ask"],
         rows: [

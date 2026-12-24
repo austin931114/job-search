@@ -36,7 +36,7 @@ What was blocked or cut short:
 - **Medium**: WebFetch got 403. The browser read one post (Netflix, low confidence). A 2024 Google DevOps post had been deleted by its author (HTTP 410).
 - **Substack** (The Reliability Whisperer): free previews read; paid parts not read.
 - **Blind**: four posts read in the browser; later posts rendered without text and were skipped.
-- **A 2024 Google SRE blog** (jgao1025.gitlab.io) now returns 404; one fact from its search summary is kept, marked snippet.
+- **A 2024 Google SRE blog** (a candidate's personal blog, no link: the address names a private person) now returns 404; one fact from its search summary is kept, marked snippet.
 
 ## 2. Main question table, 2024 to 2026 (counts toward the target)
 
@@ -435,6 +435,6 @@ All read on 2026-12-23. "Date" is the post date (and the interview date where it
 | SADS | [SadServers, Linux and networking screen interview](https://docs.sadservers.com/docs/interviews/linux-networking-filter-interview/) | vendor | undated | browser | SRE-O13, process |
 | GD-* | Glassdoor review pages linked in section 3 | glassdoor | various, mostly undated | snippet | section 3 only |
 | JT-LI | [Jointaro, LinkedIn SRE 2017](https://www.jointaro.com/interviews/companies/linkedin/experiences/sre-sunnyvale-ca-october-1-2017-no-offer-neutral-9204e956/) | other | 2017 | snippet | SRE-O01 |
-| JG-BLOG | [Google interview experience blog, 2024](https://jgao1025.gitlab.io/2024/02/04/Google-interview-experience.html) | blog | 2024-02-04 | snippet (page now 404) | process (60-minute NALSD) |
+| CAND-BLOG | Google interview experience, a candidate's personal blog, 2024 (no link, see section 1) | blog | 2024-02 | snippet (page now 404) | process (60-minute NALSD) |
 
 Sources tried and not usable: 1point3acres Meta PE thread 1112020 (sign-in needed); Glassdoor pages (403 and sign-in wall); Reddit (refused by the browser); a 2024 Google DevOps Medium post (deleted, 410); LockedInAI Datadog page (says its content is AI-generated, so excluded); Blind posts after the first four (no text rendered).

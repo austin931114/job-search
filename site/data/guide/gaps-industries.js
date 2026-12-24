@@ -6386,7 +6386,7 @@ window.GUIDE = (window.GUIDE || []).concat([
               "blockchain, block_date, contract_address, symbol, amount, amount_usd"
             ],
             [
-              "Swaps on DEXs",
+              "Swaps on DEXs (EVM chains)",
               "dex.trades",
               "blockchain, project, block_month, block_time, amount_usd"
             ]

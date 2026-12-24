@@ -456,7 +456,7 @@ Source sites ([counts][counts]):
 - **analytics:** Atlassian, Capital One's careers pages, NIST, Evan Miller's A/B test tools, the Agile Alliance, arXiv, PubMed Central, SAS, the Scrum Guide, SAFe, scikit-learn, Penn State's statistics courses, Columbia public health, OPM, Microsoft Learn, the CFPB, the SEC, Fairfax County, the American Statistical Association and Google's developer docs.
 - **The BI guide's new follow-ups:** Microsoft Learn (Power BI, Fabric and Power Query), Tableau's help pages and blog, and Microsoft Support (Excel).
 
-Candidate reports and prep pages are linked row by row in the banks, not here. Rows about take-homes give the topic only, and no bank or guide links to a candidate's take-home or solution repository.
+Candidate reports and prep pages are linked row by row in the banks, not here (one personal blog has no link, because its address names a private person). Rows about take-homes give the topic only, and no bank or guide links to a candidate's take-home or solution repository.
 
 ## 11. Review 2026-12-23
 

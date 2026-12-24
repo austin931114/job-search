@@ -420,7 +420,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 
 ## 10. Sources
 
-**The bank.** Every row, with its source link, date, role and round, is in the 8 collection files. The scores and the site items for each row are in the 6 map files, and the later pass is in a 7th:
+**The bank.** Every row, with its source, date, role and round, is in the 8 collection files. The sources are linked there, except a few personal blogs whose addresses name private people. The scores and the site items for each row are in the 6 map files, and the later pass is in a 7th:
 - Collection files: [q-tse-api-devtools.md][q-tsea] (52 rows), [q-tse-cloud-vendors.md][q-tsec] (65), [q-tse-data-observability.md][q-tsed] (60), [q-tam.md][q-tam] (48), [q-devops-platform.md][q-dev] (93), [q-sre.md][q-sre] (101), [q-chinese-sources.md][q-zh] (15, SRE), [q-it-analyst-technician.md][q-it] (47).
 - Maps: [map-SUP][m-sup], [map-LINUX][m-linux], [map-CODE][m-code], [map-DEVOPS][m-devops], [map-ITDB][m-itdb], [map-NET][m-net]; later pass: [map-HANDED][m-handed].
 - Method and counts: [00-method.md][method], [01-map-and-fill-brief.md][brief], [02-counts.md][counts]; posting and certificate depth: [depth-certs-and-postings.md][depth].

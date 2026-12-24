@@ -132,7 +132,7 @@ Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/pr
 
 In order of importance:
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: the core of build and release work; it includes the Jenkins, GitHub Actions and GitOps (Argo CD) topics.
-- More important: [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci) `ci`: the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and .NET builds on a Windows build machine.
+- More important: [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci) `ci`: the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and C#/.NET builds on a Windows build machine.
 - More important: [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad) `k8s-bad`: debugging a failed rollout.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: RKE2 and AKS clusters; it includes Helm and node drains.
 - More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: the posting names RKE2 next to AKS; it says who runs the control plane, etcd backups, certificates and upgrades on each.
