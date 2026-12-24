@@ -192,7 +192,7 @@ window.CONCEPTS.add('pm', {
     // risk
     'change-request': { ex: '1-4' },
     'pj-risk': { name: 'Risk', what: 'pm-risk.deep:45', how: 'pm-risk.points:2', ex: 'risk-statement.ex:1', vs: 'pm-risk.points:1', not: 'an issue' },
-    'pj-issue': { name: 'Issue', what: 'pm-risk.deep:46', how: 'pm-risk.deep:17/2-3', ex: 'raid-log.ex:3', vs: '-', also: 'issue-log' },
+    'pj-issue': { name: 'Issue', what: 'pm-risk.deep:46', how: 'pm-risk.deep:17/3-4', ex: 'raid-log.ex:3', vs: '-', also: 'issue-log' },
     'raid-log': { texts: 'pm-risk', ex: '1-2 4' },
     'risk-trigger': { vs: '-' },
     'risk-mitigation': { how: '1-2', ex: '1', vs: '1-2', not: 'a contingency plan', also: 'risk-avoidance risk-transfer' },

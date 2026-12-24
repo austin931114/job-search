@@ -22,7 +22,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     ACED = "https://www.aced.io/experiences/", PH = "https://prachub.com/interview-experiences/",
     CL = "https://platform.claude.com/docs/en/", OA = "https://developers.openai.com/api/docs/guides/",
     LG = "https://docs.langchain.com/oss/python/langgraph/", AX = "https://arxiv.org/abs/",
-    OW = "https://genai.owasp.org/llmrisk/", AN = "https://www.anthropic.com/";
+    OW = "https://genai.owasp.org/llm2026/", AN = "https://www.anthropic.com/";
   window.INTERVIEW.aieng = {
     id: "aieng", roles: ["data-ai", "analyst"], topic: "llm", name: "Applied AI engineering",
     title: "Applied AI engineer interviews: LLMs, RAG, agents and evals",
@@ -139,11 +139,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       a_evals: { g: GUIDE, t: "Anthropic: demystifying evals for AI agents", u: AN + "research/demystifying-evals-for-ai-agents" },
       a_retr: { g: GUIDE, t: "Anthropic: contextual retrieval", u: AN + "research/contextual-retrieval" },
       a_tools: { g: GUIDE, t: "Anthropic: writing effective tools for agents", u: AN + "research/writing-tools-for-agents" },
-      owasp01: { g: GUIDE, t: "OWASP LLM01:2025 Prompt Injection", u: OW + "llm01-prompt-injection/" },
-      owasp02: { g: GUIDE, t: "OWASP LLM02:2025 Sensitive Information Disclosure", u: OW + "llm022025-sensitive-information-disclosure/" },
-      owasp06: { g: GUIDE, t: "OWASP LLM06:2025 Excessive Agency", u: OW + "llm062025-excessive-agency/" },
-      owasp08: { g: GUIDE, t: "OWASP LLM08:2025 Vector and Embedding Weaknesses", u: OW + "llm082025-vector-and-embedding-weaknesses/" },
-      owasp09: { g: GUIDE, t: "OWASP LLM09:2025 Misinformation", u: OW + "llm092025-misinformation/" },
+      // The numbers in these five keys are those of the list of 2025. The titles and links are those of September 2026.
+      owasp01: { g: GUIDE, t: "OWASP LLM01:2026 Prompt Injection", u: OW + "llm012026-prompt-injection/" },
+      owasp02: { g: GUIDE, t: "OWASP LLM02:2026 Sensitive Information Disclosure", u: OW + "llm022026-sensitive-information-disclosure/" },
+      owasp06: { g: GUIDE, t: "OWASP LLM03:2026 Excessive Agency", u: OW + "llm032026-excessive-agency/" },
+      owasp08: { g: GUIDE, t: "OWASP LLM09:2026 Vector and Embedding Weaknesses", u: OW + "llm092026-vector-and-embedding-weaknesses/" },
+      owasp09: { g: GUIDE, t: "OWASP LLM07:2026 Misinformation", u: OW + "llm072026-misinformation/" },
       rulesml: { g: GUIDE, t: "Google: Rules of Machine Learning", u: "https://developers.google.com/machine-learning/guides/rules-of-ml" },
       g_recs: { g: GUIDE, t: "Google machine learning course: recommendation systems overview (candidate generation, scoring, re-ranking)", u: "https://developers.google.com/machine-learning/recommendation/overview/types" },
       g_recs_cand: { g: GUIDE, t: "Google machine learning course: candidate generation and embedding spaces", u: "https://developers.google.com/machine-learning/recommendation/overview/candidate-generation" },

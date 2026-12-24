@@ -1041,7 +1041,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "local": true,
     "short": "Clay's two counts. Actions count the work Clay runs, one for each record enriched or exported. Data Credits pay for data or AI bought from providers through Clay.",
-    "ex": "In a waterfall, you pay credits only for the provider that finds a match.",
+    "ex": "In the Work Email waterfall, you pay credits only for the provider that finds a match. Many other actions charge even when they find nothing.",
     "test": "With your own provider API key, the Data Credit cost goes away, but the Action is still used.",
     "see": [
       "enrichment-waterfall"

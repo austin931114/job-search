@@ -224,7 +224,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       'Raise ContainerStartupHealthCheckTimeoutInSeconds, then create the endpoint again',
       'Make /ping return 200 at once, before the model is loaded',
       'Call UpdateEndpoint on the failed endpoint with a larger instance type and more memory',
-      'Raise the InvokeEndpoint body limit above 6 MB'
+      'Raise the InvokeEndpoint body limit above 25 MB'
     ],
     a: [0],
     e: 'The container must pass its health check within a time limit after it starts. For a large model, raise the start-up health check timeout, and if needed the model download timeout (ModelDataDownloadTimeoutInSeconds), in the endpoint configuration; each allows 60 to 3600 seconds. A Failed endpoint cannot be updated, so delete it and create it again.',
@@ -246,7 +246,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     q: 'An app calls InvokeEndpoint on an InService SageMaker endpoint and gets ModelError with HTTP status 424. What does that tell you, and where do you look next?',
     o: [
       'The container answered with an error; read OriginalStatusCode and OriginalMessage in the error and the container\'s log stream named in LogStreamArn',
-      'The request body was over 6 MB',
+      'The request body was over 25 MB',
       'The endpoint is still starting and the model is not loaded yet',
       'The caller\'s IAM policy does not allow sagemaker:InvokeEndpoint'
     ],

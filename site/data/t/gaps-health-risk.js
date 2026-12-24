@@ -3103,7 +3103,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "The PCI DSS form a smaller merchant or service provider fills in to report its own assessment; which SAQ depends on how it handles card data.",
   "ex": "A store that sends all card entry to a provider's hosted page usually files SAQ A; one that stores card data files SAQ D.",
-  "vs": "An SAQ is a self-assessment; a ROC is written by a QSA after testing. The customized approach can't be used in an SAQ.",
+  "vs": "An SAQ is a self-assessment; a ROC is usually written by a QSA after testing. The customized approach can't be used in an SAQ.",
   "test": "Every SAQ ends with an Attestation of Compliance that the company signs.",
   "see": [
    "roc-aoc",
@@ -3134,7 +3134,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "QSAs"
   ],
   "short": "A person at a firm that the PCI Security Standards Council has qualified to assess companies against PCI DSS and write the Report on Compliance.",
-  "ex": "A Level 1 merchant's yearly ROC is written by a QSA.",
+  "ex": "A Level 1 merchant's yearly ROC is usually written by a QSA.",
   "vs": "An ISA (Internal Security Assessor) is a company's own qualified employee; an ASV (Approved Scanning Vendor) runs the outside quarterly scans.",
   "test": "Who decides whether a QSA is needed? The card brands and the acquirer, by level.",
   "see": [
@@ -3166,7 +3166,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "The ROC is the detailed report of a PCI DSS assessment; the AOC is the official form that declares the result to the acquirer and the card brands.",
   "ex": "A payment gateway gives its AOC to merchants each year, and they check it as part of managing their providers (12.8).",
-  "vs": "A ROC comes from a QSA's testing; an SAQ is a self-assessment. Both end in an AOC.",
+  "vs": "A ROC usually comes from a QSA's testing; an SAQ is a self-assessment. Both end in an AOC.",
   "test": "Ask a provider for its AOC and check the date and the services it covers.",
   "see": [
    "qsa",

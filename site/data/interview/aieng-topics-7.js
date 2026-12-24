@@ -50,7 +50,8 @@
     c_choose: { g: DOC, t: "Claude API: choosing the right model", u: "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model" },
     k_vllmopt: { g: DOC, t: "vLLM: optimization and tuning (preemption, batch limits)", u: "https://docs.vllm.ai/en/latest/configuration/optimization.html" },
     k_vllmpar: { g: DOC, t: "vLLM: parallelism and scaling", u: "https://docs.vllm.ai/en/latest/serving/parallelism_scaling.html" },
-    k_ollama: { g: DOC, t: "Ollama: frequently asked questions (context length, parallel requests)", u: "https://docs.ollama.com/faq" },
+    k_ollama: { g: DOC, t: "Ollama: frequently asked questions (parallel requests)", u: "https://docs.ollama.com/faq" },
+    k_ollamactx: { g: DOC, t: "Ollama: context length", u: "https://docs.ollama.com/context-length" },
     k_sync: { g: DOC, t: "Python documentation: asyncio synchronization (Semaphore)", u: "https://docs.python.org/3/library/asyncio-sync.html" },
     k_awscache: { g: DOC, t: "AWS: best practices for a semantic cache in ElastiCache", u: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-best-practices.html" },
     k_azcache: { g: DOC, t: "Azure API Management: semantic cache lookup policy", u: "https://learn.microsoft.com/en-us/azure/api-management/azure-openai-semantic-cache-lookup-policy" },
@@ -75,7 +76,7 @@
       ] },
       more: [
         "Chain of thought became known in 2022. Eight solved examples with their steps made a large model much better at math word problems [[p_cot]]. A second paper showed that the sentence \"Let's think step by step\" alone already helps [[p_zerocot]].",
-        "What changed since: reasoning models do this by themselves. OpenAI's guide says that \"think step by step\" is unnecessary there and can even make results worse. It says to try without examples first, and to add examples only if needed [[k_oreason]]. On the newest Claude models, thinking can't be switched off. You set how much with an effort level [[k_opus56]].",
+        "What changed since: reasoning models do this by themselves. OpenAI's guide says that \"think step by step\" is unnecessary there and can even make results worse. It says to try without examples first, and to add examples only if needed [[k_oreason]]. On the large new Claude models, such as Opus 5.6 and Sonnet 5.6, thinking can't be switched off. On Haiku 5.5 it can. You set how much with an effort level [[k_opus56 c_sampling]].",
         "Examples must agree with the rules. If the text says \"one sentence\" and the examples show three, the model follows the examples or mixes both."
       ],
       ex: { label: "A few-shot prompt for sorting support mails (a prompt, not code)", code: "Sort the mail into one group: billing, delivery, account, or none.\nAnswer with the group only.\n\nMail: I was charged twice for order 5512.\nGroup: billing\n\nMail: The parcel says delivered, but nothing is here. I also want my money back.\nGroup: delivery\n\nMail: Great service, thank you!\nGroup: none\n\nMail: {the new mail}\nGroup:", note: "Made-up mails. The third example is the important one: it shows what to do when nothing fits. The examples are short, all have the same form, and they cover different groups." },
@@ -271,13 +272,13 @@
       table: { head: ["", "Ollama", "vLLM"], rows: [
         ["Made for", "One developer, a demo, a small team", "Many users at once, on GPU servers"],
         ["Strength", "Runs in minutes, also on a laptop", "High throughput: requests share the GPU, and memory is used in blocks [[vllm]]"],
-        ["Watch out", "A short context by default, and usually one request at a time per model", "Needs planning: memory, batch limits, watching the queue"]
+        ["Watch out", "On a small card, a short context by default, and usually one request at a time per model", "Needs planning: memory, batch limits, watching the queue"]
       ] },
       more: [
         "Memory for the weights: the number of parameters times the bytes per number. 8 billion parameters need 16 GB with 16 bits, 8 GB with 8 bits and 4 GB with 4 bits. That is quantization: numbers with fewer bits. You save memory and lose a little quality, so test it on your cases [[hf_quant]].",
         "Then comes the KV cache, which grows with every token of every open chat (see the topic The KV cache, and why generation is slow). It is often the real limit. When vLLM runs out of space for it, it stops some requests and computes them again later, which makes them slow [[k_vllmopt]].",
         "Several GPUs: if the model fits on one, use one, and run more copies for more users. If it doesn't fit, tensor parallelism splits each layer over the GPUs of one machine. Over several machines, pipeline parallelism gives each machine some of the layers [[k_vllmpar]].",
-        "Ollama starts with a context of 4,096 tokens unless you change it. Parallel requests make the memory for the context grow, and most setups start with one request at a time per model [[k_ollama]]."
+        "Ollama picks the context by the memory of the graphics card: about 4,000 tokens below 24 GB, 32,000 from there, and 256,000 from 48 GB [[k_ollamactx]]. Parallel requests make the memory for the context grow, and most setups start with one request at a time per model [[k_ollama]]."
       ],
       ex: { label: "How much memory? Weights and KV cache (tested with python3 -I)", code: "def gigabytes(b):\n    return round(b / 1e9, 1)\n\nparams = 8e9                                       # a model with 8 billion numbers\nfor name, size in ((\"16 bit\", 2), (\"8 bit\", 1), (\"4 bit\", 0.5)):\n    print(name, gigabytes(params * size), \"GB for the weights\")     # 16.0, 8.0, 4.0\n\nlayers, kv_heads, head_size = 32, 8, 128           # read these from the model's config file\nper_token = 2 * layers * kv_heads * head_size * 2  # a key and a value, in every layer, 2 bytes per number\nprint(per_token, \"bytes per token\")                # 131072 bytes per token\nprint(gigabytes(per_token * 8_000 * 20), \"GB for 20 chats of 8,000 tokens\")   # 21.0 GB for 20 chats of 8,000 tokens", note: "An example of a model with 8 billion parameters, 32 layers and 8 key-value heads of 128 numbers. Read the real values from the model's config file. With 16 bits, the weights need 16 GB, and 20 long chats need another 21 GB. So the chats need more than the model." },
       breaks: [
@@ -306,7 +307,7 @@
         { q: "How do you split a model over several GPUs?", a: "With tensor parallelism, each GPU computes a part of every layer, and they exchange results all the time. So they should sit in one machine with a fast link. With pipeline parallelism, each GPU has some of the layers and passes its result on. That works over several machines." },
         { q: "It gets slow with 50 users. Where do you look?", a: "At the queue and the KV cache first. If requests wait, or are stopped and computed again, the memory is full. Then I limit the context, allow fewer requests at once, use a smaller version, or add another copy." }
       ],
-      s: "bank2 n_infosys_local n_capgemini_llm n_point72 hf_quant k_vllmopt k_vllmpar k_ollama vllm"
+      s: "bank2 n_infosys_local n_capgemini_llm n_point72 hf_quant k_vllmopt k_vllmpar k_ollama k_ollamactx vllm"
     },
 
     {

@@ -1372,7 +1372,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "vector index"
     ],
     "short": "A data store that holds embeddings and quickly finds the ones nearest to a query vector, which is how RAG finds relevant passages.",
-    "more": "It keeps each vector with its source text and metadata. As of December 2026, Amazon Bedrock Knowledge Bases can use Amazon OpenSearch Serverless, Amazon S3 Vectors, Aurora PostgreSQL and others as the vector store.",
+    "more": "It keeps each vector with its source text and metadata. As of December 2026, a customer-managed knowledge base in Amazon Bedrock can use Amazon OpenSearch Serverless, Amazon S3 Vectors, Aurora PostgreSQL and others as the vector store.",
     "ex": "A knowledge base holds 50,000 policy chunks as vectors. A question is embedded, and the vector store returns the five closest chunks in milliseconds.",
     "vs": "A relational database finds rows by exact values or ranges. A vector database finds items by similarity of meaning.",
     "test": "A vector database stores and searches embeddings for RAG. It is not a safety feature or a training service; Guardrails and SageMaker AI do those jobs.",
@@ -1466,7 +1466,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "data-ai-prep:rag",
         "term": "RAG",
         "short": "A pattern that retrieves relevant content at query time and passes it to the model to ground the answer.",
-        "more": "Pipeline: ingest, chunk, embed, index, retrieve (often hybrid), rerank, then generate with citations. Azure AI Search docs describe classic RAG (one query, your code calls the LLM) and agentic retrieval (an LLM plans subqueries over a knowledge base). Quality depends on what is retrieved.",
+        "more": "Pipeline: ingest, chunk, embed, index, retrieve (often hybrid), rerank, then generate with citations. The docs of Foundry IQ (Azure AI Search) describe classic RAG (one query, your code calls the LLM) and agentic retrieval (an LLM plans subqueries over a knowledge base). Quality depends on what is retrieved.",
         "ex": "Question about wire fees: hybrid query returns 5 chunks from the fee schedule; the prompt says answer only from them and cite each source.",
         "vs": "Fine-tuning: changes the model's weights. RAG changes only what the model sees on this request.",
         "test": "Diagnose a bad answer as a retrieval failure or a generation failure before changing anything."
@@ -1533,7 +1533,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "hallucinate"
     ],
     "short": "Output from a generative model that sounds fluent and confident but is false or not supported by any source.",
-    "more": "The model predicts likely text; it does not look facts up. Gaps in its knowledge, vague prompts and a high temperature all make hallucination more likely.",
+    "more": "The model predicts likely text; it does not look facts up. Gaps in its knowledge and vague prompts make hallucination more likely. For temperature, studies disagree. A low one makes answers more repeatable, not more true.",
     "ex": "Asked about a refund policy it never saw, a chatbot invents a 90-day window. With RAG it quotes the real 30-day rule and cites the document.",
     "vs": "Overfitting is a training problem seen on data sets. Drift is quality loss as live data changes. Hallucination is invented content in an answer.",
     "test": "Reduce hallucination by grounding answers in retrieved sources (RAG), asking for citations, and Bedrock Guardrails contextual grounding checks. More epochs, retries or restarts do not help.",
@@ -1648,9 +1648,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Bedrock Knowledge Base",
       "Knowledge Base"
     ],
-    "short": "A managed Amazon Bedrock feature that builds RAG for you: it chunks your documents, embeds them, stores the vectors and retrieves relevant passages at query time.",
-    "more": "Data sources include S3 and other connectors; after documents change, you sync the data source. `Retrieve` returns matching chunks; `RetrieveAndGenerate` also writes an answer that cites its sources.",
-    "ex": "An insurer points a knowledge base at its policy PDFs in S3. Its chatbot calls `RetrieveAndGenerate` and answers with citations to the source files.",
+    "short": "An Amazon Bedrock feature that builds RAG for you: it splits your documents, embeds them, stores the vectors and finds the relevant passages. There are two kinds: managed, which AWS recommends, and customer-managed.",
+    "more": "In a managed one, Bedrock runs everything, including the vector store and the reranking. It has connectors, for example to SharePoint, Confluence and Google Drive, and can filter by the permissions of each document. In a customer-managed one, you run the vector store, and the documents come from S3 or your own source. After documents change, you sync the data source. `Retrieve` returns matching chunks in both kinds. `RetrieveAndGenerate` also writes an answer that cites its sources, but only in a customer-managed one.",
+    "ex": "An insurer points a customer-managed knowledge base at its policy PDFs in S3. Its chatbot calls `RetrieveAndGenerate` and answers with citations to the source files.",
     "test": "Answers must follow documents that change: a knowledge base (RAG), not repeated fine-tuning. Stale answers after a document update: check that the data source was synced.",
     "see": [
       "rag",

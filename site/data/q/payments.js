@@ -262,7 +262,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a judgment vacating the 21-cent cap. That takes effect when the court's mandate issues, due about December 17, 2026 if nobody asked for a rehearing (no report of it by 2026-12-23). Say \"the rule text sets\" rather than \"the current cap is\", and check the docket before an interview. The cap applies to issuers with $10 billion or more in assets.",
+    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a judgment vacating the 21-cent cap. That takes effect only when the court's mandate issues. On December 10, 2026, the Federal Reserve asked the full court to hear the case again, so the cap still applies for now (checked 2026-12-24). Say \"the rule text sets\" rather than \"the current cap is\", and check the docket before an interview. The cap applies to issuers with $10 billion or more in assets.",
     "w": [
       "No raise was announced. The cap was challenged in court.",
       "",

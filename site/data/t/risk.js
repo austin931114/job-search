@@ -95,7 +95,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The observable sign that a risk is becoming an issue or has reached the point where the planned response must start.",
     "more": "A good trigger is specific and measurable, so nobody has to debate whether to act. Triggers can also be early warning indicators that fire before the event itself.",
     "ex": "If the cost performance index drops below 0.90, request extra funding from management.",
-    "test": "Interviewers ask what you do when a trigger fires. Answer: the owner executes the planned response and the item moves to the issue log.",
+    "test": "Interviewers ask what you do when a trigger fires. Answer: the owner carries out the planned response. The item moves to the issue log only when the event has happened, or is certain to happen.",
     "see": [
       "risk-register",
       "issue-log",

@@ -221,7 +221,7 @@ window.CONCEPTS.add('biz', {
     interchange: { how: 'analytics#debitcredit.checks:1', ex: '1', vs: '1', not: 'network fees' },
     'bz-card-chargeback': { name: 'Card chargeback', what: 'chargeback.vs:1', how: 'design#wallet.breaks:4/1-2', ex: '-', vs: '-' },
     'four-party': { how: 'ana-pay.short:1-3', ex: '1', vs: '1', not: 'a three-party network' },
-    'reg-ii': { how: 'ex:1 interchange.test:1', ex: '-', vs: '1', not: 'a rule for credit cards' },
+    'reg-ii': { how: 'ex:1 interchange.test:1-2', ex: '-', vs: '1', not: 'a rule for credit cards' },
     // credit
     fico: { name: 'Credit score', how: 'ex:1', ex: '-', vs: '1', not: 'DTI or LTV' },
     'pd-lgd-ead': { how: 'ana-credit.points:1', ex: '1', vs: '-', also: 'crt' },
@@ -269,7 +269,7 @@ window.CONCEPTS.add('biz', {
     ASU: ['Accounting Standards Update', 'https://www.federalreserve.gov/supervisionreg/topics/faq-new-accounting-standards-on-financial-instruments-credit-losses.htm'],
     VAMP: ['Visa Acquirer Monitoring Program', 'https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf']
   },
-  drop: 'sales-pipeline.more:2 sales-pipeline.test:1 sales-quota.test:1 salesforce-flow.test:1 winit.test:1 model-risk.test:1-3 ana-rpo.ex:1 reg-ii.ex:2 reg-ii.ex:3 ana-pay.trap:2 score-cutoff.vs:1-2 first-party-fraud.test:1 third-party-fraud.test:1 document-verification.test:1 step-up-verification.test:1 sanctions-screening.test:1 fraud-label.test:1 device-intelligence.test:1 first-payment-default.test:1 reject-inference.test:1-2 construction-backlog.test:1 record-type.test:1 score-band-table.test:1 retro-study.test:1 reg-ii.test:1 winit.ex:1 fraud-label.ex:1',
+  drop: 'sales-pipeline.more:2 sales-pipeline.test:1 sales-quota.test:1 salesforce-flow.test:1 winit.test:1 model-risk.test:1-3 ana-rpo.ex:1 reg-ii.ex:2-4 ana-pay.trap:2 score-cutoff.vs:1-2 first-party-fraud.test:1 third-party-fraud.test:1 document-verification.test:1 step-up-verification.test:1 sanctions-screening.test:1 fraud-label.test:1 device-intelligence.test:1 first-payment-default.test:1 reject-inference.test:1-2 construction-backlog.test:1 record-type.test:1 score-band-table.test:1 retro-study.test:1 reg-ii.test:1 winit.ex:1 fraud-label.ex:1',
   rows: {
     facts: {
       formulas: [

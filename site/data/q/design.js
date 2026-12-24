@@ -992,7 +992,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Good to have, but the agent does not attend it.",
       "Better than nothing, but still a model that can be tricked."
     ],
-    "s": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "s": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
     "from": [
       "solutions-design:q30"
     ],
@@ -1442,7 +1442,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Twelve letters did not reach any limit. Look at the real number first.",
       ""
     ],
-    "s": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "s": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
     "from": [
       "solutions-design:q48"
     ],

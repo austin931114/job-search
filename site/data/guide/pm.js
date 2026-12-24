@@ -2028,7 +2028,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "part": "deep",
         "h": "When a risk becomes an issue",
-        "p": "When the trigger fires, the owner carries out the planned response and the item moves to the issue log. An issue is characterized by its consequence, not its probability. Issues can also appear with no prior risk, and they can create new risks. Plan the contingency in advance, so the switch is a decision you already made.",
+        "p": "When the trigger fires, the owner carries out the planned response. The item moves to the issue log only when the event has happened, or is certain to happen. An issue is characterized by its consequence, not its probability. Issues can also appear with no prior risk, and they can create new risks. Plan the contingency in advance, so the switch is a decision you already made.",
         "tier": "more"
       },
       {

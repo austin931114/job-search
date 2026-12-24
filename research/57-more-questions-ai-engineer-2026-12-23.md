@@ -127,7 +127,7 @@ What interviewers call strong: a fixed test set, a metric, a limit that stops a 
 - "MCP starts with `initialize`." The version of 2026-07-28 has no such step and keeps no state between requests.
 - "Use `create_react_agent`." LangChain 1.0 replaced it with `create_agent`.
 - "Build it with the Assistants API." OpenAI shut it down on 2026-08-26.
-- "Ollama is enough for a team." It handles one request at a time in most setups, and its default context is 4,096 tokens.
+- "Ollama is enough for a team." It handles one request at a time in most setups, and on a graphics card with less than 24 GB its default context is about 4,000 tokens (corrected 2026-12-24: [Ollama](https://docs.ollama.com/context-length) picks the context by the memory of the card, up to 256,000 from 48 GB).
 
 ## What was added
 

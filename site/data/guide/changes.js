@@ -2719,7 +2719,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "ul": [
           "**How would you set up the search step today?** Run keyword and vector search together, merge the two lists with Reciprocal Rank Fusion, then rerank the results. That is still the standard advice.",
-          "**When does a long prompt cost more per token?** At OpenAI, once a request passes 272,000 input tokens, the whole request is billed at twice the input price.",
+          "**When does a long prompt cost more per token?** At OpenAI, once a request passes 272,000 input tokens, the whole request is billed at twice the input price and 1.5 times the output price.",
           "**Can one AWS service do keyword and vector search together?** Yes. Amazon S3 Vectors now does full-text search with BM25, a keyword ranking, and hybrid search in the same index."
         ],
         "tier": "more",
@@ -2741,7 +2741,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: every call pays for the whole prompt, and some prices rise past a size (OpenAI bills the whole request at twice the input price once it passes 272,000 input tokens). Retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
+          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: every call pays for the whole prompt, and some prices rise past a size (OpenAI bills the whole request at twice the input price and 1.5 times the output price once it passes 272,000 input tokens). Retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
           "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"Defend your RAG choices with numbers\" explains; Amazon S3 Vectors now does full-text search (BM25, a keyword ranking) and hybrid search in the same index."
         ],
         "tier": "more"

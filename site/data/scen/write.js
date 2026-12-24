@@ -212,7 +212,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "topics": [],
     "title": "Write a weekly status for directors",
-    "scenario": "Write this week's status for two directors. Aim for 120 to 220 words.\n\nFacts: the colocation build for site Reston-2 was green last week. Today the switchgear vendor confirmed a 2-week delay (delivery now 14 March). Switchgear is on the critical path, so energization moves from 1 April to about 12 April. Two recovery options: pay $18,000 for weekend install crews to win back 5 days, or re-sequence cabling ahead of energization to win back 3 days at no cost. You need a decision on the weekend crews by Wednesday.",
+    "scenario": "Write this week's status for two directors. Aim for 120 to 220 words.\n\nFacts: the colocation build for site Reston-2 was green last week. Today the switchgear vendor confirmed an 11-day delay (delivery now 14 March). Switchgear is on the critical path, so energization moves from 1 April to about 12 April. Two recovery options: pay $18,000 for weekend install crews to win back 5 days, or re-sequence cabling ahead of energization to win back 3 days at no cost. You need a decision on the weekend crews by Wednesday.",
     "checks": [
       {
         "label": "States a status color or overall state at the top",
@@ -253,7 +253,7 @@ window.SCEN = (window.SCEN || []).concat([
       "No blame on the vendor, only facts.",
       "Next steps have owners and dates."
     ],
-    "model": "Status: RED. Energization for Reston-2 moves from 1 April to about 12 April. Decision needed by Wednesday.\n\nWhat changed: the switchgear vendor confirmed today that delivery moves 2 weeks, to 14 March. Switchgear is on the critical path, so energization moves about 11 days.\n\nRecovery options:\n1. Re-sequence cabling ahead of energization. Wins back 3 days at no cost. I have started this.\n2. Weekend install crews after delivery. Wins back 5 more days for $18,000.\nWith both, energization lands about 4 April.\n\nRecommendation: approve option 2. The network team has its install crew booked for the week of 6 April, and moving that crew would cost more than the weekend premium.\n\nAsk: approve or decline the $18,000 for weekend crews by Wednesday, so I can confirm the crews by Friday.\n\nNext steps: I confirm the cabling re-sequence with the contractor by Tuesday. I send the vendor's written delivery commitment to you on Thursday. Next update Monday.",
+    "model": "Status: RED. Energization for Reston-2 moves from 1 April to about 12 April. Decision needed by Wednesday.\n\nWhat changed: the switchgear vendor confirmed today that delivery moves 11 days, to 14 March. Switchgear is on the critical path, so energization moves about 11 days.\n\nRecovery options:\n1. Re-sequence cabling ahead of energization. Wins back 3 days at no cost. I have started this.\n2. Weekend install crews after delivery. Wins back 5 more days for $18,000.\nWith both, energization lands about 4 April.\n\nRecommendation: approve option 2. The network team has its install crew booked for the week of 6 April, and moving that crew would cost more than the weekend premium.\n\nAsk: approve or decline the $18,000 for weekend crews by Wednesday, so I can confirm the crews by Friday.\n\nNext steps: I confirm the cabling re-sequence with the contractor by Tuesday. I send the vendor's written delivery commitment to you on Thursday. Next update Monday.",
     "basis": "original",
     "from": [
       "pm-prep:pm-w01"
@@ -449,7 +449,7 @@ window.SCEN = (window.SCEN || []).concat([
         "re": "0\\.81[\\s\\S]*0\\.55|0\\.55[\\s\\S]*0\\.81"
       },
       {
-        "label": "Names the likely driver (higher DTI share)",
+        "label": "Names the higher DTI share as part of the cause",
         "re": "(DTI|debt-to-income|debt to income)"
       },
       {
@@ -473,7 +473,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you avoid jargon such as \"vintage curve\" without explaining it?",
       "Did you separate what the data shows from what you think causes it?"
     ],
-    "model": "Loans made in 2025 are falling behind faster than loans made in 2024. At 12 months old, 0.81% of 2025 loans are 60 or more days late, against 0.55% of 2024 loans at the same age.\n\nThe likely driver is a shift toward borrowers with high debt payments. Loans with a debt-to-income ratio above 45% are 18% of the 2025 group, up from 11%, and they go late about three times as often as the rest.\n\nThis is early: the 2025 loans are only 12 months old, and other factors such as credit score mix may also play a part.\n\nNext step: I will split the rise into the part explained by the DTI shift and the rest, and report back next week.",
+    "model": "Loans made in 2025 are falling behind faster than loans made in 2024. At 12 months old, 0.81% of 2025 loans are 60 or more days late, against 0.55% of 2024 loans at the same age.\n\nA shift toward borrowers with high debt payments explains part of it, about a quarter to a third. Loans with a debt-to-income ratio above 45% are 18% of the 2025 group, up from 11%, and they go late about three times as often as the rest. But even the other 2025 loans are at about 0.60%, above all of 2024, so something else got worse too. I don't know yet what.\n\nThis is early: the 2025 loans are only 12 months old.\n\nNext step: I will look at what changed in the other loans, such as credit scores, and report back next week.",
     "src": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:w01"

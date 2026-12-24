@@ -1467,7 +1467,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A waterfall asks the providers in a set order and stops at the first valid result, and you pay credits only for the provider that finds a match. A validation step costs credits too, and Clay counts Actions for its own work on top.",
+    "e": "This waterfall asks the providers in a set order and stops at the first valid result, and you pay credits only for the provider that finds a match. A validation step costs credits too, and Clay counts Actions for its own work on top.",
     "w": [
       "The waterfall stops at the first valid result, so later providers are not asked for that row.",
       "",

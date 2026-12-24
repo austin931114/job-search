@@ -690,7 +690,7 @@ ANSWER   Question + who is asking --> Search by keyword and meaning,
                        Log, feedback, weekly test set
 ```
 
-- **Why search at all?** A small set of documents can go straight into the prompt. In 2024 Anthropic drew that line at about 200,000 tokens ([Anthropic][ctx-retrieval]). On a current model that is about 220 pages of 500 words. Most Claude models now accept 1 million ([Claude docs][claude-ctx]), so ask how big the set is before you design a search. Corrected 2026-12-23: all four models in Anthropic's current lineup accept 1 million tokens, while some older models still on sale, such as Opus 4.5, take 200,000 ([models overview][claude-models]).
+- **Why search at all?** A small set of documents can go straight into the prompt. In 2024 Anthropic drew that line at about 200,000 tokens ([Anthropic][ctx-retrieval]). On a current model that is about 220 pages of 500 words. Most Claude models now accept 1 million ([Claude docs][claude-ctx]), so ask how big the set is before you design a search. Corrected 2026-12-23: all four models in Anthropic's current lineup accept 1 million tokens, while some older models still on sale, such as Haiku 4.5, take 200,000 ([models overview][claude-models]). Changed 2026-12-24: Opus 4.5, the example here before, ends on 2027-01-22.
 - **Why two kinds of search?** Search by meaning finds "time off" when the user types "vacation". Keyword search finds exact codes and part numbers, which meaning search can miss ([Anthropic][ctx-retrieval]).
 - **Permissions.** Apply them inside the search, not after the answer. Every passage needs its own copy of the document's permissions ([Azure AI Search][az-doclevel]).
 - **Evaluation.** Test retrieval first, then the answer. Microsoft lists groundedness, completeness, utilization, relevance and correctness as measures for the answer ([Microsoft][az-rag-eval]).
@@ -729,7 +729,7 @@ Common follow-ups:
 - **Stale permissions.** Azure AI Search (now also called Foundry IQ) stores permissions as a snapshot for some sources. Microsoft says refresh gives no immediate revocation ([Azure AI Search][az-doclevel]). So tell the customer how long a removed person could still see something, and re-check access at the source for sensitive files. Corrected 2026-12-23: no official rename date was found. Microsoft's docs now print both names together, "Foundry IQ (Azure AI Search)", so expect either name ([Microsoft](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search)).
 - **Right passage, wrong answer.** Microsoft's example is a groundedness of 0.9 with a correctness of 0.4: the system used the right source and drew the wrong conclusion ([Microsoft][az-rag-eval]). That is why one score is not enough.
 - **Index size.** In pgvector, a vector takes 4 bytes per dimension plus 8 ([pgvector][pgvector]). One million passages at 1,536 dimensions is about 6 GB, which fits on one database server.
-- **Security names to know.** OWASP lists prompt injection, including instructions hidden in documents, as LLM01 ([OWASP][owasp-llm01]). It lists leaks between customers in a shared vector store under LLM08, and recommends permission-aware stores ([OWASP][owasp-llm08]).
+- **Security names to know.** OWASP lists prompt injection, including instructions hidden in documents, as LLM01 ([OWASP][owasp-llm01]). It lists leaks between customers in a shared vector store under LLM09, and asks for the tenant filter inside the search query ([OWASP][owasp-llm08]). Corrected 2026-12-24: these are the numbers of the list of 2026. In the list of 2025 it was LLM08.
 
 ### Key terms
 
@@ -1895,8 +1895,8 @@ Ranked by how many different questions each one helps you answer. This list cove
 [openai-guide]: https://openai.com/interview-guide/
 [outbox-aws]: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
 [outreach]: https://support.outreach.io/hc/en-us/articles/204659768
-[owasp-llm01]: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-[owasp-llm08]: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
+[owasp-llm01]: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+[owasp-llm08]: https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/
 [owasp-webhook]: https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html
 [palantir]: https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/
 [palantir-2011]: https://gist.github.com/will-fong/c3bc34b417e7a5c7834311ceb4c473cc

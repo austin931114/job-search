@@ -2236,7 +2236,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**How do you let finance read opportunity amounts without changing the sales profile?** Create a permission set with read access to Opportunity and the fields finance needs, and assign it to them. Sharing settings still decide which records they see, so check those.",
       "**How does a change get from a sandbox to production?** Upload an outbound change set from the sandbox, then validate and deploy the inbound change set in production. Flows arrive switched off, so activate the right version and test again.",
       "**How would you automate something in Salesforce today?** With a record-triggered flow. For example, when a deal is saved as Closed Won, the flow creates a follow-up task for the account owner. For a busy object with complex logic I use Apex, Salesforce's own programming language. I do not start a new Workflow Rule or Process Builder process.",
-      "**An integration stopped working for new users in September 2025. What changed?** Users can no longer use a connected app that the org has not installed. People who had already authorized it keep it, unless it uses the OAuth device flow. So do users with the Approve Uninstalled Connected Apps or Use Any API Client permission. An admin installs the app and sets who may use it."
+      "**An integration stopped working for new users in September 2025. What changed?** Users can no longer use a connected app that the org has not installed. People who had already authorized it keep it, unless it uses the OAuth device flow. Users with the permission Approve Uninstalled Connected Apps can still use it, but Salesforce wants only highly trusted users to have that permission. Since December 2025, Use Any API Client no longer helps. An admin installs the app and sets who may use it."
      ],
      "tier": "more",
      "part": "followups"
@@ -2557,6 +2557,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
       "title": "Salesforce Admins: connected app usage restrictions",
       "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions"
+    },
+    {
+      "title": "Salesforce Help: Use Any API Client no longer opens uninstalled connected apps (from December 8, 2025), read 2026-12-24",
+      "url": "https://help.salesforce.com/s/articleView?id=005228838&language=en_US&type=1"
     },
     {
       "title": "Salesforce: Agentforce pricing",
@@ -6324,7 +6328,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Meta changed its windows in 2026: since January 12, 2026, its Ads Insights API no longer returns the 7-day view and 28-day view windows. The 1-day, 7-day and 28-day click windows, 1-day engaged view and 1-day view remain, so a 2025 report built on 7-day view numbers has no like-for-like number in 2026.",
+     "p": "Meta changed its windows in 2026: since January 12, 2026, its Ads Insights API no longer returns the 7-day view and 28-day view windows. The 1-day, 7-day and 28-day click windows, 1-day engaged view and 1-day view remain. But in March 2026 Meta also narrowed what counts as a click. For website and in-store conversions, only link clicks do. Shares, saves and other clicks moved to engaged view, now called engage-through attribution. So neither the view numbers nor the click numbers of 2025 match 2026 like for like.",
      "tier": "less",
      "part": "deep"
     },
@@ -6609,6 +6613,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Ads Insights API Metric Availability Updates (Meta for Developers, 2025-10-16), read 2026-12-23",
      "url": "https://developers.facebook.com/blog/post/2025/10/16/ads-insights-api-metric-availability-updates/",
      "why": "7-day view and 28-day view windows no longer returned from January 12, 2026, and the windows that remain"
+    },
+    {
+     "title": "Simplifying Ad Measurement for a Social-First World (Meta, 2026-03-03), read 2026-12-24",
+     "url": "https://business.meta.com/news/click-attribution/?locale=en_US",
+     "why": "Only link clicks count as clicks for website and in-store conversions, and engaged view became engage-through attribution"
     },
     {
      "title": "Attribution Components (Adobe Analytics), read 2026-12-23",

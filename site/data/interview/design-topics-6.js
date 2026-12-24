@@ -117,7 +117,7 @@
           note: "Tested in SQLite 3.51: 12 servers hand out 40 jobs to 10 couriers at the same moment. 10 offers go out, one for each courier. An old offer blocks its courier until the job moves on, so a job that looks for old offers runs every second." }
       ],
       deep: [
-        "**Ready-made tools.** For places that stand still: PostGIS, where `ST_DWithin` takes meters and uses an index [[postgis_dwithin]]. For things that move: Redis with GEOADD and GEOSEARCH [[redis_geoadd redis_geosearch]]. H3 is a grid of hexagons in 16 sizes [[h3_docs]].",
+        "**Ready-made tools.** For places that stand still: PostGIS, where `ST_DWithin` takes meters on the `geography` type and uses an index [[postgis_dwithin]]. For things that move: Redis with GEOADD and GEOSEARCH [[redis_geoadd redis_geosearch]]. H3 is a grid of hexagons in 16 sizes [[h3_docs]].",
         "**Geohash.** A short text for a square. The same beginning means that two places are close. The reverse isn't true: two neighbors on both sides of a border can have different beginnings [[wiki_geohash]]. So always look at the squares around, too.",
         "**Leave the grid when you are busy.** When a courier takes a job, take the name out of the square. Then a search meets only free ones."
       ],

@@ -96,7 +96,7 @@
     {
       id: "r-fresh", group: "rag", imp: "less",
       title: "Stale, duplicate and conflicting documents, and citations",
-      why: "Asked as a follow-up more than as an opening question: 3 times in our count, twice at Infosys, about stale documents and answers that contradict them [[infosys_agent]]. OWASP lists conflicting sources as a RAG risk [[owasp08]].",
+      why: "Asked as a follow-up more than as an opening question: 3 times in our count, twice at Infosys, about stale documents and answers that contradict them [[infosys_agent]]. OWASP names incomplete or stale context as one cause of misinformation [[owasp09]].",
       what: "A RAG system is only as current as its index. Old versions, copies and documents that disagree lead to answers that sound sure and are wrong. Citations let the user, and your own checks, see which passage each claim came from.",
       terms: ["grounding", "groundedness-evaluator"],
       see: "design#t-rag",
@@ -130,7 +130,7 @@
         { q: "What if the retrieved documents contradict what the model believes?", a: "For facts about the company the documents win, so the prompt says to answer from them only. If they do not cover the question, the assistant says so instead of filling in from memory." },
         { q: "A separate ML model predicts a late delivery, but the retrieved shipping record says it is on time. What does the agent do?", a: "Set the rule in advance, in code and in the prompt: for example, the live record wins over the prediction, and both win over the model's own memory. Pass the prediction as structured fields, such as the value, its confidence and the model version, so the agent cannot read it as a fact. Show both with their sources, and send conflicts and low-confidence predictions to a person [[infosys_agent]]." }
       ],
-      s: "owasp08 c_halluc infosys_agent ph_rag"
+      s: "owasp09 c_halluc infosys_agent ph_rag"
     },
     {
       id: "r-access", group: "rag", imp: "more",
@@ -140,7 +140,7 @@
       terms: ["permission-filter", "security-trimming", "tenant-isolation"],
       see: "design#t-rag",
       more: [
-        "OWASP asks for permission-aware vector stores and strict logical partitioning between groups of users [[owasp08]].",
+        "OWASP asks for access control on each chunk, for a tenant filter inside the search query, and for separate indexes where the data is very sensitive [[owasp08]].",
         "For many customers on one system, partition by tenant: a separate index, or a tenant filter that code adds to every query, never the model.",
         "Filter inside the search, not after it. If you take the top 5 and then drop the ones the user may not see, the model may get nothing useful."
       ],

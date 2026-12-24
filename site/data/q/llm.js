@@ -120,7 +120,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "data-ai": "more"
     },
-    "q": "A RAG index over credit union product documents uses pure vector search. Members who type an exact product code such as `HELOC-27B` or a form number often get chunks about similar products instead of the exact one. Conceptual questions work well. What change does the Azure AI Search documentation point to?",
+    "q": "A RAG index over credit union product documents uses pure vector search. Members who type an exact product code such as `HELOC-27B` or a form number often get chunks about similar products instead of the exact one. Conceptual questions work well. What change does the Foundry IQ (Azure AI Search) documentation point to?",
     "o": [
       "Raise `k` on the vector query from 10 to 50.",
       "Use a hybrid query: `search` text plus `vectorQueries` in one request, with results merged by RRF.",
@@ -154,7 +154,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "data-ai": "skip"
     },
-    "q": "A hybrid query runs one BM25 query and one vector query. Azure AI Search fuses them with RRF, where each list adds `1/(rank + k)` and `k` is 60. Which document ranks first in the fused result?",
+    "q": "A hybrid query runs one BM25 query and one vector query. Foundry IQ (Azure AI Search) fuses them with RRF, where each list adds `1/(rank + k)` and `k` is 60. Which document ranks first in the fused result?",
     "x": "doc   BM25 rank   vector rank\nA     1           not returned\nB     2           2\nC     not returned 1",
     "o": [
       "A, because it is the top keyword match.",
@@ -223,7 +223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "data-ai": "more"
     },
-    "q": "A member-services chatbot retrieves from one Azure AI Search index that holds public FAQs and internal HR policies. Each document has a `group_ids` field. Testers find that any signed-in user can get HR policy text in answers. Which design follows the documented security filter pattern?",
+    "q": "A member-services chatbot retrieves from one Foundry IQ (Azure AI Search) index that holds public FAQs and internal HR policies. Each document has a `group_ids` field. Testers find that any signed-in user can get HR policy text in answers. Which design follows the documented security filter pattern?",
     "o": [
       "Set `group_ids` to `retrievable: false` so restricted documents are hidden.",
       "Tell the model in the system prompt not to quote HR documents to non-HR users.",
@@ -233,7 +233,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "The security filter pattern stores principal IDs in a `Collection(Edm.String)` field that is filterable and not retrievable, then applies a `search.in` filter on every query. The principal is just a string: your app must authenticate the user, get trusted group values, and prevent bypasses. Azure AI Search also has built-in access control list (ACL) support for document-level authorization; this filter pattern is for solutions that cannot use it.",
+    "e": "The security filter pattern stores principal IDs in a `Collection(Edm.String)` field that is filterable and not retrievable, then applies a `search.in` filter on every query. The principal is just a string: your app must authenticate the user, get trusted group values, and prevent bypasses. Foundry IQ (Azure AI Search) also has built-in access control list (ACL) support for document-level authorization; this filter pattern is for solutions that cannot use it.",
     "w": [
       "`retrievable: false` hides the field from results. It does not hide documents and is not a security control on its own.",
       "A prompt is not access control. The restricted text has already reached the model.",
@@ -267,7 +267,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Overlap repeats a small amount of text between neighboring chunks so context carries across the boundary. The Azure AI Search chunking guide recommends starting with 512 tokens (about 2,000 characters) and 25 percent overlap, then tuning by content type. Chunking also keeps input under model limits, such as the roughly 8,000 input tokens of text-embedding-3-small (8,191 in the Azure docs, 8,192 in OpenAI's guide, as of December 2026).",
+    "e": "Overlap repeats a small amount of text between neighboring chunks so context carries across the boundary. The chunking guide of Foundry IQ (Azure AI Search) recommends starting with 512 tokens (about 2,000 characters) and 25 percent overlap, then tuning by content type. Chunking also keeps input under model limits, such as the roughly 8,000 input tokens of text-embedding-3-small (8,191 in the Azure docs, 8,192 in OpenAI's guide, as of December 2026).",
     "w": [
       "Long PDFs exceed embedding input limits, and one vector represents a document with many topics poorly.",
       "",
@@ -862,7 +862,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "data-ai": "less"
     },
-    "q": "A teammate's prototype finds similar documents with a FAISS IVF index (`nlist` 4,096, `nprobe` 8). FAISS is an open-source library for vector search. The documents now move to Azure AI Search. Which two statements are true (checked 2026-12-23)? (Select 2)",
+    "q": "A teammate's prototype finds similar documents with a FAISS IVF index (`nlist` 4,096, `nprobe` 8). FAISS is an open-source library for vector search. The documents now move to Foundry IQ (Azure AI Search). Which two statements are true (checked 2026-12-23)? (Select 2)",
     "o": [
       "It offers HNSW and exhaustive KNN but not IVF, so you tune HNSW's settings instead of `nlist` and `nprobe`.",
       "To count the neighbors that HNSW misses, run the same queries with `\"exhaustive\": true` and compare the results.",

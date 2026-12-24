@@ -6120,7 +6120,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "short",
     "h": "Short answer",
     "ask": "What do you know about PCI DSS, and how does a company prove it complies?",
-    "p": "PCI DSS is the card industry's security standard for any business that handles card data. The card brands and the acquirer (the merchant's bank) decide the report type: the largest get a Report on Compliance (ROC) from a Qualified Security Assessor (QSA), most others file a Self-Assessment Questionnaire (SAQ), and both end in an Attestation of Compliance (AOC). Scope is the cardholder data environment (CDE), the systems touching card data; segmentation and tokenization shrink it.",
+    "p": "PCI DSS is the card industry's security standard for any business that handles card data. The card brands and the acquirer (the merchant's bank) decide the report type: the largest get a Report on Compliance (ROC), usually from a Qualified Security Assessor (QSA), most others file a Self-Assessment Questionnaire (SAQ), and both end in an Attestation of Compliance (AOC). Scope is the cardholder data environment (CDE), the systems touching card data; segmentation and tokenization shrink it.",
     "tier": "more"
    },
    {
@@ -6130,7 +6130,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "**PCI DSS v4.0.1** (June 2024) is the current version, and 51 future-dated requirements became mandatory on March 31, 2025, such as MFA (multi-factor authentication) for all non-console access into the CDE (8.4.2).",
      "Twelve requirements sit under six goals: a secure network and systems (1 and 2), protect account data (3 and 4), manage vulnerabilities (5 and 6), strong access control (7, 8 and 9), monitor and test networks (10 and 11), and a security policy program (12).",
      "**Segmentation** (network controls that cut the CDE off from other networks) and **tokenization** (replacing the card number with a stand-in value) shrink the CDE, but the token vault and anything that can turn a token back into a card number stay in scope.",
-     "Each card brand sets its own levels: for Visa, a merchant with over 6 million Visa transactions a year, or a service provider with over 300,000, is Level 1 and needs a yearly ROC by a QSA.",
+     "Each card brand sets its own levels: for Visa, a merchant with over 6 million Visa transactions a year, or a service provider with over 300,000, is Level 1 and needs a yearly ROC, usually by a QSA.",
      "A requirement that can't be met as written needs a **compensating control** (for a documented technical or business constraint) or the **customized approach** (meeting its stated objective with your own design, backed by a targeted risk analysis), and the customized approach can't be used in an SAQ, so it needs a ROC."
     ],
     "tier": "more"
@@ -6146,7 +6146,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Follow-up questions",
     "ul": [
      "**What is an ASV?** An Approved Scanning Vendor: a firm the Council approves to run the outside vulnerability scans that 11.3.2 asks for at least once every three months.",
-     "**Is a QSA always needed?** No. Level 1 needs a QSA's ROC; others self-assess, though a brand or acquirer can ask for a QSA or an Internal Security Assessor (ISA, a Council-qualified employee).",
+     "**Is a QSA always needed?** No. A Level 1 merchant needs a yearly ROC, usually from a QSA. Visa also accepts one from the merchant's own internal auditor, if an officer of the company signs it. It recommends that this person is certified as an Internal Security Assessor (ISA). A Level 1 service provider needs a QSA. Others self-assess, though a brand or acquirer can ask for more.",
      "**Does tokenization make a business compliant?** No. It can take systems out of scope, but the token system and vault stay in scope, and the business still validates every year.",
      "**What does the PM own in a PCI assessment?** The calendar and the evidence list: scoping call, evidence requests, fieldwork, draft ROC, quality review, final ROC and AOC, then next year's dates.",
      "**How long must logs be kept?** At least 12 months, with the latest three months ready to analyze at once (10.5.1)."
@@ -6195,7 +6195,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "A business proves compliance once a year, either with an SAQ that it completes itself or with a ROC that a QSA writes after testing. Both end in an AOC, which goes to the acquirer or the card brands with the scan reports.",
+    "p": "A business proves compliance once a year, either with an SAQ that it completes itself or with a ROC, which a QSA usually writes after testing. Both end in an AOC, which goes to the acquirer or the card brands with the scan reports.",
     "tier": "less"
    },
    {
@@ -6277,14 +6277,14 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Count Visa transactions over 12 months across all channels; Level 3 counts online transactions only.",
      "450,000 online is between 20,000 and 1 million online: Level 3.",
      "2.5 million is between 1 million and 6 million: Level 2.",
-     "7.2 million is over 6 million: Level 1, so a QSA writes a ROC.",
+     "7.2 million is over 6 million: Level 1, so it needs a ROC, usually from a QSA.",
      "The gateway is a service provider, and 2 million is over 300,000: Level 1."
     ],
     "tier": "less"
    },
    {
     "part": "deep",
-    "p": "**Result:** Two clients need a QSA's ROC and two file SAQs, but all four need a passing ASV scan every quarter and an AOC every year.",
+    "p": "**Result:** Two clients need a ROC and two file SAQs, but all four need a passing ASV scan every quarter and an AOC every year.",
     "tier": "less"
    },
    {
@@ -6353,6 +6353,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "Visa: Validation of compliance (as of 2026-12-23)",
     "url": "https://caribbean.visa.com/run-your-business/small-business/information-security/compliance-validation.html",
     "why": "Visa merchant levels 1 to 4 and service provider levels 1 and 2, with what each must file."
+   },
+   {
+    "title": "Visa UK: Security compliance (read 2026-12-24)",
+    "url": "https://www.visa.co.uk/support/small-business/security-compliance.html",
+    "why": "A Level 1 merchant's ROC may come from a QSA, or from an internal auditor if an officer of the company signs it."
    },
    {
     "title": "PCI SSC: Summary of changes from PCI DSS v4.0 to v4.0.1 (copy at Western University, read 2026-12-23)",

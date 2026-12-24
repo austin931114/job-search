@@ -93,6 +93,7 @@
     // News and trade press
     fin_gd: { g: PRESS, t: "Gibson Dunn: The GENIUS Act: OCC finalizes its payment stablecoin framework, November 9, 2026", u: "https://www.gibsondunn.com/the-genius-act-occ-finalizes-its-payment-stablecoin-framework/" },
     fin_ab_clarity: { g: PRESS, t: "American Banker: Crypto market structure bill fails in Senate vote, 49 to 50, September 15, 2026", u: "https://www.americanbanker.com/news/crypto-market-structure-bill-fails-in-senate-vote-49-50" },
+    fin_cfm_debit: { g: PRESS, t: "Consumer Finance Monitor, a law firm's blog: Federal Reserve seeks a new hearing on the debit card fee cap, December 24, 2026", u: "https://www.consumerfinancemonitor.com/2026/12/24/federal-reserve-seeks-en-banc-rehearing-of-eighth-circuit-decision-invalidating-debit-card-interchange-fee-cap/" },
     fin_bd_affirm: { g: PRESS, t: "Banking Dive: Affirm's charter application gets FDIC approval, December 11, 2026", u: "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/" },
     fin_block_fdic: { g: PRESS, t: "The Block: FDIC board approves final rule implementing GENIUS Act for payment stablecoins, December 11, 2026", u: "https://theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693" },
     fin_bd_coin: { g: PRESS, t: "Banking Dive: Coinbase secures unconditional trust charter, November 9, 2026", u: "https://www.bankingdive.com/news/coinbase-secures-unconditional-trust-charter/874135/" },
@@ -325,7 +326,7 @@
         "**Socure's dates.** Socure announced its purchase of Effectiv, a real-time risk decision platform, on October 24, 2024, for $136 million, so it is not a 2025 deal. Its 2025 deal was Qlarifi, a BNPL credit database, on December 5, 2025. [[fin_socure_effectiv fin_socure_qlarifi]]",
         "**Crypto fell in 2026.** Coinbase's assets on platform were $376.6 billion at September 30, 2026, down from $515.9 billion a year earlier, mainly on lower prices, and it cut about 700 jobs in May 2026. [[fin_coin_q3]] Its prediction markets passed $200 million of annualized revenue. [[fin_coin_call]]",
         "**Fraud moved to existing accounts.** Help Net Security reported a TransUnion finding: 81% of suspected digital fraud in the first half of 2026 happened at logins and transactions, not at account opening. [[fin_hns]] Consumers reported $15.9 billion of fraud losses to the FTC for 2025, up from over $12 billion in 2024. [[fin_ftc]]",
-        "**Debit fees (Can skip).** No change was found after the Eighth Circuit decision of October 26, 2026 on Regulation II, the debit fee cap; Visa's annual report of November 5, 2026 calls the court decisions conflicting. [[fin_visa_10k]]"
+        "**Debit fees (Can skip).** On October 26, 2026, the Eighth Circuit ruled against the debit fee cap in Regulation II. On December 10, the Federal Reserve asked the full court to hear the case again, so the cap still applies for now. [[fin_cfm_debit]] Visa's annual report of November 5, 2026 calls the court decisions conflicting. [[fin_visa_10k]]"
       ],
       breaks: [
         "Dating Socure's Effectiv deal to 2025. It was announced on October 24, 2024; the 2025 deal was Qlarifi.",

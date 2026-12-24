@@ -1,9 +1,17 @@
 # Fact check and missing topics: AI, design, project management, business (2026-12-24)
 
-This report covers four areas of the study site: `ai`, `design`, `pm` and `biz`. The jobs are AI engineer, machine learning engineer, solutions engineer, project or program manager, and business analyst. Part 1 lists wrong facts, Part 2 missing topics. The texts were read at commit `940b54b0`. Quotes and line numbers were checked again by script at `65d2a3ba`. Paths start at `site/data/`. Nothing on the site was changed. Another report, on how the site is organized, also has the number 65.
+This report covers four areas of the study site: `ai`, `design`, `pm` and `biz`. The jobs are AI engineer, machine learning engineer, solutions engineer, project or program manager, and business analyst. Part 1 lists wrong facts, Part 2 missing topics. The texts were read at commit `940b54b0`. Quotes and line numbers were checked again by script at `65d2a3ba`. Paths start at `site/data/`. Another report, on how the site is organized, also has the number 65.
 
 ## Result
 
+- **Status, 2026-12-24: all 24 points are corrected** on the site and in the research notes behind it. No answer key changed. "Now" and the line numbers below show the texts from before.
+- **They stood in more places than this report first said.** Also corrected are:
+  - Point 5: `t/llm.js:253`, and the example of the word `bedrock-knowledge-bases`. `RetrieveAndGenerate` [works only](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html) with a customer-managed knowledge base.
+  - Point 7: `guide/gaps-health-risk.js:6123` and `:6287`, and the word `roc-aoc`.
+  - Point 8: a practice answer about Clay in `interview/revops-practice.js:104`.
+  - Point 11: a trap in `guide/analyst.js:158` and three sentences in the words `interchange` and `reg-ii`.
+  - Point 15: four sentences that rested on the wording of the list of 2025 (`interview/aieng-topics-2.js:99` and `:143`, `interview/aieng-topics-4.js:248`, `interview/aieng-review.js:19`).
+- **Still open:** the three points under Optional, and everything in Part 2.
 - **The facts hold up well.** 1,385 checks were made, against official pages, papers, laws or by calculation. 24 points need a change: 9 medium, 15 low, none high. Ten of them were right once and are outdated now.
 - **No quiz question has a wrong answer key.** All 589 were read. One can't be answered on its own.
 - **The arithmetic in the design answers is right.** I recomputed all estimates myself. The only two calculation errors are in two writing tasks, one for project managers and one for analysts.
@@ -414,7 +422,7 @@ These rows lead to an answer that doesn't treat their topic:
 
 ## When you correct the site
 
-- **Other places with the same error:** point 6 in research/50, line 360; point 8 in "research_notes/Solutions GTM question bank/fixes_revops.md", line 30; point 12 in research/57, line 130; point 15 in research/20, lines 1898 and 1899; point 23 in research/20, line 693, and research/40, line 164. For point 11, research/11, /17 and /37 describe the state before the request of the Fed. For the other points, a search in the public files found no second place.
+- **Other places with the same error:** point 6 in research/50, line 360; point 8 in "research_notes/Solutions GTM question bank/fixes_revops.md", line 30; point 12 in research/57, line 130; point 15 in research/20, lines 1898 and 1899; point 23 in research/20, line 693, and research/40, line 164. For point 11, research/11, /17 and /37 describe the state before the request of the Fed. For the other points, a first search in the public files found no second place. A wider one found those at the top under Status.
 - **No answer key changes.** Only texts and explanations do.
 - **`search.js`, `picks.js` and `asked.js` are made by a program.** Build them again after a change.
 

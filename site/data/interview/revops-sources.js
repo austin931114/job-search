@@ -87,6 +87,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb4_clay_waterfall: { g: DOCS, t: "Clay University: building a data waterfall", u: "https://university.clay.com/docs/building-a-data-waterfall" },
       qb4_clay_email: { g: DOCS, t: "Clay University: the work email waterfall, and what it charges", u: "https://university.clay.com/docs/work-email-waterfall" },
       qb4_clay_credits: { g: DOCS, t: "Clay University: credits, Actions and Data Credits", u: "https://university.clay.com/docs/actions-data-credits" },
+      qb4_clay_refund: { g: DOCS, t: "Clay University: credit refunds, and which actions charge without a match", u: "https://university.clay.com/docs/credit-refunds" },
       qb4_claygent: { g: DOCS, t: "Clay: Claygent, its AI research agent", u: "https://www.clay.com/claygent" },
       qb4_clay_http: { g: DOCS, t: "Clay University: the HTTP API integration", u: "https://university.clay.com/docs/http-api-integration-overview" },
       qb4_clay_hubspot: { g: DOCS, t: "Clay University: the HubSpot integration", u: "https://university.clay.com/docs/hubspot-integration-overview" },

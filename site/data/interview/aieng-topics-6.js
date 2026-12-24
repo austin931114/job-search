@@ -76,7 +76,7 @@
       breaks: [
         "**Naming the library without the need.** For one model call and two tools, a plain loop is shorter and easier to debug.",
         "**\"LangGraph is the new LangChain.\"** They are two layers. LangChain's ready agent runs on LangGraph.",
-        "**Forgetting the reducer.** Two parallel nodes write to the same field, and one result is lost or the run stops with an error."
+        "**Forgetting the reducer.** If two parallel nodes write to the same field, the run stops with an error. If they run one after the other, the later value replaces the earlier one, and nobody tells you."
       ],
       checks: [
         "Draw the graph of an agent you know: nodes, edges, state.",
@@ -297,11 +297,11 @@
         "Make each tool fail once in a test, and read what the agent tells the user."
       ],
       q: "Your agent sometimes picks the wrong tool or sends wrong inputs. How do you fix that?",
-      a: "First I look at real runs and sort the errors: wrong tool, wrong input, or no call at all. The fix is different for each.\n\nIf it's the wrong tool, I look at the names and descriptions, because that's all the model sees. Two tools that sound alike get a clear line: use this one for orders, not for invoices. Often I can join two tools or remove some. With fewer tools, the choice gets easier.\n\nIf the inputs are wrong, I use a strict schema and check the values in code. If the user never gave the order number, the tool says \"missing, ask the user\", so the model doesn't guess. A good error message is a big help here, because the model reads it and tries again.\n\nFor risky tools, I don't rely on the model at all. Code checks the rights, and a person approves.\n\nAnd before the agent says \"done\", it checks the real state. Then I keep a set of about 30 tasks with the right tool for each, and run it after every change to a tool.",
+      a: "First I look at real runs and sort the errors: wrong tool, wrong input, or no call at all. The fix is different for each.\n\nIf it's the wrong tool, I look at the names, descriptions and input fields, because that's all the model sees. Two tools that sound alike get a clear line: use this one for orders, not for invoices. Often I can join two tools or remove some. With fewer tools, the choice gets easier.\n\nIf the inputs are wrong, I use a strict schema and check the values in code. If the user never gave the order number, the tool says \"missing, ask the user\", so the model doesn't guess. A good error message is a big help here, because the model reads it and tries again.\n\nFor risky tools, I don't rely on the model at all. Code checks the rights, and a person approves.\n\nAnd before the agent says \"done\", it checks the real state. Then I keep a set of about 30 tasks with the right tool for each, and run it after every change to a tool.",
       short: "I sort real errors first: wrong tool, wrong input, or no call. For the wrong tool, I fix names and descriptions, and I give the agent fewer tools. For wrong inputs, a strict schema and a check in code, with an error that says what to do next, like \"missing, ask the user\". Risky tools need a check of rights and a person's yes. And before it says \"done\", it looks at the real state.",
       points: [
         "**Sort the errors.** Wrong tool, wrong input and a missing call need different fixes.",
-        "**Names and descriptions.** They are all that the model sees, so say when to use each tool and when not.",
+        "**Names, descriptions and input fields.** They are all that the model sees, so say when to use each tool and when not.",
         "**Fewer tools.** Join steps that belong together, and give each task only its tools.",
         "**Errors that help.** Say what is missing and what to do, and the model corrects itself.",
         "**Check the state.** Look into the system before the agent says \"done\"."
@@ -311,7 +311,7 @@
         { q: "How does the model know which tool to use?", a: "Your app sends the names, descriptions and input schemas with the request. The model compares them with the task and writes a call, so a name and some JSON. It doesn't run anything. Your code does that and sends back the result." },
         { q: "The tool call failed, and the agent told the user that it worked. How do you stop that?", a: "I make sure the failure arrives as an error, with a clear text, and not as an empty result. For actions like an order, the message to the user comes from the real state: code reads the order and fills in the number. If there's no order, the agent can't claim one." },
         { q: "How do you measure tool calls?", a: "Two numbers. In tests: for how many tasks did it call the right tool with the right inputs? In real use: how many calls came back with an error, per tool? If one tool has most of the errors, I fix that tool first." },
-        { q: "Can you force the model to use a tool?", a: "Some models let you force a tool, but the newest Claude models refuse that setting. A better way is the prompt, plus a check: an answer about an order without a call to the order system is not sent. And if a step must always happen, I put it into code and don't ask the model." }
+        { q: "Can you force the model to use a tool?", a: "Some models let you force a tool. The large new Claude models refuse that setting, and Haiku 5.5 accepts it [[c_define]]. A better way is the prompt, plus a check: an answer about an order without a call to the order system is not sent. And if a step must always happen, I put it into code and don't ask the model." }
       ],
       s: "bank2 n_ey n_googletools n_antpage k_ofunc k_toolsearch a_tools o_struct k_mcptools c_define k_opus56"
     },

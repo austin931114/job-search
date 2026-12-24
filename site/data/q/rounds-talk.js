@@ -502,7 +502,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The average hides that all three misses were large, and there a mistake costs the most.",
       "A model can be sure and still be wrong, so the amount should decide and not its own opinion."
     ],
-    "s": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "s": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
     "from": ["quiz-2026-12-24:talk-21"]
   },
   {

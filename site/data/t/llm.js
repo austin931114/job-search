@@ -215,7 +215,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "chunk"
     ],
     "short": "Splitting documents into smaller passages before embedding and indexing them.",
-    "more": "Chunks keep input under model limits and let each passage match on its own. Azure AI Search recommends starting with 512 tokens and 25 percent overlap (128 tokens). The Text Split skill splits by pages or sentences; `pageOverlapLength` must be less than half of `maximumPageLength`.",
+    "more": "Chunks keep input under model limits and let each passage match on its own. Foundry IQ (Azure AI Search) recommends starting with 512 tokens and 25 percent overlap (128 tokens). Its Text Split skill splits by pages or sentences; `pageOverlapLength` must be less than half of `maximumPageLength`.",
     "ex": "Text Split skill defaults recommended in the docs: `textSplitMode: pages`, `maximumPageLength: 2000`, `pageOverlapLength: 500` characters.",
     "vs": "Document parsing: an indexer splits one file into several search documents, which is not strictly chunking.",
     "test": "Explain what overlap fixes (context cut at a boundary) and what too much overlap costs (duplication).",
@@ -250,7 +250,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "aws-support-prep:chunking",
         "term": "Chunking",
         "short": "Splitting documents into smaller passages before embedding them, so retrieval returns only the relevant parts and they fit in the context window.",
-        "more": "Chunks that are too large waste tokens and blur meaning; chunks that are too small lose context. Amazon Bedrock Knowledge Bases offers fixed-size, hierarchical and semantic chunking, or none.",
+        "more": "Chunks that are too large waste tokens and blur meaning; chunks that are too small lose context. A customer-managed knowledge base in Amazon Bedrock offers fixed-size, hierarchical and semantic chunking, or none.",
         "ex": "A 300-page manual becomes about 2,000 chunks. A question about password resets retrieves the three chunks on that topic, not the whole manual.",
         "test": "Prompt plus documents too big for the context window: chunk the documents and retrieve only the relevant chunks, or summarize first. Smaller chunks also shorten a knowledge base prompt."
       }
@@ -266,8 +266,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "full-text search",
       "keyword search"
     ],
-    "short": "The ranking algorithm Azure AI Search uses for full-text (keyword) queries.",
-    "more": "It scores documents by matching query terms against an inverted index. Scores have no upper limit. Keyword search is strong for exact matches such as product codes, jargon, dates, and names. By default full-text search stops at 1,000 matches.",
+    "short": "The usual formula for ranking the results of a keyword search. Lucene, Elasticsearch and Foundry IQ (Azure AI Search) use it by default.",
+    "more": "It scores documents by matching query terms against an inverted index. Scores have no upper limit. Keyword search is strong for exact matches such as product codes, jargon, dates, and names. In Foundry IQ, full-text search stops at 1,000 matches by default.",
     "ex": "A query for `HELOC-27B` returns the document that contains that exact code first.",
     "vs": "Vector search: matches meaning even with no shared words, but can miss exact codes.",
     "test": "Name a query type where keyword beats vector search.",
@@ -299,8 +299,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "hybrid query",
       "hybrid queries"
     ],
-    "short": "One Azure AI Search request that runs a full-text query and one or more vector queries in parallel and merges them.",
-    "more": "The request has both `search` and `vectorQueries`. BM25 ranks the text side, HNSW or exhaustive KNN ranks the vector side, and RRF fuses the lists. Filters, facets, and semantic ranking still apply. Omit `orderby` to keep relevance order.",
+    "short": "A keyword search and a vector search over the same documents. The two result lists are merged into one, often by RRF.",
+    "more": "In Foundry IQ, one request has both `search` and `vectorQueries`. Foundry IQ is the name of Azure AI Search since November 2026, and the service is the same. BM25 ranks the text side, HNSW or exhaustive KNN ranks the vector side, and RRF fuses the lists. Filters, facets, and semantic ranking still apply. Omit `orderby` to keep relevance order.",
     "ex": "`{\"search\":\"overdraft fee\",\"vectorQueries\":[{\"kind\":\"vector\",\"vector\":[...],\"fields\":\"contentVector\",\"k\":50}],\"queryType\":\"semantic\"}`",
     "vs": "Multiple vector queries: also fused by RRF, but with no keyword side.",
     "test": "Say why hybrid helps RAG recall, and that the merge uses ranks, not raw scores.",
@@ -336,7 +336,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Reciprocal Rank Fusion"
     ],
     "short": "The algorithm that merges ranked lists from parallel queries into one list.",
-    "more": "Each document gets `1/(rank + k)` from each list it appears in, and the values are summed. Azure AI Search uses k = 60, which is separate from the vector query `k`. Documents ranked well in several lists rise. Vector weights can scale a list's contribution.",
+    "more": "Each document gets `1/(rank + k)` from each list it appears in, and the values are summed. Foundry IQ (Azure AI Search) uses k = 60, which is separate from the vector query `k`. Documents ranked well in several lists rise. Vector weights can scale a list's contribution.",
     "ex": "Rank 2 in both lists: 1/62 + 1/62 = 0.032. Rank 1 in one list only: 1/61 = 0.016.",
     "vs": "Score averaging: would mix BM25 and cosine scales. RRF uses positions only.",
     "test": "Compute a small RRF example and explain why being in both lists matters.",
@@ -368,7 +368,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "semantic ranking",
       "rerankerScore"
     ],
-    "short": "An Azure AI Search feature that reranks the top results with language models and returns captions and answers.",
+    "short": "A feature of Foundry IQ (Azure AI Search) that reranks the top results with language models and returns captions and answers.",
     "more": "It is a second-stage (L2) reranker over the top 50 BM25 or RRF results, scoring `@search.rerankerScore` from 0 to 4. It cannot search beyond those 50. Captions and answers are verbatim text from the index, not generated text. It is billed by usage with a free monthly allowance.",
     "ex": "Set `queryType=semantic` and a `semanticConfiguration`; in a hybrid query set vector `k` to 50 to give the ranker full input.",
     "vs": "RRF: fuses lists by rank. Semantic ranker reorders the fused list by meaning.",
@@ -402,7 +402,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "search.in"
     ],
     "short": "Filtering search results so a user only retrieves documents they are allowed to see.",
-    "more": "The Azure AI Search security filter pattern stores group or user IDs in a filterable, non-retrievable `Collection(Edm.String)` field and applies `search.in` on every query. The ID is just a string, so the app must authenticate users and get trusted group values. Built-in ACL support is the native alternative.",
+    "more": "The security filter pattern of Foundry IQ (Azure AI Search) stores group or user IDs in a filterable, non-retrievable `Collection(Edm.String)` field and applies `search.in` on every query. The ID is just a string, so the app must authenticate users and get trusted group values. Built-in ACL support is the native alternative.",
     "ex": "`\"filter\": \"group_ids/any(g:search.in(g, 'grp-hr, grp-all'))\"`",
     "vs": "Telling the model not to reveal text: that is not access control, because the text already reached the model.",
     "test": "Say that trimming happens at retrieval time, before the LLM sees anything.",
@@ -1248,7 +1248,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "efSearch"
     ],
     "short": "An approximate nearest neighbor (ANN) index: a graph with several layers that links each vector to its near neighbors, so a search checks only a small part of the vectors.",
-    "more": "A query starts at the top layer and moves down level by level, keeping a list of the closest candidates. ANN methods give up a little accuracy for speed. In Azure AI Search (checked 2026-12-23), `m` sets how many neighbors each node links to (default 4, range 4 to 10), `efConstruction` how many candidates are weighed while building (default 400, range 100 to 1,000), and `efSearch` the length of the candidate list at query time (default 500, range 100 to 1,000). HNSW keeps all vectors in memory, so it uses the vector index size quota. The pgvector docs say HNSW has a better tradeoff between speed and recall, the share of the true nearest neighbors found, than IVFFlat, but builds more slowly, uses more memory, and needs no training step.",
+    "more": "A query starts at the top layer and moves down level by level, keeping a list of the closest candidates. ANN methods give up a little accuracy for speed. In Foundry IQ (Azure AI Search, checked 2026-12-23), `m` sets how many neighbors each node links to (default 4, range 4 to 10), `efConstruction` how many candidates are weighed while building (default 400, range 100 to 1,000), and `efSearch` the length of the candidate list at query time (default 500, range 100 to 1,000). HNSW keeps all vectors in memory, so it uses the vector index size quota. The pgvector docs say HNSW has a better tradeoff between speed and recall, the share of the true nearest neighbors found, than IVFFlat, but builds more slowly, uses more memory, and needs no training step.",
     "ex": "To check what the HNSW index misses, run 200 real queries again with `\"exhaustive\": true` and count how many of the exact top 10 also came back the first time.",
     "vs": "Exhaustive KNN: exact, checks every vector, slow at scale. IVF index: groups the vectors into clusters and searches only the nearest clusters.",
     "test": "Say why HNSW can miss a true neighbor, which settings trade recall for speed, and how you measure recall against an exact search.",
@@ -1285,7 +1285,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "nlist"
     ],
     "short": "An approximate vector index that groups the vectors into clusters and, for each query, searches only the clusters nearest to it.",
-    "more": "A training step on sample vectors finds `nlist` cluster centers, called centroids, and each vector is filed under its nearest one. A query is compared with the centroids, then only the `nprobe` nearest clusters are searched (the FAISS default is 1). A small `nprobe` is fast but can miss a neighbor just across a cluster border; `nprobe` equal to `nlist` gives the same result as brute force, only slower. In pgvector, IVFFlat builds faster and uses less memory than HNSW but has a worse tradeoff between speed and recall, and you create it after the table has data. Azure AI Search offers HNSW and exhaustive KNN, not IVF (checked 2026-12-23).",
+    "more": "A training step on sample vectors finds `nlist` cluster centers, called centroids, and each vector is filed under its nearest one. A query is compared with the centroids, then only the `nprobe` nearest clusters are searched (the FAISS default is 1). A small `nprobe` is fast but can miss a neighbor just across a cluster border; `nprobe` equal to `nlist` gives the same result as brute force, only slower. In pgvector, IVFFlat builds faster and uses less memory than HNSW but has a worse tradeoff between speed and recall, and you create it after the table has data. Foundry IQ (Azure AI Search) offers HNSW and exhaustive KNN, not IVF (checked 2026-12-23).",
     "ex": "`nlist` 4,096 and `nprobe` 8: each query checks 8 of 4,096 clusters, about 0.2 percent of the vectors if the clusters are even.",
     "vs": "HNSW: a layered graph with no training step, using more memory. Exhaustive KNN: exact, checks every vector.",
     "test": "Explain what `nprobe` trades, and why an IVF index needs training data before you build it.",
@@ -1318,7 +1318,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "exact nearest neighbor search"
     ],
     "short": "Vector search that computes the distance from the query to every vector and returns the exact k nearest ones.",
-    "more": "It is exact but computationally intensive, so Microsoft suggests it for small to medium data sets, or when precision matters more than speed (Azure AI Search, checked 2026-12-23). It also builds the ground truth for measuring the recall of an approximate index. In Azure AI Search, a field indexed for HNSW also takes `\"exhaustive\": true` at query time, but a field indexed for exhaustive KNN cannot run HNSW queries, and exhaustive KNN does not use the vector index size quota. pgvector also searches exactly by default, until you add an index.",
+    "more": "It is exact but computationally intensive, so Microsoft's docs for Foundry IQ (Azure AI Search) suggest it for small to medium data sets, or when precision matters more than speed (checked 2026-12-23). It also builds the ground truth for measuring the recall of an approximate index. In Foundry IQ, a field indexed for HNSW also takes `\"exhaustive\": true` at query time, but a field indexed for exhaustive KNN cannot run HNSW queries, and exhaustive KNN does not use the vector index size quota. pgvector also searches exactly by default, until you add an index.",
     "ex": "Run 200 real queries both ways. If the HNSW search returned 1,880 of the 2,000 exact top-10 results, it finds 94 percent of the true neighbors.",
     "vs": "HNSW and IVF: approximate and much faster on large data, but they can miss neighbors.",
     "test": "Say when an exact scan is good enough, and how you use it to check an approximate index.",
