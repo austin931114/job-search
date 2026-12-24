@@ -190,6 +190,16 @@ function visible(html) {
     const quiz = M.quizIds(ids, 9, {}), per = ids.map((id) => quiz.filter((q) => own[q] === id).length);
     check('a mixed quiz gives each subject the same share', quiz.length === 9 && Math.max(...per) - Math.min(...per) <= 1, per.join(' '));
     check('no question comes twice', new Set(M.quizIds(ids, 'all', {})).size === M.quizIds(ids, 'all', {}).length);
+    // For every job: in the quiz of one topic, a question written for another job comes after all of the reader's own.
+    const late = W.ROLES.map((r) => r.id).filter((r) => {
+      const w = page('file:///site/quiz.html?role=' + r), by = {};
+      w.document.head.appendChild = (s) => { if (s.src) { w.run(s.src); s.onload(); } };
+      ['data/files.js', 'common.js', 'map.js'].forEach(w.run);
+      w.Prep.ready(() => w.QUESTIONS.forEach((q) => { by[q.id] = q; }), { need: ['map', 'questions'] });
+      const topics = w.SUBJECTS.flatMap((g) => g.list.map((s) => s.id)), mixed = topics.map((t) => w.StudyMap.quizIds([t], 'all', {}).map((q) => (by[q].roles || []).includes(r))).filter((l) => l.includes(true) && l.includes(false));
+      return w.Prep.role !== r || !mixed.length || mixed.some((l) => l.lastIndexOf(true) > l.indexOf(false));
+    });
+    check("a quiz takes the questions written for the reader's job first", !late.length, late.join(' '));
     const qs = M.split(M.picks(ids[0]).q), log = qs.slice(0, 6).map((id, i) => ({ kind: 'quiz', id, ok: i >= 3, at: at(NOW - (i + 1) * HOUR) })), st = Learn.states(log, { now: NOW });
     const order = M.quizIds([ids[0]], 'all', st), place = (q) => order.indexOf(q);
     check('new questions come first, then the missed ones, then the right ones', Math.max(...qs.slice(0, 3).map(place)) < Math.min(...qs.slice(3, 6).map(place)) && Math.min(...qs.slice(0, 3).map(place)) === qs.length - 6, qs.slice(0, 6).map(place).join(' ') + ' of ' + qs.length);

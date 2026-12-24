@@ -91,11 +91,12 @@
     st = st || states();
     (window.QUESTIONS || []).forEach(function (q) { by[q.id] = q; });
     function tagRank(q) { var m = by[q].imp || {}, r = P.impOf(by[q]) || m[Object.keys(m)[0]] || ''; return ['more', '', 'less', 'skip'].indexOf(r); }
+    function other(q) { return P.mine(by[q]) ? 0 : 1; }
     function rank(q) { return !answered(st[q]) ? 0 : st[q].status === 'missed' ? 1 : 2; }
     function when(q) { return (st[q] && st[q].lastAt) || 0; }
     var lists = ids.map(function (id) {
       var mine = split(picks(id).q).filter(function (q) { if (seen[q] || !by[q]) return false; seen[q] = true; return true; });
-      return P.shuffle(mine).sort(function (a, b) { return rank(a) - rank(b) || (rank(a) === 2 ? when(a) - when(b) : tagRank(a) - tagRank(b)); });
+      return P.shuffle(mine).sort(function (a, b) { return rank(a) - rank(b) || (rank(a) === 2 ? when(a) - when(b) : other(a) - other(b) || tagRank(a) - tagRank(b)); });
     });
     function left() { return lists.filter(function (l) { return l.length; }); }
     while (out.length < want && left().length) P.shuffle(left()).forEach(function (l) { if (out.length < want) out.push(l.shift()); });

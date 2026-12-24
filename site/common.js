@@ -259,6 +259,8 @@
     r = r === undefined ? role : r;
     return r === 'all' || (it.roles || []).indexOf(r) >= 0;
   }
+  // Written for the reader's job, or for another job of a mixed plan.
+  function mine(it) { return inRole(it) || also.some(function (r) { return inRole(it, r); }); }
   // Related: an item of another role on a topic this role studies, or on a topic the profile lists as related.
   function isRelated(it) {
     if (!R || inRole(it)) return false;
@@ -723,7 +725,7 @@
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
     get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
     get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
-    inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles, testWord: testWord,
+    inRole: inRole, mine: mine, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles, testWord: testWord,
     href: href, roleLinks: roleLinks, nav: nav, layer: layer, START: START, setHome: setHome, scopeBar: scopeBar,
     sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
     ready: ready, fetchFiles: fetchFiles, kinds: kinds, migrate: migrate, record: record, flush: flush, answers: answers

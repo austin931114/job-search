@@ -12054,7 +12054,7 @@ sup-j19	44	judge	A postÑÃǩ forum
 sup-j20	7	judge	A hintÅÆҢ understand
 sup-j21	8	judge	ÖȳŸ blamesÃø
 sup-db-j1	130	judge	End aθÅÆÌēń
-sup-db-j2	134	judge	Check a colleague'sʶ
+sup-db-j2	44	judge	Check a colleague'sʶ
 sup-m01	44	mc	ChooseÃЏ
 sup-m02	54	mc	ReadÃɬ
 sup-m03	43	mc	ÖêŚÒΓ
@@ -12133,7 +12133,7 @@ sup-r04	170	rank	AǓǊÈèȤ watching
 sup-r05	82	rank	"ÖÛÙƫ"
 sup-r06	96	rank	AnƄǆÙ÷Ãǋ
 sup-r07	171	rank	FiveĈÉÝũ
-sup-db-r1	134	rank	ÖņӾ,ÄÃàÙ quiet
+sup-db-r1	130	rank	ÖņӾ,ÄÃàÙ quiet
 sup-db-r2	132	rank	ÖǗ΍Î aàʈ
 sup-db-r3	132	rank	AóȠ droppedŔԈ
 sup-s01	170	script	öĄĐÉÜůĤ?
