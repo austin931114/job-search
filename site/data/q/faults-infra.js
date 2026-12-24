@@ -17,7 +17,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [2],
     "e": "A subnet uses exactly one route table at a time, so the network is now split in two. The list shows which subnets moved, and a subnet without a table of its own uses the main route table. Then finish the change or take it back, whichever is quick and easy to undo.",
     "w": [
-      "You don't know yet how far it got, or if a second run does harm.",
+      "You don't know yet how far it got, or whether a second run does harm.",
       "The split follows the subnet and not the time, so the hours show no pattern.",
       "",
       "The script didn't touch the security groups, so first look at what it did change."
@@ -63,7 +63,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It stopped halfway: the second network's firewall rules before and after the last change"
     ],
     "a": [0],
-    "e": "Each new connection can land on another subnet that the VPN is linked to. If only one of them has a route to the second network, people on the others are cut off until they reconnect. So every linked subnet needs the same routes.",
+    "e": "Each new connection can land on a different subnet that the VPN is linked to. If only one of them has a route to the second network, people on the others are cut off until a new connection lands on the right one. So every linked subnet needs the same routes.",
     "w": [
       "",
       "A new connection changes the result here, and the size of a file has nothing to do with that.",
@@ -151,7 +151,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["k8s"],
     "roles": ["devops", "support"],
     "imp": { "devops": "more", "support": "less" },
-    "q": "A service gets 500 requests a second on average, three times that at its peak. One server handles 250. It runs in three zones (separate data centers) and must carry the peak when one fails. What is the smallest number of servers?",
+    "q": "A service gets 500 requests a second on average, three times that at its peak. One server handles 250. It runs in three zones (separate data centers) and must carry the peak when one zone fails. What is the smallest number of servers?",
     "o": [
       "6, two in each zone",
       "7, so that one is a spare",
@@ -231,7 +231,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "100, because that is 1% of all the servers"
     ],
     "a": [0],
-    "e": "Take the size of a wave from what the app can lose, not from the whole fleet. Here that is 200 minus 160, so 40, less a margin for servers that fail on their own. AWS replaces up to a third at a time, but its services are built to lose a whole zone.",
+    "e": "Take the size of a wave from what the app can lose, not from the whole fleet. Here that is 200 minus 160, so 40, minus a margin for servers that fail on their own. AWS replaces up to a third at a time, but its services are built to lose a whole zone.",
     "w": [
       "",
       "This leaves nothing for a server that fails on its own during the wave.",
@@ -471,7 +471,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Count again with another tool, and report the numbers if they are the same"
     ],
     "a": [2],
-    "e": "The groups must add up to the total. `awk` skips a line that doesn't fit your pattern without a word, and `!~` prints exactly those lines. They may be cut off, or the rest of a long error message. Then correct the pattern, or say how many lines you left out and why.",
+    "e": "The groups must add up to the total. `awk` silently skips a line that doesn't fit your pattern, and `!~` (does not match) prints exactly those lines. They may be cut off, or the rest of a long error message. Then correct the pattern, or say how many lines you left out and why.",
     "w": [
       "That is a guess, and the missing lines may be the ones that matter, such as failed sign-ins.",
       "The missing lines may be of one kind, for example all from one country, so the trend can be wrong.",
@@ -489,10 +489,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "devops": "more", "support": "less" },
     "q": "An interviewer says: \"I have many short questions for you.\" The first has a one-line answer, but you know three exceptions to it. How do you answer?",
     "o": [
-      "Give the line and all three exceptions, so that they see how much you know",
+      "Give the answer and all three exceptions, so that they see how much you know",
       "Ask which situation they have in mind, because the answer depends on it",
-      "Give the line, and don't mention that there are exceptions to it",
-      "Give the line, say that there are exceptions, and offer to explain them"
+      "Give the answer in one line, and keep quiet about the exceptions",
+      "Give the answer in one line, and offer to explain the exceptions to it"
     ],
     "a": [3],
     "e": "Match the format. In a public account from January 2025, somebody answered a short question with all the options and risks, and the rejection called the answer overcomplicated. One line shows that you know it, and your offer lets them choose.",
@@ -591,7 +591,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Your view on why good service matters in a public office"
     ],
     "a": [0],
-    "e": "This is a situational question: what would you do? The other kind is behavioral: tell us about a time. Here, say how you find out who is blocked and how many people, what you do first, and what you tell the one who waits. A short example may follow.",
+    "e": "This is a situational question: what would you do? The other kind is behavioral: tell us about a time. Here, say how you find out who can't work and how many people that is, what you do first, and what you tell the one who waits. A short example may follow.",
     "w": [
       "",
       "That fits \"Tell us about a time when\", which asks what you did and not what you would do.",
@@ -607,7 +607,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "A county invites you to a panel interview for an IT technician job and names no topics. You have two evenings. What do you prepare from?",
+    "q": "A county invites you to a panel interview for an IT technician job and names no topics. You have two evenings. What do you base your preparation on?",
     "o": [
       "A list of 100 common IT questions from the internet",
       "The county's budget and its list of departments",

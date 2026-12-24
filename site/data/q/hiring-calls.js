@@ -82,7 +82,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Tomorrow you have two recruiter calls: one for a support job, one for a data analyst job. What changes in your introduction between the two?",
     "o": [
       "Nothing: one version that you know by heart sounds surest in every call",
-      "Everything: each call gets a new text, written from the words of its posting",
+      "Everything: tonight you write two new texts, each from the words of its posting",
       "The job titles: yours should match the words that each of the postings uses",
       "The first example and the last line: the rest and all of the facts stay"
     ],
@@ -90,7 +90,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "The answer should not sound the same in every interview, says Penn's career office: connect it to the role. But your facts are the same, so it is enough to lead with another example and to end with another reason. That gives you one version for each kind of job, which is easy to remember.",
     "w": [
       "It saves work, but one of the two recruiters hears an answer made for the other job.",
-      "Two new texts by tomorrow are easy to mix up, and most of the old one still fits.",
+      "Two texts that you learned in one night are easy to mix up, and most of the old one still fits.",
       "A title that you did not have is a false fact, and a reference check can show it.",
       ""
     ],
@@ -107,7 +107,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "\"They lost two big customers, the managers woke up too late, and my team had to pay for it.\"",
       "\"I felt that I had learned what I could there, and it was time to look for something new.\"",
-      "\"My team of eight was cut in May. I want to keep running projects, and this job does that.\"",
+      "\"My team of eight was cut in May. I want to keep planning events, and this job does that.\"",
       "\"I was laid off in May. I know that a layoff looks bad, but I can explain how it came about.\""
     ],
     "a": [2],
@@ -187,7 +187,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "It reads as if they had employed you, and one call to them shows that they did not.",
       "",
-      "For eight months of solo work the title is too big, and it draws questions about the company.",
+      "For a few months of solo work the title is too big, and it draws questions about the company.",
       "Now the resume shows a gap that never existed, and the work can't speak for you."
     ],
     "s": "https://resumeworded.com/blog/freelance-work-on-resume-post",
@@ -207,7 +207,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The 1099 tax forms from clients for the first and the last year"
     ],
     "a": [3],
-    "e": "HireRight takes one of these: 1099 forms for the start and the end year, a business name record, a business license or permit, or a Schedule C completed by a third party. A 1099 is the form on which a client reports what it paid you. Find yours now: the check comes after the offer.",
+    "e": "HireRight takes one of these: 1099 forms for the start and the end year, a business name record, a business license or permit, or a Schedule C completed by a third party. A 1099 is the form on which a client reports what it paid you. Find yours now: missing papers slow down the check that comes after the offer.",
     "w": [
       "They show money, but not what it was for, and they are not on the list.",
       "It helps as a reference, but the list asks for tax and business papers.",
@@ -225,10 +225,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "A posting shows $62,000 to $78,000, and $70,000 would be fine for you. The recruiter asks: \"What are you expecting?\" Which answer is best?",
     "o": [
-      "\"I'm flexible. $62,000 would be fine, if the work is right for me.\"",
+      "\"I'm flexible. $62,000 would be fine, if the work and the team are right.\"",
       "\"About $85,000, but I could come down a little for the right team.\"",
       "\"Whatever you think is fair for somebody with my experience.\"",
-      "\"I saw 62 to 78. With my lab work, I'd expect the upper half.\""
+      "\"I saw 62 to 78. With five years in the field, I'd expect the upper half.\""
     ],
     "a": [3],
     "e": "You start from their range, say where in it you belong, and give a reason. That keeps you inside the budget: in Resume Genius's 2026 poll, 82% of US hiring managers had stopped replying to a candidate whose pay expectations were above it. Then ask how the level is set for this job.",
@@ -279,9 +279,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"That question isn't legal here, so I have to ask you to drop it.\""
     ],
     "a": [2],
-    "e": "Since July 1, 2026, a private employer in Virginia may not ask for your pay history, use it to set your pay, or hold it against you that you keep it to yourself. You don't have to say so on the call. The posted range answers what the recruiter needs to know.",
+    "e": "Since July 1, 2026, a private employer in Virginia may not ask what you earn or earned, use it to set your pay, or hold it against you that you keep it to yourself. You don't have to say so on the call. The posted range answers what the recruiter needs to know.",
     "w": [
-      "Nobody can make you say it, and the talk is now about your old pay and not about this job.",
+      "You don't have to say it, and the talk is now about your old pay and not about this job.",
       "It is not true, and a false number can cost you the job later.",
       "",
       "You may be right, but a calm turn to the range gets the same result without a quarrel."
@@ -447,7 +447,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Name four projects in one sentence each, and let the manager pick one of them"
     ],
     "a": [2],
-    "e": "Don't count on the recruiter's notes. Interviewers score on their own, and often differently: in Ashby's hiring data, 38% of pairs of scorecards were at least one point apart. The manager also needs more depth than the recruiter did: what you did yourself, what you decided, and what came out of it.",
+    "e": "Don't count on the recruiter's notes. Interviewers score on their own, and often differently: in Ashby's hiring data from 2021 to 2026, 38% of pairs of scorecards were at least one point apart. The manager also needs more depth than the recruiter did: what you did yourself, what you decided, and what came out of it.",
     "w": [
       "You would give the most important listener your second-best story.",
       "The manager asked to hear it from you, and depth is the point of this call.",
@@ -513,13 +513,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "The recruiter is not an engineer and takes notes. The question is: \"What did you do in your last job?\" Which answer helps you most?",
     "o": [
-      "\"I linked the booking page to billing. Invoices now go out the same day, not weekly.\"",
+      "\"I linked the booking page to billing in Python. Invoices now go out daily, not weekly.\"",
       "\"I built a streaming pipeline with Kafka and Debezium, with exactly-once writes to S3.\"",
       "\"I worked on several integration projects, together with other teams and two partners.\"",
       "\"That part is quite technical. I'd rather explain it to the engineers in the next round.\""
     ],
     "a": [0],
-    "e": "A Cresta recruiter's advice is to give enough detail that a non-technical recruiter can write useful notes for the hiring manager. What you linked and what changed fit into one line, and anybody can repeat it. Keep the names of the tools for the engineers, or for the next question.",
+    "e": "A Cresta recruiter's advice is to give enough detail that a non-technical recruiter can write useful notes for the hiring manager. What you linked and what changed fit into one line, and anybody can repeat it. One tool that the posting asks for is enough. The others are for the engineers.",
     "w": [
       "",
       "Strong for an engineer. This listener can't tell what it was good for, so it gets lost in the notes.",
@@ -585,10 +585,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "An AI interviewer asks: \"How do you deal with an angry customer?\" The maker of one such tool has published what its scoring counts. Which answer would count there?",
     "o": [
-      "\"First I would let them finish. Then I'd check the facts and offer a way out.\"",
+      "\"First I would let them finish. Then I would check the facts and offer a way out.\"",
       "\"I'm good with angry people. My colleagues often pass their hard calls to me.\"",
       "\"An angry customer mostly wants to be heard, and that's why I listen first.\"",
-      "\"A customer was billed twice in May. I found it and paid it back that day.\""
+      "\"A customer was billed twice in May. I found out why and paid it back that day.\""
     ],
     "a": [3],
     "e": "Amazon Connect Talent, a tool that AWS sells to employers, counts only concrete past actions and their results. \"I would\" and \"I'm good at\" do not affect the score, and neither do accent, pauses or filler words. It is one tool of many, but a real case is the better answer for a person too.",

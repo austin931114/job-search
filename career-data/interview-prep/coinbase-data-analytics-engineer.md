@@ -163,8 +163,10 @@ In order of importance:
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the BTC volatility case and the revenue drop theme are data scientist cases ([17] [21]); the posting names none.
 - Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority.
 - Less important: [Employer market: Databento](../../site/subject.html?id=market-databento) `market-databento`: read only its order book part, for the recruiter's crypto question: what an order book is and how an exchange's matching engine pairs buy and sell orders, written for stock and futures exchanges; no round is known to test it.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 
-Missing from the site: none.
+Missing from the site:
+- Data governance and lineage: the team is Governance and Analytics, and the posting wants every leadership number traced. The site gives both a few lines.
 
 ## Gaps and how to answer them (Less important)
 

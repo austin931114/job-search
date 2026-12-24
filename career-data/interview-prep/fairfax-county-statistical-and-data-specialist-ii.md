@@ -121,11 +121,13 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: 3 business days to accept, then criminal background and Child Protective Services Registry checks.
 - Less important: [Employer market: Woolpert](../../site/subject.html?id=market-woolpert) `market-woolpert`: only its words to know and its trap on coordinate systems: what GIS, map layers and coordinate systems are, for ArcGIS, which the posting names among other tools.
 - Less important: [County human services: casework, records and sign-off](../../site/subject.html?id=ind-human) `ind-human`: background on county human services: how a Virginia county runs social services and what a caseworker records; the job sits in the Department of Family Services.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 - Can skip: none.
 
 Missing from the site:
 - Victim services reporting: the measures that domestic and sexual violence grants ask for. The site covers VAWA confidentiality and grant reports in general.
 - SPSS basics and working in ArcGIS, because the posting names both. The site explains only the words behind ArcGIS, such as map layers and coordinate systems.
+- Data governance, a duty in the posting: owners, shared definitions and checks on every source. The site has a short part on it.
 
 ## Gaps and how to answer them (Less important)
 

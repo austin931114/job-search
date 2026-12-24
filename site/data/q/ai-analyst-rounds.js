@@ -7,7 +7,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["llm"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "more", "analyst": "more" },
-    "q": "Four teams each want an AI pilot, and you can start one this month. Which one do you start first?",
+    "q": "Four teams each want an AI pilot, and you can run one this month. Which one do you pick?",
     "o": [
       "A bot that tells customers whether their loan is approved, which would save the most hours",
       "A sales forecast like one the CEO saw at a conference, with the data still in six systems",
@@ -31,7 +31,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["llm"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "more", "analyst": "more" },
-    "q": "A team wants to start an AI pilot on Monday. Which notes matter most to have written down before it starts?",
+    "q": "A team wants to start an AI pilot on Monday. What matters most to write down before it starts?",
     "o": [
       "The name and version of the model, and what one request to it costs on average",
       "The time per task today, an end date, and the result that makes you stop or scale",
@@ -57,9 +57,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "data-ai": "more", "analyst": "more" },
     "q": "On a form, customers pick one of six reasons, and each reason belongs to one team. A manager wants an LLM to read the forms and send each to the right team. What do you suggest?",
     "o": [
-      "A small, cheap model, since it has only six answers to choose from",
+      "A small, cheap model, since there are only six possible answers",
       "A model trained on last year's forms, so that it knows the teams",
-      "The LLM, with a person who checks a sample of its choices weekly",
+      "The LLM, with a person who checks some of its choices",
       "A short table in code that links each of the reasons to its team"
     ],
     "a": [3],
@@ -82,7 +82,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A help desk's rules sort 70% of emails at once, all correctly. The rest use wordings that no rule matches. An LLM alone sorts 90% of all emails correctly. Which design do you propose?",
     "o": [
       "The LLM for every email, since one system is simpler to run",
-      "Rules first, and the LLM only for what no rule matches",
+      "Rules first, and the LLM for the emails that no rule matches",
       "Rules for every email, with a new rule for each new wording",
       "Rules and the LLM for every email, and a person where they differ"
     ],
@@ -108,7 +108,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Was it audited for bias in the past year, and have applicants been told?",
       "Does the contract with the vendor put all of the legal risk on the vendor?",
       "Does it rank people in the same order as our own recruiters would do it?",
-      "Is it the same tool that the other large employers in the city are using?"
+      "Is it the tool that the other large employers in the city use?"
     ],
     "a": [0],
     "e": "New York City's Local Law 144 bars such a tool unless it had a bias audit within a year, information on the audit is public, and people were given notice. If one is missing, Monday is too early.",
@@ -127,7 +127,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["llm"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "more", "analyst": "more" },
-    "q": "200 people have an AI assistant license at $25 a month, and 80 of them use it. Each of the 80 saves half an hour a week, for 50 weeks, at $50 an hour. What is it worth in a year, after the licenses?",
+    "q": "200 people have an AI assistant license at $25 a month, and 80 of them use it. Those 80 each save half an hour a week, 50 weeks a year, at $50 an hour. What is it worth a year, minus the license cost?",
     "o": [
       "$40,000",
       "$76,000",
@@ -153,7 +153,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "data-ai": "more" },
     "q": "An employer's page says: no AI tools in interviews or tests unless we tell you. Your interview is next week. Which use is still fine?",
     "o": [
-      "Mock interviews with an AI tool on the days before",
+      "Mock interviews with an AI tool on the evenings before the call",
       "An AI note taker that joins the video call to write a summary",
       "An AI assistant in the coding test, whose page doesn't mention AI",
       "AI answers in the interview, if you say so at the end of the call"
@@ -201,7 +201,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "data-ai": "more" },
     "q": "The rule: 10% off for 10 or more items. The test with 12 items fails. The AI assistant adds `if qty == 12: price *= 0.9`, and the test passes. What do you do?",
     "o": [
-      "Accept it, since every test passes now, and go on to the next task",
+      "Accept it, since every test passes now, and go on",
       "Make the rule `qty >= 10`, and add tests for 9, 10 and 11 items",
       "Ask the assistant whether its fix is right, and keep it if it says yes",
       "Keep the line, and add one like it for each size that a customer orders"
@@ -223,7 +223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["data-ai"],
     "imp": { "data-ai": "more" },
-    "q": "An AI engineer posting names accuracy, hallucination risk (made-up answers), latency and cost. They ask about a system that you built. Which sentence answers them best?",
+    "q": "An AI engineer posting names accuracy, hallucination risk (made-up answers), latency and cost. The interviewer asks about a system that you built. Which sentence fits the posting best?",
     "o": [
       "\"It has two agents, a vector database, a reranker and the newest model, all behind one API.\"",
       "\"Everybody at the demo liked it, and two other teams asked for a version of their own.\"",
@@ -231,7 +231,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"It could cut our support work by 80% once every team has moved over to the new version.\""
     ],
     "a": [2],
-    "e": "It answers their points with results: fewer wrong answers on a test set, and the time and the cost of each one. Be ready to say how you built the test set and what you changed.",
+    "e": "It answers the posting with results: fewer wrong answers on a test set, and the time and the cost of each one. Be ready to say how you built the test set and what you changed.",
     "w": [
       "A list of parts shows what you used, not how well it worked.",
       "People who liked a demo haven't shown that the answers were right.",
@@ -255,7 +255,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask for the numbers by email, so that you can open them in a sheet"
     ],
     "a": [0],
-    "e": "Capital One warns that candidates who lose track of their numbers early get stuck later, when they need them. Notes with units keep the numbers safe, and saying your plan first lets the interviewer follow you.",
+    "e": "Capital One warns that candidates who lose track of their numbers early can get stuck later, when they need them. Notes with units keep the numbers safe, and saying your plan first lets the interviewer follow you.",
     "w": [
       "",
       "You start to calculate before you know which numbers the question needs.",
@@ -273,7 +273,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "analyst": "more" },
     "q": "In a case interview, you're asked why a shop's sales fell. You solved the same problem in your last job. What do you do?",
     "o": [
-      "Tell that story right away, since it proves that you can do this work",
+      "Tell that story first, since it proves that you can do this",
       "Work on this case, and save the story for a question about your past",
       "Ask whether you may present your old project, because its numbers are real",
       "Name your old job at each step, so that they keep your experience in mind"
@@ -298,7 +298,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "\"A poll says 52%, with a margin of error of 3 points. What does that mean?\" The person asking has no training in statistics. Which answer is best?",
     "o": [
       "\"It is 1.96 times the standard error, for a confidence level of 95%.\"",
-      "\"There is a chance of 3% that the poll got the whole result wrong.\"",
+      "\"There is a 3% chance that the poll is completely wrong.\"",
       "\"If we asked everybody, we'd probably get between 49% and 55%.\"",
       "\"About three of every hundred people gave an answer that was not true.\""
     ],
@@ -327,11 +327,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It is a normal step before an offer: tell your references to expect a call"
     ],
     "a": [3],
-    "e": "Fairfax County, for example, finishes its reference checks before it makes an offer, and does the background check after that. So keep your job, and get your references ready.",
+    "e": "Fairfax County, for example, finishes its reference checks before it makes an offer, and does the background check after the offer. So keep your job, and get your references ready.",
     "w": [
       "A reference check isn't an offer, so wait for the real one before you give notice.",
       "Nothing says so: the check is a normal step on the way to an offer.",
-      "Here the offer comes after the check, so you would hold up your own offer.",
+      "If the offer comes only after the check, you hold up your own offer.",
       ""
     ],
     "s": "https://www.fairfaxcounty.gov/hr/hiring-process-overview",
@@ -343,7 +343,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["salesops"],
     "roles": ["analyst", "solutions"],
     "imp": { "analyst": "more", "solutions": "more" },
-    "q": "The recruiter says that the next round is \"a case\". Which question changes your preparation most?",
+    "q": "The recruiter says that the next round is \"a case\". Which question helps you most to prepare?",
     "o": [
       "\"How many other people are still in the running for this job right now?\"",
       "\"Do I get a file and a question, or do I build something that runs?\"",
@@ -371,7 +371,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Wait for the answer, and tell them that you will hand it in a day late",
       "Rank the regions in five different ways, and let them pick the right one",
-      "Pick one meaning, and hand in a clean answer that raises no doubts",
+      "Pick one meaning, and hand in a clean answer without a note",
       "Pick one meaning, state it, and say what another one would change"
     ],
     "a": [3],
@@ -442,7 +442,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A sales leader wants 3,000 accounts moved to new owners by noon. Your check finds 250 with a deal that should close this month. What do you do?",
     "o": [
       "Move all 3,000 by noon, since the leader owns the decision and has made it",
-      "Move none of them, and ask the leader to wait until the month has ended",
+      "Move none of them, and ask for time until the month ends",
       "Show the leader the 250 now, and offer to move the other 2,750 by noon",
       "Move the other 2,750 by noon, and tell the leader about the 250 next week"
     ],
@@ -511,7 +511,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["lp"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "An alert fires for a service that has had no team since a reorganization. Nobody asks you. You clear the full disk, tell the teams that use it, and get it a permanent owner. Which principle fits best?",
+    "q": "An alert fires for a service that has had no team since a reorganization. Nobody asks you to help. You clear the full disk, tell the teams that use it, and get it a permanent owner. Which principle fits best?",
     "o": [
       "Bias for Action",
       "Invent and Simplify",
@@ -585,9 +585,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more" },
     "q": "You tell this story: \"We found the slow query, we fixed it, and pages now load in one second instead of four.\" What will the interviewer miss most?",
     "o": [
-      "Which database it was, and which version",
-      "Why the pages had become slow in the end",
-      "How many people were on the team back then",
+      "Which database and which version it was",
+      "Why the pages had become slow over time",
+      "How many people were on the team",
       "Which of these steps you took yourself"
     ],
     "a": [3],
@@ -607,7 +607,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["health"],
     "roles": ["analyst", "solutions", "support", "data-ai", "bi-ae"],
     "imp": { "analyst": "less", "solutions": "less", "support": "less", "data-ai": "less", "bi-ae": "less" },
-    "q": "Your company's software stores patient names and visit dates for clinics. A colleague says: \"HIPAA, the health privacy law, is not our problem. We aren't a hospital.\" What do you answer?",
+    "q": "HIPAA is the US health privacy law. Your company's software keeps patient names and visit dates for clinics. A colleague says: \"HIPAA isn't our problem, we aren't a hospital.\" What do you answer?",
     "o": [
       "\"Right, it covers only hospitals, doctors and health insurers.\"",
       "\"It matters only if we also store a diagnosis or a lab result.\"",
@@ -636,7 +636,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Every column, and then hide what the report doesn't show",
       "Clinic, visit date and whether the patient came",
       "Clinic, visit date, outcome, and names in case somebody asks",
-      "Every column except the names, which identify people"
+      "Every column except the patients' names"
     ],
     "a": [1],
     "e": "Under HIPAA, the US health privacy law, you use only the patient data that the purpose needs, which is called the minimum necessary rule. A count per clinic and month needs no names, birth dates or diagnoses.",
@@ -663,11 +663,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Our privacy team decides that, and has the facts.\""
     ],
     "a": [3],
-    "e": "HIPAA presumes a breach unless a documented risk assessment shows a low probability that the data was compromised. That is the privacy team's call, so say who decides, and don't guess.",
+    "e": "When patient data goes where it shouldn't, HIPAA presumes a breach unless a documented risk assessment shows a low probability that it was compromised. That is the privacy team's call, so say who decides, and don't guess.",
     "w": [
       "Quick removal lowers the risk, but it is only one of the points that the assessment weighs.",
       "The assessment can show a low probability that the data was compromised, and then it doesn't count as a breach.",
-      "Who posted it doesn't settle the question, because the assessment asks who could see the data.",
+      "Who posted it doesn't settle the question, because the assessment asks who received the data and whether they viewed it.",
       ""
     ],
     "s": "https://www.law.cornell.edu/cfr/text/45/164.402",
@@ -682,7 +682,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You prepare data for a partner under Safe Harbor, HIPAA's list of identifiers to remove. A colleague wants to add a hash of each record number, to link results back. What do you say?",
     "o": [
       "\"Use a random code, because a hash is made from the number.\"",
-      "\"Good idea, because nobody can turn a hash back into a number.\"",
+      "\"Good idea, because nobody can turn a hash back.\"",
       "\"Fine, if we use a strong hash and don't tell them which one.\"",
       "\"Drop the link, because Safe Harbor allows no code of any kind.\""
     ],
@@ -703,19 +703,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["health"],
     "roles": ["analyst", "solutions", "support", "data-ai", "bi-ae"],
     "imp": { "analyst": "less", "solutions": "less", "support": "less", "data-ai": "less", "bi-ae": "less" },
-    "q": "An app reads lab results from a hospital over FHIR, a web standard for health data. It shows 50 results for a patient, but the clinic sees 212. No call fails. What do you check first?",
+    "q": "An app reads lab results from a hospital's system over FHIR, a web standard for health data. It shows 50 results for a patient, but the hospital's own screen shows 212. No call fails. What do you check first?",
     "o": [
-      "Whether the app's access token has expired since the first call",
+      "Whether the app's access token has expired",
       "Whether the app asks for the next page of the results",
       "Whether the missing results have been deleted on the server",
       "Whether the server still speaks HL7 v2, the older standard"
     ],
     "a": [1],
-    "e": "A FHIR server may split a search into pages, and each answer then carries a link to the next one. An app that reads only the first page shows too little, and nobody sees an error.",
+    "e": "A FHIR server may split a search into pages, and the answer then carries a link to the next page. An app that reads only the first page shows too little, and nobody sees an error.",
     "w": [
       "An expired token gives an error, 401, and here no call fails.",
       "",
-      "The clinic still sees all 212 of them.",
+      "The hospital's own screen still shows all 212 of them.",
       "Then the app couldn't have read any results over FHIR."
     ],
     "s": "https://hl7.org/fhir/R4/http.html",

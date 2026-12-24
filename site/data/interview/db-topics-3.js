@@ -258,8 +258,8 @@
       basis: "work", s: "ms_exec ms_block ora_awr ora_dg",
       own: "Say which database the warehouse ran on, and what you changed to make it 20% faster. They will ask." },
 
-    { id: "nosql", group: "engines", imp: "less", title: "MongoDB, DynamoDB, Redis and Snowflake in one page",
-      why: "Less important: go deep only on the engine that the posting names. For AWS support jobs that is DynamoDB, which 56 of 78 postings name, so treat its part as More important there. Of 25 support roles at database and data companies, 7 name MongoDB and 4 name Snowflake. [[r22]]",
+    { id: "nosql", group: "engines", imp: "more", title: "MongoDB, DynamoDB, Redis and Snowflake in one page",
+      why: "More important: 56 of 78 AWS support postings name DynamoDB, and of 25 support roles at database and data companies, 7 name MongoDB and 4 name Snowflake. Go deep only on the engine that the posting names. [[r22]]",
       what: "Learn one typical failure for each. That's usually enough, unless the job is at that company.",
       short: "The limit isn't only for the table: each partition has its own, about a thousand small writes per second. The partition key decides where an item goes, so with today's date as the key, every write lands in one partition while the rest is idle. I'd ask for the key and the exact reason in the error, then spread the writes, for example with a number from zero to nine in the key.",
       points: ["Each partition has its own limit, about a thousand small writes per second.", "The partition key decides where an item goes, so with today's date as the key, every write lands in one place.", "Ask for the exact reason in the error: the table, an index or a key range.", "Spread the writes, for example with a number from zero to nine in the key, or with a key that already varies.", "Agree on the price with the customer first, because reading a full day then takes ten queries."],

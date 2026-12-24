@@ -262,8 +262,14 @@ Tools, counted in all 35 postings (the six groups and "other infra"). A tool tha
 | Ansible | 2, and 039 requires it | 039 091 | Ansible: setting up servers |
 | tcpdump, Wireshark or packet captures | 3, and 180 requires reading a capture | 014 161 180 | tcpdump: see the packets (Linux guide) |
 | Datadog | 2 | 085 091 | Datadog: the Agent, its keys and checks, and a broken integration |
+| RBAC, IAM or least privilege | 4; only 040 says RBAC | 040 091 122 180 | Who may do what: RBAC and service accounts |
+| Kubernetes ingress | 1, among its duties | 040 | Ingress and Gateway: traffic from outside |
+| Cluster upgrades and node pools | 1, among its duties | 040 | Drains, upgrades and disruption budgets |
+| Drift | 1, and 180 requires it (CloudFormation) | 180 | Drift and import |
 | PowerShell | 5, mostly as one of several languages | 075 091 110 198 204 | Windows Server and PowerShell, for a Linux person: still Less important |
-| Splunk, Redis, MongoDB, DynamoDB | 0 | none | Less important. DynamoDB is different for AWS support jobs, where 56 of 78 postings name it (note 22) |
+| Splunk, Redis, MongoDB, DynamoDB | 0 | none | Less important, with one exception: 56 of 78 AWS support postings name DynamoDB (note 22), so the Databases guide's page on MongoDB, DynamoDB, Redis and Snowflake is More important |
+| Database failover | 1, as a preferred skill | 180 | Failover (Databases guide): More important, because two roles at database companies and an AWS support posting name it too (note 22) |
+| Database deadlocks, keys and normalization | 0 | none | Less important: only one AWS support posting, for analytics, prefers them (note 22) |
 
 ### Inferences
 

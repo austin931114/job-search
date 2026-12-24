@@ -1676,7 +1676,7 @@ Don't blame the primary just because the changes are "not sent". When I limited 
 
 ## 13. Failover
 
-**Importance: Less important.** Evidence: it's part of the 9 roles counted for replication, but only two of the 25 use the word, one at LanceDB and one at Snowflake. An AWS support posting in Seattle lists a failed failover among the cases it handles ([AWS: Seattle support role](https://www.amazon.jobs/en/jobs/10624935/support-engineer-iii-ext)). The common support case is an app that stays down after the database has recovered.
+**Importance: More important** (Less important until 2026-12-23, when the owner's rule was applied: where interview reports are thin, the postings decide). Evidence: it's part of the 9 roles counted for replication, and two of the 25 use the word, one at LanceDB and one at Snowflake. An AWS support posting in Seattle lists a failed failover among the cases it handles ([AWS: Seattle support role](https://www.amazon.jobs/en/jobs/10624935/support-engineer-iii-ext)). The common support case is an app that stays down after the database has recovered.
 
 **Key terms**
 
@@ -2014,7 +2014,7 @@ ORDER BY restart_lsn;
 
 ## 16. The same problems in five databases
 
-**Importance: Less important.** Evidence: 7 of the 25 roles name two or more of these five engines. The others name one or none of them, so go deep on the engine in the posting first.
+**Importance: More important** (Less important until 2026-12-23, by the same rule as failover). Evidence: 56 of 78 AWS support postings name DynamoDB, and 7 of the 25 roles name two or more of these five engines. The others name one or none of them, so go deep on the engine in the posting first.
 
 **Key terms**
 
