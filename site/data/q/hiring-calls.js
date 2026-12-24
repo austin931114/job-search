@@ -447,7 +447,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Name four projects in one sentence each, and let the manager pick one of them"
     ],
     "a": [2],
-    "e": "Don't assume that the story reached the manager. Go deeper than with the recruiter: your own part, what you decided, and what came out of it. Interviewers also judge on their own: in data from Ashby, a hiring software company (2021 to 2026), 38% of pairs were at least one point apart on a scale of 1 to 4.",
+    "e": "Don't assume that the story reached the manager. Go deeper than with the recruiter: your own part, what you decided, what came out of it. Interviewers also judge on their own: in data from Ashby, a hiring software company (2021 to 2026), 38% of pairs of ratings were at least one point apart on a scale of 1 to 4.",
     "w": [
       "You would give the most important listener your second-best story.",
       "The manager asked to hear it from you, and depth is the point of this call.",
