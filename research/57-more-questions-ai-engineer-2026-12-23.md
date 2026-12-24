@@ -10,7 +10,7 @@ The question of this note: what do interviewers ask for AI engineer, applied AI 
 - **The past project is the center of the interview.** 230 reports ask for one, more than for any other question. The follow-ups go down until the candidate can't explain a choice or a number.
 - **RAG and agents come next.** Explaining RAG (64), designing an agent (41), vector search (34), designing a RAG system (26).
 - **Coding has two forms.** 161 reports have a classic puzzle, and 115 have a practical task: fix a service, build in stages, write a small RAG pipeline, clean a CSV file, or build an app with an AI assistant.
-- **The site had no answer for 47 of the questions.** 34 new answers are written. 12 belong to the developer session. One is open: what PCA is (2 reports).
+- **The site had no answer for 47 of the questions.** 35 new answers are written. 12 were left to the developer session. It has written answers for 11 of them and for some of the classic designs. A link shortener (2 reports) still has no answer of its own.
 
 ## The questions with 10 or more reports
 
@@ -29,7 +29,7 @@ The question of this note: what do interviewers ask for AI engineer, applied AI 
 | 9 | Take-home: build a small agent or a RAG app, and explain it afterwards. | 37 | 30 | `se#takehome` |
 | 10 | Explain how a transformer works. | 35 | 26 | `aieng#b-transformer` |
 | 11 | How does vector search work, and what does an index like HNSW change? | 34 | 30 | New: `aieng#r-index` |
-| 12 | Python in depth: lists and tuples, decorators, generators, threads, processes and asyncio, the GIL. | 26 | 20 | Missing. The developer session has claimed it |
+| 12 | Python in depth: lists and tuples, decorators, generators, threads, processes and asyncio, the GIL. | 26 | 20 | New: the developer session |
 | 13 | Design a RAG system for a company with documents and business data. | 26 | 22 | `aieng#r-design` |
 | 14 | Pay, start date, and why you want to leave | 26 | 20 | `hire#screen` |
 | 15 | How do you reduce hallucinations? | 25 | 23 | `aieng#e-halluc` |
@@ -43,8 +43,8 @@ The question of this note: what do interviewers ask for AI engineer, applied AI 
 | 23 | What are embeddings, and how do you choose an embedding model? | 21 | 16 | `aieng#b-embed` |
 | 24 | What is the difference between LangChain and LangGraph, and when do you use which? | 19 | 17 | New: `aieng#a-graph` |
 | 25 | How do you give an agent short-term and long-term memory? | 19 | 15 | `aieng#a-state` |
-| 26 | Design a classic system: a link shortener, file storage, a scheduler or a ride service. | 18 | 15 | Missing. The developer session has claimed it |
-| 27 | What are the four ideas of object-oriented programming? Explain the SOLID principles. | 18 | 15 | Missing. The developer session has claimed it |
+| 26 | Design a classic system: a link shortener, file storage, a scheduler or a ride service. | 18 | 15 | Partly new: the developer session |
+| 27 | What are the four ideas of object-oriented programming? Explain the SOLID principles. | 18 | 15 | New: the developer session |
 | 28 | What is the difference between generative AI and agentic AI? | 18 | 16 | New: `aieng#a-kinds` |
 | 29 | Present a system that you built, and defend your choices. | 18 | 8 | `se#present` |
 | 30 | Would you use an agent framework or write the loop yourself? | 17 | 13 | `aieng#a-frame` |
@@ -53,7 +53,7 @@ The question of this note: what do interviewers ask for AI engineer, applied AI 
 | 33 | Your agent is stuck in a loop. How do you handle it? | 16 | 16 | `aieng#a-fail` |
 | 34 | What is the difference between a bi-encoder and a cross-encoder, and when do you rerank? | 16 | 14 | New: `aieng#r-rerank` |
 | 35 | How do you use AI tools in your daily work? | 16 | 16 | `psk-aicode` |
-| 36 | A small dynamic programming task, such as the longest common subsequence. | 15 | 13 | Missing. The developer session has claimed it |
+| 36 | A small dynamic programming task, such as the longest common subsequence. | 15 | 13 | New: the developer session |
 | 37 | The conversation gets too long for the context window. What do you do? | 15 | 13 | New: `aieng#a-context` |
 | 38 | What is the difference between zero-shot, few-shot and chain-of-thought prompting? | 15 | 13 | New: `aieng#b-shots` |
 | 39 | How do you choose an LLM for a project? | 15 | 13 | New: `aieng#d-model` |
@@ -69,7 +69,7 @@ The question of this note: what do interviewers ask for AI engineer, applied AI 
 | 49 | What is the difference between RLHF, DPO and PPO? | 13 | 10 | `aieng#b-lab` |
 | 50 | Your RAG system gives a fluent but wrong answer. What do you check? | 13 | 13 | `aieng#r-debug` |
 | 51 | Review this code | 13 | 12 | `coding#review` |
-| 52 | Check whether the brackets in a string are balanced. | 12 | 10 | Missing. The developer session has claimed it |
+| 52 | Check whether the brackets in a string are balanced. | 12 | 10 | New: the developer session |
 | 53 | Build a small agent without a framework. How does the loop work? | 12 | 10 | `aieng#a-loop` |
 | 54 | Your agent sometimes picks the wrong tool or sends wrong inputs. How do you fix that? | 12 | 11 | New: `aieng#a-pick` |
 | 55 | Build an in-memory store in four levels. Each level adds a requirement. | 12 | 7 | `coding#stages` |
@@ -131,7 +131,7 @@ What interviewers call strong: a fixed test set, a metric, a limit that stops a 
 
 ## What was added
 
-Four files for `site/data/interview/`, with 34 questions. Each one has a spoken answer, a 30-second answer, five points, follow-ups, common mistakes and its sources. Every code example was run.
+Four files for `site/data/interview/`, with 35 questions. Each one has a spoken answer, a 30-second answer, five points, follow-ups, common mistakes and its sources. Every code example was run.
 
 | Question | Reports | Part | File `aieng-topics-` |
 |---|---|---|---|
@@ -167,6 +167,7 @@ Four files for `site/data/interview/`, with 34 questions. Each one has a spoken 
 | Your documents are PDFs with tables, images and scans. How do you get them ready for RAG? | 6 | `aieng#r-parse` | 5 |
 | A user's question is vague, or it holds several questions at once. How does your search handle it? | 6 | `aieng#r-query` | 5 |
 | Design ChatGPT. | 3 | `aieng#d-chat` | 7 |
+| What is PCA, and when do you use it? | 2 | `aieng#b-pca` | 8 |
 | Would you cache the answers of an LLM? How? | 2 | `aieng#d-cache` | 7 |
 | Many users call a model on one GPU. How do you batch their requests? | 1 | `aieng#d-gpu` | 7 |
 
