@@ -207,7 +207,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Refuse to give any personal detail at all until you have a signed offer from the client."
     ],
     "a": [2],
-    "e": "To find people sent twice, a client's system usually needs only your birth day and month and the last four digits, says one recruiting firm. The full number and an ID copy come after you accept an offer. Kforce, an IT staffing firm, asks for personal data on a website only then, or in a secure portal for a background check.",
+    "e": "To find people sent twice, a client's system usually needs only your birth day and month and the last four digits, says one recruiting firm. The full number and an ID copy come after you accept an offer. Kforce, a staffing firm, asks for personal data on a website only then, or in a secure portal for a background check.",
     "w": [
       "A submission doesn't need the full number or an ID photo, and email is not a safe place for them.",
       "Email and text are both the wrong place, and it is too early for either one.",
@@ -562,7 +562,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "The recruiter says: \"Good news, we've already ordered your background check from our screening company.\" You have seen no form about it. What is the best reply?",
     "o": [
       "\"Great. I applied for the job, so that covers it. When will you have the result?\"",
-      "\"Great. Could you hold it until I've seen the notice and signed the permission form?\"",
+      "\"Great. Could you hold it until I've seen the notice and signed the consent form?\"",
       "\"Please cancel it. I don't agree to checks, because my past work speaks for itself.\"",
       "\"That's fine, as long as they look only at my jobs and leave out everything else.\""
     ],
