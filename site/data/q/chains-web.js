@@ -101,13 +101,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A function reads a DynamoDB stream. Its code catches errors and returns batchItemFailures with the sequence number of the record that failed. But failed records are never retried, and newer records keep flowing. What is missing?",
     "o": [
-      "ReportBatchItemFailures in the event source mapping's FunctionResponseTypes",
+      "ReportBatchItemFailures on the event source mapping",
       "BisectBatchOnFunctionError on the event source mapping",
       "A dead-letter queue on the function",
       "ConsistentRead=true on the stream"
     ],
     "a": [0],
-    "e": "Lambda reads a batch response only when ReportBatchItemFailures is turned on for the event source mapping. Without it, the response is ignored. The function returned normally, so Lambda counts the whole batch as a success and moves on, and the failed records are skipped.",
+    "e": "Lambda reads a batch response only when ReportBatchItemFailures is turned on for the event source mapping, in its FunctionResponseTypes. Without it, the response is ignored. The function returned normally, so Lambda counts the whole batch as a success and moves on, and the failed records are skipped.",
     "w": [
       "",
       "Bisect splits a batch after the function throws an error. This function catches its errors and doesn't throw.",
@@ -221,10 +221,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "An edge-optimized REST API in API Gateway returns 504 for a report that takes 40 seconds to build. The team asks AWS to raise the integration timeout. What do you tell them?",
     "o": [
-      "Request a higher integration timeout for the edge-optimized API",
+      "Request a higher integration timeout for the edge-optimized API, such as 60 seconds",
       "Switch to an HTTP API, which allows longer integration calls",
       "Raise the Lambda function's timeout to 15 minutes",
-      "Make the work asynchronous, or move to a Regional API and request a higher timeout"
+      "Build the report asynchronously, or use a Regional API with a raised timeout"
     ],
     "a": [3],
     "e": "A REST API's integration timeout is 50 milliseconds to 29 seconds. For Regional and private APIs it can be raised by request, which might lower the account's throttle quota in that Region. For edge-optimized APIs it can't be raised. Long work is better started asynchronously, with the client asking for the result later.",
@@ -245,7 +245,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A REST API uses a non-proxy (custom) Lambda integration. When an order isn't found, the function raises an error. The client gets status 200, with a body that contains errorMessage. Why?",
     "o": [
-      "Non-proxy integrations return Lambda errors as 200 unless an integration response maps them",
+      "A non-proxy integration returns 200 unless it maps the Lambda error",
       "API Gateway always hides backend error codes from clients for security",
       "The method's request validator is turned off",
       "Lambda turns raised errors into successful results"
@@ -269,9 +269,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "An EC2 instance has a role that allows s3:PutObject. The Python app on it gets AccessDenied, and the error names arn:aws:iam::111122223333:user/old-deploy as the caller. What is the likely cause?",
     "o": [
-      "Old keys in environment variables come before the instance role in boto3's search",
+      "Old keys in environment variables, which boto3 finds before the role",
       "The instance role takes up to a day to start working",
-      "The instance role's trust policy must name s3.amazonaws.com",
+      "The instance role's trust policy must name s3.amazonaws.com as the service",
       "The bucket is in another Region than the instance"
     ],
     "a": [0],
@@ -293,10 +293,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A script on a build server worked in the morning and fails in the afternoon with ExpiredToken. Someone had pasted temporary credentials, with a session token, into ~/.aws/credentials. What is the right fix?",
     "o": [
-      "Use a source that refreshes on its own, such as an instance role or a profile that assumes a role",
-      "Paste the same credentials again",
+      "Use a source that refreshes itself, such as an instance role",
+      "Paste the same credentials again, with their session token",
       "Correct the server's clock",
-      "Make the session longer and keep pasting new credentials"
+      "Make the session longer, and keep pasting new credentials each morning"
     ],
     "a": [0],
     "e": "Temporary credentials stop working when they expire, and a pasted copy is never refreshed. Credentials from an instance role are rotated automatically: new ones are available at least five minutes before the old ones expire. A profile that assumes a role also gets new credentials when it needs them.",
@@ -317,10 +317,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A Lambda function in us-west-2 reads the DynamoDB table Orders. The developer sees the table in the console in us-east-1. The call fails with ResourceNotFoundException. What is the most likely cause?",
     "o": [
-      "The SDK client uses the function's own Region, where no Orders table exists",
-      "The function's role lacks dynamodb:GetItem",
+      "The client calls the function's Region, which has no Orders table",
+      "The function's role lacks dynamodb:GetItem on the table",
       "The table uses on-demand capacity",
-      "The request uses the wrong partition key value"
+      "The request uses a partition key value that no item in the table has"
     ],
     "a": [0],
     "e": "ResourceNotFoundException means the table doesn't exist where the request went, or is still being created. Tables belong to one Region. Unless the code sets a Region, the SDK in Lambda uses the function's Region, so it looks in us-west-2. Set the client's Region to us-east-1, or create the table where the function runs.",

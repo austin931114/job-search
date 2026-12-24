@@ -106,10 +106,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     imp: { support: 'more' },
     q: 'An engineer\'s IAM policy allows Athena, Glue and S3 on the data lake bucket. In Athena, the table sales works, but the table returns in the same database and bucket fails with an access error. An admin set up Lake Formation for some tables last month. What is the most likely reason?',
     o: [
-      'sales still has the default grant to IAMAllowedPrincipals, so IAM alone decides; returns uses Lake Formation permissions, and the engineer has no grant on it',
-      'The S3 bucket policy blocks the returns folder',
-      'The Athena workgroup only allows queries on sales',
-      'The Glue crawler has not run on returns yet'
+      'Lake Formation controls returns now, and the engineer has no grant on it',
+      'The S3 bucket policy blocks the returns folder, while it still allows sales',
+      'The Athena workgroup allows queries on sales, and blocks queries on returns',
+      'The Glue crawler has not run on returns yet, so Athena can\'t read the table'
     ],
     a: [0],
     e: 'Lake Formation starts with a Super grant to IAMAllowedPrincipals on existing tables, which keeps the old IAM-only behavior. Once an admin revokes it, the table needs Lake Formation grants: SELECT to read and DESCRIBE to see it. Check the data permissions on both tables in the Lake Formation console, and the user\'s lakeformation:GetDataAccess permission.',
@@ -221,13 +221,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     imp: { support: 'more' },
     q: 'A new SageMaker endpoint with a 30 GB model goes to Failed. The container log shows the model still loading when the endpoint failed, and the container answers /ping with 200 only after the model has loaded. What is the best fix?',
     o: [
-      'Raise ContainerStartupHealthCheckTimeoutInSeconds, and if needed ModelDataDownloadTimeoutInSeconds, in the production variant, then create the endpoint again',
+      'Raise ContainerStartupHealthCheckTimeoutInSeconds, then create the endpoint again',
       'Make /ping return 200 at once, before the model is loaded',
-      'Call UpdateEndpoint on the failed endpoint with a larger instance',
+      'Call UpdateEndpoint on the failed endpoint with a larger instance type and more memory',
       'Raise the InvokeEndpoint body limit above 6 MB'
     ],
     a: [0],
-    e: 'The container must pass its health check within a time limit after it starts. For a large model, raise the start-up health check timeout and the model download timeout in the endpoint configuration; each allows 60 to 3600 seconds. A Failed endpoint cannot be updated, so delete it and create it again.',
+    e: 'The container must pass its health check within a time limit after it starts. For a large model, raise the start-up health check timeout, and if needed the model download timeout (ModelDataDownloadTimeoutInSeconds), in the endpoint configuration; each allows 60 to 3600 seconds. A Failed endpoint cannot be updated, so delete it and create it again.',
     w: [
       '',
       'The endpoint would reach InService, but calls would fail until the model loads, and a broken model would look healthy.',

@@ -5,7 +5,10 @@
     // ---------------------------------------------------------------- monitoring and incidents
     { id: "signals", group: "ops", imp: "more", title: "What to measure: four signals",
       terms: ["golden-signals", "latency-and-throughput", "saturation", "p99"],
+      why: "More important: two reported interviews ask what to monitor. A Meta production engineer screen (2025) gave CPU, disk and I/O numbers and asked what else to collect, and a Siemens DevOps interview (2026) asked how to monitor a Kubernetes cluster. Monitoring is also named in 76% of the DevOps and platform postings counted for this guide.",
       what: "Google's SRE book names four things to watch for any service that people use. They show what users feel, so start with them and not with the CPU. [[s-mon]]",
+      short: "I'd start with what users notice: how long requests take, how many come in, how many fail, and how full the system is. I'd take the time as a percentile, because an average hides the slow requests. Then I'd add one check from outside that does what a user does, such as signing in, because everything inside can look healthy while the certificate has run out. Single machines come after that.",
+      points: ["Start with what users notice, and only then look at single machines.", "The four signals are latency, traffic, errors and saturation, which is how full the system is.", "Take response times as a percentile, because an average hides the slow requests.", "Add a check from outside that does what a user does, such as signing in.", "Ask which failure hurt the team most in the last year, so the first alert catches that one."],
       table: { head: ["Signal", "It means", "Example for a web API"], rows: [
         ["Latency", "How long a request takes. Look at failed ones separately [[s-mon]]", "99% of requests finish in 400 ms"],
         ["Traffic", "How much is asked of it [[s-mon]]", "Requests per second"],
@@ -41,7 +44,10 @@
 
     { id: "slo", group: "ops", imp: "more", title: "SLI, SLO and the error budget",
       terms: ["sli", "slo", "service-level-agreement", "error-budget"],
+      why: "More important: a Cisco ThousandEyes SRE interview (2025) asked about SLI and SLO concepts and how you would put them in place. Reliability and incidents came up in 30% of the 134 recorded DevOps interviews that one vendor counted. The error budget also settles when to release and when to alert, so it helps with those questions too.",
       what: "An **SLI** is a measure, such as good requests divided by all requests. An **SLO** is the target for it, over a time window. An **SLA** is a contract, with a price if you miss it. The **error budget** is what the target leaves over: 99.9% leaves 0.1% that may fail. [[s-slo w-slo s-risk]]",
+      short: "Over 28 days, 99.9% of checkout requests succeed and finish within two seconds. A server error or a slow success counts as bad, but a customer's wrong card number doesn't. With a million requests, that leaves a budget of a thousand that may fail. While some of it is left we release normally, and when it's gone we slow down and fix what used it up, as agreed with the product owner in advance.",
+      points: ["Say the SLO in one sentence, with a number, a time window and what counts as good.", "A slow success counts as bad, and a customer's wrong card number doesn't count.", "Take the target from the data of the last months, so it's one the team can keep.", "At 99.9%, a million requests leave an error budget of a thousand failures.", "Agree with the product owner in advance on what happens when the budget is gone."],
       table: { head: ["Target", "Down per month", "Down per year"], rows: [
         ["99%", "7.2 hours [[s-avail]]", "3.65 days"],
         ["99.5%", "3.6 hours [[s-avail]]", "1.83 days"],
@@ -100,7 +106,10 @@
 
     { id: "post", group: "ops", imp: "more", title: "The postmortem",
       terms: ["blameless", "post-incident-analysis", "incident"],
+      why: "More important: a reported Datadog SRE on-call round (2026) went through a real past incident and asked for each decision point, and an Apple SRE hiring manager (2025) asked about incident management experience. A Google SRE question in a prep guide (2026) asks for both the short-term and the long-term fix after a bad release.",
       what: "A written record of what happened, what it did to users, what people did, why it happened, and what will change. Blameless means you ask why the system let it happen. You assume that people acted sensibly with what they knew. [[s-post]]",
+      short: "A user's app crashed, because data in the database had a type that the new code didn't expect. First I got the user working again: I rolled back to the last good version and restored the data. Then I looked for the cause: nothing had checked the data on its way in. We added strict type checks, so a mistake like that stops in the pipeline, and today I'd also add an alert on errors.",
+      points: ["Say in one sentence what broke and what it did to the user.", "The user came first: a rollback to the last good version, then the data restored from a backup.", "The cause came after that: nothing checked the data's type on its way in.", "What changed is strict type checks, so a mistake like that stops in the pipeline and doesn't reach a user.", "An alert on errors would tell us before a user has to."],
       breaks: [
         "**\"Human error\" as the cause.** Ask one more question: why was it so easy to do that? [[s-post]]",
         "**Twenty actions, no owner.** Three with a name and a date get done.",

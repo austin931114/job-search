@@ -83,10 +83,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A CloudFormation stack delete fails: the security group \"has a dependent object\". The stack had a Lambda function in a VPC, which the same delete removed a minute earlier. What is the best first step?",
     "o": [
-      "Wait and delete again: Lambda can take up to 20 minutes to remove the network interfaces that still use the group.",
-      "Delete the VPC by hand.",
-      "Turn off termination protection on the stack.",
-      "Attach the security group to the function again."
+      "Wait and retry: Lambda can take up to 20 minutes to remove its network interfaces.",
+      "Delete the VPC by hand, so that the security group goes with it.",
+      "Turn off termination protection on the stack, then delete the stack again at once.",
+      "Attach the security group to the function again, then delete the stack."
     ],
     "a": [
       0
@@ -151,7 +151,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An EC2 instance in a CloudFormation stack has a CreationPolicy with a 15-minute timeout. Its user data ends with the two lines shown. The stack event says the resource got a FAILURE signal about 40 seconds after the instance started. Where do you look first?",
     "o": [
-      "In /var/log/cfn-init.log on the instance: cfn-init returned a non-zero exit code, and -e $? sent it as FAILURE.",
+      "In /var/log/cfn-init.log: cfn-init failed, and -e $? passed its exit code on.",
       "At the route table: the instance has no route to the CloudFormation endpoint.",
       "At the Region: cfn-signal sent the signal to the wrong Region.",
       "At the timeout: 15 minutes is too short."
@@ -186,10 +186,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A CI job running terraform apply was killed. The next run fails with \"Error acquiring the state lock\", and the Lock Info shows the killed job as the holder, 2 hours ago. What is the right order?",
     "o": [
-      "Confirm that no Terraform run is still active, run terraform force-unlock with the lock ID, then run terraform plan and read it before any apply.",
-      "Run terraform apply -lock=false so that the pipeline can go on.",
+      "Check that no run is still active, force-unlock with the lock ID, then plan before you apply.",
+      "Run terraform apply -lock=false, so that the pipeline can go on without waiting for the lock.",
       "Delete the state file and apply again to rebuild it.",
-      "Run terraform force-unlock, then apply the saved plan from the killed job at once."
+      "Run terraform force-unlock with the lock ID, then apply the saved plan from the killed job at once."
     ],
     "a": [
       0
@@ -254,10 +254,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A CodeDeploy in-place deployment fails in the Install event: \"The deployment failed because a specified file already exists at this location: /var/www/html/index.html\". Someone put that file there by hand. What is a correct fix?",
     "o": [
-      "Deploy again with the option to overwrite existing content, or delete the file in a BeforeInstall script.",
-      "Restart the CodeDeploy agent.",
+      "Deploy again with overwrite on, or delete the file in a BeforeInstall script.",
+      "Restart the CodeDeploy agent on the instance, and deploy the same revision again.",
       "Give the instance profile s3:PutObject.",
-      "Move the delete step to an ApplicationStop script in the new revision."
+      "Move the delete step to an ApplicationStop script in the new revision, then redeploy."
     ],
     "a": [
       0
@@ -356,10 +356,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An EKS cluster's authentication mode is API. An admin added a new team role to the aws-auth ConfigMap, but the team's kubectl calls get Unauthorized. What fixes it?",
     "o": [
-      "Create an access entry for the role, with an access policy or Kubernetes groups; in API mode the cluster does not read aws-auth.",
-      "Restart the API server.",
-      "Map the role to system:masters in aws-auth.",
-      "Switch the authentication mode back to CONFIG_MAP."
+      "Create an access entry for the role, with an access policy or groups.",
+      "Restart the API server so that it reads the new aws-auth entry.",
+      "Map the role to system:masters in aws-auth instead of to a custom group.",
+      "Switch the authentication mode back to CONFIG_MAP so that aws-auth counts."
     ],
     "a": [
       0
@@ -390,15 +390,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An EKS access entry for a role lists the Kubernetes group dev-readers, and no access policy is associated. kubectl get pods -n dev returns forbidden for that role. What is missing?",
     "o": [
-      "A RoleBinding or ClusterRoleBinding that names the group dev-readers as a subject.",
-      "An IAM policy on the role that allows listing Pods.",
+      "A RoleBinding that names the group dev-readers as a subject.",
+      "An IAM policy on the role that allows listing Pods in the dev namespace.",
       "The access entry must be of type EC2_LINUX.",
       "A new token: forbidden means the token expired."
     ],
     "a": [
       0
     ],
-    "e": "EKS does not check that the groups in an access entry mean anything. A group gets rights only from a binding that names it. Forbidden (403) means the cluster knows the role but allows it nothing here.",
+    "e": "EKS does not check that the groups in an access entry mean anything. A group gets rights only from a RoleBinding or a ClusterRoleBinding that names it. Forbidden (403) means the cluster knows the role but allows it nothing here.",
     "w": [
       "",
       "IAM decides who may call AWS APIs, not what you may do inside Kubernetes; listing Pods is a Kubernetes permission.",
@@ -424,10 +424,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A developer runs docker run --network host -p 8080:80 nginx. On the host, curl localhost:8080 fails, but curl localhost:80 works. Why?",
     "o": [
-      "With host networking the container uses the host's network directly, so -p is ignored and nginx listens on port 80 of the host.",
-      "The -p option needs the host's IP address.",
+      "In host mode, -p is ignored, and nginx listens on the host's port 80.",
+      "The -p option needs the host's IP address, such as -p 10.0.0.5:8080:80.",
       "ufw blocks port 8080.",
-      "The image needs EXPOSE 8080."
+      "The image must EXPOSE 8080 before that port can be published."
     ],
     "a": [
       0
@@ -492,10 +492,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Inside a container, ps shows the app as process 1. On the host, ps shows the same app as process 48211. Which kernel feature explains this?",
     "o": [
-      "The PID namespace: the container has its own process numbers.",
-      "Cgroups.",
+      "The PID namespace gives the container its own process numbers.",
+      "Cgroups, which give each container its own process table.",
       "The image's layered file system.",
-      "A separate kernel inside the container."
+      "A separate kernel inside the container, with its own process list."
     ],
     "a": [
       0
@@ -526,10 +526,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A container started with -m 512m exits with code 137. docker inspect shows OOMKilled: true. The host has 30 GB of free memory. What happened?",
     "o": [
-      "The container went over its own 512 MB limit, and the kernel killed a process in it; free memory on the host does not matter.",
-      "The host ran out of memory.",
+      "The container hit its own 512 MB limit, so the kernel killed a process in it.",
+      "The host ran out of memory, so the kernel picked the container's process and killed it.",
       "Someone ran docker stop.",
-      "The container used more than its CPU share."
+      "The container used more than its CPU share, so the kernel killed it."
     ],
     "a": [
       0

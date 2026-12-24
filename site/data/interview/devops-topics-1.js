@@ -26,7 +26,10 @@
 
     { id: "dfail", group: "docker", imp: "more", title: "Build and start errors: what the message means",
       terms: ["build-cache", "daemon", "rate-limit", "published-port", "no-space-left"],
+      why: "More important: a 2025 interview guide asks why a Pod works on your machine but fails in the cluster, much the same comparison. Troubleshooting is named in 61% of DevOps postings and 93% of support postings, and GitLab's support interview includes live break-fix work on a server.",
       what: "Ask which stage failed. A build error is in the build output. If the container never started, `docker run` itself prints the reason. If it started and died, the reason is in `docker logs`. [[d-exit d-runref]]",
+      short: "I'd compare the inputs, because the Dockerfile is the same. The pipeline starts from a clean checkout with an empty cache, maybe on another CPU type. So I suspect a file that isn't in Git, a step my laptop has cached for months, or a package with no ready-made build for that CPU. To test it, I'd clone the repository into a new folder and build with `--no-cache`.",
+      points: ["The Dockerfile is the same, so compare the inputs: a clean checkout, an empty cache, and maybe another CPU type.", "Suspect a file that's on the laptop but not in Git, for example because it's in the ignore list.", "Suspect a step that the laptop has cached for months, which hides a command that no longer works.", "Suspect a package that has no ready-made build for the pipeline's CPU type.", "Clone into a new folder and build with `--no-cache`: if that fails too, you can fix it on your own machine."],
       table: { head: ["You see", "It means", "Check first"], rows: [
         ["`failed to compute cache key`, `not found`", "`COPY` can't find the file in the build folder [[d-ctx]]", "The path, the folder you build from, and `.dockerignore`"],
         ["`Cannot connect to the Docker daemon`, or since version 29 also `failed to connect to the docker API`", "The `docker` command can't reach the Docker service [[d-src-req d-src-err]]", "Is it running? Is `DOCKER_HOST` set by mistake?"],
@@ -94,7 +97,10 @@
       basis: "know", s: "d-port d-concept d-runref" },
 
     { id: "dvol", group: "docker", imp: "less", title: "Volumes: where the data lives",
+      why: "Less important: 1.5% of DevOps postings name persistent volumes or StatefulSets, and storage is 10% of the CKA exam, its smallest part. Two 2026 interview guides ask about StatefulSets, which build on the same idea, so know the main answer.",
       what: "Files that a container writes are gone when the container is removed. What has to last goes on a volume, which Docker keeps separately. A bind mount is different: it maps a folder of the host into the container, which is handy while you develop. [[d-storage d-vol d-bind]]",
+      short: "Most likely the data was never on a volume with a name, so the new container started with an empty folder. I wouldn't clean anything up yet: the Postgres image makes a volume without a name, so the old data is often still on the disk. I'd look inside the volumes that no container uses, then put the data on a named volume and check that it survives a new container.",
+      points: ["The data was most likely never on a named volume, so the new container started with an empty folder.", "Don't clean anything up: the Postgres image makes a volume without a name, so the old data may still be there.", "List the volumes that no container uses, and look inside the ones from the right date.", "Put the data on a named volume, then remove the container on purpose and check that the data stays.", "A volume isn't a backup, so a production database needs backups that somebody has restored at least once."],
       breaks: [
         "**The data is gone after an update.** Nobody gave the volume a name. The Postgres image then uses an anonymous volume, so the old data may still be there. [[d-pgimg d-volls]]",
         "**The new files don't show up.** A mounted folder hides what the image has in that place. A volume that was filled by version 1 keeps showing version 1. [[d-vol d-bind]]",
@@ -107,10 +113,18 @@
       ],
       q: "A database container was updated, and all its data is gone. What happened?",
       a: "Most likely the data was never on a volume with a name, so the new container started with an empty folder. I wouldn't panic yet, and I wouldn't clean anything up. The Postgres image creates a volume without a name for its data, so the old data is often still on the disk. I'd list the volumes that no container uses, and look inside the ones from the right date. If the old container was only stopped and not removed, its files are still there too. Once the data is back, I'd put the folder on a named volume, remove the container on purpose, start it again, and check that the data is still there. That test takes a minute. And I'd say that a volume isn't a backup. It protects me when the container goes, but not when the disk goes. For a production database I'd want real backups that somebody has restored at least once.",
+      next: [
+        { q: "What's the difference between a volume and a bind mount?", a: "A volume is storage that Docker keeps separately from the container, and a bind mount maps a folder of the host into it. A bind mount is handy while you develop. [[d-vol d-bind]]" },
+        { q: "The new image has new files, but the site still shows the old ones. Why?", a: "A mounted volume hides what the image has in that place, and a volume that was filled by version 1 keeps showing version 1. `docker inspect -f '{{json .Mounts}}' NAME` shows what is mounted, and where. [[d-vol d-bind]]" },
+        { q: "Is `docker compose down` safe on a server with a database?", a: "Named volumes stay unless you add `-v`, which deletes them too. But files that only the container wrote are gone with it, so check the mounts first. [[d-down d-storage]]" }
+      ],
       basis: "know", s: "d-pgimg d-volls d-storage" },
 
     { id: "supply", group: "docker", imp: "less", title: "Image security: scan, list, sign",
+      why: "Less important: about 8% of DevOps postings name a container registry, image builds or image scans (17% in Northern Virginia). Walmart's first DevOps round in 2024 covered Docker and security, and a 2026 interview guide for Fannie Mae asks how you build security into CI/CD.",
       what: "Four habits cover most of it. **Scan** the image for packages with known security problems. **Keep it small:** minimal images leave out the shell and the package manager. **List** what's inside in an SBOM (software bill of materials). **Sign** it, so others can check who built it and that nobody changed it. [[a-ecrscan d-dhi d-sbom sig-over]]",
+      short: "I'd sort them, not fix 200 things one by one: which are serious, which have a fix, and which are in code we use. Often most of them come from the base image, so updating it or moving to a smaller one removes a large part in one step. Then I'd rebuild, test and scan again, write down why we accept the rest, and in the pipeline block only serious problems that have a fix.",
+      points: ["Sort them first: which are serious, which have a fix, and which are in code you really use.", "Update the base image or move to a smaller one, because most of the problems often come from there.", "For the ones that stay, write down why you accept them and when you look again.", "In the pipeline, block only serious problems that have a fix, or people start to ignore the scanner.", "Keep scanning images that are already running, because the list of known problems grows while the image stays the same."],
       breaks: [
         "**Scanned once, then forgotten.** New problems are found every week in old packages. ECR's enhanced scanning keeps checking the images you've already pushed. [[a-ecrscan]]",
         "**Signed, but nobody checks.** A signature or an attestation (a signed statement about how something was built) helps only if someone verifies it before it runs. [[g-attest]]",
@@ -122,6 +136,11 @@
       ],
       q: "A scanner finds 200 problems in an image you ship. What do you do?",
       a: "I wouldn't try to fix 200 things one by one. First I'd sort them. Which ones are serious, which ones have a fix, and which ones are in code we really use? Often most of them come from the base image, so updating it, or moving to a smaller one, removes a large part in one step. A minimal image has no shell and no package manager, so there's less in it that can be wrong. Then I'd rebuild, run the tests, and scan again to compare. For the ones that stay, I'd write down why we accept them and when we look again. After that I'd put the scan in the pipeline. I'd block only serious problems that have a fix, because if every build fails, people start to ignore the scanner. And I'd keep scanning images that are already running, because the list of known problems grows while the image stays the same.",
+      next: [
+        { q: "Every image is signed. Is that enough?", a: "No, a signature helps only if someone verifies it before the image runs. `cosign verify` checks that it was signed by the identity you expect. [[g-attest sig-verify]]" },
+        { q: "The image was clean when you shipped it. Why scan it again?", a: "New problems are found every week in old packages, while the image stays the same. ECR's enhanced scanning, for example, keeps checking the images you've already pushed. [[a-ecrscan]]" },
+        { q: "How do you keep the app from running as root?", a: "Set `USER` in the Dockerfile. In Kubernetes, also set `allowPrivilegeEscalation: false`, because it's allowed when you say nothing. [[d-best k-secctx]]" }
+      ],
       basis: "know", s: "d-dhi a-ecrscan d-scout" }
   ]);
 })();

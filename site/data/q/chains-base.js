@@ -10,9 +10,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "An instance in a public subnet serves a website over HTTPS, and customers reach it. A monitoring tool reports the instance as down, because `ping` to its public address gets no reply. The security group allows inbound TCP 443 from anywhere. What explains this?",
     "o": [
-      "The security group has no inbound rule for ICMP Echo Request, so the pings are dropped",
-      "The instance's operating system is hung",
-      "The network ACL blocks TCP port 443",
+      "No security group rule allows ICMP Echo Request in",
+      "The instance's operating system is hung and answers nothing",
+      "The network ACL blocks TCP port 443 to the instance",
       "The instance has no public IPv4 address"
     ],
     "a": [0],
@@ -155,8 +155,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A customer stopped and started a web server instance to change its type. Now the site's DNS record points to an address that no longer answers. The instance runs and passes its status checks. What happened, and what prevents it next time?",
     "o": [
-      "The instance got a new public IPv4 address when it started; use an Elastic IP address or a load balancer",
-      "The private IPv4 address changed; give the instance a fixed private address",
+      "The instance got a new public IPv4 address; use an Elastic IP address or a load balancer",
+      "The private IPv4 address changed on the stop and start; give the instance a fixed private address",
       "The DNS record's TTL ran out; raise the TTL",
       "The new instance type has no internet gateway; attach one to the instance"
     ],
@@ -203,10 +203,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A Site-to-Site VPN tunnel shows UP. Office servers can't reach the VPC. In CloudWatch, TunnelDataIn rises when the office sends test traffic, and TunnelDataOut stays flat. Where is the problem most likely?",
     "o": [
-      "On the AWS side: the VPC has no route back to the office range through the virtual private gateway, or a security group or network ACL drops the traffic",
-      "On the office side: the office device does not send traffic into the tunnel",
+      "In the VPC: no route back to the office, or a security group or ACL drops the traffic",
+      "On the office side: the office device does not send the test traffic into the tunnel",
       "The IKE keys of the two sides don't match",
-      "The tunnel's MTU is too small for all traffic"
+      "The tunnel's MTU is too small, so it drops all of the test traffic the office sends to AWS"
     ],
     "a": [0],
     "e": "TunnelDataIn counts the bytes that AWS received from the office, and TunnelDataOut the bytes that AWS sent to the office. Requests arrive and no answers go back, so look inside the VPC: a route to the office range with the virtual private gateway as the target, then the security group and the network ACL.",
@@ -300,8 +300,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "Office DNS servers forward internal.example.com to an inbound Route 53 Resolver endpoint. Most lookups work, but names with large answers fail, and the office log shows the retry over TCP timing out. The endpoint's security group allows UDP 53 from the office. What is the fix?",
     "o": [
-      "Also allow TCP port 53 from the office in the endpoint's security group",
-      "Raise the endpoint's limit of queries per second",
+      "Also allow TCP port 53 from the office in its security group",
+      "Raise the endpoint's limit on queries per second from the office",
       "Add an outbound Resolver endpoint",
       "Lower the TTL of the records"
     ],
