@@ -522,6 +522,16 @@ const place = (p, id) => enough(p).findIndex((r) => A.topicOf(r) === id), count 
   same('without a change of your own, AWS makes Azure extra', level(but(cloud, { tools: ['aws'] }), 'azure'), 'extra');
   same('a pinned topic stays first, also when a tool is chosen that would make it extra', pins.map((m) => [level(m, 'azure'), first(m, 'azure')].join(' ')), ['normal 1', 'normal 1']);
   same('and the choices are the same, whatever came first', JSON.stringify(pins[0]), JSON.stringify(pins[1]));
+  // The set before the extra topics often has fewer than five questions. One tap has to move them there as well.
+  {
+    const dead = [];
+    [['aws-support', 'aws'], ['support', 'aws'], ['support', 'cloudformation'], ['solutions', 'aws'], ['solutions', 'gcp'], ['swe', 'aws']].forEach(([job, tool]) => {
+      const m = SP.choices({ job, kind: 'tech', tools: [tool] }), L = SP.levels(m), low = [...new Set(A.list({ choices: m }).filter((x) => x.low).map((x) => A.topicOf(x.ref)))].filter((id) => SP.levelOf(L, '', id) === 'extra');
+      low.slice(0, 2).forEach((id) => { if (A.move(m, id, 'earlier').move.length !== 1) dead.push(job + ' with ' + tool + ': ' + id); });
+      if (!low.length) dead.push(job + ' with ' + tool + ' has no extra topic');
+    });
+    check('one tap on Earlier moves an extra topic, also behind a set that is not full', !dead.length, dead);
+  }
   check('a topic with a place of its own is not extra either', moves.every((m) => level(m, 'azure') === 'normal'), moves.map((m) => m.move + ' ' + level(m, 'azure')));
   same('unpinned, the tool counts again', JSON.stringify(A.move(pins[1], 'azure', 'unpin')), JSON.stringify(but(cloud, { tools: ['aws'] })));
   same('what is pinned and off is off', level(A.change(pins[0], 'azure', 'off'), 'azure'), 'off');

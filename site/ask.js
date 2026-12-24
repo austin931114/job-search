@@ -724,6 +724,7 @@
     function first(sets) { return sets.map(function (refs) { return refs.some(has); }).indexOf(true) + 1; }
     // Its place: the number of the set, or of the first question of the topic in the list.
     function place(c) { return one ? first(all(c)) : list({ choices: c }).map(function (y) { return has(y.ref); }).indexOf(true) + 1; }
+    function upTo(n) { return flat(old.slice(0, n)).length; }
     function free(c) { c = SP().choices(c); c.move = c.move.filter(function (y) { return !is(SP().noteOf(y).id); }); return c; }
     function put(to) { var c = free(x); c.move.push(names[0] + (to < home || (to === home && !later) ? '<' : '>') + to); return c; }
     names = one ? (old.filter(function (refs) { return refs.map(nameIn).indexOf(id) >= 0; })[0] || []).map(nameIn) : [id];
@@ -740,8 +741,9 @@
       if (j < 1 || j > old.length || old[j - 1].map(nameIn).some(function (y) { return x.pin.indexOf(y) >= 0; })) return m;
       out = put(j);
     } else {
-      // The last place of the set before it, or the first one of the set after it. When it does not get there, one more set.
-      for (i = later ? now * size() + 1 : (now - 1) * size(); i > 0 && i <= flat(old).length && !out; i += step) {
+      // The last place of the set before it, or the first one of the set after it. When it does not get there, one more set. A set can have
+      // fewer questions than the others, such as the one before the extra topics, so the places are counted.
+      for (i = later ? upTo(now) + 1 : upTo(now - 1); i > 0 && i <= flat(old).length && !out; i += step) {
         j = first(all(put(i)));
         if (later ? j > now : j < now) out = put(i);
       }
