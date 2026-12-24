@@ -280,7 +280,10 @@
     // ------------------------------------------------------------ Linux on EC2
     { id: "checks", group: "ec2", imp: "more", title: "EC2 status checks: system or instance",
       terms: ["status-check", "system-status-check", "instance-status-check", "stop-and-start", "instance-store", "ec2-system-log"],
+      why: "More important: a prep site's question list for AWS cloud support has an unreachable instance that fails its status checks, and the boot, with a server that does not start, is the most named Linux theme in AWS support interviews (10 of 16 reports). The checks answer the first question: who has to act, AWS or the customer?",
       what: "AWS tests every running instance once a minute. The system check looks at the AWS side (the host, its power and its network), and the instance check looks at your side: does the operating system answer on the network? [[ec2-status]]",
+      short: "The system check is about the AWS side: the host, its power, its network and its software. If it fails, I wait, or I stop and start the instance. The instance check is about my side: AWS sends a small network request and waits for an answer. If only that one fails, something in the operating system is wrong, such as fstab, memory or the kernel, and I read the system log.",
+      points: ["The system check looks at the AWS side: the host, its power, its network and its software.", "If it fails, wait for AWS, or stop and start the instance, which usually brings it up on a healthy host.", "Before a stop, check for instance store disks, because their data is lost, and for a public IP that will change.", "The instance check looks at your side: does the operating system answer a small network request?", "If only the instance check fails, read the system log: fstab, the file system, memory, the kernel or a network setting."],
       breaks: [
         "System check failed: a problem on the AWS host. Wait for AWS, or stop and start an EBS-backed instance to move it. [[ec2-status]]",
         "Instance check failed: wrong network or startup settings, memory used up, a damaged file system, or a kernel that does not fit. You fix it. [[ec2-status]]",
@@ -305,7 +308,10 @@
 
     { id: "ways", group: "ec2", imp: "more", title: "Four ways into an instance",
       terms: ["ssh-key", "ec2-instance-connect", "session-manager", "ec2-serial-console", "rescue-instance", "instance-profile"],
+      why: "More important: SSH that does not answer is named in 5 of 16 AWS support interview reports, and an Apple SRE round (2024) gave a server with broken SSH and a working console. Knowing each way in, and what it needs, helps with both.",
       what: "You can log in with SSH and a key, with EC2 Instance Connect (AWS adds a temporary key), with Session Manager (through an agent, no open port) or with the EC2 serial console (works without any network). Each one needs different things, so if one fails, try the next. [[ec2-connecting ec2-eic-pre ssm-sm ec2-serial]]",
+      short: "Three, and I choose by what's broken. Session Manager needs the agent, an IAM role and a way out on port 443, but no open port and no key. EC2 Instance Connect needs port 22 open, and puts a temporary key on the instance for 60 seconds. If the network or the boot is broken, I use the serial console, which needs a Linux user with a password set before.",
+      points: ["Session Manager needs the agent, an IAM role and a way out on port 443, but no open port and no key.", "EC2 Instance Connect needs port 22 open and puts a temporary public key on the instance for 60 seconds.", "The EC2 serial console works when the network or the boot is broken.", "The serial console needs a Linux user with a password that was set before, and an admin must switch it on for the account.", "If nothing works, attach the root volume to a helper instance."],
       table: { head: ["Way in", "Needs", "Best when"], rows: [
         ["SSH", "Port 22 open for you, the right user name, your private key [[ec2-connecting]]", "The normal case"],
         ["EC2 Instance Connect", "Port 22 open for the AWS range, the package on the instance, an IAM permission. The key works for 60 seconds [[ec2-eic-pre ec2-eic-methods]]", "You have no key file"],
@@ -336,7 +342,10 @@
 
     { id: "pubkey", group: "ec2", imp: "more", title: "\"Permission denied (publickey)\" and a lost key",
       terms: ["ssh-permission-denied", "ssh-key", "authorized-keys", "session-manager", "ec2-instance-connect", "rescue-instance"],
+      why: "More important: SSH that does not answer is named in 5 of 16 AWS support interview reports, and AWS has its own support runbooks for SSH, lost keys and password resets. The order matters in the answer: a way without a stop comes first.",
       what: "This message means that you reached the SSH server, but it did not accept your key. SSH uses a pair: the private key stays with you, and the public key is in the file `~/.ssh/authorized_keys` on the server. [[ec2-connecting m-sshd]]",
+      short: "First a way without a stop: Session Manager opens a shell without any key, if the agent and a role are there, and the customer adds a new public key to `authorized_keys`. EC2 Instance Connect is the second way. If neither works, the runbook `AWSSupport-ResetAccess` makes a new key, or I attach the root volume to a helper instance and add the key there. Both need a stop, so I warn the customer.",
+      points: ["Look for a way without a stop first: Session Manager opens a shell without any key.", "In that shell, the customer adds a new public key to `authorized_keys`.", "EC2 Instance Connect is the second way, if it is installed and port 22 is open.", "If neither works, use the runbook `AWSSupport-ResetAccess`, or attach the root volume to a helper instance and add the key there.", "Before any stop, warn the customer: instance store data is lost, and the public IP can change."],
       breaks: [
         "Wrong user name. Amazon Linux uses `ec2-user`, Ubuntu uses `ubuntu`, Debian uses `admin`. [[ec2-connecting]]",
         "Wrong private key, or its file is open to other users. `chmod 400 key.pem` fixes the second one. [[ec2-connecting]]",
@@ -363,7 +372,10 @@
 
     { id: "userdata", group: "ec2", imp: "more", title: "User data and cloud-init",
       terms: ["user-data", "cloud-init", "shebang", "instance-profile", "nat-gateway"],
+      why: "More important: a user data script can fail while the instance still shows as running, so the customer sees a healthy server without the app. AWS's CloudFormation troubleshooting page sends you to the same cloud-init logs, and the answer joins three skills: reading a log, checking the network and checking permissions.",
       what: "User data is a script that you give an EC2 instance at launch. cloud-init, a program in the image, runs it as root, by default only at the first boot. [[ec2-userdata]]",
+      short: "I log in and read what cloud-init did: `cloud-init status --long`, and then `/var/log/cloud-init-output.log`, because \"done\" doesn't prove that every command worked. I look for the first error: a missing first line, a command that waited for a yes, no way to the internet, or an AWS command without a role. By default the script runs only at the first boot, so after a fix I launch a new instance.",
+      points: ["`cloud-init status --long` tells you if it finished, but `done` doesn't prove that every command worked.", "Read `/var/log/cloud-init-output.log` and find the first error.", "Usual reasons in the script: the first line is missing, or a command waited for a yes.", "Usual reasons around it: the subnet has no way to the internet, or an AWS command had no role.", "By default, user data runs only at the first boot, so launch a new instance after the fix."],
       breaks: [
         "The script fails in the middle, and the instance still shows as running. The reason is in `/var/log/cloud-init-output.log`. [[ec2-userdata]]",
         "The first line, `#!/bin/bash`, is missing. [[ec2-userdata]]",
