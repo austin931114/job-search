@@ -113,7 +113,7 @@
         ] },
       breaks: [
         "**Thinking the browser didn't send the token.** It did. CloudFront removed `Authorization` from the GET on the way, so only the API sees it missing. [[f_custom f_401]]",
-        "**Forwarding every header to API Gateway or Lambda.** Both expect `Host` to hold their own domain name, not CloudFront's, so passing on the browser's `Host` can break them. The managed policy `AllViewerExceptHostHeader` forwards everything else.",
+        "**Forwarding every header to API Gateway or Lambda.** Both expect `Host` to hold their own domain name, not CloudFront's, so passing on the browser's `Host` can break them. The managed policy `AllViewerExceptHostHeader` forwards everything else. [[f_manorp]]",
         "**Trusting the caller's address in the app's log.** Behind CloudFront, the app sees CloudFront's address. The real caller is listed in `X-Forwarded-For`. [[f_custom]]",
         "**Sending JSON with the wrong `Content-Type`.** The server answers 415, or reads an empty body. [[mdn_415]]"
       ],

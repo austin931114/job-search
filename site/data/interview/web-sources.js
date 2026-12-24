@@ -261,6 +261,7 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
     l_webfn: { t: "Lambda: Web Functions", u: "https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html" },
     a_httplogs: { t: "API Gateway: HTTP API logging", u: "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-logging.html" },
     a_wslogs: { t: "API Gateway: WebSocket API logging", u: "https://docs.aws.amazon.com/apigateway/latest/developerguide/websocket-api-logging.html" },
+    f_manorp: { t: "CloudFront: managed origin request policies", u: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html" },
     x_wsconns: { t: "API Gateway: send messages with @connections", u: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-how-to-call-websocket-api-connections.html" },
     a_wsconn: { t: "API Gateway: WebSocket connect route",
       u: "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-route-keys-connect-disconnect.html" },

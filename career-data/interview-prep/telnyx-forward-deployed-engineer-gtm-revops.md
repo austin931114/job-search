@@ -111,7 +111,6 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 Missing from the site (site search, 2026-12-23; [25]):
 - Telecom basics: SIP (the protocol that sets up internet phone calls), numbers, 10DLC (the US registration for business texts) and caller ID attestation; a bonus point, and SIP questions came up in support interviews, including May 2026 ([11] [12]); the site has only the case "A third of the texts never arrive (Twilio)" (`mobile`).
 - Voice AI basics: the speech-to-text, model and text-to-speech loop, its latency, turn-taking and warm transfer to a person; the site has one streaming speech-to-text question in the Applied AI engineering guide.
-- Developer buying signals (sign-ups, API usage, docs visits): `gtm-build` covers outside intent signals only.
 
 ## Gaps and how to answer them (Less important)
 
