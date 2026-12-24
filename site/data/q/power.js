@@ -95,7 +95,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The NEC treats a load that runs 3 hours or more as continuous, and a standard breaker must be rated at least the noncontinuous load plus 125% of the continuous load (NFPA 70 section 210.20(A)), which is the same as loading it to 80%. Data center IT load runs around the clock, so planners use 80% as the usable limit of every branch circuit. The 2026 NEC dropped the 125% from load calculations (120.5(E)) but not from breaker sizing, so name the code edition when you quote the rule.",
+    "e": "The NEC treats a load that runs 3 hours or more as continuous, and a standard breaker must be rated for 125% of the continuous load (NFPA 70 section 210.20(A)), which is the same as loading it to 80%. Data center IT load runs around the clock, so planners count 80% of every branch circuit. The 2026 NEC dropped the 125% from load calculations but not from breaker sizing, so name the edition.",
     "w": [
       "A rack PDU distributes power and loses very little. The 80% figure is a code limit on the breaker, not a loss.",
       "",

@@ -16,6 +16,8 @@
 // block (quizIds below), and in the reviews. The score of each block's quiz is kept in state.planQuiz.
 // A mix (state.mixes[name]) is a plan whose subjects the owner chose: it starts from a job family's round, an employer
 // card or nothing, adds subjects and groups, drops others, and keeps a name. prepare.html?mix=<name>&time=.. opens it.
+// Two interviews close together: a mix can hold further interviews (also: a family or a card, and a round). Its plan takes
+// turns between them and the subjects added by hand, so each gets its share of a short plan.
 (function () {
   'use strict';
   function split(s) { return (s || '').split(/\s+/).filter(Boolean); }
@@ -29,6 +31,17 @@
   function card(id) { return (window.CARDS || []).filter(function (c) { return c.id === id; })[0] || null; }
   function cardText(id) { return (window.CARD || {})[id] || null; }
   function cardFile(id) { return card(id) ? 'data/card/' + id + '.js' : ''; }
+  // The files with the card texts that a plan needs (o: { card } or { mix: name }). A page loads them before it builds the plan.
+  function cardFiles(o) {
+    var m = o && o.mix ? mixOf(o.mix) : null, ids = m ? [m.card].concat((m.also || []).map(function (a) { return a.card; })) : [o && o.card];
+    return uniq(ids.filter(Boolean).map(cardFile).filter(Boolean));
+  }
+  // The jobs to choose from, as the options of a select: the employer cards, then the job families.
+  function jobOptions() {
+    var e = P().esc, cards = (window.CARDS || []).slice().sort(function (a, b) { return a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title); });
+    return '<optgroup label="Jobs you applied to">' + cards.map(function (c) { return '<option value="card:' + e(c.id) + '">' + e(c.employer + ': ' + c.title) + '</option>'; }).join('') + '</optgroup>' +
+      '<optgroup label="Job families">' + [].concat.apply([], window.PATHS.groups.map(function (g) { return g.jobs; })).map(function (id) { return '<option value="job:' + e(id) + '">' + e(SM().job(id).name) + '</option>'; }).join('') + '</optgroup>';
+  }
 
   // ------------------------------------------------------------ what a kind covers
   // The rounds of a job family that one kind covers, as study sheets.
@@ -296,7 +309,8 @@
   function mixOf(name) { var m = mixes()[name]; return m ? m : null; }
   // A free name like "ElevenLabs FDE" or "My mix 2".
   function freeName(base) { var all = mixes(), n = base, i = 2; while (all[n]) n = base + ' ' + i++; return n; }
-  // Save a mix: m = { name, card, job, kind, add: [ids], drop: [ids] }. old: the name it had, if it is renamed.
+  // Save a mix: m = { name, card, job, kind, also: [{ card or job, kind }], add: [ids], drop: [ids] }. old: the name it had, if it
+  // is renamed.
   function saveMix(m, old) {
     P().update(function (s) {
       var all = s.mixes = s.mixes || {};
@@ -305,7 +319,7 @@
         PER_PLAN.forEach(function (f) { if (s[f] && s[f]['mix:' + old]) { s[f]['mix:' + m.name] = s[f]['mix:' + old]; delete s[f]['mix:' + old]; } });
         if (s.planPick && s.planPick.mix === old) s.planPick.mix = m.name;
       }
-      all[m.name] = { name: m.name, card: m.card || '', job: m.job || '', kind: m.kind || '', add: m.add || [], drop: m.drop || [], at: P().today() };
+      all[m.name] = { name: m.name, card: m.card || '', job: m.job || '', kind: m.kind || '', also: m.also || [], add: m.add || [], drop: m.drop || [], at: P().today() };
     });
   }
   function dropMix(name) { P().update(function (s) { if (s.mixes) delete s.mixes[name]; PER_PLAN.forEach(function (f) { if (s[f]) delete s[f]['mix:' + name]; }); }); }
@@ -321,9 +335,18 @@
     if (!MORE) { MORE = {}; SM().jobs().forEach(function (j) { var seen = {}; (j.rounds || []).forEach(function (r) { var sh = SM().sheet(j.id, r.id); (sh ? sh.items : []).forEach(function (x) { if (x.tier === 'more' && !seen[x.id]) { seen[x.id] = true; MORE[x.id] = (MORE[x.id] || 0) + 1; } }); }); }); }
     return MORE[id] || 0;
   }
-  // The job families of a mix: the family of its start (a family, or a card's), then the home family of each added subject.
+  // The further interviews of a mix, each with its card (if it has one), its job family, its round and the text of its card.
+  function alsoOf(m) {
+    return (m.also || []).map(function (a) {
+      var c = a.card ? card(a.card) : null, J = SM().job(c ? c.job : a.job), K = kind(a.kind);
+      return J && K && (c || !a.card) ? { card: c, job: J, kind: K, text: c ? cardText(c.id) : null, key: (c ? 'card:' + c.id : 'job:' + J.id) + ':' + K.id } : null;
+    }).filter(Boolean);
+  }
+  // The job families of a mix: the family of its start (a family, or a card's), those of its further interviews, then the home
+  // family of each added subject.
   function mixFams(m) {
     var c = m.card ? card(m.card) : null, f0 = m.job || (c && c.job) || '', out = f0 ? [f0] : [];
+    alsoOf(m).forEach(function (a) { if (out.indexOf(a.job.id) < 0) out.push(a.job.id); });
     (m.add || []).forEach(function (id) { var j = homeJob(id); if (j && out.indexOf(j.id) < 0) out.push(j.id); });
     return out;
   }
@@ -338,26 +361,41 @@
     var J = SM().job(f), items = k ? pool(f, k) : [].concat.apply([], ((J && J.rounds) || []).map(function (r) { var sh = SM().sheet(f, r.id); return sh ? sh.items : []; }));
     return items.some(function (x) { return x.id === id && x.tier === 'more'; });
   }
-  // The subjects of a mix: what its start gives (without the dropped ones), then the added ones, those in the start's ranking
-  // first (in its order), then those that more families tag More important, then in the order added. Last, the subjects the
-  // start tags Less important that another family of the mix tags More important: any family's More counts.
+  // One from each list in turn. A subject that two lists name comes once, at its first turn.
+  function turns(lists) {
+    var at = lists.map(function () { return 0; }), seen = {}, out = [], left = true;
+    while (left) {
+      left = false;
+      lists.forEach(function (l, n) {
+        while (at[n] < l.length && seen[l[at[n]]]) at[n]++;
+        if (at[n] < l.length) { left = true; seen[l[at[n]]] = true; out.push(l[at[n]++]); }
+      });
+    }
+    return out;
+  }
+  // The subjects of a mix, in turn: what its start gives, what each further interview gives (all without the dropped ones), and
+  // the subjects added by hand, those in the start's ranking first (in its order), then those that more families tag More
+  // important, then in the order added. Without the turns, a short plan would be full before it reached what the owner added.
+  // Last, the subjects the start tags Less important that another family of the mix tags More important: any family's More counts.
   function mixRanked(m, fam, k, text) {
     var base = fam && k ? ranked(fam, k, text) : { more: [], from: {}, less: [] }, drop = {}, have = {};
     (m.drop || []).forEach(function (id) { drop[id] = true; });
     var more = base.more.filter(function (id) { return !drop[id]; }), from = base.from;
     more.forEach(function (id) { have[id] = true; });
+    var also = alsoOf(m).map(function (a) { return ranked(a.job.id, a.kind.id, a.text); }), lists = also.map(function (r) { return r.more.filter(function (id) { return !drop[id]; }); });
+    lists.forEach(function (l) { l.forEach(function (id) { if (!have[id]) { have[id] = true; from[id] = 'mix'; } }); });
     var order = fam && k ? split((PL().rank[fam] || {})[k] || (PL().rank._any || {})[k]) : [];
     var add = (m.add || []).filter(function (id, i, a) { return !have[id] && !drop[id] && a.indexOf(id) === i && SM().subject(id); });
     add = add.map(function (id, i) { return { id: id, i: i, r: order.indexOf(id), n: moreCount(id) }; }).sort(function (a, b) {
       return ((a.r < 0) - (b.r < 0)) || (a.r - b.r) || (b.n - a.n) || (a.i - b.i);
     }).map(function (x) { from[x.id] = 'mix'; return x.id; });
-    more = more.concat(add);
+    more = turns([more].concat(lists, [add]));
     var inMore = {}; more.forEach(function (id) { inMore[id] = true; });
     var others = mixFams(m).filter(function (f) { return f !== fam; });
     var up = base.less.filter(function (id) { return !drop[id] && !inMore[id] && others.some(function (f) { return taggedMore(f, k, id); }); });
     up.forEach(function (id) { from[id] = 'mix'; inMore[id] = true; });
     more = more.concat(up);
-    return { more: more, from: from, less: base.less.filter(function (id) { return !inMore[id] && !drop[id]; }) };
+    return { more: more, from: from, less: uniq([].concat.apply(base.less, also.map(function (r) { return r.less; }))).filter(function (id) { return !inMore[id] && !drop[id]; }) };
   }
 
   // ------------------------------------------------------------ one plan
@@ -370,7 +408,7 @@
     var cid = m ? m.card : o.card, c = cid ? card(cid) : null, fam = c ? c.job : m ? m.job : o.job, J = fam ? SM().job(fam) : null;
     var K = kind(m ? m.kind : o.kind) || (m ? null : kind('tech')), T = time(o.time) || time('1d');
     if (!T || (cid && !c) || (!m && (!J || !K)) || (fam && !J)) return null;
-    var S = PL().set, text = c ? cardText(c.id) : null, r = m ? mixRanked(m, J && J.id, K && K.id, text) : ranked(fam, K.id, text);
+    var S = PL().set, text = c ? cardText(c.id) : null, also = m ? alsoOf(m) : [], r = m ? mixRanked(m, J && J.id, K && K.id, text) : ranked(fam, K.id, text);
     var role = J ? J.role : ((homeJob(r.more[0]) || {}).role || 'support'), list = T.all ? r.more.concat(r.less) : r.more;
     if (T.all || o.modes) { var mm = {}; list.forEach(function (id) { mm[id] = fixed(o, id) || (!o.modes && wantsDeep(o, id) ? 'deep' : 'quick'); }); return make(mm); }
     // Coverage first: quick reviews. If every important subject fits, the time left goes to deep dives, most asked first.
@@ -397,7 +435,10 @@
     var all = [];
     list.forEach(function (id) { all = all.concat(pieces(id, role, modes[id])); });
     var learn = pack(all), next = 0, days = [], taken = {};
-    var head = text ? { type: 'card', key: 'card', minutes: S.card } : J && K ? { type: 'intro', key: 'intro', minutes: S.intro } : null;
+    // First the card, or how the round goes; then the same for each further interview (an hour has room for one).
+    var heads = text ? [{ type: 'card', key: 'card', minutes: S.card }] : J && K ? [{ type: 'intro', key: 'intro', minutes: S.intro }] : [];
+    heads = heads.concat(also.map(function (a) { return { type: a.text ? 'card' : 'intro', key: a.key, minutes: a.text ? S.card : S.intro, also: a }; }));
+    if (T.id === '1h') heads = heads.slice(0, 1);
     function blockFits(room) { return next < learn.length && learn[next].minutes <= room; }
     function takeBlock(list) { var b = learn[next++]; b.pieces.forEach(function (p) { taken[pieceKey(p)] = true; }); list.push(b); return b; }
     // A day of blocks: breaks between them (a long one after every third), until study minutes (breaks not counted) reach day.
@@ -414,11 +455,11 @@
       list.push({ type: 'review', key: 'review:' + endKey, minutes: S.review });
       return list;
     }
-    var first = head ? [head] : [];
+    var first = heads;
     if (T.id === '1h' || T.id === '4h') {
       // An hour has no break inside it. 4 hours have a short one between blocks.
       var list1 = first.slice(), pause = T.id === '1h' ? 0 : S.breakShort, end = T.id === '1h' ? [{ type: 'before', key: 'before', minutes: S.before }] : [{ type: 'break', key: '', minutes: S.breakShort }, { type: 'review', key: 'review:1', minutes: S.reviewShort, short: true }, { type: 'before', key: 'before', minutes: S.before }];
-      var room = T.study - (head ? head.minutes : 0) - end.reduce(function (a, b) { return a + b.minutes; }, 0), n = 0;
+      var room = T.study - heads.reduce(function (a, b) { return a + b.minutes; }, 0) - end.reduce(function (a, b) { return a + b.minutes; }, 0), n = 0;
       while (blockFits(room - (n ? pause : 0))) {
         if (n && pause) { list1.push({ type: 'break', key: '', minutes: pause }); room -= pause; }
         room -= takeBlock(list1).minutes; n++;
@@ -457,7 +498,7 @@
     var part = used.filter(function (id) { return all.some(function (p) { return p.id === id && !taken[pieceKey(p)]; }); });
     var blocks = [].concat.apply([], days.map(function (d) { return d.blocks; }));
     return {
-      card: c, text: text, job: J, kind: K, time: T, mix: m, role: role, days: days, blocks: blocks, from: r.from, modes: modes,
+      card: c, text: text, job: J, kind: K, time: T, mix: m, also: also, role: role, days: days, blocks: blocks, from: r.from, modes: modes,
       more: r.more, used: used.filter(function (id) { return r.more.indexOf(id) >= 0; }), usedLess: used.filter(function (id) { return r.more.indexOf(id) < 0; }), part: part,
       left: r.more.filter(function (id) { return used.indexOf(id) < 0 && pieces(id, role, modes[id]).length; }),
       empty: r.more.filter(function (id) { return !pieces(id, role).length; }), less: T.all ? [] : r.less,
@@ -544,11 +585,11 @@
     return (c ? c.employer + ', ' + c.title : j ? j.name : '') + ': ' + (k ? k.name.toLowerCase() : '') + ', ' + (t ? t.name : '');
   }
   window.StudyPlan = {
-    kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
+    kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, cardFiles: cardFiles, jobOptions: jobOptions, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
     kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, split: split,
     modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidIn: saidIn, saidMissed: saidMissed,
     clockOf: clockOf, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, back: back, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
-    mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, mixRanked: mixRanked
+    mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, alsoOf: alsoOf, turns: turns, mixRanked: mixRanked
   };
 })();

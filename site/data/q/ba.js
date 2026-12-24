@@ -225,7 +225,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "BPMN (Business Process Model and Notation) is a standard way to draw processes, kept by the Object Management Group. A pool holds one participant's process, and lanes inside it split the work by role, team or system, which is why such maps are called swimlane diagrams. Tasks are rounded rectangles, events such as start and end are circles, and gateways are diamonds where the flow splits or joins. Camunda's BPMN reference puts it plainly: a gateway is not a task.",
+    "e": "BPMN (Business Process Model and Notation) is a standard way to draw processes, kept by the Object Management Group. A pool holds one participant's process, and lanes inside it split the work by role, team or system, which is why such maps are called swimlane diagrams. Tasks are rounded rectangles, events such as start and end are circles, and gateways are diamonds where the flow splits or joins. A gateway is not a task.",
     "w": [
       "",
       "The arrows (sequence flows) show the order. A gateway is a decision point, not a task.",

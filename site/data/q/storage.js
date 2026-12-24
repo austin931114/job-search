@@ -466,7 +466,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "RAID 5 keeps one drive's worth of parity, so it survives one failure. Until the rebuild reaches 100%, the array has no redundancy left, and a second failure loses it. That is why a degraded RAID 5 is handled with care: no reboots, no wrong pulls, and a rebuild that starts as soon as possible. RAID 6 would have survived, because it keeps two sets of parity. And because RAID is not a backup, the data has to come from one.",
+    "e": "RAID 5 keeps one drive's worth of parity, so it survives one failure. Until the rebuild reaches 100%, the array has no redundancy left, and a second failure loses it. So handle a degraded RAID 5 with care: no reboots, no wrong pulls, and an early rebuild. RAID 6 would have survived, because it keeps two sets of parity. The data has to come from a backup, which RAID is not.",
     "w": [
       "",
       "RAID 5 survives one failure. RAID 6 survives two.",

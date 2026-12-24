@@ -132,7 +132,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Ratios and rates such as unit price and discount percentage are non-additive. The guidance is to store the values used to compute the ratio, for example a discount amount to divide by sales revenue, so the ratio is calculated after the parts are summed. If the rate means a share of the full price, divide by sales before the discount. Non-additive measures can still use count, min, max, or average, and some become additive in calculations, such as unit price times quantity giving revenue.",
+    "e": "Ratios and rates such as unit price and discount percentage are non-additive. The guidance is to store the values used to compute the ratio, for example a discount amount to divide by sales revenue, so the ratio is calculated after the parts are summed. If the rate means a share of the full price, divide by sales before the discount. Non-additive measures can still use count, min, max or average.",
     "w": [
       "Adding percentages from different lines produces a meaningless number.",
       "The discount is a measurement of each sale and differs from sale to sale, so it is not a product attribute.",

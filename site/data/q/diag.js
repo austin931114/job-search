@@ -432,7 +432,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "When reseating does not help, cut the server down to the fewest parts it needs to start. Dell's manuals call this the minimum configuration to POST, for example one processor in socket 1, one DIMM in socket A1, one power supply and the system board. If it POSTs like that, add parts back one at a time until the fault returns: the last part added is the suspect. Read the SEL and any diagnostic LEDs first, and record each step in the ticket.",
+    "e": "Cut the server down to the fewest parts it needs to start. Dell's manuals call this the minimum configuration to POST, for example one processor in socket 1, one DIMM in socket A1, one power supply and the system board. If it POSTs like that, add parts back one at a time until the fault returns: the last part added is the suspect. Read the SEL and any diagnostic LEDs first, and record each step.",
     "w": [
       "",
       "Nothing yet points at the board, and a board swap is slow and costly. Prove it with the minimum configuration first.",

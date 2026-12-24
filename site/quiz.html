@@ -854,7 +854,7 @@ Prep.ready(function (R) {
       launch();
       return;
     }
-    P.fetchFiles(pl.card ? [SP.cardFile(pl.card)] : [], function () {
+    P.fetchFiles(SP.cardFiles(pl), function () {
       SP.prepare(pl, function () {
         var built = SP.build(pl), b = built && SP.block(built, pl.b);
         if (b) plan = { o: pl, plan: built, b: b, redo: !subj.length };

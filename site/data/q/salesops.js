@@ -501,7 +501,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Treat a bulk update like a release: a reviewable change file, row counts that reconcile, a hand-checked sample, a test in a sandbox (a copy of the org for testing), and a saved copy of the old values so you can roll back. Checks that fail loudly stop a bad run. Use a Partial Copy or Full sandbox, because Developer sandboxes copy only the setup, not the records. Also, changing OwnerId through the API changes only that record: it does not move the account's contacts or opportunities the way a transfer on the Salesforce screen does.",
+    "e": "Treat a bulk update like a release: a reviewable change file, row counts that reconcile, a hand-checked sample, a test in a sandbox (a copy of the org for testing), and a saved copy of the old values so you can roll back. Use a Partial Copy or Full sandbox, because Developer sandboxes copy only the setup. Changing OwnerId through the API changes only that record, not the account's contacts or opportunities.",
     "w": [
       "Nobody would notice a problem until Monday.",
       "",

@@ -1131,7 +1131,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "systemd watches the process itself and restarts it at once. `on-failure` covers an exit code that isn't 0, a signal, a timeout and the watchdog. The default is `no`. Restarts count against `StartLimitIntervalSec` and `StartLimitBurst`, 5 starts in 10 seconds by default, so with the default 100 ms wait a service that crashes at start ends up failed. With a longer `RestartSec`, widen the interval too, or it loops forever. A cron check finds the failure up to a minute late. Either way, a restart hides the cause, so read `journalctl -u` for the unit. If the interviewer insists on a script: `systemctl is-active --quiet` exits with 0 only when the unit is active.",
+  "e": "systemd watches the process itself and restarts it at once; a cron check finds the failure up to a minute late. `on-failure` covers an exit code that isn't 0, a signal, a timeout and the watchdog. By default, a service that is started more than 5 times in 10 seconds ends up failed (`StartLimitBurst` and `StartLimitIntervalSec`), so a fast crash loop ends. A restart hides the cause, so read `journalctl -u` for the unit.",
   "w": [
    "",
    "It can: that is what `Restart=` is for.",

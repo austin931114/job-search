@@ -542,7 +542,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "The three are nested, from the widest to the narrowest: AI, which is software that does tasks we link with thinking; then machine learning, which learns from data instead of from rules that people write; then deep learning, which is built on neural networks with many layers. Generative AI, which makes new text, images or code, relies on foundation models: large, general models trained on huge amounts of data. Interviews at Elastic and Snowflake asked about these terms, in search summaries of single reviews in our question bank.",
+    "e": "The three are nested, from the widest to the narrowest: AI, software that does tasks we link with thinking; machine learning, which learns from data instead of from rules that people write; and deep learning, built on neural networks with many layers. Generative AI, which makes new text, images or code, relies on foundation models: large, general models trained on huge amounts of data.",
     "w": [
       "Machine learning is one part of AI, not all of it. And deep learning does far more than write text.",
       "This turns the nesting around. Machine learning sits inside AI.",

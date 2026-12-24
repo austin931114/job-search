@@ -544,7 +544,10 @@
           a: "Stop it, treat it as a real incident, and be glad it happened at ten in the morning with everybody ready." }
       ] },
     { id: "pre-launch", group: "ready", imp: "less", title: "Ready for launch day",
+      why: "Less important: one reported interview covers it, a technical round at Cisco ThousandEyes for a senior production engineer in 2025 with scenarios on service readiness checks. [[r_qsre]] The two AWS postings behind this guide don't name launch checklists.",
       what: "Before a launch, check that the system can take the traffic, and that people know what to do if it can't. AWS calls this an operational readiness review, and its checklist is built from best practices and past incidents. [[wa_orr]]",
+      short: "Tonight leaves no time for a new design, so I'd ask three things. What must work, for example the start page and the sign-up? Which limit comes first: the API's rate limit, the function's concurrency or the database connections? And how do we stay in control: no changes after this afternoon, one call with the people who decide, a switch for the heavy parts, and a rollback that somebody has tried?",
+      points: ["Ask what must work tonight, and protect that: the start page and the sign-up.", "Put the start page into the CDN, so most visitors never reach the server.", "Find the first limit: API rate, function concurrency or database connections.", "Add servers before the show, because automatic scaling needs minutes to react.", "Stay in control: no late changes, one call, a switch for heavy parts, a tried rollback."],
       table: { head: ["Question", "How you know"],
         rows: [
           ["Can it take the traffic?", "A load test, run until something breaks [[wa_load]]"],
@@ -571,7 +574,10 @@
           a: "Real people arrive in the same second, use old phones, and press reload. Also everything outside your system, such as a payment partner or the email limit." }
       ] },
     { id: "pre-docs", group: "ready", imp: "less", title: "Runbooks and playbooks",
+      why: "Less important: 32 of 170 saved postings name runbooks or playbooks, but the research for this site found one interview source that asks about them, a prep list for senior support engineers: how you write runbooks and keep them current. Treat it as more important if your posting names them.",
       what: "A runbook lists the steps for a known job, such as restoring a backup, so that anybody gets the same result. A playbook lists the steps to find out what's wrong, starting from a symptom. [[wa_run wa_play]]",
+      short: "I'd start with the five problems that come back most often, not with a big project. For each one, I'd sit next to the expert during the next real case and write one page: what they look at first, what the answer means, and what they do then. The test is a colleague who solves the next case with only that page. Steps that are always the same can become a script.",
+      points: ["Start with the five problems that come back most often, not with a big project.", "Sit next to the expert during a real case, and write down what they do.", "Write one page for each: what to look at, what it means, what to do.", "Test it: a colleague solves the next case with only that page.", "Turn steps that are always the same into a script."],
       breaks: [
         "It was right a year ago. The screen, the name and the person have all changed.",
         "Only its author understands it.",
@@ -581,6 +587,13 @@
         "Let someone who has never done it follow the page, without help. Each question they ask is a missing line.",
         "Does it say how to check that it worked, and how to undo it?"
       ],
+      deep: [
+        "Pick a problem that comes back often and that only the expert can solve today.",
+        "Write during a real case, in the order the work happens: what to look at first, what the answer means, what to do then.",
+        "Add how to check that it worked, and how to undo it.",
+        "Let someone who has never done it follow the page without help. Each question they ask is a missing line.",
+        "Link each alarm to its own page, so that people find it at 3 in the morning. When a script takes over the steps, keep the page for the day when the script fails. [[wa_alert]]"
+      ],
       q: "A customer's team depends on one expert who knows everything. How do you help them?",
       a: "I'd start with the five problems that come back most often, not with a big project. For each one, I'd sit next to the expert during the next real case and write down what they do: what they look at first, what the answer means, and what they do then. One page each. Then the test: a colleague solves the next case with only that page. Where they get stuck, a line is missing. After that I'd ask which steps are always the same. Those can become a script, and then nobody has to follow a page at all. In support, the same questions come back again and again. If you write the answer down well once, the next person can solve it without waiting for you.",
       basis: "know",
@@ -589,7 +602,10 @@
           a: "When the steps are always the same and mistakes are costly. Keep the page as well, for the day when the script fails." }
       ] },
     { id: "ai-work", group: "ready", imp: "more", title: "AI in daily support work", terms: ["hallucination", "ai-overreliance", "human-approval", "log-redaction", "ops-agent"],
+      why: "More important: all 48 open US postings for AWS Support Engineer II and III on December 22, 2026 required experience building with AI and AI agents. No account that was found says how AWS interviews test it, so have one true example ready. A forward deployed candidate at Sierra reported in 2026 being asked how they use AI regularly.",
       what: "AI is good at the slow parts of this job, such as reading long logs, writing queries and drafting answers. What it says is a proposal, so check it against real data before anybody acts on it. [[wa_ai]]",
+      short: "I let AI do the slow parts, such as [only what's true: reading a long log, or drafting a query]. One example: for [the task], it gave me [the result], and I checked it by [how, such as opening the lines myself or counting]. What has to be exact goes to tested code. I don't trust it to change a customer's system, or to answer a customer, before a person has read what it wrote.",
+      points: ["Use it for the slow parts: read a long log, find odd lines, draft a query.", "Give one real example: the task, and what the model gave you.", "Say how you checked it: open the lines yourself, count, or use a second source.", "Leave everything that has to be exact to tested code.", "Say where it stops: no change to a customer's system, and no reply to a customer, before a person has read it."],
       breaks: [
         "**It sounds sure, and it's wrong.** It can name a setting that doesn't exist.",
         "**Private data goes into a tool that isn't approved for it.** Logs hold names, tokens and addresses.",
@@ -600,6 +616,13 @@
         "Ask it for the evidence: which log line, which page? Then open that line or page yourself.",
         "Can the step be undone? If not, a person approves it first.",
         "Give an agent the smallest rights that work: read the logs, yes; delete resources, no."
+      ],
+      deep: [
+        "Give the model a slow job, such as reading a long log or drafting a query. Leave what has to be exact to tested code.",
+        "Use only a tool that's approved for the data, because logs hold names, tokens and addresses.",
+        "Treat the answer as a proposal. [[wa_ai]] Ask which log line or which page it comes from, then open that line or page yourself.",
+        "Give an agent the smallest rights that work: read the logs, yes; delete resources, no.",
+        "Let an agent act alone only when the step is small, can be undone and is written down. Deleting, paying and changing access need a person."
       ],
       q: "How do you use AI and agents in your daily engineering work? Give me a real example, and tell me where you don't trust it.",
       a: "I'd let a model read and summarize, and let tested code do everything that has to be exact. A short answer can still look like a full one. So I'd always count, or check against a second source. And I measure before I choose. In support, I'd use AI to read a long log, find the odd lines and draft a query. Then I'd check the lines myself. I wouldn't let it change a customer's system, or send an answer to a customer, before a person has read it.",

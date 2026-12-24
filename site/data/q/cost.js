@@ -86,7 +86,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "CPI = 480 / 600 = 0.8 and SPI = 480 / 640 = 0.75. Remaining budget = 1,200,000 - 480,000 = $720,000. With CPI: 600,000 + 720,000 / 0.8 = $1,500,000, the same as BAC / CPI. With CPI x SPI = 0.6: 600,000 + 720,000 / 0.6 = $1,800,000. GAO notes that cumulative CPI tends to give a best-case EAC, and CPI x SPI a higher one, because catching up on schedule usually costs more.",
+    "e": "CPI = 480 / 600 = 0.8 and SPI = 480 / 640 = 0.75. Remaining budget = 1,200,000 - 480,000 = $720,000. With CPI: 600,000 + 720,000 / 0.8 = $1,500,000. With CPI x SPI = 0.6: 600,000 + 720,000 / 0.6 = $1,800,000. GAO notes that cumulative CPI tends to give a best-case EAC, and CPI x SPI a higher one, because catching up on schedule usually costs more.",
     "w": [
       "",
       "The numbers are right but the labels are reversed. Dividing by the smaller index (0.6) gives the higher, more pessimistic EAC.",

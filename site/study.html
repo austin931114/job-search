@@ -230,8 +230,8 @@ Prep.ready(function (R) {
     out.innerHTML = h;
   });
 }, { need: ['map', 'questions', 'scenarios', 'plan'], more: function () {
-  var SP = window.StudyPlan, l = SP && SP.last(), m = l && l.mix && SP.mixOf(l.mix), c = m ? m.card : l && l.card;
-  return c && SP.card(c) ? [SP.cardFile(c)] : [];
+  var SP = window.StudyPlan;
+  return SP ? SP.cardFiles(SP.last()) : [];
 } });
 </script>
 </body>

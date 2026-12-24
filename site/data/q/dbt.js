@@ -59,7 +59,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`is_incremental()` returns true only when the model already exists as a table, the model is configured as incremental, and `--full-refresh` is not passed. A fresh dev schema has no table, so the first build transforms all source rows in one pass and can be clean. Production applies the incremental branch run after run, so a missing or non-unique `unique_key`, or nulls in the key, can add duplicate rows over time. Rebuild with `--full-refresh` after fixing the key logic.",
+    "e": "`is_incremental()` returns true only when the model already exists as a table, is configured as incremental, and `--full-refresh` is not passed. A fresh dev schema has no table, so the first build transforms all source rows in one pass and can be clean. Production applies the incremental branch run after run, so a missing or non-unique `unique_key`, or nulls in it, can add duplicates over time. Fix the key logic, then rebuild with `--full-refresh`.",
     "w": [
       "",
       "Data tests are queries that return failing rows. They run against whatever relation the model built, table or view.",

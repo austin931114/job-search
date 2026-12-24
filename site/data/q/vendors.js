@@ -248,7 +248,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "An informal order can count as a change only if the contractor gives written notice saying it treats the order as a change. Adjustments do not cover costs incurred more than 20 days before that notice. The lesson for a PM: route every scope change through a written change order right away. The clause covers only orders from the contracting officer, so direction from a site lead without that authority does not count as a change under it.",
+    "e": "An informal order can count as a change only if the contractor gives written notice saying that it treats the order as one. Adjustments do not cover costs incurred more than 20 days before that notice. The lesson for a PM: route every scope change through a written change order right away. The clause covers only orders from the contracting officer, so direction from a site lead without that authority does not count.",
     "w": [
       "A verbal request alone does not trigger payment. The written notice rule limits recovery.",
       "",

@@ -19,10 +19,10 @@
       group: "calls",
       imp: "more",
       title: "The recruiter screen: what it checks, and what ends it",
-      why: "It is a real filter, not a formality: in Ashby's data from 54 million applications, only about 35% of candidates pass it. [[ashby]] It checks the hard limits (pay, place, work authorization, start date) and whether you can explain your work clearly, and a no on a must-have ends the process.",
+      why: "It is a real filter, not a formality: in Ashby's data from 54 million applications, only about 35% of candidates pass it. [[ashby]] A no on a must-have ends the process.",
       terms: ["recruiter-screen", "knockout-question"],
       see: "se#t-recruiter",
-      what: "A first call, often with someone who is not an engineer. Career guides put it at 15 to 30 minutes, and some employers book 45. It checks the hard limits (pay, place, work authorization, start date) and whether you can explain your work clearly. In Ashby's data from 54 million applications, only about 35% of candidates pass it, so it is a real filter and not a formality. [[ashby]]",
+      what: "The recruiter screen is a first call, often with someone who is not an engineer. Career guides put it at 15 to 30 minutes, and some employers book 45. It checks the hard limits (pay, place, work authorization, start date) and whether you can explain your work clearly.",
       table: {
         head: ["They check", "What makes it a no", "Give them"],
         rows: [
@@ -76,9 +76,9 @@
       group: "calls",
       imp: "more",
       title: "When the first interviewer is an AI",
-      why: "It is common in tech, it is growing, and it costs little to prepare for. In Greenhouse's 2026 survey, 52% of 568 US hiring managers and recruiters said their employers already use AI interviewers, and most candidates are not clearly told in advance. [[gh_2026 hrdive_aiquit]]",
+      why: "It is common in tech, it is growing, and it costs little to prepare for. In a 2026 survey by Greenhouse, a hiring software vendor, 52% of 568 US hiring managers and recruiters said their employers already use AI interviewers. [[gh_2026]]",
       terms: ["recruiter-screen"],
-      what: "Some first interviews are run by software: a voice, chat or video agent asks the questions, and a model scores the answers. In Gartner's survey from the third quarter of 2025, 9% of candidates had done one, and 15% in technology. [[gartner_ai]] In a 2026 survey by Greenhouse, a hiring software vendor, 52% of 568 US hiring managers and recruiters said their employers already use them. [[gh_2026]] Most candidates are not clearly told in advance. [[hrdive_aiquit]]",
+      what: "Some first interviews are run by software: a voice, chat or video agent asks the questions, and a model scores the answers. In Gartner's survey from the third quarter of 2025, 9% of candidates had done one, and 15% in technology. [[gartner_ai]] Most candidates are not clearly told in advance. [[hrdive_aiquit]]",
       table: {
         head: ["One documented scorer counts", "It does not count"],
         rows: [
@@ -122,9 +122,9 @@
       group: "calls",
       imp: "more",
       title: "Tell me about yourself: 60 seconds, one version for each job family",
-      why: "Nearly every first call starts here, and it steers what comes next, because the manager will dig into what you name. Career guides suggest about 30 to 90 seconds, in three parts: what you do now, what you did before, and why this job. [[penn]]",
+      why: "Nearly every first call starts here, and it steers what comes next, because the manager will dig into what you name.",
       see: "se#t-recruiter",
-      what: "Nearly every first call starts here. Career guides suggest about 30 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] No study measures the best length, and the often-quoted \"93% of hiring managers ask it\" traces back to a statistics blog that names no source.",
+      what: "\"Tell me about yourself\" asks for a short introduction, not your whole resume. Career guides suggest about 30 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] No study measures the best length, and the often-quoted \"93% of hiring managers ask it\" traces back to a statistics blog that names no source.",
       table: {
         head: ["Job family", "Lead with", "End with why this job"],
         rows: [
@@ -170,9 +170,9 @@
       group: "calls",
       imp: "more",
       title: "The hiring manager screen",
-      why: "It is in almost every process, and by recruiters' accounts the manager's view often carries the most weight. The recruiter checks the limits; the manager checks whether you can do this team's work, and whether you want to. Capital One, for one, calls it a 30-minute pre-screen to judge fit. [[c1]]",
+      why: "It is in almost every process, and by recruiters' accounts the manager's view often carries the most weight. The recruiter checks the limits; the manager checks whether you can do this team's work, and whether you want to.",
       see: "se#t-manager support#t-y-resume",
-      what: "The recruiter checks the limits. The manager checks whether you can do this team's work, and whether you want to. Capital One calls it a 30-minute pre-screen about the role and your background, to judge fit. [[c1]] Expect a walkthrough of one project, why this team, and how you work.",
+      what: "In the hiring manager screen, expect a walkthrough of one project, why this team, and how you work. Capital One calls it a 30-minute pre-screen about the role and your background, to judge fit. [[c1]]",
       table: {
         head: ["The manager asks", "They listen for"],
         rows: [
@@ -222,7 +222,7 @@
       title: "Questions to ask in each round",
       why: "Every round ends with \"What questions do you have?\", and having none was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey. [[li_mistakes]] It is easy to prepare, and a good question shows you are already thinking about the work.",
       see: "se#t-ask support#t-g-ask",
-      what: "Every round ends with \"What questions do you have?\" Having none was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey, and not researching the company for 21%. [[li_mistakes]] Ask each person what only they can answer.",
+      what: "The right questions depend on the round, so ask each person what only they can answer. Read up on the company first: not doing so was a top mistake for 21% of hiring managers in a 2024 LinkedIn survey. [[li_mistakes]]",
       table: {
         head: ["Round", "Ask", "Why"],
         rows: [
@@ -263,7 +263,7 @@
       group: "after",
       imp: "more",
       title: "Thank-you notes and follow-up timing",
-      why: "It comes after every round, and it costs minutes. A note rarely decides, since only 16% of hiring managers in a LinkedIn survey named a missing one as a top mistake, but it can tip a close call. [[li_mistakes]] Silence after an interview is normal, so knowing when to follow up lets you wait without worry.",
+      why: "It comes after every round, and it costs minutes. A note rarely decides, since only 16% of hiring managers in a LinkedIn survey named a missing one as a top mistake, but it can tip a close call. [[li_mistakes]]",
       what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse, a hiring software vendor, puts the average US time to fill a job at about 62 days in its customers' data, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]] The follow-up timing below is common career-guide advice, not a measured rule.",
       table: {
         head: ["When", "Do this"],

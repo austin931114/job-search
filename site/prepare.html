@@ -141,22 +141,28 @@ Prep.ready(function (R) {
         (links ? '<span class="links">' + links + '</span>' : '') + (body ? '<div class="body">' + body + '</div>' : '') + '</li>';
     }
     // The employer card: its process, risk, 15-minute version, steps and questions. For a job family: the first round of the kind.
-    function cardBody() {
-      var st = text.steps || {}, rows = st.rows || [];
-      return '<details' + (SP.done(o, 'card') ? '' : ' open') + '><summary>The card</summary>' +
+    // In a plan for two interviews each has its own (b.also), and only the first one is the place for "Your questions to ask".
+    var two = plan.also.length > 0;
+    function cardBody(b) {
+      var text = b.also ? b.also.text : plan.text, K = b.also ? b.also.kind : plan.kind, st = text.steps || {}, rows = st.rows || [];
+      return '<details' + (SP.done(o, b.key) ? '' : ' open') + '><summary>The card</summary>' +
         (text.line ? '<p><b>The process:</b> ' + fmt(text.line) + '</p>' : '') + (text.risk ? '<p><b>The biggest risk:</b> ' + fmt(text.risk) + '</p>' : '') +
         (text.short.length ? '<h4>The 15-minute version</h4>' + list(text.short) : '') +
         (rows.length ? '<details><summary>The steps, in order</summary>' + (st.lead ? '<p class="small">' + fmt(st.lead) + '</p>' : '') + '<div class="tw"><table class="stack"><thead><tr>' +
           st.head.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
           rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return '<td data-l="' + esc(st.head[i] || '') + '">' + fmt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (st.notes.length ? list(st.notes) : '') + '</details>' : '') +
-        (text.ask.length ? '<details id="ask"' + (K && K.id === 'recruiter' ? ' open' : '') + '><summary>Questions to ask them</summary>' + list(text.ask) + '</details>' : '') +
+        (text.ask.length ? '<details' + (b.also ? '' : ' id="ask"') + (K && K.id === 'recruiter' ? ' open' : '') + '><summary>Questions to ask them</summary>' + list(text.ask) + '</details>' : '') +
         (text.missing.length ? '<p class="small muted"><b>Not on this site yet:</b> ' + fmt(text.missing.join(' ')) + '</p>' : '') + '</details>';
     }
-    var first = J && K ? SP.sheets(J.id, K.id)[0] : null;
+    function roundOf(b) { var j = b.also ? b.also.job : J, k = b.also ? b.also.kind : K; return j && k ? SP.sheets(j.id, k.id)[0] : null; }
+    // Which interview a block is about, when the plan prepares two: the employer, or the job family.
+    function whose(b) { var a = b.also; return !two ? '' : ': ' + (a ? (a.card ? a.card.employer : a.job.name) : c ? c.employer : J.name); }
+    var first = roundOf({});
     // The questions to ask them: the card's, else those of the round, else the subject about questions to ask.
     var askHref = (text && text.ask.length) || (!text && first && first.ask.length) ? '#ask' : M.subjectHref('questions');
-    function introBody() {
-      return first ? '<p>' + esc(first.what) + '</p>' + (first.time ? '<p class="small muted">' + esc(first.time.charAt(0).toUpperCase() + first.time.slice(1)) + '.</p>' : '') + (first.ask.length ? '<h4 id="ask">Ask the recruiter</h4>' + list(first.ask) : '')
+    function introBody(b) {
+      var first = roundOf(b);
+      return first ? '<p>' + esc(first.what) + '</p>' + (first.time ? '<p class="small muted">' + esc(first.time.charAt(0).toUpperCase() + first.time.slice(1)) + '.</p>' : '') + (first.ask.length ? '<h4' + (b.also ? '' : ' id="ask"') + '>Ask the recruiter</h4>' + list(first.ask) : '')
         : '<p>An online test before the interviews. Ask which platform it is, how long it takes, and what its rules on AI tools are.</p>';
     }
     // Quick review or deep dive for each subject of a block, one tap to change it.
@@ -188,7 +194,7 @@ Prep.ready(function (R) {
       else if (x) what += x.answered ? ' Nothing to redo so far.' : ' Nothing answered yet: the questions you miss in the blocks above come here.';
       var links = !redo ? link(SP.quizHref(o, b, b.subjects, 20), 'Quiz: 20 questions', true)
         : x.ids.length ? link(SP.redoHref(o, b, x.ids), 'Redo ' + M.plural(x.ids.length, 'question'), true) : b.subjects.length ? link(SP.quizHref(o, b, b.subjects, n), 'Quiz: ' + n + ' questions', true) : '';
-      if (b.type === 'morning') links += (text || first ? link('#b-1', text ? 'Read the card again' : 'How the round goes') : '') + link(askHref, 'Your questions to ask');
+      if (b.type === 'morning') links += plan.blocks.filter(function (x) { return x.type === 'card' || x.type === 'intro'; }).map(function (x) { return link('#b-' + x.num, (x.type === 'card' ? 'Read the card again' : 'How the round goes') + whose(x)); }).join('') + link(askHref, 'Your questions to ask');
       var terms = {}; if (redo) b.subjects.forEach(function (id) { M.split(M.picks(id).term).forEach(function (t) { if (unsure[t]) terms[t] = true; }); });
       terms = Object.keys(terms);
       return li(b, title, what, links + (redo ? SP.saidMissed(b.subjects, said) : []).map(function (id) { return link(SP.stepHref(o, b, { id: id, of: 1 }), 'Say again: ' + name(id)); }).join('') +
@@ -196,8 +202,8 @@ Prep.ready(function (R) {
     }
     function block(b) {
       if (b.type === 'break') return '<li class="pause">' + (b.long ? 'Long break, ' + b.minutes + ' minutes. Eat, walk, and stay away from screens.' : 'Break, ' + b.minutes + ' minutes. Stand up and drink some water.') + '</li>';
-      if (b.type === 'card') return li(b, 'The job in 15 minutes', 'The process, the biggest risk and the 15-minute version. Pick two questions to ask.', '', cardBody());
-      if (b.type === 'intro') return li(b, 'How this round goes', 'What the round is, how long it takes, and what to ask.', '', introBody());
+      if (b.type === 'card') return li(b, 'The job in 15 minutes' + whose(b), 'The process, the biggest risk and the 15-minute version. Pick two questions to ask.', '', cardBody(b));
+      if (b.type === 'intro') return li(b, (two ? 'How the round goes' : 'How this round goes') + whose(b), 'What the round is, how long it takes, and what to ask.', '', introBody(b));
       if (b.type === 'learn') return learn(b);
       if (b.type === 'before') return li(b, 'Right before the call', 'Say your one-minute introduction and your answer to the biggest risk. Pick two questions to ask.',
         link(askHref, 'Your questions to ask') + link(P.href('behavioral.html', '', o.role), 'Your stories'));
@@ -208,10 +214,20 @@ Prep.ready(function (R) {
 
     // ---------------- the subjects of a mix: take out, add, rename, delete
     var inPlan = plan.more.concat(plan.usedLess || []), base = X ? (c ? c.employer + ', ' + c.title : J ? J.name : '') + (K ? ': ' + K.name.toLowerCase() : '') : '';
+    // Two interviews close together: the second job joins the plan, and the plan takes turns between them.
+    function alsoBox() {
+      var on = plan.also.map(function (a, i) { return '<button type="button" data-drop-also="' + i + '" aria-label="Take out: ' + esc(alsoName(a)) + '">' + esc(alsoName(a)) + '<span class="x" aria-hidden="true">×</span></button>'; }).join('');
+      return '<h3>' + (on ? 'It also prepares' : 'Another interview close to this one?') + '</h3>' + (on ? '<div class="chips">' + on + '</div>' : '') +
+        '<p class="small muted">' + (on ? 'The plan takes turns between the interviews. The quizzes and reviews cover all of them.' : 'Add it here. The plan then takes turns between the two, and the quizzes and reviews cover both.') + '</p>' +
+        '<div class="row"><label class="sr-only" for="alsoJob">The other job</label><select id="alsoJob"><option value="">The other job</option>' + SP.jobOptions() + '</select>' +
+        '<label class="sr-only" for="alsoKind">Its round</label><select id="alsoKind">' + window.PLANS.kinds.map(function (k) { return '<option value="' + esc(k.id) + '"' + (k.id === (K || {}).id ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '</select>' +
+        '<button type="button" class="btn" data-add-also>Add this interview</button></div>';
+    }
+    function alsoName(a) { return (a.card ? a.card.employer + ', ' + a.card.title : a.job.name) + ': ' + a.kind.name.toLowerCase(); }
     function mixCard() {
       var dropped = (X.drop || []).filter(function (id) { return M.subject(id) && inPlan.indexOf(id) < 0; });
       return '<div class="card mix-edit" id="mix"><h2>Your mix: ' + esc(X.name) + '</h2>' +
-        '<p class="small muted">' + (base ? 'It started from ' + esc(base) + '. ' : 'It started empty. ') + 'It is kept in this browser.</p>' +
+        '<p class="small muted">' + (base ? 'It started from ' + esc(base) + '. ' : 'It started empty. ') + 'It is kept in this browser.</p>' + alsoBox() +
         (inPlan.length ? '<h3>In it now: ' + M.plural(inPlan.length, 'subject') + '</h3><p class="small muted">Tap a subject to take it out. The plan and its minutes change at once.</p>' +
           '<div class="chips">' + inPlan.map(function (id) { return '<button type="button" data-drop="' + esc(id) + '" aria-label="Take out: ' + esc(name(id)) + '">' + esc(name(id)) + '<span class="x" aria-hidden="true">×</span></button>'; }).join('') + '</div>' : '') +
         '<h3>Add subjects</h3><label class="sr-only" for="mixFind">Search subjects and guide topics</label><input type="search" id="mixFind" placeholder="A subject or guide topic, such as DNS or STAR" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="found" id="mixFound"></ul>' +
@@ -238,10 +254,10 @@ Prep.ready(function (R) {
       document.getElementById('whenAt').focus();
     }
     var makeMix = X ? '' : '<div class="card mix-edit" id="mix"><h2>Make this plan your own</h2><p>Take subjects out, add others from any job or role, and keep it under a name. The start page lists it with the jobs.</p>' +
-      '<div class="row"><button type="button" class="btn" data-make-mix>Change the subjects</button></div></div>';
+      '<div class="row"><button type="button" class="btn" data-make-mix>Change the subjects</button></div>' + alsoBox() + '</div>';
     var head = '<p class="crumb">' + (J ? '<a href="' + esc(M.sheetHref(J.id)) + '">' + esc(J.name) + ': all rounds</a>' : '<a href="index.html">The start page</a>') + '</p>' +
       '<h1>' + esc(X ? X.name : c ? c.employer : J.name) + '</h1>' + (c ? '<p class="muted when">' + esc(c.title) + '</p>' : '') +
-      '<p class="lead">' + (X ? 'Your mix' + (K ? ', for the ' + esc(K.name.toLowerCase()) : '') : 'Your plan for the ' + esc(K.name.toLowerCase())) + (T.all ? ', with no time limit.' : ', with ' + esc(T.name) + ' left.') + '</p>' +
+      '<p class="lead">' + (two ? 'Your plan for ' + (plan.also.length + (J && K ? 1 : 0)) + ' interviews' : X ? 'Your mix' + (K ? ', for the ' + esc(K.name.toLowerCase()) : '') : 'Your plan for the ' + esc(K.name.toLowerCase())) + (T.all ? ', with no time limit.' : ', with ' + esc(T.name) + ' left.') + '</p>' +
       '<div class="card plan-pick">' + (X ? '' : '<span class="eyebrow">The round</span>' + chips(window.PLANS.kinds, K.id, 'kind')) + '<span class="eyebrow">Time left</span>' + chips(window.PLANS.times, T.id, 'time') + whenLine() + '</div>';
     if (!inPlan.length) {
       main.innerHTML = head + '<div class="card goal"><span class="eyebrow">Start here</span><p class="what">Add the subjects you want to prepare. Search for one, or add a whole group. The plan appears as soon as there is one.</p></div>' + (X ? mixCard() : makeMix);
@@ -256,7 +272,7 @@ Prep.ready(function (R) {
     }).join('');
     var summary = 'About ' + P.mins(plan.study) + ' of study' + (plan.breaks ? ' and ' + P.mins(plan.breaks) + ' of breaks' : '') + '. ' +
       (T.all ? 'It covers every important subject' + (plan.usedLess.length ? ', then ' + M.plural(plan.usedLess.length, 'less important one') : '') + ', the most asked first.'
-        : 'It covers ' + plan.used.length + ' of ' + plan.more.length + ' important subjects' + (plan.part.length ? ' (' + plan.part.length + ' of them in part)' : '') + ', the most asked first.' + (plan.left.length ? ' ' + M.plural(plan.left.length, 'subject') + ' did not fit: they are listed at the end.' : ''));
+        : 'It covers ' + plan.used.length + ' of ' + plan.more.length + ' important subjects' + (plan.part.length ? ' (' + plan.part.length + ' of them in part)' : '') + ', the most asked first' + (two ? ', in turn for each interview' : '') + '.' + (plan.left.length ? ' ' + M.plural(plan.left.length, 'subject') + ' did not fit: they are listed at the end.' : ''));
     // Quick review or deep dive for all subjects at once, or by the answers.
     var over = (P.load().planMode || {})[SP.key(o)] || {}, nOver = inPlan.filter(function (id) { return over[id]; }).length;
     var allQ = nOver === inPlan.length && inPlan.every(function (id) { return over[id] === 'quick'; }), allD = nOver === inPlan.length && inPlan.every(function (id) { return over[id] === 'deep'; });
@@ -316,6 +332,15 @@ Prep.ready(function (R) {
       drawPlan(o, log);
       window.scrollTo(0, y);
     }
+    // This plan as a mix of its own, with these further interviews. What is kept for the plan (its ticks, modes, scores and
+    // interview time) goes with it.
+    function makeMixOf(also) {
+      var other = also.length ? also[0].card ? SP.card(also[0].card).employer : M.job(also[0].job).short : '', k0 = SP.key(o);
+      var n = SP.freeName((c ? c.employer : J.short) + (other ? ' and ' + other : ', ' + K.name.toLowerCase()));
+      SP.saveMix({ name: n, card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, also: also, add: [], drop: [] });
+      P.update(function (s) { SP.PER_PLAN.forEach(function (f) { if (s[f] && s[f][k0]) s[f]['mix:' + n] = JSON.parse(JSON.stringify(s[f][k0])); }); });
+      return n;
+    }
     function change(fn) { var m = SP.mixOf(o.mix); m.add = m.add || []; m.drop = m.drop || []; fn(m); SP.saveMix(m); redraw(); }
     function wireMix() {
       main.addEventListener('click', function (e) {
@@ -343,13 +368,16 @@ Prep.ready(function (R) {
         } else if (b.hasAttribute('data-delete-mix')) {
           if (!confirm('Delete the mix "' + X.name + '"? Its ticks go with it.')) return;
           SP.dropMix(o.mix); location.href = 'index.html';
-        } else if (b.hasAttribute('data-make-mix')) {
-          var n = SP.freeName((c ? c.employer : J.short) + ', ' + K.name.toLowerCase()), k0 = SP.key(o);
-          SP.saveMix({ name: n, card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, add: [], drop: [] });
-          // What is kept for this plan (its ticks, modes, scores and interview time) goes with it.
-          P.update(function (s) { SP.PER_PLAN.forEach(function (f) { if (s[f] && s[f][k0]) s[f]['mix:' + n] = JSON.parse(JSON.stringify(s[f][k0])); }); });
-          location.href = SP.href({ mix: n, time: o.time, role: o.role }, '#mix');
-        }
+        } else if (b.hasAttribute('data-make-mix')) location.href = SP.href({ mix: makeMixOf([]), time: o.time, role: o.role }, '#mix');
+        else if (b.hasAttribute('data-add-also')) {
+          var v = document.getElementById('alsoJob').value, a = { kind: document.getElementById('alsoKind').value }, at = v.indexOf(':');
+          if (!v) { document.getElementById('alsoJob').focus(); return; }
+          a[v.slice(0, at)] = v.slice(at + 1);
+          if (X) { var mm = SP.mixOf(o.mix); mm.also = (mm.also || []).concat([a]); SP.saveMix(mm); }
+          var nm = X ? o.mix : makeMixOf([a]), to = SP.href({ mix: nm, time: o.time, role: o.role });
+          // The page loads again, with the card of the other job.
+          if (X) location.reload(); else location.href = to;
+        } else if ((id = b.getAttribute('data-drop-also'))) change(function (m) { var i = Number(id), all = SP.alsoOf(m); m.also = (m.also || []).filter(function (x, n) { return n !== i && all[n] !== null; }); });
       });
       var find = document.getElementById('mixFind'), found = document.getElementById('mixFound');
       if (!find) return;
@@ -364,8 +392,8 @@ Prep.ready(function (R) {
     }
   }
 }, { need: ['map', 'plan'], more: function () {
-  var SP = window.StudyPlan, x = Prep.params.get('mix'), m = x && SP.mixOf(x), c = (Prep.params.get('kind') && Prep.params.get('card')) || (m && m.card);
-  return c && SP.cardFile(c) ? [SP.cardFile(c)] : [];
+  var q = Prep.params;
+  return window.StudyPlan.cardFiles({ mix: q.get('mix'), card: q.get('kind') && q.get('card') });
 } });
 </script>
 </body>

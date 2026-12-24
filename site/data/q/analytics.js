@@ -569,7 +569,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Spectrum runs SQL on files that stay in S3, through external tables defined in a catalog such as the Glue Data Catalog, and can join them with tables stored in the cluster. That lets a warehouse query data lake files, such as older history, without loading them. Plain external tables over files such as CSV or Parquet do not accept UPDATE or DELETE. Only Apache Iceberg tables accept them. Iceberg is an open table format that keeps a record of which files make up the table.",
+    "e": "Spectrum runs SQL on files that stay in S3, through external tables defined in a catalog such as the Glue Data Catalog, and can join them with tables stored in the cluster. So a warehouse can query data lake files without loading them. Plain external tables over CSV or Parquet files do not accept UPDATE or DELETE. Tables in Apache Iceberg, an open table format, do.",
     "w": [
       "",
       "That is `COPY`, which loads the data into the cluster. Spectrum queries the files where they are.",

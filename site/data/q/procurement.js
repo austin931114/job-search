@@ -398,7 +398,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A scorecard should measure what the buyer needs from the supplier: delivery, quality, cost, service, and safety, each against an agreed definition. The FAR's past performance rules list similar factors: conforming to requirements and good workmanship, forecasting and controlling costs, adherence to schedules, and cooperative behavior. The Microsoft Site Procurement Manager posting names a supplier scorecard and strategic business review process. Measure delivery against the date the supplier confirmed, or the score reflects your own late orders.",
+    "e": "A scorecard should measure what the buyer needs from the supplier: delivery, quality, cost, service and safety, each against an agreed definition. The FAR's past performance rules list similar factors: conforming to requirements and good workmanship, forecasting and controlling costs, adherence to schedules, and cooperative behavior. Measure delivery against the date the supplier confirmed, or the score reflects your own late orders.",
     "w": [
       "None of these affect delivered equipment.",
       "",
@@ -422,7 +422,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "dc-capacity": "more"
     },
-    "q": "You compare two UPS systems over 10 years. A costs $400,000 and is 97% efficient; B costs $360,000 and is 95% efficient. Both carry 1,000 kW of IT load. Which statement is correct about the total cost of ownership?",
+    "q": "You compare two UPS systems over 10 years. A costs $400,000 and is 97% efficient; B costs $360,000 and is 95% efficient. Both carry 1,000 kW of IT load all year, and power costs $0.08 per kWh. Which statement is correct about the total cost of ownership?",
     "o": [
       "B, because its purchase price is $40,000 lower than A's",
       "A, because its lower losses save more than $40,000 over 10 years",
@@ -432,7 +432,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Input power is load ÷ efficiency: 1,031 kW for A and 1,053 kW for B, a difference of about 21.7 kW. 21.7 kW × 8,760 hours × $0.08 = about $15,200 a year, or about $152,000 over 10 years, which outweighs the $40,000 price gap. The lost power also becomes heat the cooling must remove. TCO adds purchase, installation, energy, maintenance, and end of life. Compare efficiency at the load you expect, because UPS efficiency falls at light load.",
+    "e": "Input power is load ÷ efficiency: 1,031 kW for A and 1,053 kW for B, a difference of about 21.7 kW. 21.7 kW × 8,760 hours × $0.08 = about $15,200 a year, or about $152,000 over 10 years, which outweighs the $40,000 price gap. The lost power also becomes heat the cooling must remove. Compare efficiency at the load you expect, because UPS efficiency falls at light load.",
     "w": [
       "Purchase price is only one part of TCO.",
       "",

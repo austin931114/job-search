@@ -125,7 +125,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "At startup, the NameNode is read-only until DataNodes have reported 99.9% of the blocks (the default). Then it leaves safe mode by itself after about 30 seconds. If it stays there, the usual cause is missing block reports, often because some DataNodes did not start. Low disk space on the NameNode is another cause, and the message then says that resources are low. `hdfs dfsadmin -report` lists the live and dead ones. Forcing it out with `-safemode leave` does not bring missing blocks back.",
+    "e": "At startup, the NameNode is read-only until DataNodes have reported 99.9% of the blocks (the default). Then it leaves safe mode by itself after about 30 seconds. If it stays there, the usual cause is missing block reports, often because some DataNodes did not start. `hdfs dfsadmin -report` lists the live and dead ones. Low disk space on the NameNode is another cause. Forcing it out with `-safemode leave` does not bring missing blocks back.",
     "w": [
       "",
       "After a restart, safe mode normally means that the NameNode is waiting for block reports. Bad sectors are not the usual cause.",
@@ -295,7 +295,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "YARN checks the disks of each node. A disk that is more than 90% full is marked as bad. When too few good disks are left (by default, fewer than 25% of them), the node is marked unhealthy and its containers are released. Shuffle files, HDFS data and logs are the usual causes. Free up space, add EBS storage or nodes, and reduce the shuffle. If all core nodes become unhealthy, EMR can end the cluster.",
+    "e": "YARN checks the disks of each node, and marks one that is more than 90% full as bad. When too few good disks are left (by default, fewer than 25% of them), the node is marked unhealthy and its containers are released. Shuffle files, HDFS data and logs usually fill them. Free up space, add EBS storage or nodes, and reduce the shuffle. If all core nodes become unhealthy, EMR can end the cluster.",
     "w": [
       "",
       "YARN has no CPU limit for node health. Very high CPU for a long time can make a node stop responding, but YARN then lists it as `LOST`, not `UNHEALTHY`.",

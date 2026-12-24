@@ -347,7 +347,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The Scrum Guide (the November 2020 edition, still current in December 2026) calls refinement an ongoing activity, not an event. The five events are the Sprint, Sprint Planning, the Daily Scrum, the Sprint Review and the Sprint Retrospective. The Developers who will do the work size the items, and the Product Owner orders the Product Backlog. A business analyst often helps by writing stories and acceptance criteria before and during refinement, so tell the stakeholder to bring requests to the Product Owner at any time.",
+    "e": "The Scrum Guide (November 2020 edition, still current in December 2026) calls refinement an ongoing activity, not an event. The five events are the Sprint, Sprint Planning, the Daily Scrum, the Sprint Review and the Sprint Retrospective. The Developers who will do the work size the items, and the Product Owner orders the Product Backlog. So tell the stakeholder to bring requests to the Product Owner at any time.",
     "w": [
       "Refinement is not one of the five Scrum events, and the guide sets no time limit for it.",
       "",

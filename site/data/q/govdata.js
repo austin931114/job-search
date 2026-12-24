@@ -157,7 +157,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A rate puts a count next to the size of the group it comes from. CDC's epidemiology course defines a rate as a measure of how often an event occurs in a defined population over a specified period. A: 120 / 40,000 = 3 per 1,000 residents a year. B: 90 / 15,000 = 6 per 1,000. Always state the denominator and the period. Then ask whether residents are the right denominator: a district with many commuters gets calls from people who do not live there.",
+    "e": "A rate puts a count next to the size of the group it comes from. A: 120 / 40,000 = 3 per 1,000 residents a year. B: 90 / 15,000 = 6 per 1,000. Always state the denominator and the period. Then ask whether residents are the right denominator: a district with many commuters gets calls from people who do not live there.",
     "w": [
       "A count alone ignores how many people could have made the calls.",
       "",
@@ -259,7 +259,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The Census Bureau's testing instructions: divide each 90% margin of error by 1.645 to get a standard error, combine the two as the square root of the sum of their squares, and call the difference significant at 90% if Z, the difference divided by that standard error, is above 1.645 or below -1.645. Working with margins gives the same answer: the gap of 1.5 points is smaller than the margin of the difference, 2.0. Here Z = 1.5 / (2.0 / 1.645) = 1.23.",
+    "e": "The Census Bureau's instructions: divide each 90% margin of error by 1.645 to get a standard error, combine the two as the square root of the sum of their squares, and divide the difference by the result. The difference is significant at 90% if this Z is above 1.645 or below -1.645. Here Z = 1.5 / (2.0 / 1.645) = 1.23. Comparing the gap, 1.5, with its margin, 2.0, says the same.",
     "w": [
       "",
       "The answer happens to match here, but the Census Bureau says overlapping intervals are not a valid test. Two intervals can overlap while the difference is still significant.",

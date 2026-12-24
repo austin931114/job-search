@@ -298,7 +298,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A budget sends notifications when a threshold is exceeded, but resources are not affected and consumption is not stopped. Cost data typically arrives within 8 to 24 hours (up to 72 hours on pay-as-you-go accounts, checked 2026-12-23) and budgets are evaluated every 24 hours, so alerts lag spending. Forecasted alerts warn when spending is likely to exceed the budget, and at subscription and resource group scope a budget can call an action group that runs automation.",
+    "e": "A budget sends notifications when a threshold is exceeded; it does not stop resources. Cost data typically arrives within 8 to 24 hours (up to 72 hours on pay-as-you-go accounts, checked 2026-12-23), and budgets are evaluated every 24 hours, so alerts lag spending. Forecasted alerts warn when spending is likely to exceed the budget. At subscription and resource group scope, a budget can call an action group that runs automation.",
     "w": [
       "",
       "A budget at any scope leaves resources running; budgets do not stop consumption.",

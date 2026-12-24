@@ -240,7 +240,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Backward pass: F has a late start of day 10, so C has a late finish of day 10 and a late start of day 5. Its early start is day 3, so total float is 5 - 3 = 2 days. The first 2 days of delay are absorbed and the other 2 move the finish to day 17. With C at 9 days, A-C-F-G = 3 + 9 + 3 + 2 = 17 days becomes the critical path.",
+    "e": "Backward pass: F has a late start of day 10, so C has a late finish of day 10 and a late start of day 5. Its early start is day 3, so total float is 5 - 3 = 2 days. It absorbs 2 days of the delay, and the other 2 move the finish. The critical path is now A-C-F-G: 3 + 9 + 3 + 2 = 17 days.",
     "w": [
       "C is not critical, but its float is only 2 days. A 4-day delay uses all of it plus 2 more days.",
       "Only activities with zero total float pass a delay through day for day. C has 2 days of float.",

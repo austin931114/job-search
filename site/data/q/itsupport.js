@@ -773,7 +773,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Mail deleted from Deleted Items moves to the Recoverable Items folder, and Exchange Online keeps it there for 14 days by default (an admin can raise it to 30). The user can restore it with Recover Deleted Items. If the user purged it from there too, an admin may still find it with an eDiscovery search, if single item recovery or a hold is on. Exchange Online turns single item recovery on for each new mailbox.",
+    "e": "Mail deleted from Deleted Items moves to the Recoverable Items folder, and Exchange Online keeps it there for 14 days by default (an admin can raise it to 30). The user can restore it with Recover Deleted Items. If the user purged it from there too, an admin may still find it with an eDiscovery search, if a hold or single item recovery is on. Single item recovery is on by default for new mailboxes.",
     "w": [
       "",
       "Exchange Online is a cloud service; the help desk does not restore its servers.",

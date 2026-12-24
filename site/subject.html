@@ -34,9 +34,8 @@ Prep.ready(function (R) {
   var SP0 = window.StudyPlan, pl0 = window.PLANS && SP0 && Prep.params.get('id') ? SP0.here() : null;
   Prep.answers(function (log) { if (pl0) SP0.prepare(pl0, function () { drawSubject(R, log); }, log); else drawSubject(R, log); });
 }, { need: ['map', 'terms', 'diagrams', 'media', 'plan'], gloss: true, more: function () {
-  var k = (window.PICKS || {})[Prep.params.get('id')], SP = window.StudyPlan, x = Prep.params.get('mix'), m = x && SP.mixOf(x);
-  var c = (Prep.params.get('kind') && Prep.params.get('card')) || (m && m.card), cf = c ? SP.cardFile(c) : '';
-  return (k ? StudyMap.split(k.files).map(function (f) { return 'data/' + f + '.js'; }) : []).concat(cf ? [cf] : []);
+  var k = (window.PICKS || {})[Prep.params.get('id')], q = Prep.params;
+  return (k ? StudyMap.split(k.files).map(function (f) { return 'data/' + f + '.js'; }) : []).concat(window.StudyPlan.cardFiles({ mix: q.get('mix'), card: q.get('kind') && q.get('card') }));
 } });
 function drawSubject(R, log) {
   var P = Prep, M = StudyMap, esc = P.esc, fmt = P.fmt, root = document.getElementById('subject'), at = M.here();

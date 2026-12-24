@@ -54,7 +54,6 @@ function draw(R) {
     // The plan picker. It starts on the last plan opened (else the job of the last study sheet, else the Amazon support job),
     // so one tap on "Open my plan" is enough.
     var SP = window.StudyPlan, PLS = window.PLANS, lp = SP.last();
-    var CARDS = (window.CARDS || []).slice().sort(function (a, b) { return a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title); });
     // A mix (plan.js) is a plan whose subjects the owner chose; 'new:' starts an empty one when "Open my plan" is tapped.
     var MIXES = SP.mixes(), mixNames = Object.keys(MIXES).sort(function (a, b) { return a.localeCompare(b); });
     var pick = { src: lp && lp.mix && MIXES[lp.mix] ? 'mix:' + lp.mix : lp && lp.card && SP.card(lp.card) ? 'card:' + lp.card : lp && M.job(lp.job) ? 'job:' + lp.job : 'job:' + (home && M.job(home.job) ? home.job : 'aws-support'),
@@ -75,9 +74,7 @@ function draw(R) {
     var picker = '<section class="card plan-pick" id="pick" aria-labelledby="pickTitle"><h2 id="pickTitle">Get a plan</h2>' +
       '<label class="eyebrow" for="pjob">The job</label><select id="pjob">' +
       (mixNames.length ? '<optgroup label="Your mixes">' + mixNames.map(function (n) { return '<option value="mix:' + esc(n) + '">' + esc(n) + '</option>'; }).join('') + '</optgroup>' : '') +
-      '<optgroup label="Jobs you applied to">' + CARDS.map(function (c) { return '<option value="card:' + esc(c.id) + '">' + esc(c.employer + ': ' + c.title) + '</option>'; }).join('') + '</optgroup>' +
-      '<optgroup label="Job families">' + window.PATHS.groups.map(function (g) { return g.jobs.map(function (id) { return '<option value="job:' + esc(id) + '">' + esc(M.job(id).name) + '</option>'; }).join(''); }).join('') + '</optgroup>' +
-      '<optgroup label="Make your own"><option value="new:">My own mix: start empty, pick the subjects</option></optgroup></select>' +
+      SP.jobOptions() + '<optgroup label="Make your own"><option value="new:">My own mix: start empty, pick the subjects</option></optgroup></select>' +
       '<div id="pround"><span class="eyebrow">The round</span>' + buttons(PLS.kinds, 'kind') + '</div><p class="small muted hidden" id="pmixnote">A mix keeps its own subjects. You change them on its plan page.</p>' +
       '<span class="eyebrow">Time left</span>' + buttons(PLS.times, 'time') +
       '<div class="row go"><a class="btn primary" id="popen" href="#">Open my plan <span class="arrow" aria-hidden="true">→</span></a></div></section>';
@@ -143,7 +140,7 @@ function draw(R) {
     // An employer or job title you applied to: its plan, with the round and time picked above.
     function cardHits(t) {
       var w = t.toLowerCase();
-      return CARDS.filter(function (c) { return (c.employer + ' ' + c.title).toLowerCase().indexOf(w) >= 0; }).slice(0, 8);
+      return (window.CARDS || []).filter(function (c) { return (c.employer + ' ' + c.title).toLowerCase().indexOf(w) >= 0; }).slice(0, 8);
     }
     var find = document.getElementById('find'), hits = document.getElementById('hits'), all = document.getElementById('all');
     find.addEventListener('input', function () {

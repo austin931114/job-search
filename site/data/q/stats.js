@@ -622,7 +622,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "At a 5% level, each metric with no real change still has a 1 in 20 chance of a false positive, so 20 metrics give about 1 by chance. If the metrics are independent, the chance of at least one false positive is about 64% (1 minus 0.95 to the power 20). Microsoft's experimentation team makes the same point about cutting results into 20 segments. Name one primary metric before the test and treat other moves as leads to check, or use a correction such as Bonferroni, which divides 5% by the number of tests.",
+    "e": "At a 5% level, each metric with no real change still has a 1 in 20 chance of a false positive, so 20 metrics give about 1 by chance. If the metrics are independent, the chance of at least one is about 64% (1 minus 0.95 to the power 20). Name one primary metric before the test, or use a correction such as Bonferroni, which divides 5% by the number of tests.",
     "w": [
       "A 5% level means about 1 in 20 tests of nothing comes out significant by chance.",
       "",

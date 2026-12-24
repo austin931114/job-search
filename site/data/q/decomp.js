@@ -126,7 +126,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "The work adds up to 80 minutes, and the waiting to nine and a half days. Six of those days are the wait for a part. If the repair took half as long, you would save 20 minutes. So ask which parts are missing most often, and if they could lie on a shelf. DORA's guide to mapping the steps of a process asks you to write down the waiting times and the handoffs for the same reason.",
+    "e": "The work adds up to 80 minutes, and the waiting to nine and a half days. Six of those days are the wait for a part. If the repair took half as long, you would save 20 minutes. So ask which parts are missing most often, and if they could lie on a shelf. DORA's guide to mapping a process also asks you to write down the waiting times and the handoffs.",
     "w": [
       "It is 40 minutes of work, next to six days of waiting.",
       "Two days are worth a look, but six days come first.",
