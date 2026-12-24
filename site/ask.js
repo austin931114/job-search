@@ -1205,19 +1205,33 @@
     if (p && !sets) list(o).forEach(function (x) { if (!x.later || x.low) on[topicOf(x.ref)] = true; });
     return { topic: function (id) { return !!on[id]; }, has: function (ref) { var t = topicOf(ref); return !!on[t] && !(L && SP().levelOf(L, nameIn(moved(ref)), t) === 'off'); } };
   }
+  // When a missed task is worth another try: an hour later when the interview is near, else the next day. 0: only after the interview.
+  function taskAgain(ref, c) {
+    var L = window.Learn, near = L.isShortNotice(c.interviewAt, c.now), t = SAID[ref].at + (near ? L.SETTINGS.short.taskAgain * 60000 : 86400000);
+    return near && t >= c.interviewAt ? 0 : t;
+  }
+  // The tasks to try again now: rated Not yet, the one that waits longest first. o: as in due.
+  function dueTasks(now, o) {
+    now = now || Date.now();
+    if (!SAID) useLog();
+    var c = clocks(now);
+    return Object.keys(SAID).filter(function (r) { var t = isTask(r) && SAID[r].r !== 'got' && taskAgain(r, c); return t && t <= now; }).filter(o ? within(o).has : Boolean).sort(function (a, b) { return SAID[a].at - SAID[b].at; });
+  }
   // The questions whose last rating was Not yet, the latest first.
   function missed(o) {
     if (!SAID) useLog();
     return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && topicOf(r) && !isTask(r); }).filter(o ? within(o).has : Boolean).sort(function (a, b) { return SAID[b].at - SAID[a].at; });
   }
-  // When a question comes back, in words: "tomorrow", "in 4 hours". '' when it does not. Of a list: when the first one does.
+  // When a question or a task comes back, in words: "tomorrow", "in 4 hours". '' when it does not. Of a list: when the first one does.
   function comes(refs, now) {
     now = now || Date.now(); refs = [].concat(refs).map(moved);
     if (!SAID) useLog();
-    var st = window.Learn.states(HEARD.filter(function (e) { return refs.indexOf(e.id) >= 0; }), clocks(now));
+    var c = clocks(now), st = window.Learn.states(HEARD.filter(function (e) { return refs.indexOf(e.id) >= 0; }), c);
+    function wait(t) { var h = Math.round((t - now) / 3600000); return [t, h < 1 ? 'in ' + Math.max(1, Math.round((t - now) / 60000)) + ' minutes' : h === 1 ? 'in 1 hour' : h > 23 ? 'tomorrow' : 'in ' + h + ' hours']; }
     function one(ref) {
-      var s = st[ref] || {}, short = s.short || {}, h, d;
-      if (short.active && short.nextDue > now) { h = Math.round((short.nextDue - now) / 3600000); return [short.nextDue, h < 1 ? 'in ' + Math.max(1, Math.round((short.nextDue - now) / 60000)) + ' minutes' : h === 1 ? 'in 1 hour' : 'in ' + h + ' hours']; }
+      var s = st[ref] || {}, short = s.short || {}, d;
+      if (isTask(ref)) { d = SAID[ref] && SAID[ref].r !== 'got' && taskAgain(ref, c); return d ? wait(Math.max(d, now + 60000)) : null; }
+      if (short.active && short.nextDue > now) return wait(short.nextDue);
       if (s.status === 'missed') return [now + 600000, 'in 10 minutes'];
       d = s.nextDue > now ? Math.ceil((s.nextDue - now) / 86400000) : 0;
       return d ? [s.nextDue, d === 1 ? 'tomorrow' : 'in ' + d + ' days'] : null;
@@ -1245,8 +1259,8 @@
     brief: function (o) { return address('brief.html', [planPart({ plan: o })], { plan: o }); },
     // What the plan needs to know, to read.
     sheet: function (o) { return address('read.html', [planPart({ plan: o })], { plan: o }); },
-    // x: { id: ref }, { topic: id or [ids] }, { set, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
-    'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.topic && x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], x); },
+    // x: { id: ref }, { topic: id or [ids] }, { set, plan }, { again: true, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
+    'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.again ? 'again=1' : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.topic && x.kind ? 'kind=' + x.kind : '', x.set || x.again ? planPart(x) : '', x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], x); },
     plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },
     // Edit topics: the topics of a plan, with More, Normal and Off.
     edit: function (o) { return address('edit.html', [planPart({ plan: o })], { plan: o }); },
@@ -1258,7 +1272,7 @@
   function fix(root) { var O = window.OldLinks; if (O && O.fix) O.fix(root); }
 
   window.Ask = {
-    q: q, load: load, files: files, ready: ready, minutes: minutes, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, questions: questions, change: change, move: move, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
+    q: q, load: load, files: files, ready: ready, minutes: minutes, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, questions: questions, change: change, move: move, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, dueTasks: dueTasks, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, reset: reset, unreset: unreset, started: started, counted: counted, saidNow: saidNow, statsNow: statsNow, itemsNow: itemsNow, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
     hasChart: function (ref) { return !!chartKey(ref); }, 'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
   };

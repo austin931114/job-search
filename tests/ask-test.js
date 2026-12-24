@@ -362,6 +362,19 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('ticks can be taken away: for the mock interview, or for both steps', !one.learned && !one.mocked && two.learned && !two.mocked && three.done && p().next.set === 1 && !p().roundDone);
 }
 
+// ---------------------------------------------------------------- when a missed task comes back
+{
+  const MIN = 60000, now = Date.now(), o = { job: 'aws-support', kind: 'tech', time: '1d' }, a = refs.length && W.Ask.cases({ topic: 'dns' })[0], b = W.Ask.cases({ topic: 'excel' })[0] || W.Ask.cases({}).filter((r) => !W.Ask.within(o).has(r))[0];
+  // hours: until the interview, 0 without one. tries: [task, rate, minutes ago].
+  const at = (hours, tries) => open('', { 'prepSite.v1': JSON.stringify({ v: 1, planAt: hours ? { 'job:aws-support:tech': { t: now + hours * 60 * MIN, time: '1d' } } : {}, log: tries.map(([id, rate, ago], i) => ({ v: 1, uid: 't' + i, kind: 'scen', id, topic: W.Ask.topicOf(id), got: rate === 'got' ? 1 : 0, max: 1, rate, at: new Date(now - ago * MIN).toISOString() })) }) }).Ask;
+  const due = (hours, tries, plan) => at(hours, tries).dueTasks(now, plan).join(), says = (hours, tries) => at(hours, tries).comes(a, now);
+  check('an hour later when the interview is near, not before', due(20, [[a, 'missed', 59]]) === '' && due(20, [[a, 'missed', 61]]) === a);
+  check('without an interview on the next day', due(0, [[a, 'missed', 23 * 60]]) === '' && due(0, [[a, 'missed', 25 * 60]]) === a);
+  check('not after Got it, and not when there is no time left for it', due(20, [[a, 'missed', 300], [a, 'got', 200]]) === '' && due(0.5, [[a, 'missed', 5]]) === '');
+  check('a plan has only its own, the one that waits longest first', !!b && due(20, [[a, 'missed', 100], [b, 'missed', 200]]) === b + ',' + a && due(20, [[a, 'missed', 100], [b, 'missed', 200]], o) === a, b);
+  check('in words: in 1 hour, tomorrow, or nothing', says(20, [[a, 'missed', 0]]) === 'in 1 hour' && says(0, [[a, 'missed', 0]]) === 'tomorrow' && says(0.5, [[a, 'missed', 0]]) === '' && says(20, [[a, 'got', 0]]) === '', [says(20, [[a, 'missed', 0]]), says(0, [[a, 'missed', 0]]), says(0.5, [[a, 'missed', 0]])].join());
+}
+
 // ---------------------------------------------------------------- when a question comes back
 {
   const MIN = 60000, HOUR = 60, DAY = 24 * HOUR, T0 = new Date(2026, 11, 20, 9, 0).getTime(), ref = refs.filter((r) => /^network#(?!p-)/.test(r))[0];

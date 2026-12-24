@@ -103,7 +103,7 @@ code.long span { white-space: nowrap; }
 // Tasks to say out loud, as in a live round: find the cause of a fault, answer a customer, design a solution, write something.
 // One task on a screen: the problem, then the answer, then "Not yet" or "Got it". A task of a live round opens step by step.
 // case.html?id=<ref> | ?topic=dns or dns,tls | ?set=3&<plan> | ?kind=fault (role, design, write) | ?again=1 (the ones rated Not
-// yet), with n= any number, or all | without all of these: the kinds and the topics that have tasks. Ask['case'] of ask.js draws the texts.
+// yet, with a plan only its own), with n= any number, or all | without all of these: the kinds and the topics that have tasks. Ask['case'] of ask.js draws the texts.
 // The session is kept in this tab (sessionStorage), and each task is a step in the browser's history. So back, forward and a
 // reload show the same task again. window.CasePage has the parts that tests/case-test.js calls.
 (function () {
@@ -223,7 +223,7 @@ code.long span { white-space: nowrap; }
     if (x.kind && (x.topics || x.again)) return byState(turns(A.cases({ kind: x.kind, topic: x.topics || undefined }), x.topics || [])).filter(function (r) { return !x.again || A.state(r) === 'again'; }).slice(0, x.n);
     if (x.set) return o ? A.cases({ set: x.set, plan: o }) : [];
     if (x.topics) return x.topics.length > 1 ? byState(turns(A.cases({ topic: x.topics }), x.topics)).slice(0, P.many('task', 3)) : x.topics.length ? byState(A.cases({ topic: x.topics })) : [];
-    if (x.again) return rated('again').sort(function (a, b) { return A.last(a).at - A.last(b).at; }).slice(0, x.n);
+    if (x.again) return rated('again').filter(o ? A.within(o).has : Boolean).sort(function (a, b) { return A.last(a).at - A.last(b).at; }).slice(0, x.n);
     return byState(turns(A.cases({ kind: x.kind }), X.offers(X.plan(), 999))).slice(0, x.n);
   }
   // "id in {}": a name that every object has, such as "constructor", is no topic.
@@ -338,13 +338,15 @@ code.long span { white-space: nowrap; }
   });
 
   // ------------------------------------------------------------ the last screen
+  // What to do with the tasks that went wrong. Before an interview that is near they come back on the same day (dueTasks in ask.js).
+  function retry(refs) { var t = A.comes(refs); return t ? 'Try ' + (refs.length > 1 ? 'these ' + refs.length : 'this one') + ' again ' + t + '.' : 'Read the answer once more. There is no time for another try.'; }
   function row(ref, m) { var t = A['case'](ref); return '<li>' + link(A.href['case']({ id: ref }), '<span class="t"><b>' + t.title + '</b><small>' + esc(t.topicName) + '</small></span><span class="m">' + m + '</span>') + '</li>'; }
   function end() {
     var all = S.list, had = all.filter(function (y) { return y.r === 'got'; }).length, not = all.filter(function (y) { return y.r !== 'got'; }), kind = A['case'](all[0].ref).kindName;
     if (!S.done) { S.done = true; save(); if (!x.id) X.keep({ mode: 'tasks', right: had, total: all.length, topics: X.uniq(all.map(function (y) { return A.topicOf(y.ref); })) }); }
     document.title = x.kind || x.id ? kind : 'Tasks';
     main.innerHTML = top(x.kind || x.id ? esc(kind) : 'Tasks') + '<div class="score"><h1 tabindex="-1">' + (all.length > 1 ? 'You had ' + had + ' of ' + all.length : had ? 'You had it' : 'Not yet') + '</h1><p>' +
-      (!not.length ? 'Well done.' : not.length === 1 ? 'Try this one again tomorrow.' : 'Try these ' + not.length + ' again tomorrow.') + '</p></div>' +
+      (!not.length ? 'Well done.' : retry(not.map(function (y) { return y.ref; }))) + '</p></div>' +
       (not.length && !x.id ? '<ol class="rows2 again">' + not.map(function (y) { return row(y.ref, 'Try again'); }).join('') + '</ol>' : '') + next(had);
     begin(true);
   }

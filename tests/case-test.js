@@ -286,6 +286,10 @@ KINDS.forEach((k) => {
   const later = goto('case.html?again=1', t.local);
   same('again=1 opens the ones rated Not yet', [later.at('.where'), later.at('.q h1')], ['Find the cause', text(parse(t.w.Ask['case'](t.w.Ask.topic('dns').cases[2]).says))]);
   check('the first screen of the page has them too', /Rated Not yet/.test(text(goto('case.html', t.local).main)));
+  const words = () => text(t.main.querySelector('.score p')), near = t.local['prepSite.v1'], soon = (hours) => { const s = JSON.parse(near); s.planAt = { 'job:aws-support:tech': { t: Date.now() + hours * 3600000, time: '1d' } }; t.local['prepSite.v1'] = JSON.stringify(s); t.reload(); return words(); };
+  t.go(1);
+  same('it says when to try the missed one again: tomorrow, or in an hour when the interview is near', [soon(400), soon(20), soon(0.5)], ['Try this one again tomorrow.', 'Try this one again in 1 hour.', 'Read the answer once more. There is no time for another try.']);
+  t.local['prepSite.v1'] = near;
   same('a new visit starts with the ones not done well, and each of them says its kind, but not the name that gives the cause away', goto('case.html?topic=dns', t.local).at('.name'), 'Find the cause');
 }
 
