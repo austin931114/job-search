@@ -262,66 +262,12 @@
       }, { src: false });
     });
   }
-  // ------------------------------------------------------------ the sheet: details over the page, one at a time
-  // sheet({ title, sub, html, foot }): Close, Escape or a tap beside it closes it. It returns the dialog. fill(html, foot) puts other
-  // content in place while it is open.
-  var open = null;
-  function closeSheet() { var d = open; open = null; if (d) { if (d.open) d.close(); d.remove(); } }
-  function sheet(x) {
-    var d = document.createElement('dialog');
-    closeSheet(); open = d;
-    d.className = 'steps sheet'; d.setAttribute('aria-label', x.title);
-    d.innerHTML = '<div class="head"><div><h2>' + P.esc(x.title) + '</h2>' + (x.sub ? '<p>' + P.esc(x.sub) + '</p>' : '') + '</div><button type="button" class="btn" data-close>Close</button></div><div class="in"></div><div class="foot"></div>';
-    d.fill = function (html, foot) { d.querySelector('.in').innerHTML = html; d.querySelector('.foot').innerHTML = foot || ''; };
-    d.fill(x.html || '<p class="muted">Loading.</p>', x.foot);
-    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) closeSheet(); });
-    d.addEventListener('close', function () { if (open === d) closeSheet(); });
-    document.body.appendChild(d);
-    d.showModal();
-    return d;
-  }
-  // panel(tabs, label): what stands beside or under an answer, as tabs [key, name, html, number]. One tab alone is a heading with
-  // its text. Nothing in it opens further. learn.html fills its panel itself, when a tab is chosen.
-  function panel(tabs, label) {
-    tabs = tabs.filter(function (t) { return t && t[2]; });
-    return !tabs.length ? '' : '<aside class="extra" aria-label="' + P.esc(label) + '">' + (tabs.length === 1 ? '<h2>' + P.esc(tabs[0][1]) + '</h2><div>' + tabs[0][2] + '</div>'
-      : '<div class="pick four" role="group" aria-label="What to show">' + tabs.map(function (t, i) { return '<button type="button" data-pane="' + t[0] + '" aria-pressed="' + !i + '">' + P.esc(t[1]) + (t[3] ? ' <small>(' + t[3] + ')</small>' : '') + '</button>'; }).join('') + '</div>' +
-        tabs.map(function (t, i) { return '<div data-of="' + t[0] + '"' + (i ? ' hidden' : '') + '>' + t[2] + '</div>'; }).join('')) + '</aside>';
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-pane]'), box = b && b.closest('.extra');
-    if (!box) return;
-    [].forEach.call(box.querySelectorAll('[data-pane]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    [].forEach.call(box.querySelectorAll('[data-of]'), function (x) { x.hidden = x.getAttribute('data-of') !== b.getAttribute('data-pane'); });
-  });
-  // areas(box, { list: [{ id, name, side, html: function () }], at: id, first: id, on: function (id), ready: function (el) }): all areas as one
-  // list. The topics of the chosen one stand beside it, or come in a sheet where there is no room (a phone).
-  // at: chosen in the address. first: shown at the start, when the address has none.
-  function areas(box, c) {
-    box.innerHTML = '<div class="areas2"><ul class="rows2">' + c.list.map(function (g) { return '<li><button type="button" data-area="' + P.esc(g.id) + '" aria-pressed="false"><span class="t"><b>' + P.esc(g.name) + '</b></span><span class="m">' + P.esc(g.side) + '</span></button></li>'; }).join('') + '</ul><section class="pane" aria-live="polite"></section></div>';
-    var pane = box.querySelector('.pane');
-    function show(id, over) {
-      var g = c.list.filter(function (x) { return x.id === id; })[0], html, d;
-      if (!g) return;
-      html = g.html();
-      pane.innerHTML = '<h2>' + P.esc(g.name) + '</h2>' + html;
-      [].forEach.call(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
-      if (c.ready) c.ready(pane);
-      if (!over || !window.getComputedStyle || window.getComputedStyle(pane).display !== 'none') return;
-      d = sheet({ title: g.name, sub: g.side, html: html });
-      if (c.ready) c.ready(d);
-      d.addEventListener('close', function () { if (c.on) c.on(''); });
-    }
-    // The same box can be filled again: it listens once, and shows what it has now.
-    if (!box.showArea) box.addEventListener('click', function (e) { var b = e.target.closest('[data-area]'); if (b) box.showArea(b.getAttribute('data-area')); });
-    box.showArea = function (id) { if (c.on) c.on(id); show(id, true); };
-    var known = c.list.some(function (g) { return g.id === c.at; });
-    show(known ? c.at : c.list.some(function (g) { return g.id === c.first; }) ? c.first : (c.list[0] || {}).id, known);
-  }
+  // The sheet, the tabs and the list of areas are in common.js, for the pages without this script too.
+  var sheet = P.sheet, closeSheet = P.closeSheet, panel = P.panel, areas = P.areas;
   // The details of a card.
   function details(what, id, d) {
     var f, o, face = document.querySelector('.going [data-id="' + id + '"]'), go = face && face.parentNode.querySelector('a.on');
-    function put(html, foot) { if (open === d) d.fill(html, (go ? '<a class="btn primary" href="' + P.esc(go.getAttribute('href')) + '">' + go.textContent + '</a>' : '') + foot); }
+    function put(html, foot) { if (P.sheetNow === d) d.fill(html, (go ? '<a class="btn primary" href="' + P.esc(go.getAttribute('href')) + '">' + go.textContent + '</a>' : '') + foot); }
     if (what === 'plan') { o = plans('').filter(function (y) { return SP.key(y) === id; })[0]; if (o) planInside(o, put); }
     else { f = (P.load().flows || {})[id]; if (f) flowInside({ id: id, f: f }, put); }
   }
@@ -345,7 +291,7 @@
       var more = !!box.querySelector('details.rest[open]'), rest;
       box.html = html; box.innerHTML = html; rest = box.querySelector('details.rest');
       if (more && rest) rest.open = true;
-      if (open && open.about && box.querySelector('[data-id="' + open.about[1] + '"]')) details(open.about[0], open.about[1], open);
+      var now = P.sheetNow; if (now && now.about && box.querySelector('[data-id="' + now.about[1] + '"]')) details(now.about[0], now.about[1], now);
     });
     if (box.wired) return;
     box.wired = true;
@@ -596,7 +542,7 @@
     return uniq(refs.map(A().topicOf)).filter(Boolean).slice(0, n || 4);
   }
   // topicPicker(box, { chosen: [ids], offer: [ids], only: function (id), none: text, on: function (ids), go: label, start: function (ids) }):
-  // any number of topics. The chosen ones come first, then a few to tap, the search of search.js, and all topics by area, where a
+  // any number of topics. The chosen ones come first, then a few to tap, the search of search.js, and all topics by area in a sheet, where a
   // whole area can be taken at once. only: which topics count. on: after each change. go and start: a button of its own.
   function topicPicker(box, opts) {
     var chosen = uniq((opts.chosen || []).map(function (id) { return (A().topic(id) || {}).id; }).filter(ok)), m = null;
@@ -606,17 +552,20 @@
     function note(g) { var ids = areaIds(g), n = ids.filter(function (id) { return chosen.indexOf(id) >= 0; }).length; return n ? n + ' of ' + ids.length : String(ids.length); }
     var groups = (window.SUBJECTS || []).filter(function (g) { return areaIds(g).length; });
     box.innerHTML = '<div class="pick hits" role="group" aria-label="Topics"></div><div class="find"></div><p class="hint none" role="status"></p>' +
-      '<details class="fold areas"><summary>All topics by area</summary><div>' + groups.map(function (g) { return '<details class="fold" data-area="' + P.esc(g.id) + '"><summary>' + P.esc(g.name) + ' <span></span></summary><div class="pick"></div></details>'; }).join('') + '</div></details>' +
+      '<p class="by"><button type="button" class="btn" data-by>All topics by area</button></p>' +
       (opts.go ? '<button type="button" class="btn go" data-start>' + P.esc(opts.go) + '</button>' : '');
     var hits = box.querySelector('.hits'), none = box.querySelector('.none');
-    function area(d) {
-      var g = groups.filter(function (x) { return x.id === d.getAttribute('data-area'); })[0], ids = areaIds(g), all = ids.every(function (id) { return chosen.indexOf(id) >= 0; });
-      d.querySelector('summary span').textContent = note(g);
-      if (d.open) d.querySelector('.pick').innerHTML = '<button type="button" data-all="' + P.esc(g.id) + '" aria-pressed="' + all + '">' + (all ? 'Drop all' : 'All ' + ids.length) + '</button>' + ids.map(chip).join('');
+    // All topics by area: one sheet, with every area open.
+    function byArea() {
+      return groups.map(function (g) {
+        var ids = areaIds(g), all = ids.every(function (id) { return chosen.indexOf(id) >= 0; });
+        return '<section data-area="' + P.esc(g.id) + '"><h3>' + P.esc(g.name) + ' <small>' + note(g) + '</small></h3><div class="pick">' + (ids.length > 1 ? '<button type="button" data-all="' + P.esc(g.id) + '" aria-pressed="' + all + '">' + (all ? 'Drop all' : 'All ' + ids.length) + '</button>' : '') + ids.map(chip).join('') + '</div></section>';
+      }).join('');
     }
+    function inSheet() { return P.sheetNow && P.sheetNow.picker === box ? P.sheetNow : null; }
     function draw() {
       hits.innerHTML = chosen.map(chip).join('') + (opts.offer || []).filter(function (id) { return ok(id) && chosen.indexOf(id) < 0; }).map(chip).join('') + (chosen.length > 1 ? '<button type="button" class="linkish" data-none>Clear</button>' : '');
-      [].forEach.call(box.querySelectorAll('[data-area]'), area);
+      if (inSheet()) inSheet().querySelector('.in').innerHTML = byArea();
       if (opts.go) box.querySelector('[data-start]').disabled = !chosen.length;
     }
     function change(ids, focus) {
@@ -629,14 +578,14 @@
     box.addEventListener('click', function (e) {
       var b = e.target.closest('button'), k, d, g, ids;
       if (!b) return;
-      if (b.hasAttribute('data-topic')) { k = b.getAttribute('data-topic'); d = b.closest('.pick'); toggle(k, function () { return d.querySelector('[data-topic="' + k + '"]'); }); }
+      if (b.hasAttribute('data-topic')) { k = b.getAttribute('data-topic'); d = inSheet() || hits; toggle(k, function () { return d.querySelector('[data-topic="' + k + '"]'); }); }
+      else if (b.hasAttribute('data-by')) { d = sheet({ title: 'All topics by area', sub: 'Tap as many as you want.', html: byArea(), foot: '<button type="button" class="btn primary" data-close>Done</button>', inside: box }); d.picker = box; }
       else if (b.hasAttribute('data-none')) change([], function () { return hits.querySelector('button'); });
       else if (b.hasAttribute('data-all')) {
-        d = b.closest('[data-area]'); g = groups.filter(function (x) { return x.id === b.getAttribute('data-all'); })[0]; ids = areaIds(g);
-        change(b.getAttribute('aria-pressed') === 'true' ? chosen.filter(function (x) { return ids.indexOf(x) < 0; }) : uniq(chosen.concat(ids)), function () { return d.querySelector('[data-all]'); });
+        d = inSheet(); k = b.getAttribute('data-all'); g = groups.filter(function (x) { return x.id === b.getAttribute('data-all'); })[0]; ids = areaIds(g);
+        change(b.getAttribute('aria-pressed') === 'true' ? chosen.filter(function (x) { return ids.indexOf(x) < 0; }) : uniq(chosen.concat(ids)), function () { return d.querySelector('[data-all="' + k + '"]'); });
       } else if (b.hasAttribute('data-start')) opts.start(chosen.slice());
     });
-    box.addEventListener('toggle', function (e) { if (e.target.hasAttribute('data-area')) area(e.target); }, true);
     draw();
     m = window.SiteSearch ? window.SiteSearch.mount(box.querySelector('.find'), { kinds: ['topics'], inline: true, label: 'Add a topic', placeholder: 'Add a topic, such as DNS',
       pick: function (r) {
@@ -651,12 +600,10 @@
 
   // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
-    '.pick.hits{margin:0 0 .7rem}.pick.hits:empty,.none:empty{display:none}.areas .pick{margin:.2rem 0 .8rem}.areas details.fold{border-top:0}.pick .linkish{border:0;background:none;color:var(--link,var(--accent));padding:.5rem .4rem}' +
-    '.pick button:disabled{opacity:.5}.pick button[hidden]{display:none}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}.rows2 .m.read{color:var(--link,var(--accent));font-weight:600}' +
-    '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li{margin:0;max-width:none}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}.two+details.fold{border-top:0}' +
+    '.pick.hits{margin:0 0 .7rem}.pick.hits:empty,.none:empty{display:none}.by{margin:0 0 .7rem}.sheet [data-area]+[data-area]{margin-top:1.1rem}.sheet [data-area] h3 small{font-weight:400;color:var(--muted)}.pick .linkish{border:0;background:none;color:var(--link,var(--accent));padding:.5rem .4rem}' +
+    '.pick button:disabled{opacity:.5}.pick button[hidden]{display:none}.nextup h2+.btn{margin-top:.6rem}.rows2 .m.read{color:var(--link,var(--accent));font-weight:600}' +
+    '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li{margin:0;max-width:none}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}' +
     '@media(max-width:40rem){.two{grid-template-columns:1fr}.two li+li{border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:0}}' +
-    '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +
-    '.rows2 li>button:hover{background:var(--hover)}.rows2 li>button:active{transform:none}.rows2 li>div{padding:.65rem 1.1rem}' +
     '.results{list-style:none;margin:0;padding:0}.results li{display:flex;align-items:center;gap:1rem;max-width:none;margin:0;padding:.55rem 0}.results li+li{border-top:1px solid var(--hair)}' +
     '.results .t{flex:1;min-width:0;line-height:1.35}.results b{display:block;font-weight:600}.results small{color:var(--muted);font-size:.88rem}.results .m{white-space:nowrap;font-weight:600}';
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }

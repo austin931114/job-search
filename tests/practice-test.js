@@ -284,7 +284,8 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
   t.click('#picker .hits [data-topic="' + some[0] + '"]');
   same('a tap takes a topic away', t.state.practice.topics, some.slice(1));
   // A whole area at once.
-  const d = t.body.querySelector('[data-area="net"]'); d.parentNode.closest('details').open = true; d.open = true; t.body.querySelector('#picker').on.toggle.forEach((fn) => fn({ target: d }));
+  t.click('[data-by]');
+  check('all topics by area come in one sheet, and nothing in it opens further', t.body.querySelectorAll('dialog [data-area]').length > 5 && !t.body.querySelectorAll('dialog summary, dialog details').length);
   t.click('[data-area="net"] [data-all]');
   check('a whole area at once', t.w.SUBJECTS.find((g) => g.id === 'net').list.every((s) => t.state.practice.topics.includes(t.w.Ask.topic(s.id).id) || !t.w.Ask.topic(s.id)), t.state.practice.topics.join());
   const back = open('practice.html?role=support', t.box);
@@ -292,8 +293,8 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
   back.click('[data-from="missed"]'); how(back, 'mock');
   same('nothing missed: it says so', back.at('#there'), 'Nothing missed here. Well done.');
   // Every kind of task opens with these topics, with tasks of that kind.
-  how(t, 'tasks'); t.body.querySelector('#kind details').open = true;
-  const pick = (k) => { t.body.querySelector('#kind details').open = true; t.click(t.all('[data-kind]').find((x) => x.getAttribute('data-kind') === k)); }, chosen = () => t.all('[data-kind]').filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.getAttribute('data-kind'));
+  how(t, 'tasks');
+  const pick = (k) => { t.click(t.all('[data-kind]').find((x) => x.getAttribute('data-kind') === k)); }, chosen = () => t.all('[data-kind]').filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.getAttribute('data-kind'));
   const kinds = t.all('[data-kind]').map((x) => x.getAttribute('data-kind')), bad = [];
   kinds.forEach((k) => { if (!chosen().includes(k)) pick(k); chosen().filter((z) => z !== k).forEach(pick); const y = follow(t); if (!/of \d+$/.test(y.at('.where') || y.at('#pos')) && !y.at('h1') && !y.at('#title')) bad.push(k + ' ' + t.went); });
   same('every kind in the list opens', [kinds.length > 1, bad], [true, []]);
@@ -328,7 +329,7 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
   check('the same page outside of such a practice has no such card', open(steps()[1].href.replace(/&flow=.*/, ''), t.box).w.Practice.flowCard() === '');
   t.click('[data-how="read"]'); t.click('[data-how="quiz"]'); t.click('[data-how="mock"]'); t.click('[data-how="tasks"]');
   same('one way always stays', t.all('[data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').length, 1);
-  t.body.querySelector('#kind details').open = true; t.click(t.all('[data-kind]').find((b) => b.getAttribute('aria-pressed') !== 'true'));
+  t.click(t.all('[data-kind]').find((b) => b.getAttribute('aria-pressed') !== 'true'));
   same('two kinds of tasks are two parts', [t.at('#start'), (leads(t), steps().length)], ['Start the 2 parts', 2]);
 }
 
@@ -458,7 +459,7 @@ function play(t, how, see) {
   check('a missed question comes back once, after 2 others or more', Object.keys(times).length === 10 && Object.values(times).every((x) => x.length <= 2) && !near.length, ids.length + ' ' + near.join());
   same('the counter says at the start what happens to missed ones, and then how many come back', [says[0], notes[0], says[1], notes[1]], ['Question 1 of 10', 'The ones you miss come once more.', 'Question 2 of 10', '1 missed question comes once more.']);
   check('and how many are left', says.some((x) => /^Once more, then \d+ left$/.test(x)) && /^(Once more, the last one|Question 10 of 10)$/.test(says[says.length - 1]) && says.every((x) => /^(Question \d+ of 10$|Once more)/.test(x)), says.join(' | '));
-  same('the last screen shows 5 of them, and the others closed', [t.all('#rMissed li').length, t.at('#rOthersN'), t.body.querySelector('#rOthersL').querySelectorAll('li').length], [5, '5 more', 5]);
+  same('the last screen shows 5 of them, and one button for all', [t.all('#rMissed li').length, t.at('#rOthersN'), (t.click('#rOthersN'), t.all('#rMissed li').length)], [5, 'Show all 10', 10]);
   check('the line shows each answered question', bars.every((x, i) => x === i), bars.join());
   t.click('#retryMissed'); const again = play(t, 'w');
   same('a round with the missed ones asks each of them once', [again.length, new Set(again).size], [10, 10]);
@@ -643,9 +644,11 @@ function work(t, how) {
   check('every session is there, also one that was not finished', rows.length === 3 && rows.some((r) => /^Mock interview .*DNS 2 of 3$/.test(r)) && rows.some((r) => /^Quick quiz .* of 4$/.test(r)) && rows.some((r) => /Not finished \d of 1$/.test(r)), rows.join(' | '));
   h.click('[data-kind="quiz"]'); same('one kind only', h.all('#list .rows2 li').length, 2);
   const href = h.all('#list .rows2 a').find((a) => !/Not finished/.test(text(a))).getAttribute('href'), one = look(open(href, box), 'a session of the past', 12);
-  check('a session shows its questions', one.all('.past details').length === 4 && one.all('.past .was-missed').length + one.all('.past .was-right').length === 4, text(one.main).slice(0, 200));
-  one.all('.past details').forEach((d) => { d.open = true; });
-  check('with the answer given, the right one and the reason', one.all('.past h3').map(text).filter((x) => x === 'Your answer').length === 4 && one.all('.past h3').map(text).filter((x) => x === 'Right answer').length === 4 && one.all('.past p').every((x) => text(x)), one.all('.past h3').map(text).join());
+  check('a session shows its questions', !one.all('.past details').length && one.all('.past .was-missed').length + one.all('.past .was-right').length === 4, text(one.main).slice(0, 200));
+  const saw = one.all('.past [data-area]').map((b) => { one.click(b); return one.all('.pane h3').map(text).join() + (one.all('.pane p').every((x) => text(x)) ? '' : ' empty'); });
+  check('with the answer given, the right one and the reason', saw.length === 4 && saw.every((x) => /^Your answer,Right answer,Why$/.test(x)), saw.join(' | '));
+  const talk = open(h.all('#list .rows2 a').concat(open('review.html?tab=history&role=support', box).all('#list .rows2 a')).find((a) => /^Mock interview/.test(text(a))).getAttribute('href'), box);
+  check('a mock interview of the past has a way to each answer', talk.all('.past [data-area]').length === 3 && talk.all('.past [data-area]').every((b) => { talk.click(b); return talk.all('.pane a').map(text).join() === 'Read the answer'; }), text(talk.main).slice(0, 200));
   one.click('[data-again="all"]'); check('and asks the same ones again', /of 4\b/.test(open(one.went, box).at('#qProgress')), one.went);
   // Older sessions have no name in the log: found by their time only when the result fits.
   const old = { local: { 'prepSite.v1': JSON.stringify({ quizHistory: [{ when: '2026-03-04 10:00', mode: 'mock', right: 1, total: 2, topics: ['dns'] }, { when: '2026-03-05 10:00', mode: 'quiz', right: 7, total: 10, topics: ['dns'] }],
@@ -666,7 +669,7 @@ PAGES.forEach((f) => {
   const at = (x) => TAGS[f].indexOf(x);
   none(f + ' loads scripts that exist, in the right order', TAGS[f].filter((x) => !fs.existsSync(path.join(SITE, x))).concat(at('ask.js') > at('plan.js') && (f === 'index.html' || at('practice.js') > at('ask.js')) ? [] : ['order: ' + TAGS[f].join()]));
   check(f + ' names no old page', !/href="(guide|interview|study|paths)\.html|'(guide|interview|study|paths)\.html/.test(HTML[f]));
-  if (f === 'quiz.html') check('the answer of a quiz question: 44 px of room on each link, on the closed part and on a word with an explanation', /\.feedback \.learn-more a \{[^}]*min-height: 44px/.test(HTML[f]) && /\.feedback details > summary \{[^}]*min-height: 44px/.test(HTML[f]) && /\.q-text button\.term, \.feedback button\.term \{ padding: calc\(23px - 0\.6em\)/.test(HTML[f]));
+  if (f === 'quiz.html') check('the answer of a quiz question: 44 px of room on each link, on the button for the diagram and on a word with an explanation', /\.feedback \.learn-more a \{[^}]*min-height: 44px/.test(HTML[f]) && /\.feedback > \.linkish \{[^}]*min-height: 44px/.test(HTML[f]) && /\.q-text button\.term, \.feedback button\.term \{ padding: calc\(23px - 0\.6em\)/.test(HTML[f]));
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

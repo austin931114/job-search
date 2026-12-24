@@ -94,16 +94,23 @@
     return '<div class="stepline"><a class="back" href="' + esc(P().href('review.html', 'tab=history')) + '">History</a></div><h1 tabindex="-1">' + x.right + ' of ' + x.total + '</h1><p class="lead">' + esc([x.name, when(x.at), topicText(x)].filter(Boolean).join(' · ') + (x.done ? '' : ' · Not finished')) + '</p>' +
       (!l.length ? '<p class="none">Only the result of this session was saved. Newer sessions keep every answer.</p>' :
         '<p class="tools">' + (not.length ? '<button type="button" class="btn primary" data-again="not">Again: the ' + (not.length === 1 ? 'one' : not.length) + ' I missed</button>' : '') + '<button type="button" class="btn' + (not.length ? '' : ' primary') + '" data-again="all">Again: ' + (l.length === 1 ? 'the same ' + what : 'all ' + many(l.length, what)) + '</button></p>' +
-        '<div class="past">' + l.map(function (e) {
-          var o = read(e, x), ok = right(e);
-          if (!o) return '<details class="fold"><summary>This ' + what + ' is not on the site any more <span>' + (ok ? 'Right' : 'Missed') + '</span></summary></details>';
-          return '<details class="fold ' + (ok ? 'was-right' : 'was-missed') + '"><summary><b>' + o.ask + '</b> <span>' + (!ok ? 'Missed' : e.guess ? 'A guess' : x.mode === 'quiz' ? 'Right' : 'Got it') + '</span></summary><div class="in">' +
-            (o.yours ? '<h3>Your answer</h3><p>' + o.yours + '</p>' : '') + (o.good ? '<h3>Right answer</h3><p>' + o.good + '</p>' : '') + (o.why ? '<h3>Why</h3><p>' + o.why + '</p>' : '') +
-            (o.href ? '<p><a class="quiet" href="' + esc(o.href) + '">' + (x.mode === 'tasks' ? 'Open the task' : 'Read the answer') + '</a></p>' : '') + '</div></details>';
-        }).join('') + '</div>');
+        '<div class="past"></div>');
+  }
+  // The questions of a session as one list. The answer of the chosen one stands beside it, or comes in a sheet on a phone.
+  function list(box, x) {
+    var esc = P().esc, l = firsts(x), what = x.mode === 'tasks' ? 'task' : 'question';
+    if (!box || !l.length) return;
+    P().areas(box, { one: true, ready: function (el) { A().fix(el); }, list: l.map(function (e, i) {
+      var o = read(e, x), ok = right(e);
+      return { id: String(i), label: o ? o.ask : 'This ' + what + ' is not on the site any more', name: o ? o.ask.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&') : 'Not on the site any more',
+        side: !ok ? 'Missed' : e.guess ? 'A guess' : x.mode === 'quiz' ? 'Right' : 'Got it', cls: ok ? 'was-right' : 'was-missed', html: function () {
+          return !o ? '' : (o.yours ? '<h3>Your answer</h3><p>' + o.yours + '</p>' : '') + (o.good ? '<h3>Right answer</h3><p>' + o.good + '</p>' : '') + (o.why ? '<h3>Why</h3><p>' + o.why + '</p>' : '') +
+            (o.href ? '<p><a class="quiet" href="' + esc(o.href) + '">' + (x.mode === 'tasks' ? 'Open the task' : 'Read the answer') + '</a></p>' : '');
+        } };
+    }) });
   }
   function againHref(x, which) { var l = firsts(x); return again(x, which === 'not' ? l.filter(function (e) { return !right(e) || e.guess; }) : l); }
   function refs(x) { return firsts(x).filter(function (e) { return e.kind !== 'quiz'; }).map(refOf); }
 
-  window.History2 = { sessions: sessions, inPlan: inPlan, rows: rows, page: page, againHref: againHref, refs: refs, firsts: firsts, right: right };
+  window.History2 = { sessions: sessions, inPlan: inPlan, rows: rows, page: page, list: list, againHref: againHref, refs: refs, firsts: firsts, right: right };
 })();

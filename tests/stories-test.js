@@ -28,7 +28,7 @@ function open(page, query, box) {
     getBoundingClientRect: () => ({ top: 0, height: 0 }), insertAdjacentHTML(at, h) { this.innerHTML += h; }
   });
   // Whatever a page looks for in its own HTML is there, as an empty node.
-  const get = (id) => (nodes[id] = nodes[id] || Object.assign(node(id), { querySelector: (s) => (/^h1|textarea|summary|span|button|\.stop|details/.test(s) ? node('') : null) }));
+  const get = (id) => (nodes[id] = nodes[id] || Object.assign(node(id), { querySelector: (s) => (/^h1|textarea|summary|span|button|\.stop|\.pane|\.extra/.test(s) ? node('') : null) }));
   const u = new URL('http://localhost:8411/site/' + page + (query || ''));
   const go = (h) => { if (h) { const x = new URL(h, w.location.href); Object.assign(w.location, { search: x.search, pathname: x.pathname, hash: x.hash, href: x.href }); } };
   Object.assign(w, {
@@ -51,7 +51,7 @@ function open(page, query, box) {
   w.document.head.appendChild = (n) => { if (n.src) calls.push(() => { if (!fs.existsSync(path.join(SITE, n.src))) { n.onerror(); return; } if (n.src !== 'sync.js') w.run(n.src); n.onload(); }); };
   [...text.matchAll(/<script(?: id="[^"]*")?(?: src="([^"]*)")?>([\s\S]*?)<\/script>/g)].forEach((s) => {
     if (s[1]) w.run(s[1]); else vm.runInContext(s[2], w, { filename: page });
-    if (s[1] === 'common.js') { w.Prep.answers = (fn) => fn(w.Prep.load().log || []); w.Prep.nav = () => {}; }
+    if (s[1] === 'common.js') { w.Prep.answers = (fn) => fn(w.Prep.load().log || []); w.Prep.nav = () => {}; w.Prep.areas = (el, c) => { el.innerHTML = c.list.map((g) => g.name + g.html()).join(''); }; }
   });
   while (calls.length) calls.shift()();
   w.nodes = nodes; w.get = get;

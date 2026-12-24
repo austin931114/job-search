@@ -27,15 +27,9 @@ main.one > h1 { margin-bottom: 1rem; }
 .hls li span { flex: 1; min-width: 0; padding: 0.5rem 0; line-height: 1.6; }
 .hls li button { flex: none; width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--muted); font-size: 1.25rem; }
 /* One session of the past. */
-.past { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0 1.1rem; }
-.past details.fold { border-top: 1px solid var(--hair); }
-.past details.fold:first-child { border-top: 0; }
-.past summary { align-items: center; min-height: 52px; line-height: 1.35; }
-.past summary b { font-weight: 500; flex: 1; min-width: 0; }
-.past summary > span { flex: none; margin-left: 0.75rem; }
-.past .was-missed summary > span { color: var(--warn); font-weight: 600; }
-.past h3 { margin: 0.4rem 0 0.1rem; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
-.past p { margin: 0 0 0.6rem; }
+h1:focus { outline: none; }
+.pane h3 { margin: 0.8rem 0 0.1rem; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+.pane p { margin: 0 0 0.6rem; }
 .tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; }
 </style>
 </head>
@@ -154,7 +148,7 @@ main.one > h1 { margin-bottom: 1rem; }
     PAGE = PAST.filter(function (x) { return x.id === id; })[0];
     if (!PAGE) { main.innerHTML = '<h1>This session is not here</h1><p><a class="quiet" href="' + esc(P.href('review.html', 'tab=history')) + '">History</a></p>'; return; }
     P.fetchFiles(P.kinds(PAGE.mode === 'quiz' ? ['questions'] : PAGE.mode === 'tasks' ? ['scenarios'] : []), function () {
-      A.load(H.refs(PAGE), function () { main.innerHTML = H.page(PAGE); A.fix(main); main.querySelector('h1').focus({ preventScroll: true }); }, { src: false });
+      A.load(H.refs(PAGE), function () { main.innerHTML = H.page(PAGE); H.list(main.querySelector('.past'), PAGE); A.fix(main); main.querySelector('h1').focus({ preventScroll: true }); }, { src: false });
     });
   }
   window.addEventListener('hashchange', function () { if (!PAGE) { tab = location.hash.slice(1); draw(); } });

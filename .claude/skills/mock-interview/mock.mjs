@@ -26,6 +26,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { resets } from '../../../tools/resets.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..', '..', '..'), SITE = path.join(ROOT, 'site');
 const { clean } = createRequire(import.meta.url)(path.join(ROOT, 'serve.js')); // checks an entry of the answer log
@@ -228,7 +229,10 @@ async function start() {
   const W = site();
   if (!opt.job && !opt.card && !opt.topic && !opt.again) fail('Choose --job, --card, --topic or --again. To look for an id, run: find <words>');
   const t = await target();
-  W.Ask.useLog(await readLog(t));
+  const log = await readLog(t), at = await resets(t.kind === 'server' ? { server: t.server } : { file: t.file });
+  // A set or a plan that started again on the site: older answers don't count.
+  W.Prep.update((x) => { x.resetAt = at; });
+  W.Ask.useLog(log);
   const c = choose(W), s = { v: 1, target: t, startedAt: Date.now(), idx: 0, results: [], role: (c.o && (W.StudyMap.job((c.o.card ? W.StudyPlan.card(c.o.card) : c.o).job || '') || {}).role) || 'all', ...c };
   if (t.kind === 'none') say('RATINGS ARE NOT SAVED: ' + t.why + '. TELL THE OWNER THIS BEFORE THE FIRST QUESTION.');
   say('Mock interview: ' + s.label + (s.set ? ', from set ' + s.set : '') + '. ' + many(s.queue.length, 'question') + ', about ' + s.minutes + ' minutes.');

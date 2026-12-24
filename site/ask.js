@@ -498,7 +498,7 @@
       o.table = { title: P().fmt(T.title), head: cols.map(function (j) { return P().fmt(T.head[j]); }), rows: T.rows.map(function (r) { return cols.map(function (j) { return txt(r[j]); }); }), note: txt(note) };
     }
     o.html = '<p>' + o.intro + '</p><ol>' + o.steps.map(function (s) { return li('<b>' + s.t + (/[.!?:]["”)]*$/.test(s.t) ? '' : '.') + '</b> ' + s.d); }).join('') + '</ol><h3>Say it like this</h3><ul>' + o.phrases.map(li).join('') + '</ul>' + (o.tip ? '<p><b>Tip:</b> ' + o.tip + '</p>' : '') +
-      (T ? '<details class="fold"><summary>' + o.table.title + '</summary>' + pen.table(cols.map(function (j) { return T.head[j]; }), o.table.rows) + (o.table.note ? '<p class="small muted">' + o.table.note + '</p>' : '') + '</details>' : '');
+      (T ? '<h3>' + o.table.title + '</h3>' + pen.table(cols.map(function (j) { return T.head[j]; }), o.table.rows) + (o.table.note ? '<p class="small muted">' + o.table.note + '</p>' : '') : '');
     o.sources = sourceList(page.order);
     return o;
   }

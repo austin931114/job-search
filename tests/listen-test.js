@@ -203,7 +203,6 @@ const log = (t) => (t.state.log || []).map((e) => [e.kind, e.id, e.rate]);
   same('Next: the next question', [where(t), t.now.text], ['Question 3 of 5', 'Question 3 of 5.']);
   t.click('#pause'); t.click('#next');
   same('Next while paused goes on by itself', [where(t), t.at('#pause')], ['Question 4 of 5', 'Pause']);
-  t.main.querySelector('details').open = true; // Time and speed, a closed part
   t.click('[data-wait="40"]'); t.click('[data-speed="1.2"]');
   t.click('#next'); t.talk();
   same('40 seconds and fast speed', [t.at('#count'), t.spoken[t.spoken.length - 1].rate, JSON.parse(t.box.local['listen.v1'])], ['40', 1.2, { wait: 40, speed: 1.2 }]);

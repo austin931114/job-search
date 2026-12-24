@@ -25,8 +25,6 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
 .rounds small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.88rem; font-weight: 400; }
 .say { margin: 0 0 0.8rem; color: var(--warn); font-weight: 600; }
 .say:empty { display: none; }
-details.fold { margin: 0; border-bottom: 1px solid var(--hair); }
-details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 #find { margin-top: 1.75rem; }
 #find h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
 @media (max-width: 40rem) { .pick.rounds button { padding: 0.6rem 0.8rem; } #make, .nextup .btn.big { width: 100%; justify-content: center; } }
@@ -123,11 +121,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       return '<button type="button" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === cur) + '">' + esc(x.name) + (cls ? '<small>' + esc(WHAT[x.id] || '') + '</small>' : '') + '</button>';
     }).join('') + '</div>';
   }
-  // The focus: a closed part with the specialties and the tools of the job, and one line on what they do. p.spec, p.tools: what is chosen.
+  // The focus: a part with the specialties and the tools of the job, and one line on what they do. p.spec, p.tools: what is chosen.
   // p.all: all tools are in sight.
-  function focus(p, open) {
+  function focus(p) {
     var m = choicesOf(p);
-    return m && F.offers(m) ? '<details class="fold" id="focusPart"' + (open ? ' open' : '') + '><summary>Focus (optional) <span>' + esc(F.chosen(m).map(function (x) { return x.name; }).join(', ')) + '</span></summary><div>' + F.rows(m, p.all) + '</div></details>' : '';
+    return m && F.offers(m) ? '<section id="focusPart"><h2>Focus (optional) <span>' + esc(F.chosen(m).map(function (x) { return x.name; }).join(', ')) + '</span></h2><div>' + F.rows(m, p.all) + '</div></section>' : '';
   }
   function result(p) { var m = choicesOf(p); return m ? F.says(m, p.time) : ''; }
   function found(p, text) { return F.found(choicesOf(p), text); }
@@ -148,12 +146,12 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   }
   // What the job field shows when the search found no job: those of the employer, or a hint. The topics that the search offers are no jobs.
   function instead(text, rows) { return rows ? '<div class="ss-g" role="group" aria-label="Employers and jobs"><p class="ss-h">Employers and jobs</p>' + rows + '</div>' : '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '". Try a job title, such as data analyst.</p>'; }
-  // also: a second interview for a plan, so the time left is known. quiet: "Continue" is the main button of the page.
-  function picker(p, also, quiet) {
+  // also: a second interview for a plan, so the time left is known.
+  function picker(p, also) {
     return '<span class="lab">The job</span><div id="job">' + job(p.job, also) + '</div>' +
       '<div id="round"' + (hasRound(p.job) ? '' : ' hidden') + '><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div>' +
       (also ? '' : '<span class="lab" id="l-time">Time left</span>' + buttons(window.PLANS.times, 'time', p.time) + '<div id="focus">' + focus(p) + '</div><p class="does" id="does" role="status">' + result(p) + '</p>') +
-      '<p class="say" id="say" role="status"></p><p><button type="button" class="btn big' + (quiet ? '' : ' primary') + '" id="make">' + (also ? 'Add it to my plan' : 'Make my plan') + '</button></p>';
+      '<p class="say" id="say" role="status"></p><p><button type="button" class="btn big primary" id="make">' + (also ? 'Add it to my plan' : 'Make my plan') + '</button></p>';
   }
   function title(p) {
     var c = !p.o.mix && p.o.card && SP.card(p.o.card);
@@ -172,9 +170,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       (due ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';
   }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
-  function body(plan, due, p, also) {
+  // other: another plan is made (#other), so the page has only its choices.
+  function body(plan, due, p, also, other) {
     if (also) return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(also)) + '">My plan</a></p><h1>Add a second interview</h1>' + picker(p, true);
-    return (plan ? '<h1 class="sr-only">Interview practice</h1>' + next(plan, due) + A.sheetRow(plan.o) + '<div id="going"></div><details class="fold" id="other"><summary>Prepare for another interview</summary><div>' + picker(p, false, true) + '</div></details>'
+    if (plan && other) return '<p class="stepline"><a class="back" href="' + esc(P.START) + '">Start</a></p><h1>Which interview is coming up?</h1>' + picker(p);
+    return (plan ? '<h1 class="sr-only">Interview practice</h1>' + next(plan, due) + A.sheetRow(plan.o) + '<div id="going"></div><p class="row"><a class="btn" id="other" href="#other">Prepare for another interview</a></p>'
       : '<h1>Which interview is coming up?</h1>' + picker(p) + '<div id="going"></div>' + (due ? '<p>' + A.repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
   }
 
@@ -190,12 +190,13 @@ Ask.ready(function () {
   var P = Prep, SP = StudyPlan, X = HomePage, S = window.SiteSearch, main = document.getElementById('main'), also = P.params.get('also') ? SP.here() : null;
   var o = also ? null : X.lastPlan(), plan = o && Ask.plan(o), p = plan || also ? { job: '', kind: 'tech', time: '1d' } : X.first(), field;
   P.nav(P.START);
-  main.innerHTML = X.body(plan, Ask.due(0, plan && plan.o).length, p, also);
+  var other = !!plan && location.hash === '#other';
+  main.innerHTML = X.body(plan, Ask.due(0, plan && plan.o).length, p, also, other);
+  window.addEventListener('hashchange', function () { if (plan && (location.hash === '#other') !== other) location.reload(); });
   if (!also) going();
   // Another tab, or another device, went on: the cards show it at once.
-  if (!also) Practice.fresh(function () { plan = o && Ask.plan(o); Practice.swap(main, X.body(plan, Ask.due(0, plan && plan.o).length, p, also), ['.nextup']); going(); });
+  if (!also && !other) Practice.fresh(function () { plan = o && Ask.plan(o); Practice.swap(main, X.body(plan, Ask.due(0, plan && plan.o).length, p, also), ['.nextup']); going(); });
   jobs();
-  if (location.hash === '#other' && plan) document.getElementById('other').open = true;
   var find = document.getElementById('find');
   if (find) { if (S) S.mount(find, { inline: true }); else find.hidden = true; }
 
@@ -219,11 +220,11 @@ Ask.ready(function () {
     while (i < l.length && !l[i].card) i++;
     if (!l.length) out.innerHTML = X.instead(text, h); else if (h) (rows[i] || rows[i - 1]).insertAdjacentHTML(rows[i] ? 'beforebegin' : 'afterend', h);
   }
-  // The focus and its line, drawn again. open: the part stays open. at: what gets the focus of the keyboard.
-  function focus(open, at) {
+  // The focus and its line, drawn again. at: what gets the focus of the keyboard.
+  function focus(at) {
     var box = document.getElementById('focus'), t;
     if (!box) return;
-    box.innerHTML = X.focus(p, open);
+    box.innerHTML = X.focus(p);
     document.getElementById('does').innerHTML = X.result(p);
     t = at && box.querySelector(at);
     if (t) t.focus({ preventScroll: true });
@@ -252,8 +253,8 @@ Ask.ready(function () {
     if (a) e.preventDefault();
     if (b.id === 'make') make();
     else if (b.hasAttribute('data-job')) pick(b.getAttribute('data-job'));
-    else if (b.getAttribute('data-focus') === 'more') { p.all = true; focus(true, '#focusFind'); }
-    else if (b.hasAttribute('data-focus')) { X.tap(p, b.getAttribute('data-focus'), b.getAttribute('data-id')); focus(true, '[data-id="' + b.getAttribute('data-id') + '"]'); }
+    else if (b.getAttribute('data-focus') === 'more') { p.all = true; focus('#focusFind'); }
+    else if (b.hasAttribute('data-focus')) { X.tap(p, b.getAttribute('data-focus'), b.getAttribute('data-id')); focus('[data-id="' + b.getAttribute('data-id') + '"]'); }
     else if (g) {
       p[g.getAttribute('data-field')] = b.getAttribute('data-v');
       Array.prototype.forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', x === b); });
@@ -261,12 +262,6 @@ Ask.ready(function () {
     }
   });
   main.addEventListener('input', function (e) { if (e.target.id === 'focusFind') document.getElementById('focusFound').innerHTML = X.found(p, e.target.value); });
-  // One main button at a time: with the choices open, it is "Make my plan".
-  main.addEventListener('toggle', function (e) {
-    if (e.target.id !== 'other') return;
-    document.getElementById('make').classList.toggle('primary', e.target.open);
-    main.querySelector('.nextup .btn').classList.toggle('primary', !e.target.open);
-  }, true);
 }, { need: ['concepts'], more: function () { return StudyPlan.cardFiles(StudyPlan.last()); } });
 </script>
 </body>

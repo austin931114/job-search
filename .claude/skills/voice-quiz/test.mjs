@@ -98,6 +98,11 @@ try {
     const st = Learn.states(log);
     assert.ok(Object.values(st).some((x) => x.status === 'missed'), 'the guessed question is missed for the site');
   });
+  const state = async (changes) => (await fetch('http://localhost:' + port + '/api/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: '', changes }) })).json();
+  const missedNow = () => { const o = quiz(['start', '--subjects', 'dns', '--missed', '--count', 'all'], Object.assign({}, env, { QUIZ_SESSION: path.join(TMP, 's1c.json') })); return /no missed or due/.test(o) ? 0 : Number(/(\d+) missed before/.exec(o)[1]); };
+  const had = missedNow(), ids = [...new Set(lines(served).map((x) => x.id))];
+  await state(ids.map((id) => ({ p: JSON.stringify(['resetAt', 'quiz:' + id]), at: Date.now(), v: Date.now() })));
+  ok('a question that started again on the site does not count as missed', () => { assert.ok(had > 0, 'missed before: ' + had); assert.strictEqual(missedNow(), 0); });
   ok('a spoken rating goes to the server log as kind say, under the key the site uses', () => {
     const talk = Object.assign({}, env, { QUIZ_SESSION: path.join(TMP, 's1b.json') }), before = lines(served).length;
     assert.match(quiz(['talk', '--guide', 'network', '--count', '1'], talk), /Ratings: sent to /);

@@ -191,7 +191,7 @@
       '<article class="q"><h1>' + esc(spoken(a.ask)) + '</h1><p class="phase" id="phase" role="status"></p><p class="count" id="count" aria-hidden="true" hidden></p><p class="say" id="say"></p>' +
       '<div class="rate"><button type="button" class="btn" data-r="again" aria-pressed="' + (S.rated[ref] === 'again') + '">Not yet</button>' +
       '<button type="button" class="btn" data-r="got" aria-pressed="' + (S.rated[ref] === 'got') + '">Got it</button></div>' +
-      '<details class="fold set"><summary>Time and speed</summary>' + settings() + '</details></article>' +
+      '<section class="set"><h2>Time and speed</h2>' + settings() + '</section></article>' +
       '<div class="dock"><button type="button" class="btn" id="again">Again</button><button type="button" class="btn primary" id="pause">Pause</button><button type="button" class="btn" id="next">' + (S.i < S.refs.length - 1 ? 'Next' : 'Finish') + '</button></div>';
     menu();
     window.scrollTo(0, 0);

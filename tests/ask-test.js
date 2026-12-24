@@ -160,7 +160,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     const h = A.how(first[about]), g = areas.filter((k) => W.INTERVIEW[k].name === about)[0], m = W.INTERVIEW[g].method, text = plain(h.html), old = OLD.exec(text);
     if (h.title !== 'How to answer' || !h.loaded || !h.intro || !h.tip || h.steps.length !== m.steps.length || h.steps.length < 5 || !h.steps.every((x) => x.t && x.d) || h.phrases.length !== m.phrases.length || h.phrases.length < 5 || !h.phrases.every(Boolean)) bad.push(about + ' is not whole');
     if (old) bad.push(about + ' says ' + old[0]);
-    if (broken(h.html) || !/^<p>.+<\/p><ol>.+<\/ol><h3>Say it like this<\/h3><ul>.+<\/ul><p><b>Tip:<\/b> .+<\/p>(<details class="fold"><summary>.+<\/details>)?$/.test(h.html)) bad.push(about + ' has another order');
+    if (broken(h.html) || !/^<p>.+<\/p><ol>.+<\/ol><h3>Say it like this<\/h3><ul>.+<\/ul><p><b>Tip:<\/b> .+<\/p>(<h3>.+<\/h3>.+)?$/.test(h.html)) bad.push(about + ' has another order');
     if (!!h.table !== !!m.table || (h.table && (h.table.rows.length !== m.table.rows.length || h.table.rows.some((r) => r.length !== h.table.head.length || r.some((x) => !x))))) bad.push(about + ' has gaps in its table');
     // At most three sentences point to an old page, and nothing else is lost.
     const had = [m.intro, m.tip].concat(m.phrases, ...m.steps.map((x) => [x.t, x.d])).join(' ').replace(/\s*\[\[[^\]]*\]\]/g, '').split(/\s+/).length, has = plain([h.intro, h.tip].concat(h.phrases, ...h.steps.map((x) => [x.t, x.d])).join(' ')).trim().split(' ').length + (/The counts above/.test(m.tip) ? words(h.table.note) : 0);

@@ -205,7 +205,7 @@ main.one { padding-bottom: 9rem; }
   function chosen(e) { return F.chosen(e.m).map(function (x) { return x.name; }).join(', '); }
   function body(e) {
     return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(e.o)) + '">My plan</a></p><h1>Edit topics</h1><p class="lead" id="who">' + esc(who(e)) + '</p>' +
-      (F.offers(e.m) ? '<details class="fold" id="focusPart"><summary>Focus <span id="chosen">' + esc(chosen(e)) + '</span></summary><div id="focus">' + F.rows(e.m, e.all) + '</div></details>' : '') +
+      (F.offers(e.m) ? '<section id="focusPart"><h2>Focus <span id="chosen">' + esc(chosen(e)) + '</span></h2><div id="focus">' + F.rows(e.m, e.all) + '</div></section>' : '') +
       '<div class="find"><input type="search" id="topicFind" aria-label="Find or add a topic" placeholder="Find or add a topic, such as DNS" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><ul class="topics" id="topicFound" aria-live="polite"></ul>' +
       '<p class="hint">More: its questions come earlier, and all of them. Off: none of them.</p><div id="list">' + list(e) + '</div>' + dock(e);
   }

@@ -30,6 +30,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { resets, counted } from '../../../tools/resets.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..');
@@ -176,7 +177,9 @@ async function readLog(s) {
   if (s.target === 'server') {
     try { const r = await fetch(s.server + '/api/answers', { cache: 'no-store', signal: AbortSignal.timeout(5000) }); if (r.ok) text = await r.text(); } catch (e) { /* none */ }
   } else if (s.file) { try { text = fs.readFileSync(s.file, 'utf8'); } catch (e) { /* no log yet */ } }
-  return text.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
+  // A set or a plan that started again on the site: older answers don't count.
+  const log = text.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
+  return counted(log, await resets(s.target === 'server' ? { server: s.server } : { file: s.file }), SITE);
 }
 // Where the answers of a session go: sets s.server, s.dryRun, s.log, s.target ('server' or 'file') and s.file.
 async function setTarget(s) {

@@ -164,7 +164,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
   // ------------------------------------------------------------ the address
-  // go: a set or a list opens at its first open question, without the first screen. end: the last screen. more: one of its closed parts, open. find, src: "Read again" of a quiz answer (with more: one item).
+  // go: a set or a list opens at its first open question, without the first screen. end: the last screen. more: one of its tabs, chosen. find, src: "Read again" of a quiz answer (with more: one item).
   function read(search) {
     var p = new URLSearchParams(search), x = {};
     ['topic', 'list', 'flow', 'go', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
@@ -257,7 +257,6 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 
   // ------------------------------------------------------------ small parts
   function link(href, html, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '">' + html + '</a>'; }
-  function fold(name, count, html, key) { return '<details class="fold"' + (key ? ' data-part="' + key + '"' : '') + '><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in">' + html + '</div></details>'; }
   // What a text holds in closed parts stands open under a heading: nothing in an answer opens inside something else (owner, 2026-12-24).
   function flatten(html) { return html.replace(/<details\b[^>]*>/g, '<section class="sub">').replace(/<summary\b[^>]*>/g, '<h3>').replace(/<\/summary>/g, '</h3>').replace(/<\/details>/g, '</section>'); }
   // The panel with everything that is not the answer itself: one tab for each [key, name, count], and the text of one of them, which is
@@ -329,7 +328,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead intro">' + h.intro + '</p>' : '') +
       '<article class="q method"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
       // On a phone each row stands under its column's name (stack, in style.css).
-      (t ? fold(t.title, '', '<div class="tw"><table class="stack"><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x, j) { return '<td data-l="' + esc(bare(t.head[j])) + '">' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') + (h.sources ? fold('Sources', '', h.sources) : '') +
+      (t ? '<h2>' + t.title + '</h2><div class="tw"><table class="stack"><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x, j) { return '<td data-l="' + esc(bare(t.head[j])) + '">' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '') : '') + (h.sources ? '<h2>Sources</h2>' + h.sources : '') +
       '</article><div class="dock"><a class="btn primary" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start the questions') + '</a></div>';
   }
 
@@ -668,18 +667,18 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     function p(s) { return s ? '<p>' + s + '</p>' : ''; }
     // The sources of the items stand at the end of the last ones.
     function add(key, name, l, html) { if (l.length) h.push([key, name, l.length, html]); }
-    if (t.extra.length) h.push(['refs', 'More questions on this topic', t.extra.length, rows(t.extra.map(function (ref, i) { return row(extra, ref, i, better); }))]);
-    add('short', 'Short questions and answers', m.short, closed(m.short, function (x) { return x.a; }));
-    if (tasks.length + t.tasks) h.push(['cases', 'Tasks on this topic', tasks.length + t.tasks, '<ul class="rows2">' + tasks.map(function (ref) {
+    if (t.extra.length) h.push(['refs', 'More questions', t.extra.length, rows(t.extra.map(function (ref, i) { return row(extra, ref, i, better); }))]);
+    add('short', 'Short questions', m.short, closed(m.short, function (x) { return x.a; }));
+    if (tasks.length + t.tasks) h.push(['cases', 'Tasks', tasks.length + t.tasks, '<ul class="rows2">' + tasks.map(function (ref) {
       var c = A['case'](ref), s = A.state(ref);
       return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + link(A.href['case']({ id: ref }), '<span class="tick"></span><span class="t"><b>' + c.title + '</b><small>' + esc(c.kindName) + '</small></span>') + '</li>';
     }).join('') + (t.tasks ? '<li>' + link(M.exHref([t.id]), '<span class="tick"></span><span class="t"><b>' + (tasks.length ? plural(t.tasks, 'more task') : plural(t.tasks, 'task')) + '</b><small>Choose, calculate or write</small></span>') + '</li>' : '') + '</ul>']);
-    add('see', 'If you see this, check that', m.see, def(m.see, function (x) { return '<dt>' + x.see + '</dt><dd>' + x.check + '</dd>' + (x['do'] ? '<dd>' + x['do'] + '</dd>' : ''); }));
+    add('see', 'If you see this', m.see, def(m.see, function (x) { return '<dt>' + x.see + '</dt><dd>' + x.check + '</dd>' + (x['do'] ? '<dd>' + x['do'] + '</dd>' : ''); }));
     add('cmds', 'Commands', m.cmds, def(m.cmds, function (x) { return '<dt>' + x.c + '</dt><dd>' + x.m + '</dd>'; }));
     add('say', sayTitle(m.say), m.say, closed(m.say, function (x) { return p(x.c) + p(x.m); }));
     add('ideas', 'Good to know', m.ideas, def(m.ideas, function (x) { return '<dt>' + x.t + '</dt><dd>' + x.d + '</dd>'; }));
     if (m.sources) h.filter(function (x) { return m[x[0]]; }).slice(-1).forEach(function (x) { x[3] += '<h3>Sources</h3>' + m.sources; });
-    var way = howLink(r, 'line'), html = way + h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
+    var way = howLink(r, 'line'), html = way + P.panel(h.map(function (x) { return [x[0], x[1], x[3], x[2]]; }), 'More on this topic');
     quiz = quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '';
     return html + quiz ? '<h2>More on this topic</h2>' + html + quiz : '';
   }
@@ -874,24 +873,21 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     paint(L.last(R, lastPlan, m), R.name);
     if (m) parts(m);
   }
-  // The closed parts of the last screen are there. One of them opens when the address names it, or on the way back to it.
+  // The tabs of the last screen are there. One of them is chosen when the address names it, or on the way back to it.
   function parts(m) {
-    var was = state().parts;
+    var was = state().part;
     dress(box.querySelector('.rest'));
-    if (was) was.forEach(function (name) { part(name); }); else part(X.more, L.item(m, X.more, X.find));
+    if (was) part(was); else part(X.more, L.item(m, X.more, X.find));
   }
-  // Remembers which parts are open. The one that the address opens needs no note.
-  function keep() {
-    var l = Array.prototype.map.call(box.querySelectorAll('.rest [data-part][open]'), function (d) { return d.getAttribute('data-part'); });
-    if (state().parts || l.join() !== X.more) history.replaceState(Object.assign({}, state(), { parts: l }), '');
-  }
-  // Opens a part. i: one item in it, which is marked; -1 for none.
+  // Remembers which tab is open. The one that the address opens needs no note.
+  function keep(name) { if (state().part || name !== X.more) history.replaceState(Object.assign({}, state(), { part: name }), ''); }
+  // Shows a tab. i: one item in it, which is marked; -1 for none.
   function part(name, i) {
-    var d = name && box.querySelector('.rest [data-part="' + name + '"]'), x;
-    if (!d) return;
-    for (x = d; x; x = x.parentNode.closest('details')) x.open = true;
+    var rest = box.querySelector('.rest'), d = name && rest.querySelector('[data-of="' + name + '"]') || (rest.querySelector('.extra') && !rest.querySelector('[data-pane]') ? rest.querySelector('.extra') : null), x;
+    if (!name || !d) return;
+    P.pane(rest, name);
     x = i >= 0 ? d.querySelector('[data-i="' + i + '"]') : null;
-    if (x) { x.open = true; x.classList.add('fits'); }
+    if (x) x.classList.add('fits');
     if (i !== undefined) (x || d).scrollIntoView({ block: x ? 'center' : 'start' });
   }
   function search(n) {
@@ -1065,9 +1061,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     K.wire(box, function () { return Q && shown ? Q.ref : ''; });
     box.addEventListener('click', tap);
-    box.addEventListener('toggle', function (e) {
-      if (e.target.hasAttribute('data-part')) keep();
-    }, true);
+    box.addEventListener('click', function (e) { var b = e.target.closest('.rest [data-pane]'); if (b) keep(b.getAttribute('data-pane')); });
     document.addEventListener('pointermove', function (e) { if (e.movementX || e.movementY) box.classList.remove('still'); });
     document.addEventListener('keydown', key);
     window.addEventListener('popstate', show);

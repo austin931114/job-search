@@ -259,14 +259,14 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   const box = {}, H = page(box); H.FOCUS = RULES; H.draws('index.html');
   const X = H.HomePage, p = Object.assign(X.first(), { job: 'job:' + job, kind: 'tech', time: '1d' });
   const h = X.focus(p), b = buttons(h);
-  check('the start page has one closed part more: Focus (optional)', /^<details class="fold" id="focusPart"><summary>Focus \(optional\)/.test(h) && (h.match(/<details/g) || []).length === 1, h.slice(0, 200));
+  check('the start page has one part more, and it is open: Focus (optional)', /^<section id="focusPart"><h2>Focus \(optional\)/.test(h) && !/<details/.test(h), h.slice(0, 200));
   same('with the specialties and the tools of the job, none of them chosen', [b.map((x) => x.name), b.filter((x) => x.on).length], [['Shipping', 'Web', 'AWS', 'Python', 'Azure'], 0]);
   same('no focus for a job without one, for no job, and for a plan that has its own', [X.focus(Object.assign({}, p, { job: 'job:swe' })), X.focus(Object.assign({}, p, { job: '' })), X.focus(Object.assign({}, p, { job: 'new:' }))], ['', '', '']);
   same('nothing chosen: the standard plan, no line, and nothing is saved', [X.planOf(p), X.result(p), H.StudyPlan.mixes()], [{ kind: 'tech', time: '1d', job, role: 'support' }, '', {}]);
   // A specialty and two tools: open the part, then one tap for each. That is 4 taps more than a standard plan.
   X.tap(p, 'spec', 'ship'); X.tap(p, 'tools', 'azure'); X.tap(p, 'tools', 'python');
   same('three taps choose a specialty and two tools', buttons(X.focus(p)).filter((x) => x.on).map((x) => x.name), ['Shipping', 'Python', 'Azure']);
-  check('the closed part says what is chosen', /<summary>Focus \(optional\) <span>Shipping, Python, Azure<\/span>/.test(X.focus(p)), X.focus(p).slice(0, 160));
+  check('its heading says what is chosen', /<h2>Focus \(optional\) <span>Shipping, Python, Azure<\/span>/.test(X.focus(p)), X.focus(p).slice(0, 160));
   const line = plain(X.result(p));
   check('one line says what this does to the plan', /^Adds [^.]+\. More on [^.]*Docker[^.]*\. Moves [^.]*Lambda[^.]* to extra\.$/.test(line) && !/undefined|\b(docker|dns)\b/.test(line), line);
   // Each name in the line, against the sets of the two plans.

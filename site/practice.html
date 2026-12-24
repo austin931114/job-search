@@ -24,7 +24,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
 #how h2 small { margin-left: 0.4rem; color: var(--muted); font-size: 0.9rem; font-weight: 400; }
 .ways4 i { float: right; width: 1.35rem; height: 1.35rem; margin: 0 0 0.2rem 0.5rem; border: 1.5px solid var(--hair-strong); border-radius: 6px; }
 .ways4 button[aria-pressed="true"] i { border-color: var(--accent); background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / 90% no-repeat; }
-#kind details { margin-top: 0.7rem; }
+#kind .lab { margin-top: 1rem; }
 #kind .pick { margin: 0.2rem 0 0.6rem; }
 .parts { margin: 0 0 0.7rem; padding: 0.3rem 1.1rem; list-style: none; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 .parts li { padding: 0.5rem 0; }
@@ -144,8 +144,8 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     function oneOf(how) { return how === 'tasks' ? 'task' : 'question'; }
     // The kinds of tasks, the number of each way, and the button.
     function amount() {
-      var tasks = st.hows.indexOf('tasks') >= 0, l = tasks ? kinds() : [], on = tasks ? kindsNow() : [], empty = st.from === 'topics' && !st.topics.length, loading = tasks && !items, was = $('kind').querySelector('details');
-      $('kind').innerHTML = l.length > 1 ? '<details class="fold"' + (was && was.open ? ' open' : '') + '><summary>Kinds of tasks <span>' + esc(on.length > 2 ? on.length + ' of ' + l.length : on.map(function (k) { return k.name; }).join(', ')) + '</span></summary><div class="pick">' + l.map(function (k) { return '<button type="button" data-kind="' + kindId(k) + '" aria-pressed="' + (on.indexOf(k) >= 0 || on.some(function (y) { return kindId(y) === kindId(k); })) + '">' + esc(k.name) + ' (' + k.n + ')</button>'; }).join('') + '</div></details>' : '';
+      var tasks = st.hows.indexOf('tasks') >= 0, l = tasks ? kinds() : [], on = tasks ? kindsNow() : [], empty = st.from === 'topics' && !st.topics.length, loading = tasks && !items;
+      $('kind').innerHTML = l.length > 1 ? '<span class="lab">Kinds of tasks</span><div class="pick" role="group" aria-label="Kinds of tasks">' + l.map(function (k) { return '<button type="button" data-kind="' + kindId(k) + '" aria-pressed="' + (on.indexOf(k) >= 0 || on.some(function (y) { return kindId(y) === kindId(k); })) + '">' + esc(k.name) + ' (' + k.n + ')</button>'; }).join('') + '</div>' : '';
       var ways = st.hows.map(function (h) { var n = empty ? 0 : size(h); return { how: h, n: n, none: empty || (!n && !(h === 'quiz' && st.from === 'job')), o: { max: n || undefined, one: oneOf(h) } }; });
       var can = ways.filter(function (w) { return !w.none; }), none = empty || loading || !can.length, w = can[0], several = st.hows.length > 1, many = can.length + (tasks && size('tasks') ? on.length - 1 : 0);
       function total(w) { return w.how === 'tasks' ? on.reduce(function (n, k) { return n + k.n; }, 0) : w.n; }

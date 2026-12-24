@@ -12,9 +12,7 @@
 main.one { padding-bottom: 2.5rem; }
 main h1:focus { outline: none; }
 .rows2 li { margin: 0; max-width: none; }
-details.fold { margin: 0; }
-details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
-.fold p, .fold li { line-height: 1.5; }
+.extra p, .extra li { line-height: 1.5; }
 .stop { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; cursor: pointer; }
 .q .opt { min-height: 56px; }
 .ex { margin: 0; }
@@ -58,7 +56,6 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 
   function to(qs) { return 'href="' + esc(P.href(PAGE, qs)) + '" data-v="' + esc(qs) + '"'; }
   function many(n, k) { return n + ' ' + (n === 1 ? PART[k].one : PART[k].of); }
-  function fold(name, n, html, open) { return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + esc(name) + (n === '' ? '' : ' <span>' + n + '</span>') + '</summary>' + html + '</details>'; }
   function dl(l) { return '<dl class="ex">' + l.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>'; }
   function put(html) {
     main.innerHTML = html; window.scrollTo(0, 0);
@@ -79,9 +76,8 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     put('<div class="stepline"><a class="back" href="' + esc(P.href('behavioral.html', 'view=pick')) + '">Pick the best answer</a></div><h1>Work Styles practice</h1>' +
       '<p class="lead">Only for people who take Amazon\'s online assessment, which asks how you like to work. Answer as you really are, and do not think long.</p>' +
       P.manyField('ws', P.ALL, { picks: [10, 20] }) + '<ol class="rows2">' + ['pairs', 'rate'].map(row).join('') + '</ol><p><a class="btn primary big" ' + to('part=' + next) + '>Start part ' + (next === 'pairs' ? 1 : 2) + '</a></p>' +
-      fold('The 16 Leadership Principles', '', dl(W.lp.map(function (x) { return [esc(x.name), esc(x.text)]; })) + '<p class="muted small">The names are Amazon\'s, the short texts are not. <a href="' + esc(W.src) + '" target="_blank" rel="noopener">Read them at Amazon</a>.</p>') +
-      fold('More detail', '', '<ul class="pts"><li>These statements were written for practice. They are not Amazon\'s, and this site has no connection with Amazon.</li><li>The result shows which principle each answer fits, where two answers disagree, and how fast you were. It cannot predict your real result: Amazon does not publish how it scores.</li><li>Amazon tells candidates not to think too long about one question, and to be themselves.</li><li>The best preparation is one true story for each principle.</li><li>Take the real assessment alone, as Amazon asks.</li></ul>' +
-        '<p class="tools"><a class="btn" href="' + esc(P.href('behavioral.html', 'employer=amazon')) + '">My stories for Amazon</a><a class="btn" href="' + esc(P.href('learn.html', 'topic=lp')) + '">Questions about the principles</a></p>'));
+      P.panel([['lp', 'The 16 principles', dl(W.lp.map(function (x) { return [esc(x.name), esc(x.text)]; })) + '<p class="muted small">The names are Amazon\'s, the short texts are not. <a href="' + esc(W.src) + '" target="_blank" rel="noopener">Read them at Amazon</a>.</p>'], ['more', 'More detail', '<ul class="pts"><li>These statements were written for practice. They are not Amazon\'s, and this site has no connection with Amazon.</li><li>The result shows which principle each answer fits, where two answers disagree, and how fast you were. It cannot predict your real result: Amazon does not publish how it scores.</li><li>Amazon tells candidates not to think too long about one question, and to be themselves.</li><li>The best preparation is one true story for each principle.</li><li>Take the real assessment alone, as Amazon asks.</li></ul>' +
+        '<p class="tools"><a class="btn" href="' + esc(P.href('behavioral.html', 'employer=amazon')) + '">My stories for Amazon</a><a class="btn" href="' + esc(P.href('learn.html', 'topic=lp')) + '">Questions about the principles</a></p>']], 'More about the test'));
     document.title = 'Work Styles practice';
   }
 
@@ -146,9 +142,9 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return {
       title: against.length ? against.length + ' of ' + had.length + ' go against a principle' : 'All ' + had.length + ' fit a principle',
       line: against.length ? 'If that is how you really work, keep the answer. Prepare one story where you did the opposite.' : 'Now check that your stories show the same.',
-      html: (against.length ? fold('Against a principle', against.length, dl(against.map(function (x) { return [esc(x.ch.t), '<b>' + name(x.ch.lp) + '.</b> ' + note(x)]; })), true) : '') +
-        (between.length ? fold('Between two principles', between.length, dl(between.map(function (x) { return [name(x.ch.lp) + ' over ' + name(x.no.lp), 'You chose: ' + esc(x.ch.t) + (note(x) ? '<br>' + note(x) : '')]; }))) : '') +
-        (most.length ? fold('Principles you chose most', most.length, dl(most.map(function (q) { return [name(q), lean[q] + (lean[q] === 1 ? ' time' : ' times')]; }))) : '')
+      html: P.panel([against.length && ['against', 'Against', dl(against.map(function (x) { return [esc(x.ch.t), '<b>' + name(x.ch.lp) + '.</b> ' + note(x)]; })), against.length],
+        between.length && ['between', 'Between two', dl(between.map(function (x) { return [name(x.ch.lp) + ' over ' + name(x.no.lp), 'You chose: ' + esc(x.ch.t) + (note(x) ? '<br>' + note(x) : '')]; })), between.length],
+        most.length && ['most', 'Chosen most', dl(most.map(function (q) { return [name(q), lean[q] + (lean[q] === 1 ? ' time' : ' times')]; })), most.length]], 'My answers')
     };
   }
   // Part 2: each behavior came twice, once as a statement that fits a principle and once the other way round. Somebody who
@@ -167,7 +163,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return {
       title: !all.length ? 'Too few answers to compare' : bad.length ? bad.length + ' of ' + all.length + ' answers do not agree' : 'Your answers agree',
       line: same ? 'You gave every statement the same number. Read each one before you tap.' : bad.length ? 'You rated the same habit twice, and the two do not match. Read both again and decide which one is true.' : 'Each habit came twice, in two forms. You rated both the same way.',
-      html: (bad.length ? fold('Answers that do not agree', bad.length, list(bad), true) : '') + (good.length ? fold('Answers that agree', good.length, list(good)) : '')
+      html: P.panel([bad.length && ['bad', 'Do not agree', list(bad), bad.length], good.length && ['good', 'Agree', list(good), good.length]], 'My answers')
     };
   }
 })();

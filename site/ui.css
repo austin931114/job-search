@@ -122,7 +122,8 @@ details.fold > :not(summary) { margin-bottom: 1rem; }
 #focus .lab { display: block; margin: 0 0 0.45rem; font-weight: 600; }
 .does { margin: 0.9rem 0 1.1rem; line-height: 1.45; }
 .does:empty { display: none; }
-#focusPart > div, .fold > .focus { padding-top: 0.2rem; }
+#focusPart h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin: 1.1rem 0 0.5rem; font-size: 1rem; }
+#focusPart h2 span { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 #focusFind { width: 100%; box-sizing: border-box; min-height: 46px; margin: 0 0 0.6rem; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 
 /* Choices in a row that wraps */
@@ -298,8 +299,8 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
 /* On a computer the page uses the width: two columns, each as wide as text reads well */
 /* What stands beside or under an answer (panel in practice.js, and learn.html). */
 .extra { margin-top: 1.5rem; }
-.extra > .pick.four { display: flex; margin: 0 0 1rem; }
-.extra > .pick.four button { flex: 1 1 auto; min-height: 44px; padding: 0.3rem 0.5rem; }
+.extra > .pick { display: flex; margin: 0 0 1rem; }
+.extra > .pick button { flex: 1 1 auto; min-height: 44px; padding: 0.3rem 0.5rem; }
 .extra h2 { margin: 1.5rem 0 0.4rem; font-size: 1.12rem; }
 .extra :not(pre) > code:not(.nowrap), .then .asks code { white-space: normal; overflow-wrap: anywhere; }
 .extra > h2:first-child, .extra [data-fill] > h2:first-child, .extra .pick + h2 { margin-top: 0; }
@@ -309,11 +310,16 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
   .extra > .pick.four small { display: none; }
 }
 /* All areas in one list, and the topics of the chosen one beside it (areas in practice.js). On a phone they come in a sheet. */
+.rows2 li > button { display: flex; align-items: center; gap: 0.9rem; width: 100%; min-height: 60px; margin: 0; padding: 0.65rem 1.1rem; border: 0; border-radius: 0; box-shadow: none; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.rows2 li > button:hover { background: var(--hover); }
+.rows2 li > button:active { transform: none; }
+.rows2 li > div { padding: 0.65rem 1.1rem; }
 .areas2 > .rows2 { margin: 0; }
 .areas2 .rows2 li { max-width: none; margin: 0; }
 .areas2 > .rows2 b { font-weight: 500; }
 .areas2 > .rows2 li > button { min-height: 52px; padding-top: 0.45rem; padding-bottom: 0.45rem; }
 .areas2 > .pane { display: none; }
+.areas2 .was-missed .m { color: var(--warn); font-weight: 600; }
 .areas2 > .pane h2 { margin: 0 0 0.35rem; font-size: 1.2rem; line-height: 1.3; }
 .pane .rows2, .sheet .in > .rows2 { margin: 0; border-radius: 0; box-shadow: none; background: none; }
 .pane .rows2 li > a, .sheet .in > .rows2 li > a { padding-left: 0; padding-right: 0; }
@@ -327,6 +333,8 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
   .areas2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .areas2 > .rows2 { columns: 2; column-gap: 0; column-rule: 1px solid var(--hair); }
   .areas2 > .rows2 li { break-inside: avoid; }
+  .areas2.one { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .areas2.one > .rows2 { columns: 1; }
 }
 /* One question on a computer: the panel stands beside the answer and scrolls by itself. The question keeps its place. */
 @media (min-width: 66rem) {
@@ -338,6 +346,12 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
   .beside { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 2.5rem; align-items: start; }
   .beside > .ask { position: sticky; top: 5rem; box-sizing: border-box; max-height: calc(100dvh - 11.5rem); overflow: auto; }
   .beside > .do { padding-left: 2.5rem; border-left: 1px solid var(--hair); }
+  main.one:has(> .past), main.one:has(> .last > .rest > .extra) { max-width: 80rem; padding-left: 2rem; padding-right: 2rem; }
+  /* The end of a topic: what to do next on the left, more on the topic on the right. */
+  .last:has(> .rest > .extra) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(7, auto) 1fr; gap: 0 2.5rem; align-content: start; }
+  .last:has(> .rest > .extra) > * { grid-column: 1; justify-self: start; }
+  .last:has(> .rest > .extra) > section, .last:has(> .rest > .extra) > ol { justify-self: stretch; }
+  .last > .rest:has(> .extra) { grid-column: 2; grid-row: 1 / span 8; justify-self: stretch; margin-top: 0.5rem; }
   /* The last screen: what to do next on the left, what to look at again on the right. */
   main.one:has(> .score):has(> .again), #done:has(> .again:not(.hidden)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; gap: 0 2.5rem; align-content: start; }
   main.one:has(> .score):has(> .again), main.one:has(> #done:not(.hidden) > .again:not(.hidden)) { max-width: 76rem; }

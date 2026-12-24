@@ -114,7 +114,12 @@
     f.innerHTML = (spec.title ? '<figcaption class="vz-title">' + esc(spec.title) + '</figcaption>' : '') + legend +
       '<div class="vz-plot">' + draw(spec) + '<div class="vz-tip" hidden></div></div>' +
       (spec.note ? '<p class="vz-note">' + esc(spec.note) + '</p>' : '') +
-      '<details class="vz-table"><summary>Show the numbers as a table</summary><div class="tw">' + tableOf(spec) + '</div></details>';
+      '<div class="tw vz-table" hidden>' + tableOf(spec) + '</div><button type="button" class="linkish vz-swap">Show the numbers</button>';
+    // The numbers take the place of the picture.
+    f.querySelector('.vz-swap').onclick = function () {
+      var t = f.querySelector('.vz-table'), on = t.hidden;
+      t.hidden = !on; f.querySelector('.vz-plot').hidden = on; this.textContent = on ? 'Show the chart' : 'Show the numbers';
+    };
     var plot = f.querySelector('.vz-plot'), tipBox = f.querySelector('.vz-tip');
     function show(e) {
       var t = e.target.closest && e.target.closest('[data-tip]');

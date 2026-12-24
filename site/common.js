@@ -679,7 +679,71 @@
   }
   var indexed = false;
 
+  // ------------------------------------------------------------ the sheet: details over the page, one at a time
+  // sheet({ title, sub, html, foot, inside }): inside is the element whose clicks count for it too. Close, Escape or a tap beside it closes it. It returns the dialog. fill(html, foot) puts other
+  // content in place while it is open.
+  var open = null;
+  function closeSheet() { var d = open; open = null; if (d) { if (d.open) d.close(); d.remove(); } }
+  function sheet(x) {
+    var d = document.createElement('dialog');
+    closeSheet(); open = d;
+    d.className = 'steps sheet'; d.setAttribute('aria-label', x.title);
+    d.innerHTML = '<div class="head"><div><h2>' + esc(x.title) + '</h2>' + (x.sub ? '<p>' + esc(x.sub) + '</p>' : '') + '</div><button type="button" class="btn" data-close>Close</button></div><div class="in"></div><div class="foot"></div>';
+    d.fill = function (html, foot) { d.querySelector('.in').innerHTML = html; d.querySelector('.foot').innerHTML = foot || ''; };
+    d.fill(x.html || '<p class="muted">Loading.</p>', x.foot);
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) closeSheet(); });
+    d.addEventListener('close', function () { if (open === d) closeSheet(); });
+    (x.inside || document.body).appendChild(d);
+    d.showModal();
+    return d;
+  }
+  // panel(tabs, label): what stands beside or under an answer, as tabs [key, name, html, number]. One tab alone is a heading with
+  // its text. Nothing in it opens further. learn.html fills its panel itself, when a tab is chosen.
+  function panel(tabs, label) {
+    tabs = tabs.filter(function (t) { return t && t[2]; });
+    return !tabs.length ? '' : '<aside class="extra" aria-label="' + esc(label) + '">' + (tabs.length === 1 ? '<h2>' + esc(tabs[0][1]) + '</h2><div>' + tabs[0][2] + '</div>'
+      : '<div class="pick ' + (tabs.length > 4 ? 'more' : 'four') + '" role="group" aria-label="What to show">' + tabs.map(function (t, i) { return '<button type="button" data-pane="' + t[0] + '" aria-pressed="' + !i + '">' + esc(t[1]) + (t[3] ? ' <small>(' + t[3] + ')</small>' : '') + '</button>'; }).join('') + '</div>' +
+        tabs.map(function (t, i) { return '<div data-of="' + t[0] + '"' + (i ? ' hidden' : '') + '>' + t[2] + '</div>'; }).join('')) + '</aside>';
+  }
+  // pane(box, key): shows one tab of a panel. false: the panel has no such tab.
+  function pane(box, key) {
+    var l = [].slice.call(box.querySelectorAll('[data-pane]'));
+    if (!l.some(function (x) { return x.getAttribute('data-pane') === key; })) return false;
+    l.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-pane') === key)); });
+    [].forEach.call(box.querySelectorAll('[data-of]'), function (x) { x.hidden = x.getAttribute('data-of') !== key; });
+    return true;
+  }
+  if (document.addEventListener) document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-pane]'), box = b && b.closest('.extra');
+    if (box) pane(box, b.getAttribute('data-pane'));
+  });
+  // areas(box, { list: [{ id, name, side, html: function () }], at: id, first: id, on: function (id), ready: function (el) }): all areas as one
+  // list. The topics of the chosen one stand beside it, or come in a sheet where there is no room (a phone).
+  // one: the list has one column. label: the name as HTML. cls: a class for the row. at: chosen in the address. first: shown at the start, when the address has none.
+  function areas(box, c) {
+    box.innerHTML = '<div class="areas2' + (c.one ? ' one' : '') + '"><ul class="rows2">' + c.list.map(function (g) { return '<li' + (g.cls ? ' class="' + g.cls + '"' : '') + '><button type="button" data-area="' + esc(g.id) + '" aria-pressed="false"><span class="t"><b>' + (g.label || esc(g.name)) + '</b></span><span class="m">' + esc(g.side) + '</span></button></li>'; }).join('') + '</ul><section class="pane" aria-live="polite"></section></div>';
+    var side = box.querySelector('.pane');
+    function show(id, over) {
+      var g = c.list.filter(function (x) { return x.id === id; })[0], html, d;
+      if (!g) return;
+      html = g.html();
+      side.innerHTML = '<h2>' + (g.label || esc(g.name)) + '</h2>' + html;
+      [].forEach.call(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
+      if (c.ready) c.ready(side);
+      if (!over || !window.getComputedStyle || window.getComputedStyle(side).display !== 'none') return;
+      d = sheet({ title: g.name, sub: g.side, html: html });
+      if (c.ready) c.ready(d);
+      d.addEventListener('close', function () { if (c.on) c.on(''); });
+    }
+    // The same box can be filled again: it listens once, and shows what it has now.
+    if (!box.showArea) box.addEventListener('click', function (e) { var b = e.target.closest('[data-area]'); if (b) box.showArea(b.getAttribute('data-area')); });
+    box.showArea = function (id) { if (c.on) c.on(id); show(id, true); };
+    var known = c.list.some(function (g) { return g.id === c.at; });
+    show(known ? c.at : c.list.some(function (g) { return g.id === c.first; }) ? c.first : (c.list[0] || {}).id, known);
+  }
+
   window.Prep = {
+    sheet: sheet, closeSheet: closeSheet, get sheetNow() { return open; }, panel: panel, pane: pane, areas: areas,
     putList: putList, getList: getList, startRun: startRun, wrote: wrote, get run() { return run; }, get broken() { return broken; },
     ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
     load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,

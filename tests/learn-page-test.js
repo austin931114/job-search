@@ -91,12 +91,14 @@ function parse(html) {
   if (at !== top) throw new Error('<' + at.tag + '> stays open');
   return top;
 }
-// What a reader sees: without the inside of a closed <details>, whose summary stays.
-function seen(e) { return typeof e === 'string' ? e : (e.tag === 'details' && !e.open ? e.kids.filter((k) => k.tag === 'summary') : e.kids).map(seen).join(' '); }
+// What a reader sees: without the inside of a closed <details>, whose summary stays, and without a tab that is not chosen.
+function seen(e) { return typeof e === 'string' ? e : e.hasAttribute('hidden') && e.hasAttribute('data-of') ? '' : (e.tag === 'details' && !e.open ? e.kids.filter((k) => k.tag === 'summary') : e.kids).map(seen).join(' '); }
 const text = (e) => (e ? seen(e).replace(/\s+/g, ' ').trim() : '');
 // The links and buttons that a reader sees, without the words that have an explanation.
-// The row of numbers counts as one control: it is the same on every page.
-const controls = (e) => e.querySelectorAll('a, button, summary').filter((x) => { if (x.hasAttribute('data-q')) return false; for (let d = x.parentNode; d; d = d.parentNode) if (d.tag === 'details' && !d.open && x.parentNode !== d) return false; return !x.is('button.term'); });
+// The row of numbers counts as one control: it is the same on every page. What stands in a tab of the last screen counts as one too.
+const controls = (e) => e.querySelectorAll('a, button, summary').filter((x) => { if (x.hasAttribute('data-q') || x.closest('.rest [data-of]')) return false; for (let d = x.parentNode; d; d = d.parentNode) if (d.tag === 'details' && !d.open && x.parentNode !== d) return false; return !x.is('button.term'); });
+// A tab of the last screen, or the text of the panel when it has only one.
+const tab = (e, k) => e.querySelector('.rest [data-of="' + k + '"], .extra [data-of="' + k + '"]') || (e.querySelectorAll('.rest [data-pane]').length ? null : e.querySelector('.rest .extra'));
 const primary = (e) => e.querySelectorAll('.primary').map(text);
 
 // ---------------------------------------------------------------- a tab of a browser
@@ -280,12 +282,13 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     A.loadMore(id);
     const t = A.topic(id), m = A.more(id), r = L.run(L.read('?topic=' + id)), last = L.run(L.read('?topic=' + id + '&end=1')), n = t.core.length, html = [L.first(r), L.last(last, null, m)], one = parse(html[0]), end = parse(html[1]), body = text(one);
     if (r.at !== -1 || primary(one).join() !== 'Start' || one.querySelectorAll('.rows2 li').length !== n || body.indexOf(n === 1 ? 'This is the question that interviews ask' : 'These ' + n + ' questions are what interviews ask') < 0) bad.first.push(id);
-    // Nothing is answered yet, so the last screen leads back to the start. The questions asked less often stand only here, closed.
-    const more = end.querySelector('[data-part="refs"]');
+    // Nothing is answered yet, so the last screen leads back to the start. The questions asked less often stand only here.
+    const more = t.extra.length ? tab(end, 'refs') : null;
     if (primary(end).join() !== 'Start' || (more ? more.querySelectorAll('li').length : 0) !== t.extra.length || body.indexOf('More questions') >= 0) bad.last.push(id + ' ' + primary(end).join());
-    // Its closed parts: one for each kind that the topic has, none of them empty or open, and the number is that of the items.
-    const want = KINDS.filter((k) => m[k].length).concat(t.extra.length ? 'refs' : [], t.cases.length + t.tasks ? 'cases' : []), parts = end.querySelectorAll('[data-part]').filter((d) => d.getAttribute('data-part') !== 'all');
-    if (parts.map((d) => d.getAttribute('data-part')).sort().join() !== want.sort().join() || end.querySelectorAll('details').some((d) => d.open || !d.querySelector('.in, .a').kids.length) || parts.some((d) => m[d.getAttribute('data-part')] && Number(text(d.querySelector('summary span'))) !== d.querySelectorAll('[data-i]').length)) bad.parts.push(id + ' ' + parts.length + ' of ' + want.length);
+    // Its tabs: one for each kind that the topic has, none of them empty, the first one chosen, and the number is that of the items.
+    const want = KINDS.filter((k) => m[k].length).concat(t.extra.length ? 'refs' : [], t.cases.length + t.tasks ? 'cases' : []), parts = end.querySelectorAll('.rest [data-pane]'), key = (d) => d.getAttribute('data-pane');
+    // One kind alone has its heading instead of a tab.
+    if ((want.length > 1 ? parts.map(key).sort().join() !== want.sort().join() : parts.length || end.querySelectorAll('.rest .extra').length !== want.length) || end.querySelectorAll('details').length || parts.some((d, i) => !tab(end, key(d)).kids.length || tab(end, key(d)).hasAttribute('hidden') !== !!i || (m[key(d)] && Number(/\((\d+)\)$/.exec(text(d))[1]) !== tab(end, key(d)).querySelectorAll('[data-i]').length))) bad.parts.push(id + ' ' + parts.length + ' of ' + want.length);
     // At most 10 links and buttons, also with 3 questions rated Not yet.
     A.state = (ref) => (t.core.indexOf(ref) >= 0 && t.core.indexOf(ref) < 3 ? 'again' : 'got');
     const missed = parse(L.last(last, null, m));
@@ -299,7 +302,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     if (h && !areas[h.about]) {
       const src = L.how(L.run(L.read('?more=how&topic=' + id)), h), x = parse(src);
       areas[h.about] = true;
-      if (primary(x).join() !== 'Start the questions' || ['ol', 'ul'].some((k) => x.querySelector('.method').kids.find((e) => e.tag === k).kids.length < 4) || !text(x.querySelector('.tip')) || x.querySelectorAll('details').some((d) => d.open) || gap(src) || wrong(x, W).length || OLD.test(text(x)) || /[\u2013\u2014]/.test(text(x))) bad.how.push(h.about + ': ' + (wrong(x, W)[0] || (OLD.exec(text(x)) || [primary(x).join()])[0]));
+      if (primary(x).join() !== 'Start the questions' || ['ol', 'ul'].some((k) => x.querySelector('.method').kids.find((e) => e.tag === k).kids.length < 4) || !text(x.querySelector('.tip')) || x.querySelectorAll('details').some((d) => d.open) || gap(src) || wrong(x, W).length || OLD.test(text(x).split(' Sources ')[0]) || /[\u2013\u2014]/.test(text(x))) bad.how.push(h.about + ': ' + (wrong(x, W)[0] || (OLD.exec(text(x).split(' Sources ')[0]) || [primary(x).join()])[0]));
     }
     // The search opens an item by its first words.
     KINDS.forEach((k) => m[k].forEach((x, i) => { items++; const at = L.item(m, k, plain(x.text).split(' ').slice(0, 8).join(' ')); if (at !== i) bad.find.push(id + ' ' + k + ' ' + i + ' opens ' + at); }));
@@ -312,7 +315,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   A.how = how; W.GLOSSARY_ALL = cards;
   none('the first screen of a topic names it, says that its list is everything, and has one button', bad.first);
   none('the questions that are asked less often are on the last screen, and on no other', bad.last);
-  none('its parts are closed, none of them is empty, and each kind that a topic has is there', bad.parts);
+  none('its tabs: one for each kind that a topic has, none of them empty, and the first one chosen', bad.parts);
   none('it has at most 13 links and buttons, also with 3 questions rated Not yet', bad.few);
   none('an address with the first words of a short item finds it', bad.find);
   check('the short items are in the data', items > 500, items);
@@ -362,7 +365,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('that second try is saved as practice', t.log.filter((x) => x.indexOf(key(0)) === 0), [key(0) + ' missed', key(0) + ' got repeat']);
   same('the last screen says what is done, and how it went', [t.at('h1'), t.at('.last .lead'), t.at('.last h2.not'), t.box.querySelectorAll('[data-back]').length, t.at('.last .rows2 .ok'), t.segs], ['5 questions done', F.name + '. Got it: 4 of 5.', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
   same('and leads to a mock interview on this topic', [t.at('.nextup h2'), primary(t.box), /^mock\.html\?topic=/.test(t.box.querySelector('.nextup a').getAttribute('href'))], ['Mock interview on this topic', ['Start the mock interview'], true]);
-  t.click('[data-part="refs"] a');
+  t.click(tab(t.box, 'refs').querySelector('a'));
   same('an extra question is a run of its own', [t.q, t.at('.where')], [F.extra[0], 'More questions: 1 of ' + F.extra.length]);
   t.go(-1);
   t.click('[data-back]').rate('got');
@@ -516,13 +519,14 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('when no question tells it, the topic opens with its list, and no other question', [far.at('h1'), far.q, far.has('.rows2'), far.has('.answer')], ['DNS', null, true, false]);
   same('on a question the way back is its topic', [t.go(0).click('.stepline .back').at('h1'), t.q, t.has('.rows2')], ['DNS', null, true]);
   const more = open('topic=' + four + '&more=refs');
-  same('an address can open a closed part of the last screen', [more.has('.last'), more.has('[data-part="refs"][open]')], [true, true]);
+  same('an address can choose a tab of the last screen', [more.has('.last'), !!tab(more.box, 'refs') && !tab(more.box, 'refs').hasAttribute('hidden')], [true, true]);
   const id = topics.find((x) => A.topic(x).cases.length && A.more(x).short.length > 2), end = open('topic=' + id + '&end=1');
-  same('no part opens by itself', end.box.querySelectorAll('.rest details').filter((d) => d.open).length, 0);
-  end.box.querySelector('[data-part="cases"]').open = true;
-  same('a part that was opened is open again on the way back from a task', end.load().box.querySelectorAll('.rest [data-part][open]').map((d) => d.getAttribute('data-part')), ['cases']);
+  const now = (b) => b.querySelectorAll('.rest [data-pane]').filter((d) => d.getAttribute('aria-pressed') === 'true').map((d) => d.getAttribute('data-pane'));
+  same('nothing on the last screen opens and closes', end.box.querySelectorAll('.rest details').length, 0);
+  end.click('.rest [data-pane="cases"]');
+  same('a tab that was chosen is there again on the way back from a task', now(end.load().box), ['cases']);
   const x = A.more(id).short[2], found = open('topic=' + id + '&more=short&find=' + encodeURIComponent(plain(x.text).split(' ').slice(0, 8).join(' ')));
-  same('an address opens one short item, and marks it', [text(found.box.querySelector('.rest .fits h3')), found.box.querySelectorAll('.rest .fits').length, found.has('.rest .fits[open]'), El.scrolled === found.box.querySelector('.rest .fits')], [plain(x.q), 1, true, true]);
+  same('an address opens one short item, and marks it', [text(found.box.querySelector('.rest .fits h3')), found.box.querySelectorAll('.rest .fits').length, !tab(found.box, 'short').hasAttribute('hidden'), El.scrolled === found.box.querySelector('.rest .fits')], [plain(x.q), 1, true, true]);
 }
 
 // ---------------------------------------------------------------- Read again, for questions of the quick quiz
@@ -541,12 +545,12 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   check('and for most quiz questions there is one that tells them', none_ < 0.2 * n, none_ + ' of ' + n + ' without one');
 }
 
-// ---------------------------------------------------------------- the closed parts of the last screen
+// ---------------------------------------------------------------- the tabs of the last screen
 {
   const row = (k) => ({ short: { q: 'Q', a: 'A' }, see: { see: 'S', check: 'C', do: '' }, cmds: { c: 'ls', m: 'M', q: '' }, say: { q: 'Q', c: 'ls', m: 'M' }, ideas: { t: 'T', d: 'D' } })[k], m = { sayName: 'Say the command', sources: '' };
   ['short', 'see', 'cmds', 'say', 'ideas'].forEach((k) => { m[k] = ['one', 'two port 53', 'three'].map((x) => Object.assign({ text: x }, row(k))); });
   const id = topics.filter((x) => A.topic(x).extra.length && A.topic(x).cases.length && A.topic(x).quiz && A.topic(x).core.length > 1)[0], r = L.run(L.read('?topic=' + id + '&end=1')), state = A.state;
-  const none_ = Object.assign({}, m, { short: [], see: [], cmds: [], say: [], ideas: [] }), names = (x) => x.kids.map((k) => k.getAttribute('data-part') || k.tag), all = ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas'], way = A.how;
+  const none_ = Object.assign({}, m, { short: [], see: [], cmds: [], say: [], ideas: [] }), names = (x) => flat(x.kids.map((k) => (k.is('.extra') ? k.querySelectorAll('[data-pane]').map((b) => b.getAttribute('data-pane')) : [k.tag]))), all = ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas'], way = A.how;
   A.how = () => null;
   const tree = parse(L.rest(r, null, m));
   same('they come in a fixed order, and the quick quiz is one line at the end', names(tree), ['h2'].concat(all, 'a'));
@@ -554,15 +558,15 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   A.state = (ref) => (ref === r.refs[0] ? 'again' : 'got');
   const many = parse(L.rest(r, null, m));
   A.state = state; A.how = way;
-  same('they are the same with questions rated Not yet, and none is inside another (owner, 2026-12-24)', [names(many), many.querySelectorAll('details details').length], [['h2'].concat(all, 'a'), 0]);
+  same('they are the same with questions rated Not yet, and none is inside another (owner, 2026-12-24)', [names(many), many.querySelectorAll('details').length], [['h2'].concat(all, 'a'), 0]);
   const cited = parse(L.rest(r, null, Object.assign({}, m, { ideas: [], sources: '<ol><li>S</li></ol>' })));
-  same('the sources of the short items stand at the end of the last ones', [cited.querySelectorAll('h3').filter((s) => text(s) === 'Sources').length, cited.querySelectorAll('[data-part="say"] h3').slice(-1).map(text)], [1, ['Sources']]);
-  check('each task says what kind it is', tree.querySelectorAll('[data-part="cases"] small').every((s) => Object.keys(A.KINDS).map((k) => A.KINDS[k]).concat('Choose, calculate or write').indexOf(text(s)) >= 0));
+  same('the sources of the short items stand at the end of the last ones', [cited.querySelectorAll('h3').filter((s) => text(s) === 'Sources').length, cited.querySelectorAll('[data-of="say"] h3').slice(-1).map(text)], [1, ['Sources']]);
+  check('each task says what kind it is', tree.querySelectorAll('[data-of="cases"] small').every((s) => Object.keys(A.KINDS).map((k) => A.KINDS[k]).concat('Choose, calculate or write').indexOf(text(s)) >= 0));
   // What the rows to say ask for, in the real topics: a command, a query, a sentence, or two of them.
   const titles = {}, false_ = [];
   topics.forEach((x) => A.loadMore(x));
   topics.map((x) => [x, A.more(x)]).filter((x) => x[1].say.length).forEach(([x, more]) => {
-    const name = text(parse(L.rest(L.run(L.read('?topic=' + x + '&end=1')), null, more)).querySelector('[data-part="say"] summary')).replace(/ \d+$/, ''), c = more.say.map((y) => plain(y.c || '')).filter(Boolean);
+    const d = parse(L.rest(L.run(L.read('?topic=' + x + '&end=1')), null, more)), name = text(d.querySelector('[data-pane="say"]') || d.querySelector('.extra h2')).replace(/ \(\d+\)$/, ''), c = more.say.map((y) => plain(y.c || '')).filter(Boolean);
     titles[name] = (titles[name] || 0) + 1;
     if (/sentence/.test(name) !== c.length < more.say.length || /command|query/.test(name) !== c.length > 0 || (/query/.test(name) && !/select/i.test(c[0]))) false_.push(x + ': ' + name);
   });
@@ -635,7 +639,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.w.Ask.how = () => made; t.go(0);
   same('the first screen has a plain link to it, and still one large button', [t.at('.howto a'), primary(t.box)], ['How to answer questions like these', ['Start']]);
   t.click('.howto a');
-  same('it has the steps, sentences to say and a tip, and then the table and the sources, closed', [t.at('h1'), t.box.querySelectorAll('.method ol li').map(text).slice(0, 2), t.at('.method ul'), t.at('.method .tip p'), t.box.querySelectorAll('.method details').map((d) => text(d.querySelector('summary')) + (d.open ? ' open' : ''))], ['How to answer', ['Scope it Who has it?', 'Prove it Name the test.'], '"First I would check X."', 'Then stop.', ['A good update', 'Sources']]);
+  same('it has the steps, sentences to say and a tip, and then the table and the sources', [t.at('h1'), t.box.querySelectorAll('.method ol li').map(text).slice(0, 2), t.at('.method ul'), t.at('.method .tip p'), t.box.querySelectorAll('.method h2').map(text).slice(-2)], ['How to answer', ['Scope it Who has it?', 'Prove it Name the test.'], '"First I would check X."', 'Then stop.', ['A good update', 'Sources']]);
   same('its one large button starts the questions, and the way back is the topic', [primary(t.box), t.at('.stepline .back'), /more=how/.test(t.address)], [['Start the questions'], F.name, true]);
   t.click('.dock .primary');
   same('it opens the first question', [t.q, t.has('.answer')], [F.core[0], false]);

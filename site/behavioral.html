@@ -18,8 +18,6 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 .count b { color: var(--text); }
 .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.5rem; }
 .rows2 li { margin: 0; max-width: none; }
-details.fold { margin: 0; }
-details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .sub .muted { float: right; font-size: 0.88rem; font-weight: 400; letter-spacing: 0; }
 .rows2 .m.got { color: var(--good); font-weight: 600; }
 .rows2 .my { color: var(--good); }
@@ -43,7 +41,6 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 .q .hint b, .saveline b { color: var(--text); }
 .q .hint + .hint { margin-top: -0.5rem; }
 .shared { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
-.q > .fold + .story { margin-top: 1rem; }
 .saveline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin: -0.4rem 0 0.6rem; color: var(--muted); font-size: 0.92rem; }
 .saveline .end { display: flex; align-items: center; gap: 1rem; min-height: 44px; margin-left: auto; }
 .saveline .linkish { color: var(--bad); }
@@ -51,11 +48,18 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 .saveline .bad { color: var(--bad); font-weight: 600; }
 .trap { margin: 0 0 1rem; padding: 0.7rem 1rem; border-radius: var(--radius-sm); background: var(--warn-soft); line-height: 1.45; }
 .trap b { margin-right: 0.35rem; color: var(--warn); }
-.fold h2 { margin: 1.25rem 0 0.4rem; font-size: 1rem; }
-.fold summary + h2 { margin-top: 0.25rem; }
-.fold .pts { margin: 0; padding-left: 1.2rem; }
-.fold .pts li { margin: 0.35rem 0; line-height: 1.5; }
-.q > .fold:last-child > :last-child { margin-bottom: 0; }
+.tosee { margin: 0 0 0.4rem; }
+.tosee .linkish { min-height: 44px; }
+.extra h2 { margin: 1.25rem 0 0.4rem; font-size: 1rem; }
+.extra .pts { margin: 0; padding-left: 1.2rem; }
+.extra .pts li { margin: 0.35rem 0; line-height: 1.5; }
+.extra h3 { margin: 1rem 0 0.2rem; font-size: 1rem; }
+@media (min-width: 66rem) {
+  .tosee { display: none; }
+  .q.two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 2.5rem; align-items: start; }
+  .q.two > .extra { position: sticky; top: 5rem; box-sizing: border-box; max-height: calc(100dvh - 11.5rem); overflow: auto; margin: 0; padding-left: 2.5rem; border-left: 1px solid var(--hair); }
+  main.one:has(> #groups), main.one:has(> .answer) { max-width: 80rem; padding-left: 2rem; padding-right: 2rem; }
+}
 .ex { margin: 0; }
 .ex dt { font-weight: 600; line-height: 1.4; }
 .ex dd { margin: 0.1rem 0 0.9rem; line-height: 1.5; }
@@ -64,7 +68,6 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 .tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 0; max-width: none; }
 .tools[hidden] { display: none; }
 .tools .btn { min-height: 44px; }
-.would { padding-left: 1.1rem; }
 
 .clock { max-width: none; margin: 1.25rem 0; text-align: center; font-size: 4.25rem; line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .clock.long { color: var(--warn); }
@@ -669,7 +672,6 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 
   // ------------------------------------------------------------ parts of a screen
   function top(back, name, where) { return '<div class="stepline"><a class="back" ' + to(back) + '>' + esc(name) + '</a><span class="where">' + esc(where || '') + '</span></div>'; }
-  function fold(name, side, html, open) { return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + esc(name) + (side ? ' <span>' + esc(side) + '</span>' : '') + '</summary>' + html + '</details>'; }
   function ul(l) { return '<ul class="pts">' + l.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>'; }
   function freq(n) { return ['Likely', 'Asked sometimes', 'Asked often', 'Asked very often'][n]; }
   function rated(pid) { var t = S.last(beh(), pid); return !t ? '' : t.rate === 'got' ? 'Got it' : 'Not yet'; }
@@ -702,15 +704,17 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       }).join('') + '</ul>');
   }
   function allView() {
-    var had = {}, h = '', rest = [];
+    var had = {}, l1 = [], rest = [];
+    function group(id, name, ks) { l1.push({ id: id, name: name, side: many(ks.length, 'question'), html: function () { return rows(ks.map(function (k) { return S.lead(k.id, ROLE); })); } }); }
     S.first(ROLE).concat(S.talks).forEach(function (k) { had[k.id] = 1; });
     S.groups.forEach(function (g) {
       var l = S.kinds.filter(function (k) { return k.group === g[0] && !had[k.id]; }), mine = l.filter(function (k) { return S.ofRole(k.id, ROLE); });
       rest = rest.concat(l.filter(function (k) { return mine.indexOf(k) < 0; }));
-      if (mine.length) h += fold(g[1], many(mine.length, 'question'), rows(mine.map(function (k) { return S.lead(k.id, ROLE); })));
+      if (mine.length) group(g[0], g[1], mine);
     });
-    if (rest.length) h += fold('Asked for other jobs', many(rest.length, 'question'), rows(rest.map(function (k) { return S.lead(k.id, ROLE); })));
-    put(top('', 'My stories') + '<h1>More questions</h1><p class="lead">Your stories fit many of these too. A green tick means that you have one.</p>' + h);
+    if (rest.length) group('rest', 'Asked for other jobs', rest);
+    put(top('', 'My stories') + '<h1>More questions</h1><p class="lead">Your stories fit many of these too. A green tick means that you have one.</p><div id="groups"></div>');
+    P.areas($('groups'), { list: l1, one: true });
   }
 
   // ------------------------------------------------------------ where a question stands: "Story 1 of 5"
@@ -803,25 +807,26 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     // The other questions of this story: those that it is used for, and those that it can answer and that have no story yet.
     var used = x ? S.fits(b, x.id, ROLE).filter(function (k) { return k.id !== q.kind; }) : [], can = used.concat(!x || o.emp ? [] : S.also(kind).filter(function (k) { return used.indexOf(k) < 0 && !S.forQ(b, S.lead(k.id, ROLE)); }));
     var ex = q.example, more = '', sample = !ex ? '' : ex.parts ? '<dl class="ex">' + ex.parts.map(function (t, i) { return '<dt>' + esc(q.fields[i][0]) + '</dt><dd>' + fmt(t) + '</dd>'; }).join('') + '</dl>' : '<p>' + fmt(ex.text) + '</p>';
-    // With nothing written yet, an example helps most, so it stands in front of the form.
-    if (sample && x) more += '<h2>An example, invented</h2>' + sample;
+    // With nothing written yet, an example helps most, so it is the first tab.
     more += '<h2>What a good answer has</h2>' + ul(q.look);
     if (q.frames.length) more += '<h2>Sentences to start with</h2>' + ul(q.frames);
     if (q.also.length) more += '<h2>Other ways they ask it</h2>' + ul(q.also);
     if (old.notes) more += '<label class="field"><b>My notes</b><textarea data-f="notes" rows="2">' + esc(old.notes) + '</textarea></label>';
     more += '<div id="tools"' + (x ? '' : ' hidden') + '>' + (q.talk ? '' : '<p class="tools">' + openLink(x ? x.id : 's:' + pid) + '</p>') + feedback(my) + '</div>';
-    put(top(at.back, at.name, at.where) + '<article class="q"><p class="freq f' + q.freq + '">' + freq(q.freq) + '</p><h1>' + esc(q.ask) + '</h1>' +
+    put(top(at.back, at.name, at.where) + '<article class="q two"><div><p class="freq f' + q.freq + '">' + freq(q.freq) + '</p><h1>' + esc(q.ask) + '</h1>' +
       (o.value ? '<p class="hint"><b>' + esc(o.value.name) + '.</b> ' + fmt(o.value.text || o.value.quote || '') + '</p>' : '') +
       '<p class="hint"><b>They want to hear:</b> ' + esc(q.want) + '</p>' +
       (!x && !may && S.think[kind.id] ? '<p class="hint"><b>Think of</b> ' + esc(S.think[kind.id]) + '</p>' : '') +
       (can.length ? '<p class="shared">This story can also answer: ' + esc(names(can)) + '.</p>' : '') +
       (may ? '<p class="shared">Your story "' + esc(may.name) + '" can answer this too. <button type="button" class="linkish" data-use="' + esc(may.id) + '">Use it</button></p>' : '') +
-      (sample && !x ? fold('See an example', 'invented', sample) : '') + formHtml(x, q) + (q.trap ? '<p class="trap"><b>Common mistake</b> ' + fmt(q.trap) + '</p>' : '') +
-      (other.length || (x && !q.talk && (!x.pid || S.kindOf(x.pid).id !== q.kind)) ? fold(x ? 'Use another story' : 'Use a story I have', other.length || '', '<ul class="have">' + other.map(function (y) { return '<li><button type="button" class="btn" data-use="' + esc(y.id) + '">' + esc(y.name) + '</button></li>'; }).join('') + (x ? '<li><button type="button" class="btn" data-use="">Write a new one for this question</button></li>' : '') + '</ul>') : '') +
-      fold('They may ask next', String(q.next.length), '<dl class="ex">' + q.next.map(function (n) { return '<dt>' + fmt(n.q) + '</dt><dd>' + fmt(n.a) + '</dd>'; }).join('') + '</dl>') +
-      fold('More detail', sample && x ? 'with an example' : '', more) + '</article>' +
+      (!x && sample ? '<p class="tosee"><button type="button" class="linkish" id="see">See an example</button></p>' : '') + formHtml(x, q) + (q.trap ? '<p class="trap"><b>Common mistake</b> ' + fmt(q.trap) + '</p>' : '') + '</div>' +
+      P.panel([!x && ['ex', 'An example', sample && '<p class="hint">Invented.</p>' + sample],
+        ['next', 'They ask next', '<dl class="ex">' + q.next.map(function (n) { return '<dt>' + fmt(n.q) + '</dt><dd>' + fmt(n.a) + '</dd>'; }).join('') + '</dl>', q.next.length],
+        (other.length || (x && !q.talk && (!x.pid || S.kindOf(x.pid).id !== q.kind))) && ['use', x ? 'Another story' : 'A story I have', '<ul class="have">' + other.map(function (y) { return '<li><button type="button" class="btn" data-use="' + esc(y.id) + '">' + esc(y.name) + '</button></li>'; }).join('') + (x ? '<li><button type="button" class="btn" data-use="">Write a new one for this question</button></li>' : '') + '</ul>', other.length],
+        ['more', 'More detail', (x && sample ? '<h2>An example, invented</h2>' + sample : '') + more]], 'Help with this ' + (q.talk ? 'answer' : 'story')) + '</article>' +
       '<div class="dock"><a class="btn" ' + to(at.next || '') + '>' + (at.next ? at.say : 'My stories') + '</a><a class="btn" id="tell" ' + to('q=' + pid + '&tell=1' + came(o)) + '>Tell it out loud</a></div>', true);
     edit(x ? x.id : 's:' + pid, q, x || !S.kindOf(pid) ? '' : pid);
+    if ($('see')) $('see').onclick = function () { var z = main.querySelector('.extra'); P.pane(z, 'ex'); z.scrollIntoView({ block: 'start' }); };
     if (old.notes) form.last = JSON.stringify(values());
     var notes = main.querySelector('[data-f="notes"]');
     // The notes belong to this question, not to the story that may come from another one.
@@ -835,7 +840,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
         var key = S.fresh(beh(), pid);
         each('#story textarea', function (t) { t.value = ''; });
         edit(key, q, pid);
-        z.closest('details').open = false; each('.shared', function (e) { e.remove(); }); $('tools').hidden = $('drop').hidden = true;
+        each('.shared', function (e) { e.remove(); }); $('tools').hidden = $('drop').hidden = true;
         main.querySelector('#story textarea').focus();
       };
     });
@@ -862,9 +867,9 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     function points() {
       var n = Math.round(secs), slow = n > q.secs + 15, fast = n < (q.talk ? 30 : 45);
       $('card').innerHTML = '<h1>' + esc(q.ask) + '</h1><p class="hint"><b>' + time(n) + '.</b> ' + (slow ? 'Too long: cut the start.' : fast ? 'Short: say more about what you did.' : 'Good length.') + '</p>' +
-        '<div class="answer"><h2 tabindex="-1">What a good answer has</h2><p class="hint">Tick what you said.</p><ul class="points">' + q.look.map(function (l, i) { return '<li><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + fmt(l) + '</span></label></li>'; }).join('') + '</ul>' +
-        '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + fmt(q.next[((t || {}).n || 0) % q.next.length].q) + '</p></section>' +
-        (x ? fold(q.talk ? 'My answer' : 'My story', '', '<div class="mine">' + S.fields.concat(['text']).map(function (k, i) { return x[k] ? '<p>' + (q.fields[i] ? '<b>' + esc(q.fields[i][0]) + '</b><br>' : '') + esc(x[k]) + '</p>' : ''; }).join('') + '</div>') : '') + '</div>';
+        '<div class="answer"><div><h2 tabindex="-1">What a good answer has</h2><p class="hint">Tick what you said.</p><ul class="points">' + q.look.map(function (l, i) { return '<li><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + fmt(l) + '</span></label></li>'; }).join('') + '</ul>' +
+        '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + fmt(q.next[((t || {}).n || 0) % q.next.length].q) + '</p></section></div>' +
+        (x ? P.panel([['mine', q.talk ? 'My answer' : 'My story', '<div class="mine">' + S.fields.concat(['text']).map(function (k, i) { return x[k] ? '<p>' + (q.fields[i] ? '<b>' + esc(q.fields[i][0]) + '</b><br>' : '') + esc(x[k]) + '</p>' : ''; }).join('') + '</div>']], 'What I wrote') : '') + '</div>';
       main.classList.add('docked');
       main.insertAdjacentHTML('beforeend', '<div class="dock"><button type="button" class="btn" data-r="again">Not yet</button><button type="button" class="btn primary" data-r="got">Got it</button></div>');
       window.scrollTo(0, 0);
@@ -900,7 +905,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     put(top('', 'My stories') + '<h1>My story bank</h1><p class="lead">' + (l.length ? 'Tap a story to change it, to use it for more questions, or to delete it.' : 'No stories yet. Your first one can answer two or three questions.') + '</p>' +
       (l.length ? '<ol class="rows2">' + l.map(card).join('') + '</ol>' : '') +
       '<div class="go">' + (w ? '<a class="btn' + (l.length ? '' : ' primary') + ' big" ' + to('q=' + w) + '>' + (l.length ? 'Write the next story' : 'Write my first story') + '</a>' : '') + (l.length || about.length ? '<button type="button" class="btn big" id="all">Copy all my stories</button>' : '') + '</div>' +
-      (about.length ? fold('My answers about me', String(about.length), '<ol class="rows2">' + about.map(function (x) { return '<li><a ' + to('q=' + x.pid) + '><span class="t"><b>' + esc(S.name(S.kindOf(x.pid) || { id: '', ask: x.name })) + '</b><small class="res">' + esc(x.s || x.text || x.a || x.t || x.r) + '</small></span></a></li>'; }).join('') + '</ol>') : '') +
+      (about.length ? '<h2 class="sub">My answers about me</h2><ol class="rows2">' + about.map(function (x) { return '<li><a ' + to('q=' + x.pid) + '><span class="t"><b>' + esc(S.name(S.kindOf(x.pid) || { id: '', ask: x.name })) + '</b><small class="res">' + esc(x.s || x.text || x.a || x.t || x.r) + '</small></span></a></li>'; }).join('') + '</ol>' : '') +
       (l.length || about.length ? (window.Sync ? '' : '<p class="muted small">They are only in this browser. Copy them now and then, and keep the copy.</p>') : ''));
     if ($('all')) $('all').onclick = function () {
       P.copyText('My interview stories, ' + P.today() + '\n\n' + l.concat(about).map(function (x) {
@@ -913,9 +918,8 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     var b = beh(), x = S.read(b, sid), k = x.pid && S.kindOf(x.pid), q = S.question(k ? x.pid : S.lead('proudest', ROLE), ROLE), fit = S.fits(b, sid, ROLE);
     // First what it is used for, then what it can answer too, then the other questions that are asked often.
     var may = k ? S.also(k) : [], l = fit.concat(may, S.kinds.filter(function (y) { return y.n > 8 && S.ofRole(y.id, ROLE); })).filter(function (y, i, all) { return all.indexOf(y) === i && !S.question(y.ids[0], ROLE).talk; });
-    put(top('view=bank', 'My story bank') + '<article class="q"><h1>' + esc(x.name) + '</h1><label class="field"><b>Name</b><input type="text" data-f="title" value="' + esc(x.title) + '" placeholder="' + esc(x.name) + '" autocomplete="off"></label>' + formHtml(x, q) +
-      fold('Which questions can it answer?', String(fit.length), '<div class="pick" id="fit" role="group" aria-label="Questions">' + l.map(function (y) { return '<button type="button" data-k="' + y.id + '" aria-pressed="' + (fit.indexOf(y) >= 0) + '">' + esc(S.name(y)) + '</button>'; }).join('') + '</div><p class="muted small" id="fitNote" role="status"></p>') +
-      fold('More detail', '', feedback('my story')) + '</article>' +
+    put(top('view=bank', 'My story bank') + '<article class="q two"><div><h1>' + esc(x.name) + '</h1><label class="field"><b>Name</b><input type="text" data-f="title" value="' + esc(x.title) + '" placeholder="' + esc(x.name) + '" autocomplete="off"></label>' + formHtml(x, q) + '</div>' +
+      P.panel([['fit', 'Questions it can answer', '<div class="pick" id="fit" role="group" aria-label="Questions">' + l.map(function (y) { return '<button type="button" data-k="' + y.id + '" aria-pressed="' + (fit.indexOf(y) >= 0) + '">' + esc(S.name(y)) + '</button>'; }).join('') + '</div><p class="muted small" id="fitNote" role="status"></p>', String(fit.length)], ['more', 'Get feedback', feedback('my story').replace(/^<h2>.*?<\/h2>/, '')]], 'What to do with this story') + '</article>' +
       (fit.length ? '<div class="dock"><a class="btn" id="tell" ' + to('q=' + S.lead(fit[0].id, ROLE) + '&tell=1') + '>Tell it out loud</a></div>' : ''), fit.length);
     edit(sid, q);
     $('fit').onclick = function (e) {
@@ -925,7 +929,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       P.update(function (s) { S.use(s.beh = s.beh || {}, p, on ? '' : sid); });
       var is = S.fits(beh(), sid, ROLE).map(function (y) { return y.id; });
       each('[data-k]', function (w) { w.setAttribute('aria-pressed', is.indexOf(w.getAttribute('data-k')) >= 0); });
-      main.querySelector('#fit').closest('details').querySelector('summary span').textContent = is.length;
+      main.querySelector('[data-pane="fit"] small').textContent = '(' + is.length + ')';
       $('fitNote').textContent = on && is.indexOf(z.getAttribute('data-k')) >= 0 ? 'You wrote it for this question, so it stays there.' : '';
     };
     $('copy').onclick = function () { keep(); var y = S.read(beh(), sid); if (y) P.copyText(ask4help(y, q, {}), this); };
@@ -943,11 +947,9 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     if (e) {
       var l = S.expect(e, ROLE), w = S.would[e.id], sure = l.every(function (x) { return x.sure; });
       var list = function (y) { return '<ol class="rows2">' + y.map(function (x) { return row(x.pid, { own: true, name: x.v.name, sub: S.brief(S.question(x.pid, ROLE, true).ask), more: '&employer=' + e.id + '&value=' + x.v.id }); }).join('') + '</ol>'; };
-      // A long list, such as the 16 principles of Amazon, shows its first half.
-      var cut = l.length > 10 ? Math.ceil(l.length / 2) : l.length, have = l.filter(function (x) { return S.forQ(b, x.pid); }).length;
-      h += (l.length ? '<h2 class="sub">' + (l.length === 1 ? 'What they look for' : 'A story for each of its ' + l.length + ' values') + (have ? ' <span class="muted">' + have + ' of ' + l.length + '</span>' : '') + '</h2>' + list(l.slice(0, cut)) + (cut < l.length ? fold('More values', String(l.length - cut), list(l.slice(cut))) : '') : '<p>' + esc(e.name) + ' has no published list of values. Prepare the questions they ask most.</p>') +
-        (w ? fold('What would you do?', many(w.length, 'question'), '<div class="would">' + w.map(function (x) { return fold(x[1], '', '<p>' + esc(x[2]) + '</p><p class="muted small">' + esc(x[0]) + '</p>'); }).join('') + '</div>') : '') +
-        fold('More detail', '', details(e, l, sure));
+      var have = l.filter(function (x) { return S.forQ(b, x.pid); }).length;
+      h += '<div class="answer"><div>' + (l.length ? '<h2 class="sub">' + (l.length === 1 ? 'What they look for' : 'A story for each of its ' + l.length + ' values') + (have ? ' <span class="muted">' + have + ' of ' + l.length + '</span>' : '') + '</h2>' + list(l) : '<p>' + esc(e.name) + ' has no published list of values. Prepare the questions they ask most.</p>') + '</div>' +
+        P.panel([w && ['would', 'What would you do?', w.map(function (x) { return '<section class="would"><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p><p class="muted small">' + esc(x[0]) + '</p></section>'; }).join(''), w.length], ['more', 'About their interviews', details(e, l, sure)]], 'More about ' + e.name) + '</div>';
     }
     put(h);
     $('emp').onchange = function () {
@@ -1011,8 +1013,8 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       P.update(function (s) { var y = s.beh = s.beh || {}; (y.choices = y.choices || {})[kind] = { at: P.today(), right: right, n: had.length }; });
       put(top('view=pick', 'Pick the best answer', DRILL[kind][0]) + '<div class="score"><h1 tabindex="-1">You had ' + right + ' of ' + had.length + '</h1><p>' + (miss.length ? 'The wrong ones come back first next time.' : 'All of them. Well done.') + '</p></div>' +
         next('Next', kind === 'pick' ? 'Use it in a story of your own' : DRILL[kind][0], kind === 'pick' ? S.nextWrite(beh(), ROLE) ? 'q=' + S.nextWrite(beh(), ROLE) : 'practice=1' : 'drill=' + kind, kind === 'pick' ? S.nextWrite(beh(), ROLE) ? 'Write a story' : 'Tell a story' : 'Again with other questions') +
-        (miss.length ? fold('The wrong ones', String(miss.length), '<dl class="ex">' + miss.map(function (y) { return '<dt>' + fmt(y.c.situation || y.c.q || y.c.t) + '</dt><dd>' + (kind === 'match' ? '<b>' + esc(valueName(y.c.a)) + '.</b> ' : '') + fmt(y.c.why || y.c.note) + '</dd>'; }).join('') + '</dl>' +
-          '<p class="tools"><button type="button" class="btn" id="copy">Copy my result</button></p>', true) : ''));
+        (miss.length ? '<h2 class="sub">The wrong ones</h2><dl class="ex">' + miss.map(function (y) { return '<dt>' + fmt(y.c.situation || y.c.q || y.c.t) + '</dt><dd>' + (kind === 'match' ? '<b>' + esc(valueName(y.c.a)) + '.</b> ' : '') + fmt(y.c.why || y.c.note) + '</dd>'; }).join('') + '</dl>' +
+          '<p class="tools"><button type="button" class="btn" id="copy">Copy my result</button></p>' : ''));
       window.scrollTo(0, 0);
       main.querySelector('h1').focus({ preventScroll: true });
       if ($('copy')) $('copy').onclick = function () {

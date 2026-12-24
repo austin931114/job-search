@@ -98,6 +98,15 @@ ok('every job family has a recruiter, a technical and a final round, each with a
   assert.ok(jobs.length > 15, jobs.length); assert.strictEqual(rounds.length, 0); assert.deepStrictEqual(bad, []);
 });
 
+ok('a question that started again on the site is not repeated', () => {
+  const dir = path.join(TMP, 'reset'); fs.mkdirSync(dir);
+  const L = learner(path.join(dir, 'log.jsonl'));
+  L.run('start --topic dns --no-task'); const ref = L.now().ref; L.run('followup'); L.run('rate ' + ref + ' again'); L.run('end');
+  const put = (at) => fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify({ id: 'x', rev: 1, parts: { [JSON.stringify(['resetAt', ref])]: { at, r: 1, v: at } } }));
+  put(1); assert.strictEqual(L.run('start --again').code, 0); assert.deepStrictEqual(L.s().queue.map((x) => x.ref), [ref]); L.run('end');
+  put(Date.now()); assert.match(L.run('start --again').out, /No question is rated Not yet/);
+});
+
 ok('an employer card and a set', () => {
   const L = learner(), id = L.run('find elevenlabs').out.match(/Employer cards: (\S+)/)[1];
   assert.strictEqual(L.run('start --card ' + id + ' --round final').code, 0);
