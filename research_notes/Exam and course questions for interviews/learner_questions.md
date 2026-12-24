@@ -47,13 +47,13 @@ The last column names the quick quiz question of 2026-12-23 that teaches the sam
 | [A Lambda function ends with "signal: killed". Why?](https://stackoverflow.com/questions/59057934) | 145 | 170,000 | 2019 | `lambda` | xaws-05 |
 | [A new CloudFormation stack is in ROLLBACK_COMPLETE, and I can't update it. What now?](https://stackoverflow.com/questions/57932734) | 195 | 166,000 | 2019 | `cfn` |  |
 | [Lambda says "Read-only file system" when I save a file. Why?](https://stackoverflow.com/questions/39383465) | 142 | 162,000 | 2016 | `lambda` | xaws-04 |
-| [Why does my Lambda function write no logs to CloudWatch?](https://stackoverflow.com/questions/37382889) | 122 | 137,000 | 2016 | `lambda` |  |
+| [Why does my Lambda function write no logs to CloudWatch?](https://stackoverflow.com/questions/37382889) | 122 | 137,000 | 2016 | `lambda` | xaws-06 |
 | [What makes a subnet public or private?](https://serverfault.com/questions/556363) | 74 | 131,000 | 2013 | `vpc` |  |
 | [A Lambda function times out after 3 seconds. Why?](https://stackoverflow.com/questions/62948910) | 124 | 127,000 | 2020 | `lambda` |  |
 | [What is the difference between a query and a scan in DynamoDB?](https://stackoverflow.com/questions/43452219) | 123 | 94,000 | 2017 | `dynamo` | xaws-09 |
 | [How do I serve index.html for subfolders with S3 and CloudFront?](https://stackoverflow.com/questions/31017105) | 157 | 67,000 | 2015 | `cdn` | xaws-07 |
 | [CloudFormation asks for CAPABILITY_IAM. What is it?](https://stackoverflow.com/questions/41246108) | 99 | 58,000 | 2016 | `cfn` | xaws-13 |
-| [What does the visibility timeout of an SQS queue do?](https://stackoverflow.com/questions/28713366) | 33 | 44,000 | 2015 | `messages` |  |
+| [What does the visibility timeout of an SQS queue do?](https://stackoverflow.com/questions/28713366) | 33 | 44,000 | 2015 | `messages` | xaws-12 |
 | [Bedrock says that on-demand throughput isn't supported for a model. What now?](https://stackoverflow.com/questions/79428475) | 4 | 18,000 | 2025 | `ml` | xai-16 |
 
 ### Containers

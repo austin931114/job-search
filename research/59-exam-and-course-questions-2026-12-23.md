@@ -13,7 +13,7 @@ Which questions of certifications, university courses and learners also come up 
 
 ## How the ranking works
 
-1. **Interview reports**, counted in the notes [43](43-question-bank-amazon-2026-12-23.md) to [47](47-question-bank-program-supply-behavioral-2026-12-23.md) and in the new question banks of 2026-12-23. This decides the order.
+1. **Interview reports**, counted in the notes [43](43-amazon-question-gap-audit-2026-12-23.md) to [47](47-question-bank-program-supply-2026-12-23.md) and in the new question banks of 2026-12-23. This decides the order.
 2. **Certifications:** the official exam guides and 51 official sample questions of AWS, and the published objectives of CompTIA Network+ and Linux+.
 3. **Courses:** 28 networking and distributed systems exams, 36 operating system and database exams, and 95 exams, homework sets and quizzes on Python, statistics, machine learning and language models. Each one has public answers.
 4. **Learners:** 7,015 questions with the most votes on Stack Exchange, and the public lists of AWS re:Post.
@@ -30,25 +30,25 @@ Reports: support interviews at Amazon and AWS, plus other support, IT and infras
 | Kubernetes | 42 (4 + 38) | | 27,290 | 5 |
 | Scripts and easy code | 40 (5 + 35) | Automation is 17 percent of Linux+ | bash 141,773 | 4 |
 | SQL and databases | 40 (13 + 27) | Joins 10, grouping 10, indexes 8, transactions 8 of 36 exams | SQL 126,594 | 7 |
-| Spark, Hadoop and Kafka | 36 (36 + 0) | Data Engineer Associate | | 0, the site has its own topics for it |
+| Spark, Hadoop and Kafka | 36 (36 + 0) | Data Engineer Associate | | 0, the site had 92 |
 | Monitoring and incidents | 34 (5 + 29) | 6 of 51 AWS samples, the most of all topics | | 2 |
 | Algorithm puzzles | 32 (0 + 32) | | | 1 |
 | TCP and UDP | 31 (20 + 11) | 13 of 28 exams | 28,870 | 4 |
-| Processes, threads and the kernel | 31 (9 + 22) | Processes 21, threads and locks 17 of 36 exams | threads 41,426 | 3 |
+| Processes, threads and the kernel | 31 (9 + 22) | Processes 21, threads and locks 17 of 36 exams | threads 41,426 | 0, the site had 77 on processes and operating systems |
 | Docker | 30 (12 + 18) | | 123,651 | 6 |
 | DNS | 29 (16 + 13) | 12 of 28 exams | 24,769 | 3 |
 | Slow server | 29 (17 + 12) | Virtual memory 20 of 36 exams | | 1 |
 | IP, subnets and NAT | 26 (12 + 14) | Routing 17, addresses 9, NAT 6 of 28 exams | | 1 |
-| Releases and pipelines | 26 (8 + 18) | Deployment is 22 percent of the Developer exam | | 1 |
+| Releases and pipelines | 26 (8 + 18) | Testing and deployment are 22 percent of the Developer exam | | 1 |
 | Windows and Microsoft 365 | 26 (8 + 18) | No source in this search | | 0 |
 | Disks and files | 23 (15 + 8) | Files 18 of 36 exams | | 1 |
 | Load balancers and CDN | 22 (9 + 13) | 7 of 28 exams | nginx 22,893 | 2 |
 | Terraform and CloudFormation | 19 (6 + 13) | | 9,712 | 3 |
 | Boot and services | 18 (15 + 3) | Services and users are 20 percent of Linux+ | systemd 13,078 | 2 |
-| Permissions, SSH and logins | 17 (11 + 6) | Security is 18 percent of Linux+ | SSH 63,783 | 5 |
+| Permissions, SSH and logins | 17 (11 + 6) | Security is 18 percent of Linux+ | SSH 63,783 | 4 |
 | Lambda and API Gateway | 12 (12 + 0) | 4 of 51 AWS samples | 12,969 | 3 |
 | HTTP and browser rules | 14 (10 + 4) | 6 of 28 exams | 134,118 | 2 |
-| S3 and IAM | 10 (4 + 6) | Keys, rights and storage are in every AWS exam | 36,349 | 8 |
+| S3 and IAM | 10 (4 + 6) | IAM 3 and encryption keys 3 of 51 AWS samples | 36,349 | 5 |
 | Firewalls | 10 (4 + 6) | | | 2 |
 | TLS | 8 (6 + 2) | 7 of 28 exams | 48,684 | 2 |
 | Git | 5 (2 + 3) | | 267,009 | 4 |
@@ -64,7 +64,7 @@ Reports: 163 rows of the new bank for AI engineers, before tonight's search adde
 | How language models work: tokens, sampling, tuning | 29 | Attention 21, fine-tuning 18, tokens 17 | 5 |
 | Agents and tools | 27 | 14. Most skills of all topics in the generative AI developer exam (11 of 98) | 4 |
 | Assistants over documents (RAG) | 25 | 5. In that exam: 9 of 98 skills | 4 |
-| Practical Python, building and repairing | 27 | Python basics 15 to 17 | 13, shared with the developer |
+| Practical Python, building and repairing | 27 | Python basics 15 to 17 | 12, shared with the developer |
 | An AI feature in production, cost and speed | 12 | In that exam: cost 8, monitoring 5 of 98 | 2 |
 | Tests and graders (evals) | 5 | 12. In that exam: 10 of 98 | 1 |
 | Machine learning basics: metrics, splits, penalties | Asked in data and AI interviews (note 46) | Metrics 39, overfitting 34, splits 17 | 6 |
@@ -85,9 +85,9 @@ Reports: 86 rows of the new bank for developers, before tonight's search added t
 | System design | few | | 2 |
 | HTTP, Git, Docker and SQL | few in this bank, many in the support banks | Git 267,009, Docker 123,651 | shared with support |
 
-## The ten topics that all four sources share
+## The ten questions where the sources agree most
 
-In the order of the interview reports. Each one is in interviews, in a certification or course, and among the most read questions of learners.
+In the order of the interview reports. Each topic also comes up in a certification, a course or the most read learner questions.
 
 1. How do you find the cause of a fault you have never seen?
 2. How do you delete duplicate rows and keep one, and how do inner and outer joins differ?
@@ -114,7 +114,7 @@ In the order of the interview reports. Each one is in interviews, in a certifica
 
 82 of the 118 carry the support role, 59 the DevOps role and 56 the role for data and AI jobs. The files wait in the shared notes folder until the rebuild of the site takes them in. `subjects.json` next to them gives the topic of each question.
 
-No new answer part was written. The AWS exam guides, the courses and the learner lists were compared with the site's answers, and what was missing was already taken by the three other searches of tonight (notes 56 to 58).
+No new answer part has been written so far. The three other searches of tonight (notes 56 to 58) had already taken most of the gaps that showed up here.
 
 ## AWS facts that changed, found on the way
 
