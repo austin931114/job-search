@@ -1,6 +1,6 @@
 # Main checks: new and changed texts, facts that change, charts, quiz and tasks (2026-12-24)
 
-369 facts: 351 right, 10 partly right, 3 wrong, 1 out of date, 4 not confirmed. The errors are explained in `research/63-check-support-cloud.md`. The texts were read at commit `1059107c`, and what was added later that day at `f31af2b5`.
+369 facts: 352 right, 9 partly right, 3 wrong, 1 out of date, 4 not confirmed. The errors are explained in `research/63-check-support-cloud.md`. The texts were read at commit `1059107c`, and what was added later that day at `f31af2b5`.
 
 Each line: item, fact, verdict, source, note.
 
@@ -143,7 +143,7 @@ Each line: item, fact, verdict, source, note.
 - devops#iis next[0] | a worker process ends after a time without requests | right | https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/processmodel
 - linux#cachefiles table | Chrome cache folders on Linux, macOS and Windows | right | https://chromium.googlesource.com/chromium/src/+/main/docs/user_data_dir.md
 - sup-ch-ec2 html (text after commit 1059107c) | AWSSupport-TroubleshootRDP: an instance without Systems Manager needs Action=FixAll and AllowOffline=true; the runbook stops it and makes an image first | right | https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootrdp.html
-- linux#kernel deep[1] | the system call number goes in eax on x86-64 | partly right | https://man7.org/linux/man-pages/man2/syscall.2.html | the man page names rax; eax is its lower half
+- linux#kernel deep[1] | the system call number goes in eax on x86-64 | right | https://man7.org/linux/man-pages/man2/syscall.2.html | the page said rax until May 2025; the kernel reads eax
 - linux#pubkey breaks[4], ssh more | OpenSSH 10.0 uses a post-quantum key exchange by default | partly right | https://www.openssh.com/pq.html | reported by A, confirmed: default since 9.0
 - linux#sim-502 steps[9], linux#sc-service fix | after the start limit the service needs reset-failed first | wrong | https://man7.org/linux/man-pages/man5/systemd.unit.5.html | reported by A, confirmed in systemd.unit.xml: may be started by hand after the interval
 - gp3 ex | after a change from gp2 to gp3 a 2 TiB volume starts at 3,000 IOPS, the customer must provision 6,144 | not confirmed | https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html | AWS pages disagree: the EBS guide (ebs-modify-volume.html) says that AWS keeps the gp2 performance or gives the gp3 baseline, whichever is higher; the API reference (API_ModifyVolume.html) and the CLI page say that the default is 3,000 when the type changes

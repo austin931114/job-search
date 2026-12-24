@@ -2,11 +2,13 @@
 
 This report covers six areas of the study site: net, linux, web, aws, trouble and customer. Part 1 lists wrong facts. Part 2 lists missing topics. The texts were read at commit `1059107c`, and the texts added later that day at `f31af2b5`. The line numbers were checked again at `00663b61`. Paths start at `site/data/`.
 
+**Status:** the 14 errors of Part 1 were corrected on the site on the same day, in commit `9862ad0f`. "Now" and the line numbers show the texts from before. The missing topics of Part 2 are still open.
+
 The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12-24.md` is another report. It lists the gaps of the special areas of AWS support, which are not repeated here.
 
 ## Result
 
-- **No answer is badly wrong.** There are 15 errors: 2 medium, 13 low.
+- **No answer is badly wrong.** There are 14 errors: 2 medium, 12 low.
 - **No quiz question has a wrong answer key.** All 771 questions of the six areas were read.
 - **Two topics are missing that candidates should know:** a slow LAMP server with Nginx, and a Java app that hangs.
 - 8 more topics are thin, and 11 need one follow-up or one line.
@@ -30,7 +32,7 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 **2. CloudTrail events older than 90 days** (`interview/web-topics-3.js:1160`, topic `web#trail`)
 
 - **Now:** "Data events, such as reading a file in S3, and anything older than 90 days. For those, set up a trail or an event data store."
-- **Correct:** "Data events, such as reading a file in S3, and anything older than 90 days. For those, set up a trail. An event data store (CloudTrail Lake) is only for customers who already use it: it takes no new ones since May 31, 2026."
+- **Correct:** "Data events, such as reading a file in S3, and anything older than 90 days. For those, set up a trail. An event data store (CloudTrail Lake) is only for customers who already use it: it has taken no new ones since May 31, 2026."
 - **Checked:** [AWS on CloudTrail Lake](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 - **Serious:** medium. A new customer can't follow the advice. The site has it right in `guide/changes.js:453` and `media.js:135`.
 
@@ -47,8 +49,8 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 
 - **Now, line 110:** "Check it in a second place." with the command `last -x reboot shutdown | head`
 - **Now, topic:** `last -x reboot shutdown | head     # a reboot with no shutdown before it: not clean`
-- **Correct:** keep the command and add: "On Debian 13 and Ubuntu 26.04, `last` is missing until you install the package `wtmpdb`. `journalctl --list-boots` needs no extra package."
-- **Checked:** run. Ubuntu 26.04 has no `last`, and the package `wtmpdb` brings it. Amazon Linux 2023 has it. Source: [Debian 13 release notes](https://www.debian.org/releases/trixie/release-notes/issues.en.html).
+- **Correct:** keep the command and add: "Ubuntu 26.04 and Debian 13 come without `last`. The package `wtmpdb` brings it back, but it may not know older restarts. `journalctl --list-boots` needs no extra package."
+- **Checked:** run. Ubuntu 26.04 has no `last`, and the package `wtmpdb` brings it. Amazon Linux 2023 has it. The package keeps its own list, and takes over the old file `/var/log/wtmp` only if there is one (read in the Debian package). Source: [Debian 13 release notes](https://www.debian.org/releases/trixie/release-notes/issues.en.html).
 - **Serious:** low to medium. In a live Linux round the command isn't there. The site says it right in `interview/linux-review.js:143` and `interview/linux-practice.js:129`.
 
 **5. `nice` and other services** (`interview/linux-topics-1.js:501`, topic `linux#load`, place 47)
@@ -112,7 +114,7 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 **13. A CloudWatch alarm that opens an incident** (`guide/support-chains-deploy.js:114`, section `sup-chd-auto`, place 163)
 
 - **Now:** "a CloudWatch alarm can act directly: stop, terminate, reboot or recover the instance, notify through SNS, or open an OpsItem or an incident."
-- **Correct:** "a CloudWatch alarm can act directly: stop, terminate, reboot or recover the instance, notify through SNS, or open an OpsItem. It opens an incident only in accounts that already use Incident Manager, which takes no new customers since November 7, 2025."
+- **Correct:** "a CloudWatch alarm can act directly: stop, terminate, reboot or recover the instance, notify through SNS, or open an OpsItem. It opens an incident only in accounts that already use Incident Manager, which has taken no new customers since November 7, 2025."
 - **Checked:** [AWS on Incident Manager](https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-availability-change.html).
 - **Serious:** low.
 
@@ -123,13 +125,6 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 - **Correct:** "OpenSSH 10.0 (April 2025) dropped DSA keys. A post-quantum key exchange has been the default since 9.0 (April 2022)." The explanation in brackets can stay.
 - **Checked:** [OpenSSH](https://www.openssh.com/pq.html). Version 10.0 only changed the method.
 - **Serious:** low.
-
-**15. The number of a system call** (`interview/linux-topics-3.js:194`, topic `linux#kernel`, place 43)
-
-- **Now:** "The system call number goes in eax, and the result comes back in rax."
-- **Correct:** "The system call number goes in rax, and the result comes back in rax, too."
-- **Checked:** [syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html). `eax` is the lower half of `rax`.
-- **Serious:** very low.
 
 ### AWS's own pages disagree
 
@@ -147,7 +142,7 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 
 ### Looks wrong, but is right
 
-Nobody needs to check these again: S3 serves 11,000 reads per second for each prefix (since November 20, 2026). macOS 27 no longer takes the old update commands. Microsoft 365 E3 costs 39 dollars and E5 60. Amazon Linux 2027 is a preview since September 3, 2026. SnapStart works with container images since September 2026.
+Nobody needs to check these again: S3 serves 11,000 reads per second for each prefix (since November 20, 2026). macOS 27 no longer takes the old update commands. Microsoft 365 E3 costs 39 dollars and E5 60. Amazon Linux 2027 is a preview since September 3, 2026. SnapStart works with container images since September 2026. On x86-64, the number of a system call goes in `eax` (`interview/linux-topics-3.js:194`): the [manual page](https://man7.org/linux/man-pages/man2/syscall.2.html) said `rax` until [May 2025](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/log/man/man2/syscall.2), and the first version of this report listed it as an error by mistake.
 
 ## Part 2: missing topics
 
@@ -272,7 +267,7 @@ Nobody needs to check these again: S3 serves 11,000 reads per second for each pr
 
 ## What was checked
 
-- **1,376 comparisons** with an official page or a command. A few facts were checked twice. 1,347 were right.
+- **1,376 comparisons** with an official page or a command. A few facts were checked twice. 1,348 were right.
 - **New and changed texts first:** in what was added or changed after review 62, a script found 432 sentences with a number, a limit, a version or a date, in 174 items. 111 of these items have at least one fact compared with a source. The other 63 hold made-up case numbers, advice, or facts that another item already covers.
 - **Then the older texts:** two researchers read all older lines of net, linux, trouble, web and aws. They compared 412 and 595 facts.
 - **Quiz:** all 771 questions, with every option.
@@ -294,13 +289,13 @@ The lists of all checked facts and the full evidence for the gaps are in `resear
 
 ## The 10 most important fixes
 
-1. **Add the slow LAMP server and how Nginx works** (net, next to `web#web-servers`). Reported for AWS support in late 2025, and nowhere on the site.
-2. **Correct the cloned Beanstalk environment** in three places (`web#eb`, `cicd-12`, word Platform branch). A clone stays on the retired branch.
-3. **Add the Java app that hangs or runs out of memory** (linux, topic Processes). It counts most for software companies.
-4. **Correct `web#trail`:** CloudTrail Lake takes no new customers, so set up a trail.
-5. **Correct the log line after a Lambda crash** (`web#api-codes`).
-6. **Say that `last` is missing on Debian 13 and Ubuntu 26.04** (`linux#sc-restarted`, `linux#reboots`).
-7. **Correct the NAT gateway:** it drops fragments of TCP and ICMP, not of UDP (`network#natgw`).
-8. **Correct `nice`:** against a separate service, use `CPUWeight=` (`linux#load`).
-9. **Correct `reset-failed`:** after 10 seconds a normal start works (`linux#sim-502`, `linux#sc-service`).
-10. **Add two follow-ups:** the fields of a TCP header (`network#handshake`) and single sign-on to AWS accounts (`web#sso` or topic IAM).
+1. Open: **add the slow LAMP server and how Nginx works** (net, next to `web#web-servers`). Reported for AWS support in late 2025, and nowhere on the site.
+2. Done: **correct the cloned Beanstalk environment** in three places (`web#eb`, `cicd-12`, word Platform branch). A clone stays on the retired branch.
+3. Open: **add the Java app that hangs or runs out of memory** (linux, topic Processes). It counts most for software companies.
+4. Done: **correct `web#trail`:** CloudTrail Lake takes no new customers, so set up a trail.
+5. Done: **correct the log line after a Lambda crash** (`web#api-codes`).
+6. Done: **say that `last` is missing on Debian 13 and Ubuntu 26.04** (`linux#sc-restarted`, `linux#reboots`).
+7. Done: **correct the NAT gateway:** it drops fragments of TCP and ICMP, not of UDP (`network#natgw`).
+8. Done: **correct `nice`:** against a separate service, use `CPUWeight=` (`linux#load`).
+9. Done: **correct `reset-failed`:** after 10 seconds a normal start works (`linux#sim-502`, `linux#sc-service`).
+10. Open: **add two follow-ups:** the fields of a TCP header (`network#handshake`) and single sign-on to AWS accounts (`web#sso` or topic IAM).
