@@ -179,7 +179,7 @@ const log = (t) => (t.state.log || []).map((e) => [e.kind, e.id, e.rate]);
   same('the countdown goes down', t.at('#count'), '15');
   t.click('#pause');
   t.wait(30);
-  same('paused: the clock stands and nothing is said', [t.at('#pause'), t.at('#count'), t.now], ['Go on', '', null]);
+  same('paused: the clock stands and nothing is said', [t.at('#pause'), t.at('#count'), t.now], ['Continue', '', null]);
   t.click('#pause');
   same('go on: the same seconds are left', [t.at('#pause'), t.at('#count')], ['Pause', '15']);
   t.wait(15);
@@ -216,7 +216,7 @@ const log = (t) => (t.state.log || []).map((e) => [e.kind, e.id, e.rate]);
 {
   const t = open('listen.html?topic=dns&role=support').click('#start');
   t.hide();
-  same('the screen locks: it pauses, so no question is lost', [t.at('#pause'), t.now], ['Go on', null]);
+  same('the screen locks: it pauses, so no question is lost', [t.at('#pause'), t.now], ['Continue', null]);
   t.wait(60);
   same('and stays paused', where(t), 'Question 1 of 3');
   const u = open('listen.html?topic=dns&role=support').click('#start');

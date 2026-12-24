@@ -95,7 +95,8 @@ function parse(html) {
 function seen(e) { return typeof e === 'string' ? e : (e.tag === 'details' && !e.open ? e.kids.filter((k) => k.tag === 'summary') : e.kids).map(seen).join(' '); }
 const text = (e) => (e ? seen(e).replace(/\s+/g, ' ').trim() : '');
 // The links and buttons that a reader sees, without the words that have an explanation.
-const controls = (e) => e.querySelectorAll('a, button, summary').filter((x) => { for (let d = x.parentNode; d; d = d.parentNode) if (d.tag === 'details' && !d.open && x.parentNode !== d) return false; return !x.is('button.term'); });
+// The row of numbers counts as one control: it is the same on every page.
+const controls = (e) => e.querySelectorAll('a, button, summary').filter((x) => { if (x.hasAttribute('data-q')) return false; for (let d = x.parentNode; d; d = d.parentNode) if (d.tag === 'details' && !d.open && x.parentNode !== d) return false; return !x.is('button.term'); });
 const primary = (e) => e.querySelectorAll('.primary').map(text);
 
 // ---------------------------------------------------------------- a tab of a browser
@@ -185,7 +186,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
       // The question stands alone: no answer, no rating, one large button. In a deep dive too: below, both are compared.
       if (quick) {
         const open = parse(L.question(r, q, true)), tools = controls(open).length + controls(a).length;
-        if (ask.querySelector('.answer, .dock, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
+        if (ask.querySelector('.answer, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
         if (primary(ask).join() !== 'Show the answer' || primary(open).join() !== 'Got it') say('one', primary(ask).concat(primary(open)).join());
         if (controls(ask).length > 9 || tools > 15) say('few', controls(ask).length + ' and ' + tools);
       }
@@ -328,7 +329,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('the page starts on the first screen, with the menu on Questions', [t.at('h1'), t.menu, t.has('.dock')], [F.name, 'learn.html', false]);
   check('it says how many questions there are, and how long they take', /^5 questions, about 10 minutes$/.test(t.at('.lead')), t.at('.lead'));
   t.click('.btn.primary');
-  same('Start opens the first question, alone', [t.q, t.at('.where'), t.segs, t.has('.answer'), t.has('.dock'), t.at('.hint')], [F.core[0], 'Question 1 of 5', 'now - - - -', false, false, 'Say your answer out loud first.']);
+  same('Start opens the first question, alone', [t.q, t.at('.where'), t.segs, t.has('.answer'), t.box.querySelectorAll('.dock button').map(text), t.at('.hint')], [F.core[0], 'Question 1 of 5', 'now - - - -', false, ['Show the answer'], 'Say your answer out loud first.']);
   check('the focus is on the question', El.active.tag === 'h1', El.active.tag);
   t.key('1');
   same('a rating before the answer does nothing', [t.q, t.log], [F.core[0], []]);
@@ -437,7 +438,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('the last screen says how many older questions the mock interview has', [picked.older, two.at('.nextup').indexOf('The same ' + n + ' questions and 2 older ones, out loud, about ' + (n + 2) + ' minutes') > 0], [2, true]);
   // Some are answered, one of them by its address: the others are next.
   const some = goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(s.refs[n - 2]) + '&role=support'); some.rate('got'); some.rate('got');
-  same('with open questions the last screen says how many are done, and the others are next', [some.at('h1')].concat(card(some).slice(0, 3)), ['2 of ' + n + ' questions done', 'The other ' + (n - 2) + ' questions', 'About ' + 2 * (n - 2) + ' minutes', ['Go on with question 1']]);
+  same('with open questions the last screen says how many are done, and the others are next', [some.at('h1')].concat(card(some).slice(0, 3)), ['2 of ' + n + ' questions done', 'The other ' + (n - 2) + ' questions', 'About ' + 2 * (n - 2) + ' minutes', ['Continue with question 1']]);
   same('and the button leads there', some.click('.nextup a').q, s.refs[0]);
   const test = goto('learn.html?set=1&job=' + W.StudyMap.jobs()[0].id + '&kind=test&time=1d&role=support');
   check('a set for an online test ends with a quick quiz', /Then comes a quick quiz\./.test(test.at('.all')), test.at('h1') + ' ' + test.at('.all'));
@@ -639,9 +640,9 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.click('.dock .primary');
   same('it opens the first question', [t.q, t.has('.answer')], [F.core[0], false]);
   t.rate('got'); t.go(-2);
-  same('when some are answered it goes on with the next one', primary(t.box), ['Go on with question 2']);
+  same('when some are answered it goes on with the next one', primary(t.box), ['Continue with question 2']);
   t.click('.stepline .back');
-  same('the way back leads to the first screen', [t.at('h1'), primary(t.box)], [F.name, ['Go on with question 2']]);
+  same('the way back leads to the first screen', [t.at('h1'), primary(t.box)], [F.name, ['Continue with question 2']]);
   t.w.Ask.how = () => null; t.go(-1);
   same('without a text its address opens the first screen of the topic, and no link to it', [t.at('h1'), /more=/.test(t.address), t.has('[data-go="how"]')], [F.name, false, false]);
   t.w.Ask.how = way;

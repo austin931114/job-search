@@ -271,7 +271,7 @@ check('with a plan: the next step, and the choices are closed', /Next: Cloud sup
   check('a plan whose topics have no concepts has no such row', none(job('aws-support', 'recruiter', '1d')) && none(job('procure', 'tech', '1d')));
 }
 check('it offers the questions to repeat', /Repeat 4 questions/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));
-check('"Go on" is the next step of the plan', H.step(p) === hrefs(X.next(p))[0].replace(/&amp;/g, '&'), H.step(p));
+check('"Continue" is the next step of the plan', H.step(p) === hrefs(X.next(p))[0].replace(/&amp;/g, '&'), H.step(p));
 check('an online test goes on with its quiz', /^practice\.html\?set=1&go=1&.*kind=test/.test(H.step(plan(test))), H.step(plan(test)));
 check('the jobs of the last plans are one tap away, and "No job yet"', H.offers().slice(0, 2).join() === 'job:aws-support,card:' + W.CARDS[2].id && H.offers().slice(-1)[0] === 'new:', H.offers().join());
 check('a second interview is a job, not a plan of your own', H.offers(true).every((v) => /^(job|card):/.test(v)));

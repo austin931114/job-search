@@ -25,6 +25,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .sets summary { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; margin: 0; padding: 0.65rem 1.1rem; text-indent: 0; font-weight: 400; }
 .sets summary::before { display: none; }
 .sets .m { color: var(--good); font-weight: 600; }
+.sets .m.act { color: var(--accent); }
 .sets .ny { color: var(--warn); }
 .sets .in { padding: 0 1.1rem 0.8rem calc(2rem + 24px); }
 .qs { list-style: none; margin: 0; padding: 0; }
@@ -186,9 +187,9 @@ details.fold > .fold { margin-bottom: 0; }
   // How many questions of a set are rated Not yet. A set that was gone through has the green tick when there are none.
   function missed(s) { return s.refs.filter(function (r) { return A.state(r) === 'again'; }).length; }
   function row(p, s, open) {
-    var n = s.done ? missed(s) : 0;
+    var n = s.done ? missed(s) : 0, go = !s.done && window.Practice.goingOn(p.o, s);
     return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && p.next.set === s.num ? 'now' : '') + '"><details name="set"' + data('set', s.num) + (open ? ' open' : '') + '><summary><span class="tick"></span>' +
-      '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b></span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : s.learned ? '<span class="m">Learned</span>' : '') + '</summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
+      '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b></span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : go ? '<span class="m act">Part ' + (go.at + 1) + ' of ' + go.of + '</span>' : s.learned ? '<span class="m">Learned</span>' : '') + '</summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
   }
   function rows(p, sets, open) { return sets.length ? '<ol class="rows2 sets">' + sets.map(function (s) { return row(p, s, s.num === open); }).join('') + '</ol>' : ''; }
   // Sets by day: most of a day of study (set.day in data/plans.js). The rest is for what comes back from Review.
@@ -359,7 +360,7 @@ details.fold > .fold { margin-bottom: 0; }
     return '<p class="mixed">This plan has ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' : '') + l[l.length - 1] + '.</p>';
   }
   function body(p, now, open, n) {
-    return top(p, now) + next(p, now) + A.sheetRow(p.o) + '<div id="plans"></div>' + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
+    return top(p, now) + next(p, now) + A.sheetRow(p.o) + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends"><div id="plans"></div>' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
   }
 
   // ------------------------------------------------------------ changes to a plan. Its topics are changed in edit.html.

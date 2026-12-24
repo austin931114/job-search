@@ -289,7 +289,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
 
   // The words of the large button that leads to the first open question. begin: the ones for a fresh start.
-  function goLabel(r, begin) { var i = open(r); return i > 0 ? 'Go on with question ' + (i + 1) : i < 0 ? 'Start again' : begin; }
+  function goLabel(r, begin) { var i = open(r); return i > 0 ? 'Continue with question ' + (i + 1) : i < 0 ? 'Start again' : begin; }
   // The link to "How to answer", when there is one for the area of the topic.
   function howLink(r, cls) { return r.kind === 'topic' && A.how && A.how(r.topic.id) ? '<a class="' + cls + '" href="' + esc(to(r, -1)) + '&amp;more=how" data-go="how">How to answer questions like these</a>' : ''; }
 
@@ -592,8 +592,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
       '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' + (shown && r.depth === 'deep' ? '' : '<div class="look iv"></div>') +
       (shown ? K.tools(q.ref) + '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
-        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p><button type="button" class="btn primary big" data-act="open">Show the answer</button>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
-      '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '');
+        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
+      '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '<div class="dock"><button type="button" class="btn primary" data-act="open">Show the answer</button></div>');
   }
 
   // ------------------------------------------------------------ the last screen
@@ -623,7 +623,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (more === n ? esc(r.name) : more ? (n - more) + ' of ' + n + ' questions done' : done ? 'Set ' + r.set.num + ' is done' : set ? 'You learned set ' + r.set.num : plural(n, 'question') + ' done') + '</h1>' +
       '<p class="lead">' + (more === n ? plural(n, 'question') + ', about ' + plural(n * each, 'minute') : esc(set && !more ? r.set.title : r.name) + (/[.?!]$/.test(r.name) ? ' ' : n > 1 || /:/.test(r.name) ? '. ' : ': ') + score(r.refs) + '.' + (p && p.enough > 1 && r.set.num <= p.enough ? ' ' + p.sets.filter(function (s) { return s.done && !s.later; }).length + ' of ' + p.enough + ' sets done.' : '')) + '</p>';
     if (more === n) h += '<p><a class="btn primary big" href="' + esc(to(r, 0)) + '" data-go="0">Start</a></p>';
-    else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + plural(more * each, 'minute'), to(r, left), 'Go on with question ' + (left + 1), left);
+    else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + plural(more * each, 'minute'), to(r, left), 'Continue with question ' + (left + 1), left);
     else if (part(r)) h += part(r);
     else if (set) h += afterSet(r);
     else if (r.kind === 'list') h += next('Mock interview', 'The same ' + (n === 1 ? 'question' : n + ' questions') + ', out loud, about ' + plural(n, 'minute'), P.href('mock.html', 'list=' + r.list + (r.o ? SP.ctx(r.o) : '')), 'Start the mock interview');

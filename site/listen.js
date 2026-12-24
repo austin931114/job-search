@@ -230,7 +230,7 @@
       u.onerror = function (e) {
         if (mine !== token) return;
         if (/^(synthesis-unavailable|synthesis-failed|voice-unavailable|language-unavailable|audio-busy|audio-hardware)$/.test((e && e.error) || '')) noVoice();
-        else if (e && e.error === 'not-allowed') { pause(); show('Tap Go on to hear it', step.say); }
+        else if (e && e.error === 'not-allowed') { pause(); show('Tap Continue to hear it', step.say); }
         else done();
       };
       show(PHASE[step.part], step.say);
@@ -251,7 +251,7 @@
       else done();
     }, 1000);
   }
-  function button() { var b = el('pause'); if (b) b.textContent = S.on ? 'Pause' : 'Go on'; }
+  function button() { var b = el('pause'); if (b) b.textContent = S.on ? 'Pause' : 'Continue'; }
   function pause() { if (!S || !S.on) return; S.on = false; stop(); button(); show('Paused', el('say') ? el('say').textContent : ''); }
   function resume() {
     S.on = true; button();

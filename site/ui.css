@@ -43,6 +43,7 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 :root { --hl: #ffe98a; }
 @media (prefers-color-scheme: dark) { :root { --hl: #5c4a00; } }
 .tools { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: -0.35rem 0 -0.75rem -0.6rem; }
+.tools:empty { display: none; }
 .btn.big + .tools { margin: 0.75rem 0 0.25rem -0.6rem; }
 #learn > .btn.big:has(+ .tools) { margin-bottom: 0; }
 .tool { min-height: 44px; padding: 0 0.6rem; border: 0; border-radius: var(--radius-sm); background: none; color: var(--muted); font-size: 0.94rem; }
@@ -166,20 +167,27 @@ p.many label { display: inline-flex; align-items: center; gap: 0.6rem; }
 .cchart .t, .cchart .p { fill: var(--d-muted); }
 .cchart .s { text-anchor: start; }
 
-/* "Question 2 of 5" with its arrows and its menu, and the line of the parts (steps.js) */
-.jump { display: inline-flex; align-items: center; margin-left: auto; border: 1px solid var(--hair-strong); border-radius: 99px; background: var(--card); }
-.jump button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
-.jump button:active { transform: scale(0.96); }
-.jump button:disabled { color: var(--muted); opacity: 0.35; cursor: default; transform: none; }
-.jump [data-step="-1"]::before, .jump [data-step="1"]::before, .jump [data-step="menu"]::after { content: ""; width: 0.55em; height: 0.55em; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
-.jump [data-step="1"]::before { transform: rotate(-135deg); }
-.jump [data-step="menu"] { gap: 0.5em; padding: 0 0.35rem; }
-.jump [data-step="menu"]::after { width: 0.42em; height: 0.42em; margin-top: -0.25em; transform: rotate(-45deg); }
+/* "Question 2 of 5" opens the list of all questions. Under it the parts as tabs, and one number for each question (steps.js) */
+.jump { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; margin: 0 0 0 auto; padding: 0 0.25rem; border: 0; background: none; box-shadow: none; color: var(--text); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.jump::after { content: ""; width: 0.42em; height: 0.42em; margin-top: -0.25em; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(-45deg); }
 .jump .where { margin: 0; }
-.track { display: flex; align-items: center; gap: 8px; flex: 1 0 100%; grid-column: 1 / -1; }
-.track .segs { flex: 4 1 0; min-width: 0; }
-.track b { flex: 1; height: 5px; border-radius: 3px; background: var(--hair-strong); }
-.track b.on { background: var(--good); }
+.track { flex: 1 0 100%; grid-column: 1 / -1; min-width: 0; }
+.track .segs, .ptabs { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.track .segs::-webkit-scrollbar, .ptabs::-webkit-scrollbar { display: none; }
+.track .segs { gap: 0; margin: 0 -0.35rem; }
+.track .segs button { flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.track .segs button:active { transform: scale(0.92); transition-duration: 60ms; }
+.track .segs i { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 34px; height: 34px; border: 1.5px solid var(--hair-strong); border-radius: 50%; background: var(--card); color: var(--muted); font-style: normal; font-size: 0.9rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.track .segs i.now { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.track .segs i.on { border-color: var(--good); background: var(--card); color: var(--good); }
+.track .segs i.again { border-color: var(--warn); background: var(--card); color: var(--warn); }
+.track .segs i.done { border-color: var(--muted); background: var(--hover); color: var(--text); }
+.ptabs { gap: 2px; margin: 0 0 0.4rem; padding: 3px; border-radius: 12px; background: var(--hover); }
+.ptabs a { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; min-height: 40px; padding: 0 0.8rem; border-radius: 9px; color: var(--muted); font-size: 0.92rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
+.ptabs a[aria-current] { background: var(--card); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+.ptabs small { font-size: 0.8rem; font-weight: 500; }
+.ptabs small.ok { color: var(--good); }
+.stop { min-height: 44px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; cursor: pointer; }
 .segs i.done { background: var(--muted); }
 #prog { flex: 1 0 100%; }
 #qTrack { margin: 0.7rem 0 0.9rem; }
@@ -212,36 +220,61 @@ dialog.steps .all .m { flex: none; color: var(--muted); font-size: 0.86rem; }
 @media (max-width: 34rem) { dialog.steps { width: 100vw; max-height: 85dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { dialog.steps, .jump button { transition: opacity 120ms ease-out; } @starting-style { dialog.steps[open] { transform: none; } } }
 
-/* What is going on: plans and practices, each with how far it is (going in practice.js) */
-.going li { display: flex; align-items: center; }
-.rows2.going li > a { flex: 1; min-width: 0; }
-.howfar { display: block; height: 4px; margin: 0.45rem 0 0.15rem; border-radius: 2px; background: var(--hair-strong); overflow: hidden; }
-.howfar i { display: block; height: 100%; border-radius: 2px; background: var(--good); }
-.going .off { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: 0.4rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
-.going .off::before { content: "\00d7"; font-size: 1.35rem; line-height: 1; }
-.going .off:active { transform: scale(0.96); }
-.going .gone { flex: 1; margin: 0; padding: 0.9rem 1.1rem; color: var(--muted); font-size: 0.95rem; }
-@media (hover: hover) and (pointer: fine) { .going .off:hover { background: var(--hover); color: var(--text); } }
-.going li { align-items: flex-start; }
-.going details[data-inside] { flex: 1; min-width: 0; }
-.going details[data-inside] > summary { display: flex; align-items: center; min-height: 60px; margin: 0; padding: 0.65rem 0 0.65rem 1.1rem; text-indent: 0; font-weight: 400; list-style: none; cursor: pointer; }
-.going details[data-inside] > summary::-webkit-details-marker { display: none; }
-.going details[data-inside] > summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; margin-right: 0.9rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
-.going details[data-inside][open] > summary::before { transform: rotate(45deg); }
-.going .off { margin-top: 0.75rem; }
-.going .in { padding: 0 0 1rem 2.5rem; }
+/* What is going on: a card for each practice and plan (going in practice.js). Continue is always there, Details open in the card. */
+.rows2.going { overflow: visible; background: none; box-shadow: none; }
+.going > li { position: relative; margin: 0 0 0.75rem; border: 0; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.going details[data-inside] > summary { display: block; margin: 0; padding: 0.95rem 1.15rem 0.9rem; border-radius: var(--radius); text-indent: 0; font-weight: 400; list-style: none; cursor: pointer; }
+.going details[data-inside] > summary::before { content: none; }
+.going .kind { display: block; padding-right: 7.5rem; color: var(--muted); font-size: 0.88rem; font-weight: 500; }
+.going summary > b { display: block; min-height: 1.35em; padding-right: 7.5rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.going summary .segs, .bars, .howfar { display: flex; margin: 0.7rem 0 0.5rem; }
+.going summary .segs { gap: 3px; }
+.going summary .segs i { height: 6px; }
+.bars { gap: 8px; align-items: center; }
+.bars .segs { flex: 3 1 0; margin: 0; }
+.bars b { flex: 1; height: 6px; border-radius: 3px; background: var(--hair-strong); }
+.bars b.on { background: var(--good); }
+.howfar { height: 6px; border-radius: 3px; background: var(--hair-strong); overflow: hidden; }
+.howfar i { background: var(--good); }
+.going summary small { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.going .det { flex: none; display: inline-flex; align-items: center; gap: 0.45em; color: var(--accent); font-weight: 500; }
+.going .det::after { content: ""; width: 0.4em; height: 0.4em; margin-top: -0.2em; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+.going details[open] .det::after { margin-top: 0.15em; transform: rotate(-135deg); }
+.going .on.btn { position: absolute; top: 0.9rem; right: 1rem; min-height: 44px; padding: 0 1.05rem; border: 0; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.going .in { margin: 0 1.15rem; padding: 0.6rem 0 1rem; border-top: 1px solid var(--hair); }
 .going .in p { margin: 0.25rem 0 0.6rem; font-size: 0.95rem; }
 .going .in h3 { margin: 0.9rem 0 0.2rem; font-size: 0.95rem; }
 .what { list-style: none; margin: 0; padding: 0; }
 .rows2 .what li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.5rem 0; font-size: 0.95rem; }
 .rows2 .what .m { flex: none; }
 .going .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding-top: 0.5rem; }
-.which { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0 0 1.25rem; }
-.which span { color: var(--muted); font-size: 0.95rem; }
-.which select { max-width: 100%; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--hair-strong); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; }
-.which select { -webkit-appearance: none; appearance: none; padding-right: 2.4rem; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
+.going .gone { margin: 0; padding: 1.1rem 1.15rem; color: var(--muted); font-size: 0.95rem; }
+.new { margin: 1.75rem 0 0.9rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); font-size: 1.35rem; }
 /* The topics of a plan or a practice, each with how far it is */
 .tps { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0.3rem 0 0.6rem; padding: 0; }
 .rows2 .tps li { margin: 0; padding: 0.25rem 0.7rem; border: 0; border-radius: 99px; background: var(--hover); font-size: 0.88rem; }
 .tps b { margin-left: 0.25rem; color: var(--muted); font-weight: 600; }
-.tps .all b { color: var(--good); }
+.tps .all b { color: var(--text); }
+
+/* The four lists of Review: one control, always in one row */
+.pick.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; border-radius: 12px; background: var(--hover); }
+.pick.four button { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 0.3em; min-width: 0; text-align: center; padding: 0.3rem 0.2rem; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 0.94rem; line-height: 1.2; }
+.pick.four button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+.pick.four small { font-size: 0.85em; font-weight: 500; white-space: nowrap; }
+@media (min-width: 40.01rem) { .nextup .btn + .quiet { margin-left: 1.25rem; } }
+@media (max-width: 40rem) { .nextup .btn.big:has(+ .quiet) { width: 100%; justify-content: center; text-align: center; } }
+
+/* Large text sits closer, and a press shows at once */
+main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
+.nextup h2 { letter-spacing: -0.012em; }
+.nextup .eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+.btn, .pick button, .ways4 button { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease-out; }
+.btn:active, .pick button:active, .ways4 button:active { transform: scale(0.97); transition-duration: 60ms; }
+.rows2 li > a:active, .going summary:active, .ptabs a:active { background: var(--hover); }
+@media (prefers-reduced-motion: reduce) { .btn:active, .pick button:active, .ways4 button:active, .track .segs button:active { transform: none; } .going .det::after { transition: none; } }
+
+/* The plan that Review is about */
+.which { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0 0 1.25rem; }
+.which span { color: var(--muted); font-size: 0.95rem; }
+.which select { max-width: 100%; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--hair-strong); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; }
+.which select { -webkit-appearance: none; appearance: none; padding-right: 2.4rem; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }

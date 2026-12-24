@@ -33,11 +33,13 @@
   #qNote:empty { display: none; }
   /* One row of actions that stays at the bottom of the screen, where a thumb reaches it: show the options, then how sure
      you are (which checks the answer), then the next question. */
-  .q-bar { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 0.6rem; margin: 1rem -1.5rem -1.35rem; padding: 0.7rem 1.5rem calc(0.7rem + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
-  @media (max-width: 40rem) { .q-bar { margin: 1rem -1.05rem -1.1rem; padding-left: 1.05rem; padding-right: 1.05rem; } }
-  .q-bar button, #quit { min-height: 2.75rem; justify-content: center; }
-  .q-bar .act { flex: 1; display: flex; gap: 0.5rem; justify-content: flex-end; }
-  .q-bar .act button { flex: 1; max-width: 12rem; }
+  /* The main button is where it is on every page that asks: in the bar at the bottom. The numbers on top lead back. */
+  #quiz { padding-bottom: 5.5rem; }
+  #prev { display: none; }
+  .q-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px)); background: var(--raised); border-top: 1px solid var(--hair); }
+  .q-bar button { min-height: 52px; justify-content: center; }
+  .q-bar .act { flex: 1; display: flex; gap: 0.5rem; justify-content: center; }
+  .q-bar .act button { flex: 1; max-width: 16rem; }
   .conf button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
   .conf-hint { margin: 0.9rem 0 0; }
   .conf-hint.flash { color: var(--accent); font-weight: 600; }
@@ -84,7 +86,7 @@
 
   <div id="quiz" class="hidden">
     <div class="spread">
-      <button id="quit" class="small">End now</button><span class="jump"><button type="button" data-step="-1" aria-label="The one before"></button><button type="button" data-step="menu" aria-haspopup="dialog"><span class="where" id="qProgress"></span></button><button type="button" data-step="1" aria-label="The next one"></button></span>
+      <button id="quit" class="stop">End</button><button type="button" class="jump" data-step="menu" aria-haspopup="dialog"><span class="where" id="qProgress"></span></button>
     </div>
     <div id="qTrack"></div>
     <div id="qHead"><span class="tag" id="qTopic"></span><span id="qFrom"></span></div>

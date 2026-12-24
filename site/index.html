@@ -148,7 +148,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   }
   // What the job field shows when the search found no job: those of the employer, or a hint. The topics that the search offers are no jobs.
   function instead(text, rows) { return rows ? '<div class="ss-g" role="group" aria-label="Employers and jobs"><p class="ss-h">Employers and jobs</p>' + rows + '</div>' : '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '". Try a job title, such as data analyst.</p>'; }
-  // also: a second interview for a plan, so the time left is known. quiet: "Go on" is the main button of the page.
+  // also: a second interview for a plan, so the time left is known. quiet: "Continue" is the main button of the page.
   function picker(p, also, quiet) {
     return '<span class="lab">The job</span><div id="job">' + job(p.job, also) + '</div>' +
       '<div id="round"' + (hasRound(p.job) ? '' : ' hidden') + '><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div>' +
@@ -161,14 +161,14 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   }
   // The next set, or null when the sets that are enough are done: before the extra ones, the plan page offers a full mock interview.
   function setNow(p) { return p.next && !p.roundDone ? p.sets[p.next.set - 1] : null; }
-  // Where "Go on" leads: the next set, as on the plan page (next in practice.js). With these sets done, the plan page says what comes.
+  // Where "Continue" leads: the next set, as on the plan page (next in practice.js). With these sets done, the plan page says what comes.
   function step(p) { return setNow(p) ? window.Practice.next(p.o).href : A.href.plan(p.o); }
   // The card "Next" of the plan opened last. p: Ask.plan(). due: how many questions rated Not yet wait to be repeated.
   function next(p, due) {
     var s = setNow(p), n = s && window.Practice.next(p.o), quiz = n && n.count;
     var head = s ? n.title : p.sets.length ? p.doneName : 'Your plan is empty';
     var line = !p.sets.length ? 'Add a topic or an interview.' : s ? n.line : 'Now a full ' + (p.test ? 'quick quiz' : 'mock interview') + '.';
-    return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (quiz ? P.manyMark(esc(line), 'quiz', 10) : esc(line)) + '</p>' + (quiz ? P.manyField('quiz', 10, { small: true }) : '') + '<div class="go"><a class="btn primary big"' + (quiz ? P.manyLink('quiz') : '') + ' href="' + esc(step(p)) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
+    return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (quiz ? P.manyMark(esc(line), 'quiz', 10) : esc(line)) + '</p>' + (quiz ? P.manyField('quiz', 10, { small: true }) : '') + '<div class="go"><a class="btn primary big"' + (quiz ? P.manyLink('quiz') : '') + ' href="' + esc(step(p)) + '">Continue</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
       (due ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';
   }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
@@ -199,8 +199,7 @@ Ask.ready(function () {
 
   // The other plans, and the practices that were left before their end. The card above has the plan opened last.
   function going() {
-    var s = plan.next && !plan.roundDone && plan.sets[plan.next.set - 1], n = s && Practice.goingOn(o, s);
-    Practice.going(document.getElementById('going'), { title: 'Also going on', plans: true, skip: SP.key(o), flows: true, not: n && n.id });
+    Practice.going(document.getElementById('going'), { title: 'Not finished', plans: true, skip: SP.key(o), flows: true, o: o });
   }
 
   // The search field for the job. Without search.js, a plain list.

@@ -90,7 +90,8 @@ function seen(e) {
 const text = (e) => (e ? seen(e).replace(/\s+/g, ' ').trim() : '');
 // All letters of a piece of HTML without the spaces, to look for one text in another.
 const bare = (html) => (html instanceof El ? html : parse(html)).textContent.replace(/\s+/g, '');
-const controls = (e) => e.querySelectorAll('a, button, input, textarea, summary').filter((x) => { const d = x.parentNode.closest('details'); return !d || (x.tag === 'summary' && x.parentNode === d); });
+// The row of numbers counts as one control: it is the same on every page.
+const controls = (e) => e.querySelectorAll('a, button, input, textarea, summary').filter((x) => { if (x.is('[data-q]')) return false; const d = x.parentNode.closest('details'); return !d || (x.tag === 'summary' && x.parentNode === d); });
 const primary = (e) => e.querySelectorAll('.primary');
 
 // ---------------------------------------------------------------- a tab of a browser
@@ -153,7 +154,7 @@ class Tab {
   get dock() { return this.main.querySelectorAll('#dock').reduce((l, d) => l.concat(d.querySelectorAll('button').map(text)), []).join('|'); }
   get shown() { return this.main.querySelectorAll('.steps').reduce((n, l) => n + l.querySelectorAll('li').length, 0); }
   get log() { return this.w.Prep.load().log || []; }
-  get segs() { return this.main.querySelectorAll('i').filter((i) => i.parentNode.is('.segs')).map((i) => i.className || '-').join(' '); }
+  get segs() { return this.main.querySelectorAll('.segs i').map((i) => i.className || '-').join(' '); }
 }
 const goto = (address, local) => new Tab(local).open(address);
 

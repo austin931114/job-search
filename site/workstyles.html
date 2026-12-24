@@ -125,7 +125,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     P.record({ kind: 'ws-run', mode: k, n: had.length, avg: avg });
     put('<div class="stepline"><a class="back" ' + to('') + '>Work Styles practice</a><span class="where">Part ' + (k === 'pairs' ? 1 : 2) + '</span></div><div class="score"><h1>' + r.title + '</h1><p>' + r.line + '</p>' +
       '<p class="muted">' + avg + ' seconds for each ' + PART[k].one + '. ' + (slow ? slow + ' took over 30 seconds: do not think so long.' : avg < 2 ? 'That is very fast: read before you tap.' : 'That is fast enough.') + '</p></div>' + r.html +
-      '<p class="tools"><a class="btn primary big" ' + to('part=' + other) + '>' + (k === 'pairs' ? 'Go on with part 2' : 'Do part 1') + '</a></p>');
+      '<p class="tools"><a class="btn primary big" ' + to('part=' + other) + '>' + (k === 'pairs' ? 'Continue with part 2' : 'Do part 1') + '</a></p>');
     document.title = r.title;
   }
   // The notes speak of the first and the second statement, but here only the chosen one is left. The principle has its name before the note.

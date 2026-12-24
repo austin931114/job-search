@@ -221,7 +221,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     if (on) { location.replace(on.step.href); return; }
     if (go && st.hows.indexOf('tasks') < 0) { leave(); if (go) return; }
     if (!go) draw();
-    if (!go) X.going($('going'), { title: 'Go on with', flows: true, max: 2 });
+    if (!go) X.going($('going'), { title: 'Not finished', flows: true, max: 2, after: '<h2 class="new">Start a new one</h2>' });
 
     // The tasks of data/scen/ and the missed quiz questions of all devices are counted after the page is there.
     P.fetchFiles(P.kinds(['scenarios']), function () { items = P.forRole(window.SCEN || []); if (go) leave(); else if (st.hows.indexOf('tasks') >= 0) amount(); });

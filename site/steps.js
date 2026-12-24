@@ -1,6 +1,6 @@
-// Where am I, on every page that asks something: "Question 2 of 5" with the way back and forward, one segment for each question, and a
-// menu of all questions, to jump to any of them. In a practice with several parts (Practice.startFlow) the line and the menu show the
-// parts too, so the reader sees the whole set. Used by learn.html, mock.html, listen.js, quiz.html, case.html and scenarios.html.
+// Where am I, on every page that asks something: "Question 2 of 5", which opens a list of all questions, and a row of numbers, to jump to
+// any of them. In a practice with several parts (Practice.startFlow) the parts are tabs above the
+// numbers, so the reader sees the whole set. Used by learn.html, mock.html, listen.js, quiz.html, case.html and scenarios.html.
 //   Steps.html(where)      the control for the .stepline of a page: where is the text, such as "Question 2 of 5"
 //   Steps.segs(states)     the line under it. states: '', 'on' (got it), 'again' (not yet), 'done' (no result yet), 'now'
 //   Steps.use({ at, items, go, one })   after each screen. items: [{ text (HTML), state, note, had, extra, topic (its name) }], go(i) shows an item. Steps.use(null) on
@@ -19,24 +19,33 @@
   function parted() { var x = flow(); return x && (x.f.steps.length > 1 || x.f.set) ? x : null; }
 
   function html(where) {
-    return '<span class="jump"><button type="button" data-step="-1" aria-label="The one before"></button><button type="button" data-step="menu" aria-haspopup="dialog"><span class="where">' + where + '</span></button><button type="button" data-step="1" aria-label="The next one"></button></span>';
+    return '<button type="button" class="jump" data-step="menu" aria-haspopup="dialog"><span class="where">' + where + '</span></button>';
   }
+  // The number of a question: a tap opens it. A green tick is Got it, orange is Not yet.
+  function dot(s, i) { return '<button type="button" data-q="' + i + '"' + (s === 'now' ? ' aria-current="step"' : '') + ' aria-label="Number ' + (i + 1) + (NAME[s] ? ', ' + NAME[s] : '') + '"><i' + (s ? ' class="' + s + '"' : '') + '>' + (s === 'on' ? '\u2713' : i + 1) + '</i></button>'; }
   function segs(states) {
-    var x = parted(), line = '<span class="segs" aria-hidden="true">' + states.map(function (s) { return '<i' + (s ? ' class="' + s + '"' : '') + '></i>'; }).join('') + '</span>';
-    if (!x) return line;
-    return '<span class="track" aria-hidden="true">' + x.f.steps.map(function (s, i) { return i === x.i ? line : '<b' + (window.Practice.partDone(x.f, i) ? ' class="on"' : '') + '></b>'; }).join('') + '</span>';
+    var x = parted(), line = states.length < 2 ? '' : '<span class="segs" role="group" aria-label="All questions">' + states.map(dot).join('') + '</span>';
+    return '<div class="track">' + (x ? '<nav class="ptabs" aria-label="Parts">' + x.f.steps.map(function (s, i) {
+      var g = (x.f.got || {})[i], done = window.Practice.partDone(x.f, i);
+      return '<a href="' + esc(s.href) + '"' + (i === x.i ? ' aria-current="step"' : '') + '>' + esc(s.name) + (done ? ' <small class="ok">Done</small>' : g && g[0] && i !== x.i ? ' <small>' + g[0] + ' of ' + g[1] + '</small>' : '') + '</a>';
+    }).join('') + '</nav>' : '') + line + '</div>';
   }
+  // The number and the part that are open are always in sight, also in a long row.
+  function sight(sel) { var b = document.querySelector(sel), r = b && b.parentNode; if (r && r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }
   function use(c) {
     var x = flow(), n, p;
     now = c;
     close();
     if (!c) return;
     c.of = counted(c.items).length;
-    [].forEach.call(document.querySelectorAll('[data-step="-1"], [data-step="1"]'), function (b) { var i = c.at + Number(b.getAttribute('data-step')); b.disabled = i < 0 || i >= c.items.length; });
+    c.items.forEach(function (y, i) { var b = y.extra && !y.state && document.querySelector('.track [data-q="' + i + '"] i'); if (b) b.textContent = '\u21ba'; }); // it comes once more
+    sight('.track [data-q="' + c.at + '"]'); sight('.ptabs [aria-current]');
     // How far this part is, and when it was used last, for the menu of the other parts and for the plan.
     if (!x) return;
+    // Each question as one letter: g Got it, a Not yet, d answered, - open. The list of what is going on draws it.
     n = answered(c.items); p = (x.f.got || {})[x.i];
-    if (!p || p[0] !== n || p[1] !== c.of || x.f.last !== x.i || !opened) P.update(function (s) { var f = s.flows && s.flows[x.id]; if (f) { (f.got = f.got || {})[x.i] = [n, c.of]; f.last = x.i; f.u = Date.now(); } });
+    var how = counted(c.items).map(function (y) { return y.had === false || !y.state ? '-' : { on: 'g', again: 'a' }[y.state] || 'd'; }).join('');
+    if (!p || p[0] !== n || p[1] !== c.of || p[2] !== how || x.f.last !== x.i || !opened) P.update(function (s) { var f = s.flows && s.flows[x.id]; if (f) { (f.got = f.got || {})[x.i] = [n, c.of, how]; f.last = x.i; f.u = Date.now(); } });
     opened = true;
   }
 
@@ -74,11 +83,11 @@
   }
   function close() { var b = box; box = null; if (!b) return; if (b.open) b.close(); b.remove(); }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-step]'), k = b && b.getAttribute('data-step'), i;
-    if (!b || !now || b.disabled) return;
-    if (k === 'menu') { menu(); return; }
-    i = now.at + Number(k);
-    if (i >= 0 && i < now.items.length) now.go(i);
+    var b = e.target.closest && e.target.closest('[data-step], .track [data-q]'), i;
+    if (!b || !now) return;
+    if (b.hasAttribute('data-step')) { menu(); return; }
+    i = Number(b.getAttribute('data-q'));
+    if (i !== now.at && i < now.items.length) now.go(i);
   });
 
   // The next open item after i, or else the first open one before it, or -1. open(k): whether item k is still open.

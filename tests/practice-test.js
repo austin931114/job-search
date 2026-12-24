@@ -157,7 +157,7 @@ function open(address, box, how) {
 const WORDS = /\b(subjects?|guides?|sheets?|sections?|lessons?|exercises?|scenarios?|blocks?|pieces?|patterns?|items?)\b|more important|less important|can skip|[\u2013\u2014]/i, faults = { primary: [], words: [], links: [], many: [], broken: [] };
 const OLD = /^(\.\.\/|[^?#]*\/)?(guide|interview|study|paths|roles|index|start)\.html/;
 function look(t, name, most) {
-  const mine = t.all('.btn, button').filter((b) => b.classList.contains('primary')), all = t.all('a, button, input, select, textarea, summary');
+  const mine = t.all('.btn, button').filter((b) => b.classList.contains('primary')), all = t.all('a, button, input, select, textarea, summary').filter((e) => !e.hasAttribute('data-q')); // the row of numbers is one control
   if (mine.length > 1) faults.primary.push(name + ': ' + mine.map(text).join(' | '));
   if (most && all.length > most) faults.many.push(name + ': ' + all.length);
   t.all('h1, h2, a, button, summary, label, .eyebrow, .stepline, .lead, .hint, .m').forEach((e) => {
@@ -362,7 +362,7 @@ function mock(t, how, ticks) {
 }
 {
   const address = 'mock.html?set=1&' + PLAN + '&role=support', box = { local: {} }, t = look(open(address, box), 'mock, a question', 7), n = A.plan(o).sets[0].refs.length;
-  check('one question with its number and one button', t.at('.where') === 'Question 1 of ' + n && t.all('button').filter((b) => !b.hasAttribute('data-step')).map(text).join() === 'I have answered', t.at('.where'));
+  check('one question with its number and one button', t.at('.where') === 'Question 1 of ' + n && t.all('button').filter((b) => !b.hasAttribute('data-step') && !b.hasAttribute('data-q')).map(text).join() === 'I have answered', t.at('.where'));
   check('no part of the answer before the tap', !t.body.querySelector('.answer') && !t.body.querySelector('[data-i]'));
   t.click('#done');
   look(t, 'mock, the answer', 24);
@@ -557,7 +557,7 @@ function work(t, how) {
   const m = open(go.went, box); mock(m, 'g', 0);
   same('after the mock interview the set is not done yet', [done(), m.at('.nextup .eyebrow')], [false, 'Next: part 2 of 2']);
   const w = open('practice.html?' + at, box).w;
-  check('the plan goes on where it was left', /^Part 2 of 2: quick quiz\.$/.test(w.Practice.next(o).line) && w.Practice.next(o).label === 'Go on', JSON.stringify(w.Practice.next(o)));
+  check('the plan goes on where it was left', /^Part 2 of 2: quick quiz\.$/.test(w.Practice.next(o).line) && w.Practice.next(o).label === 'Continue', JSON.stringify(w.Practice.next(o)));
   const again = open('practice.html?set=1&go=1&' + at, box); check('and so does its button', /^quiz\.html\?.*flow=\w+-1/.test(again.went), again.went);
   const q = open(again.went, box); play(q, 'r');
   check('the last part makes the set done, and set 2 is next', done() && /^Set 1 is done\. Next in my plan$/.test(q.at('.nextup .eyebrow')) && /^practice\.html\?set=2&go=1&/.test(q.one('.nextup .primary').getAttribute('href')), q.at('.nextup'));
@@ -568,12 +568,12 @@ function work(t, how) {
 
 // ---------------------------------------------------------------- jumping between questions and parts (steps.js)
 {
-  const next = (t) => t.click('[data-step="1"]'), back = (t) => t.click('[data-step="-1"]'), off = (t, k) => { const b = t.one('[data-step="' + k + '"]'); return b.disabled === true; };
+  const here = (t) => t.body.querySelectorAll('.track [data-q]').findIndex((b) => b.getAttribute('aria-current') === 'step'), to = (t, i) => t.click(t.body.querySelectorAll('.track [data-q]')[i]), next = (t) => to(t, here(t) + 1), back = (t) => to(t, here(t) - 1);
   // Mock interview: skip the first, answer the others, and it comes back to the first before the end.
   const m = open('mock.html?topic=dns&n=3&role=support'), q1 = m.at('h1'), got = () => { m.click('#done'); m.click('[data-r="got"]'); };
-  check('no way back on the first question', off(m, -1) && !off(m, 1));
+  same('a number for each question, the first is open', [m.body.querySelectorAll('.track [data-q]').map(text), here(m)], [['1', '2', '3'], 0]);
   next(m); same('one tap goes to the next question', m.at('.where'), 'Question 2 of 3');
-  got(); same('then the third', m.at('.where'), 'Question 3 of 3'); got();
+  got(); same('then the third, and the number says how it went', [m.at('.where'), text(m.body.querySelectorAll('.track [data-q]')[1]), m.body.querySelectorAll('.track [data-q]')[1].getAttribute('aria-label')], ['Question 3 of 3', '\u2713', 'Number 2, Got it']); got();
   same('the one that was left out comes before the results', [m.at('.where'), m.at('h1')], ['Question 1 of 3', q1]); got();
   check('and then the results', /^You had 3 of 3/.test(m.at('.score h1')) && m.state.quizHistory.length === 1, m.at('.score h1'));
   // Quick quiz.
@@ -584,7 +584,7 @@ function work(t, how) {
   const box = { local: {}, session: {} }, at = PLAN + '&role=support', set = () => open('practice.html?' + at, box).w.Ask.plan(o).sets[0];
   const p = open('practice.html?set=1&' + at, box); ['read', 'tasks'].forEach((h) => p.click('[data-how="' + h + '"]')); p.click('#start');
   const steps = Object.values(p.state.flows)[0].steps, z = open(steps[1].href, box);
-  same('the line shows both parts', [z.body.querySelectorAll('.track b').length, z.body.querySelectorAll('.track .segs').length], [1, 1]);
+  same('both parts are tabs above the numbers', [z.body.querySelectorAll('.ptabs a').map((a) => a.getAttribute('href')), z.body.querySelectorAll('.ptabs a').map((a) => a.getAttribute('aria-current') || ''), z.body.querySelectorAll('.track .segs').length], [steps.map((x) => x.href), ['', 'step'], 1]);
   const first = open(steps[1].href, box); first.click('#reveal'); first.click('.opt'); first.click('[data-conf="sure"]');
   const again = open(steps[1].href, box); check('an open quiz goes on after a visit to another part', again.body.querySelectorAll('#qTrack i').length >= 5 && !!again.body.querySelector('#qFeedback').firstChild, again.at('#qProgress'));
   again.click('#next'); play(again, 'r'); same('the last part first: the set is not done, and the first part is next', [set().done, again.at('.nextup .eyebrow')], [false, 'Next: part 1 of 2']);
@@ -599,18 +599,19 @@ function work(t, how) {
   start('quiz'); same('a practice without an answer is not in the list', list().body.querySelectorAll('.going li').length, 1);
   const q = start('quiz'); q.click('#reveal'); q.click('.opt'); q.click('[data-conf="sure"]'); q.click('#next');
   let l = list(), rows = l.body.querySelectorAll('.going li');
-  check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz: .+ Everything for .+ · 1 of 10 done · started today, /.test(text(rows[0]).replace(/(\S)Everything/, '$1 Everything')) && /^Mock interview: .+ · 1 of 5 done · started today, /.test(text(rows[1])), rows.map(text).join(' | '));
+  check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz ?.+ 1 of 10 answered\. Details/.test(text(rows[0])) && /^Mock interview ?.+ 1 of 5 answered\. Details/.test(text(rows[1])), rows.map(text).join(' | '));
+  same('a segment for each question says how it went, and one tap goes on', [rows[1].querySelectorAll('.segs i').map((i) => i.className), rows.map((r) => text(r.querySelector('a.on')))], [['on', '', '', '', ''], ['Continue', 'Continue']]);
   box.session = {}; // another tab, or another device
   fire('click', rows[1].querySelector('summary')); const inside = rows[1].querySelector('.in');
-  check('a tap says what it is about: when, the topics, each question and how it went', /^Started today, .*\d topics?, answered so far .+ 1 of \d.* Got it .+ Next /.test(text(inside)) && text(inside).includes(q1.replace(/^Tell me about this: /, '').slice(0, 30)) && inside.querySelectorAll('.what li').length === 5, text(inside));
-  const m2 = open(inside.querySelector('.go a').getAttribute('href'), box); same('the mock interview goes on at the same question', [m2.at('h1'), m2.at('.where')], [q1, 'Question 2 of 5']);
-  check('one part alone has no list of parts', !m2.body.querySelector('.track'));
+  check('a tap says what it is about: when, the topics, each question and how it went', /Everything for .+ Started today, .*\d topics?, answered so far .+ 1 of \d.* Got it .+ Next /.test(text(inside)) && text(inside).includes(q1.replace(/^Tell me about this: /, '').slice(0, 30)) && inside.querySelectorAll('.what li').length === 5, text(inside));
+  const m2 = open(rows[1].querySelector('a.on').getAttribute('href'), box); same('the mock interview goes on at the same question', [m2.at('h1'), m2.at('.where')], [q1, 'Question 2 of 5']);
+  check('one part alone has no list of parts', !m2.body.querySelector('.ptabs'));
   mock(m2, 'g', 0); l = list(); same('what is finished leaves the list', l.body.querySelectorAll('.going li').length, 1);
-  l.click('.going .off'); l.click('.gone button'); same('a tap takes one off, with a way back', list().body.querySelectorAll('.going li').length, 1);
-  list().click('.going .off'); same('and off it stays', list().body.querySelectorAll('.going li').length, 0);
+  const offList = (t) => { fire('click', t.body.querySelector('.going summary')); fire('click', t.body.querySelector('.going [data-off]')); }; offList(l); l.click('.gone button'); same('a tap takes one off, with a way back', list().body.querySelectorAll('.going li').length, 1);
+  offList(list()); same('and off it stays', list().body.querySelectorAll('.going li').length, 0);
   // Two plans: plan.html keeps them in planRecent.
   l.w.Prep.update((x) => { x.planPick = { job: 'aws-support', card: '', kind: 'tech', time: '1d' }; x.planRecent = [x.planPick, { job: 'data-analyst', kind: 'tech', time: '1d' }]; });
-  const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^Also going on Data analyst, technical round 0 of \d+ sets done · .+ and \d+ more/.test(s.at('#going')), s.at('#going'));
+  const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^My other plans ?Plan ?Data analyst, technical round ?0 of \d+ sets done\. Next: .+\. Details/.test(s.at('#going')), s.at('#going'));
   s.click('.going summary'); check('and a tap shows its sets, with the way to it and to its Review', /\d+ questions: 0 Got it.*\d+ topics, questions you got .+ 0 of \d.*Set 1.*Next.*Open this plan Review this plan/.test(text(s.body.querySelector('.going .in'))) && /^plan\.html\?job=data-analyst/.test(s.body.querySelector('.going .go a').getAttribute('href')), text(s.body.querySelector('.going .in')));
 }
 

@@ -46,7 +46,7 @@
     if (p.roundDone) return { set: 0, what: 'plan', title: p.doneName, line: 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
     s = p.sets[p.next.set - 1]; n = goingOn(o, s);
     var ways = waysLeft(s), head = { set: s.num, what: ways[0] === 'read' ? 'learn' : ways[0], title: 'Set ' + s.num + ': ' + s.title };
-    head.href = setHref(o, s.num, true); head.label = n ? 'Go on' : 'Start';
+    head.href = setHref(o, s.num, true); head.label = n ? 'Continue' : 'Start';
     head.line = n ? 'Part ' + (n.at + 1) + ' of ' + n.of + ': ' + n.step.name.charAt(0).toLowerCase() + n.step.name.slice(1) + '.'
       : s.learned && ways[0] !== 'read' ? 'You learned it. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
       : many(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
@@ -150,23 +150,32 @@
       return !!s && !s.done;
     }).map(function (id) { return { id: id, f: l[id] }; });
   }
-  // A tap opens the line and says what it is about (inside). It leads on only from there.
-  function rowOf(what, id, title, line, share) {
-    return '<li><details data-inside="' + what + '" data-id="' + P.esc(id) + '"><summary><span class="t"><b>' + P.esc(title) + '</b><small>' + P.esc(line) + '</small><span class="howfar" aria-hidden="true"><i style="width:' + Math.round(100 * share) + '%"></i></span></span></summary><div class="in"><p class="muted">Loading.</p></div></details><button type="button" class="off" data-off="' + what + '" data-id="' + P.esc(id) + '" aria-label="Take off this list: ' + P.esc(title) + '"></button></li>';
+  // One card: what it is (kind, title), how far it is (segs, line), a button that goes on at once, and Details, which open in the card.
+  function rowOf(what, id, x) {
+    return '<li><details data-inside="' + what + '" data-id="' + P.esc(id) + '"><summary><span class="kind">' + P.esc(x.kind) + '</span><b>' + P.esc(x.title) + '</b>' + x.segs + '<small>' + P.esc(x.line) + ' <span class="det">Details</span></small></summary><div class="in"><p class="muted">Loading.</p></div></details>' +
+      '<a class="btn on" href="' + P.esc(x.href) + '" aria-label="' + P.esc(x.label + ': ' + x.title) + '">' + x.label + '</a></li>';
+  }
+  // One segment for each question (or set), green Got it, orange Not yet. More than 60 are one bar.
+  function lineOf(states) {
+    var n = states.filter(Boolean).length;
+    return states.length > 60 ? '<span class="howfar" aria-hidden="true"><i style="width:' + Math.round(100 * n / states.length) + '%"></i></span>' : '<span class="segs" aria-hidden="true">' + states.map(function (s) { return '<i' + (s ? ' class="' + s + '"' : '') + '></i>'; }).join('') + '</span>';
   }
   function planRow(o) {
-    var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length;
-    return p ? rowOf('plan', SP.key(o), planName(o), !l.length ? 'Empty' : n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done \u00b7 ' + names(uniq(flat(l.map(function (s) { return s.refs; })).map(A().topicOf)), 3), l.length ? n / l.length : 0) : '';
+    var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length, s = p && p.next && !p.roundDone && p.sets[p.next.set - 1], go = s && goingOn(o, s), begun = n || go;
+    return p ? rowOf('plan', SP.key(o), { kind: 'Plan', title: planName(o), segs: l.length ? lineOf(l.map(function (y) { return y.done ? 'on' : y === s && go ? 'now' : ''; })) : '', label: s ? (begun ? 'Continue' : 'Start') : 'Open', href: s ? next(o).href : A().href.plan(o),
+      line: !l.length ? 'Empty' : (n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done') + (s ? '. Next: ' + s.title.charAt(0) + s.title.slice(1) : '') + '.' }) : '';
   }
+  var LETTER = { g: 'on', a: 'again', d: 'done', '-': '' };
   function flowRow(x) {
-    var f = x.f, i = partNow(f), g = f.got || {}, step = f.steps[i], now = g[i], several = f.steps.length > 1;
-    var share = f.steps.reduce(function (n, s, k) { return n + (partDone(f, k) ? 1 : g[k] && g[k][1] ? g[k][0] / g[k][1] : 0); }, 0) / f.steps.length;
-    var t = f.set ? [] : topicsIn(f), about = t.length ? names(t, 2) : f.name, from = f.set ? planName(f.set.o) : t.length && f.name && f.name !== about ? f.name : '';
-    var line = [from, several ? 'Part ' + (i + 1) + ' of ' + f.steps.length + ': ' + step.name : f.set ? step.name : '', now ? now[0] + ' of ' + now[1] + ' done' : '', 'started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y')].filter(Boolean).join(' \u00b7 ');
-    return rowOf('flow', x.id, f.set ? f.name || 'Set ' + f.set.num : (several ? '' : step.name + ': ') + (about || 'Practice'), line, share);
+    var f = x.f, i = partNow(f), g = f.got || {}, step = f.steps[i], now = g[i], several = f.steps.length > 1, t = f.set ? [] : topicsIn(f), states;
+    states = !now ? [] : now[2] ? now[2].split('').map(function (c) { return LETTER[c]; }) : Array.apply(null, Array(now[1])).map(function (y, k) { return k < now[0] ? 'done' : ''; });
+    return rowOf('flow', x.id, { kind: f.set ? 'Set ' + f.set.num + ' of ' + planName(f.set.o) : several ? 'Practice with ' + f.steps.length + ' parts' : step.name, title: f.set ? f.name.replace(/^Set \d+: /, '') || 'Set ' + f.set.num : t.length ? names(t, 2) : f.name || 'Practice', label: 'Continue', href: step.href,
+      segs: !several ? lineOf(states) : '<span class="bars" aria-hidden="true">' + f.steps.map(function (s, k) { return k === i && states.length ? lineOf(states) : '<b' + (partDone(f, k) ? ' class="on"' : '') + '></b>'; }).join('') + '</span>',
+      line: (several ? 'Part ' + (i + 1) + ' of ' + f.steps.length + ', ' + step.name.charAt(0).toLowerCase() + step.name.slice(1) + ': ' : '') + (now ? now[0] + ' of ' + now[1] + ' answered.' : 'not begun.') });
   }
   function ago(t) { var d = new Date(t); return day(d.toISOString()) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
   var STATE = { got: ['ok', 'Got it'], again: ['ny', 'Not yet'], next: ['act', 'Next'], '': ['', ''] };
+  function off(what, id) { return '<button type="button" class="linkish" data-off="' + what + '" data-id="' + P.esc(id) + '">Take off this list</button>'; }
   function line(text, state) { var s = STATE[state] || ['', state]; return '<li><span class="t">' + text + '</span><span class="m ' + s[0] + '">' + P.esc(s[1]) + '</span></li>'; }
   function few(l, one) { return '<ol class="what">' + l.slice(0, 6).join('') + '</ol>' + (l.length > 6 ? '<details class="fold"><summary>' + many(l.length - 6, 'more ' + one) + '</summary><ol class="what">' + l.slice(6).join('') + '</ol></details>' : ''); }
   // The inside of a plan: how its questions went, its sets, and the way to it.
@@ -178,7 +187,7 @@
       return line('<b>Set ' + s.num + '</b> ' + P.esc(s.title), s.done ? 'Done' : k ? k + ' of ' + s.refs.length + ' answered' : s.num === now ? 'next' : '');
     });
     cb('<p>' + many(refs.length, 'question') + ': ' + n.got + ' Got it, ' + n.again + ' Not yet, ' + n['new'] + ' new.' + (left ? ' About ' + P.mins(left) + ' left.' : '') + '</p>' + topicList(refs.map(function (r) { return { t: A().topicOf(r), on: A().state(r) === 'got' }; }), 'questions you got') + '<h3>Sets</h3>' + few(l.slice(from).concat(l.slice(0, from)), 'set') +
-      '<p class="go"><a class="btn" href="' + P.esc(A().href.plan(o)) + '">Open this plan</a><a class="quiet" href="' + P.esc(P.href('review.html', 'of=' + encodeURIComponent(SP.key(o)))) + '">Review this plan</a></p>');
+      '<p class="go"><a class="btn" href="' + P.esc(A().href.plan(o)) + '">Open this plan</a><a class="quiet" href="' + P.esc(P.href('review.html', 'of=' + encodeURIComponent(SP.key(o)))) + '">Review this plan</a>' + off('plan', SP.key(o)) + '</p>');
   }
   // The topic that a quiz question belongs to (PICKS, from data/subject-picks.js).
   // k: 'q' for a quiz question, 'ex' for a task of data/scen/.
@@ -231,10 +240,10 @@
           return line(text + (t ? '<small>' + P.esc(short(t)) + '</small>' : ''), s);
         }).filter(Boolean);
         var about = l.map(function (y) { return { t: topicFor(y), on: y.quiz ? y.y.checked || (y.y.picked || []).length : y.r }; }).concat(topicsIn(f).map(function (t) { return { t: t, n: 0 }; }));
-        cb('<p>Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.</p>' + topicList(about, l.length ? 'answered so far' : '') +
+        cb('<p>' + (f.name && !f.set ? P.esc(f.name) + '. ' : '') + 'Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.</p>' + topicList(about, l.length ? 'answered so far' : '') +
           (f.steps.length > 1 ? '<h3>Parts</h3><ol class="what">' + f.steps.map(function (s, j) { return line('<b>' + P.esc(s.name) + '</b>', partDone(f, j) ? 'Done' : g[j] && g[j][0] ? g[j][0] + ' of ' + g[j][1] + ' done' : j === i ? 'next' : s.line.replace(/\.$/, '')); }).join('') + '</ol>' : '') +
           (lines.length ? '<h3>' + P.esc(step.name) + '</h3>' + few(lines, l[0].task || (l[0].ref && A()['case'](l[0].ref)) ? 'task' : 'question') : '') +
-          '<p class="go"><a class="btn" href="' + P.esc(step.href) + '">Go on</a></p>');
+          '<p class="go">' + off('flow', x.id) + '</p>');
       }, { src: false });
     });
   }
@@ -245,17 +254,24 @@
     if (d.getAttribute('data-inside') === 'plan') planInside(plans('').filter(function (o) { return SP.key(o) === id; })[0], put);
     else { f = (P.load().flows || {})[id]; if (f) flowInside({ id: id, f: f }, put); }
   }
-  // Draws the list into box. c: { title, plans: true, skip (the key of a plan that the page shows already), flows: true, not (the id of
-  // a practice that the page shows already), max (more are closed), closed (all are closed under the title) }.
+  // Draws the list into box. c: { title, plans: true, skip (the key of a plan that the page shows already), flows: true, o (that plan),
+  // after (HTML under a list that is not empty), max (more are closed), closed (all are closed under the title) }.
   function going(box, c) {
     var l = c.plans ? plans(c.skip) : [], files = {};
     if (!box) return;
     l.concat(c.flows ? Object.keys(P.load().flows || {}).map(function (id) { return (P.load().flows[id].set || {}).o; }).filter(Boolean) : []).forEach(function (o) { SP.cardFiles(o).forEach(function (f) { files[f] = true; }); });
     P.fetchFiles(Object.keys(files), function () {
-      var rows = (c.flows ? goingOnNow().filter(function (x) { return x.id !== c.not; }).map(flowRow) : []).concat(l.map(planRow)).filter(Boolean), max = c.max || 3, few = rows.length > max + 1 ? rows.slice(0, max) : rows, rest = rows.slice(few.length);
+      // Where the plans are shown too, the card of a plan goes on with its set, so the set is not here a second time.
+      var known = {}, max = c.max || 3;
+      (c.plans ? plans('').concat(c.o || []) : []).forEach(function (o) { known[SP.key(o)] = true; });
       function ol(r) { return '<ol class="rows2 going">' + r.join('') + '</ol>'; }
-      box.innerHTML = !rows.length ? '' : c.closed ? '<details class="fold"><summary>' + P.esc(c.title) + ' <span>' + rows.length + '</span></summary>' + ol(rows) + '</details>'
-        : '<section><h2>' + P.esc(c.title) + '</h2>' + ol(few) + (rest.length ? '<details class="fold"><summary>' + rest.length + ' more</summary>' + ol(rest) + '</details>' : '') + '</section>';
+      function part(title, rows) {
+        var few = rows.length > max + 1 ? rows.slice(0, max) : rows, rest = rows.slice(few.length);
+        return !rows.length ? '' : c.closed ? '<details class="fold"><summary>' + P.esc(title) + ' <span>' + rows.length + '</span></summary>' + ol(rows) + '</details>'
+          : '<section><h2>' + P.esc(title) + '</h2>' + ol(few) + (rest.length ? '<details class="fold"><summary>' + rest.length + ' more</summary>' + ol(rest) + '</details>' : '') + '</section>';
+      }
+      box.innerHTML = (c.flows ? part(c.title, goingOnNow().filter(function (x) { return !x.f.set || !known[x.f.set.plan]; }).map(flowRow)) : '') + part(c.flows ? 'My other plans' : c.title, l.map(planRow).filter(Boolean));
+      if (box.innerHTML && c.after) box.innerHTML += c.after;
     });
     if (box.wired) return;
     box.wired = true;
