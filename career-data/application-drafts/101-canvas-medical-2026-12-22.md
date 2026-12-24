@@ -11,14 +11,4 @@ Submitted 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 3). Ashby:
 
 ## Form questions and answers
 
-Read on 2026-12-22 from the public Ashby posting endpoint that the job page itself uses (no sign-in). The form has only 3 fields, all required. No salary, work authorization, free-text or demographic questions were listed; if the live form shows more, leave those for you.
-
-| # | Field (as on the form) | Required | Type | Draft answer |
-|---|---|---|---|---|
-| 1 | Name | Yes | Text | Yong Nan Chang |
-| 2 | Email | Yes | Email | eclec.chang@gmail.com |
-| 3 | Resume | Yes | File | Upload output/101-canvas-medical-tech-support-cv-yong-nan-chang-2026-12-22.pdf |
-
-## OWNER DECIDES
-
-- None. Only your yes to submit.
+The form's questions, the draft answers, any free-text drafts and the owner's open decisions for this application are kept out of git under the owner's privacy rule (2026-12-23). They are in `private/application-drafts/101-canvas-medical-2026-12-22.md` on the computer that prepared them.

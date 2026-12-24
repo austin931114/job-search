@@ -125,7 +125,7 @@ narrative:
   #   password: "demo-2026"
 
 compensation:
-  target_range: "$100,000-$125,000 base"     # Owner, 2026-12-18: forms get a figure inside the posted range; this range when none is posted
+  target_range: "$100,000-$125,000 base"     # Owner's target, 2026-12-18 (the pay answer rule for forms is in private/career-profile/profile-private.md)
   currency: "USD"
   minimum: "$80,000 base"               # Owner, 2026-12-18: any job at $80,000 or more is fine, and a posted range that includes $80,000 is fine. A range topping out below $80,000 is noted and listed as Consider, not skipped. The ceiling (base mostly above $150,000) still applies.
   location_flexibility: "On-site or hybrid anywhere in Northern Virginia (Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them). Fully remote in the US is fine. Travel up to about 30%."
@@ -134,16 +134,11 @@ location:
   country: "United States"
   city: "Aldie"
   timezone: "America/New_York (ET)"
-  visa_status: "US lawful permanent resident (green card). No sponsorship needed now or later. Cannot hold a US security clearance or public trust position."
-  # Countries/regions where you ALREADY hold work authorization (no sponsorship
-  # needed there). Drives the Work-Authorization signal in job evaluation
-  # (modes/oferta.md → Block A "Work-authorization check"). Optional — omit or
-  # leave [] if not applicable; the free-text visa_status above still applies.
-  authorized_in: ["United States"]
-  # true if you need visa sponsorship for roles OUTSIDE authorized_in. When a JD
-  # explicitly states it will not sponsor, that is a hard blocker (see
-  # modes/_profile.md "Your Location Policy"). Omit → treated as false.
-  needs_sponsorship: false
+  # Work authorization (visa_status, authorized_in, needs_sponsorship) is kept
+  # out of git under the owner's privacy rule (2026-12-23). It is in
+  # private/career-profile/profile-private.md at the repository root, on the
+  # computers that have it. Without that file, treat sponsorship as unstated
+  # and ask the owner.
   # For remote roles outside your country:
   # onsite_availability: "1 week/month in any city"
 
@@ -393,7 +388,7 @@ dealbreakers:
   # coding interviews, travel up to about 30%, and well-paid data center technician
   # work are flags now (see modes/_profile.md, Flags).
   - "On-site or hybrid work location outside Northern Virginia (Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them). Washington DC and anywhere in Maryland are a hard no. Fully remote in the US is fine."
-  - "US citizenship required, or a security clearance, clearance eligibility, polygraph, or public trust position required (including Microsoft CTJ-Poly roles). The candidate is a green card holder and cannot hold a clearance."
+  - "US citizenship required, or a security clearance, clearance eligibility, polygraph, or public trust position required (including Microsoft CTJ-Poly roles)."
   - "Senior, staff, principal, or director level, or base pay mostly above $150,000."
   # The Amazon and AWS rule was lifted by the owner on 2026-12-22.
   - "Low-pay remote-hands, cabling-only, field service, or licensed electrical trade work."

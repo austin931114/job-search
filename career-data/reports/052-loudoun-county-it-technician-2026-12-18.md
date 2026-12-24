@@ -6,7 +6,7 @@
 **Score:** 3.1/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician
 **Verification:** fetched with curl on 2026-12-18 (print view, HTTP 200, full posting and supplemental questionnaire). Saved as `jds/052-2026-12-18_loudoun-county_it-technician.md`.
 **Job number:** 27-00991 (Parks, Recreation and Community Services)

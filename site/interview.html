@@ -23,7 +23,9 @@ Prep.ready(function (R) {
   if (R) ids.sort(function (a, b) { return (ALL[b].roles[0] === R.id) - (ALL[a].roles[0] === R.id); });
   var G = ALL[P.params.get('guide')] || ALL[ids.filter(function (k) { return P.inRole(ALL[k]); })[0]] || ALL[ids[0]];
   if (!G) { document.getElementById('wait').textContent = 'There is no interview guide yet.'; return; }
-  root.innerHTML = InterviewGuide.layout(G);
+  // Quick review or deep dive for every topic: the last choice, kept with the one of the subject pages (studyMode).
+  var mode = P.load().studyMode || 'quick';
+  root.innerHTML = InterviewGuide.layout(G, { mode: mode });
   // The other guides for this role: a row of links above the title.
   var mine = ids.filter(function (k) { return P.inRole(ALL[k]); }), body = root.querySelector('.guide-body');
   if (mine.length && body) {
@@ -50,6 +52,12 @@ Prep.ready(function (R) {
   InterviewGuide.wire(root, {
     get: function (k) { return (P.load().interview || {})[k]; },
     set: function (k, v) { P.update(function (s) { s.interview = s.interview || {}; s.interview[k] = v; }); }
+  });
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-mode]');
+    if (!b || b.getAttribute('data-mode') === mode) return;
+    P.update(function (s) { s.studyMode = b.getAttribute('data-mode'); });
+    location.reload();
   });
 }, { need: ['interview', 'diagrams'], gloss: true });
 </script>

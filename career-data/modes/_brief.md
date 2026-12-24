@@ -4,7 +4,7 @@
      modes/_profile.md. Keep short: read once per role in triage. -->
 
 ## Identity
-AI and data engineer, entry-to-mid level. Resume says 4+ years; about 3 years full-time non-internship plus freelance since Aug 2023. Aldie, VA 20105 (Eastern). US green card holder: no sponsorship needed now or later. Cannot hold a US clearance or public trust position. Fluent English and Mandarin. Available immediately. Weak at LeetCode-style interviews.
+AI and data engineer, entry-to-mid level. Resume says 4+ years; about 3 years full-time non-internship plus freelance since Aug 2023. Aldie, VA 20105 (Eastern). Work authorization and standing form answers: `private/career-profile/profile-private.md` (not in git); ask the owner if it is missing. Fluent English and Mandarin. Available immediately. Weak at LeetCode-style interviews.
 
 ## Target Archetypes
 Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.

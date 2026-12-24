@@ -6,7 +6,7 @@
 **Score:** 3.7/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate--Data-Scientist---US-Card_R1005289-1
 **Posting read:** https://www.capitalonecareers.com/job/mclean/associate-data-scientist-us-card/1732/103214378112 (same requisition R1005289; page live on 2026-12-18 with an Apply link to the Workday URL above)
 **Requisition:** R1005289 (job code DSSI35)
@@ -145,7 +145,7 @@ LinkedIn: headline "Machine Learning and Data Engineer | Python, SQL, Spark | B.
 **Likely red-flag questions:**
 - "Your titles are engineering, not data science. Why this role?" Your model work (three classifiers, a deployed segmentation model) is data science work; you want to spend more time on modeling and its business use.
 - "You have a Master's and about 3 years. Why Associate?" It is the level that matches the posting's work and your goal of modeling full time; the pay range fits.
-- "Why did the Volvo Cars role end?" The role ended March 2026; freelance since August 2023; available immediately. Do not mention a layoff.
+- "Why did the Volvo Cars role end?" The role ended March 2026; freelance since August 2023.
 - "Can you be in McLean three days a week?" Decide before the screen; McLean is a borderline commute for you.
 
 ## G) Posting Legitimacy
@@ -359,7 +359,7 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides on the McLean commute and office days, reviews the application draft, then applies on Capital One's Workday with the tailored CV; practice Python and SQL coding plus one ML case before a Power Day."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false

@@ -6,7 +6,7 @@
 **Score:** 3.3/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Control-Tower_R-1104797-1
 **Verification:** active per `check-liveness.mjs` (Workday API, no browser) on 2026-12-18. The public Workday job record read the same day shows "posted": true, "canApply": true, startDate 2026-12-10, "Posted 8 Days Ago". The JD file matches that record in full (ends with the salary line).
 **Requisition:** R-1104797. Sibling postings on the same team, seen by the scanner on 2026-12-16: Senior Program Manager, AI Connect Control Tower (R-1104791, skipped for the Senior title), Program Manager, AI Connect Budget and Reporting (R-1104794, report 032), Program Manager, AI Connect Contract Administration, Quality and Compliance (R-1104795, report 033).
@@ -393,7 +393,7 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply despite the OSP/EWO and vendor gaps; if yes, confirm the Google Workspace answer, sign in to Verizon's Workday and apply choosing Ashburn, VA, ideally together with report 032 (Budget and Reporting)."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons:
   - "No telecom OSP, Engineering Work Order or vendor management experience"
 via: null

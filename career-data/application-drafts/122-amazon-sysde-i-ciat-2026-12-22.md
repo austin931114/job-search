@@ -11,26 +11,4 @@ Not submitted yet (prepared 2026-12-22 for the owner's Amazon batch).
 
 ## Form questions and answers
 
-The form is behind the amazon.jobs sign-in, so these are the questions Amazon usually asks, with standing answers.
-
-| # | Field | Draft answer |
-|---|---|---|
-| 1 | Resume | Upload output/122-amazon-sysde-i-ciat-cv-yong-nan-chang-2026-12-22.pdf |
-| 2 | Location preference | Herndon, VA |
-| 3 | Legally authorized to work in the US? | Yes (green card) |
-| 4 | Require sponsorship now or in the future? | No |
-| 5 | At least 18 years old? | Yes |
-| 6 | Previously worked at Amazon? | No |
-| 7 | Relatives working at Amazon? | No |
-| 8 | Bound by a non-compete or similar agreement? | No |
-| 9 | Current or former government employee? | No (UC Berkeley Haas work was as a contractor) |
-| 10 | Willing to work in the listed office (Herndon, VA)? | Yes |
-| 11 | Willing to relocate? | No |
-| 12 | Demographics (gender, race, veteran, disability) | Decline / I don't wish to answer, if required |
-| 13 | Salary expectation (if asked) | A figure inside the posted range, e.g. $110,000 to $125,000 base (owner may adjust) |
-| 14 | Anything else | Unknown until signed in |
-
-## OWNER DECIDES
-
-- Any consent or certification checkbox on the final page (unknown until signed in).
-- Salary figure, if the form asks.
+The form's questions, the draft answers, any free-text drafts and the owner's open decisions for this application are kept out of git under the owner's privacy rule (2026-12-23). They are in `private/application-drafts/122-amazon-sysde-i-ciat-2026-12-22.md` on the computer that prepared them.

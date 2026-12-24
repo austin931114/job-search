@@ -6,7 +6,7 @@
 **Score:** 3.7/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33977
 **PDF:** output/040-navy-federal-platform-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 2026-12-18-040
@@ -162,7 +162,7 @@ Reflections are suggested wording for the candidate to confirm or replace.
 - "How large were the clusters?" Give real numbers only; do not estimate.
 - "Have you used Azure DevOps, Bicep, Prometheus or Grafana?" Not in cv.md. Say so, then name Terraform, Helm, GitHub Actions and logging and metrics work, and any practice done.
 - "Why move from AI engineering to platform operations?" The Volvo Cars title was AI & Platform Engineer: platform work is half of the last full-time job.
-- "Why did the Volvo Cars role end?" "The role ended in March 2026. I've freelanced since August 2023, and I'm available immediately."
+- "Why did the Volvo Cars role end?" "The role ended in March 2026. I've freelanced since August 2023."
 
 ## G) Posting Legitimacy
 
@@ -461,7 +461,7 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Owner confirms whether the Volvo Cars clusters were AKS, then submits with the tailored CV before the posting ends 2026-12-22 11:59 PM Eastern"
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false

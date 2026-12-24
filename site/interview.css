@@ -130,9 +130,12 @@ mark.blank { background: var(--warn-soft); color: inherit; border-radius: 4px; p
 .iv [data-tool][aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .toc-side .iv-tools { flex-direction: column; margin: 0 0 0.9rem 0.6rem; }
 .toc-side .iv-tools button { justify-content: center; }
+/* The quick review or deep dive switch: in the side column, stacked like the tools under it. */
+.toc-side .mode-switch { grid-template-columns: 1fr; margin: 0 0 0.5rem 0.6rem; }
+.toc-side .mode-switch button { min-height: 2.75rem; align-items: center; text-align: center; white-space: nowrap; }
 .sub-links { margin: 0 0 0.35rem 1.95rem; }
 .toc-side .sub-links a { padding: 0.22rem 0.6rem; font-size: 0.8125rem; }
-@media (min-width: 72rem) { .iv-bar, .guide-body > .iv-tools { display: none; } }
+@media (min-width: 72rem) { .iv-bar, .guide-body > .iv-tools, .guide-body > .mode-switch { display: none; } }
 @media (max-width: 47.99rem) { .iv-bar [data-tool] { display: none; } }
 
 /* On a phone, each table row becomes a small block with its column names. */
@@ -147,7 +150,7 @@ mark.blank { background: var(--warn-soft); color: inherit; border-radius: 4px; p
 /* On paper: every answer open, and the quick review small enough for its own page. */
 @media print {
   @page { margin: 9mm 10mm; }
-  .iv-bar, .iv-tools, .iv-guides, .jump, .index-card, .iv .guide-body > .callout { display: none !important; }
+  .iv-bar, .iv-tools, .iv .mode-switch, .iv-guides, .jump, .index-card, .iv .guide-body > .callout { display: none !important; }
   .iv .card { break-inside: auto; }
   .iv .item, .iv tr, .iv li { break-inside: avoid; }
   .iv .guide-body > h1, .iv .guide-body > .lead { display: none; }

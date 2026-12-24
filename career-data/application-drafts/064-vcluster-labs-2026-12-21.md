@@ -11,22 +11,4 @@ Submitted 2026-12-22 (owner said "apply those in chrome", Top 10 batch). Ashby s
 
 ## Form questions and answers
 
-Read on 2026-12-21 from Ashby's public job-posting data (the same form the Apply page shows). No salary, work authorization or demographic questions.
-
-| # | Field (as on the form) | Required | Type | Draft answer |
-|---|---|---|---|---|
-| 1 | Name | Yes | Text | Yong Nan Chang |
-| 2 | Full Legal Name ("If different from Name field above.") | No | Text | Leave blank, unless your legal name differs |
-| 3 | Email | Yes | Email | eclec.chang@gmail.com |
-| 4 | LinkedIn Profile URL | Yes | Text | https://www.linkedin.com/in/yong-nan-chang |
-| 5 | Location | Yes | Location search | Aldie, VA, United States |
-| 6 | Resume | No | File | Upload output/064-vcluster-people-engineer-cv-yong-nan-chang-2026-12-21.pdf |
-| 7 | Additional Information | No | Long text | Draft below |
-
-### Draft: Additional Information
-
-> I build LLM workflows and internal tools. At Volvo Cars I engineered a multi-agent LangGraph chatbot that validates internal processes and answers support requests, and cut customer support processing time by 90% with a GPT-based text classifier. As a freelance AI engineer I built a tool-calling agent on Claude and GPT with human-in-the-loop approval, an MCP server with RAG, and business intelligence dashboards for KPI tracking. I also managed Kubernetes clusters and built self-service infrastructure tooling at Volvo Cars, so I would enjoy working at the company behind vCluster.
-
-## OWNER DECIDES
-
-- Nothing required. Optional: whether to use the Additional Information text above.
+The form's questions, the draft answers, any free-text drafts and the owner's open decisions for this application are kept out of git under the owner's privacy rule (2026-12-23). They are in `private/application-drafts/064-vcluster-labs-2026-12-21.md` on the computer that prepared them.

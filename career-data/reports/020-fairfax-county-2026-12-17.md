@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://www.governmentjobs.com/careers/fairfaxcounty/jobs/5450585/statistical-and-data-specialist-ii
 **Verification:** the coordinator read the posting in the built-in browser on 2026-12-17 (`fetch-jd.mjs` exits 1 on governmentjobs.com); this run worked from that saved text and did not re-check liveness.
 **Job number:** 26-01265 (Department of Family Services, Domestic and Sexual Violence Services Division)
@@ -155,7 +155,7 @@ Stories stay in this block; not added to `interview-prep/story-bank.md`.
 **Red-flag questions:**
 - "You have no Power BI. How fast can you be productive?" You have built BI dashboards and know SQL data modeling; show the small Power BI report you built.
 - "Your background is engineering and LLMs. Why a county data role?" You want your work to drive decisions with visible community impact; your data work runs from Yatta Ops BI to data quality checks at Stampin' Up!.
-- "Why did the Volvo Cars role end?" The role ended March 2026; freelance since August 2023; available immediately. Do not mention a layoff.
+- "Why did the Volvo Cars role end?" The role ended March 2026; freelance since August 2023.
 - "This work involves sensitive domestic violence data." Talk about care with confidential data and accuracy; do not claim domain experience.
 
 ## G) Posting Legitimacy
@@ -409,7 +409,7 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Decide today whether a Fairfax commute and a possible start near $76,984 are acceptable; if yes, create the governmentjobs.com account and apply before 12/18/2026 11:59 PM Eastern."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons:
   - "salary_too_low"
   - "tech_stack_mismatch"

@@ -491,5 +491,29 @@ window.TOPIC_LIST = [
   {
     "id": "hrdata",
     "name": "HR and benefits data"
+  },
+  {
+    "id": "crmadmin",
+    "name": "CRM and marketing systems from the builder's side"
+  },
+  {
+    "id": "legacymove",
+    "name": "Moving data off a legacy system"
+  },
+  {
+    "id": "events",
+    "name": "Analytics event tracking and validation"
+  },
+  {
+    "id": "attribution",
+    "name": "Attribution: credit for pipeline and revenue"
+  },
+  {
+    "id": "snowflake",
+    "name": "Snowflake beyond SQL, and data shares"
+  },
+  {
+    "id": "bitools",
+    "name": "Other BI tools"
   }
 ];

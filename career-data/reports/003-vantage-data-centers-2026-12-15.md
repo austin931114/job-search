@@ -6,7 +6,7 @@
 **Score:** 4.2/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://vantagedc.wd1.myworkdayjobs.com/Vantage/job/Denver-Colorado/Data-Infrastructure-and-Systems-Specialist--NA_R25648
 **PDF:** output/003-vantage-data-centers-cv-yong-nan-chang-2026-12-15.pdf
 **Verification:** active (check-liveness.mjs, 2026-12-15); JD text read from the public Workday API record (canApply: true)
@@ -178,7 +178,7 @@ Reflections are suggested wording for the candidate to confirm or replace.
 - "Do you have 3+ years in SQL Server or PostgreSQL?" Give the dated history honestly, then the depth (Gap 1).
 - "Have you used Go or Java?" No. C# is the closest; Python and Bash are daily tools.
 - "Your recent work is AI. Why billing data?" "My AI work ran on data pipelines, and the data side is where I want to work, at a data center operator."
-- "Why did the Volvo Cars role end?" "The role ended in March 2026. I've freelanced since August 2023, and I'm available immediately." Do not raise a layoff unless the candidate chooses to.
+- "Why did the Volvo Cars role end?" "The role ended in March 2026. I've freelanced since August 2023."
 - "Have you worked with BMS or Ignition?" No. Explain how you would learn it: follow one meter tag from site to table to bill.
 - "Can you be on site 3 days a week?" Yes, at Ashburn.
 
@@ -355,7 +355,7 @@ I am happy to discuss further at your convenience.
 - Requirement: no Golang or Java in cv.md (C# is the closest).
 - Tools: Azure DevOps and Liquibase are not in cv.md (GitHub Actions and Alembic are).
 - Location and pay: the header says Denver, CO; confirm the Ashburn, VA site, and ask for the Virginia range (the posted range uses Colorado data).
-- Start date: none (available immediately). Language requirement: none.
+- Start date: none stated in the JD. Language requirement: none.
 
 **JD keywords to mirror** *(extracted for ATS + human read)*
 "complex SQL queries", "data reconciliation", "root-cause analysis", "data lineage", "billing-data validation", "Azure Data Lake integrations", "CI/CD practices", "data quality controls", "technical and non-technical stakeholders", "PostgreSQL and Microsoft SQL Server"
@@ -538,7 +538,7 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Ask the recruiter to confirm the Ashburn, VA site and the Virginia base range, then apply with the tailored CV."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false

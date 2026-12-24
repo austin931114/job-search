@@ -228,8 +228,10 @@
     var header = document.createElement('header');
     header.className = 'top';
     header.innerHTML = h;
-    document.body.insertBefore(header, document.body.firstChild);
-    document.title = document.title + (R ? ': ' + (R.short || R.name) : '');
+    // A page that draws itself again (prepare.html after a tap) calls nav again: the bar is replaced, not added.
+    var old = document.querySelector('body > header.top'), suffix = R ? ': ' + (R.short || R.name) : '';
+    if (old) old.parentNode.replaceChild(header, old); else document.body.insertBefore(header, document.body.firstChild);
+    if (suffix && document.title.slice(-suffix.length) !== suffix) document.title = document.title + suffix;
   }
 
   // A row of buttons that switch between this role only, this role plus related items, and all roles.

@@ -206,9 +206,11 @@
   }
 
   // ------------------------------------------------------------ the whole guide as HTML text
-  function build(G) {
-    var S = G.sources, order = [], number = {}, body = '', nav = [];
-    var pn = pen(G, { order: order, number: number }), has = pn.has, say = pn.say, cite = pn.cite, txt = pn.txt, list = pn.list, table = pn.table, topic = pn.topic, question = pn.question, pattern = pn.pattern, scenario = pn.scenario;
+  // opts.mode, 'quick' or 'deep', draws every topic in that study mode, with a switch between the two; without it, the full
+  // layout of before.
+  function build(G, opts) {
+    var S = G.sources, order = [], number = {}, body = '', nav = [], mode = opts && opts.mode;
+    var pn = pen(G, { order: order, number: number, mode: mode }), has = pn.has, say = pn.say, cite = pn.cite, txt = pn.txt, list = pn.list, table = pn.table, topic = pn.topic, question = pn.question, pattern = pn.pattern, scenario = pn.scenario;
     function section(id, title, sub, html, links, short) {
       nav.push({ id: id, title: title, short: short || title, links: links || [] });
       body += '<section class="topic" id="' + id + '" data-topic="' + esc(G.topic || G.id) + '"><div class="topic-head"><span class="num">' + nav.length + '</span><div><h2>' + esc(title) + '</h2>' +
@@ -319,13 +321,14 @@
       '<li><b>Small numbers</b> are sources. ' + fmt(say('sourcesTip', 'Tap one to open the official page.')) + '</li>' +
       '<li><b>Tags:</b> ' + tag('more') + ' ' + tag('less') + ' ' + tag('skip') + '</li></ul></div>';
     var filter = '<button type="button" class="small" data-tool="more" aria-pressed="false">Only More important</button>';
-    var tools = '<div class="iv-tools">' + filter + '<button type="button" class="small" data-tool="open" aria-pressed="false">Open all answers</button></div>';
+    var modes = mode ? '<div class="mode-switch" role="group" aria-label="How to study it"><button type="button" data-mode="quick" aria-pressed="' + (mode === 'quick') + '">Quick review</button><button type="button" data-mode="deep" aria-pressed="' + (mode === 'deep') + '">Deep dive</button></div>' : '';
+    var tools = modes + '<div class="iv-tools">' + filter + '<button type="button" class="small" data-tool="open" aria-pressed="false">Open all answers</button></div>';
     return { intro: intro + tools, body: body, side: tools + side, bar: '<div class="iv-links">' + bar + '</div>' + filter, used: order };
   }
 
   // The full layout: contents list on wide screens, a bar with the sections on an iPad or a phone.
-  function layout(G) {
-    var b = build(G);
+  function layout(G, opts) {
+    var b = build(G, opts);
     return '<nav class="iv-bar" aria-label="Sections">' + b.bar + '</nav>' +
       '<main class="wide"><div class="guide"><aside class="toc-side" aria-label="Sections">' + b.side + '</aside><div class="guide-body">' + b.intro + b.body +
       '<footer class="note">' + fmt((G.labels || {}).footer || 'Unofficial study notes. Original practice, not an employer\'s questions. Not affiliated with any employer or vendor named here. The commands were checked against the documentation, not on a live server.') + '</footer></div></div></main>';

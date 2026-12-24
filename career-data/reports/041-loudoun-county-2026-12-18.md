@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst
 **Verification:** fetched with curl on 2026-12-18 (`fetch-jd.mjs` cannot read governmentjobs.com): HTTP 200, the full posting with Salary, Closing Date "Continuous" and an "Apply" button was served. Saved as `jds/041-2026-12-18_loudoun-county_data-analyst.md`.
 **Job number:** 27-00843 (Department of Mental Health, Substance Abuse and Developmental Services, Quality Assurance Program)
@@ -160,7 +160,7 @@ Stories stay in this block; not added to `interview-prep/story-bank.md`.
 **Red-flag questions:**
 - "You have no program evaluation or behavioral health experience." Say so; describe how your statistics training and data quality habits apply, and show the small case study.
 - "Your background is engineering and LLMs. Why a county data role?" You want your data work to drive decisions with visible community impact, close to home in Loudoun.
-- "Why did the Volvo Cars role end?" The role ended March 2026; freelance since August 2023; available immediately. Do not mention a layoff.
+- "Why did the Volvo Cars role end?" The role ended March 2026; freelance since August 2023.
 - "This work involves sensitive health records." Talk about care with confidential data and accuracy; do not claim HIPAA training.
 
 ## G) Posting Legitimacy
@@ -447,7 +447,7 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner confirms the driver's license and pay floor, then creates or signs into the NEOGOV account and applies with the drafted supplemental answers."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false

@@ -37,7 +37,7 @@ config/profile.yml under `dealbreakers`.
    - Examples: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket, Fairfax, Tysons, McLean, Vienna, Arlington, Alexandria, Falls Church, Springfield, Woodbridge.
    - Excluded: Washington DC, anywhere in Maryland, and Virginia outside Northern Virginia. Ask the owner about edge places such as Fauquier or Stafford County.
    - Fully remote US jobs are fine.
-2. **No US citizenship requirement, no security clearance, no clearance eligibility, no polygraph, no public trust position.** The candidate is a US green card holder (Taiwan citizen) and cannot hold a US clearance or public trust position. This includes Microsoft CTJ-Poly roles.
+2. **No US citizenship requirement, no security clearance, no clearance eligibility, no polygraph, no public trust position.** This includes Microsoft CTJ-Poly roles.
 3. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
 4. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
 
@@ -62,9 +62,7 @@ These were hard limits until 2026-12-17. Now they lower the score a little and g
 
 ## Work Authorization
 
-- US lawful permanent resident (green card). Needs no sponsorship now or later.
-- Cannot hold a US security clearance or public trust position (see Hard Limit 2).
-- When a form asks about sponsorship: "No, I will not require sponsorship now or in the future."
+- The candidate's work authorization and the standing form answers, sponsorship included, are kept out of git under the owner's privacy rule (2026-12-23). They are in `private/career-profile/profile-private.md` at the repository root, on the computers that have it. Read that file before a Work-authorization check or before drafting form answers. If it is missing, ask the owner. Never write the status or the answers into a tracked file.
 - Citizenship, demographic (gender, race, veteran status, disability), and legal disclosure questions: ask the candidate every time. Never answer them on the candidate's behalf.
 
 ## Your Adaptive Framing
@@ -84,7 +82,7 @@ The candidate's resume says 4+ years of experience. About 3 of those years are
 full-time, non-internship roles (Stampin' Up!, Volvo Cars, Yatta Ops), alongside
 freelance work since August 2023. Pitch at entry-to-mid level.
 
-**On forms and in screens, say "4+ years" (owner, 2026-12-18). Do not add the full-time breakdown.**
+**For years of experience on forms and in screens, use the standing answer in the private profile file.**
 
 | Company stage | Title that fits you | Why (your evidence) |
 |---------------|---------------------|---------------------|
@@ -98,8 +96,8 @@ freelance work since August 2023. Pitch at entry-to-mid level.
 
 Use the exit story in config/profile.yml. The Volvo Cars role (AI & Platform
 Engineer) ended March 2026. Freelance AI engineer and technical lead since August
-2023. Available immediately. Do not mention a layoff in cover letters or answers
-unless the candidate asks for it.
+2023. Available immediately. Do not explain why the Volvo Cars role ended in cover letters or
+answers unless the candidate asks for it.
 
 - **In PDF summaries:** bridge from building AI and data systems to helping customers, operations, or planning teams use them.
 - **In draft answers:** lead with the most relevant cv.md proof point for the role type.
@@ -127,20 +125,13 @@ planning and capacity modeling.
 
 - **Target base:** about $100,000.
 - **Acceptable base:** $80,000 and up (owner, 2026-12-18). A posted range that includes $80,000 is fine. Below $80,000 is under the floor: noted and listed as Consider, not skipped. The ceiling below still applies.
-- **When a form asks for a range or a number (owner, 2026-12-18):** a figure inside the posted range. If no range is posted: $100,000 to $125,000. A lower posted range is fine.
+- **When a form asks for a range or a number:** use the pay answer rule in `private/career-profile/profile-private.md`.
 - **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (Hard Limit 3).
 - Score comp against the base pay as posted. Never invent a pay figure when the JD has none; write "not posted".
 
 ## Your Negotiation Scripts
 
-**Salary expectations (forms and recruiter screens):**
-> "I'm looking for a base salary in the range of $100,000 to $125,000, depending on the full package and the scope of the role." (On a form with a posted range, give a figure inside that range instead.)
-
-**When offered below target:**
-> "Thank you. Based on the scope of the role and my experience, I was hoping for a base closer to $110,000. Is there flexibility there?"
-
-**Availability:**
-> "I'm available to start immediately."
+The salary, counter-offer and availability scripts are kept in `private/career-profile/profile-private.md` (owner's privacy rule, 2026-12-23).
 
 ## Your Location Policy
 

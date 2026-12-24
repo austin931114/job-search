@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider
 **Legitimacy:** Proceed with Caution
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://job-boards.greenhouse.io/holderconstruction/jobs/4320899009
 **Verification:** active per check-liveness.mjs on 2026-12-16 at 12:42 ET (data/liveness-checks.tsv, Greenhouse API); full posting re-read from the Greenhouse API the same day and identical to the JD file
 **PDF:** output/016-holder-construction-cv-yong-nan-chang-2026-12-16.pdf
@@ -127,7 +127,7 @@ Role order note: the tailored PDF lists Volvo Cars above Self-Employed, as in re
 **Recommended case study:** the Proptimal lost-rows fix. Frame it as an audit: a total that did not match the source, a methodical search for the cause, a fix, and proof (40 to all 301). That is what reviewing a subcontractor's billing looks like.
 
 **Red-flag questions:**
-- "Why construction, after AI engineering?" Answer: you want to work on data center infrastructure in Northern Virginia where you live, and project controls uses your analysis and accuracy skills. Do not mention a layoff.
+- "Why construction, after AI engineering?" Answer: you want to work on data center infrastructure in Northern Virginia where you live, and project controls uses your analysis and accuracy skills.
 - "You have no construction background." Say it plainly, name what you have learned already (only once true), and point to the quantitative degrees.
 - "Are you willing to relocate when this project ends?" Your profile limits on-site work to about 25 miles of Aldie. Answer honestly that you want Northern Virginia projects, and ask how often people move.
 - "What salary do you want?" See the application draft: decide your number first.
@@ -379,7 +379,7 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Ask the Holder recruiter for the salary range and whether req 356 is still open before applying; apply only if the base is at least $90,000."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons:
   - "role family outside target archetypes (construction project controls)"
 via: null

@@ -6,7 +6,7 @@
 **Score:** 3.3/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Budget-and-Reporting_R-1104794-1
 **Verification:** open on 2026-12-18. Verizon's public Workday job API returned the posting with `canApply: true`, "Posted 8 Days Ago", start date 2026-12-10, and the same text and pay line as the saved JD file.
 **Requisition:** R-1104794
@@ -167,7 +167,7 @@ Stories stay in this block; not added to `interview-prep/story-bank.md`.
 - "You have no telecom or outside plant experience." True; you learn technical systems fast, your IEOR training covers planning, and you have built the reporting and automation a program office needs.
 - "Have you managed a budget?" No formal budget; describe cost work (69% token cut) and Excel financial modeling, and how you would track budget versus actuals.
 - "Why leave engineering for program management?" You already ran a 4-engineer team as technical lead and product owner and want to work closer to delivery of infrastructure.
-- "Why did the Volvo Cars role end?" It ended March 2026; freelance since August 2023; available immediately. Do not mention a layoff.
+- "Why did the Volvo Cars role end?" It ended March 2026; freelance since August 2023.
 
 ## G) Posting Legitimacy
 
@@ -403,7 +403,7 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply; if yes, confirm Google Workspace use, then apply through Verizon Workday and ask the recruiter to confirm an Ashburn work location."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons:
   - "missing telecom must-haves: budget oversight, vendor management, EWO and OSP, supply planning"
 via: null

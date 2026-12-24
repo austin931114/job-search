@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Contract-Administration--Quality-and-Compliance_R-1104795-1
 **Verification:** active on 2026-12-18 per Verizon's public Workday job API (`canApply: true`, "Posted 8 Days Ago", "End Date: January 9, 2027", "21 days left to apply"); JD text from the same-day capture `jds/033-2026-12-18_verizon_program-manager-ai-connect-contract-admin.md`, which matches the live description
 **PDF:** output/033-verizon-contract-admin-cv-yong-nan-chang-2026-12-18.pdf
@@ -166,7 +166,7 @@ Role order note: the tailored PDF lists Volvo Cars (Aug 2024 -- Mar 2026) above 
 **Likely red-flag questions:**
 - "You have no vendor management or telecom experience. Why this role?" Answer: the program needs automation and clean data to scale, which is your strength; you will learn the OSP side quickly and you bring an IEOR planning background.
 - "Have you managed a budget?" Answer: no budget ownership; you have built financial models and Excel exports and can track spend against target.
-- "Why did the Volvo Cars role end?" Use the exit story in `config/profile.yml`; do not mention a layoff unless you choose to.
+- "Why did the Volvo Cars role end?" Use the exit story in `config/profile.yml`.
 
 ## G) Posting Legitimacy
 
@@ -407,7 +407,7 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply; if yes, apply on Verizon's Workday page with the tailored CV before 2027-01-09 and ask the recruiter to confirm Ashburn as the work location."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons:
   - "Missing must-haves: vendor management, OSP work orders, supply planning"
 via: null

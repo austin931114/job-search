@@ -6,7 +6,7 @@
 **Score:** 3.1/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed
+**Work Auth:** Passes
 **URL:** https://job-boards.greenhouse.io/align46/jobs/5265951007
 **Verification:** open on 2026-12-18. The public Greenhouse API (`boards-api.greenhouse.io/v1/boards/align46/jobs/5265951007`) returned HTTP 200 with the full posting and its application questions; the job page also returned HTTP 200. First published 2026-10-14, last updated 2026-11-18. No closing date (`application_deadline` is empty).
 **PDF:** output/029-align-communications-cv-yong-nan-chang-2026-12-18.pdf
@@ -153,7 +153,7 @@
 **Red-flag questions:**
 - "You have never used Procore. Why should we hire you?" Answer: you learn platforms fast (Kubernetes, Crossplane, Azure, Terraform), the hard part of this job is keeping two systems' data in agreement, and that is what you have done; you would complete the Procore certifications in your first weeks.
 - "Do you know construction accounting?" Answer honestly: not from work. Name the terms you have studied, and ask how Align maps Procore cost codes to Sage.
-- "Why leave AI engineering for a Procore role?" Answer: you want to work closer to operations in data center infrastructure near home, and this role is the bridge between project teams and finance. Do not mention a layoff.
+- "Why leave AI engineering for a Procore role?" Answer: you want to work closer to operations in data center infrastructure near home, and this role is the bridge between project teams and finance.
 
 ## G) Posting Legitimacy
 
@@ -491,7 +491,7 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply; if yes, use the optional cover letter to name the Procore gap and pitch integration and reporting."
-work_auth: "not_needed"
+work_auth: "passes"
 discard_reasons:
   - "tech_stack_mismatch"
 via: null

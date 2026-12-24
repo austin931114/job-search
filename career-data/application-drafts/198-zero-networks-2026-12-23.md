@@ -12,22 +12,4 @@ Submitted 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Comeet: Thank
 
 ## Form questions and answers
 
-| # | Field | Required | Type | Draft answer |
-|---|---|---|---|---|
-| 1 | First name | Expected | Text | From cv.md |
-| 2 | Last name | Expected | Text | From cv.md |
-| 3 | Email | Expected | Email | From cv.md |
-| 4 | Phone | Expected | Text | From cv.md |
-| 5 | Resume | Expected | File | output/198-zero-networks-cse-cv-yong-nan-chang-2026-12-23.pdf |
-| 6 | LinkedIn profile (if shown) | Unknown | Text | linkedin.com/in/yong-nan-chang |
-| 7 | Website or portfolio (if shown) | Unknown | Text | austin931114.github.io |
-| 8 | Cover letter (if shown) | Unknown | File/text | Leave blank |
-| 9 | Privacy policy checkbox (https://zeronetworks.com/legal/job-candidate-privacy-policy/) | Yes (page data: privacy is mandatory) | Checkbox | **OWNER DECIDES**: tick it; it is a consent box and needs your yes in this batch |
-| 10 | reCAPTCHA | Yes | Check | You solve it |
-
-No salary question in the page data. If a recruiter asks: $130,000 base (inside $130,000 to $160,000).
-
-## OWNER DECIDES
-
-- Q9 privacy-policy consent (required to submit).
-- Whether to apply knowing Charlotte is preferred and remote elsewhere is "open", not promised.
+The form's questions, the draft answers, any free-text drafts and the owner's open decisions for this application are kept out of git under the owner's privacy rule (2026-12-23). They are in `private/application-drafts/198-zero-networks-2026-12-23.md` on the computer that prepared them.
