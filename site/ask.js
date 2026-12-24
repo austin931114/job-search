@@ -418,9 +418,9 @@
     var home = {}, left = refs.slice(), out = [];
     refs.forEach(function (r, i) { home[r] = Math.floor(i / SIZE); });
     while (left.length) {
-      var at = out.length, set = left.filter(function (r) { return home[r] < at; }).slice(0, SIZE);
+      var at = out.length, near = left.slice(0, 2 * SIZE), set = near.filter(function (r) { return home[r] < at; });
       while (set.length < SIZE && set.length < left.length) {
-        var free = left.filter(function (r) { return set.indexOf(r) < 0 && home[r] <= at + 1; }), have = set.map(topicOf);
+        var free = near.filter(function (r) { return set.indexOf(r) < 0 && home[r] <= at + 1; }), have = set.map(topicOf);
         set.push(free.filter(function (r) { return have.indexOf(topicOf(r)) >= 0; })[0] || free[0]);
       }
       left = left.filter(function (r) { return set.indexOf(r) < 0; });
@@ -428,6 +428,8 @@
     }
     return out;
   }
+  // The sets of a list, cut once.
+  function setsOf(l) { if (!l.sets) Object.defineProperty(l, 'sets', { value: cut(l.map(function (x) { return x.ref; })) }); return l.sets; }
   function grouped(set) { var ids = uniq(set.map(topicOf)); return sorted(set, function (a, b) { return ids.indexOf(topicOf(a)) - ids.indexOf(topicOf(b)); }); }
   function setTitle(refs) {
     var n = {}; refs.forEach(function (r) { var t = topicOf(r); n[t] = (n[t] || 0) + 1; });
@@ -442,7 +444,7 @@
     if (!o || (o.mix && !SP().mixOf(o.mix)) || (!o.mix && !o.card && !o.job)) return null;
     var T = SP().time(o.time) || SP().time('1d'), mix = o.mix && SP().mixOf(o.mix), K = SP().kind(mix ? mix.kind : o.kind) || SP().kind('tech'), c = !mix && o.card && SP().card(o.card), J = M().job(c ? c.job : o.job);
     if (!mix && !J) return null;
-    var room = ROOM[T.id] || 0, each = LEARN[o.depth || depth()] + SAY, all = cut(list(o).map(function (x) { return x.ref; })), done = ticks(o), sets = [], used = 0;
+    var room = ROOM[T.id] || 0, each = LEARN[o.depth || depth()] + SAY, all = setsOf(list(o)), done = ticks(o), sets = [], used = 0;
     all.some(function (refs) {
       if (room && sets.length && used + refs.length * each > room) return true;
       used += refs.length * each;

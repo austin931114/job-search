@@ -443,5 +443,8 @@ window.DATA_FILES = {
   ],
   "asked": [
     "data/asked.js"
+  ],
+  "search": [
+    "data/search.js"
   ]
 };
