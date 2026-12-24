@@ -1869,7 +1869,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "title": "HHS OIG: Hospitals overbilled Medicare for severe malnutrition (A-03-17-00010) (2020-07-13)",
-    "url": "https://oig.hhs.gov/oas/reports/region3/31700010.asp",
+    "url": "https://oig.hhs.gov/reports/all/2020/hospitals-overbilled-medicare-1-billion-by-incorrectly-assigning-severe-malnutrition-diagnosis-codes-to-inpatient-hospital-claims/",
     "why": "173 of 200 sampled claims with severe malnutrition codes were billed wrongly"
    },
    {
@@ -3840,7 +3840,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "title": "Sardine: Device intelligence (as of 2026-12-23)",
-    "url": "https://www.sardine.ai/device-intelligence",
+    "url": "https://www.sardine.ai/device-and-behavior",
     "why": "Detects remote access tools, bots, proxies and VPNs, and location, IP and operating system mismatches; 8.8 billion or more profiled devices."
    },
    {
@@ -4436,7 +4436,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "title": "Socure, employer page: Sigma V4.5, how we built a transformer fraud model (2026-07-15, read 2026-12-23)",
-    "url": "https://www.socure.com/tech-blog/sigma-v4-5-transformer-fraud-model",
+    "url": "https://www.socure.com/resources/tech-blog/sigma-v4-5-transformer-fraud-model",
     "why": "A vendor calls one good user flagged per fraudster \"a false positive rate of 1:1\"."
    },
    {
@@ -4734,7 +4734,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "title": "Socure, employer page: Sigma V4.5, how we built a transformer fraud model (2026-07-15, read 2026-12-23)",
-    "url": "https://www.socure.com/tech-blog/sigma-v4-5-transformer-fraud-model",
+    "url": "https://www.socure.com/resources/tech-blog/sigma-v4-5-transformer-fraud-model",
     "why": "Vendor claims of an AUC of 96 percent, and 99 percent on synthetic identities."
    },
    {
@@ -6087,7 +6087,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "title": "NICE Actimize: Communication compliance (as of 2026-12-23)",
-    "url": "https://www.niceactimize.com/compliance/communication-compliance.html",
+    "url": "https://www.niceactimize.com/financial-markets-compliance/communication-compliance",
     "why": "Compliance Assurance tests, bulk litigation holds up to 6 million a day, Teams, mobile and WhatsApp capture"
    },
    {

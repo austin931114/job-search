@@ -577,7 +577,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Only exceeding max_fail_percentage, or any_errors_fatal, stops the play.",
       "Ansible does not retry failed hosts unless the task itself uses retries."
     ],
-    "s": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_error_handling.html",
+    "s": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_error_handling.html",
     "from": [
       "chains-deploy:chd-17"
     ]

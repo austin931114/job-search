@@ -207,7 +207,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Both VERSION AS OF and TIMESTAMP AS OF are valid time travel syntax.",
       "Any committed version can be time traveled while its data files still exist; the operation type does not matter."
     ],
-    "s": "https://docs.databricks.com/aws/en/delta/history",
+    "s": "https://docs.databricks.com/aws/en/tables/history",
     "from": [
       "data-ai-prep:cloud-06"
     ],
@@ -241,7 +241,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "More partition columns split the data further and create even more small files.",
       ""
     ],
-    "s": "https://docs.databricks.com/aws/en/delta/optimize",
+    "s": "https://docs.databricks.com/aws/en/tables/operations/optimize",
     "from": [
       "data-ai-prep:cloud-07"
     ],
@@ -275,7 +275,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Partitioning on a high-cardinality column creates a huge number of tiny partitions and files.",
       "ZORDER BY is a clause of OPTIMIZE, so it only takes effect when OPTIMIZE runs."
     ],
-    "s": "https://docs.databricks.com/aws/en/delta/clustering",
+    "s": "https://docs.databricks.com/aws/en/tables/clustering",
     "from": [
       "data-ai-prep:cloud-08"
     ],
@@ -344,7 +344,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Schema enforcement does not apply to CSV, but writing CSV gives up the Delta table and its guarantees.",
       "Recreating the table loses all earlier data and history."
     ],
-    "s": "https://docs.databricks.com/aws/en/delta/schema-validation",
+    "s": "https://docs.databricks.com/aws/en/tables/schema-enforcement",
     "from": [
       "data-ai-prep:cloud-10"
     ],

@@ -183,7 +183,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "YipitData: Company News (press page), read 2026-12-23",
-        "url": "https://www.yipitdata.com/press",
+        "url": "https://www.yipitdata.com/press-release",
         "why": "Ulta Beauty partnership (2026-05-12), board appointment (2026-04-13), Anthropic spend analysis (2026-10-27)"
       },
       {
@@ -616,12 +616,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Stagwell (STGW) to Acquire Future B2B, the Business-to-Business Media and Marketing Division of Future PLC (release, December 3, 2026)",
-        "url": "https://www.webdisclosure.com/press-release/stagwell-stgw-to-acquire-future-b2b-the-business-to-business-media-and-marketing-division-of-future-plc-F2K7BHNY1aH",
+        "url": "https://www.webdisclosure.com/press-release/the-harris-poll-nasdaq-stagwell-stgw-to-acquire-future-b2b-the-business-to-business-media-and-marketing-division-of-future-plc-F2K7BHNY1aH",
         "why": "Freestar helps over 1,000 properties; the Future B2B deal lets Freestar market a larger portfolio."
       },
       {
         "title": "Freestar: Contact Us",
-        "url": "https://freestar.com/contact/",
+        "url": "https://freestar.com/contact-us/",
         "why": "One payment to the publisher from all demand sources, the usual minimum of 1,000,000 pageviews a month, Fully Managed and Flex."
       },
       {
@@ -1009,7 +1009,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "ATRI: operational costs of trucking, 2026 update (release of July 15, 2026)",
-        "url": "https://truckingresearch.org/atri-research/operational-costs-of-trucking/",
+        "url": "https://truckingresearch.org/about-atri/atri-research/operational-costs-of-trucking/",
         "why": "Average cost of $2.336 a mile in 2025 (industry body)"
       },
       {
@@ -1182,12 +1182,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Databento docs: Schemas and data formats",
-        "url": "https://databento.com/docs/schemas-and-data-formats",
+        "url": "https://databento.com/docs/schemas",
         "why": "What each schema holds, and its level from L0 to L3"
       },
       {
         "title": "Databento docs: Symbology",
-        "url": "https://databento.com/docs/standards-and-conventions/symbology",
+        "url": "https://databento.com/docs/conventions/symbology",
         "why": "Raw symbols, instrument IDs, parent and continuous symbols, and the ES.c.0 roll example"
       },
       {
@@ -2181,7 +2181,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "USGS: Topographic data quality levels",
-        "url": "https://www.usgs.gov/core-science-systems/ngp/3dep/topographic-data-quality-levels-qls",
+        "url": "https://www.usgs.gov/3d-elevation-program/topographic-data-quality-levels-qls",
         "why": "Lidar quality levels QL0 to QL3, with point density and vertical accuracy"
       },
       {
@@ -3572,7 +3572,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       {
         "title": "Atlassian developer blog: From Data Center to Cloud, the next chapter for Marketplace apps (2025-09-08)",
-        "url": "https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps",
+        "url": "https://www.atlassian.com/blog/developers/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps",
         "why": "Data Center dates for apps and customers, the Bitbucket exception, and 100% of the first $1 million of Forge revenue from 2026-01-01"
       },
       {
@@ -3801,7 +3801,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "iManage: Closing Folders product page, 2026",
-        "url": "https://imanage.com/products/closing-folders/",
+        "url": "https://imanage.com/imanage-products/legal-transaction-management/closing-folders/",
         "why": "Checklists, signature page recognition, DocuSign, OneSpan and wet ink, closing books, versions synced with iManage Work, deal types"
       },
       {
@@ -3811,7 +3811,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "iManage: iManage acquires Closing Folders, leader in legal transaction management, 2020-08-24",
-        "url": "https://imanage.com/news-pr/imanage-acquires-closing-folders-leader-in-legal-transaction-management/",
+        "url": "https://imanage.com/resources/resource-center/news/closing-folders-legal-transaction-management/",
         "why": "When iManage bought Closing Folders, and its 4,000 transactions a month then"
       },
       {
@@ -3821,7 +3821,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "iManage: Security Policy Manager product page, 2026",
-        "url": "https://imanage.com/products/security-policy-manager/",
+        "url": "https://imanage.com/imanage-products/security-governance/security-policy-manager/",
         "why": "Ethical walls at client and matter level that update as lateral hires arrive; AI tools see only what a user may see"
       },
       {
@@ -4010,7 +4010,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "National Association of REALTORS: Dues information, read 2026-12-23",
-        "url": "https://www.nar.realtor/dues-information",
+        "url": "https://www.nar.realtor/membership/dues-information",
         "why": "2027 national dues of $156 and a $45 assessment, billed through the local association and due by January 1"
       },
       {
@@ -4193,7 +4193,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Penn Foster blog: 78K learners completed Penn Foster programs in 2025, 2026-11-02",
-        "url": "https://www.pennfoster.edu/blog/78000-learners-completed-penn-foster-programs-in-2025",
+        "url": "https://www.pennfoster.edu/blog/78k-learners-completed-penn-foster-programs-in-2025",
         "why": "About 78,000 completions in 2025, up 23%; Petco enrolled 671 students 2021 to 2025; pay gains are self-reported survey results"
       },
       {
@@ -4208,7 +4208,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "AAVSB: VTNE overview",
-        "url": "https://www.aavsb.org/vtne-overview/",
+        "url": "https://www.aavsb.org/students-exams/veterinary-technician-national-exam/",
         "why": "The AAVSB owns and runs the VTNE but does not license; most states and provinces require a passing score (read 2026-12-23)"
       },
       {

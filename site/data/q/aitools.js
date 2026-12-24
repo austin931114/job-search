@@ -390,7 +390,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "This turns it around: a summary needs no planning, and one call can't run a nightly series of checks and bookings.",
    "One call can't look things up step by step, and nobody knows the steps of the investigation in advance."
   ],
-  "s": "https://www.anthropic.com/engineering/building-effective-agents",
+  "s": "https://www.anthropic.com/research/building-effective-agents",
   "from": [
    "ai-eng-2026-12-23:ait-12"
   ]

@@ -1404,7 +1404,7 @@ window.MEDIA = {
       },
       {
         "title": "Constraints (Delta Lake)",
-        "url": "https://docs.delta.io/latest/delta-constraints.html",
+        "url": "https://docs.delta.io/delta-constraints/",
         "why": "NOT NULL and CHECK constraints on Delta tables"
       }
     ]
@@ -1526,12 +1526,12 @@ window.MEDIA = {
       },
       {
         "title": "Work with Delta Lake table history",
-        "url": "https://docs.databricks.com/aws/en/delta/history",
+        "url": "https://docs.databricks.com/aws/en/tables/history",
         "why": "Time travel syntax, retention settings, RESTORE, and the effect of VACUUM."
       },
       {
         "title": "Use liquid clustering for tables",
-        "url": "https://docs.databricks.com/aws/en/delta/clustering",
+        "url": "https://docs.databricks.com/aws/en/tables/clustering",
         "why": "Why liquid clustering replaces partitioning and ZORDER for new tables."
       },
       {
@@ -1675,7 +1675,7 @@ window.MEDIA = {
         "why": "Watts, volt-amps, power factor, and three-phase calculations. Open it in a browser; the answers are in collapsed sections."
       },
       {
-        "url": "https://iaeimagazine.org/magazine/2016/07/19/100-vs-80-choosing-the-right-ocpd-solution/",
+        "url": "https://iaeimagazine.org/2016/may2016/100-vs-80-choosing-the-right-ocpd-solution/",
         "title": "100% vs 80%: choosing the right overcurrent protection",
         "site": "IAEI Magazine",
         "why": "Where the 80% continuous load rule comes from in the National Electrical Code."
@@ -1781,7 +1781,7 @@ window.MEDIA = {
         "why": "EOQ with a worked example."
       },
       {
-        "url": "https://scm.ncsu.edu/scm-articles/article/safety-stock",
+        "url": "https://scm.ncsu.edu/scm-articles/article/safety-stock-analysis-inventory-management-models-a-tutorial",
         "title": "Safety stock analysis",
         "site": "NC State Supply Chain Resource Cooperative",
         "why": "Reorder point and safety stock."
@@ -1803,13 +1803,13 @@ window.MEDIA = {
   "dcc-analysis": {
     "docs": [
       {
-        "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+        "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
         "title": "XLOOKUP function",
         "site": "Microsoft Support",
         "why": "Arguments, defaults, and examples."
       },
       {
-        "url": "https://support.microsoft.com/en-us/office/overview-of-pivottables-and-pivotcharts-527c8fa3-02c0-445a-a2db-7794676bce96",
+        "url": "https://support.microsoft.com/en-us/excel/overview-of-pivottables-and-pivotcharts",
         "title": "Overview of PivotTables and PivotCharts",
         "site": "Microsoft Support",
         "why": "What a PivotTable does and when to use one."

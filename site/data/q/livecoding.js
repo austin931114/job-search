@@ -844,7 +844,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It keeps only two numbers, i and j. Copying is what `clean[::-1]` does.",
       "It moves one step at a time, not by halves."
     ],
-    "s": "https://docs.python.org/3/library/stdtypes.html",
+    "s": "https://docs.python.org/3/builtins/stdtypes.html",
     "from": ["support-infra-2026-12-23:lc-infra-01"]
   },
   {
@@ -869,7 +869,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It doesn't get slow, it stops with an error. The cost of both versions is the same.",
       "Python lists have no such limit."
     ],
-    "s": "https://docs.python.org/3/library/exceptions.html",
+    "s": "https://docs.python.org/3/builtins/exceptions.html",
     "from": ["support-infra-2026-12-23:lc-infra-02"]
   },
   {
@@ -942,7 +942,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It fails as soon as the list holds a 0.",
       "Each division is one step. The problem is the zero, not the cost."
     ],
-    "s": "https://docs.python.org/3/library/stdtypes.html",
+    "s": "https://docs.python.org/3/builtins/stdtypes.html",
     "from": ["support-infra-2026-12-23:lc-infra-05"]
   },
   {

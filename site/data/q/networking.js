@@ -213,7 +213,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "There is nothing to acknowledge before the first SYN, so a connection never starts with ACK.",
       "The server sends its own SYN and its acknowledgement of the client's SYN together, as one SYN-ACK."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc9293",
+    "s": "https://www.rfc-editor.org/info/rfc9293/",
     "from": [
       "aws-support-prep:net-05"
     ]
@@ -249,7 +249,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Only TCP has a handshake; UDP just sends each datagram, which is why it starts faster.",
       "Both use port numbers: a DNS server, for example, listens on UDP port 53 and on TCP port 53."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc1122",
+    "s": "https://www.rfc-editor.org/info/rfc1122/",
     "from": [
       "aws-support-prep:net-06"
     ]
@@ -1175,7 +1175,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The line is shared by the whole room, and the others have no trouble.",
       "DNS turns names into addresses. It does not make a laptop lose the Wi-Fi link."
     ],
-    "s": "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c",
+    "s": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
     "from": [
       "question-bank-2026-12-23:net-46"
     ]

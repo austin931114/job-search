@@ -196,7 +196,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "",
    "92 is 115% of 80. That is the new level, not the growth."
   ],
-  "s": "https://wonderlic.com/select-hiring-assessment/cognitive/",
+  "s": "https://wonderlic.com/science/cognitive-ability/",
   "from": [
    "oa-2026-12-23:oat-04"
   ]
@@ -296,7 +296,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "The first letter is right, but the second moves back only 1. T back 2 is R.",
    "G forward 2 is I, not J."
   ],
-  "s": "https://wonderlic.com/select-hiring-assessment/cognitive/",
+  "s": "https://wonderlic.com/science/cognitive-ability/",
   "from": [
    "oa-2026-12-23:oat-06"
   ]
@@ -396,7 +396,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "This turns the first statement around. People outside the team may know SQL too.",
    "The second statement rules this out: nobody who knows SQL uses the old tool."
   ],
-  "s": "https://wonderlic.com/select-hiring-assessment/cognitive/",
+  "s": "https://wonderlic.com/science/cognitive-ability/",
   "from": [
    "oa-2026-12-23:oat-08"
   ]
@@ -496,7 +496,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Wonderlic advises a best guess on each item as you go. Its official sample says that guessing isn't likely to improve your score, so blind clicks at the end won't help.",
    ""
   ],
-  "s": "https://wonderlic.com/?p=37164",
+  "s": "https://wonderlic.com/test-takers/wonderlic-select-test-frequently-asked-questions-from-candidates/",
   "from": [
    "oa-2026-12-23:oat-10"
   ]
@@ -1450,7 +1450,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Pastes and tab switches are recorded as you work.",
    "Webcam images every 5 seconds belong to Proctor Mode, which the employer has to add."
   ],
-  "s": "https://hackerrank-knowledge-base.help.usepylon.com/articles/7287334157-ai-plagiarism-detection",
+  "s": "https://hackerrank-knowledge-base.help.usepylon.com/articles/8000786908-ai-plagiarism-detection",
   "from": [
    "oa-2026-12-23:oat-29"
   ]
@@ -1751,7 +1751,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "",
    "260 is all East sales, Jan and Feb. Both conditions must hold."
   ],
-  "s": "https://www.testgorilla.com/test-library/software-skills-tests/microsoft-excel-general-test/",
+  "s": "https://www.testgorilla.com/test-library/software-skills-tests/microsoft-excel-skills-test/",
   "from": [
    "oa-2026-12-23:oat-35"
   ]

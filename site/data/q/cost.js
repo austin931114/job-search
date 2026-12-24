@@ -281,7 +281,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "MAE is scale-dependent, so high-volume parts such as power supplies would dominate, and series in different units cannot be compared.",
       "Dropping parts hides real forecast misses, and a missing low-volume part can still stop an install."
     ],
-    "s": "https://otexts.com/fpp3/accuracy.html",
+    "s": "https://otexts.com/fpp3/toolbox.html#sec-accuracy",
     "from": [
       "pm-prep:cost-09"
     ]

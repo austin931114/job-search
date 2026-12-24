@@ -310,7 +310,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Some employers must do it: a law or a government contract can require citizenship, as for a security clearance."
     ],
-    "s": "https://www.justice.gov/crt/about/osc/pdf/publications/TAletters/FY2012/157.pdf",
+    "s": "https://www.justice.gov/sites/default/files/crt/legacy/2012/05/15/157.pdf",
     "from": ["quiz-2026-12-24:hro-13"]
   },
   {
@@ -622,7 +622,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "The employer looks at the originals, and a photo of an ID by email is a risk."
     ],
-    "s": "https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-2-employer-review-and-verification",
+    "s": "https://www.uscis.gov/i-9-central/completing-form-i-9/completing-section-2-employer-review-and-attestation",
     "from": ["quiz-2026-12-24:hro-26"]
   },
   {

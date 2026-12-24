@@ -363,7 +363,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Boomi retry schedules, read 2026-12-23",
-     "url": "https://help.boomi.com/bundle/integration/page/c-atm-Retry_execution_schedules.html",
+     "url": "https://help.boomi.com/docs/Atomsphere/Integration/Integration%20management/c-atm-Retry_execution_schedules_aebf64ee-0cdc-4985-9263-2dff0a463d56",
      "why": "Rerunning failed documents, including those from past runs"
     },
     {
@@ -488,7 +488,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Fivetran system columns and tables, read 2026-12-23",
-     "url": "https://fivetran.com/docs/core-concepts/system-columns-and-tables",
+     "url": "https://fivetran.com/docs/core-concepts/syncoverview/system-columns-and-tables",
      "why": "Soft delete and history mode columns"
     },
     {
@@ -1562,7 +1562,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Atlassian Community: Jira Work Management is now part of Jira, read 2026-12-23",
-     "url": "https://community.atlassian.com/forums/Jira-articles/Jira-Work-Management-is-now-part-of-Jira/ba-p/2683620",
+     "url": "https://community.atlassian.com/forums/discussion/2683620/jira-work-management-is-now-part-of-jira",
      "why": "Atlassian's announcement (2024-05-01) that Jira Work Management merged into Jira"
     },
     {
@@ -1647,17 +1647,17 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Airtable Support: Airtable plans, read 2026-12-23",
-     "url": "https://support.airtable.com/docs/airtable-plans",
+     "url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
      "why": "Records per base and automation runs by plan"
     },
     {
      "title": "Airtable Support: Getting started with automations, read 2026-12-23",
-     "url": "https://support.airtable.com/docs/getting-started-with-airtable-automations",
+     "url": "https://support.airtable.com/articles/3669392397-getting-started-with-airtable-automations",
      "why": "Triggers, actions, how runs are counted, limits"
     },
     {
      "title": "Airtable Support: Linking records, read 2026-12-23",
-     "url": "https://support.airtable.com/docs/linking-records-in-airtable",
+     "url": "https://support.airtable.com/articles/3370222027-linking-records-in-airtable",
      "why": "Link fields show on both tables; lookups"
     },
     {
@@ -1702,7 +1702,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Microsoft Support: Predecessors task field, read 2026-12-23",
-     "url": "https://support.microsoft.com/en-us/office/predecessors-task-field-5a5ea9c2-14e6-4be7-9a3d-d8b6cba10cab",
+     "url": "https://support.microsoft.com/en-us/project/predecessors-task-field",
      "why": "ID, link type and lag, such as 14FS+3d; an ID alone is finish to start; negative numbers are leads"
     },
     {
@@ -4292,12 +4292,12 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Overview of meetings and events in Microsoft Teams (Microsoft Learn, updated 2026-07-16), read 2026-12-23",
-     "url": "https://learn.microsoft.com/en-us/microsoftteams/overview-meetings-webinars-town-halls",
+     "url": "https://learn.microsoft.com/en-us/microsoftteams/overview-meetings-events",
      "why": "Meetings are for interaction by voice, video and chat; event types and sizes"
     },
     {
      "title": "Manage meeting attendance reports in Microsoft Teams (Microsoft Support), read 2026-12-23",
-     "url": "https://support.microsoft.com/en-us/office/manage-meeting-attendance-reports-in-microsoft-teams-ae7cf170-530c-47d3-84c1-3aedac74d310",
+     "url": "https://support.microsoft.com/en-us/teams/meetings/manage-meeting-attendance-reports-in-microsoft-teams",
      "why": "Who can see the report, what it holds, when it is complete"
     },
     {
@@ -4805,7 +4805,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Overview of CSQL (Gainsight Support, updated 2026-12-01), read 2026-12-23",
-     "url": "https://support.gainsight.com/gainsight_nxt/Customer_Success_Qualified_Leads_(CSQL)/About/Overview_of_CSQL",
+     "url": "https://support.gainsight.com/docs/overview-of-csql",
      "why": "Definition of a CSQL, the sales lead owner, agreeing routing with sales first (vendor guidance)"
     },
     {
@@ -5421,7 +5421,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "DrChrono: Importing Data into DrChrono, Official FAQ (last modified 2025-01-14), read 2026-12-23",
-     "url": "https://support.drchrono.com/help/360024272832",
+     "url": "https://support.drchrono.com/home/360024272832-importing-data-into-drchrono-official-faq",
      "why": "file formats per data type, no billing data, duplicates skipped, name or date of birth matches update a patient, imports cannot be removed, about three weeks"
     },
     {
@@ -5877,32 +5877,32 @@ window.GUIDE = (window.GUIDE || []).concat([
    "sources": [
     {
      "title": "Data Collection Best Practices (Segment docs), read 2026-12-23",
-     "url": "https://segment.com/docs/protocols/tracking-plan/best-practices/",
+     "url": "https://www.twilio.com/docs/segment/protocols/tracking-plan/best-practices",
      "why": "Title Case names and snake_case properties, object and action, no changing values in names, start with a few core events"
     },
     {
      "title": "Protocols Overview (Segment docs), read 2026-12-23",
-     "url": "https://segment.com/docs/protocols/",
+     "url": "https://www.twilio.com/docs/segment/protocols",
      "why": "Align, validate, enforce and resolve; an add-on for the Business tier"
     },
     {
      "title": "Protocols Tracking Plan (Segment docs), read 2026-12-23",
-     "url": "https://segment.com/docs/protocols/tracking-plan/create/",
+     "url": "https://www.twilio.com/docs/segment/protocols/tracking-plan/create",
      "why": "Property types, required properties, allowed values, event versioning"
     },
     {
      "title": "Customize Schema Controls (Segment docs), read 2026-12-23",
-     "url": "https://segment.com/docs/protocols/enforce/schema-configuration/",
+     "url": "https://www.twilio.com/docs/segment/protocols/enforce/schema-configuration",
      "why": "Blocking unplanned events and properties; blocked events not forwarded are discarded"
     },
     {
      "title": "Spec Overview (Segment docs), read 2026-12-23",
-     "url": "https://segment.com/docs/connections/spec/",
+     "url": "https://www.twilio.com/docs/segment/connections/spec",
      "why": "The six calls"
     },
     {
      "title": "Spec: Identify (Segment docs), read 2026-12-23",
-     "url": "https://segment.com/docs/connections/spec/identify/",
+     "url": "https://www.twilio.com/docs/segment/connections/spec/identify",
      "why": "A user id or an anonymous id on every identify call; database ids over emails"
     },
     {
@@ -6002,7 +6002,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Analytics Testing Services (Testlio), read 2026-12-23",
-     "url": "https://testlio.com/analytics-testing/",
+     "url": "https://www.testlio.com/solutions/analytics-testing",
      "why": "The employer's service: event, page, video and ad tracking, its tools and its parser"
     },
     {
@@ -7353,7 +7353,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Databricks: What is OpenSharing?, read 2026-12-23",
-     "url": "https://docs.databricks.com/aws/en/delta-sharing/",
+     "url": "https://docs.databricks.com/aws/en/opensharing",
      "why": "the protocol, Databricks-to-Databricks and open sharing, history sharing and egress fees"
     },
     {

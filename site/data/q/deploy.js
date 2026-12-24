@@ -104,7 +104,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "You can roll back after a deployment finishes by deploying the previous version again.",
       "Server age is not the problem. Data compatibility is."
     ],
-    "s": "https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/",
+    "s": "https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments",
     "from": [
       "support-deploy:dep-03"
     ]
@@ -140,7 +140,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The old code breaks at once, before the new code is out.",
       "That causes downtime, and a rollback after the rename still breaks."
     ],
-    "s": "https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/",
+    "s": "https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments",
     "from": [
       "support-deploy:dep-04"
     ]

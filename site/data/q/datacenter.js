@@ -159,7 +159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "21 ignores the 3U reserved for network gear and the power limit.",
       "13 x 0.65 = 8.45 kW, which exceeds 8 kW. Round down, not up."
     ],
-    "s": "https://www.techtarget.com/it-infrastructure/definition/U-measurement",
+    "s": "https://www.techtarget.com/news/U-measurement/861935/",
     "from": [
       "pm-prep:dc-05"
     ]

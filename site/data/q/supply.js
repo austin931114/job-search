@@ -99,7 +99,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "26 adds the daily demand to the safety stock instead of multiplying by lead time.",
       "200 multiplies lead time by safety stock, which has no meaning."
     ],
-    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock",
+    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock-analysis-inventory-management-models-a-tutorial",
     "from": [
       "datacenter-ops-prep:su-03"
     ]
@@ -677,7 +677,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That leaves out the lead time and uses z × σd ÷ 1: about 13 covers only one day.",
       "That is the average demand over the lead time, 30 × 16, not the safety stock."
     ],
-    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock",
+    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock-analysis-inventory-management-models-a-tutorial",
     "from": [
       "supply-gaps-2026-12-23:su-20"
     ]
@@ -779,7 +779,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Safety stock = z × σ, so a higher z always means more stock.",
       "It would double only if z doubled, from 1.65 to 3.30."
     ],
-    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock",
+    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock-analysis-inventory-management-models-a-tutorial",
     "from": [
       "supply-gaps-2026-12-23:su-23"
     ]
@@ -1119,7 +1119,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A critical spare may need stock precisely because it is rare and slow to get.",
       "Spares have lead times like any other part, often long ones."
     ],
-    "s": "https://otexts.com/fpp3/counts.html",
+    "s": "https://otexts.com/fpp3/practical.html#sec-counts",
     "from": [
       "supply-gaps-2026-12-23:su-33"
     ]

@@ -909,7 +909,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 1,
-    "src": "https://handbook.gitlab.com/job-families/sales/customer-success-engineer/",
+    "src": "https://handbook.gitlab.com/job-description-library/sales/customer-success-engineer/",
     "from": [
       "solutions-prep:m03"
     ]
@@ -1041,7 +1041,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 1,
-    "src": "https://support.ramp.com/hc/en-us/articles/4435677996947-NetSuite-overview",
+    "src": "https://support.ramp.com/netsuite-overview/",
     "from": [
       "solutions-prep:m07"
     ]
@@ -1710,7 +1710,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "a": 0,
     "e": "Two things help now: let the API answer with `Retry-After` and a different number for each client, and drop requests early while it's overloaded. For later: exponential waits with a random part in the client.",
-    "src": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "src": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
     "from": [
       "support-reports:sup-m17"
     ]
@@ -1785,7 +1785,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "a": 0,
     "e": "For the next move: lower the TTL to 60 seconds one day before, make the change, and raise it again afterwards.",
-    "src": "https://www.rfc-editor.org/rfc/rfc1034",
+    "src": "https://www.rfc-editor.org/info/rfc1034/",
     "from": [
       "support-reports:sup-m19"
     ]

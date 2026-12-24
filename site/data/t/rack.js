@@ -87,7 +87,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "zh": "光模块",
     "py": "guāng mókuài",
-    "zhSrc": "https://h3c.com/cn/d_202208/1666054_30005_0.htm",
+    "zhSrc": "https://www.h3c.com/cn/d_202208/1666054_30005_0.htm",
     "topics": [
       "rack"
     ],
@@ -151,7 +151,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "zh": "跳线",
     "py": "tiàoxiàn",
-    "zhSrc": "https://h3c.com/cn/d_202208/1666054_30005_0.htm",
+    "zhSrc": "https://www.h3c.com/cn/d_202208/1666054_30005_0.htm",
     "topics": [
       "rack"
     ],

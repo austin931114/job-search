@@ -2793,17 +2793,17 @@ window.GUIDE = (window.GUIDE || []).concat([
    "sources": [
     {
      "title": "NVIDIA Xid Errors: Analyzing the Xid Catalog",
-     "url": "https://docs.nvidia.com/deploy/xid-errors/analyzing-xid-catalog.html",
+     "url": "https://docs.nvidia.com/deploy/xid-errors/latest/analyzing-xid-catalog.html",
      "why": "Xid names with their in-operation and investigatory actions, and the `NVRM: Xid` log format; last updated Dec 22, 2026. Read 2026-12-23."
     },
     {
      "title": "NVIDIA GPU Debug Guidelines: GPU Node Triage",
-     "url": "https://docs.nvidia.com/deploy/gpu-debug-guidelines/gpu-node-triage.html",
+     "url": "https://docs.nvidia.com/deploy/gpu-debug-guidelines/latest/gpu-node-triage.html",
      "why": "Drain then report for Xid 79, resets after Xid 48 with 63 or 64 (the newer Xid catalog sends a failed remap, 64, to the provider), DCGM levels, the field diagnostic before an RMA, what to send the vendor; updated Nov 11, 2026. Read 2026-12-23."
     },
     {
      "title": "NVIDIA GPU Memory Error Management",
-     "url": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/index.html",
+     "url": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/index.html",
      "why": "Row remapping, error containment, the RMA criterion and what sets the remapping failure flag; updated Nov 11, 2026. Read 2026-12-23."
     },
     {
@@ -2828,7 +2828,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "NVIDIA Multi-Instance GPU User Guide",
-     "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/index.html",
+     "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/index.html",
      "why": "Up to seven isolated GPU instances, supported GPUs and H100 profiles; updated Nov 4, 2026. Read 2026-12-23."
     },
     {
@@ -3768,7 +3768,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Spreedly: transaction transcript",
-     "url": "https://developer.spreedly.com/docs/transcript-transactions",
+     "url": "https://developer.spreedly.com/reference/transcript-transactions",
      "why": "What a transcript is, scrubbing, 90-day retention, not machine parseable (page updated 2026-06-12). Read 2026-12-23."
     }
    ]
@@ -4135,7 +4135,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Trivy docs: Filtering",
-     "url": "https://trivy.dev/latest/docs/configuration/filtering/",
+     "url": "https://trivy.dev/docs/latest/configuration/filtering/",
      "why": "Vulnerability statuses, --ignore-unfixed, .trivyignore, --vex and --show-suppressed. Read 2026-12-23."
     },
     {
@@ -4479,7 +4479,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Microsoft Learn: Manage Windows Update Ring Policies, Intune (updated 2026-11-17)",
-     "url": "https://learn.microsoft.com/en-us/intune/intune-service/protect/windows-10-update-rings",
+     "url": "https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings",
      "why": "Rings for test, pilot and production; pause for 35 days; Uninstall; check-in timing. Read 2026-12-23."
     },
     {
@@ -4875,7 +4875,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "AWS Billing: understanding your bill",
-     "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/invoice.html",
+     "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html",
      "why": "Cash basis billing, Pending and Issued invoices, an upfront plan billed in the month bought. Read 2026-12-23."
     },
     {

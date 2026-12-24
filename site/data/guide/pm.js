@@ -1096,7 +1096,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "TechTarget, What is a U (rack unit)",
-        "url": "https://www.techtarget.com/it-infrastructure/definition/U-measurement",
+        "url": "https://www.techtarget.com/news/U-measurement/861935/",
         "why": "1U = 1.75 inches and 42U racks"
       },
       {
@@ -1804,7 +1804,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "WaTech S1: Project Charter",
-        "url": "https://watech.wa.gov/node/2925",
+        "url": "https://watech.wa.gov/s1-project-charter",
         "why": "What a charter authorizes and contains"
       },
       {
@@ -2227,7 +2227,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Forecasting: Principles and Practice (3rd ed.), Evaluating point forecast accuracy",
-        "url": "https://otexts.com/fpp3/accuracy.html",
+        "url": "https://otexts.com/fpp3/toolbox.html#sec-accuracy",
         "why": "MAE, MAPE, the problems with percentage errors, scaled errors"
       },
       {
@@ -4037,7 +4037,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Deltek: What is the DCMA 14-point assessment",
-        "url": "https://www.deltek.com/en/project-and-portfolio-management/project-scheduling/dcma-14-point-assessment",
+        "url": "https://www.deltek.com/resources/articles/dcma-14-point-assessment/",
         "why": "Origin in 2005, the 2012 guidelines, guidance not a standard"
       },
       {
@@ -4741,7 +4741,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "MPUG: Time impact analysis, the effect of extra work on the finish date",
-        "url": "https://www.mpug.com/articles/time-impact-analysis-extra-work-effect-finish-date/",
+        "url": "https://mpug.com/time-impact-analysis-extra-work-effect-finish-date",
         "why": "Adding a modeled event to the schedule and measuring the finish"
       },
       {

@@ -633,7 +633,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "With a $ on the row too, every row checks C2, so all rows get colored or none do.",
       "This colors the deals whose close date is still ahead."
     ],
-    "s": "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f",
+    "s": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
     "from": [
       "qbank-2026-12-23:ops-ex-03"
     ],
@@ -705,7 +705,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A recorded macro can run as often as you like.",
       "A formatting macro changes only the cells it recorded. It doesn't delete anything."
     ],
-    "s": "https://support.microsoft.com/en-us/office/automate-tasks-with-the-macro-recorder-974ef220-f716-4e01-b015-3ea70e64937b",
+    "s": "https://support.microsoft.com/en-us/excel/automate-tasks-with-the-macro-recorder",
     "from": [
       "qbank-2026-12-23:ops-ex-05"
     ],
@@ -741,7 +741,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Fixed width cuts every name at the same place, but first names have different lengths.",
       "Wrap Text shows long text on several lines inside one cell. It doesn't split it."
     ],
-    "s": "https://support.microsoft.com/en-us/office/split-text-into-different-columns-30b14928-5550-41f5-97ca-7a3e9c363ed7",
+    "s": "https://support.microsoft.com/en-us/excel/get-started/split-text-into-different-columns-with-the-convert-text-to-columns-wizard",
     "from": [
       "qbank-2026-12-23:ops-ex-06"
     ],
@@ -814,7 +814,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Values is for the numbers to summarize. Product line in Values would only be counted, and Sales in Filters would list every amount.",
       "Filters makes a drop-down above the table, so you would see one region at a time, with one row per product line."
     ],
-    "s": "https://support.microsoft.com/en-us/office/use-the-field-list-to-arrange-fields-in-a-pivottable-43980e05-a585-4fcd-bd91-80160adfebec",
+    "s": "https://support.microsoft.com/en-us/excel/get-started/use-the-field-list-to-arrange-fields-in-a-pivottable",
     "from": [
       "data-ai-qbank-2026-12-23:BI-104"
     ],
@@ -924,7 +924,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Row 4 is the second 101. Its range, A2:A4, already holds two 101s, so the count is 2.",
       "The range can grow. $A$2 stays fixed while A2 moves down, so each row counts the rows above it and itself."
     ],
-    "s": "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34",
+    "s": "https://support.microsoft.com/en-us/excel/get-started/use-the-countif-function-in-microsoft-excel",
     "from": [
       "data-ai-qbank-2026-12-23:BI-107"
     ],
@@ -960,7 +960,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Show Formulas shows the formula text in every cell instead of the results. It draws no arrows.",
       "Workbook Links lists links to other workbooks. It does not show which cells feed a formula."
     ],
-    "s": "https://support.microsoft.com/en-us/office/display-the-relationships-between-formulas-and-cells-a59bef2b-3701-46bf-8ff1-d3518771d507",
+    "s": "https://support.microsoft.com/en-us/excel/display-the-relationships-between-formulas-and-cells",
     "from": [
       "data-ai-qbank-2026-12-23:BI-108"
     ],
@@ -997,7 +997,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "No cell in column A holds \"P-10West\". This works only with a helper column that joins the two keys.",
       "That ignores the region. XLOOKUP returns the first P-10 it finds, 24."
     ],
-    "s": "https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759",
+    "s": "https://support.microsoft.com/en-us/excel/functions/filter-function",
     "from": [
       "data-ai-qbank-2026-12-23:BI-109"
     ],
@@ -1034,7 +1034,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "6 counts every cell in B2:B7. COUNT skips the blank and the text.",
       "3 is the number of East rows. COUNTIFS also needs the amount over 100, which only 250 and 300 meet."
     ],
-    "s": "https://support.microsoft.com/en-us/office/count-function-a59cd7fc-b623-4d93-87a4-d23bf411294c",
+    "s": "https://support.microsoft.com/en-us/excel/functions/count-function",
     "from": [
       "data-ai-qbank-2026-12-23:BI-110"
     ],
@@ -1070,7 +1070,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "COUNTA counts every cell that is not empty, dates and text alike. Compare it with COUNT to find the gap.",
       "A text date can look just like a real one. Alignment is only a hint; a formula is a sure test."
     ],
-    "s": "https://support.microsoft.com/en-us/office/convert-dates-stored-as-text-to-dates-8df7663e-98e6-4295-96e4-32a67ec0a680",
+    "s": "https://support.microsoft.com/en-us/excel/convert-dates-stored-as-text-to-dates",
     "from": [
       "data-ai-qbank-2026-12-23:BI-112"
     ],
@@ -1142,7 +1142,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A timeline filters by dates only, not by region.",
       "Moving them changes nothing. The slicer still filters only the PivotTables connected to it."
     ],
-    "s": "https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d",
+    "s": "https://support.microsoft.com/en-us/excel/get-started/use-slicers-to-filter-data",
     "from": [
       "data-ai-qbank-2026-12-23:BI-140"
     ],
@@ -1180,7 +1180,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A calculated field uses the sum of each field, not the average.",
       "A calculated field can multiply, as Microsoft's own `=Sales * 1.2` example does. The trouble is what it multiplies."
     ],
-    "s": "https://support.microsoft.com/en-us/office/calculate-values-in-a-pivottable-11f41417-da80-435c-a5c6-b0185e59da77",
+    "s": "https://support.microsoft.com/en-us/excel/calculate-values-in-a-pivottable",
     "from": [
       "data-ai-qbank-2026-12-23:BI-083"
     ],
@@ -1217,7 +1217,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The fixed range counts the whole column, so the first copies are flagged too: rows 2, 4, 5 and 7.",
       "Each row's range includes the row itself, so every count is at least 1, and every ID shows TRUE."
     ],
-    "s": "https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842",
+    "s": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
     "from": [
       "data-ai-qbank-2026-12-23:BI-107-blanks"
     ],
@@ -1254,7 +1254,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A color scale shades every month, with no limit, so readers can't tell which months are off target. It also shades the actual, not the gap to the target.",
       "A Top rule colors the highest-ranked values whether or not they pass the limit. A large miss is a low value, so it is never picked."
     ],
-    "s": "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f",
+    "s": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
     "from": [
       "data-ai-qbank-2026-12-23:BI-140-anomalies"
     ],

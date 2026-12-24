@@ -382,7 +382,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "The rule leaves drugs out."
     ],
-    "s": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f",
+    "s": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f",
     "from": ["quiz-2026-12-24:ind-16"]
   },
   {

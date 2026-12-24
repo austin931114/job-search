@@ -1288,7 +1288,7 @@ window.BEHAVIORAL = {
      "text": "GitLab replaced its CREDIT values with three operating principles in 2026. Know both: lead with the new three, and recognize CREDIT if an interviewer mentions it.",
      "src": [
       "https://handbook.gitlab.com/handbook/hiring/candidate-faq/",
-      "https://handbook.gitlab.com/job-families/sales/professional-services-program-manager/",
+      "https://handbook.gitlab.com/job-description-library/sales/professional-services-program-manager/",
       "https://handbook.gitlab.com/handbook/company/operating-principles/"
      ],
      "from": "pm:track.evaluation"
@@ -1525,7 +1525,7 @@ window.BEHAVIORAL = {
      "name": "Diversity of people & perspective",
      "text": "Mix people and perspectives to shape data and AI.",
      "role": "solutions",
-     "src": "https://www.dataiku.com/careers/",
+     "src": "https://www.dataiku.com/company/careers",
      "basis": "employer",
      "from": "solutions:dataiku:div"
     },
@@ -1534,7 +1534,7 @@ window.BEHAVIORAL = {
      "name": "Tolerance & open-mindedness",
      "text": "Welcome differences and new ideas.",
      "role": "solutions",
-     "src": "https://www.dataiku.com/careers/",
+     "src": "https://www.dataiku.com/company/careers",
      "basis": "employer",
      "from": "solutions:dataiku:open"
     },
@@ -1543,7 +1543,7 @@ window.BEHAVIORAL = {
      "name": "Accountable camaraderie",
      "text": "Think, act, and celebrate as a team, trusting and supporting each other.",
      "role": "solutions",
-     "src": "https://www.dataiku.com/careers/",
+     "src": "https://www.dataiku.com/company/careers",
      "basis": "employer",
      "from": "solutions:dataiku:team"
     },
@@ -1552,7 +1552,7 @@ window.BEHAVIORAL = {
      "name": "Work-life balance",
      "text": "Count progress, not hours.",
      "role": "solutions",
-     "src": "https://www.dataiku.com/careers/",
+     "src": "https://www.dataiku.com/company/careers",
      "basis": "employer",
      "from": "solutions:dataiku:balance"
     },
@@ -1561,7 +1561,7 @@ window.BEHAVIORAL = {
      "name": "Dedicated to learning",
      "text": "Grow yourself by helping others grow.",
      "role": "solutions",
-     "src": "https://www.dataiku.com/careers/",
+     "src": "https://www.dataiku.com/company/careers",
      "basis": "employer",
      "from": "solutions:dataiku:learn"
     },
@@ -1570,7 +1570,7 @@ window.BEHAVIORAL = {
      "name": "Conscious long-term responsibility",
      "text": "Maximize your positive effect on the world.",
      "role": "solutions",
-     "src": "https://www.dataiku.com/careers/",
+     "src": "https://www.dataiku.com/company/careers",
      "basis": "employer",
      "from": "solutions:dataiku:long"
     }
@@ -1582,7 +1582,7 @@ window.BEHAVIORAL = {
      "label": "How answers are judged",
      "text": "Dataiku publishes no interview stages or scoring method. The open posting is titled Sales Engineer (East); no Sales Engineer II title was found.",
      "src": [
-      "https://www.dataiku.com/careers/"
+      "https://www.dataiku.com/company/careers"
      ],
      "basis": "employer",
      "from": "solutions:dataiku"
@@ -9275,7 +9275,7 @@ window.BEHAVIORAL = {
    "t": "After a proof of value, you write up what you learned and run a 30-minute session for the other sales engineers.",
    "a": "dataiku-learn",
    "why": "Dedicated to learning: grow yourself by helping others grow.",
-   "src": "https://www.dataiku.com/careers/"
+   "src": "https://www.dataiku.com/company/careers"
   },
   {
    "id": "sol-m20",
@@ -9288,7 +9288,7 @@ window.BEHAVIORAL = {
    "t": "A prospect's analysts want a visual tool and its data scientists want code. You design the demo so both groups see their own way of working.",
    "a": "dataiku-open",
    "why": "Tolerance and open-mindedness: welcome different ways of working. It also respects diverse perspectives.",
-   "src": "https://www.dataiku.com/careers/",
+   "src": "https://www.dataiku.com/company/careers",
    "also": [
     "dataiku-div"
    ]
@@ -9304,7 +9304,7 @@ window.BEHAVIORAL = {
    "t": "You miss a commitment to your account executive, say so in the team channel, and agree a new date with them.",
    "a": "dataiku-team",
    "why": "Accountable camaraderie: act as a team and hold yourself to account.",
-   "src": "https://www.dataiku.com/careers/"
+   "src": "https://www.dataiku.com/company/careers"
   },
   {
    "id": "sol-m22",

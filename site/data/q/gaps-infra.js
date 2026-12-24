@@ -1490,7 +1490,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "",
     "NVIDIA's action for Xid 79 is to contact support, and leaving the node in service lets new jobs land on a faulty server."
    ],
-   "s": "https://docs.nvidia.com/deploy/gpu-debug-guidelines/gpu-node-triage.html",
+   "s": "https://docs.nvidia.com/deploy/gpu-debug-guidelines/latest/gpu-node-triage.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-gpu-01"
    ]
@@ -1529,7 +1529,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "nvidia-smi's docs say the GPU must be reset for a pending remap to go into effect.",
     "A deferred reset is enough: NVIDIA's triage guide keeps the node running until a convenient time when only a remap was recorded."
    ],
-   "s": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/index.html",
+   "s": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/index.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-gpu-02"
    ]
@@ -1568,7 +1568,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Extended resources such as `nvidia.com/gpu` are whole numbers only; a fraction is not allowed.",
     "Kubernetes cannot overcommit extended resources such as `nvidia.com/gpu`."
    ],
-   "s": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/index.html",
+   "s": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/index.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-gpu-03"
    ]
@@ -2671,7 +2671,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "That turns a pilot problem into a fleet outage; stopping the rollout is the reason the pilot exists.",
     "A shorter deadline forces the bad update faster, and there is no fix to deliver yet."
    ],
-   "s": "https://learn.microsoft.com/en-us/intune/intune-service/protect/windows-10-update-rings",
+   "s": "https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings",
    "from": [
     "gaps-infra-2026-12-23:ginf-patch-03"
    ]
@@ -2893,7 +2893,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Blended cost averages rates across the accounts of an organization; it is not the view that spreads an upfront fee.",
     "Net unblended is cost after discounts; it still shows the fee when it was charged."
    ],
-   "s": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/invoice.html",
+   "s": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-cloudcost-03"
    ]

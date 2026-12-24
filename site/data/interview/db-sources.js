@@ -37,7 +37,7 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
     aws_dms: { g: "How employers interview", t: "AWS posting: Cloud Support Engineer, Developer and Mobile Services (read 2026-12-23)",
       u: "https://atoz.amazon/en-us/jobs/job/10604685" },
     aws_job: { g: "How employers interview", t: "AWS posting: Cloud Support Engineer, Databases (Seoul)",
-      u: "https://www.amazon.jobs/en/jobs/10629585/cloud-support-engineer-databases" },
+      u: "https://atoz.amazon/en-us/jobs/job/10629585" },
     gl_2017: { g: "How employers interview", t: "GitLab: the database outage of January 2017",
       u: "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/" },
     // PostgreSQL

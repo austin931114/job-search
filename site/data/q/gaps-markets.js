@@ -768,7 +768,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "An expired key would fail the whole request with an authentication error, not return data that stops on a date.",
       "There is no yearly reset; publishers assign the IDs, some remap them daily, and an ID is unique only within a day."
     ],
-    "s": "https://databento.com/docs/standards-and-conventions/symbology",
+    "s": "https://databento.com/docs/conventions/symbology",
     "from": [
       "gaps-markets-2026-12-23:mkt-databento-3"
     ]
@@ -2182,7 +2182,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "2026-03-30 ended sales to new customers only; existing ones could buy until 2028-03-30.",
       "A new customer could not buy Data Center at all after 2026-03-30."
     ],
-    "s": "https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps",
+    "s": "https://www.atlassian.com/blog/developers/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps",
     "from": [
       "gaps-markets-2026-12-23:mkt-appfire-2"
     ]
@@ -2318,7 +2318,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The rules cover every lawyer, and one lawyer's conflict can bar the whole firm.",
       "The firm keeps the work and walls off the lawyer instead."
     ],
-    "s": "https://imanage.com/products/security-policy-manager/",
+    "s": "https://imanage.com/imanage-products/security-governance/security-policy-manager/",
     "from": [
       "gaps-markets-2026-12-23:mkt-imanage-3"
     ]
@@ -2488,7 +2488,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Most jurisdictions require an accredited program and the VTNE; a credential comes from applying to the state, not from time served.",
       "The program must be CVTEA accredited, and no state law adopting the veterinary nurse title was found (as of 2026-12)."
     ],
-    "s": "https://www.aavsb.org/vtne-overview/",
+    "s": "https://www.aavsb.org/students-exams/veterinary-technician-national-exam/",
     "from": [
       "gaps-markets-2026-12-23:mkt-penn-foster-1"
     ]

@@ -6,7 +6,7 @@
   Object.assign(G.sources, {
     // Courts, laws, grid rules, local government and standards bodies
     dc_gs5: { g: REG, t: "Supreme Court of Virginia: Retail Energy Advancement League v. State Corporation Commission, Record No. 260277, on Dominion's GS-5 rate class, December 23, 2026", u: "https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf" },
-    dc_pjm2627: { g: REG, t: "PJM Inside Lines: \"PJM Auction Procures 134,311 MW of Generation Resources\" (the 2026/2027 auction), July 22, 2025", u: "https://insidelines.pjm.com/pjm-auction-procures-134311-mw-of-generation-resources/" },
+    dc_pjm2627: { g: REG, t: "PJM Inside Lines: \"PJM Auction Procures 134,311 MW of Generation Resources\" (the 2026/2027 auction), July 22, 2025", u: "https://insidelines.pjm.com/pjm-auction-procures-134311-mw-of-generation-resources-supply-responds-to-price-signal/" },
     dc_pjm2728: { g: REG, t: "PJM Inside Lines: \"PJM Auction Procures 134,479 MW of Generation Resources\" (the 2027/2028 auction), December 17, 2025", u: "https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/" },
     dc_pjm2829: { g: REG, t: "PJM Inside Lines: results of the 2028/2029 capacity auction, July 14, 2026", u: "https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/" },
     dc_pjm2930: { g: REG, t: "PJM Inside Lines: \"PJM Capacity Auction Underscores Urgent Need for New Electricity Supply\" (the 2029/2030 auction), December 22, 2026", u: "https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/" },
@@ -14,11 +14,11 @@
     dc_pjmamend: { g: REG, t: "PJM Inside Lines: \"PJM Files Amended Reliability Backstop Proposal\", October 29, 2026", u: "https://insidelines.pjm.com/pjm-files-amended-reliability-backstop-proposal/" },
     dc_pjmload: { g: REG, t: "PJM Inside Lines: new rules proposed for large computational loads, November 16, 2026", u: "https://insidelines.pjm.com/pjm-proposes-new-rules-to-protect-grid-reliability-as-data-center-demand-grows/" },
     dc_lcstd: { g: REG, t: "Loudoun County: Data Center Standards and Locations (undated page; Phase 2 materials of September 2026)", u: "https://www.loudoun.gov/datacenterstandards" },
-    dc_lcland: { g: REG, t: "Loudoun County: Data Centers: Land Use (undated page)", u: "https://www.loudoun.gov/6410/Data-Centers-Land-Use" },
+    dc_lcland: { g: REG, t: "Loudoun County: Data Centers: Land Use (undated page)", u: "https://www.loudoun.gov/6410/Land-Use-Considerations" },
     dc_lcpause: { g: REG, t: "Loudoun County News Flash: \"Loudoun Board Pauses Legislative Data Center & Substation Applications\", November 18, 2026", u: "https://www.loudoun.gov/m/newsflash/Home/Detail/10993" },
-    dc_lcenergy: { g: REG, t: "Loudoun County: Data Centers: Energy Issues and Considerations (undated page, items to late July 2026)", u: "https://www.loudoun.gov/6404/Data-Centers-Energy-Issues-and-Considera" },
-    dc_lcair: { g: REG, t: "Loudoun County: Data Centers: Noise and Air Quality (undated page)", u: "https://www.loudoun.gov/6405/Data-Centers-Noise-and-Air-Quality" },
-    dc_lcdash: { g: REG, t: "Loudoun County: Data Center Dashboard (undated page; its user guide is dated November 16, 2026)", u: "https://www.loudoun.gov/6439/Data-Centers-Data-Center-Dashboard" },
+    dc_lcenergy: { g: REG, t: "Loudoun County: Data Centers: Energy Issues and Considerations (undated page, items to late July 2026)", u: "https://www.loudoun.gov/6404/Energy-Issues-Considerations" },
+    dc_lcair: { g: REG, t: "Loudoun County: Data Centers: Noise and Air Quality (undated page)", u: "https://www.loudoun.gov/6405/Noise-Air-Quality-Concerns" },
+    dc_lcdash: { g: REG, t: "Loudoun County: Data Center Dashboard (undated page; its user guide is dated November 16, 2026)", u: "https://www.loudoun.gov/6439/Data-Center-Dashboard" },
     dc_eo22: { g: REG, t: "Office of the Governor of Virginia: Executive Order 22, the Virginia Data Center Accountability Framework, September 18, 2026", u: "https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-22-establishing-va-data-center-accountability-and-ai-initiatives.pdf" },
     dc_siting: { g: REG, t: "Code of Virginia § 15.2-2209.5: siting of data centers and the site assessment (2026 Acts, chapters 567 and 568)", u: "https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.5/" },
     dc_flex: { g: REG, t: "Code of Virginia § 56-596.7: demand flexibility programs for high energy demand customers (2026 Acts, chapters 377 and 378)", u: "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-596.7/" },
@@ -64,7 +64,7 @@
     dc_jobcoresite: { g: OWN, t: "CoreSite: Data Center Capacity Analyst posting, Reston, saved December 15, 2026", u: "https://jobs.coresite.com/jobs/18297412-data-center-capacity-analyst" },
     dc_jobvantage: { g: OWN, t: "Vantage Data Centers: Data Infrastructure and Systems Specialist posting (saved copy of December 15, 2026)", u: "https://github.com/austin931114/job-search/blob/main/career-data/jds/003-2026-12-15_vantage-data-centers_data-infrastructure-and-systems-specialist-na_09b7e88ad13e0f11.md" },
     dc_jobvultr: { g: OWN, t: "Vultr: Forward Deployed Engineer posting, saved December 22, 2026", u: "https://jobs.ashbyhq.com/Vultr/69e91180-0af9-42ad-91a1-cbb401a30180" },
-    dc_jobnebius: { g: OWN, t: "Nebius: Logistics Planning Specialist posting, saved December 22, 2026", u: "https://careers.nebius.com/?gh_jid=5032878101" },
+    dc_jobnebius: { g: OWN, t: "Nebius: Logistics Planning Specialist posting, saved December 22, 2026", u: "https://careers.nebius.com/job?gh_jid=5032878101" },
     dc_jobmsft: { g: OWN, t: "Microsoft: Site Procurement Manager posting, saved December 22, 2026", u: "https://apply.careers.microsoft.com/careers/job/1970393557070157" },
     // Industry data
     dc_cbre: { g: DATA, t: "CBRE: North America Data Center Trends H1 2026, August 27, 2026", u: "https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026" },

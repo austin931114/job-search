@@ -31,7 +31,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That describes RAID 6.",
       "RAID 5 has one parity, so it survives only one failure."
     ],
-    "s": "https://www.redhat.com/sysadmin/raid-intro",
+    "s": "https://www.redhat.com/en/blog/raid-intro",
     "from": [
       "technician-prep:st-01"
     ]
@@ -65,7 +65,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "RAID 5 survives only one.",
       ""
     ],
-    "s": "https://www.redhat.com/sysadmin/raid-intro",
+    "s": "https://www.redhat.com/en/blog/raid-intro",
     "from": [
       "technician-prep:st-02"
     ]
@@ -99,7 +99,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "24 TB is what RAID 6 would give (two drives for parity)."
     ],
-    "s": "https://www.redhat.com/sysadmin/raid-intro",
+    "s": "https://www.redhat.com/en/blog/raid-intro",
     "from": [
       "technician-prep:st-03"
     ]
@@ -133,7 +133,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Pulling two drives from RAID 5 fails the array.",
       "Putting the drive back does not undo an array failure."
     ],
-    "s": "https://www.redhat.com/sysadmin/raid-intro",
+    "s": "https://www.redhat.com/en/blog/raid-intro",
     "from": [
       "technician-prep:st-04"
     ]
@@ -473,7 +473,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "With two members missing, the parity cannot recreate the data, so there is nothing to rebuild from.",
       "A controller does not change the RAID level of an array by itself."
     ],
-    "s": "https://www.redhat.com/sysadmin/raid-intro",
+    "s": "https://www.redhat.com/en/blog/raid-intro",
     "from": [
       "dc-it-2026-12-23:st-14"
     ]

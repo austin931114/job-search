@@ -14,7 +14,7 @@
     saas_sfq3: { g: OWN, t: "Salesforce: Salesforce Delivers Record Third Quarter Fiscal 2027 Results, December 2, 2026", u: "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/" },
     saas_braze: { g: OWN, t: "Salesforce: Salesforce Signs Definitive Agreement to Acquire Braze, October 20, 2026", u: "https://www.salesforce.com/news/press-releases/2026/10/20/salesforce-signs-definitive-agreement-to-acquire-braze/" },
     saas_chatgptforce: { g: OWN, t: "Salesforce: Salesforce and OpenAI Introduce ChatGPTforce, December 2, 2026", u: "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/" },
-    saas_circleci_job: { g: OWN, t: "CircleCI: Support Engineer posting, saved December 17, 2026", u: "https://job-boards.greenhouse.io/circleci/jobs/8950379002" },
+    saas_circleci_job: { g: OWN, t: "CircleCI: Support Engineer posting, saved December 17, 2026", u: "https://circleci.com/careers/jobs/8950379002/?gh_jid=8950379002" },
     saas_usergems_job: { g: OWN, t: "UserGems: Customer Success Manager posting, last updated December 18, 2026", u: "https://job-boards.greenhouse.io/usergems/jobs/5353624004" },
     saas_cj: { g: DATA, t: "Clouded Judgement (Jamin Ball): Clouded Judgement 12.18.26, Price Per Task, December 18, 2026", u: "https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per" },
     saas_bvp: { g: DATA, t: "Bessemer Venture Partners: The State of AI 2025, August 13, 2025", u: "https://www.bvp.com/atlas/the-state-of-ai-2025" },

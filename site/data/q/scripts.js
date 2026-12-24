@@ -1028,7 +1028,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "It hides the next real problem too.",
    "That looks like a very fast hour. \"No data\" is something else."
   ],
-  "s": "https://docs.python.org/3/library/exceptions.html",
+  "s": "https://docs.python.org/3/builtins/exceptions.html",
   "from": [
    "support-reports:scr-28"
   ]
@@ -1429,7 +1429,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "A traceback is for the programmer, and it is easy to miss which file was the problem.",
    "That hides a typing mistake in the path, and may write where it shouldn't."
   ],
-  "s": "https://docs.python.org/3/library/exceptions.html",
+  "s": "https://docs.python.org/3/builtins/exceptions.html",
   "from": [
    "support-infra-2026-12-23:scr-39"
   ]

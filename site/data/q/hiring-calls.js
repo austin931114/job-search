@@ -190,7 +190,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "For a few months of solo work the title is too big, and it draws questions about the company.",
       "Now the resume shows a gap that never existed, and the work can't speak for you."
     ],
-    "s": "https://resumeworded.com/blog/freelance-work-on-resume-post",
+    "s": "https://resumeworded.com/freelance-work-on-resume-key-advice",
     "from": ["quiz-2026-12-24:hrc-08"]
   },
   {
@@ -550,7 +550,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "They asked a plain question. Walking around it sounds like a no that you hide."
     ],
-    "s": "https://www.shrm.org/ResourcesAndTools/hr-topics/talent-acquisition/Pages/Tips-for-Recruiters-How-to-Conduct-Effective-Phone-Screens.aspx",
+    "s": "https://www.shrm.org/topics-tools/news/talent-acquisition/tips-recruiters-how-to-conduct-effective-phone-screens",
     "from": ["quiz-2026-12-24:hrc-23"]
   },
   {

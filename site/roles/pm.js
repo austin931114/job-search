@@ -208,7 +208,7 @@ window.ROLES.push({
       "focus": "Can skip unless you apply here; this card comes from an earlier search. Cost and KPIs, agile and hybrid delivery, stakeholders and written status. GitLab works mostly in writing.",
       "sources": [
         "https://handbook.gitlab.com/handbook/hiring/candidate-faq/",
-        "https://handbook.gitlab.com/job-families/sales/professional-services-program-manager/",
+        "https://handbook.gitlab.com/job-description-library/sales/professional-services-program-manager/",
         "https://handbook.gitlab.com/handbook/company/operating-principles/"
       ]
     },

@@ -106,7 +106,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "The flag shows that Fivetran did record the delete.",
     ""
    ],
-   "s": "https://fivetran.com/docs/core-concepts/system-columns-and-tables",
+   "s": "https://fivetran.com/docs/core-concepts/syncoverview/system-columns-and-tables",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-ipaas-03"
    ]
@@ -528,7 +528,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "A negative lag is a lead: task 7 could start 2 days before task 4 starts.",
     "Finish to finish ties the two finish dates, not the starts."
    ],
-   "s": "https://support.microsoft.com/en-us/office/predecessors-task-field-5a5ea9c2-14e6-4be7-9a3d-d8b6cba10cab",
+   "s": "https://support.microsoft.com/en-us/project/predecessors-task-field",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-worktools-04"
    ]
@@ -1891,7 +1891,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Whitespace is where upsell comes from; once a gap is qualified, it belongs in the forecast.",
     "A flat share is a guess, not a forecast; nothing says half of it will close."
    ],
-   "s": "https://support.gainsight.com/gainsight_nxt/Customer_Success_Qualified_Leads_(CSQL)/About/Overview_of_CSQL",
+   "s": "https://support.gainsight.com/docs/overview-of-csql",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-renewals-03"
    ]
@@ -1925,7 +1925,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "A brochure with no follow-up loses the lead and what you learned on the call.",
     ""
    ],
-   "s": "https://support.gainsight.com/gainsight_nxt/Customer_Success_Qualified_Leads_(CSQL)/About/Overview_of_CSQL",
+   "s": "https://support.gainsight.com/docs/overview-of-csql",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-renewals-04"
    ]
@@ -2063,7 +2063,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "",
     "Changing a patient's identity data to get past a check corrupts the record and breaks later matching."
    ],
-   "s": "https://support.drchrono.com/help/360024272832",
+   "s": "https://support.drchrono.com/home/360024272832-importing-data-into-drchrono-official-faq",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-legacy-03"
    ]
@@ -2201,7 +2201,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "A shared name merges nothing. Tools drop a copy only by a shared id, such as GA4's transaction_id on purchases or Amplitude's insert_id.",
     "Only the web release changed, so the apps still send one event."
    ],
-   "s": "https://segment.com/docs/protocols/tracking-plan/best-practices/",
+   "s": "https://www.twilio.com/docs/segment/protocols/tracking-plan/best-practices",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-events-01"
    ]
@@ -2309,7 +2309,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "A generic click with free text breaks when the button copy changes and says nothing about the plan.",
     ""
    ],
-   "s": "https://segment.com/docs/protocols/tracking-plan/best-practices/",
+   "s": "https://www.twilio.com/docs/segment/protocols/tracking-plan/best-practices",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-events-04"
    ]

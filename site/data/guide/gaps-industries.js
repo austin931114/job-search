@@ -306,7 +306,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "ElevenLabs docs: Conversation flow",
-        "url": "https://elevenlabs.io/docs/agents-platform/customization/conversation-flow",
+        "url": "https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow",
         "why": "Turn timeout of 1 to 30 seconds, interruptions and when to turn them off, up to 300 ignore terms, soft timeout fillers of 0.5 to 8 seconds once per turn, turn eagerness (undated; read 2026-12-23)."
       },
       {
@@ -316,7 +316,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "ElevenLabs docs: Latency optimization",
-        "url": "https://elevenlabs.io/docs/developers/best-practices/latency-optimization",
+        "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/best-practices/latency-optimization",
         "why": "Median model latency of about 100 ms for its fastest voice models, not counting network and app time, and streaming advice (undated; read 2026-12-23)."
       },
       {
@@ -653,7 +653,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Amazon Connect Customer product page",
-        "url": "https://aws.amazon.com/connect/",
+        "url": "https://aws.amazon.com/products/connect/customer/",
         "why": "Prices per channel with AI included and no seat fee, and 23 million+ customer interactions a day (read 2026-12-23)."
       },
       {
@@ -915,22 +915,22 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       {
         "title": "RFC 3261: SIP, Session Initiation Protocol",
-        "url": "https://www.rfc-editor.org/rfc/rfc3261",
+        "url": "https://www.rfc-editor.org/info/rfc3261/",
         "why": "SIP as a signaling protocol, its requests and responses, SDP for the media and RTP for the audio (read 2026-12-23)."
       },
       {
         "title": "RFC 7245: An Architecture for Media Recording Using SIP",
-        "url": "https://www.rfc-editor.org/rfc/rfc7245",
+        "url": "https://www.rfc-editor.org/info/rfc7245/",
         "why": "Recording client and server, recording metadata, which elements can be a recording client (an SBC can, a proxy cannot), and call centers and trading as users (read 2026-12-23)."
       },
       {
         "title": "RFC 7866: Session Recording Protocol (SIPREC)",
-        "url": "https://www.rfc-editor.org/rfc/rfc7866",
+        "url": "https://www.rfc-editor.org/info/rfc7866/",
         "why": "The SIPREC protocol itself, published in 2016 (read 2026-12-23)."
       },
       {
         "title": "RFC 5853: Requirements from SIP Session Border Control Deployments",
-        "url": "https://www.rfc-editor.org/rfc/rfc5853",
+        "url": "https://www.rfc-editor.org/info/rfc5853/",
         "why": "What SBCs are and do: topology hiding, media control, fixing mismatches, NAT, access control (read 2026-12-23)."
       },
       {
@@ -940,7 +940,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Microsoft Learn: New-CsTeamsComplianceRecordingApplication",
-        "url": "https://learn.microsoft.com/en-us/powershell/module/teams/new-csteamscompliancerecordingapplication",
+        "url": "https://learn.microsoft.com/en-us/powershell/module/microsoftteams/new-csteamscompliancerecordingapplication",
         "why": "Recording required before and during calls by default, and resiliency with two concurrent invitations or a paired application (updated 2025-08-01; read 2026-12-23)."
       },
       {
@@ -955,7 +955,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "NICE Actimize: Communication compliance",
-        "url": "https://www.niceactimize.com/compliance/communication-compliance.html",
+        "url": "https://www.niceactimize.com/financial-markets-compliance/communication-compliance",
         "why": "Turrets, desk phones, mobile and Teams among the channels NICE captures, and NTR-X recording (read 2026-12-23)."
       },
       {
@@ -1541,7 +1541,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Federal Register: proposed Regulation for Federal Financial Assistance, May 29, 2026",
-        "url": "https://www.federalregister.gov/d/2026-10817",
+        "url": "https://www.federalregister.gov/documents/2026/05/29/2026-10817/regulation-for-federal-financial-assistance",
         "why": "The proposal to make the Uniform Guidance a binding regulation; no final rule found as of December 2026 (read 2026-12-23)."
       },
       {
@@ -1976,7 +1976,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "GSA: Governmentwide Acquisition Contracts (updated November 10, 2026)",
-        "url": "https://www.gsa.gov/technology/it-contract-vehicles-and-purchasing-programs/governmentwide-acquisition-contracts",
+        "url": "https://www.gsa.gov/technology/it-contract-vehicles-and-purchasing-programs/gwacs",
         "why": "GWACs as pre-competed multiple-award IDIQs for IT, and the current list (read 2026-12-23)."
       },
       {
@@ -1991,17 +1991,17 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Executive Order 14240, Consolidating Procurement (Federal Register)",
-        "url": "https://www.federalregister.gov/d/2025-05197",
+        "url": "https://www.federalregister.gov/documents/2025/03/25/2025-05197/eliminating-waste-and-saving-taxpayer-dollars-by-consolidating-procurement",
         "why": "GSA as executive agent for governmentwide IT acquisition contracts (read 2026-12-23)."
       },
       {
         "title": "Executive Order 14275, Restoring Common Sense to Federal Procurement (Federal Register)",
-        "url": "https://www.federalregister.gov/d/2025-06839",
+        "url": "https://www.federalregister.gov/documents/2025/04/18/2025-06839/restoring-common-sense-to-federal-procurement",
         "why": "The FAR overhaul, with deviations until final rules (read 2026-12-23)."
       },
       {
         "title": "Federal Register: FAR overhaul proposed rule for Parts 16, 17 and 35, September 18, 2026",
-        "url": "https://www.federalregister.gov/d/2026-19160",
+        "url": "https://www.federalregister.gov/documents/2026/09/18/2026-19160/federal-acquisition-regulation-revolutionary-federal-acquisition-regulation-overhaul-parts-16-17-and",
         "why": "Formal proposed rules; a search of final rules in 48 CFR since June 2026 found none for the overhaul (read 2026-12-23)."
       },
       {
@@ -4315,7 +4315,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Shopify: Bulk operations, queries",
-        "url": "https://shopify.dev/docs/api/usage/bulk-operations/queries",
+        "url": "https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/queries",
         "why": "bulkOperationRunQuery, JSONL output, five at once per shop from 2026-01 (read 2026-12-23)."
       },
       {
@@ -4591,12 +4591,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Google Merchant Center Help: Mismatched product price",
-        "url": "https://support.google.com/merchants/answer/6098334",
+        "url": "https://support.google.com/merchants/answer/12159029",
         "why": "Causes, disapproval, possible suspension, fixes and review (read 2026-12-23)."
       },
       {
         "title": "Google Merchant Center Help: Automatic item updates",
-        "url": "https://support.google.com/merchants/answer/3246284",
+        "url": "https://support.google.com/merchants/answer/12157888",
         "why": "On by default; updates price and availability from structured data; mismatch may disapprove instead (read 2026-12-23)."
       },
       {
@@ -6225,7 +6225,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       {
         "title": "Cross-border VAT, Your Europe (European Union)",
-        "url": "https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm",
+        "url": "https://europa.eu/youreurope/business/finance-and-tax/vat/cross-border-vat/index_en.htm",
         "why": "Business buyers and the reverse charge, VIES checks, the €10,000 threshold and the OSS (read 2026-12-23)."
       },
       {
@@ -7561,7 +7561,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "OCC: conditional approval 1370, Coinbase's national trust bank",
-        "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-actions/2026/cd1370.pdf",
+        "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1370.pdf",
         "why": "Final conditional approval on 2026-11-06, and the plan to move the custody business over three years (read 2026-12-23)."
       },
       {
@@ -8027,12 +8027,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Databento docs: MBO schema",
-        "url": "https://databento.com/docs/schemas-and-data-formats/mbo",
+        "url": "https://databento.com/docs/schemas/mbo",
         "why": "Record fields, the actions A, C, M, R, T, F and N, and side as the aggressor's side for trades (read 2026-12-23)."
       },
       {
         "title": "Databento docs: common fields, enums and types",
-        "url": "https://databento.com/docs/standards-and-conventions/common-fields-enums-types",
+        "url": "https://databento.com/docs/conventions/common-fields-enums-types",
         "why": "Trade, fill and none actions do not change the book; the F_LAST flag (read 2026-12-23)."
       },
       {
@@ -8277,7 +8277,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       {
         "title": "Databento docs: schemas and data formats",
-        "url": "https://databento.com/docs/schemas-and-data-formats",
+        "url": "https://databento.com/docs/schemas",
         "why": "Each schema and its level, L0 to L3, and the reference schemas (read 2026-12-23)."
       },
       {
@@ -8297,7 +8297,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Databento docs: common fields, enums and types",
-        "url": "https://databento.com/docs/standards-and-conventions/common-fields-enums-types",
+        "url": "https://databento.com/docs/conventions/common-fields-enums-types",
         "why": "ts_event and ts_recv, sorting by ts_recv, fixed-point prices, undefined values, flags as bits (read 2026-12-23)."
       },
       {
@@ -8307,7 +8307,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Databento docs: live API reference",
-        "url": "https://databento.com/docs/api-reference-live",
+        "url": "https://databento.com/docs/api-live",
         "why": "Sessions per dataset, intraday replay within 24 hours, MBO snapshots, session and connection limits, slow readers (read 2026-12-23)."
       },
       {
@@ -8317,7 +8317,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Databento docs: metadata.get_dataset_condition",
-        "url": "https://databento.com/docs/api-reference-historical/metadata/metadata-get-dataset-condition",
+        "url": "https://databento.com/docs/api-historical/metadata/metadata-get-dataset-condition",
         "why": "available, degraded, pending and missing (read 2026-12-23)."
       },
       {
@@ -8327,7 +8327,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Databento docs: OHLCV schema",
-        "url": "https://databento.com/docs/schemas-and-data-formats/ohlcv",
+        "url": "https://databento.com/docs/schemas/ohlcv",
         "why": "Daily bars follow UTC dates and can differ from official settlement prices (read 2026-12-23)."
       }
     ]
@@ -8537,7 +8537,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       {
         "title": "Databento docs: symbology",
-        "url": "https://databento.com/docs/standards-and-conventions/symbology",
+        "url": "https://databento.com/docs/conventions/symbology",
         "why": "The symbol types, parent and continuous formats, unadjusted continuous prices, daily remapping and reuse, symbology.resolve and its status codes (read 2026-12-23)."
       },
       {
@@ -8547,7 +8547,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Databento docs: venues and datasets",
-        "url": "https://databento.com/docs/venues-and-datasets",
+        "url": "https://databento.com/docs/datasets",
         "why": "Dataset IDs such as GLBX.MDP3, XNAS.ITCH and OPRA.PILLAR (read 2026-12-23)."
       },
       {
@@ -8881,7 +8881,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "IAB Tech Lab: VMAP",
-        "url": "https://iabtechlab.com/standards/video-multiple-ad-playlist-vmap/",
+        "url": "https://iabtechlab.com/standards-old/video-multiple-ad-playlist-vmap/",
         "why": "The ad break playlist, version 1.0.1, and its schema on GitHub (read 2026-12-23)."
       }
     ]
@@ -9328,7 +9328,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       {
         "title": "Roku: developer setup",
-        "url": "https://developer.roku.com/docs/developer-program/getting-started/developer-setup.md",
+        "url": "https://developer.roku.com/dev/docs/developer-setup",
         "why": "The remote sequence for developer mode, the rokudev user, one sideloaded app at a time (read 2026-12-23)."
       },
       {
@@ -9378,7 +9378,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Testlio: analytics testing",
-        "url": "https://testlio.com/analytics-testing/",
+        "url": "https://www.testlio.com/solutions/analytics-testing",
         "why": "Testlio checks video and ad tracking and tests geotargeted livestream ads, with Charles Proxy among its tools (read 2026-12-23)."
       },
       {

@@ -87,7 +87,7 @@
     build_dcma: { g: PRESS, t: "Deltek (secondary): DCMA 14-point assessment metric descriptions, Acumen 8.11 help, undated", u: "https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html" },
     build_bdc: { g: PRESS, t: "Building Design+Construction: The average US contractor has 8.6 months of work in the pipeline, 2026-12-18", u: "https://www.bdcnetwork.com/market-data/article/55426275/the-average-us-contractor-has-86-months-worth-of-construction-work-in-the-pipeline-as-of-november-2026" },
     build_vabiz_steel: { g: PRESS, t: "Virginia Business: M.C. Dean and a steel fabricator launch a joint venture for data center parts, 2026-12-03", u: "https://virginiabusiness.com/m-c-dean-steel-fabricator-launch-jv-for-data-center-parts/" },
-    build_wtop_dg: { g: PRESS, t: "WTOP, from InsideNoVa: report that QTS withdrew its Digital Gateway appeals, 2026-07-02", u: "https://wtop.com/?p=29400462" },
+    build_wtop_dg: { g: PRESS, t: "WTOP, from InsideNoVa: report that QTS withdrew its Digital Gateway appeals, 2026-07-02", u: "https://wtop.com/virginia/2026/07/digital-gateway-data-center-project-dies-after-final-developer-withdraws-appeal/" },
     build_vabiz_dg: { g: PRESS, t: "Virginia Business: Prince William Digital Gateway data center project officially dies, 2026-07-06", u: "https://virginiabusiness.com/prince-william-digital-gateway-data-center-project-officially-dies/" }
   });
 

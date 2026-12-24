@@ -644,7 +644,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "It would only be true if more arrives than you can do."
     ],
-    "s": "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/",
+    "s": "https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs",
     "from": [
       "solutions-design:q19"
     ],
@@ -746,7 +746,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "That adds 3 and 3, for two layers. Tries multiply, and there are three layers."
     ],
-    "s": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "s": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
     "from": [
       "solutions-design:q22"
     ],
@@ -848,7 +848,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Every request now goes to the database."
     ],
-    "s": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/",
+    "s": "https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies",
     "from": [
       "solutions-design:q25"
     ],
@@ -987,7 +987,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Slow and expensive, before you have tried the simple way."
     ],
-    "s": "https://www.anthropic.com/engineering/building-effective-agents",
+    "s": "https://www.anthropic.com/research/building-effective-agents",
     "from": [
       "solutions-design:q29"
     ],
@@ -1095,7 +1095,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Speed is another number. It does not say whether it worked.",
       ""
     ],
-    "s": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "s": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
     "from": [
       "solutions-design:q32"
     ],
@@ -1131,7 +1131,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That is how often one try fails.",
       "That is two tries in a row."
     ],
-    "s": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "s": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
     "from": [
       "solutions-design:q33"
     ],
@@ -1856,7 +1856,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Load does not make the answers longer. The length comes from the model, the prompt and the limits you set.",
       "The KV cache holds the keys and values of the text processed so far. It does not hold finished answers to hand to other users."
     ],
-    "s": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+    "s": "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
     "from": [
       "question-bank-2026-12-23:FD-61"
     ],
@@ -1890,7 +1890,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The prompt counts as input. The answers are as short as before, so the output costs the same, and only the input costs more.",
       "A long prompt can hurt quality, but the change you can count on here is the wait for the first word."
     ],
-    "s": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+    "s": "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
     "from": [
       "question-bank-2026-12-23:FD-60"
     ],

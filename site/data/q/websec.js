@@ -302,7 +302,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "That can be a good step, but it doesn't show how you think.",
    "Names without a danger don't show that you understand the design."
   ],
-  "s": "https://owasp.org/Top10/2025/",
+  "s": "https://top10.owasp.org/2025/",
   "from": [
    "support-reports:sec-12"
   ]

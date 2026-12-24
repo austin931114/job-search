@@ -801,7 +801,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Amazon Builders' Library: caching challenges and strategies",
-        "url": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/",
+        "url": "https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies",
         "why": "Serving reads from a cache and deciding how stale they may be."
       },
       {
@@ -816,12 +816,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "RFC 8216: HTTP Live Streaming",
-        "url": "https://www.rfc-editor.org/rfc/rfc8216",
+        "url": "https://www.rfc-editor.org/info/rfc8216/",
         "why": "Segments, playlists and variant streams, and the rule that a live player should not start less than three target durations from the end of the playlist."
       },
       {
         "title": "Apple: HLS authoring specification for Apple devices",
-        "url": "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices",
+        "url": "https://developer.apple.com/streaming/hls-authoring-specification-for-apple-devices.html",
         "why": "Target durations of 6 seconds, a key frame every two seconds, the example list of video variants, and the recommended one-second part for low-latency HLS."
       },
       {
@@ -2932,12 +2932,12 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       {
         "title": "What is construction management? (CMAA)",
-        "url": "https://www.cmaanet.org/what-construction-management",
+        "url": "https://www.cmaanet.org/about-us/what-construction-management",
         "why": "Construction management as a service that manages schedule, cost, quality, safety, scope and function for the owner."
       },
       {
         "title": "AIA Contract Documents: instructions for G703, continuation sheet",
-        "url": "https://help.aiacontracts.com/hc/en-us/articles/1500009308302",
+        "url": "https://help.aiacontracts.com/hc/en-us/articles/1500009308302-instructions-g703-1992-continuation-sheet",
         "why": "The contractor applies for payment on G702 and G703, the architect certifies that payment is due, and retainage and stored materials are shown."
       },
       {

@@ -102,7 +102,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Utility billing has nothing to do with the rating of a branch circuit inside the building.",
       "Power factor converts kVA to kW. Many modern server power supplies run near 0.95 or higher, and the rule exists whatever the power factor."
     ],
-    "s": "https://iaeimagazine.org/magazine/2016/07/19/100-vs-80-choosing-the-right-ocpd-solution/",
+    "s": "https://iaeimagazine.org/2016/may2016/100-vs-80-choosing-the-right-ocpd-solution/",
     "from": [
       "datacenter-ops-prep:pw-04",
       "technician-prep:rk-07"

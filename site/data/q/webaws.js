@@ -1194,7 +1194,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "",
    "That's exactly what brought it down."
   ],
-  "s": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/",
+  "s": "https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies",
   "from": [
    "support-interview:webaws-35"
   ]

@@ -846,7 +846,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "If you don't use the feedback, the call shows the opposite of coachability.",
    "Ask good questions on the call instead. A demand for the scoring sheet sounds like you want a shortcut."
   ],
-  "s": "https://mongodb.com/blog/post/how-land-your-next-customer-success-role-mongodb",
+  "s": "https://www.mongodb.com/company/blog/culture/recruiting-tips/how-land-your-next-customer-success-role-mongodb",
   "from": [
    "sup-bank-2026-12-23:sp-25"
   ]

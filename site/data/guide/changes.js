@@ -1721,10 +1721,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "sources": [
-      { "title": "CISA: tj-actions/changed-files compromise", "url": "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066", "why": "The March 2025 attack." },
+      { "title": "CISA: tj-actions/changed-files compromise", "url": "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction", "why": "The March 2025 attack." },
       { "title": "GitHub: policy for blocking and SHA pinning actions", "url": "https://blog.github.com/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/", "why": "Requiring SHA pins by policy." },
       { "title": "GitHub: pull_request_target blocked by default", "url": "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/", "why": "The block from December 2, 2026." },
-      { "title": "GitHub: immutable subject claims for OIDC tokens", "url": "https://github.blog/changelog/2026-04-23-immutable-subject-claims-for-github-actions-oidc-tokens", "why": "The new `sub` format after July 15, 2026." },
+      { "title": "GitHub: immutable subject claims for OIDC tokens", "url": "https://blog.github.com/changelog/2026-04-23-immutable-subject-claims-for-github-actions-oidc-tokens/", "why": "The new `sub` format after July 15, 2026." },
       { "title": "GitHub: Ubuntu 26.04 and the ubuntu-latest move", "url": "https://blog.github.com/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/", "why": "What `ubuntu-latest` means now." },
       { "title": "Jenkins Java support policy", "url": "https://www.jenkins.io/doc/book/platform-information/support-policy-java/", "why": "Which Java versions Jenkins supports." },
       { "title": "Jenkins upgrade guide: 2.555", "url": "https://www.jenkins.io/doc/upgrade-guide/2.555/", "why": "Java 21 or 25 required from LTS 2.555.1." },
@@ -1829,7 +1829,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "IBM completes acquisition of HashiCorp", "url": "https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform", "why": "February 27, 2025." },
       { "title": "Terraform license", "url": "https://github.com/hashicorp/terraform/blob/main/LICENSE", "why": "BUSL 1.1." },
       { "title": "Terraform S3 backend", "url": "https://developer.hashicorp.com/terraform/language/backend/s3", "why": "`use_lockfile` and the deprecated DynamoDB locking." },
-      { "title": "HCSEC-2026-64", "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844", "why": "The CI security issue and the HCP Terraform suspension, December 2026." },
+      { "title": "HCSEC-2026-64", "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844", "why": "The CI security issue and the HCP Terraform suspension, December 2026." },
       { "title": "CDK for Terraform repository", "url": "https://github.com/hashicorp/terraform-cdk", "why": "No more maintenance from December 10, 2025." },
       { "title": "HashiCorp: HCP Terraform's free tier", "url": "https://www.hashicorp.com/blog/continuing-hcp-terraform-s-enhanced-free-tier-experience", "why": "The legacy free plan's end on March 31, 2026." },
       { "title": "OpenTofu: supply chain advice", "url": "https://opentofu.org/blog/supply-chain-26-12-05/", "why": "Relying on lock files." },
@@ -1934,7 +1934,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Promtail", "url": "https://grafana.com/docs/loki/latest/send-data/promtail/", "why": "End of life and the move to Alloy." },
       { "title": "Prometheus releases", "url": "https://github.com/prometheus/prometheus/releases", "why": "The newest version." },
       { "title": "Prometheus 3.0", "url": "https://prometheus.io/blog/2024/11/14/prometheus-3-0/", "why": "OTLP metrics and UTF-8 names." },
-      { "title": "What's new in Grafana 13", "url": "https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v13-0/", "why": "Dynamic dashboards and Git Sync generally available." }
+      { "title": "What's new in Grafana 13", "url": "https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v13/whats-new-in-v13-0/", "why": "Dynamic dashboards and Git Sync generally available." }
     ]
   },
   {
@@ -2749,7 +2749,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Snowflake: MFA rollout", "url": "https://docs.snowflake.com/en/user-guide/security-mfa-rollout", "why": "The phases that end password-only sign-in, and the accounts they don't cover." },
       { "title": "Snowflake: overview of authentication", "url": "https://docs.snowflake.com/en/user-guide/security-authentication-overview", "why": "Which methods suit service-to-service sign-in." },
       { "title": "Snowflake 2026_03 bundle: Gen2 by default", "url": "https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_03/bcr-2250", "why": "New standard warehouses are Gen2." },
-      { "title": "Databricks: where is DLT", "url": "https://docs.databricks.com/aws/en/ldp/where-is-dlt", "why": "The rename and the new Python API." },
+      { "title": "Databricks: where is DLT", "url": "https://docs.databricks.com/aws/en/ldp/concepts/where-is-dlt", "why": "The rename and the new Python API." },
       { "title": "Apache Iceberg spec", "url": "https://iceberg.apache.org/spec/", "why": "What v3 adds." },
       { "title": "Databricks Lakebase release notes", "url": "https://docs.databricks.com/aws/en/release-notes/lakebase/", "why": "General availability on AWS." },
       { "title": "Delta Lake 4.0.0 release", "url": "https://github.com/delta-io/delta/releases/tag/v4.0.0", "why": "June 2025, built on Spark 4.0, with VARIANT." },
@@ -2957,7 +2957,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Power BI Premium migration FAQ", "url": "https://learn.microsoft.com/en-us/power-bi/support/premium-migration-faq", "why": "P SKU retirement, the F mapping and free viewers." },
       { "title": "Copilot in Power BI", "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction", "why": "The capacity Copilot needs, and that Pro or PPU alone is not enough." },
       { "title": "What's new in Power BI", "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new", "why": "The planned end of standalone Copilot and Copilot in apps." },
-      { "title": "Power BI pricing", "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing", "why": "Pro at $14 and PPU at $24 per user per month." },
+      { "title": "Power BI pricing", "url": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing", "why": "Pro at $14 and PPU at $24 per user per month." },
       { "title": "Power BI blog: Important update to Power BI pricing", "url": "https://powerbi.microsoft.com/en-us/blog/important-update-to-microsoft-power-bi-pricing/", "why": "The rise from April 1, 2025." },
       { "title": "Power BI Q&A", "url": "https://learn.microsoft.com/en-us/power-bi/natural-language/q-and-a-intro", "why": "The retirement in February 2027." },
       { "title": "Direct Lake overview", "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview", "why": "The two kinds of Direct Lake." },
@@ -3059,7 +3059,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Google Cloud: Looker Studio is Data Studio", "url": "https://cloud.google.com/blog/products/data-analytics/looker-studio-is-data-studio", "why": "The rename on April 10, 2026." },
       { "title": "Google Cloud: Looker Conversational Analytics is GA", "url": "https://cloud.google.com/blog/products/business-intelligence/looker-conversational-analytics-now-ga", "why": "General availability, announced November 13, 2025." },
       { "title": "Looker release notes", "url": "https://docs.cloud.google.com/looker/docs/release-notes", "why": "Data agents, the MCP server, `see_sql` and Gemini billing." },
-      { "title": "Salesforce: Tableau Next", "url": "https://www.salesforce.com/news/press-releases/2025/04/15/tableau-next-announcement/", "why": "Tableau Next generally available with Tableau+ on April 15, 2025, and Tableau Semantics." },
+      { "title": "Salesforce: Tableau Next", "url": "https://www.salesforce.com/news/stories/tableau-next-announcement/", "why": "Tableau Next generally available with Tableau+ on April 15, 2025, and Tableau Semantics." },
       { "title": "Tableau Studio", "url": "https://help.tableau.com/current/pro/desktop/en-us/tableau-studio.htm", "why": "What Tableau Studio is and who gets it." }
     ]
   },
@@ -3152,11 +3152,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "sources": [
-      { "title": "Excel: COPILOT function", "url": "https://support.microsoft.com/en-us/excel/copilot-function", "why": "The removal on September 14, 2026." },
+      { "title": "Excel: COPILOT function", "url": "https://support.microsoft.com/en-us/excel/functions/copilot-function", "why": "The removal on September 14, 2026." },
       { "title": "Python in Excel availability", "url": "https://support.microsoft.com/en-us/excel/python/python-in-excel-availability", "why": "Who has it, and on which devices." },
       { "title": "Excel: XLOOKUP function", "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function", "why": "Versions that have XLOOKUP." },
       { "title": "What's new in Excel 2024", "url": "https://support.microsoft.com/en-us/excel/what-s-new-in-excel-2024-for-windows-and-mac", "why": "What Excel 2024 added, such as IMAGE and the newer text and array functions." },
-      { "title": "Excel functions (alphabetical)", "url": "https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188", "why": "Version markers: GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are marked Microsoft 365, XLOOKUP 2021." },
+      { "title": "Excel functions (alphabetical)", "url": "https://support.microsoft.com/en-us/excel/excel-functions-alphabetical", "why": "Version markers: GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are marked Microsoft 365, XLOOKUP 2021." },
       { "title": "Excel: TRIMRANGE function", "url": "https://support.microsoft.com/en-us/excel/functions/trimrange-function", "why": "Microsoft 365 only." },
       { "title": "Windows: deprecated features", "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features", "why": "VBScript." },
       { "title": "Windows IT Pro blog: VBScript deprecation timelines", "url": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-timelines-and-next-steps/4148301", "why": "The three phases, and which VBA macros they affect." }
@@ -3453,7 +3453,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "OpenAI to acquire Promptfoo", "url": "https://openai.com/index/openai-to-acquire-promptfoo/", "why": "The purchase, March 2026." },
       { "title": "OpenAI deprecations", "url": "https://developers.openai.com/api/docs/deprecations", "why": "The end of the Evals API." },
       { "title": "AWS What's New: AgentCore Policy and Evaluations preview", "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-bedrock-agentcore-policy-evaluations-preview", "why": "Managed graders on AWS, December 2025." },
-      { "title": "Amazon Bedrock AgentCore document history", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/doc-history.html", "why": "AgentCore Evaluations generally available, March 2026." },
+      { "title": "Amazon Bedrock AgentCore document history", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html", "why": "AgentCore Evaluations generally available, March 2026." },
       { "title": "Microsoft Foundry RAG evaluators", "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators", "why": "The 1 to 5 scale and the pass mark." },
       { "title": "ClickHouse acquires Langfuse", "url": "https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability", "why": "January 2026." },
       { "title": "OpenAI: why we no longer evaluate SWE-bench Verified", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", "why": "February 2026." }
@@ -3755,7 +3755,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Bedrock endpoints", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html", "why": "bedrock-runtime and bedrock-mantle." },
       { "title": "Bedrock token burndown", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html", "why": "How tokens count against quotas." },
       { "title": "What is Amazon Bedrock AgentCore", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html", "why": "Its parts, which work alone or together." },
-      { "title": "Amazon Bedrock AgentCore release notes", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/doc-history.html", "why": "Generally available in October 2025." },
+      { "title": "Amazon Bedrock AgentCore release notes", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html", "why": "Generally available in October 2025." },
       { "title": "OpenAI API changelog", "url": "https://developers.openai.com/api/docs/changelog", "why": "The end of self-serve fine-tuning." }
     ]
   },
@@ -4051,7 +4051,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "sources": [
       { "title": "SAP: S/4HANA maintenance to 2040, and the ECC dates", "url": "https://news.sap.com/2020/02/sap-s4hana-maintenance-2040-clarity-choice-sap-business-suite-7/", "why": "End of 2027 and end of 2030." },
-      { "title": "SAP: ERP private edition transition option", "url": "https://news.sap.com/2025/02/sap-erp-private-edition-transition-option/", "why": "The offer, announced in February 2025, for the largest and most complex customers." },
+      { "title": "SAP: ERP private edition transition option", "url": "https://news.sap.com/2025/02/sap-erp-private-edition-transition-option-navigate-complex-rise-with-sap-transformations/", "why": "The offer, announced in February 2025, for the largest and most complex customers." },
       { "title": "SAP: updates for the ERP private edition transition option", "url": "https://news.sap.com/2025/08/rise-with-sap-journey-sap-erp-private-edition-transition-option-updates/", "why": "The prerequisites, and the update of October 13, 2026: subscriptions may run to December 31, 2035." },
       { "title": "SAP: next-gen SAP Ariba", "url": "https://news.sap.com/2026/03/next-gen-sap-ariba-foundation-for-intelligent-procurement/", "why": "The rebuilt platform, and Intake Management." },
       { "title": "SAP and Databricks: Business Data Cloud", "url": "https://news.sap.com/2025/02/sap-databricks-open-bold-new-era-data-ai/", "why": "February 2025." }
@@ -4148,10 +4148,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "sources": [
-      { "title": "Microsoft: Skype is retiring in May 2025", "url": "https://support.microsoft.com/en-us/skype/skype-is-retiring-in-may-2025-what-you-need-to-know-2a7d2501-427f-485e-8be0-2068a9f90472", "why": "The end of Skype." },
+      { "title": "Microsoft: Skype is retiring in May 2025", "url": "https://support.microsoft.com/en-us/skype/skype-is-retiring-in-may-2025-what-you-need-to-know", "why": "The end of Skype." },
       { "title": "Microsoft 365 packaging and pricing updates, 2026", "url": "https://www.microsoft.com/en-us/licensing/news/2026-M365-Packaging-Pricing-Updates", "why": "Suites with and without Teams, and the new prices." },
-      { "title": "Microsoft 365 Copilot Business", "url": "https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/02/microsoft-365-copilot-business-the-future-of-work-for-small-businesses/", "why": "The price for small organizations." },
-      { "title": "Microsoft Tech Community: Introducing Microsoft 365 Copilot Business", "url": "https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/introducing-microsoft-365-copilot-business-empowering-small-and/ba-p/4469700", "why": "Fewer than 300 users, and the December 1, 2025 start." },
+      { "title": "Microsoft 365 Copilot Business", "url": "https://www.microsoft.com/en-us/copilot/blog/2025/12/02/microsoft-365-copilot-business-the-future-of-work-for-small-businesses/", "why": "The price for small organizations." },
+      { "title": "Microsoft Tech Community: Introducing Microsoft 365 Copilot Business", "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-microsoft-365-copilot-business-empowering-small-and-medium-businesse/4469700", "why": "Fewer than 300 users, and the December 1, 2025 start." },
       { "title": "Atlassian: Opsgenie migration", "url": "https://www.atlassian.com/software/opsgenie/migration", "why": "End of sale on June 4, 2025, shutdown on December 15, 2027, and what happens to data." },
       { "title": "Atlassian Rovo pricing", "url": "https://www.atlassian.com/software/rovo/pricing", "why": "Credits and billing." },
       { "title": "Atlassian: Rovo for all (Team '25)", "url": "https://www.atlassian.com/blog/announcements/team25-rovo-for-all", "why": "Rovo added to paid plans, announced in April 2025." },

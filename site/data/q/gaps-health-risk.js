@@ -662,7 +662,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "APCs group outpatient hospital services; an inpatient stay is paid by DRG.",
    "The member's cost sharing does not change which DRG the stay belongs to."
   ],
-  "s": "https://oig.hhs.gov/oas/reports/region3/31700010.asp",
+  "s": "https://oig.hhs.gov/reports/all/2020/hospitals-overbilled-medicare-1-billion-by-incorrectly-assigning-severe-malnutrition-diagnosis-codes-to-inpatient-hospital-claims/",
   "from": [
    "gaps-health-risk-2026-12-23:ghr-21"
   ]

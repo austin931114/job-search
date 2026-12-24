@@ -1397,7 +1397,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The CRM holds the company's own pursuits, which often start from SAM.gov.",
       "USAspending.gov shows money already awarded and spent."
     ],
-    "s": "https://sam.gov/content/opportunities",
+    "s": "https://sam.gov/opportunities",
     "from": [
       "revops-2026-12-23:so-41"
     ],
@@ -1544,7 +1544,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The Data Credit cost goes away, because you pay the provider directly.",
       "The limit of 50,000 rows per table applies on every plan, whoever pays the provider."
     ],
-    "s": "https://university.clay.com/docs/credits",
+    "s": "https://university.clay.com/docs/actions-data-credits",
     "from": [
       "qbank-2026-12-23:so-45"
     ]

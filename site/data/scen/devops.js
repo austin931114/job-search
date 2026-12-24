@@ -69,7 +69,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 0,
-    "src": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+    "src": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
     "from": [
       "devops:dev-dbg-02"
     ]

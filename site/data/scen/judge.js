@@ -1212,7 +1212,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "best": 0,
     "worst": 1,
-    "src": "https://handbook.gitlab.com/job-families/sales/customer-success-engineer/",
+    "src": "https://handbook.gitlab.com/job-description-library/sales/customer-success-engineer/",
     "from": [
       "solutions-prep:j10"
     ]

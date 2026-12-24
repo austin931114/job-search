@@ -525,7 +525,7 @@ window.INTERVIEW.network = {
     "man-cf525": { t: "Cloudflare: error 525", u: "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/" },
     "man-cforigin": { t: "Cloudflare: protect your origin server", u: "https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/" },
     "man-cfddos": { t: "Cloudflare: DDoS protection", u: "https://developers.cloudflare.com/ddos-protection/about/" },
-    "man-wifiwin": { t: "Microsoft: fix Wi-Fi connection issues in Windows", u: "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c" },
+    "man-wifiwin": { t: "Microsoft: fix Wi-Fi connection issues in Windows", u: "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" },
     "man-osiwin": { t: "Microsoft: Windows network architecture and the OSI model", u: "https://learn.microsoft.com/en-us/windows-hardware/drivers/network/windows-network-architecture-and-the-osi-model" },
     "rfc-6265": { t: "RFC 6265: cookies", u: "https://www.rfc-editor.org/rfc/rfc6265.html" },
     "b-idem": { t: "Amazon Builders' Library: making retries safe with idempotent APIs", u: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" },
@@ -709,7 +709,7 @@ window.INTERVIEW.network = {
     "rfc-9293": { t: "RFC 9293: TCP", u: "https://www.rfc-editor.org/rfc/rfc9293.html" },
     "route53-apireference-api-changeresourcerecordsets": { t: "Route 53 API: ChangeResourceRecordSets", u: "https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html" },
     "s3-cors-troubleshooting": { t: "S3: Troubleshooting CORS", u: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors-troubleshooting.html" },
-    "s3-get-request-ids": { t: "S3: Getting Amazon S3 request IDs for AWS Support", u: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/get-request-ids.html" },
+    "s3-get-request-ids": { t: "S3: Getting Amazon S3 request IDs for AWS Support", u: "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/get-request-ids.html" },
     "s3-presignedurluploadobject": { t: "S3: Uploading objects with presigned URLs", u: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html" },
     "s3-privatelink-interface-endpoints": { t: "S3: AWS PrivateLink for Amazon S3", u: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html" },
     "s3-troubleshoot-403-errors": {

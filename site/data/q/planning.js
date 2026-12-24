@@ -28,7 +28,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "A WBS breaks down scope that is already agreed. Decomposing a disputed scope locks the disagreement into the plan."
     ],
-    "s": "https://watech.wa.gov/node/2925",
+    "s": "https://watech.wa.gov/s1-project-charter",
     "from": [
       "pm-prep:plan-01"
     ]
@@ -467,7 +467,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The finish moves by the full 6 weeks only if the switchgear is on the critical path with no float. The analysis tells you.",
       "Waiting loses weeks you could use for recovery, and may miss the contract's notice period."
     ],
-    "s": "https://www.mpug.com/articles/time-impact-analysis-extra-work-effect-finish-date/",
+    "s": "https://mpug.com/time-impact-analysis-extra-work-effect-finish-date",
     "from": [
       "pm-controls-2026-12-23:plan-15"
     ]

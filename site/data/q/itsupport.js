@@ -372,7 +372,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A service request is a normal ask, such as access or a new device.",
       "This is not an ITIL term for a cause."
     ],
-    "s": "https://tdx.cornell.edu/TDClient/189/Portal/KB/ArticleDet?ID=7719",
+    "s": "https://tdx.cornell.edu/TDClient/189/Portal/KB/Article/7719/Glossary-of-Terms",
     "from": [
       "dc-it-2026-12-23:its-11"
     ]
@@ -474,7 +474,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Then nothing protects the work data on the phone.",
       "A reset wipes the owner's own data and does not manage anything."
     ],
-    "s": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune",
+    "s": "https://learn.microsoft.com/en-us/intune/fundamentals/what-is-intune",
     "from": [
       "dc-it-2026-12-23:its-14"
     ]
@@ -712,7 +712,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Damaged system files would not be fixed by a clean boot either.",
       "A hardware fault does not go away when services are turned off."
     ],
-    "s": "https://support.microsoft.com/en-us/topic/how-to-perform-a-clean-boot-in-windows-da2f9573-6eec-00ad-2f8a-a97a1807f3dd",
+    "s": "https://support.microsoft.com/en-us/windows/experience/startup-boot/how-to-perform-a-clean-boot-in-windows",
     "from": [
       "infra-bank-2026-12-23:its-21"
     ]
@@ -746,7 +746,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "gpupdate applies Group Policy; it repairs no files.",
       "Flushing the DNS cache has nothing to do with system files."
     ],
-    "s": "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e",
+    "s": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files",
     "from": [
       "infra-bank-2026-12-23:its-22"
     ]
@@ -814,7 +814,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The quota limits the mailbox's size; it does not help offline.",
       "Outlook needs Autodiscover to find the mailbox; turning it off would break things."
     ],
-    "s": "https://support.microsoft.com/en-us/office/turn-on-cached-exchange-mode-7885af08-9a60-4ec3-850a-e221c1ed0c1c",
+    "s": "https://support.microsoft.com/en-us/outlook/turn-on-cached-exchange-mode",
     "from": [
       "infra-bank-2026-12-23:its-24"
     ]
@@ -950,7 +950,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Retiring is an action for noncompliance after some time, and an admin confirms it.",
       "Conditional Access uses the device's compliance status that Intune reports."
     ],
-    "s": "https://learn.microsoft.com/en-us/intune/intune-service/protect/device-compliance-get-started",
+    "s": "https://learn.microsoft.com/en-us/intune/device-security/compliance/overview",
     "from": [
       "infra-bank-2026-12-23:its-28"
     ]

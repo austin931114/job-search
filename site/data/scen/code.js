@@ -63,7 +63,7 @@ window.SCEN = (window.SCEN || []).concat([
    "Which of your checks would fail a right answer that uses other words?",
    "How many cases would you want before you trust a difference of one case?"
   ],
-  "src": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  "src": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
   "from": [
    "ai-eng-2026-12-23:dai-code-s01"
   ]
@@ -431,7 +431,7 @@ window.SCEN = (window.SCEN || []).concat([
    "What would you keep word for word, even when it is old, such as an order number or a decision?",
    "How would you test that the summary keeps the facts that matter?"
   ],
-  "src": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "src": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
   "from": [
    "ai-eng-2026-12-23:dai-code-s07"
   ]

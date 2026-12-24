@@ -34,7 +34,7 @@
     "py-itertools": { t: "itertools - Functions creating iterators for efficient looping", g: "Linux, Python and other tools", u: "https://docs.python.org/3/library/itertools.html" },
     "py-sockserv": { t: "socketserver - A framework for network servers", g: "Linux, Python and other tools", u: "https://docs.python.org/3/library/socketserver.html" },
     "py-sys": { t: "sys: the recursion limit", g: "Linux, Python and other tools", u: "https://docs.python.org/3/library/sys.html" },
-    "py-exc": { t: "Built-in exceptions (RecursionError)", g: "Linux, Python and other tools", u: "https://docs.python.org/3/library/exceptions.html" },
+    "py-exc": { t: "Built-in exceptions (RecursionError)", g: "Linux, Python and other tools", u: "https://docs.python.org/3/builtins/exceptions.html" },
     "py-faq": { t: "Python design FAQ: how lists and dictionaries work", g: "Linux, Python and other tools", u: "https://docs.python.org/3/faq/design.html" },
     "py-modules": { t: "Python tutorial: compiled Python files", g: "Linux, Python and other tools", u: "https://docs.python.org/3/tutorial/modules.html" }
   });

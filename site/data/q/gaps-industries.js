@@ -74,7 +74,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Callers could then never stop the agent, even when it misheard them; ElevenLabs keeps that for content that must be heard in full.",
       ""
     ],
-    "s": "https://elevenlabs.io/docs/agents-platform/customization/conversation-flow",
+    "s": "https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow",
     "from": [
       "gaps-industries-2026-12-23:gi-vo-02"
     ]
@@ -188,7 +188,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Compliance recording uses certified third-party recorders for calls and meetings alike."
     ],
-    "s": "https://learn.microsoft.com/en-us/powershell/module/teams/new-csteamscompliancerecordingapplication",
+    "s": "https://learn.microsoft.com/en-us/powershell/module/microsoftteams/new-csteamscompliancerecordingapplication",
     "from": [
       "gaps-industries-2026-12-23:gi-vo-05"
     ]
@@ -223,7 +223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A proxy handles only signaling, so it never sees the audio and cannot be the recording client.",
       "Nightly files arrive late, miss calls that never reach the carrier, and put the broker's record in someone else's hands."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc7245",
+    "s": "https://www.rfc-editor.org/info/rfc7245/",
     "from": [
       "gaps-industries-2026-12-23:gi-vo-06"
     ]
@@ -1573,7 +1573,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "An invalid GTIN causes its own disapproval, not a price mismatch.",
       "Google enforces the 500 by 500 minimum from 2027-01-31, and it is an image issue, not a price issue."
     ],
-    "s": "https://support.google.com/merchants/answer/6098334",
+    "s": "https://support.google.com/merchants/answer/12159029",
     "from": [
       "gaps-industries-2026-12-23:gi-ec-03"
     ]
@@ -2000,7 +2000,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The service is taxable; the buyer declares the tax, so it is not exempt.",
       ""
     ],
-    "s": "https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm",
+    "s": "https://europa.eu/youreurope/business/finance-and-tax/vat/cross-border-vat/index_en.htm",
     "from": [
       "gaps-industries-2026-12-23:gi-tx-03"
     ]
@@ -2392,7 +2392,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Sorting by ts_recv is what Databento's docs advise.",
       ""
     ],
-    "s": "https://databento.com/docs/standards-and-conventions/common-fields-enums-types",
+    "s": "https://databento.com/docs/conventions/common-fields-enums-types",
     "from": [
       "gaps-industries-2026-12-23:gi-mk-02"
     ]
@@ -2462,7 +2462,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "ts_in_delta is how long before ts_recv the venue sent the message, not a correction to ts_event.",
       "Sequence numbers come from each venue's feed and do not line up across datasets."
     ],
-    "s": "https://databento.com/docs/standards-and-conventions/common-fields-enums-types",
+    "s": "https://databento.com/docs/conventions/common-fields-enums-types",
     "from": [
       "gaps-industries-2026-12-23:gi-mk-04"
     ]
@@ -2497,7 +2497,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "ES.c.0 is a continuous symbol, so stype_in must be continuous.",
       "An instrument ID is a number, and ES is not one."
     ],
-    "s": "https://databento.com/docs/standards-and-conventions/symbology",
+    "s": "https://databento.com/docs/conventions/symbology",
     "from": [
       "gaps-industries-2026-12-23:gi-mk-05"
     ]
@@ -2532,7 +2532,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Live and historical data use the same symbology and IDs.",
       ""
     ],
-    "s": "https://databento.com/docs/standards-and-conventions/symbology",
+    "s": "https://databento.com/docs/conventions/symbology",
     "from": [
       "gaps-industries-2026-12-23:gi-mk-06"
     ]

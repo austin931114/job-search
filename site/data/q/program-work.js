@@ -22,7 +22,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Nobody can measure \"best\", so nobody can say when the program is done.",
       "This sets up the work, but it says nothing about what changes for patients."
     ],
-    "s": "https://watech.wa.gov/node/2925",
+    "s": "https://watech.wa.gov/s1-project-charter",
     "from": ["quiz-2026-12-24:prog-01"]
   },
   {
@@ -262,7 +262,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "This adds the board to a number that is already too high."
     ],
-    "s": "https://help.aiacontracts.com/hc/en-us/articles/1500009308302",
+    "s": "https://help.aiacontracts.com/hc/en-us/articles/1500009308302-instructions-g703-1992-continuation-sheet",
     "from": ["quiz-2026-12-24:prog-11"]
   },
   {
@@ -574,7 +574,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Live encoding has to keep up with the stream, so it adds seconds and not a minute."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc8216",
+    "s": "https://www.rfc-editor.org/info/rfc8216/",
     "from": ["quiz-2026-12-24:prog-24"]
   },
   {

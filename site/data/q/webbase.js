@@ -816,7 +816,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "A normal `<script>` tag can load from other sites without them.",
    "Then the message would be about the name."
   ],
-  "s": "https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content",
+  "s": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content",
   "from": [
    "support-reports:web-26"
   ]

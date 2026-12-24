@@ -504,7 +504,7 @@ window.INTERVIEW.devops = {
     "dd-pg": { t: "Datadog: the PostgreSQL integration", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/integrations/postgres/" },
     "dd-docker": { t: "Datadog: Docker Agent", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/containers/docker/" },
     "dd-ad": { t: "Datadog: getting started with Autodiscovery", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/getting_started/containers/autodiscovery/" },
-    "dd-statsd": { t: "Datadog: DogStatsD", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/developers/dogstatsd/" },
+    "dd-statsd": { t: "Datadog: DogStatsD", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/extend/dogstatsd/" },
     "dd-ust": { t: "Datadog: unified service tagging", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/getting_started/tagging/unified_service_tagging/" },
     "dd-keys": { t: "Datadog: API and application keys", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/account_management/api-app-keys/" },
     "dd-mon": { t: "Datadog: configure monitors", g: "Datadog, New Relic and Splunk", u: "https://docs.datadoghq.com/monitors/configuration/" },

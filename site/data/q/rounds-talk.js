@@ -118,7 +118,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That is account work. A consultant's part ends when the project is delivered.",
       "The product teams write the services. This team puts them to work for one customer."
     ],
-    "s": "https://www.amazon.jobs/en/jobs/10626473/consultant-machine-learning-proserve-shared-delivery-team-data-ai",
+    "s": "https://atoz.amazon/en-us/jobs/job/10626473",
     "from": ["quiz-2026-12-24:talk-05"]
   },
   {
