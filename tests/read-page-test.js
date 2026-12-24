@@ -131,6 +131,10 @@ async function run(browser, base, name, size, check) {
   check(say('every button and every link to questions is at least 44 px high'), await visible('.pq') && !small.length, small.join(', '));
   const topic = await p.$eval('.topic', (e) => e.id.slice(2)); await p.tap('#t-' + topic + ' .pq'); await p.waitForSelector('#learn h1');
   check(say('the small link of a topic leads to its questions'), new RegExp('/learn\\.html\\?.*topic=' + topic + '(&|$)').test(p.url()), p.url());
+  for (const [title, from] of [['My plan', 'plan.html?' + PLAN], ['the start page', 'index.html']]) {
+    await p.goto(base + '/site/' + from); await p.waitForSelector('.nextup'); await p.tap('.nextup + .rows2 a'); await p.waitForSelector('.area');
+    check(say('the row "Cheat sheet" on ' + title + ' opens the sheet of the plan'), /\/read\.html\?job=aws-support&kind=tech/.test(p.url()) && /Cloud support engineer: technical round/.test(await p.textContent('[data-head]')), p.url());
+  }
   check(say('no script errors'), !errors.length, errors.slice(0, 3).join(' | '));
   await c.close();
 }

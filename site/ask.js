@@ -940,6 +940,13 @@
     var most = P().many('mock', 5);
     return !n ? '' : '<a class="quiet" href="' + P().esc(window.Ask.href.mock({ again: true, plan: o })) + '">' + (n > most ? 'Repeat ' + most + ' of your ' + n + ' open questions' : 'Repeat ' + M().plural(n, 'question')) + '</a>';
   }
+  // The row that opens the cheat sheet of a plan, for the start page and My plan. '' while no topic of the plan has concepts to read.
+  function sheetRow(o) {
+    var C = window.Concepts, has = C && C.covers(o), names;
+    if (!has || !has.areas.length) return '';
+    names = C.VERSIONS.map(function (v) { return v.name; });
+    return '<ul class="rows2"><li><a href="' + P().esc(href.sheet(o)) + '"><span class="t"><b>Cheat sheet</b><small>What you need to know: ' + names.slice(0, -1).join(', ') + ' or ' + names[names.length - 1] + '.' + (has.all ? '' : ' So far: ' + P().esc(has.areas.join(', ')) + '.') + '</small></span><span class="m act">Read</span></a></li></ul>';
+  }
   // The questions whose last rating was Not yet, the latest first.
   // What belongs to a plan: the topics that its sets ask about. The same question can belong to two plans.
   // within(o): { has(ref), topic(id) }.
@@ -985,6 +992,8 @@
     listen: function (x) { return href.mock(x).replace('mock.html', 'listen.html'); },
     // One page for the last 10 minutes before the interview of a plan.
     brief: function (o) { return address('brief.html', [planPart({ plan: o })], { plan: o }); },
+    // What the plan needs to know, to read.
+    sheet: function (o) { return address('read.html', [planPart({ plan: o })], { plan: o }); },
     // x: { id: ref }, { topic: id or [ids] }, { set, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
     'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.topic && x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], x); },
     plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },
@@ -1000,6 +1009,6 @@
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
-    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList
+    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
   };
 })();

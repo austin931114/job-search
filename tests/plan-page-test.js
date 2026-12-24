@@ -32,7 +32,7 @@ function page(address, box, cards) {
   ['data/files.js', 'common.js'].forEach(w.run);
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(w.run));
   (cards === 'all' ? w.CARDS.map((c) => c.id) : cards || []).forEach((id) => w.run('data/card/' + id + '.js'));
-  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'focus.js', 'practice.js'].forEach(w.run);
+  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'focus.js', 'practice.js', 'data/concepts.js', 'concepts.js'].forEach(w.run);
   [w.Prep.START, 'plan.html'].forEach((f) => inline(f).runInContext(w));
   return w;
 }
@@ -57,7 +57,7 @@ const part = (h, re) => (re.exec(h) || ['', ''])[1];
 
 const W = page('plan.html', {}, 'all'), A = W.Ask, SP = W.StudyPlan, M = W.StudyMap, P = W.Prep, X = W.PlanPage, H = W.HomePage;
 const NOW = new Date(2026, 11, 23, 15, 0).getTime(), HOUR = 3600000, KINDS = ['recruiter', 'test', 'tech', 'final'], TIMES = ['1h', '4h', '1d', '2d', 'all'];
-const PAGES = ['practice.html', 'learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'edit.html', 'behavioral.html', 'brief.html', P.START];
+const PAGES = ['practice.html', 'learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'edit.html', 'behavioral.html', 'brief.html', 'read.html', P.START];
 const OLD = /\b(subject|guide|study guide|interview guide|study sheet|section|lesson|exercise|scenario|block|piece|pattern)s?\b|more important|less important|can skip|\bmix\b|[\u2013\u2014]/i;
 const plan = (o) => A.plan(o);
 const job = (id, kind, time) => ({ job: id, kind, time, role: M.job(id).role });
@@ -260,7 +260,16 @@ check('the words of the page are the new ones', !OLD.test(plain(h)), plain(h));
 SP.remember(tech); P.update((s) => { s.planRecent = [{ job: 'aws-support', kind: 'tech', time: '1d' }, { card: W.CARDS[2].id, job: W.CARDS[2].job, kind: 'final', time: '2d' }]; });
 same('the last plan comes back', H.lastPlan(), { time: '1d', job: 'aws-support', kind: 'tech', role: M.job('aws-support').role });
 p = plan(H.lastPlan()); h = H.body(p, 4, { job: '', kind: 'tech', time: '1d' }, null);
-check('with a plan: the next step, and the choices are closed', /Next: Cloud support engineer, technical round/.test(h) && /Prepare for another interview/.test(visible(h)) && !/data-field/.test(visible(h)) && count(visible(h), / primary/g) === 1 && controls(h) === 4, controls(h));
+check('with a plan: the next step, and the choices are closed', /Next: Cloud support engineer, technical round/.test(h) && /Prepare for another interview/.test(visible(h)) && !/data-field/.test(visible(h)) && count(visible(h), / primary/g) === 1 && controls(h) === 5, controls(h));
+// The cheat sheet of the plan is one tap away, on both pages in the same place: below the card with the main button.
+{
+  const row = (x) => part(visible(x), /<section class="nextup">[\s\S]*?<\/section>(<ul class="rows2">[\s\S]*?<\/ul>)/), sheets = (x) => hrefs(x).filter((y) => /^read\.html/.test(y));
+  const both = (o) => [H.body(plan(o), 0, H.first(), null), X.body(plan(o), NOW)], none = (o) => both(o).every((x) => !sheets(x).length), aws = both(H.lastPlan());
+  check('the start page and My plan have a row for the cheat sheet, right below the card', aws.every((x) => sheets(x).length === 1 && sheets(row(x)).length === 1), aws.map((x) => sheets(x).join() + ' / ' + row(x).slice(0, 80)).join(' | '));
+  check('... it opens the sheet of this plan', aws.every((x) => /^read\.html\?job=aws-support&kind=tech&time=1d/.test(sheets(x)[0])), aws.map((x) => sheets(x)[0]).join(' '));
+  check('... and says what is on it, as long as some topics have no concepts', aws.every((x) => plain(row(x)) === 'Cheat sheet What you need to know: 15 min, 60 min or Full. So far: Networking. Read'), plain(row(aws[0])));
+  check('a plan whose topics have no concepts has no such row', none(job('aws-support', 'recruiter', '1d')) && none(job('procure', 'tech', '1d')));
+}
 check('it offers the questions to repeat', /Repeat 4 questions/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));
 check('"Go on" is the next step of the plan', H.step(p) === hrefs(X.next(p))[0].replace(/&amp;/g, '&'), H.step(p));
 check('an online test goes on with its quiz', /^practice\.html\?set=1&go=1&.*kind=test/.test(H.step(plan(test))), H.step(plan(test)));

@@ -81,6 +81,7 @@ details.fold > .fold { margin-bottom: 0; }
 <script src="ask.js"></script>
 <script src="focus.js"></script>
 <script src="practice.js"></script>
+<script src="concepts.js"></script>
 <script>
 // The plan for one interview: its questions in sets of 5, the most asked first (Ask.plan in ask.js), with the next step on top.
 //   plan.html?card=<id> or job=<family>, with kind= and time=, or mix=<name> with time=. An address without a plan opens the
@@ -358,7 +359,7 @@ details.fold > .fold { margin-bottom: 0; }
     return '<p class="mixed">This plan has ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' : '') + l[l.length - 1] + '.</p>';
   }
   function body(p, now, open, n) {
-    return top(p, now) + next(p, now) + '<div id="plans"></div>' + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
+    return top(p, now) + next(p, now) + A.sheetRow(p.o) + '<div id="plans"></div>' + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
   }
 
   // ------------------------------------------------------------ changes to a plan. Its topics are changed in edit.html.
@@ -494,7 +495,7 @@ Ask.ready(function () {
       location.replace(P.START);
     }
   });
-});
+}, { need: ['concepts'] });
 </script>
 </body>
 </html>

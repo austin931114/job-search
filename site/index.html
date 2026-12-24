@@ -43,6 +43,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 <script src="ask.js"></script>
 <script src="focus.js"></script>
 <script src="practice.js"></script>
+<script src="concepts.js"></script>
 <script src="search.js"></script>
 <script>
 // The start page: the next step of the plan opened last, three choices that make a plan (the job, the round, the time left), the
@@ -173,7 +174,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
   function body(plan, due, p, also) {
     if (also) return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(also)) + '">My plan</a></p><h1>Add a second interview</h1>' + picker(p, true);
-    return (plan ? '<h1 class="sr-only">Interview practice</h1>' + next(plan, due) + '<div id="going"></div><details class="fold" id="other"><summary>Prepare for another interview</summary><div>' + picker(p, false, true) + '</div></details>'
+    return (plan ? '<h1 class="sr-only">Interview practice</h1>' + next(plan, due) + A.sheetRow(plan.o) + '<div id="going"></div><details class="fold" id="other"><summary>Prepare for another interview</summary><div>' + picker(p, false, true) + '</div></details>'
       : '<h1>Which interview is coming up?</h1>' + picker(p) + (due ? '<p>' + A.repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
   }
 
@@ -265,7 +266,7 @@ Ask.ready(function () {
     document.getElementById('make').classList.toggle('primary', e.target.open);
     main.querySelector('.nextup .btn').classList.toggle('primary', !e.target.open);
   }, true);
-}, { more: function () { return StudyPlan.cardFiles(StudyPlan.last()); } });
+}, { need: ['concepts'], more: function () { return StudyPlan.cardFiles(StudyPlan.last()); } });
 </script>
 </body>
 </html>

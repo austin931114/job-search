@@ -88,6 +88,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/review.html` | Review: the questions rated Not yet, the questions and topics marked Important, and the highlights, in one place. One button asks them all, the missed ones first |
 | `site/mock.html` | A mock interview: 5 or 10 questions in mixed order, answered out loud, then rated |
 | `site/listen.html` | Listen and answer: it reads a question aloud, waits 10, 20 or 40 seconds, and then reads the short answer. The same addresses as `mock.html` |
+| `site/read.html` | Cheat sheet: what a plan needs to know, as concepts to read, in 15 min, 60 min or Full. The plan picks the topics, and a tab customizes them. So far: Networking. `?job=aws-support&kind=tech` |
 | `site/brief.html` | Last 10 minutes: the likely questions with a few words each, your stories, questions to ask, and a checklist on one page that prints. `?job=fde&kind=tech` |
 | `site/case.html` | Tasks to say out loud: find the cause of a fault, answer a customer, design a solution, or write something. `?topic=dns` or `?kind=fault` |
 | `site/subject.html`, `subjects.html`, `guide.html`, `interview.html`, `prepare.html`, `study.html` | The pages before the rebuild of 2026-12-23. Each one opens the new address of what it showed (`site/old-links.js`), so old bookmarks and the links in the notes keep working |

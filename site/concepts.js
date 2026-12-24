@@ -351,6 +351,11 @@
       }), function (x, y) { return y.n - x.n || (y.auto ? 1 : 0) - (x.auto ? 1 : 0); }) };
     }).filter(function (g) { return g.topics.length; });
   }
+  // covers(o): what the sheet of a plan has so far: { areas: their names, the most reported first, all: every topic of the plan has concepts }.
+  function covers(o) {
+    var by = weights(o);
+    return { areas: layout(by).areas.map(function (a) { return a.name; }), all: Object.keys(by).every(function (t) { return own(D().topics, t); }) };
+  }
   // The texts of data/interview/ that these concepts and rows need in a version, to load before they are drawn.
   function needs(ids, rows, v, parts) {
     var out = {};
@@ -388,5 +393,5 @@
   }
   function title(ref) { var t = source(ref); return at(D().titles, ref) || (t && t.title) || ((ref.indexOf('#') < 0 && A().q(ref, null)) || {}).title || ''; }
 
-  window.Concepts = { lines: lines, cells: cells, choices: choices, needs: needs, count: count, rest: rest, title: title, sheet: sheet, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, speller: speller, areaOf: areaOf };
+  window.Concepts = { lines: lines, cells: cells, choices: choices, needs: needs, count: count, rest: rest, title: title, sheet: sheet, covers: covers, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, speller: speller, areaOf: areaOf };
 })();
