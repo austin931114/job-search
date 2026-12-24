@@ -122,6 +122,13 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
   {
    "tier": "more",
    "ids": [
+    "ml-basics"
+   ],
+   "why": "reading SHAP output, which the posting names, to explain one applicant's score."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "credit"
    ],
    "why": "cutoffs and review bands, the posting's threshold tuning."
@@ -149,6 +156,20 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
    "why": "\"What do you know about our industry?\", KYC and CIP, synthetic identity fraud, and fraud capture at a review rate (added 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "id-fraud"
+   ],
+   "why": "identity verification and fraud prevention, strongly preferred in the posting: how document checks work, and first-party fraud."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "fraud-score"
+   ],
+   "why": "score band tables, KS and Gini, and retro study design, the client work behind the posting's backtesting."
+  },
+  {
    "tier": "less",
    "ids": [
     "pilot",
@@ -167,13 +188,16 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
     "stories"
    ],
    "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "legacy-move"
+   ],
+   "why": "only its patient matching part: matching rules and scores, blocking and the two errors, the method behind entity resolution."
   }
  ],
  "missing": [
-  "How document verification works, and first-party fraud (only named).",
-  "KS, Gini and score band tables.",
-  "Retro study design: label quality, seasoning and rejected applications.",
-  "Reading SHAP output and explaining it to a client.",
-  "Graph analytics, and entity resolution beyond matching records across two systems (`design-connect`), both named in the posting."
+  "Graph analytics, named in the posting. \"Identity fraud and verification checks\" (`id-fraud`) covers only link analysis: grouping applications that share a phone, email, address, device or SSN."
  ]
 };

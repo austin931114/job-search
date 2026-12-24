@@ -153,7 +153,7 @@ If the answer is yes and you are not a citizen: "Then I'm not eligible for this 
 
 > **Draft:** "I don't have one." A non-citizen can add: "Is a non-citizen eligible for this position?"
 
-**A request for a copy of a green card, passport or other ID before any offer (Less important).**
+**A request for a copy of your ID before any offer (Less important).**
 
 > **Draft:** "I'm glad to complete Form I-9 when I start, and I'll bring documents from the I-9 list then. For now I can confirm I'm authorized to work."
 

@@ -156,6 +156,13 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
    "why": "most reports ask Java basics and OOP, and the posting accepts Java, JavaScript or TypeScript."
   },
   {
+   "tier": "more",
+   "ids": [
+    "frontend"
+   ],
+   "why": "a small page in front of an AI prototype that calls your backend; the posting names frontend work, and a likely task is a small prototype."
+  },
+  {
    "tier": "less",
    "ids": [
     "rounds-ai"
@@ -213,8 +220,5 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
    "why": "Lumen is in its table, selling fiber to businesses; for \"why Lumen\"."
   }
  ],
- "missing": [
-  "Now on the site: answering recorded video questions (90 seconds to 2 minutes, in STAR order, with clean sound) in Recorded video and AI interviewers, which names HireVue and other one-way tools, not Vervoe; and Lumen's Vervoe step (within 3 days of applying, a score reused for 6 months) in the Lumen row of AI and software engineer interviews, and the rules on AI tools.",
-  "Building a user interface for a full-stack prototype: the posting names frontend work; no subject covers it. Now on the site: what React and TypeScript are (components, props, state and types) in Languages in the posting that you do not use yet."
- ]
+ "missing": []
 };

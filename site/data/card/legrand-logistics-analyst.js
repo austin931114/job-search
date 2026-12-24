@@ -238,7 +238,5 @@ window.CARD["legrand-logistics-analyst"] = {
    "why": "where Legrand reports describe a technical step, it is data analysis and spreadsheet questions (supply chain intern, 2025), an Excel test with VLOOKUP and dynamic charts (Brazil, 2019) or a case prepared and presented on the day, not an algorithm puzzle; Legrand's own steps are an HR interview and a manager interview on technical skills and background; and the posting requires advanced Excel and prefers SQL or Access, with no programming language."
   }
  ],
- "missing": [
-  "how a TMS and a freight audit and payment provider structure the data (tender, rating, invoice, audit exceptions), named in the posting. Now on the site: a lane and mode savings case (consolidation, LTL against truckload), fuel surcharges, and carrier bids with lane awards, in Freight cost analysis."
- ]
+ "missing": []
 };

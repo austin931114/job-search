@@ -83,6 +83,13 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "snowflake-more"
+   ],
+   "why": "the posting's GenAI duties name Cortex Search, Cortex AI functions, retrieval quality checks and Streamlit in Snowflake apps; it covers a Cortex Search service and how to test its retrieval, AI functions called from SQL, and who can see what in a Streamlit app."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "dbt"
    ],
    "why": "required here and missing from cv.md."
@@ -223,6 +230,13 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
   {
    "tier": "less",
    "ids": [
+    "ipaas"
+   ],
+   "why": "the practice sells Customer 360; it builds one golden record per customer from several systems with match rules and source ranking, and covers managed ELT into Snowflake."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "leader"
    ],
    "why": "one January 2025 report (role not named) says the last of up to 5 rounds was with the CEO [candidate reports only]; the posting names no such round (added 2026-12-23 in the review)."
@@ -236,9 +250,8 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
   }
  ],
  "missing": [
-  "Cortex Search and Cortex AI functions (search service setup, calling AI functions from SQL, checking retrieval quality): both are named in the posting's GenAI duties, and the site mentions Cortex only where its agents read a semantic view (`metrics` and `aidata`).",
-  "Streamlit in Snowflake (a small data app inside Snowflake, and how it reads tables and secrets): the posting asks you to build and deploy these apps, and no subject mentions Streamlit; `worktools` covers only how to answer about a tool you have not used.",
-  "Identity resolution and Customer 360 for marketing data (one profile per person from email, device and loyalty IDs across Salesforce, Adobe, HubSpot and Braze, kept current for campaigns): the practice sells both; `crm-data` covers duplicates inside one CRM, and `design-connect` (its topic \"Prove that two systems agree: matching and reconciliation\") covers matching records across systems, but no subject covers a Customer 360 profile. (Narrowed on 2026-12-23.)",
+  "Reading a secret from code in a Streamlit in Snowflake app: the posting asks you to build and deploy these apps; Snowflake beyond SQL: Cortex, Streamlit and data shares now covers what an app is, whose rights it runs with, its two runtimes and a minimal app that reads a table, and says a secret is attached to the app with an external access integration, but not the code that reads it.",
+  "Identity resolution and Customer 360 for marketing data (one profile per person from email, device and loyalty IDs across Salesforce, Adobe, HubSpot and Braze, kept current for campaigns): the practice sells both; `crm-data` covers duplicates inside one CRM, `design-connect` (its topic \"Prove that two systems agree: matching and reconciliation\") covers matching records across systems, and Integration platforms: iPaaS, managed ELT and system flows now builds one golden record per customer from several systems with match rules and source ranking, but no subject covers a marketing Customer 360 profile that ties device and loyalty IDs to one person and stays current for campaigns. (Narrowed on 2026-12-23.)",
   "Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball): the posting asks for Kimball or Data Vault, and the site covers only Kimball.",
   "SnowPro Core exam scope (the topic areas, how the exam is taken, and a study plan): it is required within 90 days of hire, and no subject mentions it."
  ]

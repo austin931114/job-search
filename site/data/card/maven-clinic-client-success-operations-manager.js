@@ -152,6 +152,27 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
    "why": "HubSpot campaigns and Salesforce data integrity are named duties."
   },
   {
+   "tier": "more",
+   "ids": [
+    "crm-admin"
+   ],
+   "why": "HubSpot segments (once called lists) and email campaign numbers, and what each one misses; the hiring manager may ask how to judge a campaign beyond its open rate."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "hr-data"
+   ],
+   "why": "eligibility files, enrollment and engagement rates, open enrollment and benefits brokers, the numbers behind the quarterly reports."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "renewals"
+   ],
+   "why": "whitespace across a book of employer clients, a qualified lead for Sales, and buyers in HR, Benefits and Finance; the posting names whitespace and a revenue target."
+  },
+  {
    "tier": "less",
    "ids": [
     "takehome"
@@ -194,14 +215,17 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
   {
    "tier": "less",
    "ids": [
+    "hc-plans"
+   ],
+   "why": "who benefits brokers and consultants are and how they are paid, since they advise the employers that buy Maven."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "hire-fit"
    ],
    "why": "the posting asks for 5+ years in account management or customer success, and your client work is consulting."
   }
  ],
- "missing": [
-  "HubSpot marketing basics: lists and segments, and email campaign numbers (delivery, open, click, unsubscribe) and what each one misses. A word search of the site finds no \"open rate\". Now on the site: HubSpot objects, properties and workflows in Tools in the posting that you have not used.",
-  "Employee benefits terms: eligibility files, enrollment and engagement rates, open enrollment, benefits brokers, and HR, Benefits and Finance buyers.",
-  "Whitespace and upsell analysis across a book of clients: which clients lack which programs, and how a lead is qualified. Now on the site: finding growth inside one account, and splitting the work with the account executive, who brings the commercial terms, in Technical account manager rounds: accounts, reviews and presentations."
- ]
+ "missing": []
 };

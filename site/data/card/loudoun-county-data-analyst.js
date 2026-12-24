@@ -243,9 +243,16 @@ window.CARD["loudoun-county-data-analyst"] = {
     "hire-checks"
    ],
    "why": "fingerprinting, credit, NCIC and DMV checks and three references come before the formal offer."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "legacy-move"
+   ],
+   "why": "its health record parts: what an export from an electronic health record holds, duplicate patients and placeholder values, told for a migration."
   }
  ],
  "missing": [
-  "program evaluation methods (logic models, plan-do-study-act cycles), because the job does program evaluation and quality improvement; working with health record exports. Now on the site: outcome measures in Public sector: budgets, contracts and deadlines; the updated federal Part 2 rule for substance use records, in one row of Healthcare: who pays whom, health data and the 2027 deadlines; Loudoun-specific hiring material (the application screen and a likely exercise for this job) in County and state applications and tests."
+  "program evaluation methods (logic models, plan-do-study-act cycles), because the job does program evaluation and quality improvement. Now on the site: outcome measures in Public sector: budgets, contracts and deadlines; the updated federal Part 2 rule for substance use records, in one row of Healthcare: who pays whom, health data and the 2027 deadlines; Loudoun-specific hiring material (the application screen and a likely exercise for this job) in County and state applications and tests."
  ]
 };

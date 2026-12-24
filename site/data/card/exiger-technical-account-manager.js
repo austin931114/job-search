@@ -69,7 +69,7 @@ window.CARD["exiger-technical-account-manager"] = {
   "notes": []
  },
  "ask": [
-  "Are any accounts in this portfolio government or defense accounts, and how does the work on them differ?",
+  "Which industries are the accounts in this portfolio in, and how does the work differ between them?",
   "With 1EXIGER.AI on an AI product development lifecycle, how far ahead does a TAM see a release, and what does a release impact review look like?",
   "Which integration patterns do enterprise clients use most: REST APIs, SFTP file drops, SSO/SAML or webhooks? Which one causes the most escalations?",
   "How is technical account health measured, and how does it feed the QBR with the CSM?",

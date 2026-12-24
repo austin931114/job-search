@@ -124,7 +124,14 @@ window.CARD["twilio-software-engineer-l2"] = {
    "ids": [
     "code-data"
    ],
-   "why": "its staged in-memory store is the closest drill to the chat server round."
+   "why": "calling an API with pages and retries, then filtering the data, like the reported task that pulls data from a backend service."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "code-build"
+   ],
+   "why": "its staged in-memory store is the closest drill to the chat server round, and its FastAPI part builds create and read endpoints."
   },
   {
    "tier": "more",
@@ -193,7 +200,7 @@ window.CARD["twilio-software-engineer-l2"] = {
   }
  ],
  "missing": [
-  "A timed build of a small HTTP service (create, read, update, delete, an aggregate query) or a chat server; `code-data` has no timed drill.",
+  "A timed build of a small HTTP service with update, delete and an aggregate query (latest, minimum, maximum), or a chat server. `code-build` has the staged store and a FastAPI create and read.",
   "ML platform basics named in the posting: experiment tracking. The site has only a model registry row and a short MLflow note.",
   "Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit)."
  ]

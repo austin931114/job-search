@@ -163,6 +163,13 @@ window.CARD["solera-health-client-success-manager"] = {
    "why": "."
   },
   {
+   "tier": "more",
+   "ids": [
+    "hc-plans"
+   ],
+   "why": "self-funded employers, ASO, TPA and stop-loss, how plans and employers buy programs up to pay-for-performance, and what member data an employer may see in your reports."
+  },
+  {
    "tier": "less",
    "ids": [
     "pm-risk",
@@ -178,6 +185,20 @@ window.CARD["solera-health-client-success-manager"] = {
    "why": "."
   },
   {
+   "tier": "less",
+   "ids": [
+    "hc-payment"
+   ],
+   "why": "what a pharmacy benefit manager does, part of the insurance basics."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "hr-data"
+   ],
+   "why": "member eligibility files and enrollment rates."
+  },
+  {
    "tier": "skip",
    "ids": [
     "code-puzzle",
@@ -187,9 +208,7 @@ window.CARD["solera-health-client-success-manager"] = {
   }
  ],
  "missing": [
-  "US health insurance basics: `ind-health` now covers the claim from provider to payer, the medical loss ratio of individual, group and Medicare Advantage plans, Medicare Advantage itself and the 2027 Medicaid changes (topics \"Healthcare money: who pays whom, and the key numbers\" and \"Healthcare in 2025 and 2026: what changed, by date\"). Still missing: fully insured and self-funded employers, ASO, TPA, what a PBM does (named only in passing), member eligibility files, and how plans and employers buy programs.",
-  "Digital health programs: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, engagement and outcomes, pay-for-performance contracts. A site search finds no \"point solution\" or \"pay-for-performance\" (2026-12-23).",
-  "Member data in reports to an employer client: what a self-funded employer may see, aggregate views, small groups. `health` covers HIPAA, business associates and de-identification, and small cell suppression appears only as a public data term in Public sector data `gov`.",
+  "Digital health programs themselves: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, and the outcomes each one tracks. How such a program is bought and paid for, up to pay-for-performance, is in \"Self-funded employer plans: stop-loss, ERISA and member data\" (`hc-plans`); a site search finds no \"point solution\" (2026-12-23).",
   "A client PowerPoint deck (status or business review). Technical account manager rounds: accounts, reviews and presentations `tam-account` covers what a business review deck holds and how to present it; a site search finds no \"PowerPoint\", so the tool itself is missing (2026-12-23)."
  ]
 };

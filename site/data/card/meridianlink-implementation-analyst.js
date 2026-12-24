@@ -227,10 +227,16 @@ window.CARD["meridianlink-implementation-analyst"] = {
     "hire-fit"
    ],
    "why": "no lending work and no project manager title."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "market-meridianlink"
+   ],
+   "why": "loan origination and an indirect auto loan from dealer portal to funding, with stipulations and dealer reserve, in the product this job sets up."
   }
  ],
  "missing": [
-  "Lending workflow basics: loan origination, indirect auto lending through dealer portals, stipulations, dealer reserve and funding. No site text mentions them.",
   "Now on the site: adverse action rules for lenders (Regulation B notices and reasons, and FCRA) in Fintech: payments, lending, identity and insurance.",
   "Billable professional services: utilization targets and tracking time on client projects. Now on the site: revenue and margin on a services project, including hours that cannot be billed, in Budget and earned value."
  ],

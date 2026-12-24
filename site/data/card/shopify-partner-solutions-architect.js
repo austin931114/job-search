@@ -199,7 +199,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
  ],
  "missing": [
   "Ecommerce and Shopify platform basics: the Admin GraphQL API, apps and app extensions, checkout extensibility, Shopify Functions, webhooks and Markets.",
-  "Cross-border commerce, the core of the job: Merchant of Record, duties and landed cost, DDP versus DDU, Managed Markets with Global-e.",
+  "Cross-border commerce, the core of the job: Merchant of Record, DDP versus DDU, Managed Markets with Global-e.",
   "Sales tax and VAT basics: nexus (when a seller must collect a state's tax), calculation, filing and remittance, fiscalization.",
   "Agentic commerce: the Universal Commerce Protocol, the Catalog API, Checkout MCP and Agentic Storefronts.",
   "The Shopify partner program: how partners are paid and listed. Where the site and the record differ: the site's AI-rounds table says Shopify's coding rounds allow your own editor and AI tools; that rests on secondary sources about engineering roles. Report 024 credits BetaKit with The Logic's 53 cuts."

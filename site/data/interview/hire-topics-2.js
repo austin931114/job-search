@@ -595,7 +595,7 @@
         "On day one, bring one document from List A, or one from List B and one from List C, such as a driver's license and an unrestricted Social Security card."
       ],
       next: [
-        { q: "HR asks you to bring one particular document.", a: "Say politely that Form I-9 lets you choose from its lists, and offer the documents you brought. The employer may not insist on one. [[m274]]" }
+        { q: "HR asks you to bring one particular document.", a: "Say politely that Form I-9 lets you choose from its lists, and offer the documents you brought. The employer may not insist on one. [[m274 ier_export]]" }
       ],
       q: "Explain what Form I-9 asks of a new hire.",
       a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for your status and fill in the fields it asks for. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport, or one from List B and one from List C, such as a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and the photo on a passport, a green card or a work permit card is matched.",

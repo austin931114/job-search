@@ -155,6 +155,13 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
    "why": "one Micron IE online assessment had reasoning questions of the IQ test kind; a test-prep vendor claims SHL."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-micron"
+   ],
+   "why": "DRAM versus NAND, what HBM is, and where Micron and its fabs stand, for questions about the products the fab makes."
+  },
+  {
    "tier": "less",
    "ids": [
     "excel"
@@ -194,8 +201,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
  ],
  "missing": [
   "Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, and says to test a dispatching change in a simulation, but does not teach building one.",
-  "Now on the site: queue-time limits and how a fab manages them, a More important part of Industrial engineering: bottlenecks, dispatching, lean and SPC.",
-  "Semiconductor memory basics (DRAM versus NAND, and what HBM is): the site names these chips only in a table row. Now on the site: the front-end process flow at outline level (deposition, lithography, etch, implant, polishing, measurement), cycle time, X-factor and equipment states in Semiconductor fab basics; and what Manassas makes (DDR4 and LPDDR4) and why memory is scarce in 2026, in Cloud, data centers and chips."
+  "Now on the site: queue-time limits and how a fab manages them, a More important part of Industrial engineering: bottlenecks, dispatching, lean and SPC."
  ],
  "market": "market-micron"
 };

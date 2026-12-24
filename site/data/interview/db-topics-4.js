@@ -163,6 +163,12 @@
         "PostgreSQL's own limits are all off by default. Set them for one user, not for the whole server: `alter role web set statement_timeout = '15s';`. Sessions that are already open keep the old value. [[pg_client]]",
         "A statement that waits for a lock also uses up its statement timeout. So check for a lock before you tune the query."
       ] },
+    bigresult: {
+      next: [
+        { q: "Why does `SELECT 1` still work?", a: "Its answer fits in one small packet. Inside a VPC packets can be 9,001 bytes, but over a VPN the limit is 1,500, so only big results hit it. [[ec2_mtu]]" },
+        { q: "Why doesn't the sender just use smaller packets?", a: "Normally the network tells it to, but a firewall can block that message, so it never learns. Database traffic normally marks its packets \"don't fragment\", so one that's too large is dropped. [[ec2_mtu]]" },
+        { q: "What if a long, silent query loses its connection instead?", a: "Then I'd suspect a firewall or NAT gateway that forgets quiet connections. A NAT gateway does that after 350 seconds. [[vpc_nat]]" }
+      ] },
     replica: {
       next: [
         { q: "What is the difference between physical and logical replication?", a: "Physical copies the whole server, byte by byte, same version. Logical sends row changes for the tables you choose, so versions can differ. It doesn't copy schema changes. [[pg_lr pg_lrlim]]" },

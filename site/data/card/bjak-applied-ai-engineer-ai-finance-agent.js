@@ -276,7 +276,6 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
   }
  ],
  "missing": [
-  "Insurance renewals and premiums an agent touches (how a renewal works, what moves a premium, and what an agent may tell a customer about either): the posting names renewals; `agents` (its topic \"Design an agent for a claims, support or finance task\") covers a claims agent with policy checks and a person approving every payment, and `ind-fin` covers how an insurer earns and the US rules on insurers' AI, but no subject covers how a policy renewal works or what moves one customer's premium. (Narrowed on 2026-12-23, twice.)",
-  "A test that uses your phone as a second camera on your keyboard and monitor while you share your screen (how to set it up, since the site's test station advice keeps the phone off the desk): candidates describe this setup for BJAK, and `oa-ai` and `oa-start` cover webcams, one monitor and closed apps but not a phone camera. (Narrowed on 2026-12-23; the weighted shortest path item was removed, since `code-puzzle` now covers it.)"
+  "Insurance renewals and premiums an agent touches (how a renewal works, what moves a premium, and what an agent may tell a customer about either): the posting names renewals; `agents` (its topic \"Design an agent for a claims, support or finance task\") covers a claims agent with policy checks and a person approving every payment, and `ind-fin` covers how an insurer earns and the US rules on insurers' AI, but no subject covers how a policy renewal works or what moves one customer's premium. (Narrowed on 2026-12-23, twice.)"
  ]
 };

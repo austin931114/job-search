@@ -179,6 +179,13 @@ window.CARD["bjak-applied-ai-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "id-fraud"
+   ],
+   "why": "the posting names KYC and risk review, and the technical interview may ask you to design a KYC review agent; it covers sanctions screening and which checks an agent may clear on its own and which go to a person."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "langs"
    ],
    "why": "TypeScript and JavaScript are named in the posting, and cv.md lists Next.js and React but not the languages; answer at your true level."
@@ -261,8 +268,5 @@ window.CARD["bjak-applied-ai-engineer"] = {
    "why": "reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review)."
   }
  ],
- "missing": [
-  "Sanctions screening, and how a KYC review agent splits the work between automatic checks and a person: the posting names KYC and risk review; `ind-fin` now covers customer identification, anti-money laundering reports, the cost of identity and document checks, and an audit trail for each decision, but no subject covers sanctions screening or the review flow itself. (Narrowed on 2026-12-23.)",
-  "A test that uses your phone as a second camera on your keyboard and monitor while you share your screen (how to set it up, since the site's test station advice keeps the phone off the desk): candidates describe this setup for BJAK, and `oa-ai` and `oa-start` cover webcams, one monitor and closed apps but not a phone camera. (Narrowed on 2026-12-23; the weighted shortest path item was removed, since `code-puzzle` now covers it.)"
- ]
+ "missing": []
 };

@@ -100,7 +100,10 @@
     // ------------------------------------------------------------ connections
     { id: "cantconnect", group: "connect", imp: "more", title: "The app can't connect",
       terms: ["name-resolution-error", "connection-timed-out", "connection-refused", "security-group", "database-port", "loopback-address"],
+      why: "More important: 8 of the 25 support roles at database companies behind this guide name connections, pools or proxies, and 51 of the 116 candidate reports name networking. In 2024 an AWS support candidate got a case about an app that can't reach its database. [[r22]]",
       what: "The error tells you how far the connection got. For the path inside AWS, see also \"RDS: when the app can't connect\" in the Web and mobile guide. [[kc_conn pg_start]]",
+      short: "I read the error first, because it says how far the connection got. A name that can't be found is DNS or a typo; a timeout means nothing answered, so I check the security group, the route and the address; refused means nothing listens on that port. A password or permission error is good news, because the network works. I test from the app's own server, and ask what changed.",
+      points: ["Read the error first, because it tells you how far the connection got.", "A timeout means that nothing answered, so check the security group, the route and the address.", "Refused means that you reached a machine but nothing listens on that port, so check that the database is running and listening there.", "A password or permission error is good news, because the network works and the database answered.", "Test from the same server as the app, and ask what changed, such as a new subnet or a new password."],
       table: { head: ["What you see", "How far it got", "Check"],
         rows: [
           ["`could not translate host name`", "Not even the name", "Spelling, DNS, private DNS"],
@@ -115,12 +118,20 @@
         "On RDS, a new subnet or a new security group on the app's side is the classic reason. The database's group must allow the app's group. [[kc_conn]]",
         "AWS has a runbook that checks this path for you: `AWSSupport-TroubleshootConnectivityToRDS`. [[kc_conn]]"
       ],
+      breaks: [
+        "Testing from your own laptop. The rules can be different for the app's server, so test from the machine that has the problem.",
+        "Starting with the network when the error says refused. A machine answered, so check first that the database is running, on that port, and not listening only on localhost. [[pg_start]]",
+        "Changing the network after a password error. The database answered, so look at the user, the password and an old secret. [[pg_auth]]"
+      ],
       q: "An app can't connect to its database. How do you find out why?",
       a: "I read the error first, because it tells me how far the connection got. If the name can't be found, it's DNS or a typo. If it times out, nothing answered, so I look at the network: the security group, the route, and whether the address is right. If it's refused, I reached a machine, but nothing listens on that port. Then I check that the database is running, on that port, and not only listening on localhost. If I get a password or permission error, that's good news, because the network works and the database answered. I test from the same server as the app, not from my laptop, because the rules can be different. Then I ask what changed: a new subnet, a new password, a failover, or a certificate. When it works, I check it from the app itself, and I tell the customer which layer it was.",
       basis: "know", s: "kc_conn pg_start pg_auth" },
 
     { id: "login", group: "connect", imp: "less", title: "Login, permission and encryption errors",
+      why: "Less important: 5 of the 116 candidate reports behind this guide name connection problems. [[r22]] A Supabase support phone screen in August 2025 asked about row level security, which the follow-ups on this topic cover.",
       what: "The network is fine, and the database says no. The client often gets a short message on purpose. The server's log says more. [[pg_auth ms_18456]]",
+      short: "I'd read the server's log, because the client's message is short on purpose. In PostgreSQL, a user that doesn't exist looks the same as a wrong password, and only the log tells them apart. Then I compare the server, the database and the address the app comes from, and check encryption, because newer RDS versions refuse connections without it. I also test from the app's own server, in case one still has the old password.",
+      points: ["Read the server's log, because the client's message is short on purpose.", "In PostgreSQL, a user that doesn't exist and a wrong password look the same, and only the log tells them apart.", "Check that it's the right server and database, and which address the app comes from, because in PostgreSQL the first matching rule wins.", "Check encryption, because newer RDS versions refuse connections without it.", "Test from the app's own server, because one of several may still have the old password."],
       ex: { label: "Real output: the same error for two different problems",
         code: "client:  FATAL: password authentication failed for user \"app\"\nclient:  FATAL: password authentication failed for user \"nobody\"\n\nserver:  DETAIL: Role \"nobody\" does not exist.",
         note: "The client can't tell a wrong password from a user that doesn't exist. The server's log can." },
@@ -141,7 +152,10 @@
 
     { id: "pool", group: "connect", imp: "more", title: "Too many connections",
       terms: ["max-connections", "connection-pooling", "rds-proxy", "idle-in-transaction", "static-parameter"],
+      why: "More important: 8 of the 25 support roles at database companies behind this guide name connections, connection pools or proxies, [[r22]] and AWS's checklist for a slow PostgreSQL starts with the number of connections. [[rds_pgtri]] In a Microsoft support interview in 2022, connection pools were the only database topic.",
       what: "Two limits look alike: the app's own pool, and the server's maximum. Find out which one it is, then what the connections are doing. [[sa_err pg_conn]]",
+      short: "I'd first ask what those connections are doing, and group the sessions by app and state. If most are idle, a pooler or RDS Proxy in front lets many clients share a few. Idle in a transaction means the code holds a connection while it does something slow, and active means a slow query or a lock. Two thousand would cost memory and a restart, and the same CPU cores would still do the work.",
+      points: ["Look at the connections before you change the limit, and group them by app and by state.", "Mostly idle means too many visitors, so put a pooler or RDS Proxy in front.", "Idle in a transaction means the code borrows a connection and then does something slow, so the fix is in the code.", "Active means a slow query or a lock behind it.", "Two thousand costs memory and a restart, and the same CPU cores still do the work."],
       table: { head: ["Message", "Which limit", "First question"],
         rows: [
           ["`QueuePool limit of size 5 overflow 10 reached`", "The app's pool [[sa_err]]", "What does the code do while it holds a connection?"],
@@ -156,12 +170,20 @@
         "Many short clients, such as Lambda functions, need a proxy or a pooler between them and the database. [[rds_proxy]]",
         "In .NET, every different connection string gets its own pool. One login per customer means one pool per customer. [[ms_pool]]"
       ],
+      breaks: [
+        "Raising the limit to 2,000 straight away. Every PostgreSQL connection is its own process, so it costs memory and a restart, and the same CPU cores still do the work. [[pg_arch pg_conn]]",
+        "Taking every \"too many connections\" message for the server's limit. `QueuePool limit` comes from the app's own pool, so look at what the code does with a connection. [[sa_err]]",
+        "Forgetting to do the sum. 10 containers with 4 workers and 15 connections each are 600, and PostgreSQL's limit is typically 100. [[pg_conn]]"
+      ],
       q: "The customer wants max_connections raised from 100 to 2,000. What do you say?",
       a: "I'd ask what those connections are for, and look at them before I change anything. I group the sessions by app and by state. If most are idle, the database isn't busy. It just has too many visitors, so a pooler or RDS Proxy in front lets many clients share a few connections. If they're idle in a transaction, the code borrows a connection and then does something slow, like calling another service. That's a fix in the code: read, give the connection back, make the call, and then connect again to save. If they're active, there's a slow query or a lock behind it. Two thousand would cost memory, because every PostgreSQL connection is its own process, and it needs a restart. It also wouldn't help, because the same CPU cores do the work. I can raise it a little to get them through today, which needs a restart too, and say clearly that it's not the fix.",
       basis: "know", s: "pg_conn pg_arch rds_proxy sa_err" },
 
     { id: "timeouts", group: "connect", imp: "less", title: "Timeouts: who gave up?",
+      why: "Less important: one of the 25 support roles at database companies behind this guide names timeouts, and GitLab's support workflow lists repeated timeouts as a sign of a database problem. [[r22 h_gitlabdb]] Learn it anyway, because every slow system ends in a timeout.",
       what: "A timeout says who stopped waiting. It doesn't say why the work was slow.",
+      short: "The round number tells me a timer stopped it; the work didn't break by itself. So I look for who has a limit of 60 seconds, often the web server or the load balancer. Then I check if the query still runs, because every new click starts another copy, and cancel the extra ones. I'd make the query faster or run the export in the background, and raise the timeout only to buy time.",
+      points: ["The round number means that a timer stopped it; the work didn't break by itself.", "Find out who has a limit of 60 seconds, often the web server or the load balancer.", "Check if the query is still running in the database, and cancel the extra copies first.", "Make the query faster, or run the export in the background and send a link when it's ready.", "Raise the timeout only to buy time, and give the database a shorter limit than the web server."],
       table: { head: ["Message", "Whose timer", "Next step"],
         rows: [
           ["`statement timeout`", "PostgreSQL, one query [[pg_client]]", "Read the plan, and check for a lock"],
@@ -175,12 +197,20 @@
         "The user got an error, but the query may still run. Look for old copies of it.",
         "The timers should fit together: the database gives up first, then the app, then the load balancer."
       ],
+      breaks: [
+        "Raising the timeout as the fix. It only buys time, because the work is still slow.",
+        "Thinking that the query stopped when the user got the error. It may still run in the database, and every new click starts another copy.",
+        "Giving the web server the shortest timer. The database should give up first, then the app, then the load balancer."
+      ],
       q: "An export always fails after exactly 60 seconds. What does that tell you?",
       a: "The round number tells me that a timer stopped it. The work didn't break by itself. So I look for who has a limit of 60 seconds. It's often the web server or the load balancer, and the browser then shows a 504. I'd check whether the database logged an error at the same time. If it didn't, the database never stopped anything, and the query may still be running. That's worth checking right away, because every new click starts another copy, and soon the whole site is slow. I'd cancel the extra copies first. Then I have two choices. Make the query faster, if the plan shows waste. Or run the export in the background, and send a link when it's ready. I'd raise the timeout only to buy time. And I'd set a statement limit in the database that is shorter than the web server's, so forgotten queries stop by themselves.",
       basis: "know", s: "pg_client" },
 
     { id: "bigresult", group: "connect", imp: "less", title: "It connects, but big results hang",
+      why: "Less important: one Elastic support candidate (2025) reports a case like this, a port test that works while a transfer fails. [[r22]] Amazon Redshift's documentation describes the same problem. [[rs_hang]]",
       what: "Small packets get through and full-size ones don't. It looks like a slow query, but the database is only waiting to send the rows. An Elastic candidate reports a case like this, and Amazon Redshift's documentation describes it too. [[r22 rs_hang]]",
+      short: "I'd suspect the network path, and packet size in particular. A small query fits in one small packet, but a big result fills whole packets, and the VPN has a lower limit. If a firewall blocks the message that asks for smaller packets, the big ones just disappear, and the client waits forever. I'd test with a long text that reads no table, then use `tracepath` to find the largest packet that gets through.",
+      points: ["Suspect the network path, and packet size in particular.", "A small query fits in one small packet, but a big result fills whole packets, and the VPN has a lower limit.", "If a firewall blocks the message about the size, the big packets disappear and the client waits forever.", "Test with a long text that reads no table: if that hangs too, the tables and the plan are innocent.", "Find the largest packet with `tracepath`, then allow those messages through the firewall, or use smaller packets on the VPN."],
       breaks: [
         "Inside a VPC, packets can be 9,001 bytes. Over an internet gateway or a VPN, the limit is 1,500. [[ec2_mtu]]",
         "Database traffic normally marks its packets \"don't fragment\". A too large one is dropped, and the sender gets a message. If a firewall blocks that message, the sender never learns, and the transfer hangs. [[ec2_mtu]]",

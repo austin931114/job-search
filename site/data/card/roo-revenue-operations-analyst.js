@@ -168,6 +168,34 @@ window.CARD["roo-revenue-operations-analyst"] = {
    "why": "a values-heavy panel."
   },
   {
+   "tier": "more",
+   "ids": [
+    "time-to-event"
+   ],
+   "why": "the likely case is a new cohort with a lower placement rate; mark young cohorts as in progress and draw a time-to-placement curve."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "crm-admin"
+   ],
+   "why": "hands-on CRM administration is required; a HubSpot pipeline with required properties per stage, and one deal linked to the clinic and the vet."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "attribution"
+   ],
+   "why": "placement revenue must be credited correctly across the business units that share it, without double counting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "market-roo"
+   ],
+   "why": "how Roo earns from shifts and placement fees, the match from interest on both sides to a hire, who works in a clinic, and the rivals."
+  },
+  {
    "tier": "less",
    "ids": [
     "pm-agile",
@@ -211,10 +239,7 @@ window.CARD["roo-revenue-operations-analyst"] = {
   }
  ],
  "missing": [
-  "Cohorts too young to read: the site says to compare cohorts at the same age, but nothing covers marking young cohorts or a time-to-placement curve.",
-  "Two-sided marketplaces and placement funnels: matching, mutual interest, placement fees, attribution across business units; only a few fill rate lines mention a staffing marketplace.",
-  "HubSpot deal pipeline setup: required properties per stage, one deal linked to two records.",
-  "Veterinary industry basics: relief and locum work, technicians, practice managers, and supply and demand of technicians by city."
+  "Veterinary industry: supply and demand of technicians city by city; Employer market: Roo gives national numbers only."
  ],
  "market": "market-roo"
 };

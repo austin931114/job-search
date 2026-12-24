@@ -189,6 +189,20 @@ window.CARD["machinify-migration-discovery-analyst"] = {
    "why": "a gate that can end the application: Machinify may stop considering an applicant who uses AI tools in an interview or assessment without the interviewer's permission (as of 2026-12-01)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "hc-payment"
+   ],
+   "why": "its payment integrity section: DRG and APC audits, coordination of benefits, subrogation and reading an explanation of benefits (EOB), which a 2025 Performant interview asked about."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "legacy-move"
+   ],
+   "why": "discovery for a client migration after a merger, the field map and the proof that nothing was lost; the job is this work."
+  },
+  {
    "tier": "less",
    "ids": [
     "db-change"
@@ -251,8 +265,6 @@ window.CARD["machinify-migration-discovery-analyst"] = {
   }
  ],
  "missing": [
-  "Payment integrity basics: DRG and APC audits, coordination of benefits and subrogation, and reading an EOB (asked at Performant in 2025). No site text explains them. Now on the site: common claim denial reasons and why payment integrity is a business for a health plan, in Healthcare: who pays whom, health data and the 2027 deadlines.",
-  "Letters and the mail room: letter templates, print and mail readiness, and checking letters after go-live. No site text covers correspondence checks.",
-  "Discovery for a client migration after a merger: an inventory of how each client works on the legacy platform, mapped to the new one. `discovery` is about a first sales or customer talk, not a migration."
+  "Letters and the mail room: print and mail readiness, and how to check letters for accuracy after go-live. Moving data off a legacy system lists letters and templates in the migration inventory but does not teach these checks."
  ]
 };

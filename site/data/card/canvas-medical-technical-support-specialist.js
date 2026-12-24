@@ -104,6 +104,13 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "hc-exchange"
+   ],
+   "why": "the posting asks for familiarity with FHIR, HL7 or CCDA and with medical billing; it covers what a C-CDA holds, where a record exchange fails, and a claim the clearinghouse rejects before the payer sees it."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "http"
    ],
    "why": "read a 401, a 403 or a 422 and its JSON body."
@@ -135,6 +142,13 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
     "code-read"
    ],
    "why": "stack traces, and Django or React code read with a co-pilot."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "django"
+   ],
+   "why": "the posting asks support to read Django code with AI co-pilots; it follows a request from the URL to the view and its ORM query, and finds a slow query or a failing view."
   },
   {
    "tier": "more",
@@ -230,10 +244,7 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   }
  ],
  "missing": [
-  "C-CDA documents, the clinical summaries that EHRs exchange: the posting asks for familiarity with FHIR, HL7 or CCDA; `health` covers FHIR and HL7 v2, and `ind-health` now defines C-CDA in one line with an example, but no subject covers what a C-CDA holds or how a document exchange fails.",
-  "Claims rejected before the payer sees them: billing work the posting asks about. `ind-health` now covers the eligibility check (270 and 271), prior authorization (278) and a worked case on denied claims read from the 835, but no subject covers a claim that a clearinghouse rejects before it reaches the payer.",
   "ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system; named in the posting's how-to and onboarding work. `health` mentions lab results only as an HL7 v2 event, and `ind-health` names LOINC codes for lab tests and dates the DEA's telemedicine rule for controlled drugs, but no subject covers how an e-prescription or a lab order travels.",
-  "Sentry issues and Elastic ES|QL log queries: named in the posting. `worktools` covers how to answer about a tool you have not used, and `scripts` and the other log subjects use shell, journald and CloudWatch, but no subject explains these two tools.",
-  "A Django request path (URL, view, ORM query): named in the posting. `code-read` covers reading code in general, and `api` now covers GraphQL errors inside the response body, but no subject covers Django."
+  "Sentry issues and Elastic ES|QL log queries: named in the posting. `worktools` covers how to answer about a tool you have not used, and `scripts` and the other log subjects use shell, journald and CloudWatch, but no subject explains these two tools."
  ]
 };

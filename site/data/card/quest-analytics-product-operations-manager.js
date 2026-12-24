@@ -226,5 +226,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
    "why": "case numbers and the career move."
   }
  ],
- "missing": []
+ "missing": [
+  "product operations as a job (running the systems and processes that support product managers); the PDLC stages (`pm-agile` has only the \"Milestone gate\" term); portfolio reviews, quarterly planning and OKRs (site search, 2026-12-23)."
+ ]
 };

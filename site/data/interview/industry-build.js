@@ -28,7 +28,6 @@
     build_holder_dc: { g: OWN, t: "Holder Construction: Data and Telecom, undated", u: "https://www.holderconstruction.com/data-telecom" },
     build_holder_pce: { g: OWN, t: "Holder Construction: Project Controls Engineer posting, Manassas, updated 2026-12-02", u: "https://job-boards.greenhouse.io/holderconstruction/jobs/4320899009" },
     build_holder_sched: { g: OWN, t: "Holder Construction: Construction Scheduler posting, Herndon, updated 2026-12-02", u: "https://job-boards.greenhouse.io/holderconstruction/jobs/4182958009" },
-    build_mcd_sched: { g: OWN, t: "M.C. Dean: Scheduler posting, Ashburn, posted 2026-11-04", u: "https://mcdean.dejobs.org/ashburn-va/scheduler-ashburn-va/F4D6D4B8FD0F4E33B312596E0C4677F5/job/" },
     build_mcd_ps2: { g: OWN, t: "M.C. Dean: Project Scheduler 2 posting, Tysons, posted 2026-11-07", u: "https://mcdean.dejobs.org/tysons-va/project-scheduler-2-tysons-va/0052C2E1426149A09120784ADFF027F1/job/" },
     build_mcd_pce: { g: OWN, t: "M.C. Dean: Project Controls Engineer 2 posting, Aldie, posted 2026-06-25", u: "https://mcdean.dejobs.org/aldie-va/project-controls-engineer-2/F52ABED5B88D435391D07D21DC55C83D/job/" },
     build_mcd_proc: { g: OWN, t: "M.C. Dean: Procurement Agent 2 posting, Tysons, posted 2026-12-16", u: "https://mcdean.dejobs.org/tysons-va/procurement-agent-2/7B5F0338F43D4F2BB05426C9F86EF0AA/job/" },

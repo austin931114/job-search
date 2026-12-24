@@ -239,6 +239,8 @@
       ],
       q: "\"How do you check the work of an AI agent before it changes our CRM?\"",
       a: "I start before the agent does anything, with a short spec: the task, the inputs, the rules, and what a correct result looks like. Then I write test cases whose answers I know, and I keep some aside that the agent never sees while I build. I let it work one step at a time, and I read each result before the next step. I don't let it write to the CRM directly. It produces a list of proposed changes first, as a dry run. I check that list against my test cases, look at a random sample by hand, and count how many it got right on the cases it never saw. Anything it isn't sure about goes to a review list for a person. Only then do I apply the changes, in a small batch first, with a backup so I can undo them. And I report the result with the number of cases behind it, not just \"it works\".",
+      short: "I start with a short spec, and test cases whose answers I know, some of which the agent never sees. I don't let it write to the CRM directly: first it gives me a list of proposed changes. I check that list against my test cases, read a random sample by hand, and send unsure cases to a person. Then I apply a small batch, with a backup to undo it.",
+      points: ["**Spec first.** The task, the inputs, the rules, and what a correct result looks like.", "**Known answers.** Test cases you can score, with some the agent never sees while you build.", "**Dry run.** The agent lists its proposed changes; it doesn't write to the CRM directly.", "**Sample and review.** Read a random sample by hand, and send unsure cases to a person.", "**Small batch, backup.** Apply a few changes first, keep a way to undo them, and report the score with the number of cases."],
       basis: "sample",
       s: "clip_job kin_job gtmsearch"
     },
@@ -295,6 +297,8 @@
       ],
       q: "\"Walk me through an automation you built, and how you knew it worked.\"",
       a: "At [company], [the people] spent [hours a week] on [the manual task, such as finding the right contact at each new account]. I built [what you built] with [tools]. It [the steps: pulls new accounts each night, looks them up in two sources, keeps the match only when the website domain agrees, and writes the result to a review sheet]. I tested it on [number] accounts whose right answer I already knew, and it was right on [number]. The misses were [the pattern, such as companies with several brands], so I [the fix, such as sending those to a person]. After a month, [the result: hours saved, more meetings, fewer wrong records]. What I'd do differently is [one honest change].",
+      short: "At [company], [the people] spent [hours a week] on [a manual task]. I built [what] with [tools], and it [the main steps]. I tested it on [number] accounts whose right answer I already knew: it got [number] right, and I handled the misses by [the fix]. After a month, [the result: hours saved, more meetings or fewer wrong records], and next time I'd [one honest change].",
+      points: ["**The manual task.** Who did it, and how many hours a week it took.", "**What you built.** The tools, and each step from the data that went in to what it wrote back.", "**How you tested it.** On cases whose right answer you knew, with how many it got right.", "**The misses.** The pattern behind them, and what you changed because of it.", "**The result.** Hours saved, more meetings or fewer wrong records, and one thing you'd do differently."],
       basis: "frame",
       own: "Any pipeline, scraper or report you automated in your data work fits this frame. Keep the three numbers.",
       s: "gtmcount clay_hire qb4_g_clay"
@@ -346,6 +350,8 @@
       ],
       q: "\"Design a lead score for us in five minutes.\"",
       a: "First, what is the score for? I'll assume it's to decide which new accounts a seller calls first. I'd split it into two parts. Fit: does this account look like the customers we already win? That's things like size, industry and the region we sell in. Intent: is it showing interest now? That's a visit to the pricing page, a reply, or a job posting for the role our product helps. I'd give a few points for each, no more than five or six inputs, so a seller can see why an account ranks high. Then I'd test it on last year's accounts: the deals we won should mostly be in the top part. If they aren't, I change the weights before anyone uses it. I'd also keep a rule that accounts with an owner go to that owner, whatever the score says. After a month, I'd check meetings booked by score band.",
+      short: "I'll assume the score decides which new accounts a seller calls first. I'd give points for fit, such as size and industry, and for intent, such as a visit to the pricing page or a reply. Five or six inputs at most, so a seller can see why an account ranks high. Then I'd test it on last year's accounts: the deals we won should mostly be near the top.",
+      points: ["**What it's for.** Name the decision: which new accounts a seller calls first.", "**Fit and intent.** Points for looking like customers you win, and points for showing interest now.", "**Few inputs.** Five or six at most, so a seller can see why an account ranks high.", "**Test on the past.** Last year's won deals should mostly rank near the top; if not, change the weights.", "**Owner rule and check.** Owned accounts still go to their owner, and after a month you check meetings by score band."],
       basis: "sample",
       s: "gtmrecount"
     },
@@ -373,7 +379,7 @@
         "**Google's rules for bulk senders** (5,000 or more messages a day to Gmail): set up SPF, DKIM and DMARC, offer one-click unsubscribe, and keep the spam rate low. [[gmail_rules]]"
       ],
       breaks: [
-        "Counting emails sent instead of delivered, so the rates look better than they are.",
+        "Dividing by emails sent instead of delivered, so the spam rate looks safer than it is and bounces hide inside the reply rate.",
         "Taking credit for pipeline that sellers would have found anyway.",
         "Sending a large campaign from the main company domain on day one."
       ],
@@ -389,6 +395,8 @@
       ],
       q: "\"Our reply rate fell from 6% to 3% last month. What do you check?\"",
       a: "First I'd check that it's real. Did we change how we count, for example from delivered to sent, or did tracking break? If the number is real, I'd look at delivery before the message. How many emails bounced, and are we landing in spam? A rise in spam complaints or a new sending domain would explain a sudden drop. Then the list: did we start sending to a new segment, or buy contacts that are older? I'd compare the reply rate by segment and by sequence, to see whether the drop is everywhere or in one place. If it's one sequence, I'd look at what changed in its text or timing. If it's everywhere at once, delivery is the most likely cause. I'd report what I found with the numbers by segment, and propose one change with a small test group first.",
+      short: "First I'd check it's real: did we change how we count, or did tracking break? Then delivery before the message: bounces, spam complaints, or a new sending domain. Then the list, such as a new segment or older contacts. I compare the rate by segment and by sequence: a drop everywhere at once points to delivery, and a drop in one sequence points to its text or timing.",
+      points: ["**Is it real?** Check whether the way you count changed, such as sent instead of delivered, or whether tracking broke.", "**Delivery first.** Bounces, spam complaints or a new sending domain can explain a sudden drop.", "**The list.** A new segment, or bought contacts that are older.", "**Everywhere or one place.** Compare by segment and sequence: everywhere points to delivery, one sequence to its text or timing.", "**Report and test.** Show the numbers by segment, and try one change on a small test group first."],
       basis: "sample",
       s: "gmail_rules clay_hire"
     },
@@ -435,6 +443,8 @@
       ],
       q: "\"Leadership says our win rate is 45%, but Finance says it's 30%. Why might both be right?\"",
       a: "They may be counting different things. The first question is count or value. If we win many small bids and lose a few large ones, the win rate by count can be 45% while the win rate by value is 30%. Second, what's in the base? One side may leave out bids that are still pending, cancelled, or protested. Third, the period: bids submitted this year, or bids decided this year. Fourth, the value itself. For a contract with a ceiling, such as an IDIQ, one side may use the ceiling and the other the money expected. I'd take the list of bids behind each number, match them by bid or contract number, and sort every difference into one of these causes, with the amount. Then I'd suggest one definition for each use, write it down, and show both win rates side by side in the review.",
+      short: "They may be counting different things. If we win many small bids and lose a few large ones, the rate can be 45% by count and 30% by value. One side may also leave out pending bids, use another period, or count a contract's ceiling instead of the money expected. I'd match the two lists of bids, sort every difference by its cause, and write down one definition for each use.",
+      points: ["**Count or value.** Many small wins and a few large losses can give 45% by count and 30% by value.", "**The base.** One side may leave out bids that are pending or protested.", "**The period.** Bids submitted this year, or bids decided this year.", "**The value.** A contract's ceiling, or the money expected from it.", "**Match the lists.** Compare bid by bid, put a cause and an amount on each difference, then write one definition per use."],
       basis: "sample",
       s: "far_idiq leidos_job"
     },

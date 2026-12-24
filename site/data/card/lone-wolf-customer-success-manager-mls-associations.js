@@ -153,6 +153,20 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
    "why": "the posting names a portfolio, renewal risk with recovery plans, and presenting to boards."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-lone-wolf"
+   ],
+   "why": "what an MLS and a REALTOR association do, dues and member benefits, who decides and approves, and home sale software (forms, e-signature, transaction management, comparative market analyses) in plain words."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "renewals"
+   ],
+   "why": "renewing customers run by boards, on their budget calendar, with formal reviews and requests for proposals; the posting names renewal risk, governance and budget cycles."
+  },
+  {
    "tier": "less",
    "ids": [
     "leader"
@@ -191,10 +205,6 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
    "why": "a 2025 candidate heard nothing after the second interview; follow up politely if a step goes quiet."
   }
  ],
- "missing": [
-  "MLS and REALTOR association basics: what an MLS does, how associations govern it (boards, committees, member dues), and why products are bought as member benefits. A word search of the site finds no \"MLS\".",
-  "Renewals in governance-driven customers: board approval, budget cycles, formal reviews and requests for proposals.",
-  "Residential real estate transaction software: forms, eSignature, transaction management and comparative market analyses, in plain words."
- ],
+ "missing": [],
  "market": "market-lone-wolf"
 };

@@ -170,6 +170,13 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
    "why": "a six-month contract at $68 to $75 an hour that may convert: the hourly rate and the conversion."
   },
   {
+   "tier": "more",
+   "ids": [
+    "crm-admin"
+   ],
+   "why": "Salesforce objects, reports, Flow and APIs, Gong call data, and automating the forecast call and the executive business review; hands-on Salesforce is required."
+  },
+  {
    "tier": "less",
    "ids": [
     "gtm-build"
@@ -220,8 +227,7 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
   }
  ],
  "missing": [
-  "Salesforce for builders: the main objects (Lead, Account, Opportunity and its history), reports, Flows and the APIs you would read from. A word search of the site finds no \"Salesforce Flow\".",
-  "The weekly forecast call and the executive business review as workflows to automate: who attends, which numbers they use, what a slipped deal looks like.",
-  "Call recordings (Gong) as data: what deal-risk signals they give and how to use them with care."
+  "Salesforce's own opportunity history: the stage, amount and close date changes it records, and how to read them through the API.",
+  "Who attends the weekly forecast call, and what each person brings to it."
  ]
 };

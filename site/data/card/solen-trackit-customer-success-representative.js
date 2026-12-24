@@ -163,6 +163,20 @@ window.CARD["solen-trackit-customer-success-representative"] = {
    "why": "."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-solen"
+   ],
+   "why": "what Trackit sells to transit agencies, the safety plan and drug and alcohol testing rules behind its records, and its rivals."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "training"
+   ],
+   "why": "training agency staff, a named duty: planning a session and recording a short how-to video."
+  },
+  {
    "tier": "less",
    "ids": [
     "it-analyst",
@@ -179,8 +193,7 @@ window.CARD["solen-trackit-customer-success-representative"] = {
   }
  ],
  "missing": [
-  "Transit agency and PTASP basics: Safety Management Systems, safety reporting, FTA drug and alcohol testing records, attendance and discipline, accidents and claims, vehicle inspections. The customers live by these records.",
-  "Training non-technical staff, a named duty: planning a session and recording a short how-to video. The onboarding plan in Implementation delivery: test, go live, hand over `pm-implement` has one training row (train the trainers, then all users, until they finish their key tasks unaided).",
+  "Transit agency records other than the safety plan, safety reporting and drug and alcohol testing: attendance and discipline, accidents and claims, vehicle inspections. The customers live by these records.",
   "A career-history deep dive: going job by job through goal, result, low point and reason for leaving. It is one of Solen's six steps."
  ],
  "market": "market-solen"

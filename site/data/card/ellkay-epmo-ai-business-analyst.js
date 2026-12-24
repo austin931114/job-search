@@ -126,6 +126,13 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "pm-tools"
+   ],
+   "why": "advanced Asana is preferred: automations (trigger, conditions, actions), custom fields, portfolios, AI Studio and AI Teammates, and a project intake flow built from them."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "aieval"
    ],
    "why": "monitoring the accuracy of AI workflows."
@@ -262,10 +269,16 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
     "hire-follow"
    ],
    "why": "one candidate said the recruiter stopped replying, and 884 people had applied by 2026-12-23."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "legacy-move"
+   ],
+   "why": "context for the archive and decommission side of ELLKAY's portfolio: how an old system's data is moved, checked and kept read-only until the system is turned off; no round is known to test it."
   }
  ],
  "missing": [
-  "Asana itself: its rules (trigger, condition, action), custom fields, portfolios, reporting, AI Studio and AI Teammates. No site file mentions Asana. No-code automation in general is now covered: Connect two systems has a section on Zapier, Make and n8n, and Tools in the posting that you have not used has one on Power Automate.",
-  "Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: `ind-health` now explains TEFCA and QHINs and names CommonWell, but mentions moving old systems' data only in passing, in its ELLKAY row; Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR."
+  "Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: Moving data off a legacy system (`legacy-move`) now covers the migration side (the inventory, the field map, patient matching, reconciliation, and keeping the old system read-only until it is turned off), but not an archive that keeps old records viewable after the system is gone; `ind-health` explains TEFCA and QHINs and names CommonWell, and Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR."
  ]
 };

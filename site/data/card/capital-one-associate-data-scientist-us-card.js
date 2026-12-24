@@ -114,9 +114,9 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
   {
    "tier": "more",
    "ids": [
-    "ml"
+    "ml-basics"
    ],
-   "why": "overfitting, precision and recall, data splits and leakage (one reason a model that tested well fails after launch), plus two or more follow-ups on any model you name; its deeper guide now covers encoders, imputers and scalers fitted on the training rows only, and gradient boosting."
+   "why": "overfitting, precision and recall, data splits and leakage (one reason a model that tested well fails after launch), plus two or more follow-ups on any model you name; its deeper guide now covers encoders, imputers and scalers fitted on the training rows only, and gradient boosting. Its tree models section covers bagging and random forests against boosting, and XGBoost with how it handles missing values, the reported follow-ups."
   },
   {
    "tier": "more",
@@ -259,7 +259,5 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
    "why": "older reports, mostly before 2024, mention easy algorithm-style coding, and the nearby AI and machine learning track has 30 minutes of live coding; the 2025 and 2026 data science reports show pandas and SQL instead."
   }
  ],
- "missing": [
-  "Tree ensembles beyond gradient boosting: bagging and random forests against boosting, and XGBoost by name, with how it handles missing values: reported follow-ups and pooled Glassdoor snippets. `ml`'s deeper guide now covers gradient boosting, its handling of gaps, a low learning rate and early stopping, and links scikit-learn's guide to ensembles, but no text explains bagging or random forests. Changed on 2026-12-23 (review): ordinal encoding and fit versus transform left this list, since `ml`'s deeper guide now covers OrdinalEncoder, TargetEncoder leakage, SimpleImputer and a scaler fitted on the training rows only."
- ]
+ "missing": []
 };

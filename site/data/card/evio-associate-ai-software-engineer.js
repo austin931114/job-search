@@ -86,6 +86,13 @@ window.CARD["evio-associate-ai-software-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "code-build"
+   ],
+   "why": "the practice endpoint as a build: FastAPI with an ORM, a 404 for an unknown id, and fakes for a provider or a model call in tests."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "sql"
    ],
    "why": "joins and filters, parameterized and read-only, checked against expected results."
@@ -118,6 +125,13 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "health"
    ],
    "why": "PHI, minimum necessary, HL7 and FHIR."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "hc-payment"
+   ],
+   "why": "the posting's drug reference and pricing tools: NDC and HCPCS codes, medical against pharmacy benefit, rebates, and the price in effect on a date."
   },
   {
    "tier": "more",
@@ -244,7 +258,6 @@ window.CARD["evio-associate-ai-software-engineer"] = {
   }
  ],
  "missing": [
-  "Test design for an API: which unit and integration tests to write (missing data, error responses, allowed and denied access) and how to fake a database or an AI tool in a test. pytest basics appear inside the AI engineer guide, but no subject is about test design.",
-  "Pharmacy drug data: NDC and HCPCS codes, medical against pharmacy benefit, rebates, and prices with effective dates. No site text covers them."
+  "Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database in a test. Narrowed on 2026-12-23: Online tests (`tests`) now has a part on tests and edge cases as the follow-up (name the cases first, write one parametrized pytest test, pass fakes for the clock), Build a small program in stages (`code-build`) tests a provider and a model call through fakes, and pytest basics appear inside the AI engineer guide, but no subject covers tests for an API or a fake database."
  ]
 };

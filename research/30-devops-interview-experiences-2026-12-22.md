@@ -43,7 +43,9 @@ What candidates and interviewers say about interviews for DevOps, platform and s
 | Databases or SQL | 1 | 4 | 6 | 22% name SQL |
 | Terraform or a similar tool | 2 | 1 | | 68% |
 
-The accounts from experienced people: [Cisco ThousandEyes][te], [Etsy][etsy], [Bloomberg][bb], Meta ([1][me1], [2][me2], [3][me3]), Apple ([1][ap1], [2][ap2], [3][ap3]), Google ([1][go1], [2][go2]) and [one person at about 25 companies][many]. Early career: [Inorg Global][inorg], [rtCamp][rt], [HashedIn][hashed], [Cvent][cvent], [Zoho][zoho], [Societe Generale][sg] and [Microsoft][ms].
+The accounts from experienced people: [Cisco ThousandEyes][te], [Etsy][etsy], [Bloomberg][bb], Meta ([1][me1], [2][me2], and a third one), Apple ([1][ap1], [2][ap2], [3][ap3]), Google ([1][go1], and a second one) and one person at about 25 companies. Early career: [Inorg Global][inorg], [rtCamp][rt], [HashedIn][hashed], [Cvent][cvent], [Zoho][zoho], [Societe Generale][sg] and [Microsoft][ms].
+
+*Nine of the 12 accounts are linked. The third one about Meta, the second one about Google and the one about 25 companies are by the same candidate. Their addresses were removed on 2026-12-23, because they hold that person's name.*
 
 Three people who talked to many companies disagree. One reliability engineer had [no coding in six months of interviews][hn1], and another says that [the coding part is almost gone][hn2] and that interviewers ask open questions about situations (both 2026). A third one, after about 32 companies in 2025, says that [they want puzzles of medium difficulty, and not only scripts][state].
 
@@ -71,15 +73,15 @@ Three people who talked to many companies disagree. One reliability engineer had
 |---|---|
 | [Bloomberg, 2025][bb] | Gaps in the answers about behavior, after a coding screen and five more rounds |
 | [Nvidia, 2025][nv] | The no came after the last of five rounds, the one about behavior |
-| [Google, 2022][go2] | Details of how Linux works inside, an application log opened too late, and a design with one part that everything hung on |
-| [25 companies, 2023 and 2024][many] | Told that they had too little experience with Kubernetes, after three years with more than 500 clusters |
+| Google, 2022 (a candidate's personal blog) | Details of how Linux works inside, an application log opened too late, and a design with one part that everything hung on |
+| About 25 companies, 2023 and 2024 (the same blog) | Told that they had too little experience with Kubernetes, although they had worked with many clusters for years |
 | AWS, Glean, Point72 and a senior DevOps role | See the table in the guide (`#t-rounds`) |
 
 ## How people who got an offer prepared
 
 - **Meta, late 2024.** Four weeks alone brought little. Ten paid practice interviews (about $3,000), free ones with friends, and a voice chat with an AI for theory brought the change. Simple solutions they could explain beat clever ones. ([report][me2])
 - **Apple, 2024.** 116 easy and medium puzzles, hundreds of flash cards, repair exercises on SadServers, and stories that they'd first written for Amazon's Leadership Principles. ([report][ap1])
-- **A medical AI company, 2024.** More than 400 applications and interviews at about 25 companies. They kept a list of incidents they had worked on, and made their stories from it. ([report][many])
+- **A search at about 25 companies, 2023 and 2024.** It took hundreds of applications. They kept a list of incidents they had worked on, and made their stories from it. (a candidate's personal blog)
 
 ## What this changed on the site
 
@@ -145,15 +147,12 @@ No leaked questions were looked for or used. The site's questions and tasks are 
 [bb]: https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview
 [me1]: https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview
 [me2]: https://reliabilitywhisperer.substack.com/p/2025-meta-from-prep-to-offer-my-meta
-[me3]: https://bala-krishnan.com/posts/18-meta/
 [state]: https://reliabilitywhisperer.substack.com/p/the-state-of-sredevops-interviews
 [ap1]: https://reliabilitywhisperer.substack.com/p/06-2024apple-sre-interview-experience
 [ap2]: https://reliabilitywhisperer.substack.com/p/05-2025apple-icloud-sre-interview
 [ap3]: https://www.geeksforgeeks.org/interview-experiences/apple-interview-experience-for-devops-engineer/
 [nv]: https://reliabilitywhisperer.substack.com/p/06-2025nvidia-sre-interview-experience
 [go1]: https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4
-[go2]: https://bala-krishnan.com/posts/google-sre-onsite/
-[many]: https://bala-krishnan.com/posts/sre-interviews/
 [inorg]: https://www.geeksforgeeks.org/interview-experiences/inorg-global-interview-experience-associate-devops-engineer-fresher/
 [rt]: https://www.geeksforgeeks.org/interview-experiences/rtcamp-interview-experience-for-devops-engineer/
 [hashed]: https://www.geeksforgeeks.org/hashedin-by-deloitte-interview-experience-for-devops-engineer-1/

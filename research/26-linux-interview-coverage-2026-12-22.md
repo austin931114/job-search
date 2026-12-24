@@ -42,7 +42,7 @@ Reports were used for themes, depth and form only. No leaked question was looked
 
 The similar jobs are support at NWCD (it runs AWS in China), Red Hat, GitLab, Canonical, Atlassian, MongoDB, Rackspace and a large cloud provider, and systems jobs at Amazon, Google, Apple and Meta.
 
-What an AWS engineer from a container and deployment team writes ([skills](https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/), 2023, and [questions and answers](https://easoncao.com/aws-cloud-support-engineer-faq/), 2022; personal opinion): Linux and networks are basic requirements for every team. His team looks for Linux features behind containers, container networks, and performance analysis (disk, process states, CPU, memory). Interviewers want to hear why this tool, why this check first, what the result means, and what comes next. Named mistakes: collecting data and guessing, testing a port with ping, and forgetting DNS.
+What an AWS engineer from a container and deployment team writes in a personal blog (questions and answers from 2022 and tips from 2023; personal opinion; no link, because the address names a private person): Linux and networks are basic requirements for every team. Their team looks for Linux features behind containers, container networks, and performance analysis (disk, process states, CPU, memory). Interviewers want to hear why this tool, why this check first, what the result means, and what comes next. Named mistakes: collecting data and guessing, testing a port with ping, and forgetting DNS.
 
 ## What was missing, and where it is now
 

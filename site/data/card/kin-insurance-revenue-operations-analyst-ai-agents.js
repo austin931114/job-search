@@ -188,11 +188,17 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
     "ai-biz"
    ],
    "why": "measuring an AI rollout, for the agent health numbers."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "market-kin"
+   ],
+   "why": "the quote, bind, renewal and cross-sell funnel that the sales and cross-sell agents work in, with Kin's figures."
   }
  ],
  "missing": [
-  "QA of voice AI agents in a contact center: call scoring, transfer and handle-time metrics, listening to recordings at scale. No subject covers voice agents or contact-center numbers.",
-  "The home insurance sales funnel: quote, bind, renewal and cross-sell to auto and home financing."
+  "QA of voice AI agents in a contact center: call scoring, transfer and handle-time metrics, listening to recordings at scale. No subject covers voice agents or contact-center numbers."
  ],
  "market": "market-kin"
 };

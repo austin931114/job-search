@@ -175,6 +175,13 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "why": "claims data is required; how a claim moves from provider to payer, and what one claim line holds."
   },
   {
+   "tier": "more",
+   "ids": [
+    "hc-payment"
+   ],
+   "why": "claims data is required: NDC codes, paid against reversed pharmacy claims, real-time adjudication, PBMs and rebates."
+  },
+  {
    "tier": "less",
    "ids": [
     "db-slow",
@@ -224,7 +231,6 @@ window.CARD["evio-software-engineer-aws-python"] = {
   }
  ],
  "missing": [
-  "Claims data in depth: NDC drug codes, paid against reversed claims, adjudication, PBMs and rebates. The `health` subject gives one paragraph on 837 and NCPDP (keyword check, 2026-12-23: no text on PBMs, NDC codes or adjudication). Now on the site: the claim flow from provider to payer, and what one claim line holds, in Healthcare: who pays whom, health data and the 2027 deadlines.",
   "Views and triggers in practice: the database review defines them in one line each; there is no exercise. Now on the site: a worked stored procedure, with when to use one, in Technical basics for TPM interviews.",
   "MWAA: Airflow is covered, the AWS-managed version is not (minor)."
  ]

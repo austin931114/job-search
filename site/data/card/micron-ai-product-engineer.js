@@ -24,7 +24,7 @@ window.CARD["micron-ai-product-engineer"] = {
   "No report covers this title. Manassas engineers report a recruiter, a manager round of 30 minutes or more, then a technical panel of team members, about 4 weeks in all (as of 2025-04) [candidate reports only, 2 of 13]. Micron tells students that some roles add a technical assessment (as of 2026-11-25), so ask the recruiter whether one comes first.",
   "The one case to practice: a business team (finance or supply chain) says \"we want an AI assistant\". Turn that into users, a first version, a test set, an adoption measure and a rollout plan [inferred from JD].",
   "Biggest gap: no semiconductor background, and no product you owned through launch and adoption, because Proptimal is pre-launch (report 002). Honest answer: you owned product decisions as technical lead and product owner at Proptimal, and you have learned how Micron's memory is made and sold (see Gaps).",
-  "For \"why Micron\": Micron says its AI spending paid back more than 10 times in fiscal 2026, and AI spending will grow several fold in fiscal 2027 (as of 2026-12-17).",
+  "For \"why Micron\": Micron says its AI spending paid back more than 10 times in fiscal 2026, mainly through better yield and output in its factories, and AI spending will grow several fold in fiscal 2027 (as of 2026-12-17).",
   "The posting is 97 days old. In the recruiter call, ask whether the team or the scope has changed since it opened (as of 2026-12-23)."
  ],
  "steps": {
@@ -76,7 +76,7 @@ window.CARD["micron-ai-product-engineer"] = {
   "notes": []
  },
  "ask": [
-  "Micron says its AI spending paid back more than 10 times last year. For a product in the business function, which measure counts most: hours saved, a business number, or how many people use it?",
+  "Micron says its AI spending paid back more than 10 times last year, mostly in manufacturing. For a product in the business function, which measure counts most: hours saved, a business number, or how many people use it?",
   "Which business teams does the Business Function team serve first: Finance, Supply Chain, Sales or a business unit?",
   "Do your AI products run on governed Snowflake data products, and do you use Cortex or call other model APIs?",
   "How do you test an agent before a business team relies on it, and who signs off?",
@@ -154,6 +154,13 @@ window.CARD["micron-ai-product-engineer"] = {
    "why": "adoption is named; the case to practice is an AI assistant for a business team, with a rollout plan."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-micron"
+   ],
+   "why": "what DRAM, NAND and HBM are and how they differ, who makes them and why prices swing; the posting asks for semiconductor industry experience."
+  },
+  {
    "tier": "less",
    "ids": [
     "aidata"
@@ -219,9 +226,6 @@ window.CARD["micron-ai-product-engineer"] = {
    "why": "a test-prep vendor claims SHL; not confirmed."
   }
  ],
- "missing": [
-  "Semiconductor memory basics (what DRAM, NAND and HBM are and how they differ): the posting asks for semiconductor industry experience, and the site names these chips only in a table row. Now on the site: a fab's front end at outline level (deposition, lithography, etch, implant, polishing, measurement) in Semiconductor fab basics, and why memory is scarce in 2026 and HBM is sold out for 2027, with a sentence for this job, in Cloud, data centers and chips.",
-  "Now on the site: product owner work after launch for an internal AI tool (training, rollout in waves, adoption measures) in AI at work: use cases, value and rules."
- ],
+ "missing": [],
  "market": "market-micron"
 };

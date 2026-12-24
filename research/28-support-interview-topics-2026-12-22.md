@@ -128,12 +128,12 @@ One weakness remains, in the scenarios with options: in 7 of the 8 older ones, t
 | [Engineer at AWS, Japan, before 2021][jp21] | One written story for each Leadership Principle, and talks with people who worked there |
 | [Cloud support, Japan, 2017][jp17] | Tried real services before the interviews, and names EC2, S3 and DynamoDB |
 
-Two hired people asked for feedback at the end of an interview ([Japan, 2017][jp17], [India, 2019][csa19]). One of them heard later that it had counted in their favor. An AWS interviewer with 250 interviews says the opposite: "how did I do?" is the one question they don't answer ([2020][interviewer]). So ask something that they can answer, such as "Is there a part of my answers that you'd like to hear more about?"
+Two hired people asked for feedback at the end of an interview ([Japan, 2017][jp17], [India, 2019][csa19]). One of them heard later that it had counted in their favor. An AWS interviewer's public advice (2020; no link, because its address names a private person) says the opposite: "how did I do?" is the one question they don't answer. Amazon's own page for students in technical jobs says that it can't give feedback on how an interview went ([Amazon, interview prep][nofeedback]). So ask something that they can answer, such as "Is there a part of my answers that you'd like to hear more about?"
 
 The same interviewer has two more tips:
 
 - If a question is very wide, ask what they are looking for. They are happy to say it, and hardly anybody asks.
-- Say "I don't know" when you don't. A wrong answer is "four times worse", and searching in secret during the call is worse still.
+- Say "I don't know" when you don't. A wrong answer counts four times worse, and searching in secret during the call is worse still.
 
 ## Checked again on 2026-12-23
 
@@ -207,7 +207,7 @@ Glassdoor, Indeed, Reddit, Quora, LeetCode, AmbitionBox and Naukri refuse automa
 [kr]: https://www.wanted.co.kr/events/22_09_s12_b01
 [se20]: https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/
 [csa19]: https://www.geeksforgeeks.org/interview-experiences/aws-cloud-support-associate-interview-experience/
-[interviewer]: https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews
+[nofeedback]: https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/additional-tech
 [posting]: https://atoz.amazon/en-us/jobs/job/10624392
 [netpost]: https://atoz.amazon/en-us/jobs/job/10604682
 [pharmacy]: https://atoz.amazon/en-us/jobs/job/10632100

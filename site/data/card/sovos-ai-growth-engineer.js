@@ -148,6 +148,13 @@ window.CARD["sovos-ai-growth-engineer"] = {
    "why": "it names Sovos as vertical software, where AI features must be accurate and easy to audit, and among the employers where AI laws matter more; it also explains seat, usage and outcome pricing and net revenue retention (added to the site 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "mcp-build"
+   ],
+   "why": "a named duty: internal agents and MCP servers on top of Sovos APIs."
+  },
+  {
    "tier": "less",
    "ids": [
     "code-puzzle"
@@ -187,7 +194,6 @@ window.CARD["sovos-ai-growth-engineer"] = {
  ],
  "missing": [
   "E-invoicing and tax compliance basics: UBL, CII, Factur-X and Peppol, clearance and e-reporting, France 2026 and ViDA dates. The site has no text on e-invoicing. This research did not verify definitions of the formats, so read the official pages before the live rounds.",
-  "Building an MCP server: the site explains connecting to and vetting MCP servers, and `ind-saas` notes the July 2026 MCP version, with no build drill.",
   "Site disagreement that changes what you study: the AI rounds guide's \"Probably an aptitude test, not code\" guess for Sovos is likely right for step 1, but older loops had a coding test, so keep `code-puzzle` on the list."
  ]
 };

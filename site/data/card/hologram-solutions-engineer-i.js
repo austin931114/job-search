@@ -76,7 +76,7 @@ window.CARD["hologram-solutions-engineer-i"] = {
   "notes": []
  },
  "ask": [
-  "Your Conductor guide still calls Conductor alpha, with SGP.32 SIMs in limited supply. How much of onboarding is now setting up profile policies and failover, and how does the team learn it?",
+  "Your product page offers Conductor for early access, and an older guide still calls it alpha. How much of onboarding is now setting up profile policies and failover, and how does the team learn it?",
   "With 2G and 3G shutting down in 2025 and 2026, how many escalations are migrations of older devices?",
   "Which AI-driven support tools does the team run today, and what should a new solutions engineer improve first?",
   "Of your Level 2 escalations, how many turn out to be device or firmware problems rather than SIM or carrier problems?",

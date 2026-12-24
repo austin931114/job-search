@@ -5,7 +5,7 @@ What real interviews for AWS support jobs look like, what the job postings ask f
 ## The short version
 
 - **Nobody has written about this exact interview.** No report was found from a Unified Operations candidate, or from a level 5 support interview in the United States. Everything below comes from related jobs, so read it as likely and not as certain.
-- **Two reports come from the same area** (developer, mobile, messaging and serverless), both from people who were hired in Taiwan. The newer one, from March 2025, had one hour on the phone with an engineer from the team, then four one-hour interviews over two days, mostly about the Leadership Principles. The questions were mostly basics from what the person said they were good at, plus a few troubleshooting cases.
+- **Two reports come from the same area** (developer, mobile, messaging and serverless), both from people who were hired outside the US. The newer one, from March 2025, had one hour on the phone with an engineer from the team, then four one-hour interviews over two days, mostly about the Leadership Principles. The questions were mostly basics from what the person said they were good at, plus a few troubleshooting cases.
 - **This job is not about writing code.** The same person says that the recruiter and the interviewers stressed it several times. Questions about a programming language still came up, to check the basics.
 - **The basics come first, whatever the area.** Interviewers start with an easy question and go deeper until you can't answer.
 - **The posting asks for more than troubleshooting.** It names leading a team through an incident, talks with senior people about risk, building with AI and agents, architecture reviews, game days and recovery exercises. This was the largest gap in the study material, and it is closed now.
@@ -25,13 +25,13 @@ Reports were used for the format, the topics and the advice only. No leaked ques
 |---|---|---|
 | [Same area, Taiwan, March 2025](https://interview.tw/c/QOLX) | Assessment, one hour on the phone with an engineer: web, Git, Linux and a programming language, chosen from what the person was good at, plus a few cases. Then four one-hour interviews over two days. 12 to 16 stories. Follow-ups on details of their own stories | Hired |
 | [Cloud support, Taiwan, June 2024](https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac) | Phone: network basics until you can't go on. Two rounds after it. The recruiter sends a reading list | Hired |
-| [Same area, Taiwan, applied October 2021](https://leozzmc.github.io/posts/c0ef3a5f.html) (written July 2024) | Three areas tried through a campus program. Security: failed, most questions were about troubleshooting. Deployment: failed in the last technical round. Developer and mobile services: passed, although it was new to them | Hired |
+| Same area, outside the US, 2021 (a personal blog from 2024; no link, because its address holds a private person's handle) | Three areas tried through a campus program. Security: failed, most questions were about troubleshooting. Deployment: failed in the last technical round. Developer and mobile services: passed, although it was new to them | Hired |
 | [Technical account manager, February 2025](https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience) | Phone: about 15 broad technical questions in 40 to 45 minutes. Loop: one wide round, one deep round, the manager, the bar raiser. 22 stories ready, 13 used | Hired |
 | AWS Support Engineer I, 2025 or 2026 (Glassdoor, search text. Two searches gave two places and dates, so both are unsure) | Half an hour of behavior, about 12 short technical questions, later log files, shell scripts and an own automation project | Offer |
 | Serverless area, Cape Town, September 2024 (Glassdoor, search text) | The round on operating systems and networks was harder than the phone interview | Rejected, offered a lower level |
 | Germany, October 2025 (Glassdoor, search text) | Test, phone, then four one-hour interviews that mix networks, Linux, SQL and stories | Not known |
 
-Advice from the other side of the table: an [AWS support engineer who writes about interviews](https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/) (2023) and an [AWS interviewer after about 250 interviews](https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews) (2020).
+Advice from the other side of the table: an AWS support engineer who writes about interviews (2023, in Chinese) and an AWS interviewer's public advice (2020). Neither has a link here, because the addresses name private people.
 
 ## Similar jobs at other companies
 

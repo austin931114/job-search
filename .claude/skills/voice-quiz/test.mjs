@@ -105,6 +105,16 @@ try {
     const st = Learn.states(log);
     assert.ok(Object.values(st).some((x) => x.status === 'missed'), 'the guessed question is missed for the site');
   });
+  ok('a spoken rating goes to the server log as kind say, under the key the site uses', () => {
+    const talk = Object.assign({}, env, { QUIZ_SESSION: path.join(TMP, 's1b.json') }), before = lines(served).length;
+    assert.match(quiz(['talk', '--guide', 'network', '--count', '1'], talk), /Ratings: sent to /);
+    quiz(['model'], talk);
+    assert.match(quiz(['rate', 'got'], talk), /recorded on the server/);
+    quiz(['end'], talk);
+    const add = lines(served).slice(before);
+    assert.strictEqual(add.length, 1);
+    assert.strictEqual(add[0].kind, 'say'); assert.strictEqual(add[0].rate, 'got'); assert.match(add[0].id, /^network#t-[a-z0-9-]+$/);
+  });
 } finally { server.kill(); }
 
 ok('with no server it writes to ANSWERS_FILE, and a dry run writes nothing', () => {
@@ -113,7 +123,8 @@ ok('with no server it writes to ANSWERS_FILE, and a dry run writes nothing', () 
   assert.match(quiz(['start', '--subjects', 'dns', '--count', '1'], env), /written to /);
   quiz(['answer', 'C'], env); quiz(['end'], env);
   assert.strictEqual(lines(file).length, 1);
-  assert.ok(!('conf' in lines(file)[0]) || /\bconf:/.test(fs.readFileSync(path.join(ROOT, 'serve.js'), 'utf8')), 'keeps only the fields serve.js keeps');
+  const line = lines(file)[0], kept = createRequire(import.meta.url)(path.join(ROOT, 'serve.js')).clean(line);
+  assert.deepStrictEqual(kept, line, 'a line of its own has only fields that serve.js keeps');
   const dry = Object.assign({}, env, { QUIZ_SESSION: path.join(TMP, 's3.json') });
   assert.match(quiz(['start', '--subjects', 'dns', '--count', '1', '--dry-run'], dry), /not recorded \(dry run\)/);
   quiz(['answer', 'C'], dry); quiz(['end'], dry);
@@ -148,15 +159,55 @@ ok('a sure wrong answer is named at the end with the right option, and the links
   assert.ok(out.indexOf('On this computer: http://localhost:9/site/quiz.html?ids=' + q.id + '&start=1') >= 0, out);
   assert.strictEqual(lines(file).length, 1);
 });
+// The guides and the subjects as the site loads them, to compare the keys.
+function guides() {
+  const files = { window: {} }, ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'site', 'data', 'files.js'), 'utf8'), files);
+  vm.createContext(ctx);
+  (files.window.DATA_FILES.interview || []).forEach((f) => { try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), ctx); } catch (err) { /* a file in the middle of an edit */ } });
+  return ctx.window.INTERVIEW || {};
+}
 ok('talk asks a guide question, shows the model answer only on request, and brings back a partly', () => {
-  const env = { QUIZ_SESSION: path.join(TMP, 's4.json') };
+  const file = path.join(TMP, 'talk.jsonl'), env = { QUIZ_SESSION: path.join(TMP, 's4.json'), ANSWERS_FILE: file, QUIZ_SERVER: '' };
   const first = quiz(['talk', '--subjects', 'dns', '--count', '1'], env);
   assert.match(first, /ASK, AND LET THEM ANSWER OUT LOUD/);
   assert.doesNotMatch(first, /MODEL ANSWER/);
+  assert.ok(first.indexOf('Ratings: written to ' + file) >= 0, first);
   assert.match(quiz(['next'], env), /Rate the spoken answer first/);
   assert.match(quiz(['model'], env), /MODEL ANSWER/);
   assert.match(quiz(['rate', 'partly'], env), /comes back at the end/);
   assert.match(quiz(['end'], env), /Say these again later today/);
+});
+ok('the ratings of a drill: key points by number, the lowest rating of the follow-ups, and a repeat that clears nothing', () => {
+  // A topic with key points and two follow-ups.
+  const I = guides(), t = (I.network.topics || []).find((x) => (x.points || []).length > 2 && (x.next || []).length > 1 && x.imp === 'more');
+  const file = path.join(TMP, 'rates.jsonl'), env = { QUIZ_SESSION: path.join(TMP, 's9.json'), ANSWERS_FILE: file, QUIZ_SERVER: '' };
+  const sess = () => JSON.parse(fs.readFileSync(env.QUIZ_SESSION, 'utf8'));
+  // Keep only this topic, so that the test does not depend on the order of the guide.
+  quiz(['talk', '--guide', 'network', '--count', 'all'], env);
+  const s = sess(); s.queue = s.queue.filter((x) => x.say.replace(/:next$/, '') === 'network#t-' + t.id); s.idx = 0;
+  fs.writeFileSync(env.QUIZ_SESSION, JSON.stringify(s));
+  assert.strictEqual(s.queue.length, 3);
+  assert.match(quiz(['model'], env), /KEY POINTS:\n1\. [^]*--points 1,3/);
+  assert.match(quiz(['rate', 'partly', '--points', '99'], env), /ERROR: The key points of this answer have the numbers 1 to /);
+  assert.match(quiz(['rate', 'partly', '--points', '3,1'], env), /recorded in /);
+  quiz(['next'], env); quiz(['rate', 'missed'], env);                       // the first follow-up
+  quiz(['next'], env); assert.doesNotMatch(quiz(['rate', 'got'], env), /recorded/, 'a better rating of the second follow-up is not sent');
+  quiz(['next'], env); assert.match(quiz(['rate', 'got'], env), /recorded in /); // the main question again
+  assert.match(quiz(['end'], env), /talk --missed/);
+  const log = lines(file), key = 'network#t-' + t.id;
+  assert.deepStrictEqual(log.map((x) => [x.kind, x.id, x.rate, x.repeat || false]), [['say', key, 'partly', false], ['say', key + ':next', 'missed', false], ['say', key, 'got', true]]);
+  assert.deepStrictEqual([log[0].pts, log[0].of], [[0, 2], t.points.length]);
+  const by = Learn.said(log);
+  assert.deepStrictEqual(by[key].map((x) => x.r), ['partly'], 'the repeat is left out');
+  assert.deepStrictEqual(Learn.saidAgain(by).sort(), [key, key + ':next'].sort());
+  // --missed asks only that topic again.
+  assert.match(quiz(['talk', '--guide', 'network', '--missed'], env), /^Spoken answers: 3 questions on [^\n]* 1 topic to say again from before, first\./m);
+  quiz(['end'], env);
+  assert.match(quiz(['talk', '--guide', 'linux', '--missed'], env), /ERROR: Nothing to say again/);
+  // A dry run records nothing.
+  quiz(['talk', '--guide', 'network', '--count', '1', '--dry-run'], env); assert.match(quiz(['rate', 'got'], env), /not recorded \(dry run\)/); quiz(['end'], env);
+  assert.strictEqual(lines(file).length, 3);
 });
 ok('an employer card brings its subjects and the role of its job family, and a spoken answer is rated once', () => {
   const ctx = { window: {} };

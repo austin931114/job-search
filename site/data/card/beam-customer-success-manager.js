@@ -109,6 +109,13 @@ window.CARD["beam-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "training"
+   ],
+   "why": "the posting names training among the levers for frontline staff; it plans a session on the learners' own cases for staff who never asked for the tool, with a follow-up visit and usage numbers that prove adoption."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "roleplay"
    ],
    "why": "other US roles have a role-play, and a steering call is a likely one."
@@ -255,7 +262,6 @@ window.CARD["beam-customer-success-manager"] = {
   }
  ],
  "missing": [
-  "How US county human services work day to day (child protective and adult services, what caseworkers record in case notes, and who in a county signs off on a new tool): the posting calls US public sector or human services experience a big plus; `ind-gov` now covers county money, budget years, contracts and grants, and AI drafting case notes with a person approving, and `gov` covers data privacy, but no subject covers the services themselves. (Narrowed on 2026-12-23.)",
-  "How to run one training session for frontline staff who did not ask for a tool (an agenda, practice on their own cases, a follow-up visit): training is one of the named levers; `pm-implement` now covers a train-the-trainers phase and users who resist, and `advise` covers workshops where a customer decides something, but no subject covers the session itself. (Narrowed on 2026-12-23.)"
+  "How US county human services work day to day (child protective and adult services, what caseworkers record in case notes, and who in a county signs off on a new tool): the posting calls US public sector or human services experience a big plus; `ind-gov` now covers county money, budget years, contracts and grants, and AI drafting case notes with a person approving, and `gov` covers data privacy, but no subject covers the services themselves. (Narrowed on 2026-12-23.)"
  ]
 };

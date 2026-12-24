@@ -156,6 +156,20 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
    "why": "\"What do you know about our industry?\", synthetic identity fraud and what eCBSV confirms, KYC and CIP, and a retro study answer (added 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "id-fraud"
+   ],
+   "why": "the posting's first duty, investigating and labeling cases: fraud types as they look in an application, insurer fraud, link analysis and label checks by sampling."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "fraud-score"
+   ],
+   "why": "precision and recall in the riskiest basis points, outcome labels and seasoning for retrostudies."
+  },
+  {
    "tier": "less",
    "ids": [
     "code-data",
@@ -177,10 +191,5 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
    "why": "no reports either way for FIT; an unnamed role's 10-round loop had an easy LeetCode-style question, so treat it as a risk check only."
   }
  ],
- "missing": [
-  "Identity fraud types as they look in an application; first-party fraud is only named.",
-  "Insurance fraud types: application and quote fraud, claims fraud, and where an identity check sits in a carrier's process.",
-  "Fraud case review and labeling: linked identities, velocity on shared phones and addresses, public records, label quality by sampling.",
-  "Retrostudy metrics: precision at a cut, cuts as fine as a few basis points, outcome labels and account seasoning."
- ]
+ "missing": []
 };

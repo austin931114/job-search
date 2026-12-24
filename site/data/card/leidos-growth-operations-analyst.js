@@ -169,6 +169,13 @@ window.CARD["leidos-growth-operations-analyst"] = {
    "why": "the same 2025 interview question, answered in about a minute."
   },
   {
+   "tier": "more",
+   "ids": [
+    "crm-admin"
+   ],
+   "why": "WinIT and Deltek Vantagepoint, what a capture CRM holds, and a focal point's measures for data quality, adoption, reporting and integration; the posting names them."
+  },
+  {
    "tier": "less",
    "ids": [
     "ops-case",
@@ -209,7 +216,5 @@ window.CARD["leidos-growth-operations-analyst"] = {
    "why": "the application asks export-control questions on birthplace, residence and citizenships, and the first call may ask about work authorization."
   }
  ],
- "missing": [
-  "WinIT and Deltek Vantagepoint CRM basics, because the posting names them. Now on the site: Power Automate flows in Tools in the posting that you have not used; the weekly \"5-15\" leadership update and federal award data (SAM.gov, FPDS, USAspending and GovWin) in Growth operations at a government contractor."
- ]
+ "missing": []
 };

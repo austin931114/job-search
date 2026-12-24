@@ -149,6 +149,13 @@ window.CARD["singlestore-support-engineer"] = {
    "why": "it names SingleStore, and its NRR and GRR medians set SingleStore's 114% and 95% in context."
   },
   {
+   "tier": "more",
+   "ids": [
+    "distsql"
+   ],
+   "why": "aggregators, leaves, shard keys and skew, rowstore against columnstore, and reading EXPLAIN and PROFILE for rows moving between leaves."
+  },
+  {
    "tier": "less",
    "ids": [
     "sql",
@@ -167,6 +174,13 @@ window.CARD["singlestore-support-engineer"] = {
     "k8s-bad"
    ],
    "why": "the posting's solid Kubernetes ask."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "k8s-self"
+   ],
+   "why": "custom resources and the controller behind an operator, the way a database runs on Kubernetes."
   },
   {
    "tier": "less",
@@ -208,11 +222,8 @@ window.CARD["singlestore-support-engineer"] = {
   }
  ],
  "missing": [
-  "Distributed SQL internals: a cluster has one master aggregator, child aggregators that take client queries, and leaves that hold partitions; each distributed table has one shard key, and a key with skew slows queries; small reference tables are copied to every node so joins stay local (as of 2026-12-23). The site's only shard key text is MongoDB's (`db-products`).",
-  "Rowstore versus columnstore: columnstore (Universal Storage) on disk is the default since 7.3; rowstore lives in memory.",
-  "Reading a distributed plan (EXPLAIN and PROFILE) and data movement between leaves: the site's database plans are single-node; only Spark's plans (`stream`) show rows moving between machines.",
-  "Database memory and allocators: in-memory tables, memory limits, a leaf out of memory; version 10 adds a view of the largest memory users.",
+  "Database memory and allocators: memory limits, and a leaf out of memory. \"Distributed SQL: shards, Raft and clocks\" (`distsql`) says only that rowstore tables live in memory and that version 10 adds MV_MEMORY_USAGE, a view of the largest memory users.",
   "Native ingest pipelines: CREATE PIPELINE from Kafka or S3, then START PIPELINE; a stalled pipeline.",
-  "A database on Kubernetes through an operator: custom resources, volumes, upgrades. The site has only a one-line term in `k8s`."
+  "A database on Kubernetes through an operator: its volumes and upgrades. \"Running Kubernetes yourself: RKE2, controllers and support bundles\" (`k8s-self`) explains custom resources and the controller behind an operator, but not a database run by one."
  ]
 };

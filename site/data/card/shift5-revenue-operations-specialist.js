@@ -147,6 +147,20 @@ window.CARD["shift5-revenue-operations-specialist"] = {
    "why": "influence, presenting to leaders, and the take-home or case reported for other roles."
   },
   {
+   "tier": "more",
+   "ids": [
+    "crm-admin"
+   ],
+   "why": "the Monday.com to Salesforce move, and an org with a contract vehicle object, permission sets and TechnoMile's WinIt."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "training"
+   ],
+   "why": "sales training and battle cards, part of the sales enablement the posting asks for."
+  },
+  {
    "tier": "less",
    "ids": [
     "dash",
@@ -199,9 +213,9 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   }
  ],
  "missing": [
-  "Sales enablement: playbooks, internal SLAs such as the marketing-to-sales handoff, sales training.",
-  "A CRM move from Monday.com to Salesforce (field mapping, history, cutover, adoption), and building a Salesforce org from nothing (custom objects for contract vehicles, permission sets, the Administrator certification).",
-  "Federal sales tools other than GovWin (TechnoMile, Usul, Belisar), contract vehicles and federal year-end buying.",
+  "Sales enablement: playbooks, and internal SLAs such as the marketing-to-sales handoff.",
+  "The Salesforce Administrator certification.",
+  "Federal sales tools Usul and Belisar, and federal year-end buying.",
   "Operational technology basics: what a vehicle data bus such as MIL-STD-1553 or CAN is, and why passive capture matters."
  ]
 };

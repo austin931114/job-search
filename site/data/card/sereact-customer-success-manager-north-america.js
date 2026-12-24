@@ -26,7 +26,7 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
   "Biggest gap: no account management, renewals, expansion, CRM or warehouse job in your CV (as of 2026-12-23). Answer: \"I have not owned a renewal. I am the technical CSM who can read station data, find with Deployment why a number moved, and explain the AI to a site leader.\"",
   "Ask about travel early. The posting asks for \"regular customer site visits across North America\" with no share, and the form asks what share of days a month you can travel: 0%, 25%, 50%, or 75% and more (as of 2026-12-23). The 50% figures belong to Europe-based jobs: the Strategic Accounts Manager says up to 50% and the Account Executive, Europe about 50%; the North America Account Executive says only that travel is as needed, and the North America Senior Support Engineer about 10% (as of 2026-12-23). Decide before the call how much travel you can take.",
   "Expect slow replies: Glassdoor shows 30.4% positive experiences and 39 days on average, and candidates report poor communication and long silences after take-homes (as of 2026-12-23) [candidate reports only].",
-  "Why us: a $110M Series B in April 2026 to scale Cortex 2.0 and enter the US (as of 2026-04-27), and a US headquarters opened in June 2026 in Charlestown, Boston, to grow from 10 staff toward as many as 60 within a year (as of 2026-06-12). You would help build its North American customer success from the start."
+  "Why us: a $110M Series B in April 2026 to scale Cortex 2.0 and enter the US, raised to $116M when Zalando joined in July (as of 2026-07-20), and a US headquarters opened in June 2026 in Charlestown, Boston, to grow from 10 staff toward as many as 60 within a year (as of 2026-06-12). You would help build its North American customer success from the start."
  ],
  "steps": {
   "lead": "Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's Sereact average is 39 days from 23 interviews, mostly robotics engineers; stages: skills test 34%, one on one 28%, phone 9%, presentation 6% (as of 2026-12-01) [candidate reports only].",
@@ -165,6 +165,20 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
    "why": "."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-sereact"
+   ],
+   "why": "what Sereact sells and how customers pay for it, warehouse basics such as goods-to-person ports, WCS and induction, the station numbers, and how a second site is sold."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "training"
+   ],
+   "why": "the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool."
+  },
+  {
    "tier": "less",
    "ids": [
     "worktools",
@@ -192,10 +206,7 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
   }
  ],
  "missing": [
-  "Warehouse fulfillment basics: piece picking, goods-to-person systems such as AutoStore, WCS, induction, sortation, returns. The site now has a warehouse flow from receiving to shipping, a WMS and peak sizing (practice cases 1 and 2 in \"Supply chain cases out loud\", `sc-case`) and \"Choosing or renewing a 3PL\" (in \"Freight cost analysis\", `freight`); a site search finds no \"AutoStore\" (2026-12-23).",
-  "Robot picking station metrics: picks per hour, first-grasp success, mispicks, interventions and remote help rate, uptime, mean time to repair. The site has a pick rate and pick accuracy only for human pickers (practice case 2 in \"Supply chain cases out loud\").",
-  "Robotics business models: Robotics-as-a-Service versus purchase or lease, what renews, how a second site is sold.",
-  "Change management on a warehouse floor: shift leads, operators, training, safety."
+  "Change management on a warehouse floor: the safety part. Training shift leads and operators is in the subject \"Customer training: run a session, build a program, prove adoption\" (`training`)."
  ],
  "market": "market-sereact"
 };

@@ -122,6 +122,13 @@ window.CARD["everhealth-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "legacy-move"
+   ],
+   "why": "the likely design question: a new practice's export from its old EHR, two patients who share a name and a date of birth, and an import that cannot be undone."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "design-how",
     "design-connect"
    ],
@@ -235,7 +242,5 @@ window.CARD["everhealth-data-engineer"] = {
    "why": "the first screen covers pay; give the number from the form."
   }
  ],
- "missing": [
-  "Moving a clinic's records from one EHR to another: matching patients on name and date of birth, and loads that cannot be undone. `health` explains HIPAA, HL7 and FHIR, but no site text covers EHR-to-EHR data transfer. Now on the site: what a C-CDA document is, in Healthcare: who pays whom, health data and the 2027 deadlines."
- ]
+ "missing": []
 };

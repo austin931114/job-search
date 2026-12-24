@@ -4,7 +4,10 @@
   var G = window.INTERVIEW.support;
   G.topics = (G.topics || []).concat([
     { id: "y-why", group: "you", imp: "more", title: "Why support, and not development?", terms: ["on-call", "follow-the-sun", "swarming"],
+      why: "More important: 10 of the 15 support interview accounts counted for this guide were asked why they want this work, or had a developer's background pointed out. In the question bank, 15 of 481 questions from 2024 to 2026 carry the tag for why this company or role, at Google, Microsoft, Apple and MongoDB among others. [[r_bank]]",
       what: "10 of the 15 accounts were asked why they want this kind of work, or had a developer-style resume pointed out. In 5 of them it was clearly about the development background. [[c_ms2 c_nx21 c_nx23 c_nx25 c_netapp]] The worry behind it: will you be bored, and will you leave? One support manager wants every hiring process to find out whether you even want to deal with customers. [[i_process]]",
+      short: "What I like most is when something is broken, someone is waiting, and I find out why. In [your last role] I [one real example], and that gave me more than the feature I was building. I can read the code and the logs, reproduce a bug, and hand your engineers a report they can use. I know I'd write less new code, and this isn't a stop on the way to something else.",
+      points: ["I say what I like most: something is broken, someone is waiting, and I find out why.", "I give one real example: who had the problem, what I found, and what they could do afterwards.", "I say what I'd give up: less new code, and some questions answered more than once.", "I say what I bring: I read code and logs, reproduce a bug, and hand engineers a report they can use.", "I say why this isn't a stop on the way to something else, and what I did to be sure, such as using the product."],
       breaks: [
         "\"I couldn't find a developer job.\" Even when it's true, it says that you'll leave.",
         "\"It's a way into the company.\" The same problem.",
@@ -36,7 +39,10 @@
       own: "Put in one real person and one real problem. This answer stands or falls with the example." },
 
     { id: "y-resume", group: "you", imp: "more", title: "Your resume, line by line", terms: ["star-method", "panel-interview", "interview-loop"],
+      why: "More important: 10 of the 15 support interview accounts counted for this guide had questions about the person's own resume or projects, and in one that was the whole technical round. In the question bank, 37 of 481 questions from 2024 to 2026 ask about the resume, the person or a project. [[c_crest r_bank]]",
       what: "10 of the 15 accounts had questions about the person's own resume or projects. In one, that was the whole technical round. [[c_crest]] In another, nearly all of the last round. [[c_nx25]] A Microsoft engineer who runs these interviews says that the technical questions come from the resume, so know every item on it in depth. [[c_az]]",
+      short: "I'll take [project]: it did [what, and for whom], and my part was [what I did myself]. One day [what went wrong, as the user saw it]. My first idea was [idea], but my test showed that it was wrong, and [the log line, the number or the comparison] gave the real cause away. I fixed it by [fix], then added [a test or an alert], and next time I'd [one change].",
+      points: ["I name the project in one sentence: what it did, and for whom.", "I say what I did myself, and what a colleague did.", "I say what went wrong, as the user saw it.", "I tell my first idea, how I tested it, and what gave the real cause away.", "I end with the fix, what I added afterwards, and what I'd do differently."],
       breaks: [
         "A tool you used once, three years ago. That's the one they'll pick.",
         "\"We built\" in every sentence. They can't tell what you did.",
@@ -66,7 +72,10 @@
       own: "Write it down once with every blank filled. Then tell it from memory, not from the page." },
 
     { id: "y-stories", group: "you", imp: "more", title: "Stories about people", terms: ["star-method", "bar-raiser", "interview-loop"],
+      why: "More important: 14 of the 15 support interview accounts counted for this guide had a round, or part of one, about the person. In the question bank, 33 of 481 questions from 2024 to 2026 ask for stories, such as a conflict, a hard project or a difficult customer, at Google, Meta, Datadog and Microsoft among others. [[r_bank]]",
       what: "14 of the 15 accounts had a round, or part of one, about the person: with a manager, HR or a director. Themes that came up: an upset customer (twice), feedback, a colleague who's wrong, and working with other teams. [[c_ms2 c_git c_sfj c_az]] At Amazon, such questions come in nearly every round, and one of them was about a conflict. [[c_amz]] One person who passed there prepared 22 stories and used 13. [[c_tamloop]] Another wrote 26 and used 16, none of them twice. [[c_nde]]",
+      short: "In [role], I had promised [who] that [what] would be ready by [when], and it wouldn't be. I called them the same day and started with the news, not the reasons: the new date, and what they could use until then. I said which part was my fault, asked what hurt most about the delay, and [what I did for exactly that]. In the end [the result], and since then I [what I changed].",
+      points: ["I set the scene: what I had promised, to whom, and by when.", "I told them the same day, while they could still do something about it.", "I started with the news and the new date, not with the reasons.", "I said which part was my fault, and asked what hurt most about the delay.", "I end with the result, and what I've done differently since then."],
       breaks: [
         "One story for every question.",
         "A story with no ending. What happened, and what did you do differently after that?",
@@ -103,7 +112,10 @@
       own: "Choose news that was partly your fault. It shows more than news from somebody else." },
 
     { id: "y-reflect", group: "you", imp: "more", title: "Stories that end in what you learned: mistakes, feedback, growth mindset", terms: ["star-method", "star-r", "growth-mindset"],
+      why: "More important: Microsoft's careers page asks for answers in STAR(R) order, and the last R is Reflection. A Meta production engineer loop in 2025 asked for a story much like this one, and Microsoft, Capital One and Chick-fil-A reports ask about missed targets, changing requirements and feedback. [[e_mstips r_qsre r_qtam r_qdev r_qit]]",
       what: "Some questions want the lesson more than the success: a time you were wrong, missed a target, got hard feedback, or had to change course. Microsoft's careers page asks candidates to answer in STAR(R) order: Situation, Task, Action, Result and Reflection. It names growth mindset among the traits it looks for, and describes it as true learners who pick up new skills fast. [[e_mstips]] In the reports and prep guides collected for this site, questions like these came up for Meta, Microsoft, Google, Capital One and an IT employer in 2024 to 2026. [[r_qsre r_qtam r_qdev r_qit]]",
+      short: "In [role], I was sure that [my view], and I convinced [who] to go with it. Then [a number, a failure or a user] showed I was wrong, and I said so the same day, with the data and a new suggestion. We [what we changed], and it cost us [time or money]. I hadn't tested it on [what I skipped], so now I [the habit], and last time it caught [what it caught].",
+      points: ["I say what I was sure of, why, and whom I convinced.", "I say what showed me that I was wrong: a number, a failure or a user.", "I told them the same day, in plain words, with what I suggested instead.", "I say what we changed, what it cost, and the result.", "I end with one habit I have since then, and a later time when it helped."],
       breaks: [
         "A mistake that was really someone else's, or one so small that it says nothing.",
         "The story ends at the result. The Reflection is what they listen for: what you've done differently since.",
@@ -158,7 +170,10 @@
       basis: "frame" },
 
     { id: "y-ai", group: "you", imp: "less", title: "AI: what you may use, and what to say about it",
+      why: "Less important: it takes one question to the recruiter, not study time. Ask it before the first round, because the rules differ: Datadog allows no AI in live or technical interviews unless it tells you in advance, and PostHog allows it on its trial day. [[e_ddai e_ph]]",
       what: "Several companies now publish a rule, and the rules differ. Datadog allows no AI in live or technical interviews unless it tells you in advance. A take-home must be your own work, and you must be able to explain it. [[e_ddai]] Elastic is fine with AI while you prepare, and wants the conversations to be between people. [[e_elai]] PostHog allows AI on its trial day and looks at how well you use it. [[e_ph]] A report from Microsoft in Taiwan, 2023, says that using ChatGPT was not allowed. [[c_mstw2]] How you'd use it in the job itself is in the guide Incidents on this site.",
+      short: "Yes, as a practice partner: it [what it did, such as playing a customer and asking follow-up questions]. [Say only what's true: I wrote my answers myself, and I looked up its facts, because it was wrong about one real example.] Right now I have [what's really open] in front of me. If an exercise allows AI, I'll say when I use it and what I checked.",
+      points: ["I start with a straight yes or no.", "I say what I used it for, such as playing a customer and asking follow-up questions.", "I say what I didn't let it do, such as writing my answers, only if that's true.", "I say which of its facts I looked up, only if I did, with one real example where it was wrong.", "I say what's open in front of me now, and that I'll tell them if I use it where they allow it."],
       breaks: [
         "You assume. The rule can change from round to round.",
         "You hand in something you can't explain.",
