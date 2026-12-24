@@ -7,6 +7,8 @@ Working notes, 2026-12-23. The draft goes to the coordinator, who merges it into
 - Terms (30, all new): `gtin`, `upc` (local), `sku` (local), `plu`, `check-digit`, `gs1-company-prefix`, `case-pack`, `price-batch`, `edi`, `x12-retail-sets`, `sell-through`, `wholesale-channel` (local), `klaviyo-order-events` (local), `admin-graphql-api` (local), `app-extension` (local), `shopify-functions`, `checkout-extensibility`, `shopify-markets`, `merchant-center`, `merchant-api`, `pim`, `erp`, `gdsn` (local), `ucp`, `acp` (local), `ap2`, `shopify-catalog`, `checkout-mcp`, `agentic-storefronts` (local), `network-token` (local).
 - Subjects: `ind-retail` "Retail item data, EDI and sell-through" and `ind-commerce` "Ecommerce: Shopify, product feeds and agentic commerce" (group `industry`).
 
+Study modes pass (2026-12-23, evening): each section now has an interview question (`ask`) over a short answer of at most 75 words, one-sentence key points, 4 or 5 follow-ups (the others moved to "Deep dive: more follow-up questions"), traps of at most 40 words, and 3 self-test questions (`check`). Facts cut from the quick review were moved into the deep dive, so none were dropped. X12 sets are always written with their number ("X12 832"), because a bare "X12" opens the health claims card.
+
 Why some cards are local: "UPC" also means a fiber connector polish in the rack and data center texts; "SKU" also names Power BI capacity sizes ("P SKUs"); "wholesale" already opens the colocation card `wholesale-retail`; "Admin API", "ACP", "data pool", "payment token" and the Klaviyo metric names are too general, or mean other things, outside industry texts.
 
 ## Why the topic
