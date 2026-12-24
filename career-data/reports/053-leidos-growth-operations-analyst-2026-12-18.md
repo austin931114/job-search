@@ -9,7 +9,7 @@
 **Work Auth:** Passes (no citizenship or clearance line; Clearance: None)
 **URL:** https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824
 **Job number:** R-00199234
-**Location:** Reston, VA in the URL, "Remote, United States" in the page header, Remote Type "Yes, 10%". Passes the location rule either way; expect mostly office time in Reston.
+**Location:** Reston, VA (the URL, and the careers page's "Location: Reston, VA" when checked on 2026-12-23), Remote Type "Yes, 10%". On 2026-12-18 the page header said "Remote, United States"; on 2026-12-23 it no longer did. Passes the location rule; expect mostly office time in Reston.
 **Closing date:** not stated. Posted December 16, 2026, open at least 3 days, so it could close from December 19.
 **PDF:** output/053-leidos-growth-ops-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 053

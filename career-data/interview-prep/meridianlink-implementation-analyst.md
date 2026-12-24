@@ -1,7 +1,7 @@
 # Interview Intel: MeridianLink, Implementation Analyst
 
 **URL:** https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73
-**Legitimacy:** High Confidence (the report's "public company" note is outdated; MeridianLink has been private since 2025-10-24)
+**Legitimacy:** High Confidence (MeridianLink has been private since 2025-10-24; report 071 said "public company" until it was corrected on 2026-12-23)
 **Report:** [071](../reports/071-meridianlink-2026-12-22.md)
 **Tracker:** #71, score 3.8/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23

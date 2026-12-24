@@ -5,7 +5,7 @@
 **Archetype:** Customer-facing technical (rank 1), implementation side, with AI and software implementation (rank 4)
 **Score:** 3.8/5
 **Decision:** Apply
-**Legitimacy:** High Confidence (employer's Ashby board, posted pay, public company)
+**Legitimacy:** High Confidence (employer's Ashby board, posted pay, established company; private since Centerbridge Partners completed its purchase on 2025-10-24, corrected 2026-12-23)
 **Work Auth:** Passes (no citizenship or clearance line; form asks about sponsorship)
 **URL:** https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73
 **Job number:** dc3d547f-dfb9-4822-ac48-1c90dfafca73 (Ashby)
@@ -54,7 +54,7 @@ Prepare: a deployment you would plan for a new credit union (kickoff, requiremen
 
 ## G) Posting Legitimacy
 
-High confidence: public company, employer's own board, posted pay, published 2026-12-19.
+High confidence: established company (a public company until Centerbridge Partners completed its purchase on 2025-10-24 and the shares left the NYSE; corrected 2026-12-23), employer's own board, posted pay, published 2026-12-19.
 
 ## Risk Summary
 

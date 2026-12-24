@@ -36,7 +36,7 @@
 | Profile caps and overrides | Hard limits checked, none hit: McLean is on your borderline list (allowed, flagged); no citizenship, clearance or public trust wording; title is Associate, not Senior; top of pay $133,100 is below $150,000; not Amazon; not technician work; no travel stated. Flags applied under the 2026-12-18 rules: borderline commute, likely coding test. |
 | Culture screen | **caution.** Your `culture_screen.require` item is a practical interview process. Anonymous reports describe Capital One's data science Power Day as a case on an ML business problem, a stats role play, a hiring manager round and a technical code round (one report: "a technical code review"; another: "coding from scratch") ([Glassdoor](https://www.glassdoor.com/Interview/Capital-One-Interview-E3736-RVW92637009.htm), [Exponent](https://www.tryexponent.com/blog/capital-one-interview-process)). The case parts are practical; the coding part is the risk. |
 
-**Work-authorization check:** No citizenship, clearance or public trust wording.
+**Work-authorization check:** Passes. The JD says: "At this time, Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position". No citizenship, clearance or public trust wording.
 
 **Triage note re-judged:** the triage note scored this 3.7 under the old rules. Under today's rules nothing in it is a hard limit: McLean is borderline (flag), and a coding exercise is a flag, not a skip.
 

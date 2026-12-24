@@ -5706,11 +5706,6 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "PBC means prepared by client; new requests default to that folder"
    },
    {
-    "title": "Fieldguide: Implementation Analyst posting (closed) (read 2026-12-18 (saved copy); HTTP 404 on 2026-12-23)",
-    "url": "https://jobs.ashbyhq.com/fieldguide/90964e57-fed2-457b-9119-dd09f4249d35",
-    "why": "importing trial balances and control matrices, mapping fields, validating configurations"
-   },
-   {
     "title": "AICPA and CIMA: SOC 2, SOC for Service Organizations: Trust Services Criteria (as of 2026-12-23)",
     "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
     "why": "the five Trust Services categories a SOC 2 can cover"
