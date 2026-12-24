@@ -62,8 +62,8 @@ class El {
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
   closest(sel) { return this.is(sel) ? this : this.parentNode && this.parentNode.closest(sel); }
   contains(e) { for (; e; e = e.parentNode) if (e === this) return true; return false; }
-  appendChild(k) { k.parentNode = this; this.kids.push(k); }
-  insertBefore(k, at) { k.parentNode = this; this.kids.splice(this.kids.indexOf(at), 0, k); }
+  appendChild(k) { this.insertBefore(k, null); }
+  insertBefore(k, at) { if (k.parentNode) k.remove(); k.parentNode = this; this.kids.splice(at ? this.kids.indexOf(at) : this.kids.length, 0, k); }
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
   focus() { El.active = this; }
   scrollIntoView() { El.scrolled = this; }
@@ -243,6 +243,8 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   none('and none has a tag, a level or a box name of the old pages', bad.tags);
   const code = 'class Bike(Courier):   # a kind of courier\n    def minutes(self):\n\n        return 3\nseat          id, status', drawn = L.hang(code);
   same('a line of code that is too long goes on under its beginning, or under its second column', [parse(drawn).querySelectorAll('span').map((e) => e.textContent.trim() ? e.textContent : '').join('\n'), (drawn.match(/--n:\d+ch/g) || []).join(' ')], [code, '--n:2ch --n:6ch --n:2ch --n:10ch --n:14ch']);
+  same('a line does not end inside a short part of a command', L.whole('strace -f -p PID < in.txt', 26), 'strace <span class="nowrap">-f</span> <span class="nowrap">-p</span> PID &lt; <span class="nowrap">in.txt</span>');
+  same('and not between a word that opens and its quote, bracket or full stop', [L.along('You see (', 'NXDOMAIN', '), which', 30), L.along('The ', 'load balancer', ' passes', 30), L.along('in the /', 'x'.repeat(28), '/PID', 30)], [['(', '),'], ['', ''], ['', '']]);
   same('the note on how code was checked stands under the heading', [L.noted('The ring (tested with python3 -I)'), L.noted('The code, tested'), L.noted('What the size (n) means')], [{ name: 'The ring', html: '<p class="small muted ran">Tested with Python 3.</p>' }, { name: 'The code', html: '' }, { name: 'What the size (n) means', html: '' }]);
   none('no heading over code promises that it was tested: a small line under it says how it was checked', bad.code);
   none('a deep dive opens only about 60 lines of it', bad.deep);
@@ -332,7 +334,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.rate('got');
   while (!t.has('.last')) t.rate('got');
   same('that second try is saved as practice', t.log.filter((x) => x.indexOf(key(0)) === 0), [key(0) + ' missed', key(0) + ' got repeat']);
-  same('the last screen says what is done, and how it went', [t.at('h1'), t.at('.last .lead'), t.at('.last h2.not'), t.box.querySelectorAll('[data-back]').length, t.at('.last .rows2 .ok'), t.segs], ['5 questions done', F.name + ': 4 Got it, 1 Not yet.', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
+  same('the last screen says what is done, and how it went', [t.at('h1'), t.at('.last .lead'), t.at('.last h2.not'), t.box.querySelectorAll('[data-back]').length, t.at('.last .rows2 .ok'), t.segs], ['5 questions done', F.name + '. Got it: 4 of 5.', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
   same('and leads to a mock interview on this topic', [t.at('.nextup h2'), primary(t.box), /^mock\.html\?topic=/.test(t.box.querySelector('.nextup a').getAttribute('href'))], ['Mock interview on this topic', ['Start the mock interview'], true]);
   t.click('[data-part="refs"] a');
   same('an extra question is a run of its own', [t.q, t.at('.where')], [F.extra[0], 'More questions: 1 of ' + F.extra.length]);
@@ -340,7 +342,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.click('[data-back]').rate('got');
   same('Again leads back to the last screen', [t.has('.last'), t.log.slice(-1)], [true, [key(0) + ' got repeat']]);
   t.click('[data-back]').wait(2 * 3600000).rate('got');
-  same('after more than an hour it counts', [t.log.slice(-1), t.at('.last .lead')], [[key(0) + ' got'], F.name + ': 5 Got it.']);
+  same('after more than an hour it counts', [t.log.slice(-1), t.at('.last .lead')], [[key(0) + ' got'], F.name + '. Got it: 5 of 5.']);
   t.click('.stepline .back');
   check('the way back is a link to the topics', /^topics\.html\?role=support#/.test(t.box.querySelector('.stepline .back').getAttribute('href')), t.box.querySelector('.stepline .back').getAttribute('href'));
 }
@@ -376,6 +378,8 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('the choice on My plan counts for every question, and an address can ask for another mode', [goto('learn.html?topic=dns&role=support', deepPlan).key('ArrowRight').key('ArrowRight').at('[data-depth][aria-pressed="true"]'), goto('learn.html?topic=dns&depth=quick&role=support', deepPlan).key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
   const code = goto('learn.html?q=' + encodeURIComponent('coding#spring') + '&role=support').click('[data-depth="deep"]').click('[data-act]').box.querySelector('.deep pre');
   same('code is drawn line by line, and no word in it gets an explanation', [code && code.getAttribute('data-nogloss'), code && code.querySelectorAll('.ln').length > 5], ['', true]);
+  const table = goto('learn.html?q=sup-dep-basics&role=support').click('[data-depth="deep"]').click('[data-act]').box.querySelector('.deep table'), cell = table.querySelectorAll('td')[1];
+  same('on a phone each row of a table with 3 columns stands as a text with the names of its columns', [table.className, table.querySelectorAll('thead tr').length, table.querySelectorAll('tbody th, thead td').length, cell.getAttribute('data-l')], ['stack', 1, 0, table.querySelectorAll('th')[1].textContent + ':']);
   const d = t.box.querySelector('details[data-fill]');
   same('a closed part is drawn when it opens', [d.querySelector('.in').kids.length, (d.open = true, d.querySelector('.in').kids.length > 0)], [0, true]);
 }
@@ -388,7 +392,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.click('.btn.primary');
   s.refs.forEach(() => t.rate('got'));
   const card = (x) => [x.at('.nextup h2'), x.at('.nextup h2 + p') || text(x.box.querySelector('.nextup').kids[2]), primary(x.box), x.box.querySelector('.nextup a').getAttribute('href')];
-  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.last .lead')].concat(card(t)), ['You learned set 1', s.title + ': ' + n + ' Got it.', 'Mock interview', 'The same ' + n + ' questions, out loud, about ' + n + ' minutes', ['Start the mock interview'], 'mock.html?set=1&' + plan + '&role=support']);
+  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.last .lead')].concat(card(t)), ['You learned set 1', s.title + '. Got it: ' + n + ' of ' + n + '.', 'Mock interview', 'The same ' + n + ' questions, out loud, about ' + n + ' minutes', ['Start the mock interview'], 'mock.html?set=1&' + plan + '&role=support']);
   // One next step for a set that is learned: on its first screen, on its last one, and on the plan page (what: 'mock').
   const again = () => goto('learn.html?set=1&' + plan + '&role=support', t.local);
   same('its first screen has the same next step now, and a way to learn it again', [card(again()), again().at('.howto'), again().w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).next], [card(t), 'Learn the ' + n + ' questions again', { set: 1, what: 'mock' }]);

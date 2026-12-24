@@ -44,20 +44,26 @@ header.top { position: sticky; }
 .answer .callout > .label { font-size: 0.94rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .answer li, .answer p { max-width: none; }
 .answer pre, .answer .tw { overflow-x: auto; }
+@media (max-width: 40rem) {
+  .answer.iv .stack tr:first-child { padding-top: 0; }
+  .answer.iv .stack td:first-child { font-weight: 600; }
+  .answer.iv .stack td + td::before { content: attr(data-l) " "; font-size: inherit; }
+}
 /* A line of code that is too long for the screen goes on under its own beginning (LearnPage.hang). */
 .answer pre .ln { display: block; padding-left: var(--n); text-indent: calc(-1 * var(--n)); overflow-wrap: anywhere; }
 .answer .ran { margin: 0 0 0.35rem; }
 .answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .answer.text td code, .answer.text pre code { white-space: pre-wrap; }
+.answer.text code.nowrap { white-space: nowrap; }
 .answer details:not(.fold) > summary { min-height: 44px; }
 .answer details.fold details.fold > summary { font-weight: 500; }
 .answer details.fold > .in > :last-child { margin-bottom: 0; }
 .asks details { margin: 0; }
 .asks details + details { border-top: 1px solid var(--hair); }
 .asks details > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0; padding: 0.6rem 0; text-indent: 0; font-weight: 500; line-height: 1.4; }
-.asks summary::before { flex: none; margin: 0; transform: rotate(-45deg); }
+.asks summary::before { flex: none; margin: 0 0.5rem 0 0; width: 0.5em; height: 0.5em; transform: rotate(-45deg); }
 .asks details[open] > summary::before { transform: rotate(45deg); }
-.asks .a { margin: 0 0 0.9rem 1.05rem; }
+.asks .a { margin: 0 0 0.9rem 1.65rem; }
 .asks .plain { margin: 0; padding: 0.6rem 0; }
 .fits > .from, .fits > :first-child > .from { display: block; margin: 0 0 0.25rem; font: 600 0.82rem/1.4 system-ui, -apple-system, sans-serif; color: var(--accent); }
 .dock p { margin: 0.75rem 0; font-weight: 600; }
@@ -244,8 +250,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function next(head, line, href, word, at) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + line + '</p><a class="btn primary big" href="' + esc(href) + '"' + (at === undefined ? '' : ' data-go="' + at + '"') + '>' + word + '</a></section>'; }
   // How these questions went: "4 Got it, 1 Not yet". For one question: "Got it".
   function score(refs) {
-    function part(s, word) { var n = refs.filter(function (ref) { return A.state(ref) === s; }).length; return n ? (refs.length > 1 ? n + '&nbsp;' : '') + word : ''; }
-    return [part('got', 'Got&nbsp;it'), part('again', 'Not&nbsp;yet')].filter(Boolean).join(', ');
+    var s = refs.map(function (ref) { return A.state(ref); }).filter(function (x) { return x !== 'new'; }), got = s.filter(function (x) { return x === 'got'; }).length;
+    return refs.length > 1 ? 'Got&nbsp;it: ' + got + ' of ' + s.length : got ? 'Got&nbsp;it' : 'Not&nbsp;yet';
   }
   function about(name) { return /^[^\s:]+$/.test(name) ? 'about ' + esc(name) : 'about this topic'; }
   // The first question that is not answered yet, else the first one rated Not yet, else -1.
@@ -458,6 +464,17 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return code.replace(/\n$/, '').split('\n').map(function (l) { var m = /^( *\S+(?: \S+)* {2,})\S/.exec(l), n = m && m[1].length <= 16 ? m[1].length : /^ */.exec(l)[0].length + 2; return '<span class="ln" style="--n:' + n + 'ch">' + (esc(l) || ' ') + '</span>'; }).join('');
   }
 
+  // A command in the text: a line doesn't end inside a short part of it, or "free -h" would become "free -" and "h".
+  function whole(code, most) {
+    return code.split(/(\s+)/).map(function (w) { return w.length > 1 && w.length <= most && /[^\w\s]/.test(w) ? '<span class="nowrap">' + esc(w) + '</span>' : esc(w); }).join('');
+  }
+
+  // The letters right before and right after a word, such as a quote and a full stop. room: how long it may get together with them.
+  function along(before, word, after, room) {
+    var a = /\S*$/.exec(before)[0], b = /^\S*/.exec(after)[0];
+    return a.length + word.length + b.length > room ? ['', ''] : [a, b];
+  }
+
   // ------------------------------------------------------------ one question
   function trapHtml(name, list) { return list.length ? '<div class="trap"><b class="name">' + esc(name) + '</b>' + list.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>' : ''; }
   function asks(list) {
@@ -533,7 +550,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function last(r, o, m) {
     var states = r.refs.map(function (ref) { return A.state(ref); }), better = second(r.refs), n = r.refs.length, left = states.indexOf('new'), more = states.filter(function (s) { return s === 'new'; }).length, set = r.kind === 'set', done = set && A.setDone(r.o, r.set.num), each = r.depth === 'deep' ? 5 : 2, p = done && A.plan(r.o), h, on, k;
     h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (more === n ? esc(r.name) : more ? (n - more) + ' of ' + n + ' questions done' : done ? 'Set ' + r.set.num + ' is done' : set ? 'You learned set ' + r.set.num : plural(n, 'question') + ' done') + '</h1>' +
-      '<p class="lead">' + (more === n ? plural(n, 'question') + ', about ' + plural(n * each, 'minute') : esc(set && !more ? r.set.title : r.name) + (/:/.test(r.name) && (!set || more) || /[.?!]$/.test(r.name) ? '. ' : ': ') + score(r.refs) + '.' + (p && p.enough > 1 && r.set.num <= p.enough ? ' ' + p.sets.filter(function (s) { return s.done && !s.later; }).length + ' of ' + p.enough + ' sets done.' : '')) + '</p>';
+      '<p class="lead">' + (more === n ? plural(n, 'question') + ', about ' + plural(n * each, 'minute') : esc(set && !more ? r.set.title : r.name) + (/[.?!]$/.test(r.name) ? ' ' : n > 1 || /:/.test(r.name) ? '. ' : ': ') + score(r.refs) + '.' + (p && p.enough > 1 && r.set.num <= p.enough ? ' ' + p.sets.filter(function (s) { return s.done && !s.later; }).length + ' of ' + p.enough + ' sets done.' : '')) + '</p>';
     if (more === n) h += '<p><a class="btn primary big" href="' + esc(to(r, 0)) + '" data-go="0">Start</a></p>';
     else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + plural(more * each, 'minute'), to(r, left), 'Go on with question ' + (left + 1), left);
     else if (set) h += afterSet(r);
@@ -618,7 +635,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
+  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -799,9 +816,15 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // ------------------------------------------------------------ texts: links, wide tables, words with an explanation
   function dress(root) {
     A.fix(root); P.mount(root);
+    each(root.querySelectorAll('table'), byRow);
     each(root.querySelectorAll('table'), function (t) { if (t.closest('.tw')) return; var w = document.createElement('div'); w.className = 'tw'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
     // In code no word gets an explanation: "return orders" is no return order there.
     each(root.querySelectorAll('pre'), function (e) { e.setAttribute('data-nogloss', ''); e = e.querySelector('code') || e; if (!e.querySelector('*')) e.innerHTML = L.hang(e.textContent); });
+    each(root.querySelectorAll('code'), function (e) {
+      if (e.closest('pre') || e.querySelector('*')) return;
+      var cell = e.closest('td'), t = e.textContent;
+      if (t.length <= (cell ? 10 : 14)) e.className = 'nowrap'; else e.innerHTML = L.whole(t, cell ? 10 : 26);
+    });
     each(root.querySelectorAll('.tw, pre'), function (e) { if (e.scrollWidth > e.clientWidth + 2) e.tabIndex = 0; });
     each(root.querySelectorAll('.chart svg'), function (s) {
       var t = s.querySelector('desc') || s.parentNode.querySelector('figcaption'), alt = s.getAttribute('data-alt') || s.getAttribute('aria-label') || (t ? t.textContent.trim() : '');
@@ -809,6 +832,21 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       s.setAttribute('aria-label', (alt ? alt.replace(/\.?$/, '. ') : '') + 'Show the picture larger');
     });
     terms(root);
+  }
+  // On a phone a row of a table with 3 columns or more stands as a small text with the names of its columns (.stack in
+  // interview.css; interview.js draws its tables like that). 3 or 4 columns with numbers and short words stay a table.
+  function byRow(t) {
+    var rows = t.querySelectorAll('tr'), cells = t.querySelectorAll('td'), n = 0, size = 0, head = [], top;
+    if (!t.className && rows.length > 1) {
+      each(rows[0].querySelectorAll('th'), function (c) { head.push(c.textContent.trim()); });
+      each(cells, function (c) { size += c.textContent.trim().length; });
+      n = head.length;
+      if (n < 3 || cells.length !== n * (rows.length - 1) || head.slice(1).indexOf('') >= 0 || n < 5 && size < 12 * cells.length) return;
+      top = document.createElement('thead'); top.appendChild(rows[0]); t.insertBefore(top, t.firstChild);
+      t.className = 'stack';
+      each(cells, function (c, i) { c.setAttribute('data-l', head[i % n]); });
+    }
+    if (t.className.indexOf('stack') === 0) each(cells, function (c) { var l = c.getAttribute('data-l'); if (l) c.setAttribute('data-l', l.replace(/([^?:.])$/, '$1:')); });
   }
   // The picture on the whole screen: at least in its own size and half as large again as in the text. It scrolls there.
   function larger(svg) {
@@ -842,6 +880,16 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (glossed !== 2 || !window.Gloss) return;
     var ref = Q && Q.ref.split('#'), s = ref && !ref[1] ? (window.GUIDE || []).filter(function (g) { return g.id === ref[0]; })[0] : null;
     window.Gloss.mark(root, { seen: seen, topic: !ref ? '' : ref[1] ? (window.INTERVIEW[ref[0]] || {}).topic : s && s.topics ? s.topics[0] : '' });
+    each(root.querySelectorAll('button.term'), hold);
+  }
+  // A word with an explanation is a button, and a line may end right before or after it. So it takes its punctuation along.
+  function hold(b) {
+    var x = b.nextSibling, y = b.previousSibling, more = L.along(y && y.nodeType === 3 ? y.nodeValue : '', b.textContent, x && x.nodeType === 3 ? x.nodeValue : '', b.closest('td') ? 12 : 30), span;
+    if (!more[0] && !more[1] || b.parentNode.className === 'nowrap') return;
+    span = document.createElement('span'); span.className = 'nowrap'; b.parentNode.insertBefore(span, b);
+    if (more[0]) { y.nodeValue = y.nodeValue.slice(0, -more[0].length); span.appendChild(document.createTextNode(more[0])); }
+    span.appendChild(b);
+    if (more[1]) { x.nodeValue = x.nodeValue.slice(more[1].length); span.appendChild(document.createTextNode(more[1])); }
   }
 
   // ------------------------------------------------------------ taps and keys
