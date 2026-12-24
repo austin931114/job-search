@@ -275,7 +275,7 @@ header.top { position: sticky; }
       }, 0.8);
     });
     take(/<figure[\s\S]*?<\/figure>|<div data-diagram[^>]*><\/div>/g, function () { return 14; });
-    html.split(/<\/?(?:p|li|ul|ol|h[1-6]|dt|dd|dl|div|blockquote|br)\b[^>]*>/).forEach(function (x) { if (bare(x)) n += wrap(x, 84) + 0.4; });
+    html.split(/<\/?(?:p|li|ul|ol|h[1-6]|dt|dd|dl|div|blockquote|br)\b[^>]*>/).forEach(function (x) { var rows = wrap(x, 84); if (rows) n += rows + 0.4; });
     return Math.round(n);
   }
   // The deep text of a question in parts: { parts: [{ name, html }], traps, stories }. It leaves out what the page shows in another

@@ -150,7 +150,7 @@ function dead(h, W) {
   const u = /^([\w-]+\.html)(\?[^#]*)?(#.*)?$/.exec(h);
   return !u || HERE.indexOf(u[1]) < 0 || !/[?&]role=/.test(u[2] || '') || (u[1] === 'learn.html' && W.LearnPage.run(W.LearnPage.read(u[2])).kind === 'lost');
 }
-const gap = (tree) => /undefined<|>undefined|\[object |\[\[[a-z][\w-]*( [\w-]+)*\]\]/.test(tree.innerHTML);
+const gap = (html) => /undefined<|>undefined|\[object |\[\[[a-z][\w-]*( [\w-]+)*\]\]/.test(html);
 
 // ---------------------------------------------------------------- every question of the data
 const start = goto('learn.html?topic=dns&role=support'), W = start.w, A = W.Ask, L = W.LearnPage;
@@ -161,12 +161,12 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [] };
   const titles = new Set(topics.map((id) => A.topic(id).name).concat(refs.map((ref) => A.q(ref).title)));
   refs.forEach((ref) => {
-    const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {};
+    const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {}, fill = {};
     ['quick', 'deep'].forEach((depth) => {
       const r = L.run(L.read('?q=' + encodeURIComponent(ref) + '&depth=' + depth)), say = (k, x) => { if (bad[k].length < 40) bad[k].push(ref + ' ' + depth + (x ? ': ' + x : '')); };
       if (r.kind !== 'topic' || r.refs[r.at] !== ref) { say('draw', 'opens ' + r.kind + ' ' + r.refs[r.at]); return; }
-      let ask, a, fill = {}, x;
-      try { ask = parse(L.question(r, q, false)); x = L.answer(q, depth); a = parse(x.html); Object.keys(x.fill).forEach((k) => { fill[k] = parse(x.fill[k]); }); } catch (e) { say('draw', e.message); return; }
+      let ask, a, x;
+      try { ask = parse(L.question(r, q, false)); x = L.answer(q, depth); a = parse(x.html); Object.keys(x.fill).forEach((k) => { if (depth === 'quick' || k === 'detail') fill[k] = parse(x.fill[k]); }); } catch (e) { say('draw', e.message); return; }
       alone[depth] = text(ask.querySelector('article'));
       // The question stands alone: no answer, no rating, one large button.
       if (ask.querySelector('.answer, .dock, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
@@ -187,7 +187,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
       // A closed part of a text has the text's own title, and a link may have the title of a question. All other names are the page's.
       const names = flat(trees.map((t) => t.querySelectorAll('a, button, summary').filter((c) => !c.is('.asks summary, .model summary, button.term') && !/^http/.test(c.getAttribute('href') || '')).map((c) => c.textContent)));
       names.filter((n) => heads.indexOf(n.trim()) < 0 && !titles.has(n.trim())).forEach((n) => { if (OLD.test(n) || /[\u2013\u2014]/.test(n)) say('words', n.slice(0, 60)); });
-      if (trees.some(gap)) say('gap');
+      if (gap(x.html + x.fill.detail + x.fill.next)) say('gap');
       // The deep text is cut into parts, and none of them gets lost.
       const room = depth === 'deep' ? 57 : 24, l = L.layout(d.parts, room), size = (h) => plain(h).replace(/\s/g, '').length;
       if (size(l.open) + l.rest.reduce((n, p) => n + size(p.html) + (p.name === 'Read on' ? 0 : size(p.name)), 0) !== d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0)) say('cut');
@@ -221,7 +221,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
 {
   const bad = { first: [], last: [], links: [], words: [], gap: [] };
   topics.forEach((id) => {
-    const t = A.topic(id), r = L.run(L.read('?topic=' + id)), n = t.core.length, one = parse(L.first(r)), end = parse(L.last(L.run(L.read('?topic=' + id + '&end=1')), null)), body = text(one);
+    const t = A.topic(id), r = L.run(L.read('?topic=' + id)), n = t.core.length, html = [L.first(r), L.last(L.run(L.read('?topic=' + id + '&end=1')), null)], one = parse(html[0]), end = parse(html[1]), body = text(one);
     if (r.at !== -1 || primary(one).join() !== 'Start' || one.querySelectorAll('.rows2 li').length !== n || body.indexOf(n === 1 ? 'This is the question that interviews ask' : 'These ' + n + ' questions are what interviews ask') < 0) bad.first.push(id);
     // Nothing is answered yet, so the last screen leads back to the start. The questions asked less often stand only here, closed.
     const more = end.querySelector('[data-part="refs"]');
@@ -229,8 +229,8 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     [one, end].forEach((tree) => {
       wrong(tree, W).forEach((h) => bad.links.push(id + ' ' + h));
       controls(tree).filter((c) => !c.is('.rows2 a')).map(text).concat(tree.querySelectorAll('.lead, .all').map(text)).forEach((s) => { if (OLD.test(s.replace(t.name, '')) || /[\u2013\u2014]/.test(s)) bad.words.push(id + ' ' + s); });
-      if (gap(tree)) bad.gap.push(id);
     });
+    if (gap(html.join(''))) bad.gap.push(id);
   });
   none('the first screen of a topic names it, says that its list is everything, and has one button', bad.first);
   none('the questions that are asked less often are closed on the last screen, and on no other', bad.last);
@@ -334,8 +334,8 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
     t.steps[t.now] = { address: 'learn.html?set=1' + c + '&role=support', state: null };
     [t.w.LearnPage.run(t.w.LearnPage.read('?set=1' + c)), t.w.LearnPage.run(t.w.LearnPage.read('?set=1&end=1' + c))].forEach((r, i) => {
       if (r.kind !== 'set') { bad.push(j.id + ' ' + kind + ' ' + r.kind); return; }
-      const tree = parse(i ? t.w.LearnPage.last(r, null) : t.w.LearnPage.first(r));
-      if (primary(tree).length !== 1 || gap(tree) || wrong(tree, t.w).length) bad.push(j.id + ' ' + kind + ' ' + primary(tree).join() + ' ' + wrong(tree, t.w)[0]);
+      const html = i ? t.w.LearnPage.last(r, null) : t.w.LearnPage.first(r), tree = parse(html);
+      if (primary(tree).length !== 1 || gap(html) || wrong(tree, t.w).length) bad.push(j.id + ' ' + kind + ' ' + primary(tree).join() + ' ' + wrong(tree, t.w)[0]);
     });
   }));
   none('the first set of every plan has a first and a last screen', bad);
