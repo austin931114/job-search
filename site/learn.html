@@ -564,7 +564,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return '<div class="asks">' + list.map(function (x) { return '<section class="qa"><h3>' + x.q + '</h3>' + (x.a ? '<div class="a">' + flatten(x.a) + '</div>' : '') + '</section>'; }).join('') + '</div>';
   }
   function reported(q) {
-    return (q.n ? '<p>' + plural(q.n, 'report') + ' from 2024 to 2026.' + (q.src.length ? ' For example:' : '') + '</p>' : '') + '<ul class="links">' + q.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>';
+    return (q.n ? '<p>' + plural(q.n, 'report') + '.' + (q.src.length ? ' For example:' : '') + '</p>' : '') + '<ul class="links">' + q.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>';
   }
   function ways(q) { return '<ul>' + q.also.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   // How many key points the quick review shows: as many as fit with the rest of the answer into 1.5 screens of an iPad, at least 2.
