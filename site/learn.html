@@ -142,6 +142,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 <script src="marks.js"></script>
 <script src="ask.js"></script>
 <script src="practice.js"></script>
+<script src="steps.js"></script>
 <script src="old-links.js"></script>
 <script id="parts">
 // Questions one at a time: those of a topic (?topic=dns), of a set of a plan (?set=3&<plan>), or the topic of one question (?q=).
@@ -251,10 +252,11 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // A closed part whose text is drawn when it is opened.
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
   // The way back: from a question to the first screen of its topic, or to the plan it belongs to. bare: without the segments.
+  function stateOf(ref) { var s = A.state(ref); return s === 'got' ? 'on' : s === 'again' ? 'again' : ''; }
   function topline(r, where, bare) {
     var group = r.topic && M.groupOf(r.topic.id), up = r.how || (!r.o && r.at >= 0 && r.at < r.refs.length), to_ = up ? [to(r, -1), esc(r.name)] : r.kind === 'list' ? [P.href('practice.html'), 'Practice'] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), 'All topics'];
-    return '<div class="stepline"><a class="back" href="' + esc(to_[0]) + '"' + (up ? ' data-go="-1"' : '') + '><span>' + to_[1] + '</span></a>' + (where ? '<span class="where">' + where + '</span>' : '') +
-      (r.at < 0 || bare ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
+    return '<div class="stepline"><a class="back" href="' + esc(to_[0]) + '"' + (up ? ' data-go="-1"' : '') + '><span>' + to_[1] + '</span></a>' + (where ? r.at < 0 || bare ? '<span class="where">' + where + '</span>' : window.Steps.html(where) : '') +
+      (r.at < 0 || bare ? '' : window.Steps.segs(r.refs.map(function (ref, i) { return i === r.at ? 'now' : stateOf(ref); }))) + '</div>';
   }
   // One line of a list of questions. better: what second() found. last: in the list of the last screen, where the page comes back to
   // after the rating.
@@ -700,7 +702,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, exhibit: exhibit, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
+  window.LearnPage = { stateOf: stateOf, read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, exhibit: exhibit, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -747,7 +749,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (X.q !== ref) history.replaceState(state(), '', L.to(R, R.at));
     Q = A.q(ref, R.by); shown = !!state().open;
     if (!shown) place = null;
+    window.Steps.use(null);
     paint(L.question(R, Q, shown, returned(), from()), (from() ? 'Read again' : 'Question ' + (R.at + 1) + ' of ' + R.refs.length) + ': ' + R.name);
+    menu();
     exhibit();
     if (shown) answer(mine);
   }
@@ -783,12 +787,15 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var a = shown && box.querySelector('.answer');
     try { sessionStorage.setItem('place', JSON.stringify(a ? [location.href, window.pageYOffset, opened(a)] : null)); } catch (e) { /* storage may be blocked */ }
   }
+  // The line "Question 2 of 5", its arrows and its menu (steps.js).
+  function menu() { if (!from()) window.Steps.use({ at: R.at, go: function (i) { go(i); }, items: R.refs.map(function (ref) { return { text: window.Prep.esc(A.q(ref, R.by).ask), state: L.stateOf(ref) }; }) }); }
   function reveal() {
     if (!Q || shown) return;
     shown = true; wait = Date.now() + 350;
     box.classList.add('still');
     history.replaceState(Object.assign({}, state(), { open: true }), '');
     box.innerHTML = L.question(R, Q, true, returned());
+    menu();
     exhibit();
     A.fix(box);
     box.querySelector('.answer').focus({ preventScroll: true });

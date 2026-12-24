@@ -158,3 +158,47 @@ p.many label { display: inline-flex; align-items: center; gap: 0.6rem; }
 .cchart .m { paint-order: stroke; stroke: var(--chart-ground, var(--card)); stroke-width: 5px; stroke-linejoin: round; }
 .cchart .t, .cchart .p { fill: var(--d-muted); }
 .cchart .s { text-anchor: start; }
+
+/* "Question 2 of 5" with its arrows and its menu, and the line of the parts (steps.js) */
+.jump { display: inline-flex; align-items: center; margin-left: auto; border: 1px solid var(--hair-strong); border-radius: 99px; background: var(--card); }
+.jump button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.jump button:active { transform: scale(0.96); }
+.jump button:disabled { color: var(--muted); opacity: 0.35; cursor: default; transform: none; }
+.jump [data-step="-1"]::before, .jump [data-step="1"]::before, .jump [data-step="menu"]::after { content: ""; width: 0.55em; height: 0.55em; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
+.jump [data-step="1"]::before { transform: rotate(-135deg); }
+.jump [data-step="menu"] { gap: 0.5em; padding: 0 0.35rem; }
+.jump [data-step="menu"]::after { width: 0.42em; height: 0.42em; margin-top: -0.25em; transform: rotate(-45deg); }
+.jump .where { margin: 0; }
+.track { display: flex; align-items: center; gap: 8px; flex: 1 0 100%; grid-column: 1 / -1; }
+.track .segs { flex: 4 1 0; min-width: 0; }
+.track b { flex: 1; height: 5px; border-radius: 3px; background: var(--hair-strong); }
+.track b.on { background: var(--good); }
+.segs i.done { background: var(--muted); }
+#prog { flex: 1 0 100%; }
+#qTrack { margin: 0.7rem 0 0.9rem; }
+dialog.steps { box-sizing: border-box; width: min(38rem, calc(100vw - 2rem)); max-width: none; max-height: min(44rem, calc(100dvh - 3rem)); margin: auto; padding: 0 1.25rem 1.25rem; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--hair-strong); border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); transition: opacity 180ms ease-out, transform 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+dialog.steps::backdrop { background: rgba(0, 0, 0, 0.4); }
+@starting-style { dialog.steps[open] { opacity: 0; transform: translateY(12px); } }
+dialog.steps .head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 -1.25rem; padding: 1rem 1.25rem 0.75rem; background: var(--bg); }
+dialog.steps h2 { margin: 0; font-size: 1.25rem; }
+dialog.steps .head p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+dialog.steps h3 { margin: 1rem 0 0.5rem; font-size: 0.95rem; }
+dialog.steps ol { list-style: none; margin: 0; padding: 0; }
+dialog.steps li { max-width: none; margin: 0; }
+dialog.steps .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+dialog.steps .parts a { display: block; box-sizing: border-box; height: 100%; min-height: 56px; padding: 0.55rem 0.85rem; border: 1px solid var(--hair-strong); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; }
+dialog.steps .parts a[aria-current] { border-color: var(--accent); background: var(--accent-soft); }
+dialog.steps .parts b { display: block; font-weight: 600; font-size: 0.95rem; }
+dialog.steps .parts span { color: var(--muted); font-size: 0.86rem; }
+dialog.steps .all { border-radius: var(--radius); background: var(--card); overflow: hidden; }
+dialog.steps .all li + li { border-top: 1px solid var(--hair); }
+dialog.steps .all button { display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 52px; padding: 0.55rem 0.9rem; border: 0; border-radius: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+dialog.steps .all button[aria-current] { background: var(--accent-soft); }
+dialog.steps .all i { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--hover); font-style: normal; font-size: 0.85rem; font-weight: 600; }
+dialog.steps .all i.on { background: var(--good); color: var(--card); }
+dialog.steps .all i.again { background: var(--warn); color: var(--card); }
+dialog.steps .all .t { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.35; }
+dialog.steps .all .m { flex: none; color: var(--muted); font-size: 0.86rem; }
+@media (hover: hover) and (pointer: fine) { .jump button:not(:disabled):hover, dialog.steps .all button:not([aria-current]):hover { background: var(--hover); } }
+@media (max-width: 34rem) { dialog.steps { width: 100vw; max-height: 85dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { dialog.steps, .jump button { transition: opacity 120ms ease-out; } @starting-style { dialog.steps[open] { transform: none; } } }

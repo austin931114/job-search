@@ -187,7 +187,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
         const open = parse(L.question(r, q, true)), tools = controls(open).length + controls(a).length;
         if (ask.querySelector('.answer, .dock, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
         if (primary(ask).join() !== 'Show the answer' || primary(open).join() !== 'Got it') say('one', primary(ask).concat(primary(open)).join());
-        if (controls(ask).length > 6 || tools > 12) say('few', controls(ask).length + ' and ' + tools);
+        if (controls(ask).length > 9 || tools > 15) say('few', controls(ask).length + ' and ' + tools);
       }
       if (primary(a).length) say('one', primary(a).join());
       if (text(a.querySelector('.lead')).length < 30) say('lead');
@@ -233,7 +233,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   none('each question opens in its topic, and its HTML is whole', bad.draw);
   none('the question stands alone at first, in both modes: no answer and no rating', bad.alone);
   none('each screen has one large button', bad.one);
-  none('few links and buttons: at most 6 before the answer and 12 in a quick review', bad.few);
+  none('few links and buttons: at most 9 before the answer and 15 in a quick review', bad.few);
   none('each answer starts with a short answer', bad.lead);
   none('a line above it says when it is only a sample or a frame, and only then', bad.kind);
   none('at most 5 key points, and the others are under More detail', bad.points);

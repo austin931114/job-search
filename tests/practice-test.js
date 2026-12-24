@@ -361,8 +361,8 @@ function mock(t, how, ticks) {
   return seenRefs;
 }
 {
-  const address = 'mock.html?set=1&' + PLAN + '&role=support', box = { local: {} }, t = look(open(address, box), 'mock, a question', 4), n = A.plan(o).sets[0].refs.length;
-  check('one question with its number and one button', t.at('.where') === 'Question 1 of ' + n && t.all('button').map(text).join() === 'I have answered', t.at('.where'));
+  const address = 'mock.html?set=1&' + PLAN + '&role=support', box = { local: {} }, t = look(open(address, box), 'mock, a question', 7), n = A.plan(o).sets[0].refs.length;
+  check('one question with its number and one button', t.at('.where') === 'Question 1 of ' + n && t.all('button').filter((b) => !b.hasAttribute('data-step')).map(text).join() === 'I have answered', t.at('.where'));
   check('no part of the answer before the tap', !t.body.querySelector('.answer') && !t.body.querySelector('[data-i]'));
   t.click('#done');
   look(t, 'mock, the answer', 24);
@@ -431,7 +431,7 @@ function play(t, how, see) {
   check('one tap starts 10 questions', /^Start 10 questions$/.test(text(t.all('.primary')[0])), t.all('.primary').map(text).join());
   t.click('.primary');
   check('and does', quizAt(t) === 'quiz' && /of 10\b/.test(t.at('#qProgress')), t.at('#qProgress'));
-  look(t, 'a question of the quiz', 10);
+  look(t, 'a question of the quiz', 13);
 }
 {
   const box = { local: {} }, t = open('quiz.html?subjects=dns,tls&count=5&start=1&role=support', box), topics = full.w.PICKS, mine = (topics.dns.q + ' ' + topics.tls.q).split(/\s+/);
@@ -451,13 +451,13 @@ function play(t, how, see) {
 // How long a quiz gets when everything is missed: each question comes once more at most, never with its answer still on the mind, and the
 // page says so before it happens.
 {
-  const says = [], notes = [], bars = [], t = open('quiz.html?subjects=dns,tls&count=10&start=1&role=support'), ids = play(t, 'w', () => { says.push(t.at('#qProgress')); notes.push(t.at('#qNote')); bars.push(parseInt(t.body.querySelector('#qBar').style.width, 10)); });
+  const says = [], notes = [], bars = [], t = open('quiz.html?subjects=dns,tls&count=10&start=1&role=support'), ids = play(t, 'w', () => { says.push(t.at('#qProgress')); notes.push(t.at('#qNote')); bars.push(t.body.querySelectorAll('#qTrack i').filter((i) => /on|again/.test(i.className)).length); });
   const times = {}, near = []; ids.forEach((id, i) => { if (id in times && i - times[id][0] < 3) near.push(id); (times[id] = times[id] || []).push(i); });
   check('a missed question comes back once, after 2 others or more', Object.keys(times).length === 10 && Object.values(times).every((x) => x.length <= 2) && !near.length, ids.length + ' ' + near.join());
   same('the counter says at the start what happens to missed ones, and then how many come back', [says[0], notes[0], says[1], notes[1]], ['Question 1 of 10', 'The ones you miss come once more.', 'Question 2 of 10', '1 missed question comes once more.']);
   check('and how many are left', says.some((x) => /^Once more, then \d+ left$/.test(x)) && /^(Once more, the last one|Question 10 of 10)$/.test(says[says.length - 1]) && says.every((x) => /^(Question \d+ of 10$|Once more)/.test(x)), says.join(' | '));
   same('the last screen shows 5 of them, and the others closed', [t.all('#rMissed li').length, t.at('#rOthersN'), t.body.querySelector('#rOthersL').querySelectorAll('li').length], [5, '5 more', 5]);
-  check('the bar never goes back', bars.every((x, i) => !i || x >= bars[i - 1]) && bars[bars.length - 1] > 80, bars.join());
+  check('the line shows each answered question', bars.every((x, i) => x === i), bars.join());
   t.click('#retryMissed'); const again = play(t, 'w');
   same('a round with the missed ones asks each of them once', [again.length, new Set(again).size], [10, 10]);
   check('the start screen says it too', /come once more/.test(open('quiz.html?role=support').at('#setup .lead')));
@@ -504,7 +504,7 @@ function work(t, how) {
 }
 {
   const box = { local: {} }, two = full.w.SCEN.filter((x) => x.type === 'judge' || x.type === 'mc').slice(3, 5).map((x) => x.id).reverse(), t = open('scenarios.html?ids=' + two.join() + '&subjects=reply&start=1&role=support', box);
-  look(t, 'a task', 14);
+  look(t, 'a task', 17);
   same('ids= opens exactly these tasks, in this order', work(t, 'wr'), two);
   look(t, 'the last screen of the tasks');
   same('how many were right', [taskAt(t), t.at('.score h1')], ['done', '1 of 2 right']);
@@ -564,6 +564,31 @@ function work(t, how) {
   check('the questions are the ones of the set', S0.refs.every((r) => w.Ask.state(r) !== 'new'));
   { const z = open('practice.html?set=2&' + at, box); check('the plan can choose again', !!z.one('#auto') && (z.click('#auto'), !z.state.practice.setOwn && !z.state.many.setquiz && z.w.Ask.plan(o).sets[0].parts.length === 4), z.at('#setName')); }
   t.click('[data-from="job"]'); same('another choice has its own ways', on(), ['mock']);
+}
+
+// ---------------------------------------------------------------- jumping between questions and parts (steps.js)
+{
+  const next = (t) => t.click('[data-step="1"]'), back = (t) => t.click('[data-step="-1"]'), off = (t, k) => { const b = t.one('[data-step="' + k + '"]'); return b.disabled === true; };
+  // Mock interview: skip the first, answer the others, and it comes back to the first before the end.
+  const m = open('mock.html?topic=dns&n=3&role=support'), q1 = m.at('h1'), got = () => { m.click('#done'); m.click('[data-r="got"]'); };
+  check('no way back on the first question', off(m, -1) && !off(m, 1));
+  next(m); same('one tap goes to the next question', m.at('.where'), 'Question 2 of 3');
+  got(); same('then the third', m.at('.where'), 'Question 3 of 3'); got();
+  same('the one that was left out comes before the results', [m.at('.where'), m.at('h1')], ['Question 1 of 3', q1]); got();
+  check('and then the results', /^You had 3 of 3/.test(m.at('.score h1')) && m.state.quizHistory.length === 1, m.at('.score h1'));
+  // Quick quiz.
+  const q = open('quiz.html?subjects=dns&count=3&start=1&role=support'); next(q); next(q); same('the quiz too', q.at('#qProgress'), 'Question 3 of 3');
+  play(q, 'r'); check('all three are asked before the results', /^3 of 3/.test(q.at('#rScore')), q.at('#rScore'));
+  const u = open('quiz.html?subjects=dns&count=3&start=1&role=support'); next(u); back(u); same('and back', u.at('#qProgress'), 'Question 1 of 3');
+  // A set: a part that was left out keeps the set open.
+  const box = { local: {}, session: {} }, at = PLAN + '&role=support', set = () => open('practice.html?' + at, box).w.Ask.plan(o).sets[0];
+  const p = open('practice.html?set=1&' + at, box); ['read', 'tasks'].forEach((h) => p.click('[data-how="' + h + '"]')); p.click('#start');
+  const steps = Object.values(p.state.flows)[0].steps, z = open(steps[1].href, box);
+  same('the line shows both parts', [z.body.querySelectorAll('.track b').length, z.body.querySelectorAll('.track .segs').length], [1, 1]);
+  const first = open(steps[1].href, box); first.click('#reveal'); first.click('.opt'); first.click('[data-conf="sure"]');
+  const again = open(steps[1].href, box); check('an open quiz goes on after a visit to another part', again.body.querySelectorAll('#qTrack i').length >= 5 && !!again.body.querySelector('#qFeedback').firstChild, again.at('#qProgress'));
+  again.click('#next'); play(again, 'r'); same('the last part first: the set is not done, and the first part is next', [set().done, again.at('.nextup .eyebrow')], [false, 'Next: part 1 of 2']);
+  const l = open(steps[0].href, box); mock(l, 'g', 0); check('with both parts it is done', set().done && /^Set 1 is done/.test(l.at('.nextup .eyebrow')), l.at('.nextup'));
 }
 
 // ---------------------------------------------------------------- the history (history.js, review.html)

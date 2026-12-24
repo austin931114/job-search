@@ -84,10 +84,10 @@
 
   <div id="quiz" class="hidden">
     <div class="spread">
-      <div id="qHead"><span class="tag" id="qTopic"></span><span class="muted small" id="qProgress"></span><span id="qFrom"></span></div>
-      <button id="quit" class="small">End now</button>
+      <button id="quit" class="small">End now</button><span class="jump"><button type="button" data-step="-1" aria-label="The one before"></button><button type="button" data-step="menu" aria-haspopup="dialog"><span class="where" id="qProgress"></span></button><button type="button" data-step="1" aria-label="The next one"></button></span>
     </div>
-    <div class="bar" style="margin:10px 0"><span id="qBar" style="width:0"></span></div>
+    <div id="qTrack"></div>
+    <div id="qHead"><span class="tag" id="qTopic"></span><span id="qFrom"></span></div>
     <p class="small muted" id="qNote"></p>
     <div class="card">
       <p class="small again hidden" id="qAgain"></p>
@@ -141,6 +141,7 @@
 <script src="old-links.js"></script>
 <script src="search.js"></script>
 <script src="practice.js"></script>
+<script src="steps.js"></script>
 <script>
 // The quick quiz: a start screen with one tap for each choice, the session, and a last screen that says what to read and what
 // comes next. In the session: recall first, a reason for every wrong answer, term cards that hold back the term a question asks
@@ -387,6 +388,8 @@ Prep.ready(function (R) {
       }),
       i: 0
     };
+    if (opening) session = kept() || session;
+    opening = false;
     screen('quiz');
     renderQ();
     window.scrollTo(0, 0);
@@ -450,6 +453,27 @@ Prep.ready(function (R) {
     return '<span class="from-role">From ' + P.esc(names.join(', ')) + '</span>';
   }
 
+  function openItem(it) { return session.mode === 'practice' ? !it.checked : !it.picked.length; }
+  function stateOf(it) { return openItem(it) ? '' : session.mode !== 'practice' ? 'done' : isRight(it) && !it.guess ? 'on' : 'again'; }
+  // In a practice with several parts the reader can go to another part and come back: the quiz is kept in this tab.
+  var KEEP = P.params.get('flow') ? 'quiz ' + P.params.get('flow') : '';
+  var opening = true; // the first quiz of this page: later ones are new
+  function keep() {
+    var x = {}, k;
+    if (!KEEP || session.retry) return;
+    for (k in session) if (k !== 'answered') x[k] = session[k];
+    x.run = P.run; x.items = session.items.map(function (it) { var y = {}, j; for (j in it) y[j] = j === 'q' ? it.q.id : it[j]; return y; });
+    try { sessionStorage.setItem(KEEP, JSON.stringify(x)); } catch (e) { /* no storage: it starts again */ }
+  }
+  function kept() {
+    var x = null;
+    try { x = KEEP && JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) { /* no storage */ }
+    if (!x || !x.items || !x.items.length || !x.items.every(function (it) { return byId[it.q]; })) return null;
+    x.items.forEach(function (it) { it.q = byId[it.q]; });
+    x.cur = -1;
+    P.startRun(x.run);
+    return x;
+  }
   function renderQ() {
     var s = session, item = s.items[s.i], q = item.q, multi = q.a.length > 1;
     var t = home(item);
@@ -465,8 +489,9 @@ Prep.ready(function (R) {
     $('qProgress').textContent = item.repeat ? 'Once more, ' + (left ? 'then ' + left + ' left' : 'the last one') : 'Question ' + (newOnes.indexOf(item) + 1) + ' of ' + newOnes.length;
     $('qNote').textContent = item.repeat ? '' : more ? (more === 1 ? '1 missed question comes' : more + ' missed questions come') + ' once more.' : !s.i && left > 2 && s.mode === 'practice' && !s.retry ? 'The ones you miss come once more.' : '';
     $('qFrom').innerHTML = s.topics ? fromRole(q) : '';
-    s.bar = Math.max(s.bar || 0, Math.round(100 * s.i / s.items.length)); // one more question never moves it back
-    $('qBar').style.width = s.bar + '%';
+    $('qTrack').innerHTML = window.Steps.segs(s.items.map(function (it, i) { return i === s.i ? 'now' : stateOf(it); }));
+    window.Steps.use({ at: s.i, go: function (i) { tick(); s.i = i; renderQ(); window.scrollTo(0, 0); }, items: s.items.map(function (it) { return { text: P.fmt(it.q.q), state: stateOf(it), note: it.repeat && !it.checked ? 'Once more' : it.checked && s.mode === 'practice' ? (!isRight(it) ? 'Missed' : it.guess ? 'A guess' : 'Right') : '' }; }) });
+    keep();
     Gloss.close();
     $('qText').innerHTML = P.fmt(q.q);
     $('qEx').innerHTML = q.x ? P.exhibit(q.x) : '';
@@ -519,7 +544,7 @@ Prep.ready(function (R) {
     $('prev').style.visibility = s.i > 0 ? 'visible' : 'hidden';
     // The bar at the bottom shows one step at a time: show the options, how sure you are, then the next question. In a test
     // the tap on how sure you are goes on to the next question, and Next is there too, to skip or to move without a mark.
-    var last = s.i === s.items.length - 1, test = s.mode !== 'practice', ask = !hidden && !locked && (!test || item.picked.length > 0);
+    var last = after() < 0, test = s.mode !== 'practice', ask = !hidden && !locked && (!test || item.picked.length > 0);
     $('reveal').classList.toggle('hidden', !hidden);
     $('confBox').classList.toggle('hidden', !ask);
     $('next').classList.toggle('hidden', !(locked || test));
@@ -635,9 +660,12 @@ Prep.ready(function (R) {
     var f = $('qFeedback').firstChild;
     if (f && f.getBoundingClientRect().top > window.innerHeight * 0.75) f.scrollIntoView({ block: 'center' });
   }
+  // In practice: the next one that is not answered, also one that was skipped. A test goes on in its order, and can leave some out.
+  function after() { return session.mode === 'practice' ? window.Steps.nextOpen(session.items.length, session.i, function (k) { return openItem(session.items[k]); }) : session.i + 1 < session.items.length ? session.i + 1 : -1; }
   function next() {
     tick();
-    if (session.i < session.items.length - 1) { session.i++; renderQ(); window.scrollTo(0, 0); }
+    var n = after();
+    if (n >= 0) { session.i = n; renderQ(); window.scrollTo(0, 0); }
     else finish();
   }
   $('next').onclick = next;
@@ -665,7 +693,8 @@ Prep.ready(function (R) {
   // early: ended with "End now".
   function finish(early) {
     var s = session;
-    tick(); s.cur = -1;
+    tick(); s.cur = -1; window.Steps.use(null);
+    try { if (KEEP && !early) sessionStorage.removeItem(KEEP); } catch (e) { /* no storage */ }
     var firsts = s.items.filter(function (it) { return !it.repeat; });
     var answered = firsts.filter(function (it) { return s.mode === 'practice' ? it.checked : it.picked.length; });
     if (s.mode === 'test') answered.forEach(record);
@@ -890,7 +919,8 @@ Prep.ready(function (R) {
   ['topics', 'list', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b', 'set', 'check'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
-  history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
+  // A part of a practice keeps its address: a reload goes on where it was.
+  if (!KEEP) history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
 
   // The answer log first: the missed, due and new questions come from it. Then the texts of the plan's card.
   P.answers(function (log) {

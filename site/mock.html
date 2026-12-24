@@ -49,6 +49,7 @@
 <script src="ask.js"></script>
 <script src="old-links.js"></script>
 <script src="practice.js"></script>
+<script src="steps.js"></script>
 <script>
 // A mock interview: one question on a screen, answered out loud, with a clock. After "I have answered" come the points of a good
 // answer to tick, the common mistake and one question that they ask next, then "Not yet" or "Got it".
@@ -103,9 +104,8 @@
   function back() { return x.mine ? '<a class="back" href="' + esc(P.href('review.html')) + '">Review</a>' : plan ? '<a class="back" href="' + esc(A.href.plan(plan)) + '">My plan</a>' : '<a class="back" href="' + esc(P.href('practice.html')) + '">Practice</a>'; }
   function top(y) {
     var first = firsts(), again = S.list.filter(function (z) { return z.again; });
-    return '<div class="stepline">' + back() + '<span class="where">' + (y.again ? 'Once more: ' + (again.indexOf(y) + 1) + ' of ' + again.length : (y.old ? 'To repeat: question ' : 'Question ') + (first.indexOf(y) + 1) + ' of ' + first.length) + '</span>' +
-      '<span class="clock" id="clock" role="timer" aria-label="Time for this answer">0:00</span><span class="segs" aria-hidden="true">' +
-      S.list.map(function (z, i) { return '<i class="' + (i === S.i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : '') + '"></i>'; }).join('') + '</span></div>';
+    return '<div class="stepline">' + back() + window.Steps.html((y.again ? 'Once more: ' + (again.indexOf(y) + 1) + ' of ' + again.length : (y.old ? 'To repeat: question ' : 'Question ') + (first.indexOf(y) + 1) + ' of ' + first.length)) +
+      '<span class="clock" id="clock" role="timer" aria-label="Time for this answer">0:00</span>' + window.Steps.segs(S.list.map(function (z, i) { return i === S.i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : ''; })) + '</div>';
   }
   // A part of the site whose own text is a title is asked the way a person says it.
   function spoken(t) { return /[?.!"']$/.test(t) ? t : 'Tell me about this: ' + t + '.'; }
@@ -113,6 +113,7 @@
     var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now();
     save(); open = '';
     main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Say your answer out loud.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
+    window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '' }; }) });
     window.scrollTo(0, 0);
     if (S.i) main.querySelector('h1').focus({ preventScroll: true });
     clearInterval(timer);
@@ -139,26 +140,31 @@
     open = a.ref;
     A.fix(box); K.paint(box, a.ref);
     box.querySelector('h2').focus({ preventScroll: true });
-    var ul = box.querySelector('ul.points'), dock = document.getElementById('dock');
+    var ul = box.querySelector('ul.points'), dock = document.getElementById('dock'), pts = [];
     if (ul) ul.addEventListener('change', function () {
       ul.classList.toggle('some', !!ul.querySelector('input:checked'));
       [].forEach.call(ul.querySelectorAll('input'), function (c) { c.closest('li').classList.toggle('on', c.checked); });
     });
     dock.innerHTML = '<button class="btn" data-r="again">Not yet</button><button class="btn primary" data-r="got">Got it</button>';
     dock.onclick = function (e) {
-      var b = e.target.closest('[data-r]'), pts;
+      var b = e.target.closest('[data-r]'), next1;
       if (!b) return;
       // The points count only when at least one is ticked: without a tick, nobody said which ones were left out.
       pts = [].filter.call(box.querySelectorAll('[data-i]'), function (c) { return c.checked; }).map(function (c) { return Number(c.getAttribute('data-i')); });
-      y.r = b.getAttribute('data-r');
+      // A question that the reader opened again with the menu: practice, the first rating of this session stays.
+      if (y.r) A.rate(y.ref, b.getAttribute('data-r'), { secs: y.secs, repeat: true });
+      else rated(b.getAttribute('data-r'));
+      next1 = window.Steps.nextOpen(S.list.length, S.i, function (k) { return !S.list[k].r; });
+      if (next1 >= 0) { S.i = next1; show(); } else end(false);
+    };
+    function rated(r) {
+      y.r = r;
       if (pts.length) { y.pts = pts; y.of = n; }
       A.rate(y.ref, y.r, { secs: y.secs, of: y.of, pts: y.pts, repeat: y.again ? true : undefined });
       // The last screen says itself how it went.
-      if (S.i < S.list.length - 1 || (y.r === 'again' && !y.again)) K.toast(y.r === 'again' ? 'Saved in Review.' + (y.again ? '' : ' You get it once more at the end.') : A.state(y.ref) !== 'got' ? 'Better. It stays in Review for one more try.' : 'Got it.' + (A.comes(y.ref) ? ' It comes back ' + A.comes(y.ref) + '.' : ''));
+      if (S.list.some(function (z) { return !z.r; }) || (y.r === 'again' && !y.again)) K.toast(y.r === 'again' ? 'Saved in Review.' + (y.again ? '' : ' You get it once more at the end.') : A.state(y.ref) !== 'got' ? 'Better. It stays in Review for one more try.' : 'Got it.' + (A.comes(y.ref) ? ' It comes back ' + A.comes(y.ref) + '.' : ''));
       if (y.r === 'again' && !y.again) S.list.push({ ref: y.ref, again: true });
-      S.i++;
-      if (S.i < S.list.length) show(); else end(false);
-    };
+    }
   }
 
   // ------------------------------------------------------------ the last screen
@@ -179,7 +185,7 @@
   }
   // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
   function end(back1) {
-    clearInterval(timer); open = ''; K.hush();
+    clearInterval(timer); open = ''; K.hush(); window.Steps.use(null);
     var all = firsts(), had = all.filter(function (y) { return y.r === 'got'; }), not = all.filter(function (y) { return y.r !== 'got'; }), refs = refsOf(all), topics = X.uniq(refs.map(A.topicOf));
     if (!back1) {
       if (S.set && plan && !X.inSet()) A.mark(plan, S.set, 'mocked');

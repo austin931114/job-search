@@ -98,7 +98,7 @@
   </div>
 
   <div id="run" class="hidden">
-    <div class="stepline"><button type="button" class="stop" id="quit">Stop</button><span class="where" id="pos"></span><span class="segs" id="prog" aria-hidden="true"></span></div>
+    <div class="stepline"><button type="button" class="stop" id="quit">Stop</button><span class="jump"><button type="button" data-step="-1" aria-label="The one before"></button><button type="button" data-step="menu" aria-haspopup="dialog"><span class="where" id="pos"></span></button><button type="button" data-step="1" aria-label="The next one"></button></span><div id="prog"></div></div>
     <div class="card">
       <p id="typeTag"></p>
       <h2 id="title"></h2>
@@ -140,6 +140,7 @@
 <script src="old-links.js"></script>
 <script src="search.js"></script>
 <script src="practice.js"></script>
+<script src="steps.js"></script>
 <script>
 // The tasks of data/scen/: judge, mc, debug, rank, write, calc, case, sql, script and design. A start screen with one tap for each
 // choice, the session (one task on a screen, then its feedback), and a last screen that says what to read and what comes next.
@@ -331,6 +332,8 @@ Prep.ready(function (R) {
   function begin(list) {
     P.startRun();
     queue = list; idx = 0; session = [];
+    if (opening) kept();
+    opening = false;
     screen('run');
     show();
   }
@@ -342,12 +345,35 @@ Prep.ready(function (R) {
   function noun(it) { return it.type === 'sql' ? 'query' : it.type === 'write' && NOUN[home(it)] || 'answer'; }
   function hide(id, off) { $(id).classList.toggle('hidden', off !== false); }
 
+  function stateOf(i) { return !session[i] ? '' : full(session[i]) ? 'on' : 'again'; }
+  function done() { return session.filter(Boolean); }
+  function menu() { window.Steps.use({ at: idx, one: 'task', go: function (i) { idx = i; show(); }, items: queue.map(function (it, i) { return { text: P.esc(it.title), state: stateOf(i) }; }) }); }
+  // In a practice with several parts the reader can go to another part and come back: the tasks are kept in this tab.
+  var KEEP = P.params.get('flow') ? 'tasks ' + P.params.get('flow') : '';
+  var opening = true; // the first tasks of this page: later ones are new
+  function keep() {
+    if (!KEEP) return;
+    try { sessionStorage.setItem(KEEP, JSON.stringify({ run: P.run, idx: idx, ids: queue.map(function (it) { return it.id; }), session: queue.map(function (it, i) { var r = session[i]; return r ? { got: r.got, max: r.max, why: r.why } : null; }) })); } catch (e) { /* no storage: they start again */ }
+  }
+  function kept() {
+    var x = null, l;
+    try { x = KEEP && JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) { /* no storage */ }
+    l = x && x.ids ? x.ids.map(function (id) { return ALL.filter(function (it) { return it.id === id; })[0]; }) : [];
+    if (!l.length || !l.every(Boolean)) return;
+    P.startRun(x.run); queue = l; idx = Math.min(x.idx, l.length - 1);
+    session = l.map(function (it, i) { var r = x.session[i]; return r ? { id: it.id, title: it.title, type: it.type, got: r.got, max: r.max, why: r.why, item: it } : undefined; });
+  }
+  function nextTask() { return window.Steps.nextOpen(queue.length, idx, function (k) { return !session[k]; }); }
   function show() {
     cur = queue[idx]; view = { submitted: false }; shownAt = Date.now();
     var kind = label(cur.type), from = cur.who && !/^all /i.test(cur.who) ? cur.who : /^(job|options|kind)$/.test(choice.what) ? fromRole(cur) : '';
     $('typeTag').textContent = [kind, cur.area && kind.indexOf(cur.area) < 0 ? cur.area : '', from].filter(Boolean).join(' · ');
     $('pos').textContent = queue.length === 1 ? '' : 'Task ' + (idx + 1) + ' of ' + queue.length;
-    $('prog').innerHTML = queue.length === 1 || queue.length > 20 ? '' : queue.map(function (_, i) { return '<i class="' + (i === idx ? 'now' : !session[i] ? '' : full(session[i]) ? 'on' : 'again') + '"></i>'; }).join('');
+    var alone = queue.length === 1 && !X.flowNow();
+    if (!alone && queue.length === 1) $('pos').textContent = 'Task 1 of 1';
+    $('run').querySelector('.jump').classList.toggle('hidden', alone);
+    $('prog').innerHTML = alone ? '' : window.Steps.segs(queue.map(function (_, i) { return i === idx ? 'now' : stateOf(i); }));
+    menu(); keep();
     $('title').textContent = cur.title;
     $('scenario').innerHTML = P.fmt(cur.scenario);
     // Lines with bars or with aligned columns become a table. Logs, code and the file for a script stay as they are written.
@@ -392,12 +418,13 @@ Prep.ready(function (R) {
     view.submitted = true;
     P.wrote(cur.id, answerText());
     if (P.record) P.record({ kind: 'scen', id: cur.id, type: cur.type, topic: cur.topics && cur.topics[0], got: got, max: max, secs: (Date.now() - shownAt) / 1000 });
-    session.push({ id: cur.id, title: cur.title, type: cur.type, got: got, max: max, why: why || '', item: cur });
+    session[idx] = ({ id: cur.id, title: cur.title, type: cur.type, got: got, max: max, why: why || '', item: cur });
     DONE[cur.id] = { got: got, max: max, at: P.today() };
     var id = cur.id;
     store(function (s) { s.items[id] = { got: got, max: max, at: P.today() }; });
     hide('submit'); hide('next', false); hide('redo', !WRITTEN.test(cur.type));
-    $('next').textContent = idx + 1 < queue.length ? 'Next' : 'See results';
+    menu(); keep();
+    $('next').textContent = nextTask() >= 0 ? 'Next' : 'See results';
   }
   function whyOf(o) { return String(o.why || '').replace(/^(best|correct|right|yes)[.,:!]\s+/i, ''); }
   function missing(list) { return list.length ? 'Missing: ' + list.slice(0, 2).map(function (x) { return String(x).replace(/[.:]\s*$/, ''); }).join('; ') + '.' : ''; }
@@ -431,7 +458,7 @@ Prep.ready(function (R) {
     return (pre || '') + (/^(week|month)$/.test(unit) ? unit + ' ' + n : n + (unit ? ' ' + unit : ''));
   }
   // "Change my answer": the last result leaves the session (the saved result stays until the next check).
-  function redo() { if (view.submitted) session.pop(); show(); }
+  function redo() { if (view.submitted) session[idx] = undefined; show(); }
   function roleOf(it) { var r = P.roleById(home(it)); return r ? r.name : 'interview practice'; }
   function chartText(c) {
     return (c.title || 'Chart') + '\n' + c.x.map(function (x, i) { return x + ': ' + c.series.map(function (s) { return s.name + ' ' + s.values[i]; }).join(', '); }).join('\n');
@@ -713,13 +740,13 @@ Prep.ready(function (R) {
     if (selfScored(cur)) return submitTicks();
     ({ judge: submitJudge, mc: submitMc, debug: submitMc, rank: submitRank, write: submitWrite, sql: submitWrite, script: submitWrite, calc: submitCalc, 'case': submitCase })[cur.type]();
   });
-  $('next').addEventListener('click', function () { idx++; if (idx < queue.length) show(); else end(); });
+  $('next').addEventListener('click', function () { var n = nextTask(); if (n >= 0) { idx = n; show(); } else end(); });
   $('redo').addEventListener('click', redo);
   $('run').addEventListener('click', function (e) {
     if (e.target.id === 'copyW') P.copyText(view.copy, e.target);
     if (e.target.id === 'copyS') P.copyText(cur.setup + '\n', e.target);
   });
-  $('quit').addEventListener('click', function () { if (!session.length || confirm('Stop here, and see your results?')) end(); });
+  $('quit').addEventListener('click', function () { if (!done().length || confirm('Stop here, and see your results?')) end(); });
   function toStart() { drawStart(); screen('start'); window.scrollTo(0, 0); }
 
   // ---------------------------------------------------------------- the last screen
@@ -736,7 +763,10 @@ Prep.ready(function (R) {
     return '<li>' + (href ? '<a href="' + P.esc(href) + '" target="_blank" rel="noopener">' + inner + '<span class="m read">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
   }
   function end() {
+    var early = nextTask() >= 0 || !session[idx];
+    session = done(); window.Steps.use(null);
     if (!session.length) { toStart(); return; }
+    try { if (KEEP && !early) sessionStorage.removeItem(KEEP); } catch (e) { /* no storage */ }
     var not = session.filter(function (r) { return !full(r); }), right = session.length - not.length, total = session.length;
     var topics = X.uniq(session.map(function (r) { return topicsOf(r.id)[0]; }).filter(Boolean));
     X.keep({ mode: 'tasks', right: right, total: total, topics: topics });
@@ -745,7 +775,7 @@ Prep.ready(function (R) {
     $('missed').innerHTML = not.map(missedRow).join('');
     $('missed').classList.toggle('hidden', !not.length);
     // The one thing to do next: the next step of the plan. Without a plan, other tasks of the same choice.
-    var next = X.flowCard() || (mine ? X.nextCard(mine) : ''), c = same(topics), field = P.manyField('task', 5, { now: count, small: true }), one = (choice.topics || []).length === 1 && !here;
+    var next = X.flowCard(early) || (mine ? X.nextCard(mine) : ''), c = same(topics), field = P.manyField('task', 5, { now: count, small: true }), one = (choice.topics || []).length === 1 && !here;
     $('nextStep').innerHTML = next || '<section class="nextup"><p class="eyebrow">Next</p><h2>' + P.esc(c.title) + '</h2>' + field + '<button type="button" class="btn primary big" data-again></button></section>';
     $('manyAgain').innerHTML = next ? field : '';
     labels = function () {

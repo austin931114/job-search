@@ -98,6 +98,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 <script src="ask.js"></script>
 <script src="old-links.js"></script>
 <script src="practice.js"></script>
+<script src="steps.js"></script>
 <script>
 // Tasks to say out loud, as in a live round: find the cause of a fault, answer a customer, design a solution, write something.
 // One task on a screen: the problem, then the answer, then "Not yet" or "Got it". A task of a live round opens step by step.
@@ -244,11 +245,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var id = x.topics && x.topics.length === 1 ? x.topics[0] : x.id ? A.topicOf(x.id) : '';
     return plan ? link(A.href.plan(plan), 'My plan', 'back') : id ? link(P.href('learn.html', 'topic=' + id + '&more=cases'), '<span>' + esc(A.topic(id).name) + '</span>', 'back') : link(P.href('practice.html'), 'Practice', 'back');
   }
-  function top(where, segs) { return '<div class="stepline">' + back() + '<span class="where">' + where + '</span>' + (segs || '') + '</div>'; }
+  function top(where, segs) { return '<div class="stepline">' + back() + (segs ? window.Steps.html(where) + segs : '<span class="where">' + where + '</span>') + '</div>'; }
   function show(i) {
     var n = S.list.length;
     clearInterval(timer); T = null;
-    S.i = i; save();
+    S.i = i; save(); window.Steps.use(null);
     if (i >= n) { end(); return; }
     Y = S.list[i];
     A.load([Y.ref], function () {
@@ -256,8 +257,9 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       T = A['case'](Y.ref);
       if (!T.loaded) { T = null; lost(); return; }
       document.title = T.kindName;
-      main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 ? '<span class="segs" aria-hidden="true">' + S.list.map(function (z, k) { return '<i class="' + (k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : '') + '"></i>'; }).join('') + '</span>' : '') +
+      main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 || X.flowNow() ? window.Steps.segs(S.list.map(function (z, k) { return k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : ''; })) : '') +
         '<article class="q' + (Y.open ? ' open' : '') + '">' + problem(T, Y, n > 1) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
+      window.Steps.use({ at: i, one: 'task', go: go, items: S.list.map(function (z) { return { text: A['case'](z.ref).title, state: z.r === 'got' ? 'on' : z.r ? 'again' : '' }; }) });
       since = Date.now();
       if (Y.run) run();
       begin(i > 0 || Y.open > 0);
@@ -302,9 +304,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     // A task that the reader opened once more with the way back is saved again only when its rating changed.
     if (Y.draft) P.wrote(Y.ref, Y.draft);
     if (had !== r) A.rate(Y.ref, r, { secs: Y.took || Y.secs || 0 });
-    history.pushState({ at: S.i + 1, s: S.at }, '');
-    show(S.i + 1);
+    var k = window.Steps.nextOpen(S.list.length, S.i, function (j) { return !S.list[j].r; });
+    go(k < 0 ? S.list.length : k);
   }
+  // Each task is a step in the browser's history, also after a jump with the menu.
+  function go(i) { history.pushState({ at: i, s: S.at }, ''); show(i); }
   main.addEventListener('click', function (e) {
     var b = e.target.closest('[data-do]'), what = b && b.getAttribute('data-do');
     if (!what || !T) return;

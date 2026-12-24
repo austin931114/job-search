@@ -70,7 +70,8 @@
   // The practice of this set that was begun and not finished: { step, at, of }.
   function goingOn(o, s) {
     var l = P.load().flows || {}, k = SP.key(o), f = Object.keys(l).map(function (id) { return l[id]; }).filter(function (f) { return f.set && f.set.plan === k && f.set.key === s.key; }).sort(function (a, b) { return b.t - a.t; })[0];
-    return f && f.at > 0 && f.at < f.steps.length ? { step: f.steps[f.at], at: f.at, of: f.steps.length } : null;
+    var i = f ? openPart(f, -1) : -1, begun = f && f.steps.some(function (x, k) { return partDone(f, k) || ((f.got || {})[k] || [0])[0] > 0; });
+    return begun && i >= 0 ? { step: f.steps[i], at: i, of: f.steps.length } : null;
   }
   function small(c) { return { max: c.max, small: true }; }
   // count: { kind, d, max, one } when the reader can choose how many. The number in the line and on the button then follows the choice.
@@ -81,18 +82,25 @@
   }
   // Several ways in one practice, one after another: state.flows[id] = { t, steps: [{ name, line, label, href }] },
   // the last 20 of them, because two devices can be in different ones. Each address says which
-  // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address. at: how many parts are
-  // done. set: { o, plan, num, key } when it is a set of a plan.
+  // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address. set: { o, plan, num, key } when it is a set of a plan.
   function startFlow(steps, set) {
     var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     steps = steps.map(function (s, i) { return { name: s.name, line: s.line, label: s.label, href: s.href + (s.href.indexOf('?') < 0 ? '?' : '&') + 'flow=' + id + '-' + i }; });
     P.update(function (s) {
       var l = s.flows = s.flows || {};
-      l[id] = { t: Date.now(), at: 0, steps: steps };
+      l[id] = { t: Date.now(), done: {}, steps: steps };
       if (set) l[id].set = set;
       Object.keys(l).sort(function (a, b) { return l[b].t - l[a].t; }).slice(20).forEach(function (k) { delete l[k]; });
     });
     return steps[0].href;
+  }
+  // done: { 0: true }, the parts that are done, in any order: the reader can jump between them (steps.js). at: the same in older ones.
+  // got: { 0: [2, 5] }, how many questions of a part are answered.
+  function partDone(f, i) { return f.done ? !!f.done[i] : i < (f.at || 0); }
+  // The next part that is not done after i, or else the first one before it, or -1.
+  function openPart(f, i) {
+    var l = f.steps.map(function (s, k) { return k; }).filter(function (k) { return !partDone(f, k); });
+    return l.length ? l.filter(function (k) { return k > i; }).concat(l)[0] : -1;
   }
   function flowNow() {
     var at = String(P.params.get('flow') || '').split('-'), f = (P.load().flows || {})[at[0]], i = Number(at[1]);
@@ -103,16 +111,21 @@
   // The card at the end of a part, or '' when this page is not part of such a practice. It also notes that the part is done.
   // early: the part was ended before its last question, so it does not count.
   function flowCard(early) {
-    var x = flowNow(), f = x && x.f, i = x && x.i, n, s, set;
+    var x = flowNow(), f = x && x.f, i = x && x.i, k, n, s, set;
     if (!x) return '';
-    if (!early && (f.at || 0) <= i) {
-      P.update(function (st) { st.flows[x.id].at = i + 1; });
-      set = f.set; s = set && i + 1 === f.steps.length && A().plan(set.o); s = s && s.sets[set.num - 1];
+    if (!early && !partDone(f, i)) {
+      P.update(function (st) {
+        var y = st.flows[x.id], d = {};
+        y.steps.forEach(function (z, j) { if (partDone(y, j)) d[j] = true; });
+        d[i] = true; y.done = d;
+      });
+      f = flowNow().f; set = f.set; s = set && openPart(f, i) < 0 && A().plan(set.o); s = s && s.sets[set.num - 1];
       if (s && s.key === set.key) A().mark(set.o, set.num, 'mocked');
     }
-    n = f.steps[i + 1];
-    if (n) return card('Next: part ' + (i + 2) + ' of ' + f.steps.length, n.name, n.line, n.href, n.label);
-    if (f.set) { n = next(f.set.o); if (n) return card((early ? '' : 'Set ' + f.set.num + ' is done. ') + 'Next in my plan', n.title, n.line, n.href, n.label, n.count); }
+    k = openPart(f, i); if (k === i) k = -1;
+    n = f.steps[k];
+    if (n) return card('Next: part ' + (k + 1) + ' of ' + f.steps.length, n.name, n.line, n.href, n.label);
+    if (f.set && (early || openPart(f, i) < 0)) { n = next(f.set.o); if (n) return card((early ? '' : 'Set ' + f.set.num + ' is done. ') + 'Next in my plan', n.title, n.line, n.href, n.label, n.count); }
     return card('All ' + f.steps.length + ' parts are done', 'See how it went', 'Each part is in your history, with your answers.', P.href('review.html', 'tab=history'), 'Open my history');
   }
   function nextCard(o) { var n = next(o); return n ? card('Next in my plan', n.title, n.line, n.href, n.label, n.count) : ''; }
@@ -366,7 +379,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, setHref: setHref, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, flowNow: flowNow, partDone: partDone, setHref: setHref, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

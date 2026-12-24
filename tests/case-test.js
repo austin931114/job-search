@@ -418,7 +418,7 @@ KINDS.forEach((k) => {
       const shown = $('exhibit').textContent, rows = String(x.exhibit || '').split('\n').map((l) => l.trim().split(/ {2,}/).length);
       if (String(x.exhibit || '').split(/[\s|]+/).some((k) => /\w/.test(k) && !shown.includes(k)) || all('#exhibit pre').some((p) => p.is('.exhibit') && p.querySelectorAll('.ln').length !== p.textContent.split('\n').length)) bad.cut.push(x.id);
       if (rows.length > 2 && rows[0] > 2 && rows.every((k) => k === rows[0]) && !$('exhibit').querySelector('table') === (x.type !== 'script')) bad.table.push(x.id);
-      if (b.length > (x.type === 'rank' ? 2 + 2 * x.items.length : x.type === 'judge' ? 2 + 2 * x.options.length : 12)) bad.many.push(x.id + ' ' + b.length);
+      if (b.length > (x.type === 'rank' ? 5 + 2 * x.items.length : x.type === 'judge' ? 5 + 2 * x.options.length : 15)) bad.many.push(x.id + ' ' + b.length);
       if (typed && t.at('#submit') !== 'Show the answer') bad.button.push(x.id + ' ' + t.at('#submit'));
       if (x.type === 'judge') { t.event('click', all('.jopt')[0].querySelector('[data-k=most]')); t.event('click', all('.jopt')[1].querySelector('[data-k=least]')); }
       else if (/^(mc|debug)$/.test(x.type)) t.event('click', all('button.opt')[0]);

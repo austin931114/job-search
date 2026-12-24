@@ -183,15 +183,17 @@
     if (i < S.refs.length - 1) out.push({ gap: AFTER }); else out.push({ say: 'That was the last question.', part: 'end' });
     return out;
   }
+  function stateOf(r) { return S.rated[r] === 'got' ? 'on' : S.rated[r] ? 'again' : ''; }
+  function menu() { window.Steps.use({ at: S.i, go: go, items: S.refs.map(function (r) { return { text: esc(spoken(A.q(r).ask)), state: stateOf(r) }; }) }); }
   function screen() {
     var ref = S.refs[S.i], a = A.q(ref);
-    main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Question ' + (S.i + 1) + ' of ' + S.refs.length + '</span><span class="segs" aria-hidden="true">' +
-      S.refs.map(function (r, i) { return '<i class="' + (i === S.i ? 'now' : S.rated[r] === 'got' ? 'on' : S.rated[r] ? 'again' : '') + '"></i>'; }).join('') + '</span></div>' +
+    main.innerHTML = '<div class="stepline">' + back() + window.Steps.html('Question ' + (S.i + 1) + ' of ' + S.refs.length) + window.Steps.segs(S.refs.map(function (r, i) { return i === S.i ? 'now' : stateOf(r); })) + '</div>' +
       '<article class="q"><h1>' + esc(spoken(a.ask)) + '</h1><p class="phase" id="phase" role="status"></p><p class="count" id="count" aria-hidden="true" hidden></p><p class="say" id="say"></p>' +
       '<div class="rate"><button type="button" class="btn" data-r="again" aria-pressed="' + (S.rated[ref] === 'again') + '">Not yet</button>' +
       '<button type="button" class="btn" data-r="got" aria-pressed="' + (S.rated[ref] === 'got') + '">Got it</button></div>' +
       '<details class="fold set"><summary>Time and speed</summary>' + settings() + '</details></article>' +
       '<div class="dock"><button type="button" class="btn" id="again">Again</button><button type="button" class="btn primary" id="pause">Pause</button><button type="button" class="btn" id="next">' + (S.i < S.refs.length - 1 ? 'Next' : 'Finish') + '</button></div>';
+    menu();
     window.scrollTo(0, 0);
   }
   function el(id) { return document.getElementById(id); }
@@ -269,10 +271,11 @@
     if (S.rated[ref] === r) return;
     S.rated[ref] = r;
     A.rate(ref, r);
+    menu();
     [].forEach.call(main.querySelectorAll('[data-r]'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
   }
   function end() {
-    stop(); S.on = false;
+    stop(); S.on = false; window.Steps.use(null);
     var rated = Object.keys(S.rated), got = rated.filter(function (r) { return S.rated[r] === 'got'; }).length, s;
     if (rated.length) X.keep({ mode: 'listen', right: got, total: rated.length, topics: X.uniq(rated.map(A.topicOf)) });
     // A set whose questions were all answered and rated here counts as its mock interview.
