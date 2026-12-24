@@ -6,7 +6,7 @@
 - **Apply:** same Workday page (account and sign-in needed)
 - **Location:** Sterling, VA (Loudoun County); office in a manufacturing plant, on-site
 - **Pay:** $54,785 - $91,309 ("not typical" to be hired at or near the top), plus a possible company bonus
-- **Export control:** ITAR, EAR and OFAC compliance; access to ITAR product and data "restricted to only US Citizens and US Permanent Residents".
+- **Export control:** ITAR, EAR and OFAC compliance.
 - **Job ID:** R19761
 - **Posted:** 2026-12-18. Full time.
 - **Fetched:** 2026-12-22 from the schema.org JobPosting data in the Workday page (the Workday JSON API was behind a Cloudflare check)
@@ -48,11 +48,7 @@ adjusted for the applicable geographic differential associated with the location
 for an individual to be hired at or near the top of the range for their role and compensation decisions are dependent on each individual set of circumstances. 
 A reasonable estimate of the current range is: $54,785 - $91,309 Additional compensation: An annual or quarterly company bonus may apply based on position 
 assignment. Positions hired for alternative shift may be eligible for a shift premium based on the assigned shift and location. Export Statement: Must comply 
-with TTM Export Control Policies and Procedures and all applicable laws including ITAR, EAR and OFAC including but not limited to: a) being able to identify 
-ITAR product on the manufacturing floor and understand that access to these products and related technical data is restricted to only US Citizens and US 
-Permanent Residents; b) recognition of Foreign Person visitors by badge differentiation; c) understand and follow authorization procedures for bringing foreign 
-visitors into facilities (VAL); d) understand the Export and ITAR requirements for shipments leaving the US; e) manage vendor approvals for ITAR manufacturing 
-and services. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender 
+with TTM Export Control Policies and Procedures and all applicable laws including ITAR, EAR and OFAC (the posting lists the duties). All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender 
 identity, national origin, citizenship, disability or protected veteran status. TTM is always looking for top talent. Please let us know about yourself and we 
 will connect with you about future opportunities. TTM Technologies, Inc. is a leading global manufacturer of technology products, including mission systems, 
 radio frequency (“RF”) components, RF microwave/microelectronic assemblies, and technologically advanced interconnect products, including PCBs and substrates. 

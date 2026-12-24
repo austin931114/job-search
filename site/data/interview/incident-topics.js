@@ -176,7 +176,10 @@
           a: "Pick one you saw from inside, even a small one, such as a failed nightly data load. For each decision say what you knew then, what you chose, and what you'd choose now. End with what changed afterwards. A candidate on a prep vendor's forum says that a Datadog on-call round in 2026 walked through one of Datadog's own past incidents and asked for each decision point, so be ready to do that with theirs. [[r_qsre]]" }
       ] },
     { id: "adv-leaders", group: "people", imp: "more", title: "Talk to leaders about risk and cost", terms: ["rto", "rpo", "single-point-of-failure", "blast-radius"],
+      why: "More important: the AWS Support Engineer II posting requires people who can discuss incidents, trade-offs and risk with senior technical and business people. Twilio and Bloomberg asked in 2025 how you explain technical things to others [[r_qtsea r_qsre]], and 13 of 32 saved support and infrastructure postings ask for that skill.",
       what: "Leaders decide about money, risk and time, so tell them the effect on the business first and the technology last. Give them two or three choices, and say which one you'd take. [[wa_trade]]",
+      short: "I'd bring numbers, not fear: what can happen, how likely it is, what an hour of it costs, and what the safer option costs. I'd say which one I'd take and why, and listen, because they may know something I don't. If they still choose the cheap option, that's their right. Then I'd get the risk written down with an owner, and suggest an alarm, a tested restore and a date to look again.",
+      points: ["Bring numbers: what can happen, how likely it is, and what an hour of it costs.", "Put the price of the safer option next to it.", "Say clearly which one you'd take, and why.", "Listen: the cheap option can be right, for example if the product ends soon.", "If they keep it, write the risk down with an owner and a date to look again."],
       ex: { label: "A decision on half a page",
         code: "Today:      one database in one zone. If that zone fails, orders stop.\nRisk:       maybe once in some years, for hours. About 3,000 orders per hour.\nOption A:   add a second copy in another zone. Costs more each month, 1 week of work.\nOption B:   keep it, and practice the restore. Costs little, but orders stop\n            for about 2 hours, and the last minutes of orders are lost.\nI'd take:   A, because two hours without orders cost more than a year of the second copy.\nI need:     a decision by Friday." },
       breaks: [
@@ -259,7 +262,9 @@
       ] },
     { id: "adv-who", group: "people", imp: "less", title: "Who does what in Unified Operations",
       why: "Less important for a support engineer, who works on many customers' cases. For a Technical Account Manager job it is More important, because a TAM is the person in the first row of the table.",
-      what: "Unified Operations is AWS's top support plan, for customers with critical systems. A fixed team knows the customer, and specialists join when something breaks or something big is planned. [[uo_team uo_benefits]] Sources for the table: [[uo_team]]",
+      what: "Unified Operations is AWS's top support plan, for customers with critical systems. A fixed team knows the customer, and specialists join when something breaks or something big is planned. [[uo_team uo_benefits]] The roles in the table come from AWS's own page about the team. [[uo_team]]",
+      short: "I see two halves. In one, something is broken, and I lead the way out: ask what changed, stop the harm, find the cause and keep the customer informed. In the other, nothing is broken, and I make the next incident smaller: review a design, check the alarms and the rollback, practice a failure. I'd expect both every week, and what I'd have to learn is your scale and your tools.",
+      points: ["Two halves that help each other: solving what's broken, and making the next incident smaller.", "When something is broken: what changed, stop the harm, find the cause, keep the customer informed.", "When nothing is broken: review a design, check alarms and rollback, practice a failure.", "For a job in Unified Operations, name the team: the account manager leads the relationship, the incident engineer opens the call, and a specialist solves the technical problem.", "Say what you'd still have to learn, such as their scale and their tools."],
       table: { head: ["Role", "What they do"],
         rows: [
           ["Technical Account Manager", "Leads the relationship, the plans and the regular reviews"],
@@ -286,7 +291,10 @@
         "A Technical Account Manager also comes with Enterprise Support, the plan below Unified Operations, together with strategic business reviews. [[sup_plans]] How a business review, a success plan and a health score work is in the guide section \"Customer success and onboarding\"."
       ] },
     { id: "adv-review", group: "design", imp: "more", title: "Review a design in ten minutes", terms: ["single-point-of-failure", "static-stability", "multi-az"],
+      why: "More important: the AWS Support Engineer II posting lists reviews with the Well-Architected Framework as part of the job, and its pillars as a preferred skill. A candidate for a cloud support job in Japan in 2024 had to present a design and answer questions on what breaks and how to protect it.",
       what: "A Well-Architected review walks through a system with questions about six areas, called pillars, to find the biggest risks. The result is a short list of improvements, not a grade. [[wa_def wat_wafr]]",
+      short: "I'd ask what \"critical\" means in numbers: how long may it be down, and how much data may you lose? I'd protect the data first, because a server can be rebuilt and data can't: automatic backups, and one real restore to prove they work. Next come a standby database in another zone, two servers in two zones behind a load balancer, and alarms. I'd price each step, because they may not want all of it.",
+      points: ["Ask for numbers: how long may it be down, and how much data may be lost?", "Start with the data: automatic backups, and one real restore to prove them.", "Then a standby copy of the database in another zone.", "Then two servers in two zones behind a load balancer, and alarms.", "Give each step a price, because one server can be right for an early product."],
       table: { head: ["Pillar", "A question to ask"],
         rows: [
           ["Operational excellence", "How do you find out that something is wrong, and who acts?"],
@@ -352,7 +360,10 @@
           a: "Yes. Turning off what nobody uses saves money and energy. Those two usually go together. [[wa_costt]]" }
       ] },
     { id: "res-area", group: "survive", imp: "more", title: "One zone, several zones or several Regions", terms: ["availability-zone", "region", "static-stability", "single-point-of-failure"],
+      why: "More important: for AWS jobs. The Support Engineer II posting has the engineer help with recovery exercises and discuss risk with leaders, and a prep guide for Amazon architects says candidates were asked about recovery targets and several Regions. Only 2 of 32 saved support and infrastructure postings name design, so elsewhere it's Less important unless the posting names it.",
       what: "An Availability Zone is one or more separate data centers in a Region, so a system in two or three zones survives the loss of one. A second Region protects against a rarer and bigger failure, and it makes everything harder, the data most of all. [[az_def wa_multi]]",
+      short: "I'd ask what problem they want to solve, because several zones in one Region already cover a broken data center, and that's simpler and cheaper. Two Regions make sense if the business can't be down even when a whole Region fails, if a law asks for it, or if far-away users need speed. The data is the hardest part, so I'd often suggest several zones, plus backups in a second Region, if the law allows.",
+      points: ["Ask what problem they want to solve.", "Several zones in one Region already cover a broken data center, for less money.", "Two Regions fit three cases: surviving the loss of a whole Region, a law, or far-away users.", "The data is the hardest part, because most copies run a little behind.", "Offer the middle way: several zones, and backups copied to a second Region if the law allows it."],
       table: { head: ["Design", "Survives", "What it costs you"],
         rows: [
           ["One zone", "A broken server, if a new one starts by itself", "The least. The zone is a single point of failure"],
@@ -379,7 +390,10 @@
           a: "Because on the bad day, everyone else is starting servers too, and the part of AWS that creates things may be slow. Capacity that's already running doesn't depend on that. [[wa_static wa_data]]" }
       ] },
     { id: "res-dr", group: "survive", imp: "more", title: "Disaster recovery: how fast, and how much data", terms: ["rto", "rpo", "backup-and-restore", "pilot-light", "warm-standby"],
-      what: "RTO is how long you may be down, and RPO is how much recent data you may lose. The two answers decide which of four plans you need, and the faster ones cost more. [[wa_rto wa_dr]] Sources for the table: [[wa_dr]]",
+      why: "More important: a Capital One platform engineer interview in 2025 asked what RPO and RTO are, and a 2026 prep list for AWS architects asks for a recovery design with both targets. The AWS Support Engineer II posting lists recovery exercises among the duties.",
+      what: "RTO is how long you may be down, and RPO is how much recent data you may lose. The two answers decide which of four plans you need, and the faster ones cost more. [[wa_rto wa_dr]] The figures in the table come from AWS's own guide. [[wa_dr]]",
+      short: "I'd turn it into numbers with them: what does an hour of downtime cost, and could you get the last five minutes of orders back another way? Most find that they need zero for one small part only, like payments. So the payment data gets the strong plan, and the product pictures get a simple backup. Then we'd restore one backup this month and time it, because a plan nobody has practiced isn't a plan.",
+      points: ["Turn the wish into two numbers: how long down (RTO), and how much data lost (RPO).", "Ask what an hour of downtime costs, and whether lost orders can be recovered another way.", "Zero is usually needed for one small part, such as payments, so split the system.", "Restore one backup this month and time it, because an unpracticed plan isn't a plan.", "Check that the restored data fits the app that's running now."],
       table: { head: ["Plan", "What's ready in the second place", "Data loss (RPO)", "Time down (RTO)"],
         rows: [
           ["Backup and restore", "Only backups", "Hours", "Up to a day"],
@@ -410,7 +424,10 @@
           a: "Start with a restore into an empty place and check the data. Then switch over a test system. Then practice the real switch at a quiet hour." }
       ] },
     { id: "res-protect", group: "survive", imp: "more", title: "Keep one slow part from taking down the rest", terms: ["circuit-breaker", "exponential-backoff", "load-shedding", "graceful-degradation"],
+      why: "More important: the AWS Support Engineer II posting asks for troubleshooting in distributed systems and for leading critical incidents that cross several AWS services. This is such a case: one slow service takes down the others, and you explain the cause, stop the harm and change the design.",
       what: "When one service gets slow, its callers wait, fill up and fail too. Timeouts, a few careful retries and a plan B keep the failure small. [[wa_timeout wa_retry wa_degrade]]",
+      short: "Each page waited for the recommendations without a limit, and the waiting requests filled the servers until checkout had no room. Right now I'd switch the recommendations off, because the shop works without them. Then I'd add a short timeout, for example 300 milliseconds, a plan B such as the bestsellers, and a limit on how many requests may wait for that service. I'd check the retries too, because they multiply the load.",
+      points: ["Say why: pages waited without a limit, and the waiting requests filled the servers.", "Right now, switch the recommendations off, because the shop works without them.", "Set a short timeout on that call, for example 300 milliseconds.", "Add a plan B: show nothing, or the bestsellers.", "Limit how many requests may wait, and check that retries don't multiply the load."],
       table: { head: ["Protection", "What it does", "Without it"],
         rows: [
           ["Timeout", "Stops waiting after a set time [[wa_timeout]]", "Every worker hangs"],
@@ -441,7 +458,10 @@
           a: "An error for some, and fast. Then most users still get served. If everyone waits, everyone leaves and tries again, and it gets worse. [[bl_shed]]" }
       ] },
     { id: "res-nines", group: "survive", imp: "less", title: "Availability in numbers",
-      what: "Availability is the share of time that a system works for its users. Parts that need each other make it worse, and spare parts that can replace each other make it better. [[wa_avail]] Sources for the table: [[wa_avail]]",
+      why: "Less important: one question in this site's support question bank is about such targets (Cisco ThousandEyes, 2025, on SLIs and SLOs), and the DevOps guide covers it in \"Reliability targets: SLI, SLO and the error budget\". [[r_qsre]] One of 32 saved support and infrastructure postings names them. Here, learn how many minutes a promise allows.",
+      what: "Availability is the share of time that a system works for its users. Parts that need each other make it worse, and spare parts that can replace each other make it better. [[wa_avail]] The times in the table are AWS's own figures. [[wa_avail]]",
+      short: "99.99 percent allows about 52 minutes down in a year, so I'd ask how long they need today to notice a problem and undo it. One bad release that takes 40 minutes uses up three quarters of that. Then I'd list the parts the system needs and multiply their numbers, because each part that must work brings the promise down. The way up is fewer such parts, faster detection and a two-minute rollback.",
+      points: ["99.99 percent allows about 52 minutes down in a whole year.", "Ask how long they need today to notice a problem and undo it.", "List the parts that must work, and multiply their numbers.", "A partner at 99.9 percent caps the promise, unless there's a plan for when it's down.", "The way up: fewer parts that must work, faster detection, a quick rollback."],
       table: { head: ["Promise", "Down per year, at most"],
         rows: [
           ["99%", "3 days and 15 hours"],
@@ -463,7 +483,10 @@
           a: "Mostly into noticing the problem and deciding what to do. That's why alarms, clear roles and a quick rollback help more than stronger machines." }
       ] },
     { id: "res-quota", group: "survive", imp: "less", title: "Quotas: the limit nobody looked at",
+      why: "Less important: this is one cause to think of when requests fail and no server is busy. In this site's question bank for AWS support, the throttling questions come from AWS help pages, exam guides and prep lists, and the web guide covers them in topics such as \"Concurrency\" and \"Throttling and usage plans\".",
       what: "AWS sets a limit, called a quota, on how many resources you can have and how fast you can call each service. Some can be raised if you ask, others are fixed, and a request takes time. [[wa_quota]]",
+      short: "With no busy server, it sounds like a limit, so I'd read the error first: \"throttled\", \"rate exceeded\" or a 429 would confirm it. Then I'd follow one request through each service and compare the use with the quota. A metric that goes flat at a round number, like 1,000, is usually the one. For now I'd slow the callers down or move less important work to later, and ask for a higher quota.",
+      points: ["Failed requests while no server is busy point to a limit.", "Read the error: \"throttled\", \"rate exceeded\" or a 429 confirms it.", "Follow one request, and compare the use with each service's quota.", "Look for a metric that goes flat at a round number, like 1,000.", "Slow the callers down now, ask for more, and set an alarm at 80 percent."],
       breaks: [
         "A launch goes well until all Lambda functions together run 1,000 copies in that Region. Then new calls are refused. [[l_conc]]",
         "One team's test uses up the limit that another team's product needs, because they share an account.",
@@ -474,11 +497,29 @@
         "An alarm at 80 percent gives you time to ask for more.",
         "Before a big day, list the quotas on the path of one request."
       ],
+      deep: [
+        "A quota limits one of two things: how many resources you can have, or how fast you can call a service. [[wa_quota]]",
+        "At the limit, the service refuses new calls, and your own servers stay quiet. For example, by default an account's ordinary Lambda functions together run at most 1,000 copies in a Region, and after that new calls are refused. [[l_conc]]",
+        "Teams that share an account also share its limits. So one team's test can use up what another team's product needs.",
+        "A second Region needs its own check. If nobody raised the quota there, the new servers can't start after a switch. [[wa_quotagap]]",
+        "Some quotas can be raised if you ask, others are fixed, and a request takes time. An alarm at 80 percent leaves you that time. [[wa_quota]]"
+      ],
       q: "The new product launched, and after an hour some requests failed. No server was busy. What do you check?",
       a: "Nothing is busy, but requests fail. That sounds like a limit and not like a lack of power. So I'd look at the error itself. Words like \"throttled\", \"rate exceeded\" or a 429 would confirm it. Then I'd find out which limit. I'd follow one request through each service and compare the use with the quota. The metric that goes flat at a round number, like exactly 1,000, is usually the one. For now I'd slow the callers down, or move less important work to later. I'd ask for a higher quota at the same time, because that can take a while. After that, I'd set an alarm at 80 percent, and put quotas on the checklist for the next launch. It's a good habit to ask, for each service on the path: how many calls can we make, and what happens at the limit?",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "How would you have seen it coming?",
+          a: "With an alarm at 80 percent, set before the launch for each quota on the path of one request. Service Quotas in the console shows the limit, and for many services how much of it you use. [[o_quotas]]" },
+        { q: "The higher quota won't arrive today. What do you do until then?",
+          a: "Make fewer calls: slow the callers down, and move less important work to later. Also check that this quota can be raised at all, because some are fixed. [[wa_quota]]" },
+        { q: "This product's own traffic is normal. What else can use up the limit?",
+          a: "Another team in the same account, for example with a test, because they share the limit. So look at the use of the whole account, not only at this product." }
+      ] },
     { id: "pre-game", group: "ready", imp: "more", title: "Game days and fault tests", terms: ["game-day", "chaos-engineering", "operational-readiness-review"],
+      why: "More important: the AWS Support Engineer II posting lists game days and recovery exercises among the duties, so a customer who has never practiced a failure is a fair question.",
       what: "A game day is a planned practice: the team handles a made-up failure with the real people, tools and steps. A fault test, also called chaos engineering, breaks one part on purpose to check that the system survives it. [[wa_game wa_fis]]",
+      short: "I'd start so small that nobody can say no. The first time we break nothing: we sit at a table for an hour, I tell a story about a database that doesn't answer, and we write down each gap we find. The second time we do one real thing in a test system, like a timed restore. Only then comes production, with one clear question, a small part of the traffic and an automatic stop.",
+      points: ["First time, break nothing: one hour at a table with a made-up failure.", "Ask who notices, who decides, and where the restore guide is.", "Second time, do one real thing in a test system, like a timed restore.", "Only then production: one question, a small part of the traffic, an automatic stop.", "Invite the business side, because they call the customers on a real day."],
       table: { head: ["Step", "What happens"],
         rows: [
           ["1", "**Pick one question.** \"If this zone is gone, do orders still work?\""],

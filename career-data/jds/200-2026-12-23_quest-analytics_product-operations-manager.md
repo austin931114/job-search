@@ -8,7 +8,7 @@
 - **Pay:** not posted ("Competitive salary and success sharing bonus")
 - **Job ID:** Lever 2e79439f-d92b-4977-aaad-76c1844df445 (department Product, team Product Management, Full-Time)
 - **Posted:** 2026-12-11 (Lever createdAt). Still open on 2026-12-23 (the Lever API lists it)
-- **Work authorization:** "Visa sponsorship is not available at this time." The form asks whether you are a US citizen or hold a green card.
+- **Work authorization:** "Visa sponsorship is not available at this time." The form has a work authorization question.
 - **Fetched:** 2026-12-23 from the Lever public API (api.lever.co/v0/postings/questanalytics) and the Lever apply page
 
 ---

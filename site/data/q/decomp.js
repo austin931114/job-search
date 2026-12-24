@@ -543,7 +543,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask customers in a survey whether the box helped them"
     ],
     "a": [1],
-    "e": "Only a random group without the box separates the box from the season, prices and campaigns, because users are assigned to the two groups at random and everything else is the same for both. People who click were keen buyers already. Run it for a few weeks, and watch returns too: a box that sells things that people send back is not a win.",
+    "e": "Only a random group without the box separates the box from the season, prices and campaigns, because users are assigned to the two groups at random and everything else is the same for both. People who click were keen buyers already. Run the test for a few weeks, and watch returns too: a box that sells things that people send back is not a win.",
     "w": [
       "People who click were keen buyers already, so the box gets credit for them.",
       "",

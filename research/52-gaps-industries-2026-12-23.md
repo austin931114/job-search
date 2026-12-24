@@ -51,7 +51,7 @@ On the shared study sheets the new subjects are Less important, each with a note
 
 ### Voice agents and contact centers
 
-- **Subject `ind-voice`, "Voice agents and contact centers"**: 3 sections, 6 quiz questions, 26 term cards.
+- **Subject `ind-voice`, "Voice agents and contact centers"**: 3 sections, 6 quiz questions, 28 new term cards.
   - `gi-vo-loop` Voice agents: listen, think, speak, hand over (solutions More important, data-ai More important, analyst More important)
   - `gi-vo-center` Contact centers: routing, queues and the numbers (solutions More important, data-ai More important, analyst More important, support Less important, pm Less important)
   - `gi-vo-phone` Phone lines for software: SIP, recording, caller ID and texts (solutions More important, analyst More important, data-ai Less important)
@@ -59,45 +59,45 @@ On the shared study sheets the new subjects are Less important, each with a note
 
 ### Public sector work: county human services, grant reports and evaluation, federal contracting
 
-- **Subject `ind-human`, "County human services: casework, records and sign-off"**: 1 section, 4 quiz questions, 5 term cards.
+- **Subject `ind-human`, "County human services: casework, records and sign-off"**: 1 section, 4 quiz questions, 6 new term cards.
   - `gi-hs-county` County human services: casework, records and sign-off (solutions More important, analyst Less important)
   - Study sheets: Implementation and customer success, round `customer` (Less important); Data analyst, round `panel` (Less important).
-- **Subject `ind-grants`, "Grants and program evaluation: reports, allocations and outcomes"**: 2 sections, 6 quiz questions, 6 term cards.
+- **Subject `ind-grants`, "Grants and program evaluation: reports, allocations and outcomes"**: 2 sections, 6 quiz questions, 6 new term cards.
   - `gi-gr-reports` Grant reporting: agreements, deliverables and funder numbers (data-ai More important, analyst Less important)
   - `gi-gr-eval` Program evaluation: logic models, outcomes and PDSA cycles (analyst More important, solutions More important)
   - Study sheets: Data analyst, round `panel` (Less important); Data engineer, round `design` (Less important); Implementation and customer success, round `takehome` (Less important).
-- **Subject `ind-fedbuy`, "Federal buying: contract vehicles, options and ARR"**: 2 sections, 6 quiz questions, 10 term cards.
+- **Subject `ind-fedbuy`, "Federal buying: contract vehicles, options and ARR"**: 2 sections, 6 quiz questions, 11 new term cards.
   - `gi-fed-vehicles` Federal contract vehicles and the September rush (analyst More important, bi-ae Less important)
   - `gi-fed-revenue` Government orders as revenue: options, funding, ARR and renewals (analyst More important, bi-ae More important)
   - Study sheets: BizOps and revenue operations, round `case` (Less important); BizOps and revenue operations, round `panel` (Less important); Analytics engineer, round `case` (Less important); Data analyst, round `case` (Less important).
 
 ### Shipment tracking and delivery data
 
-- **Subject `ship-data`, "Shipment data: TMS records, tracking and returns"**: 2 sections, 4 quiz questions, 14 term cards.
+- **Subject `ship-data`, "Shipment data: TMS records, tracking and returns"**: 2 sections, 4 quiz questions, 10 new term cards and 5 from before.
   - `gi-sh-tms` Freight records: tender, rating, invoice and audit exceptions (dc-capacity More important)
   - `gi-sh-track` Shipment tracking: events, ETAs, dock slots and RMA returns (dc-capacity More important)
   - Study sheets: Logistics, round `tech` (More important).
-- **Subject `last-mile`, "Last-mile delivery platforms"**: 1 section, 2 quiz questions, 4 term cards.
+- **Subject `last-mile`, "Last-mile delivery platforms"**: 1 section, 2 quiz questions, 2 new term cards and 2 from before.
   - `gi-sh-lastmile` Last-mile delivery platforms: quotes, dispatch, courier events and proof of delivery (support More important)
   - Study sheets: Support engineer, round `tech` (Less important); Support engineer, round `customer` (Less important).
 
 ### Supplier risk and export controls
 
-- **Subject `trade-risk`, "Supplier risk, sanctions and export controls"**: 2 sections, 6 quiz questions, 16 term cards.
+- **Subject `trade-risk`, "Supplier risk, sanctions and export controls"**: 2 sections, 6 quiz questions, 14 new term cards and 3 from before.
   - `gi-tr-suppliers` Supplier risk: sub-tier suppliers, forced labor, sanctions and screening (solutions More important, dc-capacity More important)
   - `gi-tr-export` Export controls and customs for GPU servers (dc-capacity More important, solutions Less important)
   - Study sheets: Logistics, round `tech` (Less important); Implementation and customer success, round `recruiter` (Less important); Procurement, round `tech` (Less important).
 
 ### Retail item and sales data
 
-- **Subject `ind-retail`, "Retail item data, EDI and sell-through"**: 2 sections, 6 quiz questions, 13 term cards.
+- **Subject `ind-retail`, "Retail item data, EDI and sell-through"**: 2 sections, 6 quiz questions, 13 new term cards.
   - `gi-rt-items` Store item data: barcodes, packs, prices and supplier EDI (solutions More important, bi-ae Less important)
   - `gi-rt-sales` Brand sales data: Shopify orders, sell-through, NetSuite and Klaviyo (bi-ae More important)
   - Study sheets: Implementation and customer success, round `tech` (Less important); Implementation and customer success, round `test` (Less important); Analytics engineer, round `sql` (Less important); Analytics engineer, round `final` (Less important).
 
 ### Ecommerce platforms, product feeds and agentic commerce
 
-- **Subject `ind-commerce`, "Ecommerce: Shopify, product feeds and agentic commerce"**: 3 sections, 6 quiz questions, 17 term cards.
+- **Subject `ind-commerce`, "Ecommerce: Shopify, product feeds and agentic commerce"**: 3 sections, 6 quiz questions, 17 new term cards.
   - `gi-ec-shopify` Shopify for partners: Admin API, apps, checkout, Functions, webhooks and Markets (solutions More important)
   - `gi-ec-feeds` Product feeds: Merchant Center rules, marketplace listings and PIM (solutions More important)
   - `gi-ec-agentic` Agentic commerce: UCP, ACP, AP2 and Shopify's agent tools (solutions Less important)
@@ -105,7 +105,7 @@ On the shared study sheets the new subjects are Less important, each with a note
 
 ### Indirect tax, VAT and e-invoicing
 
-- **Subject `ind-tax`, "Indirect tax, VAT and e-invoicing"**: 3 sections, 6 quiz questions, 22 term cards.
+- **Subject `ind-tax`, "Indirect tax, VAT and e-invoicing"**: 3 sections, 6 quiz questions, 23 new term cards.
   - `gi-tx-sales` US sales tax: nexus, rates and who files (solutions More important, data-ai Less important)
   - `gi-tx-vat` VAT, duties and the merchant of record in cross-border selling (solutions More important, data-ai Less important)
   - `gi-tx-einvoice` E-invoicing: formats, networks, clearance and the 2026 deadlines (data-ai More important, solutions Less important)
@@ -113,14 +113,14 @@ On the shared study sheets the new subjects are Less important, each with a note
 
 ### Crypto basics, order books and market data
 
-- **Subject `ind-crypto`, "Crypto: keys, custody and onchain data"**: 5 sections, 6 quiz questions, 30 term cards.
+- **Subject `ind-crypto`, "Crypto: keys, custody and onchain data"**: 5 sections, 6 quiz questions, 31 new term cards and 1 from before.
   - `gi-cr-basics` Crypto basics: keys, transfers, fees and finality (pm More important, solutions More important)
   - `gi-cr-onchain` Onchain data as rows: transactions, logs, transfers and DuneSQL (solutions More important)
   - `gi-cr-custody` Crypto custody for institutions: custodians, cold storage and approvals (pm More important)
   - `gi-cr-assets` Asset changes at a custodian: migrations, disablements and delistings (pm More important)
   - `gi-cr-staking` Staking: validators, rewards, unbonding and slashing (pm Less important)
   - Study sheets: Project and program manager, round `write` (Less important); Project and program manager, round `skills` (Less important); Solutions engineer, round `code` (Less important); Solutions engineer, round `tech` (Less important).
-- **Subject `ind-market`, "Order books and market data"**: 3 sections, 6 quiz questions, 15 term cards.
+- **Subject `ind-market`, "Order books and market data"**: 3 sections, 6 quiz questions, 15 new term cards.
   - `gi-mk-book` How an order book changes: orders, matches and MBO events (support More important)
   - `gi-mk-data` Market data in practice: schemas, live and historical access, timestamps and prices (support More important)
   - `gi-mk-symbols` Symbols in practice: raw symbols, parents, continuous contracts and instrument IDs (support More important)
@@ -128,7 +128,7 @@ On the shared study sheets the new subjects are Less important, each with a note
 
 ### Connected TV and video ads
 
-- **Subject `ind-ctv`, "Connected TV and video ads"**: 3 sections, 6 quiz questions, 12 term cards.
+- **Subject `ind-ctv`, "Connected TV and video ads"**: 3 sections, 6 quiz questions, 13 new term cards.
   - `gi-ctv-vast` VAST video ads: the response, the events, and what replaced VPAID (analyst More important, support More important, data-ai Less important)
   - `gi-ctv-pods` TV ad breaks: pods in OpenRTB 2.6, server-side insertion and device signals (support More important, analyst Less important, data-ai Less important)
   - `gi-ctv-test` Testing ads on Roku, Fire TV, Apple TV and Chromecast (analyst More important, support More important)
@@ -136,10 +136,10 @@ On the shared study sheets the new subjects are Less important, each with a note
 
 ### Capital and construction project paperwork
 
-- **Added to the existing subject `changes`**: 2 sections, 4 quiz questions, 9 term cards.
+- **Added to the existing subject `changes`**: 2 sections, 4 quiz questions, 9 new term cards.
   - `gi-cap-changes` Change documents at Holder: SCO, PCCO and Procore's tiers (pm More important)
   - `gi-cap-mep` Billing MEP equipment before it is installed: stored materials, G702 and G703 (pm More important)
-- **Added to the existing subject `pm-capital`**: 1 section, 2 quiz questions, 5 term cards.
+- **Added to the existing subject `pm-capital`**: 1 section, 2 quiz questions, 5 new term cards.
   - `gi-cap-workplace` Office occupancy, desk ratios and move readiness (pm More important)
 
 ## Card items covered

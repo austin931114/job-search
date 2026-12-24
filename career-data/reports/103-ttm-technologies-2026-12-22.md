@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** The posting says access to ITAR product and data is "restricted to only US Citizens and US Permanent Residents"
+**Work Auth:** The posting names ITAR, EAR and OFAC compliance
 **URL:** https://ttmtech.wd5.myworkdayjobs.com/en-US/jobs/job/Sterling-VA/Procurement-Buyer_R19761
 **Job number:** R19761
 **Location:** Sterling, VA (Loudoun County), office inside a manufacturing plant, on-site. Short drive from Aldie.

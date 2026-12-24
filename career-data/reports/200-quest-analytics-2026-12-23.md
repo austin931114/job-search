@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider (the owner chose to prepare Consider jobs too)
 **Legitimacy:** High Confidence
-**Work Auth:** The form says the role "requires US Citizenship or a Permanent Resident (Green Card) status". No sponsorship offered
+**Work Auth:** The form has a work authorization question. No sponsorship offered
 **URL:** https://jobs.lever.co/questanalytics/2e79439f-d92b-4977-aaad-76c1844df445
 **Job number:** Lever 2e79439f-d92b-4977-aaad-76c1844df445
 **Location:** Remote (Lever location Overland Park, KS). Virginia is on the posting's list of preferred states. The form adds in-person attendance in Overland Park, KS for interviews, orientation and quarterly meetings. Passes the location rule; the travel is flagged.

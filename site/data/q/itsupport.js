@@ -222,9 +222,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A desktop's fans spin and its power light is on, but the monitor stays black. What do you check first?",
     "o": [
       "The monitor's power, input and video cable",
-      "Replace the system board, the most likely part",
-      "Reinstall Windows",
-      "Replace the power supply, which may be weak"
+      "The system board, the most likely part to fail",
+      "Windows, which may need a reinstall",
+      "The power supply, which may be dead"
     ],
     "a": [
       0
@@ -323,7 +323,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Two tickets arrive at the same time: the payment card reader at a busy front desk has stopped working, and one person asks for a second monitor. Which comes first, and why?",
     "o": [
-      "The card reader, because the busy front desk is stopped now",
+      "The card reader, because it affects more people and can't wait",
       "The monitor, because its ticket came in a second before the other",
       "Whichever is quicker to finish",
       "The one whose caller sounds most upset"
@@ -697,7 +697,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An app crashes every time it starts. After a clean boot it works. What does that show, and what next?",
     "o": [
-      "Another startup program or service conflicts; turn half back on at a time",
+      "A startup program or service conflicts with it; turn half back on at a time",
       "The app's files are damaged; uninstall the app and install it again",
       "Windows system files are damaged; run `sfc /scannow` and restart the computer",
       "The hardware is failing; run a memory test"
@@ -901,7 +901,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Which of these is the strongest sign that an email is phishing?",
     "o": [
-      "It says your account closes today, and its link leads to another site",
+      "It says your account closes today, and its link is not the company's",
       "It comes from a colleague you know and has a meeting invitation for next week",
       "It has the company logo and a full signature block under the text",
       "It arrived outside office hours"

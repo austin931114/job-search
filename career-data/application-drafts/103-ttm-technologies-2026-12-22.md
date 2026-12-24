@@ -8,7 +8,7 @@ Not submitted yet (prepared 2026-12-22 for the owner's no-cap batch 3).
 - **CV:** output/103-ttm-procurement-buyer-cv-yong-nan-chang-2026-12-22.pdf
 - **Report:** reports/103-ttm-technologies-2026-12-22.md (3.6/5, Apply)
 - **Pay posted:** $54,785 - $91,309, plus possible bonus. **Location:** Sterling, VA (Loudoun County), on-site in the plant office.
-- **ITAR:** access to ITAR product and data is limited to "US Citizens and US Permanent Residents".
+- **Export control:** the posting names ITAR, EAR and OFAC compliance.
 
 ## Form questions and answers
 

@@ -536,7 +536,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "AI and machine learning are two names for the same thing: software that learns from data. Deep learning is the part of it that writes text.",
       "Machine learning is the broad field, and AI is the part of it that uses neural networks.",
-      "AI is the broad field, machine learning is the part that learns from data, and deep learning is machine learning with neural networks.",
+      "AI is the broad field, machine learning is the part that learns from data, and deep learning is machine learning with deep neural networks.",
       "Deep learning is AI with rules written by experts, and machine learning is AI that learns from data."
     ],
     "a": [
