@@ -378,7 +378,9 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('the choice on My plan counts for every question, and an address can ask for another mode', [goto('learn.html?topic=dns&role=support', deepPlan).key('ArrowRight').key('ArrowRight').at('[data-depth][aria-pressed="true"]'), goto('learn.html?topic=dns&depth=quick&role=support', deepPlan).key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
   const code = goto('learn.html?q=' + encodeURIComponent('coding#spring') + '&role=support').click('[data-depth="deep"]').click('[data-act]').box.querySelector('.deep pre');
   same('code is drawn line by line, and no word in it gets an explanation', [code && code.getAttribute('data-nogloss'), code && code.querySelectorAll('.ln').length > 5], ['', true]);
-  const table = goto('learn.html?q=sup-dep-basics&role=support').click('[data-depth="deep"]').click('[data-act]').box.querySelector('.deep table'), cell = table.querySelectorAll('td')[1];
+  const more = goto('learn.html?q=sup-dep-basics&role=support').click('[data-depth="deep"]').click('[data-act]');
+  more.box.querySelectorAll('details[data-fill]').forEach((e) => { e.open = true; });
+  const table = more.box.querySelector('table'), cell = table.querySelectorAll('td')[1];
   same('on a phone each row of a table with 3 columns stands as a text with the names of its columns', [table.className, table.querySelectorAll('thead tr').length, table.querySelectorAll('tbody th, thead td').length, cell.getAttribute('data-l')], ['stack', 1, 0, table.querySelectorAll('th')[1].textContent + ':']);
   const d = t.box.querySelector('details[data-fill]');
   same('a closed part is drawn when it opens', [d.querySelector('.in').kids.length, (d.open = true, d.querySelector('.in').kids.length > 0)], [0, true]);
