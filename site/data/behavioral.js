@@ -458,7 +458,7 @@ window.BEHAVIORAL = {
      "role": "support",
      "kind": "note",
      "label": "Online assessment",
-     "text": "The Work Styles Survey is built on the Leadership Principles. You pick which of two statements describes you, or say how well a statement fits you. Amazon's assessments page says these take 10 to 20 minutes; one invitation said about 10. The Work Simulation asks for decisions based on the same principles. Amazon's page says 20 minutes to one hour; one invitation said about 20. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
+     "text": "The Work Styles Survey is built on the Leadership Principles. You pick which of two statements describes you, or say how well a statement fits you. Amazon's assessments page says these take 10 to 20 minutes. The Work Simulation asks for decisions based on the same principles. Amazon's page says 20 minutes to one hour. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
      "src": [
       "https://atoz.amazon/en-us/jobs/hiring-process/assessments",
       "https://www.aboutamazon.com/about-us/leadership-principles",
