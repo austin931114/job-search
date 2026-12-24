@@ -8,6 +8,7 @@
       group: "tech",
       imp: "more",
       title: "The technical talk without code",
+      why: "46 of the 76 reports have a round called technical interview, and in at least 13 of them people wrote code, so ask which kind yours is. [[tally]] Clear explaining counts as much as knowing: the wrong balance between technical depth and selling is among the reasons for a no that come up most in our second count, though every count there is small. [[tally_se]]",
       terms: ["rest-api", "http-status-code", "join-fan-out", "webhook"],
       see: "web#t-web-open design#t-basics web#t-web-status",
       what: "For about an hour, a future colleague asks how systems work. You explain, compare and find faults out loud. Nobody writes code, and clear explaining counts as much as knowing.",

@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Oracle HCM, Oracle Recruiting Cloud and OTBI are preferred and new to you.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the recruiter asks why Hilton and why hospitality.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: a hiring manager interview follows the recruiter screen in Hilton analyst reports, with past data work and a tool-rating question [candidate reports only] ([6] [7]).
+- More important: [HR and benefits data: recruiting funnels, headcount plans and enrollment](../../site/subject.html?id=hr-data) `hr-data`: time to fill, offer acceptance and requisition aging, headcount against plan, hiding small groups in HR reports, and Oracle Recruiting Cloud basics, for the posting's recruiting and workforce reports.
 - Less important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: OTBI subject areas, for the Oracle gap.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why turnover rose this month.
 - Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: trends and simple forecasts.
@@ -133,7 +134,7 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: Hilton's own tips ask for a thank-you note after the interview ([2]).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: where Hilton analyst and HR data reports describe the technical step (2023 to 2026), it is a data case presented with slides or Power BI, plus a DAX question in 2024, not an algorithm puzzle; Hilton's own tips describe a recruiter prescreen and behavioral interviews; and the posting requires Excel and names only SQL besides it ([1] [2] [4] [5] [6] [7]).
 
-Missing from the site: recruiting funnel metrics (time to fill, offer acceptance, requisition aging), which the posting's recruiting reports need; workforce forecasting (headcount plan versus actual), named in the posting; rules for hiding small groups in HR reports (the site covers small-count suppression only for public data, in Public sector data); Oracle Recruiting Cloud basics.
+Missing from the site: a workforce forecasting method (how to project headcount ahead, not only compare it with the plan), named in the posting.
 
 ## Gaps and how to answer them (Less important)
 
