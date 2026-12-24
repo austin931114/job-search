@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* Practice only: three choices in a row of cards, and the kinds of tasks in two columns on a wide screen. */
+main.one { padding-bottom: 2.5rem; }
+.nextup .pick, .choice .pick { margin-bottom: 0.8rem; }
+.nextup h2, .choice h2 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+.choice { margin: 0 0 1.5rem; }
+.choice > p { margin: 0 0 1rem; color: var(--muted); }
+.choice.card { padding: 1.25rem 1.5rem 1.5rem; }
+.choice .btn { min-height: 2.75rem; }
+.what { min-height: 1.4rem; margin: 0 0 0.9rem; }
+.what .hint { margin: 0; color: var(--muted); }
+.chosen { display: flex; align-items: center; gap: 1rem; margin: 0; font-weight: 600; }
+.two { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 0; }
+.two li + li { border-top: 0; }
+.two li:nth-child(n + 3) { border-top: 1px solid var(--hair); }
+.two li:nth-child(odd) { border-right: 1px solid var(--hair); }
+.rows2.two li > a { min-height: 54px; }
+.choice details.fold { border-top: 0; }
+@media (max-width: 40rem) {
+  .two { grid-template-columns: 1fr; }
+  .two li + li { border-top: 1px solid var(--hair); }
+  .two li:nth-child(odd) { border-right: 0; }
+  .choice.card { padding: 1rem 1.15rem 1.15rem; }
+}
+</style>
+</head>
+<body>
+<main id="main" class="one"><p class="muted">Loading.</p></main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="practice.js"></script>
+<script>
+// Practice: a mock interview (the main one), a quick quiz, or a task. Each choice becomes the address of mock.html, quiz.html,
+// case.html or scenarios.html. The plan is the one in the address, else the one opened last.
+(function () {
+  'use strict';
+  var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, esc = P.esc, main = document.getElementById('main');
+  A.ready(function () {
+    P.nav('practice.html');
+    var plan = X.plan(), again = X.notYet().length, first = plan ? 'plan' : 'topic', offer = X.offers(plan, 4);
+    var mock = { from: first, topic: '', n: 5 }, quiz = { from: first, topic: '' };
+
+    function from(id, list) {
+      return '<div class="pick" role="group" aria-label="Which questions" id="' + id + '">' + list.map(function (c) { return c ? '<button type="button" data-from="' + c[0] + '"' + (c[2] ? ' disabled' : '') + '>' + esc(c[1]) + '</button>' : ''; }).join('') + '</div>';
+    }
+    main.innerHTML = '<h1>Practice</h1>' +
+      '<section class="nextup" id="mock"><h2>Mock interview</h2><p>Answer real questions out loud, one after another.</p>' +
+      from('mFrom', [plan && ['plan', 'From my plan'], ['topic', 'A topic'], ['again', again ? 'Rated Not yet (' + again + ')' : 'Rated Not yet', !again]]) + '<div class="what"></div>' +
+      '<div class="pick" role="group" aria-label="How many" id="mMany"><button type="button" data-n="5">5 questions</button><button type="button" data-n="10">10 questions</button></div>' +
+      '<a class="btn primary big go">Start</a></section>' +
+      '<section class="card choice" id="quiz"><h2>Quick quiz</h2><p>Multiple choice. For online tests, or to check facts in 5 minutes.</p>' +
+      from('qFrom', [plan && ['plan', 'From my plan'], ['topic', 'A topic'], ['missed', 'The ones I missed']]) + '<div class="what"></div><a class="btn go">Start 10 questions</a></section>' +
+      '<section class="choice" id="tasks"><h2>Tasks</h2><p>Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.</p><div id="kinds"></div></section>' +
+      '<details class="fold" id="mine"><summary>My results</summary><div>' + X.results(10) + '</div></details>';
+
+    // One card: the choice that is pressed, what it holds, and the address behind Start. A topic is searched first.
+    function wire(box, st, what, href, only) {
+      var line = box.querySelector('.what'), go = box.querySelector('.go'), id = box.id + 'Topic';
+      function draw(focus) {
+        [].forEach.call(box.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
+        [].forEach.call(box.querySelectorAll('[data-n]'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-n')) === st.n)); });
+        if (st.from === 'topic' && !st.topic) {
+          if (!line.querySelector('input')) X.topicField(line, { id: id, offer: offer, only: only, on: function (t) { st.topic = t; draw(); go.focus(); } });
+          if (focus) line.querySelector('input').focus();
+        } else line.innerHTML = st.from === 'topic' ? '<p class="chosen">' + esc(A.topic(st.topic).name) + ' <button type="button" class="other">Change</button></p>' : what() ? '<p class="hint">' + esc(what()) + '</p>' : '';
+        if (st.from === 'topic' && !st.topic) go.removeAttribute('href'); else go.href = href();
+        go.setAttribute('role', 'button');
+      }
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('button'), l = e.target.closest('.go');
+        if (l && !l.getAttribute('href')) { e.preventDefault(); draw(true); return; }
+        if (!b || b.hasAttribute('data-topic')) return;
+        if (b.hasAttribute('data-from')) { st.from = b.getAttribute('data-from'); draw(st.from === 'topic'); }
+        else if (b.hasAttribute('data-n')) { st.n = Number(b.getAttribute('data-n')); draw(); }
+        else if (b.classList.contains('other')) { st.topic = ''; draw(true); }
+      });
+      draw();
+      return draw;
+    }
+    function names(refs) {
+      var all = X.uniq(refs.map(A.topicOf)).map(function (t) { return A.topic(t).name; });
+      return all.slice(0, 2).join(', ') + (all.length > 2 ? ' and ' + (all.length - 2) + ' more' : '');
+    }
+    wire(document.getElementById('mock'), mock, function () {
+      var c = X.pick({ again: mock.from === 'again', n: mock.n }, plan);
+      return !c || !c.refs.length ? '' : (c.set ? 'Set ' + c.set + ': ' : '') + names(c.refs);
+    }, function () { return mock.from === 'topic' ? A.href.mock({ topic: mock.topic, n: mock.n }) : mock.from === 'again' ? A.href.mock({ again: true, n: mock.n }) : X.mockHref(plan, mock.n); });
+    var redraw = wire(document.getElementById('quiz'), quiz, function () { return ''; }, function () {
+      return X.quizHref(quiz.from === 'topic' ? { topics: [quiz.topic] } : quiz.from === 'missed' ? { mode: 'missed' } : { plan: plan });
+    }, function (id) { return A.topic(id).quiz > 0; });
+
+    // The four kinds of ask.js are known at once. The types of the other tasks are counted when their files are there.
+    function tasks(items) {
+      var all = X.kinds(items);
+      function rows(l) { return '<ol class="rows2 two">' + l.map(function (k) { return '<li><a href="' + esc(k.href) + '"><span class="t"><b>' + esc(k.name) + '</b></span><span class="m">' + X.many(k.n, 'task') + '</span></a></li>'; }).join('') + '</ol>'; }
+      document.getElementById('kinds').innerHTML = rows(all.slice(0, 6)) + (all.length > 6 ? '<details class="fold"><summary>Other kinds of tasks <span>' + (all.length - 6) + '</span></summary>' + rows(all.slice(6)) + '</details>' : '');
+    }
+    tasks([]);
+    P.fetchFiles(P.kinds(['scenarios']), function () { tasks(P.forRole(window.SCEN || [])); });
+
+    // The missed quiz questions of all devices, counted after the page is there.
+    P.answers(function (log) {
+      var known = {}, st = window.Learn.states(log, { qstats: P.load().qstats }), n, b = document.querySelector('[data-from="missed"]');
+      Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { known[id] = true; }); });
+      n = window.Learn.lists(st).missed.filter(function (id) { return known[id]; }).length;
+      b.disabled = !n;
+      b.textContent = 'The ones I missed' + (n ? ' (' + n + ')' : '');
+      if (!n && quiz.from === 'missed') { quiz.from = first; redraw(); }
+    });
+  }, { more: function () { return SP.cardFiles(X.plan()); } });
+})();
+</script>
+</body>
+</html>

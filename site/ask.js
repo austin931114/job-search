@@ -192,7 +192,8 @@
         var x = /<summary>(?:Follow-up \d+: )?([\s\S]*?)<\/summary>([\s\S]*)<\/details>$/.exec(d); return { box: d, q: bare(clean(x[1])), a: x[2].trim() };
       }) };
     }
-    return null;
+    m = /<strong>They ask:<\/strong>([\s\S]*?)<strong>You say:<\/strong>([\s\S]*?)<\/li>/.exec(html || '');
+    return m ? { box: '', ask: plain(m[1]), a: bare(m[2]), next: [] } : null;
   }
   // The answers that a text gives as "Say:" or "You say:", and those to follow-ups, one or two sentences each.
   function lines(html, sp) {
@@ -355,17 +356,30 @@
 
   // ------------------------------------------------------------ the questions of one interview
   function key(o) { return SP().key(o); }
+  // A list needs 220 questions for a full plan of 2 days. When the round has fewer, the questions of the family's other rounds
+  // follow, and then the rest of its topics. They have later: true.
+  var FULL = 220, LATER = { recruiter: ['final', 'tech', 'test'], test: ['tech', 'final', 'recruiter'], tech: ['final', 'test', 'recruiter'], final: ['tech', 'recruiter', 'test'] };
   // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one.
   function famList(fam, kind, text) {
-    var seen = {}, out = [], r = SP().ranked(fam, kind, text), rows = (((window.ASKED || {}).jobs || {})[fam] || {})[kind] || [];
-    function add(ref, n) { ref = moved(ref); if (!own(seen, ref) && topicOf(ref)) { seen[ref] = out.length; out.push({ ref: ref, n: n, freq: freqOf(n) }); } }
-    rows.forEach(function (x) { add(x[0], x[1]); });
-    r.more.concat(r.less).forEach(function (id) { topic(id).core.forEach(function (ref) { add(ref, 0); }); });
+    var seen = {}, out = [], jobs = ((window.ASKED || {}).jobs || {})[fam] || {}, r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
+    function add(ref, n, freq) { ref = moved(ref); if (own(seen, ref) || !topicOf(ref)) return; var x = { ref: ref, n: n, freq: freq }; if (later) x.later = true; seen[ref] = true; out.push(x); }
+    function core(id) { topic(id).core.forEach(function (ref) { add(ref, 0, 0); }); }
+    // A row of asked.js: the ref, its reports for this round, and without any, those for the family's other rounds.
+    (jobs[kind] || []).forEach(function (x) { add(x[0], x[1] || x[2], x[1] ? freqOf(x[1]) : 1); });
+    ids.forEach(core);
     // An employer card: the questions of its topics come first among the questions asked as often.
-    return !text ? out : sorted(out, function (a, b) { return b.freq - a.freq || (r.from[topicOf(b.ref)] === 'card') - (r.from[topicOf(a.ref)] === 'card'); });
+    if (text) out = sorted(out, function (a, b) { return b.freq - a.freq || (r.from[topicOf(b.ref)] === 'card') - (r.from[topicOf(a.ref)] === 'card'); });
+    if (out.length >= FULL) return out;
+    later = true;
+    LATER[kind].forEach(function (k) {
+      (jobs[k] || []).forEach(function (x) { if (x[1]) add(x[0], x[1], 1); });
+      var more = SP().ranked(fam, k, text); more = more.more.concat(more.less); more.forEach(core); ids = ids.concat(more);
+    });
+    uniq(ids).forEach(function (id) { topic(id).extra.forEach(function (ref) { add(ref, 0, 0); }); });
+    return out.slice(0, FULL);
   }
   function textOf(id) { return id ? SP().cardText(id) : null; }
-  // list(o): [{ ref, n, freq }], most asked first. o: { job, card or mix, kind }.
+  // list(o): [{ ref, n, freq, later }], most asked first. o: { job, card or mix, kind }.
   function list(o) {
     var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(SP().mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length, L = index().lists;
     if (!L[id]) { L[id] = makeList(o); LAST = { o: null, by: null }; }

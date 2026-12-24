@@ -260,6 +260,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       .replace(/\b(an )?exercise(s?)\b/g, function (all, an, s2) { return (an ? 'a ' : '') + 'task' + s2; }).replace(/\bExercise(s?)\b/g, 'Task$1').replace(/\bscenario(s?)\b/g, 'situation$1').replace(/\bScenario(s?)\b/g, 'Situation$1')
       .replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\s+([.,;:])(?=\s|$)/g, '$1').replace(/;;/g, ';').replace(/\s+/g, ' ').trim();
   }
+  function sentences(s) { return (s.match(/.+?[.!?]["”)]*(?=\s+["“A-Z(]|$)|.+$/g) || []).map(function (x) { return x.trim(); }); }
   // The first whole sentences, up to max characters. One long sentence ends at a comma.
   function clip(s, max) {
     if (s.length <= max) return s;
@@ -285,10 +286,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function fact(text, what, max) {
     var s = ((text && text.short) || []).map(tidy).filter(function (x) { return FACT[what].test(x); })[0], out = [];
     if (!s) return '';
-    (s.replace(FACT[what], '').match(/.+?[.!?]["”)]*(?=\s+["“A-Z(]|$)|.+$/g) || []).some(function (x) {
-      if (READER.test(x) || NAMED.test(x) || (what === 'why' && /\byou/i.test(x))) return true;
-      out.push(x.trim()); return false;
-    });
+    sentences(s.replace(FACT[what], '')).some(function (x) { if (READER.test(x) || NAMED.test(x) || (what === 'why' && /\byou/i.test(x))) return true; out.push(x); return false; });
     s = clip(out.join(' '), max);
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
@@ -301,7 +299,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   var LAST = /values|culture|team|cross|loop|on-?site|peer|department|behavio/i;
   function stepsOf(text, kind) {
     return ((text.steps || {}).rows || []).filter(function (r) {
-      var n = tidy(r[0]);
+      var n = tidy(r[0]).replace(/\([^)]*\)/g, '').trim();
       if (!n || NO.test(n)) return false;
       if (kind === 'recruiter') return CALL.test(n) && !LEAD.test(n);
       if (kind === 'test') return TEST.test(n) && !/^take-?home/i.test(n);
@@ -310,7 +308,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     });
   }
   // The text of a round without its remarks on where its numbers come from.
-  function plainOf(s) { return tidy(s).split(/(?<=[.!?])\s+/).filter(function (x) { return !/\bsheets?\b|question bank|research note/i.test(x); }).join(' '); }
+  function plainOf(s) { return sentences(tidy(s)).filter(function (x) { return !/\bsheets?\b|question bank|research note/i.test(x); }).join(' '); }
   // One interview: what happens, what decides it, what to practice, a fact for "Why us?", and what to ask them.
   function aboutOne(x) {
     var t = x.text, k = x.kind.id, steps = t ? stepsOf(t, k).slice(0, 3) : [], sheets = SP.sheets(x.job.id, k).filter(function (s) { return s.what; }), h = '', ask, all;

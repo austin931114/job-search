@@ -14,7 +14,8 @@
   'use strict';
   // The groups in their usual order: the key, the name on screen, one and many of them.
   var KINDS = [['questions', 'Questions', 'question', 'questions'], ['topics', 'Topics', 'topic', 'topics'], ['jobs', 'Employers and jobs', 'job', 'employers and jobs'], ['words', 'Words', 'word', 'words'], ['tasks', 'Tasks', 'task', 'tasks']];
-  var TASK = { fault: 'Find the cause', role: 'Answer the customer', judge: 'Choose the best response', mc: 'Read and decide', rank: 'Put in order', write: 'Write a reply', sql: 'Write the query', script: 'Write a command or a script', calc: 'Calculate', debug: 'Find the cause', design: 'Design', 'case': 'Business case' };
+  // The kinds of tasks, with the names of practice.html (practice.js KINDS) and case.html (Ask.KINDS).
+  var TASK = { fault: 'Find the cause', role: 'Answer the customer', design: 'Design a solution', self: 'Write it yourself', script: 'Write a script or a command', sql: 'Write SQL', mc: 'Read and decide', debug: 'Read and decide', write: 'Write a reply', judge: 'Pick the best answer', 'case': 'Business case', calc: 'Work out the numbers', rank: 'Put the steps in order' };
   var FREQ = ['', 'Asked sometimes', 'Asked often', 'Asked very often'];
   function P() { return window.Prep; }
   function split(s) { return (s || '').split(/\s+/).filter(Boolean); }
@@ -58,24 +59,27 @@
     function put(w, d, g) { var p = post[w] || (post[w] = { d: [], g: [] }); p.d.push(d); p.g.push(g); }
     function doc(kind, own, x) { x.kind = kind; x.own = own; docs.push(x); add(own, OWN); return x; }
     function add(s, g) { var d = docs.length - 1; stems(s).forEach(function (w) { put(w, d, g); }); }
-    var topics = rows(S.topics).map(function (r) { return { id: r[0], name: text(r[1]), also: r[2] || '' }; });
+    var groups = S.groups.split('\n'), topics = rows(S.topics).map(function (r) { return { id: r[0], name: text(r[1]), group: groups[r[2]], also: r[3] || '', n: 0 }; });
     var files = split(S.files), jobs = {};
     // Questions first: the lists of words in S.deep count from the first one.
-    rows(S.questions).forEach(function (r) { var t = topics[r[1]]; doc('questions', text(r[3]), { id: r[0], ref: r[0], t: t, n: Number(r[2]) || 0 }); add(t.name + ' ' + t.also, TOPIC); });
+    rows(S.questions).forEach(function (r) { var t = topics[r[1]]; t.n++; doc('questions', text(r[3]), { id: r[0], ref: r[0], t: t, n: Number(r[2]) || 0 }); add(t.name + ' ' + t.also, TOPIC); });
     [['deepAlso', ALSO], ['deepTitle', TITLE], ['deepPoint', POINT], ['deepShort', SHORT]].forEach(function (l) {
       split(S[l[0]]).forEach(function (x, i, all) { if (i % 2) { var d = -1; unpack(x).forEach(function (n) { d += n + 1; put(all[i - 1], d, l[1]); }); } });
     });
     rows(S.more).forEach(function (r) { var t = topics[r[1]]; doc('questions', text(r[2]), { id: r[0] + ':' + r[1] + ':' + r[2], more: r[0], t: t, n: -1, check: text(r[3] || '') }); add(t.name + ' ' + t.also, TOPIC - 1); });
-    topics.forEach(function (t) { doc('topics', t.name, { id: t.id, t: t, n: 0 }); add(t.also, ALSO); });
+    topics.forEach(function (t) { doc('topics', t.name, { id: t.id, t: t, n: 0 }); add(t.also, ALSO); add(t.group, TOPIC); });
     rows(S.jobs).forEach(function (r) { jobs[r[0]] = r; doc('jobs', r[1], { id: r[0], job: r[0], role: r[4], also: r[2] + ', ' + r[3], line: r[3], rx: new RegExp(r[5], 'i'), n: 0 }); add(r[2] + ' ' + r[3] + ' ' + r[0], ALSO); });
     rows(S.cards).forEach(function (r) { var j = jobs[r[3]] || []; doc('jobs', r[1] + ': ' + r[2], { id: r[0], card: r[0], job: r[3], role: j[4], employer: r[1], also: r[1], line: j[1] || '', n: 0 }); add(j[1] || '', TOPIC); });
     rows(S.words).forEach(function (r) { doc('words', r[1], { id: r[0], full: text(r[2]), t: topics[r[4]], file: files[r[5]], mean: r[6], text: text, n: 0 }); add(text(r[2]) + ' ' + r[3], ALSO); });
     rows(S.tasks).forEach(function (r) { var t = topics[r[1]]; doc('tasks', text(r[3]), { id: r[0], t: t, type: r[2], says: text(r[4] || ''), n: 0 }); if (r[4]) add(text(r[4]), TITLE); if (t) add(t.name + ' ' + t.also, TOPIC - 1); });
     // Words that mean the same: each way to say it finds the others. A way is a list of word stems.
-    split(S.same.replace(/ /g, '_').replace(/\n/g, ' ')).forEach(function (l) {
-      var ways = l.split('|').map(function (x) { return words(x.replace(/_/g, ' ')).map(stem); });
+    function same(l) {
+      var ways = l.map(function (x) { return words(x).map(stem); });
       ways.forEach(function (w) { var k = w[0]; (at[k] = at[k] || []).push({ way: w, all: ways }); });
-    });
+    }
+    S.same.split('\n').forEach(function (l) { same(l.split('|')); });
+    // A short form and its full name, from the list of words.
+    docs.forEach(function (x) { if (x.kind === 'words' && x.full && /^[A-Z0-9][A-Za-z0-9]{1,5}$/.test(x.own)) same([x.own, x.full]); });
     var list = Object.keys(post);
     IX = { from: S, docs: docs, post: post, list: list, same: at, rounds: rows(S.rounds), n: docs.length };
     return IX;
@@ -99,8 +103,8 @@
     if (I.post[s]) hit(s, 1);
     var exact = any;
     if (last || !exact) I.list.forEach(function (x) { if (x !== s && x.length > w.length - 1 && (x.indexOf(w) === 0 || x.indexOf(s) === 0 && s.length > 2)) hit(x, 0.55 + 0.35 * s.length / x.length); });
-    if (!any && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && s.indexOf(x) === 0 && s.length - x.length < 4) hit(x, 0.7); });
-    if (!any && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && (near(s, x, false) || near(w, x, false))) hit(x, 0.75); });
+    // Not in any text: one typing mistake, or a longer form of a word that is there.
+    if (!any && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && (near(s, x, false) || near(w, x, false))) hit(x, 0.75); else if (x.length > 3 && s.indexOf(x) === 0 && s.length - x.length < 4) hit(x, 0.5); });
     if (!any && w.length > 4 && last) I.list.forEach(function (x) { if (x.length > 4 && near(s, x, true)) hit(x, 0.6); });
     if (!any && w.length > 2) I.list.forEach(function (x) { if (x.indexOf(s) > 0) hit(x, 0.45); });
     return out;
@@ -117,7 +121,10 @@
       for (var j = 0; j < len; j++) ways[0].push(match(raw[i + j], open && i + j === raw.length - 1));
       if (best) (I.same[st[i]] || []).concat(best).forEach(function (g) {
         if (g !== best && g.way.join(' ') !== best.way.join(' ')) return;
-        g.all.forEach(function (w) { if (w !== g.way) ways.push(w.map(function (x) { var o = {}; o[x] = 0.92; return o; })); });
+        g.all.forEach(function (w) {
+          var l = w.filter(function (x) { return !STOP[x]; });
+          if (w !== g.way && l.length) ways.push(l.map(function (x) { var o = {}; o[x] = 0.92; return o; }));
+        });
       });
       slots.push({ ways: ways });
       i += len;
@@ -138,7 +145,8 @@
           Object.keys(ws).forEach(function (w) {
             var p = I.post[w];
             seen[w] = true;
-            if (p) for (var i = 0; i < p.d.length; i++) { var v = p.g[i] * ws[w]; if (v > one[p.d[i]]) one[p.d[i]] = v; }
+            // A word that also stands in the name of the topic counts a little more.
+            if (p) for (var i = 0; i < p.d.length; i++) { var v = p.g[i] * ws[w], d = p.d[i], had = one[d]; one[d] = !had ? v : v > had ? v + had * 0.2 : had + v * 0.2; }
           });
           if (!low) low = one; else for (var k = 0; k < n; k++) low[k] = Math.min(low[k], one[k]);
         });
@@ -181,7 +189,7 @@
       l.sort(function (a, b) { return b.level - a.level || b.x.n - a.x.n || b.f - a.f; });
       var first = l[0], keep = l.filter(function (r) { return r.cover > first.cover - 0.15 && r.f > first.f * 0.3; });
       // The best group first. An employer or a job by its name, then questions that hold the words themselves.
-      var is = first.x.is === phrase, q = k[0] === 'questions', rank = k[0] === 'jobs' && is ? 4 : q && first.f > 0.75 ? 3 : is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
+      var is = first.x.is === phrase, q = k[0] === 'questions', rank = is && !q && k[0] !== 'words' ? 4 : q && first.f > 0.75 ? 3 : is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
       out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, list: keep.slice(0, max).map(function (r) { return result(r.x); }) });
     });
     // A group that fits much worse than the best one says nothing.
@@ -217,7 +225,7 @@
         r.line = t.name + (x.more === 'see' ? '. If you see this' : '. Short question'); r.more = x.more;
         r.href = H('learn.html', 'topic=' + t.id + '&more=' + x.more + '&find=' + encodeURIComponent(x.own.split(' ').slice(0, 8).join(' ')));
       } else { r.ref = x.ref; r.n = x.n; r.line = t.name + (x.n > 0 ? '. ' + FREQ[x.n >= 10 ? 3 : x.n >= 4 ? 2 : 1] : ''); r.href = H('learn.html', 'topic=' + t.id + '&q=' + encodeURIComponent(x.ref)); }
-    } else if (x.kind === 'topics') { r.topic = x.id; r.href = H('learn.html', 'topic=' + x.id); }
+    } else if (x.kind === 'topics') { r.topic = x.id; r.line = t.n + (t.n === 1 ? ' question' : ' questions'); r.href = H('learn.html', 'topic=' + x.id); }
     else if (x.kind === 'jobs') { if (x.card) r.card = x.card; r.job = x.job; r.role = x.role; r.line = x.line; r.href = plan(r, ''); }
     else if (x.kind === 'words') { r.word = x.id; r.full = x.full; r.file = x.file; r.topic = t ? t.id : ''; r.topicName = t ? t.name : ''; r.line = x.text(x.mean); r.href = H('terms.html#g-' + x.id, 'scope=all'); }
     else { r.task = x.id; r.topic = t ? t.id : ''; r.line = TASK[x.type] + (t ? '. ' + t.name : ''); r.href = /#/.test(x.id) ? H('case.html', 'id=' + encodeURIComponent(x.id)) : H('scenarios.html', 'ids=' + x.id + '&subjects=' + r.topic + '&start=1'); }

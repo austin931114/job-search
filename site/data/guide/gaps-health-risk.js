@@ -6983,7 +6983,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: why the job needs it",
-    "p": "Exiger is FedRAMP authorized and serves 80 or more government and defense organizations. The TAM posting is commercial, but the phone screen tests industry knowledge, and the card's first question to ask is whether any account in the portfolio is a government account with its own data access rules (Exiger card).",
+    "p": "Exiger is FedRAMP authorized and serves 80 or more government and defense organizations. The TAM posting is commercial, but the phone screen tests industry knowledge (Exiger card).",
     "tier": "less"
    },
    {

@@ -8,7 +8,7 @@ The coordinator copied these points from the researchers' final replies, for the
 - Machinify (#128): the job record says on site in Dallas, TX, and lacks the "work from anywhere" line most Machinify jobs carry. The tracker note says to withdraw if an office outside Northern Virginia is required, unless remote work is confirmed. Card: machinify-migration-discovery-analyst.md.
 - Nebius (#97): the posting says only "United States", is not tagged remote, and no Virginia site was found. Ask about location in the first call. Card: nebius-logistics-planning-specialist.md.
 - Oddball (#130): ask which contract this role is on. The new task order runs 2026-12-01 to 2027-03-31, with options to 2027-06-30. Card: oddball-integration-engineer.md.
-- Exiger (#80): ask whether any account in the portfolio is a government account. Card: exiger-technical-account-manager.md.
+- Exiger (#80): ask which industries the accounts in the portfolio are in. Card: exiger-technical-account-manager.md.
 - Keeper Security (#162): a March 2025 report describes a timed personality test and a 50-question cognitive test right after the HR screen [candidate reports only]. Card: keeper-security-technical-implementation-specialist.md.
 - Hologram (#163): a 45 to 60 minute take-home is the second step, after a 15-minute talk with the hiring manager. Card: hologram-solutions-engineer-i.md.
 - Micron industrial engineer (#46): Micron publishes no graduation window for new college grad roles; ask the recruiter about eligibility first. Card: micron-industrial-engineer-new-college-grad.md.

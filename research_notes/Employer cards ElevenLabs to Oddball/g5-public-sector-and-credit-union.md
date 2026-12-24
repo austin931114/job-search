@@ -146,7 +146,6 @@ Candidate reports (Glassdoor, read only as search-result summaries; none for gro
 - Mandarin: searches for Leidos with 面经 and 一亩三分地 returned only Glassdoor pages (0 posts).
 
 ### Inferences
-- The export-control questions on the application are routine.
 - The panel will most likely test the pipeline vocabulary (submissions, awards, bookings, win rate, PWin, gate reviews), CRM data quality, Excel and PowerPoint, and AI automation, because the posting names ChatGPT and Claude as basic skills. Expect "show us how you used AI to automate a report" and "how do you keep AI output correct".
 - "Remote Type: Yes, 10%" with "Location: Reston, VA" is unclear; the earlier "Remote, United States" header looks like the output of the removed page rule, not a remote job. Ask what the 10 percent means.
 

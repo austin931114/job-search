@@ -31,7 +31,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "An agency offers you the same contract two ways: $65 an hour on W2, or $70 an hour corp-to-corp, paid to your own one-person LLC. Before income tax, what does the extra $5 pay for?",
+    "q": "An agency offers you the same contract two ways: $65 an hour on W2, or $70 an hour corp-to-corp, paid to your own one-person LLC, taxed the default way. Before income tax, what does the extra $5 pay for?",
     "o": [
       "About the employer half of Social Security and Medicare, and nothing else.",
       "The employer taxes, plus typical health insurance and some paid time off.",

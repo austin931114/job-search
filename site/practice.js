@@ -170,13 +170,15 @@
     else { job = M.jobs().filter(function (j) { return j.role === P.role; })[0]; refs = job ? A().list({ job: job.id, kind: 'tech' }).map(function (x) { return x.ref; }) : []; }
     return uniq(refs.map(A().topicOf)).filter(Boolean).slice(0, n || 4);
   }
-  // topicField(box, { offer: [ids], on: function (id), id: 'the id of the field', label }): a field, and up to 6 topics as buttons.
+  // topicField(box, { offer: [ids], only: function (id), on: function (id), id: 'the id of the field' }): a field, and up to 6
+  // topics as buttons. only: which topics count, such as those with quiz questions.
   function topicField(box, opts) {
-    box.innerHTML = '<label class="lab" for="' + opts.id + '">' + P.esc(opts.label || 'Which topic?') + '</label><input class="find" type="search" id="' + opts.id + '" placeholder="DNS, SQL, Docker ..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+    function ok(id) { return !opts.only || opts.only(id); }
+    box.innerHTML = '<label class="lab" for="' + opts.id + '">' + 'Which topic?' + '</label><input class="find" type="search" id="' + opts.id + '" placeholder="DNS, SQL, Docker ..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
       '<div class="pick hits" role="group" aria-label="Topics"></div><p class="hint none" role="status"></p>';
     var input = box.querySelector('input'), hits = box.querySelector('.hits'), none = box.querySelector('.none');
     function draw() {
-      var t = input.value.trim(), ids = t ? uniq(M.findSubjects(t).map(function (x) { return x.s.id; })).slice(0, 6) : opts.offer || [];
+      var t = input.value.trim(), ids = t ? uniq(M.findSubjects(t).map(function (x) { return x.s.id; })).filter(ok).slice(0, 6) : (opts.offer || []).filter(ok);
       hits.innerHTML = ids.map(function (id) { return '<button type="button" data-topic="' + P.esc(id) + '">' + P.esc(M.subject(id).name) + '</button>'; }).join('');
       none.textContent = t.length > 1 && !ids.length ? 'No topic has this name. Try a shorter word.' : '';
     }
@@ -186,6 +188,18 @@
     draw();
     return input;
   }
+
+  // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
+  var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
+    'input.find{display:block;width:100%;min-height:48px;margin:0;padding:.6rem 1rem;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm)}' +
+    'input.find:focus{outline:2px solid var(--accent);outline-offset:1px}' +
+    '.pick.hits{margin:.6rem 0 1.1rem}.pick.hits:empty,.none:empty{display:none}' +
+    '.pick button:disabled{opacity:.5}' +
+    '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +
+    '.rows2 li>button:hover{background:var(--hover)}' +
+    '.results{list-style:none;margin:0;padding:0}.results li{display:flex;align-items:center;gap:1rem;max-width:none;margin:0;padding:.55rem 0}.results li+li{border-top:1px solid var(--hair)}' +
+    '.results .t{flex:1;min-width:0;line-height:1.35}.results b{display:block;font-weight:600}.results small{color:var(--muted);font-size:.88rem}.results .m{white-space:nowrap;font-weight:600}';
+  if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
     plan: plan, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,

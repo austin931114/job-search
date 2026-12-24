@@ -262,13 +262,12 @@ Evolv has the heaviest history for a candidate to know: a fired CEO and a revenu
 ## 6. Which five questions to the interviewer would show preparation?
 
 ### Takeaway
-Each set builds on a fact found above: Evolv's Red Accounts team and Gen2 renewals, Exiger's government accounts and fast AI release cycle, Fieldguide's Accelerator and trial balance mapping, Freestar's pubOS analytics and the Stagwell data plan, Kin's Regal agent and cross-sell launches, Nash's webhook model and escalation standard.
+Each set builds on a fact found above: Evolv's Red Accounts team and Gen2 renewals, Exiger's account portfolio and fast AI release cycle, Fieldguide's Accelerator and trial balance mapping, Freestar's pubOS analytics and the Stagwell data plan, Kin's Regal agent and cross-sell launches, Nash's webhook model and escalation standard.
 
 ### Cited Findings
 - The facts behind the questions are cited in sections 3 and 5. The question lists are in each card.
 
 ### Inferences
-- Exiger's first question is about government accounts, asked at the recruiter screen.
 - Fieldguide's first contact should confirm the opening is still active.
 
 ### Gaps
