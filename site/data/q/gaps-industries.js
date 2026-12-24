@@ -536,7 +536,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "The calls cut repeat visits by 3 points",
       "The calls failed, because the clinic did the work",
-      "Results improved; the clinic may explain part of it",
+      "Results improved; the clinic may explain some",
       "Nothing, because 11% is still above the target"
     ],
     "a": [
@@ -1095,7 +1095,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "UFLPA covers goods made wholly or in part in Xinjiang, so one input is enough. To get an exception, the importer of record must follow the federal guidance for importers, answer every CBP question completely, and show by clear and convincing evidence that no forced labor was used; otherwise it can export the goods.",
+    "e": "UFLPA covers goods made wholly or in part in Xinjiang, so one input is enough. To get an exception, the importer of record must follow the federal guidance for importers, answer every CBP question completely, and show by clear and convincing evidence that no forced labor was used; otherwise it can export or destroy the goods.",
     "w": [
       "Finishing the goods elsewhere does not end the presumption.",
       "A statement is not clear and convincing evidence; CBP asks for documents that trace the inputs.",
@@ -1664,7 +1664,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A shopper tells an agent to buy a pair of running shoes if the price drops below $90 this week, using their Visa. Which AP2 records fit before the price drops?",
     "o": [
       "A closed checkout mandate and a closed payment mandate for the current cart",
-      "An open checkout mandate and an open payment mandate with the shopper's limits",
+      "An open checkout and an open payment mandate with the shopper's limits",
       "No mandate until the agent buys, because AP2 records only finished purchases",
       "A payment mandate only, because AP2 does not record what is being bought"
     ],
@@ -2538,7 +2538,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Roku requires apps to fire ad beacons through its ad framework, and with debug output on, the console prints the expanded URLs, the ad XML and each tracker it fires.",
+    "e": "Roku requires apps to fire ad beacons through its ad framework, and with debug output on, the console logs each tracker it fires.",
     "w": [
       "A revenue report gives totals days later, not each call of one ad play.",
       "The phone app is a remote control; it does not carry the TV app's calls.",

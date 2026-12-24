@@ -119,9 +119,11 @@ In order of importance:
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`; no reports either way.
 - Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: for "why Freestar": who keeps how much of an ad dollar, the Google case and the Stagwell deal.
 - Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the Culture Index Survey that the application asked about.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
+- Data lineage as a duty: a current map of how each number moves from a partner's raw feed to the final revenue. The site gives lineage a few lines.
 - A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout. The site teaches the method on other data.
 
 ## Gaps and how to answer them (Less important)

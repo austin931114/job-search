@@ -136,9 +136,11 @@ In order of importance:
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named; no reports either way for data engineers.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the first screen covers pay; give the number from the form.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site: none.
+Missing from the site:
+- Data catalogs, metadata and lineage tools, named in the posting. The site covers the Glue Data Catalog, and gives lineage and governance a few lines.
 
 ## Gaps and how to answer them (Less important)
 

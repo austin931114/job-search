@@ -116,7 +116,7 @@ In order of importance:
 
 Missing from the site:
 - Why a deal does not deliver. A deal has an ID, a floor in CPM and a list of allowed buyer seats; bcat and badv block categories and advertiser domains (as of 2026-12-23; [17]). The site names only a deal's place in the bid request and floors.
-- Ad quality and invalid traffic controls, which the posting requires ([1]): how an exchange filters invalid traffic and screens creatives.
+- Ad quality and invalid traffic controls, which the posting requires: how an exchange filters invalid traffic and screens creatives.
 - Looker Studio (two lines on the site) and GCP Logs Explorer (named once).
 
 ## Gaps and how to answer them (Less important)

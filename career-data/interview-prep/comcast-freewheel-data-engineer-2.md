@@ -129,8 +129,10 @@ In order of importance:
 - Less important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: third-party guides say Comcast's first interview is often a HireVue video (all Comcast roles; [23]); no FreeWheel report has one.
 - Less important: [Object storage outside AWS: B2, R2 and MinIO](../../site/subject.html?id=objstore) `objstore`: minIO, the on-premises object store in the posting's second duty list, and pointing S3 tools at it. Low priority.
 - Less important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: what TV ads look like in the data: quartile events, ad pods and server-side insertion, behind the ad events this team processes.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 
 Missing from the site:
+- Data lineage: tracing a wrong number back through every job that touched it, and finding what a change breaks downstream. Named in the posting; the site gives lineage a few lines.
 - Reading a Spark job in Scala, the language of the team's log application. Low priority, since the posting accepts Python.
 - Teradata, the on-premises warehouse in the posting's second duty list. Low priority.
 

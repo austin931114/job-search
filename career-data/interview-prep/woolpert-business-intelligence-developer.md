@@ -105,10 +105,12 @@ Study sheet for the job family: [Analytics engineer or BI engineer](../../site/p
 - More important: [Employer market: Woolpert](../../site/subject.html?id=market-woolpert) `market-woolpert`: how a design and mapping firm wins and bills work, staff utilization and the net multiplier, and the mapping words (lidar, map layers, coordinate systems, Esri).
 - More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`, [Excel](../../site/subject.html?id=excel) `excel`, [Azure operations](../../site/subject.html?id=azure) `azure`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`, [Git](../../site/subject.html?id=git) `git`, [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: fast queries, Excel, Azure Data Factory, CI/CD and version control, work with business stakeholders, and documentation are all named in the posting.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`; [Tableau and Looker](../../site/subject.html?id=looker) `looker` (named only as an alternative to Power BI); [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Online tests](../../site/subject.html?id=tests) `tests` (a Power BI test is possible; no reports either way); [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (CLEAR and any background check); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`; [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 - Can skip: none; no source shows a round that leaves out a posting topic.
 
 Missing from the site:
 - Microsoft Fabric parts named in the posting beyond OneLake, lakehouses and Direct Lake: Data Warehouse, Dataflows Gen2, Notebooks.
+- Data governance standards applied to Power BI: owners, certified semantic models, sensitivity labels and who may publish. Named in the posting; the site covers row-level security.
 
 ## Gaps and how to answer them (Less important)
 

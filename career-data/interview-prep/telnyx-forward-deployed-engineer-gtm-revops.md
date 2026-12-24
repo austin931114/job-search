@@ -113,7 +113,8 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: usage pricing (Twilio's price per text) and the EU AI Act duty to tell callers they are talking to an AI.
 - Can skip: none. No report shows that a Telnyx round leaves any of these out.
 
-Missing from the site: none.
+Missing from the site:
+- A Slack bot: slash commands, buttons and events. The posting names Slack bots as a bonus; the site covers agents and MCP servers.
 
 ## Gaps and how to answer them (Less important)
 

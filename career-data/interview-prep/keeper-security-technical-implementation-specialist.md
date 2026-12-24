@@ -150,6 +150,7 @@ Missing from the site:
 - Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access and session recording.
 - Directory sync: how a sync tool reads organizational units and groups.
 - Rolling out an endpoint app at scale: pushing a browser extension or a desktop app to every PC by Group Policy or device management.
+- Keeper's own tools named in the posting: Commander, its command line tool; PowerCommander, the PowerShell module; and the .NET SDK.
 
 ## Gaps and how to answer them (Less important)
 

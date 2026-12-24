@@ -133,9 +133,11 @@ In order of importance:
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why a project office role, and why healthcare data.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: one candidate said the recruiter stopped replying, and 884 people had applied by 2026-12-23.
 - Less important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: context for the archive and decommission side of ELLKAY's portfolio: how an old system's data is moved, checked and kept read-only until the system is turned off; no round is known to test it.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 
 Missing from the site:
 - Legacy archiving, as context for ELLKAY's project portfolio (the LKOasis side of the business): an archive that keeps old records viewable after a clinical system is turned off. The site covers the migration side.
+- Data governance for a project office: owners, shared definitions and quality checks for portfolio data. The site has a short part on governance in general.
 
 ## Gaps and how to answer them (Less important)
 

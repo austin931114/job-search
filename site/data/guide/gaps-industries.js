@@ -94,7 +94,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: why the job needs it",
         "tier": "less",
         "ul": [
-          "**ElevenLabs, Forward Deployed Engineer:** the customer case round is solved with its own voice and chat agents (ElevenAgents), so turn-taking, latency and transfers shape any design you draw.",
+          "**ElevenLabs, Forward Deployed Engineer:** the job deploys its own voice and chat agents (ElevenAgents), and a customer case is reported (candidate reports only), so turn-taking, latency and transfers shape any design you draw.",
           "**NICE, AI Interactions Engineer CX:** the job designs, builds and tests AI agents, with dialog flows, intents, personas and prompts, and leads conversational design workshops. Expect voice and handover questions too (inferred, not in the posting).",
           "**Telnyx, Forward Deployed Engineer (GTM):** the posting says its agents run on Telnyx's own voice, messaging and AI APIs, so you build on the speech loop and the phone numbers yourself.",
           "**Kin Insurance, Revenue Operations Analyst (AI agents):** the job runs QA across AI phone agents that qualify callers and transfer them, and listens to call recordings; latency, interruptions and transfers are what you score.",
@@ -110,7 +110,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Listen.** VAD marks speech and silence. Streaming speech to text sends partial transcripts while the caller talks, then a final one.",
           "**Decide the turn is over.** A silence timer (OpenAI's server VAD example waits for 500 ms of silence) or a turn model that also reads the words (Deepgram says its Flux model detects end of turn in about 260 ms). Some systems guess early: Deepgram's Flux sends EagerEndOfTurn so you can start a draft, and TurnResumed if the caller goes on, so you drop it.",
           "**Think.** The language model gets the instructions, the conversation so far and the new words. It streams a reply, or calls a tool such as an order lookup.",
-          "**Fill the wait.** If a tool is slow, the agent says a short line or a filler instead of leaving silence.",
+          "**Fill the wait.** If a tool is slow, the agent says a short line or plays a sound instead of leaving silence.",
           "**Speak.** Text to speech starts on the first sentence, so the caller hears audio before the whole reply exists.",
           "**Keep listening.** If the caller speaks over the agent with more than 'okay' or 'mm-hm', the agent stops the audio, keeps in the history only what was actually spoken, and goes back to listening.",
           "**Hand over or end.** If the task needs a person, a transfer tool moves the call. On a SIP trunk, ElevenLabs offers a conference (the default) or SIP REFER (if the trunk allows it), both cold. Its warm transfer, where the person hears a summary first, needs a Twilio or Exotel number."
@@ -442,7 +442,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: why the job needs it",
         "tier": "less",
         "ul": [
-          "**Talkdesk, Associate Solutions Engineer:** the main test is a panel demo built on a Talkdesk instance for a made-up client, so IVR flows, queues, routing, WEM, average handle time and first contact resolution are the words of every demo. The posting names Amazon Connect, Genesys, NICE and Five9, and the panel has raised competitors.",
+          "**Talkdesk, Associate Solutions Engineer:** the main test is a panel demo built on a Talkdesk instance for a made-up client, so IVR flows, queues, routing, WEM, average handle time and first contact resolution are the words of every demo. The posting names Amazon Connect, Genesys, NICE and Five9, and candidate reports (not confirmed) say the panel raised competitors.",
           "**NICE, AI Interactions Engineer CX:** the posting lists CCaaS, ACD and IVR integrations as an advantage, and NICE's Cognigy AI agents run in CXone or with a rival's contact center.",
           "**Kin Insurance, Revenue Operations Analyst (AI agents):** QA across AI phone agents, dashboards and A/B tests, built on contact center numbers such as transfers and handle time; the posting also names contact center systems among its bonus skills.",
           "**ElevenLabs and Telnyx, Forward Deployed Engineers:** their customers run contact centers, so a design has to fit the customer's queues, transfers and reports.",
@@ -790,8 +790,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: why the job needs it",
         "tier": "less",
         "ul": [
-          "**NICE, Product Solution Consultant (Actimize compliance):** the posting names voice, SIPREC and SBC-based capture and Teams and Microsoft 365 recording, and the peer and technical interviews follow the posting. Expect to sketch recording for a trading floor and to explain what happens when a recorder fails (inferred in its card).",
-          "**Telnyx, Forward Deployed Engineer (GTM):** Telnyx sells voice, messaging, numbers and AI to developers, its own agents run on those APIs, and the posting gives bonus points for telecom and CPaaS (communications platform as a service: voice and messaging APIs) experience. SIP questions have come up in Telnyx support interviews.",
+          "**NICE, Product Solution Consultant (Actimize compliance):** the posting names voice, SIPREC and SBC-based capture and Teams and Microsoft 365 recording, but NICE publishes no interview steps. Be ready to sketch recording for a trading floor and to explain what happens when a recorder fails (inferred in its card).",
+          "**Telnyx, Forward Deployed Engineer (GTM):** Telnyx sells voice, messaging, numbers and AI to developers, its own agents run on those APIs, and the posting gives bonus points for telecom and CPaaS (communications platform as a service: voice and messaging APIs) experience. Candidate reports (not confirmed) mention SIP questions in Telnyx support interviews.",
           "**ElevenLabs, Forward Deployed Engineer:** phone agents connect through Twilio or the customer's SIP trunk, and transfers use a conference or SIP REFER, so customer designs often turn on the trunk.",
           "**Kin Insurance, Revenue Operations Analyst (AI agents):** the posting lists telephony infrastructure among its bonus skills, next to its calling and AI agent tools.",
           "**NICE, AI Interactions Engineer CX:** Cognigy's voice product connects AI agents to phone lines through SIP trunks and speech providers."
@@ -1012,6 +1012,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "ElevenLabs docs: Transfer to number",
         "url": "https://elevenlabs.io/docs/eleven-agents/customization/tools/system-tools/transfer-to-number",
         "why": "Conference transfer by default, and SIP REFER only on trunks that allow REFER (read 2026-12-23)."
+      },
+      {
+        "title": "FCC DA 26-72: Robocall Mitigation Database effective dates",
+        "url": "https://docs.fcc.gov/public/attachments/DA-26-72A1.txt",
+        "why": "The first yearly recertification was due March 1, 2026, and the $100 fee was not yet in effect (read 2026-12-23)."
       }
     ]
   },
@@ -2096,7 +2101,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Options are not revenue yet:** the government may decline them, so a 12-month base with one 12-month option is one year of ARR until the option is exercised.",
           "**Orders come in odd lengths:** a 1-month or 5-month order may bridge a gap or line up dates with the fiscal year, so annualize by days and flag short orders instead of treating each as lasting ARR.",
           "**Renewals follow the buyer's calendar:** a new order often starts days after the old one ends, so a rule that one lapsed day means churn overstates churn; set a grace period, such as 30 days, and write it down.",
-          "**One definition, in the metrics catalog:** which orders count, how to annualize, the grace period, and how ARR ties to the revenue Finance recognizes month by month."
+          "**One definition, in the metrics catalog:** which orders count, how to annualize, the grace period, and how ARR ties to the revenue Finance recognizes."
         ]
       },
       {
@@ -2293,6 +2298,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Onebrief: Business Intelligence Analyst posting",
         "url": "https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f",
         "why": "Metrics catalog, ARR and retention, reconciling operating data with financial reporting (read 2026-12-23)."
+      },
+      {
+        "title": "Microsoft: annual report 2026, Note 1 on revenue",
+        "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+        "why": "Cloud subscriptions are recognized evenly over the contract; distinct on-premises licenses when the software is made available. An example of the rule, not Onebrief's own policy (read 2026-12-23)."
       }
     ]
   },
@@ -2995,8 +3005,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "tier": "more",
         "ul": [
-          "To get a UFLPA exception, the importer of record must follow the federal guidance, answer all of CBP's questions completely, and show by clear and convincing evidence that the goods were not made with forced labor.",
-          "A withhold release order (WRO), the older tool under the Tariff Act's ban on forced labor goods, lets CBP hold goods from a named producer or place; the importer can export them or prove within 3 months that no forced labor was used.",
+          "Two ways out of a UFLPA hold: an applicability review shows by tracing that the law does not cover the goods, while an exception, for goods it does cover, needs clear and convincing evidence of no forced labor.",
+          "A withhold release order (WRO), the older tool under the Tariff Act's ban on forced labor goods, lets CBP hold goods from a named producer or place; the importer can export or destroy them, or prove within 3 months that no forced labor was used.",
           "Under OFAC's 50 Percent Rule, a company owned 50 percent or more in total, directly or indirectly, by blocked persons is blocked even if no list names it, and control without that ownership does not count.",
           "BIS's own 50 percent rule for the Entity List, the Affiliates rule of September 29, 2025, is suspended until January 10, 2027 (as of December 2026).",
           "The Consolidated Screening List on trade.gov searches 13 lists from Commerce, State and Treasury at once with fuzzy name matching, but only the official list confirms a match."
@@ -3009,7 +3019,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**What is a sub-tier supplier, and how do you find one?** A supplier of your supplier, with no contract with you; you find it through bills of materials, supplier surveys, shipping and customs records, and ownership data.",
           "**The tier 1 supplier is clean, but its polysilicon may come from Xinjiang. Does UFLPA apply?** Yes: the presumption covers goods made wholly or in part there, so one input deep in the chain is enough.",
-          "**What does an importer send after a UFLPA hold?** Documents tracing the goods to raw materials (purchase orders, invoices, production and shipping records for each tier) showing no input from Xinjiang or a listed entity; or it exports them.",
+          "**What does an importer send after a UFLPA hold?** For an applicability review, documents tracing each tier to raw materials, with no input from Xinjiang or a listed entity. It can also export or destroy the goods.",
           "**A screening hit shows a similar name. What do you do?** Compare more identifiers with the official entry (address, country, registration number, owners); clear it in writing if they differ, and hold and escalate if it may be the same party.",
           "**What does Exiger do here?** It maps suppliers past tier 1 with its own data and screens them for forced labor, sanctions and ownership risk; in January 2026 it launched forcedlabor.ai, a free lookup tool."
         ]
@@ -3176,7 +3186,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "What does a withhold release order let CBP do, and what can the importer do?",
-        "a": "CBP holds goods from a named producer or place; the importer can export them or prove within 3 months that no forced labor was used."
+        "a": "CBP holds goods from a named producer or place; the importer can export or destroy them, or prove within 3 months that no forced labor was used."
       },
       {
         "q": "How many lists does the Consolidated Screening List search, and does a hit prove a match?",
@@ -3238,6 +3248,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Federal Register: USTR notice of actions in the Section 301 forced labor investigations, 91 FR 47318, July 28, 2026",
         "url": "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies",
         "why": "Economies with forced labor import bans not yet enforced well, and the tariff rates tied to such bans (read 2026-12-23)."
+      },
+      {
+        "title": "CBP: forced labor guidance for importers (June 2026)",
+        "url": "https://www.cbp.gov/sites/default/files/2026-06/fld_importer_guidance_final_06092026_0.pdf",
+        "why": "Applicability review against exception review, and the choice to export or destroy held goods (read 2026-12-23)."
       }
     ]
   },
@@ -3325,7 +3340,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Nebius's Logistics Planning Specialist posting tracks hardware shipments on lanes from Taiwan to EMEA and to the US, and lists exposure to GPU infrastructure and experience with freight, customs and trade compliance as a bonus; a related Nebius logistics project manager posting names export controls and licensing for GPU shipments. A planner must know why a shipment can wait for a license and what the compliance team will ask. TTM Technologies' Procurement Buyer posting (approved, not yet submitted) requires compliance with ITAR, EAR and OFAC. Exiger's posting does not name export rules, though its platform covers trade compliance, so for solutions jobs this section is background."
+        "p": "Nebius's Logistics Planning Specialist posting tracks hardware shipments on lanes from Taiwan to EMEA and to the US, and lists exposure to GPU infrastructure and experience with freight, customs and trade compliance as a bonus; a related Nebius logistics project manager posting names export controls and licensing for GPU shipments. A planner must know why a shipment can wait for a license and what the compliance team will ask. TTM Technologies' Procurement Buyer posting requires compliance with ITAR, EAR and OFAC. Exiger's posting does not name export rules, though its platform covers trade compliance, so for solutions jobs this section is background."
       },
       {
         "part": "deep",
@@ -3550,6 +3565,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Federal Register: USTR proposed Section 301 action on Taiwan, structural excess capacity in manufacturing, 91 FR 79022, December 3, 2026",
         "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24558/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
         "why": "Taiwan's notice, one of 14 proposals published December 3, 2026 (2026-24542 to 2026-24559), each with additional duties on all products of the economy, with exceptions; proposals with comments open, not in force; hearing requests due January 5, 2027 (read 2026-12-23)."
+      },
+      {
+        "title": "CBP: HTS codes exempt from the Section 301 forced labor tariff",
+        "url": "https://content.govdelivery.com/attachments/USDHSCBP/2026/07/23/file_attachments/3723786/Forced%20Labor%20HTS%20LIST.pdf",
+        "why": "Lists servers (8471.50) and their parts (8473.30) under heading 9903.05.86 (read 2026-12-23)."
+      },
+      {
+        "title": "CBP: guidance on the Section 232 duty on advanced chips",
+        "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4047318",
+        "why": "The two performance ranges the duty covers, and the 100 MW test for a US data center (read 2026-12-23)."
       }
     ]
   },
@@ -5236,7 +5261,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Collecting duties at checkout, then shipping DAP. The carrier asks the shopper for the duty again at the door. Shopify lets only DDP-capable carriers buy labels for orders whose duties were collected."
+        "trap": "Collecting duties at checkout, then shipping DAP. The carrier asks the shopper for the duty again at the door. For orders whose duties were collected, Shopify sells the merchant only DDP labels."
       },
       {
         "part": "trap",
@@ -6065,7 +6090,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Unbonding periods vary by asset and are set by each protocol, such as 21 days for ATOM in Coinbase's Prime guide, and many staked assets, ATOM included, earn nothing while unbonding, though ETH keeps earning in the exit queue.",
           "Ethereum slashes provable cheating, such as proposing two blocks for one slot, with a first penalty of 1/4096 of the balance and removal from the validator set, while being offline costs only about the rewards missed.",
           "SEC staff said on 2025-05-29 that protocol staking, custodial staking included, is not an offer of securities, and on 2026-03-17 the Commission, with the CFTC, said the same of protocol staking as it described it.",
-          "Prime Vault can stake without the assets leaving the Vault, but Prime Custody's omnibus wallet cannot stake (as of 2026-12-23)."
+          "Clients can stake from a Prime Vault wallet, but Prime Custody's omnibus wallet cannot stake (as of 2026-12-23)."
         ]
       },
       {
@@ -6088,7 +6113,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Wrong: \"Slashing means losing everything.\" Right: Ethereum's first penalty is 1/4096 of the balance. The stake shrinks a little more over about 36 days, and a lot only if many validators are slashed together. Being offline is not slashing; it costs about what the validator would have earned.",
+        "trap": "Wrong: \"Slashing takes everything.\" Right: Ethereum first takes 1/4096 of the balance, then a little more over 36 days, and a lot only if many validators are slashed together. Offline time there costs only missed rewards.",
         "tier": "less",
         "part": "trap"
       },
@@ -6110,7 +6135,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ol": [
           "The client chooses an asset and an amount in the Vault and approves the staking request.",
-          "The custodian stakes the coins with a validator it runs or has chosen; the coins never leave custody.",
+          "The custodian stakes the coins with a validator it runs or has chosen, and keeps the withdrawal keys.",
           "Rewards build up while the validator works, and are credited to the client.",
           "To unstake, the client asks for it. The validator exits or the delegation ends, and the chain's unbonding period runs. ATOM earns nothing meanwhile, but ETH keeps earning in the exit queue.",
           "When the period ends, the coins are free in the Vault and can be withdrawn or swept, through the usual approvals."
@@ -6193,6 +6218,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Coinbase Help Center: staking ATOM on Prime",
         "url": "https://help.coinbase.com/en/prime/staking/atom",
         "why": "Unbonding period: 21 days (read 2026-12-23)."
+      },
+      {
+        "title": "Coinbase Developer Platform: Prime staking lifecycle",
+        "url": "https://docs.cdp.coinbase.com/prime/concepts/staking/staking-lifecycle",
+        "why": "ETH rewards can continue in the exit queue; a partial withdrawal keeps at least 32 ETH staked (read 2026-12-23)."
       }
     ]
   },
@@ -6716,6 +6746,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Coinbase Help Center: how to secure your onchain wallet",
         "url": "https://help.coinbase.com/en/prime/onchain-wallet/how-to-secure-your-onchain-wallet",
         "why": "Keys are born split 2 of 2 between Coinbase and mobile devices that end users control, and are never exposed or assembled during generation or signing (read 2026-12-23)."
+      },
+      {
+        "title": "OCC: conditional approval 1370, Coinbase's national trust bank",
+        "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-actions/2026/cd1370.pdf",
+        "why": "Final conditional approval on 2026-11-06, and the plan to move the custody business over three years (read 2026-12-23)."
+      },
+      {
+        "title": "SEC proposed rule: broker-dealer custody of tokenized and crypto assets",
+        "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25711/broker-dealer-financial-responsibility-rules-as-applied-to-tokenized-securities-and-non-security",
+        "why": "The second custody proposal, dated 2026-12-08 (read 2026-12-23)."
       }
     ]
   },
@@ -7472,6 +7512,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Databento: Technical Support Engineer (L1) posting",
         "url": "https://job-boards.greenhouse.io/databento/jobs/7676362",
         "why": "First contact for API use, onboarding, authentication, integration and billing; market data familiarity preferred (saved 2026-12-23)."
+      },
+      {
+        "title": "Databento docs: OHLCV schema",
+        "url": "https://databento.com/docs/schemas-and-data-formats/ohlcv",
+        "why": "Daily bars follow UTC dates and can differ from official settlement prices (read 2026-12-23)."
       }
     ]
   },
@@ -7585,7 +7630,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "rows": [
             [
               "ES, stype_in raw_symbol",
-              "Nothing: ES is not a CME raw symbol",
+              "No data, or an error: ES is not a CME raw symbol",
               "ES.FUT with stype_in parent, or ESH7"
             ],
             [
@@ -7595,7 +7640,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "ES.c.0, raw_symbol",
-              "Nothing: the wrong symbol type",
+              "No data, or an error: the wrong symbol type",
               "stype_in continuous"
             ],
             [
@@ -7622,7 +7667,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Deep dive: more follow-up questions",
         "ul": [
-          "**What is open interest?** The number of contracts still open, not yet closed out or delivered. ES.n.0 picks the contract with the most of it.",
+          "**What is open interest?** The number of contracts still open, not yet closed out or delivered. ES.n.0 picks the contract that had the most at the previous day's close.",
           "**Which ES contract trades the most?** Pull ohlcv-1d for ES.FUT and sort by volume, or let ES.v.0 pick it from the previous day's volume."
         ],
         "tier": "less",
@@ -8294,7 +8339,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "**The proxy shows the app's calls but no ad beacons. What next?** Check whether the stream uses SSAI with server-side tracking. If so, the beacons leave the stitcher, so ask for its beacon log and compare it with what played.",
-          "**Where do you see a Roku app's ad calls?** In the Roku's debug console (port 8085) once the app turns on the ad framework's debug output, which prints the expanded URLs, the ad XML and each tracker fired.",
+          "**Where do you see a Roku app's ad calls?** In the debug console (port 8085), once the app turns on the ad framework's debug output, which logs each tracker. Whether it prints the ad XML is not confirmed.",
           "**The app pins its certificate and nothing decrypts. What do you do?** You cannot fix pinning from the device. Ask the app team for a test build that trusts the proxy, and note it in the test report.",
           "**What does a duplicate start look like?** Two start calls for one ad play, often after pause and resume, the Home button or a return from the background; file it with both timestamps.",
           "**How do you check every slot of a pod?** Play the whole break and look for one impression, one start and one complete per ad, in order, each with that ad's own IDs."
@@ -8304,7 +8349,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Wrong: \"Put the Charles certificate on the TV and you see everything.\" Android apps trust it only if they opt in, usually debug builds; pinned apps normally refuse a proxy; Roku's guide needs your own certificate on the player and the server's key."
+        "trap": "Wrong: \"With the Charles certificate on the TV you see everything.\" Android apps must opt in, usually debug builds; pinned apps normally refuse a proxy; Roku's guide needs your own certificate on the player and the server's key."
       },
       {
         "part": "trap",
@@ -8753,6 +8798,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "AIA Contract Documents: instructions for G703",
         "url": "https://help.aiacontracts.com/hc/en-us/articles/1500009308302-instructions-g703-1992-continuation-sheet",
         "why": "Change orders are usually listed separately on the continuation sheet (read 2026-12-23)."
+      },
+      {
+        "title": "Procore: Groundbreak 2026 announcements",
+        "url": "https://www.procore.com/blog/groundbreak-2026-putting-the-future-of-construction-to-work",
+        "why": "The current name, Procore AI; Helix is an earlier name (read 2026-12-23)."
       }
     ]
   },

@@ -8,7 +8,7 @@
 - **Pay:** base $71,925-$102,750; on-target earnings with commission $95,900-$139,000. "This role is also eligible for commission or other variable pay under the sales incentive plan."
 - **Job ID:** Greenhouse 4766281005 (requisition 916)
 - **Posted:** 2026-12-23. "Applications are accepted on a rolling basis until the role is filled."
-- **Clearance:** none. The form asks about location and work eligibility without sponsorship.
+- **Work authorization:** the form asks about location and work eligibility without sponsorship.
 - **Fetched:** 2026-12-23 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/appfire/jobs/4766281005?questions=true)
 
 ---

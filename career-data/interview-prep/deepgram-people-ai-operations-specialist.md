@@ -163,7 +163,7 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: five 2026 reports describe slow or no follow-up ([12] [26]).
 
 Missing from the site:
-- Interview notes (Metaview): what the tool holds, and how it fits beside the applicant tracking system.
+- People systems by name, a plus in the posting: Metaview (interview notes, beside the applicant tracking system), OysterHR, SequoiaOne and Ethena.
 - First-week tasks and a new hire's policy questions as steps of the onboarding workflow. The site covers the records, the accounts, the laptop and the last day.
 - A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events).
 

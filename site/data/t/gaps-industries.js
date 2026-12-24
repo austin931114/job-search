@@ -1853,7 +1853,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A service that collects tracking data from many carriers and modes (APIs, EDI 214 messages, ELDs, driver apps) and gives each shipment standard events and a predicted ETA.",
     "ex": "Nebius's planning posting collects ETAs, tracking milestones and delays from its TMS, Project44 and Jira.",
     "vs": "A TMS plans and pays for freight; a visibility platform watches it move and warns when it runs late.",
-    "test": "Tracking never started on a load. What do you check first? The setup: the carrier, an equipment identifier such as a trailer or plate number, and the pickup appointment window.",
+    "test": "Tracking never started on a load. What do you check first? The setup: the carrier, an equipment identifier such as a driver's phone or plate number, and the pickup appointment window.",
     "see": [
       "tms",
       "tracking-milestone",
@@ -2184,7 +2184,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "WRO"
     ],
     "short": "A CBP order to hold imports of goods it has reason to believe were made with forced labor by a named producer or in a named place, under the Tariff Act's ban on forced labor goods (19 U.S.C. 1307).",
-    "ex": "Goods held under a WRO can be exported, or released if the importer proves within 3 months that no forced labor was used.",
+    "ex": "Goods held under a WRO can be exported or destroyed, or released if the importer proves within 3 months that no forced labor was used.",
     "vs": "A finding is stronger: CBP can seize the goods. The UFLPA presumption needs no order for each producer.",
     "test": "What can an importer do with goods held under a WRO? Export or destroy them, or submit proof of admissibility, within 3 months of import.",
     "see": [
@@ -2524,8 +2524,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Section 301"
     ],
     "short": "Extra US import duties that USTR (the US Trade Representative) sets after investigating another economy's practices; since July 24, 2026 they cover most goods from 60 economies that lack an enforced ban on imports made with forced labor.",
-    "ex": "Since July 24, 2026 goods from Taiwan pay their normal duty plus a Section 301 duty that brings the total to 10 percent, unless an annex of the July 28, 2026 notice exempts them.",
-    "vs": "A Section 232 duty is set by product for national security, such as the 25 percent on certain advanced chips since January 15, 2026 (chips for US data centers are exempt); a Section 301 duty answers another economy's practices and is set by country.",
+    "ex": "Since July 24, 2026 goods from Taiwan pay their normal duty plus a Section 301 duty that brings a lower total up to 10 percent. The exemption list includes servers (HTS 8471.50).",
+    "vs": "A Section 232 duty is set by product for national security, such as the 25 percent on certain advanced chips since January 15, 2026 (chips for large US AI data centers are exempt); a Section 301 duty answers another economy's practices and is set by country.",
     "test": "Does a Section 301 duty depend on the HTS code or on the country of origin? Both: the country decides whether it applies and at what rate, and the HTS code decides whether an annex exempts the product.",
     "see": [
       "country-of-origin",
@@ -3126,7 +3126,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Function API",
       "Function APIs"
     ],
-    "short": "Small programs, written in Rust or JavaScript and compiled to WebAssembly, that Shopify runs during checkout for discounts, delivery and payment rules and cart checks.",
+    "short": "Small programs, written in Rust, JavaScript or another language that compiles to WebAssembly, that Shopify runs during checkout for discounts, delivery and payment rules and cart checks.",
     "ex": "A Function hides cash on delivery for orders over $500.",
     "vs": "Functions took over from Shopify Scripts, which retired on 2026-06-30; merchants now use apps that provide functions.",
     "test": "Can a store without Plus use a custom app with Functions? No: only Plus; public App Store apps with Functions work on any plan.",
@@ -4509,9 +4509,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "proof of stake"
     ],
     "short": "Locking a proof of stake coin behind a validator, which uses it as a security deposit; the network pays rewards and can slash it for cheating.",
-    "ex": "Prime Vault clients can stake ETH without the assets leaving the Vault.",
+    "ex": "Prime Vault clients can stake ETH from their Vault wallet.",
     "vs": "Liquid staking adds a receipt token that can be traded; with plain protocol staking the coins cannot move until they are unstaked.",
-    "test": "Can staked ETH be sold right away? No: it must exit the validator set and finish unbonding first.",
+    "test": "Can staked ETH be sold right away? No: it must be unstaked first, and the request waits in Ethereum's exit queue.",
     "see": [
       "unbonding-period",
       "slashing"
@@ -4540,10 +4540,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "unbonding period",
       "unstaking"
     ],
-    "short": "The wait between asking to unstake and getting the coins back, with no rewards meanwhile; 21 days for ATOM in Coinbase's Prime guide.",
+    "short": "The wait between asking to unstake and getting the coins back; 21 days for ATOM in Coinbase's Prime guide.",
     "ex": "To have ATOM out of the Vault by January 31, start unstaking by January 7: 21 days of unbonding, then approvals and a processing batch, with three spare days.",
     "vs": "Ethereum's exit wait depends on a queue and changes with demand; Cosmos (ATOM) has a fixed unbonding period.",
-    "test": "Does a staked asset earn rewards while unbonding? No.",
+    "test": "Does a staked asset earn rewards while unbonding? Often not: ATOM earns nothing, but ETH keeps earning in the exit queue.",
     "see": [
       "crypto-staking"
     ],
@@ -4856,7 +4856,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "Replacing a token with a new one, on a new contract or chain, usually at a fixed ratio; the custodian converts balances or tells clients what to do before a cut-off.",
     "ex": "In November 2026 Prime Trading converted VELO to new AERO at about 0.044 each, but Prime Vault balances did not convert.",
     "vs": "A delisting ends support; a migration keeps support but swaps the asset.",
-    "test": "What did a Vault client have to do in the AERO migration? Move AERO or VELO to Prime Trading before November 2, or withdraw it.",
+    "test": "What did a Vault client have to do in the AERO migration? Move the tokens to Prime Trading before November 2 to have them converted, or withdraw the AERO.",
     "see": [
       "asset-delisting",
       "prime-vault"
@@ -5604,7 +5604,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "continuous contract",
       "continuous symbol"
     ],
-    "short": "A Databento symbol, such as ES.c.0, that picks one contract each day by a rule: nearest expiry (c), most open interest (n) or most volume (v).",
+    "short": "A Databento symbol, such as ES.c.0, that picks one contract each day by a rule: nearest expiry (c), or the previous day's highest open interest (n) or volume (v).",
     "ex": "On 2026-12-21, ES.c.0 mapped to ESH7.",
     "vs": "A parent symbol (ES.FUT) asks for every contract at once, a continuous symbol for one at a time. Prices are not adjusted at a roll.",
     "test": "Why does ES.c.0 jump at a roll? It switches contracts, and the old prices are not adjusted.",
@@ -5636,7 +5636,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "open interest"
     ],
     "short": "The number of futures or options contracts still open: not yet closed out or delivered.",
-    "ex": "ES.n.0 picks the ES contract with the most open interest.",
+    "ex": "ES.n.0 picks the ES contract with the most open interest at the previous day's close.",
     "vs": "Volume counts contracts traded in a period; open interest counts positions still open.",
     "test": "Can open interest fall on a busy day? Yes, if traders close more positions than they open.",
     "see": [
@@ -5699,7 +5699,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "ts_in_delta"
     ],
     "short": "Databento's two main timestamps: ts_event, when the venue's matching engine got the event, and ts_recv, when Databento's capture server got the packet.",
-    "ex": "Sort merged data by ts_recv, which always increases for a symbol.",
+    "ex": "Sort merged data by ts_recv, which never goes backwards for a symbol; use a stable sort, because records can share one.",
     "vs": "ts_in_delta is how long before ts_recv the venue sent the message.",
     "test": "Which timestamp can go backwards? ts_event, because the venues' clocks are not adjusted.",
     "see": [
