@@ -1,7 +1,8 @@
 // Where the addresses of the old pages lead now: window.OldLinks. Bookmarks, saved addresses and links in the texts still name
 // subject.html, guide.html, interview.html, prepare.html, subjects.html and study.html.
 //   to(href)     the new address of such a link. Every other link comes back as it is.
-//   fix(root)    rewrites these links inside an element, and gives each link between the site's own pages a role.
+//   fix(root)    rewrites these links inside an element, and gives each link between the site's own pages the reader's role.
+//                fixed(href, role) does the same for one address.
 //   read(href)   what to() found: { href, page, old, topic, q, task, lost }. lost names each part of the address that leads
 //                nowhere, such as "#t-dsn". tests/links-test.js reads it.
 //   place(key)   where a text is now: { topic, q, task }. key: "network#dns", "network#t-dns", "network#p-partial", a section
@@ -198,15 +199,22 @@
 
   // ------------------------------------------------------------ in a page
   // A rewritten link takes the reader's role: a topic is the same for every role, and another role in its address would change
-  // what the quiz shows from then on. A link to a page that stays keeps the role that it names.
+  // what the quiz shows from then on. A link to a page that stays keeps the role that it names. The lists of words and tasks
+  // show one role, and are empty for a role without such items, so a link from a text asks for all roles (the reader's come first).
+  function fixed(h, role) {
+    var r = read(h), a = r.page && role ? parse(r.href) : null, mine = a && (r.old || !own(a.q, 'role')), pairs;
+    if (!mine) return r.href;
+    pairs = a.keys.filter(function (k) { return k !== 'role'; }).map(function (k) { return [k, a.q[k]]; });
+    if (/^(terms|scenarios)\.html$/.test(a.page) && (a.q.topic || a.q.types) && !a.q.scope && role !== 'all') pairs.push(['scope', 'all']);
+    return write(a.at, a.page, pairs.concat([['role', role]]), a.hash);
+  }
   function fix(root) {
     var role = window.Prep && window.Prep.role;
     Array.prototype.forEach.call((root || document).querySelectorAll('a[href]'), function (el) {
-      var h = el.getAttribute('href'), r = read(h), n = r.href, a = r.page && role ? parse(n) : null;
-      if (a && (r.old || !own(a.q, 'role'))) n = write(a.at, a.page, a.keys.filter(function (k) { return k !== 'role'; }).map(function (k) { return [k, a.q[k]]; }).concat([['role', role]]), a.hash);
+      var h = el.getAttribute('href'), n = fixed(h, role);
       if (n !== h) el.setAttribute('href', n);
     });
   }
 
-  window.OldLinks = { to: to, fix: fix, read: read, place: place, parse: parse };
+  window.OldLinks = { to: to, fix: fix, fixed: fixed, read: read, place: place, parse: parse };
 })();
