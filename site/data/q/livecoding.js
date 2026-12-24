@@ -929,7 +929,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more" },
     "q": "Return a list in which each item is the product of all the other numbers. Why not multiply everything once and divide by each number?",
     "o": [
-      "A zero breaks it; use the products to the left and right of each item",
+      "A zero breaks it; use products to the left and right of each item, in O(n)",
       "Division is not allowed in Python for whole numbers",
       "It is fine: multiplying once and dividing by each number is the best answer",
       "Division is O(n squared)"
@@ -1001,7 +1001,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more" },
     "q": "Can the letters of a word be rearranged into a palindrome? Which check is quickest?",
     "o": [
-      "Count the letters: at most one may appear an odd number of times",
+      "Count the letters in a hash map: at most one may have an odd count",
       "Try every order of the letters, and test each one",
       "Sort the letters, and compare the sorted word with its own reverse",
       "Check that the first and the last letters are equal"

@@ -184,7 +184,7 @@ The brief said not to edit the existing industry texts, which another session wa
 15. Sardine (`sardine-it-helpdesk-technician.md`): some counts differ from Sardine's own pages, as the identity-fraud working note records.
 16. Every card in the table above can now point to the new subjects by id (`hc-exchange`, `hc-payment`, `hc-plans`, `id-fraud`, `fraud-score`, `audit-controls`, `fin-records`, `sec-frameworks`, `privacy-laws`) and drop the items that are covered from its "Missing from the site" list.
 
-Checked later on 2026-12-23: the name in `aieng#ps-govern` is right. NIST's framework page (https://www.nist.gov/itl/ai-risk-management-framework), now headed "SI Risk Management Framework", says NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0 on December 9, 2026, and takes comments before February 8, 2027. The topic now says comments are due "before" that date, as the page does, instead of "until".
+Checked later on 2026-12-23: the name in `aieng#ps-govern` is right. NIST's framework page (https://www.nist.gov/itl/ai-risk-management-framework), now headed "SI Risk Management Framework", says NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0 on December 9, 2026, and takes comments before February 8, 2027. The topic says comments are due "by" that date; earlier it said "until".
 
 ## Checks
 

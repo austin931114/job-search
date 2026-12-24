@@ -10,7 +10,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The public ID of one known security flaw, written as CVE, the year and a number, so that scanners, vendors and customers all mean the same flaw.",
     "ex": "A scanner reports 2,000 CVEs in a customer's container images, and the first question is which of them attackers already use.",
     "vs": "A CVE is the ID of a flaw. CVSS is a score from 0 to 10 for how bad a flaw could be, often given by whoever publishes the CVE; since April 2026, NIST's National Vulnerability Database (NVD) adds its own score to far fewer CVEs. A high score does not mean that anyone is attacking the flaw.",
-    "test": "Who runs the list? MITRE, under a CISA contract that was renegotiated in March 2026 after a funding scare.",
+    "test": "Who runs the list? MITRE, under a CISA contract. After a funding scare in 2025, CSO Online reported in March 2026 that the contract was renegotiated.",
     "see": ["kev", "sbom", "dependency-scanning", "vulnerability-report"], "from": ["industry-2026-12-23:cve"] },
   { "id": "kev", "term": "KEV catalog (Known Exploited Vulnerabilities)", "topic": "industry", "topics": ["industry"],
     "roles": ["solutions", "support", "devops", "pm"],

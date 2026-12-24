@@ -977,7 +977,7 @@ details.longer h2.sec-title { display: none; }
 .plan-pick .chips a, .plan-pick .chips button { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
 .chips button { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font-size: 0.9375rem; font-weight: 500; line-height: 1.25; box-shadow: none; }
 .chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.plan-pick select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; padding-right: 2.4rem; -webkit-appearance: none; appearance: none;
+.plan-pick select, .mix-edit select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; padding-right: 2.4rem; -webkit-appearance: none; appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
 /* The main buttons of a plan, a study sheet and a subject page: big enough for a finger. */
@@ -1069,6 +1069,8 @@ ol.rows.follow details.model > summary { min-height: 2.75rem; }
 .mix-edit .found li button small { color: var(--muted); font-weight: 400; }
 .mix-edit input[type="search"], .mix-edit input[type="text"] { font: inherit; font-size: 1rem; width: 100%; max-width: 36rem; min-height: 2.75rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--text); }
 .mix-edit .row { margin-top: 0.6rem; }
+.mix-edit #alsoJob { flex: 1 1 18rem; max-width: 26rem; }
+.mix-edit #alsoKind { width: auto; }
 
 /* ---------- Fingers (an iPad, a phone): what can be tapped is at least 44 px high (2.75rem) ----------
    Words underlined inside a sentence and source numbers stay in their line. A tag, a menu item or a crumb keeps its look:
