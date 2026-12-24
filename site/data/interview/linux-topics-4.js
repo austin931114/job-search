@@ -1,6 +1,7 @@
 // Linux interview guide, part 4 of the topics: questions that AWS support and cloud interviews ask and the guide didn't
-// answer yet. Launching an instance, repeated reboots, environment variables, everyday commands, and paging. Written 2026-12-23.
+// answer yet. Launching an instance, repeated reboots, environment variables, everyday commands, a Java app that hangs, and paging. Written 2026-12-23.
 // Which report asks what: research/56-more-questions-aws-support-2026-12-23.md. Every fact was read on the linked page that day.
+// The Java app came on 2026-12-24 (research/63-check-support-cloud.md): its facts were read that day, and its outputs come from a test.
 (function () {
   var G = window.INTERVIEW.linux;
   // A subject page may load this file without linux-topics-3.js, which adds the group "inside".
@@ -12,6 +13,18 @@
     "x4-r27245": { t: "PracHub: Equifax site reliability engineer, story reported January 2025 (second-hand)", u: "https://prachub.com/interview-experiences/equifax-site-reliability-engineer-interview-with-an-ec2-networking-question-27245" },
     "x4-r37152": { t: "PracHub: Workday cloud engineer, story reported March 2026 (second-hand)", u: "https://prachub.com/interview-experiences/workday-cloud-and-platform-engineer-interview-on-incident-triage-and-linux-37152" },
     "x4-rgdcse": { t: "Glassdoor: Amazon Cloud Support Engineer questions, undated (seen in search results only)", u: "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm" },
+    "x4-rwiz": { t: "Glassdoor: senior support engineer questions, with one from Wiz of June 2025 (seen in search results only)", u: "https://static-pc.glassdoor.fr/Interview/senior-support-engineer-interview-questions-SRCH_KO0,23_IP50.htm" },
+    "x4-ratl": { t: "PracHub: Atlassian senior product support engineer, story reported August 2024 (second-hand)", u: "https://prachub.com/interview-experiences/atlassian-senior-product-support-engineer-interview-on-jvm-and-sql-diagnostics-21122" },
+    "x4-rconf": { t: "Glassdoor: Confluent technical support engineer questions, page of August 2025 (seen in search results only)", u: "https://www.glassdoor.com.au/Interview/Confluent-Technical-Support-Engineer-Interview-Questions-EI_IE1048428.0,9_KO10,36.htm" },
+    "x4-rhang": { t: "Glassdoor: senior support engineer questions, undated (seen in search results only)", u: "https://clear.glassdoor.nl/Interview/senior-support-engineer-interview-questions-SRCH_KO0,23_IP86.htm" },
+    "j-hang": { t: "Oracle, Java 25: troubleshoot hanging and looping processes", u: "https://docs.oracle.com/en/java/javase/25/troubleshoot/troubleshoot-process-hangs-loops.html" },
+    "j-leak": { t: "Oracle, Java 25: troubleshoot memory leaks", u: "https://docs.oracle.com/en/java/javase/25/troubleshoot/troubleshooting-memory-leaks.html" },
+    "j-jcmd": { t: "Oracle, Java 25: the jcmd command", u: "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html" },
+    "j-java": { t: "Oracle, Java 25: the java command and its options", u: "https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html" },
+    "j-heap": { t: "Oracle, Java 25: the default size of the heap", u: "https://docs.oracle.com/en/java/javase/25/gctuning/ergonomics.html" },
+    "j-state": { t: "Oracle, Java 25: the states of a thread", u: "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.State.html" },
+    "j-virt": { t: "Oracle, Java 25: virtual threads", u: "https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html" },
+    "j-atl": { t: "Atlassian support: how to take thread dumps", u: "https://confluence.atlassian.com/kb/generating-a-thread-dump-794369342.html" },
     "x4-soenv": { t: "Stack Overflow: environment variables on Elastic Beanstalk (112,000 views)", u: "https://stackoverflow.com/questions/11211007/how-do-you-pass-custom-environment-variable-on-amazon-elastic-beanstalk-aws-ebs" },
     "x4-params": { t: "EC2 guide: every setting of a launch", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-launch-parameters.html" },
     "x4-errors": { t: "EC2 developer guide: error codes", u: "https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html" },
@@ -239,6 +252,51 @@
           a: "Press Escape, then type `:q!` and press Enter. With `:wq` you save first. [[x4-vim]]" },
         { q: "How do you see the last five logins on a server?", a: "`last -n 5` reads the history of logins and logouts and shows the newest five. On Ubuntu 26.04 it comes from the package `wtmpdb`, which the cloud image leaves out, so install it first. [[m-last u-wtmpdb]]" }
       ] },
+    { id: "java", group: "cpu", imp: "more", title: "A Java app hangs or runs out of memory",
+      terms: ["thread", "process", "stack-trace", "memory-leak", "oom-killer"],
+      why: "More important: four reports for support jobs ask about it: Wiz (June 2025), Atlassian (August 2024), Confluent, and one that doesn't name the employer, in the words \"How would you troubleshoot a hang issue in a Java application?\" [[x4-rwiz x4-ratl x4-rconf x4-rhang]]",
+      what: "A Java app is one process with many threads. All its objects live in the heap, a part of memory with a fixed maximum size. A thread dump lists every thread with the line of code where it is right now. A heap dump is a copy of the heap, and it shows which objects fill it. [[j-jcmd j-heap]]",
+      table: { head: ["The process", "What you see", "What it means"],
+        rows: [
+          ["Busy", "One thread stands at the same line in every dump, and its `cpu=` time grows", "A loop in the code. The developers start at that line"],
+          ["Busy", "In `top -H`, the names of the busiest threads start with `GC` or `G1`", "Garbage collection, Java's own cleanup of memory, runs all the time: the heap is nearly full"],
+          ["Idle", "The dump says `Found one Java-level deadlock`", "Two threads block each other: each one holds a lock that the other one needs [[j-hang]]"],
+          ["Idle", "Many threads stand at the same line, for example reading from the network", "They wait for another system, such as the database"]
+        ] },
+      ex: { label: "The same thread in top and in the thread dump",
+        code: "$ top -H -p PID\n    PID  S  %CPU  COMMAND\n   1759  R  99.9  report-+\n\n$ jcmd PID Thread.print\n\"report-export\" cpu=2444.37ms elapsed=2.44s nid=1759 runnable\n   java.lang.Thread.State: RUNNABLE\n        at Shop.writeRows(Shop.java:10)\n\nFound one Java-level deadlock:\n\"order-1\":\n  waiting to lock monitor 0x0000ffff3c001c80, which is held by \"order-2\"\n\"order-2\":\n  waiting to lock monitor 0x0000ffff40000f70, which is held by \"order-1\"",
+        note: "From a test with Java 21, shortened. `report-export` is in a loop: it used the CPU for all of its 2.44 seconds. `nid` is the number that `top` shows. Java 17 and older write it in hex, so 1759 becomes `0x6df`." },
+      breaks: [
+        "**A restart comes first.** The app works again, and nobody knows why it hung. Take the dumps, then restart.",
+        "**`RUNNABLE` doesn't always mean busy.** A thread that waits for an answer from the network shows as `RUNNABLE` too. Compare its `cpu=` time in two dumps: if it doesn't grow, the thread waits. [[j-state]]",
+        "**The wrong user.** `jcmd` has to run as the user of the app: `sudo -u APPUSER jcmd PID Thread.print`. With Java 8 and 11, even root gets an error. [[j-jcmd]]",
+        "**A heap dump holds secrets.** It is a copy of the app's memory, so passwords and customer data can be read in it. Agree on a safe way to send it."
+      ],
+      cmds: [
+        { c: "jcmd", m: "The Java processes that you can look into, with their PIDs. [[j-jcmd]]" },
+        { c: "for i in 1 2 3 4 5 6; do jcmd PID Thread.print > dump$i.txt; sleep 10; done", m: "Six thread dumps in one minute, as Atlassian's support asks for. [[j-jcmd j-atl]]" },
+        { c: "top -H -p PID", m: "The threads of this process, the busiest first. [[m-top]]" },
+        { c: "kill -3 PID", m: "The thread dump without `jcmd`. The app goes on, and the dump is in its normal output: in its log, or in `docker logs`. [[j-hang]]" },
+        { c: "jcmd PID GC.heap_info", m: "How big the heap is, and how much of it is used. [[j-jcmd]]" },
+        { c: "jcmd PID GC.heap_dump /tmp/app.hprof", m: "Writes the heap into a file. The app stands still meanwhile, and the file gets about as big as the used heap. So check the disk, and ask first. [[j-jcmd]]" }
+      ],
+      next: [
+        { q: "The app ends with `OutOfMemoryError: Java heap space`. What do you do?", a: "That is the memory for the app's objects. Either the limit is too low for the work, or the app keeps objects that it no longer needs, which is a leak. I look at the memory that is still in use after each full cleanup. If it grows from day to day under the same load, it's a leak, and a heap dump shows which objects pile up. With `-XX:+HeapDumpOnOutOfMemoryError`, Java writes that dump by itself the next time. [[j-leak j-java]]" },
+        { q: "How do you find the thread that uses all the CPU?", a: "`top -H -p PID` lists the threads of the process with their numbers. In the thread dump, I search for the same number behind `nid=`. Java 17 and older write it in hex, so I convert it first, for example with `printf '%x' 1759`. Then I have the name of the thread and its line of code. [[m-top j-hang]]" },
+        { q: "There is no `jcmd` on the server. What now?", a: "`kill -3 PID`. It sounds dangerous, but it doesn't end a Java app. Java catches this signal and prints a thread dump to the app's normal output. So I find it in the app's log, or with `docker logs` for a container. [[j-hang j-atl]]" },
+        { q: "The server has 16 GB, but Java runs out of memory at 4 GB. Why?", a: "Without a setting, the heap takes at most a quarter of the machine's memory. [[j-heap]] In a container, it's a quarter of the container's limit. `-Xmx` sets another maximum, and `-XX:MaxRAMPercentage` sets it as a share. I don't give the heap everything, because Java needs memory outside of it too, for example for its threads. [[j-java]]" },
+        { q: "The process is gone, and there is no Java error. What do you suspect?", a: "The kernel. When the server or the container runs out of memory, the kernel can end the process, and Java gets no chance to write an error. The kernel log shows it. [[k-oom]]" }
+      ],
+      deep: [
+        "**What does `GC overhead limit exceeded` mean?** Java spent about 98 percent of its time on garbage collection and got less than 2 percent of the heap back. The cause is the same as for `Java heap space`: too little memory, or a leak. [[j-leak]]",
+        "**How do you look for a leak without a heap dump?** `jcmd PID GC.class_histogram` counts the objects of each class. Run it twice, some time apart. A class that only grows is the suspect. It can slow down a busy app too. [[j-jcmd]]",
+        "**What is missing in `Thread.print`?** Virtual threads, a light kind of thread since Java 21. `jcmd PID Thread.dump_to_file FILE` lists them too. [[j-virt]]"
+      ],
+      q: "A customer's Java app hangs. How do you find out why?",
+      a: "First I check with top if the process is busy or idle. Then I take a thread dump, a list of all threads with the line of code where each one is right now. The command is jcmd, the process ID, and Thread.print. One dump is only a snapshot, so I take six of them, ten seconds apart, and compare. If the process is busy, I look for a thread that stands at the same line in every dump and keeps using CPU. That's a loop. Or it's garbage collection, Java's own cleanup of memory, which runs all the time when the heap is nearly full. If the process is idle, its threads are waiting. Two of them may block each other, and then the dump says so. Or many of them wait at the same line for the same thing, such as an answer from the database. Then the app isn't the cause, and I go on there. I take the dumps before anybody restarts the app, because a restart removes the evidence. Then I send them to the developers, with the Java version and the time.",
+      basis: "know", s: "j-hang j-jcmd j-leak",
+      short: "With top I see if the process is busy or idle. Then I take a few thread dumps with jcmd, some seconds apart. A thread dump lists every thread with the line of code where it is. Busy means a loop, or a heap that is nearly full. Idle means waiting: two threads block each other, or many wait for the same thing, such as the database. I save the dumps before anybody restarts the app.",
+      points: ["Look with `top` first: is the process busy or idle?", "Take several thread dumps with `jcmd PID Thread.print`, some seconds apart, and compare them.", "Busy: one thread in a loop, or Java cleaning up a heap that is nearly full.", "Idle: two threads block each other, or many wait for the same thing, such as the database.", "Save the dumps before a restart, because a restart removes the evidence."] },
     { id: "paging", group: "inside", imp: "more", title: "Paging, segmentation and swapping",
       terms: ["virtual-memory", "page-fault", "swap", "oom-killer", "process"],
       what: "Programs use virtual addresses, and the processor translates them to real memory. **Paging** cuts memory into small pieces of one fixed size, called pages. **Segmentation** cuts it into pieces of different sizes, such as code, heap and stack. **Swapping** is something else: it moves pages to the disk when memory is short. [[n-mmconcepts x4-ostepseg x4-ostepswap]]",

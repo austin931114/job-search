@@ -1,6 +1,7 @@
 // Web and mobile interview guide, part 7: questions that AWS support and cloud interviews ask and the guide didn't answer yet.
-// Storage, roles, where to run an app, web servers, and files through API Gateway. Written 2026-12-23.
+// Storage, roles, where to run an app, web servers, a slow LAMP server, and files through API Gateway. Written 2026-12-23.
 // Which report asks what: research/56-more-questions-aws-support-2026-12-23.md. Every AWS and Nginx fact was read on the linked page that day.
+// The slow LAMP server came on 2026-12-24 (research/63-check-support-cloud.md): its facts were read that day, and its outputs come from a test.
 (function () {
   var G = window.INTERVIEW.web;
   G.sources = G.sources || {};
@@ -12,6 +13,20 @@
     x_r37811: { t: "PracHub: Infosys DevOps engineer, story reported July 2026 (second-hand)", u: "https://prachub.com/interview-experiences/infosys-devops-engineer-interview-on-aws-and-deployment-troubleshooting-37811" },
     x_r37385: { t: "PracHub: Apple site reliability engineer, story reported December 2025 (second-hand)", u: "https://prachub.com/interview-experiences/apple-site-reliability-engineer-interview-on-linux-networking-and-nginx-37385" },
     x_rgdweb: { t: "Glassdoor: an Amazon question page, undated (seen in search results only)", u: "https://www.glassdoor.ca/Interview/RAID-Docker-DevOpS-Difference-between-application-servers-and-web-servers-High-availability-of-databases-basic-network-QTN_2034814.htm" },
+    x_rlamp1: { t: "Glassdoor: Amazon cloud support engineer (Linux), question list with an interview of August 2021 (seen in search results only)", u: "https://static.glassdoor.fr/Interview/cloud-support-interview-questions-SRCH_KO0,13_IP937.htm" },
+    x_rlamp2: { t: "Glassdoor: Amazon cloud support engineer, interview of December 2021 (seen in search results only)", u: "https://www.glassdoor.com/Interview/Amazon-Interview-RVW56157133.htm" },
+    x_rlamp3: { t: "Glassdoor: Amazon cloud support engineer (Linux), interview of December 2023 (seen in search results only)", u: "https://www.glassdoor.com.au/Interview/Amazon-Interview-E6036-RVW82591037.htm" },
+    x_alamp: { t: "Amazon Linux 2023: install a LAMP server", u: "https://docs.aws.amazon.com/linux/al2023/ug/ec2-lamp-amazon-linux-2023.html" },
+    x_fpmconf: { t: "PHP: settings of PHP-FPM", u: "https://www.php.net/manual/en/install.fpm.configuration.php" },
+    x_ngbegin: { t: "nginx: beginner's guide, with the master and the worker processes", u: "https://nginx.org/en/docs/beginners_guide.html" },
+    x_ngmain: { t: "nginx: core settings, with the connections of a worker", u: "https://nginx.org/en/docs/ngx_core_module.html" },
+    x_nglog: { t: "nginx: the access log, with $request_time", u: "https://nginx.org/en/docs/http/ngx_http_log_module.html" },
+    x_ngup: { t: "nginx: servers behind it, with $upstream_response_time", u: "https://nginx.org/en/docs/http/ngx_http_upstream_module.html" },
+    x_aphp: { t: "Apache wiki: ways to run PHP, and why not mod_php", u: "https://cwiki.apache.org/confluence/display/HTTPD/php" },
+    x_apmpm: { t: "Apache: MaxRequestWorkers", u: "https://httpd.apache.org/docs/2.4/mod/mpm_common.html" },
+    x_apperf: { t: "Apache: performance tuning, memory and the number of processes", u: "https://httpd.apache.org/docs/2.4/misc/perf-tuning.html" },
+    x_myslow: { t: "MySQL: slow query log", u: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/slow-query-log.html" },
+    x_myproc: { t: "MySQL: SHOW PROCESSLIST", u: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/show-processlist.html" },
     x_sostore: { t: "Stack Overflow: EFS, EBS or S3 (226,000 views)", u: "https://stackoverflow.com/questions/29575877/aws-efs-vs-ebs-vs-s3-differences-when-to-use" },
     x_soeb: { t: "Stack Overflow: EC2 or Elastic Beanstalk (169,000 views)", u: "https://stackoverflow.com/questions/25956193/difference-between-amazon-ec2-and-aws-elastic-beanstalk" },
     x_sorole: { t: "Stack Overflow: IAM role or IAM user (77,000 views)", u: "https://stackoverflow.com/questions/46199680/difference-between-iam-role-and-iam-user-in-aws" },
@@ -247,6 +262,56 @@
           a: "Gunicorn's own guide strongly recommends it. The proxy collects data from slow clients first, so that one slow client doesn't keep a worker busy. [[x_gunicorn]]" },
         { q: "The host answers ping, but the site doesn't load. What next?",
           a: "Ping only shows that the machine is reachable. I check the port next: `nc -vz HOST 443` from outside, and `ss -ltnp` on the server to see who listens. Then the web server's error log." }
+      ] },
+    { id: "lamp", group: "web", imp: "more", title: "A LAMP server is slow: the web server, PHP or the database?",
+      terms: ["process", "proxy", "curl", "explain", "db-index"],
+      what: "LAMP means Linux, Apache, MySQL and PHP, often all on one server. The web server hands out files, and PHP builds the pages with data from the database. [[x_alamp]] PHP runs in a few worker processes, and each one handles one request at a time. When all of them are busy, the next request waits in line. [[x_fpmconf]]",
+      why: "More important: three candidates for AWS cloud support name this question, in August 2021, December 2021 and December 2023. One of them calls it a hot one and says to know how Nginx works. [[x_rlamp1 x_rlamp2 x_rlamp3]]",
+      table: { head: ["What you see", "What it means", "What to look at next"],
+        rows: [
+          ["A file is fast, one PHP page is slow", "The time goes into the code of that page or into its query", "The slow logs of PHP and of the database"],
+          ["A file is fast, every PHP page is slow", "All PHP workers are busy, so each page waits in line", "PHP's log: `server reached pm.max_children setting`"],
+          ["The file is slow too", "The machine or the network is slow. Or Apache runs PHP inside its own processes, and all of them are busy [[x_aphp]]", "`top` and `iostat`, then Apache's error log: `server reached MaxRequestWorkers setting`"],
+          ["In the Nginx log, `$request_time` is high and `$upstream_response_time` is low", "The app was quick, but the client downloads slowly [[x_nglog x_ngup]]", "The size of the page, compression, a CDN"]
+        ] },
+      ex: { label: "An Nginx log with two times: the whole request, and the app's part of it",
+        code: "log_format timing '$uri $status total=$request_time app=$upstream_response_time';\n\n/logo.txt   200 total=0.000 app=-       # a plain file, no PHP\n/order.php  200 total=1.052 app=1.052   # slow in PHP or the database\n/hello.php  200 total=5.850 app=5.849   # does nothing, but waited in line\n/export.php 200 total=3.012 app=0.009   # ready at once, slow download",
+        note: "From a test server with five PHP workers. The query behind `order.php` read 2.5 million rows each time. With an index, the page took less than a millisecond. [[x_nglog x_ngup]]" },
+      breaks: [
+        "**More workers as the first step.** Each worker needs memory, and more workers send more queries to a database that's already slow. Find out first what they wait for. [[x_apperf]]",
+        "**The slow logs are off.** PHP writes one only if `request_slowlog_timeout` is set. MySQL's is off by default too, and once it's on, it counts a query as slow only after 10 seconds. Set both to 1 second. [[x_fpmconf x_myslow]]",
+        "**PHP's status page hangs too.** It shows how many requests wait, but the same workers answer it. With `pm.status_listen`, it gets an address of its own. [[x_fpmconf]]"
+      ],
+      cmds: [
+        { c: "curl -s -o /dev/null -w \"%{time_total}\\n\" http://localhost/logo.png", m: "The seconds for a plain file, measured on the server itself. Then do the same with a PHP page. [[curl_man]]" },
+        { c: "sudo grep max_children /var/log/php-fpm/error.log", m: "Was the limit reached? This is the path on Amazon Linux 2023." },
+        { c: "sudo tail -20 /var/log/php-fpm/www-slow.log", m: "The slow requests, each with the file and the line of code where it waited. [[x_fpmconf]]" },
+        { c: "SHOW FULL PROCESSLIST;", m: "In MySQL or MariaDB: the queries that run right now, and for how long. [[x_myproc]]" }
+      ],
+      q: "A customer's LAMP server is slow. How do you find out why?",
+      a: "LAMP means Linux, Apache, MySQL and PHP, so there are four places to look. First I ask if every page is slow, and since when. Then I check the machine: CPU, memory and disk. If those are fine, I time two requests on the server itself, one for a plain file and one for a PHP page. If the file is fast and the page is slow, the time goes into PHP or the database. Next I check if all PHP workers are busy. A worker handles one request at a time, so a few slow queries can hold all of them, and then every other page waits in line. PHP's log says when the limit was reached. Its slow log shows me the line of code, and the database's slow log shows me the query. If that query reads the whole table, an index is the likely fix. I wouldn't just add more workers. They need memory, and they'd send even more queries to a slow database. At the end I time the same page again and compare the numbers.",
+      basis: "know",
+      short: "First I check the machine: CPU, memory and disk. Then I time a plain file and a PHP page on the server itself. If only the page is slow, the time goes into PHP or the database. I check if all PHP workers are busy, because then every page waits in line. PHP's slow log shows the line of code, and the database's slow log shows the query. I fix that before I add more workers.",
+      points: [
+        "Check the machine first: CPU, memory and disk.",
+        "Time a plain file and a PHP page. If only the page is slow, it's PHP or the database.",
+        "A PHP worker handles one request at a time, so a few slow queries can hold all of them.",
+        "The slow logs name the line of code and the query.",
+        "Find out what the workers wait for before you add more of them."
+      ],
+      next: [
+        { q: "How does Nginx work, and why does it stay fast when PHP is slow?",
+          a: "One master process reads the settings and looks after a few worker processes. Each worker serves many connections at once, because it only reacts when something happens on one of them. [[x_ngbegin x_ngmain]] A PHP worker is held by one request until the page is done. So when slow queries hold all the PHP workers, Nginx still has little to do, and it hands out files as fast as before." },
+        { q: "All PHP workers are busy. Do you raise the limit?",
+          a: "Only if there's enough free memory, and if the workers don't wait for a slow database. The limit is `pm.max_children`, and that number times the memory of one worker has to fit into the server. [[x_fpmconf x_apperf]] If the database is the slow part, more workers only make its work harder. Then I fix the query first." },
+        { q: "The plain file is slow too. What do you suspect?",
+          a: "The machine or the network first, and then Apache. In an older setup, called mod_php, Apache runs PHP inside its own processes. When slow pages hold all of them, even a small file waits, and the error log says `server reached MaxRequestWorkers setting`. [[x_aphp x_apmpm]] Nginx passes PHP to other processes, so there a file stays fast." },
+        { q: "How does the log show if the app or the client is slow?",
+          a: "I log two times next to each other. In Nginx, `$request_time` is the whole request, and `$upstream_response_time` is the app's part. If both are high, the app is slow. If only the first one is high, the client downloads slowly, for example a big page over a weak phone connection. [[x_nglog x_ngup]]" }
+      ],
+      deep: [
+        "**Is the search different with Nginx instead of Apache?** Hardly. On Amazon Linux 2023, both of them pass PHP to the same pool of workers, PHP-FPM. [[x_alamp]]",
+        "**How do you read PHP's slow log?** Each entry has the script, and under it the functions, the innermost first. `execute() order.php:4` above `find_order() order.php:8` means that the page waits for a query, and that line 8 asked for it. [[x_fpmconf]]"
       ] },
     { id: "api-files", group: "api", imp: "more", title: "Files through API Gateway: the upload arrives broken",
       terms: ["content-type", "presigned-url", "lambda"],
