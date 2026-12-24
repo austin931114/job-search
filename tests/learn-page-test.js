@@ -171,7 +171,7 @@ const topics = flat(W.SUBJECTS.map((g) => g.list.map((s) => s.id))).filter((id) 
 A.load(refs);
 const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 {
-  const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [], twice: [], code: [], tags: [] };
+  const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [], twice: [], code: [], tags: [], asked: [] };
   const titles = new Set(topics.map((id) => A.topic(id).name).concat(refs.map((ref) => A.q(ref).title)));
   refs.forEach((ref) => {
     const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {}, fill = {}, size = (h) => plain(h).replace(/\s/g, '').length, whole = d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0);
@@ -226,6 +226,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     if (again2.length || same2.length) bad.twice.push(ref + ': ' + (again2[0] || same2[0].name + ' has the question and its answer again'));
     const tag = /\((more|less) important\)|(<p\b[^>]*>|<summary>)\s*(<b>)?(Matters (more|less|most)\.|Evidence:|Why this is here:|Level \d+: )|<span class="label">(In one minute|(Common )?Trap)<|Tags weigh|has three levels|Everything on this topic:/.exec(d.parts.map((p) => p.name + p.html).join('<hr>'));
     if (tag) bad.tags.push(ref + ': ' + tag[0]);
+    if (d.parts.some((p) => !p.shut && /^Who gets these questions|Where this is reported\./.test(plain(p.name + ' ' + p.html)))) bad.asked.push(ref);
     if (missing.length) bad.lost.push(ref + ': ' + missing.length + ' of ' + said.length + ', such as "' + missing[0] + '"');
   });
   check('there are more than 1,000 questions in more than 150 topics', refs.length > 1000 && topics.length > 150, refs.length + ' in ' + topics.length);
@@ -244,6 +245,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   none('nothing of a deep text gets lost', bad.lost);
   none('but no question stands there twice, and no text begins with the answer above it', bad.twice);
   none('and none has a tag, a level or a box name of the old pages', bad.tags);
+  none('who asked it, and where, waits in a closed part', bad.asked);
   const code = 'class Bike(Courier):   # a kind of courier\n    def minutes(self):\n\n        return 3\nseat          id, status', drawn = L.hang(code);
   same('a line of code that is too long goes on under its beginning, or under its second column', [parse(drawn).querySelectorAll('span').map((e) => e.textContent.trim() ? e.textContent : '').join('\n'), (drawn.match(/--n:\d+ch/g) || []).join(' ')], [code, '--n:2ch --n:6ch --n:2ch --n:10ch --n:14ch']);
   same('a line does not end inside a short part of a command', L.whole('strace -f -p PID < in.txt', 26), 'strace <span class="nowrap">-f</span> <span class="nowrap">-p</span> PID &lt; <span class="nowrap">in.txt</span>');
@@ -251,6 +253,9 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   same('the note on how code was checked stands under the heading', [L.noted('The ring (tested with python3 -I)'), L.noted('The code, tested'), L.noted('What the size (n) means')], [{ name: 'The ring', html: '<p class="small muted ran">Tested with Python 3.</p>' }, { name: 'The code', html: '' }, { name: 'What the size (n) means', html: '' }]);
   none('no heading over code promises that it was tested: a small line under it says how it was checked', bad.code);
   none('a deep dive opens only about 60 lines of it', bad.deep);
+  // The later one of two functions with one name silently takes the place of the other.
+  const names = (PAGE.match(/<script(?: id="parts")?>[\s\S]*?<\/script>/g) || []).map((x) => (x.match(/^  function \w+\(/gm) || []).map((f) => f.slice(11, -1)));
+  same('no function of the page has the name of another one', [names.length, names.every((l) => l.length > 30), flat(names.map((l) => l.filter((f, i) => l.indexOf(f) !== i)))], [2, true, []]);
 }
 
 // ---------------------------------------------------------------- the first and the last screen of every topic

@@ -320,7 +320,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // The small lines that say why a text is here: they stand under "Who asks this", with the name of their part.
   var WHY = /^(Matters (more|less|most)|Evidence|Why this is here|Who needs this|Each topic has three levels)\b/;
   function why(name, html) {
-    var t = tight(inside(html)).replace(/^(<b>)?Matters (?:more|less|most)\.(<\/b>)?\s*/, '').replace(/^(<b>)?(?:Evidence|Why this is here):(<\/b>)?\s*/, '').replace(/\s*Tags weigh [^.<]*\./, '').replace(/^Each topic has three levels\.[\s\S]*? keep asking\.\s*/, '');
+    var t = tight(inside(html)).replace(/^(<b>)?Matters (?:more|less|most)\.(<\/b>)?\s*/, '').replace(/^(<b>)?(?:Evidence:|Why this is here:|Where this is reported\.)(<\/b>)?\s*/, '').replace(/\s*Tags weigh [^.<]*\./, '').replace(/^Each topic has three levels\.[\s\S]*? keep asking\.\s*/, '');
     return t ? '<p>' + (name ? '<b>' + name.replace(/([^?!.])$/, '$1.') + '</b> ' : '') + t.charAt(0).toUpperCase() + t.slice(1) + '</p>' : '';
   }
   function tight(html) { return html.replace(/\s+/g, ' ').trim(); }
@@ -410,7 +410,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
         else if (has(n, 'callout') && !tail && /<span class="label">Say it in/.test(n.html) && (x = spoken(n))) tail = { name: x.name, html: calm(x.html) };
         else if (has(n, 'callout') && has(n, 'trap') && repeats(n.html.replace(/<span class="label">[^<]*<\/span>/, ''), q.trap, 0.7)) { /* the mistake shown above */ }
         else if (has(n, 'callout') && has(n, 'trap') && !cur.name && !cur.html.trim()) traps.push(inside(n.html).replace(/<span class="label">[^<]*<\/span>/, '').replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1').trim());
-        else if (n.tag === 'p' && (has(n, 'small') && has(n, 'muted') ? WHY : /^Evidence:/).test(bare(n.html))) who += why(cur.name, n.html);
+        else if (n.tag === 'p' && (has(n, 'small') && has(n, 'muted') ? WHY : /^(Evidence:|Where this is reported\.)/).test(bare(n.html))) { who += why(cur.name, n.html); cur.told = true; }
         else if (n.tag === 'p' && has(n, 'small') && /^Read first:/.test(bare(n.html))) also += '<p>' + tight(inside(calm(n.html))).replace(/^<b>[^<]*<\/b>\s*/, '').replace(/\s*Everything on this topic:[\s\S]*$/, '') + '</p>';
         else if (n.tag === 'p' && has(n, 'small') && /^Go deeper: the interview questions on /.test(bare(n.html))) { /* the topic has them */ }
         else if (/^<div>/.test(n.html)) go(nodes(inside(n.html)));
@@ -423,6 +423,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     out = out.filter(function (p) {
       var name = plainWords(p.name), at = name ? next.map(function (x) { return plainWords(x.q); }).indexOf(name) : -1, more;
       if (at >= 0) { next[at].a = p.html; return false; }
+      if (/^Who gets these questions$/.test(p.name)) { who = p.html + who; return false; }
+      // Only a line that leads to another topic is left of a text on who asks this.
+      if (p.told && lines(p.html) < 4 && /<a /.test(p.html)) { also += p.html; return false; }
       more = beyond(p.html, q.short);
       if (more !== null && !tail) { tail = { name: 'The rest of the answer', html: more }; return false; }
       if (name && name === own) p.name = 'The full answer';
