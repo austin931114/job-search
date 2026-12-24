@@ -228,17 +228,17 @@
           ["Are you legally authorized to work in the US?", "Yes", "Usually yes, if your status lets you work now. Read the exact words: \"for any employer\" is a narrower question"],
           ["Will you now or in the future need sponsorship?", "No", "Yes, if a new employer would have to file for you, now or later, as for an H-1B transfer or after OPT ends"],
           ["What is your visa status?", "\"I'm a [citizen / permanent resident], so I don't need a visa or sponsorship.\"", "Your status and the date that matters, in one sentence"],
-          ["Can you send a copy of your green card or passport?", "\"I'll complete Form I-9 when I start. For now I can confirm I'm authorized to work.\"", "The same answer"]
+          ["Can you send a copy of your passport, green card or work permit?", "\"I'll complete Form I-9 when I start. For now I can confirm I'm authorized to work.\"", "The same answer"]
         ]
       },
       more: [
-        "**Sponsorship stays costly and uncertain.** From September 21, 2025, a new H-1B petition for a worker outside the US needed a $100,000 payment. Courts have blocked it since mid-2026, and USCIS is not collecting it now. But a September 2026 proclamation extends it on paper to September 21, 2027, the government is appealing, and DHS has proposed a separate $103,265 fee on H-1B petitions that go through the lottery. [[uscis_h1b gnf_order procl_h1b dhs_fee]] The government has also acted against employers that favor visa holders over US workers: 15 Justice Department settlements by October 2026 under an initiative relaunched in 2025, and an EEOC lawsuit in September 2026 over an \"ONLY H-1B\" recruiting email. [[doj_compunnel doj_instacart eeoc_sibi]] If you need no sponsorship, say it plainly once; there is no need to dwell on it. This is general information as of December 2026, not legal advice.",
+        "**Sponsorship stays costly and uncertain.** From September 21, 2025, a new H-1B petition for a worker outside the US needed a $100,000 payment. Courts have blocked it since mid-2026, and USCIS is not collecting it now. But a September 2026 proclamation extends it on paper to September 21, 2027, the government is appealing, and DHS has proposed a separate $103,265 fee on H-1B petitions that go through the lottery. [[uscis_h1b gnf_order procl_h1b dhs_fee]] The government has also acted against employers that favor visa holders over US workers: 15 Justice Department settlements by October 2026 under an initiative relaunched in 2025, and an EEOC lawsuit in September 2026 over an \"ONLY H-1B\" recruiting email. [[doj_compunnel doj_instacart eeoc_sibi]] Whichever answer is true for you, say it plainly once. This is general information as of December 2026, not legal advice.",
         "**Documents come after you accept.** Form I-9 and E-Verify may not be run before you accept an offer, and you choose which documents to show. [[eeoc_cit]] \"Form I-9 and E-Verify\" has the steps.",
-        "**Federal law protects permanent residents, with a timing limit.** Citizenship status discrimination is barred against \"protected individuals\", and a permanent resident stops being one for that claim if they don't apply for citizenship within six months of becoming eligible. Protection against national origin discrimination covers everyone authorized to work. [[usc1324b]] This is background, not an interview answer, and not legal advice."
+        "**Who federal law protects.** Citizenship status discrimination is barred against \"protected individuals\": US citizens and nationals, most permanent residents, refugees and people granted asylum. Protection against national origin discrimination covers everyone authorized to work. [[usc1324b]] This is background, not an interview answer, and not legal advice."
       ],
       breaks: [
         "Explaining your whole immigration history.",
-        "Sending a photo of your green card, passport or other ID to a recruiter before an offer.",
+        "Sending a photo of your passport or other ID to a recruiter before an offer.",
         "A wrong click on either question: it can end the application before a person reads it."
       ],
       checks: [
@@ -263,7 +263,7 @@
       title: "\"Are you a US citizen?\" Clearances and Northern Virginia",
       why: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions, and so do federal competitive service jobs. [[cfr117 cfr5_73]] Asking early whether citizenship is a real requirement saves both sides weeks.",
       terms: ["us-person"],
-      what: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions tied to one contract, and federal competitive service jobs require citizenship too. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR count a permanent resident as a US person, and they contain no hiring rules. [[itar ear ier_export]]",
+      what: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions tied to one contract, and federal competitive service jobs require citizenship too. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR cover US persons, a wider group than US citizens, and they contain no hiring rules. [[itar ear ier_export]]",
       table: {
         head: ["The job needs", "Who is eligible", "What to say"],
         rows: [
@@ -276,8 +276,8 @@
       },
       more: [
         "**Ask early, kindly.** \"Is citizenship a requirement for this role, for example because of a clearance or a federal contract?\" saves both sides weeks.",
-        "**Don't offer a path you don't have.** A Limited Access Authorization for a non-citizen is rare, started by the employer and the government, tied to one contract, and not valid for Top Secret or intelligence work. [[cfr117]] Mention a plan to apply for citizenship only if it is true, and don't promise a date.",
-        "**Filter postings first.** Words like \"clearance required\", \"active Secret\", \"TS/SCI\", \"US citizenship required\" and \"Public Trust\" mark the closed doors. [[clearancejobs]] Commercial software, SaaS support, data and supply chain roles at companies outside defense stay open.",
+        "**The exception is rare.** A Limited Access Authorization for a non-citizen is started by the employer and the government, tied to one contract, and not valid for Top Secret or intelligence work. [[cfr117]]",
+        "**Know the words.** \"Clearance required\", \"active Secret\", \"TS/SCI\", \"US citizenship required\" and \"Public Trust\" each set a different bar, so read them closely before you answer. [[clearancejobs]]",
         "**\"US citizens only\" with no reason can be unlawful.** IER lists that wording as a risk when no law or contract requires it. [[ier_fact]] Filing a complaint is your choice; in an interview, just ask what is behind it.",
         "**Equal finalists.** Federal law lets an employer prefer a US citizen over an equally qualified non-citizen. [[usc1324b]]"
       ],
@@ -287,8 +287,8 @@
         "A false answer because the question shouldn't have been asked."
       ],
       checks: [
-        "Read each Northern Virginia posting for clearance and citizenship words before you apply.",
-        "Have the one-line US person answer ready for export-controlled roles."
+        "Read each Northern Virginia posting for clearance and citizenship words before the call.",
+        "Have your one-line answer ready."
       ],
       next: [
         { q: "\"Can you obtain a security clearance?\"", a: "A citizen: \"I'm a US citizen. I don't hold one now, and I'm willing to go through the investigation.\" Don't predict the result. A non-citizen: \"No. Clearances require US citizenship. I can do the unclassified work.\" A non-citizen who counts as a US person under the export rules (a green card holder, a refugee or someone granted asylum) can add: \"And I'm a US person for export control.\"" },
@@ -298,7 +298,7 @@
       q: "A Reston recruiter asks: \"Are you a US citizen?\"",
       a: "If you are a citizen: \"Yes, I am. Does the role need a clearance? I [hold an active (level) clearance / don't hold one now, and I'm willing to go through the investigation].\" If you are not: \"No. I'm [your status, in a few words]. I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it is, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that.\" If they name export control, a non-citizen who counts as a US person under those rules (a green card holder, a refugee or someone granted asylum) can add: \"Under ITAR and the EAR I count as a US person, so that wouldn't be a barrier.\"",
       short: "[Yes, I am / No, but I'm authorized to work, and I (will / won't) need sponsorship]. Does the role need a clearance, or citizenship for a federal contract? [A citizen: I (hold an active one / am willing to go through the investigation).] [Anyone else: If it does, I'm not eligible, but I'd like to be considered for work without a clearance.]",
-      points: ["**True answer first.** A plain yes or no, never a false answer, even to a question that shouldn't be asked.", "**Ask what's behind it.** Whether a clearance or a federal contract makes citizenship a requirement.", "**Clearance status.** A citizen says whether they hold one, or will go through the investigation.", "**Not eligible? Redirect.** Say so early, and ask about work without a clearance or commercial clients.", "**US person, if true.** Under ITAR and the EAR, green card holders, refugees and people granted asylum are US persons."],
+      points: ["**True answer first.** A plain yes or no, never a false answer, even to a question that shouldn't be asked.", "**Ask what's behind it.** Whether a clearance or a federal contract makes citizenship a requirement.", "**Clearance status.** A citizen says whether they hold one, or will go through the investigation.", "**Not eligible? Redirect.** Say so early, and ask about work without a clearance or commercial clients.", "**US person, if true.** Under ITAR and the EAR, citizens, green card holders, refugees and people granted asylum are US persons."],
       basis: "frame",
       own: "Say only the version that is true for you. Your own answer is kept outside this public site.",
       s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact osc_staff"
@@ -573,35 +573,34 @@
       title: "Form I-9 and E-Verify",
       why: "Every new hire fills in Form I-9, though it rarely needs preparation. It comes only after you accept an offer, and you choose the documents [[eeoc_cit m274]], so you can answer an early request for ID copies calmly.",
       terms: ["form-i-9", "e-verify"],
-      what: "Every new hire fills in Form I-9. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). You choose which documents to show, so an employer may not insist on one, such as the green card, if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
+      what: "Every new hire fills in Form I-9. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). You choose which documents to show, so an employer may not insist on one of them if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
       table: {
         head: ["Step", "What happens"],
         rows: [
-          ["Section 1", "Tick the box that fits you: citizen, noncitizen national, permanent resident, or noncitizen authorized to work. A permanent resident writes the USCIS or A-number. Leaving it blank is a substantive error, which ICE can fine the employer for [[ice_i9 foley_i9]]"],
+          ["Section 1", "Tick the box that fits you: citizen, noncitizen national, permanent resident, or noncitizen authorized to work, and fill in every field it asks for. A blank one can be a substantive error, which ICE can fine the employer for [[ice_i9 foley_i9]]"],
           ["Section 2", "The employer looks at your documents, in person or, for an E-Verify employer, on a live video call [[i9_remote]]"],
           ["E-Verify", "A case by the third business day. A US passport, a green card or a work permit card triggers photo matching [[everify_overview everify_photo]]"],
-          ["A document expires later", "A green card or a US passport: no reverification for that job. A work permit or another time-limited permission: the employer reverifies before it expires [[m274]]"]
+          ["A document expires later", "A US passport or a green card: no reverification for that job. A work permit or another time-limited permission: the employer reverifies before it expires [[m274]]"]
         ]
       },
       more: [
-        "**Not before the offer.** Form I-9 and E-Verify may not be run before you accept an offer. [[eeoc_cit]] If a recruiter asks early for a copy of your green card, passport or other documents, say you'll complete Form I-9 when you start.",
-        "**If a green card is expiring.** An expired card with the receipt for Form I-90, or a Form N-400 receipt that shows an automatic extension, counts as a List A document. [[m274]]"
+        "**Not before the offer.** Form I-9 and E-Verify may not be run before you accept an offer. [[eeoc_cit]] If a recruiter asks early for a copy of your documents, say you'll complete Form I-9 when you start."
       ],
       breaks: [
         "Bringing a photocopy instead of the original document.",
-        "A permanent resident leaving the USCIS or A-number blank."
+        "Leaving a field in Section 1 blank."
       ],
       checks: [
         "Check the expiry dates of the documents you plan to show.",
         "On day one, bring one document from List A, or one from List B and one from List C, such as a driver's license and an unrestricted Social Security card."
       ],
       next: [
-        { q: "HR asks a permanent resident for a new green card when the card shown at hiring expires a year later.", a: "Point politely to the USCIS handbook for employers (M-274, section 7.1): a permanent resident who showed a green card is not reverified." }
+        { q: "HR asks you to bring one particular document.", a: "Say politely that Form I-9 lets you choose from its lists, and offer the documents you brought. The employer may not insist on one. [[m274]]" }
       ],
       q: "Explain what Form I-9 asks of a new hire.",
-      a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for your status, and a permanent resident writes the USCIS number from the card. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport or a green card, or one from List B and one from List C, such as a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and the photo on a passport, a green card or a work permit card is matched. When a green card shown at hiring later expires, the employer should not ask for a new one for that job.",
+      a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for your status and fill in the fields it asks for. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport, or one from List B and one from List C, such as a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and the photo on a passport, a green card or a work permit card is matched.",
       short: "After you accept the offer, and by your first day of paid work, you fill in Section 1: you tick the box for your status. Within three business days the employer checks your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport, or one from List B and one from List C. An E-Verify employer opens a case by the third business day.",
-      points: ["**After the offer.** Section 1 comes after you accept, by your first day of paid work.", "**Employer's part.** It checks your documents and completes Section 2 within three business days.", "**Your choice.** One List A document, or one from List B plus one from List C.", "**E-Verify.** A case by the third business day, with photo matching for some documents.", "**No reverification.** A green card shown at hiring isn't reverified for that job when it expires."],
+      points: ["**After the offer.** Section 1 comes after you accept, by your first day of paid work.", "**Employer's part.** It checks your documents and completes Section 2 within three business days.", "**Your choice.** One List A document, or one from List B plus one from List C.", "**E-Verify.** A case by the third business day, with photo matching for some documents."],
       basis: "know",
       s: "i9_s1 i9_s2 m274 uscis_i9 everify_photo"
     },

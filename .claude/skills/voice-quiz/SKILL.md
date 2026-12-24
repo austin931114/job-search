@@ -1,6 +1,6 @@
 ---
 name: voice-quiz
-description: Quiz the owner out loud, or in chat, from this practice site's question bank and interview guides, and record every quiz answer in the site's answer log so the missed, due and mastered lists on study.html update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". In this repository it takes the place of a general quiz or flashcard skill, because only it records the answers. Not for writing, checking or fixing questions, and not for changing the site.
+description: Quiz the owner out loud, or in chat, from this practice site's question bank and interview guides, and record every answer in the site's answer log so the missed, due and mastered lists on study.html and the review blocks of a plan update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". In this repository it takes the place of a general quiz or flashcard skill, because only it records the answers. Not for writing, checking or fixing questions, and not for changing the site.
 ---
 
 # Voice quiz
@@ -71,7 +71,8 @@ Interviews are spoken, so practice saying whole answers, not only picking option
 answers out loud, follow-ups or "what an interviewer would ask", run
 `quiz.mjs talk --subjects dns`, `--job aws-support --round deploy`, `--card <id>` or `--guide network` (with `--imp more` and
 `--count 5`, the default, as above). It takes a topic's main question from the interview guides, then up to two of
-the follow-ups an interviewer asks next.
+the follow-ups an interviewer asks next. Answers rated partly or missed before come first; `--missed` asks only those,
+which fits the hour before an interview.
 
 1. Ask the question and let them answer out loud in full. Do not help while they speak.
 2. Ask them to rate it first: got it, partly, or missed. Judging their own answer before hearing yours shows them
@@ -81,14 +82,17 @@ the follow-ups an interviewer asks next.
    first what they had, then the one or two points that mattered most and were missing, in plain words short enough
    to repeat. If their rating was higher than yours, say so plainly.
 4. Run `quiz.mjs rate got` (all four, nothing wrong), `rate partly` or `rate missed` (anything wrong, or one point
-   or none). Partly or missed comes back at the end, to say again. Ask them to say the missing point once more right
-   away; saying it is what makes it stay.
+   or none). When the script printed numbered key points with "such as --points 1,3", add the ones they said
+   (`--points none` for none): the site then marks the points they left out. Partly or missed comes back at the end, to
+   say again. Ask them to say the missing point once more right away; saying it is what makes it stay.
 5. If the guide has no follow-up left for this topic and there is time, ask one follow-up of your own aimed at the
    weakest part of the answer: scale, cost, what fails, which metric and threshold, rollback, a simpler way, or the
    tradeoff. Interviewers push on the weak spot; one push is enough.
 6. Run `quiz.mjs next`, and at the end `quiz.mjs end`, which lists what to say again later that day.
 
-Spoken answers are not written to the answer log yet, because serve.js has no kind for them. Say so if they ask.
+Each rating goes to the same answer log as the quiz, under the key the site uses. So the subject page shows it, and an
+answer rated partly or missed comes back in the review of a plan until it is rated got on another round: saying it
+again at the end of the same drill does not clear it. If the script says a rating is NOT recorded, tell the owner.
 
 ## Talking by voice
 

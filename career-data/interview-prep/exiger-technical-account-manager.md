@@ -12,11 +12,9 @@
 **Study first:** [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault)
 **Biggest risk:** the posting asks for 3 to 6 years in a client-facing technical role, and SFTP, SAML and webhooks are not yet in your record, so the technical round is where the gap shows.
 
-**Government customers:**
+**Customers:**
 - The posting describes "a portfolio of enterprise customer accounts" in the Client Delivery organization, department "Delivery: Technical Account Management" (as of 2026-12-23; [1]).
 - Exiger as a whole serves 80+ government and defense industrial organizations and is FedRAMP authorized (as of 2026-09-10; [4]).
-- On 2026-12-23, Exiger's board had 49 postings, and the government work had departments of its own: at least 12 postings in government delivery, 5 federal account executive jobs, a government pre-sales engineer, and three government customer success jobs, for example Customer Success Manager, Department of War (as of 2026-12-23; [2]).
-- So, by its own text, this seat is commercial. Ask the recruiter in the first call whether any account in the portfolio is a government account [inferred from [1] and [2]].
 
 ## The 15-minute version (More important)
 
@@ -47,7 +45,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 - What a strong answer shows:
   - A one-minute story: client-facing technical work, pipelines and integrations, and one fault you traced end to end.
   - One sentence on what Exiger does (supply chain and third-party risk, 1EXIGER.AI) and why the TAM seat matters after implementation.
-  - On pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). Ask the government account question here.
+  - On pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).
 
 ### Technical round (More important)
 - What they probe [inferred from JD]: Python and SQL; pipelines (Airflow, Spark, pandas, dbt); PostgreSQL or Snowflake; ML deployment and monitoring on AWS or Azure; reading logs and data flows; API updates, configuration changes, credential rotations and change orders; documented versus actual configuration; release impact; REST APIs, SFTP, SSO/SAML and webhooks (preferred) (as of 2026-12-23; [1]).
@@ -94,7 +92,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 
 ## Five questions to ask (More important)
 
-1. Are any accounts in this portfolio government or defense accounts, and how does the work on them differ? [1], [2], [4]
+1. Which industries are the accounts in this portfolio in, and how does the work differ between them? [1], [2], [4]
 2. With 1EXIGER.AI on an AI product development lifecycle, how far ahead does a TAM see a release, and what does a release impact review look like? [1], [4]
 3. Which integration patterns do enterprise clients use most: REST APIs, SFTP file drops, SSO/SAML or webhooks? Which one causes the most escalations? [1]
 4. How is technical account health measured, and how does it feed the QBR with the CSM? [1]
@@ -135,7 +133,6 @@ Missing from the site:
 
 - Client-facing years below the 3 to 6 asked: "My client-facing work is solution engineering and client delivery rather than a TAM title. I can show the same core: owning a client's technical problem to the end and explaining it."
 - Snowflake, SFTP, SAML and webhooks not in your record: "I have built on REST APIs and cloud warehouses. File transfers, SAML sign-in and webhooks follow the same method: check what was sent, what arrived, and what changed."
-- Government and defense accounts: the posting does not say whether this portfolio has any (as of 2026-12-23; [1]). Ask in the first call what any such account requires, and bring the exact answer back before preparing further.
 
 ## Sources (Can skip)
 

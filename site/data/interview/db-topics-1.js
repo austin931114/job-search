@@ -218,7 +218,10 @@
       basis: "know", s: "pg_idx pg_expr my_type pg_explain" },
 
     { id: "stats", group: "slow", imp: "less", title: "Old statistics after a big load",
+      why: "Less important: it usually comes up as a follow-up to a question on query plans. [[r22]] AWS names old statistics among the most likely causes when PostgreSQL gets slow and nothing changed. [[rds_pgtri]]",
       what: "The planner doesn't count your rows. It guesses from a sample, and an old sample gives a bad plan. [[pg_stats]]",
+      short: "I'd guess that the database hasn't noticed today's data. The planner works from a sample of the table, and if the automatic refresh hasn't run since last night's load, it expects almost nothing for today and picks a plan that's terrible for two hundred thousand rows. I'd compare estimated with actual rows, and if they're far apart, run `ANALYZE` on that table. Then I'd make it the last step of the nightly load.",
+      points: ["The planner works from a sample, which may be older than last night's load.", "For today it expects almost nothing, so it picks a plan that's good for one row and terrible for many.", "Compare the plans for yesterday and today, and look at estimated against actual rows.", "If they're far apart, run `ANALYZE`, which takes seconds and doesn't block reads or writes.", "Make `ANALYZE` the last step of the nightly load, so it doesn't come back."],
       ex: { label: "Real output, shortened: the report for today, one hour after the nightly load",
         code: "Nested Loop (rows=1) (actual rows=200000 loops=1)\n  ->  Index Scan on events  (rows=1) (actual rows=200000)\n  ->  Index Scan on devices (actual rows=1 loops=200000)\nExecution Time: 157.350 ms\n\nANALYZE events;     -- 0.05 seconds\nExecution Time: 22 ms",
         note: "It expected 1 row for today, because it had never seen this date." },
@@ -236,7 +239,10 @@
       basis: "bridge", s: "pg_stats pg_autovac" },
 
     { id: "nplus1", group: "slow", imp: "less", title: "Too many small queries (N+1)",
+      why: "Less important: GitLab's support workflow for slow databases names N+1 among the patterns to look for. [[h_gitlabdb]] If you write Python it's easy to show, because you can explain both the symptom and the code. [[r22]]",
       what: "The app runs one query for a list, then one more for every item in it. Each one is fast. Together they're slow. [[sa_load h_gitlabdb]]",
+      short: "It sounds like N plus one: one query gets the list, then the code asks again for every item in it. Twelve hundred quick queries add up, and most of the time is the network, not the database. I'd confirm it by sorting the statements by number of calls, then load the related rows together, with a join or one second query. An index doesn't help, because each query is already fast.",
+      points: ["One query gets the list, then one more runs for every item in it.", "Each query is fast, but hundreds of them add up, and most of the time is the network.", "Confirm it with a request trace, or by sorting the statements by number of calls.", "Load the related rows together, with a join or with one second query, because an index doesn't help.", "Add a test that fails if the number of queries grows with the list."],
       ex: { label: "Real numbers: 500 parents with their children, using SQLAlchemy",
         code: "one query per parent:   501 queries   47 ms\nloaded together:           2 queries   11 ms\n\nWith 2 ms of network per query, 501 queries\nwait at least one full second.",
         note: "Both ran on the same machine as the database, so almost no network time is included." },
@@ -254,7 +260,10 @@
 
     { id: "cpu", group: "slow", imp: "more", title: "High CPU, with or without a slow query",
       terms: ["enhanced-monitoring", "database-insights", "explain", "planner-statistics", "cache-aside"],
+      why: "More important: a Percona candidate reports a slow server with no long-running query in sight, and another candidate told in an interview how an installer used 90% of the CPU. [[r22]] GitLab's support workflow also lists high database CPU among the signs of a database problem. [[h_gitlabdb]]",
       what: "First make sure that it's the database. Then ask whether each query got heavier, or whether there are simply more of them. [[kc_cpu kc_pgcpu ms_cpu]]",
+      short: "The slow query log only shows single queries that take long, so one that takes 3 milliseconds never appears, even if it runs thousands of times a second. I'd sort the statements by total time, read the totals twice, a few minutes apart, and ask what was released this morning. If the calls look normal, I count the active sessions, and check that it's not a backup or an agent on the same machine.",
+      points: ["The slow query log shows only single long queries, so a cheap one that runs constantly never appears.", "Sort the statements by total time, which is time per call multiplied by the number of calls.", "Read the totals twice, a few minutes apart, because they add up since the last reset.", "If the calls look normal, count the active sessions, and check that it's not a backup or an agent on the same machine.", "Fix the cause, such as rolling back a release or putting a cache back, because a bigger server only hides it."],
       breaks: [
         "One query lost its good plan: a new release, old statistics, or a missing index.",
         "A cheap query runs far more often, for example because a cache was removed. The slow query log stays empty.",

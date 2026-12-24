@@ -221,10 +221,10 @@ Together gaps 1 to 15 fix all 40 Shallow and Missing counted rows. Gap 9 is smal
 
 ### 5. Mission and values: government work, the employer's contested work, AI safety
 
-- **Add:** `next` items on se#t-why: "Why government-facing work, and why are you suited to it?" (pointing to hire#t-citizen for the clearance and citizenship limits), "Are you comfortable with all of the work we do?", "What are your views on AI safety and ethics?".
+- **Add:** `next` items on se#t-why: "Why government-facing work, and why are you suited to it?" (pointing to hire#t-citizen for clearance and citizenship questions), "Are you comfortable with all of the work we do?", "What are your views on AI safety and ethics?".
 - **Where:** `site/data/interview/se-topics-1.js` (se#t-why).
 - **Prompts:** "One of our customers is a police department. Would you work on that account?"; "Name one way AI could do harm in a product like ours, and what you would do about it."
-- **Depth:** before the call, read what the employer does and for whom, including the customers people argue about; answer with where you stand and why, and never with a yes you do not mean. For government work: one real reason (public scale, hard rules), any past work with public bodies, comfort with procurement and security rules, and the eligibility limits said early, as hire#t-citizen advises. For AI safety: one risk you take seriously, one practice from your own work (evals, or saying no to an unsafe launch, as in nf-02), and what the employer's own published positions say.
+- **Depth:** before the call, read what the employer does and for whom, including the customers people argue about; answer with where you stand and why, and never with a yes you do not mean. For government work: one real reason (public scale, hard rules), any past work with public bodies, and comfort with procurement and security rules. For AI safety: one risk you take seriously, one practice from your own work (evals, or saying no to an unsafe launch, as in nf-02), and what the employer's own published positions say.
 - **Fixes:** FD-3, FD-4, FD-92, FD-88 (near scope).
 
 ### 6. Code you did not write: async review, refactoring, adding a feature

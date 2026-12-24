@@ -5,7 +5,7 @@ NOTES = REPO/research_notes/Support infra question bank
 
 ## Who this is for
 
-The owner is a laid-off AI and data engineer in Northern Virginia with about 4 years of Python, SQL, data pipelines and ML and LLM work. Skips jobs that need a clearance, weak at LeetCode, fluent in Mandarin. They applied to support, TAM, DevOps, SRE, platform, cloud operations and IT jobs and want prep that is quick to study, covers what interviews really ask, and is ordered by importance. They study on an iPad as well as a computer.
+The owner is a laid-off AI and data engineer in Northern Virginia with about 4 years of Python, SQL, data pipelines and ML and LLM work. Weak at LeetCode, fluent in Mandarin. They applied to support, TAM, DevOps, SRE, platform, cloud operations and IT jobs and want prep that is quick to study, covers what interviews really ask, and is ordered by importance. They study on an iPad as well as a computer.
 
 ## Read first
 

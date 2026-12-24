@@ -43,7 +43,7 @@ A sentence with no link is my own reasoning or arithmetic. "Blog account", "cand
 
 ### Job postings
 
-I counted words in 858 US postings from 165 companies, taken from public Greenhouse, Ashby and Lever job boards on 2026-12-22. "Your target" is the 269 postings, from 86 companies, that are not senior, are remote in the US or in Virginia and DC, and do not ask for US citizenship or a security clearance. Another 50 fit on level and place but ask for citizenship, a clearance or the ability to get one, so they are left out. The full list with links is in `research_notes/light-system-design-2026-12-22/posting-term-counts.csv`.
+I counted words in 858 US postings from 165 companies, taken from public Greenhouse, Ashby and Lever job boards on 2026-12-22. "Your target" is the 269 postings, from 86 companies, that pass the search filter: not senior, and remote in the US or in Virginia and DC, among other rules. The full list with links is in `research_notes/light-system-design-2026-12-22/posting-term-counts.csv`.
 
 | Named in the posting | Your target (269) | Forward deployed (216) | Solutions, sales engineers and architects (553) | Implementation (89) |
 |---|---|---|---|---|

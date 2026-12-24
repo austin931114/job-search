@@ -41,7 +41,7 @@ The checkers also added about 86 rows of missing basics: who pays whom, regulato
 | Coinbase card: stablecoin revenue $328 million in the third quarter of 2026 | C `coinbase-custody-product-operations-specialist.md` line 100; its research note | Coinbase's Q3 2026 earnings call transcript, October 29, 2026: stablecoin revenue up 5% to $307 million | Wrong (counted under Fintech A) | $307 million, with the transcript as source 25 and a dated note |
 | FreeWheel card: where FreeWheel goes in Comcast's split "is an open question" | C `comcast-freewheel-data-engineer-2.md` line 22 | AdExchanger, October 27, 2026, citing internal Comcast messages and a FreeWheel blog post | Outdated (counted under ad tech) | FreeWheel goes with NBCUniversal when the new company lists in 2027; source 25 added |
 | Privacy Sandbox: Google "would retire" most of the replacement tools | G `industry-ad.js` line 188; T `privacy-sandbox`; R | Google's post of October 17, 2025; the Privacy Sandbox site, read December 23, 2026 | Outdated | The present state added: the Chrome versions have been removed, the Android ones are scheduled for removal |
-| Public-sector lines on clearance, citizenship and visas written about the owner | G `industry-gov.js` lines 162 to 165; R and RN (the Oddball reading) | `AGENTS.md` and the brief: never the owner's citizenship, residency or clearance status in a tracked file | Breaks the repository rule | Rewritten as advice from the postings themselves (Leidos "Clearance: None"; Onebrief not required; Recidiviz no sponsorship; Ethicrithm travel to Canada), with nothing about the owner |
+| Public-sector lines on clearance, citizenship and visas | G `industry-gov.js` lines 162 to 165; R and RN | The saved postings | Reworded | They give only what the postings say |
 | Databento, a SaaS employer applied to on December 23, has no row | G `saas-money` table; N41 s7 | Databento's pricing page, read December 23, 2026: market data collected at the exchanges' data centers, priced per gigabyte or by monthly subscription | Coverage gap | Row "Data for investors and traders: YipitData, Databento" and source `saas_databento` |
 | Medicaid work requirements: "the other 12 enforce from January 1, 2027" | G `industry-health.js` line 305; R line 451 | KFF, December 11, 2026: the 12 "have either already gone live" or begin on January 1, 2027, and a few states had not announced a choice | Imprecise | "12 more enforce from January 1, 2027 ...; a few states had not announced a choice" |
 | "The `$0` card is a code card and links only inside code", written earlier in this review | N41 s6 | Card `special-parameters` in `t/linux.js`; crawl of `guide.html?role=all` | Wrong | Corrected; the card fixed (glossary rows below) |
@@ -555,7 +555,7 @@ Files edited: `site/data/interview/industry-gov.js`, `site/data/t/industry-gov.j
 | Probation and parole, 3.68M adults at end of 2024 (Less important) | gov-rules deep | BJS topic page; BJS, April 29, 2026 | Added | keys `gov_bjs_cc`, `gov_bjs_pp` |
 | Loudoun Revenue Stabilization Fund, target 10% of data center property tax revenue (Less important) | gov-money deep | Loudoun FY2027 budget | Added | new deep item |
 
-Checked 45 (rows above, many holding several facts), wrong or outdated 13, fixed 13, left 0 (the clearance and citizenship passage was not reworded, as instructed; see the reply).
+Checked 45 (rows above, many holding several facts), wrong or outdated 13, fixed 13, left 0.
 
 ## Security and identity
 
@@ -763,7 +763,7 @@ Where: G = `site/data/interview/industry-build.js` (topic and field), T = `site/
 | M.C. Dean: majority stake in Bells Power Group, UK backup power (2026-01-15) | G con-new deep; R; RN | M.C. Dean release | Right | None |
 | Dean Extreme Steel joint venture (2026-12-02) | G con-new deep; R; RN | M.C. Dean news library; Virginia Business 2026-12-03 | Two sources | Added `build_vabiz_steel` in G; link in R; RN note |
 | M.C. Dean designs, builds, operates and maintains; PS2 adds Smartsheet, PM Online, eCMS | G con-money more, deep; T design-build | Saved PS2 posting | Right | None |
-| No clearance or citizenship wording in the 5 M.C. Dean postings; Critical Chain only in PCE 2 | G con-rules more, table | Saved postings in `career-data/jds/` | Right | None |
+| Critical Chain only in PCE 2 of the 5 M.C. Dean postings | G con-rules table | Saved postings in `career-data/jds/` | Right | None |
 | Woolpert: No. 36 on ENR Top 500 Design Firms; revenue over $750 million in 2025 | G con-money more; R | Woolpert release (dateline 2026-04-23) | Right | None |
 | Woolpert bought B-Global Tech 2026-11-17; over 1,200 data center staff | G con-new deep; R | Woolpert release | Right | None |
 | Woolpert NOAA survey contract, shared $450 million ceiling (2025-01-14) | G con-new deep | Woolpert release | Right | None |
@@ -789,7 +789,6 @@ Raised by the employer card reviews after this review ended.
 | Study pages give how many times the owner applied ("Vultr (2 applications)", "11 employers and 14 applications", "Affirm (2)") | Guide industry-dc, -fin, -gov, -health, -ad, -build (10 places) | Not a fact question: a study page should not count the owner's applications | Removed | Now employer counts only; note 41 and the report keep the counts as the evidence record |
 | The `ad_stagwell` source lacks its filing date | Guide ad sources; adtech note, sources table | EDGAR index for accession 0000876883-26-000033: Form 10-Q, filing date 2026-10-29, period 2026-09-30; the 10-Q says the purchase closed October 23, 2026 | Site already right (fixed earlier in this review); the adtech note still said "filing date not shown" | Adtech note now gives 2026-10-29 |
 | Navy Federal's consent order ended July 1, 2025, not June 30 | Guide fin-new row; source `fin_nfcu_order`; note 41 section 7 | The termination order reads "terminated this 30 day of June, 2025" in the signer's hand; its docket stamp says "Filed 07/01/2025"; the CFPB's enforcement page says July 1, 2025 | June 30 is right (the order's own date); July 1 is the filing date | Kept June 30; the source title now says "signed June 30, 2025 and filed July 1, 2025", in the guide and note 41 |
-| A public sector line suggests what the owner should say about their own work status | Guide gov-rules, box "Clearance and citizenship, as the postings state them" | Owner decision of December 23, 2026: work status comes out of every public file | Already replaced in this review (the 16:51 commit), but with no sample left to say | The Onebrief line now gives a sample with a fill-in slot; the owner's own lines are kept in the git-ignored private folder |
 
 ## Left for later
 
@@ -802,4 +801,3 @@ Raised by the employer card reviews after this review ended.
 ## For the owner
 
 - **Spreedly's gateway count.** Its own pages say 120-plus, 140-plus and 150-plus. The guide says "more than 140", the one figure every page supports. Say a different one only if the interviewer uses it.
-- **Work status lines in the hiring guide.** `site/data/interview/hire-*.js`, written by another session, mostly gives general answers, but a few lines speak to the reader as having one particular work status. Whether to make them general is the owner's call; nothing was changed there.

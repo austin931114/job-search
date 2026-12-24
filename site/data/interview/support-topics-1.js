@@ -12,7 +12,10 @@
   ];
   G.topics = (G.topics || []).concat([
     { id: "r-path", group: "rounds", imp: "more", title: "The usual path, round by round", terms: ["interview-loop", "work-sample", "panel-interview", "role-play"],
+      why: "More important: rounds differ from company to company, so ask before you prepare. Of the 15 support interview accounts counted for this guide, 14 had a round about the person, 9 had a multiple-choice test, and in 4 the interviewer played the customer. GitLab's published process has a written exercise and a technical interview of 90 minutes. [[e_gl]]",
       what: "Support interviews are put together from these six parts, in different orders and under different names, so ask which ones you'll get. The numbers here come from 15 accounts about support jobs at 7 companies, written between 2020 and 2024. None of them has all six parts: the writing exercise and the broken machine come from companies that publish their process. One account is advice from a Microsoft engineer who runs interviews, and 9 people applied from college. Each is one person's memory.",
+      short: "I'd like to prepare for the right things, so I ask: which rounds are there, how long is each one, and who will I talk to? Is any round hands-on, and will I share my screen? Is there a writing exercise, and what may I use: my notes, the documentation, an AI tool? And if I could prepare only one thing, what would you pick?",
+      points: ["Which rounds are there, how long is each one, and who will I talk to?", "Is any round hands-on, and will I share my screen or work on one of your machines?", "Is there a writing exercise, and do I do it during the call or at home?", "What may I use: my notes, the documentation, an AI tool?", "If I could prepare only one thing, what would you pick?"],
       table: { head: ["Part", "What it tests", "Examples"],
         rows: [
           ["Recruiter call", "Do you talk clearly, and do the hours fit?", "At Crest Data, the first talk was about communication and time zones. [[c_crest]]"],
@@ -51,7 +54,10 @@
       basis: "frame" },
 
     { id: "r-ladder", group: "rounds", imp: "more", title: "Questions that get harder until you stop", terms: ["bar-raiser", "interview-loop", "panel-interview"],
+      why: "More important: 3 of the 15 support interview accounts counted for this guide, at Google, Nutanix and NetApp, describe questions that go deeper until the candidate can't answer. Someone hired as an AWS technical account manager in 2025 saw the same. Reaching the end is part of the plan, so practice what you say there. [[c_gtse c_nx25 c_netapp c_tamloop]]",
       what: "The interviewer starts with something easy and goes one step deeper each time, until you can't answer. They may then start again with another topic. Reaching the end is part of the plan. It isn't a failure. 3 of the 15 accounts describe it. [[c_gtse c_nx25 c_netapp]] Someone who passed at AWS saw the same: the deeper they answered, the deeper the next question went. [[c_tamloop]] At Amazon, one person met it with network questions. [[c_dep21]] An AWS interviewer's public advice says it from the other side: they push every candidate until they hear \"I don't know\".",
+      short: "That's where my knowledge ends, so let me show you exactly where. I know that a resolver works its way down from the root servers to the ones in charge of the name, and that each answer may be kept for a set time, the TTL. What I don't know from memory is [the exact thing], and my guess is [one sentence]. To find out, I'd run `dig +trace` and compare it with the documentation.",
+      points: ["I say plainly that this is where my knowledge ends.", "I say what I'm sure of: the resolver works its way down from the root servers, and each answer may be kept for the TTL.", "I name the exact thing that I don't know from memory.", "I give one guess, and I call it a guess.", "I say how I'd find out: `dig +trace` on a real name, compared with the documentation."],
       breaks: [
         "You guess when you reach the end, and you say it as a fact. In 2012, a Microsoft support engineer who interviewed students described two camps: people who say \"I don't know\", and people who make up a reason. For them, the first was the right answer. [[i_msblog]] An AWS interviewer's public advice counts a wrong answer four times worse than \"I don't know\", and a secret search during the call as worse still.",
         "You use a big word you can't explain. Every word you say can be the next question.",
@@ -79,7 +85,10 @@
       basis: "know" },
 
     { id: "r-method", group: "rounds", imp: "more", title: "\"How do you troubleshoot?\" Your method, out loud", terms: ["triage", "repro-steps", "workaround", "root-cause"],
+      why: "More important: it's the most reported topic in this site's question bank. 65 of its 481 questions from 2024 to 2026 are about troubleshooting, and reports from 2025 on Datadog, Zendesk and MongoDB support interviews ask for the method itself. 28 of 32 saved postings ask for it too. [[r_bank r_depth]]",
       what: "Many loops ask for the method itself, with no system in front of you. In this site's question bank, 65 of the 481 reported questions from 2024 to 2026 are about the troubleshooting method or a scenario that tests it, at Datadog, Zendesk, MongoDB, Microsoft, Splunk, Snowflake, ServiceNow, Meta and two county IT departments. [[r_bank]] 28 of 32 saved postings ask for it too. [[r_depth]] The follow-ups go three ways: how you keep people informed while it gets fixed, what you do with little information, and \"what else?\" until you run out.",
+      short: "I say the problem back, who can't do what and since when, and ask what changed, because most faults follow a change. If people can't work, I help them first, perhaps by rolling back. Then I find the smallest test that shows the fault, and narrow it down from the outside in, one change at a time. When it works, I run that test again and write down the cause and what prevents it.",
+      points: ["I say the problem back in one sentence: who can't do what, since when, and how many people.", "I ask what changed just before, because most faults follow a change.", "If people can't work, I look for a way to help them now, before I know the cause.", "I see the fault myself with the smallest test that shows it, then narrow it down from the outside in, one change at a time.", "I run that test again at the end, then write down the cause and what stops it from coming back."],
       breaks: [
         "You list tools, not steps. \"I'd check the logs\" says nothing about which logs, or why.",
         "You start to fix it before you've said what's broken, for whom, and since when.",
@@ -109,7 +118,10 @@
       basis: "know" },
 
     { id: "r-broken", group: "rounds", imp: "more", title: "The broken system round", terms: ["work-sample", "mitigation", "workaround", "root-cause"],
+      why: "More important: GitLab's technical interview for support engineers is built on a broken system. Datadog had a support candidate repair a broken Agent integration (2024), PagerDuty gave one a Linux exercise on a test server (2025), and candidates report a round like this at ThousandEyes and at a large cloud provider. [[e_gl r_qtsed c_te c_beops]]",
       what: "You get a machine or a web page that's broken on purpose, often in more than one place. You type, or you tell the interviewer what to type. They score how you search. GitLab's technical interview is built on this. [[e_gl]] Candidates report it at a large cloud provider and, for a reliability engineer, at ThousandEyes. [[c_beops c_te]] At Google, one person got only the spoken version. [[c_gtse]] In one support team, the engineer who runs the round is asked a single question afterwards: would you want to work on a problem with this person again? [[i_pair]]",
+      short: "I start with the exact error you see, then go from the outside in, and I say what each step rules out. First the name: `dig`, once as it is and once with `@8.8.8.8`. Then the connection: with `curl -v`, refused means something answered, and a long wait means something drops our traffic. If it connects, I read the status code and the server's log, and after each fix we load the page again.",
+      points: ["I start with the exact error, then go from the outside in: the name, the connection, the server.", "The name: if `dig` comes back empty as it is and with `@8.8.8.8`, the name is missing.", "The connection, with `curl -v`: refused means something answered, a long wait means something drops our traffic.", "I say what each step rules out.", "I expect more than one fault, so after each fix we load the page again."],
       table: { head: ["Version", "What happens"],
         rows: [
           ["You type", "One team shares a Linux machine with faults both easy and hidden. About an hour, then you write the reply a customer would get. [[i_process]]"],
@@ -187,6 +199,8 @@
     { id: "r-tickets", group: "rounds", imp: "more", title: "The written ticket exercise",
       why: "More important since 2026-12-23. GitLab's written assessment and Datadog's question on how you'd write a ticket reply are in the reports of 2024 to 2026, and 11 of 17 saved support engineer postings ask for written replies or live calls. [[r_qtsea r_qtsed r_depth]]",
       what: "You get made-up tickets and write the replies. Some teams give you days, some give you an hour. Some show you an old reply and ask what you'd do better.",
+      short: "I read all eight before I answer any, and note for each how many people are affected, whether they can work, and whether I know the answer already. Customers who can't work come first, with a short reply now, then the ones I can finish in minutes, then the long ones in order of damage. In the last five minutes I check my replies for a question I missed or a step I haven't tested.",
+      points: ["I read all eight first, and answer none.", "For each I note how many people are affected, whether they can still work, and whether I know the answer already.", "A customer who can't work at all comes first, with a short reply now, even if the ticket is hard.", "Then the ones I can finish in a few minutes, then the long ones in order of damage.", "I keep five minutes to check my replies for a question I missed or a step I haven't tested."],
       table: { head: ["Version", "What it looks like"],
         rows: [
           ["At home", "Questions and tickets, answered in your own time. GitLab: 6 calendar days. [[e_gl]]"],
@@ -226,7 +240,10 @@
       basis: "know" },
 
     { id: "r-learn", group: "rounds", imp: "less", title: "Learn something new, then explain it",
+      why: "Less important: 1 of the 15 support interview accounts counted for this guide had this round, at Microsoft, and a later Microsoft candidate in Taiwan got a technical article to work from. Cockroach Labs has published an exercise like it. Our advice, not a count: practice it once, and more if the recruiter names it. [[c_ms1 c_mstw e_crdb]]",
       what: "They give you a topic you don't know and a little time. Then you explain it, or answer a ticket with it. That's close to the real job. A Microsoft group round gave ten minutes to look a topic up and three to present it, and a later candidate in Taiwan got a technical article to work from. [[c_ms1 c_mstw]] Cockroach Labs has published an exercise like this, last changed in 2019. [[e_crdb]] MongoDB said in 2021 that it checks how quickly its consulting engineers take in new information. [[e_mdbce]]",
+      short: "[The feature] is for [the problem it solves], so you'd use it when [situation]. It works in three steps: [step one], then [step two], and at the end you get [result]. If it went wrong, I'd expect [the most likely fault], and I'd check [where to look] first. One thing isn't clear to me from this page, [honest question], so I'd look it up or ask a colleague before I told a customer.",
+      points: ["I say what it's for, and when you'd use it.", "I explain how it works in three steps, in my own words.", "I pick one detail and say why it matters to you as the customer.", "I name the most likely fault, and what I'd check first.", "I name one thing that the page leaves open, and where I'd look for the answer."],
       breaks: [
         "You try to read everything, and then you have no time to think.",
         "You repeat the document's own words. They hear that at once.",

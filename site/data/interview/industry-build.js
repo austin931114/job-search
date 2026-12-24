@@ -175,7 +175,6 @@
         ]
       },
       more: [
-        "**No clearance in these postings.** None of the five saved M.C. Dean postings, two of them word for word the same, mentions a security clearance or US citizenship [[build_mcd_sched build_mcd_ps2 build_mcd_pce build_mcd_proc]].",
         "**Float and the DCMA checks (More important for scheduler and controls jobs).** Total float is how many working days an activity can slip before the finish date moves. The DCMA 14-point assessment, a schedule quality test from the Defense Contract Management Agency that tools such as Deltek Acumen run, flags float above 44 working days and any negative float. It also expects at most 5% of open tasks to miss logic, carry hard constraints or run longer than 44 days, lags on at most 5% of links, and finish-to-start links on at least 90%, as Deltek's help pages list them; DCMA's own pamphlet was not found [[build_dcma]]. M.C. Dean's Project Scheduler 2 asks for float analysis and schedule quality metrics [[build_mcd_ps2]]."
       ],
       breaks: [

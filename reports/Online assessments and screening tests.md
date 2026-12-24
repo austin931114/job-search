@@ -240,7 +240,7 @@ Federal hiring is the exception to all of this. OPM's USA Hire sends tests of re
 | 4 | A one-way recorded video, mostly HireVue | Hilton in 4 of 9 analyst reports, 3 naming HireVue; UnitedHealth Group says so; Sovos lists a video step | Eight STAR stories of 90 seconds to 2 minutes, each mapped to a posting's must-haves |
 | 5 | A 12 to 15 minute speed reasoning test | Coinbase's 2024 blog describes a 30-minute cognitive test, and a prep site gives the 15-minute format (vendor unconfirmed); Sovos names Criteria; Keeper by reports and a prep site | Timed mixed sets at 18 seconds an item, verbal first, with a guess on every blank |
 
-Just outside the five sit Lumen's Vervoe skills test for some roles, Amazon's work style survey and simulation for the delivery consultant role, the county panel exercise for Fairfax, Loudoun and Prince William, and Karat at Exiger. Some tests are out of reach or not worth the time, and in each case a source shows it:
+Just outside the five sit Lumen's Vervoe skills test for some roles, Amazon's work style survey and simulation for the delivery consultant role, the county panel exercise for Fairfax, Loudoun and Prince William, and Karat at Exiger. Some tests don't fit your search or aren't worth the time, and in each case a source shows it:
 
 | Can skip | Why | Source |
 |---|---|---|

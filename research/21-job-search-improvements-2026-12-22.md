@@ -57,7 +57,6 @@ Read at about 4:20 PM on 2026-12-22. Another session was submitting applications
 | Days from posting to application | Known for only 25 of 75. Median 11 days; range from the same day to over 60 | `applications.md` notes |
 | Companies the scanner reads | 231 enabled. 67 (29%) have ever produced a job that passed the filters, and 19 have been unreachable for 3 or more runs | `stats.mjs`, scan output |
 | Title filter | Removes 99.5% of the jobs found. 18 of its 108 keywords have never matched, and 8 match only jobs that another keyword also catches | `stats.mjs`, `filter-audit.mjs --summary` |
-| Citizenship or clearance wording | About 71 of 239 Northern Virginia postings read on 12-21 and 12-22 (30%), against 18 of 233 elsewhere, mostly remote (8%). This is a rough text match over the triage results | the triage results behind the two daily reports |
 | Wording repeated across drafts | Across 90 drafts, no cover-letter sentence appears in 5 or more; only form notes repeat | `career-data/application-drafts/` |
 
 ## 3. What the research found
@@ -191,8 +190,7 @@ No claim held up on any of these:
 - reply rates for cold messages to recruiters or hiring managers;
 - follow-up timing;
 - myths about applicant tracking systems, keywords and formatting;
-- the terms and rate limits of public job-board feeds from Greenhouse, Lever, Ashby, Workday and iCIMS;
-- which Northern Virginia employers hire for these roles without a clearance.
+- the terms and rate limits of public job-board feeds from Greenhouse, Lever, Ashby, Workday and iCIMS.
 
 Several reviewers ran out of search budget, so evidence against the claims that did hold up was not fully searched either.
 
@@ -245,7 +243,6 @@ Each item says what to do, why, and what it needs. None of them sends anything: 
 ### 4.5 Location (3.8, section 2)
 
 - When two jobs score the same, apply to the hybrid one near home first.
-- The local trade-off: about 30% of the Northern Virginia postings read on 12-21 and 12-22 failed on citizenship or clearance wording, against 8% elsewhere. Local jobs take more screening.
 - Optional rubric change: add 0.2 to a hybrid or on-site job within commuting range. That is the owner's call.
 
 ### 4.6 Apply on the employer's own site (3.9)

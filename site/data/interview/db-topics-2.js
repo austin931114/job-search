@@ -27,7 +27,10 @@
       basis: "know", s: "pg_lock pg_info pg_admin pg_client" },
 
     { id: "deadlock", group: "locks", imp: "less", title: "Deadlocks",
+      why: "Less important: deadlocks are the first support topic on GitLab's PostgreSQL page, and one AWS support posting, for analytics, lists them among the database basics it prefers. None of the 25 support roles at database companies behind this guide names them. [[r22]]",
       what: "Two transactions each hold something that the other one needs. Neither can move, so the database cancels one. [[pg_lock]]",
+      short: "Two transactions each held a row that the other one needed, so the database cancelled one and let the other go on. It's an error for one user, not a frozen database. Right away, the app should catch this error and run the whole transaction again, not just the last statement. For good, I'd make every piece of code lock rows in the same order, for example sorted by ID.",
+      points: ["Two transactions each hold a row that the other one needs, so neither can finish.", "The database cancels one and lets the other go on, so it's an error for one user, not a frozen database.", "Right away, the app catches the error and runs the whole transaction again.", "For good, every piece of code locks rows in the same order, for example sorted by ID.", "If there are many, take the two statements from the log and find where the order differs."],
       table: { head: ["", "Lock wait", "Deadlock"],
         rows: [
           ["What happens", "One waits for the other", "Each waits for the other"],
@@ -40,12 +43,20 @@
         "PostgreSQL's server log names both statements. In MySQL, `SHOW ENGINE INNODB STATUS` shows only the latest deadlock. [[my_dead]]",
         "Compare the order in which the two pieces of code touch the rows."
       ],
+      breaks: [
+        "Retrying only the last statement. The database cancelled the whole transaction, so the app has to run all of it again. [[pg_retry my_err]]",
+        "Treating every waiting session as a deadlock. In a lock wait, one waits for the other, and it ends when the holder finishes or a timeout fires.",
+        "Hunting every single one. A few a day in a busy system are normal, as long as the app retries."
+      ],
       q: "The app sometimes shows \"deadlock detected\". What does that mean, and how do you fix it?",
       a: "Two transactions each held a row that the other one needed. For example, one worker updated user 1 and then wanted user 2, and the other did it the other way round. Neither could finish, so the database noticed, cancelled one, and let the other one go on. So it's an error for one user, not a frozen database. There are two fixes. Right away, the app should catch this error and run the whole transaction again, not just the last statement. Then I'd make every piece of code lock rows in the same order, for example sorted by ID. Short transactions help too. A few deadlocks a day in a busy system are normal, as long as the app retries. If there are many, I take the two statements from the log and look for the place where the order differs.",
       basis: "know", s: "pg_lock pg_retry my_dead" },
 
     { id: "isolation", group: "locks", imp: "less", title: "Isolation levels, and updates that disappear",
+      why: "Less important: 2 of the 116 candidate reports behind this guide name isolation levels, one of them for AWS's database role in Herndon in January 2025. [[r22]] It's still worth knowing, because \"the numbers are wrong, but nothing failed\" is a real kind of support case.",
       what: "The level decides what one transaction can see of others that run at the same time. A candidate for AWS's database role in Herndon reports a question about it from January 2025. [[r22]]",
+      short: "It should show 20, so one purchase got lost: both requests read 100, one wrote 70, and the other wrote 50 over it. Nothing failed, so there's no error in any log; it's called a lost update. The simplest fix lets the database do the math in one statement, balance minus 50 where the balance is at least 50. If the code has to think in between, I'd lock the row with `select ... for update`.",
+      points: ["It should show 20, so one purchase got lost.", "Both requests read 100, and the second write went over the first one.", "It's called a lost update, and at the default level a transaction alone doesn't prevent it.", "Let the database do the math in one statement, and only if the balance is high enough.", "Otherwise lock the row while reading it, or use a stricter level and retry when the database refuses."],
       table: { head: ["Level", "What you see", "Watch out for"],
         rows: [
           ["Read Committed (default in PostgreSQL, SQL Server and Oracle)", "PostgreSQL and Oracle: what was committed when the statement started. SQL Server: by default, a reader waits for a writer. [[pg_iso ora_iso ms_iso]]", "Two queries in one transaction can disagree"],
@@ -56,12 +67,20 @@
         "\"The numbers are wrong, but nothing failed\" is the typical complaint.",
         "Look for code that reads a value, calculates in the app, and writes the result back."
       ],
+      breaks: [
+        "Saying \"it was in a transaction, so it can't happen\". At the default level, a transaction alone doesn't prevent a lost update.",
+        "Searching the logs for an error. Nothing failed, so compare the balances with the list of purchases instead.",
+        "Switching to a stricter level without a retry. The database then refuses some transactions, and the app has to run them again. [[pg_iso]]"
+      ],
       q: "Two purchases, for 30 and 50, hit a balance of 100 at the same moment. Now it shows 50. What happened?",
       a: "It should show 20, so one purchase got lost. Both requests read 100. One calculated 70 and wrote it. The other one calculated 50 and wrote that over it. Nothing failed, so there's no error in any log. It's called a lost update, and at the default level a transaction alone doesn't prevent it. The simplest fix is to let the database do the math in one statement: set balance to balance minus 50, where the balance is at least 50. If it changes no row, there wasn't enough money. If the code has to think in between, I'd lock the row while reading it, with select for update. A stricter isolation level also works, but then the app has to retry when the database refuses. Afterwards I'd look for other places with the same read, calculate and write pattern, and compare the balances with the list of purchases.",
       basis: "know", s: "pg_iso my_iso" },
 
     { id: "vacuum", group: "locks", imp: "less", title: "Vacuum, bloat and transactions that never end",
+      why: "Less important: 3 of the 116 candidate reports behind this guide name vacuum, one of them for AWS's database role in January 2025. Give it more time for a job at a PostgreSQL company: Supabase's database support posting names autovacuum, table bloat and long-running transactions. [[r22]]",
       what: "PostgreSQL keeps the old version of a changed row until nobody can need it. Vacuum cleans up afterwards. One forgotten transaction can stop that. [[pg_vac]]",
+      short: "When PostgreSQL updates a row, it keeps the old version, because another transaction may still need it, and vacuum later marks the old versions as free space. If it can't keep up, dead rows pile up: tables and indexes grow, every query reads more pages, and the whole system gets slower. The usual reason is one old transaction that's still open, so I look for that before I look at the settings.",
+      points: ["An update writes a new version of the row and keeps the old one, because another transaction may still need it.", "Vacuum later marks the old versions as free space, and normally runs by itself in the background.", "If it can't keep up, tables and indexes grow and every query reads more pages, which is called bloat.", "Look first for one old transaction that is still open, because nothing newer may be cleaned.", "Contact its owner, end that session, set a limit for idle transactions, and don't switch autovacuum off."],
       ex: { label: "Real output: vacuum isn't allowed to clean",
         code: "tuples: 0 removed, 400000 remain,\n        300000 are dead but not yet removable",
         note: "A session had been open since before the updates. The table grew from 14 MB to 54 MB with the same number of live rows." },

@@ -25,7 +25,7 @@ None of the 9 saved postings names a single federal or state rule (FedRAMP, CMMC
 | FedRAMP, GovRAMP, NIST 800-53 or 800-171, CMMC, CJIS, FISMA, Section 508, WCAG, FOIA, HIPAA, Privacy Act, Login.gov, First Step Act, Justice Counts, "recidivism" | 0 | none |
 | NCIC (the FBI's national crime records system), in a background check | 1 | Loudoun Data Analyst |
 | Background check of some kind | 3 county postings name the checks | Fairfax (criminal and Child Protective Services Registry), Loudoun Data Analyst (fingerprints, credit, NCIC, driving record, TB test), Loudoun IT Technician (fingerprints, criminal, credit, driving record) |
-| Clearance or citizenship wording | 4 | Leidos (Clearance: None), Onebrief (eligibility preferred, not required), Oddball ("certain roles may" need citizenship and a federal background investigation), Ethicrithm (no clearance; travel without visa delays) |
+| Clearance or citizenship wording | 4 | Leidos (Clearance: None), Onebrief (eligibility preferred, not required), Oddball ("certain roles may" need citizenship and a federal background investigation), Ethicrithm (travel "without the need for Visas") |
 | Grants or grant reporting | 2 | Fairfax (9 mentions), American Forests |
 | "Local, state and federal" reporting rules, or "federal and state laws" | 2 | Fairfax, Loudoun Data Analyst |
 | Outcomes, program evaluation, quality improvement | 5 | Fairfax, Loudoun Data Analyst, Recidiviz, Onebrief, Ethicrithm |
@@ -36,21 +36,20 @@ None of the 9 saved postings names a single federal or state rule (FedRAMP, CMMC
 | Legacy systems, COBOL or mainframe, Medicare claims | 1 | Oddball |
 | ServiceNow | 1 | Loudoun IT Technician |
 
-Across all 170 saved postings: FedRAMP appears in 1, CMMC and NIST 800-171 in 1, FOIA in 1 (Prince William County), Public Trust in 2. Source: grep of the local files, 2026-12-23.
+Across all 170 saved postings: FedRAMP appears in 1, CMMC and NIST 800-171 in 1, FOIA in 1 (Prince William County). Source: grep of the local files, 2026-12-23.
 
-### Which of these jobs need citizenship or a clearance
+### What the postings say about checks, citizenship and travel
 
-| Employer and role | What the posting says | Reading |
-|---|---|---|
-| Fairfax, Statistical and Data Specialist II | Criminal background and Child Protective Services Registry checks; no citizenship line | No citizenship line, as far as the posting shows |
-| Loudoun, Data Analyst (Mental Health, Substance Abuse and Developmental Services) | Fingerprints, credit, NCIC, driving record, TB test; Virginia or regional driver's license | Open, as far as the posting shows |
-| Loudoun, IT Technician (Parks, Recreation and Community Services) | Fingerprints, criminal, credit, driving record | Open, as far as the posting shows |
-| Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US | Open to anyone already allowed to work in the US |
-| Oddball, Integration Engineer (CMS team) | Must be authorized to work; "certain roles may" need US citizenship and a federal background investigation or clearance; this role says neither | Unclear: ask early whether the CMS contract needs a federal background investigation or US citizenship |
-| Onebrief, BI Analyst | Clearance not required; eligibility preferred; the form asks about an active clearance | Open; the role is business operations, not classified work |
-| Leidos, Growth Operations Analyst | "Clearance: None" | Open |
-| Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" or documents that take processing time | Check before applying further: whether your travel documents let you enter Canada without a visa or electronic travel authorization (not checked in this session) |
-| American Forests, Data Systems Administrator | No citizenship or clearance wording | Open |
+| Employer and role | What the posting says |
+|---|---|
+| Fairfax, Statistical and Data Specialist II | Criminal background and Child Protective Services Registry checks |
+| Loudoun, Data Analyst (Mental Health, Substance Abuse and Developmental Services) | Fingerprints, credit, NCIC, driving record, TB test; Virginia or regional driver's license |
+| Loudoun, IT Technician (Parks, Recreation and Community Services) | Fingerprints, criminal, credit, driving record |
+| Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US |
+| Oddball, Integration Engineer (CMS team) | Must be authorized to work; "certain roles may" need US citizenship and a federal background investigation or clearance; ask early what the CMS contract asks for |
+| Onebrief, BI Analyst | Clearance not required; eligibility preferred; the form asks about an active clearance |
+| Leidos, Growth Operations Analyst | "Clearance: None" |
+| Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" or documents that take processing time |
 
 ### What the existing site material covers, leaves out, or gets wrong
 Read on 2026-12-23: `site/data/q/govdata.js` (10 quiz questions), the `ana-gov` section of `site/data/guide/analyst.js`, the `it-hire` section of `site/data/guide/dc-tech.js`, and the topics `govpipe`, `capture`, `colors`, `feddata` (they are in `site/data/interview/revops-topics-1.js`, not `revops-topics-2.js`).

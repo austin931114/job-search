@@ -531,5 +531,33 @@ window.TOPIC_LIST = [
   {
     "id": "privacy-laws",
     "name": "Privacy laws beyond HIPAA"
+  },
+  {
+    "id": "voice",
+    "name": "Voice agents and contact centers"
+  },
+  {
+    "id": "public-sector",
+    "name": "Public sector work: human services, grants and federal buying"
+  },
+  {
+    "id": "shipping",
+    "name": "Shipments, suppliers and export controls"
+  },
+  {
+    "id": "commerce",
+    "name": "Retail data, ecommerce and sales tax"
+  },
+  {
+    "id": "crypto",
+    "name": "Crypto and market data"
+  },
+  {
+    "id": "ctv",
+    "name": "Connected TV and video ads"
+  },
+  {
+    "id": "capital",
+    "name": "Capital projects: change documents, billing and workplace moves"
   }
 ];

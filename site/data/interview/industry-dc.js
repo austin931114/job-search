@@ -151,7 +151,6 @@
       imp: "more",
       title: "The rules: Virginia power and land first, standards second",
       terms: ["minimum-demand-charge", "capacity-auction", "contracted-capacity", "tier", "pue", "soc-2-report"],
-      see: "hire#t-citizen",
       what: "Rules matter in this order: first Northern Virginia's power and land rules, which decide when capacity can be sold and what reserved power costs; then the audit reports customers ask for, such as SOC 2; then facility words, such as Uptime tiers. The last two need only two sentences each.",
       why: "None of the 15 saved postings for the 11 employers in this group names a standard, while 10 name data centers, 5 capacity and 4 electrical power. So study time goes to the power and land rules, which change every few months, and the standards get two sentences each. [[count]]",
       table: {
@@ -164,7 +163,7 @@
       },
       more: [
         "**Standards (Less important).** Uptime tier certification covers a design (TCDD), a finished building (TCCF) or how a site is run (TCOS), so \"designed to Tier III\" may mean drawings only [[dc_uptier]]. SOC 2 is an auditor's report on a provider's controls, with draft 2027 criteria dated November 16, 2026 [[dc_soc2]]. For Tiers, PUE and the 80% rule, see \"Power and cooling\".",
-        "**No clearance needed.** None of the 15 saved postings asks for a security clearance or US citizenship; Microsoft's asks for a background check [[dc_jobmsft count]]."
+        "**Background check (Less important).** Microsoft's posting asks for one [[dc_jobmsft]]."
       ],
       breaks: [
         "Reciting standards when the question is about power or approvals; no saved posting names one [[count]].",

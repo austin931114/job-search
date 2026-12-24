@@ -21,7 +21,7 @@ The second pass on the light system design round. It adds real interview reports
 | Reports by candidates | 99, at 31 employers | 69 from aced.io, 13 from FastPrep, 11 from Blind, 4 from PracHub, 2 newsletters. Mostly anonymous. 42 describe a design-type round, and 40 of those say something about its content. |
 | Employers' exercises | 16 | 10 published by the employer. 6 were seen in candidates' public repositories. Those have no name and no link here, because the employer did not publish them and may still use them. |
 | Interviewers, recruiters and hiring managers | 8 | Three of them sell a course, a program or an interview pack. |
-| Job postings | 269, from 86 employers | The same postings as in guide 20: not senior, remote in the US or in Virginia and DC, no clearance or citizenship needed. Now counted for 48 topics. |
+| Job postings | 269, from 86 employers | The same postings as in guide 20: not senior, remote in the US or in Virginia and DC, after the same filter. Now counted for 48 topics. |
 
 Each report, exercise and interviewer has one row in [accounts.csv](../research_notes/light-system-design-2026-12-22/accounts.csv), with a link, except for the six exercises just named. The posting counts, with the search words, are in [posting-topic-counts.csv](../research_notes/light-system-design-2026-12-22/posting-topic-counts.csv). The number 56 below means the 40 reports and the 16 exercises.
 

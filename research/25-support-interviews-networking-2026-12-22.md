@@ -4,7 +4,7 @@ What real interviews for AWS support and similar jobs look like, which network t
 
 ## The short version
 
-- **They often go deeper until you stop.** Ten people describe this, eight of them for Amazon or AWS jobs. "The more correct answers I gave, the harder the follow-ups became," writes one who passed in [2025][tam2]. Reaching your limit is normal. "I do not know this part" is a good answer. A wrong answer that sounds sure is a bad one ([AWS interviewer, 2020][who]).
+- **They often go deeper until you stop.** Ten people describe this, eight of them for Amazon or AWS jobs. "The more correct answers I gave, the harder the follow-ups became," writes one who passed in [2025][tam2]. Reaching your limit is normal. "I do not know this part" is a good answer. A wrong answer that sounds sure is a bad one (an AWS interviewer's public advice, 2020).
 - **TCP and DNS are named most**, in reports and in AWS's own postings. In the reports, the OSI model, HTTP, ports, certificates, the way from an address to a page, DHCP and the command-line tools follow. In the postings, routing, switching, the OSI model and HTTP follow.
 - **Short facts and troubleshooting both count.** Expect many short questions about basics, and cases in which something is broken. Say what you check first, and why.
 - **AWS's postings for different areas begin with the same network basics.** The ones for Deployment and for Developer and Mobile Services, both in Mexico City, share the same list word for word ([Deployment][dep], [Developer and Mobile][mob]).
@@ -24,7 +24,7 @@ No leaked questions were looked for or used. The questions were written for this
 
 | Part | What is known | How sure |
 |---|---|---|
-| Phone interview | Most likely one call of 45 to 60 minutes with an engineer on or near the team. Amazon says [one or two][faq]. Many short questions and a few cases, or one or two long cases, plus some Leadership Principle questions ([interviewer][who], [2025 report][c25], [2024 report][c24]). A technical account manager who passed in 2025 names about 15 technical questions in 40 to 45 minutes, and one about an earlier project ([report][tam1]) | Likely |
+| Phone interview | Most likely one call of 45 to 60 minutes with an engineer on or near the team. Amazon says [one or two][faq]. Many short questions and a few cases, or one or two long cases, plus some Leadership Principle questions (an AWS interviewer's public advice of 2020, [2025 report][c25], [2024 report][c24]). A technical account manager who passed in 2025 names about 15 technical questions in 40 to 45 minutes, and one about an earlier project ([report][tam1]) | Likely |
 | Loop | Most likely four interviews of 45 to 60 minutes. Four reports (three from March and April 2022, one from December 2024) name two technical ones and two about the Leadership Principles. The technical account manager had one wide technical interview, one deep one, one with the hiring manager and one with the bar raiser ([2025][tam2]). In the [other report of 2025][c25], all four were mostly about the Leadership Principles. The [report of June 2024][c24] had only two interviews. One interviewer is the bar raiser. Amazon says [two to seven people][loop], and its [guide of 2025][guide] says four to six | Likely |
 | Leadership Principles | About two to four questions in each interview. A candidate who was hired in 2025 was told to prepare 12 to 16 stories and writes that the same story twice costs points ([report][c25]) | Likely |
 | Follow-up questions | They can go into your own examples. The same candidate was asked for the exact SQL command and for the name of a setting from their own story ([report][c25]) | One report |
@@ -65,23 +65,23 @@ Worth asking the recruiter: how many interviews there are, which ones are techni
 
 ## What separates a strong answer from a weak one
 
-- **Ask first.** A very wide question is an invitation to ask what they want to hear. An [AWS interviewer][who] wrote in 2020 that almost nobody does it. [Amazon's page][loop] says the same: you may ask, and if there is no more context, say how you would go about it.
+- **Ask first.** A very wide question is an invitation to ask what they want to hear. An AWS interviewer wrote in 2020 that almost nobody does it. [Amazon's page][loop] says the same: you may ask, and if there is no more context, say how you would go about it.
 - **Give a full short answer.** Say what it is, how it works and why it matters, and give one real example. This leaves fewer gaps to ask about ([technical account manager, 2025][tam1]).
-- **Say the check and the reason.** Which check comes first, why, what the result would mean, and what comes next ([AWS support insider, 2023][ins]).
+- **Say the check and the reason.** Which check comes first, why, what the result would mean, and what comes next (an AWS support insider's public tips, 2023).
 - **Say where your knowledge ends.** Then say what you do know, and how you would find out.
-- **Explain it to a person who does not know the subject.** The [interviewer][who] asks for exactly this.
-- **Classic mistakes:** `ping` to test a web port, and blaming the app when DNS is set up wrongly ([insider][ins]).
-- **Why people fail:** a pattern over several questions, not one bad answer: too little depth, unclear answers, or stories without a result ([interviewer][who]). Amazon gives no feedback, so the reasons that candidates name are their own guesses.
+- **Explain it to a person who does not know the subject.** The AWS interviewer of 2020 asks for exactly this.
+- **Classic mistakes:** `ping` to test a web port, and blaming the app when DNS is set up wrongly (the insider's tips, 2023).
+- **Why people fail:** a pattern over several questions, not one bad answer: too little depth, unclear answers, or stories without a result (the AWS interviewer's advice, 2020). Amazon gives no feedback, so the reasons that candidates name are their own guesses.
 
 ## What each area adds
 
-- **Deployment:** the posting asks for two or more of deployment, container orchestration and configuration management, plus tools such as Docker and Jenkins ([posting][dep]). An insider adds Linux, container networks, deployment strategies and infrastructure as code ([2023][ins]).
+- **Deployment:** the posting asks for two or more of deployment, container orchestration and configuration management, plus tools such as Docker and Jenkins ([posting][dep]). An insider adds Linux, container networks, deployment strategies and infrastructure as code (public tips, 2023).
 - **Developer and Mobile Services** (probably today's name for Web and Mobile, but no source says so): HTTP methods, the parts of an HTTP request, troubleshooting API calls, and a programming language with data structures and algorithms ([posting][mob]).
 - **Support Engineer II, Unified Operations:** troubleshooting in three or more of nine areas. Networking and CDN are two of them. Also: technical lead or advisor for customers, talks with senior people about incidents and risks, technical work across teams, and building with AI in daily work ([posting][post]). The job includes health reviews with the Well-Architected Framework and game days.
 
 ## What the daily work is like
 
-Two people from AWS Support describe it ([2023, in Chinese][five], [2024][leo]). It helps with your own questions at the end of an interview.
+Two people from AWS Support describe it in personal blogs (2023, in Chinese, and 2024). It helps with your own questions at the end of an interview.
 
 - Support never closes. Shifts can include weekends, and other countries take over at night.
 - The customer chooses how urgent a case is. Some choose the highest level because of a deadline and not because of an outage. So the first questions are: what stands still, and for whom?
@@ -107,7 +107,7 @@ Two formats repeat outside AWS: the interviewer plays the customer, and a compar
 - The recruiter's reading list ([2024][c24]).
 - Practice with a person who keeps asking.
 - After a failed try: study the areas where they asked the most follow-up questions ([2021][blind]).
-- One small web service, built from end to end, so that you can explain every layer ([insider][ins]).
+- One small web service, built from end to end, so that you can explain every layer (the insider's tips, 2023).
 
 ## What this changed on the site
 
@@ -152,16 +152,14 @@ The Linux commands of the drill were also run once in a Linux container. `node c
 
 Glassdoor, Medium, Indeed, Quora, LeetCode, Reddit, Naukri and some smaller sites refuse automated readers. They were seen only through search results, or not at all. AWS re:Post refuses them too, so the guide does not cite its articles. One source is a copy of a handout that Amazon gave to beginners in 2021. The copy lies on an unrelated site, probably by accident, so it is not linked here.
 
-[who]: https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews
-[ins]: https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/
+*The addresses of four pages in this note were removed on 2026-12-23: the AWS interviewer's advice of 2020, two posts of an AWS support engineer in Chinese (2023), and the blog of a former AWS support engineer outside the US (2024). Each address holds a person's name or handle, and this public repository names no staff below the CEO and the founders.*
+
 [c24]: https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac
 [c25]: https://interview.tw/c/QOLX
 [tam1]: https://newsletter.bigtechcareers.com/p/the-aws-technical-phone-interview-tam-role
 [tam2]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
 [cmd]: https://www.teamblind.com/post/aws-technical-interview-vi7sozbp
 [ana2]: https://www.teamblind.com/post/aws-cloud-support-engineer-analytics-pszokhou
-[five]: https://easoncao.com/five-years-at-amazon-as-cloud-support-engineer-in-aws/
-[leo]: https://leozzmc.github.io/en/posts/c0ef3a5f.html
 [loop]: https://atoz.amazon/en-us/jobs/hiring-process/interview-loop
 [phone]: https://atoz.amazon/en-us/jobs/hiring-process/phone-screening
 [faq]: https://atoz.amazon/en-us/faq/interview-process

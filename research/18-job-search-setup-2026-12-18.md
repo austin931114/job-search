@@ -150,7 +150,7 @@ Where career-ops' docs and these files disagree about the owner's limits, these 
 **Hard limits, a stated fact means Skip** (`career-data/modes/_profile.md:25-43`, same list at `career-data/config/profile.yml:391-400`):
 
 1. On-site or hybrid only in Northern Virginia, defined county by county; fully remote US is fine; edge counties are to be asked about (`:35-39`). Widened from "about 25 miles from home" in `a667666` (2026-12-18 14:02).
-2. No US citizenship requirement, clearance, polygraph or public trust position (`:40`).
+2. A second limit, kept in the private profile (`:40`).
 3. No senior, staff, principal or director roles, and no role whose base pay sits mostly above the owner's ceiling signal (`:41`).
 4. No new Amazon or AWS postings while the Amazon Support Engineer II assessment is open (`:42`; also `career-data/data/blacklist.md`).
 5. No low-pay remote-hands, cabling-only, field service or licensed electrical trade jobs (`:43`).

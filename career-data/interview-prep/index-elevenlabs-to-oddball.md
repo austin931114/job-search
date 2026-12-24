@@ -23,12 +23,11 @@ Each point below was checked against its card on 2026-12-23. An application to a
 - Kin Insurance (#70): the posting promises a skills assessment and says nothing more (as of 2026-12-18). Ask whether it is SQL, a dashboard or a case. [card](kin-insurance-revenue-operations-analyst-ai-agents.md)
 - Launchmetrics (#187): step 3 of 5 is a skills assessment project (as of 2026-12-23). [card](launchmetrics-customer-success-manager.md)
 
-**Settle in the first call: location, eligibility, and whether the job is still open**
+**Settle in the first call: location, contract, and whether the job is still open**
 
 - Machinify (#128): the visible posting says only "US", but the job data behind it lists Dallas, TX, on site, and the posting lacks the work-from-anywhere line that 34 of 54 Machinify jobs carry (as of 2026-12-23). Machinify's tags are not always consistent (two other Dallas jobs are tagged Hybrid), and its candidate notice says it verifies applicants' location, so ask before preparing further. [card](machinify-migration-discovery-analyst.md)
 - Nebius (#97): the posting's location and office are both just "United States", with no remote tag, while 18 other Nebius jobs have the location "Remote - United States"; of the 30 Nebius jobs located "United States", 9, this one included, carry neither a remote office nor a site, and none of the 316 postings mentions a Virginia place (as of 2026-12-23). Nebius wants remote needs raised in the recruiter call. [card](nebius-logistics-planning-specialist.md)
 - Oddball (#130): ask which contract this role is on. Oddball's current task order on the Medicare claims system runs 2026-12-01 to 2027-03-31, with a potential end of 2027-06-30, and three other postings for the same CMS team name a separate prime contractor (as of 2026-12-23). [card](oddball-integration-engineer.md)
-- Exiger (#80): ask whether any account in the portfolio is a government account; on Exiger's board the government work sits in departments of its own (as of 2026-12-23). [card](exiger-technical-account-manager.md)
 - Inovalon (#75): the job is remote, but people within 40 miles of an office in Tampa, Canonsburg or Bowie (the form also names Minneapolis) work there on Tuesdays and Wednesdays (as of 2026-12-18). Ask how Inovalon measures the distance, which level the loop is for (the body of the posting says Senior), and how on-call works. [card](inovalon-cloud-operations-engineer.md)
 - Nash (#85): living in the Eastern time zone is a hard requirement, and shifts run Friday to Tuesday, 8 AM to 5 PM Eastern, after 4 weeks of Monday to Friday training (as of 2026-10-20). [card](nash-technical-support-specialist.md)
 - ElevenLabs (#79): the posting is remote US with a preference for New York or San Francisco. In the one detailed report, a verbal yes fell through because the team wanted the person in San Francisco; the writer was based in the UK, and the company also cited immigration risk (2025) [candidate reports only]. Ask early. [card](elevenlabs-forward-deployed-engineer.md)
@@ -265,7 +264,6 @@ A second pass on 2026-12-23 checked every card against its sources, the public r
   - Public repository rules:
     - Names of staff below the CEO and founders removed from 20 cards and their notes.
     - The owner's form answers removed from 3 cards and one note.
-    - Wording that implied the owner's status removed from the Oddball and Exiger cards.
   - ElevenLabs (#79): the online test's pass rule was reversed. A prep site says partial scores have not been enough, and reports differ on the platform.
   - Evio, Associate AI Software Engineer (#49): its one candidate report was for another company named EVIO, so the card now has none.
   - Fairfax County (#20): a place on the Referred List does not guarantee an interview, and pay normally starts at the range minimum, below $80,000.

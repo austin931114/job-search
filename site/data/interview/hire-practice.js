@@ -50,7 +50,7 @@
     { level: "medium", imp: "more", q: "\"Are you a US citizen?\" from a Reston recruiter. What does a citizen say, and what does anyone else say?",
       a: "A citizen: \"Yes.\" Then the clearance facts: the level you hold, or that you have none and would go through the investigation. Anyone else: \"No. I'm [your status, in a few words], I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship required, for example for a clearance? If so, I'm not eligible, and I'd rather tell you now. If you have work without a clearance, I'd like to be considered.\"" },
     { level: "medium", imp: "more", q: "A recruiter says the job needs US citizens because of export control under ITAR. Is that right?",
-      a: "Not by itself. ITAR and the EAR count citizens, lawful permanent residents, refugees and people granted asylum as US persons, so export control alone is no reason to exclude a permanent resident. A security clearance is a different matter: it requires citizenship." },
+      a: "Not by itself. ITAR and the EAR count citizens, lawful permanent residents, refugees and people granted asylum as US persons, so export control alone is no reason to ask for citizens only. A security clearance is a different matter: it requires citizenship." },
     { level: "medium", imp: "more", q: "Say your target is $110,000 base with benefits (a made-up number). What W2 hourly rate, with no benefits, equals it?",
       a: "$110,000 / 2,080 = $52.88 an hour. Times 1.33 to 1.38 is about $70.30 to $73 an hour on W2. On corp-to-corp, times 1.43 to 1.47, about $75.60 to $77.75." },
     { level: "medium", imp: "more", q: "An agency offers $72 an hour on W2 with no benefits. What salary with benefits is that like?",

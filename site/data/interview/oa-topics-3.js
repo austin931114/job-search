@@ -223,7 +223,7 @@
       imp: "skip",
       title: "What you can leave out, and the evidence for each",
       terms: ["online-assessment"],
-      what: "A few tests are out of reach for you or not worth the time. Each one here has a source that shows it. A test that is merely unreported stays in the topics above, because a lack of reports is not evidence that a test isn't used.",
+      what: "A few tests don't fit your search or aren't worth the time. Each one here has a source that shows it. A test that is merely unreported stays in the topics above, because a lack of reports is not evidence that a test isn't used.",
       table: {
         head: ["Can skip", "Why"],
         rows: [

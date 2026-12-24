@@ -797,7 +797,7 @@ Line numbers are those of the files when each row was checked. Later edits moved
 | H-48 | pm-s21: "asked at Peraton" | site/data/behavioral.js:4677 | pm-implementation P13: a vendor list (climbtheladder, 2025-07), not a candidate report | Partly wrong | changed to "a vendor list of Peraton questions has it" |
 | H-49 | pm-s21: cost risk on the contractor in fixed price, mostly on the government in cost reimbursement | site/data/behavioral.js:4699 | FAR 16.101 and 16.202-1, FAC 2026-01 (effective 2026-03-13), https://www.acquisition.gov/far/16.101 | Right | none |
 | H-50 | pm-s21: the contracting officer is the person with authority to change a federal contract | site/data/behavioral.js:4703 | FAR 43.102(a), https://www.acquisition.gov/far/43.102 | Right | none |
-| H-51 | pm-s21 assumes no clearance or citizenship and coaches an honest "not yet" | site/data/behavioral.js:4677 | none needed | Right | none |
+| H-51 | pm-s21 coaches an honest "not yet" | site/data/behavioral.js:4677 | none needed | Right | none |
 | H-52 | pm-s21 tagged Less important, More for federal contractor jobs | site/data/behavioral.js:4677 | vendor list only (P13) | Tag right | none |
 | H-53 | dcc-b26 rests on the Micron report, and paraphrases no omitted row | site/data/behavioral.js:7039 | procurement-supply-ie-questions.md Q62 (Micron, Jul 2025) | Right | none |
 | H-54 | dcc-b26 tagged More important for every dc-capacity reader | site/data/behavioral.js:7039 | coverage-supply.md ranks 2 and 6: "More important for industrial engineers"; dc-capacity also serves buyers, logistics and capacity planners | Tag wrong | changed tip and why to "**More important** for industrial engineering roles. **Less important** for the others." as dcc-b23 does |

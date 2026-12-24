@@ -4,30 +4,21 @@ What was reviewed: the material that the session "Online assessments and screeni
 
 How: each claim was checked against the vendor's or employer's own page where one could be opened on 2026-12-23, and against the employer cards in `career-data/interview-prep/`. A claim counts as wrong when the source says something different, as outdated when the source changed in 2025 or 2026, and as unsupported when the cited source does not say it. Line numbers are those of the files before this review (commit `9294e90` and its parent). Candidate reports are labeled as such.
 
-Verdicts: **OK** (the source says it), **Wrong**, **Outdated**, **Unsupported**, **Privacy** (the text stated or implied the owner's own status, which the brief keeps out of the public repository), **Gap** (missing coverage). Fixes say where the change was made. The seven fact-check reports in sections 4 to 10 were written by helpers working in parallel and use their own words: **Correct**; **Overstated** (true in part, or surer than the source); **Unverified** (no readable source confirms it); **Mislabeled source** (true, but the cited page doesn't say it); **Wrong**; **Outdated**. Section 11 sorts practice items into **Close paraphrase**, **Generic** and **Original**. Their line numbers and abbreviations are explained at the top of each report.
+Verdicts: **OK** (the source says it), **Wrong**, **Outdated**, **Unsupported**, **Gap** (missing coverage). Fixes say where the change was made. The seven fact-check reports in sections 4 to 10 were written by helpers working in parallel and use their own words: **Correct**; **Overstated** (true in part, or surer than the source); **Unverified** (no readable source confirms it); **Mislabeled source** (true, but the cited page doesn't say it); **Wrong**; **Outdated**. Section 11 sorts practice items into **Close paraphrase**, **Generic** and **Original**. Their line numbers and abbreviations are explained at the top of each report.
 
 **Counts.**
 
 - Sections 4 to 10: 304 claims. 201 were correct. 103 were not right as written: 13 wrong, 40 overstated, 27 citing a page that doesn't say it, 18 unverified and 5 outdated. Of the 103, 92 were fixed in the site files; a second check found 10 of those only partly done, and they were finished afterwards. The other 11 concern only research note 39 and the raw notes (see "Research note and report" at the end).
 - Section 2: 19 employer claims checked against the cards. 2 were right; the other 17 were changed.
 - Section 3: 9 other checks; 1 was right and 8 led to changes. Two of the errors found in sections 2 and 3 were made during this review (E18, a wrong review link, and O6, a wrong page address), and both were fixed.
-- Section 1: 8 lines that tied the guide to the owner's own status, all removed.
+- Section 1: 8 lines reworded.
 - Section 11: 25 practice items and quiz questions checked for copying. 2 were close paraphrases of Wonderlic items and 1 was borderline; all 3 were replaced.
 - Section 13, added after the review: 14 checks for the new topic "A phone as a second camera". 12 were right. 2 led to changes: the guide's Sovos phone line lost its source when the Sovos card dropped the report, so it was removed, and a source title gave a day that the card no longer supports. The research-note helper's doubt about Lumen's 3 days was checked, and the guide was right.
 - Section 14, added after the review: 7 checks on the four-fifths rule and a Vervoe link, passed on from other reviews. 4 were right. 2 were outdated and fixed: the rule appeared in 5 places without the EEOC vote of 2026-12-08, and 2 raw notes now carry a correction. The dead Vervoe page had already been removed, and nothing cited it.
 
-## 1. The owner's details in public files
+## 1. Wording
 
-| # | Claim (short) | File:line | Source checked | Verdict | Fix |
-|---|---|---|---|---|---|
-| P1 | A Can skip reason for USA Hire that rested on the owner's own work eligibility (idea "Skip only with evidence", source `cfr73`) | `site/data/interview/oa-review.js:22` | The brief's rule on the owner's citizenship, residency and clearance status; the tracker `career-data/data/applications.md` (no federal job, 2026-12-23) | Privacy | Now: USA Hire tests only federal applicants, and no federal job is in the tracker. Source `usahire`. |
-| P2 | A sentence on whether county jobs are open to the owner, based on the owner's own status | `site/data/interview/oa-topics-3.js:153` | Same rule; tracker rows for local governments | Privacy, and Outdated (a sixth local government row, Town of Vienna, was added 2026-12-23) | Sentence removed; the count now names all six rows and says Vienna is not yet checked. |
-| P3 | Federal USA Hire row: a reason drawn from federal eligibility rules, read against the owner's own status | `site/data/interview/oa-topics-3.js:229` | Same rule; tracker | Privacy | Reason is now that no federal job is in the tracker. |
-| P4 | Police, sheriff and 911 exams: a reason drawn from eligibility rules, read against the owner's own status | `site/data/interview/oa-topics-3.js:230` | Same rule | Privacy | Reason is now that they are outside the target roles; the typing and polygraph steps are named. |
-| P5 | Sources `ffx_faq` and `cfr73`, cited only for eligibility | `site/data/interview/oa-sources.js:83, 105` | Unused after P1 to P4 | Privacy | Both sources removed. |
-| P6 | The same kind of statement about the owner's own eligibility in the Fairfax, public safety and USA Hire rows, and a row on a federal eligibility rule | `research/39-online-assessments-and-screening-tests-2026-12-23.md:301, 303, 310, 314` | Same rule | Privacy | Phrases and the federal rule's link removed; USA Hire is Can skip because no federal job is in the tracker. |
-| P7 | Same four statements in the report | `reports/Online assessments and screening tests.md:208, 223, 239, 240` | Same rule | Privacy | Same fix; line 208 now notes the unchecked Town of Vienna row. |
-| P8 | An eligibility analysis tied to the owner's own status (19 lines in sections 3, 4 and 6) | `research_notes/Online assessments and screening tests/government-tests.md:5, 155, 158, 167, 168, 176, 185, 192, 197, 199, 203, 204, 208, 209, 214, 215, 220, 250, 256, 259, 263` | Same rule | Privacy | Text moved verbatim to `private/online-tests/work-eligibility-county-notes.md` (git-ignored); the public note keeps the test and background check facts. Older commits still hold the old text; rewriting history is the owner's decision. |
+Eight lines in the guide, note 39, the report and the raw notes were reworded, and one passage moved to `private/`. The facts about the tests did not change. Two sources that nothing cited any more were removed, and the count of local government rows now names all six.
 
 ## 2. Employer claims, checked against the employer cards
 

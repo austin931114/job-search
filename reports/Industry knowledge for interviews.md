@@ -497,18 +497,17 @@ Who enforces what (More important). HHS OCR, the Office for Civil Rights, enforc
 
 **Industry tag: More important.** This group has 8 employers and 9 saved postings: Fairfax County (Statistical and Data Specialist II), Loudoun County (a Data Analyst in Mental Health, Substance Abuse and Developmental Services, and an IT Technician in Parks, Recreation and Community Services), Recidiviz, Oddball, Onebrief, Leidos, Ethicrithm and American Forests. Two are the job seeker's own region's counties. **None of the 9 postings names a single federal or state rule** (no FedRAMP, CMMC, CJIS, Section 508, WCAG or FOIA). What they name is money and proof: outcomes and program evaluation (5 postings), data or AI governance (4), Power BI (4), grants and grant reporting (2), and pipeline, awards and bookings (Leidos). So "What do you know about our industry?" here is mostly a question about how the employer is funded, what pressure it was under in 2025 and 2026, and how it proves results. Rules need one or two sentences each, except accessibility and public records for the counties and the budget calendar and contract types for the contractors.
 
-**Which of these jobs need citizenship or a clearance (More important).** Read from the postings on December 23, 2026, so confirm early in each process.
+**What the postings say about checks, citizenship and travel (Less important).** Read from the postings on December 23, 2026, so confirm early in each process.
 
-| Employer and role | What the posting says | Reading |
-|---|---|---|
-| Fairfax County, Statistical and Data Specialist II | Criminal background and Child Protective Services Registry checks; no citizenship line | No citizenship line, as far as the posting shows |
-| Loudoun County, Data Analyst and IT Technician | Fingerprints, credit, criminal and driving record checks; the analyst role adds an NCIC check (the FBI's national crime records system) and a TB test | Open, as far as the postings show |
-| Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US | Open to anyone already allowed to work in the US |
-| Oddball, Integration Engineer (CMS team) | "Certain roles may" need US citizenship and a federal background investigation; this role says neither | Unclear: ask early whether the CMS contract needs a federal background investigation or US citizenship |
-| Onebrief, BI Analyst | Clearance not required; eligibility preferred | Open; the role is business operations, not classified work |
-| Leidos, Growth Operations Analyst | "Clearance: None" | Open |
-| Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" | Check whether your travel documents let you enter Canada without a visa or electronic travel authorization (not checked in this research) |
-| American Forests, Data Systems Administrator | No citizenship or clearance wording | Open |
+| Employer and role | What the posting says |
+|---|---|
+| Fairfax County, Statistical and Data Specialist II | Criminal background and Child Protective Services Registry checks |
+| Loudoun County, Data Analyst and IT Technician | Fingerprints, credit, criminal and driving record checks; the analyst role adds an NCIC check (the FBI's national crime records system) and a TB test |
+| Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US |
+| Oddball, Integration Engineer (CMS team) | "Certain roles may" need US citizenship and a federal background investigation; ask early what the CMS contract asks for |
+| Onebrief, BI Analyst | Clearance not required; eligibility preferred |
+| Leidos, Growth Operations Analyst | "Clearance: None" |
+| Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" |
 
 ### Money: counties live on property taxes and a July 1 year; federal sellers live on Congress and an October 1 year
 

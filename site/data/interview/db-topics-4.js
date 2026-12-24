@@ -26,6 +26,11 @@
         { q: "Does every warehouse enforce primary keys?", a: "No. Snowflake records them on standard tables but doesn't enforce them. So duplicates are possible, and the pipeline has to prevent them. [[sf_cons]]" }
       ] },
     wal: {
+      next: [
+        { q: "What is a checkpoint?", a: "The point where all changed pages are written to the data files, so older log isn't needed for crash recovery any more. PostgreSQL makes one every 5 minutes by default, or sooner if about 1 GB of log was written. [[pg_walconf]]" },
+        { q: "The log keeps growing and fills the disk. Why?", a: "Something still needs it, such as a replication slot, or archiving that fails. SQL Server with the full recovery model never clears its log if nobody takes log backups. [[pg_pitr ms_full]]" },
+        { q: "What else is this log used for?", a: "In PostgreSQL it also feeds the replicas and point-in-time restore. MySQL and MongoDB feed their replicas from a separate log, the binary log and the oplog. [[pg_wal my_repl mg_oplog]]" }
+      ],
       deep: [
         "A checkpoint writes all changed pages to the data files. After it, older log isn't needed for crash recovery any more. By default it runs every 5 minutes, or sooner if about 1 GB of log was written. [[pg_walconf]]",
         "Fewer checkpoints mean less writing but a longer recovery. [[pg_walconf]]",
@@ -65,9 +70,20 @@
         "From version 18, PostgreSQL can skip through an index on `(a, b)` for a filter on `b`. That's useful only if `a` has few different values. [[pg_idx]]"
       ] },
     stats: {
+      next: [
+        { q: "Why didn't the automatic refresh catch it?", a: "It waits for about 10% new rows, and a nightly load may add only 5%. So the planner doesn't know the new rows yet. [[pg_autovac]]" },
+        { q: "You ran ANALYZE, and the estimate is still far too low. Why?", a: "Maybe two columns in the filter go together, such as city and state, and the planner multiplies the two chances. PostgreSQL can learn the connection with `create statistics`, followed by a new `analyze`. [[pg_stats]]" },
+        { q: "The same query is fast for small customers and slow for the biggest one. Is that old statistics too?", a: "Not always, because the database may reuse one plan for every value, and a plan that's good for a small customer can be bad for the biggest one. SQL Server calls it a parameter-sensitive plan. [[ms_cpu pg_prep]]" }
+      ],
       deep: [
         "For columns that go together, PostgreSQL can learn the connection: `create statistics s (dependencies) on city, state from addr; analyze addr;`. In my test, the estimate went from 8 rows to 398. The truth was 400. [[pg_stats]]",
         "SQL Server reuses a plan for the same query with other values. PostgreSQL may do that for a prepared statement, after five runs. A plan that is good for a small customer can be bad for the biggest one. SQL Server calls it a parameter-sensitive plan. [[ms_cpu pg_prep]]"
+      ] },
+    nplus1: {
+      next: [
+        { q: "Why is the slow query log empty?", a: "Because no single query is slow. In the statement list, the pattern is a tiny average time and a huge number of calls. [[pg_stmt]]" },
+        { q: "Why does only one customer complain?", a: "The number of queries grows with the size of the customer: 10 projects are fine, 1,200 are not. Distance makes it worse, because an app in another Region pays the network time for each query." },
+        { q: "What does the fix look like in SQLAlchemy?", a: "Load the children together with `selectinload`, which needs one second query instead of one per parent. [[sa_load]] In my test with 500 parents, that was 2 queries instead of 501." }
       ] },
     cpu: {
       next: [
@@ -94,6 +110,11 @@
         { q: "How can an index reduce deadlocks?", a: "In MySQL, an update without a usable index locks every row it looks at. With one, it locks fewer rows, so it collides less often. [[my_lockset]]" }
       ] },
     isolation: {
+      next: [
+        { q: "What are the default levels?", a: "Read Committed in PostgreSQL, SQL Server and Oracle, and Repeatable Read in MySQL. In Read Committed, two queries in one transaction can disagree. [[pg_iso ms_iso ora_iso my_iso]]" },
+        { q: "Would Repeatable Read have saved the purchase?", a: "In PostgreSQL yes, if the app retries, because it stops with error 40001 when somebody else changed your row. In MySQL no, because it updates the newest version, so read, calculate and write can still lose one. [[pg_iso my_read]]" },
+        { q: "When do you need Serializable?", a: "When each change is fine alone, but together they break a rule, like two doctors who both sign off because the other is on call. In PostgreSQL only Serializable catches that, and the app must be ready to retry. [[pg_iso]]" }
+      ],
       deep: [
         "PostgreSQL's Repeatable Read stops you with error 40001 if somebody changed your row. MySQL's applies your update to the newest version, so read, calculate and write can still lose an update. [[pg_iso my_read]]",
         "Two doctors both check that the other is on call, and both sign off. Each change is fine alone, but together they break the rule. In PostgreSQL, only Serializable catches that. In my test, it cancelled one of them. Oracle's Serializable lets both through, so there the code has to lock the rows with `select ... for update`. [[ora_dev]]",

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Voice quiz over the practice site's question bank, for the voice-quiz skill (SKILL.md next to this file).
 // It picks questions the way the site does, prints one at a time without its answer, grades the letter the learner
-// says, and records each answer in the site's answer log, so the missed and due lists on study.html update.
+// says, and records each answer in the site's answer log, spoken ones too, so the lists and the plans of the site update.
 // Answers go to the log file named by --log or ANSWERS_FILE when one is set (and no --server or QUIZ_SERVER is), else to
 // POST /api/answers of a running serve.js, else to private/answers.jsonl, which .gitignore keeps out of git.
 // Node 18 or later, no packages.
@@ -15,12 +15,12 @@
 //   node quiz.mjs status | end                 the score so far | record, then the summary and what comes back when
 //   node quiz.mjs talk [choice]                spoken answers: interview guide questions with model answers
 //   node quiz.mjs model                        the model answer and its key points, after the learner has spoken
-//   node quiz.mjs rate got|partly|missed       how the spoken answer compared; then next, skip or end as above
+//   node quiz.mjs rate got|partly|missed [--points 1,3]   how it compared, with the key points said (or none); then next
 //
 // Choice: --subjects dns,tls  --topics networking  --job aws-support [--round deploy]  --card <employer card id>
 //         [--card-round case; or --round when there is no --job]  --ids a,b  (talk: --guide network)
 //         Choices add up: --card X --job Y mixes two interviews in one quiz.
-//         --missed  --due  --new  --imp more  --count 10 (or all)  --no-exhibits
+//         --missed (talk too)  --due  --new  --imp more  --count 10 (or all)  --no-exhibits
 // Options: --role support  --interview 2026-12-25T14:00 (short schedule)  --server http://localhost:8080
 //          --log FILE  --dry-run (record nothing)  --session FILE
 import fs from 'node:fs';
@@ -34,7 +34,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..');
 const SITE = path.join(ROOT, 'site');
-const Learn = createRequire(import.meta.url)(path.join(SITE, 'learn', 'review.js'));
+const need = createRequire(import.meta.url);
+const Learn = need(path.join(SITE, 'learn', 'review.js'));
+const { clean } = need(path.join(ROOT, 'serve.js')); // checks an entry of the answer log and keeps only its known fields
 const ROLES = ['support', 'pm', 'analyst', 'solutions', 'data-ai', 'dc-capacity', 'dc-tech', 'devops', 'bi-ae', 'all'];
 const LETTERS = 'ABCDEFGHIJ';
 
@@ -176,22 +178,29 @@ async function readLog(s) {
   } else if (s.file) { try { text = fs.readFileSync(s.file, 'utf8'); } catch (e) { /* no log yet */ } }
   return text.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
 }
-// Only the fields serve.js keeps, so a line written here looks like one the server wrote.
-const KEEP = ['v', 'uid', 'at', 'dev', 'role', 'kind', 'id', 'topic', 'mode', 'chosen', 'ok', 'guess', 'repeat', 'secs'];
-function serverKeeps(field) { try { return new RegExp('\\b' + field + ':').test(fs.readFileSync(path.join(ROOT, 'serve.js'), 'utf8')); } catch (e) { return false; } }
+// Where the answers of a session go: sets s.server, s.dryRun, s.log, s.target ('server' or 'file') and s.file.
+async function setTarget(s) {
+  s.server = SERVER; s.dryRun = !!opt['dry-run']; s.log = opt.log && opt.log !== true ? String(opt.log) : '';
+  s.target = !SERVER_SET && (s.log || process.env.ANSWERS_FILE) ? 'file' : (await serverUp(SERVER)) ? 'server' : 'file';
+  s.file = s.target === 'file' ? logFile(s) : null;
+}
+function targetText(s) {
+  return s.dryRun ? 'not recorded (dry run)' : s.target === 'server' ? 'sent to ' + s.server + '/api/answers' : s.file ? 'written to ' + where(s.file) : 'NOT recorded (no server, no log file)';
+}
 async function send(s, entry) {
   if (s.dryRun) return 'not recorded (dry run)';
+  const line = clean(JSON.parse(JSON.stringify(entry))); // without the fields that are undefined
+  if (!line) return 'NOT recorded: serve.js does not accept a field of this answer';
   if (s.target === 'server') {
     try {
       const r = await fetch(s.server + '/api/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry), signal: AbortSignal.timeout(5000) });
+        body: JSON.stringify(line), signal: AbortSignal.timeout(5000) });
       if (r.ok) return 'recorded on the server';
-      return 'NOT recorded: the server said ' + r.status + ' ' + (await r.text()).slice(0, 200);
+      return 'NOT recorded: the server said ' + r.status + ' ' + (await r.text()).slice(0, 200) +
+        (r.status === 400 ? ' It was started before serve.js was last changed: stop it and start it again.' : '');
     } catch (e) { return 'NOT recorded: the server did not answer (' + e.message + ')'; }
   }
   if (!s.file) return 'NOT recorded: no server answers and private/ is not in .gitignore';
-  const keep = KEEP.concat(serverKeeps('conf') ? ['conf'] : []), line = {};
-  keep.forEach((k) => { if (entry[k] !== undefined) line[k] = entry[k]; });
   fs.mkdirSync(path.dirname(s.file), { recursive: true });
   fs.appendFileSync(s.file, JSON.stringify(line) + '\n');
   return 'recorded in ' + where(s.file);
@@ -282,11 +291,10 @@ async function start() {
   role = role || 'all';
   if (ROLES.indexOf(role) < 0) fail('Unknown role "' + role + '". Roles: ' + ROLES.join(', '));
 
-  const s = { root: ROOT, role, label: label.join(' + '), server: SERVER, dryRun: !!opt['dry-run'], log: opt.log && opt.log !== true ? String(opt.log) : '',
+  const s = { root: ROOT, role, label: label.join(' + '),
     interviewAt: opt.interview ? new Date(String(opt.interview)).getTime() : 0, startedAt: Date.now(), idx: 0, queue: [], results: [], staged: null };
   if (opt.interview && !s.interviewAt) fail('Cannot read the interview time "' + opt.interview + '". Write it like 2026-12-25T14:00.');
-  s.target = !SERVER_SET && (s.log || process.env.ANSWERS_FILE) ? 'file' : (await serverUp(SERVER)) ? 'server' : 'file';
-  s.file = s.target === 'file' ? logFile(s) : null;
+  await setTarget(s);
 
   // States from the shared log, with the same rules as study.html (site/learn/review.js).
   const log = await readLog(s);
@@ -321,7 +329,7 @@ async function start() {
   chosen.forEach((id) => { const x = st[id]; if (!x || !x.n) counts.unseen++; else if (x.status === 'missed') counts.missed++; else if (x.due || (x.short && x.short.due)) counts.due++; else counts.other++; });
   console.log('Quiz: ' + s.label + '. ' + many(chosen.length, 'question') + ': ' + counts.missed + ' missed before, ' + counts.due + ' due again, ' + counts.unseen + ' new' + (counts.other ? ', ' + counts.other + ' seen and right' : '') + '.');
   console.log('A miss or a guess comes back once at the end, so the quiz can run longer than ' + chosen.length + '. Run end to stop at any time.');
-  console.log('Answers: ' + (s.dryRun ? 'not recorded (dry run)' : s.target === 'server' ? 'sent to ' + s.server + '/api/answers' : s.file ? 'written to ' + where(s.file) : 'NOT recorded (no server, no log file)') + '. Role: ' + role + (role === 'all' ? ' (name one with --role to see its tags)' : '') + '.' +
+  console.log('Answers: ' + targetText(s) + '. Role: ' + role + (role === 'all' ? ' (name one with --role to see its tags)' : '') + '.' +
     (s.interviewAt ? ' Interview: ' + new Date(s.interviewAt).toString().slice(0, 21) + (Learn.isShortNotice(s.interviewAt) ? ' (short schedule on).' : ' (more than 48 hours away: day schedule).') : ''));
   console.log('');
   showQuestion(D, s);
@@ -461,8 +469,9 @@ async function end() {
 
 // ------------------------------------------------------------------ talk: spoken answers from the interview guides
 // A topic's main question (q) with its model answer (a), then up to two of the follow-ups an interviewer asks next
-// (next), the way a round goes. --with practice adds the guide's short practice questions. Spoken answers are not
-// written to the answer log: serve.js has no kind for them yet, so the summary lists what to say again.
+// (next), the way a round goes. --with practice adds the guide's short practice questions. Each rating goes to the answer
+// log under the key the site uses (site/plan.js saidKeys), so an answer rated partly or missed comes back in the review of a
+// plan, and here with --missed.
 function loadGuides() {
   const ctx = { window: {} };
   vm.createContext(ctx);
@@ -503,23 +512,34 @@ async function talk() {
   guides.forEach((g) => { if (!I[g]) fail('No interview guide "' + g + '". Guides: ' + Object.keys(I).join(', ')); (I[g].topics || []).forEach((t) => addTopic(g, t.id)); });
   if (!Object.keys(want).length) fail('No interview questions for that choice. Name a guide with --guide (' + Object.keys(I).join(', ') + ').');
   const imp = opt.imp && opt.imp !== true ? String(opt.imp) : '';
-  let topics = Object.keys(want).map((k) => { const [g, tid] = k.split('#'); return { g, t: I[g].topics.find((x) => x.id === tid) }; })
+  let topics = Object.keys(want).map((k) => { const [g, tid] = k.split('#'); return { g, say: g + '#t-' + tid, t: I[g].topics.find((x) => x.id === tid) }; })
     .filter((x) => x.t && x.t.q && x.t.a && (!imp || x.t.imp === imp));
-  const rank = (x) => (x.t.imp === 'more' ? 0 : x.t.imp === 'less' ? 1 : 2);
+  const job = opt.job && D.paths.jobs.find((j) => j.id === opt.job);
+  const s = { kind: 'talk', root: ROOT, role: opt.role && opt.role !== true ? String(opt.role) : (job && job.role) || 'all', idx: 0, queue: [], results: [], startedAt: Date.now() };
+  if (ROLES.indexOf(s.role) < 0) fail('Unknown role "' + s.role + '". Roles: ' + ROLES.join(', '));
+  await setTarget(s);
+  // The ones rated partly or missed the last time first, then the More important ones.
+  const again = {};
+  Learn.saidAgain(Learn.said(await readLog(s))).forEach((k) => { again[k.replace(/:next$/, '')] = true; });
+  if (opt.missed) { topics = topics.filter((x) => again[x.say]); if (!topics.length) fail('Nothing to say again: no spoken answer in that choice was rated partly or missed the last time.'); }
+  const rank = (x) => (again[x.say] ? 0 : x.t.imp === 'more' ? 1 : x.t.imp === 'less' ? 2 : 3);
   topics = topics.sort((a, b) => rank(a) - rank(b));
   const count = opt.count === 'all' ? 1e9 : Math.max(1, parseInt(opt.count, 10) || 5);
-  const queue = [];
+  const queue = s.queue;
+  // say: the key of the rating in the answer log. A practice question has none: the site does not rate those.
   topics.slice(0, count).forEach((x) => {
-    queue.push({ g: x.g, id: x.t.id, kind: 'topic', title: x.t.title, imp: x.t.imp, q: x.t.q, a: x.t.a });
-    (x.t.next || []).slice(0, 2).forEach((n, i) => queue.push({ g: x.g, id: x.t.id + ':next' + (i + 1), kind: 'follow-up', title: x.t.title, imp: x.t.imp, q: n.q, a: n.a }));
+    queue.push({ g: x.g, id: x.t.id, kind: 'topic', say: x.say, points: x.t.points, title: x.t.title, imp: x.t.imp, q: x.t.q, a: x.t.a });
+    (x.t.next || []).slice(0, 2).forEach((n, i) => queue.push({ g: x.g, id: x.t.id + ':next' + (i + 1), kind: 'follow-up', say: x.say + ':next', title: x.t.title, imp: x.t.imp, q: n.q, a: n.a }));
   });
   if (opt.with === 'practice') {
     const gs = Object.keys(want).map((k) => k.split('#')[0]).filter((g, i, a) => a.indexOf(g) === i);
     gs.forEach((g) => (I[g].practice || []).filter((p) => !imp || p.imp === imp).slice(0, count).forEach((p, i) => queue.push({ g, id: 'practice' + i, kind: 'practice', title: 'Practice, ' + (p.level || ''), imp: p.imp, q: p.q, a: p.a })));
   }
-  const s = { kind: 'talk', root: ROOT, label: topics.slice(0, count).map((x) => x.t.title).slice(0, 4).join(', ') + (topics.length > 4 ? ' and more' : ''), idx: 0, queue, results: [], startedAt: Date.now() };
+  const asked = topics.slice(0, count), back = asked.filter((x) => again[x.say]).length;
+  s.label = asked.map((x) => x.t.title).slice(0, 4).join(', ') + (asked.length > 4 ? ' and more' : '');
   save(s);
-  console.log('Spoken answers: ' + many(queue.length, 'question') + ' on ' + s.label + '. Nothing goes to the answer log; the summary lists what to say again.');
+  console.log('Spoken answers: ' + many(queue.length, 'question') + ' on ' + s.label + '.' + (back ? ' ' + many(back, 'topic') + ' to say again from before, first.' : ''));
+  console.log('Ratings: ' + targetText(s) + '.');
   console.log('');
   showTalk(s);
 }
@@ -535,34 +555,57 @@ function model() {
   const s = load(); if (!s || s.kind !== 'talk') fail('No spoken-answer drill is running. Run: talk');
   const it = s.queue[s.idx]; if (!it) fail('No question is waiting. Run: end');
   const I = loadGuides(), G = I[it.g] || {};
-  const text = spoken(it.a), points = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"`(])/).filter((x) => x.length > 2);
+  // The key points of the site when the topic has them (their numbers go to the log), else the sentences of the answer.
+  const text = spoken(it.a), own = (it.points || []).map(spoken), points = own.length ? own : text.split(/(?<=[.!?])\s+(?=[A-Z0-9"`(])/).filter((x) => x.length > 2);
   console.log('MODEL ANSWER (compare, then say what was there and what was missing):');
   console.log(text);
-  if (points.length > 2) { console.log(''); console.log('KEY POINTS:'); points.slice(0, 8).forEach((p, i) => console.log((i + 1) + '. ' + p)); }
+  if (own.length || points.length > 2) { console.log(''); console.log('KEY POINTS:'); points.slice(0, own.length || 8).forEach((p, i) => console.log((i + 1) + '. ' + p)); }
   const src = sourcesOf(G, it.a);
   if (src.length) console.log('Sources: ' + src.join(' '));
-  console.log('Then run: rate got | rate partly | rate missed');
+  console.log('Then run: rate got | rate partly | rate missed' + (own.length ? ', with the points they said, such as --points 1,3 (or --points none)' : ''));
 }
-function rate() {
+// One rating in the answer log, the way the pages write it. The site rates the follow-ups of a topic together, so here the
+// lowest rating among them counts: a later, better one is not sent.
+const LOW = { got: 0, partly: 1, missed: 2 };
+async function logSay(s, it, r, said) {
+  if (!it.say) return '';
+  if (it.kind === 'follow-up' && !it.again) {
+    s.low = s.low || {};
+    if (s.low[it.say] && LOW[r] <= LOW[s.low[it.say]]) return '';
+    s.low[it.say] = r;
+  }
+  return send(s, { v: 1, uid: uid(), at: new Date().toISOString(), dev: 'voicequiz', role: s.role, kind: 'say', id: it.say, rate: r, mode: 'voice',
+    repeat: it.again ? true : undefined, of: said ? it.points.length : undefined, pts: said || undefined });
+}
+async function rate() {
   const s = load(); if (!s || s.kind !== 'talk') fail('No spoken-answer drill is running. Run: talk');
   const it = s.queue[s.idx]; if (!it) fail('No question is waiting. Run: end');
   const r = String(opt._[0] || '').toLowerCase();
   if (['got', 'partly', 'missed'].indexOf(r) < 0) fail('Rate it: got, partly or missed.');
   if (it.rated) fail('This answer is already rated (' + it.rated + '). Run: next');
+  // The key points they said, by the numbers model printed; in the log, as on the site, from 0.
+  let said = null;
+  if (opt.points && (it.points || []).length) {
+    said = opt.points === 'none' ? [] : list(opt.points).map((x) => Number(x) - 1).filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => a - b);
+    if (said.some((x) => !Number.isInteger(x) || x < 0 || x >= it.points.length)) fail('The key points of this answer have the numbers 1 to ' + it.points.length + ' (or: --points none).');
+  }
   it.rated = r;
   if (r !== 'got' && !it.again) s.queue.push(Object.assign({}, it, { again: true, rated: undefined }));
-  s.results.push({ id: it.g + '#' + it.id, title: it.title, q: it.q, rated: r, again: !!it.again });
+  const how = await logSay(s, it, r, said);
+  s.results.push({ id: it.g + '#' + it.id, title: it.title, q: it.q, rated: r, again: !!it.again, how });
   save(s);
-  console.log(r === 'got' ? 'Got it.' : 'It comes back at the end, to say again.');
+  console.log((r === 'got' ? 'Got it.' : it.again ? 'It stays on the list to say again.' : 'It comes back at the end, to say again.') + (how ? ' The rating is ' + how + '.' : ''));
 }
 function endTalk(s) {
-  const firsts = s.results.filter((r) => !r.again), weak = firsts.filter((r) => r.rated !== 'got');
+  const firsts = s.results.filter((r) => !r.again), weak = firsts.filter((r) => r.rated !== 'got'), notSent = s.results.filter((r) => /^NOT/.test(r.how || ''));
   console.log('Done: ' + firsts.filter((r) => r.rated === 'got').length + ' of ' + firsts.length + ' said fully.');
   if (weak.length) {
     console.log('Say these again later today:');
     weak.forEach((r) => console.log('- ' + spoken(r.q) + ' (' + r.rated + '; ' + pageLinks(SERVER, 'interview.html?guide=' + r.id.split('#')[0] + '#t-' + r.id.split('#')[1].split(':')[0])[0] + ')'));
     console.log('On the iPad, use the address serve.js prints instead of localhost.');
+    if (!s.dryRun && !notSent.length) console.log('They also come back in the review of a plan with their subject (prepare.html), and with talk --missed.');
   }
+  if (notSent.length) console.log('WARNING: ' + many(notSent.length, 'rating') + (notSent.length === 1 ? ' was' : ' were') + ' not recorded: ' + notSent[0].how);
   fs.rmSync(SESSION, { force: true });
 }
 
@@ -583,7 +626,8 @@ function find() {
 
 const COMMANDS = { start, answer, 'recall-missed': recallMissed, next, skip, status, end, find, talk, model, rate };
 if (!COMMANDS[cmd]) {
-  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 24).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1);
+  console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
 } else {
   Promise.resolve(COMMANDS[cmd]()).catch((e) => fail(e.stack || e.message));
 }
