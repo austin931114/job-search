@@ -36,6 +36,8 @@ node doctor.mjs
 
 The `node -e` line tells career-ops to keep its data in `career-data/`. `node doctor.mjs` should end with "All checks passed". Then open the assistant in the `job-search` folder. If the app offers a git worktree, choose the folder itself: `career-ops/` is not in git, so a worktree has no copy of it.
 
+Git does not carry `private/`. Copy that folder by hand from the computer that has it, by AirDrop or a USB drive: the form answers, the practice log and the owner's notes are in it, and a search stops and asks when they are missing.
+
 On the first laptop, this repository is the `job` folder in OneDrive's Desktop. If another computer signs in to the same OneDrive, work in the clone there, not in the OneDrive copy: two computers running git in one synced folder can corrupt it.
 
 ### Automatic sync
