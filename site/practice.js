@@ -152,7 +152,7 @@
   // ------------------------------------------------------------ my results
   // One line for each session, in the history that quiz.html keeps (state.quizHistory). topics: ids of data/subjects.js.
   function keep(x) {
-    P.update(function (s) { (s.quizHistory = s.quizHistory || []).push({ when: P.today(), mode: x.mode, right: x.right, total: x.total, topics: x.topics, role: P.role }); });
+    P.update(function (s) { (s.quizHistory = s.quizHistory || []).push({ id: P.run || undefined, when: P.today(), mode: x.mode, right: x.right, total: x.total, topics: x.topics, role: P.role }); });
   }
   var MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   // when: "2026-12-23 22:29" of this browser, or a time of the answer log, which is in UTC.
@@ -195,11 +195,17 @@
   function typesOf(k) { return k.id.split(','); }
   function typeName(type) { return (TYPES.filter(function (k) { return typesOf(k).indexOf(type) >= 0; })[0] || {}).name || type; }
   function typeHref(k, n) { return P.href('scenarios.html', 'types=' + k.id + '&count=' + arg(n || P.many('task', 5)) + '&start=1'); }
+  // topics: only the tasks of these topics. missed: only the ones that went wrong the last time.
   // kinds(items): [{ id, name, n, href, live }], each kind that has tasks. items: the tasks of data/scen/ to count, none before they
   // are there. live: a kind of case.html. An id can be in both, such as design.
-  function kinds(items) {
-    var K = A().KINDS || {}, out = Object.keys(K).map(function (k) { return { id: k, live: true, name: K[k], n: A().cases({ kind: k }).length, href: A().href['case']({ kind: k, n: arg(P.many('task', 5)) }) }; });
-    TYPES.forEach(function (k) { out.push({ id: k.id, name: k.name, n: (items || []).filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).length, href: typeHref(k) }); });
+  function kinds(items, topics, missed) {
+    var K = A().KINDS || {}, ex = {}, done = missed ? taskResults() : {}, out;
+    (topics || []).forEach(function (t) { M.split(M.picks(t).ex).forEach(function (id) { ex[id] = true; }); });
+    items = (items || []).filter(function (x) { var r = done[x.id]; return (!topics || ex[x.id]) && (!missed || (r && r.got < r.max)); });
+    out = Object.keys(K).map(function (k) {
+      return { id: k, live: true, name: K[k], n: A().cases({ kind: k, topic: topics || undefined }).filter(function (r) { return !missed || A().state(r) === 'again'; }).length, href: A().href['case']({ kind: k, topic: topics || undefined, n: arg(P.many('task', 5)) }) + (missed ? '&again=1' : '') };
+    });
+    TYPES.forEach(function (k) { out.push({ id: k.id, name: k.name, n: items.filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).length, href: typeHref(k) + (topics ? '&subjects=' + topics.join(',') : '') + (missed ? '&missed=1' : '') }); });
     return out.filter(function (k) { return k.n; });
   }
 
@@ -233,25 +239,63 @@
     var p = o && A().plan(o), refs = p ? flat(p.sets.slice(p.next ? p.next.set - 1 : 0).map(function (s) { return s.refs; })) : asked();
     return uniq(refs.map(A().topicOf)).filter(Boolean).slice(0, n || 4);
   }
-  // topicField(box, { offer: [ids], only: function (id), none: text, on: function (id) }): the search of search.js for topics
-  // alone, with a few topics to tap under it. only: which topics count, such as those with quiz questions, and none: what to say
-  // for the others. Returns the field.
-  function topicField(box, opts) {
-    box.innerHTML = '<p class="lab">Which topic?</p><div class="find"></div><p class="hint none" role="status"></p><div class="pick hits" role="group" aria-label="Topics to choose">' +
-      (opts.offer || []).filter(function (id) { return !opts.only || opts.only(id); }).map(function (id) { return '<button type="button" data-topic="' + P.esc(id) + '">' + P.esc(short(id)) + '</button>'; }).join('') + '</div>';
+  // topicPicker(box, { chosen: [ids], offer: [ids], only: function (id), none: text, on: function (ids), go: label, start: function (ids) }):
+  // any number of topics. The chosen ones come first, then a few to tap, the search of search.js, and all topics by area, where a
+  // whole area can be taken at once. only: which topics count. on: after each change. go and start: a button of its own.
+  function topicPicker(box, opts) {
+    var chosen = uniq((opts.chosen || []).map(function (id) { return (A().topic(id) || {}).id; }).filter(ok)), m = null;
+    function ok(id) { return !!id && !!A().topic(id) && (!opts.only || opts.only(id)); }
+    function chip(id) { var on = chosen.indexOf(id) >= 0; return '<button type="button" data-topic="' + P.esc(id) + '" aria-pressed="' + on + '">' + P.esc(short(id)) + (on ? ' <span aria-hidden="true">&times;</span>' : '') + '</button>'; }
+    function areaIds(g) { return uniq(g.list.map(function (s) { return (A().topic(s.id) || {}).id; })).filter(ok); }
+    function note(g) { var ids = areaIds(g), n = ids.filter(function (id) { return chosen.indexOf(id) >= 0; }).length; return n ? n + ' of ' + ids.length : String(ids.length); }
+    var groups = (window.SUBJECTS || []).filter(function (g) { return areaIds(g).length; });
+    box.innerHTML = '<div class="pick hits" role="group" aria-label="Topics"></div><div class="find"></div><p class="hint none" role="status"></p>' +
+      '<details class="fold areas"><summary>All topics by area</summary><div>' + groups.map(function (g) { return '<details class="fold" data-area="' + P.esc(g.id) + '"><summary>' + P.esc(g.name) + ' <span></span></summary><div class="pick"></div></details>'; }).join('') + '</div></details>' +
+      (opts.go ? '<button type="button" class="btn go" data-start>' + P.esc(opts.go) + '</button>' : '');
     var hits = box.querySelector('.hits'), none = box.querySelector('.none');
-    function choose(id) {
-      if (!A().topic(id) || (opts.only && !opts.only(id))) { none.textContent = opts.none || 'This topic has no quiz questions yet. Choose another one.'; return; }
-      opts.on(A().topic(id).id);
+    function area(d) {
+      var g = groups.filter(function (x) { return x.id === d.getAttribute('data-area'); })[0], ids = areaIds(g), all = ids.every(function (id) { return chosen.indexOf(id) >= 0; });
+      d.querySelector('summary span').textContent = note(g);
+      if (d.open) d.querySelector('.pick').innerHTML = '<button type="button" data-all="' + P.esc(g.id) + '" aria-pressed="' + all + '">' + (all ? 'Drop all' : 'All ' + ids.length) + '</button>' + ids.map(chip).join('');
     }
-    hits.addEventListener('click', function (e) { var b = e.target.closest('[data-topic]'); if (b) choose(b.getAttribute('data-topic')); });
-    return window.SiteSearch ? window.SiteSearch.mount(box.querySelector('.find'), { kinds: ['topics'], inline: true, label: 'Which topic?', placeholder: 'Type a topic, such as DNS',
-      pick: function (r) { choose(r.topic || r.id); }, shown: function (text) { none.textContent = ''; hits.hidden = !!text; } }) : null;
+    function draw() {
+      hits.innerHTML = chosen.map(chip).join('') + (opts.offer || []).filter(function (id) { return ok(id) && chosen.indexOf(id) < 0; }).map(chip).join('') + (chosen.length > 1 ? '<button type="button" class="linkish" data-none>Clear</button>' : '');
+      [].forEach.call(box.querySelectorAll('[data-area]'), area);
+      if (opts.go) box.querySelector('[data-start]').disabled = !chosen.length;
+    }
+    function change(ids, focus) {
+      chosen = ids; none.textContent = ''; draw();
+      P.update(function (s) { s.lastTopics = chosen; });
+      if (opts.on) opts.on(chosen.slice());
+      if (focus && focus()) focus().focus({ preventScroll: true });
+    }
+    function toggle(id, focus) { change(chosen.indexOf(id) >= 0 ? chosen.filter(function (x) { return x !== id; }) : chosen.concat(id), focus); }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'), k, d, g, ids;
+      if (!b) return;
+      if (b.hasAttribute('data-topic')) { k = b.getAttribute('data-topic'); d = b.closest('.pick'); toggle(k, function () { return d.querySelector('[data-topic="' + k + '"]'); }); }
+      else if (b.hasAttribute('data-none')) change([], function () { return hits.querySelector('button'); });
+      else if (b.hasAttribute('data-all')) {
+        d = b.closest('[data-area]'); g = groups.filter(function (x) { return x.id === b.getAttribute('data-all'); })[0]; ids = areaIds(g);
+        change(b.getAttribute('aria-pressed') === 'true' ? chosen.filter(function (x) { return ids.indexOf(x) < 0; }) : uniq(chosen.concat(ids)), function () { return d.querySelector('[data-all]'); });
+      } else if (b.hasAttribute('data-start')) opts.start(chosen.slice());
+    });
+    box.addEventListener('toggle', function (e) { if (e.target.hasAttribute('data-area')) area(e.target); }, true);
+    draw();
+    m = window.SiteSearch ? window.SiteSearch.mount(box.querySelector('.find'), { kinds: ['topics'], inline: true, label: 'Add a topic', placeholder: 'Add a topic, such as DNS',
+      pick: function (r) {
+        var id = (A().topic(r.topic || r.id) || {}).id, field = box.querySelector('.ss-in');
+        if (!ok(id)) { none.textContent = opts.none || 'This topic has none of these yet. Choose another one.'; return; }
+        if (chosen.indexOf(id) < 0) toggle(id);
+        if (field) { field.value = ''; field.dispatchEvent(new Event('input', { bubbles: true })); field.focus(); }
+      } }) : null;
+    return { focus: function () { if (m && m.focus) m.focus(); }, chosen: function () { return chosen.slice(); } };
   }
+  function lastTopics() { return P.load().lastTopics || []; }
 
   // The styles of these parts, on every page that uses them. Colors and .pick, .rows2 and .fold are those of ui.css.
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
-    '.pick.hits{margin:.6rem 0 0}.pick.hits:empty,.pick.hits[hidden],.none:empty{display:none}' +
+    '.pick.hits{margin:0 0 .7rem}.pick.hits:empty,.none:empty{display:none}.areas .pick{margin:.2rem 0 .8rem}.areas details.fold{border-top:0}.pick .linkish{border:0;background:none;color:var(--link,var(--accent));padding:.5rem .4rem}' +
     '.pick button:disabled{opacity:.5}.pick button[hidden]{display:none}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}.rows2 .m.read{color:var(--link,var(--accent));font-weight:600}' +
     '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li{margin:0;max-width:none}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}.two+details.fold{border-top:0}' +
     '@media(max-width:40rem){.two{grid-template-columns:1fr}.two li+li{border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:0}}' +
@@ -264,6 +308,6 @@
   window.Practice = {
     plan: plan, setOf: setOf, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
-    TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicField: topicField
+    TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };
 })();

@@ -65,6 +65,7 @@ const FIELDS = {
   dev: (v) => typeof v === 'string' && /^[a-z0-9]{6,40}$/.test(v),
   role: (v) => ROLES.indexOf(v) >= 0,
   kind: (v) => KINDS.indexOf(v) >= 0,
+  run: (v) => typeof v === 'string' && /^[a-z0-9]{6,40}$/.test(v),
   id: SHORT, topic: SHORT, type: SHORT, mode: SHORT, drill: SHORT,
   chosen: (v) => (Array.isArray(v) && v.length <= 20 && v.every((x) => Number.isInteger(x) && x >= 0 && x < 100)) || SHORT(v) || (Number.isInteger(v) && v >= 0 && v < 100),
   ok: (v) => typeof v === 'boolean', guess: (v) => typeof v === 'boolean', repeat: (v) => typeof v === 'boolean',

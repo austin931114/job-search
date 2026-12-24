@@ -15,7 +15,7 @@
   // reader was on the cheat sheet. A name with a dot is a branch of a branch.
   var SKIP = { log: 1, outbox: 1, device: 1, role: 1, migrated: 1, 'read.open': 1, 'read.y': 1, 'read.plan': 1 };
   // The depth at which a branch is one part. Without an entry the parts are the single values.
-  var ATOM = { planPick: 1, planRecent: 1, home: 1, quizHistory: 1, ws: 2, said: 2, qstats: 2, mixes: 2, planAt: 2, planState: 2, planQuiz: 3, scen: 3 };
+  var ATOM = { planPick: 1, planRecent: 1, home: 1, quizHistory: 1, ws: 2, said: 2, qstats: 2, mixes: 2, lists: 2, planAt: 2, planState: 2, planQuiz: 3, scen: 3 };
   // Lists that only grow: both sides are kept.
   var GROWS = { quizHistory: 1, said: 1 };
 

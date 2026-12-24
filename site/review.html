@@ -26,6 +26,17 @@ main.one > h1 { margin-bottom: 1rem; }
 .hls li { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; max-width: none; }
 .hls li span { flex: 1; min-width: 0; padding: 0.5rem 0; line-height: 1.6; }
 .hls li button { flex: none; width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--muted); font-size: 1.25rem; }
+/* One session of the past. */
+.past { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0 1.1rem; }
+.past details.fold { border-top: 1px solid var(--hair); }
+.past details.fold:first-child { border-top: 0; }
+.past summary { align-items: center; min-height: 52px; line-height: 1.35; }
+.past summary b { font-weight: 500; flex: 1; min-width: 0; }
+.past summary > span { flex: none; margin-left: 0.75rem; }
+.past .was-missed summary > span { color: var(--warn); font-weight: 600; }
+.past h3 { margin: 0.4rem 0 0.1rem; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+.past p { margin: 0 0 0.6rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; }
 </style>
 </head>
 <body>
@@ -39,16 +50,18 @@ main.one > h1 { margin-bottom: 1rem; }
 <script src="marks.js"></script>
 <script src="ask.js"></script>
 <script src="practice.js"></script>
+<script src="history.js"></script>
 <script>
 // Review: everything to look at again, in one place. One button asks these questions (mock.html?mine=1). Under it are the three lists:
 // missed (rated Not yet), important (questions and topics with a star) and the highlights. #important or #highlights opens a list.
 (function () {
   'use strict';
-  var P = window.Prep, A = window.Ask, K = window.Marks, X = window.Practice, esc = P.esc, main = document.getElementById('main'), quiz = 0, tab = location.hash.slice(1);
-  var TABS = [['missed', 'Missed'], ['important', 'Important'], ['highlights', 'Highlights']];
+  var P = window.Prep, A = window.Ask, K = window.Marks, X = window.Practice, esc = P.esc, main = document.getElementById('main'), quiz = 0, tab = P.params.get('tab') || location.hash.slice(1);
+  var TABS = [['missed', 'Missed'], ['important', 'Important'], ['highlights', 'Highlights'], ['history', 'History']], H = window.History2, PAST = [], kind = '', shownN = 30;
   var EMPTY = {
     missed: 'Nothing missed. A question that you rate Not yet comes here by itself.',
     important: 'Nothing here yet. Tap Important at an answer or on the page of a topic.',
+    history: 'No sessions yet. Every mock interview, quick quiz and task that you start comes here by itself.',
     highlights: 'Nothing here yet. Tap Highlight at an answer, then tap a sentence. Or select any words.'
   };
   // The way back from a question shows what changed there.
@@ -56,12 +69,19 @@ main.one > h1 { margin-bottom: 1rem; }
 
   function known(l) { return l.filter(function (r) { return A.q(r); }); }
   function lists() { return { missed: known(A.missed()), important: known(K.stars('q')), topics: K.stars('topic').filter(function (id) { return A.topic(id); }), highlights: known(K.refs()) }; }
-  function count(l, k) { return k === 'important' ? l.important.length + l.topics.length : k === 'missed' ? l.missed.length + quiz : l[k].length ? l[k].reduce(function (n, r) { return n + K.texts(r).length; }, 0) : 0; }
+  function count(l, k) { return k === 'history' ? PAST.length : k === 'important' ? l.important.length + l.topics.length : k === 'missed' ? l.missed.length + quiz : l[k].length ? l[k].reduce(function (n, r) { return n + K.texts(r).length; }, 0) : 0; }
   function link(ref) { return esc(A.href.topic(A.topicOf(ref), ref)); }
   function when(at) { var d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; }
   function row(ref, small, end) { var q = A.q(ref); return '<li><a href="' + link(ref) + '"><span class="t"><b>' + esc(q.ask) + '</b><small>' + esc(q.topicName + small) + '</small></span></a>' + (end || '') + '</li>'; }
   function rows(l) { return l.length ? '<ul class="rows2 long">' + l.join('') + '</ul>' : ''; }
   var DRAW = {
+    // All sessions, the newest first, with a choice of the kind when there is more than one.
+    history: function () {
+      var kinds = [['mock', 'Mock interview'], ['quiz', 'Quick quiz'], ['tasks', 'Tasks'], ['listen', 'Listen']].map(function (k) { return k.concat(PAST.filter(function (x) { return x.mode === k[0]; }).length); }).filter(function (k) { return k[2]; });
+      var l = PAST.filter(function (x) { return !kind || x.mode === kind; });
+      return !PAST.length ? '' : (kinds.length > 1 ? '<div class="pick kinds" role="group" aria-label="Which sessions">' + [['', 'All', PAST.length]].concat(kinds).map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (k[0] === kind) + '">' + k[1] + ' (' + k[2] + ')</button>'; }).join('') + '</div>' : '') +
+        H.rows(l.slice(0, shownN)) + (l.length > shownN ? '<p><button type="button" class="btn" data-older>Show ' + Math.min(30, l.length - shownN) + ' older ones</button></p>' : '');
+    },
     missed: function (l) {
       return rows(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })) + (quiz ? '<p><a class="quiet" href="' + esc(X.quizHref({ mode: 'missed' })) + '"' + P.manyLink('quiz') + '>Quick quiz: ' + X.many(quiz, 'question') + ' that you missed</a></p>' : '');
     },
@@ -83,6 +103,10 @@ main.one > h1 { margin-bottom: 1rem; }
       '<div id="list">' + (DRAW[tab](l) || '<p class="none">' + EMPTY[tab] + '</p>') + '</div>';
   }
   main.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-again]'), k = e.target.closest('[data-kind]');
+    if (g) { location.href = H.againHref(PAGE, g.getAttribute('data-again')); return; }
+    if (k) { kind = k.getAttribute('data-kind'); shownN = 30; draw(); main.querySelector('[data-kind="' + kind + '"]').focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-older]')) { shownN += 30; draw(); return; }
     var t = e.target.closest('[data-tab]'), o = e.target.closest('[data-off]'), s = e.target.closest('[data-star]'), ref, x, i;
     if (t) { tab = t.getAttribute('data-tab'); history.replaceState(null, '', '#' + tab); draw(); main.querySelector('[data-tab="' + tab + '"]').focus({ preventScroll: true }); }
     if (o) {
@@ -96,16 +120,28 @@ main.one > h1 { margin-bottom: 1rem; }
       K.toast('Not marked as important any more.', function () { K.star(x.slice(0, i), x.slice(i + 1), true); draw(); });
     }
   });
+  // One session: review.html?run=<id>. The texts of its questions and tasks come first.
+  var PAGE = null;
+  function session(id) {
+    PAGE = PAST.filter(function (x) { return x.id === id; })[0];
+    if (!PAGE) { main.innerHTML = '<h1>This session is not here</h1><p><a class="quiet" href="' + esc(P.href('review.html', 'tab=history')) + '">History</a></p>'; return; }
+    P.fetchFiles(P.kinds(PAGE.mode === 'quiz' ? ['questions'] : PAGE.mode === 'tasks' ? ['scenarios'] : []), function () {
+      A.load(H.refs(PAGE), function () { main.innerHTML = H.page(PAGE); A.fix(main); main.querySelector('h1').focus({ preventScroll: true }); }, { src: false });
+    });
+  }
+  window.addEventListener('hashchange', function () { if (!PAGE) { tab = location.hash.slice(1); draw(); } });
   A.ready(function () {
     P.nav('review.html');
+    if (P.params.get('run')) { P.answers(function (log) { PAST = H.sessions(log); session(P.params.get('run')); }); return; }
     // The words of some questions are in the file of their answer.
     A.load(K.mine(), function () {
       draw();
       P.answers(function (log) {
+        PAST = H.sessions(log);
         var ids = {}, st = window.Learn.states(log, { qstats: P.load().qstats });
         Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { ids[id] = true; }); });
         quiz = window.Learn.lists(st).missed.filter(function (id) { return ids[id]; }).length;
-        if (quiz) { if (!location.hash) tab = ''; draw(); }
+        if (quiz || PAST.length) { if (!location.hash && !P.params.get('tab')) tab = ''; draw(); }
       });
     }, { src: false });
   });

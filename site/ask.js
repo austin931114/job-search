@@ -390,7 +390,7 @@
     var ids = x.topic ? [].concat(x.topic) : x.set ? uniq(((setOf(x.plan.o || x.plan, x.set) || {}).refs || []).map(topicOf)) : flat((window.SUBJECTS || []).map(function (g) { return g.list.map(function (s) { return s.id; }); }));
     if (x.id) return isTask(moved(x.id)) ? [moved(x.id)] : [];
     var by = uniq(ids.map(movedTopic)).map(function (id) { return (index().cases[id] || []).filter(function (r) { return !x.kind || kindOf(r) === x.kind; }); });
-    if (x.topic) return flat(by);
+    if (x.topic) return uniq(flat(by));
     by = SP().turns(by.filter(function (l) { return l.length; }));
     if (!x.set) by = sorted(by, function (a, b) { return (state(a) === 'got') - (state(b) === 'got'); });
     return x.set ? by.slice(0, P().many('task', 3)) : x.n ? by.slice(0, x.n) : by;
@@ -807,7 +807,7 @@
   function refList(x) { return [].concat(x || []).map(encodeURIComponent).join(','); }
   var href = {
     // x: { topic }, { set, plan } or { q }, with q to open one question and depth ('quick' or 'deep') for this visit
-    learn: function (x) { return address('learn.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + movedTopic(x.topic) : '', x.set ? planPart(x) : '', x.q ? 'q=' + encodeURIComponent(moved(x.q)) : '', x.depth ? 'depth=' + x.depth : ''], x); },
+    learn: function (x) { return address('learn.html', [x.set ? 'set=' + x.set : x.list ? 'list=' + x.list : x.topic ? 'topic=' + movedTopic(x.topic) : '', x.set ? planPart(x) : '', x.q ? 'q=' + encodeURIComponent(moved(x.q)) : '', x.depth ? 'depth=' + x.depth : ''], x); },
     // x: { set, plan }, { plan }, { topic: id or [ids] }, { refs: [refs] }, { again: true } or { mine: true } (all of review.html), with n, any number or 'all'. The address keeps the
     // plan, for the way back. Without one, { refs } takes the plan of the page that it is made on.
     mock: function (x) {
@@ -819,7 +819,7 @@
     // One page for the last 10 minutes before the interview of a plan.
     brief: function (o) { return address('brief.html', [planPart({ plan: o })], { plan: o }); },
     // x: { id: ref }, { topic: id or [ids] }, { set, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
-    'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], x); },
+    'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.topic && x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + (x.n >= P().ALL ? 'all' : x.n) : ''], x); },
     plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },
     topic: function (id, ref) { return href.learn({ topic: id, q: ref }); },
     how: function (id) { return address('learn.html', ['topic=' + movedTopic(id), 'more=how'], {}); }

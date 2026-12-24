@@ -89,7 +89,7 @@
   var WAITS = [10, 20, 40], SPEEDS = [['Slow', 0.8], ['Normal', 1], ['Fast', 1.2]], AFTER = 4;
   var KIND = { sample: 'This is only a sample. Use your own words and examples.', frame: 'This is only a frame. Fill it with your own facts.' };
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
-  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
+  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: P.getList(q.get('list')) || list('refs'), again: q.get('again') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
   var free = !x.set && !x.refs; // no set and no list of questions: the reader can choose how many
   var plan = null, opts = { wait: 20, speed: 1 }, voices = [];
   // S: { refs, i, j (step of this question), steps, left (seconds of a wait), on, rated: { ref: 'got' | 'again' } }
@@ -274,6 +274,7 @@
   function end() {
     stop(); S.on = false;
     var rated = Object.keys(S.rated), got = rated.filter(function (r) { return S.rated[r] === 'got'; }).length, s;
+    if (rated.length) X.keep({ mode: 'listen', right: got, total: rated.length, topics: X.uniq(rated.map(A.topicOf)) });
     // A set whose questions were all answered and rated here counts as its mock interview.
     if (S.set && plan) {
       s = A.plan(plan).sets[S.set - 1];
@@ -289,7 +290,7 @@
     if (!b || !S) return;
     if (b.hasAttribute('data-wait') || b.hasAttribute('data-speed')) choose(b);
     else if (b.hasAttribute('data-r')) rate(b);
-    else if (b.id === 'start') go(0);
+    else if (b.id === 'start') { P.startRun(); go(0); }
     else if (b.id === 'over') { S.rated = {}; go(0); }
     else if (b.id === 'pause') { if (S.on) pause(); else resume(); }
     else if (b.id === 'again') go(S.i);

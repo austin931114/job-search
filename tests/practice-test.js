@@ -115,7 +115,7 @@ const visible = (e) => { for (let x = e, from = null; x; from = x, x = x.parentN
 
 // ---------------------------------------------------------------- a page in a tab
 const CODE = {}, script = (f) => (CODE[f] = CODE[f] || new vm.Script(read(f), { filename: f }));
-const PAGES = ['practice.html', 'mock.html', 'quiz.html', 'scenarios.html', 'index.html'], HTML = {}, TAGS = {}, OWN = {};
+const PAGES = ['practice.html', 'mock.html', 'quiz.html', 'scenarios.html', 'index.html', 'review.html', 'case.html'], HTML = {}, TAGS = {}, OWN = {};
 PAGES.forEach((f) => {
   HTML[f] = read(f);
   TAGS[f] = (HTML[f].match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1));
@@ -253,54 +253,61 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   same('no plan, no next step', S.next(null), null);
 }
 
-// ---------------------------------------------------------------- practice.html
+// ---------------------------------------------------------------- practice.html: what, how, how many
+const type = (x, sel, v) => { const f = x.one(sel); f.value = String(v); fire('input', f); fire('change', f); };
+// Where the button leads. And the same address opened as a page, with the same saved progress.
+const leads = (t) => { t.went = null; t.click('#start'); return t.went; }, follow = (t) => open(leads(t), t.box);
 {
-  const t = look(open('practice.html?role=support', rated({}, 0, (s) => { s.quizHistory = [{ when: '2026-03-04 10:00', mode: 'quiz', right: 7, total: 10, topics: ['dns'] }, { when: '2026-03-04 10:01', mode: 'retry', right: 1, total: 3, topics: ['dns'] }, { when: '2026-03-05 10:00', mode: 'mock', right: 4, total: 6, topics: ['dns'] }]; })), 'practice.html', 20);
-  same('no choice that holds nothing: no question is rated Not yet, and no quiz question was missed', t.all('[data-from]').map(text), ['Most asked for my job', 'A topic', 'Everything for my job', 'A topic']);
-  same('three choices, and the mock interview is the main one', [t.all('h2').map(text).filter((h) => /Mock interview|Quick quiz|Tasks/.test(h)).length, t.all('.primary').map(text)], [3, ['Start']]);
-  same('my results stay closed until they are opened', t.all('.results li').length, 0);
-  t.body.querySelectorAll('details').forEach((d) => { d.open = true; });
-  const start = (x) => x.all('.go').map((a) => a.getAttribute('href'));
-  check('without a plan both buttons start with the whole job', /^mock\.html\?n=5&role=support/.test(start(t)[0]) && /^quiz\.html\?count=10&start=1&role=support/.test(start(t)[1]), start(t).join());
-  t.click('#mock [data-from="topic"]');
-  check('a topic has to be chosen first', t.one('#mock .go').getAttribute('aria-disabled') === 'true' && start(t)[0] === null);
-  t.click('#mock [data-topic]');
-  check('then Start opens it', /^mock\.html\?topic=[\w-]+&n=5/.test(start(t)[0]), start(t)[0]);
-  t.click('#mock [data-m="10"]');
-  check('10 questions', /[?&]n=10&/.test(start(t)[0]), start(t)[0]);
-  const type = (x, sel, v) => { const f = x.one(sel); f.value = String(v); fire('input', f); fire('change', f); };
-  type(t, '#mock .many input', 7);
-  check('any other number: 7', /[?&]n=7&/.test(start(t)[0]) && t.state.many.mock === 7 && !t.all('#mock [data-m]').some((b) => b.getAttribute('aria-pressed') === 'true'), start(t)[0]);
-  type(t, '#quiz .many input', 33); type(t, '#tasks .many input', 4);
-  check('the quick quiz and the tasks too', /[?&]count=33&/.test(start(t)[1]) && t.at('#quiz .go') === 'Start 33 questions' && t.all('#kinds a').every((a) => /[?&](n|count)=4(&|$)/.test(a.getAttribute('href'))), [start(t)[1], t.at('#quiz .go')].concat(t.all('#kinds a').map((a) => a.getAttribute('href'))).join());
-  type(t, '#quiz .many input', 0); type(t, '#quiz .many input', '');
-  check('no number changes nothing', t.state.many.quiz === 33);
-  t.w.Prep.setMany('mock', t.w.Prep.ALL, true);
-  check('all of them', /[?&]n=all&/.test(start(t)[0]), start(t)[0]);
-  {
-    const seven = { local: { 'prepSite.v1': JSON.stringify({ many: { mock: 7, quiz: 12, task: 2 } }) } }, y = (a) => open(a, { local: Object.assign({}, seven.local) });
-    check('every start keeps the number: a mock interview, a quick quiz and tasks', /of 7$/.test(y('mock.html?topic=dns,tls,http&role=support').at('.where')) && /of 12\b/.test(y('quiz.html?topics=all&start=1&role=support').at('#qProgress')) && /of 2$/.test(y('scenarios.html?types=sql&start=1&role=support').at('#pos')),
-      [y('mock.html?topic=dns,tls,http&role=support').at('.where'), y('quiz.html?topics=all&start=1&role=support').at('#qProgress'), y('scenarios.html?types=sql&start=1&role=support').at('#pos')].join(' | '));
-  }
+  const t = look(open('practice.html?role=support'), 'practice.html', 20), pressed = () => t.all('[aria-pressed="true"]').map(text);
+  same('three questions on the page, one main button', [t.all('h2').map(text), t.all('.primary').map(text)], [['What do you want to practice?', 'How?', 'How many?'], ['Start 5 questions']]);
+  same('four ways, each with a line that says what it is', t.all('[data-how]').map((b) => [text(b.children[0]), text(b.children[1]).length > 30]), [['Read the answers', true], ['Mock interview', true], ['Quick quiz', true], ['Tasks', true]]);
+  check('without a plan it starts with the whole job', /^mock\.html\?n=5&role=support/.test(leads(t)), t.went);
+  t.click('[data-from="topics"]');
+  check('topics have to be chosen first', t.one('#start').disabled === true || 'disabled' in t.one('#start').attrs, t.at('#there'));
+  look(t, 'practice.html, the topics', 24);
+  const some = t.all('#picker .hits [data-topic]').slice(0, 3).map((b) => b.getAttribute('data-topic'));
+  some.forEach((id) => t.click('#picker .hits [data-topic="' + id + '"]'));
+  type(t, '#many input', 7);
+  same('any number of topics, any number of questions', [new URL(leads(t), 'http://x/').searchParams.get('topic'), new URL(t.went, 'http://x/').searchParams.get('n')], [some.join(), '7']);
+  check('and the mock interview has them', /of 7$/.test(follow(t).at('.where')));
+  t.click('[data-how="quiz"]'); type(t, '#many input', 9);
+  { const q = follow(t), ids = q.w.Practice.uniq(some.flatMap((id) => q.w.PICKS[id].q.split(' ')));
+    check('the quick quiz: 9 questions of the three topics', /of 9\b/.test(q.at('#qProgress')) && new URL(t.went, 'http://x/').searchParams.get('subjects') === some.join() && ids.length > 9, t.went); }
+  t.click('[data-how="read"]'); type(t, '#many input', 6);
+  { const key = new URL(leads(t), 'http://x/').searchParams.get('list'), l = t.w.Prep.getList(key);
+    check('reading: 6 questions of these topics', /^learn\.html\?list=/.test(t.went) && l.length === 6 && l.every((r) => some.includes(A.topicOf(r))) && new Set(l.map(A.topicOf)).size > 1, t.went); }
+  t.click('[data-how="tasks"]'); type(t, '#many input', 2);
+  { const c = follow(t), u = new URL(t.went, 'http://x/').searchParams;
+    check('tasks: 2 of these topics, of one kind', u.get('kind') === 'fault' && u.get('topic') === some.join() && /of 2$/.test(c.at('.where')), t.went + ' ' + c.at('.where')); }
+  t.click('#picker .hits [data-topic="' + some[0] + '"]');
+  same('a tap takes a topic away', t.state.practice.topics, some.slice(1));
+  // A whole area at once.
+  const d = t.body.querySelector('[data-area="net"]'); d.parentNode.closest('details').open = true; d.open = true; t.body.querySelector('#picker').on.toggle.forEach((fn) => fn({ target: d }));
+  t.click('[data-area="net"] [data-all]');
+  check('a whole area at once', t.w.SUBJECTS.find((g) => g.id === 'net').list.every((s) => t.state.practice.topics.includes(t.w.Ask.topic(s.id).id) || !t.w.Ask.topic(s.id)), t.state.practice.topics.join());
+  const back = open('practice.html?role=support', t.box);
+  same('the page keeps the choices for the next time', back.all('[data-from], [data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-from') || b.getAttribute('data-how')), ['topics', 'tasks']);
+  back.click('[data-from="missed"]'); back.click('[data-how="mock"]');
+  same('nothing missed: it says so', back.at('#there'), 'Nothing missed here. Well done.');
+  // Every kind of task opens with these topics, with tasks of that kind.
+  t.click('[data-how="tasks"]'); const kinds = t.body.querySelector('#kindOf').querySelectorAll('option').map((x) => x.attrs.value), bad = [];
+  kinds.forEach((k) => { const s = t.one('#kindOf'); s.value = k; fire('change', s); const y = follow(t); if (!/of \d+$/.test(y.at('.where') || y.at('#pos')) && !y.at('h1') && !y.at('#title')) bad.push(k + ' ' + t.went); });
+  same('every kind in the list opens', [kinds.length > 1, bad], [true, []]);
+}
+{
   const p = open('practice.html?' + PLAN + '&role=support');
-  check('with a plan both start with the plan', /^mock\.html\?job=aws-support&/.test(start(p)[0]) && /^quiz\.html\?count=10&start=1&job=aws-support&/.test(start(p)[1]), start(p).join());
-  check('a page without a job works too', open('practice.html?role=all').all('.go').length === 2);
-  same('and one choice alone is not shown', open('practice.html?role=all').all('#mock [data-from]').length, 0);
-  {
-    // Set 1 is learned, and a question of set 2 is rated Not yet.
-    const sets = A.plan(o).sets, half = open('practice.html?' + PLAN + '&role=support', rated(Object.assign({ [sets[1].refs[0]]: 'again' }, ...sets[0].refs.map((r) => ({ [r]: 'got' })))));
-    same('a set has the title of the plan page', half.at('#mock .what'), 'Set 1: ' + sets[0].title);
-    same('the questions rated Not yet are a choice, with their number', half.all('#mock [data-from]').map(text), ['From my plan', 'A topic', 'Rated Not yet (1)']);
-  }
-  // A plan for an online test: the quick quiz is the main card, and the tasks of such tests come first.
-  const e = look(open('practice.html?job=data-analyst&kind=test&time=1d&role=analyst'), 'practice.html, an online test', 20), shown = e.all('#kinds b').map(text), live = Object.values(A.KINDS);
-  same('for an online test the quick quiz comes first, and it has the main button', [e.all('h2').map(text).slice(0, 3), e.all('.primary').map(text), e.one('#quiz').className], [['Quick quiz', 'Tasks', 'Mock interview'], ['Start 10 questions'], 'nextup']);
-  e.body.querySelector('#kinds details').open = true;
-  const rows = e.all('#kinds b').map(text);
-  check('its tasks start with SQL and numbers, and the talks of a live round are last', shown.length === 6 && shown[0] === 'Write SQL' && shown[1] === 'Work out the numbers' && live.every((x) => rows.slice(-live.length).includes(x)), rows.join(', '));
-  same('in another plan the tasks keep their order', p.all('#kinds b').map(text)[0], A.KINDS.fault);
-  check('its buttons keep the plan too', start(e).length === 2 && start(e).every((h) => /[?&]job=data-analyst&kind=test&/.test(h)), start(e).join());
-  same('and have one line for each session, without the retries, the newest first', t.all('.results li').map(text), ['Mock interview Mar 5: DNS 4 of 6', 'Quick quiz Mar 4: DNS 7 of 10']);
+  check('with a plan it starts with the plan', /^mock\.html\?job=aws-support&/.test(leads(p)), p.went);
+  p.click('[data-how="quiz"]'); check('the quick quiz too', /^quiz\.html\?count=10&start=1&job=aws-support&/.test(leads(p)), p.went);
+  p.click('[data-how="read"]'); check('and reading', /^learn\.html\?list=\w+&job=aws-support/.test(leads(p)) && p.w.Prep.getList(new URL(p.went, 'http://x/').searchParams.get('list')).every((r) => A.list(o).some((y) => y.ref === r)), p.went);
+  p.click('[data-how="mock"]'); p.click('[data-from="job"]'); check('everything for the job is not only the plan', /^mock\.html\?list=/.test(leads(p)), p.went);
+  const all = open('practice.html?role=all'); check('a page without a job works too', !!leads(all) && /of 5$/.test(follow(all).at('.where')), all.went);
+  const e = look(open('practice.html?job=data-analyst&kind=test&time=1d&role=analyst'), 'practice.html, an online test', 20);
+  same('for an online test the quick quiz is chosen first', [e.one('[data-how="quiz"]').getAttribute('aria-pressed'), e.at('#start')], ['true', 'Start 10 questions']);
+  e.click('[data-how="tasks"]'); check('and its tasks start with SQL', /types=sql/.test(leads(e)), e.went);
+}
+{
+  const seven = JSON.stringify({ many: { mock: 7, quiz: 12, task: 2 } }), y = (a) => open(a, { local: { 'prepSite.v1': seven } }), at = [y('mock.html?topic=dns,tls,http&role=support').at('.where'), y('quiz.html?topics=all&start=1&role=support').at('#qProgress'), y('scenarios.html?types=sql&start=1&role=support').at('#pos')];
+  check('every start keeps the number', /of 7$/.test(at[0]) && /of 12\b/.test(at[1]) && /of 2$/.test(at[2]), at.join(' | '));
 }
 
 // ---------------------------------------------------------------- the job field of the start page (index.html, with the results of search.js)
@@ -510,10 +517,33 @@ function work(t, how) {
 }
 
 // ---------------------------------------------------------------- every screen seen above, and the pages as they are written
+// ---------------------------------------------------------------- the history (history.js, review.html)
+{
+  const box = { local: {} }, m = open('mock.html?topic=dns&n=3&role=support', box); mock(m, 'gag', 1);
+  const q = open('quiz.html?subjects=dns,tls&count=4&start=1&role=support', box); play(q, 'w');
+  const left = open('quiz.html?subjects=http&count=5&start=1&role=support', box); left.click('#reveal'); left.click('.opt'); left.click('[data-conf="sure"]');
+  const h = open('review.html?tab=history&role=support', box), rows = h.all('#list .rows2 li').map(text);
+  check('every session is there, also one that was not finished', rows.length === 3 && rows.some((r) => /^Mock interview .*DNS 2 of 3$/.test(r)) && rows.some((r) => /^Quick quiz .* of 4$/.test(r)) && rows.some((r) => /Not finished \d of 1$/.test(r)), rows.join(' | '));
+  h.click('[data-kind="quiz"]'); same('one kind only', h.all('#list .rows2 li').length, 2);
+  const href = h.all('#list .rows2 a').find((a) => !/Not finished/.test(text(a))).getAttribute('href'), one = look(open(href, box), 'a session of the past', 12);
+  check('a session shows its questions', one.all('.past details').length === 4 && one.all('.past .was-missed').length + one.all('.past .was-right').length === 4, text(one.main).slice(0, 200));
+  one.all('.past details').forEach((d) => { d.open = true; });
+  check('with the answer given, the right one and the reason', one.all('.past h3').map(text).filter((x) => x === 'Your answer').length === 4 && one.all('.past h3').map(text).filter((x) => x === 'Right answer').length === 4 && one.all('.past p').every((x) => text(x)), one.all('.past h3').map(text).join());
+  one.click('[data-again="all"]'); check('and asks the same ones again', /of 4\b/.test(open(one.went, box).at('#qProgress')), one.went);
+  // Older sessions have no name in the log: found by their time only when the result fits.
+  const old = { local: { 'prepSite.v1': JSON.stringify({ quizHistory: [{ when: '2026-03-04 10:00', mode: 'mock', right: 1, total: 2, topics: ['dns'] }, { when: '2026-03-05 10:00', mode: 'quiz', right: 7, total: 10, topics: ['dns'] }],
+    log: ['got', 'missed'].map((r, i) => ({ kind: 'say', id: 'network#t-dns', rate: r, at: new Date(2026, 2, 4, 9, 50 + i).toISOString(), uid: 'aaaaaaa' + i, role: 'support' })) }) } };
+  const w = open('review.html?tab=history&role=support', old).w, l = w.History2.sessions(JSON.parse(old.local['prepSite.v1']).log);
+  same('old sessions stay, with their answers when these are sure', l.map((x) => [x.mode, x.right, x.total, x.items.length]), [['quiz', 7, 10, 0], ['mock', 1, 2, 2]]);
+  check('without them the page says why', /Only the result of this session was saved/.test(w.History2.page(l[0])));
+}
+
+
 none('at most one main button on a screen', faults.primary);
 none('no screen has too many links and buttons', faults.many);
 none('the words are the ones of the site', faults.words);
 none('every link opens a page of the new site', faults.links);
+
 none('no broken text', faults.broken);
 PAGES.forEach((f) => {
   const at = (x) => TAGS[f].indexOf(x);

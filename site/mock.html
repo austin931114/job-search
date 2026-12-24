@@ -65,7 +65,7 @@
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   var AMBER = 120, HOUR = 3600000, KEEP = 'mock' + location.search;
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
-  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
+  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: P.getList(q.get('list')) || list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
   var plan = null, S = null, timer = 0, open = ''; // open: the question whose answer is shown. plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
 
   A.ready(function () {
@@ -76,12 +76,12 @@
     // The second step of a set for an online test is a quick quiz.
     if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
     if (!plan && !x.set && !x.topics && !x.refs && !x.again && !x.mine && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }
-    if (resume()) { A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }, { src: false }); return; }
+    if (resume()) { S.run = P.startRun(S.run); A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }, { src: false }); return; }
     var c = X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }
     // The questions of the set first, then the earlier ones that are due again.
     var own = c.refs.length - (c.older || 0);
-    S = { at: Date.now(), set: c.set || 0, i: 0, done: false, list: P.shuffle(c.refs.slice(0, own)).map(function (r) { return { ref: r }; }).concat(P.shuffle(c.refs.slice(own)).map(function (r) { return { ref: r, old: true }; })) };
+    S = { at: Date.now(), run: P.startRun(), set: c.set || 0, i: 0, done: false, list: P.shuffle(c.refs.slice(0, own)).map(function (r) { return { ref: r }; }).concat(P.shuffle(c.refs.slice(own)).map(function (r) { return { ref: r, old: true }; })) };
     A.load(c.refs, show, { src: false });
   }, { more: function () { return SP.cardFiles(X.plan()); } });
 

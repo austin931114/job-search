@@ -207,12 +207,12 @@ SAME.forEach(([x, y]) => {
   const box = {};
   W.localStorage.getItem = (k) => (k in box ? box[k] : null); W.localStorage.setItem = (k, v) => { box[k] = String(v); };
   const none = at('topics.html'), last = at('topics.html', '', { job: 'devops', card: '', kind: 'tech', time: '4h' });
-  check('the menu: My plan, Questions, Practice, Review, My stories, and the search', none.links.map((l) => l.name).join(', ') === 'My plan, Questions, Practice, Review, My stories' && /class="ss-in"/.test(html) && /class="ss-open"/.test(html), none.links.map((l) => l.name).join(', '));
+  check('the menu: My plan, Practice, Review, My stories, and the search', none.links.map((l) => l.name).join(', ') === 'My plan, Practice, Review, My stories' && /class="ss-in"/.test(html) && /class="ss-open"/.test(html), none.links.map((l) => l.name).join(', '));
   check('no role in the menu', !/chip|rolechip|Role/.test(html));
   check('My plan opens the start page without a plan, and the last plan with one', none.links[0].to.indexOf(P.START) === 0 && /^plan\.html\?job=devops&kind=tech&time=4h/.test(last.links[0].to), none.links[0].to + ' | ' + last.links[0].to);
   const on = (r) => r.links.filter((l) => l.on).map((l) => l.name).join(', ');
-  check('the current page is marked', on(none) === 'Questions' && none.links[1].page);
-  [['learn.html', 'topic=dns', 'Questions'], ['learn.html', 'set=2&job=devops&kind=tech&time=1d', 'My plan'], ['plan.html', 'job=devops&kind=tech&time=1d', 'My plan'], ['mock.html', '', 'Practice'], ['case.html', '', 'Practice'], ['quiz.html', '', 'Practice'], ['scenarios.html', '', 'Practice'], ['terms.html', '', 'Questions'], ['workstyles.html', '', 'My stories'], [P.START, '', '']]
+  check('the current page is marked', on(none) === 'Practice');
+  [['learn.html', 'topic=dns', 'Practice'], ['learn.html', 'set=2&job=devops&kind=tech&time=1d', 'My plan'], ['plan.html', 'job=devops&kind=tech&time=1d', 'My plan'], ['mock.html', '', 'Practice'], ['case.html', '', 'Practice'], ['quiz.html', '', 'Practice'], ['scenarios.html', '', 'Practice'], ['terms.html', '', 'Practice'], ['workstyles.html', '', 'My stories'], [P.START, '', '']]
     .forEach(([page, search, want]) => check(page + (search ? '?' + search : '') + ' belongs to ' + (want || 'no item'), on(at(page, search)) === want, on(at(page, search))));
   const pages = fs.readdirSync(SITE).filter((f) => f.endsWith('.html')), lost = pages.filter((f) => f !== 'index.html' && f !== 'home.html' && !on(at(f)));
   check('every page of the site belongs to an item of the menu', !lost.length, lost.join(', '));

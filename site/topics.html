@@ -38,7 +38,7 @@
 </head>
 <body>
 <main id="main" class="one">
-<h1>Questions</h1>
+<h1>All topics</h1>
 <div id="find"></div>
 <div id="all"><p class="muted">Loading.</p></div>
 </main>
@@ -83,7 +83,7 @@
     return '<details id="' + esc(g.id) + '"' + (g.id === open ? ' open' : '') + '><summary>' + esc(g.name) + '<span>' + many(n) + '</span></summary><ul class="rows2">' + g.list.map(function (s) { return row(s.id, true); }).join('') + '</ul></details>';
   }
   function draw() {
-    all.innerHTML = '<div id="mine">' + mine(false) + '</div><h2>All topics</h2>' + columns(window.SUBJECTS, group, 'groups', 'div') + '<a class="quiet" href="' + esc(P.href('terms.html', '')) + '">All words</a>';
+    all.innerHTML = '<div id="mine">' + mine(false) + '</div><h2>By area</h2>' + columns(window.SUBJECTS, group, 'groups', 'div') + '<a class="quiet" href="' + esc(P.href('terms.html', '')) + '">All words</a>';
     P.roleLinks(all);
   }
   all.addEventListener('click', function (e) {

@@ -86,6 +86,26 @@
     });
   }
 
+  // ------------------------------------------------------------ lists and sessions
+  // A list of questions under a short name, for an address that would be too long: quiz.html?list=<name>. The last 40 are kept.
+  function putList(ids) {
+    var t = ids.join(' '), h = 5381, i, key;
+    for (i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) % 4294967291;
+    key = h.toString(36) + ids.length.toString(36);
+    update(function (s) {
+      var l = s.lists = s.lists || {};
+      l[key] = { ids: ids, t: Date.now() };
+      Object.keys(l).sort(function (a, b) { return l[b].t - l[a].t; }).slice(40).forEach(function (k) { delete l[k]; });
+    });
+    return key;
+  }
+  function getList(key) { var l = load().lists || {}; return key && Object.prototype.hasOwnProperty.call(l, key) ? l[key].ids : null; }
+  // Each answer of a session gets the name of the session (run), so that history.js can show it again.
+  var run = '';
+  function startRun(id) { run = id || uid(); return run; }
+  // What was written in a task, under its session: the answer log has no texts.
+  function wrote(id, text) { if (run && text && text.trim()) update(function (s) { (s.wrote = s.wrote || {})[run + ':' + id] = text.trim().slice(0, 6000); }); }
+
   // ------------------------------------------------------------ text helpers
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -264,8 +284,7 @@
   // The menu: the address, the name, and the pages that belong to it. "plan" is the last plan, or the start page without one.
   var MENU = [
     ['plan', 'My plan', 'plan.html prepare.html study.html brief.html'],
-    ['topics.html', 'Questions', 'topics.html learn.html terms.html subjects.html subject.html guide.html interview.html'],
-    ['practice.html', 'Practice', 'practice.html mock.html case.html quiz.html scenarios.html listen.html'],
+    ['practice.html', 'Practice', 'practice.html topics.html learn.html terms.html subjects.html subject.html guide.html interview.html mock.html case.html quiz.html scenarios.html listen.html'],
     ['review.html', 'Review', 'review.html'],
     ['behavioral.html', 'My stories', 'behavioral.html workstyles.html']
   ];
@@ -548,6 +567,7 @@
     var x = {}, k;
     for (k in e) if (Object.prototype.hasOwnProperty.call(e, k) && e[k] !== undefined && e[k] !== null && e[k] !== '') x[k] = e[k];
     if (typeof x.secs === 'number') x.secs = Math.max(0, Math.round(x.secs * 10) / 10);
+    if (run && /^(quiz|say|scen)$/.test(x.kind) && !x.run) x.run = run;
     x.v = 1; x.uid = uid(); x.at = new Date().toISOString(); x.role = role;
     update(function (s) {
       s.device = s.device || uid();
@@ -679,6 +699,7 @@
   var indexed = false;
 
   window.Prep = {
+    putList: putList, getList: getList, startRun: startRun, wrote: wrote, get run() { return run; },
     ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
     KEY: KEY, load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,

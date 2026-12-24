@@ -156,7 +156,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // end: the last screen. more: one of its closed parts, open. find, src: "Read again" of a quiz answer (with more: one item).
   function read(search) {
     var p = new URLSearchParams(search), x = {};
-    ['topic', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
+    ['topic', 'list', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
     if (x.depth !== 'deep' && x.depth !== 'quick') x.depth = '';
     return x;
   }
@@ -168,13 +168,18 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   //   o, by    the plan in the address, which is the way back. by: that one, or else the plan opened last. It says how often each
   //            question is asked, so that a question has the same label on every screen, and whether the round is a written test
   function run(x, last) {
-    var ref = x.q ? A.moved(x.q) : '', home = ref ? A.topicOf(ref) : '', depth = x.depth || (P.load().studyMode === 'deep' ? 'deep' : 'quick'), o, p, s, t, r;
+    var ref = x.q ? A.moved(x.q) : '', home = ref ? A.topicOf(ref) : '', depth = x.depth || (P.load().studyMode === 'deep' ? 'deep' : 'quick'), o, p, s, t, r, l;
     if (ref && A['case'] && A['case'](ref)) return { kind: 'task', go: A.href['case']({ id: ref }) };
     if (x.set) {
       o = SP.here(); p = o && A.plan(o); s = p && setOf(p, Number(x.set), ref);
       // A set that no longer fits into the time left is still there without a limit.
       if (o && !s) s = setOf(A.plan(Object.assign({}, o, { time: 'all' })), Number(x.set), ref);
       if (s) r = { kind: 'set', name: 'Set ' + s.num + ': ' + s.title, refs: s.refs, set: s, plan: p, o: o };
+    }
+    // A list of questions of any topics, made on the page Practice.
+    if (!r && x.list) {
+      l = (P.getList(x.list) || []).map(A.moved).filter(A.topicOf);
+      if (l.length) r = { kind: 'list', name: listName(l), refs: l, list: x.list, o: SP.here() };
     }
     if (!r) {
       t = A.topic(home || x.topic);
@@ -190,6 +195,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (r.by) A.list(r.by); // Ask.q counts in this list, and needs it to be there
     return r;
   }
+  function listName(l) {
+    var n = uniq(l.map(A.topicOf)).map(A.shortName), few = n.slice(0, 2);
+    return A.capital(n.length < 3 ? few.join(' and ') : few.join(', ') + ' and ' + plural(n.length - 2, 'more topic'));
+  }
   function written(r) { var o = r.by; return !!o && ((o.mix ? SP.mixOf(o.mix) : o) || {}).kind === 'test'; }
   function setOf(p, num, ref) {
     var s = p && p.sets[num - 1];
@@ -198,10 +207,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   // The address of a place in a run. The extra questions of a topic end on the last screen of the topic.
   function to(r, at) {
-    var x = r.kind === 'set' ? { set: r.set.num, plan: r.o } : { topic: r.topic.id }, end = at >= r.refs.length || (at < 0 && r.extra);
+    var x = r.kind === 'set' ? { set: r.set.num, plan: r.o } : r.kind === 'list' ? { list: r.list } : { topic: r.topic.id }, end = at >= r.refs.length || (at < 0 && r.extra);
     if (at >= 0 && !end) x.q = r.refs[at];
     if (r.visit) x.depth = r.visit;
-    return A.href.learn(x) + (r.kind === 'topic' && r.o ? SP.ctx(r.o) : '') + (end ? '&end=1' : '');
+    return A.href.learn(x) + (r.kind !== 'set' && r.o ? SP.ctx(r.o) : '') + (end ? '&end=1' : '');
   }
 
   // ------------------------------------------------------------ one sitting
@@ -241,14 +250,14 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
   // The way back: from a question to the first screen of its topic, or to the plan it belongs to. bare: without the segments.
   function topline(r, where, bare) {
-    var group = r.topic && M.groupOf(r.topic.id), up = r.how || (!r.o && r.at >= 0 && r.at < r.refs.length), to_ = up ? [to(r, -1), esc(r.name)] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), 'All topics'];
+    var group = r.topic && M.groupOf(r.topic.id), up = r.how || (!r.o && r.at >= 0 && r.at < r.refs.length), to_ = up ? [to(r, -1), esc(r.name)] : r.kind === 'list' ? [P.href('practice.html'), 'Practice'] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), 'All topics'];
     return '<div class="stepline"><a class="back" href="' + esc(to_[0]) + '"' + (up ? ' data-go="-1"' : '') + '><span>' + to_[1] + '</span></a>' + (where ? '<span class="where">' + where + '</span>' : '') +
       (r.at < 0 || bare ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
   }
   // One line of a list of questions. better: what second() found. last: in the list of the last screen, where the page comes back to
   // after the rating.
   function row(r, ref, i, better, last) {
-    var q = A.q(ref, r.by), s = A.state(ref), small = [better[ref] ? '<span class="ok">Got it on the second try</span>' : s === 'again' && !last ? '<span class="ny">Not yet</span>' : '', q.freq ? esc(q.freqText) : '', K.starred('q', ref) ? '<span class="imp">Important</span>' : '', r.kind === 'set' ? esc(q.topicName) : ''].filter(Boolean).join(' · ');
+    var q = A.q(ref, r.by), s = A.state(ref), small = [better[ref] ? '<span class="ok">Got it on the second try</span>' : s === 'again' && !last ? '<span class="ny">Not yet</span>' : '', q.freq ? esc(q.freqText) : '', K.starred('q', ref) ? '<span class="imp">Important</span>' : '', r.kind !== 'topic' ? esc(q.topicName) : ''].filter(Boolean).join(' · ');
     return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + '<a href="' + esc(to(r, i)) + '" data-go="' + i + '"' + (last ? ' data-back="1"' : '') + '><span class="tick"' + (s === 'got' ? ' role="img" aria-label="Got it"' : '') + '>' + (i + 1) + '</span><span class="t"><b>' + esc(q.ask) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
       (last && !better[ref] ? '<span class="m act">Again</span>' : '') + '</a></li>';
   }
@@ -280,6 +289,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (r.kind === 'set' && setNow(r).learned && r.refs.every(function (ref) { return A.state(ref) !== 'new'; })) return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1><p class="lead">' + (A.setDone(r.o, r.set.num) ? 'This set is done: ' : 'You learned it: ') + score(r.refs) + '.</p>' +
       afterSet(r) + '<p class="howto"><a class="quiet" href="' + esc(to(r, 0)) + '" data-go="0">' + (n === 1 ? 'Learn the question again' : 'Learn the ' + n + ' questions again') + '</a></p>' + rows(r.refs.map(function (ref, j) { return row(r, ref, j, better); }));
     var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + (r.plan.test ? ' Then comes a quick quiz.' : (n === 1 ? ' Then it comes in a mock interview' : ' Then the same ' + n + ' come in a mock interview') + ', about ' + plural(n, 'minute') + '.')
+      : r.kind === 'list' ? 'Read each answer, then rate yourself. What you miss goes to Review.'
       : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
     return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1>' + (r.gone ? '<p>The question of this link is not here any more.</p>' : '') +
       '<p class="lead">' + plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute') + '</p><p class="all">' + all + '</p>' +
@@ -602,10 +612,12 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (more === n) h += '<p><a class="btn primary big" href="' + esc(to(r, 0)) + '" data-go="0">Start</a></p>';
     else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + plural(more * each, 'minute'), to(r, left), 'Go on with question ' + (left + 1), left);
     else if (set) h += afterSet(r);
+    else if (r.kind === 'list') h += next('Mock interview', 'The same ' + (n === 1 ? 'question' : n + ' questions') + ', out loud, about ' + plural(n, 'minute'), P.href('mock.html', 'list=' + r.list + (r.o ? SP.ctx(r.o) : '')), 'Start the mock interview');
     else if (quizNext(r)) { k = { kind: 'quiz', d: 10, max: r.topic.quiz }; h += next('Quick quiz on this topic', P.manyWords('quiz', 10, k), M.quizHref([r.topic.id], Math.min(k.max, P.many('quiz', 10))), 'Start the quick quiz', undefined, k); }
     else { k = { kind: 'mock', d: 5, max: n + r.topic.extra.length }; h += next('Mock interview on this topic', P.manyWords('mock', 5, k) + ', out loud, about ' + P.manyWords('mock', 5, { max: k.max, one: 'minute' }), A.href.mock({ topic: r.topic.id }), 'Start the mock interview', undefined, k); }
     if (states.indexOf('again') >= 0) h += '<h2 class="not">Not yet' + (Object.keys(better).some(function (ref) { return better[ref]; }) ? ' on the first try' : '') + '</h2>' + rows(r.refs.map(function (ref, i) { return states[i] === 'again' ? row(r, ref, i, better, true) : ''; }));
     if (r.kind === 'set') { n = A.cases ? A.cases({ set: r.set.num, plan: r.o }).length : 0; return h + (n ? '<div class="rest">' + link(A.href['case']({ set: r.set.num, plan: r.o }), 'Tasks on these topics <span>' + n + '</span>', 'line') + '</div>' : '') + '</div>'; }
+    if (r.kind === 'list') return h + '</div>';
     on = o && nextTopic(o, r.topic.id);
     return h + '<div class="rest">' + (m ? rest(r, o, m) : '<p class="muted" role="status">Loading.</p>') + '</div>' + (on ? link(A.href.learn({ topic: on.id }), 'Next topic in my plan: ' + esc(on.name), 'quiet') : '') + '</div>';
   }

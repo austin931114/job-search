@@ -210,6 +210,8 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // x: { id, set, topics, kind, again, n } from the address. A mix starts with the topics of the reader's own plan or job.
   function pick(x, o) {
     if (x.id) return A.cases({ id: x.id });
+    if (x.ids) return x.ids.filter(function (r) { return A.cases({ id: r }).length; });
+    if (x.kind && (x.topics || x.again)) return byState(turns(A.cases({ kind: x.kind, topic: x.topics || undefined }), x.topics || [])).filter(function (r) { return !x.again || A.state(r) === 'again'; }).slice(0, x.n);
     if (x.set) return o ? A.cases({ set: x.set, plan: o }) : [];
     if (x.topics) return x.topics.length > 1 ? byState(turns(A.cases({ topic: x.topics }), x.topics)).slice(0, P.many('task', 3)) : x.topics.length ? byState(A.cases({ topic: x.topics })) : [];
     if (x.again) return rated('again').sort(function (a, b) { return A.last(a).at - A.last(b).at; }).slice(0, x.n);
@@ -219,7 +221,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function read(q) {
     function get(k) { return q.get(k) || ''; }
     var topics = get('topic') ? X.uniq(get('topic').split(',').map(function (id) { return id in {} ? '' : (A.topic(id) || {}).id; }).filter(Boolean)) : null;
-    return { id: get('id'), set: Math.max(0, Math.floor(Number(get('set')))) || 0, topics: topics, again: get('again') === '1', kind: Object.keys(A.KINDS).indexOf(get('kind')) >= 0 ? get('kind') : '', n: P.manyRead(get('n')) || P.many('task', 5) };
+    return { id: get('id'), ids: P.getList(get('list')), set: Math.max(0, Math.floor(Number(get('set')))) || 0, topics: topics, again: get('again') === '1', kind: Object.keys(A.KINDS).indexOf(get('kind')) >= 0 ? get('kind') : '', n: P.manyRead(get('n')) || P.many('task', 5) };
   }
 
   window.CasePage = { words: words, early: early, problem: problem, answer: answer, dock: dock, pick: pick, read: read };
@@ -298,6 +300,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var had = Y.r;
     T = null; Y.r = r;
     // A task that the reader opened once more with the way back is saved again only when its rating changed.
+    if (Y.draft) P.wrote(Y.ref, Y.draft);
     if (had !== r) A.rate(Y.ref, r, { secs: Y.took || Y.secs || 0 });
     history.pushState({ at: S.i + 1, s: S.at }, '');
     show(S.i + 1);
@@ -333,15 +336,16 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function next(had) {
     var id = x.topics && x.topics.length === 1 ? x.topics[0] : x.id ? A.topicOf(x.id) : '', used = S.list.map(function (y) { return y.ref; }), left;
     if (plan) return X.nextCard(plan) || other();
-    if (id) {
+    if (id && !x.kind) {
       left = A.topic(id).cases.filter(function (r) { return used.indexOf(r) < 0 && A.state(r) !== 'got'; }).length;
       var questions = A.href.learn({ topic: id }), tasks = A.href['case']({ topic: id }), name = A.topic(id).name;
       if (had && left) return X.card('Next', name, X.many(left, 'more task') + ' on this topic.', tasks, 'Next task') + '<p class="also">' + link(questions, 'Questions on this topic') + '</p>';
       return X.card('Next', name, 'Its questions and answers.', questions, 'Open the questions') + (left ? '<p class="also">' + link(tasks, X.many(left, 'more task') + ' on this topic') + '</p>' : '');
     }
     if (x.kind) {
-      left = A.cases({ kind: x.kind }).filter(function (r) { return A.state(r) === 'new'; }).length;
-      return X.card('Next', A.KINDS[x.kind], left ? X.many(left, 'new task') + ' left.' : 'You did them all.', A.href['case']({ kind: x.kind, n: x.n }), left ? P.manyWords('task', x.n, { max: left, one: 'new task' }) : 'Do ' + P.manyWords('task', x.n, { max: A.cases({ kind: x.kind }).length, one: 'task' }) + ' again', left ? { kind: 'task', d: x.n, max: left, one: 'new task' } : { kind: 'task', d: x.n, max: A.cases({ kind: x.kind }).length, one: 'task' });
+      var at = { kind: x.kind, topic: x.topics || undefined }, of = A.cases(at).length;
+      left = A.cases(at).filter(function (r) { return A.state(r) === 'new'; }).length;
+      return X.card('Next', A.KINDS[x.kind] + (x.topics ? ': ' + X.names(x.topics, 2) : ''), left ? X.many(left, 'new task') + ' left.' : 'You did them all.', A.href['case']({ kind: x.kind, topic: x.topics || undefined, n: x.n }), left ? P.manyWords('task', x.n, { max: left, one: 'new task' }) : 'Do ' + P.manyWords('task', x.n, { max: of, one: 'task' }) + ' again', left ? { kind: 'task', d: x.n, max: left, one: 'new task' } : { kind: 'task', d: x.n, max: of, one: 'task' });
     }
     return other();
   }
@@ -391,12 +395,12 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   A.ready(function () {
     P.nav('case.html');
     x = read(P.params);
-    if (!x.id && !x.set && !x.topics && !x.again && !x.kind) { overview(); return; }
+    if (!x.id && !x.ids && !x.set && !x.topics && !x.again && !x.kind) { overview(); return; }
     plan = SP.here() || (x.set ? X.plan() : null);
     var st = history.state, i;
     S = resume(st);
     i = S && st && typeof st.at === 'number' ? st.at : -1;
-    if (!S) S = { at: Date.now(), i: 0, done: false, list: pick(x, plan).map(function (r) { return { ref: r, open: 0, from: 0 }; }) };
+    if (S) S.run = P.startRun(S.run); else S = { at: Date.now(), run: P.startRun(), i: 0, done: false, list: pick(x, plan).map(function (r) { return { ref: r, open: 0, from: 0 }; }) };
     if (!S.list.length) { nothing(); return; }
     if (!(i >= 0 && i <= S.list.length)) i = S.i;
     history.replaceState({ at: i, s: S.at }, '');

@@ -8,26 +8,28 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-/* Practice only: three choices, one under the other. */
+/* Practice only: what, how, how many. */
 main.one { padding-bottom: 2.5rem; }
-main.one > h1 { margin-bottom: 0.9rem; }
-.nextup .pick, .choice .pick { margin-bottom: 0.8rem; }
-.nextup h2, .choice h2 { margin: 0 0 0.25rem; font-size: 1.35rem; }
-.choice { margin: 0 0 1.5rem; }
-.choice > p { margin: 0 0 1rem; color: var(--muted); }
-.choice.card { padding: 1.25rem 1.5rem 1.5rem; }
-.choice .btn { min-height: 2.75rem; }
-.listen { display: inline-flex; align-items: center; min-height: 44px; margin-left: 1rem; }
-@media (max-width: 40rem) { .listen { display: flex; margin: 0.35rem 0 -0.5rem; } }
-.listen[hidden] { display: none; }
-.what { margin: 0 0 0.9rem; }
-.what:empty { display: none; }
-.what .hint { margin: 0; color: var(--muted); }
-.chosen { display: flex; align-items: center; gap: 1rem; margin: 0; font-weight: 600; }
-@media (max-width: 40rem) {
-  .choice.card { padding: 1rem 1.15rem 1.15rem; }
-}
-.go[aria-disabled="true"] { opacity: 0.5; }
+main.one > h1 { margin-bottom: 0.75rem; }
+main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
+#what .pick, #count .pick { margin-bottom: 0.7rem; }
+#picker { padding: 0.9rem 1.1rem 0.4rem; margin: 0 0 0.7rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.ways4 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.ways4 button { display: block; min-height: 76px; padding: 0.75rem 1rem; border: 1px solid var(--hair-strong); border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ways4 button:active { transform: scale(0.98); }
+.ways4 b { display: block; font-weight: 600; }
+.ways4 small { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+.ways4 button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.ways4 button[aria-pressed="true"] b { color: var(--accent); }
+.kindline { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0 0; }
+.kindline select { min-height: 44px; font-size: 1rem; max-width: 100%; }
+.hint { margin: 0 0 0.9rem; color: var(--muted); }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.end [hidden] { display: none; }
+.also { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.5rem 0 0; border-top: 1px solid var(--hair); padding-top: 0.5rem; }
+.also a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 30rem) { .ways4 { gap: 0.5rem; } .ways4 button { padding: 0.65rem 0.75rem; } .ways4 small { font-size: 0.84rem; } }
+@media (prefers-reduced-motion: reduce) { .ways4 button { transition: none; } }
 </style>
 </head>
 <body>
@@ -42,89 +44,104 @@ main.one > h1 { margin-bottom: 0.9rem; }
 <script src="search.js"></script>
 <script src="practice.js"></script>
 <script>
-// Practice: a mock interview (the main one), a quick quiz, or a task. In a plan for an online test the quick quiz is the main one,
-// and the mock interview comes last. Each choice becomes the address of mock.html, quiz.html, case.html or scenarios.html. The plan
-// is the one in the address, else the one opened last.
+// Practice: three choices, and one button. What: the plan, everything for the job, any number of topics, or what went wrong. How: read
+// the answers, a mock interview, a quick quiz or tasks. How many: any number. The choices are kept (state.practice) for the next time
+// and on every device. The button leads to learn.html, mock.html, quiz.html, case.html or scenarios.html with the choices in the address.
 (function () {
   'use strict';
-  var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, esc = P.esc, main = document.getElementById('main');
-  // The way back from a mock interview can show the page as it was: load it again, with the new results.
+  var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, M = window.StudyMap, esc = P.esc, main = document.getElementById('main');
+  var HOW = [['read', 'Read the answers', 'See each question with its answer. Start here when a topic is new.'], ['mock', 'Mock interview', 'Real questions. Answer out loud, then rate yourself.'],
+    ['quiz', 'Quick quiz', 'Multiple choice. Checks if you know the facts.'], ['tasks', 'Tasks', 'Solve a real problem: find a fault, write SQL, answer a customer.']];
+  var FIRST = { read: 5, mock: 5, quiz: 10, tasks: 5 }, KEY = { read: 'read', mock: 'mock', quiz: 'quiz', tasks: 'task' };
+  // The way back from a session can show the page as it was: load it again, with the new results.
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+
   A.ready(function (R) {
     P.nav('practice.html');
-    // Without a plan the first choice is the whole job, so that one tap always starts something.
-    var plan = X.plan(), again = X.notYet().length, offer = X.offers(plan, 4), first = plan ? 'plan' : 'job', job = !plan && offer.length, test = !!plan && (A.plan(plan) || {}).test;
-    var mock = { from: plan || job ? first : 'topic', topic: '', n: P.many('mock', 5) }, quiz = { from: first, topic: '' };
+    var plan = X.plan(), test = !!plan && !!(A.plan(plan) || {}).test, st = P.load().practice || {}, items = null, missedQuiz = [], picker = null;
+    var FROM = [plan ? ['plan', 'My plan'] : null, ['job', R ? 'Everything for my job' : 'Every job'], ['topics', 'Choose topics'], ['missed', 'What I missed']].filter(Boolean);
+    st = { from: st.from, how: st.how, kind: st.kind, topics: (st.topics || X.lastTopics()).filter(function (t) { return A.topic(t); }) };
+    if (!FROM.some(function (f) { return f[0] === st.from; })) st.from = FROM[0][0];
+    if (!KEY[st.how]) st.how = test ? 'quiz' : 'mock';
 
-    // Only choices that hold something: a third value in a choice hides it until its questions are counted. One choice alone is none.
-    function from(id, list) {
-      list = list.filter(Boolean);
-      return list.length < 2 ? '' : '<div class="pick" role="group" aria-label="Which questions" id="' + id + '">' + list.map(function (c) { return '<button type="button" data-from="' + c[0] + '"' + (c[2] ? ' hidden' : '') + '>' + esc(c[1]) + '</button>'; }).join('') + '</div>';
+    main.innerHTML = '<h1>Practice</h1><section id="what"><h2>What do you want to practice?</h2><div class="pick" role="group" aria-label="What to practice">' + FROM.map(function (f) { return '<button type="button" data-from="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div><div id="picker" hidden></div></section>' +
+      '<section id="how"><h2>How?</h2><div class="ways4" role="group" aria-label="How to practice">' + HOW.map(function (h) { return '<button type="button" data-how="' + h[0] + '"><b>' + h[1] + '</b><small>' + h[2] + '</small></button>'; }).join('') + '</div><div id="kind"></div></section>' +
+      '<section id="count"><h2>How many?</h2><div id="many"></div><p class="hint" id="there" role="status"></p><div class="end"><button type="button" class="btn primary big" id="start"></button><button type="button" class="linkish" id="listen">Listen instead, without hands</button></div></section>' +
+      '<p class="also"><a href="' + esc(P.href('topics.html')) + '">Look through all topics</a><a href="' + esc(P.href('review.html', 'tab=history')) + '">My history</a></p>';
+    function $(id) { return document.getElementById(id); }
+
+    // ------------------------------------------------------------ what there is for the choices
+    function flat(a) { return [].concat.apply([], a); }
+    function planRefs() { return flat(A.plan(plan).sets.map(function (s) { return s.refs; })); }
+    function topicsNow() { return st.from === 'topics' ? st.topics : st.from === 'plan' ? X.uniq(planRefs().map(A.topicOf)) : null; }
+    function split(t, k) { return M.split(M.picks(t)[k]); }
+    // The questions with an answer: refs.
+    function pool() {
+      return st.from === 'plan' ? planRefs() : st.from === 'missed' ? A.missed() : st.from === 'topics' ? X.uniq(SP.turns(st.topics.map(function (t) { t = A.topic(t); return t.core.concat(t.extra); })))
+        : (X.asked().length ? X.asked() : X.uniq(flat(window.SUBJECTS.map(function (g) { return flat(g.list.map(function (s) { return A.topic(s.id).core; })); }))));
     }
-    // The main one is a card with a border, and has the only main button.
-    function part(id, isMain, name, text, choices, label, more) {
-      return '<section class="' + (isMain ? 'nextup' : 'card choice') + '" id="' + id + '"><h2>' + name + '</h2><p>' + text + '</p>' + choices + '<a class="btn' + (isMain ? ' primary big' : '') + ' go">' + label + '</a>' + (more || '') + '</section>';
+    function kinds() { return X.kinds(items || [], topicsNow(), st.from === 'missed'); }
+    function kindNow() { var l = kinds(); return l.filter(function (k) { return k.id + (k.live ? '!' : '') === st.kind; })[0] || (test && l.filter(function (k) { return k.id === 'sql'; })[0]) || l[0] || null; }
+    // How many there are, or 0 for an unknown number (the quick quiz for the whole job).
+    function size() {
+      if (st.how === 'tasks') return (kindNow() || { n: 0 }).n;
+      if (st.how !== 'quiz') return pool().length;
+      return st.from === 'missed' ? missedQuiz.length : st.from === 'job' ? 0 : X.uniq(flat((st.from === 'plan' ? planTopics() : st.topics).map(function (t) { return split(t, 'q'); }))).length;
     }
-    var parts = [
-      part('mock', !test, 'Mock interview', test ? 'For the talks after the test: answer real questions out loud.' : 'Answer real questions out loud, one after another.',
-        from('mFrom', [plan ? ['plan', 'From my plan'] : job ? ['job', 'Most asked for my job'] : null, ['topic', 'A topic'], again ? ['again', 'Rated Not yet (' + again + ')'] : null]) + '<div class="what"></div>' +
-        P.manyField('mock', 5, { picks: [5, 10], noAll: true }),
-        test ? 'Start the mock interview' : 'Start', '<a class="quiet listen">Listen and answer, without hands</a>'),
-      part('quiz', test, 'Quick quiz', test ? 'Multiple choice, as in most online tests.' : 'Multiple choice. For online tests, or to check facts.',
-        from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed', true]]) + '<div class="what"></div>' + P.manyField('quiz', 10, { small: true }), P.manyMark('Start ' + P.manyWords('quiz', 10), 'quiz', 10)),
-      '<section class="choice" id="tasks"><h2>Tasks</h2><p>' + (test ? 'Write SQL or a script, work out numbers, pick the best answer. As in an online test.' : 'Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.') + '</p>' + P.manyField('task', 5, { small: true }) + '<div id="kinds"></div></section>'];
-    main.innerHTML = '<h1>Practice</h1>' + (test ? [parts[1], parts[2], parts[0]] : parts).join('') + '<details class="fold" id="mine"><summary>My results</summary><div>' + X.results(10) + '</div></details>';
+    // The quick quiz of a plan asks on the sets learned so far and the next one (quiz.html).
+    function planTopics() { var p = A.plan(plan), at = p.next ? p.next.set : 0; return X.uniq(flat(p.sets.filter(function (s) { return s.learned || s.num === at; }).map(function (s) { return s.refs; })).map(A.topicOf)); }
 
-    // One card: the choice that is pressed, what it holds, and the address behind Start. A topic is searched first.
-    function wire(box, st, what, href, only) {
-      var line = box.querySelector('.what'), go = box.querySelector('.go'), ear = box.querySelector('.listen'), field = null;
-      function draw(focus) {
-        [].forEach.call(box.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
-        if (st.from === 'topic' && !st.topic) {
-          if (!field) field = X.topicField(line, { offer: offer, only: only, on: function (t) { st.topic = t; draw(); go.focus(); } }) || {};
-          if (focus && field.focus) field.focus();
-        } else field = null, line.innerHTML = st.from === 'topic' ? '<p class="chosen">' + esc(A.topic(st.topic).name) + ' <button type="button" class="other">Change</button></p>' : what() ? '<p class="hint">' + esc(what()) + '</p>' : '';
-        if (st.from === 'topic' && !st.topic) { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); } else { go.href = href(); go.removeAttribute('aria-disabled'); }
-        go.setAttribute('role', 'button');
-        // The same questions, read aloud.
-        if (ear) { ear.hidden = !go.getAttribute('href'); ear.href = (go.getAttribute('href') || '').replace('mock.html', 'listen.html'); }
-      }
-      box.addEventListener('click', function (e) {
-        var b = e.target.closest('button'), l = e.target.closest('.go');
-        if (l && !l.getAttribute('href')) { e.preventDefault(); draw(true); return; }
-        if (!b || b.hasAttribute('data-topic') || b.hasAttribute('data-m')) return;
-        if (b.hasAttribute('data-from')) { st.from = b.getAttribute('data-from'); draw(st.from === 'topic'); }
-        else if (b.classList.contains('other')) { st.topic = ''; draw(true); }
-      });
-      draw();
-      return draw;
+    // ------------------------------------------------------------ the page
+    function save() { P.update(function (s) { s.practice = { from: st.from, how: st.how, kind: st.kind, topics: st.topics }; }); }
+    function draw() {
+      [].forEach.call(main.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
+      [].forEach.call(main.querySelectorAll('[data-how]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-how') === st.how)); });
+      $('picker').hidden = st.from !== 'topics';
+      if (st.from === 'topics' && !picker) picker = X.topicPicker($('picker'), { chosen: st.topics, offer: X.offers(plan, 6), on: function (ids) { st.topics = ids; save(); amount(); } });
+      amount();
     }
-    var drawMock = wire(document.getElementById('mock'), mock, function () {
-      var c = X.pick({ again: mock.from === 'again', n: mock.n }, plan);
-      return !c || !c.refs.length ? '' : c.set ? 'Set ' + c.set + ': ' + A.plan(plan).sets[c.set - 1].title : X.names(c.refs.map(A.topicOf));
-    }, function () { return mock.from === 'topic' ? A.href.mock({ topic: mock.topic, n: mock.n }) : mock.from === 'again' ? A.href.mock({ again: true, n: mock.n }) : X.mockHref(plan, mock.n); });
-    var redraw = wire(document.getElementById('quiz'), quiz, function () { return ''; }, function () {
-      return X.quizHref(quiz.from === 'topic' ? { topics: [quiz.topic] } : quiz.from === 'missed' ? { mode: 'missed' } : plan ? { plan: plan } : {});
-    }, function (id) { return A.topic(id).quiz > 0; });
+    // The kinds of tasks, the number, and the button.
+    function amount() {
+      var k = st.how === 'tasks' && kindNow(), l = k ? kinds() : [], n, o, one = st.how === 'tasks' ? 'task' : 'question', empty = st.from === 'topics' && !st.topics.length, loading = st.how === 'tasks' && !items;
+      $('kind').innerHTML = l.length > 1 ? '<p class="kindline"><label for="kindOf">Which kind?</label><select id="kindOf">' + l.map(function (x) { return '<option value="' + x.id + (x.live ? '!' : '') + '"' + (x === k || (x.id === k.id && x.live === k.live) ? ' selected' : '') + '>' + esc(x.name) + ' (' + x.n + ')</option>'; }).join('') + '</select></p>' : '';
+      n = empty ? 0 : size(); o = { max: n || undefined, one: one };
+      var none = empty || (!n && !(st.how === 'quiz' && st.from === 'job')) || loading;
+      $('many').innerHTML = none ? '' : P.manyField(KEY[st.how], FIRST[st.how], o);
+      $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? 'Nothing missed here. Well done.' : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
+        : (n ? X.many(n, one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. New ones come first.' : '');
+      $('start').disabled = none;
+      $('start').innerHTML = none ? 'Start' : P.manyMark('Start ' + P.manyWords(KEY[st.how], FIRST[st.how], o), KEY[st.how], FIRST[st.how], o);
+      $('listen').hidden = none || st.how !== 'mock';
+    }
 
-    P.onMany(function (k, n) { if (k === 'mock') { mock.n = n; drawMock(); } if (k === 'quiz') redraw(); });
+    // ------------------------------------------------------------ where the button leads
+    function target() {
+      var n = P.many(KEY[st.how], FIRST[st.how]), k, role = plan && plan.role;
+      if (st.how === 'tasks') { k = kindNow(); return k.href; }
+      if (st.how === 'quiz') return X.quizHref(st.from === 'topics' ? { topics: st.topics } : st.from === 'missed' ? { mode: 'missed' } : st.from === 'plan' ? { plan: plan } : {});
+      if (st.how === 'read') return P.href('learn.html', 'list=' + P.putList(X.best(pool(), n)) + (st.from === 'plan' ? SP.ctx(plan) : ''), st.from === 'plan' ? role : undefined);
+      if (st.from === 'topics') return A.href.mock({ topic: st.topics, n: n });
+      if (st.from === 'missed') return P.href('mock.html', 'list=' + P.putList(X.best(pool(), n)));
+      return st.from === 'plan' ? X.mockHref(plan, n) : plan || !X.asked().length ? P.href('mock.html', 'list=' + P.putList(X.best(pool(), n))) : X.mockHref(null, n);
+    }
+    main.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-from')) { st.from = b.getAttribute('data-from'); save(); draw(); if (st.from === 'topics' && !st.topics.length) $('picker').scrollIntoView({ block: 'nearest' }); }
+      else if (b.hasAttribute('data-how')) { st.how = b.getAttribute('data-how'); save(); draw(); }
+      else if (b.id === 'start') { save(); location.href = target(); }
+      else if (b.id === 'listen') { save(); location.href = target().replace('mock.html', 'listen.html'); }
+    });
+    main.addEventListener('change', function (e) { if (e.target.id === 'kindOf') { st.kind = e.target.value; save(); amount(); $('kindOf').focus(); } });
+    draw();
 
-    // The four kinds of ask.js are known at once. The types of the other tasks are counted when their files are there. An online test
-    // has those first, so its list waits for them.
-    var items = null, results = X.taskResults();
-    function tasks() { document.getElementById('kinds').innerHTML = test && !items ? '<p class="muted">Loading.</p>' : X.kindList(items || [], results, test); }
-    tasks();
-    P.fetchFiles(P.kinds(['scenarios']), function () { items = P.forRole(window.SCEN || []); tasks(); });
-
-    // The missed quiz questions and the tasks done on all devices, counted after the page is there.
+    // The tasks of data/scen/ and the missed quiz questions of all devices are counted after the page is there.
+    P.fetchFiles(P.kinds(['scenarios']), function () { items = P.forRole(window.SCEN || []); if (st.how === 'tasks') amount(); });
     P.answers(function (log) {
-      var known = {}, st = window.Learn.states(log, { qstats: P.load().qstats }), n, b = document.querySelector('[data-from="missed"]');
-      results = X.taskResults(log); tasks();
-      Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { known[id] = true; }); });
-      n = window.Learn.lists(st).missed.filter(function (id) { return known[id]; }).length;
-      b.hidden = !n;
-      b.textContent = 'The ones I missed (' + n + ')';
-      if (!n && quiz.from === 'missed') { quiz.from = first; redraw(); }
+      var known = {};
+      Object.keys(window.PICKS || {}).forEach(function (t) { split(t, 'q').forEach(function (id) { known[id] = true; }); });
+      missedQuiz = window.Learn.lists(window.Learn.states(log, { qstats: P.load().qstats })).missed.filter(function (id) { return known[id]; });
+      if (st.how === 'quiz' && st.from === 'missed') amount();
     });
   }, { more: function () { return SP.cardFiles(X.plan()); } });
 })();

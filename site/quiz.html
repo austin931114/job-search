@@ -235,14 +235,14 @@ Prep.ready(function (R) {
     ].filter(Boolean), head = list.shift();
     $('first').innerHTML = '<p class="lab">How many questions</p>' + P.manyField('quiz', 10, { now: HOW }) + cardOf(head);
     list = list.map(function (c) { return c.what === 'plan' ? { what: 'plan', title: 'My plan', side: c.side } : c; });
-    list.splice(list.length && list[0].what === 'plan' ? 1 : 0, 0, { what: 'topic', title: 'One topic', side: 'Search' }, { what: 'missed', title: 'The ones I missed', side: n ? many(n) : 'None', off: !n });
+    list.splice(list.length && list[0].what === 'plan' ? 1 : 0, 0, { what: 'topic', title: 'Choose topics', side: 'Any number' }, { what: 'missed', title: 'The ones I missed', side: n ? many(n) : 'None', off: !n });
     $('choices').innerHTML = list.map(row).join('');
-    $('history').innerHTML = X.results(10) + (X.sessions().length ? '<p><button type="button" class="btn" id="clearHist">Clear this list</button></p>' : '');
+    $('history').innerHTML = X.results(10) + (X.sessions().length ? '<p><a class="quiet" href="' + P.esc(P.href('review.html', 'tab=history')) + '">Open the whole history</a></p>' : '') + (X.sessions().length ? '<p><button type="button" class="btn" id="clearHist">Clear this list</button></p>' : '');
   }
   $('setup').addEventListener('click', function (e) {
     var b = e.target.closest('button'), what = b && b.getAttribute('data-go'), box = $('topicBox');
-    if (b && b.id === 'clearHist' && confirm('Delete the list of past results in this browser? Your answers stay, so the ones you missed still come back.')) {
-      P.update(function (s) { delete s.quizHistory; });
+    if (b && b.id === 'clearHist' && confirm('Delete the whole list of past sessions, on all your devices? Your answers stay, so the ones you missed still come back.')) {
+      P.update(function (s) { delete s.quizHistory; s.historySince = new Date().toISOString(); });
       $('history').innerHTML = X.results(10);
     }
     if (!what) return;
@@ -250,7 +250,7 @@ Prep.ready(function (R) {
     if (what !== 'topic') { run(what === 'named' ? NAMED : { what: what }); return; }
     var open = box.classList.toggle('hidden') === false, field;
     b.setAttribute('aria-expanded', String(open));
-    if (open && !box.firstChild) field = X.topicField(box, { offer: X.offers(mine, 4), only: function (id) { return A.topic(id).quiz > 0; }, on: function (id) { run({ what: 'topics', topics: [id] }); } });
+    if (open && !box.firstChild) field = X.topicPicker(box, { chosen: X.lastTopics(), offer: X.offers(mine, 4), only: function (id) { return A.topic(id).quiz > 0; }, go: 'Start', start: function (ids) { run({ what: 'topics', topics: ids }); } });
     if (field) field.focus();
   });
   // Starts a session. what: 'plan', 'topics' (with topics, and set for a set of a plan), 'missed', 'job', 'ids' (these questions,
@@ -372,6 +372,7 @@ Prep.ready(function (R) {
       none = ts.length ? 'These topics have no questions for this job.' : 'Choose at least one topic.';
     }
     if (!pool.length) { say(none); return false; }
+    P.startRun();
     session = {
       mode: mode === 'test' ? 'test' : 'practice',
       label: mode,
@@ -681,7 +682,7 @@ Prep.ready(function (R) {
     var right = tl.right, total = answered.length, skipped = firsts.length - total;
     P.update(function (st) {
       st.quizHistory = st.quizHistory || [];
-      st.quizHistory.push({ when: P.today(), mode: s.label, right: right, lucky: tl.lucky || undefined, total: total, byTopic: byTopic, topics: topics.length ? topics : undefined, role: P.role });
+      st.quizHistory.push({ id: P.run, when: P.today(), mode: s.label, right: right, lucky: tl.lucky || undefined, total: total, byTopic: byTopic, topics: topics.length ? topics : undefined, role: P.role });
     });
     refresh();
     // The quiz of a block in an old plan address, or its redo, but not a retry of what it missed or a new quiz from this page.
@@ -855,10 +856,10 @@ Prep.ready(function (R) {
   //   subjects= it takes the topics of the set, and without a set those of the plan so far. b= is a block of an old plan address.
   var params = P.params;
   var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start'), set = Number(params.get('set')) || 0;
-  var ids = (params.get('ids') || '').split(',').filter(function (id) { return byId[id]; });
+  var ids = (P.getList(params.get('list')) || (params.get('ids') || '').split(',')).filter(function (id) { return byId[id]; });
   var subj = X.uniq((params.get('subjects') || '').split(',').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean));
   // The address names topics or questions, and none of them is here.
-  var gone = (params.get('subjects') || params.get('ids')) && !subj.length && !ids.length;
+  var gone = (params.get('subjects') || params.get('ids') || params.get('list')) && !subj.length && !ids.length;
   var checkId = params.get('check') === '1' && subj.length === 1 ? subj[0] : '', blk = params.get('b');
   c = /^(all|\d+)$/.test(c || '') && c !== '0' ? c : '';
   m = /^(practice|test|missed|due)$/.test(m || '') ? m : '';
@@ -886,7 +887,7 @@ Prep.ready(function (R) {
   if (m) document.querySelector('input[name="mode"][value="' + m + '"]').checked = true;
   HOW = P.manyRead(c);
   // Clean the address but keep the role and the scope, so a reload shows the start screen.
-  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b', 'set', 'check'].forEach(function (k) { params.delete(k); });
+  ['topics', 'list', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b', 'set', 'check'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);

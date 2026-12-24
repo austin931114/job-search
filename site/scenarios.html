@@ -223,9 +223,10 @@ Prep.ready(function (R) {
   // quiz topic, data/topics.js), or a plan. start=1 begins at once, count= says how many (a number or all; without it what the reader chose last, 5 at first). Without start=1
   // the start screen has the choice of the address on its first card.
   var params = P.params, go = params.get('start'), topic = params.get('topic') || '', count = params.get('count') || '';
+  var missedOnly = params.get('missed') === '1', saved0 = P.getList(params.get('list'));
   function listed(k) { return (params.get(k) || '').split(',').filter(Boolean); }
   count = P.manyRead(count);
-  var ids = listed('ids').filter(function (id) { return byId[id]; }), types = listed('types').filter(function (t) { return ORDER.indexOf(t) >= 0; });
+  var ids = (saved0 || listed('ids')).filter(function (id) { return byId[id]; }), types = listed('types').filter(function (t) { return ORDER.indexOf(t) >= 0; });
   var subj = X.uniq(listed('subjects').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean));
   // The tasks of a kind or a quiz topic for this role. When it has none, those of the related roles, then of all.
   function byKind(ts, t) {
@@ -239,16 +240,17 @@ Prep.ready(function (R) {
   // What the address names, as a choice for run(). null: it names nothing.
   function named() {
     if (ids.length) return { what: 'ids', ids: ids, title: ids.length === 1 ? byId[ids[0]].title : 'These tasks' };
-    if (subj.length) return { what: 'topics', topics: subj, title: X.names(subj, 3) };
-    if (params.get('ids') || params.get('subjects')) return { gone: true };
+    if (subj.length) return { what: 'topics', topics: subj, types: types, missed: missedOnly, title: [X.uniq(types.map(label)).join(', '), X.names(subj, 3)].filter(Boolean).join(': ') };
+    if (params.get('ids') || params.get('list') || params.get('subjects')) return { gone: true };
     if (topic && !byKind(types, topic).length && A.topic(topic)) return { what: 'topics', topics: [A.topic(topic).id], title: X.short(A.topic(topic).id) };
-    if (types.length || topic) return { what: 'kind', types: types, topic: topic, title: [topic && P.topicInfo(topic).name, X.uniq(types.map(label)).join(', ')].filter(Boolean).join(': ') };
+    if (types.length || topic) return { what: 'kind', missed: missedOnly, types: types, topic: topic, title: [topic && P.topicInfo(topic).name, X.uniq(types.map(label)).join(', ')].filter(Boolean).join(': ') };
     return here ? { what: 'plan' } : null;
   }
   // The tasks of a choice. what: 'ids', 'topics', 'kind' (types, topic), 'plan', 'missed', 'job' or 'options'.
-  function listOf(c) {
+  function listOf(c) { return c.missed ? listAll(c).filter(function (it) { return state(it) === 1; }) : listAll(c); }
+  function listAll(c) {
     if (c.what === 'ids') return c.ids.map(function (id) { return byId[id]; });
-    if (c.what === 'topics') return tasksOf(c.topics);
+    if (c.what === 'topics') return tasksOf(c.topics).filter(function (it) { return !c.types || !c.types.length || c.types.indexOf(it.type) >= 0; });
     if (c.what === 'kind') return byKind(c.types, c.topic);
     if (c.what === 'plan') return tasksOf(planTopics());
     if (c.what === 'missed') return missedAll();
@@ -279,7 +281,7 @@ Prep.ready(function (R) {
       : plan ? { key: 'plan', eyebrow: 'My plan', title: X.names(ts, 3), max: listOf({ what: 'plan' }).length }
       : { key: 'job', eyebrow: R ? R.title || 'My job' : 'Every job', title: R ? 'Everything for my job' : 'Tasks for every job', max: listOf({ what: 'job' }).length };
     $('first').innerHTML = P.manyField('task', 5, { now: count, small: true, label: 'How many tasks' }) + cardOf(first);
-    $('choices').innerHTML = (plan && first.key === 'named' && NAMED.what !== 'plan' ? row('plan', 'My plan', X.names(ts, 1)) : '') + row('topic', 'One topic', 'Search') + row('missed', 'The ones I missed', n ? many(n) : 'None', !n) +
+    $('choices').innerHTML = (plan && first.key === 'named' && NAMED.what !== 'plan' ? row('plan', 'My plan', X.names(ts, 1)) : '') + row('topic', 'Choose topics', 'Any number') + row('missed', 'The ones I missed', n ? many(n) : 'None', !n) +
       (first.key === 'job' ? '' : row('job', R ? 'Everything for my job' : 'Tasks for every job', many(all.length), !all.length));
     $('kinds').innerHTML = X.kindList(all, DONE);
     drawOptions();
@@ -301,7 +303,7 @@ Prep.ready(function (R) {
   }
   $('start').addEventListener('click', function (e) {
     var b = e.target.closest('button'), key = b && b.getAttribute('data-go'), box = $('topicBox'), open, field;
-    if (b && b.id === 'reset' && confirm('Delete your results and drafts of these tasks in this browser? This is for every job. Other progress stays.')) {
+    if (b && b.id === 'reset' && confirm('Delete your results and drafts of these tasks, on all your devices? This is for every job. Other progress stays.')) {
       store(function (v) { ALL.forEach(function (it) { delete v.items[it.id]; delete v.drafts[it.id]; }); v.since = new Date().toISOString(); });
       DONE = {}; drawStart();
     }
@@ -310,7 +312,7 @@ Prep.ready(function (R) {
     if (key !== 'topic') { run(key === 'named' ? NAMED : { what: key }); return; }
     open = box.classList.toggle('hidden') === false;
     b.setAttribute('aria-expanded', String(open));
-    if (open && !box.firstChild) field = X.topicField(box, { offer: X.offers(mine, 12).filter(function (t) { return tasksOf([t]).length; }).slice(0, 4), only: function (id) { return tasksOf([id]).length; }, none: 'This topic has no such tasks yet. Choose another one.', on: function (id) { run({ what: 'topics', topics: [id] }); } });
+    if (open && !box.firstChild) field = X.topicPicker(box, { chosen: X.lastTopics(), offer: X.offers(mine, 12).filter(function (t) { return tasksOf([t]).length; }).slice(0, 4), only: function (id) { return tasksOf([id]).length; }, none: 'This topic has no such tasks yet. Choose another one.', go: 'Start', start: function (ids) { run({ what: 'topics', topics: ids }); } });
     if (field) field.focus();
   });
   $('go').onclick = function () {
@@ -327,6 +329,7 @@ Prep.ready(function (R) {
     return true;
   }
   function begin(list) {
+    P.startRun();
     queue = list; idx = 0; session = [];
     screen('run');
     show();
@@ -373,10 +376,21 @@ Prep.ready(function (R) {
     $('submit').textContent = TYPED.test(cur.type) && empty() ? 'Show the answer' : 'Check my ' + (/^(calc|case)$/.test(cur.type) ? 'numbers' : noun(cur));
   }
 
+  // The answer in words, for the history.
+  function answerText() {
+    function o(i) { return i == null || !cur.options[i] ? '' : cur.options[i].t; }
+    if (WRITTEN.test(cur.type)) return $('reply') ? $('reply').value : '';
+    if (cur.type === 'calc') return cur.parts.map(function (p, i) { return $('cp' + i).value.trim(); }).filter(Boolean).join('\n');
+    if (cur.type === 'case') return view.vals.map(function (v, i) { return String(v).trim() ? 'Step ' + (i + 1) + ': ' + v : ''; }).filter(Boolean).join('\n');
+    if (cur.type === 'judge') return 'Most effective: ' + o(view.most) + '\nLeast effective: ' + o(view.least);
+    if (cur.type === 'rank') return view.order.map(function (v, i) { return (i + 1) + '. ' + (cur.items[v].t || cur.items[v]); }).join('\n');
+    return o(view.sel);
+  }
   var shownAt = Date.now(), LOOKED = 'You looked at the answer first.';
   // why: the reason in the list of the last screen, for a task below full points.
   function finish(got, max, why) {
     view.submitted = true;
+    P.wrote(cur.id, answerText());
     if (P.record) P.record({ kind: 'scen', id: cur.id, type: cur.type, topic: cur.topics && cur.topics[0], got: got, max: max, secs: (Date.now() - shownAt) / 1000 });
     session.push({ id: cur.id, title: cur.title, type: cur.type, got: got, max: max, why: why || '', item: cur });
     DONE[cur.id] = { got: got, max: max, at: P.today() };
@@ -755,7 +769,7 @@ Prep.ready(function (R) {
   // The same choice again. After a list of tasks: others of the same topics.
   function same(topics) {
     if (choice.what === 'plan') return { what: 'plan', title: 'My plan' };
-    if (choice.what === 'topics') return { what: 'topics', topics: choice.topics, title: X.names(choice.topics, 2) };
+    if (choice.what === 'topics') return { what: 'topics', topics: choice.topics, types: choice.types, title: X.names(choice.topics, 2) };
     if (choice.what === 'kind') return { what: 'kind', types: choice.types, topic: choice.topic, title: choice.title };
     if (choice.what === 'options') return { what: 'options', types: choice.types, title: 'The same kinds' };
     if (choice.what === 'ids' && topics.length) return { what: 'topics', topics: topics, title: X.names(topics, 2) };
