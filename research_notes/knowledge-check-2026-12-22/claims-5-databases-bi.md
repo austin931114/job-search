@@ -50,7 +50,7 @@ Date of the check: 2026-12-22. 389 claims checked on a page. F numbers point to 
 | db#t-backup | a restored copy loads data in the background | holds | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html |
 | db#t-backup | RDS keeps backups up to 35 days | holds | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html |
 | db#t-backup | GitLab's dumps had been failing in 2017 | holds | https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/ |
-| db#t-backup | a quick estimate is a red flag for one interviewer | holds | https://george24601.github.io/2019/09/21/dba-interview.html |
+| db#t-backup | a quick estimate is a red flag for one interviewer | holds | an interviewer's public list for database administrators, 2019 (no link: the address holds a private person's handle) |
 | db#t-migrate | DMS creates tables and primary keys, little else | holds | https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Troubleshooting.html https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html |
 | db#t-migrate | LOBs are cut at 32 KB by default | holds | https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html |
 | db#t-migrate | CDCLatencySource and CDCLatencyTarget | holds | https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Troubleshooting_Latency.html |

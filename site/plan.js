@@ -194,7 +194,7 @@
   // The state of a subject from the answer log (learn/review.js, the rules of the Study next page) and the answers said out
   // loud: new (nothing yet), missed (a question missed last time, or an answer rated Partly or Missed last time), learning
   // (right, but on fewer than 3 of its questions), got (right on at least 3, or on all if it has fewer, and nothing missed).
-  // A right answer with "I'm guessing" counts as a miss.
+  // A right answer that was a guess counts as a miss.
   function stateOf(id, st, said) {
     var L = window.Learn, qids = split(SM().picks(id).q), l = L ? L.lists(st || {}, qids) : { missed: [], learning: [], mastered: [] };
     var right = l.learning.length + l.mastered.length, rated = saidKeys(id).map(function (k) { var x = (said || {})[k]; return x && x.length ? x[x.length - 1] : null; }).filter(Boolean);
@@ -263,6 +263,13 @@
     var subs = learn ? [].concat.apply([], plan.blocks.filter(function (x) { return x.type === 'learn' && x.num < b.num; }).map(function (x) { return x.subjects; })) : b.subjects || [];
     return max ? window.Learn.redo(st, qidsOf(subs), { interviewAt: interviewAt(o, now), now: now, max: max }) : [];
   }
+  // What comes back in a review: the questions (ids), how many of them were missed today and before today, how many were right
+  // since and are asked once more (again), and how many questions of its subjects have an answer at all (answered).
+  function back(o, plan, b, st, now) {
+    var ids = backIds(o, plan, b, st, now), m = window.Learn.missedOn(st, ids, now);
+    return { ids: ids, today: m.today.length, older: m.older.length, again: ids.length - m.today.length - m.older.length,
+      answered: qidsOf(b.subjects || []).filter(function (q) { return st[q] && (st[q].n || st[q].old); }).length };
+  }
   // The questions of the quiz of block b, n of them: the ones that come back first counted, then the block's own (map.js
   // quizIds: new ones first, the subjects in turn), all mixed together.
   function quizIds(o, plan, b, st, n, now) {
@@ -277,8 +284,8 @@
   }
   function score(o, b, redo) { return (((stored().planQuiz || {})[key(o)] || {})[b.key + (redo ? ':redo' : '')]) || null; }
 
-  // Read the answers again (the button "Update from my answers").
-  function refresh(o, cb) { P().update(function (s) { if (s.planState) delete s.planState[key(o)]; }); prepare(o, cb); }
+  // Read the answers again (the button "Read them again"). log: the answer log, if the page has just read it.
+  function refresh(o, cb, log) { P().update(function (s) { if (s.planState) delete s.planState[key(o)]; }); prepare(o, cb, log); }
   function stateIn(o, id) { return ((((stored().planState || {})[key(o)] || {}).st) || {})[id] || 'new'; }
 
   // What is kept per plan (by key): ticks, modes, the answers it read, the interview time and the block scores.
@@ -536,25 +543,12 @@
     if (o.mix) return o.mix + ': ' + (t ? t.name : '');
     return (c ? c.employer + ', ' + c.title : j ? j.name : '') + ': ' + (k ? k.name.toLowerCase() : '') + ', ' + (t ? t.name : '');
   }
-  // Quiz questions of these subjects that were last answered wrong (or with "I'm guessing"), from the answer log and the
-  // older counts. cb(ids, answered): answered is how many of their questions have an answer at all.
-  function missed(subjects, cb) {
-    var want = {}, last = {}, st = stored().qstats || {};
-    subjects.forEach(function (id) { split(SM().picks(id).q).forEach(function (q) { want[q] = true; }); });
-    P().answers(function (log) {
-      log.forEach(function (e) { if (e.kind === 'quiz' && !e.repeat && want[e.id]) last[e.id] = e; });
-      Object.keys(want).forEach(function (q) { if (!last[q] && st[q]) last[q] = { ok: st[q].last !== 0 }; });
-      var ids = Object.keys(last).filter(function (q) { return !last[q].ok || last[q].guess; });
-      cb(ids, Object.keys(last).length);
-    });
-  }
-
   window.StudyPlan = {
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
-    kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, missed: missed, split: split,
+    kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, split: split,
     modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidIn: saidIn, saidMissed: saidMissed,
-    interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
+    clockOf: clockOf, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, back: back, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
     mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, mixRanked: mixRanked
   };
 })();

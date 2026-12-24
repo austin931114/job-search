@@ -155,7 +155,10 @@
 
     { id: "indexes", group: "slow", imp: "more", title: "Indexes: which one, and why it isn't used",
       terms: ["db-index", "selective-filter", "composite-index", "planner-statistics", "explain"],
+      why: "More important: 13 of the 25 support roles at database companies behind this guide name slow queries, tuning or indexing. [[r22]] In 2025, interviews for a Google technical solutions role and for MongoDB support both asked about indexes.",
       what: "An index is a sorted copy of some columns. It helps when a query needs a small part of a big table. [[pg_idx]]",
+      short: "Either it can't, or it doesn't want to. A function around the column stops it, and an index that starts with a different column doesn't help much. It doesn't want to when most rows match, or when old statistics make it think so. So I read the plan: if my condition is listed as a filter, not an index condition, I fix the reason, for example by indexing the expression or running `ANALYZE`.",
+      points: ["A function around the column, such as `lower(email)`, stops the index from being used.", "An index that starts with a different column doesn't help much.", "In MySQL, comparing a text column with a number stops it too.", "When most rows match, reading the table is cheaper, and old statistics can make the database believe that wrongly.", "The plan shows it: a condition listed as `Filter` instead of `Index Cond` isn't limiting what gets read."],
       table: { head: ["Why the database ignores it", "Example", "What to do"],
         rows: [
           ["A function around the column", "`where lower(email) = ...`", "Index the expression: `(lower(email))` [[pg_expr]]"],
@@ -169,6 +172,11 @@
         "On a busy PostgreSQL table, use `CREATE INDEX CONCURRENTLY`. The plain form blocks writes until it's done. [[pg_create]]",
         "In InnoDB, the table itself is stored in primary key order. That's the clustered index. Every other index holds the primary key, so a very long key makes them all bigger. [[my_idx]]",
         "In SQL Server, a table can have one clustered index. Without one it's called a heap. [[ms_clust]]"
+      ],
+      breaks: [
+        "Adding a second index straight away. Every insert has to update each index, so first find out why the one you have isn't used.",
+        "Fighting the planner when most rows match. Reading the table is cheaper then, so there's nothing to fix.",
+        "Building the new index with a plain `CREATE INDEX` on a busy PostgreSQL table. It blocks writes until it's done, so use `CREATE INDEX CONCURRENTLY`. [[pg_create]]"
       ],
       q: "A query is slow, but the column has an index. Why might the database not use it?",
       a: "Either it can't, or it doesn't want to. It can't if the query puts a function around the column, like lower of email, because the index stores the email as it was typed. It also can't use it well if the index starts with a different column. And in MySQL, comparing a text column with a number stops it. It doesn't want to when most rows match, because then reading the table is cheaper. Or it believes that most rows match, because its statistics are old. So I read the plan first. If my condition is listed as a filter instead of an index condition, the index isn't limiting what gets read. Then I fix the reason: index the expression, change the column order, or run ANALYZE. I check the plan again after the change. And I don't add indexes freely, because every insert has to update them.",

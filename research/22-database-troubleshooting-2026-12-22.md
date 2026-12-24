@@ -147,13 +147,13 @@ I saw these only as search summaries, so treat them as examples:
 - **Speed, and a clear reply.** One support manager judged the broken-server test on "speed, completeness, and fluency", and read the ticket-style reply as well ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)).
 - **Looking things up.** A Percona interviewer says that more than half of the people they interviewed didn't even think of searching for an answer during an outage ([Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)). Say it out loud: "I'd search for this exact error text."
 - **Plain explanations with pros and cons.** The same page quotes a manager who asks about complicated things and listens for an answer that a layperson can follow ([Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)).
-- **Questions before numbers.** Asked how long a restore takes, one interviewer calls a quick estimate a red flag. Another is describing a recovery drill before you say how long you may be down (RTO) and how much recent data you may lose (RPO) ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)).
+- **Questions before numbers.** Asked how long a restore takes, one interviewer calls a quick estimate a red flag. Another is describing a recovery drill before you say how long you may be down (RTO) and how much recent data you may lose (RPO) (an interviewer's public list for database administrators, 2019).
 - **An honest "I don't know", and then how you'd find out** ([Interviewer: Little, 2020](https://www.red-gate.com/blog/database-devops/overcome-the-top-3-mistakes-in-preparing-for-a-dba-interview/)). One reader of a SQL Server blog was once asked about a term that didn't exist, to see if they would admit not knowing it ([Interviewer: Ozar and readers, 2020](https://www.brentozar.com/archive/2020/04/whats-your-favorite-sql-server-interview-question-heres-mine/)).
 - **Your own questions.** They "are more impressed by candidates who ask questions" ([Interviewer: Little, 2020](https://www.red-gate.com/blog/database-devops/overcome-the-top-3-mistakes-in-preparing-for-a-dba-interview/)).
 
 ### Your own database cases
 
-Interviewers ask for real cases. One wants two each of deadlocks, slow queries and replication lag, with how you solved them ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)). A support manager spends the manager's interview mostly on "tell me about" questions ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)). Prepare one case for each row, and know the exact command, because they can ask for it.
+Interviewers ask for real cases. One wants two each of deadlocks, slow queries and replication lag, with how you solved them (an interviewer's public list for database administrators, 2019). A support manager spends the manager's interview mostly on "tell me about" questions ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)). Prepare one case for each row, and know the exact command, because they can ask for it.
 
 | Case | Write down before the interview |
 |---|---|
@@ -1616,7 +1616,7 @@ Don't blame the primary just because the changes are "not sent". When I limited 
 
 ### Level 3: deep dive
 
-- **After a repair, compare the data.** Up to date isn't the same as correct. Compare the number of rows and a sum per table, for rows that don't change any more. For MySQL, Percona's `pt-table-checksum` compares every table in small pieces ([Percona: pt-table-checksum](https://docs.percona.com/percona-toolkit/pt-table-checksum.html)). One interviewer expects this step after a replication repair ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)).
+- **After a repair, compare the data.** Up to date isn't the same as correct. Compare the number of rows and a sum per table, for rows that don't change any more. For MySQL, Percona's `pt-table-checksum` compares every table in small pieces ([Percona: pt-table-checksum](https://docs.percona.com/percona-toolkit/pt-table-checksum.html)). One interviewer expects this step after a replication repair (their public list for database administrators, 2019).
 - **`replay_lag` can be about 10 seconds old.** A replica reports back when changes arrive, and otherwise every 10 seconds by default ([PG: replication settings](https://www.postgresql.org/docs/current/runtime-config-replication.html)). In my test the primary had gone quiet, so 12 seconds into a stuck replay the column still showed 3.2 seconds. The byte counts were right the whole time.
 - **Long queries against replay.** By default, a PostgreSQL replica waits up to 30 seconds and then cancels the query that's in the way ([PG: replication settings](https://www.postgresql.org/docs/current/runtime-config-replication.html)). The user sees "canceling statement due to conflict with recovery". Turning on `hot_standby_feedback` avoids most of these, but it can cause bloat on the primary ([PG: hot standby](https://www.postgresql.org/docs/current/hot-standby.html)).
 - **MySQL tables without a primary key.** With row-based replication, the replica looks for a primary key, then for another usable index. With none, it has to scan the table to find the changed rows ([MySQL: row searches](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/replication-features-row-searches.html)).
@@ -1821,7 +1821,7 @@ CREATE TABLE payments_before CLONE payments AT (OFFSET => -3600);  -- one hour a
 
 **Plan a recovery drill**
 
-An untested backup is only a hope. AWS's own guidance is to test restores and the recovery plan regularly ([AWS: test your restores](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html), [AWS: test your recovery plan](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_dr_tested.html)). An interviewer who asks for a drill expects the targets first, and at least three cases ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)).
+An untested backup is only a hope. AWS's own guidance is to test restores and the recovery plan regularly ([AWS: test your restores](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html), [AWS: test your recovery plan](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_dr_tested.html)). An interviewer who asks for a drill expects the targets first, and at least three cases (their public list for database administrators, 2019).
 
 1. **Ask for the targets:** how much recent data may be lost (RPO), and how long the system may be down (RTO). [Topic 13](#13-failover) defines both.
 2. **Pick three cases:** a deleted table, a dead server, and a Region that is gone.
@@ -2369,7 +2369,7 @@ Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and 
 - [Interviewer: Cockroach Labs, 2019](https://github.com/cockroachlabs/open-sourced-interview-process)
 - [Interviewer: Botros, 2018](https://blog.dbsmasher.com/2018/06/09/hiring.html)
 - [Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)
-- [Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)
+- Interviewer: a public list for database administrators, 2019 (no link: the address holds a private person's handle)
 - [Interviewer: Little, 2020](https://www.red-gate.com/blog/database-devops/overcome-the-top-3-mistakes-in-preparing-for-a-dba-interview/)
 - [Interviewer: Ozar and readers, 2020](https://www.brentozar.com/archive/2020/04/whats-your-favorite-sql-server-interview-question-heres-mine/)
 - [Interviewer: D'Antoni, 2021](https://joeydantoni.com/2021/05/19/senior-sql-server-dba-job-interview-questions-2021/)

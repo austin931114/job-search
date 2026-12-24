@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terms</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:,">
@@ -13,6 +13,9 @@
   .also-wording .also-item p { margin: 0.25rem 0 0; }
   .also-wording .also-item .also-term { font-weight: 600; }
   .gl-only { margin: 0.5rem 0; }
+  .gl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1rem; }
+  .gl-top h3 { flex: 1 1 auto; padding-top: 0.45rem; }
+  .gl-top [data-unsure] { flex: none; }
 </style>
 </head>
 <body>
@@ -27,6 +30,8 @@
       <input type="search" id="find" placeholder="Find a term" autocomplete="off" spellcheck="false">
     </label>
     <label class="check gl-brief"><input type="checkbox" id="brief"> <span id="briefText"><b>Quick review.</b> Show only what each term is and what to remember.</span></label>
+    <label class="check gl-brief"><input type="checkbox" id="defHide"> <span><b>Hide the meanings</b> until you tap, so you can say them first. Mark the ones you are not sure of.</span></label>
+    <label class="check gl-brief" id="unsureRow" hidden><input type="checkbox" id="unsureOnly"> <span><b>Only the ones marked Not sure</b> <span id="unsureN"></span></span></label>
     <label class="check gl-brief" id="zhRow" hidden><input type="checkbox" id="zhHide"> <span><b>Mandarin recall.</b> Hide each Chinese term until you tap it, so you can say it first.</span></label>
     <p class="muted small" id="count" aria-live="polite"></p>
   </div>
@@ -34,14 +39,19 @@
   <nav class="toc-top gl-jump" aria-label="Topics" id="jump"></nav>
   <div id="list"></div>
 
-  <footer class="note" id="foot">Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here. Nothing on this page leaves your computer.</footer>
+  <footer class="note" id="foot">Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here. The terms you mark are kept in this browser, and in your own answer log when <code>serve.js</code> serves the site.</footer>
 </main>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="learn/review.js"></script>
+<script src="learn/terms.js"></script>
 <script>
 // The terms page. Ported from aws-support-prep/glossary.html, with technician-prep's Mandarin line and recall
 // toggle and pm-prep/terms.html's hash handling. Terms are grouped by topic in the role's study order.
-Prep.ready(function (R) {
+// ?ids=dns,ttl shows only these terms (the review of a plan links here with the ones marked Not sure), and &hide=1 hides
+// the meanings. The marks and the switch are in learn/terms.js.
+Prep.ready(function (R) { Prep.answers(function (log) { drawTerms(R, log); }); }, { need: ['terms', 'guide'] });
+function drawTerms(R, log) {
   var P = window.Prep;
   P.nav('terms.html');
   var ALL = window.GLOSSARY_ALL || window.GLOSSARY || [];
@@ -57,8 +67,8 @@ Prep.ready(function (R) {
 
   var find = document.getElementById('find'), count = document.getElementById('count');
   var list = document.getElementById('list'), jumpBox = document.getElementById('jump');
-  var only = P.params.get('topic');
-  var shown = [], SHOWN = {};
+  var only = P.params.get('topic'), ids = P.params.get('ids') ? P.params.get('ids').split(',').filter(function (x) { return BYALL[x]; }) : null;
+  var shown = [], SHOWN = {}, marks = null, unsureOnly = document.getElementById('unsureOnly'), defHide = document.getElementById('defHide');
 
   // The tier label of a topic for a role: an employer name where the old analyst page showed one.
   function tierLabel(t, r) {
@@ -113,20 +123,20 @@ Prep.ready(function (R) {
   }
   function entry(g, sc) {
     var rel = (g.see || []).filter(function (r) { return BYALL[r]; });
-    return '<article class="gl" id="g-' + P.esc(g.id) + '">' +
-      '<h3>' + P.esc(g.term) + (P.impOf(g) ? ' ' + P.tierTag(P.impOf(g)) : '') + (sc !== 'role' ? rolesTag(g) : '') + (g.full ? ' <span class="gl-full">' + P.esc(g.full) + '</span>' : '') + '</h3>' + zhLine(g) +
-      '<p class="gp-short">' + P.fmt(g.short) + '</p>' +
+    return '<article class="gl" id="g-' + P.esc(g.id) + '" data-term="' + P.esc(g.id) + '">' +
+      '<div class="gl-top"><h3>' + P.esc(g.term) + (P.impOf(g) ? ' ' + P.tierTag(P.impOf(g)) : '') + (sc !== 'role' ? rolesTag(g) : '') + (g.full ? ' <span class="gl-full">' + P.esc(g.full) + '</span>' : '') + '</h3>' + TermMarks.MARK + '</div>' + zhLine(g) + TermMarks.SHOW +
+      '<div class="def"><p class="gp-short">' + P.fmt(g.short) + '</p>' +
       (g.more ? '<p class="gl-detail">' + P.fmt(g.more) + '</p>' : '') +
       line('Example', g.ex) + line('Not the same as', g.vs) + line('For the ' + word, g.test, 'gp-test') +
       (rel.length ? '<p class="gl-detail gl-rel"><span class="gp-k">Related</span> ' + rel.map(function (r) {
         return '<a class="term-chip" href="' + P.esc(seeHref(r)) + '">' + P.esc(BYALL[r].term) + '</a>';
       }).join('') + '</p>' : '') + alsoBlock(g) +
-      '</article>';
+      '</div></article>';
   }
 
   function render() {
-    var sc = P.scope();
-    shown = P.forRole(ALL, sc);
+    var sc = ids ? 'all' : P.scope();
+    shown = ids ? ids.map(function (x) { return BYALL[x]; }) : P.forRole(ALL, sc);
     SHOWN = {};
     shown.forEach(function (g) { SHOWN[g.id] = true; });
     var groups = {};
@@ -149,8 +159,10 @@ Prep.ready(function (R) {
     });
     list.innerHTML = html || '<div class="card">No terms for this choice. Try <b>All roles</b> above.</div>';
     jumpBox.innerHTML = jump;
+    if (marks) marks.paint();
+    if (ids) jumpBox.innerHTML = '<p class="gl-only"><a class="small" href="' + P.esc(P.href('terms.html')) + '">Show all terms</a></p>';
     // terms.html?topic=networking&brief=1 shows one topic in quick review.
-    if (only) {
+    else if (only) {
       if (document.getElementById('topic-' + only)) {
         Array.prototype.forEach.call(list.querySelectorAll('.gl-group'), function (s) { if (s.getAttribute('data-topic') !== only) s.classList.add('hidden'); });
         jumpBox.innerHTML = '<p class="gl-only"><a class="small" href="' + P.esc(P.href('terms.html', sc !== 'role' ? 'scope=' + sc : '')) + '">Show all topics</a></p>';
@@ -166,17 +178,23 @@ Prep.ready(function (R) {
 
   // Find: match the term, its full name, the ways it is written, its first sentence, or its Mandarin.
   function filter() {
-    var q = find.value.trim().toLowerCase(), n = 0, total = 0;
+    var q = find.value.trim().toLowerCase(), n = 0, total = 0, mark = unsureOnly.checked;
     shown.forEach(function (g) {
       var el = document.getElementById('g-' + g.id);
       if (!el) return;
       var hay = [g.term, g.full || '', (g.match || []).join(' '), g.short, g.zh || '', g.zhTw || '', g.py || ''].join(' ').toLowerCase();
-      var on = !q || hay.indexOf(q) >= 0, inView = !el.closest('.gl-group.hidden');
+      var on = (!q || hay.indexOf(q) >= 0) && (!mark || !!marks.again[g.id]), inView = !el.closest('.gl-group.hidden');
       el.hidden = !on;
       if (inView) { total++; if (on) n++; }
     });
     Array.prototype.forEach.call(list.querySelectorAll('.gl-group'), function (s) { s.hidden = !s.querySelector('.gl:not([hidden])'); });
-    count.textContent = q ? n + ' of ' + total + ' terms match' : total + ' terms';
+    count.textContent = q ? n + ' of ' + total + ' terms match' : mark ? n + ' of ' + total + ' terms marked Not sure' : total + (total === 1 ? ' term' : ' terms');
+  }
+  // How many terms in view are marked Not sure. Without one, there is nothing to choose.
+  function countMarks() {
+    var n = shown.filter(function (g) { return marks.again[g.id]; }).length;
+    document.getElementById('unsureRow').hidden = !n && !unsureOnly.checked;
+    document.getElementById('unsureN').textContent = '(' + n + ')';
   }
   find.addEventListener('input', filter);
 
@@ -195,9 +213,16 @@ Prep.ready(function (R) {
     P.params.set('scope', need);
     history.replaceState(null, '', location.pathname + '?' + P.params.toString() + location.hash);
   })();
-  P.scopeBar(document.getElementById('scope'), function () { render(); showTarget(); }, counts());
+  if (!ids) P.scopeBar(document.getElementById('scope'), function () { render(); countMarks(); showTarget(); }, counts());
 
+  // The marks need the terms on the page, and the filter needs the marks: draw, wire the marks, then filter.
+  marks = { again: window.Learn.termsAgain(log), paint: function () {} };
   render();
+  defHide.checked = P.params.get('hide') === '1' || (P.params.get('hide') == null && !!P.load().termHide);
+  marks = TermMarks.wire(list, { log: log, hidden: defHide.checked, changed: countMarks });
+  countMarks();
+  defHide.addEventListener('change', function () { marks.hide(defHide.checked); P.update(function (s) { s.termHide = defHide.checked; }); });
+  unsureOnly.addEventListener('change', filter);
 
   if (P.params.get('brief') === '1') P.update(function (s) { s.glBrief = true; });
   var brief = document.getElementById('brief');
@@ -235,7 +260,7 @@ Prep.ready(function (R) {
   }
   addEventListener('hashchange', showTarget);
   showTarget();
-}, { need: ['terms', 'guide'] });
+}
 </script>
 </body>
 </html>

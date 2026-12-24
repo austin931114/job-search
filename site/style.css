@@ -994,7 +994,14 @@ details.longer h2.sec-title { display: none; }
 .prio-steps.plan .body h4 { margin: 0.9rem 0 0.3rem; }
 .prio-steps.plan li.pause { counter-increment: none; display: block; padding: 0.55rem 0 0.55rem 3rem; color: var(--muted); font-size: 0.875rem; }
 .prio-steps.plan li.done .links, .prio-steps.plan li.done .body { opacity: 0.55; }
+.prio-steps .st small.score { margin-top: 0.25rem; color: var(--text); }
+.prio-steps .st small.score b { color: var(--good); }
 .plan-day { margin: 1.6rem 0 0.2rem; }
+/* The time of the interview, under the time left. */
+.plan-pick #when { margin: 0.7rem 0 0; }
+.when-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+.when-edit input { font: inherit; font-size: 1rem; min-height: 2.75rem; margin-left: 0.4rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--text); }
+.when-edit .btn { min-height: 2.75rem; }
 
 /* The two study modes (subject.html, interview.js recall(), sections.js): quick review and deep dive. Tap targets are at least 44 px. */
 .mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin: 0.8rem 0 0.5rem; }
