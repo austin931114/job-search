@@ -176,6 +176,10 @@ const boards = { a: { jobs: [{ id: 1, title: 'Data Analyst', location: { name: '
 const state = {};
 const got = await sweep(SYSTEMS.greenhouse, ['a', 'b'], state, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async (url) => { const b = /boards\/([^/]+)/.exec(url)[1]; if (!boards[b]) throw Object.assign(new Error('HTTP 404'), { status: 404 }); return boards[b]; } });
 same('a sweep keeps the fitting job and remembers both boards', [got.jobs.map((j) => j.url), state], [['https://job-boards.greenhouse.io/a/jobs/1'], { a: [200, '2026-12-23', '2026-12-20'], b: [404, '2026-12-23', ''] }]);
+const left = {};
+await sweep(SYSTEMS.bamboohr, ['a'], left, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async () => { throw Object.assign(new Error('HTTP 302'), { status: 302 }); } });
+same('an employer that left the system counts as gone', left, { a: [404, '2026-12-23', ''] });
+same('Paylocity: boards with jobs come first', SYSTEMS.paylocity.names([{ guid: 'x', jobs: 0 }, { guid: 'y', jobs: 3 }]), ['y', 'x']);
 let calls = 0;
 const stop = await sweep(SYSTEMS.greenhouse, Array.from({ length: 100 }, (_, i) => `b${i}`), {}, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async () => { calls++; throw Object.assign(new Error('HTTP 429'), { status: 429 }); } });
 check('a sweep stops when a system refuses', calls <= 11 && stop.count.read === 0, `${calls} requests`);

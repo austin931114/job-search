@@ -73,11 +73,13 @@ export const SYSTEMS = {
     },
   },
   bamboohr: {
+    inFlight: 12, // its answers take 1 to 2 seconds
+    get: (url) => getJson(url, { redirect: 'manual' }), // an employer that left leads to BambooHR's home page
     board: (b) => `https://${enc(b)}.bamboohr.com/careers/list`,
     jobs: (data, b) => (data.result ?? []).map((j) => ({ url: `https://${b}.bamboohr.com/careers/${j.id}`, company: b, title: j.jobOpeningName, place: bambooPlace(j), posted: '' })),
   },
   paylocity: {
-    name: (row) => row.guid, // its list holds { guid, name, jobs }
+    names: (rows) => [...rows].sort((a, b) => (b.jobs > 0) - (a.jobs > 0)).map((r) => r.guid), // its list holds { guid, name, jobs }
     get: getPage,
     quietDays: 14,
     board: (b) => `https://recruiting.paylocity.com/Recruiting/Jobs/All/${enc(b)}`,
@@ -133,7 +135,7 @@ export async function sweep(system, names, known, { today, until, get = system.g
         count.read++;
         count.jobs += found.length;
       } catch (err) {
-        if (err?.status === 404) { known[name] = [404, today, '']; count.gone++; }
+        if (err?.status === 404 || (err?.status >= 301 && err?.status <= 308)) { known[name] = [404, today, '']; count.gone++; }
         else if (err?.status === 403 || err?.status === 429) count.refused++;
         else count.failed++;
       }
@@ -141,7 +143,7 @@ export async function sweep(system, names, known, { today, until, get = system.g
       if (done % 500 === 0) log(`${done} of ${names.length} boards`);
     }
   };
-  await Promise.all(Array.from({ length: IN_FLIGHT }, worker));
+  await Promise.all(Array.from({ length: system.inFlight ?? IN_FLIGHT }, worker));
   return { jobs, count, left: names.length - next };
 }
 
@@ -202,7 +204,7 @@ async function main() {
     }
     const { list, status } = await directory.loadCompanyList(ats, source.dataset, source.parseDataset, opts.dryRun ? { cacheDir: join(tmpdir(), 'job-search-boards') } : {});
     const known = (index.boards[ats] ??= {});
-    const names = [...new Set([...list.map(SYSTEMS[ats].name ?? String), ...Object.keys(known)])];
+    const names = [...new Set([...(SYSTEMS[ats].names?.(list) ?? list.map(String)), ...Object.keys(known)])];
     const due = dueBoards(names, known, today, SYSTEMS[ats].quietDays);
     log(`${ats}: ${due.length} of ${names.length} boards are due${status === 'ok' ? '' : ` (board list: ${status})`}`);
     const r = await sweep(SYSTEMS[ats], due, known, { today, until, log: (s) => log(`${ats}: ${s}`) });

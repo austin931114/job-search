@@ -253,8 +253,8 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
   return { read, refused };
 }
 
-export async function getJson(url) {
-  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(30_000) });
+export async function getJson(url, more = {}) {
+  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(30_000), ...more });
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
   // A board that is gone often leads to the system's own home page instead.
   if (/html/i.test(res.headers.get('content-type') ?? '')) throw Object.assign(new Error('a page instead of data'), { status: 404 });
