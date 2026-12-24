@@ -140,13 +140,13 @@
     var I = index(), n = I.n, sum = new Float32Array(n), cover = new Float32Array(n), total = 0, seen = {};
     slots.forEach(function (s) {
       var best = new Float32Array(n), df = 0, d;
-      s.ways.forEach(function (way) {
+      s.ways.forEach(function (way, typed) {
         var low = null;
         way.forEach(function (ws) {
           var one = new Float32Array(n);
           Object.keys(ws).forEach(function (w) {
             var p = I.post[w];
-            seen[w] = true;
+            if (!typed || way.length < 2) seen[w] = true;
             // A word that also stands in the name of the topic counts a little more.
             if (p) for (var i = 0; i < p.d.length; i++) { var v = p.g[i] * ws[w], d = p.d[i], had = one[d]; one[d] = !had ? v : v > had ? v + had * 0.2 : had + v * 0.2; }
           });
@@ -273,7 +273,7 @@
     '.ss-all{display:flex;align-items:center;color:var(--accent);font-weight:600;font-size:.9375rem}.ss-note{margin:.5rem .75rem;color:var(--muted)}' +
     '.ss-more{margin:0 .75rem .6rem;padding:.2rem 0 .2rem .85rem;border-left:3px solid var(--accent-soft);line-height:1.5}.ss-more p{margin:.35rem 0}.ss-more .pick{margin:.4rem 0 .2rem}' +
     '.ss-more .pick a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--hair-strong);border-radius:99px;background:var(--card);color:var(--text);text-decoration:none}.ss-more .pick a.last{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}.ss-more a.to{display:inline-flex;align-items:center;min-height:44px;margin-right:1.25rem}' +
-    'main .site-search{margin:0 0 1.25rem}main .ss-bar input.ss-in{min-height:56px;font-size:1.0625rem;border-radius:16px;padding-left:2.9rem;box-shadow:var(--shadow)}main .ss-bar>svg{left:1rem}' +
+    'main .site-search{margin:0 0 1.25rem}main .ss-bar input.ss-in{min-height:56px;border-radius:16px;padding-left:2.9rem;box-shadow:var(--shadow)}main .ss-bar>svg{left:1rem}' +
     '.site-search.inline .ss-out{position:static;max-height:none;overflow:visible;margin-top:1rem;padding:0;background:none;border:0;box-shadow:none}.site-search.inline .ss-g{margin:0 0 1.25rem;padding:.35rem;background:var(--card);border:0;border-radius:var(--radius);box-shadow:var(--shadow)}.site-search.inline .ss-g .ss-h{margin-top:.6rem}' +
     // A phone: the search covers the screen, and the results scroll under the field.
     'html.ss-lock,html.ss-lock body{overflow:hidden}header.top.searching{-webkit-backdrop-filter:none;backdrop-filter:none;z-index:100}' +
