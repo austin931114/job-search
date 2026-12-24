@@ -22,6 +22,56 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "I will give you a schema and a question. Talk me through how you will solve it.",
+        "p": "First I say the question back and ask what one row is in each table. Then I say my plan before I type, for example to total the fees to one row per session and then join. I build the query in small steps and look at a few rows after each one. At the end I check the total against the raw table, and the number of rows.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "I say the question back in my own words before I start.",
+          "I ask what one row is in each table, and what to do with ties, missing values and canceled orders.",
+          "I say my plan before I type.",
+          "I build the query in small steps and look at a few rows after each one.",
+          "I check that the total matches the raw table and that the number of rows makes sense."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Your join returns too many rows. What happened?** It is a fan-out: several rows of one table match each row of the other. I total that table to one row per key before I join.",
+          "**Walk me through your take-home. Where do you start?** With the answer to the question. Then how I got there, how I know the number is right, and what I assumed.",
+          "**\"Why not something simpler?\" How do you answer?** Name the simpler option you turned down, and the reason. Then say what your choice costs.",
+          "**Sales wants a dashboard by Friday. What do you say?** I ask what they will decide and agree on what the words mean. I offer a small version by Friday, a full one later, and say what is left out.",
+          "**Tell me about a data project. What do you cover?** The problem, my part, the data, the hard choice, the result, and what I would do differently. It takes about five minutes, and the choice gets the longest part."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Typing as soon as you hear the question. A live SQL round grades how you work, so say the question back, ask what one row is, and say your plan first.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Answering the take-home questions before you check the data. One director's analyst homework has broken joins and other faults planted in the data, to test whether you notice. Check first, and write down what you found.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Assuming the AI rule from your last interview still holds. Rules differ between employers, and between rounds at one employer. If nobody told you the rule, use none and ask.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "What employers say on their own pages",
         "tier": "less",
         "table": {
@@ -55,14 +105,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "**Candidates add this** (each one is a single anonymous report, so treat it as an example): about seven SQL questions in an hour at Instacart; a SQL screen and then mostly conversation at Netflix; a final business case of two hours at Capital One; and an editor that could not run code at Amazon."
       },
       {
+        "part": "deep",
         "h": "A live SQL question, step by step",
         "tier": "more",
         "p": "**Evidence:** SQL is in 43 of the 46 postings we read (our count). Amazon's online assessment for BI engineers has two SQL parts, and its phone screens last 60 minutes. Candidates report timed or live SQL at Instacart, Netflix, Coinbase and Capital One (candidate reports only)."
       },
       {
+        "part": "deep",
         "ol": [
           "Read the question twice, and say it back in your own words.",
           "Ask what one row is in each table, and what to do with ties, missing values and canceled orders.",
@@ -73,28 +126,35 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tip": "**Here is the schema and the question. Talk me through how you will solve it.** First I read the question back: we want each customer's total fees for November, and customers with no fees should show zero. Is that right? Then two questions about the data. What is one row in each table? I think `sessions` has one row per charging session, and `session_fees` can have several rows per session, so I will total the fees per session before I join. Otherwise the join repeats rows. And do canceled sessions and refunds count? My plan: a CTE that sums the fees per session, then a left join from customers, so that customers with no fees stay in, and COALESCE turns their empty total into zero. I run each step and look at a few rows. At the end I check that the grand total matches the raw fees table for November, and that there is one row per customer."
       },
       {
+        "part": "deep",
         "p": "**Key terms:** **grain** (what one row stands for, such as one session or one fee line), **CTE** (common table expression: a named query in a `WITH` clause, used as one step of a longer query), **fan-out** (a join that repeats the rows of one table, because several rows of the other table match each of them), **COALESCE** (returns the first of its values that is not NULL, so it can turn an empty total into 0)."
       },
       {
+        "part": "deep",
         "h": "How take-homes are graded (our count)",
         "tier": "more",
         "p": "We read 17 take-homes that employers for analytics engineers and similar roles have published. Ten of them say how they score. All ten score the explanation. Nine score the data model or what one row means, eight score tests or checks, and five score whether it runs. The time they name runs from 1 to 6 hours, and 3 hours is typical. Their names are left out here, because reading a live task before they send it to you would not be fair."
       },
       {
+        "part": "deep",
         "p": "**Evidence:** Monzo, GitLab and incident.io all include a take-home. Only employers that use take-homes can publish one, so our count may overstate how common they are, and some teams use none. Ask the recruiter."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tip": "**Walk me through the take-home you sent us.** (A made-up example: tell your own.) The question was which stations lose money, so the answer is the first line of my README: three stations, with the amount for each. Then how I got there. I looked at the data first. The sessions table has one row per session, but some sessions had two fee rows, and 40 sessions had no station. I built one fact table at the grain of one session, with the fees totaled per session, and a table of stations. I added tests on the keys, and I checked the total fees against the raw table: they match to the cent. I assumed that a refund belongs to the month of its session, and I wrote that down. With another day, I would fill in the missing stations from the operations team's list, instead of showing them as unknown."
       },
       {
+        "part": "deep",
         "p": "**Key terms:** **README** (the text file that opens a project: your answers, how to run it, what you found and your assumptions), **fact table** (a table of events, such as sessions, with the amounts to add up), **data test** (a query that looks for rows that break a rule, such as a repeated key; it passes when it finds none), **assumption** (a choice you made where the task was unclear, written down so that the reader can disagree with it)."
       },
       {
+        "part": "deep",
         "h": "Three hours for a take-home (our advice)",
         "tier": "less",
         "table": {
@@ -135,15 +195,18 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Some homework is broken on purpose",
         "trap": "One director calls the analyst homework a \"trap\": it has broken joins and other faults planted in the data, and the test is whether you notice. So check the data before you answer the questions, and write down what you found."
       },
       {
+        "part": "deep",
         "h": "AI rules differ, so ask before each round",
         "tier": "more",
         "p": "**Evidence:** each of the five employers in the table publishes its own rule, and the rules differ. GitLab welcomes open use in technical assessments, while Datadog and Anthropic do not allow AI unless they say so. So find out the rule for each round, and ask when nobody has told you."
       },
       {
+        "part": "deep",
         "table": {
           "head": [
             "Employer",
@@ -180,13 +243,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tip": "**How do you use AI tools in your work?** Openly, and for the parts where a mistake is easy to see. I use an assistant for syntax I do not remember, a first draft of a model's documentation, or a second look at a long query. I do not hand it the decisions: what one row is, which joins to use and what a metric means stay mine. I check everything it writes like a colleague's work: I run it on a case where I know the answer, and I compare one total with a number I trust. In interviews I follow your rule. Some employers welcome AI, some allow it only when they say so, and some allow it in a take-home but not in a live round. So if nobody has told me the rule, I do not use it, and I ask at the start."
       },
       {
+        "part": "deep",
         "p": "**Key terms:** **AI assistant** (a tool such as ChatGPT, Claude or Copilot that suggests text or code), **live round** (you work while the interviewer watches, often on a shared screen), **take-home** (a task that you do on your own time and hand in)."
       },
       {
+        "part": "deep",
         "h": "Employers near Washington",
         "tier": "less",
         "ul": [
@@ -196,11 +262,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "The stakeholder round: a pretend meeting",
         "tier": "more",
         "p": "**Evidence:** a dbt Labs manager and a former Vercel manager describe a round that copies a meeting with a stakeholder (both on one coach's blog). Candidates report stakeholder rounds at Netflix and Instacart (candidate reports only). Stakeholders are in 78% of the postings we read (our count)."
       },
       {
+        "part": "deep",
         "ol": [
           "Ask what they want to decide, and what they use today.",
           "Agree on what one word means, such as \"customer\" or \"active\".",
@@ -210,25 +278,31 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tip": "**I run sales. I need a dashboard of rep performance by Friday. Can you do it?** Yes, and I would like to get it right, so a few questions first. What will you decide with it: coaching, quotas or bonuses? That changes what we show. What do you use today? And one word we should agree on: by performance, do you mean bookings, revenue or the number of deals closed? They rank reps differently. Here is what I can do. By Friday, a simple version: bookings by rep for this quarter, next to last quarter, from the CRM data we already trust. By the 15th, the full version, with win rates. Commissions will not be in it, because they come from finance's system. So to confirm: bookings by rep by Friday, the rest by the 15th, and I will check the totals with your operations lead before you share it."
       },
       {
+        "part": "deep",
         "p": "**Key terms:** **stakeholder** (a person who uses your work or decides with it, such as a head of sales), **scope** (what the work includes and what it leaves out), **CRM** (customer relationship management system, such as Salesforce, where sales deals are recorded), **bookings** (the value of the contracts that customers signed), **win rate** (the share of deals that a rep closes)."
       },
       {
+        "part": "deep",
         "h": "Telling one project",
         "tier": "more",
         "p": "Problem, your part, the data, the hard choice, the result, and what you would do differently. Take five minutes, spend the longest part on the choice, and then ask: \"Which part would you like to go into?\" Say \"I\" for your work, and name what others did."
       },
       {
+        "part": "deep",
         "p": "**Evidence:** Monzo's first interview after the recruiter call is 45 minutes about one or two of your projects, and behavioral questions get a full hour. At Amazon, each interviewer asks two or three behavioral questions."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tip": "**Tell me about a data project you are proud of.** (A made-up example: tell your own.) Finance and the operations dashboard disagreed on monthly revenue by about 4%, and people stopped trusting both. I built the fix, and a finance analyst owned the definitions. The data came from the billing system and the session logs. The hard choice was the date: operations counted a charge when the session started, and finance when it was invoiced. Instead of picking a winner, I built one model at the grain of one invoice line, with both dates, so that each team kept its own number under its own name. I added tests on the keys and a monthly check of the total against the ledger. The gap went to zero for every closed month, and the weekly meeting about it was canceled. Next time I would agree on the definitions before I build. Which part would you like to go into?"
       },
       {
+        "part": "deep",
         "p": "**Key terms:** **walkthrough** (you explain one past project from start to end, and they ask about any part of it), **trade-off** (what a choice costs you, as well as what it gives you), **ledger** (finance's record of every amount it has booked), **closed month** (a month whose books finance has finished and locked)."
       }
     ],
@@ -923,11 +997,61 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Here is one of our dashboards. What would you change?",
+        "p": "Before I change anything, I ask who uses it, what they decide with it, and how often. Then I check that the main number is right, defined and dated. After that, I put the key number at the top left, next to a target and the change. I name the two or three changes that help the decision most, and colors come last.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "I ask who uses the dashboard, what they decide with it, and how often.",
+          "I check that the main number is right, has a definition and shows when the data was last loaded.",
+          "I put the key number at the top left, where people look first.",
+          "I add context to the number: a target, the change and the trend.",
+          "I name the two or three changes that help the decision most."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Which chart would you use instead of a pie with 12 slices?** Sorted bars, because the question is how categories compare. I use a line for change over time.",
+          "**The dashboard shows status only in red and green. What is wrong?** Some people cannot tell red and green apart. I add words or shapes, so that color is never the only sign.",
+          "**The dashboard loads slowly. What do you do?** I show fewer charts and move the details to a second page.",
+          "**Tell me about a dashboard you built. What do you cover?** Why I built it and for whom, my design choices, what people can filter, where the data comes from, and what changed for its users."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Starting with colors and fonts. They come last. First ask which decision the dashboard supports, and check that the main number is right, defined and dated.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Listing twenty problems of the same weight. A long list does not show which changes help the decision most. Name those two or three.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying \"I would rebuild it\" before you know who uses it. You cannot judge a dashboard until you know which decision it supports.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "The order to go in (our advice)",
         "tier": "more",
         "p": "**Evidence:** 22 of the 25 BI postings we read name dashboards, and 11 of the 21 analytics engineer postings do (our count). We found only a few reports of the exact exercise, critiquing a dashboard, so prepare both it and a dashboard of your own."
       },
       {
+        "part": "deep",
         "table": {
           "head": [
             "Look at",
@@ -988,13 +1112,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tip": "**Here is one of our dashboards. What would you change?** Before I change anything: who uses it, what do they decide with it, and how often? Say it is the weekly operations review, which decides where to send a technician. Then trust: the main number has no definition and no refresh time, so I would add both, and check one total against the source. Then the message: the top left, where people look first, holds the logo and the filters. I would put the key number there, stations out of service, with last week and the target next to it, so that people can see whether it is good or bad. The pie chart with twelve slices would become sorted bars. And it shows status only in red and green, so I would add labels for people who cannot tell them apart. Those changes matter most. Colors and fonts can wait."
       },
       {
+        "part": "deep",
         "p": "**Key terms:** **KPI** (key performance indicator: the main number that a team watches), **refresh time** (when the data was last loaded), **context** (what tells you whether a number is good or bad: a target, the change and the trend), **color vision deficiency** (trouble telling some colors apart, most often red and green)."
       },
       {
+        "part": "deep",
         "h": "Numbers and rules from official guidance",
         "tier": "less",
         "ul": [
@@ -1007,11 +1134,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Five things to say about a dashboard you built",
         "tier": "more",
         "p": "**Evidence:** Amazon's prep video tells BI engineers to be ready to talk about a dashboard they built. One published BI analyst exercise ends with a panel that asks how you present data to people who are not technical."
       },
       {
+        "part": "deep",
         "ol": [
           "Why you built it, and for whom.",
           "Which design choices you made.",
@@ -1021,13 +1150,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tip": "**Tell me about a dashboard you built.** (A made-up example: tell your own.) I built a weekly dashboard for the operations managers of about forty charging stations, because every Monday they pulled numbers from three spreadsheets. The decision was where to send a technician. So the top left shows the stations out of service, against last week and the target, and below it a sorted bar chart of failed sessions by station. I kept it to one screen, with the details on a second page. Managers can filter by region and click a station to see its sessions. The data comes from the session logs through our dbt models, with tests on the keys and a check of the totals against the billing system. Afterward, the Monday meeting went from an hour to twenty minutes, and nobody used the spreadsheets again."
       },
       {
+        "part": "deep",
         "p": "**Key terms:** **filter** (a control that limits the data shown, such as one region), **drill-down** (clicking a part of a chart to see the rows behind it), **adoption** (whether people really use the dashboard, and how often)."
       },
       {
+        "part": "deep",
         "h": "Weak answers",
         "trap": "Starting with colors and fonts. Listing twenty problems of the same weight. Saying \"I would rebuild it\" before you know who uses it."
       }
