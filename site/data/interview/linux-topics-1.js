@@ -11,7 +11,7 @@
     { id: "ec2", title: "Linux on EC2" },
     { id: "box", title: "Containers" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     // ------------------------------------------------------------ how Linux starts and runs
     { id: "boot", group: "run", imp: "more", title: "Boot: from power on to login", diagram: "linux-boot",
       terms: ["grub", "initramfs", "kernel-panic", "status-check", "ec2-system-log", "rescue-instance", "bios-uefi"],
@@ -615,5 +615,5 @@
       q: "A service fails with \"Too many open files\", but only at busy times. What do you do?",
       a: "Every open file and every network connection uses one file descriptor, and each process has a limit. At busy times there are more connections, so the service hits the limit. First I read the real limit of the running process, in /proc, in the file limits. Then I count how many are open now. The important question is: is it a normal need or a leak? If the number goes up with the traffic and comes down again, the limit is too low. For a systemd service I raise it in the unit file, with LimitNOFILE, because the limits file in /etc/security is only for login sessions. If the number only grows and never comes down, the app forgets to close something. Then a higher limit gives me some hours, but the fix is in the code. I use Python every day, and there I would first look for files and connections that are opened without a clean close.",
       basis: "work", s: "v-proclimits v-procfd m-limits m-systemdexec" }
-  ];
+  ]);
 })();

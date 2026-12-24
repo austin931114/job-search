@@ -12,7 +12,7 @@
     { id: "after", title: "Your questions, and what to do after each round" },
     { id: "mandarin", title: "Mandarin and bilingual interviews" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     // ------------------------------------------------------------ the first calls
     {
       id: "screen",
@@ -304,5 +304,5 @@
       basis: "sample",
       s: "rh_thanks ashby"
     }
-  ];
+  ]);
 })();

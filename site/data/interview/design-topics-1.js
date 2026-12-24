@@ -11,7 +11,7 @@
     { id: "cloud", title: "Cloud, data and delivery" },
     { id: "show", title: "Present and defend" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     {
       id: "structure",
       group: "round",
@@ -389,5 +389,5 @@
       own: "one design of yours that was simple on purpose.",
       see: "support#t-g-fail"
     }
-  ];
+  ]);
 })();

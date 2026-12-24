@@ -13,7 +13,7 @@
     { id: "gov", title: "County and state hiring" },
     { id: "end", title: "What you can leave out" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     // ------------------------------------------------------------ start here
     {
       id: "upcoming",
@@ -738,5 +738,5 @@
       ],
       s: "tg_guide tg_coding"
     }
-  ];
+  ]);
 })();

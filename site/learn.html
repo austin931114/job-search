@@ -297,10 +297,34 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function has(n, cls) { return (' ' + n.cls + ' ').indexOf(' ' + cls + ' ') >= 0; }
   function inside(html) { return html.slice(html.indexOf('>') + 1, html.lastIndexOf('</')); }
   function bare(html) { return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
-  function plainWords(html) { return bare(html).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
-  // Without the tag of the old pages at the start of a paragraph, and with a new name for each link that has the name of an old page.
+  function plainWords(html) { return bare(html).toLowerCase().replace(/&#?\w+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // Without the tags and the levels of the old pages, and with a new name for each link that has the name of an old page.
   function calm(html) {
-    return named(html.replace(/(<(?:p|li|td|dd)\b[^>]*>\s*)(?:<b>)?(?:More|Less) important(?:\.?<\/b>)?[,.:]?\s*(?:because )?([a-z]?)/g, function (all, open, c) { return open + c.toUpperCase(); }));
+    return named(html.replace(/\s*\((?:more|less) important\)/gi, '').replace(/(<summary\b[^>]*>\s*)Level \d+: (\w)/g, function (all, open, c) { return open + c.toUpperCase(); }));
+  }
+  // The small lines that say why a text is here: they stand under "Who asks this", with the name of their part.
+  var WHY = /^(Matters (more|less|most)|Evidence|Why this is here|Who needs this|Each topic has three levels)\b/;
+  function why(name, html) {
+    var t = tight(inside(html)).replace(/^(<b>)?Matters (?:more|less|most)\.(<\/b>)?\s*/, '').replace(/^(<b>)?(?:Evidence|Why this is here):(<\/b>)?\s*/, '').replace(/\s*Tags weigh [^.<]*\./, '').replace(/^Each topic has three levels\.[\s\S]*? keep asking\.\s*/, '');
+    return t ? '<p>' + (name ? '<b>' + name.replace(/([^?!.])$/, '$1.') + '</b> ' : '') + t.charAt(0).toUpperCase() + t.slice(1) + '</p>' : '';
+  }
+  function tight(html) { return html.replace(/\s+/g, ' ').trim(); }
+  // Does one of these texts say it already? It does when it has this share of the words.
+  function repeats(html, texts, share) {
+    var ws = uniq(M.stems(html));
+    return texts.some(function (t) { var l = M.stems(t); return ws.filter(function (w) { return l.indexOf(w) >= 0; }).length >= share * ws.length; });
+  }
+  var BLANK = /<mark class="blank">([\s\S]*?)<\/mark>/g;
+  // What a text says after the answer that is shown above it, when it begins with the same sentences, or null when it does not.
+  function beyond(html, shown) {
+    var list = nodes(html), left = tight(shown.replace(BLANK, '$1')), cut = false, x;
+    while (left && list.length && list[0].tag === 'p') {
+      x = tight(inside(list[0].html).replace(BLANK, '$1'));
+      if (left.indexOf(x) === 0) { left = left.slice(x.length).trim(); list.shift(); cut = true; continue; }
+      if (x.indexOf(left) === 0) { list[0].html = '<p>' + x.slice(left.length).trim().replace(/\[[^\]<>]{2,}\]/g, '<mark class="blank">$&</mark>') + '</p>'; cut = true; }
+      break;
+    }
+    return cut ? list.map(function (n) { return n.html; }).join('') : null;
   }
   var OLD = /\b(subjects?|(study |interview )?guides?|study sheets?|sections?|lessons?|exercises?|scenarios?|blocks?|pieces?|patterns?)\b/i;
   function named(html) {
@@ -327,54 +351,90 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     html.split(/<\/?(?:p|li|ul|ol|h[1-6]|dt|dd|dl|div|blockquote|br)\b[^>]*>/).forEach(function (x) { var rows = wrap(x, 84); if (rows) n += rows + 0.4; });
     return Math.round(n);
   }
-  // The deep text of a question in parts: { parts: [{ name, html }], traps, stories }. It leaves out what the page shows in another
-  // place or not at all: buttons to a quiz, the numbers of sources, the tag of the old pages, and the summary shown as the answer.
+  // The deep text of a question in parts: { parts: [{ name, html }], traps, stories, next, points }. It leaves out what the page shows in
+  // another place or not at all: buttons to a quiz, the numbers of sources, the tags of the old pages, the sentences shown as the
+  // answer, and a question that is there already. next: the questions they may ask next, with the whole answer if the text has it.
+  // points: more key points.
   function deepParts(q) {
-    var out = [], cur = { name: '', html: '' }, traps = [], check = '', also = '', who = '', stories = false, shown = plainWords(q.short + ' ' + q.points.join(' '));
+    var out = [], cur = { name: '', html: '' }, traps = [], check = [], also = '', who = '', stories = false, points = [], brief = '', tail = null, x;
+    var next = q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }), own = plainWords(q.ask);
+    // A question to check yourself. When it is there already, its first answer gets only what this one adds.
+    function ask(d) {
+      var m = /<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*)<\/details>/.exec(d.html), t = plainWords(m[1]), said = t === own ? { a: [q.short].concat(q.points).join(' ') } : next.concat(check).filter(function (x) { return plainWords(x.q) === t; })[0];
+      var more = said && nodes(m[2]).filter(function (n) { return !repeats(n.html, [said.a], 0.8); }).map(function (n) { return n.html; }).join('');
+      if (!said || (t === own && more)) check.push({ q: m[1], a: calm(m[2]) }); else if (more) said.a += calm(more);
+    }
     function part(name) { if (cur.html.trim()) out.push(cur); cur = { name: name, html: '' }; }
-    function summary(n) { return /<span class="label">In one minute<\/span>/i.test(n.html) && (n.html.match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []).every(function (x) { return shown.indexOf(plainWords(x)) >= 0; }); }
+    // A summary of the text: without the lines that the key points say already. One or two that are left become key points. More
+    // of them wait in a closed part, because nobody needs two lists of key points.
+    function summary(n) {
+      var above = [q.short].concat(q.points), l = (n.html.match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []), left = l.filter(function (x) { return !repeats(x, above, 0.8); }).map(function (x) { return inside(x).trim(); });
+      if (left.length < 3 && left.length < l.length) points = points.concat(left);
+      else brief += '<ul>' + left.map(function (x) { return '<li>' + calm(x) + '</li>'; }).join('') + '</ul>';
+    }
+    // The spoken answer inside the older texts, of which the page shows the beginning: only what comes after it is left.
+    function goesOn(n) {
+      var list = nodes(inside(n.html).replace(/<p\b[^>]*>\s*<b>[\s\S]*?<\/b>\s*/, '<p>').replace('<p></p>', '')).filter(function (x) { return x.tag === 'p'; }), x = list[0] && tight(inside(list[0].html)), quoted = x && x.charAt(0) === '"' && x.split('"').length === 3 && list.length === 1;
+      return x ? beyond(quoted ? '<p>' + x.replace(/^"|"$/g, '') + '</p>' : list.map(function (y) { return y.html; }).join(''), q.short) : null;
+    }
     var list = nodes(q.deep.replace(/\s*<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, '')), i = list.length;
     // The last small lines say who asks this, and why.
     while (i && list[i - 1].tag === 'p' && has(list[i - 1], 'small') && has(list[i - 1], 'muted')) i--;
-    who = calm(list.slice(i).map(function (n) { return n.html; }).join(''));
+    list.slice(i).forEach(function (n) { who += why('', n.html); });
     (function go(l) {
       l.forEach(function (n) {
         if (/^h[2-4]$/.test(n.tag)) { var t = bare(n.html).replace(/^(Deep dive|Level \d+): /, ''); part(t.charAt(0).toUpperCase() + t.slice(1)); }
-        else if (has(n, 'recall')) check += nodes(inside(n.html)).filter(function (d) { return d.tag === 'details'; }).map(function (d) { return d.html; }).join('');
+        else if (has(n, 'recall')) nodes(inside(n.html)).filter(function (d) { return d.tag === 'details'; }).forEach(ask);
         else if (has(n, 'card')) { part(''); go(nodes(inside(n.html))); part(''); }
         else if (has(n, 'row') && /class="btn/.test(n.html)) { stories = stories || /href="behavioral\.html/.test(n.html); }
-        else if (has(n, 'callout') && (summary(n) || /The full version of this/.test(n.html))) { /* shown above, or only a link to an old page */ }
+        else if (has(n, 'callout') && /The full version of this/.test(n.html)) { /* only a link to an old page */ }
+        else if (has(n, 'callout') && /<span class="label">In one minute<\/span>/i.test(n.html)) summary(n);
+        else if (has(n, 'callout') && tail === null && /<span class="label">Say it in/.test(n.html) && (x = goesOn(n)) !== null) tail = calm(x);
+        else if (has(n, 'callout') && has(n, 'trap') && repeats(n.html.replace(/<span class="label">[^<]*<\/span>/, ''), q.trap, 0.7)) { /* the mistake shown above */ }
         else if (has(n, 'callout') && has(n, 'trap') && !cur.name && !cur.html.trim()) traps.push(inside(n.html).replace(/<span class="label">[^<]*<\/span>/, '').replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1').trim());
+        else if (n.tag === 'p' && (has(n, 'small') && has(n, 'muted') ? WHY : /^Evidence:/).test(bare(n.html))) who += why(cur.name, n.html);
+        else if (n.tag === 'p' && has(n, 'small') && /^Read first:/.test(bare(n.html))) also += '<p>' + tight(inside(calm(n.html))).replace(/^<b>[^<]*<\/b>\s*/, '').replace(/\s*Everything on this topic:[\s\S]*$/, '') + '</p>';
+        else if (n.tag === 'p' && has(n, 'small') && /^Go deeper: the interview questions on /.test(bare(n.html))) { /* the topic has them */ }
+        else if (/^<div>/.test(n.html)) go(nodes(inside(n.html)));
         else if (has(n, 'also')) also += n.html.replace(/<b>[^<]*<\/b>\s*/, '');
         else cur.html += calm(n.html);
       });
     })(list.slice(0, i));
     part('');
+    // The same question with its whole answer is one of those they may ask next. The first one goes on after the answer above it.
+    out = out.filter(function (p) {
+      var name = plainWords(p.name), at = name ? next.map(function (x) { return plainWords(x.q); }).indexOf(name) : -1, more;
+      if (at >= 0) { next[at].a = p.html; return false; }
+      more = beyond(p.html, q.short);
+      if (more !== null && tail === null) { tail = more; return false; }
+      if (name && name === own) p.name = 'The full answer';
+      return !!p.html.trim();
+    });
+    if (tail) out.unshift({ name: 'The rest of the answer', html: tail });
     // Small texts without a name belong to the part before them.
     out = out.reduce(function (a, p) { if (!p.name && a.length && lines(p.html) < 12) a[a.length - 1].html += p.html; else a.push(p); return a; }, []);
-    if (check) out.push({ name: 'Check yourself', html: '<div class="asks">' + check + '</div>', shut: true });
+    if (brief) out.push({ name: 'In one minute', html: brief, shut: true });
+    if (check.length) out.push({ name: 'Check yourself', html: asks(check), shut: true });
     if (also) out.push({ name: 'Related questions', html: also, shut: true });
-    if (who) out.push({ name: 'Who asks this', html: who, shut: true });
-    return { parts: out, traps: traps, stories: stories };
+    if (who) out.push({ name: 'Who asks this', html: calm(who), shut: true });
+    return { parts: out, traps: traps, stories: stories, next: next, points: points };
   }
   // About how many lines the picture of a question takes in the deep dive. It is drawn in its own size, at most 490 px high.
   function tall(chart) {
     var h = /<svg\b[^>]*?\sheight="([\d.]+)"/.exec(chart);
     return chart ? Math.round(Math.min(490, h ? +h[1] : 490) / 26) + 3 : 0;
   }
-  // The first parts open, up to so many lines, and the rest closed: { open, rest: [{ name, html }] }.
+  // The first parts open, up to so many lines, and the rest closed: { open, rest: [{ name, html }] }. A part that is longer than the
+  // room is cut between two of its elements, when it is the first one or when at least a third of the room is left.
   function layout(parts, room) {
     var open = '', rest = [], left = room;
     parts.forEach(function (p) {
       var n = lines(p.html) + (p.name ? 2 : 0), head = p.name ? '<h2>' + p.name + '</h2>' : '', some = '', list;
       if (!rest.length && !p.shut && n <= left) { open += head + p.html; left -= n; return; }
-      if (!rest.length && !p.shut && !open) {
-        // The first part alone is longer than the room: it is cut between two of its elements.
+      if (!rest.length && !p.shut && (!open || left * 3 >= room)) {
         list = nodes(p.html);
-        while (list.length && (!some || lines(some + list[0].html) <= left)) some += list.shift().html;
-        open = head + some; left -= lines(some) + 2;
-        if (list.length) rest.push({ name: 'Read on', html: list.map(function (x) { return x.html; }).join('') });
-        return;
+        while (list.length && ((!some && !open) || lines(some + list[0].html) + 2 <= left)) some += list.shift().html;
+        if (some) { open += head + some; left = 0; rest.push({ name: 'Read on', html: list.map(function (x) { return x.html; }).join('') }); return; }
       }
       rest.push(p);
     });
@@ -402,14 +462,14 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   // answer(q, depth, test): the answer, and what its closed parts hold when they are opened. test: it's for a written test.
   function answer(q, depth, test) {
-    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, some = deep ? q.points.length : few(q, t[0], 1 + !!chart + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
+    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, pts = q.points.concat(d.points), some = deep ? pts.length : few(q, t[0], 1 + !!chart + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
-    fill.next = asks(q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }));
+    fill.next = asks(d.next);
     function list(name, l) { return l.length ? '<h2>' + name + '</h2><ul class="pts">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }
-    fill.detail = list('More key points', q.points.slice(some)) + trapHtml(name, t.slice(deep ? 2 : 1)) + (!deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + l.rest.map(function (p) { return fold(p.name || 'Read on', '', p.html); }).join('');
+    fill.detail = list('More key points', pts.slice(some)) + trapHtml(name, t.slice(deep ? 2 : 1)) + (!deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + l.rest.map(function (p) { return fold(p.name || 'Read on', '', p.html); }).join('');
     fill.asked = reported(q);
     fill.sources = (q.media || '') + (q.sources ? (q.media ? '<h3>Sources</h3>' : '') + q.sources : '');
-    var html = (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + '<p class="lead">' + q.short + '</p>' + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', q.points.slice(0, some)) +
+    var html = (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + '<p class="lead">' + q.short + '</p>' + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) +
       (!deep && chart ? later('See it as a picture', '', 'chart') : '') + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
       (q.next.length ? later('They may ask next', plural(q.next.length, 'question'), 'next') : '') + (fill.detail ? later('More detail', '', 'detail') : '') +
       (q.src.length ? later('Where this was asked', q.n ? plural(q.n, 'report') : '', 'asked') : '') + (fill.sources ? later(q.media ? (q.sources ? 'Sources and videos' : 'Videos and reading') : 'Sources', '', 'sources') : '') +

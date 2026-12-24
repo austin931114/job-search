@@ -13,7 +13,7 @@
     { id: "growth", title: "Growth operations at a government contractor" },
     { id: "end", title: "What to keep short, and what you can leave out" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     {
       id: "loop",
       group: "rounds",
@@ -654,5 +654,5 @@
       basis: "know",
       s: "varicent count"
     }
-  ];
+  ]);
 })();

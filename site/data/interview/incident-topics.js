@@ -8,7 +8,7 @@
     { id: "survive", title: "Systems that survive" },
     { id: "ready", title: "Before the big day, and AI" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     { id: "inc-lead", group: "lead", imp: "more", title: "Lead an incident: the first 15 minutes", terms: ["incident-lead", "mitigation", "blast-radius", "health-dashboard"],
       why: "More important: a Bloomberg reliability interview in 2025 went from a site that's down after a deploy to whom you tell and whom you bring in. [[r_qsre]] An undated question list for AWS cloud support asks how you respond when production is down, and the Support Engineer II posting has the engineer lead critical incidents.",
       what: "In an incident, the first job is to stop the harm, and finding the cause comes second. One person leads: they decide, hand out tasks and keep everyone informed.",
@@ -639,5 +639,5 @@
         { q: "How do you stop a trick text in a document from steering the agent?",
           a: "Treat everything it reads as data, not as orders. Limit what the agent can do, and let a person approve anything that matters." }
       ] }
-  ];
+  ]);
 })();

@@ -14,7 +14,7 @@
     { id: "tools", title: "Commands" },
     { id: "talk", title: "How to talk in the interview" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     {
       id: "open",
       group: "found",
@@ -1545,5 +1545,5 @@
       ],
       s: "vpc-egress-only-internet-gateway vpc-vpc-migrate-ipv6-add vpc-vpc-migrate-ipv6 vpc-subnet-route-tables vpc-vpc-internet-gateway"
     }
-  ];
+  ]);
 })();

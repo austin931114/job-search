@@ -168,7 +168,7 @@ const topics = flat(W.SUBJECTS.map((g) => g.list.map((s) => s.id))).filter((id) 
 A.load(refs);
 const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 {
-  const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [] };
+  const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [], twice: [], tags: [] };
   const titles = new Set(topics.map((id) => A.topic(id).name).concat(refs.map((ref) => A.q(ref).title)));
   refs.forEach((ref) => {
     const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {}, fill = {}, size = (h) => plain(h).replace(/\s/g, '').length, whole = d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0);
@@ -189,9 +189,10 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
       if (primary(a).length) say('one', primary(a).join());
       if (text(a.querySelector('.lead')).length < 30) say('lead');
       if ((text(a.querySelector('.kind')) || 'answer') !== (L.KIND[q.shortKind] || 'answer')) say('kind');
-      // The key points: at most 5, at least 2 when there are so many. The others are under More detail.
+      // The key points: at most 5, and one or two more in a deep dive from the summary of the text, at least 2 when there are so
+      // many. The others are under More detail.
       const pts = a.querySelectorAll('.pts li').length, more = fill.detail.querySelectorAll('.pts li').length;
-      if (pts > 5 || pts < Math.min(2, q.points.length) || pts + more !== q.points.length) say('points', pts + ' and ' + more + ' of ' + q.points.length);
+      if (pts > (quick ? 5 : 7) || pts < Math.min(2, q.points.length) || pts + more !== q.points.length + d.points.length) say('points', pts + ' and ' + more + ' of ' + q.points.length);
       // The closed parts have what their names say, and every one of them opens to something.
       const shut = a.querySelectorAll('details[data-fill]').map((d) => d.getAttribute('data-fill'));
       if (shut.indexOf('next') >= 0 !== q.next.length > 0 || shut.some((k) => !text(fill[k]) && !fill[k].querySelector('[data-media], svg')) || (text(fill.detail) && shut.indexOf('detail') < 0)) say('tail', shut.join());
@@ -209,10 +210,18 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
       if (gap(x.html + x.fill.detail + x.fill.next)) say('gap');
     });
     if (alone.quick !== alone.deep) bad.alone.push(ref + ' differs');
-    // What a text says is on the page, but for buttons, the tag of the old pages and a summary that repeats the answer.
-    const there = plain([q.short].concat(q.points, q.trap, d.traps, d.parts.map((p) => p.name + ' ' + p.html)).join(' ')).replace(/\W+/g, ' ').toLowerCase();
+    // What a text says is on the page, but for buttons, the tags of the old pages, the question over a spoken answer, and a line
+    // of a summary, a mistake or a second answer to one question that says the same as the text above it, with most of its words.
+    const above = [q.short].concat(q.points, q.trap), next = d.next.map((y) => y.q + ' ' + y.a), there = plain(above.concat(d.traps, d.points, next, d.parts.map((p) => p.name + ' ' + p.html)).join(' ')).replace(/\W+/g, ' ').toLowerCase();
+    const stems = (h) => uniq((plain(h).toLowerCase().match(/[a-z0-9]{4,}/g) || []).map((w) => w.slice(0, 5))), again = above.concat(next, flat(d.parts.filter((p) => p.name === 'Check yourself').map((p) => p.html.split('<details>')))).map(stems), twice = (h) => { const ws = stems(h); return again.some((l) => ws.filter((w) => l.indexOf(w) >= 0).length >= 0.5 * ws.length); };
     const said = (q.deep.replace(/<sup class="cite">[\s\S]*?<\/sup>|<span class="tier[^>]*>[^<]*<\/span>/g, '').match(/<(p|li|td)\b[^>]*>[\s\S]*?<\/\1>/g) || []).filter((h) => !/<a\b|<button|<(p|li|ul|ol|div)\b[\s\S]*<(p|li|ul|ol|div)\b/.test(h));
-    const missing = said.filter((h) => !/Answer out loud first, then open/.test(h)).map((h) => plain(h).replace(/\W+/g, ' ').toLowerCase().trim().split(' ').slice(-8).join(' ')).filter((s) => s.split(' ').length > 5 && there.indexOf(s) < 0);
+    const missing = said.filter((h) => !/Answer out loud first, then open|^<p\b[^>]*>\s*<b>[^<]*<\/b>\s*<\/p>$/.test(h) && !twice(h)).map((h) => h.replace(/ Tags weigh how many [^.]*\./, '').replace(/>(<b>)?Evidence:/, '>').replace(/\s*\(less important\)/g, '')).map((h) => plain(h).replace(/\W+/g, ' ').toLowerCase().trim().split(' ').slice(-8).join(' ')).filter((s) => s.split(' ').length > 5 && there.indexOf(s) < 0);
+    // Each question once, with its answer: those they may ask next, those to check yourself, and the parts.
+    const asked = [].concat(d.next.map((y) => y.q), flat(d.parts.map((p) => [p.name].concat(p.name === 'Check yourself' ? parse(p.html).querySelectorAll('summary').map(text) : [])))).map((x) => plain(x).toLowerCase()).filter((x) => /\?/.test(x)), again2 = asked.filter((x, i) => asked.indexOf(x) !== i);
+    const same2 = d.parts.filter((p) => plain(p.html).indexOf(plain(q.short)) === 0);
+    if (again2.length || same2.length) bad.twice.push(ref + ': ' + (again2[0] || same2[0].name + ' begins like the answer'));
+    const tag = /\((more|less) important\)|(<p\b[^>]*>|<summary>)\s*(<b>)?(Matters (more|less|most)\.|Evidence:|Why this is here:|Level \d+: )|Tags weigh|has three levels|Everything on this topic:/.exec(d.parts.map((p) => p.name + p.html).join('<hr>'));
+    if (tag) bad.tags.push(ref + ': ' + tag[0]);
     if (missing.length) bad.lost.push(ref + ': ' + missing.length + ' of ' + said.length + ', such as "' + missing[0] + '"');
   });
   check('there are more than 1,000 questions in more than 150 topics', refs.length > 1000 && topics.length > 150, refs.length + ' in ' + topics.length);
@@ -229,6 +238,8 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   none('no gap in a text', bad.gap);
   none('the parts of a deep text are all there', bad.cut);
   none('nothing of a deep text gets lost', bad.lost);
+  none('but no question stands there twice, and no text begins with the answer above it', bad.twice);
+  none('and none has a tag or a level of the old pages', bad.tags);
   none('a deep dive opens only about 60 lines of it', bad.deep);
 }
 

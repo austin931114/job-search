@@ -10,7 +10,7 @@
     { id: "similar", title: "Similar jobs, and how their interviews differ" },
     { id: "end", title: "Your questions, pay and the end" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     {
       id: "loopse",
       group: "process",
@@ -921,5 +921,5 @@
       basis: "know",
       s: "psc_rfp psc_sec survey"
     }
-  ];
+  ]);
 })();

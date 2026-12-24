@@ -278,5 +278,5 @@
       q: "CPU has been at 95% since this morning, but there's no slow query in the log. How can that be?",
       a: "The slow query log only shows single queries that take long. A query that takes 3 milliseconds never appears there, even if it runs thousands of times a second. So I'd sort the statements by total time, which is time per call multiplied by the number of calls. These totals add up since the last reset, so I read them twice, a few minutes apart, and look at the difference. If a small lookup jumped from two hundred thousand calls an hour to nine million, that's the cause, and I'd ask what was released this morning. Maybe someone removed a cache. If the calls look normal, I count the active sessions, because too many at once only compete for the same cores. I'd also check that it's really the database, and not a backup or an agent on the same machine. The fix depends on the answer. For the lookup, I'd roll back the release or put the cache back. A bigger server would only hide it, and cost more.",
       basis: "know", s: "pg_stmt kc_pgcpu kc_cpu" }
-  ];
+  ]);
 })();

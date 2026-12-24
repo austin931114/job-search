@@ -504,6 +504,10 @@ PT.jobs.map((j) => ({ job: j.id, name: j.id })).concat(CARDS.map((c) => ({ card:
   });
 })));
 notes.push('short plans: built ' + nPlans + ' plans for ' + PT.jobs.length + ' job families and ' + CARDS.length + ' employer cards');
+// A page loads the files of a guide in any order. A file that sets the list of answers anew would drop those of the files before it.
+fs.readdirSync(path.join(SITE, 'data', 'interview')).filter((f) => /^\s*G\.topics = \[/m.test(fs.readFileSync(path.join(SITE, 'data', 'interview', f), 'utf8')))
+  .forEach((f) => bad('data/interview/' + f, '"G.topics = [" would drop the answers that another file has added. Write G.topics = (G.topics || []).concat([ ... ]).'));
+
 // The two study modes: how many items have every part of each. The rest is the work list: node tools/study-modes.js --md FILE.
 try {
   const sm = require(path.join(ROOT, 'tools', 'study-modes.js')), c = sm.counts(sm.lacks(W));
