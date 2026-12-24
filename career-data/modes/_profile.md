@@ -37,7 +37,7 @@ config/profile.yml under `dealbreakers`.
    - Examples: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket, Fairfax, Tysons, McLean, Vienna, Arlington, Alexandria, Falls Church, Springfield, Woodbridge.
    - Excluded: Washington DC, anywhere in Maryland, and Virginia outside Northern Virginia. Ask the owner about edge places such as Fauquier or Stafford County.
    - Fully remote US jobs are fine.
-2. **The hard limits in the private profile.** Read the "Hard limits" section of `private/career-profile/profile-private.md` (at the repository root; the path is `../private/career-profile/profile-private.md` from `career-ops/`) before the dealbreaker gate and before any triage. Each line there has the same force as this list, and the section says how to record a hit. If the file is missing on this computer, say so and ask the owner.
+2. **The hard limits in the private profile.** Read the "Hard limits" section of `private/career-profile/profile-private.md` (at the repository root; the path is `../private/career-profile/profile-private.md` from `career-ops/`) before the dealbreaker gate and before any triage. Each line there has the same force as this list, and the section says how to record a hit. If the file is missing on this computer, say so and ask the owner. An unattended run stops there: no triage and no evaluation without it.
 3. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
 4. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
 
@@ -63,6 +63,7 @@ These were hard limits until 2026-12-17. Now they lower the score a little and g
 ## Work Authorization
 
 - The candidate's work authorization and the standing form answers, sponsorship included, are kept out of git under the owner's privacy rule (2026-12-23). They are in `private/career-profile/profile-private.md` at the repository root, on the computers that have it. Read that file before a Work-authorization check or before drafting form answers. If it is missing, ask the owner. Never write the status or the answers into a tracked file.
+- In a report, the `**Work Auth:**` line and the work authorization paragraph give only the words of the posting and the form: no tier, symbol, rating or conclusion. Leave the `work_auth` field out of the Machine Summary, and mark such a row `➖ N/A` in the requirements table. This replaces the tiers in the report template (`modes/oferta.md`, `batch/batch-prompt.md`).
 - Citizenship, demographic (gender, race, veteran status, disability), and legal disclosure questions: ask the candidate every time. Never answer them on the candidate's behalf.
 
 ## Your Adaptive Framing

@@ -324,9 +324,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A prospect asks whether your product has a feature that it does not have today. A competitor has it. Which two responses fit? Choose two.",
     "o": [
       "Say the feature exists and plan to sort out the details after the contract",
-      "State plainly that it is not supported today, then give the reason, any public roadmap status, or a workaround, and ask how central it is to their criteria",
+      "Say it is not supported today, give the reason, roadmap status or a workaround, and ask how much it matters to them",
       "Tell them the competitor's version is unstable and will cause outages",
-      "Bring the conversation back to the bigger picture of their goals with facts about what you do well, without attacking the competitor"
+      "Bring the talk back to their goals with facts about what you do well, without attacking the competitor"
     ],
     "a": [
       1,

@@ -94,7 +94,7 @@
       next: [
         { q: "What would you do differently today?", a: "One concrete thing, and a time when you've done it since." },
         { q: "What exactly did they say?", a: "The real words, if you remember them. It makes the story yours." },
-        { q: "Tell me about a conflict with a colleague.", a: "Pick a disagreement about the work, not about a person: a design, a priority, a deadline. Say what each side wanted, and why theirs made sense too. Then what settled it: data, a small test, or asking the person who decides. End with how you work together now. Google, Meta and Bloomberg reliability loops and a desktop support interview asked this in 2024 to 2026. One Google round of this kind ran to about ten questions: conflict, ownership, unclear goals, hard decisions. [[r_qsre r_qit]]" },
+        { q: "Tell me about a conflict with a colleague.", a: "Pick a disagreement about the work, not about a person: a design, a priority, a deadline. Say what each side wanted, and why theirs made sense too. Then what settled it: data, a small test, or asking the person who decides. End with how you work together now." },
         { q: "Tell me about a time you had little help, or worked on your own.", a: "Show how you got unstuck without waiting: what you read, what you tried, whom you asked, and when. Name the moment you did ask, because on your own doesn't mean never asking. Datadog support asked this in 2024, and an Apple reliability hiring manager and a county analyst interview in 2025. [[r_qtsed r_qsre r_qit]]" },
         { q: "Our values are on our website. Tell me about a time you showed one of them.", a: "Before the interview, write each value next to one of your stories. In the answer, name the value in the first sentence, tell the story in STAR order, and end with what it changed. Etsy's reliability loop had a round tied to its core values. [[r_qsre]]" }
       ],
@@ -103,6 +103,7 @@
         "The stories can decide it. One person with an offer for an entry-level AWS support role says that the technical interviews went poorly, and that practicing the behavioral answers got them the job. [[c_l4]]",
         "Someone hired for AWS support from college saw others who knew their networks well fail in the round about the person. [[c_csa21]]",
         "The follow-ups in an AWS interviewer's public advice: what else could you have done, what was the hard part, what did it change, what did you give up for it, and what would you change today? Have those five answers for each story.",
+        "Have a story about a conflict with a colleague. Google, Meta and Bloomberg reliability loops and a desktop support interview asked for one in 2024 to 2026. One Google round of this kind ran to about ten questions: conflict, ownership, unclear goals, hard decisions. [[r_qsre r_qit]]",
         "No story fits the question? Say so, and ask for another one. The person with the 26 stories did that once, and got the offer. [[c_nde]]",
         "The stories don't wait for their own round. One person at AWS was asked for three of them in the middle of the round on technical depth. [[c_tamloop]] Practice the jump: a technical answer, then a story, without a break.",
         "Next to each story, write the two themes it fits. Then you can move it when a question surprises you.",
@@ -147,7 +148,7 @@
 
     { id: "y-product", group: "you", imp: "more", title: "Homework on the product",
       why: "More important: 13 of 17 saved support engineer postings ask for knowledge of their own product, or work that needs it, and 36 of 481 questions in the question bank are about the employer's product, 26 of them from support jobs. 4 of the 15 support interview accounts counted for this guide were asked about the company or its products. [[r_depth r_bank c_sfj c_nx21 c_cisco c_netapp]]",
-      what: "4 of the 15 accounts were asked what they knew about the company or its products. [[c_sfj c_nx21 c_cisco c_netapp]] Elastic's support director calls it the number one frustration when someone doesn't know what the software does, and suggests that you download it and dig in before the interview. [[i_sager]] It's asked only sometimes, but it's the cheapest preparation there is.",
+      what: "4 of the 15 accounts were asked what they knew about the company or its products. [[c_sfj c_nx21 c_cisco c_netapp]] Elastic's support director calls it the number one frustration when someone doesn't know what the software does, and suggests that you download it and dig in before the interview. [[i_sager]] It's also the cheapest preparation there is.",
       short: "As I understand it, [product] helps [who] to [do what], so that they don't have to [the painful way]. I opened the free plan and did [the first real task]: I liked [one specific thing], and I got stuck at [one specific thing]. I also read recent threads in your forum, and many of them are about [theme]. What I couldn't find out from outside is [honest question].",
       points: ["I say what it does and for whom, in one sentence.", "I say what I did myself: opened the free plan and finished a first real task.", "I name one thing I liked and one place where I got stuck.", "I say what people struggle with in the public forum.", "I end with one honest question that I couldn't answer from outside."],
       breaks: [
@@ -156,7 +157,7 @@
       ],
       checks: [
         "Take two hours. Open the free plan, do the first tutorial, then break something on purpose and read what the error says.",
-        "Read ten recent threads in its public forum. What do people struggle with? One person who got hired at Automattic had done this. [[c_ais]]",
+        "Read ten recent threads in its public forum. What do people struggle with? One person who got hired at Automattic in 2015 had done this.",
         "Read the last three incidents on its status page.",
         "Have two sentences ready: what it is, and who needs it. For Cisco, one candidate also had to name competitors. [[c_cisco]]"
       ],

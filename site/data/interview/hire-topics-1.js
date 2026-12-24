@@ -35,7 +35,7 @@
         ]
       },
       more: [
-        "**Why this tag.** Of the candidates who reach the recruiter screen, only about 35% move on, and 52% of those with a referral, in data from Ashby's hiring software (one vendor's customers). [[ashby]] Employers' own pages list the same short core: your resume, why this role, pay, place and the next steps. [[c1 amz booz shrm_screen]]",
+        "**The numbers.** With a referral, 52% of candidates move on from the recruiter screen. Both shares come from Ashby's hiring software, so from one vendor's customers. [[ashby]] Employers' own pages list the same short core: your resume, why this role, pay, place and the next steps. [[c1 amz booz shrm_screen]]",
         "**A gap needs a sentence, not a defense.** In a 2026 online poll of 1,500 US hiring managers by Resume Genius, a career-tools company, 63% said a gap raises questions but deserves an explanation, and only 12% called it a big negative. [[rg2026]]",
         "**Attitude weighs more than you think.** In the same poll, 75% said strong qualifications paired with a poor attitude make them less likely to hire, and 79% said enthusiasm makes them more likely to. [[rg2026]]",
         "**Camera on, ID near, your own words.** Employers now check that the person is real. Booz Allen may take a screenshot in a video interview to confirm who you are. [[booz]] And 49% of hiring managers in the same poll called heavily AI-written application materials a red flag. [[rg2026]]",
@@ -89,7 +89,7 @@
         ]
       },
       more: [
-        "**Why this tag.** It is common in tech, it is growing, and it costs little to prepare for. The table is from Amazon Connect Talent, a product that AWS sells to employers, and not a statement about how Amazon itself hires. [[connect_scoring]] HireVue says that its customers approve the questions and the rubric, that candidates can ask for a path without AI, and that people make the decision. [[hirevue]]",
+        "**Where the facts come from.** The table is from Amazon Connect Talent, a product that AWS sells to employers, and not a statement about how Amazon itself hires. [[connect_scoring]] HireVue says that its customers approve the questions and the rubric, that candidates can ask for a path without AI, and that people make the decision. [[hirevue]]",
         "**The rules depend on the place.** New York City requires a bias audit and notice 10 business days before such a tool is used. [[nyc144]] California's rules on automated decision systems apply since October 1, 2025. [[ca_ads]] Colorado's rewritten law starts on January 1, 2027 and its rules on January 14, but the Attorney General's office says it will not enforce the law for the first three months. The lawsuit against the older version, which the Justice Department had joined, has been dropped. [[co_sb189 co_ai co_ag doj_co]] Virginia has no law on AI in hiring as of December 2026. The governor proposed AI bills on December 10, 2026, for the 2027 session. [[va_ai]] Federal anti-discrimination law still applies everywhere, and no federal AI hiring law has passed. But the EEOC took down its AI guidance in 2025 and says it will not bring disparate impact cases, and a December 2025 executive order told the Justice Department to challenge state AI laws. [[eeoc_nep eo14365]]",
         "**Not everyone likes them.** In Greenhouse's 2026 candidate survey, 38% of US candidates had left a process because it included an AI interview, and 70% of those assessed by AI said it was not clearly disclosed beforehand. [[hrdive_aiquit]] Leaving is your right, but it ends that application."
       ],
@@ -184,7 +184,7 @@
         ]
       },
       more: [
-        "**Why this tag.** It is in almost every process, and the manager's view often carries the most weight, by recruiters' accounts rather than data. At Amazon, the rounds after the phone screens have 2 to 7 interviewers. [[amz]] Booz Allen asks candidates to prepare stories about solving problems and choosing tools, and to ask questions back. [[booz]]",
+        "**What employers say.** At Amazon, the rounds after the phone screens have 2 to 7 interviewers. [[amz]] Booz Allen asks candidates to prepare stories about solving problems and choosing tools, and to ask questions back. [[booz]]",
         "**Each interviewer writes a separate scorecard.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more. [[ashby]] Don't assume that a story you told the recruiter reached the manager.",
         "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours.",
         "**How you work.** Managers also ask how you set priorities, handle an unclear task, work with customers and other teams, disagree and then commit, and learn a new tool fast. Have one real example for each, and for support or cloud roles one problem you solved step by step. The study subject \"Stories: mistakes, conflict, bad news\" helps you build them."
@@ -234,7 +234,7 @@
         ]
       },
       more: [
-        "**Why this tag.** It comes at the end of nearly every round, and it is easy to prepare. Amazon points candidates to the recruiter for pay and next steps, and to current employees for questions about culture and work-life balance. [[amz]] Booz Allen asks candidates to treat the interview as a two-way conversation. [[booz]]",
+        "**What employers say.** Amazon points candidates to the recruiter for pay and next steps, and to current employees for questions about culture and work-life balance. [[amz]] Booz Allen asks candidates to treat the interview as a two-way conversation. [[booz]]",
         "**The best question comes from the talk itself.** Write down one thing the interviewer said, and ask about it at the end."
       ],
       breaks: [
@@ -263,7 +263,7 @@
       group: "after",
       imp: "more",
       title: "Thank-you notes and follow-up timing",
-      why: "It comes after every round, and it costs minutes. A note rarely decides, since only 16% of hiring managers in a LinkedIn survey named a missing one as a top mistake, but it can tip a close call. [[li_mistakes]]",
+      why: "It comes after every round, it costs minutes, and knowing when to follow up lets you wait without worry. A note rarely decides, since only 16% of hiring managers in a LinkedIn survey named a missing one as a top mistake, but it can tip a close call. [[li_mistakes]]",
       what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse, a hiring software vendor, puts the average US time to fill a job at about 62 days in its customers' data, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]] The follow-up timing below is common career-guide advice, not a measured rule.",
       table: {
         head: ["When", "Do this"],
@@ -276,7 +276,7 @@
         ]
       },
       more: [
-        "**Why this tag.** It comes after every round, and it costs minutes. The newest survey on thank-you notes is old: in 2017, 80% of HR managers called them helpful, but HR managers said only 24% of applicants sent one. [[rh_thanks]] In a LinkedIn survey of 1,024 hiring managers, reported by CNBC in 2024 with no published method, only 16% named a missing note as a top mistake, the lowest of ten. [[li_mistakes]] So a note rarely decides, but it can tip a close call.",
+        "**The surveys.** The newest survey on thank-you notes is old: in 2017, 80% of HR managers called them helpful, but HR managers said only 24% of applicants sent one. [[rh_thanks]] The LinkedIn survey asked 1,024 hiring managers, and CNBC reported it in 2024 with no published method. A missing note came last of its ten mistakes. [[li_mistakes]]",
         "**The same day beats the next day.** In Ashby's data, about two in three interview scorecards (66%, or 70% where its AI notetaker was used) are submitted within 24 hours, so a note that arrives later can't shape most of them. [[ashby]]",
         "**Being ghosted is common.** In Greenhouse's 2026 survey, 81% of US job seekers had been turned down for a job in the past year without ever speaking to anyone there, human or AI, and among those who got an interview, the most common complaint was being ghosted (45%). [[hrdive_ghost]] Amazon is an exception that names its dates: a decision within 2 business days after a phone screen, and within 5 after the final loop. [[amz]] Remote jobs fill faster than onsite ones: 49 days against 68 in Greenhouse's data. [[gh_tth]]"
       ],

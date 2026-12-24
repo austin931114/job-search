@@ -22,6 +22,7 @@ window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic:
   sources: {
     e_gl: { g: "Companies that publish how they interview", t: "GitLab handbook: interviewing for Customer Support", u: "https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/" },
     e_ph: { g: "Companies that publish how they interview", t: "PostHog handbook: Technical Support Engineer hiring", u: "https://posthog.com/handbook/people/hiring-process/support-hiring" },
+    e_auto: { g: "Companies that publish how they interview", t: "Automattic: the hiring process, with a practical test or a trial (read 2026-12-23)", u: "https://automattic.com/work-with-us/" },
     a_guide: { g: "Companies that publish how they interview", t: "Amazon: interview guide (April 2025), read 2026-12-23", u: "https://www.aboutamazon.com/news/workplace/amazon-interview-guide" },
     a_loop: { g: "Companies that publish how they interview", t: "Amazon: the interview loop, with its tips for good answers (read 2026-12-23)", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop" },
     a_nofb: { g: "Companies that publish how they interview", t: "Amazon: interview prep for students in technical jobs, with its answer on feedback (read 2026-12-23)", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/additional-tech" },
@@ -62,7 +63,6 @@ window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic:
     i_faults: { g: "Interviewers and support managers", t: "Hacker News: what was broken in rounds like these, from someone who sat them (2022)", u: "https://news.ycombinator.com/item?id=33346549" },
     i_school: { g: "Interviewers and support managers", t: "The founder of an engineering school on Hacker News: what employers said about the graduates (2022)", u: "https://news.ycombinator.com/item?id=33360114" },
     i_sager: { g: "Interviewers and support managers", t: "Elastic's support director: four tips for getting hired (PowerToFly, 2021)", u: "https://powertofly.com/up/4-tips-for-getting-hired-at-elastic" },
-    i_msblog: { g: "Interviewers and support managers", t: "A Microsoft support engineer on what makes a good one (2012)", u: "https://learn.microsoft.com/en-us/archive/blogs/joscon/a-dying-breed" },
     c_ms1: { g: "Candidate accounts, one person each", t: "Microsoft support engineer (2021)", u: "https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer/" },
     c_ms2: { g: "Candidate accounts, one person each", t: "Microsoft support engineer, web apps (2022)", u: "https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer-2/" },
     c_az: { g: "Candidate accounts, one person each", t: "Azure networking support engineer: advice from a Microsoft engineer who runs interviews (Blind, 2022)", u: "https://www.teamblind.com/post/Prepararion-for-Support-Engineer-Support-Escalation-Engineer-role---Azure-Networking-Support-Engineer-in-MICROSOFT-fjE0N5dF" },
@@ -97,7 +97,6 @@ window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic:
     c_jp17: { g: "Candidate accounts, one person each", t: "AWS Cloud Support Engineer in Japan, hired from college (interviews in October 2017, in Japanese)", u: "https://syukatsu-kaigi.jp/companies/109052/screening_experiences/4837" },
     c_tam22: { g: "Candidate accounts, one person each", t: "AWS technical account manager: how deep the questions go, and what rating yourself does (Blind, 2022)", u: "https://www.teamblind.com/post/aws-sr-tam-loop-technical-questions-depth-s5t5yr41" },
     c_jp: { g: "Candidate accounts, one person each", t: "AWS Cloud Support Associate in Japan, not hired (2024, in Japanese)", u: "https://note.com/lofty_yarrow9599/n/n576306238332" },
-    c_ais: { g: "Candidate accounts, one person each", t: "Automattic support engineer, hired after a paid trial (2015)", u: "https://ais.blog/becoming-happiness-engineer/" },
     j_glresp: { g: "The daily work, and how teams handle tickets", t: "GitLab handbook: support engineer responsibilities", u: "https://handbook.gitlab.com/handbook/support/support-engineer-responsibilities/" },
     j_ph: { g: "The daily work, and how teams handle tickets", t: "PostHog handbook: how support works", u: "https://posthog.com/handbook/support/customer-support" },
     j_mdbts: { g: "The daily work, and how teams handle tickets", t: "MongoDB: three engineers of its technical services team on their work (2022, updated 2023)", u: "https://www.mongodb.com/company/blog/culture/solving-complex-technical-challenges-mongodbs-technical-services-team" },

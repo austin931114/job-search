@@ -758,16 +758,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Your team runs the same support assistant on the OpenAI API and on the Claude Messages API. Every request starts with 5,000 tokens of policy text and tool definitions that never change, then the user's question. Prompt caching lets the provider reuse its work on the opening part of a prompt when the next request starts the same way, so repeat calls cost less and answer sooner. Which two statements are true (checked 2026-12-23)? (Select 2)",
     "o": [
-      "On the OpenAI API, caching is on by default for supported models. On the Claude Messages API, you turn it on with `cache_control`, once at the top level of the request or on blocks you choose.",
+      "OpenAI caches by default on supported models; on the Claude Messages API you turn it on with `cache_control`.",
       "Both APIs find a repeated block anywhere in the prompt, so the order of the parts does not matter.",
-      "On both, a cache hit needs the opening part of the prompt to match exactly, so the fixed text goes first and anything that changes per request, such as a timestamp, goes after it.",
+      "Both need the opening part to match exactly, so fixed text goes first and a timestamp goes after it.",
       "On the Claude API a cached prefix lasts 24 hours by default, so a job that runs once a day reuses it."
     ],
     "a": [
       0,
       2
     ],
-    "e": "The rule is the same on both: fixed parts first, changing parts last, because only an exact opening part is reused. OpenAI caches by default on supported models, from 1,024 tokens on GPT-5.6 and later. On the Claude Messages API you opt in, and a prompt below the model's minimum (512 tokens on Claude Opus 5.6) runs without caching and without an error. The usage shows hits as `cached_tokens` or `cache_read_input_tokens`.",
+    "e": "The rule is the same on both: fixed parts first, changing parts last, because only an exact opening part is reused. OpenAI caches from 1,024 tokens on GPT-5.6 and later. On the Claude Messages API you opt in, once at the top level of the request or on blocks you choose, and a prompt below the model's minimum (512 tokens on Claude Opus 5.6) runs without caching and without an error.",
     "w": [
       "",
       "Caching works only on the opening part of the prompt. Text that changes early in the prompt makes everything after it miss the cache.",
@@ -864,8 +864,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A teammate's prototype finds similar documents with a FAISS IVF index (`nlist` 4,096, `nprobe` 8). FAISS is an open-source library for vector search. The documents now move to Azure AI Search. Which two statements are true (checked 2026-12-23)? (Select 2)",
     "o": [
-      "Azure AI Search offers HNSW, an approximate graph index, and exhaustive KNN, an exact scan of every vector, but not IVF, so you tune HNSW's `m`, `efConstruction` and `efSearch` instead of `nlist` and `nprobe`.",
-      "To see how many true neighbors the approximate search misses, you run the same queries with `\"exhaustive\": true` on the HNSW field and compare the results.",
+      "It offers HNSW and exhaustive KNN but not IVF, so you tune HNSW's settings instead of `nlist` and `nprobe`.",
+      "To count the neighbors that HNSW misses, run the same queries with `\"exhaustive\": true` and compare the results.",
       "You set `nprobe` to 8 in the vector profile, so each query visits as many clusters as in the prototype.",
       "You choose exhaustive KNN for the large index, because it is the faster approximate method."
     ],
@@ -873,7 +873,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       0,
       1
     ],
-    "e": "IVF splits the vectors into `nlist` clusters and searches only the `nprobe` nearest ones, so a small `nprobe` is fast but can miss neighbors. HNSW links each vector to near neighbors in a graph with layers. Both are approximate: they give up a little accuracy for speed. Azure AI Search offers HNSW and exhaustive KNN, which checks every vector, so it is exact but slow on large sets. That makes it the yardstick for HNSW.",
+    "e": "IVF splits the vectors into `nlist` clusters and searches only the `nprobe` nearest ones, so a small `nprobe` is fast but can miss neighbors. HNSW links each vector to near neighbors in a graph with layers, tuned with `m`, `efConstruction` and `efSearch`. Both are approximate: they give up a little accuracy for speed. Exhaustive KNN checks every vector, so it is exact but slow on large sets. That makes it the yardstick for HNSW.",
     "w": [
       "",
       "",

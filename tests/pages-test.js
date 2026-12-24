@@ -3,7 +3,7 @@
 // Run from the repository root: node tests/pages-test.js
 // It touches no file, starts no server and sends nothing: a request ends in a list that the test reads.
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm');
+const fs = require('fs'), path = require('path'), vm = require('vm'), { spawnSync } = require('child_process');
 const SITE = path.join(__dirname, '..', 'site');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -96,7 +96,9 @@ function visible(html) {
     await soon();
     check('opened as a file, a page sends nothing and keeps its log', !f.requests.length && !(f.Prep.load().outbox || []).length && f.Prep.load().log.length === 1);
   }
-  check('serve.js can be loaded for its rules without starting a server', typeof require('../serve.js').clean === 'function');
+  // The voice quiz takes the rules for a log entry from serve.js, so loading it must end by itself: a server would keep running.
+  const load = spawnSync(process.execPath, ['-e', "process.stdout.write(typeof require('./serve.js').clean)"], { cwd: path.join(__dirname, '..'), timeout: 5000, encoding: 'utf8' });
+  check('serve.js can be loaded for its rules without starting a server', load.status === 0 && load.stdout === 'function', load.signal || load.stderr || load.stdout);
 
   // ---------------------------------------------------------------- say it first: a quick review shows no answer before a tap
   {

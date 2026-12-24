@@ -191,7 +191,7 @@
         "Prepare one honest mistake with data, and what you changed afterwards."
       ],
       next: [
-        { q: "\"Was there another way to handle it?\"", a: "Yes: name one or two real options, such as running it as asked with a backup, or doing only the safe part, and why you chose yours: the risk, the time, or what the owner needed." },
+        { q: "\"Was there another way to handle it?\"", a: "Yes: name one or two real options, such as running it as asked with a backup, or doing only the safe part. Then say why you chose yours: the risk, the time, or what the owner needed." },
         { q: "\"How do you decide when to escalate?\"", a: "When the change is large, hard to undo, or touches money or customers, and the owner hasn't agreed. Otherwise I decide and tell people." },
         { q: "\"And if the owner says to run it anyway?\"", a: "Put the risk and the numbers in writing once, and ask for the decision in writing. If it is theirs to make, run it the safest way: a backup, a dry run and a small first batch." },
         { q: "\"What would you do in your first month?\"", a: "Learn how the numbers are made: the CRM, the reports, the jobs that run at night. Fix one small thing that people complain about." }
@@ -211,7 +211,7 @@
       title: "AI at work: specs, agents and checking the output",
       terms: ["ai-agent", "eval-set", "golden-case", "ab-test"],
       see: "support#t-y-ai se#t-evals",
-      what: "All three postings we read in full make AI part of the job. Clipboard wants you to write specs and prompts, supervise AI agents, and check their output before it touches production data. [[clip_job]] Kin wants QA of AI agents and A/B tests of models, prompts or workflows. [[kin_job]] Leidos lists ChatGPT and Claude among the required skills. [[leidos_job]]",
+      what: "These jobs ask you to work with AI tools and to check what they produce. Clipboard wants you to write specs and prompts, supervise AI agents, and check their output before it touches production data. [[clip_job]] Kin wants QA of AI agents and A/B tests of models, prompts or workflows. [[kin_job]] Leidos lists ChatGPT and Claude among the required skills. [[leidos_job]]",
       table: {
         head: ["Step", "What you do", "What it catches"],
         rows: [
@@ -247,7 +247,7 @@
       ],
       q: "\"How do you check the work of an AI agent before it changes our CRM?\"",
       a: "I start before the agent does anything, with a short spec: the task, the inputs, the rules, and what a correct result looks like. Then I write test cases whose answers I know, and I keep some aside that the agent never sees while I build. I let it work one step at a time, and I read each result before the next step. I don't let it write to the CRM directly. It produces a list of proposed changes first, as a dry run. I check that list against my test cases, look at a random sample by hand, and count how many it got right on the cases it never saw. Anything it isn't sure about goes to a review list for a person. Only then do I apply the changes, in a small batch first, with a backup so I can undo them. And I report the result with the number of cases behind it, not just \"it works\".",
-      short: "I start with a short spec, and test cases whose answers I know, some of which the agent never sees. I don't let it write to the CRM directly: first it gives me a list of proposed changes. I check that list against my test cases, read a random sample by hand, and send unsure cases to a person. Then I apply a small batch, with a backup to undo it.",
+      short: "I start with a short spec, and test cases whose answers I know, some of which the agent never sees. I don't let it write to the CRM directly: first it gives me a list of proposed changes. I check that list against my test cases, read a random sample by hand, and send unsure cases to a person. Then I apply a small batch first, with a backup to undo it.",
       points: ["**Spec first.** The task, the inputs, the rules, and what a correct result looks like.", "**Known answers.** Test cases you can score, with some the agent never sees while you build.", "**Dry run.** The agent lists its proposed changes; it doesn't write to the CRM directly.", "**Sample and review.** Read a random sample by hand, and send unsure cases to a person.", "**Small batch, backup.** Apply a few changes first, keep a way to undo them, and report the score with the number of cases."],
       basis: "sample",
       s: "clip_job kin_job gtmsearch"
@@ -387,7 +387,7 @@
         "**Google's rules for bulk senders** (5,000 or more messages a day to Gmail): set up SPF, DKIM and DMARC, offer one-click unsubscribe, and keep the spam rate low. [[gmail_rules]]"
       ],
       breaks: [
-        "Dividing by emails sent instead of delivered, so the spam rate looks safer than it is and bounces hide inside the reply rate.",
+        "Dividing by emails sent instead of delivered, so bounces make the spam rate look safer than it is and the reply rate look worse.",
         "Taking credit for pipeline that sellers would have found anyway.",
         "Sending a large campaign from the main company domain on day one."
       ],
@@ -531,12 +531,12 @@
       q: "\"What's the difference between a Red team and a gate review?\"",
       a: "A gate review is a decision: do we keep spending money on this pursuit, or stop? Leaders make it, with the facts on value, chance of winning and cost to bid. A Red team is a review of the proposal itself. A group reads the draft the way the government evaluators will, predicts how it will be scored, and recommends changes. So the gate decides whether we go on, and the Red team makes the bid better. In Shipley's method the color teams sit between the gates. As the analyst, I'd schedule both, make sure the reviewers get the materials in time, record the findings, and track each one until it's closed. I'd also ask early which colors this company uses, because companies may use the names differently.",
       short: "A gate review is a decision: do we keep spending money on this pursuit, or stop? Leaders make it. A Red team reviews the proposal itself: a group reads the draft the way the government evaluators will, predicts how it will be scored, and recommends changes. As the analyst, I'd schedule both, get the materials out on time, and track every finding until it's closed.",
-      points: ["**Gate review.** Leaders decide whether to keep spending money on the pursuit, or stop.", "**Red team.** Reviewers read the draft as the government evaluators will, predict the score, and recommend changes.", "**How they fit.** The gate decides if you go on; the Red team makes the bid better, between the gates.", "**Your part.** Schedule both, send the materials in time, record the findings, and track each one to closed.", "**Ask early.** Which colors this company uses, because companies may use the names differently."],
+      points: ["**Gate review.** Leaders decide whether to keep spending money on the pursuit, or stop.", "**Red team.** Reviewers read the draft as the government evaluators will, predict the score, and recommend changes.", "**How they fit.** The gate decides if you go on; the Red team makes the bid better, between gates in Shipley's method.", "**Your part.** Schedule both, send the materials in time, record the findings, and track each one to closed.", "**Ask early.** Which colors this company uses, because companies may use the names differently."],
       basis: "know",
       next: [
         { q: "\"Which color teams do you know, and what does each one check?\"", a: "Pink checks compliance and the win strategy, Red predicts how the proposal will be scored, and Gold checks that the changes are in before the decision to submit. [[shipley]] Blue looks at the capture plan, Black Hat at what the competitors will likely offer, and Green at the price. Companies may use other colors, so I'd ask which ones you use." },
         { q: "\"How do you make sure the Red team's findings get fixed?\"", a: "I record each finding with an owner, track it until it's closed, and check at Gold that the change is in. [[shipley]] Red also has to come early enough to leave time for the changes. A finding that nobody checks at Gold can go out with the proposal." },
-        { q: "\"Would you lead these reviews?\"", a: "I'd expect to support them, not lead them: book the people, send the materials, record the findings, and track each one to closed. In one posting, the analyst also helps with content reviews and coordinates the input. [[capture_job]] So I'd ask who leads the reviews here, and what the analyst does in them." }
+        { q: "\"Would you lead these reviews?\"", a: "I'd expect to support them, not lead them: book the people, send the materials, record the findings, and track each one to closed. In one posting, the analyst also helps run Black Hat reviews, helps with content reviews and coordinates the input. [[capture_job]] So I'd ask who leads the reviews here, and what the analyst does in them." }
       ],
       s: "shipley"
     },
@@ -629,7 +629,7 @@
       imp: "less",
       title: "What to keep short, and what you can leave out",
       terms: ["on-target-earnings"],
-      what: "Some subjects look important for these jobs but rarely come up in the interviews we read. That is not proof that they never come up, so learn the words and the logic, and keep them short. Two can be left out, because the postings give them to other teams or don't need them.",
+      what: "Some subjects look important for these jobs but rarely come up in the interviews we read. For most of them, learn the words and the logic, and keep them short. Two can be left out.",
       table: {
         head: ["Subject", "Tag", "Why"],
         rows: [
@@ -649,8 +649,8 @@
       ],
       q: "\"What does OTE mean, and why does sales operations care?\"",
       a: "OTE means on-target earnings: what a seller earns in a year at exactly 100% of quota, base pay plus variable pay. How much of it is variable differs by role and company, so ask. Sales operations cares because the plan has to fit the quota. If quotas are set too high, few people reach them, and good sellers leave. If they're too low, the company pays a lot for sales it would have made anyway. Operations often runs the numbers behind that: how many people reach quota, how much the plan costs at different outcomes, and whether accelerators above quota and clawbacks for early cancellations work as intended. For an analyst interview, I'd know these words and the logic, and leave the detailed commission math to the job itself.",
-      short: "OTE is on-target earnings: what a seller earns in a year at exactly 100% of quota, base pay plus variable pay. Sales operations cares because the pay plan has to fit the quota. Too high, and few people reach it and good sellers leave; too low, and the company pays a lot for sales it would have made anyway. So we check how many reach quota and what the plan costs.",
-      points: ["**The meaning.** What a seller earns in a year at 100% of quota: base plus variable pay.", "**Quota too high.** Few people reach it, and good sellers leave.", "**Quota too low.** The company pays a lot for sales it would have made anyway.", "**What operations checks.** How many reach quota, and what the plan costs at different outcomes.", "**Two more words.** An accelerator pays more above quota; a clawback takes back commission already paid."],
+      short: "OTE is on-target earnings: what a seller earns in a year at exactly 100% of quota, base pay plus variable pay. Sales operations cares because the pay plan has to fit the quota. If the quota is too high, few people reach it and good sellers leave; if it's too low, the company pays a lot for sales it would have made anyway. Operations often checks how many reach quota and what the plan costs.",
+      points: ["**The meaning.** What a seller earns in a year at 100% of quota: base plus variable pay.", "**Quota too high.** Few people reach it, and good sellers leave.", "**Quota too low.** The company pays a lot for sales it would have made anyway.", "**What operations checks.** How many reach quota, and what the plan costs at different outcomes.", "**Two more words.** An accelerator pays a higher rate above quota; a clawback takes back commission already paid."],
       basis: "know",
       s: "varicent count"
     }

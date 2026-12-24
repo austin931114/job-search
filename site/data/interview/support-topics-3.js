@@ -118,10 +118,11 @@
       next: [
         { q: "\"So you don't know?\"", a: "\"Not yet. I know A and B for certain. By four o'clock I'll know whether it's C.\"" },
         { q: "\"Can you at least give me a guess?\"", a: "\"My best guess is C, and I'd call it a guess. Please don't change anything because of it yet.\"" },
-        { q: "A customer calls in five minutes about a product you've never used. What do you do?", a: "Use the five minutes for three things: read the ticket and its history, open the product's overview page for its main parts, and search for the error text. On the call, say it plainly: \"I'm new to this part, so I'll ask a few questions, and bring in a colleague if we need one.\" Then use the method: what's broken, since when, what changed. A prep vendor places this question in the problem-solving round of Microsoft support interviews. [[r_qtsec]]" },
+        { q: "A customer calls in five minutes about a product you've never used. What do you do?", a: "Use the five minutes for three things: read the ticket and its history, open the product's overview page for its main parts, and search for the error text. On the call, say it plainly: \"I'm new to this part, so I'll ask a few questions, and bring in a colleague if we need one.\" Then use the method: what's broken, since when, what changed." },
         { q: "Where do you start on an issue you know nothing about?", a: "With what the user sees, not with the product's insides: the exact error, the steps, the time. Then look for the same error in the known issues and the docs, and find out who owns that part. Tell the customer what you know, what you're checking, and when you'll be back." }
       ],
       deep: [
+        "Practice the call in five minutes about a product you've never used. A prep vendor places it in the problem-solving round of Microsoft support interviews. [[r_qtsec]]",
         "Even \"we're still working on it\" is an update, as long as it comes when you said it would. [[j_ph]]",
         "If you're waiting for the customer, it's still your ticket. Send a friendly reminder. Your request isn't at the top of their list. [[j_updates]]"
       ],
@@ -281,8 +282,8 @@
       ],
       basis: "know" },
 
-    { id: "t-proof", group: "tools", imp: "less", title: "Proof that someone else can read",
-      why: "Less important: you practice it inside \"The customer role play\" and \"The written ticket exercise\", where you have to ask for the right thing in one message. One question in the question bank comes close: what you collect for a problem that comes and goes, from a prep vendor's list for Microsoft support interviews. [[r_qtsec]]",
+    { id: "t-proof", group: "tools", imp: "more", title: "Proof that someone else can read",
+      why: "More important: 13 of 17 saved support engineer postings ask you to reproduce a problem or to give engineers evidence they can act on (our count). You practice it inside \"The customer role play\" and \"The written ticket exercise\". One question in the question bank comes close, from a prep vendor's list for Microsoft support interviews. [[r_depth r_qtsec]]",
       what: "Support runs on evidence that travels: from the customer to you, and from you to an engineer. Three kinds cover most cases. A `curl` command shows what the server answers. A HAR file is the browser's recording of every request on a page. A request ID points to one line in a log.",
       short: "As little as I can, and exactly what I'll use: one failed request with its address, time and zone, full error text and request ID, because the ID takes me straight to one line in the logs. If it only fails in the browser, I ask for a HAR file, a recording of every request the page made, and warn them that it can hold login tokens. I tell them why I need each thing.",
       points: ["I ask for as little as I can, and only what I'll use.", "I ask for one failed request: address, time with its zone, full error text, request ID.", "I ask for the output of one command if I'm not sure it's on our side.", "If it fails only in the browser, I ask for a HAR file, warn about login tokens, and say how to take them out.", "I tell them the question behind each thing I ask for."],
@@ -373,7 +374,7 @@
           ["AWS network engineer, 2022", "Wrote 26 stories and used 16. Paid a coach for practice interviews. Went to interviews at other companies for practice. [[c_nde]]"],
           ["AWS Cloud Support Engineer, 2022", "Practiced stories in the order situation, task, action, result. The technical part went poorly, and the offer came anyway. [[c_l4]]"],
           ["AWS support, from college, 2021", "Added no new topics after the online test, and went through the list again and again. Their tips: read out loud, use a mirror, and ask yourself the questions. [[c_csa21]]"],
-          ["Automattic support, 2015", "Had read the public support forum and knew what people struggle with. [[c_ais]]"]
+          ["Automattic support, 2015", "Had read the public support forum and knew what people struggle with. (A personal blog, not linked.)"]
         ] },
       breaks: [
         "You add new topics until the last day.",

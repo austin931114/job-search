@@ -388,7 +388,7 @@ dealbreakers:
   # coding interviews, travel up to about 30%, and well-paid data center technician
   # work are flags now (see modes/_profile.md, Flags).
   - "On-site or hybrid work location outside Northern Virginia (Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them). Washington DC and anywhere in Maryland are a hard no. Fully remote in the US is fine."
-  - "Any line in the 'Hard limits' section of the private profile, ../private/career-profile/profile-private.md from career-ops/ (at the repository root: private/career-profile/profile-private.md). Read that section before the dealbreaker gate; it says how to record a hit."
+  - "Any line in the 'Hard limits' section of the private profile, ../private/career-profile/profile-private.md from career-ops/ (at the repository root: private/career-profile/profile-private.md). Read that section before the dealbreaker gate; it says how to record a hit. If the file is missing, an unattended run stops there."
   - "Senior, staff, principal, or director level, or base pay mostly above $150,000."
   # The Amazon and AWS rule was lifted by the owner on 2026-12-22.
   - "Low-pay remote-hands, cabling-only, field service, or licensed electrical trade work."

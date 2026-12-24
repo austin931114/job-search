@@ -180,7 +180,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "In the Claude API the prefix runs in the order tools, system, messages, up to a block marked `cache_control`. A hit needs an exact match; a change invalidates that level and everything after it. The default lifetime is 5 minutes, refreshed on each use, with a 1-hour option (as of December 2026). In the Claude Messages API you opt in with `cache_control`, once at the top level or on up to 4 blocks. The OpenAI API caches by default on supported models, for a prefix of at least 1,024 tokens on GPT-5.6 and later, and cached input costs up to 95 percent less, while writing the cache on those models costs 1.25 times the input price, or 2.5 times for the 12-hour lifetime (checked 2026-12-23).",
     "ex": "Keep the long system prompt and tool list fixed at the start; put the timestamp and user question after the breakpoint.",
     "vs": "Response caching in your app: stores full answers. Prompt caching only reuses the input prefix; the model still generates a new answer.",
-    "test": "Say what breaks a cache hit: any change before the breakpoint, such as a timestamp or reordered tools.",
+    "test": "Say what breaks a cache hit: any change before the breakpoint, such as a timestamp or reordered tools. The usage numbers show a hit: `cached_tokens` at OpenAI, `cache_read_input_tokens` at Claude.",
     "see": [
       "system-prompt",
       "llm-token",

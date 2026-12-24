@@ -187,7 +187,7 @@
       group: "agency",
       imp: "more",
       title: "The right to represent, and duplicate submissions",
-      why: "Every agency submission needs one, and a duplicate can sink you: by one recruiting firm's account, many clients reject a person whom two agencies submitted rather than settle a fee dispute between them. [[leon_dup]]",
+      why: "Every agency submission needs one, and a duplicate can sink you: by one recruiting firm's account, many clients reject a candidate sent by two agencies rather than settle the fee dispute between them. [[leon_dup]]",
       terms: ["right-to-represent", "duplicate-submission"],
       what: "A right to represent (RTR) is your written permission for one agency to submit you to one named client for one named job. A good one names the end client, the job title or requisition number, the rate and tax type, and an end date. Virginia's state IT program asks suppliers to upload one with each candidate. [[vita_sa]] Public program forms, such as Michigan's, ask only for the job's posting number and your yes, and an email reply is enough [[mi_rtr]], so the client, the rate and the end date are there only if you ask for them. One recruiting firm says that an RTR for one position usually lasts 30 to 90 days, and calls a broad RTR that covers many roles for 6 to 12 months the risky kind. [[leon_rtr]] If two agencies submit you to the same job, client systems often catch it by matching your name with your email, phone or other details. [[workday_dup beeline_dup]]",
       table: {

@@ -43,7 +43,7 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 
 ## Hard DQ Criteria -- instant FAIL (< 3.0)
 Narrowed 2026-12-18 (owner: "apply as many as possible ... if anything might be good, then it's worth to apply").
-- Any line in the "Hard limits" section of the private profile. Read that section too, before the first posting: `../private/career-profile/profile-private.md` from `career-ops/` (at the repository root: `private/career-profile/profile-private.md`). It says how to record a hit. If the file is missing, say so and ask the owner
+- Any line in the "Hard limits" section of the private profile. Read that section too, before the first posting: `../private/career-profile/profile-private.md` from `career-ops/` (at the repository root: `private/career-profile/profile-private.md`). It says how to record a hit. If the file is missing, say so and ask the owner; an unattended run stops there and leaves the postings waiting
 - Senior, staff, principal, or director level, or base mostly above $150,000
 - Any new Amazon or AWS posting while the Amazon assessment is open
 - Low-pay remote-hands, cabling-only, field service, or licensed electrical trade work
