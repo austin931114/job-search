@@ -1,6 +1,6 @@
 # Topics the cards need and the site does not teach yet
 
-As of 2026-12-23, evening. Every card ends its site topics with a "Missing from the site" list. This page joins all of them: 183 items on 87 of the 123 cards. The other 36 cards have nothing missing. It replaces the older lists that stood in the three card indexes before the site gained its gap topics the same day; those lists are in the git history.
+As of 2026-12-23, evening. Every card ends its site topics with a "Missing from the site" list. This page joins all of them: 182 items on 86 of the 123 cards. The other 37 cards have nothing missing. It replaces the older lists that stood in the three card indexes before the site gained its gap topics the same day; those lists are in the git history.
 
 How to read it:
 
@@ -56,7 +56,6 @@ One line for each job, best tracker score first.
 - [Comcast (FreeWheel)](comcast-freewheel-data-engineer-2.md) #5: Teradata, one of the platforms the team manages. Also reading a Spark job in Scala, though the posting accepts Python.
 - [SingleStore](singlestore-support-engineer.md) #11: SingleStore's memory limits, a leaf that runs out of memory, and a stalled pipeline from Kafka or S3.
 - [Spreedly](spreedly-support-engineer.md) #56: payment routing rules and a retry on a second gateway, faults inside the mobile Checkout SDKs, and Ruby on Rails stack traces. Also the card vault, 3DS2, decline and error mapping, and the account updater, which the posting does not name.
-- [Productsup](productsup-delivery-consultant.md) #81: XSLT and XPath basics (templates, match and select, for-each, choose), the posting's core task.
 - [Torc Robotics](torc-robotics-application-integration-engineer-1.md) #83: GitHub organization administration: rulesets, required reviews and audit logs.
 - [Databento](databento-technical-support-engineer-l1.md) #161: developer community work: answers in Slack and Reddit, tutorials and blog posts.
 - [Alarm.com, Program Manager, Corporate IT](alarmcom-program-manager-corporate-it.md) #69: UiPath robots (what to automate, where they break), and a business impact analysis for an infrastructure change.

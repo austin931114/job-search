@@ -15,6 +15,7 @@ window.CARD["productsup-delivery-consultant"] = {
  "line": "a 30-minute talent acquisition screen with behavioral questions (the pay range is shared there), then a Professional Services hiring manager, likely a practical data task, then team or cross-functional conversations; about 3 to 4 rounds over 2 to 8 weeks.",
  "risk": "XSLT, the job's core tool, is not on your CV (the posting accepts the aptitude to pick it up quickly), and pay for this entry-level (IC1) job is not posted until the first interview.",
  "first": [
+  "ind-xslt",
   "ind-commerce",
   "code-data",
   "quality"
@@ -23,7 +24,7 @@ window.CARD["productsup-delivery-consultant"] = {
   "What decides it: careful, hands-on data transformation. The IC1 Delivery Consultant handles managed-service and channel tickets, builds mappings and XSLT transformations, sets up and maintains channels, keeps internal tools and documentation current, and escalates anything outside the defined scope at once; CSMs own the accounts and revenue (as of 2026-12-22).",
   "The first screen is fast and scored. In April 2026 a 30-minute talent acquisition call opened with an elevator pitch and two behavioral questions (team communication, managing pushback, how peers see you), then asked for strengths; it ended at about 15 minutes with an automated rejection, and the candidate felt a strict scorecard was used (as of 2026-05-29) [candidate reports only]. Have a 60-second pitch and 2-minute stories ready.",
   "The one exercise: take a messy product file (CSV or XML), map it to Google Merchant Center's required attributes (id, title, description, link, image_link, availability, price) (as of 2026-12-23), fix bad values, and say how you checked every row. A practical task is likely but not reported for this job [inferred from JD]; a 2025 sales loop had a practical exercise or presentation tied to daily work (as of 2026-04-09) [candidate reports only].",
-  "Learn XSLT basics before the hiring manager round: template rules that match patterns, and XPath to select nodes (as of 2026-12-23). The posting accepts familiarity with XSLT or the aptitude to pick it up quickly (as of 2026-12-22).",
+  "Learn XSLT basics before the hiring manager round: template rules that match patterns, and XPath to select nodes (as of 2026-12-23). The site's topic \"XSLT and XPath: turn one product feed into another\" has a worked feed and an exercise you can run on a Mac. The posting accepts familiarity with XSLT or the aptitude to pick it up quickly (as of 2026-12-22).",
   "Biggest gap: XSLT and e-commerce feed tools are not on your CV (as of 2026-12-22). Answer: \"I have not written XSLT in production. I transform messy structured data all the time: in the Proptimal pipeline, rows read from a rent roll went from 40 to all 301 because I checked counts against the source. I have started on XSLT and XPath; here is a small transform I wrote.\" Say the last part only once it is true.",
   "Why us: Productsup sends product data for more than 1,000 companies to more than 2,500 channels, over two trillion products a month (as of 2026-12-23). In 2026 it shipped tools for AI shopping: AI Enrich, AI Visibility, Productsup Kai and Productsup Studio (as of 2026-12-23). Your data quality and LLM work fits where feeds are going.",
   "Confirm early: the IC1 pay range comes in the first interview, says the application form (as of 2026-12-23); the evaluation report estimates $60,000 to $85,000 for entry implementation jobs, which is not a sourced figure. The job is remote on the US East Coast, still open (as of 2026-12-23).",
@@ -76,6 +77,20 @@ window.CARD["productsup-delivery-consultant"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-xslt"
+   ],
+   "why": "the posting's core task: templates, paths, loops, conditions and variables, with a worked product feed."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-commerce"
+   ],
+   "why": "the daily work: mapping a client's data to a channel's feed rules, and why items are rejected; also marketplace listings, and AI shopping in plain words."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "code-data"
    ],
    "why": "mapping and transforming structured files."
@@ -86,13 +101,6 @@ window.CARD["productsup-delivery-consultant"] = {
     "quality"
    ],
    "why": "double-checking details, and counts against the source."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "ind-commerce"
-   ],
-   "why": "the daily work: mapping a client's data to a channel's feed rules, and why items are rejected; also marketplace listings, and AI shopping in plain words."
   },
   {
    "tier": "more",
@@ -189,7 +197,5 @@ window.CARD["productsup-delivery-consultant"] = {
    "why": "."
   }
  ],
- "missing": [
-  "XSLT and XPath basics: templates, match and select, value-of, for-each, choose, variables. The posting's core task."
- ]
+ "missing": []
 };

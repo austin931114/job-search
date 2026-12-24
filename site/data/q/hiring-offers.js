@@ -103,7 +103,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "A W2 contract pays $50 an hour, with no benefits. A full year has 2,080 hours. Which salary, in a job with typical benefits, is worth about the same?",
+    "q": "A W2 contract (you are the agency's employee) pays $50 an hour, with no benefits. A full year has 2,080 hours. Which salary, in a job with typical benefits, is worth about the same?",
     "o": [
       "About $112,000",
       "About $104,000",
@@ -135,7 +135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Then I'd rather skip the contract, and ask the client to hire me directly today.\""
     ],
     "a": [1],
-    "e": "Converting is a maybe, so a lower rate pays for something that nobody has promised. The client usually owes the agency a fee for hiring you early, and it ends with time: at KORE1, an IT staffing firm, after 1,040 hours, about six months (October 2026). So ask for the timing, the fee and the salary band in writing.",
+    "e": "Converting is a maybe, so a lower rate pays for something that nobody has promised. The client usually owes the agency a fee for hiring you early, which ends with time: at KORE1, an IT staffing firm, after 1,040 hours, about six months (terms of October 2026). So ask for the timing, the fee and the salary band in writing.",
     "w": [
       "You give up money now for something that the client has not promised.",
       "",
@@ -252,7 +252,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "All three, because each of them can lead to a discrimination claim.",
       "The second, because it shows who holds a visa.",
       "None, because an employer may ask anything before an offer.",
-      "The third, unless a law or a government contract requires it."
+      "The third, because few jobs can depend on the status."
     ],
     "a": [3],
     "e": "The department calls the first two appropriate. It advises employers not to ask for citizenship or immigration status, except in the rare case that a law, regulation, executive order or government contract limits the job (fact sheet, April 2024). Documents come later, with Form I-9, after you accept an offer.",
@@ -418,12 +418,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A startup recruiter says: \"You get 10,000 options at a strike price of $2. Investors just paid $6 a share, so that's $40,000 for you.\" How do you count it when you compare offers?",
     "o": [
       "At $40,000, because investors have just paid that price.",
-      "At zero, with the $40,000 beside it as a hopeful case.",
+      "At zero for now, because you can't sell them at that price.",
       "At $60,000, because 10,000 shares at $6 are worth that.",
       "At $10,000 a year, because options usually vest over four years."
     ],
     "a": [1],
-    "e": "The strike price is what you pay for each share. For an incentive option, the law wants it at or above the fair value on the grant date, so on day one the gain is about zero. The $6 is for investors' shares, which are paid back first in a sale, and private shares are hard to sell.",
+    "e": "The strike price is what you pay for each share. For an incentive option, the law wants it at or above the fair value on the grant date, so on day one the gain is about zero. The $6 is for investors' shares, which are paid back first in a sale. Write the $40,000 beside it as a hopeful case.",
     "w": [
       "Investors buy shares with more rights, and yours are worth less.",
       "",
@@ -511,17 +511,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["solutions", "support"],
     "imp": { "solutions": "more", "support": "less" },
-    "q": "You interview as a solutions engineer and name three references. Your former team lead is not one of them. One of the interviewers used to work with that lead. What should you expect?",
+    "q": "You interview as a solutions engineer and name three references. Your former team lead is not one of them. One of the interviewers used to work with that lead. What do you prepare for?",
     "o": [
-      "They will ask you first, since the lead is not on your list.",
-      "They may ask the lead about you anyway, without telling you.",
-      "They will call only your three, since other calls don't count.",
-      "They will call nobody until you have accepted the offer."
+      "A call to you first, since the lead is not on your list",
+      "A quiet call to the lead, even though you didn't name them",
+      "Calls to your three only, since other opinions don't count",
+      "No calls at all until you have accepted the offer"
     ],
     "a": [1],
     "e": "In a survey of 103 pre-sales managers, published in 2023, 67% asked people they knew about a candidate, and 60% took formal references. You can't stop it, so tell the same true story in your resume, in the interview and to your references. Ask your references early, and send them the posting.",
     "w": [
-      "Some may, but many managers ask people they know, and you may never hear about it.",
+      "Some managers do that, but many just ask people they know, and you may never hear about it.",
       "",
       "More managers in the survey asked people they knew than took formal references.",
       "References usually come before the offer, or together with it."
@@ -607,7 +607,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "HR writes: \"For Form I-9, please bring your passport on day one.\" You'd rather show a driver's license and an unrestricted Social Security card. What is right?",
+    "q": "HR writes to a new hire: \"For Form I-9, please bring your passport on day one.\" The new hire would rather show a driver's license and an unrestricted Social Security card. What is right?",
     "o": [
       "Bring the passport, because HR decides which documents it accepts.",
       "Bring all three, because more proof makes the check faster.",

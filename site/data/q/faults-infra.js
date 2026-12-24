@@ -55,7 +55,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["netdeep"],
     "roles": ["support", "devops", "solutions"],
     "imp": { "support": "more", "devops": "more", "solutions": "less" },
-    "q": "People on the company's AWS Client VPN (a VPN for single laptops) sometimes can't reach a second network. Reconnecting often helps. What kind of fault is this, and what do you compare first?",
+    "q": "People on the company's AWS Client VPN (a VPN for single laptops) always reach the main network, but sometimes can't reach a second one. Reconnecting often helps. What kind of fault is this, and what do you compare first?",
     "o": [
       "It fails only sometimes: the routes of each subnet that the VPN is linked to",
       "It fails only sometimes: the size of the files that people send over the VPN",
@@ -127,22 +127,22 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["netdeep"],
     "roles": ["support", "devops", "solutions"],
     "imp": { "support": "more", "devops": "more", "solutions": "less" },
-    "q": "The same AWS command works on server A. On server B it fails with \"Signature expired\". The user, the keys and the network are the same. What do you compare first?",
+    "q": "Two servers and a database share one VPC. The server in subnet A connects to the database, the one in subnet B times out. Both servers have the same security group, and the database lets that group in. What do you compare first?",
     "o": [
-      "The dates on which the access keys of the user were created",
-      "The permissions that the user has on each of the servers",
-      "The firewall rules of the two servers for calls to AWS",
-      "The clocks of the two servers, for example with `date -u`"
+      "The route tables: subnet B may have no way to the database at all",
+      "The passwords: the app in subnet B may still use an old one",
+      "The security group: it may not let the server in subnet B call out",
+      "The network ACLs: they may treat the two subnets differently"
     ],
     "a": [3],
-    "e": "Every request to AWS carries a signature with the time. If the clock of a server is wrong, AWS refuses the request, even with good keys. Repair the time service and not just the clock, or the clock will be wrong again in a few weeks.",
+    "e": "It works here but not there, so cross out what both sides share: the security group, and the routes inside the VPC, which every subnet has. What can differ is the network ACL, the firewall of a subnet. Compare its rules in both directions, because it doesn't let replies through by itself.",
     "w": [
-      "Both servers use the same keys, and the keys work on A.",
-      "A permission belongs to the user and not to a server, and a missing one gives another error.",
-      "AWS answered with a message, so the call got through.",
+      "Every route table in a VPC has a route for the whole VPC, so this way is always there.",
+      "The database answers a wrong password with an error, and not with silence.",
+      "Both servers have the same group, so the same rules apply to both.",
       ""
     ],
-    "s": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html",
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
     "from": ["quiz-2026-12-24:fix-06"]
   },
   {
@@ -223,7 +223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["k8s"],
     "roles": ["devops", "support"],
     "imp": { "devops": "more", "support": "less" },
-    "q": "You update 10,000 servers in waves, and each server is down while it restarts. One app runs on 200 of them and needs 160 at its peak. How many of these 200 do you let one wave take?",
+    "q": "You update 10,000 servers in waves, and each server is down while it restarts. One app runs on 200 of them and needs 160 at its peak. How many of these 200 may one wave safely take?",
     "o": [
       "30, because a few more can fail on their own",
       "40, because 160 servers are enough for the peak",
@@ -247,7 +247,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["k8s"],
     "roles": ["devops", "support"],
     "imp": { "devops": "more", "support": "less" },
-    "q": "Three servers each hold a part of a cache in memory. The load balancer sends every request to the next server in turn. Saving an entry works, but most reads don't find it. What do you change?",
+    "q": "Three servers each hold a part of a cache in memory. The load balancer sends every request to the next server in turn. Saving an entry works, but seconds later about two reads in three don't find it. What do you change?",
     "o": [
       "Give each server more memory, so that entries aren't thrown out",
       "Let the load balancer choose the server by a hash of the key",
@@ -375,7 +375,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask the interviewer for the cause, so that you lose no more time"
     ],
     "a": [0],
-    "e": "Say openly that this path is a dead end. You're often stuck on something that you assumed, for example that the requests reach this server at all. PostHog asks candidates on its trial day to speak up early and to share what blocks them.",
+    "e": "Say openly that this path is a dead end. You're often stuck on something that you assumed, for example that the requests reach this server at all. PostHog asks candidates on its trial day to speak up early and to share what blocks them (page read in December 2026).",
     "w": [
       "",
       "They can't follow a silent search, and more of the same log rarely helps.",
@@ -399,7 +399,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A talk with slides about your best project, and the questions after it"
     ],
     "a": [1],
-    "e": "The SSH key is the clue: you will sign in to a server. GitLab describes its technical support interview like this: 90 minutes with live faults to repair and customer situations. If an invitation says less, ask the recruiter what you will do and what you may use.",
+    "e": "The SSH key is the clue: you will sign in to a server. GitLab describes its technical support interview like this (page read in December 2026): 90 minutes with live faults to repair and customer situations. If an invitation says less, ask the recruiter what you will do and what you may use.",
     "w": [
       "Puzzles need an editor or a whiteboard, not a login for a server.",
       "",
@@ -535,7 +535,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["k8s"],
     "roles": ["devops", "support"],
     "imp": { "devops": "more", "support": "less" },
-    "q": "A script reads a log line by line and counts the requests per user in a dictionary. The log grows from 1 to 10 million lines, with the same number of users. What happens to time and memory?",
+    "q": "A script reads a log line by line and counts the requests per user in a dictionary. The log grows from 1 million to 10 million lines, with the same number of users. What happens to time and memory?",
     "o": [
       "Time and memory both grow about ten times",
       "Time grows about ten times, memory stays about the same",
@@ -711,7 +711,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "To talk about pay and the start date: have your numbers ready"
     ],
     "a": [0],
-    "e": "Amazon calls this person the Bar Raiser: an interviewer with special training, from outside the hiring team, who keeps the standard the same in all teams. Amazon doesn't say that the questions differ, so prepare the same stories, with your own part and the result.",
+    "e": "Amazon calls this person the Bar Raiser (article from February 2025): an interviewer with special training, from outside the hiring team, who keeps the standard the same in all teams. Amazon doesn't say that the questions differ, so prepare the same stories, with your own part and the result.",
     "w": [
       "",
       "Amazon describes this person as a check on the standard, not as a way into another job.",
@@ -759,12 +759,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask to see the scale, and shape each answer to fit its top score"
     ],
     "a": [1],
-    "e": "A scale, also called a rubric, describes a strong, a fair and a weak answer. A trait is only a claim. An event with your own steps and a result is something that they can score. Google writes that it scores all candidates for a role on the same scale.",
+    "e": "A scale, also called a rubric, describes a strong, a fair and a weak answer. A trait is only a claim. An event with your own steps and a result is something that they can score. Google writes that it scores all candidates for a role on the same scale (guide updated in March 2026).",
     "w": [
       "The scale describes good answers, and energy is no evidence.",
       "",
       "More claims are still claims, and there is nothing to score in them.",
-      "Interviewers don't hand out the scale, and a real example scores well without it."
+      "The scale is a tool for the interviewers, and a real example scores well even if you never see it."
     ],
     "s": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices",
     "from": ["quiz-2026-12-24:fix-32"]

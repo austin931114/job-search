@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the 3 reports from 2025 and 2026 are for sales and engineering jobs, and Glassdoor's 6 customer-side reports date from 2022 or earlier and could not be read.
 **Process in one line:** a 30-minute talent acquisition screen with behavioral questions (the pay range is shared there), then a Professional Services hiring manager, likely a practical data task, then team or cross-functional conversations; about 3 to 4 rounds over 2 to 8 weeks.
-**Study first:** [Ecommerce: Shopify, product feeds and agentic commerce](../../site/subject.html?id=ind-commerce), [Practical code on messy data](../../site/subject.html?id=code-data), [Data quality](../../site/subject.html?id=quality)
+**Study first:** [XSLT and XPath: turn one product feed into another](../../site/subject.html?id=ind-xslt), [Ecommerce: Shopify, product feeds and agentic commerce](../../site/subject.html?id=ind-commerce), [Practical code on messy data](../../site/subject.html?id=code-data), [Data quality](../../site/subject.html?id=quality)
 **Biggest risk:** XSLT, the job's core tool, is not on your CV (the posting accepts the aptitude to pick it up quickly), and pay for this entry-level (IC1) job is not posted until the first interview.
 
 ## The 15-minute version (More important)
@@ -17,7 +17,7 @@
 - What decides it: careful, hands-on data transformation. The IC1 Delivery Consultant handles managed-service and channel tickets, builds mappings and XSLT transformations, sets up and maintains channels, keeps internal tools and documentation current, and escalates anything outside the defined scope at once; CSMs own the accounts and revenue (as of 2026-12-22; [1]).
 - The first screen is fast and scored. In April 2026 a 30-minute talent acquisition call opened with an elevator pitch and two behavioral questions (team communication, managing pushback, how peers see you), then asked for strengths; it ended at about 15 minutes with an automated rejection, and the candidate felt a strict scorecard was used (as of 2026-05-29; [7]) [candidate reports only]. Have a 60-second pitch and 2-minute stories ready.
 - The one exercise: take a messy product file (CSV or XML), map it to Google Merchant Center's required attributes (id, title, description, link, image_link, availability, price) (as of 2026-12-23; [14]), fix bad values, and say how you checked every row. A practical task is likely but not reported for this job [inferred from JD]; a 2025 sales loop had a practical exercise or presentation tied to daily work (as of 2026-04-09; [6]) [candidate reports only].
-- Learn XSLT basics before the hiring manager round: template rules that match patterns, and XPath to select nodes (as of 2026-12-23; [15]). The posting accepts familiarity with XSLT or the aptitude to pick it up quickly (as of 2026-12-22; [1]).
+- Learn XSLT basics before the hiring manager round: template rules that match patterns, and XPath to select nodes (as of 2026-12-23; [15]). The site's topic "XSLT and XPath: turn one product feed into another" has a worked feed and an exercise you can run on a Mac. The posting accepts familiarity with XSLT or the aptitude to pick it up quickly (as of 2026-12-22; [1]).
 - Biggest gap: XSLT and e-commerce feed tools are not on your CV (as of 2026-12-22; [16]). Answer: "I have not written XSLT in production. I transform messy structured data all the time: in the Proptimal pipeline, rows read from a rent roll went from 40 to all 301 because I checked counts against the source. I have started on XSLT and XPath; here is a small transform I wrote." Say the last part only once it is true.
 - Why us: Productsup sends product data for more than 1,000 companies to more than 2,500 channels, over two trillion products a month (as of 2026-12-23; [3]). In 2026 it shipped tools for AI shopping: AI Enrich, AI Visibility, Productsup Kai and Productsup Studio (as of 2026-12-23; [5]). Your data quality and LLM work fits where feeds are going.
 - Confirm early: the IC1 pay range comes in the first interview, says the application form (as of 2026-12-23; [18]); the evaluation report estimates $60,000 to $85,000 for entry implementation jobs, which is not a sourced figure. The job is remote on the US East Coast, still open (as of 2026-12-23; [1], [18]).
@@ -84,9 +84,10 @@ Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 mont
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
+- More important: [XSLT and XPath: turn one product feed into another](../../site/subject.html?id=ind-xslt) `ind-xslt`: the posting's core task: templates, paths, loops, conditions and variables, with a worked product feed.
+- More important: [Ecommerce: Shopify, product feeds and agentic commerce](../../site/subject.html?id=ind-commerce) `ind-commerce`: the daily work: mapping a client's data to a channel's feed rules, and why items are rejected; also marketplace listings, and AI shopping in plain words.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: mapping and transforming structured files.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: double-checking details, and counts against the source.
-- More important: [Ecommerce: Shopify, product feeds and agentic commerce](../../site/subject.html?id=ind-commerce) `ind-commerce`: the daily work: mapping a client's data to a channel's feed rules, and why items are rejected; also marketplace listings, and AI shopping in plain words.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs and feeds are named in the posting.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: the posting names data models twice.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: ticket work, escalation and internal documentation.
@@ -100,12 +101,11 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [SQL](../../site/subject.html?id=sql) `sql`, [Excel](../../site/subject.html?id=excel) `excel`, [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`, [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`, [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`, [DNS](../../site/subject.html?id=dns) `dns` (the DNS question was for an infrastructure job), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer`.
 - Can skip: none. No source shows a round that leaves a topic out. Kubernetes, Terraform and algorithm puzzles are left off because the posting does not ask for them (no reports either way).
 
-Missing from the site:
-- XSLT and XPath basics: templates, match and select, value-of, for-each, choose, variables. The posting's core task.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 
-- XSLT: use the answer in the first section, and write one small transform (CSV or XML to a Merchant Center feed) before the hiring manager round.
+- XSLT: use the answer in the first section, and write one small transform (a product XML file to a Merchant Center feed) before the hiring manager round. The site's XSLT topic has one to type, run and break.
 - E-commerce feeds: "I have not run product feeds, but the pattern is the one I use in data pipelines: a source, a target schema, rules, checks, and a rejection report."
 - Over-qualified for IC1: a deliberate move into delivery with a clear path ([1]); you want to learn the platform from the tickets up.
 - Pay: the range comes in the first interview (as of 2026-12-23; [16], [18]); hear it first, then give a number inside it (`hire-pay`).

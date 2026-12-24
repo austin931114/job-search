@@ -269,7 +269,8 @@ window.DATA_FILES = {
     "data/q/hiring-calls.js",
     "data/q/faults-infra.js",
     "data/q/program-work.js",
-    "data/q/ai-analyst-rounds.js"
+    "data/q/ai-analyst-rounds.js",
+    "data/q/hiring-offers.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
