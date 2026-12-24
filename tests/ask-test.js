@@ -16,6 +16,7 @@ const some = (list) => list.length + ': ' + list.slice(0, 8).join(', ');
 // page(search, box): the global object of a page. box: the saved progress of the browser. A script that the page adds to its
 // head is run from the site folder, and its name is kept in w.ran. made: the text of files that are not there, or null for one that is
 // missing.
+const SCRIPTS = {}, script = (f) => (SCRIPTS[f] = SCRIPTS[f] || new vm.Script(fs.readFileSync(path.join(SITE, f), 'utf8'), { filename: f }));
 function page(search, box, made) {
   box = box || {}; made = made || {};
   const node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {}, insertBefore() {}, removeChild() {} });
@@ -27,7 +28,7 @@ function page(search, box, made) {
   };
   w.window = w;
   vm.createContext(w);
-  w.run = (f) => vm.runInContext(made[f] || fs.readFileSync(path.join(SITE, f), 'utf8'), w, { filename: f });
+  w.run = (f) => (made[f] ? new vm.Script(made[f], { filename: f }) : script(f)).runInContext(w);
   const there = (f) => (f in made ? made[f] !== null : fs.existsSync(path.join(SITE, f)));
   head.appendChild = (s) => { if (!s || !s.src) return; if (!there(s.src)) { if (s.onerror) s.onerror(); return; } w.ran.push(s.src); w.run(s.src); if (s.onload) s.onload(); };
   return w;
@@ -320,8 +321,8 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     q(A.href.mock({ refs: ['network#dns', 'dai-sql'] })).get('refs') === ['network#dns', 'dai-sql'].join(',') && /^mock\.html\?again=1/.test(A.href.mock({ again: true })) && /^plan\.html\?/.test(A.href.plan(o)) && q(A.href.topic('dns')).get('topic') === A.topic('dns').id);
   const c = A.topic('dns').cases[0];
   check('and tasks', q(A.href.case({ id: c })).get('id') === c && q(A.href.case({ set: 2, plan: o })).get('kind') === 'tech' && q(A.href.case({ kind: 'fault', n: 5 })).get('n') === '5');
-  const once = (h, k) => h.split(k + '=').length === 2;
-  check('a mock interview keeps its plan in the address, once', [A.href.mock({ refs: ['network#dns', 'dai-sql'], plan: o }), A.href.mock({ plan: o, n: 10 }), A.href.mock({ set: 2, plan: o }), open('?job=aws-support&kind=tech&time=1d').Ask.href.mock({ refs: ['network#dns'] })].every((h) => q(h).get('job') === 'aws-support' && q(h).get('time') === '1d' && once(h, 'job') && once(h, 'kind')) && q(A.href.mock({ refs: ['network#dns', 'dai-sql'], plan: o })).get('refs') === 'network#dns,dai-sql' && q(A.href.mock({ plan: o, n: 10 })).get('n') === '10' && !q(A.href.mock({ topic: 'dns' })).get('job'), A.href.mock({ refs: ['network#dns'], plan: o }));
+  const once = (h, k) => h.split(k + '=').length === 2, keeps = (h, job) => q(h).get('job') === job && q(h).get('time') === '1d' && once(h, 'job') && once(h, 'kind');
+  check('a mock interview keeps its plan in the address, once', [A.href.mock({ refs: ['network#dns', 'dai-sql'], plan: o }), A.href.mock({ plan: o, n: 10 }), A.href.mock({ set: 2, plan: o })].every((h) => keeps(h, 'support')) && keeps(open('?job=aws-support&kind=tech&time=1d').Ask.href.mock({ refs: ['network#dns'] }), 'aws-support') && q(A.href.mock({ refs: ['network#dns', 'dai-sql'], plan: o })).get('refs') === 'network#dns,dai-sql' && q(A.href.mock({ plan: o, n: 10 })).get('n') === '10' && !q(A.href.mock({ topic: 'dns' })).get('job'), A.href.mock({ refs: ['network#dns'], plan: o }));
   check('an address of the new pages stays as it is', A.old('learn.html?topic=dns') === 'learn.html?topic=dns' && A.old('https://example.com/a') === 'https://example.com/a');
 }
 

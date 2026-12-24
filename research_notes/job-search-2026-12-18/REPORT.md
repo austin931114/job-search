@@ -4,7 +4,7 @@ On 2026-12-18 the owner said: "We need to apply as many as possible, all the rel
 
 Nothing has been submitted. Every form waits for the owner's yes to its batch.
 
-## 1. Rule changes (commit 6383cf2)
+## 1. Rule changes
 
 Files: `career-data/modes/_profile.md`, `_brief.md`, `_custom.md`, `career-data/config/profile.yml`, `career-data/portals.yml`.
 

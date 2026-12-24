@@ -22,7 +22,7 @@ It read 22 sources and pulled out 104 claims. 25 of them went to three independe
 |---|---|---|---|---|---|---|
 | 2026-12-21 | Clark Construction | Project Controls Analyst (R5025991) | McLean, mostly on site | $45,000 to $85,000 | Verified | https://clark.wd503.myworkdayjobs.com/ClarkExternal/job/McLean-VA/Project-Controls-Analyst_R5025991 |
 | 2026-12-22 | TEKsystems, for an unnamed client | Network Deploy Planner II (W2 contract) | Herndon, on site | $36 to $50 an hour | Unverified | https://www.dice.com/job-detail/415498db-87db-45e6-adc3-c8bd18287f08 |
-| 2026-12-22 | Virginia Department of Health | District IT Analyst (ref 5116559) | Prince William | $58,800 to $62,500, below your floor (`_profile.md:53`), so Consider only | Unverified | https://careers.pageuppeople.com/1125/cw/en-us/rss |
+| 2026-12-22 | Virginia Department of Health | District IT Analyst (ref 5116559) | Prince William | $58,800 to $62,500, below your floor, so Consider only | Unverified | https://careers.pageuppeople.com/1125/cw/en-us/rss |
 | 2026-12-26 | Metropolitan Washington Airports Authority | Public Safety Financial and Procurement Analyst (R0007683) | Dulles Airport | $32.85 to $45.99 an hour | Unverified | https://mwaa.wd1.myworkdayjobs.com/en-US/MWAA/job/Dulles-International-Airport/Public-Safety-Financial-and-Procurement-Analyst_R0007683 |
 
 Notes:
@@ -137,7 +137,7 @@ None of this has had a test scan, because career-ops is not installed on this co
 
 ## 7. What this run did not settle
 
-- **Amazon** (HQ2 in Arlington) is the largest employer in the region that the scanner does not read. Fairfax County lists it at 10,000+ employees (Fairfax County EDA Major Employers, August 2025). Your no-Amazon rule (`_profile.md:42`) applies "while the assessment is open", and you have taken it. Whether to start watching Amazon is your call.
+- **Amazon** (HQ2 in Arlington) is the largest employer in the region that the scanner does not read. Fairfax County lists it at 10,000+ employees (Fairfax County EDA Major Employers, August 2025). Your no-Amazon rule applies "while the assessment is open", and you have taken it. Whether to start watching Amazon is your call.
 - **Not checked at all:** Dice in depth, national Built In, The Muse, Jobright, Hacker News "Who is hiring", Google Jobs, Getro boards, Welcome to the Jungle; county school systems, Dominion and NOVEC in depth; Insight Global, Randstad and Kforce in depth; Schneider Electric (its site blocks reads; The Muse mirrors it), Siemens, Corning, CommScope, DPR (its board refused reads), Turner, Mortenson; Cvent, Gartner, Carahsoft and Rolls-Royce.
 - **How many new fits the remote boards add each week** once the employers you already scan are removed. This needs a test scan, and career-ops is not installed on this computer.
 - **Refuted:** that WorkInFFXNOVA (Fairfax County's 66,728-job portal) can be watched only by hand (1 to 2); that M.C. Dean's feed is a reliable channel (1 to 2); and the We Work Remotely fit count (0 to 3).

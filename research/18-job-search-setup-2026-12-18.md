@@ -6,7 +6,7 @@ How to read the citations:
 
 - `path:line` or `path` (section) points into this repository.
 - `upstream:path:line` points into career-ops at tag `career-ops-v1.41.0` (commit `22a615dd`), read through the GitHub API on 2026-12-18 because career-ops is not installed on this machine (section 3.1).
-- A short hash such as `6383cf2` is a commit in this repository.
+- A short hash such as `7b06102` is a commit in this repository.
 - "Inferred" marks a conclusion drawn from evidence rather than read directly.
 
 Personal details are left out on purpose. The repository is public (`AGENTS.md:5`), so this note points to the files that hold contact details, address and pay figures instead of repeating them.
@@ -18,8 +18,8 @@ Personal details are left out on purpose. The repository is public (`AGENTS.md:5
 - **career-ops is not installed on this machine.** There is no `career-ops/` folder in this clone, so scans and evaluations cannot run here until the setup steps in `README.md:18-33` are followed (section 3.1).
 - **Every change is published automatically.** Claude Code hooks run `tools/git-sync.mjs` at session start and after every reply: it commits everything git does not ignore, rebases on GitHub's `main`, and pushes, after a secrets and big-file check (`.claude/settings.json:3-26`, `tools/git-sync.mjs:289-358`).
 - **The owner's rules live in three user-layer files** that win over the tool's defaults: `career-data/modes/_profile.md` (who, targets, limits, scoring), `career-data/modes/_custom.md` (procedures and house rules) and `career-data/config/profile.yml` (target titles, dealbreakers) (`AGENTS.md:18`, `upstream:modes/_shared.md:22-31`).
-- **The search went broad on 2026-12-18.** Fewer hard limits, 53 target titles, an apply bar of 3.5 instead of 4.0, and a goal of at least 10 applications each weekday (`6383cf2`, `career-data/modes/_profile.md:27-28`, `:55-60`, `career-data/modes/_custom.md:48-52`).
-- **Applications are now submitted by the AI assistant after the owner approves a batch in chat**, which `_custom.md:83` allows as an exception to "draft only". `AGENTS.md:19` and `README.md:16` still say it never submits (section 4.4).
+- **The search went broad on 2026-12-18.** Fewer hard limits, 53 target titles, an apply bar of 3.5 instead of 4.0, and a goal of at least 10 applications each weekday (`career-data/modes/_profile.md`, Hard Limits and Apply bar; `career-data/modes/_custom.md`, Custom Workflows).
+- **Applications are now submitted by the AI assistant after the owner approves a batch in chat**, which `_custom.md` (Off-Limits) allows as an exception to "draft only". `AGENTS.md:19` and `README.md:16` still say it never submits (section 4.4).
 - **The tracker shows 52 evaluated jobs: 36 Applied, 14 Evaluated, 2 SKIP**; 19 of the 36 were submitted on 2026-12-18 alone (`career-data/data/applications.md`, counted). The inbox holds 26 postings not yet evaluated (`career-data/data/pipeline.md:5-37`, counted).
 - **The AWS Support Engineer II online assessment has already been taken** (by 2026-12-17), according to a correction in `reports/AWS support test focus and relearning.md:3` (commit `dc6facf`). `AGENTS.md:26` still says it is open until about 2026-12-21.
 - **The practice site is one shared base for 7 roles** (732 questions, 156 scenarios, 1,246 terms, 63 guide sections), checked clean by `node check-data.js` today; the 7 old `*-prep/` folders now hold only redirect pages (section 5).
@@ -104,7 +104,7 @@ History check: of 102 commits, 40 are "Auto-sync" commits from this script; desc
 
 - `career-ops/` does not exist in this clone, and there is none in the home folder either (`ls`, 2026-12-18). Every tracked file carries the same timestamp, 2026-12-18 16:39, which suggests a fresh clone (inferred).
 - Node.js v22.23.3 is installed, which meets the README's "22.13 or newer" (`README.md:20`).
-- career-ops was installed on other computers: on 2026-12-15 on the first laptop, a Windows machine with the repository in OneDrive (`research_notes/job-search-2026-12-15/REPORT.md:147-148`, `README.md:35`), and again on 2026-12-16, v1.41.0 with Node 22 through nvm (`research_notes/job-search-2026-12-16/REPORT.md:123-128`). The notes do not say which computer the 2026-12-16 install was on.
+- career-ops was installed on other computers: on 2026-12-15 on the first laptop, a Windows machine with the repository in OneDrive (`research_notes/job-search-2026-12-15/REPORT.md`, `README.md:35`), and again on 2026-12-16, v1.41.0 with Node 22 through nvm (`research_notes/job-search-2026-12-16/REPORT.md`). The notes do not say which computer the 2026-12-16 install was on.
 - To run career-ops here, follow `README.md:18-33`: clone tag `career-ops-v1.41.0` into `career-ops/`, `npm install`, `npx playwright install chromium`, write the marker, run `node doctor.mjs`.
 
 ### 3.2 How career-ops works (upstream)
@@ -123,10 +123,10 @@ career-ops is the open-source project named in `README.md:7`, MIT licensed, pinn
 | Path | What it holds |
 |---|---|
 | `cv.md` | The master CV career-ops tailors from. Contact details are in its header; not repeated here. Freelance work is listed above Volvo Cars (`career-data/cv.md:18`, `:48`) |
-| `config/profile.yml` (586 lines) | Candidate block with contact details (`:5`), 53 primary target titles broadened on 2026-12-18 (`:41-95`), four archetypes (`:97-101`), narrative and proof points, compensation (`:127-132`), location (`:133`), `spend_tier: standard` (`:250`), dealbreakers (`:391-400`), culture screen with coding tests now a flag only (`:403-407`). Most of the rest is commented template text; the triage threshold is not set, so the default 3.5 applies (`:533`) |
-| `modes/_profile.md` | Ranked target archetypes, hard limits, flags, apply bar, form answers, framing per archetype, level, exit narrative, pay targets and scripts, location policy (`career-data/modes/_profile.md:11-161`) |
-| `modes/_custom.md` | House rules, the 2026-12-18 broad-search workflow, off-limits actions (`career-data/modes/_custom.md:25-86`) |
-| `modes/_brief.md` | Compact profile and scoring guide for triage (`career-data/modes/_brief.md:1-76`) |
+| `config/profile.yml` | Candidate block with contact details, 53 primary target titles broadened on 2026-12-18, four archetypes, narrative and proof points, compensation, location, `spend_tier: standard`, dealbreakers, culture screen with coding tests now a flag only. Most of the rest is commented template text; the triage threshold is not set, so the default 3.5 applies |
+| `modes/_profile.md` | Ranked target archetypes, hard limits, flags, apply bar, form answers, framing per archetype, level, exit narrative, pay targets and scripts, location policy |
+| `modes/_custom.md` | House rules, the 2026-12-18 broad-search workflow, off-limits actions |
+| `modes/_brief.md` | Compact profile and scoring guide for triage |
 | `portals.yml` (about 4,800 lines) | Scanner config: location filter (`:285`), postings up to 45 days old (`:539`), experience and title filters (`:742`, `:760`), 64 search queries (`:1234`), 288 tracked companies (`:3052`), job boards (`:4761`) (counts of `- name:` entries) |
 | `data/applications.md` | The tracker: 52 rows (section 4.1) |
 | `data/pipeline.md` | The inbox: "Pending" (26 open entries) and "Processed" (227 entries, each with a report number or a skip reason) (`career-data/data/pipeline.md:5`, `:38`) |
@@ -145,28 +145,28 @@ career-ops is the open-source project named in `README.md:7`, MIT licensed, pinn
 
 Where career-ops' docs and these files disagree about the owner's limits, these files win (`AGENTS.md:18`).
 
-**Scope and level** (`career-data/modes/_profile.md:11-23`). Four archetypes in order: customer-facing technical (support, solutions, TAM, forward deployed); data, analytics and automation; planning, supply chain, procurement and program; applied AI without a LeetCode-style loop. Entry or mid level only.
+**Scope and level** (`career-data/modes/_profile.md`, Your Target Roles). Four archetypes in order: customer-facing technical (support, solutions, TAM, forward deployed); data, analytics and automation; planning, supply chain, procurement and program; applied AI without a LeetCode-style loop. Entry or mid level only.
 
-**Hard limits, a stated fact means Skip** (`career-data/modes/_profile.md:25-43`, same list at `career-data/config/profile.yml:391-400`):
+**Hard limits, a stated fact means Skip** (`career-data/modes/_profile.md`, Hard Limits; the same list is under `dealbreakers` in `career-data/config/profile.yml`):
 
-1. On-site or hybrid only in Northern Virginia, defined county by county; fully remote US is fine; edge counties are to be asked about (`:35-39`). Widened from "about 25 miles from home" in `a667666` (2026-12-18 14:02).
-2. No senior, staff, principal or director roles, and no role whose base pay sits mostly above the owner's ceiling signal (`:41`).
-3. No new Amazon or AWS postings while the Amazon Support Engineer II assessment is open (`:42`; also `career-data/data/blacklist.md`).
-4. No low-pay remote-hands, cabling-only, field service or licensed electrical trade jobs (`:43`).
-5. Travel above about 30% (`career-data/config/profile.yml:400`; a Skip in `_profile.md:51`).
+1. On-site or hybrid only in Northern Virginia, defined county by county; fully remote US is fine; edge counties are to be asked about. Widened from "about 25 miles from home" in the afternoon of 2026-12-18.
+2. No senior, staff, principal or director roles, and no role whose base pay sits mostly above the owner's ceiling signal.
+3. No new Amazon or AWS postings while the Amazon Support Engineer II assessment is open (also in `career-data/data/blacklist.md`).
+4. No low-pay remote-hands, cabling-only, field service or licensed electrical trade jobs.
+5. Travel above about 30%.
 
-**Flags, still apply** (`career-data/modes/_profile.md:45-53`): missing years, a likely coding test, travel up to about 30%, data center technician work as a backup, and pay below the owner's floor (listed as Consider, never Apply).
+**Flags, still apply** (`career-data/modes/_profile.md`, Flags): missing years, a likely coding test, travel up to about 30%, data center technician work as a backup, and pay below the owner's floor (listed as Consider, never Apply).
 
-**Apply bar** (`career-data/modes/_profile.md:55-60`): 3.5 and up Apply, 3.0 to 3.4 Consider (listed for the owner), below 3.0 Skip; at least 10 good applications each weekday, prepared in batches.
+**Apply bar** (`career-data/modes/_profile.md`, Apply bar): 3.5 and up Apply, 3.0 to 3.4 Consider (listed for the owner), below 3.0 Skip; at least 10 good applications each weekday, prepared in batches.
 
-**Pay.** A target, a floor and a ceiling signal are set in `career-data/modes/_profile.md:125-131` and `career-data/config/profile.yml:127-132`, with the form answer rule "a figure inside the posted range" (`_profile.md:129`). Not repeated here.
+**Pay.** A target, a floor and a ceiling signal are set in `career-data/modes/_profile.md` (Your Comp Targets) and `career-data/config/profile.yml` (`compensation`), with the form answer rule "a figure inside the posted range". Not repeated here.
 
 **Procedural rules** (`career-data/modes/_custom.md`):
 
 - Plain English, no em dashes; never invent a link, job ID, pay figure or CV fact; only list postings actually opened; link the employer's own posting; check facts; ask before recording the status of an earlier application (`:33-38`).
 - Broad daily search across the scanner and wider sources, confirmed on the employer's page (`:49`); apply bar (`:50`); volume (`:51`); **batch approval**: show each batch with every non-standard form answer, and submit only after a yes for that batch; consent, NDA and AI-evaluation boxes need the owner's yes in that batch (`:52`).
 - Off-limits: never submit, send an email or a message, "Draft only. Exception: an application batch I approve in chat may be submitted" (`:83`); never type a password or create an account (`:84`); ask before demographic answers or legal disclosures (`:85`); keep contact details out of web searches and outside requests except approved forms (`:86`).
-- On forms, say "4+ years" of experience and do not add a breakdown (`career-data/modes/_profile.md:86`, set in `979dd94`).
+- On forms, say "4+ years" of experience and do not add a breakdown.
 
 **Where these override upstream defaults:** the 3.5 apply bar against upstream's 4.0 (`upstream:modes/_shared.md:97-98`), the volume goal against upstream's "few well-matched applications" (`upstream:AGENTS.md:202-206`), and the batch-approval exception against upstream's "never submits" (`upstream:AGENTS.md:204`). The template header of `_custom.md` itself says house rules win only "as long as they don't break the Data Contract (... we never auto-submit an application for you)" (`career-data/modes/_custom.md:14-17`). The owner chose these settings; the tension is recorded here so a future session does not rediscover it.
 
@@ -195,11 +195,11 @@ By evaluation date and score band:
 
 No row scores below 3.0; rows below that bar are skipped at triage and recorded only in `pipeline.md` "Processed". The Amazon application, with its assessment, is not in the tracker (searched: no Amazon, Cisco or Google row).
 
-**Inbox** (`career-data/data/pipeline.md`): 26 postings wait in "Pending", among them the 7 Marginal scanner jobs named in `research_notes/job-search-2026-12-18/REPORT.md:87` (Affirm, two Twilio roles, Capital One, ElevenLabs, Mistral, Vultr) and others from Oracle, Northern Virginia Community College, Switch, HPE and more.
+**Inbox** (`career-data/data/pipeline.md`): 26 postings wait in "Pending", among them the 7 Marginal scanner jobs named in `research_notes/job-search-2026-12-18/REPORT.md` (Affirm, two Twilio roles, Capital One, ElevenLabs, Mistral, Vultr) and others from Oracle, Northern Virginia Community College, Switch, HPE and more.
 
 ### 4.2 Evaluations on 2026-12-18
 
-28 full evaluations, reports 025 to 052 (025 to 051 in the morning search, `research_notes/job-search-2026-12-18/REPORT.md:46-48`; 052 in the afternoon, `26c5ab8`). Scores and statuses from the tracker:
+28 full evaluations, reports 025 to 052 (025 to 051 in the morning search, `research_notes/job-search-2026-12-18/REPORT.md`, section 3; 052 in the afternoon, `26c5ab8`). Scores and statuses from the tracker:
 
 | # | Company | Role | Score | Status |
 |---|---|---|---|---|
@@ -236,21 +236,21 @@ No row scores below 3.0; rows below that bar are skipped at triage and recorded 
 
 36 Applied rows break down as follows (tracker notes and the dated reports):
 
-- **5 applied by the owner before the tracker existed**, rows 1 to 5, recorded on 2026-12-17 after the owner confirmed them (`research_notes/job-search-2026-12-17/REPORT.md:7`, `3708766`).
-- **4 on 2026-12-16**: Honeycomb, Backblaze, Yugabyte, SingleStore (`research_notes/job-search-2026-12-16/REPORT.md:10-16`, `5218e6e`).
-- **8 on 2026-12-17**: Salesforce and Navy Federal Associate AI Engineer from the 2026-12-16 list (`research_notes/job-search-2026-12-16/REPORT.md:5-8`), then CircleCI, Holder Construction, Legrand, Fairfax County, Talkdesk and Shopify (`research_notes/job-search-2026-12-17/REPORT.md:19-32`).
-- **19 on 2026-12-18**: batch 1, 12 forms that needed no account (`research_notes/job-search-2026-12-18/REPORT.md:125-129`, `501e62d`, `905a56e`); batch 2, 6 forms that needed the owner to sign in or pass a CAPTCHA (`:139-151`, `f112483`, `d75ad23`, `cdb8d3f`); and Loudoun County IT Technician on its own (`26c5ab8`, `82ca236`).
+- **5 applied by the owner before the tracker existed**, rows 1 to 5, recorded on 2026-12-17 after the owner confirmed them (`research_notes/job-search-2026-12-17/REPORT.md`, `3708766`).
+- **4 on 2026-12-16**: Honeycomb, Backblaze, Yugabyte, SingleStore (`research_notes/job-search-2026-12-16/REPORT.md`, `5218e6e`).
+- **8 on 2026-12-17**: Salesforce and Navy Federal Associate AI Engineer from the 2026-12-16 list (`research_notes/job-search-2026-12-16/REPORT.md`), then CircleCI, Holder Construction, Legrand, Fairfax County, Talkdesk and Shopify (`research_notes/job-search-2026-12-17/REPORT.md`).
+- **19 on 2026-12-18**: batch 1, 12 forms that needed no account (`research_notes/job-search-2026-12-18/REPORT.md`, section 6, `501e62d`, `905a56e`); batch 2, 6 forms that needed the owner to sign in or pass a CAPTCHA (section 7, `f112483`, `d75ad23`, `cdb8d3f`); and Loudoun County IT Technician on its own (`26c5ab8`, `82ca236`).
 
-Four Applied rows sit in the Consider band (016 Holder 3.4, 020 Fairfax County 3.4, 024 Shopify 3.3, 052 Loudoun IT Technician 3.1). That matches the rule that Consider jobs are listed for the owner to choose (`career-data/modes/_profile.md:58`).
+Four Applied rows sit in the Consider band (016 Holder 3.4, 020 Fairfax County 3.4, 024 Shopify 3.3, 052 Loudoun IT Technician 3.1). That matches the rule that Consider jobs are listed for the owner to choose (`career-data/modes/_profile.md`, Apply bar).
 
 ### 4.4 How submissions actually happen and get recorded
 
 `AGENTS.md:19` says "Draft only. Never submit", and the upstream tool never submits. Yet the history shows "submitted" commits. The files explain it:
 
 1. **The rule changed.** Since the owner's setup prompt, `_custom.md` has allowed one exception: "an application batch I approve in chat may be submitted" (`career-data/modes/_custom.md:83`), with the batch procedure at `:52`. `AGENTS.md:19` was not updated.
-2. **The assistant prepares a batch:** a report, a tailored CV, a cover letter where there is a field, and an answer draft per form in `application-drafts/`, then lists the batch with every answer that is not yet a standard answer (for example `research_notes/job-search-2026-12-18/REPORT.md:89-118`).
-3. **The owner approves in chat**, and gives the answers only they can give. Those become "standing answers" recorded in the dated report (`research_notes/job-search-2026-12-18/REPORT.md:127`, `:153-158`).
-4. **The assistant fills and submits the forms in a browser**, not through career-ops' `apply` mode: the reports say "in the built-in browser" or "in your Chrome" (`research_notes/job-search-2026-12-17/REPORT.md:21-32`; `research_notes/job-search-2026-12-16/REPORT.md:5`, `:12` "You approved, and I submitted"). The owner does what the rules forbid the assistant to do: signs in, creates accounts, enters email codes and solves CAPTCHAs (`research_notes/job-search-2026-12-18/REPORT.md:129`, `:147`; `research_notes/job-search-2026-12-17/REPORT.md:25`). Which browser tool was used is not recorded (inferred: a browser tool of the AI app, since upstream's `apply` mode must launch its own Playwright browser and stop before Submit, `upstream:AGENTS.md:214-216`).
+2. **The assistant prepares a batch:** a report, a tailored CV, a cover letter where there is a field, and an answer draft per form in `application-drafts/`, then lists the batch with every answer that is not yet a standard answer (for example `research_notes/job-search-2026-12-18/REPORT.md`, section 4).
+3. **The owner approves in chat**, and gives the answers only they can give. Those become "standing answers" for later forms.
+4. **The assistant fills and submits the forms in a browser**, not through career-ops' `apply` mode: the reports say "in the built-in browser" or "in your Chrome" (`research_notes/job-search-2026-12-17/REPORT.md`; `research_notes/job-search-2026-12-16/REPORT.md`, "You approved, and I submitted"). The owner does what the rules forbid the assistant to do: signs in, creates accounts, enters email codes and solves CAPTCHAs (`research_notes/job-search-2026-12-18/REPORT.md`, `research_notes/job-search-2026-12-17/REPORT.md`). Which browser tool was used is not recorded (inferred: a browser tool of the AI app, since upstream's `apply` mode must launch its own Playwright browser and stop before Submit, `upstream:AGENTS.md:214-216`).
 5. **The assistant records the result by hand** in four places, then commits with a descriptive message:
    - the tracker row: status Evaluated to Applied, PDF column set, and a note such as "Applied 2026-12-18 (batch 1, approved by owner in chat)" (diff of `82ca236` on `career-data/data/applications.md`);
    - the first line of the draft: "Submitted 2026-12-18 (batch 1, approved by the owner in chat)" (`career-data/application-drafts/045-freestar-2026-12-18.md:3`);
@@ -263,27 +263,27 @@ Four Applied rows sit in the Consider band (016 Holder 3.4, 020 Fairfax County 3
 
 | Folder | Content |
 |---|---|
-| `research_notes/job-search-2026-12-18/REPORT.md` | The rule changes (`:7-29`), what each source returned (`:31-44`), 27 evaluations with Apply and Consider lists (`:46-87`), batch 1 proposal and owner-only questions (`:89-118`), still open (`:120-123`), batch 1 and batch 2 results (`:125-167`) |
-| `research_notes/job-search-2026-12-17/REPORT.md` | Rows 1 to 5 confirmed, two pay-rule changes, six submissions, an afternoon search of blocked boards, failed commands (`:5-111`) |
-| `research_notes/job-search-2026-12-16/REPORT.md` | First submissions, a ranked list of 90 new postings, decisions needed, the 2026-12-16 install, and the questions still open from 2026-12-15 (`:1-253`) |
+| `research_notes/job-search-2026-12-18/REPORT.md` | The rule changes, what each source returned, 27 evaluations with Apply and Consider lists, batch 1 proposal and owner-only questions, still open, batch 1 and batch 2 results |
+| `research_notes/job-search-2026-12-17/REPORT.md` | Rows 1 to 5 confirmed, two pay-rule changes, six submissions, an afternoon search of blocked boards, failed commands |
+| `research_notes/job-search-2026-12-16/REPORT.md` | First submissions, a ranked list of 90 new postings, decisions needed, the 2026-12-16 install, and the questions still open from 2026-12-15 |
 | `research_notes/job-search-2026-12-15/` | Setup and first run (`REPORT.md`, `NEW-SOURCES.md`, agent outputs) |
 
 ### 4.6 Open questions for the owner
 
 Collected from the reports and checked against the data files today:
 
-1. **Earlier applications not in the tracker.** Cisco Sales Operations Analyst, the Amazon Support Engineer II application and its assessment status, the other Amazon applications, Micron Program Manager, and three Google roles. Asked on 2026-12-15 and again on 2026-12-16 (`research_notes/job-search-2026-12-15/REPORT.md:124`, `research_notes/job-search-2026-12-16/REPORT.md:250`); still no rows.
-2. **CV length**, 1 or 2 pages (`research_notes/job-search-2026-12-16/REPORT.md:251`). No answer recorded.
-3. **Cover letter inputs A to D** (why this company, the problem, the first move, tone) (`:252`). No answer recorded.
-4. **cv.md role order.** Tailored CVs put Volvo Cars first; `cv.md` still lists freelance work first (`:253`, `career-data/cv.md:18`, `:48`).
-5. **Daily 10 AM weekday search schedule**: offered, not answered (`research_notes/job-search-2026-12-18/REPORT.md:122`).
-6. **Coinbase Software Engineer (043)**: held to keep one of Coinbase's application slots (`research_notes/job-search-2026-12-18/REPORT.md:134`).
+1. **Earlier applications not in the tracker.** Cisco Sales Operations Analyst, the Amazon Support Engineer II application and its assessment status, the other Amazon applications, Micron Program Manager, and three Google roles. Asked on 2026-12-15 and again on 2026-12-16 (`research_notes/job-search-2026-12-15/REPORT.md`, `research_notes/job-search-2026-12-16/REPORT.md`); still no rows.
+2. **CV length**, 1 or 2 pages (`research_notes/job-search-2026-12-16/REPORT.md`). No answer recorded.
+3. **Cover letter inputs A to D** (why this company, the problem, the first move, tone). No answer recorded.
+4. **cv.md role order.** Tailored CVs put Volvo Cars first; `cv.md` still lists freelance work first (`career-data/cv.md:18`, `:48`).
+5. **Daily 10 AM weekday search schedule**: offered, not answered (`research_notes/job-search-2026-12-18/REPORT.md`, section 5).
+6. **Coinbase Software Engineer (043)**: held to keep one of Coinbase's application slots (`research_notes/job-search-2026-12-18/REPORT.md`, section 6).
 7. **Consider list**: 010 Elastic, 014 Tailscale, 021 ClickHouse, 025 Eaton, 029 to 034 (Align, Snowflake, three Verizon roles, QTS) are waiting for a yes or no.
 8. **Rows 018 TransUnion (3.6) and 019 Freddie Mac (3.7)** were judged Consider under the old 4.0 bar (their reports say `final_decision: "Consider"`); under the 3.5 bar they would be Apply. Nothing shows they were looked at again (inferred).
-9. **Amazon rule after the assessment.** The Amazon limit and the blacklist apply "while the assessment is open" (`career-data/modes/_profile.md:42`); the assessment has been taken (section 5.1). Keep or lift?
-10. **Boards that need a person**: Indeed, Handshake, state government, LCPS and staffing-firm pages (`research_notes/job-search-2026-12-18/REPORT.md:123`).
-11. **Follow-ups.** With the default cadence, the first follow-up comes 7 days after an application (`research_notes/job-search-2026-12-15/REPORT.md:120`), so the earliest ones fall around 2026-12-22 (inferred; the follow-up command was not run here because career-ops is not installed).
-12. **Edge locations** such as Fauquier or Stafford County are to be asked case by case (`career-data/modes/_profile.md:38`).
+9. **Amazon rule after the assessment.** The Amazon limit and the blacklist apply "while the assessment is open" (`career-data/modes/_profile.md`, Hard Limits); the assessment has been taken (section 5.1). Keep or lift?
+10. **Boards that need a person**: Indeed, Handshake, state government, LCPS and staffing-firm pages (`research_notes/job-search-2026-12-18/REPORT.md`, section 5).
+11. **Follow-ups.** With the default cadence, the first follow-up comes 7 days after an application (`research_notes/job-search-2026-12-15/REPORT.md`), so the earliest ones fall around 2026-12-22 (inferred; the follow-up command was not run here because career-ops is not installed).
+12. **Edge locations** such as Fauquier or Stafford County are to be asked case by case (`career-data/modes/_profile.md`, Hard Limits).
 
 ## 5. Prep material
 
@@ -361,14 +361,14 @@ What carries over: the Windows wording in `serve.js` (06 mismatch 2, `:288`) is 
 **Rules that disagree**
 
 1. **Submitting.** `AGENTS.md:19` ("Draft only. Never submit an application") and `README.md:16` ("it never submits an application") contradict `career-data/modes/_custom.md:52` and `:83` (batch approval exception) and the 31 applications the assistant submitted (section 4.3). Upstream forbids it outright (`upstream:AGENTS.md:204`), and the `_custom.md` template header says house rules may not break "never auto-submit" (`career-data/modes/_custom.md:14-17`).
-2. **Apply bar.** `AGENTS.md:20` and `README.md:16` still say 4.0; the owner's files say 3.5 since `6383cf2` (`career-data/modes/_profile.md:57`, `career-data/modes/_custom.md:50`).
-3. **Pay and experience wording differ between the two profile files.** `career-data/modes/_brief.md:30` gives an acceptable pay band with an upper bound below the ceiling signal in `career-data/modes/_profile.md:128-130`; `_brief.md:70` penalizes "5+ years" while `_profile.md:49` flags "3 or more years". Triage reads `_brief.md` and full evaluation reads `_profile.md`, so they can score the same job differently (inferred).
+2. **Apply bar.** `AGENTS.md:20` and `README.md:16` still say 4.0; the owner's files say 3.5 since 2026-12-18 (`career-data/modes/_profile.md`, Apply bar; `career-data/modes/_custom.md`, Custom Workflows).
+3. **Pay and experience wording differ between the two profile files.** `career-data/modes/_brief.md` (Comp Strategy) gives an acceptable pay band with an upper bound below the ceiling signal in `career-data/modes/_profile.md` (Your Comp Targets); `_brief.md` (Soft Red Flags) penalizes "5+ years" while `_profile.md` (Flags) flags "3 or more years". Triage reads `_brief.md` and full evaluation reads `_profile.md`, so they can score the same job differently (inferred).
 4. **Volume against upstream ethics.** "At least 10 good applications each weekday" (`career-data/modes/_custom.md:51`) against upstream's "a few well-matched applications ... quality over speed" (`upstream:AGENTS.md:202-206`). The owner's files win by `AGENTS.md:18`; recorded so the tension is known.
-5. **Browser use.** The reports say forms were filled "in your Chrome" (`research_notes/job-search-2026-12-16/REPORT.md:5`, `research_notes/job-search-2026-12-17/REPORT.md:23`, `:25`). Upstream's apply scope forbids connecting to the user's Chrome and requires its own Playwright browser (`upstream:AGENTS.md:214`). The submissions happened outside career-ops (inferred).
+5. **Browser use.** The reports say forms were filled "in your Chrome" (`research_notes/job-search-2026-12-16/REPORT.md`, `research_notes/job-search-2026-12-17/REPORT.md`). Upstream's apply scope forbids connecting to the user's Chrome and requires its own Playwright browser (`upstream:AGENTS.md:214`). The submissions happened outside career-ops (inferred).
 
 **Stale statements**
 
-6. **AWS assessment.** `AGENTS.md:26` says it is open until about 2026-12-21; it was taken by 2026-12-17 (`reports/AWS support test focus and relearning.md:3`). Knock-on effects: the Amazon limit and the blacklist still apply "while the assessment is open" (`career-data/modes/_profile.md:42`, `career-data/config/profile.yml:398`, `career-data/data/blacklist.md`); `README.md:49` and `site/roles/support.js:1` still present the support role as assessment prep; and the correction says the pages missed networking topics and profile depth, yet nothing under `site/` changed after 2026-12-16 (`git log -- site/`).
+6. **AWS assessment.** `AGENTS.md:26` says it is open until about 2026-12-21; it was taken by 2026-12-17 (`reports/AWS support test focus and relearning.md:3`). Knock-on effects: the Amazon limit and the blacklist still apply "while the assessment is open" (`career-data/modes/_profile.md`, `career-data/config/profile.yml`, `career-data/data/blacklist.md`); `README.md:49` and `site/roles/support.js:1` still present the support role as assessment prep; and the correction says the pages missed networking topics and profile depth, yet nothing under `site/` changed after 2026-12-16 (`git log -- site/`).
 7. **`AGENTS.md:25`** points to the 2026-12-15 report as the place to start; reports for 2026-12-16, 17 and 18 exist. Its Bechtel item ("waiting in the pipeline, closes 2026-12-17") is out of date: Bechtel is tracker row 6, Evaluated at 3.4, processed in `career-data/data/pipeline.md:144`, and its tracker note gives a close of 2026-12-18 01:00 ET, now past, with no application recorded.
 8. **`AGENTS.md:26`, weakest Leadership Principle.** No file in git supports it (section 5.1).
 9. **README.** `README.md:11` lists only part of `career-data/` (no `application-drafts/`, `batch/`, `modes/_brief.md`, `data/blacklist.md`, `interview-prep/`, `voice-dna.md`); `README.md:12` points to the 2026-12-15 report; the research table (`README.md:143-160`) leaves out `06` (and the numbering skips 08 and 09); "Where the data lives" (`README.md:76-89`) leaves out `site/data/sites.js` and `site/chart.js`.
@@ -379,11 +379,11 @@ What carries over: the Windows wording in `serve.js` (06 mismatch 2, `:288`) is 
 
 **Records that disagree with each other**
 
-14. **Same-file contradictions in the dated reports.** `research_notes/job-search-2026-12-16/REPORT.md:3` says nothing was submitted, and `:5-16` list submissions. `research_notes/job-search-2026-12-18/REPORT.md:5` says the same, and `:125-151` list 18 submissions. That report also gives the old "about 25 miles" location rule (`:12`) that `a667666` replaced the same afternoon, counts 027 OVHcloud TAM as Apply (`:66`) although it was skipped (`:149`), and does not mention 052.
+14. **Same-file contradictions in the dated reports.** `research_notes/job-search-2026-12-16/REPORT.md` says at the top that nothing was submitted, and then lists submissions. `research_notes/job-search-2026-12-18/REPORT.md` says the same, and its sections 6 and 7 list 18 submissions. That report also gives the old "about 25 miles" location rule that a change the same afternoon replaced, counts 027 OVHcloud TAM as Apply although it was skipped, and does not mention 052.
 15. **Draft headers.** The drafts for 007, 008, 009, 011, 012, 013, 016, 017, 020, 022, 023 and 024 still begin "Draft only. Nothing has been submitted" (line 3 of each), while the tracker marks all 12 Applied. Only the 2026-12-18 drafts were updated.
 16. **Tracker procedure.** Row 052 was added straight into `applications.md` in `26c5ab8` with no TSV (it is the only report number missing from `career-data/batch/tracker-additions/merged/`), and no `data/status-log.tsv` exists, so status changes bypass `set-status.mjs`. Upstream says never to add rows by hand (`upstream:AGENTS.md:286-287`). Follow-up and funnel tools that read the status ledger will see no history (inferred).
 17. **Old Consider labels.** Rows 018 and 019 keep `final_decision: "Consider"` from the 4.0 era although they clear the 3.5 bar (section 4.6, item 8).
-18. **Rule changes hidden in auto-sync commits.** The form pay answer and "4+ years" rule (`979dd94`) and the location change to all of Northern Virginia with the new `portals.yml` place names (`a667666`) were committed only as "Auto-sync: N files ...", so `git log --oneline` does not show these decisions.
+18. **Rule changes hidden in auto-sync commits.** The form pay answer and "4+ years" rule and the location change to all of Northern Virginia with the new `portals.yml` place names were committed only as "Auto-sync: N files ...", so `git log --oneline` does not show these decisions.
 
 **Risks and gaps**
 

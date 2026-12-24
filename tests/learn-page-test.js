@@ -414,7 +414,8 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
 
 // ---------------------------------------------------------------- the picture of a question, with a made-up one
 {
-  const ref = refs.find((x) => A.q(x).trap.length && A.q(x).points.length > 2 && A.q(x).next.length), files = { [ref]: 'data/charts/made.js' };
+  // The file of the made-up one is any file that is there.
+  const ref = refs.find((x) => A.q(x).trap.length && A.q(x).points.length > 2 && A.q(x).next.length), files = { [ref]: 'data/files.js' };
   const charts = { [ref]: { title: 'DNS', alt: 'A name becomes an address.', svg: '<svg id="c1" viewBox="0 0 800 400"><g><rect x="0" y="0" width="10" height="10"></rect><text x="1" y="2">resolver</text></g></svg>' } };
   const order = (depth) => parse(L.answer(A.q(ref), depth).html).kids.filter((k) => k.tag).map((k) => k.getAttribute('data-fill') || k.className.split(' ')[0] || k.tag), before = order('quick').concat(order('deep')), had = [W.CHART_FILES, W.CHARTS];
   W.CHART_FILES = files; W.CHARTS = charts;
