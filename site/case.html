@@ -70,7 +70,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .topics .fold > summary { line-height: 1.3; }
 .topics .fold > summary > span { flex: none; padding-left: 0.5rem; }
 .topics .rows2 li > a { min-height: 52px; }
-@media (min-width: 48rem) { .two { display: grid; grid-template-columns: 5fr 7fr; gap: 0 1.5rem; } .steps li .two > p { margin: 0; } }
+@media (min-width: 48rem) { .pair { display: grid; grid-template-columns: 5fr 7fr; gap: 0 1.5rem; } .steps li .pair > p { margin: 0; } }
 @media (max-width: 40rem) { .q pre { padding: 0.65rem 0.75rem; font-size: 0.75rem; } .brief pre { font-size: 1rem; } }
 </style>
 </head>
@@ -136,7 +136,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (!s.tells && !s.cmd && !s.code) return name;
     if (run && !s.code) return '<b>' + name + (/[.,:;?!"')]$/.test(plain(name)) ? '' : '.') + '</b> ' + s.tells;
     own = '<b>' + name + '</b>' + (s.cmd ? '<p class="cmd">' + s.cmd + '</p>' : '') + s.code;
-    return s.tells ? '<div' + (s.code ? '' : ' class="two"') + '><div>' + own + '</div><p>' + s.tells + '</p></div>' : own;
+    return s.tells ? '<div' + (s.code ? '' : ' class="pair"') + '><div>' + own + '</div><p>' + s.tells + '</p></div>' : own;
   }
   function mark(name, html, cls) { return html ? '<p' + (cls ? ' class="' + cls + '"' : '') + '><b>' + name + ':</b> ' + html + '</p>' : ''; }
   function time(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
@@ -204,22 +204,6 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     try { s = JSON.parse(sessionStorage.getItem(KEEP + '#' + ((st && st.s) || sessionStorage.getItem(KEEP))) || 'null'); } catch (e) { /* no storage */ }
     return s && s.list && s.list.length && Date.now() - s.at < HOUR && (!s.done || (nav && nav.type !== 'navigate')) && s.list.every(function (y) { return A.cases({ id: y.ref }).length; }) ? s : null;
   }
-
-  A.ready(function () {
-    P.nav('case.html');
-    x = read(P.params);
-    if (!x.id && !x.set && !x.topics && !x.again && !x.kind) { overview(); return; }
-    plan = SP.here() || (x.set ? X.plan() : null);
-    var st = history.state, i;
-    S = resume(st);
-    i = S && st && typeof st.at === 'number' ? st.at : -1;
-    if (!S) S = { at: Date.now(), i: 0, done: false, list: pick(x, plan).map(function (r) { return { ref: r, open: 0, from: 0 }; }) };
-    if (!S.list.length) { nothing(); return; }
-    if (!(i >= 0 && i <= S.list.length)) i = S.i;
-    history.replaceState({ at: i, s: S.at }, '');
-    window.addEventListener('popstate', function (e) { show(Math.min((e.state && e.state.at) || 0, S.list.length)); });
-    show(i);
-  }, { more: function () { return SP.cardFiles(X.plan()); } });
 
   // ------------------------------------------------------------ the screens
   function back() {
@@ -370,6 +354,23 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     document.getElementById('find').addEventListener('input', function () { document.getElementById('topics').innerHTML = topicList(this.value); });
     A.fix(main);
   }
+
+  // ------------------------------------------------------------ the start
+  A.ready(function () {
+    P.nav('case.html');
+    x = read(P.params);
+    if (!x.id && !x.set && !x.topics && !x.again && !x.kind) { overview(); return; }
+    plan = SP.here() || (x.set ? X.plan() : null);
+    var st = history.state, i;
+    S = resume(st);
+    i = S && st && typeof st.at === 'number' ? st.at : -1;
+    if (!S) S = { at: Date.now(), i: 0, done: false, list: pick(x, plan).map(function (r) { return { ref: r, open: 0, from: 0 }; }) };
+    if (!S.list.length) { nothing(); return; }
+    if (!(i >= 0 && i <= S.list.length)) i = S.i;
+    history.replaceState({ at: i, s: S.at }, '');
+    window.addEventListener('popstate', function (e) { show(Math.min((e.state && e.state.at) || 0, S.list.length)); });
+    show(i);
+  }, { more: function () { return SP.cardFiles(X.plan()); } });
 })();
 </script>
 </body>
