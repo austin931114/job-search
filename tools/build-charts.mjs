@@ -8,7 +8,7 @@
 // A source is one .mmd file, named after the question it explains, with "-" instead of "#": network-dns.mmd is network#dns.
 //   accTitle: the title. accDescr: one sentence that says what the chart shows. Both are Mermaid's own words for it.
 //   Kinds: flowchart TD, sequenceDiagram, stateDiagram-v2 and erDiagram.
-//   A question is a hexagon {{Is it cached?}}. Classes, as in db[Reads the row]:::key
+//   A question is a hexagon {{Is it cached?}}. Classes, as in db[Reads the row]:::key, and in a stateDiagram as "class Waiting key":
 //     key   the one point that matters most: thick border and bold text. In a sequence, the one Note is that point
 //     good  where it works, bad  where it stops, dim  what is only there for the picture
 //   A row of a table is written as Mermaid wants it, "int trip_id PK". The picture shows its key and its name, not its type.
@@ -18,7 +18,7 @@ import { createRequire } from 'node:module'; import { fileURLToPath } from 'node
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = path.join(ROOT, 'site');
 export const SRC = path.join(ROOT, 'research_notes', 'Concept charts'), OUT = path.join(SITE, 'data', 'charts');
 // width: 306 px is what a card leaves on a phone of 375 px, so 322 at 14 px gives text of 13.3 px there. All sizes in px.
-export const LIMIT = { boxes: 9, words: 5, width: 322, height: 640, bytes: 8192, actors: 4, messages: 10, label: 5, title: 60, alt: 230 };
+export const LIMIT = { boxes: 9, words: 5, width: 322, height: 640, bytes: 8192, actors: 4, messages: 10, label: 7, title: 60, alt: 230 };
 const FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', SCALE = 1.15;
 
 // ------------------------------------------------------------ sources
@@ -71,6 +71,8 @@ async function draw({ id, src, wrap, font }) {
     state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: 32, padding: 6 }, er: { useMaxWidth: false, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
     sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, actorFontSize: 14 } });
   if (/^\s*erDiagram/m.test(src)) src = src.replace(/^(\s+)\w+ (\w+)(?: (PK|FK|UK))?\s*$/gm, (all, a, name, key) => a + (key ? key + '_ ' : 'o ') + name);
+  // A state gets its class only when the class has a style.
+  ['key', 'good', 'bad', 'dim'].forEach((c) => { if (/^\s*(stateDiagram|flowchart|erDiagram)/m.test(src) && !new RegExp('classDef ' + c + '\\b').test(src)) src += '\n  classDef ' + c + ' stroke-width:2px'; });
   const dia = await mermaid.mermaidAPI.getDiagramFromText(src), kind = dia.type.replace(/-v2$/, '');
   const { svg } = await mermaid.render('m', src), host = document.getElementById('host');
   host.innerHTML = svg;

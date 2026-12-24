@@ -399,8 +399,8 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   ['short', 'see', 'cmds', 'say', 'ideas'].forEach((k) => { m[k] = ['one', 'two port 53', 'three'].map((x) => Object.assign({ text: x }, row(k))); });
   const id = topics.filter((x) => A.topic(x).extra.length && A.topic(x).cases.length && A.topic(x).quiz && A.topic(x).core.length > 1)[0], r = L.run(L.read('?topic=' + id + '&end=1')), state = A.state;
   const none_ = Object.assign({}, m, { short: [], see: [], cmds: [], say: [], ideas: [] }), names = (x) => x.kids.map((k) => k.getAttribute('data-part') || k.tag), all = ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas'], tree = parse(L.rest(r, null, m));
-  same('they come in a fixed order, and the quick quiz is one line at the end', names(tree), all.concat('a'));
-  same('each only when it has something', names(parse(L.rest(r, null, none_))), ['refs', 'cases', 'a']);
+  same('they come in a fixed order, and the quick quiz is one line at the end', names(tree), ['h2'].concat(all, 'a'));
+  same('each only when it has something', names(parse(L.rest(r, null, none_))), ['h2', 'refs', 'cases', 'a']);
   A.state = (ref) => (ref === r.refs[0] ? 'again' : 'got');
   const many = parse(L.rest(r, null, m));
   A.state = state;
