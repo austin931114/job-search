@@ -132,9 +132,9 @@ async function draw({ src, wrap, rank, font }) {
     [...S.querySelectorAll('.loopLine')].forEach((el) => { const m = el.getScreenCTM(), p = ['x1', 'y1', 'x2', 'y2'].map((k) => el[k].baseVal.value); layer.zone.push({ t: 'path', d: [['M', p[0] + X(m.e), p[1] + Y(m.f)], ['L', p[2] + X(m.e), p[3] + Y(m.f)]], cls: 'z' }); see(p[0] + X(m.e), p[1] + Y(m.f), 1); see(p[2] + X(m.e), p[3] + Y(m.f), 1); });
     [...S.querySelectorAll('.labelText,.loopText')].forEach((el) => { const t = rows(el); if (t.length) { layer.label.push({ t: 'rect', x: t[0].x - 3, y: t[0].y - 1, w: Math.max(...t.map((x) => x.w)) + 6, h: t.length * t[0].h + 2, r: 0, cls: 'l' }); text(t, el.classList.contains('labelText') ? 'n' : ''); } });
   } else {
-    const data = dia.db.getData(), at = new Map(), dom = [...S.querySelectorAll('.nodes .node, .root > .nodes > g')];
+    const heads = [], data = dia.db.getData(), at = new Map(), dom = [...S.querySelectorAll('.nodes .node, .root > .nodes > g')];
     data.nodes.forEach((n) => { const el = dom.find((e) => e.id && (e.id === 'm-' + (n.domId || n.id) || e.id === (n.domId || '') || e.id.replace(/^m-(flowchart-|state-)?/, '').replace(/-\d+$/, '') === n.id)); if (el) at.set(n.id, el); });
-    [...S.querySelectorAll('.cluster')].forEach((el) => { const b = R(el.querySelector('rect,path')), t = [...el.querySelectorAll('text')].flatMap(rows); see(b.x, b.y, 1); see(b.x + b.w, b.y + b.h, 1); layer.zone.push({ t: 'rect', ...b, r: 10, cls: 'z' }); text(t, 't'); });
+    [...S.querySelectorAll('.cluster')].forEach((el) => { const b = R(el.querySelector('rect,path')), t = [...el.querySelectorAll('text')].flatMap(rows); see(b.x, b.y, 1); see(b.x + b.w, b.y + b.h, 1); layer.zone.push({ t: 'rect', ...b, r: 10, cls: 'z' }); text(t, 't'); t.forEach((x) => heads.push(x)); });
     data.nodes.filter((n) => !n.isGroup).forEach((n) => {
       const el = at.get(n.id); if (!el) return problems.push('box not found: ' + n.id);
       const c = named(n), cls = c === 'key' ? 'k' : c === 'good' ? 'g' : c === 'bad' ? 'r' : c === 'dim' ? 'd' : 'b';
@@ -172,6 +172,7 @@ async function draw({ src, wrap, rank, font }) {
     [...S.querySelectorAll('.edgeLabels .edgeLabel')].forEach(label);
     // A line may cross only its own two boxes, and a label no box.
     routes.forEach((r) => { for (let i = 0; i <= 40; i++) { const p = r.el.getPointAtLength(r.n * i / 40), x = p.x + r.dx, y = p.y + r.dy, hit = boxes.find((b) => b.id !== r.from && b.id !== r.to && x > b.x + 1 && x < b.x + b.w - 1 && y > b.y + 1 && y < b.y + b.h - 1); if (hit && r.from) { problems.push('a line crosses the box "' + hit.s + '"'); break; } } });
+    routes.forEach((r) => { for (let i = 0; i <= 60; i++) { const p = r.el.getPointAtLength(r.n * i / 60), x = p.x + r.dx, y = p.y + r.dy, hit = heads.find((t) => x > t.x && x < t.x + t.w && y > t.y && y < t.y + t.h); if (hit) { problems.push('a line crosses the name "' + hit.s + '"'); break; } } });
     // Two lines should not cross, except where they meet at a box.
     const dots = routes.map((r) => Array.from({ length: 61 }, (_, i) => { const p = r.el.getPointAtLength(r.n * i / 60); return [p.x + r.dx, p.y + r.dy]; })), nameOf = (id) => (boxes.find((b) => b.id === id) || { s: id }).s;
     const side = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 16;
