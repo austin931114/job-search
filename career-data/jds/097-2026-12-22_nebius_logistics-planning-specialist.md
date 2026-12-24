@@ -9,7 +9,6 @@
 - **Pay:** $30 - $40 per hour (about $62,400 - $83,200 a year at 2,080 hours)
 - **Job ID:** 5032878101 (Greenhouse)
 - **Posted:** 2026-12-21 (Greenhouse first_published)
-- **Clearance:** none mentioned. Citizenship: none required.
 - **Fetched:** 2026-12-22 from boards-api.greenhouse.io (Nebius's own Greenhouse board)
 
 ---

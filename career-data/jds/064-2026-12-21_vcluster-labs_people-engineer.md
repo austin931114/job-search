@@ -6,7 +6,6 @@
 - **Apply:** https://jobs.ashbyhq.com/vClusterLabs/3e372ebf-b7d7-4bec-bf9c-3e77f049bbb0/application (Ashby form; no account needed)
 - **Pay:** $90K - $130K, plus equity and bonus
 - **Location:** Remote, United States (headquarters San Francisco; remote-first)
-- **Clearance:** none mentioned. Citizenship: none required.
 - **Job ID:** 3e372ebf-b7d7-4bec-bf9c-3e77f049bbb0 (Ashby)
 - **Posted:** 2026-12-17 (Ashby publishedAt); listed and open on 2026-12-21
 - **Fetched:** 2026-12-21 from api.ashbyhq.com (the employer's own Ashby board)

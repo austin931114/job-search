@@ -8,7 +8,6 @@
 - **Pay:** $55,546.92 - $97,749.08 Annually
 - **Job ID:** job number 2027-00654 (governmentjobs.com 5580589). Full-Time. Bargaining unit: N/A.
 - **Posted:** opening date 12/15/2026. **Closes:** 12/29/2026 11:59 PM Eastern. Priority consideration for applications by December 22, 2026 (passed).
-- **Clearance:** none stated. No citizenship, clearance, background check or drug test wording.
 - **Fetched:** 2026-12-23 from governmentjobs.com (Description and Questions tabs)
 
 ---

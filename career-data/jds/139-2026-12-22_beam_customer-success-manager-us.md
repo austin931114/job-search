@@ -8,7 +8,7 @@
 - **Pay:** $90K - $120K base, $18K - $24K bonus, equity
 - **Job ID:** Ashby 66ffad68-9106-4a5b-a6a6-278d51a1cae1
 - **Posted:** 2026-12-22, listed
-- **Clearance:** none mentioned; no citizenship wording. Pre-employment checks. Full time.
+- **Other facts:** Pre-employment checks. Full time.
 - **Fetched:** 2026-12-22 from Ashby's public posting API
 
 ---

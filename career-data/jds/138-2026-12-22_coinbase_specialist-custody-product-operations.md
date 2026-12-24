@@ -8,7 +8,7 @@
 - **Pay:** $95,030 - $111,800 base, plus equity and bonus eligibility
 - **Job ID:** Greenhouse 8477722, Position ID P78678
 - **Posted:** 2026-12-11
-- **Clearance:** none mentioned; no citizenship wording. Application limit: 3 applications in 6 months.
+- **Other facts:** Application limit: 3 applications in 6 months.
 - **Fetched:** 2026-12-22 from Coinbase's Greenhouse board API
 
 ---

@@ -10,7 +10,7 @@ Posted: 2026-12-22
 - **Pay:** "$80,000-$100,000" (Salary Description; the form data gives a yearly minimum of 80,000 and maximum of 100,000)
 - **Location:** The page header reads "Fully Remote • Chicago, IL". The body says "This is a field-based, home-office role supporting customer installations throughout the U.S." and "Home-based field position with domestic travel approximately 20–30%". In Paylocity's own data the job's location record is named "Based Anywhere in U.S.", with address "OFF-SITE", no city or state, and a metro tag of "Chicago, IL" (the city the page header shows).
 - **Job ID:** Paylocity 4751703 (job code 122226 in the public apply page data)
-- **Clearance:** none mentioned; no citizenship wording. Full-time.
+- **Employment:** Full-time.
 - **Fetched:** 2026-12-23. The posting page was saved by the lead; the same day this package read Mindray's public Paylocity job board (the job was still listed) and the public apply page data.
 
 ---

@@ -6,7 +6,7 @@
 - **Apply:** https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73/application (Ashby form; no account needed)
 - **Pay:** $69,840 - $90,000
 - **Location:** US Remote
-- **Clearance:** none mentioned. Citizenship: none required (form asks about sponsorship). Offer depends on a background, credit and drug screen.
+- **Work authorization:** the form asks about sponsorship. Offer depends on a background, credit and drug screen.
 - **Job ID:** dc3d547f-dfb9-4822-ac48-1c90dfafca73 (Ashby)
 - **Posted:** 2026-12-19 (Ashby publishedAt); listed and open on 2026-12-22
 - **Fetched:** 2026-12-22 from api.ashbyhq.com (the employer's own Ashby board)

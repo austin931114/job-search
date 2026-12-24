@@ -8,7 +8,7 @@
 - **Pay:** $84,300 - $105,400 a year (Lever salary range, USD)
 - **Job ID:** Lever e4bde500-bef3-4e53-a52e-f4caf5e1b754
 - **Posted:** 2026-12-22 (Lever created date); listed on PointClickCare's Lever board on 2026-12-23
-- **Clearance:** none mentioned; no citizenship wording. Full time. Shared on-call rotation.
+- **Employment:** Full time. Shared on-call rotation.
 - **Fetched:** 2026-12-23 from Lever's public postings API and the apply page
 
 ---

@@ -8,7 +8,7 @@
 - **Pay:** base only, by office: Ashburn $102,000 - $154,000 (midpoint $128,000); Dallas and Tampa $93,000 - $139,000; Redwood City $112,000 - $168,000; Toronto CAD 82,000 - 122,000. Bonus eligible; equity may be offered.
 - **Job ID:** JR-164809
 - **Posted:** "Posted 6 Days Ago" on 2026-12-23 (about 2026-12-17); open on 2026-12-23. Backfill position.
-- **Clearance:** none stated. No citizenship or sponsorship wording; E-Verify. Full time. "We use artificial intelligence in our hiring process."
+- **Checks:** E-Verify. Full time. "We use artificial intelligence in our hiring process."
 - **Fetched:** read by the lead in Chrome on 2026-12-23 from the employer link above (Equinix Workday). Not fetched again here: Workday endpoints are off-limits to scripts. The lead left out the benefits and long EEO text.
 
 ---
@@ -57,5 +57,5 @@ Pay (base only; bonus eligible, equity may be offered):
 Other notes from the page (quoted text is from the page; the rest is the lead's summary):
 - "We use artificial intelligence in our hiring process."
 - "This posting is for a backfill position, meaning it is to fill an existing vacancy within our organization."
-- [Lead's note: Equinix participates in E-Verify. No citizenship, clearance or sponsorship wording.]
+- [Lead's note: Equinix participates in E-Verify.]
 - [Lead's note: apply is on Workday and needs the owner's Workday sign-in for Equinix.]

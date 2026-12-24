@@ -8,7 +8,7 @@
 - **Pay:** $75,400 - $94,300 USD
 - **Job ID:** 4541376009 (Greenhouse), requisition 1029
 - **Posted:** first published 2026-12-17 (open on 2026-12-22)
-- **Sponsorship:** none; must already be authorized to work. No citizenship or clearance line.
+- **Sponsorship:** none; must already be authorized to work.
 - **Fetched:** 2026-12-22 from Greenhouse's public job API (boards-api.greenhouse.io/v1/boards/woolpert/jobs/4541376009)
 
 ---

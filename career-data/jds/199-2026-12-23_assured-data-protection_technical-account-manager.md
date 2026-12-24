@@ -8,7 +8,7 @@
 - **Pay:** not posted. The form asks for a salary expectation. No commission or quota is mentioned.
 - **Job ID:** JazzHR HDjd9YVoZ9
 - **Posted:** 2026-11-25 (JazzHR sitemap). Still open on 2026-12-23 (active form, no closed notice)
-- **Level:** Full Time, "Experienced" (JazzHR tags). No citizenship, clearance or polygraph wording; the form asks only about work authorization and sponsorship.
+- **Level:** Full Time, "Experienced" (JazzHR tags). The form asks about work authorization and sponsorship.
 - **Fetched:** 2026-12-23 from the JazzHR job page (applytojob.com)
 
 ---

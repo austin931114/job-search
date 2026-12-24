@@ -6,7 +6,7 @@
 - **Apply:** https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc/application (Ashby form; no account needed)
 - **Pay:** $70K - $80K, plus equity (RSUs)
 - **Location:** Remote (remote-first; offices in Chicago, IL and St. Petersburg, FL). Non-sales roles may sit in 41 listed states; **VA is on the list**.
-- **Clearance:** none mentioned. Citizenship: none required (form asks work authorization and sponsorship).
+- **Work authorization:** the form asks about work authorization and sponsorship.
 - **Job ID:** f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc (Ashby)
 - **Posted:** 2026-12-18 (Ashby publishedAt). Applications accepted until January 11, 2027.
 - **Fetched:** 2026-12-22 from api.ashbyhq.com (the employer's own Ashby board)

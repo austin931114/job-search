@@ -6,7 +6,6 @@
 - **Apply:** same page (Greenhouse form; a cover letter is required)
 - **Location:** Rosslyn, VA or Remote (Greenhouse office "Remote/HQ")
 - **Pay:** Base Salary: $90,000 - $120,000, plus a bonus program and equity
-- **Clearance and citizenship:** none stated in the posting or the form (read 2026-12-23)
 - **Job ID:** Greenhouse 6261970004, requisition 261
 - **Posted:** 2026-11-16 (Greenhouse first_published); still listed on 2026-12-23
 - **Fetched:** 2026-12-23 from the Greenhouse public API (boards-api.greenhouse.io, board shift5)

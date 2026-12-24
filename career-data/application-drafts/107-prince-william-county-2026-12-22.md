@@ -10,7 +10,7 @@ Not submitted yet (prepared 2026-12-22 for the owner's no-cap batch 3).
 - **Job number:** 202611035. **Closes:** 1/6/2027 11:59 PM Eastern.
 - **Pay posted:** grade range $70,921.50 - $125,014.50; hiring salary $83,272.80 - $112,663.20.
 - **Location:** Woodbridge, VA, hybrid telework eligible (not remote). Longer commute from Aldie.
-- **Conditions in the posting:** background check with Criminal History Check and Credit History Check; valid driver's license; occasional travel. If selected, the county verifies employment dates for the past 3 years and needs a reference from your current or most recent employer. No citizenship or clearance line.
+- **Conditions in the posting:** background check with Criminal History Check and Credit History Check; valid driver's license; occasional travel. If selected, the county verifies employment dates for the past 3 years and needs a reference from your current or most recent employer.
 
 **Important:** the county uses only what the application shows. "My resume will not substitute for the education, work experience, and required fields," and only supplemental answers "that can be verified in my submitted education and work experience will be credited." Enter every job, with its cv.md bullets, in the NEOGOV work history fields, and name SQL, reports and support work there so answers 3, 4 and 6 can be checked.
 

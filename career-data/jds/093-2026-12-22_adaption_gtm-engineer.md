@@ -6,7 +6,6 @@
 - **Apply:** https://jobs.ashbyhq.com/adaption/86d5de09-a990-4bbf-90df-ae8243d650a3/application (Ashby form; no account needed)
 - **Location:** San Francisco, with "United States" as a second location; Ashby says isRemote true and workplace type Hybrid. The text mentions regular visits to SF HQ and team offsites (London, Mexico City, New York).
 - **Pay:** not posted
-- **Clearance:** none mentioned
 - **Job ID:** 86d5de09-a990-4bbf-90df-ae8243d650a3 (Ashby)
 - **Posted:** 2026-12-21 (Ashby publishedAt); listed on 2026-12-22
 - **Fetched:** 2026-12-22 from Ashby's public job board API

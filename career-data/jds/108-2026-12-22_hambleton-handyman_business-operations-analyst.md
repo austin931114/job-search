@@ -7,7 +7,6 @@
 - **Location:** Manassas, VA 20110 (Prince William County area); "Full-Time - Office Employee", on-site
 - **Pay:** $65,000 - $80,000
 - **Level:** Mid-level (BambooHR minimum experience field)
-- **Clearance:** none mentioned; no citizenship wording
 - **Job ID:** 95 (BambooHR opening), status Open
 - **Posted:** 2026-12-18
 - **Fetched:** 2026-12-22 from BambooHR's public JSON (careers/95/detail)

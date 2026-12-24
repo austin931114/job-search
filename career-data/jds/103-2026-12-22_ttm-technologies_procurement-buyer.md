@@ -6,7 +6,7 @@
 - **Apply:** same Workday page (account and sign-in needed)
 - **Location:** Sterling, VA (Loudoun County); office in a manufacturing plant, on-site
 - **Pay:** $54,785 - $91,309 ("not typical" to be hired at or near the top), plus a possible company bonus
-- **Export control:** ITAR, EAR and OFAC compliance; access to ITAR product and data "restricted to only US Citizens and US Permanent Residents" (passes). No clearance wording.
+- **Export control:** ITAR, EAR and OFAC compliance; access to ITAR product and data "restricted to only US Citizens and US Permanent Residents".
 - **Job ID:** R19761
 - **Posted:** 2026-12-18. Full time.
 - **Fetched:** 2026-12-22 from the schema.org JobPosting data in the Workday page (the Workday JSON API was behind a Cloudflare check)

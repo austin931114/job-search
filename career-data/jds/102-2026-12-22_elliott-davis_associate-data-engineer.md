@@ -8,7 +8,7 @@
 - **Pay:** not posted
 - **Job ID:** R1237 (Workday)
 - **Posted:** 2026-12-21 ("Posted Yesterday"; open on 2026-12-22)
-- **Sponsorship:** not mentioned. No citizenship or clearance line.
+- **Sponsorship:** not mentioned.
 - **Fetched:** 2026-12-22 from Workday's public job JSON (elliottdavis.wd5.myworkdayjobs.com/wday/cxs/elliottdavis/ED/job/Greenville-SC/Associate-Data-Engineer_R1237)
 
 ---

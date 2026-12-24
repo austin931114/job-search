@@ -8,7 +8,7 @@
 - **Pay:** Estimated salary $80,000 - $100,000 per year, plus equity
 - **Job ID:** 4e43e06d-0c63-41da-8a17-9d4a14df78ce (Ashby)
 - **Posted:** 2026-12-22 (open on 2026-12-22)
-- **Sponsorship:** not mentioned. No citizenship or clearance line.
+- **Sponsorship:** not mentioned.
 - **Fetched:** 2026-12-22 from Ashby's public job-board API (api.ashbyhq.com/posting-api/job-board/canvas-medical)
 
 ---

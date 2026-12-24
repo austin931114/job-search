@@ -8,7 +8,7 @@
 - **Pay:** by area tier. Tier 1 (San Francisco, NYC) $110,000-$155,000; Tier 2 (LA, Boston, Seattle, DC, San Diego, Chicago) $100,000-$140,000; Tier 3 $95,000-$130,000; Tier 4 $90,000-$125,000; Tier 5 $85,000-$115,000
 - **Job ID:** Greenhouse 5519107008 (requisition 429)
 - **Posted:** 2026-12-22 (20:23 ET). Listed on 2026-12-23
-- **Clearance:** none. The form asks about right to work and sponsorship only. Scam note in the posting: real Roo mail comes only from @roo.vet; @lifeatroo.com is not Roo.
+- **Work authorization:** the form asks about right to work and sponsorship. Scam note in the posting: real Roo mail comes only from @roo.vet. @lifeatroo.com is not Roo.
 - **Fetched:** 2026-12-23 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/roo/jobs/5519107008?questions=true)
 
 ---

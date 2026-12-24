@@ -8,7 +8,7 @@
 - **Pay:** not posted. The form asks for salary expectations ("We are open to discussing a range").
 - **Job ID:** Greenhouse 5513675008 (requisition 406)
 - **Posted:** 2026-12-17. Listed on 2026-12-23
-- **Clearance:** none. "Final candidate must be able to pass a background check." No citizenship wording.
+- **Background check:** "Final candidate must be able to pass a background check."
 - **Fetched:** 2026-12-23 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/cordance/jobs/5513675008?questions=true)
 
 ---

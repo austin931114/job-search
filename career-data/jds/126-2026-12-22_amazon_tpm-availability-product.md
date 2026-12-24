@@ -10,7 +10,6 @@
 - **Posted:** December 16, 2026
 - **Category:** Project/Program/Product Management--Technical / Technical Program Management
 - **Travel:** up to 25%
-- **Clearance:** none stated. No citizenship line.
 - **Fetched:** 2026-12-22 (posting text saved by the coordinator from amazon.jobs)
 
 ---

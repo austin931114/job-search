@@ -8,7 +8,7 @@
 - **Pay:** "Base salary range: $85,000-$110,000 (actual pay based on skills, experience, and location). Bonus structure in addition for agreed upon KPI attainment." Ashby shows no separate compensation block.
 - **Job ID:** Ashby 6b930054-a810-4321-8709-5863474c2ba0
 - **Posted:** 2026-12-22 (Ashby published date), listed on 2026-12-23
-- **Clearance:** none mentioned; no citizenship wording. "Employment may be contingent upon a background check consistent with applicable law." Full time.
+- **Checks:** "Employment may be contingent upon a background check consistent with applicable law." Full time.
 - **Fetched:** 2026-12-23 from Ashby's public posting API and the public application form data
 
 ---

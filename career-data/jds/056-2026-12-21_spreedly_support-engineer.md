@@ -7,7 +7,7 @@
 - **Location:** Remote, USA. Remote employees living in New York are not supported.
 - **Pay:** not posted ("competitive salary + equity")
 - **Posted:** 2026-12-15; the Jobicy copy says apply before 2027-01-15
-- **Work authorization:** "At this time Spreedly is unable to provide sponsorship for employment." No citizenship or clearance wording seen. Background and reference check for finalists.
+- **Work authorization:** "At this time Spreedly is unable to provide sponsorship for employment." Background and reference check for finalists.
 - **Fetched:** 2026-12-21. NOT confirmed on the employer page: ats.rippling.com returned a Cloudflare challenge (HTTP 403) to the fetch tools, and spreedly.com/careers loads its list by script. The text below is a summary of the Jobicy copy (https://jobicy.com/jobs/155268-support-engineer-2), the source the scanner found. Open the Rippling page in the browser to confirm it is still open before applying.
 - **Level note:** the title has no Senior label, but Jobicy tags the experience level "Senior", and the duties include coaching teammates and leading cross-functional projects.
 

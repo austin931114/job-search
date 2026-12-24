@@ -10,7 +10,7 @@
 - **Years:** 3+ years in infrastructure engineering, technical support, SRE or systems administration
 - **Job ID:** 69e91180-0af9-42ad-91a1-cbb401a30180 (Ashby)
 - **Posted:** 2026-12-22 (Ashby publishedAt)
-- **Clearance:** none. Citizenship: none required. Background check only after an accepted offer.
+- **Checks:** Background check only after an accepted offer.
 - **Fetched:** 2026-12-22 from api.ashbyhq.com (Vultr's own Ashby board)
 
 ---

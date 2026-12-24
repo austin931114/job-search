@@ -9,7 +9,7 @@
 - **Years:** 0-2 years of software development experience
 - **Requisition:** 344886
 - **Posted:** 2026-12-21 (external site); external posting expiry date 2027-01-10
-- **Clearance:** none mentioned. Citizenship: none required. Background screen after offer.
+- **Checks:** Background screen after offer.
 - **Fetched:** 2026-12-22 from careers.lumen.com (Lumen's public job data) and the internal board copy
 
 ---

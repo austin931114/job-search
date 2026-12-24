@@ -6,7 +6,7 @@
 - **Apply:** https://jobs.ashbyhq.com/Inovalon/8c54d596-17c6-4872-97bc-aab0340526bb/application (Ashby form; no account needed)
 - **Pay:** $94K - $131K
 - **Location:** REMOTE - US. People within 40 miles of Tampa FL, Canonsburg PA, Bowie MD (or Minneapolis MN, per the form) work in that office Tuesdays and Wednesdays. Aldie, VA is about 49 miles in a straight line from Bowie, MD.
-- **Clearance:** none mentioned. Citizenship: none required; no visa sponsorship.
+- **Sponsorship:** none.
 - **Other:** on-call rotation (evenings, weekends, holidays); "some travel may be required"
 - **Job ID:** 8c54d596-17c6-4872-97bc-aab0340526bb (Ashby)
 - **Posted:** 2026-12-18 (Ashby publishedAt); listed and open on 2026-12-22

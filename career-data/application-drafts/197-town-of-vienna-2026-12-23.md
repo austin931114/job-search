@@ -10,7 +10,7 @@ Not submitted yet (prepared 2026-12-23 for the owner's batch 5).
 - **Job number:** 00639. **Closes:** 1/10/2027 11:59 PM Eastern (opened 12/22/2026).
 - **Pay posted:** $75,619.00 - $121,746.00 annually; non-exempt, so overtime is paid.
 - **Location:** Town Hall, 127 Center Street South, Vienna, VA (Fairfax County); on site Monday through Friday, 8:00 AM to 4:30 PM; telework not mentioned.
-- **Conditions in the posting:** every new employee must pass a background check; a conditional offer may then depend on a drug test. No citizenship or clearance line.
+- **Conditions in the posting:** every new employee must pass a background check; a conditional offer may then depend on a drug test.
 - **Tip:** enter every job, with its cv.md bullets, in the NEOGOV work history fields, and name the SQL, reporting, support and financial modeling work there, so the answer to the supplemental question can be checked.
 
 ## Form questions and answers

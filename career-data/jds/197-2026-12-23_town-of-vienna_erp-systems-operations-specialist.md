@@ -8,7 +8,7 @@
 - **Pay:** $75,619.00 - $121,746.00 Annually. Non-exempt position.
 - **Job ID:** job number 00639 (governmentjobs.com 5588838). Full Time - Permanent.
 - **Posted:** opening date 12/22/2026. **Closes:** 1/10/2027 11:59 PM Eastern.
-- **Clearance:** none. No citizenship or clearance wording. "All new employees must satisfactorily complete a background check. A conditional offer of employment may then be made contingent upon the successful completion of a drug test."
+- **Checks:** "All new employees must satisfactorily complete a background check. A conditional offer of employment may then be made contingent upon the successful completion of a drug test."
 - **Fetched:** 2026-12-23 from governmentjobs.com (Description and Questions tabs)
 
 ---

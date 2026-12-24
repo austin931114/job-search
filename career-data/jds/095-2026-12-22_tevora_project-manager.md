@@ -6,7 +6,6 @@
 - **Apply:** https://jobs.lever.co/tevora/da5652da-afe8-4e3e-8a96-690a31dfe134/apply (Lever form; no account needed)
 - **Location:** Irvine, CA or Fairfax, VA; Lever workplace type hybrid. The form asks which location you are applying for.
 - **Pay:** $72,384 - $85,000 per year ("DOE")
-- **Clearance:** none mentioned
 - **Job ID:** da5652da-afe8-4e3e-8a96-690a31dfe134 (Lever)
 - **Posted:** open on 2026-12-22
 - **Fetched:** 2026-12-22 from Lever's public postings API

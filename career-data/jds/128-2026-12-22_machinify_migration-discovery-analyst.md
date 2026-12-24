@@ -8,7 +8,7 @@
 - **Pay:** $110,000 - $130,000 + Annual Bonus
 - **Job ID:** Greenhouse 4559279009
 - **Posted:** last updated 2026-12-18 per the Greenhouse API
-- **Clearance:** none mentioned. No citizenship line; the form asks about work authorization, sponsorship and US residence.
+- **Work authorization:** the form asks about work authorization, sponsorship and US residence.
 - **Fetched:** 2026-12-22 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/machinifyinc/jobs/4559279009)
 
 ---

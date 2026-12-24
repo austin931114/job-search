@@ -8,7 +8,6 @@
 - **Pay:** Virginia band $88,200.00 - $140,800.00 (higher-cost states $92,800.00 - $148,200.00), plus equity
 - **Job ID:** P751931
 - **Posted:** 2026-12-02 ("Posted 20 Days Ago" on 2026-12-22); no end date shown
-- **Clearance:** none mentioned. No citizenship line.
 - **Fetched:** 2026-12-22 from Zillow's Workday job data (zillow.wd5.myworkdayjobs.com). First seen on Built In (builtin.com/job/.../13818651).
 
 ---

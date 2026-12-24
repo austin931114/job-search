@@ -6,7 +6,6 @@
 - **Apply:** Greenhouse form on the same page (board "fieldwire", job 8993367002; no account needed)
 - **Location:** United States (Remote). "This role is fully remote within the United States."
 - **Pay:** $90,000 - $123,000, plus a corporate bonus of up to 30%
-- **Clearance:** none mentioned
 - **Job ID:** 8993367002 (Greenhouse)
 - **Posted:** updated 2026-12-21 (Greenhouse)
 - **Fetched:** 2026-12-22 from the Greenhouse public API

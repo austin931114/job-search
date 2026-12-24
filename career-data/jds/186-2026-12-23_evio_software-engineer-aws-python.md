@@ -8,7 +8,7 @@
 - **Pay:** $100,000 - $130,000 base, plus variable compensation based on performance
 - **Job ID:** 4766664005 (Greenhouse), requisition 117
 - **Posted:** first published 2026-12-22
-- **Work authorization:** must be legally authorized to work in the US; Evio does not sponsor. No clearance line.
+- **Work authorization:** must be legally authorized to work in the US; Evio does not sponsor.
 - **Fetched:** 2026-12-23 from Greenhouse's public job API (boards-api.greenhouse.io/v1/boards/evio/jobs/4766664005)
 
 ---

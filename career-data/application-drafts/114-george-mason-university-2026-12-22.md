@@ -11,7 +11,7 @@ Skipped 2026-12-22: the owner chose not to apply (3 named references required).
 - **Requisition:** 10004863. **Closes:** January 11, 2027, 23:55 EST.
 - **Pay posted:** anticipated hiring range $90,000 - $115,000.
 - **Location:** Fairfax, VA, Hybrid Eligible.
-- **Conditions in the posting:** criminal background check; "Not eligible for visa sponsorship" (passes). No citizenship or clearance line.
+- **Conditions in the posting:** criminal background check; "Not eligible for visa sponsorship".
 
 ## Form questions and answers
 

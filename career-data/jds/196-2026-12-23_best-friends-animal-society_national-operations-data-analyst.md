@@ -8,7 +8,7 @@
 - **Pay:** "This position's hiring range is anticipated to be $75,000-$80,000 annually, depending on experience"; a discretionary performance bonus is mentioned in the benefits text
 - **Job ID:** JR101388
 - **Posted:** 2026-12-22 (Workday job page data). Still open on 2026-12-23 (the employer page and the public Workday job page both show it)
-- **Other requirements:** travel up to 15% with overnight stays; a valid driver's license meeting Best Friends' driver standards; hours may include weekends, nights and holidays. Work authorization without sponsorship now or later. No citizenship or clearance wording.
+- **Other requirements:** travel up to 15% with overnight stays; a valid driver's license meeting Best Friends' driver standards; hours may include weekends, nights and holidays. Work authorization without sponsorship now or later.
 - **Fetched:** 2026-12-23 from bestfriends.org and the public Workday job page (not the Workday cxs API)
 
 ---

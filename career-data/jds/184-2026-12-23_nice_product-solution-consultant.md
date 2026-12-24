@@ -8,7 +8,7 @@
 - **Pay:** $104,793 - $141,471 a year; may also be eligible for bonus
 - **Job ID:** 5076535101 (Greenhouse), requisition 12175
 - **Posted:** first published 2026-12-22; "no application deadline"
-- **Clearance:** none stated. Sponsorship: the form asks.
+- **Sponsorship:** the form asks.
 - **Fetched:** 2026-12-23 from Greenhouse's public job API (boards-api.greenhouse.io/v1/boards/nice/jobs/5076535101)
 
 ---

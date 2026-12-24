@@ -9,7 +9,7 @@
 - **Job ID:** 10634707
 - **Level:** System Development Engineer I
 - **Posted:** December 21, 2026
-- **Clearance:** none stated. Travel: not stated. Full time.
+- **Other facts:** Travel: not stated. Full time.
 - **Fetched:** 2026-12-22 from amazon.jobs (saved by the coordinator; not refetched)
 
 ---

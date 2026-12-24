@@ -8,7 +8,7 @@
 - **Pay:** not posted. The form asks for salary expectations.
 - **Job ID:** Greenhouse 8210964003 (requisition 792)
 - **Posted:** first published 2026-12-18, updated 2026-12-22. Listed on 2026-12-23
-- **Clearance:** none. The form carries the VEVRAA veteran self-identification notice for government contractors; no citizenship or clearance wording.
+- **Form:** carries the VEVRAA veteran self-identification notice for government contractors.
 - **Fetched:** 2026-12-23 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/higherlogic/jobs/8210964003?questions=true)
 
 ---

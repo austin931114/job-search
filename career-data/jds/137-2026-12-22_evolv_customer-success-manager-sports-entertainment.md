@@ -9,7 +9,7 @@
 - **Pay:** $79,000 - $129,000 base + target bonus + equity
 - **Job ID:** Workable 761ECA3985 (department: Go to Market)
 - **Posted:** 2026-12-18, state published
-- **Clearance:** none mentioned; no citizenship wording. E-Verify. Full time.
+- **Checks:** E-Verify. Full time.
 - **Fetched:** 2026-12-22 from Workable's public job and form API
 
 ---

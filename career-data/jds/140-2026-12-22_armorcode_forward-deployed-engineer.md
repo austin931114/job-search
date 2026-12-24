@@ -8,7 +8,7 @@
 - **Pay:** not posted
 - **Job ID:** Greenhouse 5312352007
 - **Posted:** 2026-11-30 (first published and last updated per the Greenhouse API)
-- **Clearance:** none mentioned. No citizenship line; the form asks about work authorization and sponsorship.
+- **Work authorization:** the form asks about work authorization and sponsorship.
 - **Fetched:** 2026-12-22 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/armorcode/jobs/5312352007)
 
 ---

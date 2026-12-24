@@ -7,7 +7,7 @@
 - **Pay:** New York and San Francisco $150K - $175K; all other locations $130K - $155K. Both plus equity and a $75K commission (incentive bonus).
 - **Location:** Hybrid, Tuesday and Wednesday in office at a hub: New York, San Francisco, Seattle, Miami, or Washington DC. Ashby lists the Washington DC hub address as Tysons, Virginia (Fairfax County). Only candidates located near a hub are hired; the form asks whether you live within 45 miles of one.
 - **Travel:** up to about 30% for customer meetings, workshops and industry events
-- **Clearance:** none mentioned. Citizenship: none required. Socure cannot hire residents of DE, HI, IA, KY, MS, NE, NM, SD, VT, WV, WY.
+- **Other facts:** Socure cannot hire residents of DE, HI, IA, KY, MS, NE, NM, SD, VT, WV, WY.
 - **Job ID:** 095be3e2-8fbc-49c6-84cb-1d765d0a8576 (Ashby)
 - **Posted:** 2026-12-21 (Ashby publishedAt); listed and open on 2026-12-22
 - **Fetched:** 2026-12-22 from api.ashbyhq.com (the employer's own Ashby board)

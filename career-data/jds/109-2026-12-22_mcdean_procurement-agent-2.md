@@ -6,7 +6,6 @@
 - **Apply:** M.C. Dean's own iCIMS site (careers-mcdean.icims.com, requisition 35665). On 2026-12-22 the iCIMS host did not resolve from this computer or from the web fetcher, and careers.mcdean.com did not answer; another batch-3 check today found M.C. Dean's careers page saying the iCIMS system is temporarily offline. Apply there once it is back.
 - **Location:** Tysons, VA 22182 (Fairfax County); travel to project sites, manufacturers and vendors "as needed"
 - **Pay:** USD $78,320.00 - USD $97,900.00 /Yr.
-- **Clearance:** none mentioned; no citizenship wording
 - **Job ID:** 35665
 - **Posted:** 2026-12-16 (date in the DirectEmployers feed)
 - **Fetched:** 2026-12-22 from the DirectEmployers search feed behind mcdean.dejobs.org (prod-search-api.jobsyn.org), the listing M.C. Dean publishes. Not confirmed on iCIMS (offline).

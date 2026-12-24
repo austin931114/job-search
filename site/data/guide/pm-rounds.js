@@ -25,11 +25,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you approach a system design question as a TPM?",
+        "p": "I start with who uses it, how many, and what must never go wrong, and I put rough numbers on the load. I draw the main path: client, API, a queue or database, and the store that answers reads. Then I say where it fails and what the user sees. I name my trade-off, and I finish with the launch: a small share first, one number to watch, a way back, and owners.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "I ask four or five questions first: who uses it, how many, what must never go wrong, and how fresh the data must be.",
+          "I size it in one line: users, events per second at peak, and data per day.",
+          "I draw the main path, then pick the two places where it fails worst and say what the user sees.",
+          "I name the trade-off I chose and the one I turned down, such as slightly stale search for speed while bookings use the main database.",
+          "I ship it as a program: phases, a number to watch at launch, a way back, and who owns what."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Two people want the last seat. How do you stop a double sale?** One database transaction marks the seat held, with an end time, only if it is still free. If no row changed, someone else got it.",
+          "**The payment went through but the confirm step failed. What now?** The client retries safely with the same idempotency key, an id that stops a second charge. A reconciliation job then finishes or refunds half-done bookings.",
+          "**Your feed's ranking service is down. What does the user see?** Recent posts from followed accounts, sorted by time. The feed is worse, but it loads.",
+          "**Where should three idle elevators wait in a 15-floor building?** Floors 3, 8 and 13 if calls are even, so no call is more than 2 floors away. In the morning, two wait at the lobby.",
+          "**How do rollbacks work in a global deployment system?** Keep the last good version and deploy it like a release. Add new database columns first and remove old ones in a later release, so the old version still works."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Ending the answer once the diagram is drawn. TPMs are graded on shipping it: phases, the launch number, the way back and the owners. Engineers often skip this part.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The phone app counts the listen at 30 seconds.\" A bad app version can break that rule, and old versions stay in use for months. The server should decide from the progress events.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The bookings read from the cache too, because it is fast.\" Stale search is fine, but a stale booking is not. Keep the booking path on the main database.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Who gets this round",
         "tier": "more",
         "p": "Sixteen dated reports from 2024 to 2026 ask TPMs to design a product system, at Google, Meta, Microsoft, Netflix, Capital One and Snowflake among others. Interviewers want structure and trade-offs, not code: one Netflix TPM screen asked for trade-off reasoning instead of pseudocode. Prompts 1 to 5 are the kinds asked more than once. Prompts 6 to 9 are four prompts reported once each: an ad filter (Google), an ad exchange and live streaming (Meta), and an app store (Snowflake). They are tagged Less important; learn the one closest to the company you are meeting. Learn this for TPM jobs. For capital projects, controls and IT project manager jobs it can be skipped unless the posting asks for system design."
       },
       {
+        "part": "deep",
         "h": "The frame for every prompt",
         "tier": "more",
         "ol": [
@@ -42,14 +93,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Prompt 1: count each event once",
         "tier": "more",
         "p": "Reported prompts: count a listen once a user passes 30 seconds of audio (Google), and a streaming pipeline for viewing metrics that loses no data during traffic spikes (Google)."
       },
       {
+        "part": "deep",
         "code": "phone app     sends progress events, each with an event id and the time it happened\ningest API    checks the request, writes it to a durable log, answers 'received'\ndurable log   (for example Kafka or Kinesis) keeps every event for days\nstream job    drops repeats by event id, applies the 30-second rule, counts by event time\ncounts table  what dashboards and royalty reports read\nnightly batch recounts from the raw log and compares with the stream's counts"
       },
       {
+        "part": "deep",
         "ul": [
           "**Why a log in the middle.** A spike fills the log, not the database, and the workers catch up later. Nothing stored in the log is lost.",
           "**Once, not twice.** Phones retry when the network drops, so the same event can arrive twice. Each event carries an id, and the job counts an id once. The design round guide explains this in Idempotency: twice has the same effect as once.",
@@ -58,6 +112,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 1",
         "tier": "more",
         "table": {
@@ -82,11 +137,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Prompt 2: sell a scarce item once",
         "tier": "more",
         "p": "Reported prompts: an airline booking system (Google phone screen), a travel website (Meta onsite) and a shopping platform (Capital One). The core problem is the same: two people want the last seat or the last item."
       },
       {
+        "part": "deep",
         "ol": [
           "**Search** reads a copy, from a cache or a read replica. It may be a few seconds old, which is fine for browsing.",
           "**Hold.** When a user picks a seat, one database transaction marks it held, with an end time, only if it is still free: `UPDATE seats SET status = 'held', held_until = now() + interval '15 minutes' WHERE id = 42 AND status = 'free'`. If no row changed, someone else got it. A row lock (`SELECT ... FOR UPDATE`) does the same job: other transactions that try to change that row wait until this one ends.",
@@ -96,6 +153,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 2",
         "tier": "more",
         "table": {
@@ -124,11 +182,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Prompt 3: a feed or recommendations",
         "tier": "more",
         "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated). For photo upload and the home feed, see A social app: posts, follows and the home feed, in the design round guide."
       },
       {
+        "part": "deep",
         "ul": [
           "**Write path.** A new post is stored once. Then either copy its id into each follower's feed list now (fan-out on write: fast reads, heavy writes), or build the feed when the user opens the app (fan-out on read: light writes, slower reads). Most designs mix them: copy for most accounts, and pull at read time for accounts with millions of followers.",
           "**Ranking in stages.** Gather a few thousand candidates, score them with a model, filter (blocked accounts, already seen, policy), then show the top 50. Each stage has a time budget.",
@@ -137,6 +197,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 3",
         "tier": "more",
         "table": {
@@ -165,11 +226,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Prompt 4: alert on unusual metrics or a failing part, then act",
         "tier": "more",
         "p": "Reported prompts: detect anomalies in system metrics in real time (Google), an anomaly detection solution (Microsoft), monitor hardware health and trigger a physical replacement when a part fails (Microsoft), and replace faulty parts in a data center (Meta, undated)."
       },
       {
+        "part": "deep",
         "ol": [
           "**Collect.** Agents on each machine and the server's management controller send health readings: disk errors, memory error counts, fan speed, power supply state, temperature.",
           "**Detect.** Use fixed limits where the limit is known, such as a disk that reports failures. Use a learned band where the normal value moves with the hour and the weekday. AWS CloudWatch, for example, trains on up to two weeks of a metric's history and alarms when the value leaves the band. Leave deploy days out of the training data.",
@@ -179,6 +242,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 4",
         "tier": "more",
         "table": {
@@ -207,11 +271,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Prompt 5: control logic with priorities, such as elevators",
         "tier": "more",
         "p": "Reported prompts: elevator control software for a 100-story building, then how a hospital differs from a luxury condo (Meta); design an elevator (Microsoft onsite); and, with three idle cars in 15 floors, where should they wait (Microsoft, date not confirmed)."
       },
       {
+        "part": "deep",
         "ul": [
           "**Ask first.** How many cars, how many people at the morning peak, which floors are busy, and what must never happen.",
           "**Two layers.** Each car's own controller keeps it safe: doors, speed, brakes. The dispatcher only decides which car answers which call. If the dispatcher fails, the cars still run in a simple mode.",
@@ -221,11 +287,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Worked example: where three idle cars should wait",
         "tier": "less",
         "code": "Building: 15 floors, 3 cars, calls spread evenly over the floors.\nSplit the floors into three zones of 5: floors 1-5, 6-10 and 11-15.\nPark each car in the middle of its zone: floors 3, 8 and 13.\nThe farthest any call is from the nearest idle car: 2 floors.\n\nMorning, when most calls start at the lobby:\npark two cars at floor 1 and one at floor 8.\nThe best floors change with the hour, so learn them from the call history."
       },
       {
+        "part": "deep",
         "h": "Hospital or luxury condo",
         "tier": "more",
         "table": {
@@ -259,6 +327,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 5",
         "tier": "more",
         "table": {
@@ -283,17 +352,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Prompt 6: block election ads from foreign actors, with a model and reviewers",
         "tier": "less",
         "p": "Reported prompt: propose an ad filtering engine that uses predictive models to block foreign election interference (Google, 2026). The model is the easy part to name. The design is what happens around it: the rules, the review queue, what a wrong block costs, the appeals, and the labels that train the next model."
       },
       {
+        "part": "deep",
         "code": "Ask first: which elections and countries, which ad formats, and what the policy blocks.\nIn the US, federal law bars foreign nationals from spending in connection with any election,\nand Google lets only advertisers who complete election ads verification run US election ads.\nIn the EU, Google (September 2025) and Meta (October 2025) stopped political ads\nin response to the EU's political advertising regulation.\n\nAssumed numbers\n  new or changed ads      2,000,000 a day = about 23 a second, so review need not be instant\n  sent to review          2% of them = 40,000 ads a day\n  one reviewer            400 ads a day\n  reviewers needed        40,000 / 400 = 100 a day\n                          (at 1%, 50 reviewers, but more bad ads slip through)"
       },
       {
+        "part": "deep",
         "code": "ad submitted     the ad, the advertiser account, how it pays, where it signs in from\nrules first      an election ad from an advertiser who is not verified: blocked, no model needed\nmodel scores     is it an election ad, and how likely is the advertiser foreign or fake\n                 (account age, payment country, linked accounts, the ad's text and images)\nthree bands      high score: blocked, and the advertiser is told why\n                 middle: held for a reviewer before it can run\n                 low: approved\nreview queue     sorted by risk and by how soon the election is, with the model's reasons shown\nlabels           every reviewer decision trains the next model\nappeals          a second reviewer, not the first; an overturned block is a label too\nserving          the ad server serves only ads whose status is approved"
       },
       {
+        "part": "deep",
         "ul": [
           "**Rules before the model.** Where a rule is certain, such as a missing verification, use the rule. The model is for the cases a rule cannot decide.",
           "**Set the threshold by what a mistake costs.** A higher threshold blocks fewer ads, good and bad; a lower one catches more and also blocks more legitimate ads. Here a wrong block can silence a real candidate days before a vote, and a miss lets a foreign ad run. So the band that blocks on its own is narrow, and the band that goes to people is wide. The two numbers for this trade are precision, the share of blocked ads that should be blocked, and recall, the share of bad ads that get blocked.",
@@ -302,6 +375,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 6",
         "tier": "less",
         "table": {
@@ -338,6 +412,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Ship prompt 6 as a TPM",
         "tier": "less",
         "ul": [
@@ -347,17 +422,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Prompt 7: a programmatic ad exchange",
         "tier": "less",
         "p": "Reported prompt: build a programmatic ad exchange platform (Meta, 2026). An exchange runs an auction each time a page or an app has an ad slot to fill. It sends a bid request to buyers, waits a fixed time, picks a winner and returns the ad. OpenRTB, the IAB Tech Lab standard, defines these messages, so name it: it shows you know the field."
       },
       {
+        "part": "deep",
         "code": "Assumed numbers\n  ad requests at peak         100,000 a second\n  buyers asked per request    10\n  bid requests sent           100,000 x 10 = 1,000,000 a second\n  at about 1 KB each          about 1 GB a second, or 8 Gbit/s, going out\n\nLatency budget, for a page that waits 200 ms for its ad (assumed)\n  receive the request, add user data and the floor price      10 ms\n  wait for bids: tmax (the spec's example request uses 120)   120 ms\n  run the auction, build the response                          10 ms\n  network to and from the page                                 60 ms\n  total                                                       200 ms\n\nLogs, with the average at about half the peak\n  50,000 x 86,400 = 4.32 billion auctions a day\n  at 500 bytes a row, about 2.2 TB a day\n  all 10 bids of each auction: 43.2 billion rows a day, so keep bid rows short"
       },
       {
+        "part": "deep",
         "code": "page or app     asks for an ad: the slot, the page, the device, the user's consent signals\nexchange edge   checks the request, drops invalid traffic, adds the floor price\nfan out         sends a bid request to each buyer at once, with tmax\nbuyers          answer with a bid and the ad, or with no bid (an empty HTTP 204)\nauction         drops late bids and bids under the floor, picks the highest\nresponse        the winning ad goes back to the page\nnotices         a win notice to the winner (nurl), then a billing notice\n                when the ad becomes billable (burl)\nlog             each auction and its bids to a durable log, then to the warehouse\nbilling         counts each billable ad once, invoices buyers, pays publishers"
       },
       {
+        "part": "deep",
         "ul": [
           "**One auction, from the spec's own example.** The floor is $0.85 CPM, meaning per thousand ads shown. Bids come in at $1.00, $0.90 and $0.80. The $0.80 bid is under the floor. In a first price auction (`at` = 1), the $1.00 bid wins and pays $1.00. In the spec's second price illustration (`at` = 2, second price plus), it pays the second-best price plus $0.01: $0.91.",
           "**The wait is a setting.** `tmax` is the time the exchange allows for bids, network included. Bids that arrive later are dropped, and the auction goes ahead without them.",
@@ -366,6 +445,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 7",
         "tier": "less",
         "table": {
@@ -398,6 +478,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Ship prompt 7 as a TPM",
         "tier": "less",
         "ul": [
@@ -407,17 +488,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Prompt 8: live streaming for audio and video",
         "tier": "less",
         "p": "Reported prompt: design a live streaming platform for audio and video (Meta, 2026). Three steps carry the design. Ingest takes in the broadcaster's stream. Transcoding turns it into several qualities. Delivery sends short segments of each quality to every viewer through a CDN, a network of caches near the viewers."
       },
       {
+        "part": "deep",
         "code": "Assumed numbers\n  live broadcasts at peak      10,000\n  viewers at peak              2,000,000\n  source stream                6 Mbit/s each: 10,000 x 6 = 60 Gbit/s coming in\n\nLadder, three rows from Apple's example list of video variants\n  1920 x 1080    6,000 kbit/s\n  1280 x 720     3,000 kbit/s\n   640 x 360       365 kbit/s\n  plus an audio track\n  3 video encodes x 10,000 broadcasts = 30,000 encodes running at once\n\nDelivery\n  2,000,000 viewers x 3 Mbit/s average (assumed) = 6 Tbit/s, about 2.7 PB an hour\n  only a CDN can serve that; the origin must not\n\nHow far behind live, with 6-second segments\n  a player should not start less than 3 target durations from the end\n  of a live playlist: 3 x 6 = 18 seconds or more, plus encoding and delivery"
       },
       {
+        "part": "deep",
         "code": "broadcaster app   sends one stream with its stream key, over RTMPS or SRT\ningest point      the nearest one; checks the key, passes the stream on\ntranscoder        makes the ladder, with a key frame every 2 seconds\npackager          cuts each rendition into 6-second segments and updates its playlist;\n                  a multivariant playlist lists the renditions\norigin            holds the newest segments and playlists, and saves them for replay\nCDN               caches segments near viewers, so few requests reach the origin\nplayer            picks a rendition by its measured bandwidth (adaptive bitrate),\n                  re-reads the playlist, keeps a few segments in its buffer\nbeside it         chat, viewer counts, moderation, recordings"
       },
       {
+        "part": "deep",
         "ul": [
           "**Delay behind live is a choice with a price.** Standard segments are easy to cache and leave viewers 18 seconds or more behind; Amazon's IVS guide says a traditional stream may be up to 30 seconds behind. Low-latency HLS splits segments into parts, and Apple recommends parts of one second. Amazon IVS, a managed service, says its channels can deliver under 5 seconds and its real-time stages under 300 ms. Ask what the product needs: a concert can be 20 seconds behind, a live quiz cannot.",
           "**Segments are files, so the CDN does the heavy work.** A segment never changes once written, so it can be cached for a long time. A live playlist changes every few seconds, so cache it only briefly. The design round guide covers this in A web app that stays up: the standard cloud picture and Caches: keep a copy, and decide how old it may be.",
@@ -426,6 +511,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 8",
         "tier": "less",
         "table": {
@@ -458,6 +544,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Ship prompt 8 as a TPM",
         "tier": "less",
         "ul": [
@@ -467,14 +554,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Prompt 9: an app store, with the database choice",
         "tier": "less",
         "p": "Reported prompt: design an app store, including the database choice, its structure and why (Snowflake, 2026). So spend half the time on the data: the tables, and why each kind of data sits in its store. The design round guide's topic The tables behind an app: keys, links and one rule has the method; this is the app store worked through."
       },
       {
+        "part": "deep",
         "code": "Assumed numbers\n  apps                2,000,000\n  users               500,000,000\n  downloads           100,000,000 a day = about 1,157 a second, about 3,500 at a 3x peak\n  average download    50 MB: 100,000,000 x 50 MB = 5 PB a day, a job for a CDN\n  paid downloads      2% = 2,000,000 purchases a day = about 23 a second\n  stored app files    2,000,000 apps x 5 versions x 50 MB = 500 TB in object storage"
       },
       {
+        "part": "deep",
         "h": "Which store holds what, and why",
         "tier": "less",
         "table": {
@@ -518,9 +608,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "code": "developer     (id, name, payout_id)\napp           (id, developer_id, name, category, price)\napp_version   (id, app_id, version_code, file_key, size, sha256, review_status)\nrelease       (id, app_version_id, track, country, rollout_percent, status)\npurchase      (id, user_id, app_id, price, currency, payment_id UNIQUE, status)\nentitlement   (user_id, app_id) PRIMARY KEY: a user owns an app once\nreview        (user_id, app_id, stars, text) UNIQUE (user_id, app_id): one review each\n\nUpload and release\n  developer uploads a build    the file goes to object storage; a new app_version, in review\n  checks and review            automated scans, then a reviewer queue; approved or rejected\n  release                      a row with a track and a rollout percent, for example 5%\n  catalog and search           an event refreshes the cached page and the search index\n\nGet and download\n  user taps Get                the store checks the entitlement: free, or bought before\n  buy                          payment with an idempotency key; the purchase and the\n                               entitlement are written in one transaction\n  download                     a short-lived signed link to the CDN; the device checks the hash\n  install event                to the event log, for counts, charts and developer reports"
       },
       {
+        "part": "deep",
         "h": "Follow-ups on prompt 9",
         "tier": "less",
         "table": {
@@ -553,6 +645,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Ship prompt 9 as a TPM",
         "tier": "less",
         "ul": [
@@ -562,6 +655,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: a global software deployment system",
         "tier": "more",
         "ol": [
@@ -572,6 +666,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: elevators, a hospital and idle cars",
         "tier": "more",
         "ol": [
@@ -581,6 +676,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: one system you built, end to end",
         "tier": "more",
         "ol": [
@@ -592,9 +688,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "The design round guide goes deeper in Your own project as a design answer and in Find the fault in a design: who, since when, what changed, one record. Keep the story to work you may talk about in public."
       },
       {
+        "part": "deep",
         "h": "Shortest paths and arrival times",
         "tier": "less",
         "ul": [
@@ -606,11 +704,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you approach a system design question as a TPM?** I start by asking who uses it, how many, and what must never go wrong, then I put rough numbers on the load. I draw the main path: client, API, a queue or database, and the store that answers reads. Then I break it on purpose: where does it fail, and what does the user see? I name the trade-off I chose, for example a few seconds of stale search in exchange for speed, while bookings always go to the main database. Last, I treat it as a program: ship it behind a flag to a small share first, watch one number, keep a way back, and say who owns each part."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -792,11 +892,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "The project is 70 percent complete. How do you forecast the final cost?",
+        "p": "I build it bottom-up: actual cost, open commitments, and the work not yet bought, priced today plus escalation. I add pending change work and the expected cost of the risks left, such as retests. I compare that with the budget plus approved and pending changes, and check the gap against the contingency left. Then I test it against the earned value forecasts, which use cost and schedule performance so far, on the same scope.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The bottom-up forecast adds actual cost, open commitments, uncommitted work with escalation, pending change work and the expected cost of the risks left.",
+          "The budget side is the original budget plus approved changes, with pending changes shown apart.",
+          "I compare the variance with the contingency left, and I report a gap larger than that in the same month, with options.",
+          "I check the number against the earned value forecasts on the same scope, so I take pending change work out first.",
+          "If my number is lower than the forecast from CPI, the cost efficiency so far, I give the reason or raise it."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What is the difference between a budget and a forecast?** The budget is the approved plan and moves only through approved changes. The forecast is today's estimate of the final cost and changes every month.",
+          "**How does the forecast cover tests that are not finished?** As a priced risk: the chance a test fails times the cost of a retest, plus rework already known. A 30 percent chance of a $400,000 retest is $120,000.",
+          "**How do you price a four-week delay?** Use the weekly cost of the people on site at that time, not the project average. At $30,000 a week, that is $120,000. Add escalation and expediting.",
+          "**How do you check the cash flow?** It must add up to the forecast, not the budget. Each large payment must follow its own terms and the schedule date it depends on.",
+          "**A subcontractor finished work in March, but the invoice comes in April. What do you do?** Accrue the cost in March, because a cost belongs to the month the work was done. Reverse the accrual when the invoice posts in April."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Being underbilled is safe, because we have not overcharged.\" Underbilling is a warning. Billing is behind, or a cost overrun is not yet in the estimate.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The owner caused the delay, so I take it from contingency.\" Contingency covers the project's own risk. A delay the owner caused is a change request.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Comparing the whole bottom-up forecast with the earned value forecast. The revised budget holds no pending changes, so take pending change work out first or you compare different scopes.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Who gets these questions",
         "tier": "more",
         "p": "Eleven reports from candidates and recruiter guides, five of them dated (2024 to 2026), for project controls, cost and data center construction roles ask how you forecast, bill and close the month. The earned value formulas and the reserve terms are in Budget, earned value and KPIs, and the cost report columns in Change orders and cost reports. This section is the method that uses them. More important for project controls, cost engineer and cost manager jobs; Less important for program manager jobs."
       },
       {
+        "part": "deep",
         "h": "Budget or forecast",
         "tier": "more",
         "table": {
@@ -830,27 +981,33 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Worked example: build a budget from the estimate",
         "tier": "more",
         "code": "Direct cost from the estimate, by trade\n  Sitework                         $600,000\n  Concrete                       $1,200,000\n  Structural steel                 $900,000\n  Electrical                     $2,400,000\n  Mechanical                     $2,100,000\n  Finishes                       $1,200,000\n  Direct cost                    $8,400,000\n\nGeneral conditions: 14 months x $60,000    = $840,000\nEscalation: 3% x $8,400,000                = $252,000\nSubtotal: 8,400,000 + 840,000 + 252,000    = $9,492,000\nContingency: 5% x $9,492,000               = $474,600\nBudget: 9,492,000 + 474,600                = $9,966,600"
       },
       {
+        "part": "deep",
         "p": "Then load it into the cost system by cost code, so that every line of the estimate has a code for actual costs and commitments to post to. Write down the assumptions (rates, quantities, dates, the escalation index), because every later forecast is checked against them. Keep contingency on its own line, not spread into the trades."
       },
       {
+        "part": "deep",
         "h": "Worked example: a bottom-up EAC at 70 percent complete",
         "tier": "more",
         "code": "Budget side\n  Original budget, without contingency       $9,500,000\n  Approved changes                            +$400,000\n  Revised budget                             $9,900,000\n  Pending changes, likely to be approved      +$250,000\n  Projected budget                          $10,150,000\n  Contingency left                             $300,000\n\nCost side\n  Actual cost to date                        $7,000,000\n  Open commitments (signed, not yet billed)  $1,600,000\n  Uncommitted work, priced today             $1,100,000\n  Escalation on uncommitted work, 4%            $44,000\n  Pending change work                          $250,000\n  EAC before risk                            $9,994,000\n\nRisk left (expected cost)\n  Retests and rework in commissioning          $180,000\n  Late switchgear: 50% x 4 weeks x $30,000      $60,000\n  Risk left                                    $240,000\n\nEAC with risk: 9,994,000 + 240,000           = $10,234,000\nVariance: 10,150,000 - 10,234,000            = -$84,000\nContingency after the overrun: 300,000 - 84,000 = $216,000"
       },
       {
+        "part": "deep",
         "p": "Read it in this order. The budget side says what you may spend: the original budget, the approved changes, and the pending changes shown apart. The cost side says what it will cost: what is spent, what is signed, and what is not yet bought, priced today plus escalation because it will be bought later, plus the change work. Then add the risk left as an expected cost, not a worst case. The retest line is a 30 percent chance that the integrated test fails and needs a $400,000 retest (0.30 x 400,000 = $120,000), plus $60,000 of rework already found. The $30,000 a week is the time-related cost in Time-related costs of a delay. If the overrun were larger than the contingency left, you would report the gap and the options."
       },
       {
+        "part": "deep",
         "h": "Which EAC method, and why",
         "tier": "more",
         "code": "Earned value check on the same project\n  BAC = revised budget             $9,900,000\n  EV  = 70% x 9,900,000            $6,930,000\n  AC                               $7,000,000\n  CPI = 6,930,000 / 7,000,000      0.99\n  SPI                              0.95 (from the schedule)\n\n  EAC = BAC / CPI = 9,900,000 / 0.99            = $10,000,000\n  EAC = AC + (BAC - EV) / (CPI x SPI)\n      = 7,000,000 + 2,970,000 / 0.9405          = about $10,158,000\n  Bottom-up EAC with risk                         $10,234,000\n  less pending change work, not in BAC             -$250,000\n  Bottom-up EAC on the same scope as BAC           $9,984,000"
       },
       {
+        "part": "deep",
         "ul": [
           "**Compare like with like.** BAC is the revised budget, $9,900,000, and it does not hold the pending changes. So take the $250,000 of pending change work out of the bottom-up number before you compare: $9,984,000.",
           "**The CPI forecast tends to be a best case.** GAO's cost guide says so for the cumulative CPI forecast. Here the bottom-up number on the same scope, $9.98 million, is a little below it and well below CPI x SPI. That is a warning sign: either the rest will cost less than the work so far, and you can say why, or the bottom-up number misses something. At 70 percent, most of what is left is testing, commissioning and closeout, so look first at retests, overtime and escalation.",
@@ -860,6 +1017,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Check the cash flow against the schedule and the commitments",
         "tier": "more",
         "ul": [
@@ -870,16 +1028,19 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Worked example: one late delivery",
         "tier": "less",
         "code": "Switchgear purchase order: $1,200,000\nPayment terms: 10% at order, 80% on delivery, 10% after startup\n\nPaid at order, month 1: 10% x 1,200,000 = $120,000\nDelivery moves from month 5 to month 7 in the schedule:\n  80% x 1,200,000 = $960,000 moves from month 5 to month 7\nStartup moves from month 6 to month 8:\n  10% x 1,200,000 = $120,000 moves from month 6 to month 8\n\nA cash flow that still shows $960,000 in month 5 is wrong by\n$960,000 in that month, even though its total is right."
       },
       {
+        "part": "deep",
         "h": "Worked example: over and under billing",
         "tier": "more",
         "code": "Contract price                     $2,000,000\nEstimated total cost               $1,600,000\nCost to date                       $1,000,000\nPercent complete (cost to cost)    1,000,000 / 1,600,000 = 62.5%\nRevenue earned                     62.5% x 2,000,000     = $1,250,000\n\nBilled to date $1,400,000: overbilled  by 1,400,000 - 1,250,000 = $150,000\nBilled to date $1,100,000: underbilled by 1,250,000 - 1,100,000 = $150,000\n\nNext month the estimated total cost rises to $1,700,000, cost to date the same:\nPercent complete                   1,000,000 / 1,700,000 = about 58.8%\nRevenue earned                     58.8% x 2,000,000     = about $1,176,500\nExpected profit falls from $400,000 (20%) to $300,000 (15%): a fade"
       },
       {
+        "part": "deep",
         "ul": [
           "**Cost to cost** measures progress as cost to date over estimated total cost. US tax law uses the same comparison for long-term contracts.",
           "**Overbilling** means billing ahead of the work, so the owner finances the job. It is common, but the cash is owed as work, so it should still be in the bank, not spent on another job.",
@@ -889,6 +1050,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Close the month: calendar and accrual cut-off",
         "tier": "more",
         "table": {
@@ -929,14 +1091,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "This is a typical calendar, not a rule; ask for the employer's. The accrual is the part people miss. Example: a subcontractor finishes $85,000 of work in March, and the invoice arrives on April 10. Accrue $85,000 in March, then reverse it when the invoice posts in April. Without the accrual, March is $85,000 too low and April $85,000 too high, and the CPI swings for no real reason."
       },
       {
+        "part": "deep",
         "h": "Time-related costs of a delay",
         "tier": "more",
         "code": "Time-related costs late in the job, before closeout, per week\n  Project manager and superintendent        $9,000\n  Two field engineers                       $6,000\n  Scheduler, half time                      $1,500\n  Trailers, temporary power, utilities      $4,500\n  Security and site services                $3,000\n  Standing equipment rental                 $6,000\n  Total per week                           $30,000\n\nNot time-related: mobilization, setting up the trailers, permits.\nThey are paid once, however long the job runs.\n\nA 4-week delay, priced two ways\n  Average: $2,400,000 time-related budget / 120 weeks = $20,000 a week\n           4 x 20,000 = $80,000\n  The people on site at the time: 4 x 30,000 = $120,000"
       },
       {
+        "part": "deep",
         "ul": [
           "**Split the costs.** Time-related costs grow with each extra week on site; one-time costs do not.",
           "**The average can be wrong.** Site costs climb early, stay high through most of the job and tail off at closeout, so an average daily rate can pay too little or too much. Price the weeks with the people who were actually on site then.",
@@ -945,11 +1110,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Contingency drawdown from exposure",
         "tier": "more",
         "code": "Project B: contingency at the start          $500,000\nAt 40% complete\n  Contingency used                           $320,000  (64% used at 40% complete)\n  Contingency left                           $180,000\n  Risk left (expected cost of open risks)    $400,000\n  Gap: 180,000 - 400,000                   = -$220,000"
       },
       {
+        "part": "deep",
         "ul": [
           "**Track two lines every month**: contingency left and risk left, against percent complete, on one chart.",
           "**Spending faster than progress is a warning.** GAO gives the example of a program that has used 80 percent of its reserve with 40 percent of the work done. The testing late in a job still needs reserve.",
@@ -960,6 +1127,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Forecast trend and early warning",
         "tier": "less",
         "table": {
@@ -993,6 +1161,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "ul": [
           "An EAC that rises three months running is a trend, even if each step is small: here $200,000 in three months, and growing.",
           "**A trend log** records a possible cost change as soon as someone sees it, with a rough price, before it becomes a change order or a variance.",
@@ -1001,6 +1170,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Job cost systems",
         "tier": "less",
         "ul": [
@@ -1011,6 +1181,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Integrated Baseline Review",
         "tier": "less",
         "ul": [
@@ -1021,6 +1192,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: forecast the final cost at 70 percent",
         "tier": "more",
         "ol": [
@@ -1031,6 +1203,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: from estimating to a cost sheet",
         "tier": "more",
         "ol": [
@@ -1043,6 +1216,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: a delay, from progress to the forecast",
         "tier": "more",
         "ol": [
@@ -1052,6 +1226,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: budget or forecast",
         "tier": "more",
         "ol": [
@@ -1060,11 +1235,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you forecast the final cost of a project?** I build it bottom-up every month. I take the actual cost to date, add the open commitments, then price the work we have not bought yet at today's rates plus escalation. I add the pending change work and the expected cost of the risks left, such as retests. I compare that with the budget plus approved changes, with pending changes shown apart, and check the gap against the contingency left. Then I test my number against the earned value forecasts, CPI and CPI x SPI, on the same scope as the budget. If mine is lower than the CPI forecast, I explain why the rest will go better, or I raise it. If the overrun is larger than the contingency left, I report it that month, with options."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -1150,11 +1327,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you run commissioning so that the integrated test passes?",
+        "p": "I start in design, with the owner's requirements and a review for access and test points. I write each test from the approved sequence of operations, which says how the controls should behave. Each system passes its installation checks, startup, balancing and its own functional test before all of them are tested together. The go or no-go uses written criteria and one decider, and an issue closes only after a verified fix.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The owner's project requirements say what success is, and the basis of design is the designer's technical answer to them.",
+          "Each requirement in the sequence of operations becomes a test step with starting conditions, an action, an expected response with a limit, a record and a sign-off.",
+          "The order is installation checks, startup and balancing, then each system's functional test, then the integrated test of all systems, including a power failure.",
+          "The go or no-go criteria are written before the day, and one named person decides.",
+          "Every issue has one owner and a due date, and it closes only after the commissioning provider verifies the fix."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What are your go or no-go criteria for the integrated test?** Functional tests passed, no open top-priority issues, the procedure approved, load banks and witnesses booked, operators trained, trending on, and stop criteria in the script.",
+          "**A test fails. What do you do first?** Make it safe by following the stop criteria, and note the time. Then save the trends before anyone changes a setting.",
+          "**The contractor disputes a failed test. How do you handle it?** Agree the facts first: the procedure, pass criteria, conditions and data. Check that the test ran as written. The designer states the intent, and the owner decides on any deviation.",
+          "**Handover is two weeks away and testing is incomplete. What is your plan?** Split the open work into what must close before acceptance and what may follow. Do critical tests and training first, and tell the owner now what will stay open.",
+          "**How do you know the operators are trained?** Not by attendance alone. Each operator shows the key tasks, such as switching to generator and back, and sessions are recorded with sign-in sheets."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The test date is fixed, so we go.\" Readiness rests on documented prerequisites, not on pressure to keep a date. Use the written criteria and one decider.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We can settle who pays for retests if one fails.\" That is where many fights start. The specification should say it early, along with the test conditions and the pass criteria.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The generators started, so cooling will be fine.\" A chiller typically takes 10 to 15 minutes to restart. If the pumps and fans are not on UPS, or no chilled water storage covers the gap, temperatures climb.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Who gets these questions",
         "tier": "more",
         "p": "Two recruiter guides for data center construction and commissioning hiring (8 rows) ask about test procedures, failed tests, deficiency lists and disputes over tests. Less important for most program manager jobs; More important for data center program, construction and commissioning roles. The five commissioning levels, and how to put the tests into the schedule, are in Data center construction programs. This section starts where that one stops."
       },
       {
+        "part": "deep",
         "h": "From the owner's requirements to the commissioning plan",
         "tier": "more",
         "ul": [
@@ -1165,11 +1393,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Review access and test points early",
         "tier": "less",
         "p": "A recruiter guide asks how you review the design and the submittals so that the tests can be run at all. GSA has the commissioning provider review the design at concept, at about 50 percent and at about 95 percent, for maintenance access and for the control sequences. Look for:"
       },
       {
+        "part": "deep",
         "ul": [
           "Room to reach, test and replace each piece of equipment.",
           "Connection points for temporary load banks, so power and cooling can be tested at load without IT equipment.",
@@ -1179,11 +1409,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "From a sequence of operations to a test script",
         "tier": "more",
         "p": "The sequence of operations says how the controls should behave. A recruiter guide asks how you turn an approved sequence into a test procedure. Take each sentence of the sequence and make it a step:"
       },
       {
+        "part": "deep",
         "table": {
           "head": [
             "Part of the step",
@@ -1218,9 +1450,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "GSA lists what a test record holds: the test reference, the date and time, whether it is a first test or a retest, the systems tested, the conditions, the expected and the observed performance, the issues raised, and dated signatures. Trace each requirement in the sequence to a step, so you can show that nothing went untested. Before you trust the readings, check the instruments: calibration, sensor locations, units, clocks synchronized across the controls system, meters and test logs, and a trend interval short enough for each response. The recruiter guide's follow-ups ask about each."
       },
       {
+        "part": "deep",
         "h": "Startup, pre-functional, functional and integrated tests told apart",
         "tier": "more",
         "table": {
@@ -1254,9 +1488,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "GSA puts the line simply: functional testing takes over where the construction checklists end. The checklists run on both sides of startup: installation is checked before the equipment is started, and balancing follows it. The functional test needs all of that finished and signed, and the integrated test needs every functional test. In the five levels in Data center construction programs, the checklists and startup are Levels 2 and 3, the functional test Level 4 and the integrated test Level 5."
       },
       {
+        "part": "deep",
         "h": "Go or no-go: energization and the integrated test",
         "tier": "more",
         "ul": [
@@ -1267,11 +1503,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "A failed test: one system or the integration?",
         "tier": "more",
         "p": "A recruiter guide's scenario: in a utility-loss test, cooling does not recover as expected. What next?"
       },
       {
+        "part": "deep",
         "ol": [
           "**Make it safe.** Follow the stop criteria in the script: protect the load, restore normal power if needed, and note the time.",
           "**Keep the evidence.** Save the trends before anyone changes a setting.",
@@ -1281,9 +1519,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "A common cause in this exact test: after a power loss of more than a few milliseconds, a chiller has to restart. Schneider Electric's 2013 white paper puts that at typically 10 to 15 minutes, or 4 to 5 for quick-start chillers; check the installed model's figure in its submittal. If the pumps and air handler fans are not on UPS, or no chilled water storage covers the gap, temperatures climb even though each machine works."
       },
       {
+        "part": "deep",
         "h": "The issues log, from discovery to verified closure",
         "tier": "more",
         "table": {
@@ -1320,6 +1560,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "ul": [
           "GSA's minimum fields are description, cause, recommendation, cost and schedule effect, priority, actions taken and final resolution. The log becomes part of the final commissioning record.",
           "**Do not close on the contractor's word.** A reported fix is the fourth step, not the last.",
@@ -1327,6 +1568,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "A contractor disputes a failed test",
         "tier": "more",
         "ol": [
@@ -1338,6 +1580,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Turnover with testing and training behind",
         "tier": "more",
         "ul": [
@@ -1349,6 +1592,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: energization and the integrated test",
         "tier": "more",
         "ol": [
@@ -1360,6 +1604,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: cooling does not recover",
         "tier": "more",
         "ol": [
@@ -1368,6 +1613,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: handover in two weeks",
         "tier": "more",
         "ol": [
@@ -1377,11 +1623,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you run commissioning so the integrated test passes?** It starts in design: the owner's requirements say what success is, and I review the design and submittals for access and test points. I write each test from the approved sequence of operations, one step per requirement, with conditions, action, expected response and sign-off. Each system goes through installation checks, startup and balancing, then its own functional test, before the integrated test, and the go or no-go uses written criteria and one decider. When a test fails, I make it safe, save the data, and find whether one system or a handoff failed. Every issue has an owner, and closes only after a verified retest."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -1453,22 +1701,75 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What is master data management?",
+        "p": "Master data management keeps one trusted record for each customer, product or supplier that many systems share. Without it, each system keeps its own copy, so one customer appears several times with different details. It matches the duplicates, merges them into a golden record with rules for which source wins each field, and sends it back to the systems. As a TPM, I settle who owns each data domain and how unsure matches are reviewed.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Master data is the core data that many systems share, such as customers, products, suppliers, locations and employees.",
+          "The problem is that each system keeps its own copy, so one customer appears several times with different details.",
+          "The duplicates are matched and merged into one golden record, with rules for which source wins each field.",
+          "The golden record gets one id and goes back to the systems that use it.",
+          "I would track the duplicate rate and the share of matches that are right."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you keep data governance from slipping as sources are added?** Make it a gate. A new source can't reach production without a catalog entry, an owner, a sensitivity label and quality checks that run on every load.",
+          "**How would you troubleshoot a circuit board?** Ask what changed and look for damage. With power off, check the supply rails for shorts. Then power on with a current limit, and check voltages, clock, reset and signals.",
+          "**What is threat modeling?** Four questions about a drawing of the system: what are we building, what can go wrong, what will we do about it, and did we do a good enough job?",
+          "**Would you pick IaaS, PaaS or SaaS?** SaaS for a standard business process. PaaS when we write the code but don't want to run servers. IaaS when we need control of the operating system.",
+          "**How would you check whether a text is a palindrome?** Ask whether case, spaces and punctuation count. Then move two pointers in from both ends and stop at the first mismatch. It takes one pass."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Volts times amps gives the watts.\" In alternating current that gives apparent power, in VA. Real power is VA times the power factor, which is why data center equipment is rated in both kVA and kW.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Put all the business logic in stored procedures, close to the data.\" Logic in the database is harder to test and to version, so many teams keep it small.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We remind teams to follow the governance rules.\" A reminder is not a gate. Block a source from production until it has an owner, a catalog entry, a label and checks.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Who gets these questions",
         "tier": "less",
         "p": "Three dated reports in four rows: a Google device-side senior TPM was asked the impedance formula, then power, then how to debug a circuit board; a Google data team TPM was asked about master data management and to write stored procedures, plus a palindrome check; and a Meta list asks how to keep data governance rules from slipping. Undated Microsoft and Capital One items add cloud service models and threat modeling. Learn the block for your team's area. A palindrome check is worked below; more coding practice is in the subject Algorithm puzzles and small functions."
       },
       {
+        "part": "deep",
         "h": "Ohm's law, power and impedance",
         "tier": "less",
         "code": "Direct current\n  V = I x R          volts = amps x ohms\n  P = V x I          watts = volts x amps\n  so P = I x I x R, and P = V x V / R\n\n  12 V across 4 ohms: I = 12 / 4 = 3 A, P = 12 x 3 = 36 W\n\nAlternating current\n  Impedance Z, in ohms, combines resistance R and reactance X\n  Z = square root of (R x R + X x X)\n  V = I x Z\n\n  R = 30 ohms, X = 40 ohms: Z = square root of (900 + 1,600) = 50 ohms\n  At 120 V: I = 120 / 50 = 2.4 A\n  Apparent power: 120 x 2.4 = 288 VA\n  Real power: I x I x R = 2.4 x 2.4 x 30 = 172.8 W\n  Power factor: 172.8 / 288 = 0.6, which is also R / Z = 30 / 50"
       },
       {
+        "part": "deep",
         "ul": [
           "**Reactance** comes from inductors and capacitors. An inductor's reactance grows with frequency and a capacitor's falls. In series they work against each other, so X is the difference between the two.",
           "**Why a TPM cares**: the gap between VA and W is why data center equipment is rated in both kVA and kW. See Units that trip people up in Data center and colocation basics."
         ]
       },
       {
+        "part": "deep",
         "h": "Troubleshoot a circuit board",
         "tier": "less",
         "ol": [
@@ -1481,6 +1782,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Master data management",
         "tier": "less",
         "ul": [
@@ -1492,6 +1794,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Keep data governance from slipping as sources are added",
         "tier": "less",
         "ul": [
@@ -1503,11 +1806,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Stored procedures",
         "tier": "less",
         "code": "CREATE PROCEDURE move_stock(p_item int, p_from int, p_to int, p_qty int)\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  -- in real use, first check that site p_from has p_qty in stock\n  UPDATE stock SET qty = qty - p_qty WHERE item = p_item AND site = p_from;\n  UPDATE stock SET qty = qty + p_qty WHERE item = p_item AND site = p_to;\n  COMMIT;\nEND;\n$$;\n\nCALL move_stock(7, 1, 2, 50);"
       },
       {
+        "part": "deep",
         "ul": [
           "A **stored procedure** is code kept in the database and run with `CALL`. In PostgreSQL it returns no value (output parameters can hand data back), and it may commit or roll back inside, as long as the `CALL` is not inside an outer transaction block.",
           "A **function** runs inside a query and returns a value.",
@@ -1516,14 +1821,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "A palindrome check",
         "tier": "less",
         "code": "def is_palindrome(s):\n    t = [c.lower() for c in s if c.isalnum()]   # keep letters and digits only\n    i, j = 0, len(t) - 1\n    while i < j:\n        if t[i] != t[j]:\n            return False\n        i += 1\n        j -= 1\n    return True\n\nis_palindrome('Never odd or even')   # True\nis_palindrome('Program')             # False"
       },
       {
+        "part": "deep",
         "p": "Ask first whether case, spaces and punctuation count. Then two pointers walk in from both ends and stop at the first mismatch: one pass, so the time grows in step with the length of the text. Say that out loud, then test it on an empty string and on one letter, which both return True."
       },
       {
+        "part": "deep",
         "h": "IaaS, PaaS and SaaS",
         "tier": "less",
         "table": {
@@ -1556,9 +1864,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "These follow NIST's definitions, in short. A common follow-up is which one you would pick: SaaS when the business process is standard, PaaS when you write the code but do not want to run servers, IaaS when you need control of the operating system."
       },
       {
+        "part": "deep",
         "h": "Threat modeling",
         "tier": "less",
         "ul": [
@@ -1570,6 +1880,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: impedance, power, a circuit board",
         "tier": "less",
         "ol": [
@@ -1579,11 +1890,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**What is master data management?** Master data is the core data many systems share, like customers and products. Each system keeps its own copy, so the same customer shows up several times with different details. MDM matches those duplicates, merges them into one trusted golden record with rules for which source wins each field, gives it one id, and sends it back to the systems. As a TPM, I'd settle who owns each domain and how unsure matches are reviewed, and I'd track the duplicate rate and the share of right matches over time."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -1664,11 +1977,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How would you plan a program to repair a city's roads?",
+        "p": "I would first agree what success means, such as more of the road network in good condition within three years, inside the budget. I would split the work into owned workstreams, such as the condition survey, a ranking model, contracts and crews, and utility coordination. I would assess the network, pilot one district for a season, then scale and sustain. I would track the share of lane-miles rated good, with traffic complaints as a guardrail.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "I clarify the goal, how it is measured and by when, and I say my assumptions out loud.",
+          "I split the work into workstreams, each with an owner and an outcome.",
+          "I pick one outcome metric, two or three leading metrics I can see early, and a guardrail that must not get worse.",
+          "I name the top risks, each with a response, such as weather in the paving season, utility clashes, contractor capacity and a budget cut.",
+          "I say who decides what: a weekly working meeting, a monthly steering meeting, and exceptions that need the sponsor."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you build a roadmap?** From the goals. Each item is tied to one goal, sized, and ordered by value against effort and risk. I show now, next and later, with dates only on now.",
+          "**How do you manage the budget and the people across it?** I plan capacity by team, keep a buffer, and check spend and staffing against the plan every month.",
+          "**A form costs $600,000 to build and nets $60,000 a month. What is the payback?** Ten months after launch: 600,000 divided by 60,000. If the volume changes, I read that line back and redo only what depends on it.",
+          "**How do you take hardware from concept to production?** In stages with exit criteria: prototype, engineering validation (EVT), design validation (DVT), production validation (PVT), then the ramp. I launch in stages and watch field failure rates.",
+          "**Deliverables change sharply after launch. How do you keep morale up?** Explain why first, then re-plan in the open. Close stopped work cleanly and credit it in public. Restart with a short, visible win."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Looking for the one right plan. There is none. The round tests structure and judgment, so say your assumptions out loud and show how you decide.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"40 percent fewer calls means the payback takes 40 percent longer.\" In a web form case, 6,000 calls a month instead of 10,000 moves payback from 10 to about 21 months, because the running cost stays.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Yes, we can add the new goal.\" Before you say yes, say what it takes from the current plan. Commitments to customers stay unless the sponsor drops them knowingly.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "What the round tests",
         "tier": "more",
         "p": "Five dated reports and one older one. A Google list asks how you would plan a program to repair a city's roads. A Google senior TPM loop on the device side asked how you take a product from concept to production and make the rollout succeed, then how you work with suppliers. A Meta onsite program sense round asked how you build roadmaps, manage budgets and resources, and handle shifting goals. A Microsoft list asks how you keep velocity and morale up when core deliverables change sharply after launch. A Capital One prep guide says its program case asks for the break-even in a business case, changes one input for you to redo aloud, then asks for a rough timeline with metrics. An older Meta round asked about phases, workstreams, stakeholders and maturity. They test structure and judgment; there is no single right plan."
       },
       {
+        "part": "deep",
         "h": "Plan a program from a vague brief",
         "tier": "more",
         "ol": [
@@ -1682,6 +2046,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Worked example: repair a city's roads",
         "tier": "more",
         "table": {
@@ -1726,6 +2091,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Keep the roadmap when goals shift",
         "tier": "more",
         "ul": [
@@ -1737,6 +2103,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Deliverables change sharply after launch: keep pace and morale",
         "tier": "less",
         "ul": [
@@ -1748,11 +2115,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Worked example: a business case, then one input changes",
         "tier": "less",
         "code": "A web form replaces phone calls for a common request (all numbers assumed)\n  build cost, once        $600,000\n  running cost            $20,000 a month\n  saving per call moved   $8 (a $9 phone call becomes a $1 web case)\n  calls moved             10,000 a month\n\nBreak-even volume   20,000 / 8 = 2,500 calls a month just to pay the running cost\nNet saving          10,000 x 8 - 20,000 = $60,000 a month\nPayback             600,000 / 60,000 = 10 months after launch\n\nThe interviewer: \"Say only 6,000 calls move.\"\nNet saving          6,000 x 8 - 20,000 = $28,000 a month\nPayback             600,000 / 28,000 = about 21 months\n40 percent fewer calls, more than twice the payback, because the running cost stays."
       },
       {
+        "part": "deep",
         "ul": [
           "**Say it as you go.** Read the inputs back, say the plan (saving per call, then net per month, then payback), then work the numbers. When one input changes, read that line back and redo only what depends on it.",
           "**Rank options on the same terms.** A simpler form costs $150,000, runs at $5,000 a month and moves 4,000 calls: 4,000 x 8 - 5,000 = $27,000 a month, payback in under 6 months. Over two years it nets 24 x 27,000 - 150,000 = $498,000, against 24 x 28,000 - 600,000 = $72,000 for the full form at 6,000 calls. The full form wins over two years only above about 8,200 calls a month.",
@@ -1761,6 +2130,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Concept to production for hardware: EVT, DVT, PVT and ramp",
         "tier": "less",
         "table": {
@@ -1805,9 +2175,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "The unit counts come from one manufacturer's guide; companies differ, and some say verification instead of validation. Know the order and what each stage proves."
       },
       {
+        "part": "deep",
         "h": "Work with suppliers through it",
         "tier": "less",
         "ul": [
@@ -1819,6 +2191,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Phases, workstreams, stakeholders and maturity",
         "tier": "less",
         "ul": [
@@ -1830,6 +2203,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: concept to production",
         "tier": "less",
         "ol": [
@@ -1838,6 +2212,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: roadmaps, budgets and shifting goals",
         "tier": "more",
         "ol": [
@@ -1847,6 +2222,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: break-even, a changed input, then a timeline",
         "tier": "less",
         "ol": [
@@ -1857,11 +2233,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How would you plan a program from a one-line brief?** I'd ask what success means and how it is measured, and say my assumptions. Then who is involved, what is fixed, and what data exists. I split the work into workstreams with owners and phase it: assess, pilot, scale, sustain, with a decision at the end of each phase. I pick one outcome metric, a few leading ones I can see early, and a guardrail. Then the top three risks, each with a response, and who decides what. For city roads, the outcome is the share of roads in good condition, and the pilot is one district for one season."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -1926,11 +2304,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you get an implementation through go-live?",
+        "p": "I agree the test exit criteria and the go-live criteria early, in writing. Real users test real processes in user acceptance testing (UAT), and a mock cutover rehearses every go-live step, including the rollback. At the go or no-go meeting, the sponsor decides on those criteria. After go-live, a named hypercare team gives extra support, fixes the top ticket causes every day, and hands over when the exit criteria are met.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The test exit criteria and the go-live criteria are written down before the day.",
+          "Business users run their real processes in user acceptance testing and decide whether the system is fit to run the business.",
+          "A mock cutover rehearses the go-live steps and the rollback, and each task has an owner and a backup owner.",
+          "The sponsor makes the go or no-go decision, on the advice of each workstream lead.",
+          "After go-live, a hypercare team sorts tickets by category and reviews the top causes every day."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**UAT starts Monday and many defects are open. What now?** Sort them by severity and process against the entry criteria. Start where the criteria are met. Give the sponsor two or three options with dates, and recommend one.",
+          "**How do you know the rollback works?** It has its own steps and owners, and we rehearsed it in the mock cutover. I also name the point after which going back loses real work.",
+          "**The service desk is flooded after go-live. What do you do?** Sort the tickets by category and fix the top causes at the root, such as a one-page guide or a bulk access fix. Tell users daily about known issues.",
+          "**Your users resist the new system. How do you win them over?** Find out why, and bring in a respected champion from each team early. Train on real tasks, measure use, and fix the first complaints fast.",
+          "**Why does the onboarding plan take eight weeks?** The dates depend on the customer's tasks: the data export, admin access, the design sign-off and testers' time. If those come sooner, it is shorter."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We can always roll back.\" Once users enter real work in the new system, going back means losing or re-keying it. Name that point of no return and decide before it.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"64 defects are open, so UAT must move.\" Count them by severity and process first. If the blockers sit in two processes, the others can start on time.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Presenting the onboarding plan straight away in the role-play. Ask first about the goals, the data, the people and the date that cannot move. In one reported role-play, asking discovery questions first was rewarded.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Who gets these questions",
         "tier": "more",
         "p": "Hiring-team and vendor guides for IT project managers (2026), and candidate reports from consultants and onboarding specialists (2025), ask about test plans, UAT with open defects, go-live readiness, hypercare and onboarding plans. The solutions guide topic Implementation and onboarding covers the first week, data checks and the case rounds. This section covers testing, go-live and handover for project manager readers."
       },
       {
+        "part": "deep",
         "h": "Test plan or test strategy",
         "tier": "more",
         "table": {
@@ -1959,9 +2388,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "Microsoft's implementation guide, for example, puts the test plans inside the strategy, one per test cycle. Teams use the two words differently, so ask how the employer uses them, and answer in their words."
       },
       {
+        "part": "deep",
         "h": "Kinds of testing in an implementation",
         "tier": "less",
         "ul": [
@@ -1975,11 +2406,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "UAT starts Monday and many defects are open",
         "tier": "more",
         "code": "Open defects on Friday: 64\n  Severity 1 (blocks a process, no workaround)    3   all in payroll and invoicing\n  Severity 2 (blocks, but a workaround exists)   12\n  Severity 3 and 4 (minor)                       49\n\nUAT entry criteria agreed earlier\n  No open severity 1 in the processes being tested\n  Severity 2 only with a written workaround\n  Scripts, test data and trained testers ready"
       },
       {
+        "part": "deep",
         "ol": [
           "**Sort, do not panic.** Count by severity and by business process. Here the blockers sit in two processes.",
           "**Check the criteria.** Order entry and reporting meet them; payroll and invoicing do not.",
@@ -1989,6 +2422,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Parallel runs and data checks running late",
         "tier": "less",
         "ul": [
@@ -1998,6 +2432,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Go or no-go, and a rollback that works",
         "tier": "more",
         "ul": [
@@ -2010,6 +2445,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "The key engineer resigns two weeks before go-live",
         "tier": "more",
         "ol": [
@@ -2021,6 +2457,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Hypercare: the service desk is flooded",
         "tier": "more",
         "ul": [
@@ -2033,14 +2470,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "code": "Tickets in week 1: 420\n  How-to                180   (43%)\n  Access                110   (26%)\n  Data                   70   (17%)\n  Defects                45   (11%)\n  Change requests        15    (4%)\n\nFirst fixes: a one-page guide to the top 5 how-to questions,\none bulk access fix, and a data correction script."
       },
       {
+        "part": "deep",
         "h": "An onboarding plan for a role-play",
         "tier": "more",
         "p": "A HubSpot onboarding specialist candidate was asked to present an onboarding plan while the interviewer played the customer, and asking discovery questions first was rewarded. Ask about the goals, the data, the people and the date that cannot move. Then present a plan like this one, for a made-up company of 200 people:"
       },
       {
+        "part": "deep",
         "table": {
           "head": [
             "Week",
@@ -2089,6 +2529,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "ul": [
           "**Rhythm**: a weekly 30-minute status call, a monthly check-in with their sponsor, and one shared plan with owners on both sides.",
           "**Escalation**: a customer task missed for two weeks goes to their sponsor, with what it does to the date.",
@@ -2096,6 +2537,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Users resist the new system",
         "tier": "more",
         "ol": [
@@ -2108,6 +2550,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: from UAT to hypercare",
         "tier": "more",
         "ol": [
@@ -2118,9 +2561,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "Steps 1, 2 and 4 were each reported, but not as one chain. Step 3 is a likely follow-up, not a reported one."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: the onboarding role-play",
         "tier": "more",
         "ol": [
@@ -2131,14 +2576,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "Steps 1 and 2 come from one reported role-play, and step 4 was asked on its own. Step 3 is a likely follow-up, not a reported one."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you get an implementation through go-live?** I agree the test exit criteria and the go-live criteria early, and write them down. Testing runs in cycles, with UAT by real users on real processes, and a mock cutover that rehearses every step with owners and backups. At the go or no-go meeting the sponsor decides on those criteria, and we know the rollback works because we rehearsed it. After go-live, a named hypercare team sorts tickets by category and fixes the top causes every day, and we hand over to support when the exit criteria are met, not on a date alone."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -2215,11 +2663,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What does the owner's side do on a capital project?",
+        "p": "The owner pays and makes the final decisions, and the owner's representative speaks for the owner day to day. The representative runs the owner, architect and contractor meeting, checks each pay application against the work in place, and reviews change orders and the schedule. They also compare the contingency left with the risk left. Closeout runs from a log that starts months before the end, so the final payment goes out on time.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The owner pays and decides, and the owner's representative signs only what the owner allows in writing.",
+          "Each month, the owner's side walks the site and compares the percent billed on each line with the work in place.",
+          "It collects lien waivers for the last payment, so nobody can claim the property for unpaid work.",
+          "Mechanical, electrical and plumbing systems need close attention, because they bring the long-lead equipment, the ceiling coordination and many inspections.",
+          "Closeout starts months before the end, with a named person and a date for every document, test and training session."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What do you know about MEP systems?** Mechanical, electrical and plumbing, often with fire protection and controls. Switchgear and generators are often the longest lead items, and the trades' routes must be coordinated before fabrication.",
+          "**How do you review a contractor's bid?** Level the bids to one scope, and price each exclusion. Then compare total cost, schedule and risk. A bid far lower than the others has usually missed scope.",
+          "**How do you keep contingency from being spent too early?** Track contingency left against risk left and percent complete. Release it only for named risks with an approver, and report the drawdown every month.",
+          "**When does closeout start, and how is retainage tied to it?** Three or more months before substantial completion. Retainage, the money held back, is released when the punch list is closed and the documents and final lien waivers are in.",
+          "**How do you plan work in an operating hotel?** Take rooms or floors out in blocks agreed with the General Manager. Put quiet hours and no-work windows into the schedule, and plan every shutdown with a way back."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"As the owner's representative, I approve the change orders.\" Often you recommend and the owner signs. Ask what the role may approve without the owner.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Closeout is the last month's job.\" It starts months earlier with a log. On a $4,000,000 subcontract with 5 percent retainage, late documents keep $200,000 unpaid.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"A pause for a hotel event is free, because no work happens.\" Crews stand by or leave and come back, and site overhead runs for extra weeks.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Who gets these questions",
         "tier": "more",
         "p": "Candidate reports from Colliers (owner's representative) and Cushman and Wakefield (project manager) in 2025 ask whether you have worked with owner's representatives and what you know about MEP systems. A prep site's 2026 list for a hotel operator adds a pause for a guest event, a phase that fails brand standards, and telling the General Manager the project is late. A recruiting firm's 2026 guide asks how you run closeout. Change orders, entitlement and budget changes are in Change orders and cost reports and in Budget, earned value and KPIs."
       },
       {
+        "part": "deep",
         "h": "Who is on the project, and what each signs",
         "tier": "more",
         "table": {
@@ -2263,9 +2762,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "CMAA describes construction management as a professional service that gives the owner effective management of schedule, cost, quality, safety, scope and function, and the construction manager as the one who represents the owner's interest. Titles vary: owner's representative, owner's project manager, construction manager as advisor. Ask what the role may approve without the owner."
       },
       {
+        "part": "deep",
         "h": "What the owner's side checks every month",
         "tier": "more",
         "ul": [
@@ -2278,6 +2779,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "MEP in one page",
         "tier": "more",
         "table": {
@@ -2316,6 +2818,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "ul": [
           "**MEP coordination**: the trades model their pipes, ducts and conduit in one 3D model, find the clashes, and agree routes before anyone fabricates. Track the open clashes each week.",
           "**Inspections**: rough-in inspections happen before walls and ceilings close, so a late inspection holds up the finishes.",
@@ -2323,11 +2826,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Work in an operating building",
         "tier": "less",
         "p": "Less important in general; More important before a hotel or hospital capital projects interview."
       },
       {
+        "part": "deep",
         "ul": [
           "**Phase around the occupants**: take rooms or floors out of service in blocks agreed with the General Manager or the facility, and give each block back on a date.",
           "**Put quiet hours and no-work windows** for events into the schedule, not as surprises. A pause still costs money: crews standing by, or leaving and coming back, and extra weeks of site overhead.",
@@ -2338,6 +2843,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Closeout, from punch list to final payment",
         "tier": "more",
         "ol": [
@@ -2351,11 +2857,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Worked example: what late closeout costs",
         "tier": "less",
         "code": "Subcontract: $4,000,000 with 5% retainage\nRetainage held at the end: 5% x 4,000,000 = $200,000\nThe closeout documents arrive 3 months late.\nCost of the money held, at 7% a year: 200,000 x 0.07 x 3 / 12 = $3,500\nPlus the project manager's time chasing it, and the subcontractor's goodwill."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: owner's representatives and MEP",
         "tier": "more",
         "ol": [
@@ -2366,9 +2874,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "Each of these four questions was reported on its own. No report asks them in this order."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: closeout",
         "tier": "more",
         "ol": [
@@ -2379,11 +2889,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**What does the owner's side do on a capital project?** The owner pays and decides; the owner's representative speaks for the owner day to day. That means running the owner, architect and contractor meeting, checking each pay application against the work in place, reviewing change orders and the schedule, and keeping the forecast and the contingency honest. The MEP systems need close attention, because they carry the long-lead equipment, the coordination and the tests. In an operating building, the work is planned around the occupants. At the end, closeout runs from a log that started months before, so retainage and final payment go out on time."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [

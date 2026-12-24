@@ -8,7 +8,7 @@
 - **Pay:** "McLean, VA: $81,700 - $93,300 for Project Manager"; Richmond $74,200 - $84,700. Plus performance-based incentive pay.
 - **Job ID:** R1004762
 - **Posted:** "Posted 23 Days Ago" on 2026-12-23 (about 2026-11-30); "expected to accept applications for a minimum of 5 business days"; open on 2026-12-23
-- **Clearance:** none stated; no citizenship wording. "Capital One will not sponsor a new applicant for employment authorization". Full time.
+- **Sponsorship:** "Capital One will not sponsor a new applicant for employment authorization". Full time.
 - **Fetched:** read by the lead in Chrome on 2026-12-23 from the employer link above (Capital One Workday). Not fetched again here: Workday endpoints are off-limits to scripts. The lead shortened the benefits and long legal text.
 
 ---
@@ -58,12 +58,12 @@ Preferred Qualifications:
 - Strong problem solving and influencing skills
 - Work experience achieving results
 
-"At this time, Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position." [Lead's note: the owner's rules skip only postings that require citizenship, a clearance or public trust, so this is not a stop.]
+"At this time, Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position."
 
 Pay (full-time annual):
 - McLean, VA: $81,700 - $93,300 for Project Manager
 - Richmond, VA: $74,200 - $84,700 for Project Manager
 Eligible for performance-based incentive compensation (cash bonus and/or long-term incentives).
 "This role is expected to accept applications for a minimum of 5 business days."
-Capital One promotes a drug-free workplace. [Lead's note: no citizenship or clearance wording.]
+Capital One promotes a drug-free workplace.
 [Lead's note: apply is on Workday and needs the owner's Capital One Workday sign-in. The owner already applied to Capital One once (tracker row 42), so this is the 2nd in 30 days, within the cap.]

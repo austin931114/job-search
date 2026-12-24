@@ -8,7 +8,7 @@
 - **Pay:** not posted
 - **Job ID:** 6303893004 (Greenhouse)
 - **Posted:** 2026-12-21 (Greenhouse first published)
-- **Clearance:** none stated. No citizenship line. Exiger is FedRAMP authorized and serves government customers; the form asks only work authorization and sponsorship.
+- **Work authorization:** the form asks about work authorization and sponsorship. Exiger is FedRAMP authorized and serves government customers.
 - **Fetched:** 2026-12-22 from the Greenhouse public API
 
 ---

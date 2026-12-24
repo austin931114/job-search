@@ -1,4 +1,4 @@
-# AI Engineer: Bechtel (DO NOT APPLY: US citizenship required)
+# AI Engineer: Bechtel
 
 - **Title:** AI Engineer (AI/ML Engineer, AI Delivery Team, I&D AI Center of Excellence)
 - **Employer:** Bechtel Corporation (Bechtel Global Corp)
@@ -8,7 +8,6 @@
 - **Pay:** $84,600 - $122,400 a year
 - **Requisition ID:** 302421 (2 openings, grade 23, Professional)
 - **Posted:** 2026-12-18 (external posting ends 2027-02-02)
-- **Citizenship:** the job's SuccessFactors screening questions (in the page data) include a required, disqualifying question: "This role requires United States Citizenship to be considered for employment. Do you meet this requirement?" The description text itself does not say this.
 - **Fetched:** 2026-12-21 from jobs.bechtel.com (open)
 
 ---
@@ -23,9 +22,4 @@ Preferred: prototype to production, MLOps CI/CD, MLflow or Ragas evaluation, Dat
 
 ## Screening questions on the form
 
-1. Current or former member of the military, or employee or official of any US, state, local or foreign government? (required; follow-ups if Yes)
-2. Legal right to work in the United States? (required, disqualifier)
-3. "This role requires United States Citizenship to be considered for employment. Do you meet this requirement?" (required, disqualifier)
-4. Will you now or in the future require Bechtel to sponsor an employment visa? (required, disqualifier)
-5. Bachelor's degree and 1 to 2 years of experience, or 5 to 6 years of relevant work experience? (required)
-6. Able to work in the Reston, VA or Houston, TX office 3 days a week? No relocation. (required, disqualifier)
+The form's questions include past or present military or government service, the legal right to work in the United States, visa sponsorship, the degree and years of experience, and whether you can work in the Reston, VA or Houston, TX office 3 days a week without relocation help.

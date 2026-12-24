@@ -6,7 +6,7 @@
 - **Apply:** https://job-boards.greenhouse.io/duettoresearch/jobs/8500219 (Greenhouse form on the same page; no account needed)
 - **Pay:** $67,100 - $89,800 base, plus an annual bonus of up to 5% of base
 - **Location:** Remote (US), fully remote. Shifts may move plus or minus 2 hours in monthly rotations; limited holiday coverage.
-- **Clearance:** none mentioned. Citizenship: none required (form asks about work authorization without sponsorship).
+- **Work authorization:** the form asks about work authorization without sponsorship.
 - **Job ID:** 8500219 (Greenhouse)
 - **Posted:** updated 2026-12-19 (Greenhouse); open on 2026-12-22
 - **Fetched:** 2026-12-22 from boards-api.greenhouse.io (the employer's own Greenhouse board)

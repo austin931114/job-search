@@ -8,7 +8,7 @@
 - **Pay:** anticipated hiring range $90,000 - $115,000
 - **Job ID:** requisition 10004863
 - **Posted:** opening December 14, 2026; closing January 11, 2027, 23:55 EST; not open until filled
-- **Conditions:** criminal background check; "Not eligible for visa sponsorship". No citizenship or clearance line. Three professional references, a cover letter and a resume required.
+- **Conditions:** criminal background check; "Not eligible for visa sponsorship". Three professional references, a cover letter and a resume required.
 - **Fetched:** 2026-12-22 from the public listings.jobs.gmu.edu page
 
 ---

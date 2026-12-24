@@ -8,7 +8,7 @@
 - **Pay:** $70,921.50 - $125,014.50 annually (grade C42); hiring salary $83,272.80 - $112,663.20
 - **Job ID:** Job Number 202611035 (governmentjobs.com job 5585758)
 - **Posted:** opening date 12/18/2026; closing date 1/6/2027 11:59 PM Eastern
-- **Conditions:** background check with Criminal History Check and Credit History Check; valid driver's license; occasional travel. No citizenship or clearance line.
+- **Conditions:** background check with Criminal History Check and Credit History Check; valid driver's license; occasional travel.
 - **Fetched:** 2026-12-22 from the public governmentjobs.com posting (Description and Questions tabs)
 
 ---

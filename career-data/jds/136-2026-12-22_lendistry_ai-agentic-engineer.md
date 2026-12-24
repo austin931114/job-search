@@ -8,7 +8,7 @@
 - **Pay:** $126,300 - $144,100 base ("across all US locations")
 - **Job ID:** JR100208
 - **Posted:** start date 2026-12-18 ("Posted 4 Days Ago"), applications open
-- **Clearance:** none mentioned; no citizenship wording. Full time.
+- **Employment:** Full time.
 - **Fetched:** 2026-12-22 from Lendistry's Workday job JSON
 
 ---

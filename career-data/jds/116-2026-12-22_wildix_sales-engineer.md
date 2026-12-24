@@ -8,7 +8,7 @@
 - **Pay:** total compensation $100K - $140K gross per year, including base salary and commissions. Base not stated.
 - **Job ID:** BambooHR 378, Sales department, employment status "EOR - Remote.com"
 - **Posted:** 2026-12-17; status Open
-- **Sponsorship:** not stated. No citizenship or clearance line.
+- **Sponsorship:** not stated.
 - **Fetched:** 2026-12-22 from BambooHR's public job data (careers/378/detail)
 
 ---

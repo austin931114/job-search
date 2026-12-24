@@ -8,7 +8,7 @@
 - **Pay:** "Compensation: $70,000 - $80,000 base + benefits + equity" (posting text). Ashby has no compensation tier for this job, so the figure is in the text only.
 - **Location:** "United States - Remote" (Ashby location field, workplace type Remote). "This position is 100% remote, and business hours will be CST." Ashby lists the company address as the San Francisco Bay Area, California.
 - **Job ID:** Ashby 57145b03-30c4-4b2a-8be5-8f7f2609450b
-- **Employment:** full time. No clearance, citizenship or work-authorization wording in the posting.
+- **Employment:** full time.
 - **Fetched:** 2026-12-23 from Ashby's public posting API (with compensation) and the public application form data. The posting text passed `posting-guard.mjs` clean.
 
 ---

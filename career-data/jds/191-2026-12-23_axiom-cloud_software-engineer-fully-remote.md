@@ -8,7 +8,7 @@
 - **Pay:** not posted ("Competitive compensation and benefits package, including equity (stock options)")
 - **Job ID:** JazzHR 4KchornRQq
 - **Posted:** no date on the page; found in the JazzHR sitemap on 2026-12-23. Still open on 2026-12-23 (active form, no closed notice)
-- **Level:** Full Time, Mid Level (JazzHR tags). "3+ years of professional software development experience." No citizenship, clearance or sponsorship wording on the page or the form.
+- **Level:** Full Time, Mid Level (JazzHR tags). "3+ years of professional software development experience."
 - **Fetched:** 2026-12-23 from the JazzHR job page (applytojob.com)
 
 ---

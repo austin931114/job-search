@@ -17,6 +17,50 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What has changed in AWS Lambda in the last two years that affects how you support customers?",
+        "p": "The biggest change is that an on-demand function can now run for 30 minutes, up from 15, since November 2026. Lambda also has several kinds of compute with different limits, so I ask which kind the customer runs before I quote a number. I also check the runtime. Node.js 20, Python 3.10, .NET 8 and provided.al2 are deprecated, so they get no security patches.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since November 2026, an on-demand function can run for 30 minutes, up from 15.",
+          "Lambda now has Event Functions, Web Functions, Managed Instances, durable functions and MicroVMs, and their limits differ.",
+          "An asynchronous call can carry 1 MB since October 2025, but a synchronous call still carries at most 6 MB each way.",
+          "Node.js 20, Python 3.10, .NET 8 and provided.al2 are deprecated and get no security patches.",
+          "AWS announces a deprecation at least 180 days ahead, and later blocks creating and then updating functions on that runtime."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What are durable functions for?** Long work with several steps. A durable function saves a checkpoint after each step. They arrived in December 2025.",
+          "**What are Managed Instances?** Functions that run on EC2 capacity that Lambda manages for you. They arrived in November 2025.",
+          "**Does a larger asynchronous payload cost more?** Yes. Past the first 256 KB, Lambda bills one more request for each 64 KB.",
+          "**How large can a streamed response be?** 200 MB since July 2025, up from 20 MB, on Node.js and custom runtimes.",
+          "**Did the default concurrency change?** No. It is still 1,000 concurrent executions per Region, as of December 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Lambda always stops a function after 15 minutes.\" That limit is old. An on-demand function can run 30 minutes since November 2026, and other kinds of compute have their own limits.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"An asynchronous event can't be over 256 KB.\" It can be 1 MB since October 2025. The 6 MB limit is a different one, for synchronous calls.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "The 30-minute limit (November 2026), the name Event Functions for ordinary functions (June 2026) and Web Functions (October 2026) are explained in \"Timeout and memory\", \"How Lambda runs your code\" and \"Lambda Web Functions: a whole web app on Lambda\".",
@@ -28,10 +72,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "Lambda stops a function after 15 minutes, and an asynchronous event can't be over 256 KB. Since November 2026 an on-demand function may run 30 minutes, and the other kinds of compute have their own limits. Since October 2025 an asynchronous event may be 1 MB."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"Lambda and API Gateway deployments\" lists its runtimes.",
@@ -48,6 +94,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Why ask which kind of function the customer runs?",
         "a": "Because the limits differ. An Event Function on demand may run 30 minutes, a Web Function answers up to 64 requests at once per copy by default, Managed Instances allow 90 minutes for most calls that are not synchronous, and a MicroVM runs up to 8 hours."
+      },
+      {
+        "q": "A runtime was deprecated last week. Can the customer still update functions on it?",
+        "a": "Yes, for now. AWS blocks creating functions at least 30 days after the deprecation, and updating them at least 60 days after it. The function already gets no security patches."
       }
     ],
     "sources": [
@@ -79,6 +129,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What is new in API Gateway REST APIs, and what limits stayed the same?",
+        "p": "REST APIs can now stream a response for up to 15 minutes, which gets past the 29-second and 10 MB limits. They also accept JWT authorizers, which check a signed token without your own code, and they can send requests to an internal Application Load Balancer. Without streaming, the default 29-second timeout and the 10 MB payload limit still apply.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since November 2025, a REST API can stream a response for up to 15 minutes.",
+          "Streaming needs a proxy integration, and it can't be combined with caching, response compression or mapping templates.",
+          "Since November 2026, REST APIs accept JWT authorizers, which used to be an HTTP API feature.",
+          "Since November 2025, a REST API can send requests to an internal Application Load Balancer through a private integration.",
+          "The 29-second default timeout and the 10 MB payload limit did not change."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What does a JWT authorizer do?** It checks a signed token from an identity provider. JWT means JSON Web Token. You write no code of your own for the check.",
+          "**What is a private integration?** A connection from API Gateway into your VPC. A REST API can use it to send requests to an internal Application Load Balancer.",
+          "**How large can the headers be?** 20,480 bytes, or 8,000 bytes for private APIs, as of December 2026.",
+          "**Which integrations can stream?** Only the proxy integrations, `HTTP_PROXY` and `AWS_PROXY`."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Only HTTP APIs support JWT authorizers.\" That was true before November 2026. REST APIs accept them now, so you don't need to change the API type for that feature alone.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Turn on streaming and the timeout problem is gone.\" Streaming still ends after 15 minutes, or after 5 idle minutes (30 idle seconds on an edge-optimized API). It also can't be combined with caching, response compression or mapping templates.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Response streaming for REST APIs (November 2025) runs up to 15 minutes and gets past the 29-second and 10 MB limits, as \"The 29-second limit and the 504\" mentions. It needs a proxy integration (HTTP_PROXY or AWS_PROXY), ends after 5 idle minutes on a Regional or private API (30 seconds on an edge-optimized one), and can't be combined with caching, response compression or mapping templates.",
@@ -88,6 +181,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Also new: dual-stack endpoints that accept IPv6 (March 2025), routing rules (June 2025) and developer portals (November 2025).",
@@ -100,6 +194,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A REST API returns 504 after 29 seconds for a report that takes 2 minutes. Name an option that is new in 2025 or 2026.",
         "a": "Response streaming, if the integration is a Lambda or HTTP proxy and the answer can be sent in parts: it can run up to 15 minutes. Otherwise ask for a longer timeout on a Regional or private API, or make the work asynchronous and let the client fetch the result later."
+      },
+      {
+        "q": "A streamed response stops early although it is far under 15 minutes. What limit do you suspect?",
+        "a": "The idle limit. A stream ends after 5 idle minutes on a Regional or private API, and after 30 idle seconds on an edge-optimized one."
+      },
+      {
+        "q": "A team uses mapping templates on a REST API and wants to stream the response. What do you tell them?",
+        "a": "Streaming can't be combined with mapping templates, caching or response compression. It also needs a proxy integration, so they must change the setup first."
       }
     ],
     "sources": [
@@ -125,6 +227,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What are the current size and request-rate limits in Amazon S3?",
+        "p": "An S3 object can now be up to 50 TB, but one GET still returns at most 5 TB. A prefix that S3 has given its own partition supports at least 11,000 reads and 3,500 writes a second. S3 scales up step by step, so a sudden jump on a quiet prefix can return 503 Slow Down for a while.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB.",
+          "An object that large must be uploaded in parts with multipart upload.",
+          "One GET still returns at most 5 TB, so a bigger object is read in pieces.",
+          "Since November 20, 2026, a partitioned prefix supports at least 11,000 reads a second, up from 5,500, and writes stay at 3,500.",
+          "Node.js 20 has been out of support since April 30, 2026, so a build that pins it needs a move."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What are the multipart upload limits?** Each part is 5 MiB to 5 GiB, and an upload can have up to 10,000 parts.",
+          "**What does 503 Slow Down mean?** S3 is still scaling for that prefix. It can happen for a while after a sudden jump in requests on a prefix that was quiet before.",
+          "**Which Node.js lines are supported?** 22, 24 and 26, as of December 2026. Support for 22 ends first, on April 30, 2027.",
+          "**Can a new customer use S3 Select?** No. S3 Select and S3 Glacier Select closed to new customers in 2024."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The largest S3 object is 5 TB.\" An object can hold 50 TB since December 2025. The 5 TB number is now the limit for one GET.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"A prefix serves 5,500 reads a second.\" It is at least 11,000 since November 20, 2026. Some AWS Knowledge Center pages still give the old number.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB. Such an object must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026). A GET for more fails with 405 Method Not Allowed, so a bigger object is read in pieces, by byte range or by part number, which the S3 Transfer Manager does in parallel.",
@@ -135,10 +280,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "The largest S3 object is 5 TB, and a prefix serves 5,500 reads a second. Now an object can hold 50 TB (one GET still returns at most 5 TB), and a prefix serves at least 11,000 reads a second. Some AWS Knowledge Center pages still give 5,500."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "S3 Object Lambda has taken no new customers since November 2025, and S3 Select and S3 Glacier Select closed to new customers in 2024.",
@@ -156,6 +303,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A job reads a 20 TB object from S3 with one GET and gets 405 Method Not Allowed. Why?",
         "a": "An object can now hold 50 TB, but one GET still returns at most 5 TB. Read the object in pieces, with byte ranges or part numbers, in parallel; the S3 Transfer Manager in the SDKs does this."
+      },
+      {
+        "q": "A customer's app does 5,000 writes a second to one partitioned prefix. Did the 2026 increase help them?",
+        "a": "No. The increase was for GET and HEAD requests only. Writes stay at 3,500 a second per partitioned prefix, as of December 2026."
       }
     ],
     "sources": [
@@ -187,6 +338,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How should people and deployment pipelines get AWS credentials today?",
+        "p": "Both should use temporary credentials, not long-lived access keys. A person runs `aws login`, or `aws sso login` with IAM Identity Center. A pipeline such as GitHub Actions uses OIDC (OpenID Connect) to trade its own token for AWS credentials. The role's trust policy must check the token's claims, so that only the right repository can use the role.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "`aws login` turns a console sign-in into temporary credentials for the CLI.",
+          "IAM Identity Center users still run `aws sso login`, and neither way needs long-lived access keys on a laptop.",
+          "OIDC lets a pipeline trade its own token for AWS credentials.",
+          "Since June 2025, a trust policy for a shared OIDC provider such as GitHub Actions must check specific token claims.",
+          "The root user of every account type must register MFA, a second proof at sign-in."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why must the trust policy name the repository?** Everyone on GitHub shares the same OIDC provider. Without that check, the policy doesn't tell your repository from someone else's.",
+          "**How long does an `aws login` session last?** Up to 12 hours, with credentials refreshed every 15 minutes, as of December 2026. It needs AWS CLI 2.32.0 or later.",
+          "**How soon must the root user register MFA?** Within 14 days of the first console sign-in attempt, as of December 2026. AWS recommends passkeys or security keys.",
+          "**What does an S3 403 message tell you now?** For requests from the same account or AWS Organization, it names the policy type and the reason. An explicit deny also gives the policy's ARN."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Put an access key in the pipeline's secrets.\" That is a long-lived key. With OIDC the pipeline trades its own token for AWS credentials, so no key is stored.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The old role still works, so its trust policy is fine.\" Roles that existed before June 2025 keep working without the claim checks. The next edit fails with MalformedPolicyDocument until the policy has them.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "The root user of every account type (standalone, management and member) must register MFA within 14 days of the first console sign-in attempt (as of December 2026). AWS recommends passkeys or security keys.",
@@ -197,6 +391,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "IAM Access Analyzer added internal access analyzers (June 2025), which look at access from inside your organization, not only from outside it.",
@@ -209,6 +404,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A GitHub Actions deploy fails with AccessDenied on AssumeRoleWithWebIdentity after the team tightened the role. What do you check?",
         "a": "The trust policy's conditions against the token's claims. The audience must match, and `sub` or `job_workflow_ref` must match this repository and branch exactly. A pattern that is too narrow, or written for another repository name, refuses the token."
+      },
+      {
+        "q": "Someone edits an old GitHub Actions role and gets MalformedPolicyDocument. Why?",
+        "a": "The trust policy lacks the required checks on token claims. Since June 2025, AWS rejects a new or edited role without them, even if the old role was still working."
+      },
+      {
+        "q": "`aws login` doesn't work for an IAM user. What do you check?",
+        "a": "Check that the user has the `SignInLocalDevelopmentAccess` managed policy, which an IAM user or role needs. Also check that the AWS CLI is 2.32.0 or later."
       }
     ],
     "sources": [
@@ -236,6 +439,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Which AWS monitoring and audit tools should you not recommend for new work, and what do you use instead?",
+        "p": "I would not start new work on CloudTrail Lake, the X-Ray SDKs or DevOps Guru. CloudTrail Lake has taken no new customers since May 31, 2026, and AWS points them to CloudWatch. The X-Ray SDKs get only security fixes, so new tracing code uses OpenTelemetry. DevOps Guru ends on September 29, 2027, and AWS points to CloudWatch for anomaly detection and alarms.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "CloudTrail Lake, the SQL store for CloudTrail events, has taken no new customers since May 31, 2026.",
+          "Trails, CloudTrail Insights and the 90-day event history are not affected.",
+          "Since February 2026, the X-Ray SDKs and daemon get only security fixes.",
+          "New tracing code uses OpenTelemetry.",
+          "Amazon DevOps Guru ends on September 29, 2027, so don't build a new answer around it."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What happens to accounts that already use CloudTrail Lake?** They keep it, but it gets only critical and security fixes.",
+          "**What is AWS Ops Agent?** It is the service AWS points to for investigations, now that DevOps Guru has an end date. It was called DevOps Agent until December 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"CloudTrail is closing.\" Only CloudTrail Lake closed, and only to new customers. Trails, CloudTrail Insights and the 90-day event history work as before.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Add the X-Ray SDK to the new service.\" The SDKs and daemon get only security fixes since February 2026. For new tracing work, AWS points to OpenTelemetry.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "CloudTrail Lake, the SQL store for CloudTrail events, has taken no new customers since May 31, 2026. Accounts that already use it keep it, with only critical and security fixes. Trails, CloudTrail Insights and the 90-day event history are not affected, and AWS points new customers to CloudWatch.",
@@ -244,6 +488,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Amazon DevOps Guru ends on September 29, 2027 (as of December 2026), so don't build a new answer around it. AWS points to CloudWatch for anomaly detection and alarms, and to AWS Ops Agent (called DevOps Agent until December 2026) for investigations."
@@ -255,6 +500,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A new customer wants to run SQL over a year of CloudTrail events. What do you suggest?",
         "a": "Not CloudTrail Lake, which has taken no new customers since May 31, 2026. A trail keeps the events as files in S3 beyond the 90-day event history, and Athena, AWS's service for SQL over files in S3, can query them. For a managed store with queries, AWS now points new customers to CloudWatch."
+      },
+      {
+        "q": "An app already uses the X-Ray SDK. Has it lost all support?",
+        "a": "No. The X-Ray SDKs and daemon still get security fixes, but nothing more since February 2026. New code should use OpenTelemetry."
+      },
+      {
+        "q": "A team plans a new alerting design on DevOps Guru. What do you say?",
+        "a": "Don't build on it, because it ends on September 29, 2027. Use CloudWatch for anomaly detection and alarms."
       }
     ],
     "sources": [
@@ -280,6 +533,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "A customer's gp2 volume is close to its limits. What do you suggest?",
+        "p": "I would suggest a change to gp3. Since September 2025, a gp3 volume reaches 64 TiB, 80,000 IOPS and 2,000 MiB/s, while gp2 stops at 16 TiB and 16,000 IOPS. IOPS means input and output operations per second. If they need another change later, it can start as soon as the last one completes, up to four times in 24 hours.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since September 2025, a gp3 volume reaches 64 TiB, 80,000 IOPS and 2,000 MiB/s.",
+          "A gp2 volume still stops at 16 TiB and 16,000 IOPS.",
+          "A customer near gp2's ceiling may only need a change to gp3.",
+          "Since January 2026, a volume can be changed again as soon as the last change completes, up to four times in 24 hours.",
+          "After a volume grows, the partition and the file system inside Linux must grow too."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What does IOPS mean?** Input and output operations per second. It counts how many reads and writes a volume can do each second.",
+          "**Is there a fast way to copy a volume?** Yes. EBS added instant volume copies in October 2025.",
+          "**Can you get back a deleted volume?** Yes, if Recycle Bin holds it. Recycle Bin can hold deleted volumes since November 2025.",
+          "**What are Adaptive Volumes?** New volume types, gp3a and io2a, from November 2026. They bill for the storage actually used."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"You must wait hours between two volume changes.\" Since January 2026, the next change can start as soon as the last one completes, up to four times in 24 hours.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The new size is usable, so I can change the volume again.\" The new size works while the state is optimizing. The next change must wait for completed, which can take hours on a large volume.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Since September 2025, gp3 volumes reach 64 TiB, 80,000 IOPS and 2,000 MiB/s, while gp2 still stops at 16 TiB and 16,000 IOPS (as of December 2026). IOPS means input and output operations per second, so a customer near gp2's ceiling may only need a change to gp3.",
@@ -288,10 +584,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "After you change a volume, you must wait hours before the next change. Since January 2026 the next change can start as soon as the last one completes, up to four times in 24 hours."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Recycle Bin can hold deleted volumes (November 2025), and EBS added instant volume copies (October 2025).",
@@ -304,6 +602,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer grew a gp3 volume an hour ago and needs more space now. Can they?",
         "a": "Yes, once the first change has completed, up to four changes in 24 hours. `aws ec2 describe-volumes-modifications` shows the state: the new size can be used at optimizing, but the next change waits for completed, and optimizing can take hours on a large volume. Then they grow the partition and the file system inside Linux, as after the first change."
+      },
+      {
+        "q": "A customer needs a 30 TiB volume and 40,000 IOPS. Does gp2 or gp3 fit?",
+        "a": "gp3 fits, because it reaches 64 TiB and 80,000 IOPS. gp2 stops at 16 TiB and 16,000 IOPS."
+      },
+      {
+        "q": "A customer has changed a volume four times since this morning, and all changes completed. Can they change it again now?",
+        "a": "No. The limit is four changes in 24 hours, so they must wait, even though the last change has completed."
       }
     ],
     "sources": [
@@ -327,6 +633,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How large can a message be in SQS and SNS?",
+        "p": "Up to 1 MiB in both, but SNS needs a setting first. SQS has taken 1 MiB messages since August 2025, up from 256 KiB. SNS followed in September 2026, and only after you raise the topic's `MaximumMessageSize`. A topic set above 256 KiB delivers only to SQS, Data Firehose and Lambda, so email and HTTP subscribers need a topic that stays at 256 KiB.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "An SQS message can be up to 1 MiB since August 2025, up from 256 KiB.",
+          "SNS takes 1 MiB since September 2026, but only after the topic's `MaximumMessageSize` is raised.",
+          "A topic set above 256 KiB delivers only to SQS, Data Firehose and Lambda subscriptions, at most 100 of them.",
+          "EventBridge has a newer kind of custom event bus since September 2026, which keeps events and has its own quotas."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What is a classic bus in EventBridge?** The older kind of custom event bus. The newer kind arrived in September 2026.",
+          "**What if the message must reach email subscribers?** Use a topic that stays at 256 KiB. A topic set above that can't deliver to email or HTTP.",
+          "**What is different about the newer EventBridge buses?** They keep events, and they have their own quotas."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"SNS takes 1 MiB now, so any topic does.\" Each topic keeps its old limit until its `MaximumMessageSize` is raised. The same message can fail on one topic and pass on another.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Just raise the limit on the topic.\" First check who subscribes. Above 256 KiB, the topic delivers only to SQS, Data Firehose and Lambda, at most 100 subscriptions.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Since August 2025, an SQS message can be up to 1 MiB, up from 256 KiB. SNS followed in September 2026, but only after the topic's MaximumMessageSize is raised, so a large message can fail on one topic and pass on another. A topic set above 256 KiB delivers only to SQS, Data Firehose and Lambda subscriptions, at most 100 of them, so email and HTTP subscribers need a topic that stays at 256 KiB (as of December 2026).",
@@ -335,6 +682,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Step Functions limits did not change (as of December 2026), and 256 KiB between steps is still one of them; \"Step Functions: one process, many steps\" lists them."
@@ -346,6 +694,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A 600 KB message goes into SQS fine but fails on SNS. Why?",
         "a": "SQS has taken up to 1 MiB since August 2025. Since September 2026 SNS takes 1 MiB too, but only after the topic's MaximumMessageSize is raised, so this topic still has the old limit, and the publish fails with an InvalidParameter error. Raising it works only if every subscription is SQS, Data Firehose or Lambda, at most 100 of them. Otherwise put the payload in S3 and send its address."
+      },
+      {
+        "q": "A Step Functions workflow passes 600 KB from one step to the next and fails. Did the 2025 and 2026 changes help here?",
+        "a": "No. The limit between steps is still 256 KiB, as of December 2026. The larger messages came to SQS and SNS, not to Step Functions."
+      },
+      {
+        "q": "A topic has 150 Lambda subscriptions. Can you raise it to 1 MiB?",
+        "a": "No. A topic set above 256 KiB can have at most 100 subscriptions, even when they are all SQS, Data Firehose or Lambda."
       }
     ],
     "sources": [
@@ -372,6 +728,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What has changed in CloudFront recently that a support engineer should know?",
+        "p": "Three changes matter most: pricing, functions and TLS. A distribution can now be on a flat-rate plan, so a billing question starts with whether it is on one. CloudFront Functions can call other services with `cf.fetch()` since November 2026. There are also TLS 1.3-only security policies, so an old client can fail after a policy change.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since November 2025, a distribution can subscribe to a flat-rate pricing plan instead of paying by usage.",
+          "Since November 2026, CloudFront Functions can call other services with `cf.fetch()`.",
+          "CloudFront can check a certificate from the viewer, which is called mutual TLS.",
+          "A security policy sets which TLS versions viewers may use.",
+          "A TLS 1.3-only policy turns away clients that only speak TLS 1.2 or older."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What are CloudFront Functions?** Small functions that run at the edge on every request. Before November 2026, they could not call other services.",
+          "**What is a multi-tenant distribution?** One distribution that serves many customer domains, as a SaaS product needs. It arrived in April 2025.",
+          "**What is new between CloudFront and the origin?** HTTP/2 to origins, a response completion timeout for all origins, and IPv6 to custom origins."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"A CloudFront bill always follows usage.\" A distribution can be on a flat-rate plan since November 2025. Check for a plan before you explain the bill.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The strictest TLS policy is always the best choice.\" A TLS 1.3-only policy blocks old clients. If those clients matter, pick a policy that still allows TLS 1.2.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Since November 2025, a distribution can subscribe to a flat-rate pricing plan instead of paying by usage. So a CloudFront billing question now starts with whether the distribution is on a plan.",
@@ -381,6 +779,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "CloudFront can use HTTP/2 to origins (November 2026), set a response completion timeout for all origins (July 2025), and reach custom origins over IPv6 (September 2025).",
@@ -393,6 +792,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "After a security policy change, some old devices can't load the site through CloudFront. What do you check?",
         "a": "Which security policy the distribution uses. A TLS 1.3-only policy, such as TLSv1.3_2025 (August 2025), turns away clients that only speak TLS 1.2 or older. Pick a policy that still allows TLS 1.2, such as TLSv1.2_2025 (October 2025), if those clients matter."
+      },
+      {
+        "q": "A customer asks why their CloudFront bill doesn't match their traffic. What do you check first?",
+        "a": "Check whether the distribution is on a flat-rate pricing plan. On a plan, the customer doesn't pay by usage."
+      },
+      {
+        "q": "A customer wants only clients with a certificate to open their site through CloudFront. Can CloudFront check that?",
+        "a": "Yes. Since November 2025, CloudFront supports mutual TLS with viewers, so it can check a certificate from the client."
       }
     ],
     "sources": [
@@ -415,6 +822,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What is a regional NAT gateway, and how is it different from the older kind?",
+        "p": "A regional NAT gateway is one gateway that covers all zones and needs no public subnet. The older kind lives in one zone, in a public subnet, so a team usually needs one for each zone. The regional one arrived in November 2025. It is still billed by the hour for each zone it runs in, and it can't do private NAT.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "A regional NAT gateway covers all zones with one gateway.",
+          "It needs no public subnet.",
+          "It is billed by the hour for each zone it runs in.",
+          "The older kind lives in one zone, in a public subnet.",
+          "Each public IPv4 address still costs $0.005 per hour, in use or idle."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How many security groups can one network interface have?** 5 by default. That default did not change.",
+          "**How many rules can a security group have?** 60 by default. Since December 2026, a group can set its own limit with MaxRules.",
+          "**What limits MaxRules?** A quota of rules per network interface. It is 300 by default and can go up to 1,000, as of December 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"One regional gateway means one hourly charge.\" It is billed by the hour for each zone it runs in, so one gateway in three zones has three hourly charges.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"An idle public IPv4 address is free.\" Each address costs $0.005 per hour, in use or idle. That is a common surprise on a bill.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "The regional NAT gateway (November 2025), one gateway for all zones with no public subnet, is explained in \"NAT gateway\".",
@@ -423,6 +872,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Since December 2026 a security group can set its own rule limit (MaxRules), checked against a quota of rules per network interface (300 by default, up to 1,000, as of December 2026). Without it, the defaults of 60 rules per group and 5 groups per interface still apply."
@@ -434,6 +884,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Why would a team pick a regional NAT gateway?",
         "a": "It needs no public subnet and covers all zones with one gateway, so there is one ID to route to and no gateway per zone to forget. The older kind lives in one zone, in a public subnet. The regional one is billed by the hour for each zone it runs in, and it can't do private NAT. When work starts in a new zone, it can take up to 60 minutes to expand there, and until then that traffic crosses zones."
+      },
+      {
+        "q": "A customer sees a public IPv4 charge they didn't expect. What do you do?",
+        "a": "Count the public IPv4 addresses the account holds, including idle ones. Each one costs $0.005 per hour, as of December 2026."
+      },
+      {
+        "q": "A customer needs private NAT. Can they use a regional NAT gateway?",
+        "a": "No. A regional NAT gateway can't do private NAT."
       }
     ],
     "sources": [
@@ -459,6 +917,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Certificate lifetimes are getting shorter. What does that change for a team that runs a website?",
+        "p": "It means renewal must be automatic, with your own alarm on the expiry date. Public certificates last at most 200 days since March 2026, 100 days from March 2027, and 47 days from 2029. Let's Encrypt also stopped its expiry emails in June 2025, so you can't wait for a warning. For a certificate in ACM, AWS's certificate service, I would alarm on the DaysToExpiry metric.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Public certificates last at most 200 days since March 15, 2026, and at most 100 days from March 15, 2027.",
+          "Renewal must be automatic, with an alarm on the expiry date as a backup.",
+          "Let's Encrypt stopped its expiry emails on June 4, 2025.",
+          "Let's Encrypt turned off OCSP, a live check for revoked certificates, so revocation now goes through lists of revoked certificates, called CRLs.",
+          "Most human HTTPS connections to Cloudflare now use a post-quantum key exchange, which makes the first TLS message larger."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How long do ACM public certificates last?** 198 days since February 2026, as of December 2026. ACM starts renewing them 45 days before expiry.",
+          "**What about ACM certificates validated by email?** Move them to DNS validation. AWS plans to stop issuing them on March 31, 2027, and to stop renewing them on September 30, 2027.",
+          "**Can you use a public certificate for mutual TLS clients?** Not for long. Let's Encrypt dropped client authentication in 2026, and Chrome's root program allows only server-only certificates issued from March 15, 2027. Use a private CA.",
+          "**Who renews a certificate from ACM's ACME endpoint?** The ACME client renews it, not ACM. ACM has had these endpoints since June 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The CA will email us before the certificate expires.\" Let's Encrypt stopped those emails in June 2025. Your own monitoring must catch the expiry date.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Our renewal timer runs every 60 days, so we are fine.\" Let's Encrypt plans 45-day certificates from February 16, 2028. A fixed 60-day timer would then run after the certificate has expired.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "The shrinking lifetimes (200 days from March 2026, 100 from 2027, 47 from 2029) are explained in \"On the way: certificates, DNS, CDNs, proxies and load balancers\"; since February 2026, ACM public certificates last 198 days (as of December 2026), and ACM starts renewing them 45 days before expiry.",
@@ -468,10 +969,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "Check OCSP, or wait for the CA's expiry email. Let's Encrypt has offered neither since 2025, so expiry is caught by your own monitoring."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Public certificates are becoming server-only: Let's Encrypt dropped client authentication from its default certificates in February 2026 and from all of them in July 2026, and Chrome's root program allows only server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
@@ -491,6 +994,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer's Let's Encrypt certificate expired, and nobody got a warning email. Why, and what do you set up?",
         "a": "Let's Encrypt stopped its expiry emails on June 4, 2025. Renew automatically, at about two thirds of the lifetime or as the ACME client's renewal information (ARI) suggests, and alarm on the expiry date yourself, for example on ACM's DaysToExpiry metric if the certificate is in ACM."
+      },
+      {
+        "q": "A load balancer listener made with the CLI has no TLS 1.3. Why?",
+        "a": "Probably no security policy was given. The listener then gets ELBSecurityPolicy-2016-08. That policy has no TLS 1.3 and still allows TLS 1.0 and 1.1."
       }
     ],
     "sources": [
@@ -523,6 +1030,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Did Chrome remove third-party cookies, and how is Safari different?",
+        "p": "No, Chrome still allows third-party cookies, the cookies of another site embedded in a page. Safari still blocks them, but since Safari 26.2 it accepts partitioned cookies, which are kept separately for each site that embeds the content. So the classic support case is still a cookie that works in Chrome and fails in Safari. In Safari, any other cross-site cookie still needs the Storage Access API.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Chrome keeps third-party cookies, because Google dropped the plan to remove them.",
+          "Safari still blocks third-party cookies, but since version 26.2 (December 2025) it accepts cookies marked `Partitioned`.",
+          "In Safari, any other cross-site cookie still needs the Storage Access API.",
+          "Since Chrome 154 (September 2026), Chrome asks the user before it opens a page over plain HTTP when it can't reach the site over HTTPS.",
+          "A site that only speaks HTTP, such as an S3 website endpoint, needs CloudFront or Amplify Hosting with a certificate in front."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What happened to the Privacy Sandbox?** In October 2025 Google decided to retire most of its APIs, the tools meant to replace third-party cookies. Chrome has since removed them.",
+          "**Does the new HTTP warning appear in local development?** No. `localhost` and local IP addresses are exempt.",
+          "**Is the new cookie standard final?** Not quite. The rewrite, rfc6265bis, is approved and waits at the RFC Editor (as of December 2026)."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Chrome is about to remove third-party cookies.\" Google dropped that plan, so the classic case is still a cookie that works in Chrome and fails in Safari.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Safari 26.2 accepts cross-site cookies again.\" It accepts only partitioned ones. Every other cross-site cookie still needs the Storage Access API.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Where Chrome and Safari stand on third-party cookies (as of December 2026) is explained in \"Cookies and sessions\". On October 17, 2025, Google also decided to retire most Privacy Sandbox APIs, the tools meant to replace those cookies, and Chrome has since removed them. CHIPS (partitioned cookies), FedCM (signing in with another site through the browser) and Private State Tokens stay.",
@@ -532,10 +1081,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "Chrome is about to remove third-party cookies. Google dropped that plan, so the classic case is still a cookie that works in Chrome and fails in Safari."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "The rewrite of the cookie standard (rfc6265bis) is approved and waits at the RFC Editor (as of December 2026)."
@@ -551,6 +1102,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Since an autumn 2026 Chrome update, users see a warning before a customer's site opens, though the site still works after a click. What changed, and what is the fix?",
         "a": "Chrome 154 asks before it opens a page over plain HTTP. The site, or one step of a redirect on the way to it, answers only over HTTP, for example an S3 website endpoint. Serve every step over HTTPS, for example with CloudFront and an ACM certificate in front of the bucket."
+      },
+      {
+        "q": "Which three tools from the Privacy Sandbox work stay?",
+        "a": "CHIPS, which is partitioned cookies; FedCM, which is signing in with another site through the browser; and Private State Tokens."
       }
     ],
     "sources": [
@@ -579,6 +1134,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What is today's best practice for OAuth?",
+        "p": "I follow RFC 9700, the OAuth 2.0 Security Best Current Practice from January 2025. It says don't use the implicit grant, never use the password grant, and use PKCE in every public client. So I use the authorization code flow with PKCE, which ties the login code to the app that asked for it. OAuth 2.1 gathers the same rules into one document, but it is still a draft as of December 2026.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "RFC 9700 from January 2025 is the document to cite for OAuth best practice.",
+          "Don't use the implicit grant, and never use the password grant.",
+          "Use the authorization code flow with PKCE, a check that ties the login code to the app that asked for it.",
+          "OAuth 2.1 is still an IETF draft (as of December 2026), so I say \"OAuth 2.0 with the RFC 9700 rules\".",
+          "Passkeys are now common at large consumer services, so a sign-in case can involve one."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What do you ask first when a passkey sign-in fails?** Which device or password manager holds the passkey.",
+          "**Does a passkey move to the user's new phone?** A synced passkey does, because it follows the user's account. A device-bound passkey does not.",
+          "**How common are passkeys?** The FIDO Alliance estimated 7 billion in use in October 2026. At 15 large consumer services, more than a third of successful sign-ins use one."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Using the implicit grant for a browser app, or the password grant for an app's own login page, as older guides teach. Both are out: use the authorization code flow with PKCE.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"OAuth 2.1 is the current standard.\" It is still a draft (as of December 2026). Cite OAuth 2.0 with the RFC 9700 rules.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "RFC 9700 (January 2025), the OAuth 2.0 Security Best Current Practice, is explained with its spoken answer in \"OAuth 2.0 and OpenID Connect\", under \"What is today's best practice for OAuth?\".",
@@ -587,10 +1184,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "Older guides teach the implicit grant for browser apps and the password grant for an app's own login page. Both are out: use the authorization code flow with PKCE."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "OAuth 2.1 gathers the RFC 9700 rules into one document, but it is still a draft: draft 18 is dated December 11, 2026 (as of December 2026).",
@@ -607,6 +1206,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Why is a passkey hard to phish?",
         "a": "It is tied to the domain it was made for, and the private key never leaves the device or the password manager. A fake site on another domain gets nothing that it can use."
+      },
+      {
+        "q": "What does a website store when a user creates a passkey?",
+        "a": "Only the public key. The private key stays on the user's device or in the password manager."
       }
     ],
     "sources": [
@@ -632,6 +1235,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What has changed recently in the Linux distributions that customers run?",
+        "p": "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates. Amazon Linux 2023 is supported until June 2029. Ubuntu 26.04 LTS also changed many defaults, such as sudo, the core commands, time sync and the journal. Because defaults now differ by version, I ask for `cat /etc/os-release` before I quote one.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates.",
+          "Amazon Linux 2023 is supported until June 2029.",
+          "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, core commands written in Rust (except `cp`, `mv` and `rm`), and chrony for time sync on new installs.",
+          "systemd 259 keeps the journal, the system log, on disk by default, but Amazon Linux 2023 has systemd 252 and follows the older rule.",
+          "I ask for `cat /etc/os-release` before I quote a default."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**An old service starts from `/etc/init.d`. What happens on newer systems?** It needs a systemd unit file. systemd 260 removed SysV init scripts, and Ubuntu 26.04 is the last Ubuntu that runs them.",
+          "**Can a customer move to Amazon Linux 2027?** Only as a preview, which started in September 2026 with SELinux enforcing. The supported version is Amazon Linux 2023, until June 2029.",
+          "**What changed in OpenSSH 10?** It dropped DSA keys and moved to a post-quantum key exchange (April 2025).",
+          "**Which systemd version removed cgroup v1?** systemd 258, in September 2025. cgroup v1 is the old way Linux limits a group of processes."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Amazon Linux 2 is the current Amazon Linux.\" It has been out of support since June 30, 2026.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Quoting one journal default for every server. systemd 259 keeps the journal on disk by default, but Amazon Linux 2023 has systemd 252, where the older rule still applies.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates, and Amazon Linux 2023 is supported until June 2029. Amazon Linux 2027 has been a preview since September 2026, with SELinux enforcing, as \"SELinux and AppArmor (basics)\" explains.",
@@ -641,10 +1287,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "Amazon Linux 2 is the current Amazon Linux. It has been out of support since June 30, 2026."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "systemd 258 (September 2025) removed cgroup v1, and systemd 260 (March 2026) removed SysV init scripts; Ubuntu 26.04 is the last Ubuntu that runs them. An old service that starts from `/etc/init.d` needs a unit file on newer systems.",
@@ -658,6 +1306,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer says their logs vanish after every reboot. What do you ask first?",
         "a": "Which distribution and version, with `cat /etc/os-release`. On systemd 259 and later, as on Ubuntu 26.04, the journal stays on disk by default. On Amazon Linux 2023 (systemd 252) it stays only if `/var/log/journal` exists."
+      },
+      {
+        "q": "On a Debian 13 server, files in `/tmp` are gone after a reboot. Why?",
+        "a": "Debian 13 keeps `/tmp` in RAM (a tmpfs), as Ubuntu 26.04 does. A reboot clears it."
+      },
+      {
+        "q": "An old setup guide for Ubuntu uses `apt-key`, and the command fails on 26.04. Why?",
+        "a": "Ubuntu 26.04 has APT 3, which comes without `apt-key`."
       }
     ],
     "sources": [
@@ -686,6 +1342,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What has changed in Docker recently that can break a build?",
+        "p": "The three things I'd check are Docker Hub's pull limits, Docker Engine 29 and the old `docker-compose` command. Docker Hub allows 100 pulls per 6 hours without login and 200 with a free account. Engine 29 at first refused clients older than API v1.44, so an old CI client can fail right after an upgrade. Compose v1 is retired, so scripts should call `docker compose`.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Docker Hub allows 100 pulls per 6 hours without login and 200 with a free account (as of December 2026).",
+          "A build server that pulls without logging in hits the limit first, so log in or pull from your own registry.",
+          "Docker Engine 29 (November 2025) uses the containerd image store on new installs.",
+          "An API version error right after an engine upgrade points to an old client.",
+          "The command is `docker compose`, because the old `docker-compose` v1 is retired."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Which API versions does Engine 29 accept?** At first v1.44 and later. Version 29.3.0 (March 2026) lowered the minimum to v1.40.",
+          "**Do paid Docker plans have a pull limit?** No, there is no pull limit within fair use (as of December 2026).",
+          "**Does a compose file still need the `version:` line?** No, the line is optional.",
+          "**Does Engine 29 still run on cgroup v1?** Yes. cgroup v1, the old way Linux limits processes, is deprecated but supported until at least May 2029."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Docker Hub cut its pull limits on April 1, 2025.\" Those stricter limits were planned but never enforced. The limits are 100 pulls per 6 hours without login and 200 with a free account.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Relying on Docker Content Trust in the `docker` command to check signed images. Engine 29 removed it from the CLI.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Docker Hub allows 100 pulls per 6 hours without login, 200 with a free account and no pull limit within fair use on paid plans (as of December 2026); the stricter limits planned for April 1, 2025 were never enforced. A build server that pulls without logging in hits the limit first, so log in or pull from your own registry.",
@@ -695,6 +1394,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Engine 29 removed Docker Content Trust from the CLI and deprecated cgroup v1, which it still supports until at least May 2029.",
@@ -707,6 +1407,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "CI builds fail with a pull rate limit error every afternoon. What do you suggest?",
         "a": "The runners pull without logging in, so they count against the 100 pulls per 6 hours that anonymous pulls get. That limit counts per IP address, so runners behind one NAT gateway share it. Log in to Docker Hub with an account, or copy the base images into your own registry, such as ECR, and pull from there."
+      },
+      {
+        "q": "Which image store does a new install of Docker Engine 29 use?",
+        "a": "The containerd image store. Engine 29 came out in November 2025."
+      },
+      {
+        "q": "A deploy script still calls `docker-compose`. What do you change?",
+        "a": "Call `docker compose` instead. That is Compose v2, now v5, and the old v1 command is retired."
       }
     ],
     "sources": [
@@ -733,6 +1441,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What would you check before you upgrade a Kubernetes cluster today?",
+        "p": "I'd check the node images, the ingress controller and the Helm version. Since 1.35 the kubelet, the agent on each node, refuses to start on cgroup v1 by default, and 1.35 is the last version that supports containerd 1.x. Ingress NGINX was retired in March 2026, so new work goes to the Gateway API. Helm 3 gets only security fixes, planned to end on February 10, 2027.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since 1.35 the kubelet by default refuses to start on a node with cgroup v1, the old way Linux limits a group of processes.",
+          "Version 1.35 is the last one that supports containerd 1.x, so an old node image can fail to join after an upgrade.",
+          "Ingress NGINX was retired in March 2026, and its replacement is the Gateway API.",
+          "Helm 3 gets only security fixes, planned to end on February 10, 2027 (as of December 2026).",
+          "Version 1.38 is the newest, and 1.35 is scheduled to reach end of life on February 28, 2027 (as of December 2026)."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Which objects does the Gateway API use?** GatewayClass, Gateway and HTTPRoute.",
+          "**What do you update in your scripts for Helm 4?** The flags that Helm 4 renamed. For example, `--atomic` became `--rollback-on-failure`.",
+          "**How do you run a sidecar container now?** As an init container with `restartPolicy: Always`, which runs beside the app. It has been generally available since 1.33.",
+          "**Is kube-proxy's IPVS mode still a good choice?** No. It is deprecated and planned to be off by default from 1.40. iptables stays the default."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Choosing Ingress NGINX for new work. It was retired in March 2026, so new work goes to the Gateway API.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"nftables is now the default mode of kube-proxy.\" The nftables mode is generally available, but iptables stays the default.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Version 1.38 (December 2026) is the newest, and 1.35 is scheduled to reach end of life on February 28, 2027 (as of December 2026); \"Drains, upgrades and disruption budgets\" explains the support window.",
@@ -743,6 +1494,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Sidecar containers have been generally available since 1.33 (April 2025): an init container with `restartPolicy: Always` that runs beside the app. In-place Pod resize, which changes CPU and memory without a restart, has been generally available since 1.35.",
@@ -755,6 +1507,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "After an upgrade past 1.35, new nodes never become Ready. What do you check?",
         "a": "The node image: its cgroup version and its containerd version. Since 1.35 the kubelet refuses cgroup v1 by default, and 1.35 is the last version that supports containerd 1.x. The kubelet log on the node says which one it is."
+      },
+      {
+        "q": "Can you change a Pod's CPU and memory without a restart?",
+        "a": "Yes, with in-place Pod resize. It has been generally available since 1.35."
+      },
+      {
+        "q": "Can the Horizontal Pod Autoscaler scale to zero?",
+        "a": "Yes, as a beta in 1.37 that is on by default. It works only with metrics from outside the Pods, such as a queue length."
       }
     ],
     "sources": [
@@ -785,6 +1545,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What has changed recently in ECS and EKS that matters in a support case?",
+        "p": "ECS can now drop log lines instead of stalling the app, ECS runs blue/green and canary deployments by itself, and EKS can roll back an upgrade. The log change dates from June 2025, when non-blocking mode became the default. So missing lines don't prove a crash. An EKS rollback covers one minor version, within 7 days of an in-place upgrade.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since June 2025 ECS uses the non-blocking log driver mode by default, so a slow log destination no longer stalls the app.",
+          "In that mode, log lines can be dropped when the buffer fills, so missing lines are not proof of a crash.",
+          "ECS runs blue/green, linear and canary deployments by itself.",
+          "EKS can roll a cluster back one minor version within 7 days of an in-place upgrade (as of December 2026).",
+          "An EKS rollback does not cover add-ons or Fargate pods."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**A task must keep every log line. What do you set?** Set `mode` to `blocking` in the task's log settings. The account can also set `defaultLogDriverMode`.",
+          "**How big is the ECS log buffer?** About 10 MB by default. The `max-buffer-size` option sets it.",
+          "**Can you roll back the automatic upgrade at the end of extended support?** No, that upgrade can't be undone.",
+          "**How long does EKS support a Kubernetes version?** 14 months of standard support, then 12 months of extended support."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The logs stop, so the app crashed.\" In non-blocking mode, the default since June 2025, lines can be dropped when the buffer fills. So missing lines are not proof of a crash.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"An EKS upgrade can never be undone.\" EKS can roll back one minor version within 7 days of an in-place upgrade.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Since June 2025 ECS uses the non-blocking log driver mode by default. A slow log destination no longer stalls the app, but log lines can be dropped when the buffer fills, so missing lines are a known cause, not proof of a crash. The buffer is set by `max-buffer-size` (10m, about 10 MB, by default); a task that must keep every line can set `mode` to `blocking` in its log settings, or the account can set `defaultLogDriverMode`.",
@@ -794,6 +1597,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "EKS has 1.35 to 1.37 in standard support and 1.32 to 1.34 in extended support, and Kubernetes 1.38 is not on EKS yet (as of December 2026). Each version gets 14 months of standard support, then 12 months of extended support."
@@ -809,6 +1613,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A team wants canary deployments for an ECS service. Do they need CodeDeploy?",
         "a": "No. Since October 2025 ECS does linear and canary deployments itself, and blue/green since July 2025, when the service's deployment controller is ECS. Traffic moves through an Application or Network Load Balancer, Service Connect or VPC Lattice. During each bake time, a wait after traffic moves, a CloudWatch alarm can roll it back. CodeDeploy still works for services that use it."
+      },
+      {
+        "q": "Which Kubernetes versions are in standard support on EKS?",
+        "a": "1.35 to 1.37. Versions 1.32 to 1.34 are in extended support, and 1.38 is not on EKS yet (as of December 2026)."
       }
     ],
     "sources": [
@@ -835,6 +1643,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you keep a GitHub Actions pipeline secure?",
+        "p": "I start by pinning every action to a full commit SHA, because a tag can be moved to other code. The standard example is tj-actions/changed-files, which was compromised in March 2025. I also keep a fork's code away from the secrets, and GitHub.com now blocks the `pull_request_target` trigger by default in public repositories. For deploys with OIDC, I check that the AWS trust policy matches the repository's `sub` claim.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Pin each action to a full commit SHA instead of a tag.",
+          "The reason to give is the tj-actions/changed-files attack of March 2025 (CVE-2025-30066).",
+          "Since December 2, 2026, `pull_request_target` is blocked by default in public repositories on GitHub.com.",
+          "For repositories created, renamed or transferred after July 15, 2026, the `sub` claim, which names the repository in an OIDC token, includes IDs.",
+          "An AWS trust policy written for the old `repo:owner/name` pattern then stops matching."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How can an admin enforce pinning?** By policy. Since August 2025, admins can require that every action is pinned to a full commit SHA.",
+          "**A deploy fails with AccessDenied after a repository was renamed. Why?** The OIDC `sub` claim now includes IDs, so the old `repo:owner/name` pattern in the AWS trust policy no longer matches.",
+          "**Do older repositories get the new `sub` format?** No, they keep the old form unless an owner opts in.",
+          "**What does `actions/checkout` do with a fork's code?** Since v7 (June 2026), it refuses that code under the `pull_request_target` trigger."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"A version tag such as v4 is a safe pin.\" A tag can be moved to other code. A full commit SHA can't change.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"CodeCommit is closed to new customers.\" It has taken new customers again since November 2025. CodeCatalyst is the one that takes none.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "A popular action, tj-actions/changed-files, was compromised in March 2025 (CVE-2025-30066). It is the standard reason to pin each action to a full commit SHA instead of a tag, and since August 2025 admins can require that by policy.",
@@ -844,6 +1695,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Since November 2026, `ubuntu-latest` means Ubuntu 26.04, and actions run on Node 24 because Node 20 was removed from runners in September 2026.",
@@ -858,6 +1710,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Why pin an action to a SHA when a tag like v4 is easier to read?",
         "a": "A tag can be moved to other code, as in the tj-actions attack of March 2025, and every workflow that uses it then runs that code with its secrets. A full commit SHA can't change, and a comment with the version number keeps it readable. A workflow lockfile, `.github/workflows/actions.lock` made with the `gh actions-lock` extension, fixes every action the same way, and GitHub calls it the better option (as of December 2026)."
+      },
+      {
+        "q": "A job on `ubuntu-latest` broke in November 2026 with no change in the code. What do you suspect?",
+        "a": "The runner image. Since November 2026, `ubuntu-latest` means Ubuntu 26.04."
+      },
+      {
+        "q": "Which Java versions does Jenkins need now?",
+        "a": "Java 21 or 25, starting with LTS 2.555.1 from April 2026."
       }
     ],
     "sources": [
@@ -890,6 +1750,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What has changed with Terraform recently, and what would you tell a team that uses it?",
+        "p": "IBM now owns HashiCorp, S3 can lock state without DynamoDB, and the provider lock file matters more. Terraform is still under the BUSL 1.1 license, and OpenTofu is the open-source fork, so I ask which one the team runs. I'd set `use_lockfile = true` on the S3 backend. I'd also commit `.terraform.lock.hcl`, so a changed provider download fails instead of running.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "IBM has owned HashiCorp since February 2025.",
+          "Terraform is under BUSL 1.1, which is source-available rather than open source, and OpenTofu is the open-source fork.",
+          "State locking in S3 with `use_lockfile = true` replaces the DynamoDB table.",
+          "DynamoDB locking is deprecated but still works in Terraform 1.17 (as of December 2026).",
+          "A committed `.terraform.lock.hcl` fixes each provider's version and checksums."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What did HashiCorp and OpenTofu advise after the December 2026 security issue?** Both advised using lock files and pausing automatic provider upgrades.",
+          "**HCP Terraform stopped applying plans by itself in December 2026. Why?** The service was suspended from December 9 to 15 and came back with auto-apply off. Each customer turns it back on.",
+          "**How do you keep secrets out of state?** Use ephemeral values and write-only arguments. They came in Terraform 1.10 and 1.11, and in OpenTofu 1.11."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Mixing up the two lock files. `use_lockfile` stops two applies at once on the same state. `.terraform.lock.hcl` fixes provider versions and checksums.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The December 2026 issue means Terraform releases were hacked.\" HashiCorp found no sign that published releases or signing keys were compromised, and self-managed Terraform wasn't affected.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "IBM completed its purchase of HashiCorp in February 2025, and Terraform is still under BUSL 1.1 (Business Source License), which is source-available rather than open source. OpenTofu is the open-source fork, so ask which one the customer runs.",
@@ -899,6 +1801,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Ephemeral values and write-only arguments (Terraform 1.10 and 1.11, OpenTofu 1.11) keep secrets out of state.",
@@ -912,6 +1815,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Why does an S3 backend no longer need a DynamoDB table?",
         "a": "Since Terraform 1.11, `use_lockfile = true` writes a lock file next to the state in S3, so S3 itself stops two applies at once. DynamoDB locking is deprecated, though it still works."
+      },
+      {
+        "q": "A provider download has changed since the team last ran Terraform. What does a committed `.terraform.lock.hcl` do?",
+        "a": "It holds the checksums of each provider, so the changed download fails instead of running."
+      },
+      {
+        "q": "A team builds its infrastructure with CDK for Terraform. What do you tell them?",
+        "a": "HashiCorp stopped maintaining it on December 10, 2025 and archived its code."
       }
     ],
     "sources": [
@@ -941,6 +1852,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What would you use to instrument a new service today, and why?",
+        "p": "I'd use OpenTelemetry, the open standard for traces, metrics and logs, because it is stable for all three. Profiles are newer and still in public alpha. To send logs to Loki, I'd use Grafana Alloy, because the old shipper, Promtail, reached end of life on March 2, 2026.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "OpenTelemetry is the default to name for new instrumentation.",
+          "It is stable for its three main signals: traces, metrics and logs.",
+          "Profiles have been in public alpha since 2026, so I don't call them stable.",
+          "Promtail, the old log shipper for Loki, reached end of life on March 2, 2026, and Grafana Alloy replaces it."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Can you get traces without changing the code?** Yes, with OBI 1.0 (OpenTelemetry eBPF Instrumentation). eBPF runs small programs inside the Linux kernel.",
+          "**Is every part of OpenTelemetry metrics finished?** No. The signal is stable, but a few parts of the metrics SDK are still in development.",
+          "**Can Prometheus take OpenTelemetry metrics?** Yes. Prometheus 3 accepts metrics over OTLP, the OpenTelemetry protocol."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Naming Promtail as the way to send logs to Loki. It reached end of life in March 2026, and Grafana Alloy replaces it.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"OpenTelemetry is only ready for traces.\" Metrics and logs are stable too. Profiles are the part still in public alpha.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "OpenTelemetry, the open standard for traces, metrics and logs, is stable for all three signals (a few parts of the metrics SDK are still in development), and profiles have been in public alpha since 2026. Name it as the default for new instrumentation.",
@@ -949,6 +1901,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "The OpenTelemetry Collector's batch processor is deprecated, and batching moves into the exporters. As of December 2026, exporter batching is planned to become the default in most exporters in v0.171.0 (February 2027), and the batch processor is planned to be removed in v0.177.0 (May 2027).",
@@ -963,6 +1916,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "What would you use today to ship logs from servers to Loki?",
         "a": "Grafana Alloy, or an OpenTelemetry Collector. Promtail reached end of life in March 2026, so I'd move any Promtail setup."
+      },
+      {
+        "q": "A team's OpenTelemetry Collector uses the batch processor. What do you tell them?",
+        "a": "It is deprecated, and batching moves into the exporters. The processor is planned to be removed in v0.177.0, in May 2027 (as of December 2026)."
+      },
+      {
+        "q": "Which two features did Grafana 13 make generally available?",
+        "a": "Dynamic dashboards and Git Sync."
       }
     ],
     "sources": [
@@ -992,6 +1953,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How fast does AWS Support answer a case, and what does that depend on?",
+        "p": "It depends on the severity and, for the most serious cases, on the support plan. On every paid plan, General guidance gets a first answer within 24 hours and Production system down within 1 hour. Business-critical system down gets under 30 minutes on Business Support+, under 15 on Enterprise Support and 5 on Unified Operations. These are targets for the first answer, not for the fix.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since December 2, 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations.",
+          "On every paid plan the first-response targets are 24 hours for General guidance, 12 for System impaired, 4 for Production system impaired and 1 for Production system down.",
+          "For Business-critical system down, the target is under 30 minutes, under 15 minutes or 5 minutes, by plan.",
+          "The targets are for the first answer, not for the fix.",
+          "The response clock starts when the case is submitted."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**A customer is still on Developer Support. What should they do?** Opt in to Business Support+ before January 1, 2027, when the plan ends, except in AWS GovCloud (US). Otherwise the account drops to Basic Support.",
+          "**How does a Unified Operations customer get the 5-minute response?** With a technical case: service Incident Detection and Response, category Active Incident, severity Business-critical system down.",
+          "**What happens to Enterprise On-Ramp accounts?** They move to Enterprise Support during 2026 (as of December 2026).",
+          "**What was the critical target before December 2025?** 1 hour on Business Support and 30 minutes on Enterprise On-Ramp."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Under 30 minutes means the problem is fixed in 30 minutes.\" The target covers only the first answer, not the fix.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Naming Developer Support and Business Support as plans to buy. They have taken no new customers since December 2, 2025. The lowest paid plan is now Business Support+.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Since December 2, 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations. Developer Support and Business Support took no new customers after that day, and they end on January 1, 2027 together with Enterprise On-Ramp, except in AWS GovCloud (US). Developer and Business Support customers must opt in to Business Support+ before then, and a Developer Support account that doesn't choose drops to Basic Support; Enterprise On-Ramp accounts move to Enterprise Support during 2026 (as of December 2026). \"Support practice and incident handling\" has the whole picture.",
@@ -1003,6 +2007,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Support plans include monthly AWS Ops Agent credits worth 30% (Business Support+), 75% (Enterprise Support) or 100% (Unified Operations) of the support charge (as of December 2026).",
@@ -1019,6 +2024,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A Business Support+ customer opened a case as System impaired. Now their production system is down. Can they raise the severity?",
         "a": "Not by themselves: on Business Support+ a case keeps the severity it was opened with. They tell the support agent in the case that production is now down. On Enterprise Support or Unified Operations they could change it themselves, and the case is routed again by the new severity."
+      },
+      {
+        "q": "What is the lowest monthly price of each paid AWS Support plan?",
+        "a": "$29 per account on Business Support+, $5,000 on Enterprise Support and $50,000 on Unified Operations (as of December 2026)."
       }
     ],
     "sources": [
@@ -1045,6 +2054,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How does the AWS Free Tier work for a new account today?",
+        "p": "A new account gets credits, and its free plan is temporary. It gets $100 in credits at sign-up and up to $100 more. A free-plan account closes after 6 months or when the credits run out, unless it moves to a paid plan. AWS keeps the content for 90 days after that, and an upgrade in that time keeps the account.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since July 2025, a new account gets $100 in credits at sign-up and can get up to $100 more.",
+          "The free plan covers select services and ends after 6 months or when the credits run out, whichever comes first.",
+          "AWS keeps the content of a closed account for 90 days, and an upgrade to a paid plan in that time keeps the account.",
+          "A service in maintenance takes no new customers, and a service in sunset has an end date.",
+          "Before I quote a date for a closing service, I open that service's own page."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What is the difference between maintenance and sunset?** Maintenance means that the service takes no new customers, for example Cloud9 or Kendra. Sunset means that an end date is set, for example WorkMail on March 31, 2027.",
+          "**Which certification replaced SysOps Administrator Associate?** CloudOps Engineer Associate, exam SOA-C03, since September 2025. Containers are now in scope.",
+          "**How long does an AWS certification last?** 3 years, as of December 2026. The exam fees are still $100, $150 and $300."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"A new account can run on the free plan for as long as it stays small.\" Wrong: a free-plan account closes after 6 months or when its credits run out, unless it moves to a paid plan.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Quoting the date on the AWS maintenance page as the day a service stops taking new customers. That page gives the day of the announcement, which can come earlier.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Since July 2025, new accounts get $100 in credits at sign-up and up to $100 more, on a free plan with select services, and a free-plan account closes after 6 months or when the credits run out unless it moves to a paid plan. AWS keeps the content of a closed account for 90 days, and an upgrade in that time keeps the account (as of December 2026). A billing case about a closed new account often starts here.",
@@ -1053,6 +2104,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "SysOps Administrator Associate became CloudOps Engineer Associate (SOA-C03) in September 2025, with containers in scope. New versions followed in late 2026: Solutions Architect Professional SAP-C03 (November 17) and Developer Associate DVA-C03 (December 1).",
@@ -1065,6 +2117,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer's new account was closed after a few months. They never picked a paid plan. Why?",
         "a": "On the free plan, an account closes after 6 months or when its credits run out, unless it moves to a paid plan. I'd check the plan and the credit balance. AWS keeps the content for 90 days after the closure, so if they upgrade to a paid plan within that time they keep the account and its resources."
+      },
+      {
+        "q": "A customer with a new account can't start using Cloud9. What do you check first?",
+        "a": "The AWS list of services in maintenance. Cloud9 is on it, so it takes no new customers. I'd open the service's own page before I quote a date."
+      },
+      {
+        "q": "Which AWS exam covers generative AI, and which older specialty exam is gone?",
+        "a": "Generative AI Developer Professional (AIP-C01) covers generative AI. Machine Learning Specialty could last be taken on March 31, 2026."
       }
     ],
     "sources": [
@@ -1096,6 +2156,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What does Azure's mandatory MFA change for scripts and automation?",
+        "p": "A script that signs in as a user now needs multi-factor authentication (MFA) to create, update or delete Azure resources. That started on October 1, 2025 for Azure CLI, PowerShell, infrastructure-as-code tools and the REST API. Reads don't need it. Managed identities and service principals are exempt, so I'd move the script to one of those.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Since October 1, 2025, Azure CLI, PowerShell, infrastructure-as-code tools and the REST API need MFA to create, update or delete.",
+          "Read operations don't need MFA.",
+          "Managed identities and service principals are exempt, so automation should use a workload identity and not a user account.",
+          "A tenant could postpone this phase only until July 1, 2026.",
+          "From June 1, 2027, Microsoft plans to have AKS upgrade clusters left on an unsupported version by itself."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Can a customer still postpone the MFA rule?** No. A tenant could postpone this phase only until July 1, 2026.",
+          "**Does the rule cover Azure Government?** No. Azure Government and the other sovereign clouds aren't covered, as of December 2026.",
+          "**What happens to an AKS cluster left on an old version?** Microsoft plans to upgrade clusters on an unsupported version by itself from June 1, 2027. Azure Linux 2.0 node images were removed on October 31, 2026.",
+          "**What is Azure AI Foundry called now?** Microsoft Foundry. Azure AI Services is now called Foundry Tools."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The MFA rule is only for people who use the portal.\" Wrong: since October 1, 2025 it covers Azure CLI, PowerShell, infrastructure-as-code tools and the REST API when they create, update or delete.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"MFA breaks all automation.\" Wrong: managed identities and service principals are exempt. Only a script that signs in as a user has the problem.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Mandatory MFA reached Azure CLI, Azure PowerShell, IaC tools and the REST API for create, update and delete from October 1, 2025; reads don't need it. Managed identities and service principals are exempt, so a script that signs in as a user must move to a workload identity. A tenant could postpone this phase only until July 1, 2026, and Azure Government and the other sovereign clouds aren't covered (as of December 2026).",
@@ -1105,6 +2208,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "AI-102, AZ-204, AZ-500 and DP-100 retired in 2026, and AZ-400 (DevOps Engineer Expert) is scheduled to retire on February 1, 2027; AZ-900, AZ-104 and AZ-305 continue (as of December 2026)."
@@ -1116,6 +2220,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A nightly Azure CLI script started to fail with an MFA error. What changed, and what is the fix?",
         "a": "Since October 2025 Azure requires MFA for CLI and API calls that create, update or delete. The script signs in as a user. Move it to a managed identity or a service principal, which are exempt."
+      },
+      {
+        "q": "A script signs in as a user. It can list resources but can't delete one. Why?",
+        "a": "Reads don't need MFA, but create, update and delete do. So the list call works, and the delete call fails without MFA."
+      },
+      {
+        "q": "A colleague wants to study for AZ-204. What do you tell them?",
+        "a": "AZ-204 retired in 2026, and so did AI-102, AZ-500 and DP-100. AZ-900, AZ-104 and AZ-305 continue. AZ-400 is scheduled to retire on February 1, 2027."
       }
     ],
     "sources": [
@@ -1142,6 +2254,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "A customer still runs PostgreSQL 14 or MySQL 8.0. What do you tell them?",
+        "p": "Both versions are past end of life, so the customer gets no more fixes and should plan an upgrade. The community ended PostgreSQL 14 in November 2026, so 15 is the oldest supported version. MySQL 8.0 ended in April 2026, and its long-term support lines are now 8.4 and 9.7. After a PostgreSQL upgrade on RDS, I'd still run ANALYZE.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "PostgreSQL 13 and 14 are past end of life, so 15 is the oldest supported version, until November 2027.",
+          "MySQL 8.0 ended in April 2026, and the long-term support (LTS) lines are 8.4 and 9.7.",
+          "A MySQL upgrade can't skip an LTS line, so it goes through 8.4 to get to 9.7.",
+          "PostgreSQL 18 keeps planner statistics through `pg_upgrade`, but not extended statistics, and RDS still advises running ANALYZE.",
+          "PostgreSQL 19 adds REPACK, which replaces VACUUM FULL and CLUSTER."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What did PostgreSQL 18 change besides statistics?** It turns on data checksums for new clusters, and it deprecates MD5 passwords.",
+          "**What changed about wraparound warnings in PostgreSQL 19?** It warns when 100 million transaction IDs are left. Before, it warned at 40 million, so you now get more time to act.",
+          "**Why does EXPLAIN look different in new MySQL versions?** Since MySQL 9.5, plain EXPLAIN prints a tree. `EXPLAIN FORMAT=TRADITIONAL` gives the old table.",
+          "**Why is there a MySQL 26.7?** From July 2026, MySQL numbers new versions by year and month. 9.7 was the last line with the old numbers."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"PostgreSQL 18 keeps the statistics, so you never need ANALYZE after an upgrade.\" Wrong: extended statistics are not kept, and RDS still advises running ANALYZE.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"REPACK never blocks anyone.\" Only `REPACK (CONCURRENTLY)` rebuilds a table without blocking reads and writes, so name that option.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "PostgreSQL 13 (November 2025) and 14 (November 2026) reached end of life, so 15 is the oldest supported version, until November 2027 (as of December 2026). A customer on 13 or 14 gets no more fixes from the community.",
@@ -1152,6 +2307,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Since MySQL 9.5 (October 2025), plain EXPLAIN prints a tree and GTID mode is on by default; EXPLAIN FORMAT=TRADITIONAL gives the old table.",
@@ -1165,6 +2321,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer wants to shrink a bloated PostgreSQL table without downtime. What changed in 2026?",
         "a": "On PostgreSQL 19, REPACK (CONCURRENTLY) rebuilds the table while reads and writes go on. On older versions VACUUM FULL locks the table, so people use an extension such as pg_repack or plan a maintenance window."
+      },
+      {
+        "q": "A customer on MySQL 8.4 asks for the next long-term support version. What is it?",
+        "a": "MySQL 9.7. The upgrade can go straight from 8.4 to 9.7, because no LTS line is skipped."
+      },
+      {
+        "q": "What did SQL Server 2025 and Redis 8 add?",
+        "a": "SQL Server 2025 added a vector type, regular expressions and a native JSON type. Redis 8 added AGPLv3 as a license option."
       }
     ],
     "sources": [
@@ -1194,6 +2358,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What changed between Airflow 2 and Airflow 3 that affects your DAGs?",
+        "p": "Airflow 3 changed two defaults and removed several old features. Catchup is now off, so a new DAG gets only its latest run. A bare cron string now gives a data interval that starts and ends at the trigger time, so a query that filters on the interval can return no rows. SubDAGs, SLAs and `execution_date` are gone, and Airflow 2 is past end of life.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Airflow 2 has been past end of life since April 22, 2026.",
+          "Catchup is off by default, so loading the past needs `catchup=True` or a backfill.",
+          "A bare cron string now means `CronTriggerTimetable`, whose data interval starts and ends at the trigger time.",
+          "SubDAGs, `schedule_interval`, `execution_date` and SLAs were removed.",
+          "Task code can no longer query the metadata database directly."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What replaces SubDAGs?** TaskGroups. SubDAGs were removed in Airflow 3.",
+          "**What does Airflow 3 use instead of `schedule_interval` and `execution_date`?** `schedule=` and the logical date. Both old names were removed.",
+          "**A task reads Airflow's metadata database directly. Does it still work?** No. In Airflow 3, task code can't query the metadata database directly, so that code has to change.",
+          "**Which Python version does the newest Airflow need?** Airflow 3.4, from November 2026, needs Python 3.11 or later."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"A new DAG with an old start date loads all the past days by itself.\" Wrong in Airflow 3: catchup is off by default, so you get only the latest run.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"I'd set an SLA on the task.\" SLAs were removed in Airflow 3. Deadline Alerts replace them, and they are still marked experimental in 3.4.1.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Airflow 2 reached end of life on April 22, 2026, so answer in Airflow 3 terms: assets, `schedule=`, the logical date and backfills run by the scheduler.",
@@ -1203,6 +2410,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Deadline Alerts (3.1, September 2025), which replace SLAs, are explained in \"Airflow: dependencies, sensors, retries and callbacks\"; they are still marked experimental in 3.4.1 (as of December 2026).",
@@ -1219,6 +2427,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "You deploy a new daily DAG on Airflow 3 with a start date six months back. How many runs do you get, and how do you load the past?",
         "a": "One run, for the latest date, because catchup is off by default in Airflow 3. For the past I'd run `airflow backfill create --dag-id ... --from-date ... --to-date ...` with a low `--max-active-runs`, and make each run read only its own data interval, so reruns don't make duplicates."
+      },
+      {
+        "q": "After a move to Airflow 3, a daily DAG succeeds but its query returns no rows. What do you suspect?",
+        "a": "A bare cron string. It now means `CronTriggerTimetable`, whose data interval starts and ends at the same time, so a filter on that interval matches nothing."
       }
     ],
     "sources": [
@@ -1248,6 +2460,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What should a team check before it moves its Spark jobs to Spark 4?",
+        "p": "Check for bad data first, because Spark 4.0 turned ANSI mode on by default. A bad cast, an overflow or an array index out of range now fails the job instead of returning null. I'd clean the data or use `try_cast`. Then I'd check the versions, because Spark 4.0 needs Java 17 or 21 and Scala 2.13.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Spark 4.0 turned ANSI mode on, so a bad cast or an overflow fails the job instead of returning null.",
+          "The fix is to clean the data or use `try_cast`, and turning ANSI mode off is only a short-term step.",
+          "Spark 4.0 needs Java 17 or 21 and Scala 2.13.",
+          "AWS Glue 6.0 runs Spark 4.1.1, so a job moved from Glue 5 gets ANSI mode too.",
+          "Kafka 4.0 runs only in KRaft mode, where Kafka keeps its own cluster metadata, with no ZooKeeper."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Do Kafka 4 consumers use the new rebalance protocol by default?** No. The default is still `classic`, as of Kafka 4.4. A consumer opts in with `group.protocol=consumer`.",
+          "**What does the new rebalance protocol change?** It moves the work of handing out partitions onto the brokers. It is KIP-848, generally available since Kafka 4.0.",
+          "**What are Spark Declarative Pipelines?** An open-source framework added in Spark 4.1. Databricks' Lakeflow pipelines, formerly Delta Live Tables, build on it.",
+          "**What do you use for millisecond streaming in Spark?** Real-time Mode, added in Spark 4.1. The old Continuous trigger is now legacy."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Just set `spark.sql.ansi.enabled=false`.\" That is only a short-term step. The bad data is still there and turns into nulls again, so clean it or use `try_cast`.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Kafka needs ZooKeeper.\" Not since Kafka 4.0, which runs only in KRaft mode and keeps its own cluster metadata.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Spark 4.0 (May 2025) turned ANSI mode on by default: a bad cast, an overflow or an array index out of range now fails the job instead of returning null. Spark 4.0 also needs Java 17 or 21 and Scala 2.13. To read the failed job itself, see \"Spark: how a job runs and why it fails\".",
@@ -1258,6 +2513,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Spark 4.2 (July 2026) added QUALIFY and made Arrow-based Python UDFs the default, and Spark 4.3 (October 2026) dropped Python 3.10.",
@@ -1276,6 +2532,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer moves a Glue job from Glue 5.1 to Glue 6.0, and it now fails with `NoSuchMethodError` from a custom JAR. What do you check?",
         "a": "Glue 6.0 moved to Scala 2.13 and Spark 4.1, so a JAR built for Scala 2.12 fails; rebuild it for Scala 2.13 and Spark 4.1. Also remove EMRFS settings, because Glue 6.0 has only S3A, and look for ANSI mode errors in the SQL."
+      },
+      {
+        "q": "Athena shows \"Cannot read unsupported version 3\" on a table that a Glue 6.0 job wrote. Why?",
+        "a": "The table is Iceberg v3, and Athena SQL can't read v3. AWS says to keep Iceberg v2 for tables that Athena reads."
       }
     ],
     "sources": [
@@ -1309,6 +2569,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What is the difference between dbt Core and the new dbt v2?",
+        "p": "dbt v2 is the former Fusion engine, now just called dbt, and dbt Core v1 is the older Python engine. Version 2.0 came out in September 2026. `pip install dbt` gives you v2, but `pip install dbt-core` still gives you v1. Core v1 is still supported, so I say which one I used.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "dbt v2.0 came out on September 14, 2026, and it is the former Fusion engine.",
+          "The v2 build made only of Apache 2.0 code is called dbt OSS.",
+          "`pip install dbt` installs v2, and `pip install dbt-core` still installs v1, as of December 2026.",
+          "dbt Core v1 is still supported, and version 1.12 has active support until July 15, 2027.",
+          "In an interview I name the engine and the version that I used."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Is dbt Core v1 dead?** No. Version 1.12 has active support until July 15, 2027. dbt Labs says 1.13 will be the last minor release with meaningful new features.",
+          "**What is dbt OSS?** The build of dbt v2 that is made only of Apache 2.0 code.",
+          "**What happened to dbt Labs, the company?** It merged with Fivetran. They completed the merger on June 1, 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Fusion is a separate product next to dbt.\" Out of date: Fusion became dbt v2.0 in September 2026 and is now just called dbt.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"`dbt-core` 2.0 is out, so everyone is on v2.\" Wrong: on PyPI, dbt-core 2.0 is only a release candidate, so a plain install still gives v1 (as of December 2026).",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "dbt v2.0 (September 14, 2026) is the former Fusion engine, now just called dbt; its build made only of Apache 2.0 code is called dbt OSS. `pip install dbt` installs v2, but `pip install dbt-core` still installs v1 (1.12.8 as of December 2026, because dbt-core 2.0 is only a release candidate on PyPI). In an interview, say which one you used; \"dbt and analytics engineering\" has more.",
@@ -1317,6 +2619,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Fivetran and dbt Labs completed their merger on June 1, 2026, and Fivetran also bought Tobiko Data, the maker of SQLMesh and SQLGlot, in September 2025."
@@ -1332,6 +2635,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A teammate runs `pip install dbt-core` in December 2026 and you run `pip install dbt`. Do you have the same dbt?",
         "a": "No. `dbt-core` still installs dbt Core v1 (1.12.8), the Python engine, and `dbt` installs dbt v2, the former Fusion engine. Pin one in the project's requirements so everyone runs the same version."
+      },
+      {
+        "q": "Which company bought the maker of SQLMesh and SQLGlot?",
+        "a": "Fivetran. It bought Tobiko Data in September 2025, before its merger with dbt Labs was complete."
       }
     ],
     "sources": [
@@ -1360,6 +2667,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "A nightly load into Snowflake now fails at sign-in. What changed, and what do you do?",
+        "p": "Snowflake is ending sign-in with a password alone, so I'd first check whether the job still uses one. The change comes account by account from August to October 2026, and the dates may be extended. A tool should sign in as a service user with a key pair, OAuth, a programmatic access token or workload identity federation. People need multi-factor authentication (MFA) or single sign-on.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Snowflake is ending sign-in with a password alone, account by account, from August to October 2026, and the dates may be extended.",
+          "People need MFA or single sign-on (SSO).",
+          "Service users, the accounts that tools use, can't use a password at all.",
+          "Delta Live Tables is now called Lakeflow pipelines, and old code still runs.",
+          "The Iceberg v3 spec is complete and adds deletion vectors, row lineage, a variant type and nanosecond timestamps."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What is a deletion vector in Iceberg v3?** It keeps the deleted rows as a bitmap instead of extra delete files.",
+          "**How do you write a Lakeflow pipeline in Python now?** Use `from pyspark import pipelines as dp`, with `@dp.table` for streaming tables and `@dp.materialized_view` for materialized views.",
+          "**Do existing Snowflake warehouses move to Gen2?** No. A new standard warehouse is Gen2 by default where Gen2 exists, and existing warehouses stay Gen1.",
+          "**What is Databricks Lakebase?** A managed Postgres on Databricks. It has been generally available on AWS since January 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Turn on MFA for the service user.\" Wrong fix: MFA is for people. A service user needs a key pair, OAuth, a programmatic access token or workload identity federation.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We must rewrite our Delta Live Tables code because of the new name.\" Wrong: the product is now called Lakeflow pipelines, and old code still runs.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Snowflake is ending sign-in with a password alone, account by account from August to October 2026 (the dates may be extended). People then need multi-factor authentication (MFA) or single sign-on (SSO), and service users, the accounts that tools use, can't use a password at all: they sign in with a key pair, OAuth, a programmatic access token or workload identity federation. So a nightly load that fails at sign-in may still be using a password.",
@@ -1369,6 +2719,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "A new Snowflake standard warehouse is Gen2 by default where Gen2 exists, as \"Query speed and warehouse cost\" says; existing warehouses stay Gen1.",
@@ -1382,6 +2733,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A dbt job against Snowflake fails at sign-in in September 2026. What is your first guess?",
         "a": "The job's user signs in with a password alone, which Snowflake blocks from August to October 2026, account by account. Make it a service user that signs in with a key pair or OAuth."
+      },
+      {
+        "q": "A table needs a column for semi-structured data. What does Iceberg v3 offer?",
+        "a": "A variant type, which is made for semi-structured data. Delta Lake 4.0 has a VARIANT type too."
+      },
+      {
+        "q": "What is Apache Polaris?",
+        "a": "An Iceberg REST catalog. It became a top-level Apache project in February 2026."
       }
     ],
     "sources": [
@@ -1410,6 +2769,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What breaks when you move old pandas code to pandas 3?",
+        "p": "Two things break: chained assignment and code that looks for text columns. pandas 3.0 always uses Copy-on-Write, where every indexing result acts as a new copy. So a chained assignment changes nothing and only warns, and I'd write it as one `.loc` call. Text now has a `str` dtype, so a check for `object` dtype needs a change.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "pandas 3.0 always uses Copy-on-Write, so every indexing result acts as a new copy.",
+          "A chained assignment no longer changes the DataFrame, and the fix is one `.loc` call.",
+          "Text columns now use a `str` dtype, with NaN for missing values.",
+          "pandas 3.0 needs Python 3.11 or newer.",
+          "Python 3.9 and 3.10 are both past end of life."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What happened to SettingWithCopyWarning?** It is gone in pandas 3.0. A chained assignment now warns with ChainedAssignmentError.",
+          "**Which Python versions does NumPy 2.5 support?** Only 3.12 to 3.14, as of December 2026.",
+          "**Does Python still have the GIL?** The normal build does. The GIL lets only one thread run Python code at a time. A build without it has been officially supported since 3.14.",
+          "**What did Python 3.15 add?** Explicit lazy imports with the new `lazy` keyword. It also made UTF-8 the default text encoding."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The script ran without an error, so the assignment worked.\" Wrong in pandas 3: a chained assignment changes nothing and gives only a warning.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Python 3.14 removed the GIL.\" Wrong: only the separate free-threaded build has no GIL, and the normal build still has it.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Python 3.9 (October 2025) and 3.10 (October 2026) reached end of life. pandas 3.0 needs 3.11 or newer, and NumPy 2.5 supports only 3.12 to 3.14 (as of December 2026).",
@@ -1419,6 +2821,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "The free-threaded build of Python, without the GIL (the lock that lets only one thread run Python code at a time), has been officially supported since 3.14 (October 2025); the normal build still has the GIL.",
@@ -1432,6 +2835,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Old pandas code runs `df[\"flag\"][df.status == \"late\"] = 1`. It worked in pandas 2, and in pandas 3 nothing changes. Why?",
         "a": "In pandas 3.0 Copy-on-Write is always on, so `df[\"flag\"]` behaves as a new object and the assignment never reaches df; pandas warns with ChainedAssignmentError. Write it as one call: `df.loc[df.status == \"late\", \"flag\"] = 1`."
+      },
+      {
+        "q": "A script finds text columns by looking for `object` dtype. Why does it need a change for pandas 3?",
+        "a": "pandas 3.0 stores text in a new `str` dtype, with NaN for missing values. The script has to look for that dtype instead."
+      },
+      {
+        "q": "A server still runs Python 3.10. Why does that matter in December 2026?",
+        "a": "Python 3.10 is past end of life since October 2026, and pandas 3.0 won't run on it, because it needs 3.11 or newer."
       }
     ],
     "sources": [
@@ -1459,6 +2870,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What changed in Power BI licensing, and who needs which license now?",
+        "p": "Premium per capacity is going away, and customers move to Fabric capacity when they renew, with P1 mapping to F64. On F64 or larger, people can view reports with a free license. On F2 to F32, every viewer still needs Pro or Premium Per User (PPU). Copilot is different: it needs a paid capacity of F2 or larger, or P1.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Premium capacities P1 to P5 retire at each customer's renewal, and P1 maps to Fabric F64.",
+          "Free viewers need F64 or larger, and on smaller capacities every viewer needs Pro or PPU.",
+          "Copilot in Power BI needs a paid capacity of F2 or larger, or P1.",
+          "Direct Lake on OneLake never falls back to DirectQuery, but Direct Lake on SQL can.",
+          "Microsoft plans to retire standalone Copilot by the end of January 2027 and Q&A in February 2027."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What happens when a Direct Lake on OneLake table passes the size limits?** Refresh fails until the tables are made smaller or optimized. This kind never falls back to DirectQuery.",
+          "**Why would a Direct Lake on SQL report get slower?** It may have fallen back to DirectQuery. SQL views, SQL-based security or a passed size limit cause that, if fallback is on.",
+          "**How much do Pro and PPU cost?** Pro is $14 and PPU is $24 per user per month, paid yearly, as of December 2026. Before April 2025 they were $10 and $20.",
+          "**What does PL-300 cover now?** Its skills list of April 20, 2026 includes Copilot tasks, visual calculations, calculation groups, and the choice between Direct Lake, DirectQuery and Import."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Copilot in Power BI needs F64.\" That was the old rule. It now needs F2 or larger, but free viewing still needs F64.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Direct Lake just switches to DirectQuery when a table is too big.\" Only Direct Lake on SQL does that, if fallback is on. On OneLake, refresh fails instead.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Premium per capacity (P1 to P5) retires at each customer's renewal, with P1 mapping to F64 (as of December 2026). On Fabric capacity, free viewers need F64 or larger; on F2 to F32 every viewer still needs Pro or PPU (Premium Per User).",
@@ -1469,10 +2923,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Older material still says",
         "trap": "Copilot in Power BI needs F64. It now needs F2 or larger, but free viewing still needs F64."
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "TMDL view (the model as editable text, September 2025), visual calculations (May 2026) and DAX user-defined functions (June 2026) became generally available; PBIP is in \"Power BI service, Power Query and Excel\".",
@@ -1489,6 +2945,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A user with a Pro license asks why Copilot is missing from a report in their workspace. What do you check?",
         "a": "Whether the workspace sits on a paid capacity of F2 or larger, or P1. A Pro or PPU license alone does not give Copilot, and a trial capacity does not count."
+      },
+      {
+        "q": "A team plans new reports around the Q&A visual. What do you tell them?",
+        "a": "Don't build on it. Microsoft plans to retire Q&A in February 2027, and standalone Copilot by the end of January 2027."
       }
     ],
     "sources": [
@@ -1518,6 +2978,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How does Looker let people and AI tools ask questions of the data?",
+        "p": "Looker has Conversational Analytics, which answers plain-language questions through the LookML model. Since October 2026, Looker also has a managed MCP server, so AI tools can query it through its semantic layer. MCP, the Model Context Protocol, is a standard way for AI tools to call other systems.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Conversational Analytics answers plain-language questions through the LookML model.",
+          "Data agents on dashboards have been generally available since October 2026.",
+          "The Looker-managed MCP server lets AI tools query Looker through its semantic layer.",
+          "From February 1, 2027, Google plans to bill Gemini use beyond an instance's token allocation.",
+          "Looker Studio went back to the name Data Studio in April 2026."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Will Conversational Analytics cost extra?** It can. From February 1, 2027, Google plans to bill Gemini use beyond the token allocation of the instance.",
+          "**What is Tableau Next?** A separate agent-based product on the Salesforce platform, sold with Tableau+. It has its own semantic layer, Tableau Semantics.",
+          "**What does Tableau Studio need?** Desktop 2026.3.1 or later, a Creator license, a site with Tableau+, Tableau Cloud+ or Tableau Server+, and Tableau Agent turned on for the site."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"A 404 from the Looker API means the query doesn't exist.\" Not always: since December 2026, asking for a query's SQL without the `see_sql` permission on its model also returns 404.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Tableau Next is the new version of Tableau Desktop.\" Wrong: it is a separate product on the Salesforce platform. Tableau Studio is the one that brings Tableau Agent into Desktop.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Looker Studio's return to the name Data Studio (April 2026) is in \"Looker and LookML\".",
@@ -1527,6 +3029,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Tableau Next (generally available in April 2025, sold with Tableau+) is a separate agent-based product on the Salesforce platform, with its own semantic layer, Tableau Semantics.",
@@ -1540,6 +3043,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Why would a company send AI questions through Looker instead of letting an AI write SQL on the warehouse?",
         "a": "Looker's answers go through the LookML model, so a metric means the same thing everywhere. Conversational Analytics and the Looker MCP server both use that layer, so the AI reuses the agreed definitions instead of writing its own joins."
+      },
+      {
+        "q": "A script that gets a query's SQL through the Looker API starts to return 404 in December 2026. What do you check?",
+        "a": "Whether its user has the `see_sql` permission on that query's model. Without it, Looker now returns 404 Not Found."
+      },
+      {
+        "q": "A colleague can't find Looker Studio. Where did it go?",
+        "a": "It is called Data Studio again. Looker Studio went back to that name in April 2026."
       }
     ],
     "sources": [
@@ -1566,6 +3077,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Does every version of Excel have XLOOKUP and the newer functions?",
+        "p": "No, the version decides which functions you have. XLOOKUP is in Microsoft 365, Excel 2021 and Excel 2024, but not in Excel 2016 or 2019. GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are in Microsoft 365 only. So I say which version I used, and I ask which one the team has.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "XLOOKUP is in Microsoft 365, Excel 2021 and Excel 2024, but not in Excel 2016 or 2019.",
+          "GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are in Microsoft 365 only, not in Excel 2024.",
+          "I say which version I used, because the answer depends on it.",
+          "A PivotTable or SUMIFS works in every version."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Do PivotTables refresh by themselves now?** Mostly no. PivotTable Auto Refresh is still for Insiders only, so most PivotTables still need Refresh.",
+          "**Can you still use the COPILOT() function in a cell?** No. Microsoft removed it on September 14, 2026.",
+          "**Who can use Python in Excel?** It is generally available for business users, but not on iPad or phones."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Excel 2024 has everything that Microsoft 365 has.\" Wrong: GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are in Microsoft 365 only.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"VBScript is deprecated, so VBA macros are going away.\" Wrong: VBA itself is not being removed. Only macros that run a .vbs file or use VBScript's regular expressions will fail, once VBScript is off or removed.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "XLOOKUP is in Microsoft 365, Excel 2021 and Excel 2024, not in Excel 2016 or 2019. GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are Microsoft 365 only, so say which version you used."
@@ -1573,6 +3125,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "The removal of the COPILOT() function (September 14, 2026), GROUPBY and PIVOTBY, and who has Python in Excel are explained in \"Excel\".",
@@ -1586,6 +3139,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "An interviewer asks how you'd total sales by region in Excel. Which answer works in any office?",
         "a": "A PivotTable or SUMIFS, which work in every version. GROUPBY does it in one formula, but only in Microsoft 365, so I'd ask which version they use first."
+      },
+      {
+        "q": "You send a workbook with XLOOKUP to a client on Excel 2019. What goes wrong?",
+        "a": "Excel 2019 doesn't have XLOOKUP, so the formula won't work there. I'd ask which version they have before I build the file."
+      },
+      {
+        "q": "An old macro uses VBScript's regular expressions. When could it stop working?",
+        "a": "Around 2027, when Microsoft's timeline says VBScript will be off by default in Windows. It is removed later. Windows 11 24H2 still has it on."
       }
     ],
     "sources": [
@@ -1615,6 +3176,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Models can read a million tokens at once now. Do you still need retrieval (RAG)?",
+        "p": "Often yes, but now it is a choice about cost, speed and permissions. Every call pays for the whole prompt, so sending everything each time gets expensive and slow. Retrieval still wins when the collection is far larger than 1M tokens, when each user may see only some documents, and when the answer must cite its source. For a small, public set of documents, long context can be fine.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Context windows of 1M tokens are normal at Anthropic, OpenAI and Google.",
+          "Every call pays for the whole prompt, and some prices rise past a certain size.",
+          "Retrieval still wins for collections far larger than 1M tokens, document-level permissions and citing sources.",
+          "The standard search is still hybrid, which means keyword plus vector search, followed by reranking."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How would you set up the search step today?** Run keyword and vector search together, merge the two lists with Reciprocal Rank Fusion, then rerank the results. That is still the standard advice.",
+          "**When does a long prompt cost more per token?** At OpenAI, once a request passes 272,000 input tokens, the whole request is billed at twice the input price.",
+          "**Can one AWS service do keyword and vector search together?** Yes. Amazon S3 Vectors now does full-text search with BM25, a keyword ranking, and hybrid search in the same index."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"RAG is dead because the context window is 1M tokens.\" A big window doesn't decide who may see each document, and every call still pays for the whole prompt.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Vector search alone is enough now.\" The standard is still hybrid search, keyword plus vector, followed by reranking.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: every call pays for the whole prompt, and some prices rise past a size (OpenAI bills the whole request at twice the input price once it passes 272,000 input tokens). Retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
@@ -1623,6 +3225,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Google's gemini-embedding-2, which also embeds images, has been generally available since April 2026, and the Gemini API shut down text-embedding-004 on January 14, 2026; OpenAI's embedding models did not change.",
@@ -1636,6 +3239,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "The whole handbook fits in a 1M-token window. Why build retrieval anyway?",
         "a": "Cost and speed: every call would pay for and wait on the whole handbook. Retrieval also lets me filter by who may see each document, and it gives the passage to cite. For a small, public set of documents, long context can be fine."
+      },
+      {
+        "q": "What does Azure AI Search's agentic retrieval do with a question?",
+        "a": "It plans several subqueries and merges their results. The Azure docs now call the product Foundry IQ (Azure AI Search)."
+      },
+      {
+        "q": "An old app still uses Google's `text-embedding-004`. What is the problem?",
+        "a": "The Gemini API shut that model down on January 14, 2026. Google's `gemini-embedding-2`, which also embeds images, has been generally available since April 2026."
       }
     ],
     "sources": [
@@ -1662,6 +3273,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What has changed recently in MCP and in the tools for building agents?",
+        "p": "MCP became stateless, and OpenAI shut down its Assistants API. MCP is the standard way for an AI app to call tools and read data, and its 2026-07-28 version has no `initialize` handshake and no sessions. The Assistants API ended on August 26, 2026, so new agent code on OpenAI uses the Responses API with Conversations. I'd check any older agent for both changes first.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "MCP version 2026-07-28 is stateless, with no `initialize` handshake and no sessions.",
+          "That version deprecates roots, sampling and logging, which can be removed from July 28, 2027.",
+          "OpenAI shut down the Assistants API on August 26, 2026, and the Responses API with Conversations replaces it.",
+          "OpenAI shut down Agent Builder on November 30, 2026, and the Agents SDK takes its place."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Who runs MCP now?** The Linux Foundation's Agentic AI Foundation, since December 9, 2025. Its platinum members include AWS, Anthropic, Google, Microsoft and OpenAI.",
+          "**Your LangGraph code uses `create_react_agent`. Is that still right?** It comes from `langgraph.prebuilt`, which is deprecated. LangChain's `create_agent` replaces it since the 1.0 releases in October 2025.",
+          "**How is A2A different from MCP?** A2A is for agents talking to each other. MCP is for an AI app calling tools and reading data. A2A reached version 1.0 in March 2026.",
+          "**What would you use on Microsoft's stack for new work?** Microsoft Agent Framework 1.0, from April 2026. It follows Semantic Kernel and AutoGen."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"An MCP client always opens a session with an `initialize` handshake.\" That was true of older versions. Version 2026-07-28 has no handshake and no sessions.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"I'd build it on OpenAI's Assistants API.\" That API was shut down on August 26, 2026. Name the Responses API with Conversations instead.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) is at version 2026-07-28 (as of December 2026). That version is stateless, with no `initialize` handshake and no sessions, and it deprecates roots, sampling and logging, which can be removed from July 28, 2027. Both changes are explained in \"Frameworks: LangGraph, a plain loop, or ReAct, and what MCP is for\".",
@@ -1670,6 +3323,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "MCP's earlier versions were 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input) and 2025-11-25 (URL elicitation, and experimental tasks for long calls).",
@@ -1688,6 +3342,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer's agent still calls OpenAI's Assistants API. What do you tell them?",
         "a": "OpenAI shut that API down on August 26, 2026, so those calls no longer work. The replacement is the Responses API, with the Conversations API to keep a chat's history; I'd move one flow first and rerun its tests before moving the rest."
+      },
+      {
+        "q": "What is elicitation in MCP?",
+        "a": "It is when the server asks the user for input. It came with version 2025-06-18, and version 2025-11-25 added URL elicitation."
       }
     ],
     "sources": [
@@ -1717,6 +3375,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Which tool would you use to run evals on an AI app today?",
+        "p": "I'd use a tool that exists now, such as Promptfoo or a cloud's managed graders. OpenAI shut down its own Evals API and dashboard on November 30, 2026, and it names Promptfoo as the replacement. On AWS there is AgentCore Evaluations, and on Azure there are the Microsoft Foundry evaluators. Whichever I use, I'd check the pass mark before I trust a pass.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "OpenAI shut down its Evals API and dashboard on November 30, 2026.",
+          "OpenAI names Promptfoo, which it agreed to buy in March 2026, as the replacement.",
+          "AWS sells managed graders as AgentCore Evaluations, generally available since March 2026.",
+          "Foundry's AI-judged quality evaluators score 1 to 5 and pass at 3 by default."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Which coding benchmark would you quote?** Not SWE-bench Verified as the headline. OpenAI stopped reporting it in February 2026 and reports SWE-bench Pro instead.",
+          "**Why did SWE-bench Verified lose its place?** Models have seen its tasks in training, and many of its tests are flawed.",
+          "**What happened to Langfuse?** ClickHouse bought it in January 2026. Langfuse is an open-source tool for tracing and evaluating LLM apps."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"I'd run it on OpenAI's Evals API.\" That API and its dashboard shut down on November 30, 2026, so the answer sounds out of date. Name a tool that exists now.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"This model is best because it leads SWE-bench Verified.\" Models have seen those tasks in training, and many of the tests are flawed, so the score is weak evidence.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "OpenAI shut down its Evals API and dashboard on November 30, 2026 and names Promptfoo, which it agreed to buy in March 2026, as the replacement. When asked how you'd run evals, name a tool that exists now.",
@@ -1725,6 +3424,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "ClickHouse bought Langfuse, the open-source tool for tracing and evaluating LLM apps, in January 2026.",
@@ -1741,6 +3441,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Your team's tests ran on OpenAI's Evals API. What now?",
         "a": "That API and its dashboard shut down on November 30, 2026. The test cases and grading rules are the team's own, so I'd move them to a tool that exists now, such as Promptfoo, which OpenAI names as the replacement, or a cloud's managed graders, and rerun the old cases to see that the scores still line up."
+      },
+      {
+        "q": "Name two qualities that Foundry's AI-judged evaluators can score.",
+        "a": "Groundedness and relevance. Both are AI-judged quality evaluators."
       }
     ],
     "sources": [
@@ -1769,6 +3473,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you choose a model and keep its cost under control when prices and models keep changing?",
+        "p": "I start with the smallest model that passes my own test cases, because sending simple work to a small model saves far more than any change to the prompt. A bigger model costs more per token and answers more slowly. Then I add prompt caching, and batches at about half price where they fit. Names and prices change every few months, so I check the provider's current page and rerun my tests before I switch.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Sending simple work to a small model saves far more than any change to the prompt.",
+          "A bigger model costs more per token and answers more slowly.",
+          "Prompt caching rules changed at Anthropic, OpenAI and Google, so check the current ones.",
+          "Batches are still about half price at all three providers.",
+          "Check the provider's current page and rerun your test set before you switch models."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How wide is the price gap inside one family?** Anthropic's input prices run from $8 per million tokens for Fable 5.2 down to $0.10 for Haiku 5.5, as of December 2026.",
+          "**Does writing to a cache cost anything at OpenAI?** Yes, on GPT-5.6 and later. A cache write costs 1.25 or 2.5 times the input price, as of December 2026.",
+          "**How do you turn on Claude's automatic caching?** Add one top-level `cache_control` field. Automatic caching came in February 2026.",
+          "**How big can one batch be?** A Claude batch holds up to 100,000 requests or 256 MB. An OpenAI batch holds up to 50,000 requests or 200 MB, as of December 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"I'd cut the cost by making the prompt shorter first.\" Sending simple work to a small model saves far more. Test the small model on your own cases first.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Quoting a model name or price from memory as if it were fixed. Both change every few months, so name the trade-off and say you'd check the provider's current page.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Anthropic's current models, from the most capable to the cheapest, are Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5 (as of December 2026). Input runs from $8 down to $0.10 per million tokens, so sending simple work to a small model saves far more than any change to the prompt; test the small model on your own cases first.",
@@ -1779,6 +3526,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Anthropic's prices per million tokens, in and out: Fable 5.2 $8 and $40, Opus 5.6 $4 and $20, Sonnet 5.6 $2 and $10, Haiku 5.5 $0.10 and $0.50 for prompts up to 100,000 tokens and more past that (as of December 2026).",
@@ -1797,6 +3545,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Your cost estimate came from an older Claude model. Why might the real bill be higher?",
         "a": "The tokenizer that came with Opus 4.7 makes about 30 percent more tokens for the same text, and some prices rise past a prompt size, such as Haiku 5.5 past 100,000 tokens. I'd measure tokens on the model we will use, then add caching and batches where they fit."
+      },
+      {
+        "q": "You need JSON from a newer Claude model, and it rejects your prefilled reply. What do you use?",
+        "a": "Structured outputs. Several newer Claude models reject a prefilled reply."
       }
     ],
     "sources": [
@@ -1825,6 +3577,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What is happening to Amazon Q Developer, and what replaces it?",
+        "p": "AWS is ending Amazon Q Developer's IDE plugins and paid subscriptions on April 30, 2027, and Kiro is now its coding agent. New sign-ups stopped on May 15, 2026. The Q Developer CLI has already become Kiro CLI. Amazon Q in the AWS console, the docs and chat apps stays.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Amazon Q Developer's IDE plugins and paid subscriptions end on April 30, 2027.",
+          "New sign-ups stopped on May 15, 2026.",
+          "The Amazon Q Developer CLI was rebranded as Kiro CLI.",
+          "Kiro is AWS's coding agent, with an IDE and a CLI.",
+          "Amazon Q in the AWS console, the docs and chat apps stays."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Do scripts that call the `q` command break?** The old name still works, as of December 2026. The new command is `kiro-cli`.",
+          "**Can a new team sign up for Q Developer today?** No. New sign-ups stopped on May 15, 2026, so I'd point them to Kiro.",
+          "**Is AWS DevOps Agent still a product?** Yes, under a new name. It has been called AWS Ops Agent since December 2, 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Amazon Q is being shut down.\" Only Q Developer's IDE plugins and paid subscriptions end. Amazon Q stays in the AWS console, the docs and chat apps.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Kiro CLI is a brand new tool.\" It is the Amazon Q Developer CLI under a new name, and the `q` command still works.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Amazon Q Developer's IDE plugins and paid subscriptions end on April 30, 2027, and new sign-ups stopped on May 15, 2026. Amazon Q in the AWS console, the docs and chat apps stays.",
@@ -1834,6 +3628,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Amazon Q Business takes no new customers, and its page points to AWS Quick (as of December 2026)."
@@ -1845,6 +3640,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A posting asks for experience with Amazon Q Developer. What should you know?",
         "a": "Its IDE plugins and paid plans end on April 30, 2027, and its CLI is now Kiro CLI. I'd say what I did with AI coding tools in general, how I checked their output, and that I know where AWS is going: Kiro, and Q in the console."
+      },
+      {
+        "q": "A customer wants to start with Amazon Q Business. What do you tell them?",
+        "a": "It takes no new customers, and its page points to AWS Quick, as of December 2026."
+      },
+      {
+        "q": "What two forms does Kiro come in?",
+        "a": "An IDE and a CLI. Kiro is AWS's coding agent."
       }
     ],
     "sources": [
@@ -1870,6 +3673,48 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do token quotas work on Amazon Bedrock?",
+        "p": "Each request first reserves its input tokens plus `max_tokens` against the quota, and gets the unused part back at the end. So a large `max_tokens` can cause throttling even when real use is low. On the bedrock-runtime endpoint, each output token of a Claude model can also count several times. The bill covers only real use.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "A request reserves its input tokens plus `max_tokens` against the quota when it starts.",
+          "The unused part goes back to the quota at the end of the request.",
+          "On bedrock-runtime, each Claude output token can count several times, such as 5x, which is called the burndown rate.",
+          "Cache reads don't count against the quota on bedrock-runtime.",
+          "The bill covers only real use, so throttling can happen while cost stays low."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Which endpoint do you call if you need Guardrails?** bedrock-runtime. It alone has Guardrails, prompt routing and cross-Region inference, and AWS recommends it for most apps.",
+          "**What does the bedrock-mantle endpoint add?** Server-side tools, background requests and Projects. It came in December 2025.",
+          "**Do you still request access to each model?** Since October 2025, models are enabled on the first call. Anthropic models older than Opus 4.7 still need a one-time use case form, except through bedrock-mantle."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Usage is low, so it can't be the token quota.\" Bedrock reserves the input plus `max_tokens` at the start, so a large `max_tokens` can cause throttling when real use is low.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The first call worked, so access is fine.\" A third-party model's subscription takes up to 15 minutes in the background. Calls can then fail if AWS Marketplace permissions or a payment method are missing.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Model access on the first call (October 2025) is explained in \"AI and machine learning\"; Anthropic models older than Opus 4.7 still need the one-time use case form, except through bedrock-mantle. The first call to a third-party model starts a subscription in the background that takes up to 15 minutes, so calls can work at first and then fail with `AccessDeniedException` if the AWS Marketplace permissions or a payment method are missing (as of December 2026).",
@@ -1879,6 +3724,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Amazon Bedrock AgentCore (generally available in October 2025) runs agents built with any framework or model. Its parts work alone or together: Runtime hosts each agent session in isolation, Gateway turns APIs and Lambda functions into tools the agent calls over MCP (the Model Context Protocol), Memory keeps short-term and long-term context, Identity manages the agent's identity, access and sign-ins and works with the identity provider a company already has, such as Okta or Entra ID, Observability traces each step, and Evaluations scores the answers (as of December 2026).",
@@ -1891,6 +3737,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A customer gets `ThrottlingException` on Bedrock, but their dashboards show low token use. What do you look at?",
         "a": "Their `max_tokens`. Bedrock reserves the input plus `max_tokens` when a request starts, and Claude output can count several times by the model's burndown rate. Lowering `max_tokens` to what the answers really need often ends the throttling; if not, request a quota increase."
+      },
+      {
+        "q": "A customer plans to fine-tune a model through OpenAI's self-serve service. What do you say?",
+        "a": "OpenAI shut down self-serve fine-tuning on December 15, 2026, so the plan needs a fresh check."
+      },
+      {
+        "q": "In Amazon Bedrock AgentCore, what does Gateway do?",
+        "a": "It turns APIs and Lambda functions into tools that the agent calls over MCP, the Model Context Protocol."
       }
     ],
     "sources": [
@@ -1920,6 +3774,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How would you automate something in Salesforce today?",
+        "p": "I'd build it in Flow, Salesforce's low-code automation tool. For a busy object with complex logic I'd use Apex, Salesforce's own programming language. I would not start a new Workflow Rule or Process Builder process, because Salesforce stopped supporting both on December 31, 2025. Old ones that are active keep running, but I'd plan to convert them with the Migrate to Flow tool.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "New automation in Salesforce is built in Flow.",
+          "Apex, Salesforce's own programming language, fits a busy object with complex logic.",
+          "Salesforce stopped supporting Workflow Rules and Process Builder on December 31, 2025.",
+          "Active old rules keep running, but Salesforce no longer fixes their bugs.",
+          "The Migrate to Flow tool converts old rules into flows."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Do old workflow rules stop working?** No. Active rules and processes keep running, but Salesforce no longer fixes their bugs or helps with them in a support case.",
+          "**What is Agentforce 360?** Salesforce's agent product, from October 2025. It added a builder where you describe the agent you want.",
+          "**Why does duplicate data matter more now?** AI agents read the records. Clean, de-duplicated records matter more once an agent does that.",
+          "**How are Salesforce agents priced?** Per conversation at $2, per action with Flex Credits at about $0.10 per standard action, or per user, as of December 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"I'd use a workflow rule or Process Builder.\" Salesforce stopped supporting both on December 31, 2025. Say Flow, or Apex for a busy object with complex logic.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The integration works for me, so the connected app is fine.\" Users who had already authorized the app keep it. New users can be blocked until an admin installs it.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Agentforce 360 (October 2025) added a builder where you describe the agent you want, and its data layer is Data 360, called Data Cloud until October 14, 2025. Clean, de-duplicated records matter more once an agent reads them.",
@@ -1929,6 +3826,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Agents are paid per conversation ($2), per action with Flex Credits ($500 for 100,000 credits, about $0.10 per standard action) or per user, and since September 3, 2026 the Core, Advanced and Max editions ($195, $395 and $550 per user per month) bundle Agentforce, Slack and Flex Credits (as of December 2026).",
@@ -1946,6 +3844,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "How would you create a follow-up task for the account owner when a deal closes in Salesforce?",
         "a": "With a record-triggered flow, which runs after the deal is saved as Closed Won and creates the task. Not with a workflow rule or a Process Builder process: Salesforce stopped supporting both on December 31, 2025. Old ones still run, but nobody fixes them, so plan to move them with the Migrate to Flow tool."
+      },
+      {
+        "q": "What is Data 360?",
+        "a": "The data layer of Agentforce 360. It was called Data Cloud until October 14, 2025."
       }
     ],
     "sources": [
@@ -1977,6 +3879,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you give someone in Procore just the access they need, without making them an admin?",
+        "p": "I'd use a permissions template for their role, then add a granular permission for the one action they need. A granular permission allows a single action, such as uploading files, without giving Admin. More tools got them in 2026, including Tasks in January and Company and Project Documents on December 15. There is also a redesigned Permissions page, but it is a beta that admins opt in to.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "A granular permission allows one action, such as uploading files, without giving Admin.",
+          "More tools got granular permissions in 2026, such as Tasks and Company and Project Documents.",
+          "The redesigned Permissions page has been an open beta since October 13, 2026.",
+          "A company that has not opted in still uses the older Permissions page."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**When did Documents get granular permissions?** On December 15, 2026, for both Company Documents and Project Documents.",
+          "**How does a company get the redesigned Permissions page?** An admin opts in through Procore Explore. It has been an open beta since October 13, 2026.",
+          "**What does Procore call its AI?** Procore AI. It has been sold in Digital Coworker packages since July 2026."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"They need to upload files, so make them Admin.\" Admin gives far more than that. A granular permission can allow uploading files alone.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Describing the redesigned Permissions page as what every company uses. It is an opt-in beta, so a company that has not opted in still has the older page.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "More tools got granular permissions in 2026, such as Tasks in January and Company and Project Documents on December 15, so an admin can allow one action, such as uploading files, without giving Admin. Templates and levels work as \"Procore administration\" describes.",
@@ -1985,6 +3928,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Procore's AI tools and the January 2025 change to deleted RFIs are in \"Procore administration\".",
@@ -1997,6 +3941,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A project manager should see the budget but not change it. How do you set that up in Procore?",
         "a": "Give them Read Only on the Budget tool in their permissions template, and add a granular permission only for an action they really need. You set it in the Permissions tool, on the redesigned page if the company opted in to its beta."
+      },
+      {
+        "q": "A client asks you to turn on Procore's Agent Builder. What do you say?",
+        "a": "The older Agent Builder takes no new activations. Procore now sells its AI as Procore AI, in Digital Coworker packages."
+      },
+      {
+        "q": "Which company did Procore buy in January 2026?",
+        "a": "Datagrid."
       }
     ],
     "sources": [
@@ -2023,6 +3975,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "When does SAP stop maintaining ECC, and what can a company do after that?",
+        "p": "SAP's mainstream maintenance for SAP ECC, its ERP software, ends at the end of 2027. Extended maintenance ends at the end of 2030. After that, only SAP's largest and most complex customers can keep a supported ECC, through a paid cloud subscription. So many buying teams will work through an ERP move, and I'd ask where the company stands.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Mainstream maintenance for SAP ECC ends at the end of 2027.",
+          "Extended maintenance for SAP ECC ends at the end of 2030.",
+          "After 2030, a supported ECC is possible only through a paid cloud subscription for SAP's largest and most complex customers.",
+          "Many buying teams will work through an ERP move because of these dates."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What is the option after 2030 called?** The SAP ERP, private edition, transition option. It needs a move to the private edition, on SAP HANA, before the end of 2030.",
+          "**How long can that option run?** It may run to December 31, 2035, with further conditions, since SAP's update of October 13, 2026.",
+          "**Does a company have to move to next-gen SAP Ariba?** No, moving is voluntary. The new platform, from March 2026, can run next to classic Ariba during the move."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"SAP extended ECC maintenance to 2035.\" SAP says the transition option is not an extension of maintenance. It is a paid cloud subscription for its largest and most complex customers.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"All ECC support ends in 2027.\" That is mainstream maintenance. Extended maintenance runs to the end of 2030.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "SAP ECC's mainstream maintenance ends at the end of 2027 and extended maintenance at the end of 2030. After that, SAP's largest and most complex customers can keep a supported ECC only through a paid cloud subscription, the SAP ERP, private edition, transition option: they must move to it, on SAP HANA, before the end of 2030, and since SAP's update of October 13, 2026 it may run to December 31, 2035, with further conditions. SAP says it is not an extension of maintenance, so many buying teams will work through an ERP move."
@@ -2030,6 +4023,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Next-gen SAP Ariba (March 2026) is a rebuilt, AI-native platform; moving to it is voluntary, and it can run next to classic Ariba during the move.",
@@ -2043,6 +4037,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A hiring manager says the company still runs SAP ECC. Why does that matter now?",
         "a": "Mainstream maintenance for ECC ends at the end of 2027, so the company is probably planning a move to S/4HANA or the private edition transition option. Buying steps and supplier data often change in that move, so I'd ask where they stand."
+      },
+      {
+        "q": "What is SAP Ariba Intake Management?",
+        "a": "The front door for buying requests. It is available worldwide, as of December 2026."
+      },
+      {
+        "q": "What does SAP Business Data Cloud do?",
+        "a": "It puts SAP data and Databricks together for analytics and AI. It dates from February 2025."
       }
     ],
     "sources": [
@@ -2069,6 +4071,47 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How is Teams licensed in Microsoft 365 now, and what does that mean for the help desk?",
+        "p": "Microsoft 365 suites are sold with and without Teams, and without it Teams needs its own license. So a new user with no Teams may simply lack that license, and I'd check that first. Prices also rose on July 1, 2026, so a cost question needs the current numbers.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Microsoft 365 suites are sold with and without Teams.",
+          "A user on a suite without Teams needs a separate Teams license.",
+          "Check the license before you troubleshoot the Teams app itself.",
+          "Microsoft 365 suite prices rose on July 1, 2026."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What do the main suites cost now?** With Teams, E3 is $39, E5 is $60 and Business Standard is $14 per user per month, as of December 2026.",
+          "**A small company asks about Copilot. What is there for them?** Microsoft 365 Copilot Business, at $21 per user per month. It is for organizations with fewer than 300 users.",
+          "**A user asks where Skype went. What do you say?** Skype retired on May 5, 2025, and Teams Free replaced it."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Every Microsoft 365 license includes Teams.\" Suites are also sold without it. A missing Teams can be a license gap and not a fault in the app.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Opsgenie is safe to leave until it shuts down.\" It shuts down on December 15, 2027, and data not moved to Jira Service Management by then is deleted.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Most likely to come up",
         "ul": [
           "Microsoft 365 suites are sold with and without Teams, and without it Teams needs its own license, so a new user with no Teams may simply lack that license. Prices rose on July 1, 2026: E3 is $39, E5 $60 and Business Standard $14 per user per month for suites with Teams (as of December 2026)."
@@ -2076,6 +4119,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Good to know",
         "ul": [
           "Skype's retirement (May 5, 2025) and its replacement, Teams Free, are explained in \"Microsoft 365, Entra ID and Intune\".",
@@ -2091,6 +4135,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A new hire has a Microsoft 365 license and a mailbox, but no Teams. What do you check?",
         "a": "Whether their suite includes Teams. Suites are sold with and without it, and without it Teams needs its own license. Then the usual checks: sync, license assignment and sign-in."
+      },
+      {
+        "q": "What is Rovo, and when does it cost extra?",
+        "a": "Rovo is Atlassian's AI, and it comes with paid cloud plans. Use beyond the monthly credit allowance has been billed since December 3, 2026."
+      },
+      {
+        "q": "How does Zendesk price its AI agents?",
+        "a": "Only on the resolutions it can verify. In May 2026 it said it is widening this outcome-based pricing."
       }
     ],
     "sources": [

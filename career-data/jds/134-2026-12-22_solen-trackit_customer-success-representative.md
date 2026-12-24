@@ -8,7 +8,7 @@
 - **Pay:** not posted (the form has an optional salary field)
 - **Job ID:** Breezy 3e0823d67f0b
 - **Posted:** 2026-12-17, status published
-- **Clearance:** none mentioned; no citizenship wording. Full time.
+- **Employment:** Full time.
 - **Fetched:** 2026-12-22 from Breezy's public page and job list JSON
 
 ---

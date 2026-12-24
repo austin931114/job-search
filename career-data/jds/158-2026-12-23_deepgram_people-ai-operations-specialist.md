@@ -8,7 +8,7 @@
 - **Pay:** two tiers. "Everywhere else in the U.S." (Virginia): $110K - $133K. SF/NYC/Seattle: $123K - $150K. Both tiers offer equity and a bonus.
 - **Job ID:** Ashby dbf72159-6a8f-4825-ae7c-124cfda76de4
 - **Posted:** 2026-11-18 (Ashby published date), still listed on 2026-12-23
-- **Clearance:** none mentioned; no citizenship wording. Full time.
+- **Employment:** Full time.
 - **Fetched:** 2026-12-23 from Ashby's public posting API (with compensation) and the public application form data
 
 ---

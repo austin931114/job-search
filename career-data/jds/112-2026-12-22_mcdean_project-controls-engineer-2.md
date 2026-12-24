@@ -6,7 +6,6 @@
 - **Apply:** M.C. Dean's own iCIMS site (careers-mcdean.icims.com, requisition 31921). On 2026-12-22 M.C. Dean's careers page said "Our iCIMS job application system is temporarily offline", and the iCIMS host did not resolve. Apply there once it is back.
 - **Location:** Aldie, VA (Loudoun County)
 - **Pay:** USD $90,640.00 - USD $135,960.00 /Yr.
-- **Clearance:** none mentioned; no citizenship wording
 - **Job ID:** 31921
 - **Posted:** 2026-06-25 (date in the DirectEmployers feed)
 - **Fetched:** 2026-12-22 from the DirectEmployers search feed behind mcdean.dejobs.org (prod-search-api.jobsyn.org), the listing M.C. Dean publishes. Not confirmed on iCIMS (offline).

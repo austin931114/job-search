@@ -8,7 +8,7 @@
 - **Pay:** "A reasonable estimate of the current range for this role in the U.S. is $90,000 - $154,00.00." (posted with a typo; read as $90,000 to $154,000, midpoint about $122,000)
 - **Job ID:** JazzHR RYdgwao3E1
 - **Posted:** no date on the page (the page carries no posting date data). Listed on Infinitive's JazzHR board on 2026-12-23.
-- **Clearance:** none mentioned; no citizenship wording. The form asks only about US work authorization and sponsorship. Full time, level "Experienced".
+- **Work authorization:** the form asks about US work authorization and sponsorship. Full time, level "Experienced".
 - **Fetched:** 2026-12-23 from the JazzHR page
 
 ---

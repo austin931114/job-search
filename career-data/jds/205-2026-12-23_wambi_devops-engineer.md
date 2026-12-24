@@ -9,7 +9,6 @@
 - **Location:** "Location: US-based, remote". BambooHR lists the location as United States with the remote location type.
 - **Job ID:** BambooHR job opening 90. A contract version of the same job is opening 91 (https://wambi.bamboohr.com/careers/91), not used here.
 - **Employment:** Full-Time. BambooHR experience level: Mid-level. Reports to the Chief of Staff.
-- **Clearance:** none mentioned; no citizenship wording.
 - **Fetched:** 2026-12-23 from BambooHR's public careers detail data (careers/90/detail), checked again the same evening: status Open, text unchanged. Posting guard verdict: clean.
 
 ---

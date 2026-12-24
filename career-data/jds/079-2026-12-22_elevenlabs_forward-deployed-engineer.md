@@ -8,7 +8,6 @@
 - **Location:** remote-first, anywhere in the United States; preference for New York or San Francisco. Ashby locations: San Francisco, United States, New York.
 - **Travel:** "Expect regular travel for customer onsites." No percentage given.
 - **Years required:** none stated ("experience working with customers", even in student clubs or side projects)
-- **Clearance:** none mentioned. Citizenship: none required.
 - **Job ID:** 6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6 (Ashby)
 - **Posted:** 2026-10-14 (Ashby publishedAt); still listed and open on 2026-12-22
 - **Fetched:** 2026-12-22 from api.ashbyhq.com (the employer's own Ashby board)

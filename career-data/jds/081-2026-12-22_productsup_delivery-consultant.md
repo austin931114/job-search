@@ -8,7 +8,6 @@
 - **Pay:** not posted anywhere on the page or in HiBob's pay-transparency fields. The text says only "This role's compensation corresponds to an IC1 level". The salary field on the form says the range "will be provided during the first interview".
 - **Department:** Customer Experience (Professional Services team). Permanent.
 - **Posted:** 2026-12-22 (HiBob publishedAt)
-- **Clearance:** none
 - **Fetched:** 2026-12-22 from HiBob's public careers API (the same data the page shows)
 
 ---

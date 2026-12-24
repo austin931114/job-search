@@ -9,7 +9,7 @@
 - **Job ID:** 8979936002 (Greenhouse), requisition 80085
 - **Posted:** first published 2026-12-18; updated 2026-12-23
 - **Contract:** full-time, six-month contract with the potential to convert to a permanent role
-- **Clearance:** none stated. Sponsorship: the form asks.
+- **Sponsorship:** the form asks.
 - **Fetched:** 2026-12-23 from Greenhouse's public job API (boards-api.greenhouse.io/v1/boards/lattice/jobs/8979936002)
 
 ---

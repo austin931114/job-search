@@ -8,7 +8,6 @@
 - **Pay:** target annual compensation range $100K to $125K
 - **Job ID:** Greenhouse 5353624004
 - **Posted:** first published 2024-10-13 (evergreen listing); last updated 2026-12-18
-- **Clearance:** none mentioned. No citizenship line.
 - **Fetched:** 2026-12-22 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/usergems/jobs/5353624004)
 
 ---

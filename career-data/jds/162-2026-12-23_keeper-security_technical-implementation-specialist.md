@@ -9,7 +9,7 @@
 - **Job ID:** Greenhouse 4566217009, requisition 400
 - **Posted:** 2026-12-22 (first_published); updated 2026-12-22; open on 2026-12-23
 - **Experience:** "4+ years of progressive experience in SaaS implementation, technical support, systems administration, or a related technical customer-facing role"
-- **Checks:** E-Verify participant; "Background verification (post offer)"; references "with your consent, before final offer". No citizenship or clearance line. Classification: Exempt
+- **Checks:** E-Verify participant; "Background verification (post offer)"; references "with your consent, before final offer". Classification: Exempt
 - **Fetched:** 2026-12-23 from the Greenhouse public API (boards-api.greenhouse.io, board keepersecurity, questions=true)
 
 ---

@@ -6,7 +6,7 @@
 - **Apply:** https://jobs.ashbyhq.com/confiant/7f99ae2e-4e1f-4fa8-b3fe-20a125f70b6b/application (Ashby form; no account needed)
 - **Pay:** Support Engineer III $85K - $160K; Support Engineer IV $100K - $180K
 - **Location:** Fully remote (company address New York, NY; optional monthly gatherings in New York City). Occasional on-call hours in your own time zone.
-- **Clearance:** none mentioned. Citizenship: none required (form asks work authorization and sponsorship).
+- **Work authorization:** the form asks about work authorization and sponsorship.
 - **Job ID:** 7f99ae2e-4e1f-4fa8-b3fe-20a125f70b6b (Ashby)
 - **Posted:** 2026-12-21 (Ashby publishedAt); listed and open on 2026-12-22
 - **Fetched:** 2026-12-22 from api.ashbyhq.com (the employer's own Ashby board)

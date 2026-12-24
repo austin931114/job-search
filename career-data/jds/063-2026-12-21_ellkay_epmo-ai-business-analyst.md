@@ -8,7 +8,6 @@
 - **Pay:** Base salary range $125,000-$145,000
 - **Job ID:** ADP 9201884565329_123; requisition 1425; external job ID 570248
 - **Posted:** 2026-12-17 (ADP postDate). ADP shows 824 applicants on 2026-12-21.
-- **Clearance:** none mentioned. Citizenship: none required.
 - **Fetched:** 2026-12-21 from ELLKAY's own ADP career center (its public job-requisition JSON, the data behind the posting page)
 
 ---

@@ -8,7 +8,7 @@
 - **Pay:** $95,000 - $130,000 a year (Lever salary range; text says "$95K to $130K annually")
 - **Job ID:** 187d856b-a86c-4cb9-9763-cefe867dc87c (Lever)
 - **Department:** Technology Services. Full-Time.
-- **Clearance:** none. Form asks whether you need help to secure US citizenship (sponsorship wording).
+- **Sponsorship:** the form asks
 - **Fetched:** 2026-12-22 from the Lever public API
 
 ---

@@ -13,7 +13,7 @@ Submitted 2026-12-18 (batch 2, approved by the owner in chat).
 - **Location:** hybrid. Primary: Navy Federal headquarters, 820 Follin Lane, Vienna, VA 22180. Also listed: 5510 Heritage Oaks Drive, Pensacola, FL 32526. Monday to Friday, 8:00 AM to 4:30 PM. Office days per week not stated. If the form asks for a location preference, choose Vienna, VA.
 - **Commute from Aldie, VA:** about 21.9 miles in a straight line to the headquarters (computed from the posting's map coordinates; road distance not measured). Borderline commute under the owner's rules.
 - **Pay as posted:** "$79,200 - $124,500 annually" (the posting's "Targeted Salary Range" field).
-- **Other posting facts:** no sponsorship sentence, no citizenship, clearance or public trust line. "An assessment may be required to compete for this position." "Navy Federal reserves the right to fill this role at a higher/lower grade level based on business need."
+- **Other posting facts:** no sponsorship sentence. "An assessment may be required to compete for this position." "Navy Federal reserves the right to fill this role at a higher/lower grade level based on business need."
 - **Report:** career-data/reports/040-navy-federal-platform-2026-12-18.md (score 3.7/5, Apply)
 - **CV:** career-data/output/040-navy-federal-platform-cv-yong-nan-chang-2026-12-18.pdf (HTML beside it)
 

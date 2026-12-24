@@ -63,4 +63,4 @@ The Enterprise AI Enablement Engineer II helps QTS business units turn emerging 
 
 Medical, dental, vision, life, disability, 401(k) with immediate vesting, FSA and HSA, PTO, paid volunteer days, tuition assistance, parental leave, stock purchase plan, bonus eligible.
 
-No citizenship, clearance or travel line appears in the posting.
+No travel line appears in the posting.

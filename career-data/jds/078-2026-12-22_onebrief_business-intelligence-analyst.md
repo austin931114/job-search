@@ -6,7 +6,7 @@
 - **Apply:** https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f/application (Ashby form; no account needed)
 - **Pay:** $126K - $154K, plus equity
 - **Location:** United States, Remote
-- **Clearance:** not required. Preferred (not required): "experience working in defense, federal government, or dual-use technology environments, or eligibility to obtain and maintain a U.S. government security clearance." The form asks whether you hold an active clearance. No citizenship line.
+- **Preferred:** "experience working in defense, federal government, or dual-use technology environments, or eligibility to obtain and maintain a U.S. government security clearance." The form asks whether you hold an active clearance.
 - **Job ID:** 250263de-521e-440a-bc42-7722f75dd75f (Ashby)
 - **Posted:** 2026-12-17 (Ashby publishedAt); listed and open on 2026-12-22
 - **Fetched:** 2026-12-22 from api.ashbyhq.com (the employer's own Ashby board)

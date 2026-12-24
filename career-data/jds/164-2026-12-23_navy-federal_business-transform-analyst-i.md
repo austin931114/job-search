@@ -8,7 +8,7 @@
 - **Pay:** "$79,200 - $124,500 annually" (Targeted Salary Range)
 - **Job ID:** 35683 (Oracle requisition 300007281561605). Category: Business Intelligence (IT). Experienced hires, full time, regular hours.
 - **Posted:** 2026-12-22 20:14 UTC. **Posting ends:** 2026-12-30 05:55 UTC (12:55 AM Eastern on December 30, so apply by the night of December 29).
-- **Clearance:** none stated. No citizenship, public trust, credit check or sponsorship line. "An assessment may be required to compete for this position."
+- **Process:** "An assessment may be required to compete for this position."
 - **Fetched:** 2026-12-23 from Navy Federal's Oracle site, through the public requisition-details data the posting page loads (recruitingCEJobRequisitionDetails, site CX_1001)
 
 ---

@@ -8,7 +8,7 @@
 - **Pay:** $90,000 - $115,000 base
 - **Job ID:** 8967031002 (Greenhouse), requisition JR106296
 - **Posted:** 2026-12-09 (open on 2026-12-22)
-- **Sponsorship:** not available. No citizenship or clearance line.
+- **Sponsorship:** not available.
 - **Fetched:** 2026-12-22 from Greenhouse's public job API (boards-api.greenhouse.io/v1/boards/alarmcom/jobs/8967031002)
 
 ---

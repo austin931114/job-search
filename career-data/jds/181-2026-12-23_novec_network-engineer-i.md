@@ -8,7 +8,6 @@
 - **Pay:** "$67,500 - $82,500 - annually" (Base Pay field). Relocation assistance: No.
 - **Job ID:** requisition 654799941
 - **Posted:** not shown. Still listed on NOVEC's board on 2026-12-23.
-- **Clearance:** none stated. No citizenship, clearance, background check or sponsorship wording in this posting.
 - **Fetched:** 2026-12-23 from NOVEC's own board data (`secure7.saashr.com/ta/rest/ui/recruitment/companies/%7C6202394/job-requisitions/654799941`), because the careers page is a JavaScript shell
 
 Knockout notice on the board: "At this time your qualifications do not meet the requirements for the position. Your application will remain active for 30 days. Please do not reapply during this time period, as your application will register in the system as "Already Applied"."

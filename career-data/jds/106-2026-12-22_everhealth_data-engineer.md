@@ -8,7 +8,7 @@
 - **Pay:** $130,000 - $150,000 base ("most US locations")
 - **Job ID:** R-106798 (Workday)
 - **Posted:** 2026-12-18 (open on 2026-12-22)
-- **Sponsorship:** must be eligible to work without sponsorship. No citizenship or clearance line.
+- **Sponsorship:** must be eligible to work without sponsorship.
 - **Fetched:** 2026-12-22 from Workday's public job JSON (evercommerce.wd1.myworkdayjobs.com/wday/cxs/evercommerce/EverCommerce_Careers/job/...R-106798)
 
 ---

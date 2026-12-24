@@ -8,7 +8,7 @@
 - **Pay:** $98,000.00 - $125,000.00 base plus equity; no bonus
 - **Job ID:** Greenhouse 6144245004
 - **Posted / updated:** 2026-11-19 (last update in Greenhouse)
-- **Clearance / citizenship:** none stated. Form asks about US work authorization and sponsorship only.
+- **Work authorization:** the form asks about US work authorization and sponsorship.
 - **Fetched:** 2026-12-21 from the Greenhouse public API (open: the API returned the job)
 
 ---

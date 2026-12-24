@@ -9,7 +9,7 @@
 - **Job ID:** Requisition CUSTO001961
 - **Posted:** November 12, 2026; open on 2026-12-23
 - **Experience:** "3 or more years" in the body; the UKG qualifications block says "5 years: Customer Success or Customer Facing Role"
-- **Clearance:** none stated; no citizenship or sponsorship wording. The work touches Controlled Unclassified Information (CUI) for defense suppliers. Full time.
+- **Other facts:** The work touches Controlled Unclassified Information (CUI) for defense suppliers. Full time.
 - **Fetched:** read by the lead in Chrome on 2026-12-23 from the employer link above (UKG UltiPro; it answers scripts with "unsupported browser"). The lead shortened the benefits and EEO text.
 
 ---
@@ -59,5 +59,5 @@ Pay: "The annual base salary range for this position is $100,000k - $115,000k/yr
 
 Qualifications block at the bottom of the UKG page: "Experience, Required, 5 years: Customer Success or Customer Facing Role" [Lead's note: this conflicts with the body's 3 or more years.].
 
-[Lead's note: no citizenship, clearance or sponsorship wording, so this is not a stop. The work touches CUI for defense suppliers; check the export rules that apply to you before accepting.]
+[Lead's note: the work touches CUI for defense suppliers.]
 [Lead's note: apply is on UKG (UltiPro); the form likely needs the owner's sign-in or an account.]

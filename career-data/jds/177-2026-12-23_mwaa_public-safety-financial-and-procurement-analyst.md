@@ -8,7 +8,7 @@
 - **Pay:** $32.85 - $45.99 an hour (Compensation Grade S17-H); about $68,328 - $95,659 a year at 2,080 hours
 - **Job ID:** R0007683
 - **Posted:** Opening Date December 11, 2026. Closing Date December 26, 2026, but MWAA closes announcements at 11:59 p.m. of the day before, so the real deadline is **11:59 p.m. on December 25, 2026**.
-- **Clearance:** none named. "A background security investigation will be required for all new hires." A state driver's license is required. Full time.
+- **Background check:** "A background security investigation will be required for all new hires." A state driver's license is required. Full time.
 - **Fetched:** read by the lead in Chrome on 2026-12-23 from the employer link above (MWAA Workday). Not fetched again here: Workday endpoints are off-limits to scripts. The lead left out the benefits text.
 
 ---
@@ -77,6 +77,6 @@ NECESSARY SPECIAL FACTORS
 - Work is performed in an airport public-safety environment and may require access to secure facilities, warehouses, quartermaster areas, police facilities, fire stations, and communications operations.
 - May occasionally be required to work outside normal business hours to support fiscal deadlines, inventories, emergency procurements, operational requirements, or continuity of Public Safety services.
 
-"A background security investigation will be required for all new hires." [Lead's note: MWAA is an airport authority, not a federal agency; the lead reads this as an airport background check, not a clearance or public trust.]
+"A background security investigation will be required for all new hires." [Lead's note: MWAA is an airport authority, not a federal agency.]
 Metropolitan Washington Airports Authority is an Equal Opportunity Employer.
 [Lead's note: apply is on Workday and needs the owner's MWAA Workday sign-in.]

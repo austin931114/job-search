@@ -8,7 +8,6 @@
 - **Pay:** $105,000-$115,000 starting salary range
 - **Job ID:** 8303479 (Greenhouse)
 - **Posted:** 2026-10-20 (Greenhouse first_published and updated_at); still served by the Greenhouse job API on 2026-12-21
-- **Clearance:** none mentioned. Citizenship: none required.
 - **Fetched:** 2026-12-21 from boards-api.greenhouse.io (BaubleBar's own Greenhouse board)
 
 ---

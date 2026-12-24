@@ -8,7 +8,7 @@
 - **Pay:** National Pay Range $95,774 - $119,718, plus bonus pay
 - **Job ID:** 4764955005 (Greenhouse), requisition 549
 - **Posted:** first published 2026-12-22
-- **Work authorization:** "Must be legally authorized to work in the United States." E-Verify employer. No clearance line.
+- **Work authorization:** "Must be legally authorized to work in the United States." E-Verify employer.
 - **Fetched:** 2026-12-23 from Greenhouse's public job API (boards-api.greenhouse.io/v1/boards/isccareers/jobs/4764955005)
 
 ---

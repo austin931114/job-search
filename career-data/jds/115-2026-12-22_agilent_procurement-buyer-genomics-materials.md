@@ -6,7 +6,6 @@
 - **Apply:** same Workday page (account and sign-in needed)
 - **Location:** Santa Clara, CA, "or can be performed remotely from anywhere in the United States" (Santa Clara-area hires work hybrid). Virginia is allowed.
 - **Pay:** $82,480.00 - $154,650.00/yr plus bonus, stock and benefits
-- **Clearance:** none mentioned; no citizenship or export wording
 - **Job ID:** 4041210
 - **Posted:** 2026-12-17. Applications accepted until at least December 24, 2026. Travel: occasional. Shift: day.
 - **Fetched:** 2026-12-22 from the schema.org JobPosting data in the Workday page (the Workday JSON API was behind a Cloudflare check)

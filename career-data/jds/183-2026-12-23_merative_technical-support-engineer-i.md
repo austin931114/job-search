@@ -8,7 +8,7 @@
 - **Pay:** $53,560.00 - $80,340.00 (USD)
 - **Job ID:** JR01777
 - **Posted:** "Posted 14 Days Ago" on 2026-12-23 (about 2026-12-09); open on 2026-12-23
-- **Clearance:** none stated; no citizenship or sponsorship wording; E-Verify. Full time.
+- **Checks:** E-Verify. Full time.
 - **Fetched:** read by the lead in Chrome on 2026-12-23 from the employer link above (Merative Workday). Not fetched again here: Workday endpoints are off-limits to scripts. The lead shortened the benefits list and EEO text.
 
 ---
@@ -55,5 +55,5 @@ Education and Certification Requirements
 Work Environment: Office environment; temperature controlled. Call center environment. Travel - 10%. [Lead's note: the posting is Remote - United States; the company describes a remote-first culture.]
 
 Compensation: Min - Max: $53,560.00 - $80,340.00 (USD)
-[Lead's note: Merative participates in E-Verify. No citizenship, clearance or sponsorship wording.]
+[Lead's note: Merative participates in E-Verify.]
 [Lead's note: apply is on Workday and needs the owner's Merative Workday sign-in. This is one of two Merative jobs in batch 5 (the other is 204, Analyst, Technical Support Engineering), which together reach the employer cap of 2.]

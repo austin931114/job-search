@@ -8,7 +8,7 @@
 - **Pay:** Ashby compensation for the United States tier: $82.4K - $107K, offers equity (exact values $82,400 to $107,000). The posting text itself names no figure ("Generous compensation in cash and equity"). Canada tier: CA$82.4K - CA$112K.
 - **Job ID:** Ashby bd0c47e6-4d8a-4c3e-84b4-d941dad09c08
 - **Posted:** 2026-12-22 (Ashby published date), listed on 2026-12-23
-- **Clearance:** none mentioned; no citizenship wording. Full time.
+- **Employment:** Full time.
 - **Fetched:** 2026-12-23 from Ashby's public posting API (with compensation) and the public application form data
 
 ---

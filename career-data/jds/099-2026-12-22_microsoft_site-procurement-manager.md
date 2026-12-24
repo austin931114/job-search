@@ -6,10 +6,9 @@
 - **Apply:** same page (Microsoft careers account needed)
 - **Location:** on site at one data center campus. Listed: Boydton VA, Atlanta GA, Charlotte NC, Dulles VA, Manassas VA, San Jose CA, Quincy or Wenatchee WA, Milwaukee WI. Dulles (Loudoun County) and Manassas (Prince William County) are both in Northern Virginia. Must live within 50 miles of the hub office.
 - **Pay:** IC4 $97,600 - $188,400 (midpoint about $143,000); IC5 $116,900 - $203,600. Bay Area and NYC bands are higher.
-- **Background check:** Microsoft Cloud Background Check on hire and every two years after (not a clearance)
+- **Background check:** Microsoft Cloud Background Check on hire and every two years after
 - **Job ID:** 200066498 (Microsoft), position 1970393557070157
 - **Posted:** about 2026-11-03 (system create date); open at least 5 days, accepted until filled
-- **Clearance:** none. Citizenship: none required.
 - **Fetched:** 2026-12-22 from apply.careers.microsoft.com (Microsoft's own careers data)
 
 ---

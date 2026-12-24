@@ -8,7 +8,7 @@
 - **Pay:** $75,000 - $85,000 a year (the posting's Lever salary range)
 - **Job ID:** Lever posting fea7dc03-ad94-4b84-91f7-8e2f93b50ace
 - **Posted:** 2026-11-11 (Lever created date); still listed on 2026-12-23
-- **Clearance:** none stated. Sponsorship: the form asks. Full time.
+- **Sponsorship:** the form asks. Full time.
 - **Fetched:** 2026-12-23 from Lever's public postings API (api.lever.co/v0/postings/lwolf/fea7dc03-ad94-4b84-91f7-8e2f93b50ace) and the apply page
 
 ---

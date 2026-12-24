@@ -5,7 +5,7 @@
 **Report:** [187](../reports/187-launchmetrics-2026-12-23.md)
 **Tracker:** #187, score 3.0/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 10 employer pages, 6 news and other (1 candidate report in all, 0 of them from 2025 or 2026)
+**Sources:** 1 Glassdoor review, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 12 employer pages, 6 news and other (1 candidate report in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: the employer prints its five steps, but only one thin, undated candidate report exists (Madrid, role not shown), and no source describes the customer success skills assessment.
 **Process in one line:** five printed steps: an intro call with People Ops, a meet and greet with the hiring manager, a skills assessment project, a culture fit interview with possible teammates, then a leadership interview (as of 2026-12-23; [1], [2]); for a talent pool they start only when an opening arises.
@@ -64,7 +64,7 @@ Typical: five steps, printed by the employer; the London opening prints four, wi
 - What a strong answer shows:
   - One page or a few slides: the client's goal, three numbers, what moved and why, two recommendations, and one adoption step.
   - Totals that add up: check the sums by voice, region and channel before you present ([Data Accuracy] Lost rows in the Proptimal extraction pipeline).
-  - The new AI measures: Analyze Coverage (main themes across a brand's coverage), Advanced AI Enrichments (MIV by product, region, campaign or media tier) and the AI Visibility Score, 0 to 100, for how a brand shows up in AI answers against competitors (as of 2026-10; [12]).
+  - The new AI measures: AI Visibility (AIV), launched 2026-09-09, an index from 0 to 100 of how a brand appears in the answers of AI assistants such as ChatGPT, Claude and Gemini, against its competitors ([19]); and two reported in October 2026, Analyze Coverage (main themes across a brand's coverage) and Advanced AI Enrichments (MIV by product, region, campaign or media tier) ([12]).
 
 ### Culture fit interview (More important)
 - What they probe: the four values, with possible teammates (as of 2026-12-23; [2]).
@@ -74,7 +74,7 @@ Typical: five steps, printed by the employer; the London opening prints four, wi
 
 ### Leadership interview (Less important)
 - The careers page describes it as a meeting with leadership to learn about the company's vision, strategy and future (as of 2026-12-23; [2]); the London opening leaves it out ([3]); no candidate reports either way.
-- Likely topics [inferred from JD]: growth and retention across a client portfolio, and why Launchmetrics. Bring a question on where the company is going, such as the AI measures ([12]) or the move to full Lectra ownership ([9], [10]).
+- Likely topics [inferred from JD]: growth and retention across a client portfolio, and why Launchmetrics. Bring a question on where the company is going, such as the AI measures ([12], [19]) or Lectra's growing stake, 76.0% since June 2026 ([20]).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
@@ -92,7 +92,7 @@ Typical: five steps, printed by the employer; the London opening prints four, wi
 
 - (More important) What it sells, and to whom: an "AI-powered Brand Performance Cloud" for fashion, lifestyle and beauty brands. It values media coverage with MIV, tracks 700,000+ voices and monitors 8,000 brands daily; it has 1,700+ clients, such as Tiffany, Shiseido, The North Face and Levi's, and 450+ employees in twelve markets, with support in five languages (as of 2026-06-03; [8]).
 - (More important) This team: Post-Sales. CSMs work by product (the London opening is for Metrics), with sales on upsell, with Brand Insights Managers, who deliver the Insights and Advisory work that CSMs upsell, and with the pre-sales team on implementations (as of 2026-12-22; [3] [4]). Both talent pools were posted 2026-12-22; eight jobs were open on 2026-12-23, four in Post-Sales ([5]).
-- (More important) Owner and news: Lectra bought about 50.3% in January 2024 for about $85 million and buys the rest in stages through 2030 ([9]); it paid EUR 20.5 million for the second tranche in 2025 (as of 2026-02-11; [10]). One news summary from February 2026 says Lectra completed the purchase of the remaining stake ([16]); Lectra's own release speaks only of the second tranche, so treat full ownership as unconfirmed. In October 2026 Launchmetrics added the AI Visibility Score and other AI measures ([12]). No layoffs, funding round or leadership change found for 2025 or 2026.
+- (More important) Owner and news: Lectra bought about 50.3% in January 2024 for about $85 million and buys the rest in stages through 2030 ([9]); it paid EUR 20.5 million in June 2025 to reach 63.2% ([10], [20]) and EUR 22.6 million in June 2026 to reach 76.0% of the diluted share capital (as of 2026-09-30; [20]). One news summary from February 2026 says Lectra completed the purchase of the remaining stake ([16]); Lectra's October 2026 report shows it had not. Launchmetrics launched AI Visibility on 2026-09-09 ([19]) and added other AI measures in October 2026 ([12]). No layoffs, funding round or leadership change found for 2025 or 2026.
 - At New York Fashion Week, Fall 2026, Launchmetrics ranked Calvin Klein first at $29 million MIV, ahead of Coach and Tory Burch; media voices made up 62% of MIV (as of 2026-03; [13]). Rivals publish their own media value numbers, such as Lefty's EMV (as of 2026; [14]).
 - History: formed in 2016 from Augure (2002) and Fashion GPS (New York, 2006); CEO Michael Jais; it bought IMAXtree (2019), PARKLU (Chinese social media analytics, 2020) and DMR (2022) ([8]). The CEO argues that its data is its defense against AI disruption (as of 2026-06-05; [15]).
 - Offices: New York, Paris, Milan, Madrid, London, Hong Kong, Shanghai and three more (as of 2026-12-23; [2]); a China team hires interns in Shanghai ([6]).
@@ -100,7 +100,7 @@ Typical: five steps, printed by the employer; the London opening prints four, wi
 ## Five questions to ask (More important)
 
 1. Is there a US opening on the Customer Success team now, and which product and clients would it cover? [posting [1]; London opening [3]]
-2. How are clients using the AI Visibility Score next to MIV, and has it changed what an account review covers? [FashionUnited [12]]
+2. How are clients using AI Visibility (AIV) next to MIV, and has it changed what an account review covers? [[12] [19]]
 3. When a client wants a custom analysis, where does the CSM's work end and the Brand Insights Manager's begin? [[1] [4]]
 4. What does the skills assessment look like for this team: a case presented live, or homework, and how long does it take? [[2] [7]]
 5. How is a CSM measured here: renewals, adoption, net revenue retention or upsell, and is Gainsight or Salesforce the record? [[1] [3]]
@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: product feedback, and upsell together with sales.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: the posting asks for thinking about system integration.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
+- More important: [Employer market: Launchmetrics](../../site/subject.html?id=market-launchmetrics) `market-launchmetrics`: how MIV, earned media value and share of voice are built and why vendors' numbers differ, and the fashion calendar, samples and showrooms.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the People Ops intro call covers location and pay.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Gainsight is named in the posting and new to you.
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting names client risks, not angry clients.
@@ -133,9 +134,7 @@ In order of importance:
 - Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: implementations are named, done with the pre-sales team.
 - Can skip: none. No source shows a round that leaves one of these out.
 
-Missing from the site:
-- Brand and media measurement: MIV, earned media value, share of voice, media tiers and influencer measurement, and why two vendors' numbers differ (keyword check, 2026-12-23: no "share of voice", "earned media" or "influencer" on the site).
-- Fashion industry basics: the fashion week calendar and seasons, samples and showrooms, PR agencies, and how brands buy measurement tools.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 
@@ -166,3 +165,5 @@ Missing from the site:
 16. FashionNetwork, Lectra's 2025 results, https://ww.fashionnetwork.com/news/Lectra-held-steady-in-2025-supported-by-subscriptions,1807235.html, 2026-02, read 2026-12-23 as a search summary (the page returned 403). news
 17. Glassdoor, Launchmetrics interview review (Madrid, role and date not shown), https://www.glassdoor.co.uk/Interview/Launchmetrics-Interview-E1336531-RVW101103094.htm, read 2026-12-23 as a search summary. candidate report
 18. Glassdoor, Launchmetrics interview questions (aggregate: one user, about 7 days), https://www.glassdoor.ca/Interview/Launchmetrics-Interview-Questions-E1336531.htm, read 2026-12-23 as a search summary. candidate report
+19. Launchmetrics newsroom, AI Visibility (AIV) launch, https://www.launchmetrics.com/newsroom/launchmetrics-ai-visibility, dated 2026-09-09, read 2026-12-23. employer page
+20. Lectra, quarterly financial report as of September 30, 2026 (PDF), https://www.lectra.com/sites/default/files/investors_files/Lectra_Q39M2026_Financial%20Report_EN.pdf, 2026-10-28, read 2026-12-23. employer page (parent company)

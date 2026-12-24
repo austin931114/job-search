@@ -6,7 +6,6 @@
 - **Apply:** https://jobs.ashbyhq.com/bjakcareer/b4b2a2a0-fe31-4ee8-9a41-dc4f87c62784/application (Ashby form; no account needed)
 - **Pay:** not posted
 - **Location:** Remote; "candidates must be based in the US". Ashby location: United States.
-- **Clearance:** none mentioned. Citizenship: none required.
 - **Interview:** online assessment or practical task, technical interview, CEO final round
 - **Note:** a separate posting from BJAK "Applied AI Engineer" (a88550fb, tracker row 62, applied 2026-12-22). BJAK's Ashby board lists 1,544 postings; this exact title is posted for 23 locations, and 9 "AI Finance Agent" roles are posted for the United States.
 - **Job ID:** b4b2a2a0-fe31-4ee8-9a41-dc4f87c62784 (Ashby)

@@ -8,7 +8,6 @@
 - **Pay:** "$ 130,000 - $160,000" annual base, plus stock options, benefits and an annual bonus
 - **Job ID:** Comeet F5.778 (full time). Comeet's experience-level field says "Senior"; the title does not
 - **Posted:** last updated on Comeet 2026-12-22 (13:22 UTC); Built In lists it as posted 2026-12-23. Listed on Zero Networks' Comeet careers page on 2026-12-23
-- **Clearance:** none stated. No citizenship wording.
 - **Fetched:** 2026-12-23 from the position data in Zero Networks' Comeet careers pages (comeet.com/jobs/zeronetworks/39.00F) and the zeronetworks.com careers page. Lead: https://builtin.com/job/customer-success-engineer/13864891
 
 ---

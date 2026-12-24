@@ -8,7 +8,7 @@
 - **Pay:** $110,000 - $120,000/year + equity + benefits
 - **Job ID:** Ashby 8e9e2ec4-419f-4519-8b6d-314c825d3cb0
 - **Posted:** 2026-12-12, listed
-- **Clearance:** none mentioned; no citizenship wording. Full time.
+- **Employment:** Full time.
 - **Fetched:** 2026-12-22 from Ashby's public posting API
 
 ---

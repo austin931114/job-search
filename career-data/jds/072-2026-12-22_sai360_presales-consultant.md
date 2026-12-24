@@ -6,7 +6,7 @@
 - **Apply:** https://sai360.bamboohr.com/careers/224 (BambooHR form on the same page; no account needed)
 - **Pay:** $120,000 - $135,000 base, plus bonus or commission
 - **Location:** Remote, United States, living in the Central or Eastern time zone. The form asks whether you live in a listed state; VA is listed.
-- **Clearance:** none mentioned. Citizenship: none required (form asks about sponsorship).
+- **Work authorization:** the form asks about sponsorship.
 - **Job ID:** 224 (BambooHR). Minimum experience: "Experienced".
 - **Posted:** 2026-12-18; status "Open" on 2026-12-22
 - **Fetched:** 2026-12-22 from sai360.bamboohr.com/careers/224/detail (the employer's own BambooHR page)

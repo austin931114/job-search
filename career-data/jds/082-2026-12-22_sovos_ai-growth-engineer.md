@@ -7,7 +7,6 @@
 - **Location:** US-Remote (this listing); the role is also posted for other Sovos locations
 - **Pay:** not posted. The form asks for a salary band.
 - **Process:** 1. Pre-employment assessment (Criteria Corp, named in the privacy notice) 2. Video interview 3. Recruiter 4. Live interviews. Background check and drug test on hire.
-- **Clearance:** none
 - **Fetched:** 2026-12-22 from the Hirebridge job page
 
 ---

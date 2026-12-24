@@ -8,7 +8,7 @@
 - **Pay:** United States Wage Range: $100,000 - $130,000
 - **Job ID:** Greenhouse 8213812003
 - **Posted:** last updated 2026-12-04 per the Greenhouse API
-- **Clearance:** "certain roles may also require U.S. citizenship and the ability to obtain and maintain a federal background investigation and/or a security clearance." Not stated for this role; the form asks nothing about it.
+- **Conditions in the posting:** "certain roles may also require U.S. citizenship and the ability to obtain and maintain a federal background investigation and/or a security clearance."
 - **Fetched:** 2026-12-22 from the Greenhouse public API (boards-api.greenhouse.io/v1/boards/oddball/jobs/8213812003)
 
 ---

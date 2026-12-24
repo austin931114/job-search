@@ -6,7 +6,7 @@
 - **Apply:** https://apply.workable.com/j/E280D07E6D/apply (Workable form; no account needed)
 - **Location:** Remote (Workable workplace "remote", #LI-Remote), listed under Philadelphia, PA. The form says it cannot hire people whose primary work location is in Alaska, California, Hawaii, Minnesota, Montana, North Dakota, Oklahoma, Puerto Rico, Washington DC, Washington State or Wyoming. Virginia is allowed. Must live in the US.
 - **Pay:** $110,000 - $130,000 per year
-- **Clearance:** none mentioned. Citizenship: none required; asks for work authorization without sponsorship.
+- **Work authorization:** the posting asks for work authorization without sponsorship.
 - **Other:** on-call support mentioned; HIPAA environment
 - **Job ID:** E280D07E6D (Workable)
 - **Posted:** 2026-12-21 (Workable); the text is dated 12/18/26

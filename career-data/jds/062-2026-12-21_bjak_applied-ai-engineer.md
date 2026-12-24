@@ -6,7 +6,6 @@
 - **Apply:** https://jobs.ashbyhq.com/bjakcareer/a88550fb-d5ce-4ecf-ba8a-9583629a02d7/application (Ashby form; no account needed)
 - **Pay:** not posted
 - **Location:** Remote; "candidates must be based in US". Ashby location: United States.
-- **Clearance:** none mentioned. Citizenship: none required.
 - **Interview:** online assessment or practical task, technical interview, CEO final round
 - **Note:** BJAK's Ashby board lists 1,543 postings; this same Applied AI Engineer role is posted for about 25 countries.
 - **Job ID:** a88550fb-d5ce-4ecf-ba8a-9583629a02d7 (Ashby)

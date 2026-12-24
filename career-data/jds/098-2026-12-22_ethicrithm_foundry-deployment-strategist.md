@@ -10,7 +10,7 @@
 - **Years:** none stated. Level: no Senior or Lead wording.
 - **Job ID:** 44 (BambooHR); status Open
 - **Posted:** 2026-12-22 (BambooHR datePosted)
-- **Clearance:** none mentioned. E-Verify employer. Uses AI to help analyze applications.
+- **Checks:** E-Verify employer. Uses AI to help analyze applications.
 - **Fetched:** 2026-12-22 from ethicrithm.bamboohr.com (employer's own BambooHR board)
 
 ---

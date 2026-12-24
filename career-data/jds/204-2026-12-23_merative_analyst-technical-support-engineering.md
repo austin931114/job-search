@@ -8,7 +8,7 @@
 - **Pay:** $65,918.35 - $98,877.53 (USD)
 - **Job ID:** JR01840
 - **Posted:** "Posted Yesterday" on 2026-12-23 (2026-12-22); open on 2026-12-23
-- **Clearance:** none stated; no citizenship or sponsorship wording; E-Verify. Full time.
+- **Checks:** E-Verify. Full time.
 - **Fetched:** read by the lead in Chrome on 2026-12-23 from the employer link above (Merative Workday). Not fetched again here: Workday endpoints are off-limits to scripts. The lead shortened the benefits list and EEO text.
 
 ---
@@ -61,5 +61,5 @@ Work Environment: customer support environment; regular use of computers, commun
 
 Compensation: Min - Max: $65,918.35 - $98,877.53 (USD)
 [Lead's summary of the benefits list: a remote-first / work-from-home culture, flexible vacation, health, dental and vision, 401k, tuition reimbursement.]
-[Lead's note: Merative participates in E-Verify. No citizenship, clearance or sponsorship wording.]
+[Lead's note: Merative participates in E-Verify.]
 [Lead's note: apply is on Workday and needs the owner's Merative Workday sign-in.]

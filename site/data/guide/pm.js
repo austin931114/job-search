@@ -23,11 +23,61 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "You take over a project that is already running. What do you do in your first two weeks?",
+        "p": "I listen and read before I change anything. I read the charter, the schedule, the budget, the RAID log and the main contracts, and I meet the sponsor and each lead one on one. Then I test the plan against the facts, starting with the schedule and its critical path. By the end of the second week I send a short status with the real dates, the top risks and the decisions I need.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "I meet the sponsor and each lead one on one, and I ask what is late, what worries them and which decisions are waiting.",
+          "I read the charter, the schedule, the budget, the main contracts and the RAID log, which lists risks, assumptions, issues and dependencies.",
+          "I check that the schedule is updated to a recent date, that its critical path makes sense and that the cost forecast is current.",
+          "I send a short status by the end of the second week, so leaders hear bad news early and from me.",
+          "I keep the team's rhythm unless something is broken."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What would you show after 30, 60 and 90 days?** By 30, a status with real dates and one small fix. By 60, a new forecast and a reporting rhythm people use. By 90, one result in numbers.",
+          "**Here is a case. How do you present it?** I lead with the recommendation in one sentence. Then I give the facts that drive it, the risks with owners and responses, and the first steps.",
+          "**What goes in a one-page plan for the case?** Phases with dates, milestones, the dependencies that drive the critical path, and the top risks, assumptions and issues, each with an owner.",
+          "**How would your experience help with our current problems?** I ask one or two questions to find the real problem. Then I tell one matching story with my part and a number, and name my first step."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We delivered the project on time.\" Amazon asks for \"I\", not \"we\", and for metrics. A scoring rubric rewards specific actions, decisions and results, so a vague answer scores low.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Here is exactly what I will change in my first 90 days.\" A plan written before you start is a set of guesses. Say what you would learn first and how you would check the plan with your manager.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Preparing for Google's \"four attributes\" or \"Googleyness\" as if they were official. Google's current hiring pages do not use those words. They describe clear rubrics and role-related, open-ended questions.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Structured interviews, in one paragraph",
         "p": "Google's research guide on structured interviewing describes the method: every candidate for a job gets the same vetted questions, and interviewers score answers against a rubric written in advance, from poor to outstanding. Verizon describes the same method in its own hiring pages. This is why vague answers score low: a rubric rewards specific actions, decisions and results.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Three kinds of question",
         "table": {
           "head": [
@@ -60,6 +110,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Case and panel rounds",
         "tier": "more",
         "ol": [
@@ -72,6 +123,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: a case you present",
         "tier": "more",
         "ol": [
@@ -82,6 +134,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "What the employers you may meet publish",
         "tier": "less",
         "table": {
@@ -115,6 +168,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Amazon program manager loops",
         "ul": [
           "Program manager: a 60-minute phone screen with a senior leader, about half Leadership Principles and half functional, and sometimes a second screen. Then a writing assessment 2 days before the loop, and a loop of five 55-minute interviews that covers program management, stakeholder management and a writing exercise.",
@@ -125,9 +179,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "trap": "Do not prepare for Google's \"four attributes\" or \"Googleyness\" from prep sites as if they were official. Google's current hiring pages do not use those words. Its re:Work guide, updated March 2026, suggests three categories for any employer: role-related knowledge, problem solving and leadership. Prepare for what the pages do say: structured rubrics, role-related open-ended questions, how you handle ambiguity, how you work with people, and your leadership style."
       },
       {
+        "part": "deep",
         "h": "Other employers from the first search",
         "tier": "skip",
         "table": {
@@ -161,17 +217,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "trap": "GitLab's CREDIT values page now redirects to its operating principles. Lead with Speed with Quality, Ownership Mindset and Customer Outcomes. Mention CREDIT only as the earlier framework."
       },
       {
+        "part": "deep",
         "tip": "Write one story per competency in the behavioral page, then tag each story with the values it shows for each employer. Six to eight true stories cover most behavioral questions at every employer here."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**You take over a project that is already running. What do you do in your first two weeks?** I listen and read before I change anything. I read the charter, the schedule, the budget, the RAID log and the main contracts, and I meet the sponsor and each lead one on one. I ask three questions: what is late, what worries you, and which decisions are waiting. Then I test the plan against the facts. Is the schedule updated to a recent date? Does its critical path make sense? Is the cost forecast current? By the end of the second week I send a short status with the real dates, the top risks and the decisions I need, so leaders hear bad news early and from me. I keep the team's rhythm unless something is broken."
       },
       {
+        "part": "deep",
         "h": "A 30, 60 and 90 day plan",
         "tier": "less",
         "table": {
@@ -200,9 +260,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "Keep it honest: a plan written before you start is a set of guesses. Say what you would learn first and how you would check your plan with your manager after the first month."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -300,9 +362,60 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you manage a vendor from the first request to final acceptance?",
+        "p": "I define the work precisely, choose a contract that fits the risk, control every change in writing, and check the result before I sign. I start with market research, then ask for bids and score them only on the factors I published. The contract includes a statement of work with measurable deliverables and acceptance criteria. After award I track progress, and I report any possible delay early, in writing, with a recommendation.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "I match the document to the stage: a request for information to learn the market, a request for proposal to compare full solutions, and a request for quotation to price a fixed item.",
+          "The contract type decides who has the cost risk: the vendor under firm fixed price, and the buyer under cost reimbursable or time and materials.",
+          "I write the statement of work as results that can be measured, with clear acceptance criteria.",
+          "Every scope change goes through a written change order with its cost and schedule impact before the work starts.",
+          "I rate the vendor on fixed factors with evidence, and I let the vendor respond."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**When do you use a firm fixed price contract?** When the scope is stable and the risk is small or predictable. I add a tight statement of work and change control, because every change reopens the price.",
+          "**Would you ever pick a bid that is not the cheapest?** Yes, if its benefits merit the extra cost. The factors and their importance must be in the solicitation, and I document the reason for the tradeoff.",
+          "**A key part has a single supplier. What do you do?** There is no quick alternative if it cannot deliver. So I list mitigation actions with owners and dates before anything slips.",
+          "**What do you look for in a service level agreement?** How uptime is measured, the credit bands, and how to claim. Credits rarely cover the business cost of an outage, so redundancy is the real protection.",
+          "**You have little federal experience. How would you work on a government contract?** I say so in one line. Then I map my habits: changes only in writing from the person with authority, notice deadlines met, and inspection records kept."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Telling a contractor on site to \"just add the extra tray\". That creates an unpriced change and a later dispute. Write the change order, with cost and schedule impact, before the work starts.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Staying on time and materials after the scope becomes clear. It gives the vendor no profit incentive to control cost. Move to a fixed price once experience gives a basis for firmer pricing.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Done to the customer's satisfaction\" as an acceptance criterion. Nobody can measure it. Write a result that can be checked, such as each circuit load tested and labeled per the drawing, with test records uploaded.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "p": "An infrastructure program manager rarely builds anything directly. Contractors install racks and busway, suppliers ship switchgear and chillers, and colocation providers run the building. Much of the job is buying the right work, defining it precisely, controlling changes, and confirming it was done. The examples below use the US Federal Acquisition Regulation (FAR) because it is public and precise. Commercial contracts use the same ideas with different wording. The FAR Council is rewriting the FAR in the Revolutionary FAR Overhaul, and agencies have been adopting the new text through class deviations. The new text keeps the rules described here for proposals, contract types and past performance, but renumbers some sections. The section numbers here are those of the official FAR."
       },
       {
+        "part": "deep",
         "h": "The vendor lifecycle",
         "ol": [
           "Market research: send an RFI to learn options, lead times and price ranges.",
@@ -316,6 +429,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Choosing a tool or technology",
         "tier": "less",
         "ol": [
@@ -328,6 +442,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "RFI, RFP and RFQ",
         "table": {
           "head": [
@@ -356,6 +471,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Contract types and who carries the risk",
         "table": {
           "head": [
@@ -392,9 +508,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "trap": "Leaving a job on time and materials after the scope becomes clear. T&M gives the vendor no profit incentive to control cost, so once experience gives a basis for firmer pricing, move to a fixed price."
       },
       {
+        "part": "deep",
         "h": "Government contracts, and answering with little federal experience",
         "tier": "less",
         "ul": [
@@ -406,6 +524,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "What a statement of work contains",
         "ul": [
           "Title and scope: the breadth and limits of the requirement.",
@@ -418,35 +537,43 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "p": "Write requirements as results that can be measured. Federal guidance for performance-based work says to describe the work in terms of required results, not how to do it or how many hours to spend, and to make performance assessable against measurable standards. \"To the customer's satisfaction\" fails that test; \"each circuit load tested and labeled per drawing E-101, with test records uploaded\" passes it."
       },
       {
+        "part": "deep",
         "h": "Evaluating bids on more than price",
         "p": "In a tradeoff evaluation you may award to a higher priced bid when its benefits merit the extra cost. Two rules: the factors and their relative importance must be in the solicitation, and the rationale for the tradeoff must be documented. You may evaluate only on the factors you published. Past performance is a standard factor. The other common method, lowest price technically acceptable, permits no tradeoffs: the cheapest acceptable bid wins.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "SLA credits, worked example",
         "code": "SLA bands (monthly uptime -> credit):\n  99.0% to below 99.99%   10%\n  95.0% to below 99.0%    30%\n  below 95.0%            100%\n\nMeasured uptime 98.7%, monthly bill $20,000\n98.7% is in the 95.0% to below 99.0% band\nCredit = 30% x $20,000 = $6,000\nOnly if claimed within the SLA window",
         "tier": "skip"
       },
       {
+        "part": "deep",
         "p": "Read every SLA for three things: how uptime is measured, the credit bands, and how to claim. Many SLAs state that credits are the sole remedy. A credit rarely covers the business cost of an outage, so redundancy, not the SLA, is what protects the service."
       },
       {
+        "part": "deep",
         "h": "Submittals, change orders and acceptance",
         "p": "Submittals such as shop drawings show how the contractor plans to meet the contract. The contractor must check and coordinate them before submitting and must describe any deviation in writing, separately from the drawings. Your approval does not relieve the contractor of errors it did not disclose. A change order is a written change to scope, method, schedule or price. Under the federal construction changes clause, an informal order from the contracting officer counts as a change only if the contractor gives written notice, and costs incurred more than 20 days before that notice are not covered. Acceptance is the formal acknowledgment that the work conforms to the contract's quality and quantity requirements, so check it against the acceptance criteria before you sign.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "trap": "Giving verbal direction on site. A site lead who says \"just add the extra tray\" creates an unpriced change and a later dispute. Route every change through a written change order with cost and schedule impact before work starts."
       },
       {
+        "part": "deep",
         "h": "Scorecards, late suppliers and single sources",
         "p": "Federal past performance evaluations rate factors such as quality, schedule, cost control and management or business relations on five levels, from exceptional to unsatisfactory, and give the contractor up to 14 calendar days to comment. A commercial scorecard works best the same way: fixed factors, evidence, and a chance to respond. Production surveillance exists to measure progress and spot factors that may delay performance. When a delay is possible, report it in writing early enough for the decision maker to act, with a clear recommendation. A single source of supply, one supplier or one facility, raises the stakes: if it cannot deliver, there is no quick alternative, so list mitigation actions with owners and dates before anything slips.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "tip": "In interviews, tie each vendor tool to the risk it controls: contract type to cost risk, SOW and acceptance criteria to scope risk, change orders to cost creep, early written reporting to schedule risk."
       }
     ],
@@ -605,6 +732,56 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What do N+1 and 2N mean, and why do they matter to a program manager?",
+        "p": "N is the capacity the load needs, N+1 adds one spare unit, and 2N builds two complete sets. If the load needs 4 UPS modules, the units that bridge a power cut, N+1 is 5 and 2N is 8. N+1 survives one module out, and 2N survives a whole set out. For a program manager this sets how much equipment to buy, install and commission, and how much capacity is usable.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "N+1 survives one unit out for failure or maintenance, but not two at once.",
+          "2N puts two complete sets on separate A and B paths, and a dual-corded server plugs into both.",
+          "On a 2N design, only half of the installed UPS capacity can carry IT load.",
+          "Tier III means any component can be taken out for planned work without affecting IT, and Tier IV means a single failure does not affect IT.",
+          "Usable capacity is the most restrictive of space, power and cooling, and what is left over in the others is stranded."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What are the parts of the electrical chain, in order?** Utility, switchgear, transformer, automatic transfer switch with the generator on its other input, UPS, floor PDUs (power distribution units), rack PDUs A and B, then dual-corded servers.",
+          "**What happens when the utility fails?** The UPS carries the critical load for the seconds the generators need to start. Then the automatic transfer switch moves the load to the generator.",
+          "**You have 100 rack positions, 600 kW of power and 500 kW of cooling, at 8 kW per cabinet. How many cabinets fit?** 62. Space allows 100, power allows 75, and cooling allows 62.5, so I round down. Cooling is the limit, and 38 positions and 104 kW of power are stranded.",
+          "**The requirements change during the build. What do you do?** I log a change request and check the effect on design, ordered equipment, schedule and cost, starting with long-lead gear. Nothing changes in the field until the owner decides.",
+          "**Can PUE get worse when total energy falls?** Yes. PUE is total facility energy divided by IT energy. Lowering the IT load can raise it, because the fixed overhead stays the same."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Tier III means 99.982% uptime.\" Uptime Institute removed expected downtime per Tier in 2009. Tier III means concurrently maintainable: planned work does not affect IT.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Tier III survives any failure.\" That is Tier IV. In Tier III an unplanned failure may still affect IT.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We are Tier 3.5.\" Uptime Institute does not recognize fractional or incremental Tiers and calls them misleading.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "The power chain",
         "flow": [
           "Utility service",
@@ -620,9 +797,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "p": "The utility usually delivers medium voltage, around 12 kV or more, which switchgear and transformers step down toward the low voltage, around 120 to 240 V, used at each device. Uptime Institute treats on-site generators as the primary power source and the utility as an economic alternative: utility outages are an expected condition, so generators must start automatically and take the load. The automatic transfer switch moves the load from utility to generator and back. The usual open-transition switch never connects both at once; a closed-transition switch overlaps them for less than 100 milliseconds when both are live, as on the return to utility. The UPS bridges the seconds in between and conditions power for critical load; loads not on UPS must restart on their own. PDUs distribute UPS power to many circuits, and rack PDUs are the power strips inside each cabinet. A dual-corded server plugs one power supply into the A rack PDU and one into the B rack PDU, so it keeps running when either path is down."
       },
       {
+        "part": "deep",
         "h": "Units that trip people up",
         "table": {
           "head": [
@@ -651,6 +830,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Redundancy: what each level survives",
         "table": {
           "head": [
@@ -689,6 +869,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: the electrical chain",
         "tier": "more",
         "ol": [
@@ -699,6 +880,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Uptime Institute Tiers",
         "table": {
           "head": [
@@ -742,25 +924,31 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "p": "Concurrently maintainable means every component and path element can be removed for planned work without affecting IT; an unplanned failure may still do so. Fault tolerant means a single failure of any system, component or path element does not affect IT, which also requires compartmentalization and continuous cooling. Every Tier requires 12 hours of on-site fuel for the generators. The site rating is the lowest of its subsystem ratings: a Tier IV UPS with a Tier II chilled water plant yields a Tier II site. TIA-942 is a separate standard with its own four levels, Rated-1 to Rated-4; a TIA rating is not an Uptime Tier."
       },
       {
+        "part": "deep",
         "trap": "Three Tier myths. \"Tier III means 99.982% uptime\": Uptime Institute removed expected downtime per Tier in 2009. \"We are Tier 3.5\" or \"Tier III+\": fractional and incremental Tiers are not recognized and are called misleading. \"Tier III survives any failure\": that is Tier IV."
       },
       {
+        "part": "deep",
         "h": "PUE, worked example",
         "code": "PUE  = total facility energy / IT equipment energy\nDCiE = IT equipment energy / total facility energy = 1 / PUE\n\nAnnual total facility energy   8,760 MWh\nAnnual IT energy (PDU outputs) 6,000 MWh\nPUE  = 8,760 / 6,000 = 1.46\nDCiE = 6,000 / 8,760 = 68.5%\nOverhead = 8,760 - 6,000 = 2,760 MWh (cooling, losses, lighting)",
         "tier": "less"
       },
       {
+        "part": "deep",
         "p": "The Green Grid says PUE is best used for trends in one facility and for measuring the effect of design and operating changes there. Ideal is 1.0. Measure energy over a period, ideally a year, rather than a one-time power reading. Lowering IT load, for example through virtualization, can raise PUE because fixed overhead stays the same, even though total energy falls. PUE says nothing about how productive the IT is. Uptime Institute's 2026 survey put the industry average at 1.52 (1.54 in 2025), nearly flat for seven years; new builds often reach 1.3 or better where fresh air or evaporative cooling suits the climate."
       },
       {
+        "part": "deep",
         "h": "Temperature and airflow",
         "p": "ASHRAE TC 9.9 recommends a server inlet temperature range of 18 to 27 C for classes A1 to A4, and facilities should be designed and operated to that recommended range. Allowable ranges are wider, for example 15 to 32 C for Class A1; they show where equipment is tested to function, not a design target. In a hot aisle and cold aisle layout, rack fronts draw cool air from a cold aisle and exhaust into a hot aisle. Vacant rack slots are blocked off on the intake side and cable openings sealed so hot air cannot recirculate to the intakes. Containment with curtains, doors or roofs keeps the two airstreams apart, which allows warmer return air, slower fans and more economizer hours.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Colocation terms",
         "table": {
           "head": [
@@ -805,19 +993,23 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Capacity math",
         "code": "Cabinet level (42U, 1U = 1.75 in, 8 kW budget)\n  Reserved for network: 3U\n  Space:  (42 - 3) / 2U per server = 19.5 -> 19 servers\n  Power:  8 kW / 0.65 kW per server = 12.3 -> 12 servers\n  Fit = min(19, 12) = 12 servers (power-limited)\n\nSuite level (8 kW per cabinet)\n  Space:   100 positions\n  Power:   600 kW / 8 = 75 cabinets\n  Cooling: 500 kW / 8 = 62.5 -> 62 cabinets\n  Usable = min(100, 75, 62) = 62 cabinets (cooling-limited)\n  Stranded: 38 positions and 600 - 62 x 8 = 104 kW of power",
         "tier": "more"
       },
       {
+        "part": "deep",
         "tip": "Always round down when fitting equipment into a budget, state which resource binds, and name what is stranded. Interviewers listen for the binding constraint, not just the number."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**What do N+1 and 2N mean, and why do they matter to a program manager?** N is the capacity the load needs, for example 4 UPS modules. N+1 adds one spare, 5 modules, so the hall survives one module out for failure or maintenance, but not two at once. 2N builds two complete sets, 8 modules on separate A and B paths, so a whole set can be out while the other carries the load, and dual-corded servers plug into both paths. Uptime Institute's Tiers rate the whole site by its weakest subsystem: Tier III is concurrently maintainable, and Tier IV is fault tolerant. For a program manager this sets the scope: more equipment to buy, install and commission, and planned maintenance that can happen without risk. It also sets usable capacity, because on a 2N design only half of the installed UPS capacity can carry IT load."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -954,9 +1146,54 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "A new product is waiting at one operation in the fab. What do you check first, and how do you cut the cycle time?",
+        "p": "I first ask how many tools are qualified for that recipe, not how many tools are in the group. If only one is qualified, the operation is single-path, and the lots wait when that tool goes down. Qualifying a second tool roughly halves the cycle time on a heavily loaded operation. I also look at utilization and variability, because both make the queue longer.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "A tool must be qualified for each recipe before it runs product, so identical hardware does not help until it is qualified.",
+          "A new recipe is commonly qualified on one tool first, so new products create single-path operations.",
+          "X-factor is the actual cycle time divided by the theoretical cycle time, which is the time with no waiting.",
+          "Three things raise the x-factor: high utilization, variability, and too few qualified tools per recipe.",
+          "I link each KPI to a decision, such as which tool to qualify next or which maintenance to split."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How does utilization affect waiting?** Queue time rises steeply as utilization nears 100%. With one tool, the x-factor is 5.0 at 80% utilization and 10.0 at 90%.",
+          "**How would you measure readiness for a new product?** The share of operations with at least two qualified tools, tools qualified against plan by week, uptime of the key tools, x-factor at the bottleneck, and early yield.",
+          "**Which equipment states count as up time?** In SEMI E10 total uptime: productive, standby and engineering. Scheduled and unscheduled downtime do not count.",
+          "**How is a chip built, in outline?** Layer by layer. Deposit a film, coat it with photoresist, expose the pattern, etch, and repeat, with ion implant and polishing on some layers.",
+          "**What is the difference between functional and parametric yield?** Functional yield is the share of chips that pass a yes or no test. Parametric yield is the share that also meet performance specifications such as speed."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We have four identical etchers, so we have four paths.\" If the recipe is qualified on only one, the operation is single-path. A 36-hour maintenance on that tool stops your lots.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Availability is 82%\", with no formula. Engineering time can be counted as up or left out, so two teams can report 82% and 77% for the same tool. State the formula with the number.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "p": "A wafer fab builds integrated circuits on silicon wafers. Front-end manufacturing patterns the circuits onto the wafer, layer by layer. Back-end work tests the die, cuts the wafer into chips with a saw, and packages them. A program manager in a fab rarely runs a tool. The job is to get new products and new tools ready on time: tools installed and qualified, recipes released, capacity in place, and the KPIs that show readiness reported honestly."
       },
       {
+        "part": "deep",
         "h": "One layer, at outline level",
         "flow": [
           "Deposit a thin film",
@@ -972,6 +1209,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "What each step does",
         "table": {
           "head": [
@@ -1016,29 +1254,35 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "The cleanroom",
         "p": "Tiny particles can ruin a die, so fabs run in cleanrooms. Cleanrooms are classified under ISO 14644-1 by the number of particles of a given size per volume of air. ISO Class 5 allows at most 3,520 particles of 0.5 micrometers or larger per cubic meter, close to the old US Class 100 (at most 100 per cubic foot), whose standard, FED-STD-209E, was cancelled in 2001. Typical urban outdoor air has around 1 million per cubic foot. Air is recirculated through HEPA filters from the ceiling to the floor, the room is held at positive pressure so unfiltered air cannot leak in, and staff enter through airlocks in full gowns. Lithography areas use amber light so stray light does not expose the photoresist.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Tool qualification and single-path operations",
         "p": "A tool must be qualified for each recipe before it runs product. A single-path operation is one that can run on only one specific tool, often because only one tool is qualified. A new recipe is commonly qualified on one tool first, so new products create single-path operations. If that tool goes down for a long maintenance, the operation has no path at all, and lots wait. Identical hardware does not help unless the other tools are qualified for the recipe.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Cycle time and x-factor",
         "p": "Cycle time is how long a lot takes from start to finish, at one operation or through the fab. X-factor is actual cycle time divided by theoretical cycle time, the time with no waiting. An x-factor of 10 means a lot spends 10 times its processing time at the step, mostly in queue. Three drivers push it up: utilization, which raises queue time steeply as it nears 100% (one tool: x-factor 5.0 at 80%, 10.0 at 90%); variability; and too few qualified tools per recipe.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Effect of a second qualified tool",
         "code": "X-factor from a queueing model (INFICON/FabTime)\nUtilization   1 tool   2 tools   3 tools\n70%           3.33     1.99      1.58\n80%           5.00     2.81      2.11\n90%          10.00     5.29      3.75\n\nAt 90% utilization, theoretical time 2 h per lot:\n  1 tool:  10.00 x 2 = 20.0 h at the operation\n  2 tools:  5.29 x 2 = 10.6 h  (47% less)\n  3 tools:  3.75 x 2 =  7.5 h  (63% less)",
         "tier": "more"
       },
       {
+        "part": "deep",
         "trap": "Reading \"four identical etchers\" as four paths. If the new recipe is qualified on one of them, the operation is single-path, and a 36-hour PM on that tool stops your lots. Ask \"how many tools are qualified for this recipe\", not \"how many tools are in the group\"."
       },
       {
+        "part": "deep",
         "h": "Equipment states (SEMI E10)",
         "table": {
           "head": [
@@ -1082,17 +1326,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "code": "Week of 168 h: productive 110, standby 20, engineering 8,\nscheduled down 18, unscheduled down 12\n\nTotal uptime %       = (110 + 20 + 8) / 168 = 82.1%\nManufacturing view % = (110 + 20) / 168     = 77.4%\nProductive share     = 110 / 168            = 65.5%"
       },
       {
+        "part": "deep",
         "trap": "Reporting \"availability\" without the formula. Engineering time can be counted as up or left out, so two teams can report 82% and 77% for the same tool. Put the formula next to every tool KPI."
       },
       {
+        "part": "deep",
         "h": "Yield basics",
         "p": "Yield is the share of product that passes a step. Wafer yield is the percentage of wafers that reach final probing. Functional die yield is the percentage of chips that pass a yes or no functional test. Parametric yield is the percentage that also meet performance specifications such as speed. With 500 die, 430 functional and 410 in spec, functional yield is 86% and parametric yield is 82%. Defects such as particles cause opens, shorts or failed function, which is why cleanroom discipline and inspection matter.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "What a new product or tool readiness KPI could measure",
         "ul": [
           "Share of the product's operations with at least two qualified tools, plus a list of the single-path ones.",
@@ -1104,6 +1352,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "tip": "In an interview, link each KPI to a decision: which tool to qualify next, which PM to split, which risk to escalate. A KPI that changes no decision is noise."
       }
     ],
@@ -1190,11 +1439,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you build a schedule for a new project?",
+        "p": "I start from the approved charter and break the scope into a work breakdown structure, a list of deliverables that covers all the work. I turn the lowest elements into activities, link them, and estimate durations with the people who do the work. Then I find the critical path, the longest chain, which sets the earliest finish. When the sponsor and the leads agree, I save the baseline and change it only through change control.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The work breakdown structure lists deliverables, not teams, and it covers all the work, including the contractors' work.",
+          "Most links are finish-to-start, and overlapping work gets a start-to-start link with a finish-to-finish link.",
+          "A vendor lead time is an activity of its own, so I can track it.",
+          "Without date constraints, critical path activities have zero total float, so each day lost on them moves the finish by a day.",
+          "Every week I update progress and report it against the baseline."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you calculate the critical path?** A forward pass gives early dates, and a backward pass gives late dates. Total float is late start minus early start, and the path with the lowest float is critical.",
+          "**What is the difference between total float and free float?** Total float is how long an activity can slip before the project finish moves. Free float is how long it can slip before the next activity's early start moves.",
+          "**How do you shorten a schedule?** I shorten the critical path. Crashing adds resources and costs more. Fast-tracking overlaps work and adds rework risk. I also remove lags and constraints that are not real.",
+          "**Who owns what?** I use a RACI chart: responsible, accountable, consulted and informed. Each deliverable or decision has exactly one accountable person, agreed with the leads before work starts.",
+          "**How do you handle a sudden change during the project?** I log a change request, model it in a copy of the schedule, and show the days and the cost. Only an approved change goes into the live schedule."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The critical path is the path with the most activities, or the one with the longest task.\" It is the path with the longest total duration. Add up each path: 4 activities can take longer than 5.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We add people to every late task.\" Crashing a task that has float does not move the finish. Also check the next-longest path, because it can become critical and limit the days you save.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Moving baseline dates to match the forecast. The variance vanishes and the real performance is hidden. Keep the baseline, move the forecast, and report the gap.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "From charter to schedule",
         "p": "A **charter** formally authorizes the project. It states goals, high-level scope, governance roles, who decides escalations, and high-level budget and milestones, and the sponsor approves it. Planning then breaks that scope into a **work breakdown structure (WBS)**, turns the lowest WBS elements into activities, links them with logic, estimates durations and assigns resources. The approved result is the **baseline**, and progress is measured against it.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Work breakdown structure",
         "ul": [
           "A WBS is a product-oriented family tree of deliverables, not an organization chart. Level 2 of a data hall might be power and cooling, network fabric, racks installed, commissioning and project management.",
@@ -1205,6 +1505,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Logic links",
         "table": {
           "head": [
@@ -1238,11 +1539,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Lags, leads and external work",
         "p": "A **lag** is waiting time on a link. It has no effort or resources and cannot be updated with progress. A **lead** is a negative lag. Dependencies can be internal (inside your schedule) or external (another team, a vendor, a customer). Model a vendor lead time as its own activity linked to your work, so you can status it and apply risk to it. A lag or a date-constrained milestone in its place hides the risk.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: planning from the start",
         "tier": "more",
         "ol": [
@@ -1253,17 +1556,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Worked example: critical path",
         "code": "Network (all links finish-to-start, durations in days)\n\nA(3) --+--> B(4) --+--> E(6) ---------------+\n       |           |                        +--> G(2)\n       |           +--> D(2) --+            |\n       |                       +--> F(3) ---+\n       +--> C(5) --------------+\n\nA Site survey   B Power design   C Cage build   D Cooling design\nE Power install F Rack install   G Commissioning\n\nForward pass: ES = latest EF of predecessors, EF = ES + duration\nBackward pass: LF = earliest LS of successors, LS = LF - duration\nTotal float = LS - ES\n\nAct  Dur  ES  EF  LS  LF  Float\nA     3    0   3   0   3    0\nB     4    3   7   3   7    0\nC     5    3   8   5  10    2\nD     2    7   9   8  10    1\nE     6    7  13   7  13    0\nF     3    9  12  10  13    1\nG     2   13  15  13  15    0\n\nPaths: A-B-E-G = 15 (critical)  A-B-D-F-G = 14  A-C-F-G = 13",
         "tier": "more"
       },
       {
+        "part": "deep",
         "p": "Read the result: the project takes 15 days and A, B, E and G have zero float. If C slips 4 days, its 2 days of float absorb half and the finish moves to day 17. If D slips 1 day, nothing moves. **Free float** is the part of total float that does not delay the next activity: C can slip 1 day before F moves (F starts at day 9, C ends at day 8)."
       },
       {
+        "part": "deep",
         "trap": "Picking the path with the most activities, or the one with the longest single task, as the critical path. Add up each path. Here the 5-activity path is 14 days and the 4-activity path is 15."
       },
       {
+        "part": "deep",
         "h": "Shortening the schedule",
         "table": {
           "head": [
@@ -1297,9 +1604,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "trap": "Crashing a task with float, or forgetting the next-longest path. In the example, cutting E from 6 to 4 days saves only 1 day, because A-B-D-F-G (14 days) becomes critical. Cutting B by 2 days shortens both long paths and gets the project to day 13."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: critical path",
         "tier": "more",
         "ol": [
@@ -1309,6 +1618,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: accelerating a schedule",
         "tier": "more",
         "ol": [
@@ -1318,6 +1628,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: float",
         "tier": "more",
         "ol": [
@@ -1327,11 +1638,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Resource leveling",
         "p": "Leveling moves activities or assignments so demand fits the resources you have. If one crew must do C (days 3 to 8) and D (days 7 to 9), delay D to start at day 8: it uses D's 1 day of float and the finish holds at day 15. Delaying C to day 9 instead pushes the finish to day 19. PMI uses two names here: resource smoothing moves work only within its float, so the finish date and the critical path stay the same, while resource leveling may move the finish date and change the critical path. Delaying D within its float is smoothing in PMI's terms. GAO calls both leveling.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Estimating",
         "table": {
           "head": [
@@ -1360,6 +1673,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Estimating with no past data",
         "tier": "less",
         "ul": [
@@ -1371,6 +1685,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Checking an estimate you are given",
         "tier": "less",
         "ul": [
@@ -1383,16 +1698,19 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Three-point (PERT) estimate",
         "tier": "skip",
         "p": "PERT gives an expected duration of `(O + 4M + P) / 6` from optimistic, most likely and pessimistic values; the standard deviation is about `(P - O) / 6`. It fits uncertain or new work. For O = 2, M = 5 and P = 14 days: (2 + 20 + 14) / 6 = 6 days, with a standard deviation of (14 - 2) / 6 = 2 days. A long pessimistic tail pulls the expected value above the most likely one."
       },
       {
+        "part": "deep",
         "h": "Milestones, baselines and change control",
         "p": "A **milestone** has zero duration and uses no resources; it marks an event such as power energized. The **baseline** is the approved schedule. Change it only for new or reduced scope or for formal replanning, through a documented change control process. When teams quietly move baseline dates to match their forecast, variance vanishes and performance is hidden. Added work that skips change control is **scope creep**.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Re-forecast or re-baseline",
         "tier": "more",
         "ul": [
@@ -1405,6 +1723,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: baselines",
         "tier": "more",
         "ol": [
@@ -1414,19 +1733,23 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "RACI",
         "p": "A RACI chart shows who is **Responsible** (does the work), **Accountable** (owns the result), **Consulted** (opinion sought) and **Informed** (kept up to date) for each task, deliverable or decision. Each row has exactly one A. Two A on a go/no-go decision is a common cause of stalled cutovers.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "tip": "In an interview, draw the network, write ES, EF, LS and LF on each box, and say the float out loud. Interviewers test the method more than the arithmetic."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you build a schedule for a new project?** I start from the approved charter, so the scope and the decision makers are written down. With the leads I break the scope into a WBS of deliverables, so all the work is in it and nothing is counted twice. I turn the lowest elements into activities and link them, mostly finish to start. A vendor lead time becomes an activity of its own, not a lag, so I can track it. I estimate durations with the people who do the work, using past jobs where I can. Then I find the critical path, the longest chain, and look at the float on the paths next to it. When the sponsor and the leads agree, I save the baseline and change it only through change control. Every week I update progress and report against it."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -1538,11 +1861,56 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What do CPI and SPI tell you, and how do you forecast the final cost?",
+        "p": "They compare the work done with its cost and with the plan. The cost performance index, CPI, is earned value divided by actual cost, and the schedule performance index, SPI, is earned value divided by planned value. Below 1.0 is unfavorable for both. To forecast the final cost, I divide the total budget by CPI if the cause will continue, and I give a range with the assumption behind each number.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Earned value is the budget for the work actually finished, whatever that work cost.",
+          "A CPI of 0.80 means each dollar spent bought 80 cents of planned work.",
+          "With a $500,000 budget and a CPI of 0.80, the estimate at completion is $625,000, which is $125,000 over.",
+          "If the project is also behind schedule, using CPI times SPI gives a higher estimate, so I report a range.",
+          "I check the real dates on the critical path, because SPI returns to 1.0 at the end even on a late job."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**You are over budget, and the sponsor holds the date. What do you do?** I show the forecast and the cause. Then I recommend one option, with its cost, date and risk: reserve held for this risk, less scope, or more funds.",
+          "**What does TCPI tell you?** The to-complete performance index is the cost efficiency the remaining work must reach. If it is 1.16 and CPI so far is 0.80, I report a new estimate at completion.",
+          "**How do you measure earned value honestly?** With objective evidence: fixed formulas for short work, weighted milestones for longer packages, and units done for repetitive work. Percent complete needs countable evidence.",
+          "**How do you keep the contingency from being spent too early?** Each month I compare the reserve left with the risk and the work left. It is released only for named risks by the agreed approver, and every draw is logged.",
+          "**When do you tell leadership that a cost code is trending over?** As soon as it crosses the agreed threshold, not at month end. I bring the cause and a new forecast with it."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"SPI is 1.0, so we finished on time.\" When all the work is done, earned value equals planned value, so SPI returns to 1.0 even for a late project. Check the dates and the critical path.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The budget divided by CPI is the final cost.\" It assumes today's cost efficiency continues. Cumulative CPI tends to get worse, so this estimate is usually a best case. Give a range.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "The three numbers",
         "p": "**Planned value (PV)** is the budget for the work scheduled by the status date. **Earned value (EV)** is the budget for the work actually completed. **Actual cost (AC)** is what that work cost. Government guides also use BCWS, BCWP and ACWP for the same three. A task earns its full budget when it is complete, whatever it cost, so EV can be compared with both PV and AC.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Formulas",
         "tier": "more",
         "table": {
@@ -1591,6 +1959,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Other EAC forms and TCPI",
         "tier": "less",
         "table": {
@@ -1619,17 +1988,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Worked example: earned value",
         "code": "BAC = $500,000   Status at month 4\nPV  = $200,000   EV = $180,000   AC = $225,000\n\nSV  = 180,000 - 200,000 = -$20,000   (behind plan)\nCV  = 180,000 - 225,000 = -$45,000   (over budget)\nSPI = 180,000 / 200,000 = 0.90\nCPI = 180,000 / 225,000 = 0.80\n\nEAC = 500,000 / 0.80              = $625,000\nETC = 625,000 - 225,000           = $400,000\nVAC = 500,000 - 625,000           = -$125,000\nTCPI to BAC = 320,000 / (500,000 - 225,000) = about 1.16\n\nEAC with CPI x SPI (0.72):\n    225,000 + 320,000 / 0.72      = about $669,444",
         "tier": "more"
       },
       {
+        "part": "deep",
         "p": "Use `BAC / CPI` when the cause of the cost variance is expected to continue, for example a lower productivity rate. GAO notes that once a program is about 20% complete, cumulative CPI rarely changes by more than 10% and tends to get worse, so an EAC from cumulative CPI is usually a best case. Give a range, such as CPI-based to CPI x SPI-based, and say which assumption each one makes."
       },
       {
+        "part": "deep",
         "trap": "Reading SPI = 1.0 at the end as \"on time\". When all work is done, EV equals PV, so SPI returns to 1.0 even for a late project. SV is in dollars. Check the dates and the critical path for real schedule slip."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: earned value",
         "tier": "more",
         "ol": [
@@ -1640,6 +2013,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Measuring EV honestly",
         "table": {
           "head": [
@@ -1673,6 +2047,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Contingency reserve and management reserve",
         "tier": "more",
         "table": {
@@ -1696,12 +2071,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "PMI's terms are the ones most PMP-trained interviewers use. In GAO guidance, management reserve becomes part of the PMB once it is allocated to work, and it cannot be used to offset existing cost variances. The DOJ guide uses contingency reserve for the reserve the department holds. Ask which definitions your employer uses."
       },
       {
+        "part": "deep",
         "trap": "Moving reserve into an overrun account to bring its CV back to zero before a review. That hides real performance. Report the variance and its cause; reserve funds unplanned work ahead, not past overruns."
       },
       {
+        "part": "deep",
         "h": "When the money changes: a cut, an overrun, the reserve",
         "tier": "more",
         "table": {
@@ -1730,6 +2108,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: budget changes",
         "tier": "more",
         "ol": [
@@ -1740,11 +2119,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "The cost baseline",
         "tier": "less",
         "p": "The **performance measurement baseline (PMB)** is the time-phased budget that performance is measured against: control account budgets plus undistributed budget. PMB plus management reserve gives the total allocated budget. These terms matter mostly in government earned value work."
       },
       {
+        "part": "deep",
         "h": "Choosing KPIs",
         "ul": [
           "**Leading** indicators measure the preventive work that drives results, such as readiness checks done two weeks ahead. **Lagging** indicators count what already happened, such as missed cutovers.",
@@ -1755,6 +2136,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Profit and loss on a services project",
         "tier": "less",
         "ul": [
@@ -1766,11 +2148,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**What do CPI and SPI tell you?** They compare the work done with the plan and with the cost. Earned value is the budget for the work actually finished. CPI is earned value divided by actual cost, so 0.8 means each dollar spent bought 80 cents of planned work. SPI is earned value divided by planned value, so 0.9 means we have done 90 percent of the work planned by now. Below 1.0 is unfavorable for both. Then I forecast: budget at completion divided by CPI, if the cause will continue. I give a range, because CPI times SPI gives a higher estimate when we are also behind. I also check the real dates on the critical path, because SPI returns to 1.0 at the end even on a late job. Then I find the cause and the fix."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -1785,16 +2169,19 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Utilization and waiting",
         "code": "Service rate mu = 10 per day, M/M/1, W = 1 / (mu - lambda)\n\nArrivals  Utilization  Avg time in system\n  5.0        50%         0.2 days\n  8.0        80%         0.5 days\n  9.0        90%         1.0 days\n  9.5        95%         2.0 days\n  9.9        99%        10.0 days",
         "tier": "skip"
       },
       {
+        "part": "deep",
         "h": "Supply planning math",
         "code": "Reorder point (ROP) = expected lead-time demand + safety stock\nSafety stock        = z x std dev of lead-time demand\n\nDemand 40 units/day, lead time 10 days (fixed)\nStd dev of lead-time demand = 30 units, 95% cycle service (z = 1.65)\n\nExpected lead-time demand = 40 x 10   = 400 units\nSafety stock              = 1.65 x 30 = 49.5, round up to 50\nROP                       = 400 + 50  = 450 units\n\nRamp check: 1,200 servers must be installed by week 12.\nInstalls can run in weeks 5 to 12 = 8 weeks.\nRequired rate = 1,200 / 8 = 150 servers per week.\nWith a 4-week supplier lead time, the order for week 12\ninstalls must be placed by week 8.",
         "tier": "skip"
       },
       {
+        "part": "deep",
         "tip": "Safety stock covers variable lead times as well as variable demand. A longer but reliable lead time can need less safety stock than a shorter, erratic one."
       }
     ],
@@ -1875,11 +2262,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you manage risk on a program?",
+        "p": "I keep one RAID log, which lists risks, assumptions, issues and dependencies, each with one owner, and we review it in every status meeting. I write each risk as cause, event and consequence, and the team scores its probability and impact. Each high risk gets a trigger, which is the sign to act, and a planned response. When a trigger fires, the owner runs the response and the risk becomes an issue.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "A risk may happen, while an issue has happened or is certain.",
+          "The responses to a threat are avoid, transfer, mitigate, accept and escalate.",
+          "I set the trigger on an early sign, such as shrinking float or a vendor missing its interim milestones.",
+          "I plan the contingency in advance, so the switch is a decision we already made.",
+          "We agree escalation rules in advance, such as any risk that would move a milestone by more than a week goes to the steering group within one business day."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How does your change control process work?** A written request, then the impact on scope, schedule, cost, resources and quality. The sponsor or change board decides. I record it, update the baseline and tell the people affected.",
+          "**A director asks for a change in the hallway. What do you say?** I log it and say when the impact will be ready. I don't say yes or no on the spot, because informal changes are how scope creeps.",
+          "**A stakeholder wants to skip a compliance control to hit the date. What do you do?** I keep the control and offer a faster path, such as starting the evidence earlier. An exception goes in writing to the person who owns that risk.",
+          "**How do you know a risk response worked?** The trigger measure recovers and the score drops. Then I lower or close the risk and record what we learned.",
+          "**How do you review an incident without blame?** I assume people acted reasonably on what they knew. I look for several contributing factors, and each finding becomes an action with an owner and a due date."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"We accepted the risk, so we can forget it.\" Accepting is not ignoring. The risk stays in the register and is tracked, and it may have a contingency reserve.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Five experts rated it, and the average likelihood is 2.4.\" On a scale of levels 1 to 5, a fraction suggests more precision than the scale has. Agree on one level and record the data behind it.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"The root cause was human error.\" Treat that as a prompt to ask why the error was possible. Look for gaps in the system and the process.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "The RAID log",
         "p": "A RAID log keeps the four things that most often move a plan in one place. Review it in status meetings, not only at kickoff. The test for each line is timing and certainty: a risk is a future event that may not happen, while an issue is already affecting progress.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "What goes in each part",
         "table": {
           "head": [
@@ -1918,6 +2356,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "The risk register",
         "ul": [
           "**Statement**: the event and its consequence, plus the cause when known. An if-then form keeps them apart. Leave the mitigation out of the statement.",
@@ -1930,14 +2369,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Scoring",
         "p": "One open textbook scale uses probability levels 0.05, 0.10, 0.30, 0.50 and 0.70 and impact levels 0.10 to 0.90. The score is probability times impact: 0.50 x 0.70 = 0.35. Bands such as green up to 0.15, orange 0.16 to 0.40 and red 0.41 and above sort the register. If your scale is ordinal (levels 1 to 5), the DoD guide warns against fractional scores such as 2.4, which suggest more precision than the scale has.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "trap": "Averaging the ratings of five experts into a 2.4 likelihood looks rigorous but is not. Agree on one level and record the data behind it."
       },
       {
+        "part": "deep",
         "h": "Putting numbers on risk",
         "tier": "less",
         "ul": [
@@ -1947,6 +2389,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: risk",
         "tier": "more",
         "ol": [
@@ -1957,6 +2400,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Responses to threats",
         "table": {
           "head": [
@@ -1995,17 +2439,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "p": "Opportunities mirror these. Exploit makes the opportunity certain, for example by moving crews to earn an early-finish bonus. Share partners with a party that can capture it. Enhance raises its probability or impact without guaranteeing it. Accept does nothing. The DoD guide uses the words pursue now, defer, reevaluate and reject for the same decision."
       },
       {
+        "part": "deep",
         "trap": "Treating transfer as \"gone\". A contract can move most of the financial risk, but schedule and performance risk cannot be fully transferred, so the risk stays in the register and is monitored. Accepting a risk is not ignoring it either: many programs call it a watch item."
       },
       {
+        "part": "deep",
         "h": "When a risk becomes an issue",
         "p": "When the trigger fires, the owner carries out the planned response and the item moves to the issue log. An issue is characterized by its consequence, not its probability. Issues can also appear with no prior risk, and they can create new risks. Plan the contingency in advance, so the switch is a decision you already made.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Change control",
         "ol": [
           "Submit a change request: what changes, why now, the requester and the owner.",
@@ -2017,14 +2465,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "p": "A change that touches an external interface, such as a power feed shared with a tenant, must be coordinated with and approved by every affected stakeholder, not only your own board."
       },
       {
+        "part": "deep",
         "h": "Escalation thresholds",
         "p": "Agree in advance what goes up and when: for example, any risk that would move a milestone by more than a week goes to the steering group within one business day. The UK Orange Book asks for clear processes to bring significant issues to leaders quickly, with agreed triggers, and for escalation based on agreed criteria.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: change control and escalation",
         "tier": "more",
         "ol": [
@@ -2035,6 +2486,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Controls and compliance in the plan",
         "tier": "more",
         "ul": [
@@ -2046,6 +2498,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: compliance",
         "tier": "more",
         "ol": [
@@ -2056,11 +2509,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Decision log and lessons learned",
         "p": "A decision record states the decision, who decided and who was consulted, the alternatives and the reasoning, so settled questions are not reopened without new facts. Lessons learned are captured throughout the project and applied at the start of new work, not only written at closeout.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Blameless review",
         "ul": [
           "Assume people acted reasonably on what they knew; look for the system and process gaps.",
@@ -2072,11 +2527,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you manage risk on a program?** I keep one RAID log: risks, assumptions, issues and dependencies, each with one owner. I write each risk as cause, event and consequence, for example: if the generator misses its factory test, commissioning slips two weeks. The team scores probability and impact on an agreed scale. Each high risk gets a trigger, the sign to act, and a planned response: avoid, transfer, mitigate, accept or escalate. We review the log in every status meeting, not only at kickoff. When a trigger fires, the owner runs the response and the risk becomes an issue. Changes to the baseline go through a change request and an authorized decision. We also agree escalation rules in advance, so a risk that would move a milestone by more than a week reaches the sponsor within a day."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -2202,11 +2659,62 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "A milestone will slip. How do you tell the leaders?",
+        "p": "I tell them early, in writing, and with options. I change the status to at risk as soon as I know, and the first sentence gives the bottom line, such as the new date and what would prevent it. Then I give the facts, two or three options with cost and time, and the one I recommend. I end with the decision I need, from whom and by when.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "I change the status as soon as I know, because a late red costs more trust than an early at risk.",
+          "The first sentence of a decision request has the ask, the amount, the deadline and the consequence of no decision.",
+          "I tell the people closest to the problem before I escalate, so nobody is surprised.",
+          "Before the meeting, I name the one person who will make the decision.",
+          "After the decision I record it, update the plan through change control, and keep reporting against it."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you influence a team you do not manage?** I build the case in their terms, with data. If we still disagree on a serious trade-off, I escalate to the leader we share.",
+          "**What makes a good escalation?** It says why it matters to that leader, the relevant details, what I tried and what I need. The people involved hear it from me first.",
+          "**Several priorities are due at once. How do you rank them?** By impact, urgency and the critical path. Work that moves the finish date or blocks other teams goes first. I share the ranking so everyone uses the same order.",
+          "**A teammate you do not manage keeps missing dates. When do you bring in their manager?** When a small step we agreed is missed and the plan is at risk. I tell the person first, then give the manager the facts and the effect on dates.",
+          "**A stakeholder asks for extra scope. What do you say?** I don't say yes or no on the spot. I log it, estimate the impact and offer trade-offs: move the date, swap other scope, or defer it."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"I kept it green because the team was still trying.\" Leaders then hear too late to act. Report a significant problem while there is still time to decide.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"I agreed in the hallway and will file the paperwork later.\" Informal changes are a main source of scope creep. Log the request and estimate its impact before anyone agrees.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"Two leaders both wanted to be first, so I picked one.\" That is not yours to decide. Show the trade-off and take it to the leader they share.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Stakeholder analysis",
         "p": "A power/interest grid places each stakeholder by how much authority they have over the project and how much they care about its outcome. The quadrant sets the engagement strategy. Review it as people and priorities change.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "table": {
           "head": [
             "Quadrant",
@@ -2238,11 +2746,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Communication plan",
         "p": "For each person or team, write down what they need, how often and through which channel. Contributors need frequent, work-item detail and the in-the-weeds decisions. Beneficiaries such as leaders, partner teams and sponsors need less frequent, high-level updates: what the project is, goals and milestones, current status, and recent decisions that affect them.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Teams in other time zones and locations",
         "tier": "more",
         "ul": [
@@ -2254,6 +2764,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Status report structure",
         "ol": [
           "**Status and bottom line**: on track, at risk or off track, and the one sentence a reader must know.",
@@ -2264,22 +2775,27 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Sample weekly status",
         "code": "Hall 3 expansion: weekly status, May 12\nStatus: AT RISK (was ON TRACK)\nBottom line: go-live slips from June 2 to June 16 unless\n  we approve $40,000 for temporary cooling by Fri May 16.\n\nWhat changed\n- Chiller vendor moved delivery from May 20 to June 10.\n- Power energized and tested on May 9 (milestone met).\n\nRisks and asks\n- ASK (VP Infra): approve temporary cooling, $40,000, by May 16.\n- RISK: fire sign-off depends on chiller test; owner: site lead.\n\nNext milestones\n- May 19  Temporary cooling installed (owner: facilities)\n- May 23  Fire marshal inspection (owner: site lead)\n- June 2  Customer go-live (owner: PM)\n\nColor rule: GREEN = all milestones on plan. AT RISK = a milestone\nslips without a decision or help. OFF TRACK = a milestone will slip\neven with help.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "tip": "Write the color rule into the report template. When every PM uses the same rule, leaders can compare projects and trust a green."
       },
       {
+        "part": "deep",
         "h": "Writing for executives",
         "p": "Federal plain language guidance says to start with your purpose and the bottom line, put the most important information first, and move background toward the end. For a decision request, the first sentence carries the ask, the amount, the deadline and the consequence of no decision.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "trap": "Keeping a project green \"because the team is still trying\". Significant problems should reach decision makers quickly through agreed triggers, while there is still time to act. A late red costs more trust than an early at risk."
       },
       {
+        "part": "deep",
         "h": "RACI and decision roles",
         "ul": [
           "RACI: Responsible does the work, Accountable has the final say, Consulted gives input before, Informed hears after.",
@@ -2291,6 +2807,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: status and decisions",
         "tier": "more",
         "ol": [
@@ -2301,6 +2818,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Running a meeting that decides",
         "ol": [
           "Before: name the decision, the one approver, the contributors and the due date.",
@@ -2311,11 +2829,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Influence without authority and team conflict",
         "p": "Program managers rarely manage the teams they depend on. Build the case in the other team's terms, with data. If two teams still disagree and a serious trade-off is needed, escalate to the leader they share. GitLab's handbook says a good escalation answers four questions: why it matters to the person you escalate to, the relevant details, what you tried, and what you need. Tell the people involved first, so nobody is surprised. After a decision, people may disagree but still commit.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "One person: low performance, low morale, resistance or doubt",
         "tier": "more",
         "table": {
@@ -2349,9 +2869,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "**Your leadership or management style** is the same skill asked directly. Name your style in one line and prove it with one story. PMI's PMP outline describes leading a team as setting expectations, giving the team room to decide, solving problems, speaking for the team, and choosing a leadership style that fits. For example: I make goals and roles clear, let people choose how they do the work, check progress in the open every week, and step in early when a date or the quality is at risk."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: a teammate who underperforms",
         "tier": "more",
         "ol": [
@@ -2362,14 +2884,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Saying no or negotiating scope",
         "p": "Do not say yes or no to a new request on the spot. Log it, estimate the schedule and cost impact, and offer trade-offs: add it and move the date, swap it for other scope, or defer it. No change should be approved without a trade-off, and the decision is recorded.",
         "tier": "more"
       },
       {
+        "part": "deep",
         "trap": "Agreeing to a request in a hallway or chat and planning to \"file the paperwork later\". Informal changes are a main source of scope creep."
       },
       {
+        "part": "deep",
         "h": "Ranking competing work",
         "tier": "more",
         "ul": [
@@ -2381,6 +2906,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: competing priorities",
         "tier": "more",
         "ol": [
@@ -2390,11 +2916,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**A milestone will slip. How do you tell the leaders?** Early, in writing, and with options. As soon as I know, I change the status to at risk; I do not keep it green while the team keeps trying. The first sentence carries the bottom line, for example: go-live moves from June 2 to June 16 unless we approve temporary cooling by Friday. Then the facts: what happened and what it does to the critical path. Then two or three options with their cost and time, and the one I recommend. Then the decision I need, from whom and by when. I tell the people closest to the problem before I escalate, so nobody is surprised. After the decision I record it, update the plan through change control, and report against it the same way every week."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -2521,6 +3049,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "Which delivery method do you use, and how do you choose?",
+        "p": "I choose by how well the scope is known. When requirements are fixed and the technology is proven, I plan predictively, with a full schedule, a baseline and change control. When users cannot yet say what they need, I work in short cycles with a review at the end of each. Many programs mix both, so the construction keeps milestone gates and the software teams' finished work is evidence at those gates.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Fixed requirements and proven technology fit a predictive plan, such as the fourth copy of an electrical fit-out.",
+          "Unclear scope and high uncertainty fit an adaptive method, such as an internal tool for users who cannot yet state their needs.",
+          "A hybrid program keeps a fixed schedule for the physical work and runs Sprints, which are fixed cycles of one month or less, for the software.",
+          "Each gate is decided on criteria agreed in advance, not on velocity or percent complete.",
+          "Whatever the method, one plan shows the dates, dependencies and risks across all teams."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you run the Scrum events?** Planning sets the Sprint Goal, the Daily Scrum adjusts the plan in 15 minutes, the Review shows finished work to stakeholders, and the Retrospective picks improvements.",
+          "**What is the difference between a program and a project?** A project is temporary work with a unique result. A program manages related projects together, for benefits they would not give one by one.",
+          "**What does a Kanban work in progress (WIP) limit do?** It caps how many items can be in one status. When a column is full, free people help finish existing work instead of starting more.",
+          "**How do you close a project?** Get written acceptance, hand over to a ready team, settle contracts and cost codes, release people and equipment, then hold the lessons-learned session and archive the records."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Ranking teams by velocity, the work a team finishes per Sprint. Each team sizes points its own way, so 62 versus 31 points compares two different units.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Showing a \"90% done\" item at the Sprint Review. An item either meets the Definition of Done, the quality standard for finished work, or it is not part of the Increment.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Predictive, adaptive or hybrid",
         "table": {
           "head": [
@@ -2549,6 +3120,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: choosing and running a method",
         "tier": "more",
         "ol": [
@@ -2559,6 +3131,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Program, project and life cycle",
         "tier": "more",
         "ul": [
@@ -2571,11 +3144,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "The system development life cycle",
         "tier": "less",
         "p": "The **system development life cycle (SDLC)** is the series of phases a system passes through. NIST's glossary, quoting CNSSI 4009, names them: initiation, development and acquisition, implementation, operation and maintenance, and disposal. Teams often split development into requirements, design, build and test. The gates sit between them: test entry and exit criteria, user acceptance, and a go or no-go decision before implementation. In Agile delivery the same steps repeat inside each Sprint. Security work is part of every phase, not a step at the end; NIST's Risk Management Framework is built that way (see Controls and compliance in the plan, in Risk, issues and change control). To answer how it applied to your last project, name the phases, where testing and release were approved, and who signed."
       },
       {
+        "part": "deep",
         "h": "Scrum accountabilities",
         "ul": [
           "**Product Owner**: one person, not a committee. Accountable for Product Backlog management, including ordering it. Others change the backlog by convincing the Product Owner. Only the Product Owner can cancel a Sprint.",
@@ -2586,6 +3161,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Scrum events",
         "tier": "less",
         "table": {
@@ -2618,6 +3194,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "h": "Scrum timeboxes",
         "tier": "skip",
         "table": {
@@ -2650,9 +3227,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "For shorter Sprints, Planning, Review and Retrospective are usually shorter. A two-week Sprint with a 10-hour planning session is a warning sign."
       },
       {
+        "part": "deep",
         "h": "Running each Scrum event",
         "tier": "less",
         "table": {
@@ -2703,9 +3282,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "In Scrum the Scrum Master makes sure the events take place, stay useful and stay in their timebox. A program manager is not a Scrum role; the part you add is the link to other teams and to the program's dates."
       },
       {
+        "part": "deep",
         "h": "Artifacts and commitments",
         "table": {
           "head": [
@@ -2734,12 +3315,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "p": "During a Sprint no changes are made that would endanger the Sprint Goal, but scope may be renegotiated with the Product Owner as the team learns. Work that does not meet the Definition of Done cannot be released or presented at the Sprint Review and returns to the Product Backlog."
       },
       {
+        "part": "deep",
         "trap": "Showing a \"90% done\" item at the Sprint Review. An item either meets the Definition of Done or it is not part of the Increment. Also note: the Scrum Guide says the Sprint Review should never be considered a gate to releasing value."
       },
       {
+        "part": "deep",
         "h": "Kanban basics",
         "ul": [
           "The Kanban Guide names three practices: define and visualize the workflow, actively manage items in it, and improve it.",
@@ -2752,19 +3336,23 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Worked example: lead time and cycle time",
         "code": "Ticket NET-214\nAdded to board:   March 1\nWork started:     March 10\nDone:             March 14\n\nLead time  = March 14 - March 1  = 13 days\nCycle time = March 14 - March 10 =  4 days\n\nSome tools count both the first and the last day,\nso check the tool's rule.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Velocity and forecasting",
         "p": "Velocity is the work a team completes per Sprint, averaged over several Sprints. With 200 points left and an average of 50 points per Sprint, forecast about 4 more Sprints. Velocity is team-specific: it does not measure quality or business value, and a lower velocity does not mean a team is less successful.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "trap": "Ranking teams by velocity. Each team sizes points its own way, so 62 versus 31 points compares two different units."
       },
       {
+        "part": "deep",
         "h": "A release plan across several teams",
         "ul": [
           "Teams on one product share one Product Goal, one Product Backlog and one Product Owner.",
@@ -2775,14 +3363,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "part": "deep",
         "h": "Milestone gates in a hybrid program",
         "p": "Physical work such as construction keeps a predictive schedule with milestone reviews. NASA guidance sets a purpose and entry and success criteria for each review in advance, and tracks the review's action items to closure. Software teams keep their Sprint cadence; their Increments and test results become evidence for the gate. The gate decision rests on the criteria, not on velocity or percent complete.",
         "tier": "less"
       },
       {
+        "part": "deep",
         "tip": "In interviews, describe one gate you ran: the criteria, the evidence you checked, one item that failed, and how it was closed."
       },
       {
+        "part": "deep",
         "h": "Design reviews and the quality plan",
         "tier": "more",
         "ul": [
@@ -2796,6 +3387,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Closing a project or phase",
         "tier": "more",
         "ol": [
@@ -2807,14 +3399,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "PMI's PMP outline of July 2026 lists the same steps under managing project closure: approval of completion by stakeholders, the criteria to close, readiness for transition to operations or the next phase, and closing the lessons learned, procurement, financials and resources. For a construction job, Closeout, from punch list to final payment, in The owner's side of capital projects, has the full list."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**Which delivery method do you use, and how do you choose?** It depends on how well the scope is known. When the requirements are fixed and the technology is proven, such as the fourth copy of an electrical fit-out, I plan predictively: a full schedule, a baseline and change control. When users cannot yet say what they need, such as a new internal tool, I work in short cycles, with a backlog that the product owner orders and a review at the end of each cycle, so we learn early. Many programs mix both. The construction or hardware keeps a fixed schedule with milestone gates, and the software teams run Sprints, with their finished work as evidence at the gates. Whatever the method, I keep one plan that shows dates, dependencies and risks across teams, and I report against it every week."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -2940,6 +3535,50 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you update a schedule each month?",
+        "p": "I update everything to one cut-off date, the data date, using actual dates and remaining durations that I check against the daily reports. Then I schedule and read the new finish, the critical path and the near-critical paths. When work started before its logic allowed, I decide how to treat it and record the setting used. Last, I compare with the baseline and explain each move of the finish in a short narrative.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Every update has one data date, with actual work before it and forecast work after it.",
+          "Actual starts, actual finishes and remaining durations come from the superintendents and foremen, checked against the daily reports.",
+          "After scheduling, I check for actual dates after the data date and for activities that started before their logic allows.",
+          "I compare the finish date, the critical path and the near-critical paths with the last update and with the baseline, the saved copy of the approved plan.",
+          "The narrative says what moved, why, and which actions could win the days back."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**After an update the critical path shows -8 days of float. What does that mean?** The forecast misses the required date by 8 working days. I first rule out a wrong constraint or missing link, then find the activities that drive it.",
+          "**How do you defend your completion forecast?** I separate facts from assumptions, show the driving path and its float, and compare the work rate the forecast needs with the rate achieved so far.",
+          "**What do you know about P6 layouts?** A layout is a saved view of columns, bars, filters, grouping and timescale. I keep one per audience, such as a three-week look-ahead for the field.",
+          "**What goes into a recovery plan?** Options on the driving path, such as resequencing or adding crews, each with days gained, cost and risk. I model them in a copy and recommend one.",
+          "**Which path do you trust when activities use different calendars?** The longest path, the chain that drives the finish. Float is then counted in different working days, so a float threshold can mark the wrong chain."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Moving the baseline to match the forecast. The baseline changes only through change control, for new or reduced scope or a formal replan. Report the slip against it, with the cause and recovery options.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying a schedule is good because it passes the DCMA 14-point assessment, fourteen checks of how a schedule is built. A failed check is a reason to look, and passing all 14 does not prove the schedule is good.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "The parts of a P6 project",
         "tier": "more",
         "ul": [
@@ -2954,11 +3593,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Critical path in P6: float or longest path",
         "tier": "more",
         "p": "The basics of total float, free float and the critical path are in Scope, schedule and critical path. Three points come up with P6. First, an imposed finish date can give the whole critical path **negative float**: -5 days means 5 days must be recovered, or the date must move through change control. Scheduling software marks every activity with zero or negative total float as critical, but GAO warns that with date constraints these can outnumber the activities that really drive the finish, so it prefers the longest path. Second, P6 can mark activities critical by a total float threshold or by the **longest path**, the chain that drives the finish. Third, when activities use different calendars, their float is counted in different working days, so a float threshold can mark the wrong chain. GAO says the longest path is the only sure way to find the driving path in that case."
       },
       {
+        "part": "deep",
         "h": "Layouts, filters and grouping, step by step",
         "tier": "more",
         "ol": [
@@ -2973,6 +3614,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Loading resources and cost",
         "tier": "less",
         "ul": [
@@ -2984,6 +3626,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Earned value inside P6",
         "tier": "less",
         "ul": [
@@ -2994,6 +3637,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Other tools: MS Project and the tools around P6",
         "tier": "less",
         "table": {
@@ -3027,14 +3671,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "tip": "Tools also sit around the schedule. Deltek Acumen, for example, runs checks such as the DCMA 14 points (see Checking a schedule's health), Deltek Cobra runs earned value, and Procore holds the field records such as RFIs and change events. If a posting names a tool you have not used, say so, then name the tool you know that does the same job and what you did in it."
       },
       {
+        "part": "deep",
         "h": "If they ask whether you had P6 training",
         "tier": "less",
         "p": "Answer with what is true, a course or self-taught on real projects, and then prove it with tasks: I can build a schedule from a WBS, link it, load resources, save a baseline, update it on a data date, handle out-of-sequence progress, and report the critical path and float. Offer to show it in a practical test. Hands-on practice: build, baseline and update a small schedule gives you a project to rehearse on."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: P6 layouts and tools",
         "tier": "more",
         "ol": [
@@ -3044,6 +3691,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "A monthly update, step by step",
         "tier": "more",
         "ol": [
@@ -3056,14 +3704,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Out-of-sequence progress: retained logic or progress override",
         "tier": "more",
         "p": "Out-of-sequence progress means an activity started before its logic allows, for example before its finish-to-start predecessor finished. A setting in P6's schedule options decides what happens to its remaining work. **Retained logic** keeps the logic: the remaining work waits until the predecessors finish. **Progress override** ignores the open logic and lets the remaining work go on. A third setting, **actual dates**, schedules with the actual dates entered and can produce negative float when actual dates fall after the data date. If the plan really changed, fix the links. Either way, record which setting the project uses, so every update is computed the same way."
       },
       {
+        "part": "deep",
         "trap": "Moving the baseline to match the forecast. The baseline changes only through change control, for new or reduced scope or a formal replan. Report the slip against the baseline instead, with its cause and the recovery options."
       },
       {
+        "part": "deep",
         "h": "Getting update data you can trust",
         "tier": "more",
         "ul": [
@@ -3075,6 +3726,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "One update rhythm for many project managers",
         "tier": "less",
         "ul": [
@@ -3085,11 +3737,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "The three-week look-ahead",
         "tier": "more",
         "p": "A look-ahead is a short window of the schedule, broken into the tasks crews will do, so that each task can be made ready before its week comes. In the Last Planner System of the Lean Construction Institute (LCI), the look-ahead is where the team finds and removes **constraints**: anything that would stop a task, such as a missing drawing, material, approval or inspection. LCI puts the window at 3 to 12 weeks, with 6 preferred on most projects; interview questions often say three weeks."
       },
       {
+        "part": "deep",
         "ul": [
           "**Who builds it**: the people who direct the work in the field, such as the superintendent and the trade foremen, with the scheduler.",
           "**From the master schedule**: take the activities that fall in the window, split them into tasks of a few days, and keep each task tied to its master activity ID, so its progress flows back into the update. Do not keep a second plan that disagrees with the master.",
@@ -3099,6 +3753,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Schedule KPIs to report each update",
         "tier": "more",
         "table": {
@@ -3142,9 +3797,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "For each KPI that moves, say what it does to the milestone and what you propose. A number without an action is not a report."
       },
       {
+        "part": "deep",
         "h": "A logic revision log",
         "tier": "less",
         "ul": [
@@ -3155,6 +3812,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Defending your completion forecast",
         "tier": "more",
         "ul": [
@@ -3166,6 +3824,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: logic revision and negative float",
         "tier": "more",
         "ol": [
@@ -3175,6 +3834,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: after the P6 test",
         "tier": "more",
         "ol": [
@@ -3184,6 +3844,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Checking a schedule's health",
         "tier": "more",
         "table": {
@@ -3267,14 +3928,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "These are the 14 checks of the **DCMA 14-point assessment**, from the US Defense Contract Management Agency, with the lines given by Deltek Acumen and SmartPM. DCMA introduced it in 2005 for large Department of Defense programs, and its 2012 guidelines are the latest. It is guidance, not an industry standard. GAO calls its thresholds a starting point for analysis, not compliance triggers: a failed check is a reason to look, and passing all 14 does not prove a schedule is good. For CPLI and BEI, below 1.0 means the work is falling behind. Sources put the warning line in different places, at 0.95 or at 1.0 (SmartPM fails CPLI at 0.95 or below), so say which line you use."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you update a schedule each month?** Every update has one cut-off date, the data date. I collect actual start and finish dates and the remaining duration of work in progress from the superintendents and foremen, and I check them against the daily reports. Then I enter the actuals, move the data date and schedule. I look at what changed: the forecast finish, the critical path, the near-critical paths, and any activity that started before its predecessor finished. For that out-of-sequence work I agree with the project manager whether the logic still holds. P6 can keep the logic, with retained logic, or ignore it, with progress override, and I note which one we used. Last, I compare the update with the baseline, explain each move of the finish in a short narrative, and list the actions that could win the days back."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -3291,11 +3955,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "If the interview has a practical test",
         "tier": "less",
         "p": "Some employers add a timed P6 task. No candidate report of one was found; this format is a recruiter's advice to employers that hire data center schedulers. Build a 12-week project of about 30 to 50 activities and save a baseline. Then enter progress: some activities finished early or late, one in progress with more remaining duration than planned, and one late and not started. Schedule again and explain the new finish. The task takes 90 to 120 minutes, plus a 30-minute walk-through. The reviewer checks open ends, unsupported links, too many constraints, calendar errors, float distortion, the data date, out-of-sequence progress and the driving path to turnover. Practice on a small project until you can do this without notes, and ask the recruiter whether the test is in P6 or in Excel."
       },
       {
+        "part": "deep",
         "h": "Hands-on practice: build, baseline and update a small schedule",
         "tier": "more",
         "ol": [
@@ -3309,12 +3975,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "code": "Baseline: finish day 15. Critical: A, B, E, G.\nTotal float: C 2, D 1, F 1.\n\nUpdate at the end of day 8, retained logic\nAct  Start  Finish  Total float\nB      3      9        0   (2 days later than planned)\nC      3     10        2\nD      7     10        2   (last day waits for B)\nE      9     15        0\nF     10     13        2\nG     15     17        0\nFinish: day 17, 2 days behind the baseline. Critical: B, E, G.\n\nProgress override: D finishes on day 9 (float 3).\nThe project finish stays at day 17.\n\nRecovery copy, E = 4 days, retained logic: finish day 15\nagain, but C, D and F now have zero float: every remaining\npath is critical."
       },
       {
+        "part": "deep",
         "p": "A narrative for this update: the forecast finish moved from day 15 to day 17 because B, on the critical path, needs 2 more days than planned. D started before B finished; we used retained logic, so D's last day waits for B, and D still has 2 days of float. A second crew on E would recover the 2 days, but every remaining path would then be critical, so any further slip moves the finish."
       },
       {
+        "part": "deep",
         "tip": "Time yourself. A practical test of this kind runs about 90 to 120 minutes on a larger project (see If the interview has a practical test). When this small one takes you under 30 minutes without notes, build a 30-activity version of a job you know and repeat the steps."
       }
     ],
@@ -3504,6 +4173,50 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "How do you handle a change on a construction job?",
+        "p": "I log the event at once, before anyone knows the price, so the possible cost shows. The subcontractor prices it, and I check the price against the contract and ask whether it also costs time. Then it goes to the owner as a change order request. We bill the extra work only after someone with authority signs the change order.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "A change starts as an event, such as an answer to a written question about the drawings, an owner request or a field condition.",
+          "The event goes in the change log at once, before it is priced.",
+          "The quantities, rates and markups are checked against the contract, and any days claimed are checked against the critical path.",
+          "Extra work is billed only after a signed change order, which amends the contract.",
+          "The log is reviewed every week, so the cost forecast includes pending changes."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What if work must start before the price is agreed?** Get a written directive from someone with authority first. Track the cost of that work from day one, so it can be priced later.",
+          "**How do you decide whether a change order is valid?** Check whether the work is already in the contract, who caused it, whether notice was on time, and whether the backup, rates and days hold up.",
+          "**What does your monthly cost report show?** For each cost code: revised budget, committed cost, actual cost, cost to complete, estimate at completion and variance. Pending changes sit on their own line.",
+          "**Earned value gives a lower estimate at completion than the crew's. Which do you report?** The bottom-up one, built from the crew's estimate of the work left. I explain why it is higher than the trend.",
+          "**The client refuses to sign. What then?** I keep the record and follow the contract's dispute steps. If the work must go on, I get a written directive and track its cost."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Leaving a change off the log until its price is known. Until it is logged, nobody sees the possible cost and the forecast is too low. Log the event first and add the price later.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Taking cost to complete as the budget left over. Revised budget minus actual cost is only what is left to spend. Cost to complete is a new estimate of the remaining work, and it can be larger.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "From event to change order",
         "tier": "more",
         "ol": [
@@ -3516,11 +4229,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "When work must start before the price is agreed",
         "tier": "less",
         "p": "Sometimes changed work has to start before the price is agreed. Common practice is to get a written directive from someone with authority before the work starts, and to track the cost of that work from the first day, so it can be priced later. AIA contract forms call this a construction change directive. This is common practice, not a rule from one source: the change clause of your contract decides. Federal contracts have their own rule on written notice, described in Vendors, contracts and procurement."
       },
       {
+        "part": "deep",
         "h": "Reviewing a change order: is it owed, and is the price right",
         "tier": "more",
         "table": {
@@ -3564,9 +4279,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "**A change for conditions nobody foresaw** gets the same checks, with more weight on the records. In federal construction contracts, FAR 52.236-2 covers two kinds of differing site conditions: hidden physical conditions at the site that differ materially from those shown in the contract, and unknown physical conditions of an unusual nature that differ materially from those ordinarily met in that kind of work. The contractor must give written notice promptly and before the conditions are disturbed; the contracting officer investigates, and if cost or time changes, the contract price or time is adjusted. Without that notice, no adjustment is allowed. In contracts written under the older FAR text, the contracting officer may extend the time for the notice; the overhaul text, which agencies have used by class deviation since 2025, drops that extension, so check which text your contract has. So compare the condition with the contract documents and the site data, such as the soil report, check the notice date against when the area was dug or opened, ask for photos and daily reports, and price it yourself. Other contracts have their own clause; read it."
       },
       {
+        "part": "deep",
         "h": "Value engineering when the client wants to cut cost",
         "tier": "less",
         "ul": [
@@ -3578,6 +4295,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: reviewing change orders",
         "tier": "more",
         "ol": [
@@ -3588,6 +4306,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "The change log",
         "tier": "more",
         "ul": [
@@ -3598,9 +4317,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "trap": "Leaving a change off the log until its price is known. Until it is logged, nobody sees the exposure, and the forecast is too low. Log the event first and add the price later."
       },
       {
+        "part": "deep",
         "h": "The monthly cost report",
         "tier": "more",
         "table": {
@@ -3649,17 +4370,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "trap": "Taking cost to complete as the budget left over. Revised budget minus actual cost is only what is left to spend. Cost to complete is a new estimate of the remaining work, and it can be larger."
       },
       {
+        "part": "deep",
         "h": "Worked example: one cost code",
         "tier": "more",
         "code": "Cost code: electrical rough-in\nRevised budget          $500,000\nActual cost to date     $340,000\nBudget left over        500,000 - 340,000 = $160,000\nCost to complete        $260,000  (the crew's estimate of the work left)\nEAC                     340,000 + 260,000 = $600,000\nVariance                500,000 - 600,000 = -$100,000  (overrun)\n\nEarned value check: the work is 60% done\nEV  = 0.60 x 500,000   = $300,000\nCPI = 300,000 / 340,000 = about 0.882\nBAC / CPI = 500,000 / (300,000 / 340,000) = about $566,700"
       },
       {
+        "part": "deep",
         "p": "The two forecasts differ. `BAC / CPI` assumes the rest of the work goes at today's cost efficiency. The crew's estimate says the remaining work will cost more than that. This is the bottom-up EAC in Budget, earned value and KPIs. Report the bottom-up EAC, and explain why it is higher than the trend."
       },
       {
+        "part": "deep",
         "h": "Cash flow, billing and retainage",
         "tier": "more",
         "ul": [
@@ -3670,6 +4395,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: the monthly cost report",
         "tier": "more",
         "ol": [
@@ -3680,16 +4406,19 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**How do you handle a change on a construction job?** A change usually starts as an event: an RFI answer, an owner request, or a condition found in the field. I log it at once as a potential change, for example a change event in Procore, before anyone knows the price, so the exposure shows. The subcontractor prices it. I check the quantities, rates and markups against the contract, and ask whether it also costs time. Then it goes to the owner as a change order request. Nothing is billed as extra work until a change order is signed by someone with authority to sign it. If the work must start first, I get a written directive. I keep one change log with status, amount, days and next step, and review it weekly, so the forecast includes pending changes."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**Walk me through your monthly cost report.** It answers one question: where will this job finish? For each cost code I show the original budget, approved changes, the revised budget, committed cost in subcontracts and purchase orders, actual cost to date, and the cost to complete. Cost to complete is the work that is left, priced with what we know today, not the budget that is left over. Actual cost plus cost to complete is the estimate at completion, and the revised budget minus that is the variance. I show pending changes on a separate line, so leaders see the risk. For cash flow I spread the remaining cost and billing over the schedule, which gives the S-curve. If billing runs ahead of the work, we are overbilled, and I correct it in the next pay application."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -3796,6 +4525,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "A key delivery will be six weeks late. What do you do?",
+        "p": "I measure what the delay does to the finish date in a copy of the latest schedule, never in the live one. I add the delay as a few linked activities, schedule again, and compare the finish and the critical path before and after. Then I price ways to win the time back, such as a new sequence or more crews. I report the facts, the days lost, the options and my recommendation early.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The delay is modeled in a copy of the latest update, or in a reflection, which is a copy that Primavera P6 makes for testing changes.",
+          "The event goes in as a fragnet, a small set of new or changed activities and links tied into the existing logic.",
+          "The time impact is the difference in the finish date before and after, in working days.",
+          "Recovery starts on the driving path, and each option has a cost and a risk.",
+          "If the delay is not our fault, the analysis supports a request for more time, so I check the contract's notice rule early."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**What do you do first when a trade falls behind?** Verify the cause and size on site with the superintendent and foreman. Then measure it in a copy and ask the trade for a written recovery plan.",
+          "**The delay happened months ago. Is a time impact analysis still right?** Often not, because it looks forward. A windows analysis or an as-planned versus as-built comparison uses what really happened.",
+          "**How does total float differ from free float?** Total float protects the project finish. Free float protects only the start of the next activity.",
+          "**What happens when a slip uses up float?** The finish does not move, but the path has less room and may become critical. The next slip then moves the finish."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Testing a delay in the live schedule. The update then mixes facts with guesses, and nobody can tell which dates are real. Use a copy until the delay has happened or the change is approved.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Cutting inspections or tests to win the days back. A skipped test comes back as rework at turnover. Compress the installation, and keep the tests' durations and witnesses.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Measure the impact: a time impact analysis",
         "tier": "more",
         "ol": [
@@ -3807,9 +4579,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "AACE International's Recommended Practice 52R-06 describes time impact analysis as a forward-looking (prospective) method: you add a modeled event to a schedule that does not yet show it. The practice calls itself a guideline, not a standard. Contracts often define a fragnet as a fragmentary network that shows the sequence of new or revised activities."
       },
       {
+        "part": "deep",
         "h": "Other delay analysis methods, and concurrent delay",
         "tier": "less",
         "table": {
@@ -3853,9 +4627,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "These are the six methods of the Society of Construction Law's Delay and Disruption Protocol (2nd edition, 2017), a UK guidance note; contracts and courts in the US and elsewhere may treat delay differently, so read the contract first. The Protocol says not to wait and see: deal with time as the work goes on. It calls **concurrent delay** two or more delays at the same time, one the owner's risk and one the contractor's, both on the critical path, and says true concurrent delay is rare. Where it happens, the contractor's delay should not reduce the extension of time due, but the contractor recovers extra cost only if it can separate the costs the owner's delay caused. The Protocol also says float is not for the sole use of either party, unless the contract says so."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: delay analysis",
         "tier": "more",
         "ol": [
@@ -3865,14 +4641,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "An undated question list asks the opening question. No report gives what comes next, so the follow-ups above are likely ones, not reported ones."
       },
       {
+        "part": "deep",
         "h": "Recover the time",
         "tier": "more",
         "p": "Start from the driving path to the milestone you care about. The moves are in the table Shortening the schedule in Scope, schedule and critical path: crash (add crews or shifts), fast-track (overlap work), split long activities, and remove lags or constraints that are not real. A new sequence is often the cheapest move, for example installing first the halls whose equipment has arrived. Price each option in cost and risk, and recommend one. Teams use two words for the result: a **recovery schedule** keeps the contract finish by changing the sequence or adding resources, while a **revised schedule** accepts a new finish date. Contracts use these words differently, so check yours."
       },
       {
+        "part": "deep",
         "h": "The first days after a trade falls behind",
         "tier": "more",
         "ol": [
@@ -3885,6 +4664,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: a late delivery on the critical path",
         "tier": "more",
         "ol": [
@@ -3895,6 +4675,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Report it",
         "tier": "more",
         "ul": [
@@ -3905,14 +4686,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "trap": "Testing a delay in the live schedule. The update then mixes facts with guesses, and nobody can tell which dates are real. Use a copy or a reflection, and put the delay into the live schedule only when it has happened or the change is approved."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**A key delivery will be six weeks late. What do you do?** I never test that in the live schedule. I make a copy, or a reflection in P6, and model the delay as a fragnet: a few new activities and links that show the event and tie into the existing logic. I add it to the latest update, schedule again, and compare the finish date and the critical path before and after. The difference is the time impact. Then I look for recovery: a new sequence, more crews, longer shifts or work that can overlap, with the cost of each. I write it up for the project manager with the facts, the days lost, the options and my recommendation. If the delay is not our fault, the analysis supports a request for more time, so I check the notice rules early."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -4007,6 +4791,49 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What is the difference between capex and opex?",
+        "p": "Capex, or capital spending, buys or builds something that lasts more than a year, such as servers or an office fit-out, and its cost is spread over its useful life. Opex, or operating spending, runs the business now, such as rent and subscriptions, and is an expense right away. The accounting team sets the policy. I tag each budget line and ask when I am unsure.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Capex pays for an asset expected to last more than a year, or for work that extends an asset's life.",
+          "Capex is recorded as an asset and depreciated, which means its cost is spread over its useful life.",
+          "Opex is the cost of running the business in the current period, and it is an expense when it is incurred.",
+          "The split matters because companies approve, report and tax the two kinds differently.",
+          "Each budget line has a capital or operating tag and shows budget, committed, actual and forecast every month."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**When does a variance need an explanation?** When it crosses the agreed threshold, for example 10% or $25,000. If a change order will push it past, I explain it before it does.",
+          "**Who decides whether a cost is capital?** Accounting, by its policy. I ask when I am unsure, for example on software, cloud services and small purchases.",
+          "**What does committed mean in a budget report?** Cost agreed in purchase orders and contracts, even if it is not invoiced yet.",
+          "**What do leaders approve before capital is spent?** Usually a capital request with the business case, the cost estimate, the timing of the spending and the expected benefit. A large overrun often needs a new approval."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Waiting for the invoice to record a cost. If work is done in June and invoiced in July, June's actual cost looks too low. Accrue it, which means recording the cost when the work is done.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Calling a repair capex because the equipment is an asset. A repair that only keeps an asset working is an operating expense. Work that extends the asset's life is capital.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Capital or operating",
         "tier": "more",
         "table": {
@@ -4040,9 +4867,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "The split matters because companies approve, report and tax the two kinds differently. Under IRS Publication 946, property must be expected to last more than one year to be depreciated, and a repair that only keeps an asset working is generally deducted at once. Edge cases, such as software, cloud services and small purchases, depend on company policy and accounting standards, so the accounting team decides. Tag each budget line, and ask when unsure."
       },
       {
+        "part": "deep",
         "h": "Track the budget every month",
         "tier": "more",
         "ul": [
@@ -4054,14 +4883,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Worked example: a monthly budget view",
         "tier": "more",
         "code": "Office fit-out program, month 6 of 12 ($ thousands)\n\nLine       Type   Budget  Committed  Actual  Forecast  Variance\nFit-out    Capex     400        380     150       420       -20\nCabling    Capex     120         90      60       110       +10\nLicenses   Opex       60         60      30        60         0\nTotal                580        530     240       590       -10\n\nVariance = budget - forecast.\nFit-out is $20K over: explain it (for example, a change order)\nif it is above the threshold, and say what you will do."
       },
       {
+        "part": "deep",
         "trap": "Waiting for the invoice to record a cost. If a contractor finished $45,000 of work in June and invoices in July, June's actual cost looks $45,000 too low unless you accrue it."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: capex and the monthly budget",
         "tier": "more",
         "ol": [
@@ -4072,16 +4904,19 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Capital approval",
         "tier": "less",
         "p": "Before capital is spent, leaders usually approve a capital request: the business case, the cost estimate, when the money will be spent and the expected benefit. Spending against it is tracked by line, and a large overrun often needs a new approval. Ask how your employer's process works and where its thresholds are."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**What is the difference between capex and opex?** Capital spending buys or builds something that lasts more than a year, such as an office fit-out, servers or a fiber build. It goes on the balance sheet and is depreciated over its useful life. Operating spending runs the business this year: rent, subscriptions, support contracts and repairs. It is an expense right away. The split matters because companies approve, report and tax the two differently, and the accounting team sets the policy, not the project manager. In a program I keep one budget sheet by line, with budget, committed, actual and forecast, and each line tagged capital or operating. Every month I compare actuals with the plan, explain each variance above the threshold, accrue work done but not yet invoiced, and update the forecast."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -4149,11 +4984,55 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What does a Procore administrator do?",
+        "p": "I control who can see and do what in Procore, and I keep project setup the same across jobs. I give access through permissions templates built by role, and people get only the access their work needs. Every new job starts from a project template, so it has the same tools, cost codes and workflows. When someone cannot see a tool, I check their permissions template first.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "Company tools, such as the directory, hold data for the whole account, while project tools, such as the budget, are separate for each project.",
+          "Access comes from a permissions template, a saved set of levels with one level for each tool.",
+          "Templates are built by role, such as superintendent or subcontractor, instead of editing users one by one.",
+          "People get the least access that their work needs.",
+          "A project template gives every new job the same tools, settings, cost codes and workflows."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you keep fifty projects set up the same way?** Every job starts from a project template, and access comes only from role templates. When the standard changes, I change the template and the projects it feeds.",
+          "**How does an RFI connect to cost in Procore?** An RFI is a formal written question about the drawings, specifications or site. A change event can be created from it, which links the question to its cost.",
+          "**What do you set up for RFIs on a new project?** The RFI manager, the assignees and the distribution list. The ball in court field then shows who must act next.",
+          "**How does Procore link to accounting?** Many companies connect it to their accounting system, so commitments, invoices and job costs flow between them. I ask who owns the mapping of cost codes."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Fixing one user when everyone in that role has the same gap. The next person in the role will have the problem too. Fix the permissions template, not the single user.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Treating every access right as a template level. A few tools use role-based privileges set on the user's directory record, for example an accounting approver for the link to accounting.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "Company tools and project tools",
         "tier": "more",
         "p": "Procore has two levels. **Company tools**, such as the directory, hold data for the whole account. **Project tools**, such as RFIs, submittals, the budget and change events, are separate for each project. Procore says an administrator has Admin permission on all company tools, manages user permissions and access, configures the company account, builds company reports, and makes administrative requests to Procore's support, customer success and sales teams."
       },
       {
+        "part": "deep",
         "h": "Permissions",
         "tier": "more",
         "ul": [
@@ -4165,16 +5044,19 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Project templates and tool setup",
         "tier": "more",
         "p": "A **project template** gives every new job the same tools, settings, cost codes and workflows. For RFIs, set the RFI manager, the assignees and the distribution list. Each RFI has a **ball in court** field for the person who must act next, and a status, such as Draft, Open or Closed. An RFI closed straight from Draft gets Closed-Draft. Since January 27, 2025, an RFI moved to the Recycle Bin keeps its status, so an Open RFI stays Open. RFIs deleted before then can still show Recycled. To find deleted RFIs, filter on the Recycle Bin. A change event, or a potential change order, can be created from an RFI, which links the question to its cost. Change orders and cost reports describes what happens next."
       },
       {
+        "part": "deep",
         "h": "The link to accounting",
         "tier": "less",
         "p": "Many companies connect Procore to an accounting system (an ERP), so commitments, invoices and job costs flow between them. Postings for this job ask about that link, for example with Sage Intacct: accounts payable and receivable, job costing, budgeting workflows and reports. Ask which system the employer uses and who owns the mapping of cost codes."
       },
       {
+        "part": "deep",
         "h": "When a user cannot see a tool",
         "tier": "less",
         "ol": [
@@ -4185,6 +5067,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: permissions and setup",
         "tier": "more",
         "ol": [
@@ -4194,9 +5077,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "No candidate report asks about Procore permissions or project setup, but four Procore administrator postings name them. The follow-ups above are likely ones, not reported ones."
       },
       {
+        "part": "deep",
         "h": "A mock Procore demo for a construction team",
         "tier": "less",
         "ol": [
@@ -4208,21 +5093,25 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Certification",
         "tier": "less",
         "p": "As of December 2026, Procore's admin certification is a self-paced course in three parts: configure company settings; configure users and projects; manage tools and data. Each part ends with a final exam, and passing all three earns the Procore Admin certificate. The one administrator posting checked listed it as preferred, not required."
       },
       {
+        "part": "deep",
         "h": "Procore's AI tools",
         "tier": "less",
         "p": "As of December 2026, Procore sells **Procore AI** in Digital Coworker packages, generally available since July 2026: ready-made agents, such as Deep Search, RFI and Daily Log, and in the Enterprise package **Agent Studio** to build your own. An agent here is an AI helper that carries out one task. The 2025 launch used the names Procore Helix and Procore Assist, and its Agent Builder takes no new activations."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**What does a Procore administrator do?** I own who can see and do what, and I keep project setup the same across jobs. Access is set with permissions templates at two levels: company tools, such as the directory, and project tools, such as RFIs, submittals, the budget and change events. Each tool gets None, Read Only, Standard or Admin. A granular permission adds one extra action to a Read Only or Standard user without making that person an admin. I give people only the access their work needs, and I build templates by role, such as superintendent or subcontractor, instead of editing users one by one. I keep project templates, so every new job starts with the same tools, cost codes and workflows. When someone cannot see a tool, I check the template first."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [
@@ -4330,6 +5219,50 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "blocks": [
       {
+        "h": "Short answer",
+        "ask": "What drives a data center construction schedule?",
+        "p": "Power drives it in most cases. The main path runs through electrical equipment that takes months to make and deliver, such as switchgear and generators, then setting it and switching on permanent power. Commissioning, the staged testing, comes last and ends with the whole facility tested together. Installed does not mean ready to test, so I schedule the tests, the test equipment and the people as real activities.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The main path starts with long-lead electrical equipment, such as switchgear, generators, transformers and uninterruptible power supply (UPS) systems.",
+          "Permanent power has to be energized before the systems can be started up and tested.",
+          "Commissioning runs from factory tests at Level 1 to the integrated systems test at Level 5.",
+          "Each test is an activity with its own duration, predecessors, equipment and people.",
+          "Lead times change with the market, so I ask the supplier and quote them with a date."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**The switchgear is set on Friday. Can its functional test start on Monday?** Only if the steps between are done: installation checks, energization, startup and pre-functional checks. The test equipment, technicians and witnesses must also be booked.",
+          "**Who decides that the integrated test can start?** One named person, on criteria written beforehand: Level 4 tests passed or open items accepted, no top-priority issues, an approved procedure, and equipment and people booked.",
+          "**Why does a late Level 4 test matter so much?** Level 4 tests each system on its own. The integrated test needs everything before it finished, so a late Level 4 test moves Level 5.",
+          "**Why build the cooling plant early?** Its own tests need permanent power, and the halls need cooling before load banks, a kind of test equipment, heat them.",
+          "**How do you connect a new phase to live halls?** Shut down one path under a written procedure while the other carries the load. Keep the window short and agree it with the customer."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying the equipment is installed, so it is ready to test. Energization, startup checks, load banks, technicians and witnesses still have to come first, and each needs its place in the schedule.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Assuming commissioning level names mean the same on every job. They vary by client, and some sources describe seven stages, 0 to 6. Read the job's commissioning plan.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "part": "deep",
         "h": "What drives the schedule",
         "tier": "more",
         "flow": [
@@ -4343,6 +5276,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "cap": "Power usually drives the main path. Lead times change with the market, so ask the supplier and quote them with a date. The parts of the power chain are in Data center and colocation basics."
       },
       {
+        "part": "deep",
         "h": "Commissioning levels",
         "tier": "more",
         "table": {
@@ -4375,9 +5309,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "part": "deep",
         "p": "Sources agree on Level 1 and Level 5. IFMA and JLL describe seven stages, 0 to 6, with design at 0 and handover to operations at 6. Level names vary by client and are not Uptime Tiers, so read the job's commissioning plan."
       },
       {
+        "part": "deep",
         "h": "Plan the tests as work",
         "tier": "more",
         "ul": [
@@ -4387,14 +5323,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "The go or no-go decision before energization and before the integrated test, the readiness tracker, and what to do when a test fails, such as cooling that does not recover after a utility-loss test, are in Commissioning: test scripts, failed tests and turnover."
       },
       {
+        "part": "deep",
         "h": "When equipment is late",
         "tier": "more",
         "p": "Trace what the late item feeds: which halls, which systems and which tests. Model the delay in a copy of the schedule, as in Delays and recovery schedules. Then resequence: commission first the halls whose equipment has arrived, move crews, or overlap tests where the commissioning plan allows. Tell the customer early if a turnover date moves."
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: what drives a data center schedule",
         "tier": "more",
         "ol": [
@@ -4405,6 +5344,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "MEP coordination and clashes",
         "tier": "less",
         "ul": [
@@ -4416,6 +5356,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: a tight interface in a data hall",
         "tier": "less",
         "ol": [
@@ -4425,11 +5366,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Owner-furnished equipment, from receipt to warranty",
         "tier": "less",
         "p": "Under OFCI, owner furnished and contractor installed, the owner buys long-lead gear such as switchgear, generators and UPS systems, and the contractor installs it. Each handoff needs a named owner in the contract, agreed in writing before the gear ships: who witnesses the factory test, who books the delivery, who receives it and inspects it for damage, who stores and protects it on site, who sets and connects it, who brings the vendor's technician for startup, and when the warranty starts. Settle the warranty start in writing, because months can pass between delivery and use. The contract terms for equipment buys, such as OFCI, change orders and back charges, are in Procurement and sourcing."
       },
       {
+        "part": "deep",
         "h": "Checking a design and judging materials",
         "tier": "less",
         "ul": [
@@ -4440,6 +5383,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Follow-up chain: design, procurement and materials",
         "tier": "less",
         "ol": [
@@ -4449,11 +5393,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "Power and cooling: the order of work for a reliability target",
         "tier": "less",
         "p": "The redundancy target, such as N+1 or 2N, decides what must be built and tested before load arrives; the levels are in Redundancy: what each level survives, in Data center and colocation basics. Plan the order so each path can be energized and tested on its own and then together."
       },
       {
+        "part": "deep",
         "ol": [
           "**Permanent power first**: the utility service and the medium-voltage switchgear, then the transformers, so that the plant can run on permanent power and not on temporary generators.",
           "**Path A, then path B**, each from the switchgear to the UPS and the floor distribution, each started up and tested on its own before the next one is connected.",
@@ -4463,9 +5409,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "p": "On a campus built in phases, the halls already in use must keep running while the next phase is tied in. Each tie-in to live equipment needs a planned shutdown of one path with a written method of procedure, while the other path carries the load. For that window the live halls run on one path, so keep it short and agree it with the customer."
       },
       {
+        "part": "deep",
         "h": "Live electrical work during a build or an emergency",
         "tier": "less",
         "ul": [
@@ -4477,6 +5425,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "What makes a hyperscale program different",
         "tier": "less",
         "ul": [
@@ -4487,21 +5436,25 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "part": "deep",
         "h": "EPC sequencing in the schedule",
         "tier": "less",
         "p": "In engineering, procurement and construction (EPC) work, the schedule links the three. An equipment order cannot be placed before its specification is issued; the foundations and connections need the vendor's certified drawings; construction needs drawings issued for construction; and installation waits for delivery. So model engineering deliverables, the purchase order, vendor drawings, fabrication, the factory test and shipping as activities with links, not as dates on a list. A late drawing then shows its real effect on the delivery and the install."
       },
       {
+        "part": "deep",
         "h": "What interviewers look for",
         "tier": "less",
         "p": "Postings for data center TPM jobs ask for a working knowledge of construction milestones and of how they move other dates, such as network deployment. One forum account of a data center program manager loop (2023) says interviewers expect a solid grasp of the domain and of how your work affects other teams, not expert depth, and that a round may ask you to plan a program's phases and workstreams. That is one report, so treat it as a hint."
       },
       {
+        "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**What drives a data center construction schedule?** Power. The main path usually runs through long-lead electrical equipment, such as switchgear, generators, transformers and UPS systems, then setting that equipment, permanent power and energization, and then commissioning. Commissioning has levels. Level 1 is the factory witness test before the equipment ships. Level 2 checks the delivery and installation. Level 3 is startup and pre-functional checks. Level 4 tests each system on its own, and Level 5 is the integrated systems test, where the whole facility runs together and failures, such as a utility outage, are simulated. Installed does not mean ready to test, so I schedule the tests, the test equipment and the people as real activities. If one piece of switchgear is late, I trace which halls and tests it feeds and resequence around them."
       },
       {
+        "part": "deep",
         "h": "Key terms",
         "tier": "more",
         "ul": [

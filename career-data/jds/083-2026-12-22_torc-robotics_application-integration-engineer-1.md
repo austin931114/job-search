@@ -8,7 +8,7 @@
 - **Pay:** $89,600 - $107,500 USD, plus bonus and stock options
 - **Job ID:** 103063 (Greenhouse 8924000002)
 - **Posted:** 2026-11-02 (Greenhouse first published); updated 2026-11-30
-- **Clearance:** none. No ITAR or citizenship line in the posting. The form asks a U.S. export control question (Cuba, Iran, North Korea, Syria, Crimea/Donetsk/Luhansk).
+- **Export control:** the form asks a U.S. export control question (Cuba, Iran, North Korea, Syria, Crimea/Donetsk/Luhansk).
 - **Fetched:** 2026-12-22 from the Greenhouse public API
 
 ---

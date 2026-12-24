@@ -8,7 +8,7 @@
 - **Pay:** not posted ("competitive salaries")
 - **Job ID:** Lever 18d7cb7c-61de-4e0d-abc6-03a744006a92 (department Client Success, team Shared Services, Full Time)
 - **Posted:** 2026-12-22 (Lever createdAt). Still open on 2026-12-23 (the Lever API lists it)
-- **Schedule:** "Client Care is open 24/7, shifts may vary." Flexible schedule and on-call "may be required". No citizenship, clearance or sponsorship wording.
+- **Schedule:** "Client Care is open 24/7, shifts may vary." Flexible schedule and on-call "may be required".
 - **Fetched:** 2026-12-23 from the Lever public API (api.lever.co/v0/postings/rainfocus) and the Lever apply page
 
 ---

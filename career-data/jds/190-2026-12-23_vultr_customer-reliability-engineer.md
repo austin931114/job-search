@@ -9,7 +9,7 @@
 - **Job ID:** Ashby 32789093-2cfc-4a66-a657-3e28bb21c9d3 (full time)
 - **Posted:** 2026-12-23 (Ashby publishedAt 14:28 UTC). Listed on Vultr's Ashby board on 2026-12-23
 - **Schedule:** "4 × 10-hour days including weekends (Sun–Wed or Wed–Sat), aligned to the assigned customer's business day and time zone", plus the pod's weekly on-call rotation "(about one week in three)"
-- **Clearance:** none stated. No citizenship wording. Background check only after an offer is extended and accepted.
+- **Checks:** Background check only after an offer is extended and accepted.
 - **Fetched:** 2026-12-23 from Ashby's public job board API (api.ashbyhq.com/posting-api/job-board/Vultr) and Ashby's public job-posting data for the form
 
 ---
