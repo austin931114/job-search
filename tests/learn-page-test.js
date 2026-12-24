@@ -486,6 +486,17 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   const cited = parse(L.rest(r, null, Object.assign({}, m, { ideas: [], sources: '<ol><li>S</li></ol>' })));
   same('the sources of the short items are closed at the end of the last ones', [cited.querySelectorAll('summary').filter((s) => text(s) === 'Sources').length, text(cited.querySelector('[data-part="say"] .fold summary'))], [1, 'Sources']);
   check('each task says what kind it is', tree.querySelectorAll('[data-part="cases"] small').every((s) => Object.keys(A.KINDS).map((k) => A.KINDS[k]).concat('Choose, calculate or write').indexOf(text(s)) >= 0));
+  // What the rows to say ask for, in the real topics: a command, a query, a sentence, or two of them.
+  const titles = {}, false_ = [];
+  topics.forEach((x) => A.loadMore(x));
+  topics.map((x) => [x, A.more(x)]).filter((x) => x[1].say.length).forEach(([x, more]) => {
+    const name = text(parse(L.rest(L.run(L.read('?topic=' + x + '&end=1')), null, more)).querySelector('[data-part="say"] summary')).replace(/ \d+$/, ''), c = more.say.map((y) => plain(y.c || '')).filter(Boolean);
+    titles[name] = (titles[name] || 0) + 1;
+    if (/sentence/.test(name) !== c.length < more.say.length || /command|query/.test(name) !== c.length > 0 || (/query/.test(name) && !/select/i.test(c[0]))) false_.push(x + ': ' + name);
+  });
+  none('the title of the rows to say fits what they hold', false_);
+  check('and there is more than one title', Object.keys(titles).length > 3, JSON.stringify(titles));
+  same('the title for queries with a definition among them', L.sayTitle([{ q: 'Q', c: '<code>select 1</code>' }, { q: 'Q', c: '' }]), 'Write the query, or answer in one sentence');
   same('an address finds an item by its first words, or by nearly all of its words', [L.item(m, 'short', 'two port'), L.item(m, 'see', 'three'), L.item(m, 'short', 'port 53')], [1, 2, 1]);
   same('and none when the words or a number do not fit, or the part is empty', [L.item(m, 'short', ''), L.item(m, 'short', 'port 54'), L.item(m, 'short', 'quite another text'), L.item({ short: [] }, 'short', 'two')], [-1, -1, -1, -1]);
 }
