@@ -95,7 +95,7 @@ main h1:focus { outline: none; }
       var it = l[i], at = Date.now(), opts, segs = l.map(function (x, n) { return '<i class="' + (n < i ? 'on' : n === i ? 'now' : '') + '"></i>'; }).join('');
       opts = k === 'pairs' ? P.shuffle(['a', 'b']).map(function (c) { return [c, it[c].t]; }) : W.scale.map(function (s, n) { return [String(n + 1), s]; });
       put('<div class="stepline"><button type="button" class="stop">Stop</button><span class="where">' + (i + 1) + ' of ' + l.length + '</span><span class="segs" aria-hidden="true">' + segs + '</span></div>' +
-        '<article class="q"><h1>' + (k === 'pairs' ? 'Which one is more like you?' : esc(it.t)) + '</h1>' + (k === 'pairs' ? '' : '<p class="hint">How much is this like you?</p>') + '<div id="opts">' +
+        '<article class="q ' + k + '"><h1>' + (k === 'pairs' ? 'Which one is more like you?' : esc(it.t)) + '</h1>' + (k === 'pairs' ? '' : '<p class="hint">How much is this like you?</p>') + '<div id="opts">' +
         opts.map(function (x) { return '<button type="button" class="opt" data-c="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div></article>');
       document.title = PART[k].name;
       main.querySelector('.stop').onclick = function () { if (had.length) result(k, had); else { history.replaceState(null, '', P.href(PAGE)); home(); } };

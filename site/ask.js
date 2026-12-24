@@ -965,8 +965,9 @@
   }
   function started(o, num) { var x = progressOf(o, num); return !!x && !!(x.keys.length || x.ticks.length || x.flows.length); }
   // Starts a set or a plan again. Gives a function that puts everything back, or null when there is nothing to start again.
+  // Its back is the same as data, so that the next page can offer Undo too (unreset).
   function reset(o, num) {
-    var x = progressOf(o, num), k = key(o), now = Date.now(), was = { at: {}, ticks: {}, flows: {} };
+    var x = progressOf(o, num), k = key(o), now = Date.now(), was = { at: {}, ticks: {}, flows: {} }, undo;
     if (!x || !(x.keys.length || x.ticks.length || x.flows.length)) return null;
     P().update(function (st) {
       var R = st.resetAt = st.resetAt || {}, m = (st.planDone || {})[k] || {};
@@ -975,15 +976,20 @@
       x.flows.forEach(function (id) { was.flows[id] = st.flows[id]; delete st.flows[id]; });
     });
     useLog(RAW);
-    return function () {
-      P().update(function (st) {
-        var R = st.resetAt = st.resetAt || {}, all = st.planDone = st.planDone || {}, m = all[k] = all[k] || {}, f = st.flows = st.flows || {};
-        x.keys.forEach(function (r) { if (was.at[r]) R[r] = was.at[r]; else delete R[r]; });
-        x.ticks.forEach(function (t) { m[t] = was.ticks[t]; });
-        x.flows.forEach(function (id) { f[id] = was.flows[id]; });
-      });
-      useLog(RAW);
-    };
+    undo = function () { unreset(undo.back); };
+    undo.back = { x: x, k: k, set: num ? plan(o).sets[num - 1].key : '', was: was };
+    return undo;
+  }
+  function unreset(b) {
+    P().update(function (st) {
+      var R = st.resetAt = st.resetAt || {}, all = st.planDone = st.planDone || {}, m = all[b.k] = all[b.k] || {}, f = st.flows = st.flows || {};
+      b.x.keys.forEach(function (r) { if (b.was.at[r]) R[r] = b.was.at[r]; else delete R[r]; });
+      b.x.ticks.forEach(function (t) { m[t] = b.was.ticks[t]; });
+      // The page that offers Undo has begun the set again: that new, empty session goes.
+      Object.keys(f).forEach(function (id) { var s = f[id].set; if (s && s.plan === b.k && (!b.set || s.key === b.set)) delete f[id]; });
+      b.x.flows.forEach(function (id) { f[id] = b.was.flows[id]; });
+    });
+    useLog(RAW);
   }
   // RAW: the whole log as it was given last, with what was answered since.
   var RAW = [];
@@ -1111,7 +1117,7 @@
 
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
-    mark: mark, unmark: unmark, reset: reset, started: started, counted: counted, saidNow: saidNow, statsNow: statsNow, itemsNow: itemsNow, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
+    mark: mark, unmark: unmark, reset: reset, unreset: unreset, started: started, counted: counted, saidNow: saidNow, statsNow: statsNow, itemsNow: itemsNow, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
     hasChart: function (ref) { return !!chartKey(ref); }, 'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
   };
 })();

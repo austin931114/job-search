@@ -654,9 +654,11 @@
       if (!window.DATA_FILES) { report(['data/files.js']); indexRoles(); fn(R); return; }
       var need = opts.need || [];
       fetchFiles(kinds(['base'].concat(need, opts.gloss && !opts.more && need.indexOf('terms') < 0 ? ['terms'] : [])), function () {
-        if (indexed) { more(); return; }
-        indexed = true;
-        function on() { indexRoles(); flush(); more(); }
+        // A page can ask twice. The second one waits too, until the role and what other devices changed are known.
+        if (indexed === true) { more(); return; }
+        if (indexed) { indexed.push(more); return; }
+        indexed = [more];
+        function on() { var w = indexed; indexed = true; indexRoles(); flush(); w.forEach(function (f) { f(); }); }
         // What other devices changed is here before the page draws.
         if (served()) fetchFiles(['sync.js'], function () { if (window.Sync) window.Sync.start(on); else on(); }); else on();
       });
@@ -691,11 +693,64 @@
     d.innerHTML = '<div class="head"><div><h2>' + esc(x.title) + '</h2>' + (x.sub ? '<p>' + esc(x.sub) + '</p>' : '') + '</div><button type="button" class="btn" data-close>Close</button></div><div class="in"></div><div class="foot"></div>';
     d.fill = function (html, foot) { d.querySelector('.in').innerHTML = html; d.querySelector('.foot').innerHTML = foot || ''; };
     d.fill(x.html || '<p class="muted">Loading.</p>', x.foot);
-    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) closeSheet(); });
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) leave(d, function () { if (open === d) closeSheet(); }); });
     d.addEventListener('close', function () { if (open === d) closeSheet(); });
     (x.inside || document.body).appendChild(d);
+    grab(d, closeSheet);
     d.showModal();
     return d;
+  }
+  // On a phone a sheet comes from the bottom edge, and goes back there. calm: the reader asked for less motion, or the browser can't.
+  function calm(d) { return !d.animate || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function low() { return !!window.matchMedia && window.matchMedia('(max-width: 34rem)').matches; }
+  // leave(d, done): the way out of a sheet after a tap, the way it came. The page behind it can be used at once: what moves away is a
+  // picture of the sheet. Escape and a tap on something inside are without it.
+  function leave(d, done) {
+    var r, g, at;
+    if (calm(d) || !d.open) { done(); return; }
+    r = d.getBoundingClientRect(); at = d.scrollTop; g = d.cloneNode(true);
+    done();
+    g.removeAttribute('open'); g.removeAttribute('aria-label'); g.inert = true; g.setAttribute('aria-hidden', 'true');
+    [].forEach.call(g.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+    g.style.cssText = 'display:block;position:fixed;z-index:60;margin:0;pointer-events:none;transition:none;max-height:none;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    document.body.appendChild(g); g.scrollTop = at;
+    g.animate(low() ? [{ transform: 'none' }, { transform: 'translateY(100%)' }] : [{ opacity: 1 }, { opacity: 0, transform: 'translateY(8px)' }], { duration: low() ? 200 : 120, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' }).onfinish = function () { g.remove(); };
+  }
+  // grab(d, done): a sheet on a phone follows the finger that pulls its head. Let go: it closes when the pull goes that way, or springs
+  // back, with the speed of the finger, and can be caught again on its way.
+  function grab(d, done) {
+    var head = d.querySelector('.head'), y = 0, hold = null, frame = 0;
+    if (!head || !window.PointerEvent || !window.requestAnimationFrame) return;
+    function put(v) { y = Math.max(0, v); d.style.transform = y ? 'translateY(' + y + 'px)' : ''; }
+    function spring(to, speed, end) {
+      var from = y - to, w = 2 * Math.PI / 0.3, k = speed + w * from, t0 = 0;
+      function step(t) {
+        t0 = t0 || t; t = (t - t0) / 1000;
+        var left = (from + k * t) * Math.exp(-w * t);
+        if (Math.abs(left) < 0.5 && t > 0.05) { put(to); if (end) end(); return; }
+        put(to + left); frame = window.requestAnimationFrame(step);
+      }
+      frame = window.requestAnimationFrame(step);
+    }
+    head.addEventListener('pointerdown', function (e) {
+      if (!low() || !e.isPrimary || e.target.closest('button, a, input, select')) return;
+      window.cancelAnimationFrame(frame); d.style.transition = 'none';
+      hold = { at: e.clientY - y, was: [[e.timeStamp, e.clientY]] };
+      head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!hold) return;
+      put(e.clientY - hold.at);
+      hold.was = hold.was.filter(function (p) { return e.timeStamp - p[0] < 100; }).concat([[e.timeStamp, e.clientY]]);
+    });
+    function drop(e) {
+      if (!hold) return;
+      var p = hold.was[0], ms = e.timeStamp - p[0], speed = ms > 0 && e.type === 'pointerup' ? (e.clientY - p[1]) / ms * 1000 : 0, h = d.offsetHeight, away = speed >= 0 && y + speed * 0.499 > h / 2;
+      hold = null;
+      if (calm(d)) { if (away) done(); else put(0); return; }
+      spring(away ? h : 0, speed, away ? done : null);
+    }
+    head.addEventListener('pointerup', drop); head.addEventListener('pointercancel', drop);
   }
   // panel(tabs, label): what stands beside or under an answer, as tabs [key, name, html, number]. One tab alone is a heading with
   // its text. Nothing in it opens further. learn.html fills its panel itself, when a tab is chosen.
@@ -743,7 +798,7 @@
   }
 
   window.Prep = {
-    sheet: sheet, closeSheet: closeSheet, get sheetNow() { return open; }, panel: panel, pane: pane, areas: areas,
+    sheet: sheet, closeSheet: closeSheet, grab: grab, leave: leave, get sheetNow() { return open; }, panel: panel, pane: pane, areas: areas,
     putList: putList, getList: getList, startRun: startRun, wrote: wrote, get run() { return run; }, get broken() { return broken; },
     ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
     load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,

@@ -27,6 +27,7 @@
   /* The session */
   #run .stepline { margin-bottom: 0.75rem; }
   #run .stop { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; cursor: pointer; }
+  #title { margin: 0 0 0.6rem; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem); line-height: 1.2; letter-spacing: -0.017em; }
   #typeTag { margin: 0 0 0.25rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
   #exhibit:empty, #verdict:empty, #more:empty, #prog:empty { display: none; }
   /* Not the marked words in a text: they are buttons too, and would push the lines apart. */
@@ -42,7 +43,7 @@
     #run .exhibit th:first-child, #run .exhibit td:first-child { padding-left: 0; white-space: normal; }
   }
   #verdict, #body, #reply, #fb { scroll-margin-top: 7rem; }
-  #acts { margin-top: 1rem; }
+  #run .has .not, #fb .not { color: var(--warn); font-weight: 600; }
   #more { margin-top: 1.25rem; }
   #more .src { margin: 1rem 0 0; }
   #run .has { margin: 0.4rem 0 1rem; padding-left: 1.2rem; }
@@ -107,7 +108,7 @@
     <div class="stepline"><button type="button" class="stop" id="quit">End</button><button type="button" class="jump" data-step="menu" aria-haspopup="dialog"><span class="where" id="pos"></span></button><div id="prog"></div></div>
     <div class="card"><div class="beside"><div class="ask">
       <p id="typeTag"></p>
-      <h2 id="title"></h2>
+      <h1 id="title"></h1>
       <div class="q-text" id="scenario"></div>
       <div id="exhibit" data-nogloss></div>
       <p class="muted small" id="srcTop"></p>
@@ -115,13 +116,13 @@
       <div id="verdict"></div>
       <div id="body"></div>
       <div id="fb"></div>
-      <div class="row" id="acts">
-        <button type="button" class="primary" id="submit">Check my answer</button>
-        <button type="button" class="primary hidden" id="next">Next</button>
-        <button type="button" class="hidden" id="redo">Change my answer</button>
-      </div>
       <div id="more"></div>
       </div></div>
+    </div>
+    <div class="dock" id="acts">
+      <button type="button" class="btn hidden" id="redo">Change my answer</button>
+      <button type="button" class="btn primary" id="submit">Check my answer</button>
+      <button type="button" class="btn primary hidden" id="next">Next</button>
     </div>
   </div>
 
@@ -586,7 +587,7 @@ Prep.ready(function (R) {
       try { ok = c.len ? (n >= c.len[0] && n <= c.len[1]) : c.not ? !(new RegExp(c.not, fl).test(text)) : new RegExp(c.re, fl).test(text); }
       catch (e) { ok = false; }
       if (ok) got++; else miss.push(c.label);
-      h += '<li><span class="' + (ok ? 'ok">Found' : 'no">Missing') + '</span> ' + P.fmt(c.label) + (c.len ? ' (yours: ' + n + ')' : '') + '</li>';
+      h += '<li><span class="' + (ok ? 'ok">Found' : 'not">Not found') + '</span> ' + P.fmt(c.label) + (c.len ? ' (yours: ' + n + ')' : '') + '</li>';
     });
     return { got: got, miss: miss, html: h + '</ul>' };
   }
@@ -605,7 +606,7 @@ Prep.ready(function (R) {
   }
   function showWrite() {
     var id = cur.id, isCode = /^(sql|script)$/.test(cur.type), len = (cur.checks || []).some(function (c) { return c.len; });
-    $('body').innerHTML = '<textarea id="reply"' + (isCode ? ' class="code" autocapitalize="off" autocomplete="off" spellcheck="false"' : ' spellcheck="true"') + ' placeholder="' +
+    $('body').innerHTML = '<label class="mine" for="reply">Your ' + noun(cur) + '</label><textarea id="reply"' + (isCode ? ' class="code" autocapitalize="off" autocomplete="off" spellcheck="false"' : ' spellcheck="true"') + ' placeholder="' +
       (cur.type === 'design' ? 'Write your answer here, or say it out loud.' : 'Write your ' + noun(cur) + ' here.') + ' It\'s saved as you type."></textarea>' + (len ? '<p class="muted small" id="wc"></p>' : '') +
       (cur.hint ? help('Show a hint', '<p>' + P.fmt(cur.hint) + '</p>') : '') + (terminal() ? help('Try it in a real terminal', terminal()[2]) : '');
     var ta = $('reply');
@@ -620,7 +621,7 @@ Prep.ready(function (R) {
     ta.readOnly = true;
     [].forEach.call($('body').querySelectorAll('.help, #wc'), function (x) { x.remove(); });
     if (ta.scrollHeight) { ta.style.minHeight = '0'; ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 4, 320) + 'px'; }
-    ta.classList.toggle('hidden', !own);
+    ta.classList.toggle('hidden', !own); $('body').querySelector('.mine').classList.toggle('hidden', !own);
     $('redo').textContent = own ? 'Change my ' + noun(cur) : 'Write it myself';
     $(own ? 'reply' : 'fb').scrollIntoView({ block: 'start' });
   }
@@ -642,7 +643,7 @@ Prep.ready(function (R) {
     // The good answer stands under the points. A text and a long script are the first tab under them.
     shut = cur.type === 'write' || cur.model.length > 700;
     model = (shut ? '' : '<h3>A good ' + w + '</h3>' + code(cur.model)) + (cur.e ? '<p>' + P.fmt(cur.e) + '</p>' : '');
-    $('fb').innerHTML = (own ? result(band(c.got, n, cur.type === 'write' ? 2 : 1), c.got + ' of ' + n + ' points found.', cur.type === 'write' ? 'The page looks for words, so it can miss a point that you made in other words.' : 'The page doesn\'t run your ' + w + ', so compare it with the good one.') + c.html
+    $('fb').innerHTML = (own ? result(c.got === n ? 'good' : 'note', c.got + ' of ' + n + ' points found.', cur.type === 'write' ? 'The page looks for words, so it can miss a point that you made in other words.' : 'The page doesn\'t run your ' + w + ', so compare it with the good one.') + c.html
       : '<h3>What a good ' + w + ' has</h3>' + points(names)) + model;
     more([shut && ['good', 'A good ' + w, cur.type === 'write' ? prose(cur.model) + '<p class="muted small">' + P.esc(MODEL_HINT[home(cur)] || 'Compare the structure with yours.') + '</p>' : code(cur.model)],
       cur.result && ['result', sql ? 'The result' : 'What it prints', sql ? '<div data-nogloss>' + P.table(cur.result) + '</div>' : code(cur.result)], terminal(), ownChecks(), feedback(sql ? 'Please review my SQL for a practice task for this role: %. Say whether it returns the expected result on the sample rows, name any bug, and show the smallest fix.'
@@ -662,7 +663,7 @@ Prep.ready(function (R) {
       sql && cur.setup && ['terminal', 'Run it yourself', '<p class="small">Paste this into <code>sqlite3</code> or a PostgreSQL database, then your query.</p>' + code(cur.setup)],
       feedback('Please review my answer to a practice ' + (sql ? 'SQL' : 'design') + ' question for this role: %. Be direct. Say what an interviewer would mark down, what is missing, and rewrite the weakest part.', cur.checks.map(function (c) { return '- ' + c; }).join('\n') + '\n\nA GOOD ' + w.toUpperCase() + '\n' + cur.model)]);
     hide('submit'); hide('redo', false); locked(own);
-    $('acts').insertAdjacentHTML('afterbegin', '<button type="button" id="saveR" class="primary">Save my score</button>');
+    $('acts').insertAdjacentHTML('beforeend', '<button type="button" id="saveR" class="btn primary">Save my score</button>');
     $('saveR').addEventListener('click', function () {
       var all = [].slice.call($('rub').querySelectorAll('input')), got = all.filter(function (x) { return x.checked; }).length;
       all.forEach(function (x) { x.disabled = true; });

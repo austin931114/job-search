@@ -93,14 +93,17 @@
     <div id="qHead"><span class="tag" id="qTopic"></span><span id="qFrom"></span></div>
     <p class="small muted" id="qNote"></p>
     <div class="card">
+      <div class="ask">
       <p class="small again hidden" id="qAgain"></p>
-      <div class="q-text" id="qText"></div>
+      <div class="q-text" id="qText" role="heading" aria-level="1"></div>
       <div id="qEx"></div>
       <p class="q-hint" id="qHint"></p>
+      </div><div class="do">
       <div id="qOpts"></div>
       <div id="qFeedback"></div>
       <p class="muted conf-hint hidden" id="confHint" role="status"></p>
       <p class="small muted kbd-hint" id="kbdHint">Keys: <span class="kbd">A</span> to <span class="kbd">D</span> or <span class="kbd">1</span> to <span class="kbd">4</span> to choose, then <span class="kbd">S</span> if you are sure, <span class="kbd">N</span> if not sure, <span class="kbd">G</span> if you guess. <span class="kbd">Enter</span> shows the options and goes on.</p>
+      </div>
       <div class="q-bar">
         <button id="prev">Back</button>
         <div class="act">

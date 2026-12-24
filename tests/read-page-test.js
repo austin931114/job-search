@@ -175,7 +175,7 @@ async function run(browser, base, name, size, check) {
   check(say('... where every choice can be read as a whole'), !(await cut()).length, (await cut()).join(', '));
   check(say('... and which stays open after a change, with the focus where it was'), await visible('dialog[open]') && await p.evaluate(() => document.activeElement.getAttribute('data-pin')) === 'bgp' && /^2 changes/.test(await p.textContent('.reset')));
   await p.tap('dialog [data-close]'); await p.waitForTimeout(100);
-  check(say('... and closes back to its topic'), !(await p.$('dialog')) && await p.evaluate(() => document.activeElement.getAttribute('data-mine')) === 'hybrid');
+  check(say('... and closes back to its topic'), !(await p.$('dialog[open]')) && await p.evaluate(() => document.activeElement.getAttribute('data-mine')) === 'hybrid');
   check(say('... and nothing is wider than the screen'), await wide() <= 0, await wide());
   await pick('[data-part="ex"]', '15');
   await p.tap('[data-tab="read"]'); await p.waitForSelector('[data-v]'); await p.tap('[data-v="15"]'); await p.waitForSelector('.k'); await settled();

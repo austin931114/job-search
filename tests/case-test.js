@@ -284,9 +284,9 @@ KINDS.forEach((k) => {
   t.go(-1);
   same('back from there is the last task', t.at('.where'), 'Task ' + n + ' of ' + n);
   const later = goto('case.html?again=1', t.local);
-  same('again=1 opens the ones rated Not yet', [later.at('.where'), later.at('.name')], ['Find the cause', text(parse(t.w.Ask['case'](t.w.Ask.topic('dns').cases[2]).title))]);
+  same('again=1 opens the ones rated Not yet', [later.at('.where'), later.at('.q h1')], ['Find the cause', text(parse(t.w.Ask['case'](t.w.Ask.topic('dns').cases[2]).says))]);
   check('the first screen of the page has them too', /Rated Not yet/.test(text(goto('case.html', t.local).main)));
-  same('a new visit starts with the ones not done well, and each of them says its kind', goto('case.html?topic=dns', t.local).at('.name'), 'Find the cause. ' + later.at('.name'));
+  same('a new visit starts with the ones not done well, and each of them says its kind, but not the name that gives the cause away', goto('case.html?topic=dns', t.local).at('.name'), 'Find the cause');
 }
 
 // ---------------------------------------------------------------- the end of a fault: its cause, what showed it, the fix, the words

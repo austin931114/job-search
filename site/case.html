@@ -84,7 +84,6 @@ code.long span { white-space: nowrap; }
   .q.open .beside .who { display: block; }
   .answer > div > .steps .pair { display: block; } .answer > div > .steps .pair > p { margin-top: 0.1rem; }
   .beside > .do > #answer > .answer, .beside > .do > #answer > .prompt:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-  main.one:has(> .topics) { max-width: 76rem; }
 }
 @media (max-width: 40rem) { .q pre { padding: 0.65rem 0.75rem; font-size: 0.75rem; } .brief pre { font-size: 1rem; } }
 </style>
@@ -146,11 +145,16 @@ code.long span { white-space: nowrap; }
   }
   function example(t) { return t.example ? '<div class="ex' + (brief(t) ? ' brief' : '') + '">' + (t.kind === 'design' ? t.example : lines(t.example)) + '</div>' : ''; }
   // many: this task is one of several, so the top line has the count and not the kind.
+  // The name of a fault can give its cause away ("The name does not resolve"), so it comes with the answer.
+  function name(t, y, many) {
+    var title = t.title.replace(/^(Live round|Simulation) \d+: /, '');
+    return t.kind === 'fault' && !y.open ? (many ? '<i>' + esc(t.kindName) + '</i>' : '') : (many ? '<i>' + esc(t.kindName) + '.</i> ' : '') + title.charAt(0).toUpperCase() + title.slice(1);
+  }
   function problem(t, y, many) {
-    var title = t.title.replace(/^(Live round|Simulation) \d+: /, ''), ex = early(t) ? example(t) : '';
-    return '<p class="name">' + (many ? '<i>' + esc(t.kindName) + '.</i> ' : '') + title.charAt(0).toUpperCase() + title.slice(1) + '</p>' + (brief(t) ? ex : '') + (rule(t) ? '<p class="rule">' + t.first + '</p>' : '') +
+    var ex = early(t) ? example(t) : '';
+    return '<p class="name">' + name(t, y, many) + '</p>' + (brief(t) ? ex : '') + (rule(t) ? '<p class="rule">' + t.first + '</p>' : '') +
       '<p class="who">' + (/^[^.!?]*\?$/.test(plain(t.says)) ? 'They ask:' : 'They say:') + '</p><h1 tabindex="-1"' + (plain(t.says).length > 110 ? ' class="long"' : '') + '>' + t.says + '</h1>' + (brief(t) ? '' : ex) +
-      (t.kind === 'write' && (!y.open || y.draft) ? '<textarea class="code" id="draft" aria-label="Your answer" spellcheck="false" autocomplete="off" autocapitalize="off">' + esc(y.draft || '') + '</textarea>' : '');
+      (t.kind === 'write' && (!y.open || y.draft) ? '<label class="mine" for="draft">Your answer</label><textarea class="code" id="draft" spellcheck="false" autocomplete="off" autocapitalize="off">' + esc(y.draft || '') + '</textarea>' : '');
   }
   // Short names of steps stand in front of their text. Commands and words to say get their own column on a wide screen.
   function flat(t) { return t.steps.every(function (s) { return !s.cmd && (!s.tells || t.kind === 'design' || plain(s['do']).length <= 60); }); }
@@ -286,10 +290,11 @@ code.long span { white-space: nowrap; }
     if (Y.secs == null) Y.secs = Math.round((Date.now() - since) / 1000);
     Y.from = Y.open; Y.open = all || !T.sim ? n : Y.open + 1;
     if (Y.open === n && Y.run) stop();
-    if (field && !Y.draft) field.parentNode.removeChild(field);
+    if (field && !Y.draft) { if (field.previousElementSibling && field.previousElementSibling.className === 'mine') field.parentNode.removeChild(field.previousElementSibling); field.parentNode.removeChild(field); }
     if (card) card.className = 'q open';
     save();
     box.innerHTML = answer(T, Y);
+    if (main.querySelector('.ask .name')) main.querySelector('.ask .name').innerHTML = name(T, Y, S.list.length > 1);
     document.getElementById('dock').innerHTML = dock(T, Y);
     A.fix(box);
     bring(box, T.sim ? document.getElementById('new') : box.querySelector('.answer'));

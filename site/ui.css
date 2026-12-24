@@ -1,6 +1,7 @@
 /* The shared look of the question pages: home, plan, learn, mock, practice, topics. Loaded after style.css, whose colors it uses. */
 main.one { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem 7rem; }
 main.one:not(:has(.dock)) { padding-bottom: 2.5rem; }
+main.one:has(> .hidden > .dock) { padding-bottom: 2.5rem; }
 main.one select, main.one textarea, main.one input { font-size: 1rem; } /* below 16 px, Safari zooms in on the field */
 main.one > h1 { margin: 0.25rem 0 0.35rem; }
 main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
@@ -260,7 +261,7 @@ dialog.sheet { width: min(46rem, calc(100vw - 2rem)); max-height: min(52rem, cal
 .what .m.ok { color: var(--good); font-weight: 600; }
 .what .m.ny { color: var(--warn); font-weight: 600; }
 .what .m.act { color: var(--accent); font-weight: 600; }
-.sheet .foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 1rem -1.25rem 0; padding: 0.8rem 1.25rem max(0.8rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); background: var(--bg); }
+dialog.steps .foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 1rem -1.25rem 0; padding: 0.8rem 1.25rem max(0.8rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); background: var(--bg); }
 .sheet .foot:empty { padding: 0.25rem; border: 0; }
 .sheet .foot .quiet { display: inline-flex; align-items: center; min-height: 44px; }
 .going .gone { margin: 0; padding: 1.1rem 1.15rem; color: var(--muted); font-size: 0.95rem; }
@@ -294,7 +295,17 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
 .which select { max-width: 100%; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--hair-strong); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; }
 .which select { -webkit-appearance: none; appearance: none; padding-right: 2.4rem; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
 
-@media (max-width: 34rem) { dialog.sheet { width: 100vw; max-height: 88dvh; padding-bottom: 0; } }
+@media (max-width: 34rem) {
+  dialog.sheet { width: 100vw; max-height: 88dvh; padding-bottom: 0; }
+  /* The sheet comes from the bottom edge. Its head has a handle, and follows the finger (grab in common.js). */
+  dialog.steps { transition: opacity 180ms ease-out, transform 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+  @starting-style { dialog.steps[open] { opacity: 1; transform: translateY(100%); } }
+  dialog.steps .head { padding-top: 1.35rem; touch-action: none; }
+  dialog.steps .head::before { content: ""; position: absolute; top: 0.5rem; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--hair-strong); }
+}
+dialog.steps::backdrop { transition: opacity 180ms ease-out; }
+@starting-style { dialog.steps[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { dialog.steps { transition: opacity 120ms ease-out; } @starting-style { dialog.steps[open] { opacity: 0; transform: none; } } }
 
 /* On a computer the page uses the width: two columns, each as wide as text reads well */
 /* What stands beside or under an answer (panel in practice.js, and learn.html). */
@@ -327,7 +338,7 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
 @media (min-width: 46rem) {
   .areas2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
   .areas2 > .pane { display: block; position: sticky; top: 4.75rem; box-sizing: border-box; max-height: calc(100dvh - 6rem); overflow: auto; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
-  .areas2 > .rows2 [aria-pressed="true"], .areas2 > .rows2 [aria-pressed="true"]:hover { background: var(--accent-soft); color: var(--accent); }
+  .areas2 > .rows2 [aria-pressed="true"], .areas2 > .rows2 [aria-pressed="true"]:hover { background: var(--accent-soft); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 }
 @media (min-width: 66rem) {
   .areas2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -338,7 +349,6 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
 }
 /* One question on a computer: the panel stands beside the answer and scrolls by itself. The question keeps its place. */
 @media (min-width: 66rem) {
-  main.one:has(> .q), main.one:has(> #run:not(.hidden)) { max-width: 84rem; padding-left: 2rem; padding-right: 2rem; }
   .answer:has(> .extra):not(.beside .answer) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
   .answer:not(.beside .answer) > .extra { position: sticky; top: 5rem; box-sizing: border-box; max-height: calc(100dvh - 11.5rem); margin: 0; padding-left: 2.5rem; border-left: 1px solid var(--hair); overflow: auto; overscroll-behavior: contain; }
   .answer:not(.beside .answer) > .extra > .pick.four { position: sticky; top: 0; z-index: 1; background: linear-gradient(var(--hover), var(--hover)), var(--card); }
@@ -346,7 +356,6 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
   .beside { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 2.5rem; align-items: start; }
   .beside > .ask { position: sticky; top: 5rem; box-sizing: border-box; max-height: calc(100dvh - 11.5rem); overflow: auto; }
   .beside > .do { padding-left: 2.5rem; border-left: 1px solid var(--hair); }
-  main.one:has(> .past), main.one:has(> .last > .rest > .extra) { max-width: 80rem; padding-left: 2rem; padding-right: 2rem; }
   /* The end of a topic: what to do next on the left, more on the topic on the right. */
   .last:has(> .rest > .extra) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(7, auto) 1fr; gap: 0 2.5rem; align-content: start; }
   .last:has(> .rest > .extra) > * { grid-column: 1; justify-self: start; }
@@ -354,13 +363,12 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
   .last > .rest:has(> .extra) { grid-column: 2; grid-row: 1 / span 8; justify-self: stretch; margin-top: 0.5rem; }
   /* The last screen: what to do next on the left, what to look at again on the right. */
   main.one:has(> .score):has(> .again), #done:has(> .again:not(.hidden)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; gap: 0 2.5rem; align-content: start; }
-  main.one:has(> .score):has(> .again), main.one:has(> #done:not(.hidden) > .again:not(.hidden)) { max-width: 76rem; }
   main.one:has(> .score) > *, #done > * { grid-column: 1; }
   main.one:has(> .score) > .stepline, #done > .stepline { grid-column: 1 / -1; }
   main.one:has(> .score) > .again, #done > .again { grid-column: 2; grid-row: 2 / span 6; align-self: start; }
 }
 @media (min-width: 66rem) {
-  main.one:has(> .nextup):has(> #going > *), main.one:has(> #what):has(> #going > *), main.one:has(> .nextup):has(> .pick.four) { display: grid; gap: 0 2.5rem; max-width: 80rem; align-content: start; padding-left: 2rem; padding-right: 2rem; }
+  main.one:has(> .nextup):has(> #going > *), main.one:has(> #what):has(> #going > *), main.one:has(> .nextup):has(> .pick.four) { display: grid; gap: 0 2.5rem; align-content: start; }
   /* The start page */
   main.one:has(> .nextup):has(> #going > *) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; }
   main.one:has(> .nextup):has(> #going > *) > * { grid-column: 1; }
@@ -377,5 +385,70 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
   main.one:has(> .nextup) > .pick.four { grid-area: 2 / 2; margin-bottom: 1rem; align-self: start; }
   main.one:has(> .nextup) > #list { grid-area: 3 / 2 / span 2; }
   main.one:has(> .nextup):has(> .pick.four) > .none { grid-column: 2; }
-  main.one:has(> #all) { max-width: 76rem; }
 }
+
+dialog.steps:has(> .foot) { padding-bottom: 0; }
+.ask .name:empty { display: none; }
+.mine { display: block; margin: 0 0 0.35rem; font-weight: 600; }
+.startover { margin: 0.75rem 0 1.25rem; }
+
+/* ---------- one width for every page on a computer ----------
+   The name of the site, the titles and the texts start at the same left edge on every page. No page is a narrow column in the middle
+   of an empty screen: what to do is on the left, what belongs to it on the right. A text line stays at 37rem or less. */
+@media (min-width: 66rem) {
+  :root { --side: max(2rem, calc((100vw - 92rem) / 2 + 2rem)); }
+  body > header.top { padding-left: var(--side); padding-right: var(--side); }
+  main.one { max-width: 92rem; padding-left: 2rem; padding-right: 2rem; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
+  main.one:not(:has(> .nextup)) > .pick.four, #start > .pick.four, #setup > .pick.four, #quiz .q-text { max-width: 46rem; }
+  main.one > #going:empty { display: none; }
+  /* The start page: the next set, and beside it the other ways to go on */
+  main.one:has(> .nextup):has(> #going:empty) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, auto) 1fr; gap: 0 2.5rem; align-content: start; }
+  main.one:has(> .nextup):has(> #going:empty) > * { grid-column: 2; }
+  main.one:has(> .nextup):has(> #going:empty) > .nextup { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+  main.one > #find:has(> h2) { max-width: 46rem; }
+  /* Practice without an open one: what and how on the left, how many and the button on the right */
+  main.one:has(> #what):has(> #going:empty) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; gap: 0 2.5rem; align-content: start; }
+  main.one:has(> #what):has(> #going:empty) > * { grid-column: 1; }
+  main.one:has(> #what):has(> #going:empty) > #count { grid-column: 2; grid-row: 2 / span 2; align-self: start; position: sticky; top: 5rem; }
+  /* A topic: what it is and Start on the left, its questions on the right */
+  main.one:has(> .tools):has(> .rows2.long) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(8, auto) 1fr; gap: 0 2.5rem; align-content: start; justify-items: start; }
+  main.one:has(> .tools):has(> .rows2.long) > * { grid-column: 1; }
+  main.one:has(> .tools):has(> .rows2.long) > .rows2.long { grid-column: 2; grid-row: 2 / span 8; justify-self: stretch; margin-top: 0.5rem; }
+  /* Words: the words on the left, the letters on the right */
+  main.one > .find { max-width: 46rem; }
+  #lists:has(> #all) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 2.5rem; align-items: start; }
+  #lists > #all { grid-column: 2; grid-row: 1; padding-top: 0; }
+  #lists:not(:has(> #all)) .words { columns: 2; column-gap: 0; column-rule: 1px solid var(--hair); }
+  #lists .words li { break-inside: avoid; }
+  /* Work Styles */
+  main.one:has(> .pick.many):has(> .extra) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; gap: 0 2.5rem; align-content: start; }
+  main.one:has(> .pick.many):has(> .extra) > * { grid-column: 1; }
+  main.one:has(> .pick.many):has(> .extra) > .extra { grid-column: 2; grid-row: 2 / span 6; margin: 0; }
+  .q.pairs #opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .q.pairs #opts .opt { margin: 0; }
+  /* The first screens of Quick quiz and Tasks: the plan on the left, the other choices on the right */
+  #choose:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
+  #choose > :first-child { grid-row: 1 / span 9; }
+  #choose > :not(:first-child) { grid-column: 2; }
+  #setup > #options, #start > #options, #setup > #mine, #start > #mine { max-width: 60rem; }
+  /* A quick quiz: the question stays on the left, the options and the reasons are on the right */
+  #quiz > .card:has(#qOpts > *) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 2.5rem; align-items: start; }
+  #quiz > .card:has(#qOpts > *) > .ask { position: sticky; top: 5rem; box-sizing: border-box; max-height: calc(100dvh - 11.5rem); overflow: auto; }
+  #quiz > .card:has(#qOpts > *) > .do { padding-left: 2.5rem; border-left: 1px solid var(--hair); }
+  /* Its last screen: what comes next on the left, what to read again on the right */
+  #results:has(#rMissed > *):not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; gap: 0 2.5rem; align-content: start; }
+  #results:has(#rMissed > *) > * { grid-column: 1; }
+  #results:has(#rMissed > *) > .stepline { grid-column: 1 / -1; }
+  #results:has(#rMissed > *) > #rMissed { grid-column: 2; grid-row: 2 / span 5; align-self: start; }
+  #results:has(#rMissed > *) > #rOthers { grid-column: 2; }
+  #results:has(#rMissed > *) > .extra { grid-column: 1 / -1; }
+  .last > .nextup { max-width: 46rem; }
+  /* How to answer: two columns of text */
+  .q.method { columns: 2; column-gap: 3rem; }
+  .q.method > * { break-inside: avoid; }
+  .q.method > h2 { break-after: avoid; }
+  main.one > .q > .choose, main.one > .q > .hint { max-width: 46rem; }
+}
+/* A phone in a session: the menu goes up with the page, so that the question and the answer have the screen. */
+@media (max-width: 47.99rem) { body:has(.dock, .q-bar):not(:has(.hidden .dock, .hidden .q-bar)) > header.top { position: static; } }

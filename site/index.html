@@ -147,10 +147,10 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
   function instead(text, rows) { return rows ? '<div class="ss-g" role="group" aria-label="Employers and jobs"><p class="ss-h">Employers and jobs</p>' + rows + '</div>' : '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '". Try a job title, such as data analyst.</p>'; }
   // also: a second interview for a plan, so the time left is known.
   function picker(p, also) {
-    return '<span class="lab">The job</span><div id="job">' + job(p.job, also) + '</div>' +
-      '<div id="round"' + (hasRound(p.job) ? '' : ' hidden') + '><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div>' +
+    return '<div class="cols"><div><span class="lab">The job</span><div id="job">' + job(p.job, also) + '</div>' +
+      '<div id="round"' + (hasRound(p.job) ? '' : ' hidden') + '><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div></div><div>' +
       (also ? '' : '<span class="lab" id="l-time">Time left</span>' + buttons(window.PLANS.times, 'time', p.time) + '<div id="focus">' + focus(p) + '</div><p class="does" id="does" role="status">' + result(p) + '</p>') +
-      '<p class="say" id="say" role="status"></p><p><button type="button" class="btn big primary" id="make">' + (also ? 'Add it to my plan' : 'Make my plan') + '</button></p>';
+      '<p class="say" id="say" role="status"></p><p><button type="button" class="btn big primary" id="make">' + (also ? 'Add it to my plan' : 'Make my plan') + '</button></p></div></div>';
   }
   function title(p) {
     var c = !p.o.mix && p.o.card && SP.card(p.o.card);

@@ -76,16 +76,17 @@
       (x ? parts(x) + '<h3>' + esc(x.f.steps[x.i].name) + ': ' + n + ' of ' + now.of + ' done</h3>' : '') +
       '<ol class="all">' + now.items.map(function (y, i) {
         return '<li><button type="button" data-jump="' + i + '"' + (i === now.at ? ' aria-current="true"' : '') + '><i class="' + (y.state || '') + '">' + (i + 1) + '</i><span class="t"><span>' + y.text + '</span>' + (y.topic ? '<small>' + esc(y.topic) + '</small>' : '') + '</span><span class="m">' + (y.note || (y.state ? NAME[y.state] : i === now.at ? 'Now' : '')) + '</span></button></li>';
-      }).join('') + '</ol>';
+      }).join('') + '</ol>' + (set ? '<div class="foot">' + window.Practice.resetButton(x.f, x.id) + '</div>' : '');
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
       var b = e.target.closest('button'), i;
-      if (e.target === box || (b && b.hasAttribute('data-close'))) { close(); return; }
+      if (e.target === box || (b && b.hasAttribute('data-close'))) { if (window.Prep.leave) window.Prep.leave(box, close); else close(); return; }
       if (!b || !b.hasAttribute('data-jump')) return;
       i = Number(b.getAttribute('data-jump')); close();
       if (i !== now.at) now.go(i);
     });
     box.addEventListener('close', function () { close(); });
+    if (window.Prep.grab) window.Prep.grab(box, close);
     box.showModal();
     var at = box.querySelector('[data-jump="' + now.at + '"]');
     if (at && at.scrollIntoView) at.scrollIntoView({ block: 'center' });

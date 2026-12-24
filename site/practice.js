@@ -258,7 +258,7 @@
         var about = l.map(function (y) { return { t: topicFor(y), on: y.quiz ? y.y.checked || (y.y.picked || []).length : y.r }; }).concat(topicsIn(f).map(function (t) { return { t: t, n: 0 }; }));
         cb('<p>' + (f.name && !f.set ? P.esc(f.name) + '. ' : '') + 'Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.</p>' + topicList(about, l.length ? 'answered so far' : '') +
           (f.steps.length > 1 ? '<h3>Parts</h3><ol class="what">' + f.steps.map(function (s, j) { return line('<b>' + P.esc(s.name) + '</b>', far[j].done ? 'Done' : far[j].n ? far[j].n + ' of ' + far[j].states.length + ' answered' : j === i ? 'next' : s.line.replace(/\.$/, '')); }).join('') + '</ol>' : '') +
-          (rows.length ? '<h3>' + P.esc(step.name) + '</h3>' + lines(rows) : ''), off('flow', x.id));
+          (rows.length ? '<h3>' + P.esc(step.name) + '</h3>' + lines(rows) : ''), resetButton(f, x.id) + off('flow', x.id));
       }, { src: false });
     });
   }
@@ -335,10 +335,38 @@
       if (a && b && a.outerHTML !== b.outerHTML && !a.contains(document.activeElement) && !a.querySelector('details[open]')) a.replaceWith(b);
     });
   }
+  // Starting a set again, from inside it (owner, 2026-12-24: the button on the plan alone was hard to find): in the list of its questions
+  // (steps.js), on its last screen and in the details of its card. It is done at once, the set opens at its first question, and that page offers Undo (offerUndo).
+  function resetButton(f, id) { return f && f.set ? '<button type="button" class="btn" data-again-set="' + P.esc(id) + '">Reset this set</button>' : ''; }
+  function resetSet(o, num) {
+    var undo = A().reset(o, num);
+    if (undo) try { sessionStorage.setItem('resetUndo', JSON.stringify({ o: o, num: num, back: undo.back })); } catch (e) { /* no storage: without Undo */ }
+    location.href = setHref(o, num, true);
+  }
+  // On the first page of a set that was just reset.
+  function offerUndo() {
+    var b = null;
+    if (!flowNow()) return;
+    try { b = JSON.parse(sessionStorage.getItem('resetUndo')); sessionStorage.removeItem('resetUndo'); } catch (e) { return; }
+    function say() { if (window.Marks) window.Marks.toast('Set ' + b.num + ' starts again.', function () { A().unreset(b.back); location.href = A().href.plan(b.o); }); }
+    if (b) { if (window.Marks) say(); else P.fetchFiles(['marks.js'], say); }
+  }
+  (function () {
+    var b = null; try { b = sessionStorage.getItem('resetUndo'); } catch (e) { /* no storage */ }
+    if (b && window.Ask && window.Ask.ready) window.Ask.ready(function () { setTimeout(offerUndo, 0); });
+  })();
+  if (document.addEventListener) document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-again-set]'), f = b && (P.load().flows || {})[b.getAttribute('data-again-set')];
+    if (f && f.set) resetSet(f.set.o, f.set.num);
+  });
   function inSet() { var x = flowNow(); return !!x && !!x.f.set; }
   // The card at the end of a part, or '' when this page is not part of such a practice. It also notes that the part is done.
   // early: the part was ended before its last question, so it does not count.
   function flowCard(early) {
+    var h = flowNext(early), x = flowNow();
+    return h && x && x.f.set ? h + '<p class="startover">' + resetButton(x.f, x.id) + '</p>' : h;
+  }
+  function flowNext(early) {
     var x = flowNow(), f = x && x.f, i = x && x.i, k, n, s, set;
     if (!x) return '';
     if (!early && !partDone(f, i)) {
@@ -610,7 +638,7 @@
 
   function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, resetButton: resetButton, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

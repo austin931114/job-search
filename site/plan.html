@@ -189,7 +189,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
     }
     // The next set, with the ways that the reader chose for sets: one tap starts it, or goes on where it was left.
     var n = window.Practice.next(p.o);
-    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + A.repeat(A.due(now, p.o).length, p.o), '', n.count, n.segs);
+    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + (n.set && A.started(p.o, n.set) ? '<button type="button" class="linkish"' + data('reset', n.set) + '>Reset this set</button>' : '') + A.repeat(A.due(now, p.o).length, p.o), '', n.count, n.segs);
   }
 
   // ------------------------------------------------------------ the sets
@@ -199,7 +199,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // A set that was tapped: its questions, and the way to practice them. foot: the buttons.
   function foot(p, s) {
-    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="linkish"' + data('reset', s.num) + '>Reset this set</button>' : '');
+    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="btn"' + data('reset', s.num) + '>Reset this set</button>' : '');
   }
   function inside(p, s) {
     return '<p class="mixed">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul>';
