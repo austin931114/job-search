@@ -166,8 +166,10 @@ Prep.ready(function (R) {
           '<button type="button" data-set-mode="' + esc(id) + '" data-m="' + (m === 'deep' ? 'quick' : 'deep') + '">' + (m === 'deep' ? 'Quick review instead' : 'Deep dive instead') + '</button></li>';
       }).join('') + '</ul>';
     }
+    // The next block to learn also says how many questions its quiz brings back. For a later block the number would still change.
+    var nextLearn = plan.blocks.filter(function (b) { return b.type === 'learn' && b.quizN && !SP.done(o, b.key); })[0];
     function learn(b) {
-      var say = b.pieces.filter(function (p) { return p.say; }), nb = SP.backIds(o, plan, b, st).length;
+      var say = b.pieces.filter(function (p) { return p.say; }), nb = b === nextLearn ? SP.backIds(o, plan, b, st).length : 0;
       var links = b.pieces.map(function (p, i) { return link(SP.stepHref(o, b, p), 'Learn: ' + name(p.id) + (p.of > 1 ? ', part ' + p.part + ' of ' + p.of : ''), i === 0); }).join('') +
         (b.quizN ? link(SP.quizHref(o, b, b.subjects, b.quizN), (SP.score(o, b) ? 'Quiz again: ' : 'Quiz: ') + M.plural(b.quizN, 'question')) : '') +
         say.map(function (p) { return link(SP.stepHref(o, b, p, p.follow || p.story ? '#say' : '#drill'), say.length > 1 ? 'Say: ' + name(p.id) : 'Say it out loud'); }).join('');
@@ -181,7 +183,7 @@ Prep.ready(function (R) {
       var title = { review: b.short ? 'Redo what you missed' : 'The end of the day: redo what you missed', again: 'Test yourself on everything so far', second: 'Test yourself on day ' + ((b.dayN || 2) - 1), morning: 'The morning of the interview' }[b.type];
       var what = { review: 'Redo the questions you missed, then say again the answers you were unsure of. Nothing new.', again: 'A mixed quiz on everything so far, then say the follow-ups of one block again.',
         second: 'Before anything new: a quiz on the day before. Testing it again a day later is what makes it stay.', morning: 'Redo your missed questions, at most 10, and read the card again. Nothing new.' }[b.type];
-      if (x && x.ids.length) what += ' To redo now: ' + [x.today ? x.today + ' missed today' : '', x.older ? x.older + ' missed before today' : '', x.again ? x.again + ' right since, to answer once more' : ''].filter(Boolean).join(', ') + '.';
+      if (x && x.ids.length) what += ' So far: ' + [x.today ? x.today + ' missed today' : '', x.older ? x.older + ' missed before today' : '', x.again ? x.again + ' right since, to answer once more' : ''].filter(Boolean).join(', ') + '.';
       else if (x) what += x.answered ? ' Nothing to redo so far.' : ' Nothing answered yet: the questions you miss in the blocks above come here.';
       var links = !redo ? link(SP.quizHref(o, b, b.subjects, 20), 'Quiz: 20 questions', true)
         : x.ids.length ? link(SP.redoHref(o, b, x.ids), 'Redo ' + M.plural(x.ids.length, 'question'), true) : b.subjects.length ? link(SP.quizHref(o, b, b.subjects, n), 'Quiz: ' + n + ' questions', true) : '';

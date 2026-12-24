@@ -322,8 +322,9 @@ The site no longer cites the Proskauer piece on stay-or-pay terms (January 2026)
 - Labor Department: final rule on who is an employee and who is an independent contractor (announced November 19, 2026, in force January 22, 2027). https://www.dol.gov/agencies/whd/flsa/misclassification/2026rulemaking
 - IRS: get an employer identification number (EIN), which is free (updated December 23, 2026). https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number
 - Executive Order 14365 on state AI laws (December 11, 2025), full text from the Federal Register. https://www.federalregister.gov/documents/full_text/text/2025/12/16/2025-23092.txt
-- Colorado General Assembly: SB 26-189, the rewritten AI law, in force January 1, 2027, and its fiscal note on the court order. https://leg.colorado.gov/bills/sb26-189
-- Justice Department: it joins the lawsuit against Colorado's AI law (April 24, 2026). https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination
+- Colorado General Assembly: SB 26-189, the rewritten AI law, in force January 1, 2027. https://leg.colorado.gov/bills/sb26-189
+- Colorado Attorney General: letter on the final rules, with no enforcement for the first three months (December 11, 2026). https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf
+- Justice Department: it drops its case against Colorado's AI law, because the state replaced the law (December 23, 2026). https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law
 - FTC: job scams, the warning signs (March 2023, guidance unchanged). https://consumer.ftc.gov/articles/job-scams
 - FTC: a job offer by text is probably a scam (April 2026). https://consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam
 - FBI IC3: North Korean IT workers using paid stand-ins and stolen identities (October 13, 2026). https://www.ic3.gov/PSA/2026/PSA261013

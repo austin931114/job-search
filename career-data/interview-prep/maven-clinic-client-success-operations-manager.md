@@ -120,6 +120,7 @@ In order of importance:
 - Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` and [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: for the revenue target.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (automation), [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: Maven sells care programs to employers and health plans; who pays whom.
+- Less important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: who benefits brokers and consultants are and how they are paid, since they advise the employers that buy Maven.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 5+ years in account management or customer success, and your client work is consulting.
 - Can skip: none. No source shows a round that leaves one of these out.
 

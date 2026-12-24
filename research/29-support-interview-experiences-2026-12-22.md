@@ -18,7 +18,7 @@ What candidates and interviewers report about support engineer interviews and si
 2. **My own count.** I read 15 accounts of support interviews at 7 companies in full and marked what each one mentions. In one of them, the marks come from a Microsoft engineer who runs interviews, because the person asking had theirs still to come. Another is two short replies about Google. One row per account: [accounts.tsv](../research_notes/support-interview-experiences-2026-12-22/accounts.tsv). The script [count.py](../research_notes/support-interview-experiences-2026-12-22/count.py) turns it into the numbers here, and the guide uses the same numbers.
 3. **Similar jobs.** 8 more accounts, not in the count: reliability and production engineers at Google, Meta and ThousandEyes, a DevOps and support engineer at Amazon, a technical account manager and a network engineer at AWS, a console round at a large cloud provider, and trial work at Automattic. Accounts of AWS support itself are used where they add something, and note 25 counts them.
 4. **Blind, thread by thread.** 38 threads about support jobs, most of them at the vendors named below. Most hold a question and no answer. For Datadog, Snowflake, Databricks, MongoDB, Confluent, GitLab and Okta, people ask what to expect, and nobody describes it. Three candidates describe a part: [Google, 2020][gtx], [Stripe, 2022][st] and [Microsoft, 2022][msel]. They aren't in the count, because each covers only a round or two. Two [Google employees][gq] say which kind of coding to expect, and they disagree.
-5. **The interviewers' side.** Published processes (GitLab, PostHog, Cockroach Labs, Elastic, Datadog, MongoDB), a support manager's notes over several years, an AWS interviewer after 250 interviews, a guide for hiring reliability engineers, four interviewers on Hacker News, and the founder of an engineering school there.
+5. **The interviewers' side.** Published processes (GitLab, PostHog, Cockroach Labs, Elastic, Datadog, MongoDB), a support manager's notes over several years, an AWS interviewer's public advice (2020), a guide for hiring reliability engineers, four interviewers on Hacker News, and the founder of an engineering school there.
 6. **Tests.** The outputs in four of the five simulations come from machines that were broken on purpose for this. The other cases rest on the vendors' own documentation.
 7. **Four reviewers.** Four agents, each with its own part, tried to prove the guide wrong: two took the 30 cases, one everything about interviews, one the model answers and term cards. They reported more than 100 points. 38 were wrong statements, 11 were model answers that promised too much or gave risky advice, and 5 of my counts were off by one or two. One practice question was too close to what a candidate had been asked, so it was replaced. I checked each point on the page before I changed the text.
 
@@ -51,7 +51,7 @@ The accounts: Microsoft ([1][ms1], [2][ms2], [3][az]), Google ([1][gtse], 2: a p
 
 ## How the follow-up questions work
 
-- **Deeper each time.** Three of the 15 accounts describe it, and so do an [AWS technical account manager][tamloop], someone with [three interviews at Amazon behind them][dep21] and an [AWS interviewer][nick]. Reaching the end is part of the plan.
+- **Deeper each time.** Three of the 15 accounts describe it, and so do an [AWS technical account manager][tamloop], someone with [three interviews at Amazon behind them][dep21] and an AWS interviewer (public advice, 2020). Reaching the end is part of the plan.
 - **Something is taken away.** You name a check, and the interviewer says that it isn't possible. This rests on [one account, Microsoft, 2022][ms2].
 - **A story in the middle of a technical round.** The [AWS technical account manager][tamloop] was asked for three of them in the round on technical depth.
 
@@ -71,7 +71,7 @@ The accounts: Microsoft ([1][ms1], [2][ms2], [3][az]), Google ([1][gtse], 2: a p
 - **Help first:** a quick way to reduce the damage counts by itself ([same guide][sre]).
 - **No harm:** commands that weren't needed, or that could do damage, cost points ([support manager, 2023][ex]).
 - **Would I work with this person again?** One team asks the engineer who ran the hands-on round only this ([2022][pair]).
-- **Honesty:** a wrong answer counts four times worse than "I don't know", and a secret search during the call eight times worse than a wrong answer ([AWS interviewer, 2020][nick]).
+- **Honesty:** a wrong answer counts four times worse than "I don't know", and a secret search during the call eight times worse than a wrong answer (an AWS interviewer's public advice, 2020).
 - **Reasons, not tools:** why this check and not another (an AWS support engineer's personal blog, 2023, in Chinese).
 
 ## Why people weren't hired
@@ -84,10 +84,10 @@ These are the reasons that candidates and interviewers name themselves. Companie
 | [Amazon, three interviews, roles not named, 2021][dep21] | Network questions that went on until no answer was left |
 | [AWS, two people, 2022][l4] | One: load balancers. The other: server administration |
 | [AWS, others in the same college group, seen by the one who was hired, 2021][csa] | Good at networks and operating systems, weak in the round with HR and the manager |
-| [Google reliability engineer, 2022][gsre] | Opened the application's log too late, and gaps in how Linux works inside |
+| Google reliability engineer, 2022 (a candidate's personal blog) | Opened the application's log too late, and gaps in how Linux works inside |
 | [Hands-on Linux round, 2022][pair] | Couldn't see what was running on port 80, despite a strong resume |
 | [Microsoft, Azure Linux support, Europe, 2022][msel] | Both interviews went well. It ended over the salary they named |
-| [AWS phone interviews, 2020][nick] | Too thin over several answers, unclear answers, a resume that promises too much |
+| AWS phone interviews, 2020 (an AWS interviewer's public advice) | Too thin over several answers, unclear answers, a resume that promises too much |
 
 ## How people who were hired prepared
 
@@ -99,18 +99,18 @@ These are the reasons that candidates and interviewers name themselves. Companie
 | [AWS Cloud Support Engineer, 2022][l4] | Practiced stories. The technical part went poorly, and the offer came anyway |
 | [AWS support, from college, 2021][csa] | No new topics after the online test, and the same list again and again. Tells others to read out loud and use a mirror |
 | Google support engineering, from college, 2020 (a personal blog) | Years of Linux as a hobby, more than 600 coding problems for all applications together |
-| [Automattic support, 2015][ais] | Read the public support forum before applying |
+| Automattic support, 2015 (a personal blog) | Read the public support forum before applying |
 
 Free places to practice, each one opened on 2026-12-22: SadServers, Command Challenge, Linux Upskill Challenge, Bandit, SQL Murder Mystery, Mess with DNS, badssl.com and httpbin.org. The guide says what each one is good for.
 
 ## What the daily work is like
 
-- **Much of it is writing and testing.** At [MongoDB][mdb] engineers take cases from a queue and rebuild the customer's problem. At Sonar most contact is in writing (a Sonar blog post, 2025). [Redgate][redgate] counted about 25 calls and 100 emails a month for each person in 2017.
-- **Urgent cases can turn into a live call at once,** and shifts can include weekends (an AWS support engineer in Taipei, personal blog, 2024).
+- **Much of it is writing and testing.** At [MongoDB][mdb] an engineer starts the day with two queues, their own and the support queue, and works on the cases by urgency and severity. Another post on MongoDB's blog puts most of the skill in rebuilding the customer's problem. At Sonar most contact is in writing (a Sonar blog post, 2025). [Redgate][redgate] counted about 25 calls and 100 emails a month for each person in 2017.
+- **Urgent cases can turn into a live call at once,** and shifts can include weekends (a former AWS support engineer outside the US, personal blog, 2024).
 - **New people get pulled onto cases that need a quick reply,** and then have too little time for any single one. Many of their customers mark a case as more urgent than it is (one AWS support engineer's personal blog, 2023, in Chinese).
-- **Not everybody stays.** The engineer in Taipei left after about 15 months, because it felt closer to a service job than to solving interesting problems (the same blog, 2024). Others moved from development to support and like it: [GitLab][gldev], Sonar (a Sonar blog post, 2025), and a CircleCI support engineer (a personal blog on write.as, 2023).
+- **Not everybody stays.** One AWS engineer left because it felt closer to a service job than to solving interesting problems (the same blog as for the live calls, 2024). Others moved from development to support and like it: [GitLab][gldev], Sonar (a Sonar blog post, 2025), and a CircleCI support engineer (a personal blog on write.as, 2023).
 
-*The addresses of six sources in this note were removed on 2026-12-23: the Google account of 2020, the two posts of an AWS support engineer in Chinese, the Taipei blog, the Sonar post and the CircleCI blog. Each address holds a person's name or handle, and this public repository names no staff below the CEO and the founders.*
+*The addresses of ten sources in this note were removed on 2026-12-23: the Google account of 2020, the Google reliability engineer's blog of 2022, the AWS interviewer's advice of 2020, the two posts of an AWS support engineer in Chinese, the blog of a former AWS support engineer outside the US, the Automattic blog, a post on MongoDB's blog about one engineer, the Sonar post and the CircleCI blog. Each address holds a person's name or handle, and this public repository names no staff below the CEO and the founders.*
 
 ## What this changed on the site
 
@@ -187,16 +187,13 @@ Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro r
 [sre]: https://docs.superhuman.com/@cognitive/hiring/troubleshooting-and-sre-section-7
 [ex]: https://buttondown.com/supportnotes/archive/deeper-dive-technical-exercises
 [pair]: https://news.ycombinator.com/item?id=33345158
-[nick]: https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews
 [dep21]: https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr
 [l4]: https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL
 [csa]: https://www.tipszon.com/2022/03/how-to-prepare-for-amazon-cloud-support-associate-interview.html
-[gsre]: https://bala-krishnan.com/posts/google-sre-onsite/
 [tamloop]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
 [meta]: https://reliabilitywhisperer.substack.com/p/2025-meta-from-prep-to-offer-my-meta
 [nde]: https://www.teamblind.com/post/aws-nde-ii-prep-and-my-experience-pkz7n1dp
-[ais]: https://ais.blog/becoming-happiness-engineer/
-[mdb]: https://www.mongodb.com/company/blog/culture/technical-services-engineering-at-mongo-db-meet-alex-bevilacqua
+[mdb]: https://www.mongodb.com/company/blog/culture/solving-complex-technical-challenges-mongodbs-technical-services-team
 [redgate]: https://www.red-gate.com/blog/working/a-day-in-the-life-of-a-product-support-engineer/
 [gldev]: https://about.gitlab.com/blog/working-for-gitlab-a-support-engineers-perspective/
 [labs]: https://jacobian.org/2021/dec/24/wst-labs/

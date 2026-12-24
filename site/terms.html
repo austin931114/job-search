@@ -29,7 +29,7 @@
     <label class="gl-search"><span class="sr-only">Find a term</span>
       <input type="search" id="find" placeholder="Find a term" autocomplete="off" spellcheck="false">
     </label>
-    <label class="check gl-brief"><input type="checkbox" id="brief"> <span id="briefText"><b>Quick review.</b> Show only what each term is and what to remember.</span></label>
+    <label class="check gl-brief" id="briefRow"><input type="checkbox" id="brief"> <span id="briefText"><b>Quick review.</b> Show only what each term is and what to remember.</span></label>
     <label class="check gl-brief"><input type="checkbox" id="defHide"> <span><b>Hide the meanings</b> until you tap, so you can say them first. Mark the ones you are not sure of.</span></label>
     <label class="check gl-brief" id="unsureRow" hidden><input type="checkbox" id="unsureOnly"> <span><b>Only the ones marked Not sure</b> <span id="unsureN"></span></span></label>
     <label class="check gl-brief" id="zhRow" hidden><input type="checkbox" id="zhHide"> <span><b>Mandarin recall.</b> Hide each Chinese term until you tap it, so you can say it first.</span></label>
@@ -57,6 +57,7 @@ function drawTerms(R, log) {
   var ALL = window.GLOSSARY_ALL || window.GLOSSARY || [];
   var BYALL = {};
   ALL.forEach(function (g) { BYALL[g.id] = g; });
+  var ids = P.params.get('ids') ? P.params.get('ids').split(',').filter(function (x) { return BYALL[x]; }) : null;
   var word = P.testWord();
   var ROLE_BY_DIR = {};
   P.ROLES.forEach(function (r) { if (r.old && r.old.dir) ROLE_BY_DIR[r.old.dir] = r.id; });
@@ -65,9 +66,16 @@ function drawTerms(R, log) {
     ', explained for someone who learned it once and forgot. Each one says what it is, gives an example, names what it is often confused with, and says what to remember for the ' + word + '.';
   document.getElementById('briefText').innerHTML = '<b>Quick review.</b> Show only what each term is and what to remember for the ' + word + '.';
 
+  // A short list of terms to go over again: only the switch, then the cards.
+  if (ids) {
+    document.querySelector('h1').textContent = 'Terms to go over again';
+    document.getElementById('lead').textContent = 'Say what each one means, then check. Tap Not sure again when you know it, and it leaves this list.';
+    ['.gl-search', '#briefRow', '#zhRow'].forEach(function (x) { document.querySelector(x).classList.add('hidden'); });
+  }
+
   var find = document.getElementById('find'), count = document.getElementById('count');
   var list = document.getElementById('list'), jumpBox = document.getElementById('jump');
-  var only = P.params.get('topic'), ids = P.params.get('ids') ? P.params.get('ids').split(',').filter(function (x) { return BYALL[x]; }) : null;
+  var only = P.params.get('topic');
   var shown = [], SHOWN = {}, marks = null, unsureOnly = document.getElementById('unsureOnly'), defHide = document.getElementById('defHide');
 
   // The tier label of a topic for a role: an employer name where the old analyst page showed one.
@@ -145,14 +153,14 @@ function drawTerms(R, log) {
     var order = P.roleTopics().filter(function (t) { return groups[t]; });
     Object.keys(groups).filter(function (t) { return order.indexOf(t) < 0; })
       .sort(function (a, b) { return P.topicRank(a) - P.topicRank(b); }).forEach(function (t) { order.push(t); });
-    var html = '', jump = '';
-    order.forEach(function (topic) {
+    var html = ids ? '<section class="gl-group"><div class="card gl-card">' + shown.map(function (g) { return entry(g, 'role'); }).join('') + '</div></section>' : '', jump = '';
+    (ids ? [] : order).forEach(function (topic) {
       var items = groups[topic].slice().sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
       var t = P.topicInfo(topic), gid = 'topic-' + topic, sec = P.guideFor(topic);
       var link = sec ? '<a href="' + P.esc(P.href('guide.html#' + sec)) + '">Study guide' + (t.n ? ' ' + t.n : '') + '</a>'
         : t.interview ? '<a href="' + P.esc(P.href('interview.html', 'guide=' + t.interview)) + '">Interview guide</a>' : '';
       html += '<section class="gl-group" id="' + gid + '" data-topic="' + P.esc(topic) + '">' +
-        '<div class="gl-head"><p class="tier-line">' + tierLabel(t, R) + ' <span>' + items.length + ' terms</span>' + (link ? ' <span>·</span> ' + link : '') + '</p>' +
+        '<div class="gl-head"><p class="tier-line">' + tierLabel(t, R) + ' <span>' + items.length + (items.length === 1 ? ' term' : ' terms') + '</span>' + (link ? ' <span>·</span> ' + link : '') + '</p>' +
         '<h2>' + P.esc(t.name) + '</h2></div>' +
         '<div class="card gl-card">' + items.map(function (g) { return entry(g, sc); }).join('') + '</div></section>';
       jump += '<a href="#' + gid + '" data-topic="' + P.esc(topic) + '">' + P.esc(t.name) + '</a>';

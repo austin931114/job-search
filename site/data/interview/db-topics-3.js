@@ -120,7 +120,10 @@
     // ------------------------------------------------------------ SQL
     { id: "joins", group: "sql", imp: "more", title: "Joins, and rows that go missing",
       terms: ["left-join", "inner-join", "sql-null", "count-star", "group-by", "join-fan-out"],
+      why: "More important: SQL is the most reported database subject, named in 36 of the 116 candidate reports behind this guide. [[r22]] Join types came up in a Google phone screen in 2025, and joins and grouping in an AWS one in January 2026.",
       what: "An inner join keeps only pairs. A left join keeps every row of the first table. [[pg_join]]",
+      short: "I start from `customers` and left join `orders`, with `o.status = 'paid'` inside the `ON` clause, then group by customer and use `count(o.id)`. In `WHERE`, that condition would remove the customers without orders, because their order columns are NULL. `count(*)` would give them one instead of zero. I'd test it on a customer with two paid orders, one with only a failed order, and one with none: two, zero and zero.",
+      points: ["Start from the customers with a left join, because every one of them has to appear.", "Put the condition \"paid\" into `ON`, because in `WHERE` it filters out the customers without orders.", "Group by customer.", "Count the order's ID, not the star, because `count(*)` gives one for a customer with no orders.", "Test it with two paid orders, only a failed order, and no order: two, zero and zero."],
       ex: { label: "Find customers with no orders (tested on PostgreSQL 16)",
         code: "select c.name\nfrom customers c\nleft join orders o on o.customer_id = c.id\nwhere o.id is null;\n\n-- the same with NOT EXISTS, which is safe with NULLs\nselect name from customers c\nwhere not exists (select 1 from orders o\n                  where o.customer_id = c.id);" },
       breaks: [
@@ -139,7 +142,10 @@
 
     { id: "grouping", group: "sql", imp: "more", title: "Grouping, and finding duplicates",
       terms: ["group-by", "having", "sql-where", "row-number", "count-star", "transaction"],
+      why: "More important: an AWS phone screen in January 2026 had short questions on joins and grouping, and one production support candidate had a whole round on SQL, with duplicate rows to remove. [[r22]] A Google phone screen in 2025 asked for a nested subquery rewritten with `case`.",
       what: "`WHERE` filters rows before grouping. `HAVING` filters the groups afterwards. [[pg_agg]]",
+      short: "First I ask what a duplicate is, for example the same email. To find them, I group by email and keep the groups with more than one row. To remove them, I number the rows inside each email with `row_number()`, newest first, look at that list, and delete everything above one inside a transaction. Then I add a unique constraint, so the database refuses the next copy, and look for the cause.",
+      points: ["Ask what counts as a duplicate, and which row should stay, usually the newest.", "Find them by grouping on that column and keeping groups with `having count(*) > 1`.", "Number the rows inside each group with `row_number()`, newest first, and delete everything above one.", "Look at the list before you delete, and delete inside a transaction.", "Add a unique constraint, and look for the cause, often a job repeated after a timeout."],
       ex: { label: "Three queries worth knowing by heart (tested)",
         code: "-- values that appear more than once\nselect email, count(*)\nfrom customers\ngroup by email\nhaving count(*) > 1;\n\n-- share of failed orders per customer\nselect customer_id,\n  round(100.0 * count(*) filter (where status = 'failed')\n        / count(*), 1) as pct_failed\nfrom orders\ngroup by customer_id;\n\n-- delete the copies, keep the newest\ndelete from people p\nusing (select id, row_number() over\n         (partition by email order by id desc) as rn\n       from people where email is not null) d\nwhere p.id = d.id and d.rn > 1;",
         note: "`filter` and `delete ... using` are PostgreSQL. In MySQL or SQL Server, write `sum(case when status = 'failed' then 1 else 0 end)` and `delete p from people p join (...) d on ...`." },
@@ -159,6 +165,8 @@
 
     { id: "window", group: "sql", imp: "more", title: "Window functions",
       what: "They calculate over a group of rows but keep every row. Use them for \"the latest per customer\" and \"compared with the row before\". [[pg_win]]",
+      short: "In words: for each customer, sort the orders by date, newest first, and take the first one. In SQL, that's `row_number()`, partitioned by customer and ordered by date descending, inside an inner query, because the number doesn't exist yet when `WHERE` runs. Outside, I keep the rows with number one. If two orders can have the same time, I add the order ID to the sorting, so the answer is the same every time.",
+      points: ["Say it in words first: for each customer, sort by date, newest first, take the first.", "Use `row_number()`, partitioned by customer and ordered by date descending.", "Filter on number one in an outer query, because the number doesn't exist yet when `WHERE` runs.", "Add the order ID to the sorting, so two orders with the same time give the same answer every time.", "On a big table, an index on customer and date helps, because the rows are already in the right order."],
       why: "More important since 2026-12-23: in one reported Google technical solutions consultant interview, a role close to support, two rounds asked about window functions, the second with `rank` and `dense_rank`. SQL is the most reported database subject in the question bank, with 17 reported questions from 2024 to 2026, 15 of them from technical support and solutions interviews.",
       ex: { label: "The newest order of each customer (tested)",
         code: "select customer_id, id, amount\nfrom (\n  select o.*, row_number() over\n    (partition by customer_id\n     order by created_at desc) as rn\n  from orders o\n) t\nwhere rn = 1;",
@@ -173,6 +181,11 @@
       checks: [
         "Say what a tie should do before you choose between the first three.",
         "Say it in words first: \"For each customer, sort by date, take the first.\""
+      ],
+      breaks: [
+        "Writing `where row_number() ... = 1` in the same query. Window functions run after `WHERE`, so the number has to come from an inner query. [[pg_win]]",
+        "Using `rank()` to get one row per customer. Two orders with the same time share place 1, so that customer appears twice.",
+        "Leaving ties open. With the same time twice, `row_number()` picks one by chance, so add the order ID to the sorting."
       ],
       q: "How would you get the latest order for every customer?",
       a: "In words: for each customer, sort the orders by date, newest first, and take the first one. That's a window function. I use row number, partitioned by customer and ordered by date descending, and keep the rows with number one. It has to be in an inner query, because the number doesn't exist yet when the where clause runs. Then I ask one question: what if two orders have the same time? Row number picks one of them by chance, so I'd add the order ID to the sorting to get the same answer every time. If the table is big, I also think about speed. An index on customer and date helps, because the rows are then already in the right order. In PostgreSQL there's a shorter way with distinct on. But row number works in nearly every database, so I'd write that one in an interview.",
